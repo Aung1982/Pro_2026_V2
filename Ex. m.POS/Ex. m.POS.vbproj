@@ -1,0 +1,1015 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C70E89DC-80C9-4DB8-BB03-4CCE86E91CE7}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>Ex.m.POS.My.MyApplication</StartupObject>
+    <RootNamespace>Ex.m.POS</RootNamespace>
+    <AssemblyName>Ex.m.POS</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Ex.m.POS.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Ex.m.POS.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>m pos.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BarcodeLib, Version=1.0.0.14, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\BarcodeLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>..\..\..\Multi POS\Excellent POS v7.1\ShopWL\bin\Debug\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite, Version=1.0.114.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.114.0\lib\net46\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="Z.BulkOperations, Version=3.0.41.0, Culture=neutral, PublicKeyToken=59b66d028979105b, processorArchitecture=MSIL">
+      <HintPath>..\packages\Z.BulkOperations.3.0.41\lib\net45\Z.BulkOperations.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Form1.designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form2.Designer.vb">
+      <DependentUpon>Form2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\frmFindFix.Designer.vb">
+      <DependentUpon>frmFindFix.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmFindFix.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindInAmt.Designer.vb">
+      <DependentUpon>FrmFindInAmt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindInAmt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindOutAmt.Designer.vb">
+      <DependentUpon>FrmFindOutAmt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmFindOutAmt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmInEditAmt.designer.vb">
+      <DependentUpon>FrmInEditAmt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmInEditAmt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOutEditAmt.designer.vb">
+      <DependentUpon>FrmOutEditAmt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOutEditAmt.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCFix.Designer.vb">
+      <DependentUpon>UCFix.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCFix.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCIOOut.Designer.vb">
+      <DependentUpon>UCIOOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCIOOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCOthIn.Designer.vb">
+      <DependentUpon>UCOthIn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCOthIn.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UCOthOut.Designer.vb">
+      <DependentUpon>UCOthOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCOthOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmP2\FrmBarcodePrint.Designer.vb">
+      <DependentUpon>FrmBarcodePrint.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmBarcodePrint.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmP2\FrmBarcodeSelect.Designer.vb">
+      <DependentUpon>FrmBarcodeSelect.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmBarcodeSelect.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmP2\FrmSelectCryIPExcel.Designer.vb">
+      <DependentUpon>FrmSelectCryIPExcel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmSelectCryIPExcel.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmP2\FrmSelectCurrency.designer.vb">
+      <DependentUpon>FrmSelectCurrency.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmSelectCurrency.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\frmPPriceEdit.Designer.vb">
+      <DependentUpon>frmPPriceEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\frmPPriceEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRpt\UCRpt_PS.Designer.vb">
+      <DependentUpon>UCRpt_PS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRpt\UCRpt_PS.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleSdraftCName.Designer.vb">
+      <DependentUpon>FrmSaleSdraftCName.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleSdraftCName.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\UCSaleOffiline.Designer.vb">
+      <DependentUpon>UCSaleOffiline.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\UCSaleOffiline.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Database.Designer.vb">
+      <DependentUpon>UCSet_Database.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Database.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Printer.Designer.vb">
+      <DependentUpon>UCSet_Printer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Printer.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmShop\FrmCashierPwd.Designer.vb">
+      <DependentUpon>FrmCashierPwd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmCashierPwd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShop\FrmCPwd.Designer.vb">
+      <DependentUpon>FrmCPwd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmCPwd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShop\FrmLogin.Designer.vb">
+      <DependentUpon>FrmLogin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmLogin.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmOption\FrmExportToExcelProgrss.designer.vb">
+      <DependentUpon>FrmExportToExcelProgrss.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmOption\FrmExportToExcelProgrss.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmOption\FrmPrintSetup.Designer.vb">
+      <DependentUpon>FrmPrintSetup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmOption\FrmPrintSetup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmP2\FrmSetExRate.Designer.vb">
+      <DependentUpon>FrmSetExRate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmSetExRate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmP2\UCPSample.Designer.vb">
+      <DependentUpon>UCPSample.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\UCPSample.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmP2\UC_P2.Designer.vb">
+      <DependentUpon>UC_P2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\UC_P2.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmP2\UC_PDraft2.Designer.vb">
+      <DependentUpon>UC_PDraft2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\UC_PDraft2.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmP2\UC_POut2.Designer.vb">
+      <DependentUpon>UC_POut2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\UC_POut2.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmP2\UC_PSup2.Designer.vb">
+      <DependentUpon>UC_PSup2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\UC_PSup2.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmPurchase\FrmPurchasePacking.designer.vb">
+      <DependentUpon>FrmPurchasePacking.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPurchase\FrmPurchasePacking.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPurchase\FrmPurchaseSupplier.designer.vb">
+      <DependentUpon>FrmPurchaseSupplier.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPurchase\FrmPurchaseSupplier.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPurchase\FrmSerchStockItem.designer.vb">
+      <DependentUpon>FrmSerchStockItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPurchase\FrmSerchStockItem.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPurchase\frmSupplierSub.designer.vb">
+      <DependentUpon>frmSupplierSub.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPurchase\frmSupplierSub.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\FrmEditSalePrice.Designer.vb">
+      <DependentUpon>FrmEditSalePrice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\FrmEditSalePrice.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\FrmEditStock.designer.vb">
+      <DependentUpon>FrmEditStock.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\FrmEditStock.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\FrmPurchaseEdit.designer.vb">
+      <DependentUpon>FrmPurchaseEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\FrmPurchaseEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\FrmSaleEdit.designer.vb">
+      <DependentUpon>FrmSaleEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\FrmSaleEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\FrmSetDiscount.designer.vb">
+      <DependentUpon>FrmSetDiscount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\FrmSetDiscount.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\UCPRtn.Designer.vb">
+      <DependentUpon>UCPRtn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\UCPRtn.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\UCRtnEdit.Designer.vb">
+      <DependentUpon>UCRtnEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\UCRtnEdit.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\UCRtnOut.Designer.vb">
+      <DependentUpon>UCRtnOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\UCRtnOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\UCRtnRcd.Designer.vb">
+      <DependentUpon>UCRtnRcd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\UCRtnRcd.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmReturn\UCSRtn.Designer.vb">
+      <DependentUpon>UCSRtn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReturn\UCSRtn.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmRpt\rptTemp\UCRptBalance.Designer.vb">
+      <DependentUpon>UCRptBalance.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRpt\rptTemp\UCRptBalance.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmRpt\rptTemp\UCRptInOut.Designer.vb">
+      <DependentUpon>UCRptInOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRpt\rptTemp\UCRptInOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmRpt\UCRptOut.Designer.vb">
+      <DependentUpon>UCRptOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRpt\UCRptOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmRpt\rptTemp\UCSupCust.Designer.vb">
+      <DependentUpon>UCSupCust.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmRpt\rptTemp\UCSupCust.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmAddCustomer.Designer.vb">
+      <DependentUpon>FrmAddCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmAddCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmAddServices.Designer.vb">
+      <DependentUpon>FrmAddServices.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmAddServices.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleCustomer.Designer.vb">
+      <DependentUpon>FrmSaleCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSelectVrSetup.Designer.vb">
+      <DependentUpon>FrmSelectVrSetup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSelectVrSetup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\UCSale.designer.vb">
+      <DependentUpon>UCSale.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\UCSale.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmSale\UCSaleOut.designer.vb">
+      <DependentUpon>UCSaleOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\UCSaleOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FrmSale\UCSDrfTranf.Designer.vb">
+      <DependentUpon>UCSDrfTranf.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\UCSDrfTranf.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmShopInfo\FrmAddOther.Designer.vb">
+      <DependentUpon>FrmAddOther.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmShopInfo\FrmAddOther.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmShopInfo\FrmServicesAdd.Designer.vb">
+      <DependentUpon>FrmServicesAdd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmShopInfo\FrmServicesAdd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmShopInfo\FrmSpEdit.Designer.vb">
+      <DependentUpon>FrmSpEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmShopInfo\FrmSpEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSettingOutLine.designer.vb">
+      <DependentUpon>UCSettingOutLine.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSettingOutLine.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Adding.designer.vb">
+      <DependentUpon>UCSet_Adding.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Adding.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_hTopup.Designer.vb">
+      <DependentUpon>UCSet_hTopup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_hTopup.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Permission.Designer.vb">
+      <DependentUpon>UCSet_Permission.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Permission.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Shop.designer.vb">
+      <DependentUpon>UCSet_Shop.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_Shop.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_ULog.Designer.vb">
+      <DependentUpon>UCSet_ULog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_ULog.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_USrAcc.Designer.vb">
+      <DependentUpon>UCSet_USrAcc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCSet_USrAcc.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmShop\FrmNewUsing.Designer.vb">
+      <DependentUpon>FrmNewUsing.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmNewUsing.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShop\FrmOTP.Designer.vb">
+      <DependentUpon>FrmOTP.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmOTP.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShop\FrmRegOTP.Designer.vb">
+      <DependentUpon>FrmRegOTP.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmRegOTP.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShop\FrmSplesh.Designer.vb">
+      <DependentUpon>FrmSplesh.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmSplesh.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShop\UCShop.Designer.vb">
+      <DependentUpon>UCShop.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\UCShop.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmShop\UCShopOut.Designer.vb">
+      <DependentUpon>UCShopOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\UCShopOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmTemp\FrmSqliteShowData.Designer.vb">
+      <DependentUpon>FrmSqliteShowData.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmTemp\FrmSqliteShowData.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Cls_Global.vb" />
+    <Compile Include="Modules\ComPort.vb" />
+    <Compile Include="Modules\ConnModules.vb" />
+    <Compile Include="Modules\DataGridPrinter .vb" />
+    <Compile Include="Modules\Encryption.vb" />
+    <Compile Include="Modules\Global_Function.vb" />
+    <Compile Include="Modules\iniConfig.vb" />
+    <Compile Include="Modules\MduColor.vb" />
+    <Compile Include="Modules\Mdu_Print.vb" />
+    <Compile Include="Modules\ModOTP.vb" />
+    <Compile Include="Modules\ModSMSPoh.vb" />
+    <Compile Include="Modules\Mod_Chk_Internet.vb" />
+    <Compile Include="Modules\Mod_Public.vb" />
+    <Compile Include="Modules\Sq_Lite\Mud_OfflineToOnline.vb" />
+    <Compile Include="Modules\Sq_Lite\SqLite_Function.vb" />
+    <Compile Include="Modules\Sq_Lite\SqLite_Mod_Public.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmFindFix.resx">
+      <DependentUpon>frmFindFix.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmFindInAmt.resx">
+      <DependentUpon>FrmFindInAmt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmFindOutAmt.resx">
+      <DependentUpon>FrmFindOutAmt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmInEditAmt.resx">
+      <DependentUpon>FrmInEditAmt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOutEditAmt.resx">
+      <DependentUpon>FrmOutEditAmt.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCFix.resx">
+      <DependentUpon>UCFix.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCIOOut.resx">
+      <DependentUpon>UCIOOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCOthIn.resx">
+      <DependentUpon>UCOthIn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCOthOut.resx">
+      <DependentUpon>UCOthOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmBarcodePrint.resx">
+      <DependentUpon>FrmBarcodePrint.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmBarcodeSelect.resx">
+      <DependentUpon>FrmBarcodeSelect.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmSelectCryIPExcel.resx">
+      <DependentUpon>FrmSelectCryIPExcel.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmSelectCurrency.resx">
+      <DependentUpon>FrmSelectCurrency.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\frmPPriceEdit.resx">
+      <DependentUpon>frmPPriceEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRpt\UCRpt_PS.resx">
+      <DependentUpon>UCRpt_PS.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSaleSdraftCName.resx">
+      <DependentUpon>FrmSaleSdraftCName.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\UCSaleOffiline.resx">
+      <DependentUpon>UCSaleOffiline.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_Database.resx">
+      <DependentUpon>UCSet_Database.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_Printer.resx">
+      <DependentUpon>UCSet_Printer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmCashierPwd.resx">
+      <DependentUpon>FrmCashierPwd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmCPwd.resx">
+      <DependentUpon>FrmCPwd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmLogin.resx">
+      <DependentUpon>FrmLogin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmOption\FrmExportToExcelProgrss.resx">
+      <DependentUpon>FrmExportToExcelProgrss.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmOption\FrmPrintSetup.resx">
+      <DependentUpon>FrmPrintSetup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmSetExRate.resx">
+      <DependentUpon>FrmSetExRate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\UCPSample.resx">
+      <DependentUpon>UCPSample.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\UC_P2.resx">
+      <DependentUpon>UC_P2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\UC_PDraft2.resx">
+      <DependentUpon>UC_PDraft2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\UC_POut2.resx">
+      <DependentUpon>UC_POut2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\UC_PSup2.resx">
+      <DependentUpon>UC_PSup2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPurchase\FrmPurchasePacking.resx">
+      <DependentUpon>FrmPurchasePacking.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPurchase\FrmPurchaseSupplier.resx">
+      <DependentUpon>FrmPurchaseSupplier.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPurchase\FrmSerchStockItem.resx">
+      <DependentUpon>FrmSerchStockItem.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPurchase\frmSupplierSub.resx">
+      <DependentUpon>frmSupplierSub.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\FrmEditSalePrice.resx">
+      <DependentUpon>FrmEditSalePrice.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\FrmEditStock.resx">
+      <DependentUpon>FrmEditStock.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\FrmPurchaseEdit.resx">
+      <DependentUpon>FrmPurchaseEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\FrmSaleEdit.resx">
+      <DependentUpon>FrmSaleEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\FrmSetDiscount.resx">
+      <DependentUpon>FrmSetDiscount.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\UCPRtn.resx">
+      <DependentUpon>UCPRtn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\UCRtnEdit.resx">
+      <DependentUpon>UCRtnEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\UCRtnOut.resx">
+      <DependentUpon>UCRtnOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\UCRtnRcd.resx">
+      <DependentUpon>UCRtnRcd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReturn\UCSRtn.resx">
+      <DependentUpon>UCSRtn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRpt\rptTemp\UCRptBalance.resx">
+      <DependentUpon>UCRptBalance.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRpt\rptTemp\UCRptInOut.resx">
+      <DependentUpon>UCRptInOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRpt\UCRptOut.resx">
+      <DependentUpon>UCRptOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRpt\rptTemp\UCSupCust.resx">
+      <DependentUpon>UCSupCust.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmAddCustomer.resx">
+      <DependentUpon>FrmAddCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmAddServices.resx">
+      <DependentUpon>FrmAddServices.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSaleCustomer.resx">
+      <DependentUpon>FrmSaleCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSelectVrSetup.resx">
+      <DependentUpon>FrmSelectVrSetup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\UCSale.resx">
+      <DependentUpon>UCSale.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\UCSaleOut.resx">
+      <DependentUpon>UCSaleOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\UCSDrfTranf.resx">
+      <DependentUpon>UCSDrfTranf.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmShopInfo\FrmAddOther.resx">
+      <DependentUpon>FrmAddOther.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmShopInfo\FrmServicesAdd.resx">
+      <DependentUpon>FrmServicesAdd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmShopInfo\FrmSpEdit.resx">
+      <DependentUpon>FrmSpEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSettingOutLine.resx">
+      <DependentUpon>UCSettingOutLine.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_Adding.resx">
+      <DependentUpon>UCSet_Adding.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_hTopup.resx">
+      <DependentUpon>UCSet_hTopup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_Permission.resx">
+      <DependentUpon>UCSet_Permission.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_Shop.resx">
+      <DependentUpon>UCSet_Shop.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_ULog.resx">
+      <DependentUpon>UCSet_ULog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCSet_USrAcc.resx">
+      <DependentUpon>UCSet_USrAcc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmNewUsing.resx">
+      <DependentUpon>FrmNewUsing.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmOTP.resx">
+      <DependentUpon>FrmOTP.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmRegOTP.resx">
+      <DependentUpon>FrmRegOTP.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmSplesh.resx">
+      <DependentUpon>FrmSplesh.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\UCShop.resx">
+      <DependentUpon>UCShop.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\UCShopOut.resx">
+      <DependentUpon>UCShopOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTemp\FrmSqliteShowData.resx">
+      <DependentUpon>FrmSqliteShowData.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Resources\+ Sign 2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Baht.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BCode.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Bill Rpt.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\C POS.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\C POS1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Cloud.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Counter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\D.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Down.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Draft.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exit1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ExitS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8_key3_48.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8_user_48.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8_user2_48.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\In Out.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\In Out2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Permission.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Plus.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Plus2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Plus3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Printer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PrinterS.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Purchase2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Report.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Report2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Return2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sale Logo.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sale2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SalePrice.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Set_Cury2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Set_Noti.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Setting.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Shop.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Store.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Store2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Trtansfer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\US.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\viber_image_2020-11-11_12-38-03.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Yuan.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sale Rtn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RnRecord.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\PurchaseRtn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\RtnEdit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sale And Purchase.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Cusr and Sup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Balance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\inout.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Exc.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Print.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\oth in.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\oth out.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\oth out1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Fix.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Chat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Noti.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ShopLogo.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\signin.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\login.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="m pos.ico" />
+    <None Include="Resources\Print Setting.png" />
+    <None Include="Resources\Splesh.jpg" />
+    <None Include="Resources\db.png" />
+    <None Include="Resources\OTP Send.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.114.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.114.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.114.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.114.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets'))" />
+  </Target>
+</Project>
