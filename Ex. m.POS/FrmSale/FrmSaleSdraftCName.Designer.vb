@@ -28,10 +28,10 @@ Partial Class FrmSaleSdraftCName
         '
         'txtSearch
         '
-        Me.txtSearch.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSearch.Location = New System.Drawing.Point(3, 8)
+        Me.txtSearch.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSearch.Location = New System.Drawing.Point(5, 5)
         Me.txtSearch.Name = "txtSearch"
-        Me.txtSearch.Size = New System.Drawing.Size(222, 30)
+        Me.txtSearch.Size = New System.Drawing.Size(222, 33)
         Me.txtSearch.TabIndex = 1
         '
         'FrmSaleSdraftCName

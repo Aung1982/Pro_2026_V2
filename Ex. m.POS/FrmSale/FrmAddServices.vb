@@ -1,4 +1,5 @@
-﻿Imports System.Data.SQLite
+﻿Imports System.Data.SqlClient
+Imports System.Data.SQLite
 
 Public Class FrmAddServices
     Dim Cls As UCSale = New UCSale
@@ -7,16 +8,26 @@ Public Class FrmAddServices
         txtQty.Text = ""
         txtPrice.Text = ""
         txtAmount.Text = ""
+        txtDiscount.Text = ""
+
     End Sub
 
     Private Sub CboName_TextChanged(sender As Object, e As EventArgs) Handles CboName.TextChanged
+
         If CboName.Text <> "" Then
-            ' SName,Max(UName) As UName,Max(Price) as Price
-            Dim da As SQLiteDataAdapter
             Dim ds As New DataSet
-            da = New SQLiteDataAdapter("Select UName,Price From TblServices Where SName = '" & CboName.Text & "' LIMIT 1", con_off)
             ds = New DataSet()
-            da.Fill(ds, "A")
+
+            If SrvCloud = "f" Then
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter("Select Top(1) UName,Price From TblServices Where SName = N'" & CboName.Text & "'", conn)
+                da.Fill(ds, "A")
+            Else
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select UName,Price From TblServices Where SName = '" & CboName.Text & "' LIMIT 1", con_off)
+                da.Fill(ds, "A")
+            End If
+
             If ds.Tables("A").Rows().Count > 0 Then
                 txtPrice.Text = ds.Tables("A").Rows(0).Item("Price")
                 cboUnit.Text = ds.Tables("A").Rows(0).Item("UName").ToString
@@ -24,17 +35,19 @@ Public Class FrmAddServices
                 txtQty.Text = ""
                 txtPrice.Text = ""
                 txtAmount.Text = ""
+                txtDiscount.Text = ""
             End If
         Else
             txtQty.Text = ""
             txtPrice.Text = ""
             txtAmount.Text = ""
+            txtDiscount.Text = ""
         End If
     End Sub
 
-    Private Sub txtQty_TextChanged(sender As Object, e As EventArgs) Handles txtQty.TextChanged, txtPrice.TextChanged
+    Private Sub txtQty_TextChanged(sender As Object, e As EventArgs) Handles txtQty.TextChanged, txtPrice.TextChanged, txtDiscount.TextChanged
         If txtQty.Text <> "" Then
-            txtAmount.Text = ChangeNumber(txtQty.Text) * ChangeNumber(txtPrice.Text)
+            txtAmount.Text = ChangeNumber(txtQty.Text) * (ChangeNumber(txtPrice.Text) - ChangeNumber(txtDiscount.Text))
         Else
             txtAmount.Text = ""
         End If
@@ -43,11 +56,25 @@ Public Class FrmAddServices
     Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim Qt As Double = ChangeNumber(txtQty.Text)
         Dim Prc As Double = ChangeNumber(txtPrice.Text)
+        Dim Dis As Double = ChangeNumber(txtDiscount.Text)
+
+        CboName.Text = CboName.Text.Trim
+        CboName.Text = CboName.Text.Replace(vbCrLf, " ")
+        CboName.Text = CboName.Text.Replace("'", "")
+        CboName.Text = CboName.Text.Replace("""", "")
+
+        cboUnit.Text = cboUnit.Text.Trim
+        cboUnit.Text = cboUnit.Text.Replace(vbCrLf, " ")
+        cboUnit.Text = cboUnit.Text.Replace("'", "")
+        cboUnit.Text = cboUnit.Text.Replace("""", "")
         If CboName.Text <> "" And Qt > 0 Then
-            'UCSaleSetting.U.SrvStd = True
-            UCSale.U.SetServices(Qt, CboName.Text, Prc, cboUnit.Text) ', UCSaleSetting.AutoStoreName)
+            Dim D_p As Double = (Dis * 100) / Prc
+            Cls.SetServices(Qt, CboName.Text, Prc, cboUnit.Text, D_p)
             Me.Close()
         End If
     End Sub
-    'TblServices AID,SName ,Price,Unit ,rKey
+
+    Private Sub Label2_Click(sender As Object, e As EventArgs) Handles Label2.Click
+        Me.Close()
+    End Sub
 End Class

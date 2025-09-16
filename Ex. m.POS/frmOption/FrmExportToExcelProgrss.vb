@@ -20,7 +20,7 @@ Public Class FrmExportToExcelProgrss
     Public File_Name As String
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         '    Dim exp As New export2Excel() '= New export2Excel()
-        ExportToExcel(Cls_Global.dgv, File_Name, "Base", Nothing, Nothing)
+        ExportToExcel_(Cls_Global.dgv, File_Name, "Base", Nothing, Nothing)
     End Sub
 
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged
@@ -58,111 +58,50 @@ Public Class FrmExportToExcelProgrss
     'Constructs a new export2Excel object. The user must
     'call the createExcelDocument method once a valid export2Excel
     'object has been instantiated
-    Public Sub ExportToExcel(dv As DataGridView, path As String, sheetName As String)
-
+    Public Sub ExportToExcel_x(dv As DataGridView, path As String, sheetName As String)
         Try
-            'Assign Instance Fields
             Me.dv = dv
-
-            '#Region "NEW EXCEL DOCUMENT : Create Excel Objects"
             EXL = New Microsoft.Office.Interop.Excel.Application()
-            'create new EXCEL application
-            '  EXL = new Microsoft.Office.Interop.Excel.ApplicationClass();
-            'index to hold location of the requested sheetName in the workbook sheets
-            'collection
             Dim indexOfsheetName As Integer
-
-            '#Region "FILE EXISTS"
-            'Does the file exist for the given path
             If File.Exists(path) Then
-
-                'Yes file exists, so open the file
                 workbook = EXL.Workbooks.Open(path, 0, False, 5, "", "",
                         False, Microsoft.Office.Interop.Excel.XlPlatform.xlWindows, "", True, False, 0,
                         True, False, False)
-
-                'get the workbook sheets collection
                 sheets = workbook.Sheets
-
-                'set the location of the requested sheetName to -1, need to find where
-                'it is. It may not actually exist
                 indexOfsheetName = -1
-
-                'loop through the sheets collection
                 For i As Integer = 1 To sheets.Count
-                    'get the current worksheet at index (i)
                     worksheet = DirectCast(sheets.Item(i), Worksheet)
-                    'is the current worksheet the sheetName that was requested
                     If worksheet.Name.ToString().Equals(sheetName) Then
-                        'yes it is, so store its index
                         indexOfsheetName = i
-
-                        'Select all cells, and clear the contents
                         Dim myAllRange As Microsoft.Office.Interop.Excel.Range = worksheet.Cells
                         myAllRange.[Select]()
                         myAllRange.CurrentRegion.[Select]()
+                        'myAllRange.NumberFormat = "@"
                         myAllRange.ClearContents()
                     End If
                 Next
-
-                'At this point it is known that the sheetName that was requested
-                'does not exist within the found file, so create a new sheet within the
-                'sheets collection
                 If indexOfsheetName = -1 Then
-                    'Create a new sheet for the requested sheet
                     Dim sh As Worksheet = DirectCast(workbook.Sheets.Add(Type.Missing, DirectCast(sheets.Item(sheets.Count), Worksheet), Type.Missing, Type.Missing), Worksheet)
-                    'Change its name to that requested
                     sh.Name = sheetName
                 End If
             Else
-                '#End Region
-
-                '#Region "FILE DOESNT EXIST"
-                'No the file DOES NOT exist, so create a new file
-                'Add a new workbook to the file
                 workbook = EXL.Workbooks.Add(XlWBATemplate.xlWBATWorksheet)
-                'get the workbook sheets collection
                 sheets = workbook.Sheets
-                'get the new sheet
                 worksheet = DirectCast(sheets.Item(1), Worksheet)
-                'Change its name to that requested
                 worksheet.Name = sheetName
             End If
-            '#End Region
 
-            '#Region "get correct worksheet index for requested sheetName"
-
-            'get the workbook sheets collection
             sheets = workbook.Sheets
-
-            'set the location of the requested sheetName to -1, need to find where
-            'it is. It will definately exist now as it has just been added
             indexOfsheetName = -1
-
-            'loop through the sheets collection
             For i As Integer = 1 To sheets.Count
-                'get the current worksheet at index (i)
                 worksheet = DirectCast(sheets.Item(i), Worksheet)
-
-                'is the current worksheet the sheetName that was requested
                 If worksheet.Name.ToString().Equals(sheetName) Then
-                    'yes it is, so store its index
                     indexOfsheetName = i
                 End If
             Next
 
-            'set the worksheet that the DataView should write to, to the known index of the
-            'requested sheet
             worksheet = DirectCast(sheets.Item(indexOfsheetName), Worksheet)
-            '#End Region
-
-            '#End Region
-
-            ' Set styles 1st for row and col
             SetUpStyles()
-
-
-            'Fill EXCEL worksheet with DataView values
             fillWorksheet_WithDataView(Nothing, Nothing)
 
             Try
@@ -180,115 +119,49 @@ Public Class FrmExportToExcelProgrss
         End Try
     End Sub
 
-    Public Sub ExportToExcel(dv As DataGridView, path As String, sheetName As String, headerName As String, SubHeaderName As String)
+    Public Sub ExportToExcel_(dv As DataGridView, path As String, sheetName As String, headerName As String, SubHeaderName As String)
 
         Try
-            'Assign Instance Fields
             Me.dv = dv
-
-            '#Region "NEW EXCEL DOCUMENT : Create Excel Objects"
-
-            'create new EXCEL application
             EXL = New Microsoft.Office.Interop.Excel.Application()
-            'index to hold location of the requested sheetName in the workbook sheets
-            'collection
             Dim indexOfsheetName As Integer
-
-            '#Region "FILE EXISTS"
-            'Does the file exist for the given path
             If File.Exists(path) Then
-
-                'Yes file exists, so open the file
                 workbook = EXL.Workbooks.Open(path, 0, False, 5, "", "",
                         False, Microsoft.Office.Interop.Excel.XlPlatform.xlWindows, "", True, False, 0,
                         True, False, False)
-
-                'get the workbook sheets collection
                 sheets = workbook.Sheets
-
-                'set the location of the requested sheetName to -1, need to find where
-                'it is. It may not actually exist
                 indexOfsheetName = -1
-
-                'loop through the sheets collection
                 For i As Integer = 1 To sheets.Count
-                    'get the current worksheet at index (i)
                     worksheet = DirectCast(sheets.Item(i), Worksheet)
-
-                    'is the current worksheet the sheetName that was requested
                     If worksheet.Name.ToString().Equals(sheetName) Then
-                        'yes it is, so store its index
                         indexOfsheetName = i
-
-                        'Select all cells, and clear the contents
                         Dim myAllRange As Microsoft.Office.Interop.Excel.Range = worksheet.Cells
                         myAllRange.[Select]()
                         myAllRange.CurrentRegion.[Select]()
                         myAllRange.ClearContents()
                     End If
                 Next
-
-                'At this point it is known that the sheetName that was requested
-                'does not exist within the found file, so create a new sheet within the
-                'sheets collection
                 If indexOfsheetName = -1 Then
-                    'Create a new sheet for the requested sheet
                     Dim sh As Worksheet = DirectCast(workbook.Sheets.Add(Type.Missing, DirectCast(sheets.Item(sheets.Count), Worksheet), Type.Missing, Type.Missing), Worksheet)
-                    'Change its name to that requested
                     sh.Name = sheetName
                 End If
             Else
-                '#End Region
-
-                '#Region "FILE DOESNT EXIST"
-                'No the file DOES NOT exist, so create a new file
-                'Add a new workbook to the file
                 workbook = EXL.Workbooks.Add(XlWBATemplate.xlWBATWorksheet)
-                'get the workbook sheets collection
                 sheets = workbook.Sheets
-                'get the new sheet
                 worksheet = DirectCast(sheets.Item(1), Worksheet)
-                'Change its name to that requested
                 worksheet.Name = sheetName
             End If
-            '#End Region
-
-            '#Region "get correct worksheet index for requested sheetName"
-
-            'get the workbook sheets collection
             sheets = workbook.Sheets
-
-            'set the location of the requested sheetName to -1, need to find where
-            'it is. It will definately exist now as it has just been added
             indexOfsheetName = -1
-
-            'loop through the sheets collection
             For i As Integer = 1 To sheets.Count
-                'get the current worksheet at index (i)
                 worksheet = DirectCast(sheets.Item(i), Worksheet)
-
-
-
-                'is the current worksheet the sheetName that was requested
                 If worksheet.Name.ToString().Equals(sheetName) Then
-                    'yes it is, so store its index
                     indexOfsheetName = i
                 End If
             Next
-
-            'set the worksheet that the DataView should write to, to the known index of the
-            'requested sheet
             worksheet = DirectCast(sheets.Item(indexOfsheetName), Worksheet)
-            '#End Region
-
-            '#End Region
-
-            ' Set styles 1st for row and col
             SetUpStyles()
-
-            'Fill EXCEL worksheet with DataView values
             fillWorksheet_WithDataView(headerName, SubHeaderName)
-
             Try
                 workbook.Close(True, path, Type.Missing)
                 EXL.UserControl = False
@@ -325,9 +198,6 @@ Public Class FrmExportToExcelProgrss
             styleHeader.Font.Size = 9 '12
             styleHeader.Font.Bold = True
             styleHeader.Font.Color = 0
-            'styleColumnHeadings.Font.Color = (255 >> 16) | (255 >> 8) | 255;
-            '   styleHeader.Interior.Color = (155 << 16) | (187 << 8) | 89;
-            '  styleHeader.Interior.Pattern = Microsoft.Office.Interop.Excel.XlPattern.xlPatternSolid;
             styleHeader.HorizontalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignCenter
         End Try
         Try
@@ -412,7 +282,6 @@ Public Class FrmExportToExcelProgrss
             position = (100 / dv.Rows.Count) * row + 2
             Dim Pc As Integer = (i * 100) / (dv.Rows.Count - 1)
             If Pc <= 100 Then BackgroundWorker1.ReportProgress(Pc)
-            ' FrmExportToExcelProgrss.lblProgrssStd.Text = "Processing....." & Pc.ToString() & "%"
         Next
     End Sub
 #End Region
@@ -427,10 +296,9 @@ Public Class FrmExportToExcelProgrss
 
     Private Sub fillExcelCell(worksheet As Worksheet, row As Integer, col As Integer, Value As [Object], StyleName As String)
         Dim rng As Range = DirectCast(worksheet.Cells(row, col), Range)
-
         rng.Style = StyleName
         Try
-            Dim val As [String]() = Value.ToString().Split(New Char() {":"c}, 2)
+            Dim val As [String]() = Value.ToString().Split(New Char() {"/"c}, 2)
             If val.Length > 0 Then
                 Throw New Exception()
             End If
@@ -442,10 +310,13 @@ Public Class FrmExportToExcelProgrss
             rng.HorizontalAlignment = XlHAlign.xlHAlignRight
 
         Catch
+            ' rng.Style = "Text"
+            'rng.NumberFormat =
+            'worksheet.Cells(row, col) =
+            worksheet.Cells(row, col).NumberFormat = "@"
             worksheet.Cells(row, col) = Value.ToString()
         End Try
-
-
+        '   rng.Style = "Text"
         rng.Columns.EntireColumn.AutoFit()
         rng.Borders.Weight = XlBorderWeight.xlThin
         rng.Borders.LineStyle = XlLineStyle.xlContinuous

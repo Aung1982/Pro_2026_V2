@@ -1,39 +1,106 @@
 ﻿Public Class frmSupplierSub
+    'Private New_Old As Integer
     Public Sub txtClrs()
         txtAddress.Text = ""
         txtName.Text = ""
         txtOAmt.Text = ""
         txtPhNo.Text = ""
+        cboDivision.Text = ""
+        cboTown.Text = ""
         txtOAmtF.Text = ""
         AID.Text = ""
+        txtRemark.Text = ""
+        txtOrgName.Text = ""
+        ChkConsig.Checked = False
     End Sub
 
     Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        If txtName.Text <> "" Then
+        txtName.Text = UnUsedRemove(txtName.Text)
+        txtPhNo.Text = UnUsedRemove(txtPhNo.Text)
+        txtAddress.Text = UnUsedRemove(txtAddress.Text)
+        txtRemark.Text = UnUsedRemove(txtRemark.Text)
+        cboTown.Text = UnUsedRemove(cboTown.Text)
+        cboDivision.Text = UnUsedRemove(cboDivision.Text)
 
+        Dim isConsig As Integer = 0
+        If is_Consigment = True And ChkConsig.Checked = True Then
+            isConsig = 1
+        End If
+        If txtName.Text <> "" Then
             Dim PAmt As Double = ChangeNumber(txtOAmt.Text)
             Dim YAmt As Double = ChangeNumber(txtOAmtF.Text)
             Dim M_ As String = ""
-
+            Dim sqLiteUpdate As String = ""
             If AID.Text = "" Then
-                Dim ChkName As Integer = GetString_to_ID("Select Top(1) AID From TblSProfile Where SName = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
+                Dim ChkName As Integer = GetString_to_ID("Select Top(1) AID From TblSProfile Where SName = N'" & txtName.Text &
+                                                         "' and rKey = '" & RegKey & "'")
                 If ChkName > 0 Then
                     MsgBox("နာမည်တူရှိနေပါသည် အခြားအမည်း ထည့်ပါ။")
                     txtName.Focus()
                     Exit Sub
                 End If
-                M_ = M_ & "IF NOT EXISTS (SELECT Top(1) SName FROM TblSProfile"
-                M_ = M_ & " WHERE SName = N'" & txtName.Text & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblSProfile (SName,PhNo,Address,OAmt,FAmt,rKey) values (N'"
-                M_ = M_ & txtName.Text & "',N'" & txtPhNo.Text & "',N'" & txtAddress.Text & "',N'" & PAmt & "','" & YAmt & "','" & RegKey & "') End;"
+
+                'New_Old = 1
+                M_ = M_ & "IF NOT EXISTS (SELECT Top(1) SName FROM TblSProfile" &
+                " WHERE SName = N'" & txtName.Text & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblSProfile " &
+                    "(SName,PhNo,Address,OAmt,FAmt,rKey,Remark,Town,isConsign,Division) values (N'" &
+                txtName.Text & "',N'" & txtPhNo.Text & "',N'" & txtAddress.Text & "',N'" & PAmt & "','" & YAmt & "','" &
+                    RegKey & "',N'" & txtRemark.Text & "',N'" & cboTown.Text & "','" & isConsig & "',N'" & cboDivision.Text & "') End;"
+
+                'Dim sLite As String = "INSERT INTO TblSProfile " 'ထပ်ရေးရန်
             Else
-                M_ = M_ & "Update TblSProfile Set PhNo = N'" & txtPhNo.Text & "',Address = N'" & txtAddress.Text & "',OAmt = '" & PAmt & "',FAmt = '" & YAmt & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
+                If txtOrgName.Text <> txtName.Text Then
+                    Dim ChkName As Integer = GetString_to_ID("Select Top(1) AID From TblSProfile Where SName = N'" & txtName.Text &
+                                                             "' and rKey = '" & RegKey & "'")
+                    If ChkName > 0 Then
+                        MsgBox("နာမည်တူရှိနေပါသည် အခြားအမည်း ထည့်ပါ။")
+                        txtName.Focus()
+                        Exit Sub
+                    End If
+                    M_ = M_ & "Update TblSProfile Set SName = N'" & txtName.Text & "',PhNo = N'" & txtPhNo.Text & "',Address = N'" &
+                        txtAddress.Text & "',OAmt = '" & PAmt & "',FAmt = '" & YAmt & "',Remark = N'" & txtRemark.Text &
+                        "',Town = N'" & cboTown.Text & "',Division = N'" & cboDivision.Text & "',isConsign = '" & isConsig & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
+
+                    sqLiteUpdate = "Update TblSProfile Set SName = '" & txtName.Text & "',PhNo = '" & txtPhNo.Text & "',Address = '" &
+                   txtAddress.Text & "',isConsign = '" & isConsig & "' Where AID = '" & AID.Text & "';"
+                Else
+                    M_ = M_ & "Update TblSProfile Set PhNo = N'" & txtPhNo.Text & "',Address = N'" & txtAddress.Text & "',OAmt = '" &
+                        PAmt & "',FAmt = '" & YAmt & "',Remark = N'" & txtRemark.Text & "',Town = N'" & cboTown.Text &
+                        "',Division = '" & cboDivision.Text & "',isConsign = '" & isConsig & "' Where AID = '" & AID.Text & "' and rKey = '" &
+                        RegKey & "';"
+
+                    sqLiteUpdate = "Update TblSProfile Set PhNo = '" & txtPhNo.Text & "',Address = '" & txtAddress.Text &
+                        "',isConsign = '" & isConsig & "' Where AID = '" & AID.Text & "';"
+                End If
+                'New_Old = 0
+                'M_ = M_ & SqLiteUpdateStock("Supplier©" & AID.Text, "TblStockUpd")
             End If
 
-            'M_ = M_ & "INSERT INTO TblSProfile (SName,PhNo,Address,OAmt,FAmt,rKey) values ('"
-            'M_ = M_ & txtName.Text & "',N'" & txtPhNo.Text & "',N'" & txtAddress.Text & "',N'" & PAmt & "','" & YAmt & "','" & RegKey & "');"
+            If sqLiteUpdate <> "" Then
+                M_ = M_ & SqLiteUpdateStock("Supplier©" & sqLiteUpdate, "TblStockUpd")
+            End If
             If CreateTBL(M_) = True Then
+
+                If sqLiteUpdate <> "" Then
+                    CreateTBL_Off(sqLiteUpdate)
+                Else
+                    If AID.Text = "" Then
+                        Dim sqLiteInsert As String = ""
+                        Dim cAID As Integer = GetString_to_ID("Select Top(1) AID from TblSProfile Where rKey = '" & RegKey & "' Order By AID DESC")
+                        If cAID > 0 Then
+                            sqLiteInsert = "INSERT INTO TblSProfile (AID,SName,PhNo,Address,isConsign) values ('" & cAID & "','" &
+                        txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & isConsig & "');"
+                        End If
+                        If sqLiteInsert <> "" Then
+                            CreateTBL_Off(sqLiteInsert)
+                            Dim oth_ As String = SqLiteUpdateStock("Supplier©" & cAID & "©" & sqLiteInsert, "TblStockUpd")
+                            If oth_ <> "" Then CreateTBL(oth_)
+                        End If
+                    End If
+                End If
+
                 txtName.Enabled = True
-                Get_Supllier()
+                'New_Old = 0
                 txtClrs()
                 Me.Close()
             End If
@@ -41,27 +108,74 @@
     End Sub
 
     Private Sub FrmAddSupplier_Load(sender As Object, e As EventArgs) Handles Me.Load
+        txtName.Enabled = True
         txtName.Focus()
         lblCurSymbol.Text = Std_Currency
 
-        If Std_Currency <> "" Then
+        If is_Consigment = True And Std_Currency <> "" Then
+            ChkConsig.Location = New Point(136, 313)
+
+            Me.Height = 436
+            GroupBox1.Height = 349
+            Button1.Location = New Point(299, 360)
+            ChkConsig.Visible = True
+
             lblCurSymbol.Visible = True
             txtOAmtF.Visible = True
             Label5.Visible = True
-            GroupBox1.Height = 171
-            Me.Height = 257
-            Button1.Location = New Point(253, 182)
-        Else
+
+        ElseIf is_Consigment = False And Std_Currency <> "" Then
+            ChkConsig.Visible = False
+
+            lblCurSymbol.Visible = True
+            txtOAmtF.Visible = True
+            Label5.Visible = True
+
+            Me.Height = 400
+            GroupBox1.Height = 312
+            Button1.Location = New Point(299, 324)
+
+        ElseIf is_Consigment = True And Std_Currency = "" Then
+            ChkConsig.Visible = True
+            ChkConsig.Location = New Point(136, 276)
+
             lblCurSymbol.Visible = False
             txtOAmtF.Visible = False
             Label5.Visible = False
-            GroupBox1.Height = 137
-            Me.Height = 222
-            Button1.Location = New Point(253, 150)
-        End If
-        End Sub
 
-        Private Sub FrmAddSupplier_Closed(sender As Object, e As EventArgs) Handles Me.Closed
-            Get_Supllier()
-        End Sub
-    End Class
+            Me.Height = 400
+            GroupBox1.Height = 312
+            Button1.Location = New Point(299, 324)
+
+        ElseIf is_Consigment = False And Std_Currency = "" Then
+            ChkConsig.Visible = False
+
+            lblCurSymbol.Visible = False
+            txtOAmtF.Visible = False
+            Label5.Visible = False
+
+            Me.Height = 362
+            GroupBox1.Height = 276
+            Button1.Location = New Point(299, 288)
+        End If
+
+        'If AID.Text = "" Then
+        '    New_Old = 1
+        'Else
+        '    New_Old = 0
+        'End If
+    End Sub
+
+    Private Sub FrmAddSupplier_Closed(sender As Object, e As EventArgs) Handles Me.Closed
+
+    End Sub
+    Private Sub cboDivision_TextChanged(sender As Object, e As EventArgs) Handles cboDivision.TextChanged
+        Try
+            If cboDivision.Text <> "" Then
+                LoadComboxAID(cboTown, "Select  name From tbltownship where dvi_name = N'" & cboDivision.Text & "' ")
+            End If
+        Catch ex As Exception
+            MsgBox("Message: " & ex.Message)
+        End Try
+    End Sub
+End Class

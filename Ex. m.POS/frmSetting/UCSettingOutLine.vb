@@ -1,86 +1,111 @@
 ﻿Public Class UCSettingOutLine
     'Dim ClrWhite
-    Dim UC_SetAdding As UCSet_Adding = New UCSet_Adding
     Dim UC_Shop As UCSet_Shop = New UCSet_Shop
     Dim UC_UsrAcc As UCSet_USrAcc = New UCSet_USrAcc
     Dim uc_uSRpER As UCSet_Permission = New UCSet_Permission
     Dim uc_ULog As UCSet_ULog = New UCSet_ULog
-    Dim UC_hTopup As UCSet_hTopup = New UCSet_hTopup
     Dim UC_Db As UCSet_Database = New UCSet_Database
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
-    'Public Sle_Clr As Color = Color.FromArgb(51, 153, 254)
+    Public Sub loadIni()
+        imgShop.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+
+    End Sub
     Public Sub InClr()
-        lblAdding.ForeColor = Color.White
-        lblBillRpt.ForeColor = Color.White
-        lblPermission.ForeColor = Color.White
-        lblPrtVr.ForeColor = Color.White
-        lblShopDetails.ForeColor = Color.White
-        lblUsrAcc.ForeColor = Color.White
-        lblUsrLog.ForeColor = Color.White
-        lblDb.ForeColor = Color.White
+        imgShop.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        imgPermission.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        imgRcd.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        imgPtr.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
     End Sub
 
     Private Sub UCSettingOutLine_Load(sender As Object, e As EventArgs) Handles Me.Load
         InClr()
-        lblAdding.ForeColor = Sl_ClrM
+        'lblAdding.ForeColor = Sl_MainLeft
+        'If SrvCloud = "f" Then picBill.Enabled = False
     End Sub
 
-    Private Sub lblAdding_Click(sender As Object, e As EventArgs) Handles lblAdding.Click
-        InClr()
-        UC_SetAdding.LoadIni()
-        Form1.UCFormPanel(UC_SetAdding, Form1.Panel_Main)
-        lblAdding.ForeColor = Sl_ClrM
-    End Sub
 
     Private Sub lblShopDetails_Click(sender As Object, e As EventArgs) Handles lblShopDetails.Click
+        If p_Set_Info = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         InClr()
-        lblShopDetails.ForeColor = Sl_ClrM
+        imgShop.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+
         UC_Shop.LoadIni()
         Form1.UCFormPanel(UC_Shop, Form1.Panel_Main)
     End Sub
 
-    Private Sub lblUsrAcc_Click(sender As Object, e As EventArgs) Handles lblUsrAcc.Click
-        InClr()
-        lblUsrAcc.ForeColor = Sl_ClrM
-        UC_UsrAcc.LoadIni()
-        Form1.UCFormPanel(UC_UsrAcc, Form1.Panel_Main)
-    End Sub
+    'Private Sub lblUsrAcc_Click(sender As Object, e As EventArgs)
+    '    If p_Set_Ac = 0 Then
+    '        MsgBox("Not Allowed!")
+    '        Exit Sub
+    '    End If
+    '    InClr()
+    '    imgUser.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+    '    UC_UsrAcc.LoadIni()
+    '    Form1.UCFormPanel(UC_UsrAcc, Form1.Panel_Main)
+    'End Sub
 
     Private Sub lblPermission_Click(sender As Object, e As EventArgs) Handles lblPermission.Click
+        If p_Set_Per = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         InClr()
-        lblPermission.ForeColor = Sl_ClrM
+        imgPermission.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
         uc_uSRpER.LoadIni()
         Form1.UCFormPanel(uc_uSRpER, Form1.Panel_Main)
-        'uc_uSRpER
     End Sub
 
-    Private Sub lblUsrLog_Click(sender As Object, e As EventArgs) Handles lblUsrLog.Click
-        InClr()
-        lblUsrLog.ForeColor = Sl_ClrM
-        uc_ULog.LoadIni()
-        Form1.UCFormPanel(uc_ULog, Form1.Panel_Main)
-        'uc_ULog
-    End Sub
+    'Private Sub lblUsrLog_Click(sender As Object, e As EventArgs)
+    '    If p_Set_Log = 0 Then
+    '        MsgBox("Not Allowed!")
+    '        Exit Sub
+    '    End If
+    '    InClr()
+
+    '    Form1.UCFormPanel(uc_ULog, Form1.Panel_Main)
+    '    uc_ULog.DoSle = "Counter"
+    '    imgUser.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+    '    uc_ULog.Dgv_Ctr.Visible = True
+    'End Sub
 
     Private Sub lblPrtVr_Click(sender As Object, e As EventArgs) Handles lblPrtVr.Click
+        If p_Set_Ptr = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         InClr()
-        lblPrtVr.ForeColor = Sl_ClrM
+        imgPtr.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
         UC_SPrinter.loadIni()
         Form1.UCFormPanel(UC_SPrinter, Form1.Panel_Main)
     End Sub
 
-    Private Sub lblBillRpt_Click(sender As Object, e As EventArgs) Handles lblBillRpt.Click
+    Private Sub lblBillRpt_Click(sender As Object, e As EventArgs) Handles lblRcd.Click
+        'If p_Set_Paid = 0 Then
+        '    MsgBox("Not Allowed!")
+        '    Exit Sub
+        'End If
+        'InClr()
+        'imgRcd.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        'UC_hTopup.LoadIni()
+        'Form1.UCFormPanel(UC_hTopup, Form1.Panel_Main)
+        If p_Set_Log = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         InClr()
-        lblBillRpt.ForeColor = Sl_ClrM
-        UC_hTopup.LoadIni()
-        Form1.UCFormPanel(UC_hTopup, Form1.Panel_Main)
+
+        Form1.UCFormPanel(uc_ULog, Form1.Panel_Main)
+        uc_ULog.DoSle = "Counter"
+        imgRcd.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        uc_ULog.Dgv_Ctr.Visible = True
     End Sub
 
     Private Sub lblDb_Click(sender As Object, e As EventArgs) Handles lblDb.Click
         InClr()
-        lblDb.ForeColor = Sl_ClrM
-        'UC_hTopup
-        'UC_hTopup.LoadIni()
+        lblDb.ForeColor = Sl_MainLeft
         Form1.UCFormPanel(UC_Db, Form1.Panel_Main)
     End Sub
 End Class

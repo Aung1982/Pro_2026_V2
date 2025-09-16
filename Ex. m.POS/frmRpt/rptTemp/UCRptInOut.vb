@@ -10,11 +10,37 @@ Public Class UCRptInOut
     End Sub
     Public Sub LoadIni()
         txtTotal.Text = "0"
-        Dgv_InOut.DefaultCellStyle.Font = Ft9b
-        Dgv_InOut.ColumnHeadersDefaultCellStyle.Font = Ft9b
-
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
+    End Sub
+    Private Sub UCSupCust_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+        DgvInOut.Columns(4).HeaderText = "ထွက်ငွေ (" & Std_Currency & ")"
+        DesignDGV(DgvInOut)
+        Dgv_InOut = Me.DgvInOut
+
+        Dgv_InOut.Location = New Point(1, 168)
+        Dgv_InOut.Width = 1091
+        Dgv_InOut.Height = 425 + 30
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(153, 153, 153)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(153, 153, 153)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(153, 153, 153)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke
+
+            .DefaultCellStyle.BackColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
     End Sub
     Public Sub IniClr()
         btnIn.BackColor = Color.White
@@ -24,42 +50,49 @@ Public Class UCRptInOut
         btnOut.ForeColor = Color.Black
 
     End Sub
-    Private Sub UCSupCust_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Dgv_InOut = Me.DgvInOut
-
-        Dgv_InOut.Location = New Point(1, 168)
-        Dgv_InOut.Width = 1091
-        Dgv_InOut.Height = 443
-
-        'cboStore.Items.Clear()
-        'Dim UnitKey = Store_Table.AsEnumerable().GroupBy(Function(row) row.Field(Of String)("Store"))
-        'For Each Ugp In UnitKey
-        '    cboStore.Items.Add(Ugp.Key)
-        'Next
-    End Sub
 
     Private Sub btnIn_Click(sender As Object, e As EventArgs) Handles btnIn.Click
+        If pb_IO_In = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         DoSle = "In"
-        cboAbt.DataSource = About_Table
-        cboAbt.DisplayMember = "Abt"
+        'cboAbt.DataSource = About_Table
+        'cboAbt.DisplayMember = "Abt"
         IniClr()
-        btnIn.BackColor = Sl_ClrM
+        btnIn.BackColor = Sl_MainLeft
         btnIn.ForeColor = Color.White
         lblTitle.Text = btnIn.Text
     End Sub
 
     Private Sub btnOut_Click(sender As Object, e As EventArgs) Handles btnOut.Click
+        If pb_IO_Out = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         DoSle = "Out"
-        cboAbt.DataSource = AboutOut_Table
-        cboAbt.DisplayMember = "Abt"
+        'cboAbt.DataSource = AboutOut_Table
+        'cboAbt.DisplayMember = "Abt"
         IniClr()
-        btnOut.BackColor = Sl_ClrM
+        btnOut.BackColor = Sl_MainLeft
         btnOut.ForeColor = Color.White
         lblTitle.Text = btnOut.Text
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        UCRptOut.Do_Dgv = "InOut"
+        If DoSle = "Out" Then
+            If pb_IO_Out = 0 Then
+                MsgBox("Not Allowed!")
+                Exit Sub
+            End If
+        Else
+            If pb_IO_In = 0 Then
+                MsgBox("Not Allowed!")
+                Exit Sub
+            End If
+        End If
+        Me.Cursor = Cursors.WaitCursor
+        UCRptOut.Do_Dgv = "In"
         Dim Sq As String = " Where rKey = '" & RegKey & "'"
         If cboStore.Text <> "" Then
             Sq = Sq & " and Store = N'" & cboStore.Text & "'"
@@ -68,30 +101,36 @@ Public Class UCRptInOut
             Sq = Sq & " and InAmt > 0"
         Else
             Sq = Sq & " and (OutAmt > 0 or OutAmtC > 0)"
-            UCRptOut.Do_Dgv = "Sale1"
+            UCRptOut.Do_Dgv = "Out"
         End If
         If cboAbt.Text <> "" Then
             Sq = Sq & " and Abt = N'" & cboAbt.Text & "'"
         End If
-        ReportSellByDate(Sq & " and S.IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'")
+        ReportSellByDate(Sq, " and S.IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'")
+        Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub ReportSellByDate(ByVal v1 As String)
+    Public Sub ReportSellByDate(ByVal v1 As String, ByVal dt_ As String)
         Try
-            'TblSale AID, IDate, VNo, Barcode, StockName, Catg, Qty, Discount, Price, Store, CID, rKey, SaleType, AvAID, PPrice, UName, Tax
-            'TblCProfile AID, CName, PhNo, Address, OAmt, rKey
-            ' Top(200) AID, IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CrAID, CrRate, rKey, Store, Edit_Std
-            'From TblBalance
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
+            Dim dt As DataTable
+            If SrvCloud = "f" Then
+                Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,IDate,Abt,(OutAmt - DisAmt) As OAmt,(OutAmtC - DisAmtC) As OAmtC,"
+                Sq_ = Sq_ + "(InAmt - DisAmt) As IAmt,Remark,Store from TblBalance As S " + v1 + dt_ + " and Edit_Std = '0' and SAID = '0' and CAID = '0' Order By IDate"
+                Dim da As SqlDataAdapter
+                Dim ds As New DataSet
+                da = New SqlDataAdapter(Sq_, conn)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            Else
+                Dim dtf As String = dt_.Replace("/", "^")
+                Dim S_ As String = v1.Replace("/", "^")
+                S_ = S_.Replace("+", "§")
+                Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptData/RptInOut/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & dtf & "/" & S_
+                dt = Api_DtTable(url_)
+            End If
 
-            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,IDate,Abt,(OutAmt - DisAmt) As OAmt,(OutAmtC - DisAmtC) As OAmtC,"
-            Sq_ = Sq_ & "(InAmt - DisAmt) As IAmt,Remark,Store from TblBalance As S " & v1 & " and Edit_Std = '0' and SAID = '0' and CAID = '0' Order By IDate"
-
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
             With Dgv_InOut
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt.Rows().Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 8
                     .Columns(0).DataPropertyName = "Row"
@@ -103,17 +142,17 @@ Public Class UCRptInOut
                     .Columns(6).DataPropertyName = "Store"
                     .Columns(7).DataPropertyName = "Remark"
 
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r1 As Double = ds.Tables("E").Compute("SUM(OAmt)", "")
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(OAmtC)", "")
-                    Dim r3 As Double = ds.Tables("E").Compute("SUM(IAmt)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(OAmt)", "")
+                    Dim r2 As Double = dt.Compute("SUM(OAmtC)", "")
+                    Dim r3 As Double = dt.Compute("SUM(IAmt)", "")
                     R("Abt") = "Total"
                     R("OAmt") = r1
                     R("OAmtC") = r2
                     R("IAmt") = r3
 
-                    ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    dt.Rows.Add(R)
+                    .DataSource = dt 'ds.Tables("E")
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
@@ -122,7 +161,7 @@ Public Class UCRptInOut
                         .Columns(3).Visible = False
                         .Columns(4).Visible = False
                         .Columns(5).Visible = True
-                        txtTotal.Text = CStr(r3)
+                        txtTotal.Text = Tp(CStr(r3))
                     Else
                         If Std_Currency <> "" Then
                             .Columns(4).Visible = True
@@ -131,7 +170,7 @@ Public Class UCRptInOut
                         End If
                         .Columns(3).Visible = True
                         .Columns(5).Visible = False
-                        txtTotal.Text = CStr(r1)
+                        txtTotal.Text = Tp(CStr(r1))
                     End If
                 End If
 
@@ -141,4 +180,8 @@ Public Class UCRptInOut
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
+
+    'Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+    '    If l_RptIO <> "" Then NavigateWebURL(l_RptIO, l_Browser)
+    'End Sub
 End Class

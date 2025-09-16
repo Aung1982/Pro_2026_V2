@@ -42,11 +42,11 @@ Partial Class FrmNewUsing
         '
         'Button4
         '
-        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(135, 172)
+        Me.Button4.Location = New System.Drawing.Point(165, 183)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(99, 35)
         Me.Button4.TabIndex = 46
@@ -67,9 +67,9 @@ Partial Class FrmNewUsing
         Me.GroupBox1.Controls.Add(Me.Label15)
         Me.GroupBox1.Controls.Add(Me.Label17)
         Me.GroupBox1.Controls.Add(Me.Label16)
-        Me.GroupBox1.Location = New System.Drawing.Point(12, 12)
+        Me.GroupBox1.Location = New System.Drawing.Point(8, 12)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(222, 156)
+        Me.GroupBox1.Size = New System.Drawing.Size(256, 165)
         Me.GroupBox1.TabIndex = 47
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Default"
@@ -77,54 +77,54 @@ Partial Class FrmNewUsing
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.Blue
-        Me.Label4.Location = New System.Drawing.Point(119, 125)
+        Me.Label4.Location = New System.Drawing.Point(131, 125)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(79, 22)
+        Me.Label4.Size = New System.Drawing.Size(90, 26)
         Me.Label4.TabIndex = 47
         Me.Label4.Text = "Main Store"
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Blue
-        Me.Label3.Location = New System.Drawing.Point(119, 92)
+        Me.Label3.Location = New System.Drawing.Point(131, 92)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(86, 22)
+        Me.Label3.Size = New System.Drawing.Size(97, 26)
         Me.Label3.TabIndex = 46
         Me.Label3.Text = "ကောင်တာ ၁"
         '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.Blue
-        Me.Label2.Location = New System.Drawing.Point(119, 57)
+        Me.Label2.Location = New System.Drawing.Point(131, 57)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(17, 22)
+        Me.Label2.Size = New System.Drawing.Size(20, 26)
         Me.Label2.TabIndex = 45
         Me.Label2.Text = "1"
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.Location = New System.Drawing.Point(6, 23)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(86, 22)
+        Me.Label10.Size = New System.Drawing.Size(100, 26)
         Me.Label10.TabIndex = 32
         Me.Label10.Text = "Cashier Name"
         '
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.Blue
-        Me.Label6.Location = New System.Drawing.Point(119, 23)
+        Me.Label6.Location = New System.Drawing.Point(131, 23)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(50, 22)
+        Me.Label6.Size = New System.Drawing.Size(57, 26)
         Me.Label6.TabIndex = 44
         Me.Label6.Text = "Admin"
         '
@@ -132,7 +132,7 @@ Partial Class FrmNewUsing
         '
         Me.Label20.AutoSize = True
         Me.Label20.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label20.Location = New System.Drawing.Point(99, 58)
+        Me.Label20.Location = New System.Drawing.Point(111, 59)
         Me.Label20.Name = "Label20"
         Me.Label20.Size = New System.Drawing.Size(14, 22)
         Me.Label20.TabIndex = 39
@@ -142,7 +142,7 @@ Partial Class FrmNewUsing
         '
         Me.Label19.AutoSize = True
         Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label19.Location = New System.Drawing.Point(99, 92)
+        Me.Label19.Location = New System.Drawing.Point(111, 94)
         Me.Label19.Name = "Label19"
         Me.Label19.Size = New System.Drawing.Size(14, 22)
         Me.Label19.TabIndex = 40
@@ -151,10 +151,10 @@ Partial Class FrmNewUsing
         'Label14
         '
         Me.Label14.AutoSize = True
-        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label14.Location = New System.Drawing.Point(6, 58)
+        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label14.Location = New System.Drawing.Point(6, 57)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(62, 22)
+        Me.Label14.Size = New System.Drawing.Size(73, 26)
         Me.Label14.TabIndex = 34
         Me.Label14.Text = "Password"
         '
@@ -162,7 +162,7 @@ Partial Class FrmNewUsing
         '
         Me.Label18.AutoSize = True
         Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label18.Location = New System.Drawing.Point(99, 23)
+        Me.Label18.Location = New System.Drawing.Point(111, 25)
         Me.Label18.Name = "Label18"
         Me.Label18.Size = New System.Drawing.Size(14, 22)
         Me.Label18.TabIndex = 38
@@ -171,10 +171,10 @@ Partial Class FrmNewUsing
         'Label15
         '
         Me.Label15.AutoSize = True
-        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.Location = New System.Drawing.Point(6, 92)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(53, 22)
+        Me.Label15.Size = New System.Drawing.Size(62, 26)
         Me.Label15.TabIndex = 35
         Me.Label15.Text = "Counter"
         '
@@ -182,7 +182,7 @@ Partial Class FrmNewUsing
         '
         Me.Label17.AutoSize = True
         Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label17.Location = New System.Drawing.Point(99, 125)
+        Me.Label17.Location = New System.Drawing.Point(111, 127)
         Me.Label17.Name = "Label17"
         Me.Label17.Size = New System.Drawing.Size(14, 22)
         Me.Label17.TabIndex = 41
@@ -191,10 +191,10 @@ Partial Class FrmNewUsing
         'Label16
         '
         Me.Label16.AutoSize = True
-        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label16.Location = New System.Drawing.Point(6, 125)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(81, 22)
+        Me.Label16.Size = New System.Drawing.Size(92, 26)
         Me.Label16.TabIndex = 42
         Me.Label16.Text = "စတို/ဂိုထောင်"
         '
@@ -203,7 +203,7 @@ Partial Class FrmNewUsing
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(244, 210)
+        Me.ClientSize = New System.Drawing.Size(274, 223)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.GroupBox1)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

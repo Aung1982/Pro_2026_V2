@@ -54,15 +54,12 @@ Partial Class UC_PSup2
         Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.lblCury = New System.Windows.Forms.Label()
         Me.lblBalanceC = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
         Me.lblAddress = New System.Windows.Forms.Label()
         Me.CboSName = New System.Windows.Forms.ComboBox()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.lblBalanceKs = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DataGridView7 = New System.Windows.Forms.DataGridView()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.Button4 = New System.Windows.Forms.Button()
@@ -90,10 +87,12 @@ Partial Class UC_PSup2
         Me.txtSDate = New System.Windows.Forms.DateTimePicker()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.DGVAllList, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvSup2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvSup, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DGVAllList
@@ -126,7 +125,7 @@ Partial Class UC_PSup2
         Me.DGVAllList.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVAllList.EnableHeadersVisualStyles = False
         Me.DGVAllList.GridColor = System.Drawing.Color.White
-        Me.DGVAllList.Location = New System.Drawing.Point(1, 132)
+        Me.DGVAllList.Location = New System.Drawing.Point(1, 143)
         Me.DGVAllList.Name = "DGVAllList"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -207,7 +206,8 @@ Partial Class UC_PSup2
         Me.lblCury.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblCury.AutoSize = True
         Me.lblCury.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.lblCury.Location = New System.Drawing.Point(1029, 49)
+        Me.lblCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblCury.Location = New System.Drawing.Point(660, 47)
         Me.lblCury.Name = "lblCury"
         Me.lblCury.Size = New System.Drawing.Size(24, 33)
         Me.lblCury.TabIndex = 3282
@@ -216,31 +216,23 @@ Partial Class UC_PSup2
         'lblBalanceC
         '
         Me.lblBalanceC.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBalanceC.Font = New System.Drawing.Font("Pyidaungsu", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBalanceC.Location = New System.Drawing.Point(871, 45)
+        Me.lblBalanceC.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBalanceC.Location = New System.Drawing.Point(479, 47)
         Me.lblBalanceC.Name = "lblBalanceC"
-        Me.lblBalanceC.Size = New System.Drawing.Size(159, 41)
+        Me.lblBalanceC.Size = New System.Drawing.Size(175, 33)
         Me.lblBalanceC.TabIndex = 3281
         Me.lblBalanceC.Text = "0"
         Me.lblBalanceC.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
-        'Label12
-        '
-        Me.Label12.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label12.AutoSize = True
-        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.Location = New System.Drawing.Point(749, 54)
-        Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(116, 22)
-        Me.Label12.TabIndex = 3280
-        Me.Label12.Text = "စုစုပေါင်းပေးရန်ရှိငွေ"
-        '
         'lblAddress
         '
-        Me.lblAddress.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.lblAddress.Location = New System.Drawing.Point(407, 99)
+        Me.lblAddress.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblAddress.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAddress.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblAddress.Location = New System.Drawing.Point(422, 91)
         Me.lblAddress.Name = "lblAddress"
-        Me.lblAddress.Size = New System.Drawing.Size(207, 22)
+        Me.lblAddress.Size = New System.Drawing.Size(192, 49)
         Me.lblAddress.TabIndex = 3279
         Me.lblAddress.Text = "လိပ်စာ"
         '
@@ -248,20 +240,21 @@ Partial Class UC_PSup2
         '
         Me.CboSName.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.CboSName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.CboSName.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CboSName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.CboSName.FormattingEnabled = True
-        Me.CboSName.Location = New System.Drawing.Point(259, 95)
+        Me.CboSName.Location = New System.Drawing.Point(272, 97)
         Me.CboSName.Name = "CboSName"
-        Me.CboSName.Size = New System.Drawing.Size(145, 29)
+        Me.CboSName.Size = New System.Drawing.Size(145, 34)
         Me.CboSName.TabIndex = 3278
         '
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.Label8.Location = New System.Drawing.Point(211, 97)
+        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label8.Location = New System.Drawing.Point(224, 101)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(43, 22)
+        Me.Label8.Size = New System.Drawing.Size(50, 26)
         Me.Label8.TabIndex = 3271
         Me.Label8.Text = "အမည်"
         '
@@ -270,7 +263,8 @@ Partial Class UC_PSup2
         Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.Label4.Location = New System.Drawing.Point(1029, 7)
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label4.Location = New System.Drawing.Point(1055, 47)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(34, 33)
         Me.Label4.TabIndex = 3270
@@ -279,10 +273,10 @@ Partial Class UC_PSup2
         'lblBalanceKs
         '
         Me.lblBalanceKs.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBalanceKs.Font = New System.Drawing.Font("Pyidaungsu", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBalanceKs.Location = New System.Drawing.Point(871, 3)
+        Me.lblBalanceKs.Font = New System.Drawing.Font("Pyidaungsu", 32.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBalanceKs.Location = New System.Drawing.Point(713, 27)
         Me.lblBalanceKs.Name = "lblBalanceKs"
-        Me.lblBalanceKs.Size = New System.Drawing.Size(159, 41)
+        Me.lblBalanceKs.Size = New System.Drawing.Size(336, 63)
         Me.lblBalanceKs.TabIndex = 3269
         Me.lblBalanceKs.Text = "0"
         Me.lblBalanceKs.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -291,32 +285,13 @@ Partial Class UC_PSup2
         '
         Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(749, 12)
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(682, 2)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(116, 22)
+        Me.Label2.Size = New System.Drawing.Size(131, 26)
         Me.Label2.TabIndex = 3268
         Me.Label2.Text = "စုစုပေါင်းပေးရန်ရှိငွေ"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.Label1.Location = New System.Drawing.Point(4, 41)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(107, 33)
-        Me.Label1.TabIndex = 3267
-        Me.Label1.Text = "ကုန်သွင်းသူ"
-        '
-        'Panel1
-        '
-        Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Panel1.Location = New System.Drawing.Point(3, 90)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1089, 2)
-        Me.Panel1.TabIndex = 3266
         '
         'DataGridView7
         '
@@ -329,7 +304,7 @@ Partial Class UC_PSup2
         DataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText
         DataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle6
-        Me.DataGridView7.Location = New System.Drawing.Point(1038, 109)
+        Me.DataGridView7.Location = New System.Drawing.Point(1038, 104)
         Me.DataGridView7.Name = "DataGridView7"
         DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView7.RowsDefaultCellStyle = DataGridViewCellStyle7
@@ -351,11 +326,11 @@ Partial Class UC_PSup2
         'Button4
         '
         Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(982, 95)
+        Me.Button4.Location = New System.Drawing.Point(982, 97)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(110, 35)
         Me.Button4.TabIndex = 3327
@@ -553,11 +528,13 @@ Partial Class UC_PSup2
         '
         'chkAll
         '
+        Me.chkAll.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.chkAll.AutoSize = True
-        Me.chkAll.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold)
-        Me.chkAll.Location = New System.Drawing.Point(620, 100)
+        Me.chkAll.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.chkAll.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.chkAll.Location = New System.Drawing.Point(618, 99)
         Me.chkAll.Name = "chkAll"
-        Me.chkAll.Size = New System.Drawing.Size(74, 26)
+        Me.chkAll.Size = New System.Drawing.Size(76, 30)
         Me.chkAll.TabIndex = 3345
         Me.chkAll.Text = "အားလုံး"
         Me.chkAll.UseVisualStyleBackColor = True
@@ -565,52 +542,57 @@ Partial Class UC_PSup2
         'cboSearchType
         '
         Me.cboSearchType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold)
+        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"တစ်ဉီးချင်း", "အားလုံး"})
-        Me.cboSearchType.Location = New System.Drawing.Point(97, 94)
+        Me.cboSearchType.Location = New System.Drawing.Point(109, 97)
         Me.cboSearchType.Name = "cboSearchType"
-        Me.cboSearchType.Size = New System.Drawing.Size(110, 30)
+        Me.cboSearchType.Size = New System.Drawing.Size(110, 34)
         Me.cboSearchType.TabIndex = 3344
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.Label3.Location = New System.Drawing.Point(3, 100)
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label3.Location = New System.Drawing.Point(3, 101)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(89, 22)
+        Me.Label3.Size = New System.Drawing.Size(102, 26)
         Me.Label3.TabIndex = 3346
         Me.Label3.Text = "စာရင်းကြည့်ရန်"
         '
         'txtEDate
         '
         Me.txtEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
         Me.txtEDate.Location = New System.Drawing.Point(839, 98)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(112, 30)
+        Me.txtEDate.Size = New System.Drawing.Size(112, 33)
         Me.txtEDate.TabIndex = 3350
         '
         'txtSDate
         '
         Me.txtSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSDate.CalendarForeColor = System.Drawing.SystemColors.AppWorkspace
+        Me.txtSDate.CalendarTitleBackColor = System.Drawing.SystemColors.ControlText
+        Me.txtSDate.CalendarTitleForeColor = System.Drawing.SystemColors.Control
+        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
         Me.txtSDate.Location = New System.Drawing.Point(698, 98)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(112, 30)
+        Me.txtSDate.Size = New System.Drawing.Size(112, 33)
         Me.txtSDate.TabIndex = 3349
         '
         'Label5
         '
         Me.Label5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(955, 102)
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label5.Location = New System.Drawing.Point(955, 101)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(25, 22)
+        Me.Label5.Size = New System.Drawing.Size(28, 26)
         Me.Label5.TabIndex = 3348
         Me.Label5.Text = "ထိ"
         '
@@ -618,18 +600,32 @@ Partial Class UC_PSup2
         '
         Me.Label7.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.Location = New System.Drawing.Point(814, 102)
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(814, 101)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(19, 22)
+        Me.Label7.Size = New System.Drawing.Size(21, 26)
         Me.Label7.TabIndex = 3347
         Me.Label7.Text = "မှ"
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(1055, 0)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(37, 37)
+        Me.PictureBox1.TabIndex = 3393
+        Me.PictureBox1.TabStop = False
         '
         'UC_PSup2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.txtEDate)
         Me.Controls.Add(Me.txtSDate)
         Me.Controls.Add(Me.Label5)
@@ -643,15 +639,12 @@ Partial Class UC_PSup2
         Me.Controls.Add(Me.DataGridView7)
         Me.Controls.Add(Me.lblCury)
         Me.Controls.Add(Me.lblBalanceC)
-        Me.Controls.Add(Me.Label12)
         Me.Controls.Add(Me.lblAddress)
         Me.Controls.Add(Me.CboSName)
         Me.Controls.Add(Me.Label8)
         Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.lblBalanceKs)
         Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.DGVAllList)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
@@ -661,6 +654,7 @@ Partial Class UC_PSup2
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvSup2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvSup, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -669,15 +663,12 @@ Partial Class UC_PSup2
     Friend WithEvents DGVAllList As DataGridView
     Friend WithEvents lblCury As Label
     Friend WithEvents lblBalanceC As Label
-    Friend WithEvents Label12 As Label
     Friend WithEvents lblAddress As Label
     Friend WithEvents CboSName As ComboBox
     Friend WithEvents Label8 As Label
     Friend WithEvents Label4 As Label
     Friend WithEvents lblBalanceKs As Label
     Friend WithEvents Label2 As Label
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Panel1 As Panel
     Friend WithEvents DataGridView7 As DataGridView
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents Button4 As Button
@@ -714,4 +705,5 @@ Partial Class UC_PSup2
     Friend WithEvents txtSDate As DateTimePicker
     Friend WithEvents Label5 As Label
     Friend WithEvents Label7 As Label
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

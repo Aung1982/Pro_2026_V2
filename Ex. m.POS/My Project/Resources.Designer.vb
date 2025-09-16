@@ -22,7 +22,7 @@ Namespace My.Resources
     '''<summary>
     '''  A strongly-typed resource class, for looking up localized strings, etc.
     '''</summary>
-    <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0"),  _
+    <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0"),  _
      Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
      Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute(),  _
      Global.Microsoft.VisualBasic.HideModuleNameAttribute()>  _
@@ -63,6 +63,16 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
+        Friend ReadOnly Property ___() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("+ -", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized resource of type System.Drawing.Bitmap.
+        '''</summary>
         Friend ReadOnly Property __Sign_2() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("__Sign_2", resourceCulture)
@@ -73,9 +83,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property _Exit() As System.Drawing.Bitmap
+        Friend ReadOnly Property _dEFAULT() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("_Exit", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("dEFAULT", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -93,9 +103,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Balance() As System.Drawing.Bitmap
+        Friend ReadOnly Property Bank_logo_40() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Balance", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Bank logo 40", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -103,9 +113,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property BCode() As System.Drawing.Bitmap
+        Friend ReadOnly Property Barcode() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("BCode", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Barcode", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -113,49 +123,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Bill_Rpt() As System.Drawing.Bitmap
+        Friend ReadOnly Property calender() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Bill_Rpt", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property C_POS() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("C_POS", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property C_POS1() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("C_POS1", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Chat() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Chat", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Cloud() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Cloud", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("calender", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -173,16 +143,6 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Cusr_and_Sup() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Cusr and Sup", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
         Friend ReadOnly Property D() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("D", resourceCulture)
@@ -193,9 +153,29 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property db() As System.Drawing.Bitmap
+        Friend ReadOnly Property diaglog_background1() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("db", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("diaglog_background1", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized resource of type System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property DisSetting() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("DisSetting", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized resource of type System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property Dollar() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("Dollar", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -213,9 +193,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Draft() As System.Drawing.Bitmap
+        Friend ReadOnly Property enter_img() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Draft", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("enter_img", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -223,9 +203,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Exc() As System.Drawing.Bitmap
+        Friend ReadOnly Property h2() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Exc", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("h2", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -233,9 +213,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Exit1() As System.Drawing.Bitmap
+        Friend ReadOnly Property i() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Exit1", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("i", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -243,9 +223,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property ExitS() As System.Drawing.Bitmap
+        Friend ReadOnly Property LastBCode() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("ExitS", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("LastBCode", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -253,9 +233,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Fix() As System.Drawing.Bitmap
+        Friend ReadOnly Property LastBCodeW() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Fix", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("LastBCodeW", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -263,9 +243,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property icons8_key3_48() As System.Drawing.Bitmap
+        Friend ReadOnly Property login_logo() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("icons8_key3_48", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("login_logo", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -273,9 +253,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property icons8_user_48() As System.Drawing.Bitmap
+        Friend ReadOnly Property Minus() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("icons8_user_48", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Minus", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -283,9 +263,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property icons8_user2_48() As System.Drawing.Bitmap
+        Friend ReadOnly Property Newsearch() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("icons8_user2_48", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Newsearch", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -293,79 +273,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property In_Out() As System.Drawing.Bitmap
+        Friend ReadOnly Property Newsignin() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("In_Out", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property In_Out2() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("In_Out2", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property inout() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("inout", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property login() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("login", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Noti() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Noti", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property oth_in() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("oth in", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property oth_out() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("oth out", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property oth_out1() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("oth out1", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Newsignin", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -383,9 +293,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Permission() As System.Drawing.Bitmap
+        Friend ReadOnly Property plus() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Permission", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("plus", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -393,9 +303,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Plus() As System.Drawing.Bitmap
+        Friend ReadOnly Property price() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Plus", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("price", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -403,9 +313,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Plus2() As System.Drawing.Bitmap
+        Friend ReadOnly Property printer() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Plus2", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("printer", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -413,9 +323,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Plus3() As System.Drawing.Bitmap
+        Friend ReadOnly Property printer_setting() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Plus3", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("printer setting", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -423,9 +333,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Print() As System.Drawing.Bitmap
+        Friend ReadOnly Property q2() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Print", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("q2", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -433,9 +343,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Print_Setting() As System.Drawing.Bitmap
+        Friend ReadOnly Property r_Load() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Print Setting", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("r_Load", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -443,9 +353,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Printer() As System.Drawing.Bitmap
+        Friend ReadOnly Property reload() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Printer", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("reload", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -453,9 +363,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property PrinterS() As System.Drawing.Bitmap
+        Friend ReadOnly Property S_Noti() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("PrinterS", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("S_Noti", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -463,9 +373,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Purchase2() As System.Drawing.Bitmap
+        Friend ReadOnly Property Sale() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Purchase2", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Sale", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -473,69 +383,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property PurchaseRtn() As System.Drawing.Bitmap
+        Friend ReadOnly Property sale_credit_sale() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("PurchaseRtn", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Report() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Report", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Report2() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Report2", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Return2() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Return2", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property RnRecord() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("RnRecord", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property RtnEdit() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("RtnEdit", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Sale_And_Purchase() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Sale And Purchase", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("sale_credit_sale", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -545,7 +395,7 @@ Namespace My.Resources
         '''</summary>
         Friend ReadOnly Property Sale_Logo() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Sale_Logo", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Sale Logo", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -553,9 +403,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Sale_Rtn() As System.Drawing.Bitmap
+        Friend ReadOnly Property sale_select_empty() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Sale Rtn", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("sale_select_empty", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -563,9 +413,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Sale2() As System.Drawing.Bitmap
+        Friend ReadOnly Property sale_select2() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Sale2", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("sale_select2", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -573,9 +423,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property SalePrice() As System.Drawing.Bitmap
+        Friend ReadOnly Property SalePersion() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("SalePrice", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("SalePersion", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -583,9 +433,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Set_Cury2() As System.Drawing.Bitmap
+        Friend ReadOnly Property Search2() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Set_Cury2", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Search2", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -593,9 +443,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Set_Noti() As System.Drawing.Bitmap
+        Friend ReadOnly Property Shortcut2() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Set_Noti", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("Shortcut2", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -603,79 +453,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property Setting() As System.Drawing.Bitmap
+        Friend ReadOnly Property starting_Page_pc() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("Setting", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Shop() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Shop", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property ShopLogo() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("ShopLogo", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property signin() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("signin", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Splesh() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Splesh", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Store() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Store", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Store2() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Store2", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Looks up a localized resource of type System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property Trtansfer() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("Trtansfer", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("starting Page pc", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -693,9 +473,9 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property viber_image_2020_11_11_12_38_03() As System.Drawing.Bitmap
+        Friend ReadOnly Property VrDisc() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("viber_image_2020_11_11_12_38_03", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("VrDisc", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property

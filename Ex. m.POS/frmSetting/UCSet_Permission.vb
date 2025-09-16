@@ -2,13 +2,14 @@
 Public Class UCSet_Permission
     Public Shared U As UCSet_Permission
     Public Shared Dgv_Acc As DataGridView
+    Dim img_entr As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\enter_img.png")
     Public Sub New()
         InitializeComponent()
         U = Me
     End Sub
     Public Sub LoadIni()
         DgvAcc.DefaultCellStyle.Font = Ft9b
-        DgvAcc.ColumnHeadersDefaultCellStyle.Font = Ft9b
+        DgvAcc.ColumnHeadersDefaultCellStyle.Font = Ft11
 
         Dgv_Acc = Me.DgvAcc
         loadUper()
@@ -26,12 +27,14 @@ Public Class UCSet_Permission
         GrRtn(False)
         GrIO(False)
         GrBalance(False)
+        GrSetting(False)
         ChkSale.Checked = False
         chkPurchase.Checked = False
         chkRtn.Checked = False
         chkInOut.Checked = False
         chkBalance.Checked = False
         chkSetting.Checked = False
+        ChkSCInOut.Checked = False
         AID.Text = ""
         txtCName.Text = ""
         txtPwd.Text = ""
@@ -73,8 +76,33 @@ Public Class UCSet_Permission
                     chkBalance_PL.Checked = .Cells(27).Value
 
                     chkSetting.Checked = .Cells(28).Value
-
+                    ChkSale_rePrint.Checked = .Cells(29).Value
+                    ChkSale_EditSale.Checked = .Cells(30).Value
                     AID.Text = Qty
+
+                    chkB_SP_S.Checked = .Cells(31).Value
+                    chkB_SP_P.Checked = .Cells(32).Value
+                    chkB_SP_St.Checked = .Cells(33).Value
+
+                    chkB_CS_C.Checked = .Cells(34).Value
+                    chkB_CS_S.Checked = .Cells(35).Value
+
+                    chkB_IO_In.Checked = .Cells(36).Value
+                    chkB_IO_Out.Checked = .Cells(37).Value
+
+                    chkB_PL_PL.Checked = .Cells(38).Value
+                    chkB_PL_BL.Checked = .Cells(39).Value
+
+                    chkSet_Info.Checked = .Cells(40).Value
+                    chkSet_Ac.Checked = .Cells(41).Value
+                    chkSet_Add.Checked = .Cells(42).Value
+                    chkSet_Ptr.Checked = .Cells(43).Value
+                    chkSet_Log.Checked = .Cells(44).Value
+                    chkSet_Paid.Checked = .Cells(45).Value
+                    chkSet_Per.Checked = .Cells(46).Value
+                    ChkSCInOut.Checked = .Cells(47).Value
+
+                    chkB_SP_S_Prt.Checked = .Cells(48).Value
                 End If
             End With
         Catch ex As Exception
@@ -84,6 +112,10 @@ Public Class UCSet_Permission
     Private Sub DelInAmt()
         MenuStrip1.Hide()
         Try
+            If DgvAcc.CurrentRow.Cells(1).Value.ToString = "Admin" Then
+                MsgBox("Can't edit delete Admin Account!")
+                Exit Sub
+            End If
             Dim Qty As Integer = ChangeNumber(DgvAcc.CurrentRow.Cells(5).Value.ToString)
             If Qty > 0 Then
                 Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
@@ -103,6 +135,8 @@ Public Class UCSet_Permission
         ChkSale_Draft.Checked = std
         ChkSale_Sale.Checked = std
         ChkSale_Trans.Checked = std
+        ChkSale_rePrint.Checked = std
+        ChkSale_EditSale.Checked = std
     End Sub
     Private Sub GrPurchase(ByVal std As Boolean)
         grpPurchase.Enabled = std
@@ -129,32 +163,51 @@ Public Class UCSet_Permission
         chkBalance_IO.Checked = std
         chkBalance_PL.Checked = std
         chkBalance_SP.Checked = std
+        chkB_SP_S.Checked = std
+        chkB_SP_P.Checked = std
+        chkB_SP_St.Checked = std
+
+        chkB_SP_S_Prt.Checked = std
+
+        chkB_CS_C.Checked = std
+        chkB_CS_S.Checked = std
+
+        chkB_IO_In.Checked = std
+        chkB_IO_Out.Checked = std
+
+        chkB_PL_PL.Checked = std
+        chkB_PL_BL.Checked = std
+        'pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL
+        'p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per
+    End Sub
+    Private Sub GrSetting(ByVal std As Boolean)
+        grpSetting.Enabled = std
+        chkSet_Info.Checked = std
+        chkSet_Ac.Checked = std
+        chkSet_Add.Checked = std
+        chkSet_Ptr.Checked = std
+        chkSet_Log.Checked = std
+        chkSet_Paid.Checked = std
+        chkSet_Per.Checked = std
     End Sub
 
-    'Private Sub ChkSale_CheckedChanged(sender As Object, e As EventArgs) Handles ChkSale.CheckedChanged
-    'TblLogin AID,ChrName,PWD,LoginType,Mac,LogInStd,rKey
-    'p_Sale,ps_Sale,ps_Draft,ps_Transfer,
-    'p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,
-    'p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,
-    'p_InOut,pio_In,pio_Out,pio_Fix,
-    'p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,
-    'p_Setting
-    'End Sub
     Public Sub loadUper()
         Try
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
+            Dim ad As String = "p_SC_IO,pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
+            ad = ad & "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,pb_SP_S_Prt"
             Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,AID,UserName,PWD,LoginType,Mac,LogInStd,rKey,"
             Sq_ = Sq_ & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,"
             Sq_ = Sq_ & "p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,"
-            Sq_ = Sq_ & "p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,p_Setting from TblLogin Where rKey = '" & RegKey & "' Order By AID"
+            Sq_ = Sq_ & "p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,p_Setting,ps_rePrint,ps_EdSale," & ad & " from TblLogin Where rKey = '" & RegKey & "' Order By AID"
             da = New SqlDataAdapter(Sq_, conn)
             da.Fill(ds, "E")
             With DgvAcc
                 .DataSource = Nothing
                 If ds.Tables("E").Rows().Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 29
+                    .ColumnCount = 49
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "UserName"
                     .Columns(2).DataPropertyName = "PWD"
@@ -190,7 +243,31 @@ Public Class UCSet_Permission
                     .Columns(27).DataPropertyName = "pb_PL"
                     'p_Setting
                     .Columns(28).DataPropertyName = "p_Setting"
+                    'ps_rePrint
+                    .Columns(29).DataPropertyName = "ps_rePrint"
+                    .Columns(30).DataPropertyName = "ps_EdSale"
+                    .Columns(31).DataPropertyName = "pb_SP_S"
+                    .Columns(32).DataPropertyName = "pb_SP_P"
+                    .Columns(33).DataPropertyName = "pb_SP_St"
+                    .Columns(34).DataPropertyName = "pb_CS_C"
+                    .Columns(35).DataPropertyName = "pb_CS_S"
+                    .Columns(36).DataPropertyName = "pb_IO_In"
+                    .Columns(37).DataPropertyName = "pb_IO_Out"
+                    .Columns(38).DataPropertyName = "pb_PL_PL"
+                    .Columns(39).DataPropertyName = "pb_PL_BL"
+                    .Columns(40).DataPropertyName = "p_Set_Info"
+                    .Columns(41).DataPropertyName = "p_Set_Ac"
+                    .Columns(42).DataPropertyName = "p_Set_Add"
+                    .Columns(43).DataPropertyName = "p_Set_Ptr"
+                    .Columns(44).DataPropertyName = "p_Set_Log"
+                    .Columns(45).DataPropertyName = "p_Set_Paid"
+                    .Columns(46).DataPropertyName = "p_Set_Per"
+                    .Columns(47).DataPropertyName = "p_SC_IO"
+                    .Columns(48).DataPropertyName = "pb_SP_S_Prt"
                     .DataSource = ds.Tables("E")
+                    For i As Integer = 31 To 48
+                        .Columns(i).Visible = False
+                    Next
                 End If
             End With
         Catch ex As Exception
@@ -205,8 +282,11 @@ Public Class UCSet_Permission
     End Sub
     Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvAcc.MouseClick
         Try
-
             If DgvAcc.Rows.Count > 1 Then
+                'If DgvAcc.CurrentRow.Cells(1).Value.ToString = "Admin" Then
+                '    MsgBox("Can't edit delete Admin Account!")
+                '    Exit Sub
+                'End If
                 Dim hitTestInfo As DataGridView.HitTestInfo
                 Dim RIndex As Integer = DgvAcc.Rows.GetRowCount(DataGridViewElementStates.Displayed)
                 Dim IndexRow As Integer
@@ -218,7 +298,7 @@ Public Class UCSet_Permission
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvAcc.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 330)
+                        MenuStrip1.Location = New Point(e.X + DgvAcc.Location.X, e.Y + 360)
                         MenuStrip1.Show()
                     End If
                 End If
@@ -228,25 +308,38 @@ Public Class UCSet_Permission
             MsgBox("Invalid Edit!")
         End Try
     End Sub
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim M_ As String = ""
         If AID.Text = "" Then
+            'pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL
+            'p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per
+            Dim ad As String = "pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
+            ad = ad & "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,p_SC_IO,pb_SP_S_Prt"
             M_ = M_ & "IF NOT EXISTS (SELECT Top(1) UserName FROM TblLogin"
             M_ = M_ & " WHERE UserName = N'" & txtCName.Text & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblLogin (UserName,PWD,LoginType,Mac,LogInStd,rKey,"
             M_ = M_ & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,"
-            M_ = M_ & "p_Setting) values (N'"
+            M_ = M_ & "p_Setting,ps_rePrint,ps_EdSale," & ad & ") values (N'"
             M_ = M_ & txtCName.Text & "',N'" & txtPwd.Text & "',N'PC','','0','" & RegKey & "','" & ChkSale.CheckState & "','" & ChkSale_Sale.CheckState & "','" & ChkSale_Draft.CheckState & "','" & ChkSale_Trans.CheckState & "','"
             M_ = M_ & chkPurchase.CheckState & "','" & chkPur_Purchase.CheckState & "','" & chkPur_Draft.CheckState & "','" & chkPur_Sup.CheckState & "','" & chkRtn.CheckState & "','" & chkRtn_Sale.CheckState & "','" & chkRtn_Pur.CheckState & "','"
             M_ = M_ & chkRtn_Edit.CheckState & "','" & chkRtn_Rcd.CheckState & "','" & chkInOut.CheckState & "','" & chkInOut_In.CheckState & "','" & chkInOut_Out.CheckState & "','" & chkInOut_Fix.CheckState & "','"
-            M_ = M_ & chkBalance.CheckState & "','" & chkBalance_SP.CheckState & "','" & chkBalance_CS.CheckState & "','" & chkBalance_IO.CheckState & "','" & chkBalance_PL.CheckState & "','" & chkSetting.CheckState & "') End;"
+            M_ = M_ & chkBalance.CheckState & "','" & chkBalance_SP.CheckState & "','" & chkBalance_CS.CheckState & "','" & chkBalance_IO.CheckState & "','" & chkBalance_PL.CheckState & "','"
+            M_ = M_ & chkSetting.CheckState & "','" & ChkSale_rePrint.CheckState & "','" & ChkSale_EditSale.CheckState & "','"
+            M_ = M_ & chkB_SP_S.CheckState & "','" & chkB_SP_P.CheckState & "','" & chkB_SP_St.CheckState & "','" & chkB_CS_C.CheckState & "','" & chkB_CS_S.CheckState & "','"
+            M_ = M_ & chkB_IO_In.CheckState & "','" & chkB_IO_Out.CheckState & "','" & chkB_PL_PL.CheckState & "','" & chkB_PL_BL.CheckState & "','"
+            M_ = M_ & chkSet_Info.CheckState & "','" & chkSet_Ac.CheckState & "','" & chkSet_Add.CheckState & "','" & chkSet_Ptr.CheckState & "','"
+            M_ = M_ & chkSet_Log.CheckState & "','" & chkSet_Paid.CheckState & "','" & chkSet_Per.CheckState & "','" & ChkSCInOut.CheckState & "','" & chkB_SP_S_Prt.CheckState & "') End;"
         Else
             M_ = M_ & "Update TblLogin Set UserName = N'" & txtCName.Text & "',PWD = N'" & txtPwd.Text & "',p_Sale = '" & ChkSale.CheckState & "',ps_Sale = '" & ChkSale_Sale.CheckState & "',ps_Draft = '" & ChkSale_Draft.CheckState & "',ps_Transfer = '" & ChkSale_Trans.CheckState & "',"
             M_ = M_ & "p_Purchase = '" & chkPurchase.CheckState & "',pp_Purchase = '" & chkPur_Purchase.CheckState & "',pp_Draft = '" & chkPur_Draft.CheckState & "',pp_Supplier = '" & chkPur_Sup.CheckState & "',p_Return = '" & chkRtn.CheckState & "',pr_Sale = '" & chkRtn_Sale.CheckState
             M_ = M_ & "',pr_Purchase = '" & chkRtn_Pur.CheckState & "',pr_Edit = '" & chkRtn_Edit.CheckState & "',pr_Record = '" & chkRtn_Rcd.CheckState & "',"
             M_ = M_ & "p_InOut = '" & chkInOut.CheckState & "',pio_In = '" & chkInOut_In.CheckState & "',pio_Out = '" & chkInOut_Out.CheckState & "',pio_Fix = '" & chkInOut_Fix.CheckState & "',p_Balance = '" & chkBalance.CheckState & "',pb_SP = '" & chkBalance_SP.CheckState
-            M_ = M_ & "',pb_CS = '" & chkBalance_CS.CheckState & "',pb_IO = '" & chkBalance_IO.CheckState & "',pb_PL = '" & chkBalance_PL.CheckState & "',p_Setting = '" & chkSetting.CheckState & "'"
-            M_ = M_ & " Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
+            M_ = M_ & "',pb_CS = '" & chkBalance_CS.CheckState & "',pb_IO = '" & chkBalance_IO.CheckState & "',pb_PL = '" & chkBalance_PL.CheckState & "',p_Setting = '" & chkSetting.CheckState & "',ps_rePrint = '" & ChkSale_rePrint.CheckState & "',"
+            M_ = M_ & "ps_EdSale = '" & ChkSale_EditSale.CheckState & "',pb_SP_S = '" & chkB_SP_S.CheckState & "',pb_SP_P = '" & chkB_SP_P.CheckState & "',pb_SP_St = '" & chkB_SP_St.CheckState & "',"
+            M_ = M_ & "pb_CS_C = '" & chkB_CS_C.CheckState & "',pb_CS_S = '" & chkB_CS_S.CheckState & "',pb_IO_In = '" & chkB_IO_In.CheckState & "',pb_IO_Out = '" & chkB_IO_Out.CheckState & "',"
+            M_ = M_ & "pb_PL_PL = '" & chkB_PL_PL.CheckState & "',pb_PL_BL = '" & chkB_PL_BL.CheckState & "',"
+            M_ = M_ & "p_Set_Info = '" & chkSet_Info.CheckState & "',p_Set_Ac = '" & chkSet_Ac.CheckState & "',p_Set_Add = '" & chkSet_Add.CheckState & "',p_Set_Ptr = '" & chkSet_Ptr.CheckState & "',"
+            M_ = M_ & "p_Set_Log = '" & chkSet_Log.CheckState & "',p_Set_Paid = '" & chkSet_Paid.CheckState & "',p_Set_Per = '" & chkSet_Per.CheckState
+            M_ = M_ & "',p_SC_IO = '" & ChkSCInOut.CheckState & "',pb_SP_S_Prt = '" & chkB_SP_S_Prt.CheckState & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
         End If
         If M_ <> "" Then
             If CreateTBL(M_) = True Then
@@ -257,7 +350,6 @@ Public Class UCSet_Permission
             End If
         End If
     End Sub
-
     Private Sub ChkSale_CheckedChanged(sender As Object, e As EventArgs) Handles ChkSale.CheckedChanged
         grpSale.Enabled = ChkSale.Checked
     End Sub
@@ -273,4 +365,37 @@ Public Class UCSet_Permission
     Private Sub chkBalance_CheckedChanged(sender As Object, e As EventArgs) Handles chkBalance.CheckedChanged
         grpBalance.Enabled = chkBalance.Checked
     End Sub
+    Private Sub chkSetting_CheckedChanged(sender As Object, e As EventArgs) Handles chkSetting.CheckedChanged
+        grpSetting.Enabled = chkSetting.Checked
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+        End With
+    End Sub
+    Private Sub UCSet_Permission_Load(sender As Object, e As EventArgs) Handles Me.Load
+        DesignDGV(DgvAcc)
+        Button4.BackgroundImage = img_entr
+    End Sub
+
+    'Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+    '    If l_SetPerm <> "" Then NavigateWebURL(l_SetPerm, l_Browser)
+    'End Sub
+
 End Class

@@ -1,80 +1,165 @@
-﻿'Imports Mono.Data.Sqlite
-Imports System.Data.SqlClient
+﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
-Imports System.IO
-Imports Z.BulkOperations
+Imports System.Windows.Input
 
 Module SqLite_Function
-    Public PosDb As String = Application.StartupPath & "\ExPosOffile.db3"
     Public SqLiteconnString As String = "Data Source={0};Version=3;"
     Public con_off As New SQLiteConnection(SqLiteconnString)
 
     Dim UC_Shop As UCShop = New UCShop
     Dim UC_SaleOut As UCSaleOut = New UCSaleOut
-    Dim UC_Fix As UCFix = New UCFix
     Dim UC_RtnRcd As UCRtnRcd = New UCRtnRcd
     Dim UC_RptBalance As UCRptBalance = New UCRptBalance
     Dim UC_RptInOut As UCRptInOut = New UCRptInOut
     Dim UC_RptPS As UCRpt_PS = New UCRpt_PS
-
-    Dim UC_IOIn As UCOthIn = New UCOthIn
-    'Dim UC_OthIn As UCOthIn = New UCOthIn
     Public Store_Table As DataTable = Nothing
-    Public Cust_Table As DataTable = Nothing
+    Public Store_AccLogin As String = ""
+    'Public Cust_Table As DataTable = Nothing
+    Public Store_TableForTransfer As DataTable = Nothing
     Dim UC_Pur As UC_P2 = New UC_P2
-
-    'Public Lite_Stock_Table As DataTable = Nothing
-
-    Public Sub AllLoadCust()
-        Dim da As SQLiteDataAdapter
+    Public Function Get_DeliOff() As DataTable
+        Try
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            Dim qry As String = "SELECT DName From TblDProfile"
+            If SrvCloud = "f" Then
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter(qry, conn)
+                da.Fill(ds, "E")
+            Else
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+            End If
+            dt = ds.Tables("E")
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function Get_DeliManOff(ByVal dName As String) As DataTable
+        Try
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            'blDMenProfile (IDNo,MName,PhNo,rKey,Town,DAID
+            If SrvCloud = "f" Then
+                Dim Dli As String = "(Select Top(1) AID From TblDProfile Where DName = N'" & dName & "')"
+                Dim qry As String = "SELECT MName From TblDMenProfile Where DAID =  " & Dli
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter(qry, conn)
+                da.Fill(ds, "E")
+            Else
+                Dim Dli As String = "(Select AID From TblDProfile Where DName = '" & dName & "' LIMIT 1)"
+                Dim qry As String = "SELECT MName From TblDMenProfile Where DAID =  " & Dli
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+            End If
+            dt = ds.Tables("E")
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function Get_DeliManOffAll() As DataTable
+        Try
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            'blDMenProfile (IDNo,MName,PhNo,rKey,Town,DAID
+            'Dim Dli As String = "(Select AID From TblDProfile Where DName = '" & dName & "' LIMIT 1)"
+            Dim qry As String = "SELECT MName From TblDMenProfile"
+            If SrvCloud = "f" Then
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter(qry, conn)
+                da.Fill(ds, "E")
+            Else
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+            End If
+            dt = ds.Tables("E")
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function CreateTBL_OffNonRtn(ByVal v1 As String) As Boolean
+        Dim cmd As SQLiteCommand
+        Try
+            cmd = New SQLiteCommand(v1, con_off)
+            If con_off.State = ConnectionState.Closed Then con_off.Open()
+            cmd.ExecuteNonQuery()
+            If con_off.State = ConnectionState.Open Then con_off.Close()
+            Return True
+        Catch ex As Exception
+            'MsgBox("SqLite Er. " & ex.Message)
+            If con_off.State = ConnectionState.Open Then con_off.Close()
+            Return False
+        End Try
+    End Function
+    Public Sub StoreTransferLoad()
         Dim ds As New DataSet
-        da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
         ds = New DataSet()
-        da.Fill(ds, "E")
-        Dim R As DataRow = ds.Tables("E").NewRow
-        R("CName") = ""
-        ds.Tables("E").Rows.InsertAt(R, 0)
+        If SrvCloud = "f" Then
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter("Select Store From TblStore", conn)
+            da.Fill(ds, "A")
+        Else
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
+            da.Fill(ds, "A")
+        End If
 
-        FrmSaleCustomer.cboCust.DataSource = ds.Tables("E")
-        FrmSaleCustomer.cboCust.DisplayMember = "CName"
-
-        FrmFindInAmt.cboCust.DataSource = ds.Tables("E")
-        FrmFindInAmt.cboCust.DisplayMember = "CName"
-
-        'UC_OthIn.cboName.DataSource = ds.Tables("E")
-        'UC_OthIn.cboName.DisplayMember = "CName"
-        Cust_Table = ds.Tables("E")
-        'FrmSaleCustomer.cboCust.DataSource = ds.Tables("E")
-        'FrmSaleCustomer.cboCust.DisplayMember = "CName"
+        Dim R_ As DataRow = ds.Tables("A").NewRow
+        R_("Store") = ""
+        ds.Tables("A").Rows.InsertAt(R_, 0)
+        Store_TableForTransfer = ds.Tables("A")
     End Sub
     Public Sub AllStoreLoad()
-        Dim da As SQLiteDataAdapter
-        Dim ds As New DataSet
-        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-        ds = New DataSet()
-        da.Fill(ds, "A")
-        Dim R As DataRow = ds.Tables("A").NewRow
-        R("Store") = ""
-        ds.Tables("A").Rows.InsertAt(R, 0)
+        If Store_AccLogin = "" Then
+            Dim ds As New DataSet
+            ds = New DataSet()
+            If SrvCloud = "f" Then
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter("Select Store From TblStore", conn)
+                da.Fill(ds, "A")
+            Else
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
+                da.Fill(ds, "A")
+            End If
 
-        FrmFindInAmt.cboStation.DataSource = ds.Tables("A")
-        FrmFindInAmt.cboStation.DisplayMember = "Store"
+            Dim R As DataRow = ds.Tables("A").NewRow
+            R("Store") = ""
+            ds.Tables("A").Rows.InsertAt(R, 0)
+            Store_Table = ds.Tables("A")
+        Else
+            Dim dt_Src As New DataTable()
+            dt_Src.Columns.AddRange(New DataColumn() {
+              New DataColumn("Store", GetType(String))})
+            Dim StDta() As String = Store_AccLogin.Split("£")
+            For i As Integer = 0 To StDta.Length - 1
+                dt_Src.Rows.Add(StDta(i))
+            Next
+            Dim R As DataRow = dt_Src.NewRow
+            R("Store") = ""
+            dt_Src.Rows.InsertAt(R, 0)
+            Store_Table = dt_Src
+        End If
+        StoreTransferLoad()
 
-        FrmFindOutAmt.cboStation.DataSource = ds.Tables("A")
-        FrmFindOutAmt.cboStation.DisplayMember = "Store"
+        FrmCashAccountName.cboStore.DataSource = Store_Table 'ds.Tables("A")
+        FrmCashAccountName.cboStore.DisplayMember = "Store"
 
-        frmFindFix.cboStation.DataSource = ds.Tables("A")
-        frmFindFix.cboStation.DisplayMember = "Store"
+        FrmFindPVrNo.cboStore.DataSource = Store_Table ' ds.Tables("A")
+        FrmFindPVrNo.cboStore.DisplayMember = "Store"
 
-        FrmInEditAmt.cboStation.DataSource = ds.Tables("A")
-        FrmInEditAmt.cboStation.DisplayMember = "Store"
-
-        FrmOutEditAmt.cboStation.DataSource = ds.Tables("A")
-        FrmOutEditAmt.cboStation.DisplayMember = "Store"
-
-        Store_Table = ds.Tables("A")
+        FrmFindSVrNo.cboStore.DataSource = Store_Table
+        FrmFindSVrNo.cboStore.DisplayMember = "Store"
+        'Store_Table = Store_Table 'ds.Tables("A")
     End Sub
     Public Sub create_sqlite_database()
+        Dim PosDb As String = Application.StartupPath & "\ExPosOffile.db3"
         If Not My.Computer.FileSystem.FileExists(PosDb) Then
             Try
                 ' Create the SQLite database
@@ -85,7 +170,6 @@ Module SqLite_Function
             End Try
         End If
     End Sub
-
     Public Function CreateTBL_Off(ByVal v1 As String) As Boolean
         Dim cmd As SQLiteCommand
         Try
@@ -95,7 +179,7 @@ Module SqLite_Function
             If con_off.State = ConnectionState.Open Then con_off.Close()
             Return True
         Catch ex As Exception
-            MsgBox("update Er. " & ex.Message)
+            MsgBox("SqLite Er. " & ex.Message)
             If con_off.State = ConnectionState.Open Then con_off.Close()
             Return False
         End Try
@@ -126,101 +210,602 @@ Module SqLite_Function
         Next
     End Sub
     Public Function GetString_to_ID_off(ByVal v1 As String) As Integer
-        Dim ds As New DataSet
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter(v1, con_off)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-        Else
+        Try
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
             Return 0
-        End If
+        End Try
+    End Function
+    Public Function GetString_to_ID_off2Val(ByVal v1 As String) As Array
+        Dim rtn() As Integer
+        ReDim rtn(2)
+        Try
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                rtn(0) = ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+                rtn(1) = ChangeNumber(ds.Tables("E").Rows(0).Item(1).ToString)
+            Else
+                rtn(0) = 0
+                rtn(1) = 0
+            End If
+            Return rtn
+        Catch ex As Exception
+            rtn(0) = 0
+            rtn(1) = 0
+        End Try
+        Return rtn
     End Function
     Public Function GetString_to_Double_off(ByVal v1 As String) As Double
-        Dim ds As New DataSet
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter(v1, con_off)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-        Else
+        Try
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
             Return 0
-        End If
+        End Try
     End Function
     Public Function GetID_to_String_off(ByVal v1 As String) As String
-        Dim ds As New DataSet
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter(v1, con_off)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ds.Tables("E").Rows(0).Item(0).ToString
-        Else
+        Try
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ds.Tables("E").Rows(0).Item(0).ToString
+            Else
+                Return ""
+            End If
+        Catch ex As Exception
             Return ""
-        End If
+        End Try
+    End Function
+    Public Function GetID_to_Date_off(ByVal v1 As String) As Date
+        Try
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                If IsDate(ds.Tables("E").Rows(0).Item(0)) Then
+                    Return ds.Tables("E").Rows(0).Item(0).ToString
+                End If
+            Else
+                Return ""
+            End If
+        Catch ex As Exception
+        End Try
     End Function
     Public Sub LoadCombox_Off(ByVal v1 As ComboBox, ByVal v2 As String)
-        'conn.ConnectionString = ""
-        v1.Items.Clear()
-        v1.Items.Add("")
-        Dim sqladp As SQLiteDataAdapter = New SQLiteDataAdapter(v2, con_off)
-        Dim ds As New DataSet
-        sqladp.Fill(ds, "Table")
-        Dim Count As Integer = ds.Tables("Table").Rows.Count
-        For i As Integer = 0 To Count - 1
-            v1.Items.Add(ds.Tables("Table").Rows(i).Item(0).ToString())
-        Next
-    End Sub
+        Try
+            v1.Items.Clear()
+            v1.Items.Add("")
+            Dim sqladp As SQLiteDataAdapter = New SQLiteDataAdapter(v2, con_off)
+            Dim ds As New DataSet
+            sqladp.Fill(ds, "Table")
+            Dim Count As Integer = ds.Tables("Table").Rows.Count
+            For i As Integer = 0 To Count - 1
+                v1.Items.Add(ds.Tables("Table").Rows(i).Item(0).ToString())
+            Next
+        Catch ex As Exception
 
-    Public Sub Get_Services()
-        Dim Qry_Srv As String = "Select SName,Max(UName) As UName,Max(Price) as Price From TblServices As S Where rKey = '" & RegKey & "' Group By SName"
-        FillCopy_SqLite("TblServices", Qry_Srv)
+        End Try
     End Sub
 
     Public Sub Get_Customer()
-        Dim Q1 As String = "((ISNULL((Select  Sum((D.Price - ISNULL(Discount,0)) * D.Qty) As Amt from TblSale As D where D.CID = S.AID and rKey = '" & RegKey & "' Group By D.CID),0) + S.OAmt) "
-        Q1 = Q1 & " - ISNULL((Select Sum(InAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" & RegKey & "' Group By D1.CAID),0)) As Balance"
-        Dim Qry_Cust As String = "Select AID,CName,PhNo,Address,OAmt," & Q1 & " from TblCProfile As S Where rKey = '" & RegKey & "' Order By AID DESC"
-        FillCopy_SqLite("TblCProfile", Qry_Cust)
+        'Dim QQ As String = "(((Select  Sum((D.Price - Discount) * D.Qty) As Amt from TblSale As D where D.CID = S.AID and rKey = '" + RegKey + "' Group By D.CID) + S.OAmt) "
+        'QQ = QQ + " - (Select Sum(InAmt  + DisAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" + RegKey + "' Group By D1.CAID)) As Balance"
+        Try
+            Dim qry As String = "Select AID,CName,PhNo,Address,limitAmt from TblCProfile Where rKey = '" & RegKey & "' Order By AID DESC"
+            Dim dt_s As DataTable
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(qry, conn)
+            da.Fill(ds, "E")
+            dt_s = ds.Tables("E")
+            FillCopy_SqLite_Dt("Delete From TblCProfile", "TblCProfile", dt_s)
+        Catch ex As Exception
+
+        End Try
     End Sub
+    Public Sub Get_OtherName()
+        'TblOProfile (AID,CName,PhNo,Address,isFixed 
+        Try
+            Dim qry As String = "Select AID,CName,PhNo,Address,isFixed from TblOProfile Where rKey = '" & RegKey & "' Order By AID DESC"
+            Dim dt_s As DataTable
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(qry, conn)
+            da.Fill(ds, "E")
+            dt_s = ds.Tables("E")
+            FillCopy_SqLite_Dt("Delete From TblOProfile", "TblOProfile", dt_s)
+        Catch ex As Exception
 
-    Public Sub FillCopy_SqLite(ByVal TblName As String, ByVal Qry As String)
-        If CreateTBL_Off("Delete From " & TblName) = True Then
+        End Try
+    End Sub
+    Public Sub Get_ExpenseTitle()
+        'FxAsst,DrtCost,ExpOut,NoCSOut,NoCSIn,PDA
+        ' (Type = 'TrIn' or Type = 'TrOt')
+        '  Dim ftr As String = "(Type = 'FxAsst' or Type = 'SyFixed' or Type = 'ExpOut' or Type = 'CustOut' or Type = 'OthIn' or Type = 'CustIn' or Type = 'SupIn')"
+        Dim qry As String = "Select DISTINCT Abt,Type From TblBalance Where  rKey = '" + RegKey + "'" ' "' and " & ftr
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+
+        Dim R As DataRow = dt.NewRow
+        R("Abt") = ""
+        dt.Rows.InsertAt(R, 0)
+        ExpenseTitle_Table = dt
+        FillCopy_SqLite_Dt("Delete From TblTitle", "TblTitle", dt)
+    End Sub
+    'Public Sub ReLoad_SaleUnit()
+    '    Dim Qry_SUnit As String = "http://" & SrvIPAddress & ":8090/api/RptPro/getSaleUnit/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
+    '    FillCopy_SqLite_JsonAsp("TblSaleUnit", Qry_SUnit)
+    'End Sub
+    Public Sub FillCopy_SqLite_Dt(ByVal sLiteQry As String, ByVal tname As String, ByVal dt As DataTable)
+        If CreateTBL_Off(sLiteQry) = True Then
             Try
-                Dim da As SqlDataAdapter
-                Dim ds As New DataSet
-                da = New SqlDataAdapter(Qry, conn)
-                da.Fill(ds, "E")
-                Dim val = New BulkOperation(con_off)
-                If con_off.State = ConnectionState.Closed Then con_off.Open()
-                val.DestinationTableName = TblName ' "TblStore"
-                val.AutoMapOutputIdentity = True
-                val.BulkInsert(ds.Tables("E"))
-                If con_off.State = ConnectionState.Open Then con_off.Close()
+                If dt.Rows.Count > 0 Then
+                    Dim ClmName As String = ""
+                    Dim Clm_Count As Integer = dt.Columns.Count - 1
+                    For i As Integer = 0 To Clm_Count
+                        ClmName = ClmName & dt.Columns(i).ColumnName
+                        If i <> Clm_Count Then
+                            ClmName = ClmName & ","
+                        End If
+                    Next
+                    Dim Ins_1 As String = "Insert Into " & tname & " (" & ClmName & ") values "
+                    For k As Integer = 0 To dt.Rows.Count - 1
+                        Dim Add_Dta As String = "("
+                        For j As Integer = 0 To Clm_Count
+                            With dt
+                                If j = Clm_Count Then
+                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "'"
+                                Else
+                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
+                                End If
+                            End With
+                        Next
+                        If k = dt.Rows.Count - 1 Then
+                            Add_Dta = Add_Dta & ");"
+                        Else
+                            Add_Dta = Add_Dta & "),"
+                        End If
+                        Ins_1 = Ins_1 & Add_Dta
+                    Next
+                    CreateTBL_Off(Ins_1)
+                End If
 
-            Catch ex As Exception
-                MsgBox("Copy " & TblName & " Data to offline datebase, Error!")
+            Catch Ex As Exception
+                MsgBox("Copy " & tname & " Data to offline datebase error, Error Details: " & Ex.Message)
             End Try
         End If
+        'End If
     End Sub
-    'Select Catg,UName From TblStock  group by Catg,UName
-    'Public Sub QLite_Stock_Table()
+    Public Sub Get_SupplierCloudToOff()
+        Try
+            Dim qry As String = "SELECT  AID,SName,PhNo,Address,Town,isConsign,Division From TblSProfile Where  rKey = '" + RegKey + "'"
+            Dim dt As DataTable
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(qry, conn)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            Dim R As DataRow = dt.NewRow
+            FillCopy_SqLite_Dt("Delete From TblSProfile", "TblSProfile", dt)
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    'TblCA_Account AID,CA_AID,Account,isBank,rKey
+
+    Public Sub Get_CA_Account()
+        Dim qry As String = "Select AID,CA_AID,Account,isBank From TblCA_Account Where  rKey = '" + RegKey + "'"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblCA_Account", "TblCA_Account", dt)
+    End Sub
+    '        'CashAccount From TblCashAccount
+    Public Sub Get_CashAccount()
+        Dim qry As String = "Select AID,Store,CashAccount From TblCashAccount Where  rKey = '" + RegKey + "'"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblCashAccount", "TblCashAccount", dt)
+    End Sub
+    Public Sub Get_StaffName()
+        Dim qry As String = "Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+
+        'Dim R As DataRow = dt.NewRow
+        'R("Staff") = ""
+        'dt.Rows.InsertAt(R, 0)
+        FillCopy_SqLite_Dt("Delete From TblStaff", "TblStaff", dt)
+    End Sub
+    Public Function Get_BankCADataTable(ByVal isBank As Integer, ByVal CashAccount As String, ByVal isIncludeCash As Boolean) As DataTable
+        Try
+            Dim k_ As String = " and isBank = '" & isBank & "'"
+            Dim k_lite As String = " Where isBank = '" & isBank & "' and"
+            If isIncludeCash Then
+                k_ = ""
+                k_lite = " Where "
+            End If
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            If SrvCloud = "f" Then
+                Dim str As String = " and CA_AID = (Select Top(1) AID From TblCashAccount Where CashAccount = N'" & CashAccount & "' and rKey ='" & RegKey & "')"
+                Dim qry As String = "SELECT Account From TblCA_Account Where rKey = '" + RegKey + "'" & k_ & str
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter(qry, conn)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            Else
+                Dim str As String = " CA_AID = (Select AID From TblCashAccount Where CashAccount = '" & CashAccount & "' LIMIT 1)"
+                Dim qry As String = "SELECT Account From TblCA_Account " & k_lite & str
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            End If
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+
+    Public Function Get_CashAccountDataTable(ByVal Store As String) As DataTable
+        Try
+            'TblCashAccount        TOP (200) AID, Store, CashAccount, rKey
+            'TblCA_Account AID, CA_AID, Account, isBank, rKey
+            Dim st As String = ""
+            Dim st_off As String = ""
+            If Store <> "" Then
+                st = " and Store = N'" & Store & "'"
+                st_off = " where Store = '" & Store & "'"
+            End If
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            If SrvCloud = "f" Then
+                Dim qry As String = "SELECT CashAccount From TblCashAccount Where rKey = '" + RegKey + "'" & st
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter(qry, conn)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            Else
+
+                Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            End If
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function Get_CustomerDataTable() As DataTable
+        Try
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            If SrvCloud = "f" Then
+                Dim qry As String = "Select CName From TblCProfile"
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter(qry, conn)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            Else
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            End If
+            Return dt
+
+        Catch ex As Exception
+            Return Nothing
+        End Try
+
+    End Function
+
+    'Public Function Get_SupplierDataTable() As DataTable
     '    Try
-    '        Dim da As SQLiteDataAdapter
+    '        Dim dt As DataTable
     '        Dim ds As New DataSet
-    '        Dim QQ As String = "Barcode,StockName,Catg,Qty,Reorder,UName,Store,ISNULL(PackSize,0) As PackSize,CrStd,"
-    '        QQ = QQ & "ISNULL(SPrice1,0) As SPrice1,ISNULL(SPrice2,0) As SPrice2,ISNULL(SPrice3,0) As SPrice3,ISNULL(SPrice4,0) As SPrice4,"
-    '        QQ = QQ & "ISNULL(D1,0) As D1,ISNULL(D2,0) As D2,ISNULL(D3,0) As D3,ISNULL(D4,0) As D4,"
-    '        QQ = QQ & "ISNULL(FSPrice1,0) As FSPrice1,ISNULL(FSPrice2,0) As FSPrice2,ISNULL(FSPrice3,0) As FSPrice3,ISNULL(FSPrice4,0) As FSPrice4,"
-    '        QQ = QQ & "ISNULL(PkSale1,0) As PkSale1,ISNULL(PkSale2,0) As PkSale2,ISNULL(PkSale3,0) As PkSale3,ISNULL(PkSale4,0) As PkSale4,"
-    '        QQ = QQ & "ISNULL(FPkSale1,0) As FPkSale1,ISNULL(FPkSale2,0) As FPkSale2,ISNULL(FPkSale3,0) As FPkSale3,ISNULL(FPkSale4,0) As FPkSale4,"
-    '        QQ = QQ & "ISNULL((Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode and rKey = '" & RegKey & "' Order By AID DESC),0) As Price,"
-    '        QQ = QQ & "ISNULL((Select Top(1) D.FPrice from TblPurchase As D where D.Barcode = S.Barcode and rKey = '" & RegKey & "'  Order By AID DESC),0) As FPrice,"
-    '        QQ = QQ & "ISNULL(DSP1,0) As DSP1,ISNULL(DSP2,0) As DSP2,ISNULL(DSP3,0) As DSP3,ISNULL(DSP4,0) As DSP4"
-    '        Dim Qry As String = "Select " & QQ & " From TblStock"
-    '        da = New SQLiteDataAdapter(Qry, con_off)
-    '        da.Fill(ds, "E")
-    '        Lite_Stock_Table = ds.Tables("E")
+    '        If SrvCloud = "f" Then
+    '            Dim qry As String = "Select SName From TblSProfile"
+    '            Dim da As SqlDataAdapter
+    '            da = New SqlDataAdapter(qry, conn)
+    '            da.Fill(ds, "E")
+    '            dt = ds.Tables("E")
+    '        Else
+    '            Dim da As SQLiteDataAdapter
+    '            da = New SQLiteDataAdapter("Select SName From TblSProfile", con_off)
+    '            da.Fill(ds, "E")
+    '            dt = ds.Tables("E")
+    '        End If
+    '        Return dt
+
     '    Catch ex As Exception
+    '        Return Nothing
     '    End Try
-    'End Sub
+
+    'End Function
+    Public Function Get_SuppliterDataTable() As DataTable
+        Try
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            ds = New DataSet()
+            If SrvCloud = "f" Then
+                Dim da As SqlDataAdapter
+                da = New SqlDataAdapter("Select  SName From TblSProfile Order By SName", conn)
+                da.Fill(ds, "A")
+            Else
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select  SName From TblSProfile Order By SName", con_off)
+                da.Fill(ds, "A")
+            End If
+            dt = ds.Tables("A")
+            Dim R As DataRow = ds.Tables("A").NewRow
+            R("SName") = ""
+            ds.Tables("A").Rows.InsertAt(R, 0)
+            Return dt
+
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Sub FillCopy_SqLite_JsonAsp(ByVal TblName As String, ByVal Qry As String)
+        If CreateTBL_Off("Delete From " & TblName) = True Then
+            Try
+                Dim dt As DataTable = Api_DtTable(Qry)
+                If dt.Rows.Count > 0 Then
+                    Dim ClmName As String = ""
+                    Dim Clm_Count As Integer = dt.Columns.Count - 1
+                    For i As Integer = 0 To Clm_Count
+                        ClmName = ClmName & dt.Columns(i).ColumnName
+                        If i <> Clm_Count Then
+                            ClmName = ClmName & ","
+                        End If
+                    Next
+                    Dim Ins_1 As String = "Insert Into " & TblName & " (" & ClmName & ") values "
+                    For k As Integer = 0 To dt.Rows.Count - 1
+                        Dim Add_Dta As String = "("
+                        For j As Integer = 0 To Clm_Count
+                            With dt
+                                If j = Clm_Count Then
+                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "'"
+                                Else
+                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
+                                End If
+                            End With
+                        Next
+                        If k = dt.Rows.Count - 1 Then
+                            Add_Dta = Add_Dta & ");"
+                        Else
+                            Add_Dta = Add_Dta & "),"
+                        End If
+                        Ins_1 = Ins_1 & Add_Dta
+                    Next
+                    CreateTBL_Off(Ins_1)
+                End If
+
+            Catch Ex As Exception
+                MsgBox("Copy " & TblName & " Data to offline datebase error, Error Details: " & Ex.Message)
+            End Try
+        End If
+        'End If
+    End Sub
+    Public Sub FillCopy_SqLite_FromDtTable(ByVal TblName As String, ByVal dt As DataTable)
+        If CreateTBL_Off("Delete From " & TblName) = True Then
+            Try
+                'Dim dt As DataTable = Api_DtTable(Qry)
+                If dt.Rows.Count > 0 Then
+                    Dim ClmName As String = ""
+                    Dim Clm_Count As Integer = dt.Columns.Count - 3
+                    For i As Integer = 1 To Clm_Count
+                        ClmName = ClmName & dt.Columns(i).ColumnName
+                        If i <> Clm_Count Then
+                            ClmName = ClmName & ","
+                        End If
+                    Next
+                    Dim Ins_1 As String = "Insert Into " & TblName & " (" & ClmName & ") values "
+                    For k As Integer = 0 To dt.Rows.Count - 1
+                        Dim Add_Dta As String = "("
+                        For j As Integer = 1 To Clm_Count
+                            With dt
+                                If j = Clm_Count Then
+                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "'"
+                                Else
+                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
+                                End If
+                            End With
+                        Next
+                        If k = dt.Rows.Count - 1 Then
+                            Add_Dta = Add_Dta & ");"
+                        Else
+                            Add_Dta = Add_Dta & "),"
+                        End If
+                        Ins_1 = Ins_1 & Add_Dta
+                    Next
+                    CreateTBL_Off(Ins_1)
+                End If
+
+            Catch Ex As Exception
+                MsgBox("Copy " & TblName & " Data to offline datebase error, Error Details: " & Ex.Message)
+            End Try
+        End If
+        'End If
+    End Sub
+    Public Function loadPermission_off(ByVal UName As String, ByVal Pwd As String) As Integer
+        Try
+            Dim da As SQLiteDataAdapter
+            Dim ds As New DataSet
+            Dim Sq_ As String = "Select AID,ps_EdSale  from TblLogin Where UserName = '" & UName & "'  and PWD = '" & Pwd & "'"
+            da = New SQLiteDataAdapter(Sq_, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows().Count > 0 Then
+                ps_edSale = ChangeNumber(ds.Tables("E").Rows(0).Item("ps_EdSale").ToString)  'dt.Rows(0).Item("ps_EdSale")
+                Return ds.Tables("E").Rows(0).Item("AID")
+            Else
+                ps_edSale = 0
+                Return 0
+            End If
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Return 0
+        End Try
+    End Function
+    'New Adding
+    Public Sub Get_CloudCatg()
+        Dim qry As String = "Select DISTINCT Catg From TblStock  Where  rKey = '" + RegKey + "' and Catg <>'' and Catg IS NOT NULL" '
+        '"Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblCatg", "TblCatg", dt)
+    End Sub
+    Public Sub Get_CloudSubCatg()
+        Dim qry As String = "Select DISTINCT SubCatg From TblStock  Where  rKey = '" + RegKey + "' and SubCatg <>'' and SubCatg IS NOT NULL" '
+        '"Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblSubCatg", "TblSubCatg", dt)
+    End Sub
+    Public Sub Get_CloudBrdnName()
+        Dim qry As String = "Select DISTINCT BrdnName From TblStock  Where  rKey = '" + RegKey + "' and BrdnName <>'' and BrdnName IS NOT NULL" '
+        '"Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblBrdnName", "TblBrdnName", dt)
+    End Sub
+    Public Sub Get_CloudPUnit()
+        Dim qry As String = "Select DISTINCT UName From TblStock  Where  rKey = '" + RegKey + "' and UName <>'' and UName IS NOT NULL" '
+        '"Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblUnit", "TblUnit", dt)
+    End Sub
+    'New ################
+    Public Sub Get_CloudTblLogin()
+        Dim qry As String = "Select AID,UserName,PWD,ps_EdSale From TblLogin Where rKey = '" + RegKey + "'"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblLogin", "TblLogin", dt)
+    End Sub
+    Public Sub Get_CloudTblAccount()
+        Dim qry As String = "Select AID,UserName,Pwd,RegPhNo1,RegPhNo2,PrttStore as LoginType From TblAccount Where rKey = '" + RegKey + "'"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblAccount", "TblAccount", dt)
+    End Sub
+    Public Sub Get_CloudTblStore()
+        Dim qry As String = "Select AID,Store,StoreStd,StoreDate,StartVrNo,StartNum from TblStore As S Where rKey = '" + RegKey + "'"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblStore", "TblStore", dt)
+    End Sub
+    Public Sub Get_CloudTblAppSett()
+        'TblAppSett (Currency,NumSale,St_SaleInDis," &
+        '"St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer
+
+        Dim qry As String = "Select Currency,NumSale,St_SaleInDis,St_SalePPrice,St_StockQtyNoSale," &
+            "St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed," &
+            "St_TaxInclude,get_TaxPer from TblAppSett As S Where rKey = '" + RegKey + "'"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblAppSett", "TblAppSett", dt)
+    End Sub
+    Public Sub Get_CloudTblServices()
+        Dim qry As String = "Select SName,Max(UName) As UName,Max(Price) as Price From TblServices Where rKey = '" + RegKey + "' Group By SName"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
+    End Sub
+    Public Sub Get_CloudTblCurrency()
+        Dim qry As String = "Select Top(1) AID,Amt From TblCurrency Where rKey = '" + RegKey + "' Order By AID DESC"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblCurrency", "TblCurrency", dt)
+    End Sub
+    Public Sub Get_CloudTblSaleUnit()
+        Dim qry As String = "Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where rKey = '" + RegKey + "'"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        FillCopy_SqLite_Dt("Delete From TblSaleUnit", "TblSaleUnit", dt)
+    End Sub
 End Module

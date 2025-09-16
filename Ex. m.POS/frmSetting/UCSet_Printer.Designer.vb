@@ -22,245 +22,516 @@ Partial Class UCSet_Printer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.lblShopName = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.ChkPrintPrv = New System.Windows.Forms.CheckBox()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.chkPrinterLeft = New System.Windows.Forms.CheckBox()
-        Me.chkPrinterMiddle = New System.Windows.Forms.CheckBox()
         Me.Button4 = New System.Windows.Forms.Button()
-        Me.CboPVrSize = New System.Windows.Forms.ComboBox()
-        Me.cboPrinterName = New System.Windows.Forms.ComboBox()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.cbocPort = New System.Windows.Forms.ComboBox()
+        Me.Label7 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.cboComBRate = New System.Windows.Forms.ComboBox()
         Me.cboComPort = New System.Windows.Forms.ComboBox()
-        Me.GroupBox2.SuspendLayout()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.PicA4 = New System.Windows.Forms.PictureBox()
+        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
+        Me.GroupBox4 = New System.Windows.Forms.GroupBox()
+        Me.PicA5 = New System.Windows.Forms.PictureBox()
+        Me.OpenFileDialog2 = New System.Windows.Forms.OpenFileDialog()
+        Me.cboWeb = New System.Windows.Forms.ComboBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.grpDatabase = New System.Windows.Forms.GroupBox()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.btnWeb = New System.Windows.Forms.Button()
+        Me.OpenFileDialog3 = New System.Windows.Forms.OpenFileDialog()
+        Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
+        Me.chkOffUpd = New System.Windows.Forms.Button()
+        Me.GroupBox5 = New System.Windows.Forms.GroupBox()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.radSlipR = New System.Windows.Forms.RadioButton()
+        Me.radSlipM = New System.Windows.Forms.RadioButton()
+        Me.radSlipL = New System.Windows.Forms.RadioButton()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.PicSlip = New System.Windows.Forms.PictureBox()
+        Me.OpenFileDialog4 = New System.Windows.Forms.OpenFileDialog()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.btnStore = New System.Windows.Forms.PictureBox()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.GroupBox1.SuspendLayout()
+        Me.GroupBox3.SuspendLayout()
+        CType(Me.PicA4, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.GroupBox4.SuspendLayout()
+        CType(Me.PicA5, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.grpDatabase.SuspendLayout()
+        Me.GroupBox5.SuspendLayout()
+        CType(Me.PicSlip, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
-        '
-        'lblShopName
-        '
-        Me.lblShopName.AutoSize = True
-        Me.lblShopName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblShopName.Location = New System.Drawing.Point(4, 41)
-        Me.lblShopName.Name = "lblShopName"
-        Me.lblShopName.Size = New System.Drawing.Size(78, 33)
-        Me.lblShopName.TabIndex = 3297
-        Me.lblShopName.Text = "Setting"
-        '
-        'Panel1
-        '
-        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Panel1.Location = New System.Drawing.Point(3, 91)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1089, 2)
-        Me.Panel1.TabIndex = 3296
-        '
-        'ChkPrintPrv
-        '
-        Me.ChkPrintPrv.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.ChkPrintPrv.AutoSize = True
-        Me.ChkPrintPrv.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkPrintPrv.Location = New System.Drawing.Point(230, 361)
-        Me.ChkPrintPrv.Name = "ChkPrintPrv"
-        Me.ChkPrintPrv.Size = New System.Drawing.Size(111, 25)
-        Me.ChkPrintPrv.TabIndex = 3301
-        Me.ChkPrintPrv.Text = "Print Preview"
-        Me.ChkPrintPrv.UseVisualStyleBackColor = True
-        '
-        'GroupBox2
-        '
-        Me.GroupBox2.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.GroupBox2.Controls.Add(Me.chkPrinterLeft)
-        Me.GroupBox2.Controls.Add(Me.chkPrinterMiddle)
-        Me.GroupBox2.Location = New System.Drawing.Point(220, 295)
-        Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(327, 60)
-        Me.GroupBox2.TabIndex = 3300
-        Me.GroupBox2.TabStop = False
-        Me.GroupBox2.Text = "For Vr. A5"
-        '
-        'chkPrinterLeft
-        '
-        Me.chkPrinterLeft.AutoSize = True
-        Me.chkPrinterLeft.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrinterLeft.Location = New System.Drawing.Point(182, 24)
-        Me.chkPrinterLeft.Name = "chkPrinterLeft"
-        Me.chkPrinterLeft.Size = New System.Drawing.Size(140, 25)
-        Me.chkPrinterLeft.TabIndex = 49
-        Me.chkPrinterLeft.Text = "ဘေးဆွဲ (eg. Epson)"
-        Me.chkPrinterLeft.UseVisualStyleBackColor = True
-        '
-        'chkPrinterMiddle
-        '
-        Me.chkPrinterMiddle.AutoSize = True
-        Me.chkPrinterMiddle.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrinterMiddle.Location = New System.Drawing.Point(10, 24)
-        Me.chkPrinterMiddle.Name = "chkPrinterMiddle"
-        Me.chkPrinterMiddle.Size = New System.Drawing.Size(165, 25)
-        Me.chkPrinterMiddle.TabIndex = 48
-        Me.chkPrinterMiddle.Text = "အလယ်ဆွဲ (eg. Cannon)"
-        Me.chkPrinterMiddle.UseVisualStyleBackColor = True
         '
         'Button4
         '
         Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(402, 374)
+        Me.Button4.Location = New System.Drawing.Point(149, 383)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(145, 35)
         Me.Button4.TabIndex = 3298
         Me.Button4.Text = "Print Preview"
         Me.Button4.UseVisualStyleBackColor = False
         '
-        'CboPVrSize
-        '
-        Me.CboPVrSize.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.CboPVrSize.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.CboPVrSize.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.CboPVrSize.FormattingEnabled = True
-        Me.CboPVrSize.Items.AddRange(New Object() {"", "A4", "A5", "3 in Slip"})
-        Me.CboPVrSize.Location = New System.Drawing.Point(311, 252)
-        Me.CboPVrSize.Name = "CboPVrSize"
-        Me.CboPVrSize.Size = New System.Drawing.Size(236, 30)
-        Me.CboPVrSize.TabIndex = 3
-        '
-        'cboPrinterName
-        '
-        Me.cboPrinterName.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.cboPrinterName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboPrinterName.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboPrinterName.FormattingEnabled = True
-        Me.cboPrinterName.Location = New System.Drawing.Point(311, 215)
-        Me.cboPrinterName.Name = "cboPrinterName"
-        Me.cboPrinterName.Size = New System.Drawing.Size(236, 30)
-        Me.cboPrinterName.TabIndex = 1
-        '
-        'Label10
-        '
-        Me.Label10.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.Location = New System.Drawing.Point(216, 219)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(83, 22)
-        Me.Label10.TabIndex = 32
-        Me.Label10.Text = "Printer Name"
-        '
-        'Label14
-        '
-        Me.Label14.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label14.AutoSize = True
-        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label14.Location = New System.Drawing.Point(216, 256)
-        Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(85, 22)
-        Me.Label14.TabIndex = 34
-        Me.Label14.Text = "Voucher Type"
-        '
         'GroupBox1
         '
         Me.GroupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.GroupBox1.Controls.Add(Me.cbocPort)
+        Me.GroupBox1.Controls.Add(Me.Label7)
         Me.GroupBox1.Controls.Add(Me.Label4)
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Controls.Add(Me.cboComBRate)
         Me.GroupBox1.Controls.Add(Me.cboComPort)
-        Me.GroupBox1.Location = New System.Drawing.Point(571, 210)
+        Me.GroupBox1.Location = New System.Drawing.Point(9, 142)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(327, 70)
+        Me.GroupBox1.Size = New System.Drawing.Size(276, 132)
         Me.GroupBox1.TabIndex = 3301
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Customer Display Setting"
         '
+        'cbocPort
+        '
+        Me.cbocPort.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbocPort.FormattingEnabled = True
+        Me.cbocPort.Items.AddRange(New Object() {"1", "2", "3", "4", "5", "6"})
+        Me.cbocPort.Location = New System.Drawing.Point(91, 92)
+        Me.cbocPort.Name = "cbocPort"
+        Me.cbocPort.Size = New System.Drawing.Size(179, 34)
+        Me.cbocPort.TabIndex = 3307
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(7, 96)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(76, 26)
+        Me.Label7.TabIndex = 3306
+        Me.Label7.Text = "Com Port "
+        '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.Label4.Location = New System.Drawing.Point(150, 29)
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label4.Location = New System.Drawing.Point(7, 61)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(75, 22)
+        Me.Label4.Size = New System.Drawing.Size(82, 26)
         Me.Label4.TabIndex = 3304
-        Me.Label4.Text = "Buad Rate :"
+        Me.Label4.Text = "Buad Rate "
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.Label1.Location = New System.Drawing.Point(6, 29)
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(7, 26)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(69, 22)
+        Me.Label1.Size = New System.Drawing.Size(43, 26)
         Me.Label1.TabIndex = 3303
-        Me.Label1.Text = "Com Port :"
+        Me.Label1.Text = "Port "
         '
         'cboComBRate
         '
-        Me.cboComBRate.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboComBRate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboComBRate.FormattingEnabled = True
         Me.cboComBRate.Items.AddRange(New Object() {"2400", "9600"})
-        Me.cboComBRate.Location = New System.Drawing.Point(231, 25)
+        Me.cboComBRate.Location = New System.Drawing.Point(91, 57)
         Me.cboComBRate.Name = "cboComBRate"
-        Me.cboComBRate.Size = New System.Drawing.Size(90, 30)
+        Me.cboComBRate.Size = New System.Drawing.Size(179, 34)
         Me.cboComBRate.TabIndex = 3302
         '
         'cboComPort
         '
-        Me.cboComPort.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboComPort.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboComPort.FormattingEnabled = True
         Me.cboComPort.Items.AddRange(New Object() {"1", "2", "3", "4", "5", "6"})
-        Me.cboComPort.Location = New System.Drawing.Point(81, 25)
+        Me.cboComPort.Location = New System.Drawing.Point(91, 22)
         Me.cboComPort.Name = "cboComPort"
-        Me.cboComPort.Size = New System.Drawing.Size(62, 30)
+        Me.cboComPort.Size = New System.Drawing.Size(179, 34)
         Me.cboComPort.TabIndex = 2
+        '
+        'GroupBox3
+        '
+        Me.GroupBox3.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.GroupBox3.Controls.Add(Me.PicA4)
+        Me.GroupBox3.Location = New System.Drawing.Point(300, 108)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Size = New System.Drawing.Size(780, 172)
+        Me.GroupBox3.TabIndex = 3303
+        Me.GroupBox3.TabStop = False
+        Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.6 in x 1.4 in)"
+        '
+        'PicA4
+        '
+        Me.PicA4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PicA4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PicA4.Location = New System.Drawing.Point(8, 23)
+        Me.PicA4.Name = "PicA4"
+        Me.PicA4.Size = New System.Drawing.Size(760, 140)
+        Me.PicA4.TabIndex = 0
+        Me.PicA4.TabStop = False
+        '
+        'OpenFileDialog1
+        '
+        Me.OpenFileDialog1.FileName = "OpenFileDialog1"
+        '
+        'GroupBox4
+        '
+        Me.GroupBox4.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.GroupBox4.Controls.Add(Me.PicA5)
+        Me.GroupBox4.Location = New System.Drawing.Point(300, 307)
+        Me.GroupBox4.Name = "GroupBox4"
+        Me.GroupBox4.Size = New System.Drawing.Size(550, 165)
+        Me.GroupBox4.TabIndex = 3304
+        Me.GroupBox4.TabStop = False
+        Me.GroupBox4.Text = "for A5 voucher in Logo (Max Size 5.35 in x 1.3 in)"
+        '
+        'PicA5
+        '
+        Me.PicA5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PicA5.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PicA5.Location = New System.Drawing.Point(8, 23)
+        Me.PicA5.Name = "PicA5"
+        Me.PicA5.Size = New System.Drawing.Size(535, 130)
+        Me.PicA5.TabIndex = 0
+        Me.PicA5.TabStop = False
+        '
+        'OpenFileDialog2
+        '
+        Me.OpenFileDialog2.FileName = "OpenFileDialog1"
+        '
+        'cboWeb
+        '
+        Me.cboWeb.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.cboWeb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboWeb.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboWeb.FormattingEnabled = True
+        Me.cboWeb.Items.AddRange(New Object() {"default", "Firefox", "Chrome"})
+        Me.cboWeb.Location = New System.Drawing.Point(98, 100)
+        Me.cboWeb.Name = "cboWeb"
+        Me.cboWeb.Size = New System.Drawing.Size(185, 34)
+        Me.cboWeb.TabIndex = 3306
+        '
+        'Label2
+        '
+        Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(9, 103)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(79, 26)
+        Me.Label2.TabIndex = 3307
+        Me.Label2.Text = "IE Browser"
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(1055, 0)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(37, 37)
+        Me.PictureBox2.TabIndex = 3392
+        Me.PictureBox2.TabStop = False
+        '
+        'grpDatabase
+        '
+        Me.grpDatabase.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.grpDatabase.Controls.Add(Me.Button2)
+        Me.grpDatabase.Controls.Add(Me.Button1)
+        Me.grpDatabase.Controls.Add(Me.btnWeb)
+        Me.grpDatabase.Location = New System.Drawing.Point(300, 498)
+        Me.grpDatabase.Name = "grpDatabase"
+        Me.grpDatabase.Size = New System.Drawing.Size(436, 77)
+        Me.grpDatabase.TabIndex = 3393
+        Me.grpDatabase.TabStop = False
+        Me.grpDatabase.Text = "Database Setting"
+        '
+        'Button2
+        '
+        Me.Button2.BackColor = System.Drawing.Color.Red
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.White
+        Me.Button2.Location = New System.Drawing.Point(291, 27)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(131, 35)
+        Me.Button2.TabIndex = 3375
+        Me.Button2.Text = "Reset Database"
+        Me.Button2.UseVisualStyleBackColor = False
+        '
+        'Button1
+        '
+        Me.Button1.BackColor = System.Drawing.Color.Magenta
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.White
+        Me.Button1.Location = New System.Drawing.Point(145, 27)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(140, 35)
+        Me.Button1.TabIndex = 3374
+        Me.Button1.Text = "Restore Database"
+        Me.Button1.UseVisualStyleBackColor = False
+        '
+        'btnWeb
+        '
+        Me.btnWeb.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.btnWeb.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnWeb.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnWeb.ForeColor = System.Drawing.Color.White
+        Me.btnWeb.Location = New System.Drawing.Point(8, 27)
+        Me.btnWeb.Name = "btnWeb"
+        Me.btnWeb.Size = New System.Drawing.Size(131, 35)
+        Me.btnWeb.TabIndex = 3373
+        Me.btnWeb.Text = "Backup Database"
+        Me.btnWeb.UseVisualStyleBackColor = False
+        '
+        'OpenFileDialog3
+        '
+        Me.OpenFileDialog3.FileName = "OpenFileDialog1"
+        '
+        'chkOffUpd
+        '
+        Me.chkOffUpd.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.chkOffUpd.BackColor = System.Drawing.Color.Green
+        Me.chkOffUpd.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.chkOffUpd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkOffUpd.ForeColor = System.Drawing.Color.White
+        Me.chkOffUpd.Location = New System.Drawing.Point(744, 525)
+        Me.chkOffUpd.Name = "chkOffUpd"
+        Me.chkOffUpd.Size = New System.Drawing.Size(338, 35)
+        Me.chkOffUpd.TabIndex = 3376
+        Me.chkOffUpd.Text = "Check Update (Internet ရနေဖို့လိုအပ်ပါသည်)"
+        Me.chkOffUpd.UseVisualStyleBackColor = False
+        '
+        'GroupBox5
+        '
+        Me.GroupBox5.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.GroupBox5.Controls.Add(Me.Label6)
+        Me.GroupBox5.Controls.Add(Me.radSlipR)
+        Me.GroupBox5.Controls.Add(Me.radSlipM)
+        Me.GroupBox5.Controls.Add(Me.radSlipL)
+        Me.GroupBox5.Controls.Add(Me.Label5)
+        Me.GroupBox5.Controls.Add(Me.PicSlip)
+        Me.GroupBox5.Location = New System.Drawing.Point(866, 308)
+        Me.GroupBox5.Name = "GroupBox5"
+        Me.GroupBox5.Size = New System.Drawing.Size(210, 164)
+        Me.GroupBox5.TabIndex = 3396
+        Me.GroupBox5.TabStop = False
+        Me.GroupBox5.Text = "for 3in, 2in Slip"
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label6.Location = New System.Drawing.Point(4, 138)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(111, 21)
+        Me.Label6.TabIndex = 5
+        Me.Label6.Text = "Logo Size 1 in x 1in."
+        '
+        'radSlipR
+        '
+        Me.radSlipR.AutoSize = True
+        Me.radSlipR.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.radSlipR.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.radSlipR.Location = New System.Drawing.Point(119, 110)
+        Me.radSlipR.Name = "radSlipR"
+        Me.radSlipR.Size = New System.Drawing.Size(64, 30)
+        Me.radSlipR.TabIndex = 4
+        Me.radSlipR.Text = "Right"
+        Me.radSlipR.UseVisualStyleBackColor = True
+        '
+        'radSlipM
+        '
+        Me.radSlipM.AutoSize = True
+        Me.radSlipM.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.radSlipM.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.radSlipM.Location = New System.Drawing.Point(119, 75)
+        Me.radSlipM.Name = "radSlipM"
+        Me.radSlipM.Size = New System.Drawing.Size(72, 30)
+        Me.radSlipM.TabIndex = 3
+        Me.radSlipM.Text = "Middle"
+        Me.radSlipM.UseVisualStyleBackColor = True
+        '
+        'radSlipL
+        '
+        Me.radSlipL.AutoSize = True
+        Me.radSlipL.Checked = True
+        Me.radSlipL.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.radSlipL.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.radSlipL.Location = New System.Drawing.Point(119, 41)
+        Me.radSlipL.Name = "radSlipL"
+        Me.radSlipL.Size = New System.Drawing.Size(53, 30)
+        Me.radSlipL.TabIndex = 2
+        Me.radSlipL.TabStop = True
+        Me.radSlipL.Text = "Left"
+        Me.radSlipL.UseVisualStyleBackColor = True
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label5.Location = New System.Drawing.Point(110, 16)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(99, 26)
+        Me.Label5.TabIndex = 1
+        Me.Label5.Text = "Logo Position"
+        '
+        'PicSlip
+        '
+        Me.PicSlip.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PicSlip.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PicSlip.Location = New System.Drawing.Point(8, 23)
+        Me.PicSlip.Name = "PicSlip"
+        Me.PicSlip.Size = New System.Drawing.Size(100, 100)
+        Me.PicSlip.TabIndex = 0
+        Me.PicSlip.TabStop = False
+        '
+        'OpenFileDialog4
+        '
+        Me.OpenFileDialog4.FileName = "OpenFileDialog1"
+        '
+        'Label8
+        '
+        Me.Label8.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label8.Location = New System.Drawing.Point(3, 293)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(257, 26)
+        Me.Label8.TabIndex = 3492
+        Me.Label8.Text = "ဘောက်ချာပိုင်းအချက်အလက်များထည့်ရန်"
+        '
+        'btnStore
+        '
+        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStore.Location = New System.Drawing.Point(266, 293)
+        Me.btnStore.Name = "btnStore"
+        Me.btnStore.Size = New System.Drawing.Size(30, 30)
+        Me.btnStore.TabIndex = 3491
+        Me.btnStore.TabStop = False
+        '
+        'Label11
+        '
+        Me.Label11.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label11.AutoSize = True
+        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label11.Location = New System.Drawing.Point(3, 331)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(217, 26)
+        Me.Label11.TabIndex = 3494
+        Me.Label11.Text = "Printer အချက်အလက်များထည့်ရန်"
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(266, 331)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3493
+        Me.PictureBox1.TabStop = False
         '
         'UCSet_Printer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Label11)
+        Me.Controls.Add(Me.PictureBox1)
+        Me.Controls.Add(Me.Label8)
+        Me.Controls.Add(Me.btnStore)
+        Me.Controls.Add(Me.GroupBox5)
+        Me.Controls.Add(Me.chkOffUpd)
+        Me.Controls.Add(Me.grpDatabase)
+        Me.Controls.Add(Me.PictureBox2)
+        Me.Controls.Add(Me.cboWeb)
+        Me.Controls.Add(Me.Label2)
+        Me.Controls.Add(Me.GroupBox4)
+        Me.Controls.Add(Me.GroupBox3)
         Me.Controls.Add(Me.GroupBox1)
-        Me.Controls.Add(Me.CboPVrSize)
-        Me.Controls.Add(Me.ChkPrintPrv)
-        Me.Controls.Add(Me.cboPrinterName)
-        Me.Controls.Add(Me.Label10)
-        Me.Controls.Add(Me.GroupBox2)
-        Me.Controls.Add(Me.Label14)
         Me.Controls.Add(Me.Button4)
-        Me.Controls.Add(Me.lblShopName)
-        Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCSet_Printer"
         Me.Size = New System.Drawing.Size(1092, 612)
-        Me.GroupBox2.ResumeLayout(False)
-        Me.GroupBox2.PerformLayout()
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
+        Me.GroupBox3.ResumeLayout(False)
+        CType(Me.PicA4, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.GroupBox4.ResumeLayout(False)
+        CType(Me.PicA5, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.grpDatabase.ResumeLayout(False)
+        Me.GroupBox5.ResumeLayout(False)
+        Me.GroupBox5.PerformLayout()
+        CType(Me.PicSlip, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents lblShopName As Label
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents ChkPrintPrv As CheckBox
-    Friend WithEvents GroupBox2 As GroupBox
-    Friend WithEvents chkPrinterLeft As CheckBox
-    Friend WithEvents chkPrinterMiddle As CheckBox
     Friend WithEvents Button4 As Button
-    Friend WithEvents CboPVrSize As ComboBox
-    Friend WithEvents cboPrinterName As ComboBox
-    Friend WithEvents Label10 As Label
-    Friend WithEvents Label14 As Label
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents cboComBRate As ComboBox
     Friend WithEvents cboComPort As ComboBox
     Friend WithEvents Label4 As Label
     Friend WithEvents Label1 As Label
+    Friend WithEvents GroupBox3 As GroupBox
+    Friend WithEvents PicA4 As PictureBox
+    Friend WithEvents OpenFileDialog1 As OpenFileDialog
+    Friend WithEvents GroupBox4 As GroupBox
+    Friend WithEvents PicA5 As PictureBox
+    Friend WithEvents OpenFileDialog2 As OpenFileDialog
+    Friend WithEvents cboWeb As ComboBox
+    Friend WithEvents Label2 As Label
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents grpDatabase As GroupBox
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button1 As Button
+    Friend WithEvents btnWeb As Button
+    Friend WithEvents OpenFileDialog3 As OpenFileDialog
+    Friend WithEvents SaveFileDialog1 As SaveFileDialog
+    Friend WithEvents chkOffUpd As Button
+    Friend WithEvents GroupBox5 As GroupBox
+    Friend WithEvents Label6 As Label
+    Friend WithEvents radSlipR As RadioButton
+    Friend WithEvents radSlipM As RadioButton
+    Friend WithEvents radSlipL As RadioButton
+    Friend WithEvents Label5 As Label
+    Friend WithEvents PicSlip As PictureBox
+    Friend WithEvents OpenFileDialog4 As OpenFileDialog
+    Friend WithEvents cbocPort As ComboBox
+    Friend WithEvents Label7 As Label
+    Friend WithEvents Label8 As Label
+    Friend WithEvents btnStore As PictureBox
+    Friend WithEvents Label11 As Label
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

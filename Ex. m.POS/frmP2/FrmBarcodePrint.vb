@@ -2,6 +2,9 @@
 Imports System.Data
 Imports System.IO
 Imports System.Drawing.Printing
+Imports Seagull.BarTender.Print
+Imports System.Runtime.InteropServices
+
 Public Class FrmBarcodePrint
     Private JfyPtr As Double = 0
     Dim StatusA5 As Boolean
@@ -14,11 +17,25 @@ Public Class FrmBarcodePrint
     Dim RowStateStatus As Boolean = False
     Dim b As BarcodeLib.Barcode = New BarcodeLib.Barcode()
     Dim T As BarcodeLib.TYPE = BarcodeLib.TYPE.UNSPECIFIED
+
 #End Region
 
 #Region "Event"
+    Private Sub LoadPrinter()
+        cboBtPrinter.Items.Clear()
+        cboBtPrinter.Items.Add("")
+
+        cboPrinter.Items.Clear()
+        cboPrinter.Items.Add("")
+        For Each printer In System.Drawing.Printing.PrinterSettings.InstalledPrinters
+            Dim St As String = (printer.ToString)
+            cboPrinter.Items.Add(printer)
+            cboBtPrinter.Items.Add(printer)
+        Next
+    End Sub
 
     Private Sub FrmPrint_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        LoadPrinter()
         cboEncodeType.Text = "Code 93"
         T = BarcodeLib.TYPE.CODE39
 
@@ -29,6 +46,20 @@ Public Class FrmBarcodePrint
         MenuStrip1.Items.Clear()
         MenuStrip1.Items.Add("DELETE (ဖျက်ရန်)", Nothing, New EventHandler(AddressOf DeleteRItem))
         MenuStrip1.Hide()
+
+        GetConfig()
+        'ReadUnit()
+        cboBRow.SelectedIndex = 2
+        '"C:\1.MyWork\Current Work\Mobile POS\Ex. m.POS(+ Bank Acc)\Ex. m.POS(15-7-2022)\Ex. m.POS\bin\Debug\Sample2016A.btw"
+        Dim bLoc As String = Application.StartupPath & "\Sample2016A.btw"
+        'Dim fileLoc As String = Application.StartupPath & "\BkRegConfig.ini"
+        Dim fs As FileStream = Nothing
+        If (File.Exists(bLoc)) Then
+            txtBtLoc.Text = bLoc
+        Else
+            txtBtLoc.Text = ""
+        End If
+
     End Sub
     Private Sub DeleteRItem()
         MenuStrip1.Hide()
@@ -70,53 +101,7 @@ Public Class FrmBarcodePrint
 
         End Try
     End Sub
-    Private Sub btnOK_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnOK.Click
-        'Try
-        DataGridView1.Rows.Clear()
-        Dim Total As Integer = 0
-        If dgvHeader.Rows.Count > 1 Then
-            For Row As Integer = 0 To dgvHeader.RowCount - 2
-                ADD_DGV_Qty(ChangeNumber(dgvHeader.Rows(Row).Cells("Qty").Value.ToString), dgvHeader.Rows(Row).Cells(0).Value.ToString, dgvHeader.Rows(Row).Cells(2).Value.ToString, dgvHeader.Rows(Row).Cells(3).Value.ToString)
-            Next
-        End If
-        ToPrintBouchar(GetRoc())
 
-    End Sub
-
-
-    Private Sub btnPrint_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnPrint.Click
-        Try
-            '  FrmReportViewer.ShowDialog()
-            ToPrintBouchar(GetRoc())
-        Catch ex As Exception
-            MessageBox.Show(ex.Message, "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
-    End Sub
-
-    Private Sub btnClear_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnClear.Click
-        Me.dgvHeader.Rows.Clear()
-        'dtReport.Clear()
-        PicBarcode.Image = Nothing
-        cboEncodeType.Text = "Code 39"
-        b.ForeColor = Color.Black
-        b.BackColor = Color.White
-        dgvDetail.DataSource = Nothing ' dtReport
-        T = BarcodeLib.TYPE.CODE39
-    End Sub
-
-    Private Sub btnForeColor_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
-        Dim CDialog As ColorDialog = New ColorDialog()
-        If CDialog.ShowDialog() = Windows.Forms.DialogResult.OK Then
-            Me.b.ForeColor = CDialog.Color
-        End If
-    End Sub
-
-    Private Sub btnBackColor_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
-        Dim CDialog As ColorDialog = New ColorDialog()
-        If CDialog.ShowDialog() = Windows.Forms.DialogResult.OK Then
-            Me.b.BackColor = CDialog.Color
-        End If
-    End Sub
 
 #End Region
 
@@ -331,6 +316,7 @@ Public Class FrmBarcodePrint
         ps.Margins.Left = 0
         ps.Margins.Right = 0
         PrintDocument1.DefaultPageSettings = ps
+        PrintDocument1.PrinterSettings.PrinterName = cboPrinter.Text ' "Xprinter XP-D4601B"
 
         StatusA5 = False
         rowc = DataGridView1.RowCount - 2
@@ -345,29 +331,17 @@ Public Class FrmBarcodePrint
         For i As Integer = 0 To lop - 1
             If i = lop - 1 Then StatusA5 = True
             StatusA5Pn = i * (70)
-            '      For j As Integer = 1 To num
-            '   If Prw = True Then
             PrintPreviewDialog1.Document = PrintDocument1
             PrintPreviewDialog1.WindowState = FormWindowState.Maximized
             PrintPreviewDialog1.ShowDialog()
-            'Else
-            '    pdoc.Print()
-            'End If
-            'Next
         Next
-
-        'Me.PrintPreviewDialog1.Document = Me.PrintDocument1
-        'Me.PrintPreviewDialog1.WindowState = FormWindowState.Maximized
-        'Me.PrintPreviewDialog1.ShowDialog()
     End Sub
     Private Function GetRoc() As Integer
         Dim Total As Integer = 0
         If dgvHeader.Rows.Count > 1 Then
-
             For Row As Integer = 0 To dgvHeader.RowCount - 1
                 Total += dgvHeader.Rows(Row).Cells("Qty").Value
             Next
-            '       Me.Fun_CreateDataTable(Total - 1)
         End If
         Return ((Total - 1) / 5) + 1
     End Function
@@ -388,12 +362,10 @@ Public Class FrmBarcodePrint
         Dim StrArray(Count - 2) As String
         Dim StrName(Count - 2) As String
         Dim StrItem(Count - 2) As String
-        '   Dim Count As Integer = DataGridView1.RowCount
         Dim RowIndex As Integer = 0
         For i As Integer = 1 + StatusA5Pn To Count - 1
             'For I As Integer = 0 To Count - 2
             If DataGridView1.Rows(i - 1).Cells(1).Value.ToString <> Nothing And DataGridView1.Rows(i - 1).Cells(1).Value <> 0 Then
-                '    For J As Integer = 0 To dgvHeader.Rows(I).Cells("Qty").Value - 1
                 StrArray(RowIndex) = DataGridView1.Rows(i - 1).Cells(0).Value.ToString()
                 If (DataGridView1.Rows(i - 1).Cells(2).Value.ToString <> "") Then
                     StrName(RowIndex) = DataGridView1.Rows(i - 1).Cells(2).Value.ToString()
@@ -489,11 +461,12 @@ Public Class FrmBarcodePrint
     Private Sub Button9_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Button9.Click
         JfyPtr = ChangeNumber(txtCry.Text)
         Config_JustifyPrinter = JfyPtr
-        'FrmAppControl.DB_Update("JustifyPrinter", JfyPtr)
-        Dim IniFileConfig As New IniFile
-        IniFileConfig.Load(Application.StartupPath & "\Config.ini")
-        IniFileConfig.SetKeyValue("CONFIG", "JustifyPrinter", Config_JustifyPrinter)
-        IniFileConfig.Save(Application.StartupPath & "\Config.ini")
+        ConfigUpdate()
+        'GrantAccess(Application.StartupPath & "\Config.ini")
+        'Dim IniFileConfig As New IniFile
+        'IniFileConfig.Load(Application.StartupPath & "\Config.ini")
+        'IniFileConfig.SetKeyValue("CONFIG", "JustifyPrinter", Config_JustifyPrinter)
+        'IniFileConfig.Save(Application.StartupPath & "\Config.ini")
         MsgBox("Update Complete")
     End Sub
 
@@ -502,7 +475,7 @@ Public Class FrmBarcodePrint
             Case Keys.Enter
                 'SELECT TOP (200) AID, Barcode, StockName, Catg, Qty, SPrice1, SPrice2, Reorder, Store, rKey, SPrice3, SPrice4, DSP1, DSP2, DSP3, DSP4, UName, FSPrice1, FSPrice2, FSPrice3, FSPrice4, CrStd, D1, D2, D3, D4, PkSale1, PkSale2, PkSale3, PkSale4, 
                 '     From TblStock
-                Dim sql As String = "SELECT StockName,SPrice1,Qty FROM TblStock WHERE Barcode = N'" & txtBarcode.Text & "'" ' and Station = N'" & CboStation.Text & "'"
+                Dim sql As String = "SELECT StockName,SPrice1,Qty FROM TblStock WHERE Barcode = N'" & txtBarcode.Text & "' and rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
                 Dim da As SqlDataAdapter
                 Dim ds As New DataSet
                 da = New SqlDataAdapter(sql, conn)
@@ -554,5 +527,415 @@ Public Class FrmBarcodePrint
                     MsgBox("Fill Qty!")
                 End If
         End Select
+    End Sub
+
+
+    Private Sub ToPrintBoucharXP(ByVal rowc As Integer)
+        Dim J_Price As Integer = 0
+        If chkPrice.Checked = False Then J_Price = 10
+        PicBarcode.Width = bC_bWidth - 6
+        PicBarcode.Height = bC_bHeight - 50 + J_Price
+
+        Dim Add_row As Integer = 0
+        Dim m_row As Integer = rowc Mod bC_NumRwBcode
+        If m_row = 1 Then Add_row = 1
+        Dim P_hei As Double = (CInt(rowc / bC_NumRwBcode) + Add_row) * (bC_bHeight + bC_vMrgn) ' 83.3
+
+        Dim P_height As Double = P_hei '- 7.87
+        Dim a As New PaperSize("A4 (210 x 148 mm)", bC_LblPWidth, P_height) '827 299
+        a.Width = bC_LblPWidth
+        a.Height = P_height
+        Dim ps As New PageSettings
+        ps.PaperSize = a
+        ps.Landscape = False
+        ps.Margins.Top = 0
+        ps.Margins.Bottom = 0
+        ps.Margins.Left = 0
+        ps.Margins.Right = 0
+        PrintDocument2.DefaultPageSettings = ps
+        PrintDocument2.PrinterSettings.PrinterName = cboPrinter.Text ' "Xprinter XP-D4601B"
+        'PrintDocument2.Print()
+
+        PrintPreviewDialog2.Document = PrintDocument2
+        PrintPreviewDialog2.WindowState = FormWindowState.Maximized
+        PrintPreviewDialog2.ShowDialog()
+        dgvHeader.Rows.Clear()
+        DataGridView1.Rows.Clear()
+    End Sub
+    Private Sub PrintDocument2_PrintPage(ByVal sender As Object, ByVal e As System.Drawing.Printing.PrintPageEventArgs) Handles PrintDocument2.PrintPage
+
+        Dim CountLabel As Integer = 0
+        Dim Xx As Double = 0
+        Dim Yy As Double = bC_tMrgn '15
+
+        Dim Count As Integer = DataGridView1.RowCount ' ((DataGridView1.RowCount / 3) + 1)
+
+        Dim StrArray(Count - 2) As String
+        Dim StrName(Count - 2) As String
+        Dim StrItem(Count - 2) As String
+
+        Dim RowIndex As Integer = 0
+        For i As Integer = 1 To Count - 1
+            If DataGridView1.Rows(i - 1).Cells(1).Value.ToString <> Nothing And DataGridView1.Rows(i - 1).Cells(1).Value <> 0 Then
+                StrArray(RowIndex) = DataGridView1.Rows(i - 1).Cells(0).Value.ToString()
+                If (DataGridView1.Rows(i - 1).Cells(2).Value.ToString <> "") Then
+                    StrName(RowIndex) = DataGridView1.Rows(i - 1).Cells(2).Value.ToString()
+                    StrItem(RowIndex) = DataGridView1.Rows(i - 1).Cells(3).Value.ToString()
+                Else
+                    StrName(RowIndex) = ""
+                    StrItem(RowIndex) = ""
+                End If
+                RowIndex += 1
+            End If
+        Next
+        Dim AIndex As Integer = 0
+        Dim EncodeValue As String = ""
+        For ArrCount As Integer = 0 To Count - 2
+            If StrArray(AIndex) <> Nothing Then
+                Select Case cboEncodeType.Text
+                    Case "Standard 2 of 5"
+                        T = BarcodeLib.TYPE.Standard2of5
+                    Case "Code 39"
+                        T = BarcodeLib.TYPE.CODE39
+                    Case "Code 39 Extended"
+                        T = BarcodeLib.TYPE.CODE39Extended
+                    Case "Code 93"
+                        T = BarcodeLib.TYPE.CODE93
+                    Case "UPC-A"
+                        T = BarcodeLib.TYPE.UPCA
+                    Case "UPC-E"
+                        T = BarcodeLib.TYPE.UPCE
+                    Case "UPC 2 Digit Ext."
+                        T = BarcodeLib.TYPE.UPC_SUPPLEMENTAL_2DIGIT
+                    Case "EAN-13"
+                        T = BarcodeLib.TYPE.EAN13
+                    Case "UPC 5 Digit Ext."
+                        T = BarcodeLib.TYPE.UPC_SUPPLEMENTAL_5DIGIT
+                    Case "JAN-13"
+                        T = BarcodeLib.TYPE.JAN13
+                    Case "PostNet"
+                        T = BarcodeLib.TYPE.PostNet
+                    Case "Codabar"
+                        T = BarcodeLib.TYPE.Codabar
+                    Case "Bookland/ISBN"
+                        T = BarcodeLib.TYPE.BOOKLAND
+                    Case "Interleaved 2 of 5"
+                        T = BarcodeLib.TYPE.Interleaved2of5
+                    Case "ITF-14"
+                        T = BarcodeLib.TYPE.ITF14
+                    Case "EAN-8"
+                        T = BarcodeLib.TYPE.EAN8
+                    Case "Code11"
+                        T = BarcodeLib.TYPE.CODE11
+                    Case "Code128"
+                        T = BarcodeLib.TYPE.CODE128
+                    Case "Code128 - A"
+                        T = BarcodeLib.TYPE.CODE128A
+                    Case "Code128 - b"
+                        T = BarcodeLib.TYPE.CODE128B
+                    Case "Code128 - C"
+                        T = BarcodeLib.TYPE.CODE128C
+                    Case "LOGMARS"
+                        T = BarcodeLib.TYPE.LOGMARS
+                    Case "MSI"
+                        T = BarcodeLib.TYPE.MSI_Mod10
+                    Case "Telepen"
+                        T = BarcodeLib.TYPE.TELEPEN
+                    Case "FIM"
+                        T = BarcodeLib.TYPE.FIM
+                End Select
+                b.IncludeLabel = False
+
+                Dim J_Price As Integer = 0
+                If chkPrice.Checked = False Then J_Price = 10
+                PicBarcode.BackgroundImage = b.Encode(T, StrArray(AIndex), bC_bWidth - 6, bC_bHeight - 50 + J_Price) '25) '30
+                If (CountLabel Mod bC_NumRwBcode) = 0 Then
+                    Xx = bC_lMrgn
+                    If CountLabel >= bC_NumRwBcode Then
+                        Yy = Yy + bC_bHeight + bC_vMrgn
+                        'e.Graphics.DrawLine(Pens.Black, 0, CInt(Yy + bC_bHeight), Xp_w, CInt(Yy + bC_bHeight))
+                        'e.Graphics.DrawLine(Pens.Black, 0, CInt(Yy + bC_bHeight + bC_vMrgn), Xp_w, CInt(Yy + bC_bHeight + bC_vMrgn))
+                    End If
+                Else
+                    If CountLabel = 0 Then
+                        Xx = bC_lMrgn
+                    Else
+                        Xx = Xx + bC_bWidth + bC_hMrgn
+                    End If
+                End If
+                If chkPrice.Checked = True Then
+                    e.Graphics.DrawString("Price: " & StrName(AIndex), New Font("Pyidaungsu", 8, FontStyle.Bold), Brushes.Black, Xx, Yy) 'StrArray
+                End If
+                e.Graphics.DrawString(StrItem(AIndex), New Font("Pyidaungsu", 8, FontStyle.Regular), Brushes.Black, Xx, Yy + 10 - J_Price)
+                CountLabel = CountLabel + 1
+                e.Graphics.DrawImage(PicBarcode.BackgroundImage, (CInt(Xx) + 2), CInt(Yy) + 25 - J_Price, CInt(bC_bWidth) - 6, CInt(bC_bHeight) - 50 + J_Price)
+                e.Graphics.DrawString(StrArray(AIndex), New Font("Pyidaungsu", 8, FontStyle.Bold), Brushes.Black, Xx, Yy + 50)
+                AIndex = AIndex + 1
+            End If
+        Next
+    End Sub
+    Private Function GetRocXp() As Integer
+        Dim Total As Integer = 0
+        If dgvHeader.Rows.Count > 1 Then
+
+            For Row As Integer = 0 To dgvHeader.RowCount - 1
+                Total += dgvHeader.Rows(Row).Cells("Qty").Value
+            Next
+            '       Me.Fun_CreateDataTable(Total - 1)
+        End If
+        Return Total
+    End Function
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        If cboPrinter.Text = "" Then
+            MsgBox("Select printer name!")
+            Exit Sub
+        End If
+        bC_LblPWidth = ChangeNumber(txtPWidth.Text)
+        bC_NumRwBcode = ChangeNumber(txtNumBcode.Text)
+        bC_bWidth = ChangeNumber(txtBWidth.Text)
+        bC_bHeight = ChangeNumber(txtBHeight.Text)
+        bC_tMrgn = ChangeNumber(txtPTopMgrn.Text)
+        bC_lMrgn = ChangeNumber(txtPLMgrn.Text)
+        bC_hMrgn = ChangeNumber(txtHSpc.Text)
+        bC_vMrgn = ChangeNumber(txtVSpc.Text)
+
+        DataGridView1.Rows.Clear()
+        Dim Total As Integer = 0
+        If dgvHeader.Rows.Count > 1 Then
+            For Row As Integer = 0 To dgvHeader.RowCount - 2
+                ADD_DGV_Qty(ChangeNumber(dgvHeader.Rows(Row).Cells("Qty").Value.ToString), dgvHeader.Rows(Row).Cells(0).Value.ToString, dgvHeader.Rows(Row).Cells(2).Value.ToString, dgvHeader.Rows(Row).Cells(3).Value.ToString)
+            Next
+        End If
+        ToPrintBoucharXP(GetRocXp())
+        dgvHeader.Rows.Clear()
+        DataGridView1.Rows.Clear()
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        If cboPrinter.Text = "" Then
+            MsgBox("Select printer name!")
+            Exit Sub
+        End If
+        DataGridView1.Rows.Clear()
+        Dim Total As Integer = 0
+        If dgvHeader.Rows.Count > 1 Then
+            For Row As Integer = 0 To dgvHeader.RowCount - 2
+                ADD_DGV_Qty(ChangeNumber(dgvHeader.Rows(Row).Cells("Qty").Value.ToString), dgvHeader.Rows(Row).Cells(0).Value.ToString, dgvHeader.Rows(Row).Cells(2).Value.ToString, dgvHeader.Rows(Row).Cells(3).Value.ToString)
+            Next
+        End If
+        ToPrintBouchar(GetRoc())
+        dgvHeader.Rows.Clear()
+        DataGridView1.Rows.Clear()
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs)
+        Me.dgvHeader.Rows.Clear()
+        'dtReport.Clear()
+        PicBarcode.Image = Nothing
+        cboEncodeType.Text = "Code 39"
+        b.ForeColor = Color.Black
+        b.BackColor = Color.White
+        dgvDetail.DataSource = Nothing ' dtReport
+        T = BarcodeLib.TYPE.CODE39
+    End Sub
+
+    'Private Sub ReadUnit()
+
+    '    Chk_NewLine_ini("bC_NumRwBcode", "Config.ini", "3")
+    '    Chk_NewLine_ini("bC_LblPWidth", "Config.ini", "405")
+
+    '    Chk_NewLine_ini("bC_bWidth", "Config.ini", "126")
+    '    Chk_NewLine_ini("bC_bHeight", "Config.ini", "75")
+
+    '    Chk_NewLine_ini("bC_tMrgn", "Config.ini", "15")
+    '    Chk_NewLine_ini("bC_lMrgn", "Config.ini", "8")
+
+    '    Chk_NewLine_ini("bC_hMrgn", "Config.ini", "3")
+    '    Chk_NewLine_ini("bC_vMrgn", "Config.ini", "8.3")
+
+    '    Chk_NewLine_ini("bT_bWidth", "Config.ini", "126")
+    '    Chk_NewLine_ini("bT_MxBc", "Config.ini", "9")
+
+    '    Dim IniFileConfig As New IniFile
+    '    IniFileConfig.Load(Application.StartupPath & "\Config.ini")
+    '    bC_LblPWidth = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_LblPWidth ").Value)
+    '    bC_NumRwBcode = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_NumRwBcode").Value)
+
+    '    bC_bWidth = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_bWidth ").Value)
+    '    bC_bHeight = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_bHeight ").Value)
+
+    '    bC_tMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_tMrgn ").Value)
+    '    bC_lMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_lMrgn ").Value)
+
+    '    bC_hMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_hMrgn ").Value)
+    '    bC_vMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_vMrgn ").Value)
+
+    '    bT_bWidth = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bT_bWidth ").Value)
+    '    bT_MxBc = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bT_MxBc ").Value)
+
+    '    txtPWidth.Text = bC_LblPWidth
+    '    txtNumBcode.Text = bC_NumRwBcode
+    '    txtBWidth.Text = bC_bWidth
+    '    txtBHeight.Text = bC_bHeight
+    '    txtPTopMgrn.Text = bC_tMrgn
+    '    txtPLMgrn.Text = bC_lMrgn
+    '    txtHSpc.Text = bC_hMrgn
+    '    txtVSpc.Text = bC_vMrgn
+
+    '    txtBbWidth.Text = bT_bWidth
+    '    txtMaxBc.Text = bT_MxBc
+    'End Sub
+
+    Private Sub FrmBarcodePrint_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        ConfigUpdate()
+        'bC_LblPWidth = ChangeNumber(txtPWidth.Text)
+        'bC_NumRwBcode = ChangeNumber(txtNumBcode.Text)
+        'bC_bWidth = ChangeNumber(txtBWidth.Text)
+        'bC_bHeight = ChangeNumber(txtBHeight.Text)
+        'bC_tMrgn = ChangeNumber(txtPTopMgrn.Text)
+        'bC_lMrgn = ChangeNumber(txtPLMgrn.Text)
+        'bC_hMrgn = ChangeNumber(txtHSpc.Text)
+        'bC_vMrgn = ChangeNumber(txtVSpc.Text)
+        'bT_bWidth = ChangeNumber(txtBbWidth.Text)
+        'bT_MxBc = ChangeNumber(txtMaxBc.Text)
+        'Dim IniFileConfig As New IniFile
+        'IniFileConfig.Load(Application.StartupPath & "\Config.ini")
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_LblPWidth", bC_LblPWidth)
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_NumRwBcode", bC_NumRwBcode)
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_bWidth", bC_bWidth)
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_bHeight", bC_bHeight)
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_tMrgn", bC_tMrgn)
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_lMrgn", bC_lMrgn)
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_hMrgn", bC_hMrgn)
+        'IniFileConfig.SetKeyValue("CONFIG", "bC_vMrgn", bC_vMrgn)
+        'IniFileConfig.SetKeyValue("CONFIG", "bT_bWidth", bT_bWidth)
+        'IniFileConfig.SetKeyValue("CONFIG", "bT_MxBc", bT_MxBc)
+        'IniFileConfig.Save(Application.StartupPath & "\Config.ini")
+    End Sub
+    Private Function MeasureStringLgn(ByVal Str As String, ByVal StrSize As Integer, ByVal stringFont As Font) As String
+        If StrSize <= 0 Then
+            Return ""
+        End If
+        Dim stringWidth As Integer = 10000
+        Dim PlusYx As Integer = 0
+        Dim strNew As String = ""
+        Dim stringSize As New SizeF
+        Dim gk As Integer = 1
+
+        Dim g As Graphics = txtBbWidth.CreateGraphics()
+        'Dim sz As SizeF = g.MeasureString(...)
+
+        stringSize = g.MeasureString(Str, stringFont, stringWidth)
+
+        If stringSize.Width <= StrSize Then
+            Return Str
+        Else
+            While stringSize.Width > StrSize
+                strNew = Mid(Str, 1, Str.Count - gk)
+                stringSize = g.MeasureString(strNew, stringFont, stringWidth)
+                gk += 1
+            End While
+        End If
+
+        Return strNew
+    End Function
+    Private Sub Prt_Bartender()
+        Try
+            If dgvHeader.Rows.Count > 1 Then
+                Dim BRow As Integer = ChangeNumber(cboBRow.Text)
+                Using btEngine As New Engine(True)
+                    btEngine.Start()
+                    Dim btFormat As LabelFormatDocument = btEngine.Documents.Open(txtBtLoc.Text) '"C:\1.MyWork\Current Work\Mobile POS\Ex. m.POS(+ Bank Acc)\Ex. m.POS(15-7-2022)\Ex. m.POS\bin\Debug\Sample2016A.btw")
+                    Dim messages As Messages = Nothing
+                    Dim messageString As String = ""
+                    Dim result As Result
+                    If cboBtPrinter.SelectedItem IsNot Nothing Then
+                        btFormat.PrintSetup.PrinterName = cboBtPrinter.SelectedItem.ToString()
+                    End If
+                    'btFormat.PrintSetup.IdenticalCopiesOfLabel = 3
+                    Dim RowIndex As Integer = 0
+                    For i As Integer = 0 To dgvHeader.RowCount - 2
+                        If dgvHeader.Rows(i).Cells(1).Value.ToString <> Nothing And dgvHeader.Rows(i).Cells(1).Value > 0 Then
+                            With dgvHeader.Rows(i)
+                                Dim bCode As String = .Cells(0).Value
+                                If bCode.Count <= 9 Then
+                                    Dim StkName As String = MeasureStringLgn(.Cells(3).Value.ToString, bT_bWidth - 20, Ft9)
+                                    btFormat.SubStrings("BCode").Value = bCode '.Cells(0).Value
+                                    If chkPrice.Checked = True Then
+                                        btFormat.SubStrings("Price").Value = "Price: " & .Cells(2).Value
+                                    Else
+                                        btFormat.SubStrings("Price").Value = ""
+                                    End If
+                                    btFormat.SubStrings("StkName").Value = StkName ' .Cells(3).Value
+                                    Dim tpQty As Integer = ChangeNumber(.Cells(1).Value.ToString)
+                                    If ChkBtLabel.Checked = True And BRow > 1 Then
+                                        Dim ad_2 As Integer = tpQty Mod BRow '3
+                                        Select Case ad_2
+                                            Case 1
+                                                tpQty += 2
+                                            Case 2
+                                                tpQty += 1
+                                        End Select
+                                        btFormat.PrintSetup.IdenticalCopiesOfLabel = tpQty
+                                    Else
+                                        btFormat.PrintSetup.IdenticalCopiesOfLabel = tpQty
+                                    End If
+
+                                    result = btFormat.Print("PrintJob1")
+                                End If
+                            End With
+                        End If
+                    Next
+                    btFormat.Close(SaveOptions.DoNotSaveChanges)
+                    btEngine.Stop(SaveOptions.SaveChanges)
+                End Using
+            End If
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        If cboBtPrinter.Text = "" Then
+            MsgBox("Select Printer!")
+            Exit Sub
+        End If
+        If txtBtLoc.Text = "" Then
+            MsgBox("Select Tamplate!")
+            Exit Sub
+        End If
+        'Dim bLoc As String = Application.StartupPath & "\Sample2016A.btw"
+        'Dim fileLoc As String = Application.StartupPath & "\BkRegConfig.ini"
+        bT_bWidth = ChangeNumber(txtBbWidth.Text)
+        bT_MxBc = ChangeNumber(txtMaxBc.Text)
+        If bT_MxBc < 1 Then
+            MsgBox("Invalid Max Barcode Character!")
+            Exit Sub
+        End If
+        Dim fs As FileStream = Nothing
+        If (File.Exists(txtBtLoc.Text)) Then
+
+        Else
+            MsgBox("Invalid Tamplate path!")
+            Exit Sub
+        End If
+
+        Prt_Bartender()
+        dgvHeader.Rows.Clear()
+        DataGridView1.Rows.Clear()
+    End Sub
+
+    Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
+        OpenFileDialog1.Filter = "Bartender files(*.btw)|*.btw"
+        If OpenFileDialog1.ShowDialog() = DialogResult.OK Then
+            'PictureBox1.BackgroundImage = System.Drawing.Image.FromFile(OpenFileDialog1.FileName)
+            txtBtLoc.Text = OpenFileDialog1.FileName.ToString
+        End If
+    End Sub
+
+    Private Sub GroupBox8_Enter(sender As Object, e As EventArgs) Handles GroupBox8.Enter
+
     End Sub
 End Class

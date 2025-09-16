@@ -1,0 +1,302 @@
+﻿Imports System.Data.SqlClient
+Imports System.Reflection.Emit
+
+Public Class FrmSaYanForFixedAst
+    Public OAID As Integer
+    Public OName As String
+    Private Sub DgvDesign2(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
+
+    Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        OName = ""
+        OAID = 0
+        txtCashAccount.Text = LoginCashAccount
+
+        CashAccount_Table = sp_getCashAccountCashBankAmount()
+        cboCashBank.DataSource = CashAccount_Table
+        cboCashBank.DisplayMember = "Account"
+
+        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
+        'Dim R As DataRow = bTable.NewRow
+        'R("Account") = ""
+        'bTable.Rows.InsertAt(R, 0)
+        'cboCashBank.DataSource = bTable
+        'cboCashBank.DisplayMember = "Account"
+
+        DgvDesign2(DgvRow)
+        loadToday()
+
+        MenuStrip1.Font = Ft11
+        MenuStrip1.ForeColor = Color.White
+        MenuStrip1.Items.Clear()
+        MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
+        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
+        MenuStrip1.Hide()
+
+        LoadAbt()
+    End Sub
+    Private Sub Dele()
+        MenuStrip1.Hide()
+        Try
+            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+            If aid <> "" Then
+                Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+                Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+                Dim dAmt As Double = cash
+                Dim cb As String = "CASH"
+                If bank > 0 Then
+                    cb = "BANK"
+                    dAmt = bank
+                End If
+                Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
+                d = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
+                If CreateTBL(d) Then
+
+                    DgvRow.Rows.Remove(DgvRow.CurrentRow)
+                    MsgBox("Delete complete!")
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub Edit()
+        MenuStrip1.Hide()
+        Try
+            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+            Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+            Dim cb As String = "CASH"
+            Dim qy_ As String = "OutAmt"
+            If aid <> "" Then
+                With FrmEditInCashAccount
+                    If bank > 0 Then
+                        cb = "BANK"
+                        qy_ = "OutAmt_b"
+                        .txtAmt.Text = Tp(bank)
+                    Else
+                        .txtAmt.Text = Tp(cash)
+                    End If
+                    .ShowDialog()
+                    Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
+                    Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
+                    ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
+                    If CreateTBL(ed_) Then
+                        loadToday()
+                        MsgBox("Update complete!")
+                        txtClrs()
+                        cboCashBank.SelectedText = 0
+                    End If
+                End With
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub loadToday()
+        Try
+            Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
+                "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'OutSyFixed' and isSYFixedUsed = '0'"
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(Sq_, conn)
+            da.Fill(ds, "E")
+            With DgvRow
+                .DataSource = Nothing
+                If ds.Tables("E").Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 4
+                    .Columns(0).DataPropertyName = "bankName"
+                    .Columns(1).DataPropertyName = "OutAmt"
+                    .Columns(2).DataPropertyName = "OutAmt_b"
+                    .Columns(3).DataPropertyName = "AID"
+                    Dim R As DataRow = ds.Tables("E").NewRow
+                    Dim r1 As Double = ds.Tables("E").Compute("SUM(OutAmt)", "")
+                    Dim r2 As Double = ds.Tables("E").Compute("SUM(OutAmt_b)", "")
+                    R("bankName") = "Total"
+                    R("OutAmt") = r1
+                    R("OutAmt_b") = r2
+                    ds.Tables("E").Rows.Add(R)
+                    .DataSource = ds.Tables("E")
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                End If
+            End With
+
+        Catch ex As Exception
+            MsgBox("message: " & ex.Message)
+        End Try
+    End Sub
+    Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
+        If cboCashBank.Text <> "" Then
+            '            Dim Opmz As String = "SELECT    CASE  WHEN ISNULL(Acc.isBank, 0) = 1 THEN Bal.InAmt_B - Bal.OutAmt_B    ELSE Bal.InAmt - Bal.OutAmt END AS blc
+            'FROM (SELECT SUM(InAmt_B) AS InAmt_B,SUM(OutAmt_B) AS OutAmt_B,SUM(InAmt)  AS InAmt,SUM(OutAmt)  AS OutAmt   FROM TblBalance  WHERE rKey = '" & RegKey & "' 
+            '      AND CashAccount = N'" & txtCashAccount.Text & "'   AND bankName = N'" & cboCashBank.Text & "') Bal CROSS APPLY (SELECT TOP (1) isBank FROM TblCA_Account
+            '    WHERE rKey = '" & RegKey & "' AND Account = N'" & cboCashBank.Text & "' AND CA_AID = (SELECT AID  FROM TblCashAccount  WHERE rKey = '" & RegKey & "' 
+            '              AND CashAccount = N'" & txtCashAccount.Text & "'  AND Store = N'" & LoginStore & "')) Acc;"
+            '            Dim getBalance As Double = GetString_to_Double(Opmz)
+            Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
+                                        Where r.Field(Of String)("Account") = cboCashBank.Text
+                                        Select r.Field(Of Double)("Amt")).FirstOrDefault()
+            txtOBalance.Text = Tp(getBalance)
+        Else
+            txtOBalance.Text = "0"
+        End If
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        DoAction()
+    End Sub
+    Private Sub DoAction()
+        If txtCashAccount.Text = "" Then
+            MsgBox("invalid your cash account!")
+            Exit Sub
+        End If
+        If cboCashBank.Text = "" Then
+            MsgBox("invalid account!")
+            Exit Sub
+        End If
+        Dim Amt As Double = ChangeNumber(txtOBalance.Text)
+        If Amt <= 0 Then
+            MsgBox("ငွေမလုံလောက်ပါ။")
+            Exit Sub
+        End If
+        If OAID = 0 Then
+            MsgBox("အမည် ရွေးချယ်ပါ။")
+            Exit Sub
+        End If
+        Dim TranAmt As String = ChangeNumber(txtAmount.Text)
+        If TranAmt <= 0 Then
+            MsgBox("Invalid amount")
+            Exit Sub
+        End If
+        If Amt < TranAmt Then
+            MsgBox("လက်ကျန်ငွေ မလုံလောက်ပါ။")
+            Exit Sub
+        End If
+        'Dim abt1 As String = "To: CA. " & txtToCAccount.Text & ", CASH/BANK: " & txtToAccount.Text & "."
+        Dim abt As String = UnUsedRemove(cboAbout.Text)
+        Dim rmk As String = UnUsedRemove(txtRemark.Text)
+        Dim qy_ As String = "OutAmt"
+        'Dim qy_in As String = "InAmt"
+        If cboCashBank.Text <> "CASH" Then
+            qy_ = "OutAmt_b"
+            'qy_in = "InAmt_b"
+        End If
+
+        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,OAID,Title) values (" &
+  "N'ပုံသေပိုင်အတွက်စရံပေး','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
+"',N'" & txtCashAccount.Text & "','OutSyFixed',N'" & rmk & "','" & OAID & "',N'ပုံသေပိုင်အတွက်စရံပေး');"
+        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
+        If CreateTBL(sq) = True Then
+            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "' and Type = 'OutSyFixed'")
+            If Dr.Length = 0 Then
+                Dim R As DataRow = ExpenseTitle_Table.NewRow
+                R("Abt") = abt
+                R("Type") = "OutSyFixed"
+                ExpenseTitle_Table.Rows.InsertAt(R, 0)
+            End If
+            LoadAbt()
+            cboCashBank.SelectedIndex = 0
+            txtClrs()
+            MsgBox("Save complete!")
+            loadToday()
+        End If
+    End Sub
+    Private Sub LoadAbt()
+        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'OutSyFixed'")
+        Dim New_Dt As DataTable
+        If rows.Length > 0 Then
+            New_Dt = rows.CopyToDataTable()
+            cboAbout.DataSource = New_Dt
+            cboAbout.DisplayMember = "Abt"
+        End If
+    End Sub
+    Private Sub txtClrs()
+        OName = ""
+        OAID = 0
+        txtOName.Text = ""
+        txtAmtIn.Text = ""
+        txtRemark.Text = ""
+        txtAmount.Text = ""
+        cboAbout.Text = ""
+        txtOBalance.Text = ""
+        cboCashBank.SelectedIndex = 0
+    End Sub
+    Private Sub txtAmount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAmount.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                DoAction()
+        End Select
+    End Sub
+    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
+        MenuStrip1.Hide()
+    End Sub
+    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
+        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+    Private Sub DGPurchase_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvRow.MouseClick
+        Try
+            If DgvRow.Rows.Count > 0 Then
+                Dim hitTestInfo As DataGridView.HitTestInfo
+                Dim RIndex As Integer = DgvRow.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+                Dim IndexRow As Integer
+                If RIndex > 0 Then
+                    For i As Integer = 0 To RIndex - 1
+                        IndexRow = DgvRow.CurrentRow.Index
+                    Next
+                End If
+                If (e.Button = Windows.Forms.MouseButtons.Right) Then
+                    hitTestInfo = DgvRow.HitTest(e.X, e.Y)
+                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+                        MenuStrip1.Location = New Point(e.X, e.Y + 250)
+                        MenuStrip1.Show()
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
+        OAID = 0
+        OName = ""
+        FrmOtherUserList.ShowDialog()
+        txtOName.Text = OName
+        If OAID > 0 Then
+            CalculateB()
+        End If
+    End Sub
+    Private Sub CalculateB()
+        Dim Q As String = "(SelectSum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
+        Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
+        Dim Amt As Double = GetString_to_Double(qry)
+        If Amt > 0 Then
+            txtAmtIn.Text = Tp(Amt)
+            Label9.Text = "စုစုပေါင်းရရန်ကျန်"
+        Else
+            txtAmtIn.Text = Tp((-1) * Amt)
+            Label9.Text = "စုစုပေါင်းပေးရန်ကျန်"
+        End If
+    End Sub
+End Class
+

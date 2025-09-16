@@ -22,81 +22,23 @@ Partial Class UCRptOut
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(UCRptOut))
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.DataGridView7 = New System.Windows.Forms.DataGridView()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.btnBuySale = New System.Windows.Forms.Button()
-        Me.btnSupCust = New System.Windows.Forms.Button()
-        Me.btnInOut = New System.Windows.Forms.Button()
-        Me.btnProfit = New System.Windows.Forms.Button()
-        CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.lblSale = New System.Windows.Forms.Label()
+        Me.lblCredit = New System.Windows.Forms.Label()
+        Me.lblStock = New System.Windows.Forms.Label()
+        Me.lblProfit = New System.Windows.Forms.Label()
+        Me.imgProfit = New System.Windows.Forms.PictureBox()
+        Me.imgStock = New System.Windows.Forms.PictureBox()
+        Me.imgCredit = New System.Windows.Forms.PictureBox()
+        Me.imgSale = New System.Windows.Forms.PictureBox()
+        Me.btnOption = New System.Windows.Forms.PictureBox()
+        CType(Me.imgProfit, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.imgStock, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.imgCredit, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.imgSale, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
-        '
-        'Panel1
-        '
-        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel1.BackColor = System.Drawing.Color.White
-        Me.Panel1.Location = New System.Drawing.Point(847, 10)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(3, 100)
-        Me.Panel1.TabIndex = 3249
-        '
-        'Panel2
-        '
-        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel2.BackColor = System.Drawing.Color.White
-        Me.Panel2.Location = New System.Drawing.Point(707, 10)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(3, 100)
-        Me.Panel2.TabIndex = 3248
-        '
-        'Panel4
-        '
-        Me.Panel4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel4.BackColor = System.Drawing.Color.White
-        Me.Panel4.Location = New System.Drawing.Point(1129, 10)
-        Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(3, 100)
-        Me.Panel4.TabIndex = 3245
-        '
-        'Panel3
-        '
-        Me.Panel3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel3.BackColor = System.Drawing.Color.White
-        Me.Panel3.Location = New System.Drawing.Point(989, 10)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(3, 100)
-        Me.Panel3.TabIndex = 3244
-        '
-        'DataGridView7
-        '
-        Me.DataGridView7.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle1
-        Me.DataGridView7.Location = New System.Drawing.Point(628, 52)
-        Me.DataGridView7.Name = "DataGridView7"
-        Me.DataGridView7.RowHeadersWidth = 51
-        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView7.RowsDefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridView7.RowTemplate.DefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView7.Size = New System.Drawing.Size(25, 17)
-        Me.DataGridView7.TabIndex = 3291
-        Me.DataGridView7.Visible = False
         '
         'PrintPreviewDialog1
         '
@@ -108,148 +50,150 @@ Partial Class UCRptOut
         Me.PrintPreviewDialog1.Name = "PrintPreviewDialog1"
         Me.PrintPreviewDialog1.Visible = False
         '
-        'Button3
+        'lblSale
         '
-        Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button3.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Button3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Print_Setting
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Button3.Location = New System.Drawing.Point(393, 59)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(165, 41)
-        Me.Button3.TabIndex = 3292
-        Me.Button3.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.Button3.UseVisualStyleBackColor = False
+        Me.lblSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblSale.AutoSize = True
+        Me.lblSale.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSale.ForeColor = System.Drawing.Color.White
+        Me.lblSale.Location = New System.Drawing.Point(864, 14)
+        Me.lblSale.Name = "lblSale"
+        Me.lblSale.Size = New System.Drawing.Size(172, 26)
+        Me.lblSale.TabIndex = 3293
+        Me.lblSale.Text = "အရောင်း/အဝယ်/လက်ကျန်"
         '
-        'Button1
+        'lblCredit
         '
-        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Print
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Button1.Location = New System.Drawing.Point(204, 59)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(165, 41)
-        Me.Button1.TabIndex = 3254
-        Me.Button1.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.Button1.UseVisualStyleBackColor = False
+        Me.lblCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblCredit.AutoSize = True
+        Me.lblCredit.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblCredit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCredit.ForeColor = System.Drawing.Color.White
+        Me.lblCredit.Location = New System.Drawing.Point(1056, 14)
+        Me.lblCredit.Name = "lblCredit"
+        Me.lblCredit.Size = New System.Drawing.Size(81, 26)
+        Me.lblCredit.TabIndex = 3294
+        Me.lblCredit.Text = "အကြွေး/စရံ"
         '
-        'Button2
+        'lblStock
         '
-        Me.Button2.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button2.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Button2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Exc
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Button2.Location = New System.Drawing.Point(204, 10)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(165, 41)
-        Me.Button2.TabIndex = 3253
-        Me.Button2.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.Button2.UseVisualStyleBackColor = False
+        Me.lblStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblStock.AutoSize = True
+        Me.lblStock.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblStock.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblStock.ForeColor = System.Drawing.Color.White
+        Me.lblStock.Location = New System.Drawing.Point(650, 9)
+        Me.lblStock.Name = "lblStock"
+        Me.lblStock.Size = New System.Drawing.Size(71, 26)
+        Me.lblStock.TabIndex = 3295
+        Me.lblStock.Text = "လက်ကျန်"
+        Me.lblStock.Visible = False
         '
-        'btnBuySale
+        'lblProfit
         '
-        Me.btnBuySale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnBuySale.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnBuySale.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Sale_And_Purchase
-        Me.btnBuySale.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.btnBuySale.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnBuySale.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnBuySale.Location = New System.Drawing.Point(711, 0)
-        Me.btnBuySale.Name = "btnBuySale"
-        Me.btnBuySale.Size = New System.Drawing.Size(135, 120)
-        Me.btnBuySale.TabIndex = 3251
-        Me.btnBuySale.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnBuySale.UseVisualStyleBackColor = False
+        Me.lblProfit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblProfit.AutoSize = True
+        Me.lblProfit.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblProfit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblProfit.ForeColor = System.Drawing.Color.White
+        Me.lblProfit.Location = New System.Drawing.Point(1172, 14)
+        Me.lblProfit.Name = "lblProfit"
+        Me.lblProfit.Size = New System.Drawing.Size(73, 26)
+        Me.lblProfit.TabIndex = 3296
+        Me.lblProfit.Text = "စာရင်းချုပ်"
         '
-        'btnSupCust
+        'imgProfit
         '
-        Me.btnSupCust.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnSupCust.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnSupCust.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Cusr_and_Sup
-        Me.btnSupCust.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.btnSupCust.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSupCust.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnSupCust.Location = New System.Drawing.Point(851, 0)
-        Me.btnSupCust.Name = "btnSupCust"
-        Me.btnSupCust.Size = New System.Drawing.Size(135, 120)
-        Me.btnSupCust.TabIndex = 3250
-        Me.btnSupCust.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnSupCust.UseVisualStyleBackColor = False
+        Me.imgProfit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgProfit.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgProfit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgProfit.Location = New System.Drawing.Point(1173, 43)
+        Me.imgProfit.Name = "imgProfit"
+        Me.imgProfit.Size = New System.Drawing.Size(75, 11)
+        Me.imgProfit.TabIndex = 3327
+        Me.imgProfit.TabStop = False
         '
-        'btnInOut
+        'imgStock
         '
-        Me.btnInOut.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnInOut.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnInOut.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.inout
-        Me.btnInOut.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.btnInOut.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnInOut.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnInOut.Location = New System.Drawing.Point(993, 0)
-        Me.btnInOut.Name = "btnInOut"
-        Me.btnInOut.Size = New System.Drawing.Size(135, 120)
-        Me.btnInOut.TabIndex = 3247
-        Me.btnInOut.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnInOut.UseVisualStyleBackColor = False
+        Me.imgStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgStock.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgStock.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgStock.Location = New System.Drawing.Point(655, 36)
+        Me.imgStock.Name = "imgStock"
+        Me.imgStock.Size = New System.Drawing.Size(75, 11)
+        Me.imgStock.TabIndex = 3326
+        Me.imgStock.TabStop = False
+        Me.imgStock.Visible = False
         '
-        'btnProfit
+        'imgCredit
         '
-        Me.btnProfit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnProfit.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnProfit.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Balance
-        Me.btnProfit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.btnProfit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnProfit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnProfit.Location = New System.Drawing.Point(1133, 0)
-        Me.btnProfit.Name = "btnProfit"
-        Me.btnProfit.Size = New System.Drawing.Size(135, 120)
-        Me.btnProfit.TabIndex = 3246
-        Me.btnProfit.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnProfit.UseVisualStyleBackColor = False
+        Me.imgCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgCredit.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgCredit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgCredit.Location = New System.Drawing.Point(1059, 43)
+        Me.imgCredit.Name = "imgCredit"
+        Me.imgCredit.Size = New System.Drawing.Size(75, 11)
+        Me.imgCredit.TabIndex = 3325
+        Me.imgCredit.TabStop = False
+        '
+        'imgSale
+        '
+        Me.imgSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgSale.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgSale.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgSale.Location = New System.Drawing.Point(914, 43)
+        Me.imgSale.Name = "imgSale"
+        Me.imgSale.Size = New System.Drawing.Size(75, 11)
+        Me.imgSale.TabIndex = 3324
+        Me.imgSale.TabStop = False
+        '
+        'btnOption
+        '
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOption.Location = New System.Drawing.Point(141, 9)
+        Me.btnOption.Name = "btnOption"
+        Me.btnOption.Size = New System.Drawing.Size(45, 45)
+        Me.btnOption.TabIndex = 3300
+        Me.btnOption.TabStop = False
         '
         'UCRptOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Controls.Add(Me.Button3)
-        Me.Controls.Add(Me.DataGridView7)
-        Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.Button2)
-        Me.Controls.Add(Me.btnBuySale)
-        Me.Controls.Add(Me.btnSupCust)
-        Me.Controls.Add(Me.Panel1)
-        Me.Controls.Add(Me.Panel2)
-        Me.Controls.Add(Me.btnInOut)
-        Me.Controls.Add(Me.btnProfit)
-        Me.Controls.Add(Me.Panel4)
-        Me.Controls.Add(Me.Panel3)
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Controls.Add(Me.imgProfit)
+        Me.Controls.Add(Me.imgStock)
+        Me.Controls.Add(Me.imgCredit)
+        Me.Controls.Add(Me.imgSale)
+        Me.Controls.Add(Me.btnOption)
+        Me.Controls.Add(Me.lblProfit)
+        Me.Controls.Add(Me.lblStock)
+        Me.Controls.Add(Me.lblCredit)
+        Me.Controls.Add(Me.lblSale)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCRptOut"
-        Me.Size = New System.Drawing.Size(1280, 120)
-        CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Size = New System.Drawing.Size(1280, 65)
+        CType(Me.imgProfit, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.imgStock, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.imgCredit, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.imgSale, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents btnBuySale As Button
-    Friend WithEvents btnSupCust As Button
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents btnInOut As Button
-    Friend WithEvents btnProfit As Button
-    Friend WithEvents Panel4 As Panel
-    Friend WithEvents Panel3 As Panel
-    Friend WithEvents Button2 As Button
-    Friend WithEvents Button1 As Button
-    Friend WithEvents DataGridView7 As DataGridView
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
-    Friend WithEvents Button3 As Button
+    Friend WithEvents lblSale As Label
+    Friend WithEvents lblCredit As Label
+    Friend WithEvents lblStock As Label
+    Friend WithEvents lblProfit As Label
+    Friend WithEvents btnOption As PictureBox
+    Friend WithEvents imgSale As PictureBox
+    Friend WithEvents imgCredit As PictureBox
+    Friend WithEvents imgStock As PictureBox
+    Friend WithEvents imgProfit As PictureBox
 End Class

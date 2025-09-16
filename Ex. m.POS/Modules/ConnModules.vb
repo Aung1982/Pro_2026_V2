@@ -1,32 +1,17 @@
-﻿Imports System.Data
-Imports System.Data.Common
-Imports System.IO
+﻿Imports System.IO
 Imports System.Drawing.Drawing2D
 Imports System.Data.SqlClient
-Imports System.Runtime.InteropServices
-Imports System.Drawing.Printing
 Imports System.Xml
-Imports System.Net.NetworkInformation
+Imports System.Management
+Imports System.Windows.Input
+
 Module ConnModules
     Public conn As New SqlConnection()
+    Public connDeclare As String = ""
+    Public LoginConn As New SqlConnection() 'connDeclare)
+    Public Color1 As Color = Color.FromArgb(102, 102, 102) 'Color.White
+    Public Color2 As Color = Color.FromArgb(102, 102, 102) '(191, 219, 255)
 
-    Public connDeclare As String = ReadConn("ExConn.dll")
-    Public LoginConn As New SqlConnection(connDeclare)
-    Public Color1 As Color = Color.FromArgb(179, 212, 255) 'Color.White
-    Public Color2 As Color = Color.FromArgb(179, 212, 255) '(191, 219, 255)
-
-    'Public Sub LoadComboxJanus(ByVal v1 As Janus.Windows.EditControls.UIComboBox, ByVal v2 As String)
-    '    'conn.ConnectionString = ""
-    '    v1.Items.Clear()
-    '    v1.Items.Add("")
-    '    Dim sqladp As SqlDataAdapter = New SqlDataAdapter(v2, conn)
-    '    Dim ds As New DataSet
-    '    sqladp.Fill(ds, "Table")
-    '    Dim Count As Integer = ds.Tables("Table").Rows.Count
-    '    For i As Integer = 0 To Count - 1
-    '        v1.Items.Add(ds.Tables("Table").Rows(i).Item(0).ToString())
-    '    Next
-    'End Sub
     Public Sub LoadComboxAID(ByVal v1 As ComboBox, ByVal v2 As String)
         v1.Items.Clear()
         v1.Items.Add("")
@@ -48,7 +33,7 @@ Module ConnModules
                 objReader = New StreamReader(fileLoc)
                 strContents = objReader.ReadToEnd()
                 objReader.Close()
-                Return strContents
+                Return DeCer(strContents)
             Catch Ex As Exception
                 MsgBox("Error_" & Ex.Message)
                 Return ""
@@ -57,6 +42,38 @@ Module ConnModules
             MsgBox("Connection is Missing!")
             End
             Return ""
+        End If
+    End Function
+    Public Function GetID_to_String_TblCheck(ByVal v1 As String) As String
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return "ok"
+            Else
+                Return ""
+            End If
+        Catch ex As Exception
+            Return ""
+        End Try
+    End Function
+    Public Function Readfile(ByVal v1 As String) As String
+        Dim fileLoc As String = Application.StartupPath & "\" & v1
+        Dim fs As FileStream = Nothing
+        If File.Exists(fileLoc) Then
+            Dim strContents As String
+            Dim objReader As StreamReader
+            Try
+                objReader = New StreamReader(fileLoc)
+                strContents = objReader.ReadToEnd()
+                objReader.Close()
+                Return strContents
+            Catch Ex As Exception
+                MsgBox("Error_" & Ex.Message)
+                Return ""
+            End Try
         End If
     End Function
     Public Function ChangeNumberToMyanDate(ByVal k As String) As String
@@ -160,7 +177,18 @@ Module ConnModules
             Return 0.0
         End If
     End Function
+    Public Function Tpc(ByVal v1 As String) As String
+        If v1 <> "" Then
+            If x_VrInPoint = True Then
+                Return Format(Double.Parse(v1), "###,###,###,###,##0.00")
+            Else
+                Return Format(Double.Parse(v1), "###,###,###,###,##0")
+            End If
 
+        Else
+            Return 0.0
+        End If
+    End Function
 #Region "ChangeMyanmarZawgiToNumber"
     Public Function ChangeNumber(ByVal k As String) As Double
         Try
@@ -316,52 +344,140 @@ Module ConnModules
             Return ""
         End If
     End Function
-    Public Function GetString_to_ID(ByVal v1 As String) As Integer
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(v1, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-        Else
-            Return 0
+    Public Sub WriteToFile(ByVal FileName As String, ByVal TxtBody As String) 'PrintNum
+        Dim fileLoc As String = Application.StartupPath & "\" & FileName '& ".dll"
+        Dim fs As FileStream = Nothing
+        If (Not File.Exists(fileLoc)) Then
+            fs = File.Create(fileLoc)
+            Using fs
+            End Using
         End If
+        If File.Exists(fileLoc) Then
+            Using sw As StreamWriter = New StreamWriter(fileLoc)
+                sw.Write(TxtBody)
+            End Using
+        End If
+    End Sub
+    Public Sub CreateNewFile(ByVal FileName As String, ByVal TxtBody As String) 'PrintNum
+        Dim fileLoc As String = Application.StartupPath & "\" & FileName '& ".dll"
+        Dim fs As FileStream = Nothing
+        If (Not File.Exists(fileLoc)) Then
+            fs = File.Create(fileLoc)
+            Using fs
+            End Using
+
+            If File.Exists(fileLoc) Then
+                Using sw As StreamWriter = New StreamWriter(fileLoc)
+                    sw.Write(TxtBody)
+                End Using
+            End If
+        End If
+    End Sub
+    Public Function GetString_to_ID(ByVal v1 As String) As Integer
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
+            Return 0
+        End Try
+    End Function
+    Public Function GetString_to_ID_2Val(ByVal v1 As String) As Array
+        Dim rtn() As Integer
+        ReDim rtn(2)
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                rtn(0) = ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+                rtn(1) = ChangeNumber(ds.Tables("E").Rows(0).Item(1).ToString)
+            Else
+                rtn(0) = 0
+                rtn(1) = 0
+            End If
+            Return rtn
+        Catch ex As Exception
+            rtn(0) = 0
+            rtn(1) = 0
+        End Try
+        Return rtn
+    End Function
+    Public Function GetLocalMachineId() As String 'Guid
+        Dim objMOS As New ManagementObjectSearcher("Select * From Win32_Processor")
+        Dim computerinfo As String = My.Computer.Name
+        For Each objMO As Management.ManagementObject In objMOS.Get
+            computerinfo &= objMO("ProcessorID")
+        Next
+        Return computerinfo
     End Function
 
-    Public Function GetLocalMachineId() As Guid
-        Return New Guid(NetworkInterface.GetAllNetworkInterfaces(NetworkInterface.LoopbackInterfaceIndex).Id)
-    End Function
-    Public Function ChkLoginUserStd() As Boolean
-        Dim GuidString As Guid = GetLocalMachineId()
-        Dim LoginSql As String = "Select Top(1) Mac From  TblAccount Where UserName = N'" & RegAcNo & "' and LoginType = 'PC' and rKey = '" & RegKey & "'"
-        Dim Std As String = GetID_to_String(LoginSql)
-        If GuidString.ToString = Std Then
-            Return True
+    Public Function ChkLoginUserStd() As String
+
+        Dim LoginSql As String = "Select Top(1) Mac From  TblAccount Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "'"
+        Dim Std As String = GetID_to_StringChkInternet(LoginSql)
+        If GetLocalMachineId() = Std Then
+            Return ""
         Else
-            Return False
+            If Std = "error" Then
+                Return "Internet connection မရပါ။"
+            Else
+                Return RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။"
+            End If
         End If
+
+    End Function
+    Public Function GetID_to_StringChkInternet(ByVal v1 As String) As String
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ds.Tables("E").Rows(0).Item(0).ToString
+            Else
+                Return ""
+            End If
+        Catch ex As Exception
+            Return "error"
+        End Try
     End Function
     Public Function GetString_to_ID_Login(ByVal v1 As String) As Integer
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(v1, LoginConn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-        Else
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, LoginConn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
             Return 0
-        End If
+        End Try
     End Function
-    Public Function GetID_to_String_Login(ByVal v1 As String) As Integer
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(v1, LoginConn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-        Else
+    Public Function GetID_to_String_Login(ByVal v1 As String) As String
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, LoginConn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ds.Tables("E").Rows(0).Item(0).ToString
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
             Return 0
-        End If
+        End Try
     End Function
     Public Function Chk_Db(ByVal v1 As String) As Boolean
         Try
@@ -377,6 +493,163 @@ Module ConnModules
             Return False
         End Try
     End Function
+
+    Public Function getCashBook_SP_dt(ByVal st As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_CashBookSummaryToday", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            If st = "" Then
+                cmd.Parameters.Add("@Store", SqlDbType.NVarChar, 50).Value = DBNull.Value
+            Else
+                cmd.Parameters.Add("@Store", SqlDbType.NVarChar, 50).Value = st
+            End If
+            cmd.Parameters.Add("@rKey", SqlDbType.NVarChar, 50).Value = RegKey
+            ' DataAdapter & DataSet
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            ' Fill dataset
+            da.Fill(ds)
+            ' Access the first table
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_CreditCustomerLedger(ByVal ID As Integer, ByVal sd As String, ByVal ed As String, ByVal spName As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand(spName, conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@CAID", ID)
+            cmd.Parameters.AddWithValue("@stDate", sd)
+            cmd.Parameters.AddWithValue("@edDate", ed)
+            'cmd.Parameters.Add("@rKey", SqlDbType.NVarChar, 50).Value = RegKey
+            ' DataAdapter & DataSet
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            ' Fill dataset
+            da.Fill(ds)
+            ' Access the first table
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_CashBookCAClosingDetails(ByVal st As String, ByVal spName As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand(spName, conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@Store", st)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            ' Fill dataset
+            da.Fill(ds)
+            ' Access the first table
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_getCashAccountCashBankAmount() As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_getCashAccountCashBankAmount", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@CashAccount", LoginCashAccount)
+            cmd.Parameters.AddWithValue("@Store", LoginStore)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            ' Fill dataset
+            da.Fill(ds)
+            ' Access the first table
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+
+    Public Function getLedger_SP_dt(ByVal st As String, ByVal stDate As String, ByVal edDate As String) As DataTable
+        Try
+            '           If (String.IsNullOrEmpty(store), DBNull.Value, store) Then
+            '               CREATE PROCEDURE [dbo].[sp_LedgerGet]
+            '   @Store NVARCHAR(50) = NULL,
+            '   @rKey NVARCHAR(50) ,
+            '@stDate DATE,
+            '@edDate DATE
+            Dim cmd As SqlCommand = New SqlCommand("sp_LedgerGet", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@Store", If(String.IsNullOrEmpty(st), DBNull.Value, st))
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@stDate", stDate)
+            cmd.Parameters.AddWithValue("@edDate", edDate)
+            ' DataAdapter & DataSet
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            ' Fill dataset
+            da.Fill(ds)
+            ' Access the first table
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_getLoginAllCashAccountAmount() As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_getLoginAllCashAccountAmount", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            ' Fill dataset
+            da.Fill(ds)
+            ' Access the first table
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+
+    Public Function UpdCurrentStock_Stj_StoProc(ByVal Store_ As String, ByVal bCode As String) As Boolean
+        Try
+            Dim com As SqlCommand = New SqlCommand("UpdCurrentStock_Stj", conn)
+            com.CommandType = CommandType.StoredProcedure
+            com.Parameters.AddWithValue("@Store", Store_)
+            com.Parameters.AddWithValue("@Barcode", bCode)
+            com.Parameters.AddWithValue("@RegKey", RegKey)
+            com.Parameters.AddWithValue("@StAdj", St_StockAdj)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            com.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            'If returnValue.Value = 0 Then
+            Return True
+            'Else
+            '    Return False
+            'End If
+        Catch __unusedException1__ As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+    End Function
+    Public Async Function CreateTBLAsync(ByVal v1 As String) As Task(Of Boolean)
+        Dim cmd As SqlCommand
+        Try
+            cmd = New SqlCommand(v1, conn)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            Await Task.Run(Function() cmd.ExecuteNonQuery())
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return True
+        Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+    End Function
     Public Function CreateTBL(ByVal v1 As String) As Boolean
         Dim cmd As SqlCommand
         Try
@@ -387,6 +660,215 @@ Module ConnModules
             Return True
         Catch ex As Exception
             MsgBox("update Er. " & ex.Message)
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+    End Function
+    Public Function CheckPRtnInQty(ByVal d_ As DataTable) As String
+        Dim notEnoughItems As String = ""
+        Try
+            Dim cmd As New SqlCommand("chk_pRtn_qty_pro", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@SaleItems", d_)
+            cmd.Parameters.AddWithValue("@rgKey", RegKey)
+            Dim returnValue As New SqlParameter("@return_value", SqlDbType.NVarChar, -1)
+            returnValue.Direction = ParameterDirection.Output
+            cmd.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            cmd.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            notEnoughItems = returnValue.Value.ToString()
+        Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            notEnoughItems = ("message: " & ex.Message)
+        End Try
+        Return notEnoughItems
+    End Function
+    Public Function CheckSaledInQty(ByVal d_ As DataTable) As String
+        Dim notEnoughItems As String = ""
+        Try
+            Dim cmd As New SqlCommand("chk_sale_qty_pro", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@SaleItems", d_)
+            cmd.Parameters.AddWithValue("@rgKey", RegKey)
+            Dim returnValue As New SqlParameter("@return_value", SqlDbType.NVarChar, -1)
+            returnValue.Direction = ParameterDirection.Output
+            cmd.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            cmd.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            notEnoughItems = returnValue.Value.ToString()
+        Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            notEnoughItems = ("message: " & ex.Message)
+        End Try
+        Return notEnoughItems
+    End Function
+    Public Function CheckPRtnIMEICheck(ByVal d_ As DataTable, ByVal bcode As String) As String
+        Dim notEnoughItems As String = ""
+        Try
+            Dim cmd As New SqlCommand("chk_pRtn_Imei_pro", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@SaleItems", d_)
+            cmd.Parameters.AddWithValue("@Barcode", bcode)
+            cmd.Parameters.AddWithValue("@rgKey", RegKey)
+            Dim returnValue As New SqlParameter("@return_value", SqlDbType.NVarChar, -1)
+            returnValue.Direction = ParameterDirection.Output
+            cmd.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            cmd.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            notEnoughItems = returnValue.Value.ToString()
+        Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            notEnoughItems = ("message: " & ex.Message)
+        End Try
+        Return notEnoughItems
+    End Function
+    Public Function CheckPRtnExpireReduce(ByVal qry As String, ByVal d_ As DataTable, ByVal isExp As Integer) As Boolean
+
+        Try
+            Dim cmd As New SqlCommand("ExcuteExpired_PRtn", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@ExcuteQry", qry)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@isExpired", isExp)
+            cmd.Parameters.AddWithValue("@SaleItems", d_)
+            Dim returnValue As New SqlParameter("@return_value", SqlDbType.NVarChar, -1)
+            returnValue.Direction = ParameterDirection.Output
+            cmd.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            cmd.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            If returnValue.Value = 0 Then
+                Return True
+            Else
+                Return False
+            End If
+        Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+    End Function
+    Public Function ExcuteConsign_SRtn(ByVal qry As String, ByVal d_ As DataTable, ByVal isConsign As Integer) As Boolean
+        'Dim notEnoughItems As String = ""
+        Try
+            Dim cmd As New SqlCommand("ExcuteConsign_SRtn", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@ExcuteQry", qry)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@isConsign", isConsign)
+            cmd.Parameters.AddWithValue("@SaleItems", d_)
+            Dim returnValue As SqlParameter = New SqlParameter()
+            returnValue.Direction = ParameterDirection.ReturnValue
+            cmd.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            cmd.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            If returnValue.Value = 0 Then
+                Return True
+            Else
+                Return False
+            End If
+        Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+
+    End Function
+    Public Function ExcuteUseDmg(ByVal qy As String, ByVal isConsg As Integer, ByVal d_ As DataTable, ByVal exp_ As DataTable, ByVal isExp As Integer) As Boolean
+        Try
+            Dim com As SqlCommand = New SqlCommand("ExcuteUseDmg", conn)
+            com.CommandType = CommandType.StoredProcedure
+            com.Parameters.AddWithValue("@ExcuteQry", qy)
+            com.Parameters.AddWithValue("@rKey", RegKey)
+            com.Parameters.AddWithValue("@isConsig", isConsg)
+            com.Parameters.AddWithValue("@SaleItems", d_)
+            com.Parameters.AddWithValue("@Exp_Dt", exp_)
+            com.Parameters.AddWithValue("@isExp", isExp)
+            Dim returnValue As SqlParameter = New SqlParameter()
+            returnValue.Direction = ParameterDirection.ReturnValue
+            com.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            com.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            If returnValue.Value = 0 Then
+                Return True
+            Else
+                Return False
+            End If
+        Catch __unusedException1__ As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+    End Function
+    Public Function DoSaleProcedure(ByVal qy As String, ByVal vrNo As String, ByVal isConsg As Integer, ByVal d_ As DataTable, ByVal exp_ As DataTable, ByVal isExp As Integer) As Boolean
+        Try
+            Dim com As SqlCommand = New SqlCommand("ExcuteSaleV6", conn)
+            com.CommandType = CommandType.StoredProcedure
+            com.Parameters.AddWithValue("@ExcuteQry", qy)
+            com.Parameters.AddWithValue("@VNo", vrNo)
+            com.Parameters.AddWithValue("@rKey", RegKey)
+            com.Parameters.AddWithValue("@isConsig", isConsg)
+            com.Parameters.AddWithValue("@SaleItems", d_)
+            com.Parameters.AddWithValue("@Exp_Dt", exp_)
+            com.Parameters.AddWithValue("@isExp", isExp)
+            Dim returnValue As SqlParameter = New SqlParameter()
+            returnValue.Direction = ParameterDirection.ReturnValue
+            com.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            com.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            If returnValue.Value = 0 Then
+                Return True
+            Else
+                Return False
+            End If
+        Catch __unusedException1__ As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+    End Function
+    Public Function DoPurchaseProcedure(ByVal qy As String, ByVal vrNo As String) As Boolean
+        Try
+            Dim com As SqlCommand = New SqlCommand("ExcutePurchase", conn)
+            com.CommandType = CommandType.StoredProcedure
+            com.Parameters.AddWithValue("@ExcuteQry", qy)
+            com.Parameters.AddWithValue("@VNo", vrNo)
+            com.Parameters.AddWithValue("@rKey", RegKey)
+            Dim returnValue As SqlParameter = New SqlParameter()
+            returnValue.Direction = ParameterDirection.ReturnValue
+            com.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            com.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            If returnValue.Value = 0 Then
+                Return True
+            Else
+                Return False
+            End If
+        Catch __unusedException1__ As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+            Return False
+        End Try
+    End Function
+    Public Function DoQryProcedure(ByVal qy As String) As Boolean
+        Try
+            Dim com As SqlCommand = New SqlCommand("ExcuteQry", conn)
+            com.CommandType = CommandType.StoredProcedure
+            com.Parameters.AddWithValue("@ExcuteQry", qy)
+            Dim returnValue As SqlParameter = New SqlParameter()
+            returnValue.Direction = ParameterDirection.ReturnValue
+            com.Parameters.Add(returnValue)
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            com.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            If returnValue.Value = 0 Then
+                Return True
+            Else
+                Return False
+            End If
+        Catch __unusedException1__ As Exception
             If conn.State = ConnectionState.Open Then conn.Close()
             Return False
         End Try
@@ -405,44 +887,228 @@ Module ConnModules
             Return False
         End Try
     End Function
+    Public Function GetString_to_LogIn2Val(ByVal v1 As String) As Array
+        Dim Rtn() As String
+        ReDim Rtn(1)
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, LoginConn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Rtn(0) = ds.Tables("E").Rows(0).Item(0)
+                Rtn(1) = ds.Tables("E").Rows(0).Item(1)
+                Return Rtn
+            Else
+                Rtn(0) = 0
+                Rtn(1) = 0
+                Return Rtn
+            End If
+        Catch ex As Exception
+            Rtn(0) = 0
+            Rtn(1) = 0
+            Return Rtn
+        End Try
+
+    End Function
+    Public Function GetString_to_LogIn3Val(ByVal v1 As String) As Array
+        Dim Rtn() As String
+        ReDim Rtn(2)
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, LoginConn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Rtn(0) = ds.Tables("E").Rows(0).Item(0)
+                Rtn(1) = ds.Tables("E").Rows(0).Item(1)
+                Rtn(2) = ds.Tables("E").Rows(0).Item(2)
+                Return Rtn
+            Else
+                Rtn(0) = 0
+                Rtn(1) = 0
+                Rtn(2) = 0
+                Return Rtn
+            End If
+        Catch ex As Exception
+            Rtn(0) = 0
+            Rtn(1) = 0
+            Rtn(2) = 0
+            Return Rtn
+        End Try
+
+    End Function
+    Public Function GetID_to_String2Val(ByVal v1 As String) As Array
+        Dim Rtn() As String
+        ReDim Rtn(1)
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Rtn(0) = ds.Tables("E").Rows(0).Item(0).ToString
+                Rtn(1) = ds.Tables("E").Rows(0).Item(1).ToString
+                Return Rtn
+            Else
+                Rtn(0) = ""
+                Rtn(1) = ""
+                Return Rtn
+            End If
+        Catch ex As Exception
+            Rtn(0) = ""
+            Rtn(1) = ""
+            Return Rtn
+        End Try
+
+    End Function
     Public Function GetID_to_String(ByVal v1 As String) As String
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(v1, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ds.Tables("E").Rows(0).Item(0).ToString
-        Else
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ds.Tables("E").Rows(0).Item(0).ToString
+            Else
+                Return ""
+            End If
+        Catch ex As Exception
             Return ""
-        End If
+        End Try
+    End Function
+    'LoginConn
+    Public Function GetString_to_DoubleLogin(ByVal v1 As String) As Double
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, LoginConn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
+            Return 0
+        End Try
+    End Function
+    Public Function GetString_to_Double2Val(ByVal v1 As String) As Array
+        Dim Rtn() As Double
+        ReDim Rtn(1)
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Rtn(0) = ds.Tables("E").Rows(0).Item(0)
+                Rtn(1) = ds.Tables("E").Rows(0).Item(1)
+                Return Rtn
+            Else
+                Rtn(0) = 0
+                Rtn(1) = 0
+                Return Rtn
+            End If
+        Catch ex As Exception
+            Rtn(0) = 0
+            Rtn(1) = 0
+            Return Rtn
+        End Try
+    End Function
+    Public Function GetString_to_Double4Val(ByVal v1 As String) As Array
+        Dim Rtn() As Double
+        ReDim Rtn(3)
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Rtn(0) = ds.Tables("E").Rows(0).Item(0)
+                Rtn(1) = ds.Tables("E").Rows(0).Item(1)
+                Rtn(2) = ds.Tables("E").Rows(0).Item(2)
+                Rtn(3) = ds.Tables("E").Rows(0).Item(3)
+                Return Rtn
+            Else
+                Rtn(0) = 0
+                Rtn(1) = 0
+                Rtn(2) = 0
+                Rtn(3) = 0
+                Return Rtn
+            End If
+        Catch ex As Exception
+            Rtn(0) = 0
+            Rtn(1) = 0
+            Rtn(2) = 0
+            Rtn(3) = 0
+            Return Rtn
+        End Try
+    End Function
+    Public Function GetString_to_Double3Val(ByVal v1 As String) As Array
+        Dim Rtn() As Double
+        ReDim Rtn(2)
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Rtn(0) = ds.Tables("E").Rows(0).Item(0).ToString
+                Rtn(1) = ds.Tables("E").Rows(0).Item(1).ToString
+                Rtn(2) = ds.Tables("E").Rows(0).Item(2).ToString
+                Return Rtn
+            Else
+                Rtn(0) = 0
+                Rtn(1) = 0
+                Rtn(2) = 0
+                Return Rtn
+            End If
+        Catch ex As Exception
+            Rtn(0) = 0
+            Rtn(1) = 0
+            Rtn(2) = 0
+            Return Rtn
+        End Try
+
     End Function
     Public Function GetString_to_Double(ByVal v1 As String) As Double
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(v1, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-        Else
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
             Return 0
-        End If
+        End Try
     End Function
     Public Function GetString_to_2Val(ByVal v1 As String) As Array
         Dim Rtn() As String
         ReDim Rtn(1)
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(v1, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Rtn(0) = ds.Tables("E").Rows(0).Item(0)
-            Rtn(1) = ds.Tables("E").Rows(0).Item(1)
-            Return Rtn 'ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-        Else
+        Try
+            Dim ds As New DataSet
+            Dim da As SqlDataAdapter
+            da = New SqlDataAdapter(v1, conn)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Rtn(0) = ds.Tables("E").Rows(0).Item(0)
+                Rtn(1) = ds.Tables("E").Rows(0).Item(1)
+                Return Rtn 'ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+            Else
+                Rtn(0) = 0
+                Rtn(1) = 0
+                Return Rtn
+            End If
+        Catch ex As Exception
             Rtn(0) = 0
             Rtn(1) = 0
             Return Rtn
-        End If
+        End Try
     End Function
     Public Function GetMonth(ByVal val As Integer) As String
         Select Case val

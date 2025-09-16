@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class UCSaleOut
     Inherits System.Windows.Forms.UserControl
 
     'UserControl overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,402 +20,209 @@ Partial Class UCSaleOut
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(UCSaleOut))
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.txtDiscount = New System.Windows.Forms.TextBox()
-        Me.Label3 = New System.Windows.Forms.Label()
         Me.lblExRate = New System.Windows.Forms.Label()
-        Me.lblExlbl = New System.Windows.Forms.Label()
-        Me.PnlExSlipter = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.lblSubTotal = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.btnTransfer = New System.Windows.Forms.Button()
-        Me.btnDraft = New System.Windows.Forms.Button()
-        Me.PictureBox6 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.lblDraft = New System.Windows.Forms.Label()
+        Me.lblCredit = New System.Windows.Forms.Label()
+        Me.lblSale = New System.Windows.Forms.Label()
+        Me.lblVr = New System.Windows.Forms.Label()
+        Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
+        Me.imgVr = New System.Windows.Forms.PictureBox()
+        Me.imgCredit = New System.Windows.Forms.PictureBox()
+        Me.imgDraft = New System.Windows.Forms.PictureBox()
+        Me.imgSale = New System.Windows.Forms.PictureBox()
+        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.PicExLogo = New System.Windows.Forms.PictureBox()
-        Me.PnlTran = New System.Windows.Forms.Panel()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.txtRemark = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.cboToStore = New System.Windows.Forms.ComboBox()
-        Me.cboDoType = New System.Windows.Forms.ComboBox()
-        Me.PnlSale = New System.Windows.Forms.Panel()
-        CType(Me.PictureBox6, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.imgVr, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.imgCredit, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.imgDraft, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.imgSale, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.PnlTran.SuspendLayout()
-        Me.PnlSale.SuspendLayout()
         Me.SuspendLayout()
-        '
-        'Panel2
-        '
-        Me.Panel2.BackColor = System.Drawing.Color.White
-        Me.Panel2.Location = New System.Drawing.Point(436, 66)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(110, 2)
-        Me.Panel2.TabIndex = 3234
-        '
-        'txtDiscount
-        '
-        Me.txtDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtDiscount.ForeColor = System.Drawing.Color.DodgerBlue
-        Me.txtDiscount.Location = New System.Drawing.Point(440, 39)
-        Me.txtDiscount.Name = "txtDiscount"
-        Me.txtDiscount.Size = New System.Drawing.Size(100, 33)
-        Me.txtDiscount.TabIndex = 3235
-        Me.txtDiscount.Text = "500"
-        Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.Label3.ForeColor = System.Drawing.Color.White
-        Me.Label3.Location = New System.Drawing.Point(327, 88)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(148, 27)
-        Me.Label3.TabIndex = 3233
-        Me.Label3.Text = "အကြွေးရောင်း (F7)"
         '
         'lblExRate
         '
         Me.lblExRate.AutoSize = True
-        Me.lblExRate.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.lblExRate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
         Me.lblExRate.ForeColor = System.Drawing.Color.White
-        Me.lblExRate.Location = New System.Drawing.Point(78, 60)
+        Me.lblExRate.Location = New System.Drawing.Point(54, 17)
         Me.lblExRate.Name = "lblExRate"
-        Me.lblExRate.Size = New System.Drawing.Size(70, 27)
+        Me.lblExRate.Size = New System.Drawing.Size(73, 33)
         Me.lblExRate.TabIndex = 3232
         Me.lblExRate.Text = "1560 ks"
         '
-        'lblExlbl
+        'lblDraft
         '
-        Me.lblExlbl.AutoSize = True
-        Me.lblExlbl.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
-        Me.lblExlbl.ForeColor = System.Drawing.Color.White
-        Me.lblExlbl.Location = New System.Drawing.Point(13, 13)
-        Me.lblExlbl.Name = "lblExlbl"
-        Me.lblExlbl.Size = New System.Drawing.Size(119, 26)
-        Me.lblExlbl.TabIndex = 3230
-        Me.lblExlbl.Text = "Exchange Rate"
+        Me.lblDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblDraft.AutoSize = True
+        Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDraft.ForeColor = System.Drawing.Color.White
+        Me.lblDraft.Location = New System.Drawing.Point(1084, 14)
+        Me.lblDraft.Name = "lblDraft"
+        Me.lblDraft.Size = New System.Drawing.Size(67, 26)
+        Me.lblDraft.TabIndex = 3245
+        Me.lblDraft.Text = "ခဏသိမ်း"
         '
-        'PnlExSlipter
+        'lblCredit
         '
-        Me.PnlExSlipter.BackColor = System.Drawing.Color.White
-        Me.PnlExSlipter.Location = New System.Drawing.Point(152, 11)
-        Me.PnlExSlipter.Name = "PnlExSlipter"
-        Me.PnlExSlipter.Size = New System.Drawing.Size(3, 100)
-        Me.PnlExSlipter.TabIndex = 3229
+        Me.lblCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblCredit.AutoSize = True
+        Me.lblCredit.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblCredit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCredit.ForeColor = System.Drawing.Color.White
+        Me.lblCredit.Location = New System.Drawing.Point(712, 14)
+        Me.lblCredit.Name = "lblCredit"
+        Me.lblCredit.Size = New System.Drawing.Size(72, 26)
+        Me.lblCredit.TabIndex = 3246
+        Me.lblCredit.Text = "Customer"
+        Me.lblCredit.Visible = False
         '
-        'Panel4
+        'lblSale
         '
-        Me.Panel4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel4.BackColor = System.Drawing.Color.White
-        Me.Panel4.Location = New System.Drawing.Point(1129, 11)
-        Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(3, 100)
-        Me.Panel4.TabIndex = 3225
+        Me.lblSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblSale.AutoSize = True
+        Me.lblSale.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSale.ForeColor = System.Drawing.Color.White
+        Me.lblSale.Location = New System.Drawing.Point(981, 14)
+        Me.lblSale.Name = "lblSale"
+        Me.lblSale.Size = New System.Drawing.Size(64, 26)
+        Me.lblSale.TabIndex = 3248
+        Me.lblSale.Text = "အရောင်း"
         '
-        'Panel3
+        'lblVr
         '
-        Me.Panel3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel3.BackColor = System.Drawing.Color.White
-        Me.Panel3.Location = New System.Drawing.Point(989, 11)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(3, 100)
-        Me.Panel3.TabIndex = 3224
+        Me.lblVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblVr.AutoSize = True
+        Me.lblVr.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblVr.ForeColor = System.Drawing.Color.White
+        Me.lblVr.Location = New System.Drawing.Point(1184, 14)
+        Me.lblVr.Name = "lblVr"
+        Me.lblVr.Size = New System.Drawing.Size(77, 26)
+        Me.lblVr.TabIndex = 3250
+        Me.lblVr.Text = "ဘောက်ချာ"
         '
-        'lblSubTotal
+        'PrintPreviewDialog1
         '
-        Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold)
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.White
-        Me.lblSubTotal.Location = New System.Drawing.Point(428, 5)
-        Me.lblSubTotal.Name = "lblSubTotal"
-        Me.lblSubTotal.Size = New System.Drawing.Size(123, 36)
-        Me.lblSubTotal.TabIndex = 3222
-        Me.lblSubTotal.Text = "25000"
-        Me.lblSubTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.PrintPreviewDialog1.AutoScrollMargin = New System.Drawing.Size(0, 0)
+        Me.PrintPreviewDialog1.AutoScrollMinSize = New System.Drawing.Size(0, 0)
+        Me.PrintPreviewDialog1.ClientSize = New System.Drawing.Size(400, 300)
+        Me.PrintPreviewDialog1.Enabled = True
+        Me.PrintPreviewDialog1.Icon = CType(resources.GetObject("PrintPreviewDialog1.Icon"), System.Drawing.Icon)
+        Me.PrintPreviewDialog1.Name = "PrintPreviewDialog1"
+        Me.PrintPreviewDialog1.Visible = False
         '
-        'Label11
+        'imgVr
         '
-        Me.Label11.AutoSize = True
-        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.Label11.ForeColor = System.Drawing.Color.White
-        Me.Label11.Location = New System.Drawing.Point(327, 52)
-        Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(74, 27)
-        Me.Label11.TabIndex = 3221
-        Me.Label11.Text = "လျှော့ငွေ"
+        Me.imgVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgVr.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgVr.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgVr.Location = New System.Drawing.Point(1185, 43)
+        Me.imgVr.Name = "imgVr"
+        Me.imgVr.Size = New System.Drawing.Size(75, 11)
+        Me.imgVr.TabIndex = 3324
+        Me.imgVr.TabStop = False
         '
-        'Label10
+        'imgCredit
         '
-        Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.Label10.ForeColor = System.Drawing.Color.White
-        Me.Label10.Location = New System.Drawing.Point(327, 15)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(82, 27)
-        Me.Label10.TabIndex = 3220
-        Me.Label10.Text = "ကျသင့်ငွေ"
+        Me.imgCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgCredit.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgCredit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgCredit.Location = New System.Drawing.Point(712, 43)
+        Me.imgCredit.Name = "imgCredit"
+        Me.imgCredit.Size = New System.Drawing.Size(75, 11)
+        Me.imgCredit.TabIndex = 3323
+        Me.imgCredit.TabStop = False
+        Me.imgCredit.Visible = False
         '
-        'Label8
+        'imgDraft
         '
-        Me.Label8.AutoSize = True
-        Me.Label8.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
-        Me.Label8.ForeColor = System.Drawing.Color.White
-        Me.Label8.Location = New System.Drawing.Point(39, 17)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(179, 26)
-        Me.Label8.TabIndex = 3239
-        Me.Label8.Text = "ဝန်ဆောင်ခပေါင်းထည့်ရန်"
+        Me.imgDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgDraft.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgDraft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgDraft.Location = New System.Drawing.Point(1080, 43)
+        Me.imgDraft.Name = "imgDraft"
+        Me.imgDraft.Size = New System.Drawing.Size(75, 11)
+        Me.imgDraft.TabIndex = 3322
+        Me.imgDraft.TabStop = False
         '
-        'btnTransfer
+        'imgSale
         '
-        Me.btnTransfer.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnTransfer.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnTransfer.BackgroundImage = CType(resources.GetObject("btnTransfer.BackgroundImage"), System.Drawing.Image)
-        Me.btnTransfer.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.btnTransfer.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnTransfer.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnTransfer.Location = New System.Drawing.Point(1133, 0)
-        Me.btnTransfer.Name = "btnTransfer"
-        Me.btnTransfer.Size = New System.Drawing.Size(135, 120)
-        Me.btnTransfer.TabIndex = 3242
-        Me.btnTransfer.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnTransfer.UseVisualStyleBackColor = False
+        Me.imgSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.imgSale.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgSale.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.imgSale.Location = New System.Drawing.Point(975, 43)
+        Me.imgSale.Name = "imgSale"
+        Me.imgSale.Size = New System.Drawing.Size(75, 11)
+        Me.imgSale.TabIndex = 3321
+        Me.imgSale.TabStop = False
         '
-        'btnDraft
+        'btnOption
         '
-        Me.btnDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnDraft.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnDraft.BackgroundImage = CType(resources.GetObject("btnDraft.BackgroundImage"), System.Drawing.Image)
-        Me.btnDraft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.btnDraft.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnDraft.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.btnDraft.Location = New System.Drawing.Point(993, 0)
-        Me.btnDraft.Name = "btnDraft"
-        Me.btnDraft.Size = New System.Drawing.Size(135, 120)
-        Me.btnDraft.TabIndex = 3241
-        Me.btnDraft.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnDraft.UseVisualStyleBackColor = False
-        '
-        'PictureBox6
-        '
-        Me.PictureBox6.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Down
-        Me.PictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox6.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox6.Location = New System.Drawing.Point(202, 24)
-        Me.PictureBox6.Name = "PictureBox6"
-        Me.PictureBox6.Size = New System.Drawing.Size(23, 13)
-        Me.PictureBox6.TabIndex = 3240
-        Me.PictureBox6.TabStop = False
-        '
-        'PictureBox5
-        '
-        Me.PictureBox5.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Printer
-        Me.PictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox5.Location = New System.Drawing.Point(48, 56)
-        Me.PictureBox5.Name = "PictureBox5"
-        Me.PictureBox5.Size = New System.Drawing.Size(35, 28)
-        Me.PictureBox5.TabIndex = 3237
-        Me.PictureBox5.TabStop = False
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Plus
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(512, 84)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox2.TabIndex = 3236
-        Me.PictureBox2.TabStop = False
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOption.Location = New System.Drawing.Point(141, 9)
+        Me.btnOption.Name = "btnOption"
+        Me.btnOption.Size = New System.Drawing.Size(45, 45)
+        Me.btnOption.TabIndex = 3272
+        Me.btnOption.TabStop = False
         '
         'PicExLogo
         '
         Me.PicExLogo.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.US
         Me.PicExLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicExLogo.Location = New System.Drawing.Point(24, 43)
+        Me.PicExLogo.Location = New System.Drawing.Point(5, 11)
         Me.PicExLogo.Name = "PicExLogo"
         Me.PicExLogo.Size = New System.Drawing.Size(45, 45)
         Me.PicExLogo.TabIndex = 3231
         Me.PicExLogo.TabStop = False
         '
-        'PnlTran
-        '
-        Me.PnlTran.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.PnlTran.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.PnlTran.Controls.Add(Me.Button1)
-        Me.PnlTran.Controls.Add(Me.Panel1)
-        Me.PnlTran.Controls.Add(Me.txtRemark)
-        Me.PnlTran.Controls.Add(Me.Label5)
-        Me.PnlTran.Controls.Add(Me.cboToStore)
-        Me.PnlTran.Controls.Add(Me.cboDoType)
-        Me.PnlTran.Location = New System.Drawing.Point(161, 0)
-        Me.PnlTran.Name = "PnlTran"
-        Me.PnlTran.Size = New System.Drawing.Size(826, 120)
-        Me.PnlTran.TabIndex = 3243
-        '
-        'Button1
-        '
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(422, 29)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(99, 29)
-        Me.Button1.TabIndex = 3236
-        Me.Button1.Text = "Ok"
-        Me.Button1.UseVisualStyleBackColor = False
-        '
-        'Panel1
-        '
-        Me.Panel1.BackColor = System.Drawing.Color.White
-        Me.Panel1.Location = New System.Drawing.Point(110, 90)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(600, 2)
-        Me.Panel1.TabIndex = 3235
-        '
-        'txtRemark
-        '
-        Me.txtRemark.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtRemark.ForeColor = System.Drawing.Color.White
-        Me.txtRemark.Location = New System.Drawing.Point(110, 69)
-        Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(600, 21)
-        Me.txtRemark.TabIndex = 3234
-        Me.txtRemark.Text = "1234"
-        '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.Color.White
-        Me.Label5.Location = New System.Drawing.Point(15, 71)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(102, 22)
-        Me.Label5.TabIndex = 3233
-        Me.Label5.Text = "မှတ်ချက်ရေးရန်"
-        Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'cboToStore
-        '
-        Me.cboToStore.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.cboToStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboToStore.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboToStore.ForeColor = System.Drawing.Color.White
-        Me.cboToStore.FormattingEnabled = True
-        Me.cboToStore.Items.AddRange(New Object() {"အပြောင်းအရွှေ့", "အပျက်စာရင်းသွင်ရန်", "ဆိုင်သုံးစာရင်းသွင်းရန်"})
-        Me.cboToStore.Location = New System.Drawing.Point(266, 28)
-        Me.cboToStore.Name = "cboToStore"
-        Me.cboToStore.Size = New System.Drawing.Size(150, 30)
-        Me.cboToStore.TabIndex = 3204
-        '
-        'cboDoType
-        '
-        Me.cboDoType.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.cboDoType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboDoType.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboDoType.ForeColor = System.Drawing.Color.White
-        Me.cboDoType.FormattingEnabled = True
-        Me.cboDoType.Items.AddRange(New Object() {"အပြောင်းအရွှေ့", "အပျက်စာရင်းသွင်ရန်", "ဆိုင်သုံးစာရင်းသွင်းရန်"})
-        Me.cboDoType.Location = New System.Drawing.Point(110, 28)
-        Me.cboDoType.Name = "cboDoType"
-        Me.cboDoType.Size = New System.Drawing.Size(150, 30)
-        Me.cboDoType.TabIndex = 3203
-        '
-        'PnlSale
-        '
-        Me.PnlSale.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.PnlSale.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.PnlSale.Controls.Add(Me.Label8)
-        Me.PnlSale.Controls.Add(Me.Label10)
-        Me.PnlSale.Controls.Add(Me.Label11)
-        Me.PnlSale.Controls.Add(Me.PictureBox6)
-        Me.PnlSale.Controls.Add(Me.lblSubTotal)
-        Me.PnlSale.Controls.Add(Me.Label3)
-        Me.PnlSale.Controls.Add(Me.PictureBox5)
-        Me.PnlSale.Controls.Add(Me.PictureBox2)
-        Me.PnlSale.Controls.Add(Me.Panel2)
-        Me.PnlSale.Controls.Add(Me.txtDiscount)
-        Me.PnlSale.Location = New System.Drawing.Point(161, 0)
-        Me.PnlSale.Name = "PnlSale"
-        Me.PnlSale.Size = New System.Drawing.Size(826, 120)
-        Me.PnlSale.TabIndex = 3244
-        '
         'UCSaleOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.Controls.Add(Me.btnTransfer)
-        Me.Controls.Add(Me.btnDraft)
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Controls.Add(Me.imgVr)
+        Me.Controls.Add(Me.imgCredit)
+        Me.Controls.Add(Me.imgDraft)
+        Me.Controls.Add(Me.imgSale)
+        Me.Controls.Add(Me.btnOption)
+        Me.Controls.Add(Me.lblVr)
+        Me.Controls.Add(Me.lblSale)
+        Me.Controls.Add(Me.lblCredit)
+        Me.Controls.Add(Me.lblDraft)
         Me.Controls.Add(Me.lblExRate)
         Me.Controls.Add(Me.PicExLogo)
-        Me.Controls.Add(Me.lblExlbl)
-        Me.Controls.Add(Me.PnlExSlipter)
-        Me.Controls.Add(Me.Panel4)
-        Me.Controls.Add(Me.Panel3)
-        Me.Controls.Add(Me.PnlTran)
-        Me.Controls.Add(Me.PnlSale)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.Name = "UCSaleOut"
-        Me.Size = New System.Drawing.Size(1280, 120)
-        CType(Me.PictureBox6, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Size = New System.Drawing.Size(1280, 65)
+        CType(Me.imgVr, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.imgCredit, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.imgDraft, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.imgSale, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PnlTran.ResumeLayout(False)
-        Me.PnlTran.PerformLayout()
-        Me.PnlSale.ResumeLayout(False)
-        Me.PnlSale.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents PictureBox2 As PictureBox
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents txtDiscount As TextBox
-    Friend WithEvents Label3 As Label
     Friend WithEvents lblExRate As Label
     Friend WithEvents PicExLogo As PictureBox
-    Friend WithEvents lblExlbl As Label
-    Friend WithEvents PnlExSlipter As Panel
-    Friend WithEvents Panel4 As Panel
-    Friend WithEvents Panel3 As Panel
-    Friend WithEvents lblSubTotal As Label
-    Friend WithEvents Label11 As Label
-    Friend WithEvents Label10 As Label
-    Friend WithEvents PictureBox5 As PictureBox
-    Friend WithEvents Label8 As Label
-    Friend WithEvents PictureBox6 As PictureBox
-    Friend WithEvents btnDraft As Button
-    Friend WithEvents btnTransfer As Button
-    Friend WithEvents PnlTran As Panel
-    Friend WithEvents cboToStore As ComboBox
-    Friend WithEvents cboDoType As ComboBox
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents txtRemark As TextBox
-    Friend WithEvents Label5 As Label
-    Friend WithEvents Button1 As Button
-    Friend WithEvents PnlSale As Panel
+    Friend WithEvents lblDraft As Label
+    Friend WithEvents lblCredit As Label
+    Friend WithEvents lblSale As Label
+    Friend WithEvents lblVr As Label
+    Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
+    Friend WithEvents btnOption As PictureBox
+    Friend WithEvents imgSale As PictureBox
+    Friend WithEvents imgDraft As PictureBox
+    Friend WithEvents imgCredit As PictureBox
+    Friend WithEvents imgVr As PictureBox
 End Class

@@ -27,8 +27,6 @@ Partial Class UCSet_USrAcc
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.lblShopName = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DgvCust = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -36,6 +34,7 @@ Partial Class UCSet_USrAcc
         Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
         Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.lblReg = New System.Windows.Forms.Label()
         Me.lblRegPh1 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
@@ -46,38 +45,22 @@ Partial Class UCSet_USrAcc
         Me.lblDBName = New System.Windows.Forms.Label()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.PictureBox7 = New System.Windows.Forms.PictureBox()
         CType(Me.DgvCust, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(42, 110)
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label3.Location = New System.Drawing.Point(42, 109)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(160, 33)
+        Me.Label3.Size = New System.Drawing.Size(109, 26)
         Me.Label3.TabIndex = 3341
-        Me.Label3.Text = "Registered Key :"
-        '
-        'lblShopName
-        '
-        Me.lblShopName.AutoSize = True
-        Me.lblShopName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblShopName.Location = New System.Drawing.Point(4, 41)
-        Me.lblShopName.Name = "lblShopName"
-        Me.lblShopName.Size = New System.Drawing.Size(78, 33)
-        Me.lblShopName.TabIndex = 3340
-        Me.lblShopName.Text = "Setting"
-        '
-        'Panel1
-        '
-        Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Panel1.Location = New System.Drawing.Point(3, 91)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1089, 2)
-        Me.Panel1.TabIndex = 3339
+        Me.Label3.Text = "Registered Key "
         '
         'DgvCust
         '
@@ -97,7 +80,7 @@ Partial Class UCSet_USrAcc
         Me.DgvCust.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DgvCust.ColumnHeadersHeight = 50
         Me.DgvCust.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvCust.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.Column1, Me.DataGridViewTextBoxColumn10})
+        Me.DgvCust.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.Column1, Me.DataGridViewTextBoxColumn10, Me.Column2})
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -109,7 +92,7 @@ Partial Class UCSet_USrAcc
         Me.DgvCust.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvCust.EnableHeadersVisualStyles = False
         Me.DgvCust.GridColor = System.Drawing.Color.White
-        Me.DgvCust.Location = New System.Drawing.Point(1, 379)
+        Me.DgvCust.Location = New System.Drawing.Point(1, 272)
         Me.DgvCust.Name = "DgvCust"
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -121,7 +104,7 @@ Partial Class UCSet_USrAcc
         Me.DgvCust.RowHeadersDefaultCellStyle = DataGridViewCellStyle4
         Me.DgvCust.RowHeadersVisible = False
         Me.DgvCust.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvCust.Size = New System.Drawing.Size(1091, 230)
+        Me.DgvCust.Size = New System.Drawing.Size(1091, 337)
         Me.DgvCust.TabIndex = 3343
         '
         'DataGridViewTextBoxColumn1
@@ -149,6 +132,7 @@ Partial Class UCSet_USrAcc
         Me.DataGridViewTextBoxColumn4.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn4.HeaderText = "Expire Date"
         Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
+        Me.DataGridViewTextBoxColumn4.Visible = False
         Me.DataGridViewTextBoxColumn4.Width = 200
         '
         'Column1
@@ -157,6 +141,7 @@ Partial Class UCSet_USrAcc
         Me.Column1.Name = "Column1"
         Me.Column1.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Column1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
+        Me.Column1.Visible = False
         '
         'DataGridViewTextBoxColumn10
         '
@@ -165,100 +150,114 @@ Partial Class UCSet_USrAcc
         Me.DataGridViewTextBoxColumn10.Visible = False
         Me.DataGridViewTextBoxColumn10.Width = 70
         '
+        'Column2
+        '
+        Me.Column2.HeaderText = "ခွင့်ပြုထားသော ဆိုင်/ဂိုထောင်"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 300
+        '
         'lblReg
         '
         Me.lblReg.AutoSize = True
-        Me.lblReg.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblReg.ForeColor = System.Drawing.Color.Blue
-        Me.lblReg.Location = New System.Drawing.Point(226, 110)
+        Me.lblReg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblReg.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblReg.Location = New System.Drawing.Point(186, 109)
         Me.lblReg.Name = "lblReg"
-        Me.lblReg.Size = New System.Drawing.Size(93, 33)
+        Me.lblReg.Size = New System.Drawing.Size(68, 26)
         Me.lblReg.TabIndex = 3344
         Me.lblReg.Text = "Rew4T55"
         '
         'lblRegPh1
         '
         Me.lblRegPh1.AutoSize = True
-        Me.lblRegPh1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRegPh1.ForeColor = System.Drawing.Color.Blue
-        Me.lblRegPh1.Location = New System.Drawing.Point(226, 164)
+        Me.lblRegPh1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblRegPh1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblRegPh1.Location = New System.Drawing.Point(186, 163)
         Me.lblRegPh1.Name = "lblRegPh1"
-        Me.lblRegPh1.Size = New System.Drawing.Size(93, 33)
+        Me.lblRegPh1.Size = New System.Drawing.Size(68, 26)
         Me.lblRegPh1.TabIndex = 3346
         Me.lblRegPh1.Text = "Rew4T55"
         '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(42, 165)
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label4.Location = New System.Drawing.Point(42, 163)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(193, 33)
+        Me.Label4.Size = New System.Drawing.Size(133, 26)
         Me.Label4.TabIndex = 3345
-        Me.Label4.Text = "Registered Phone 1:"
+        Me.Label4.Text = "Registered Phone 1"
         '
         'lblRegPh2
         '
         Me.lblRegPh2.AutoSize = True
-        Me.lblRegPh2.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRegPh2.ForeColor = System.Drawing.Color.Blue
-        Me.lblRegPh2.Location = New System.Drawing.Point(226, 218)
+        Me.lblRegPh2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblRegPh2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblRegPh2.Location = New System.Drawing.Point(186, 218)
         Me.lblRegPh2.Name = "lblRegPh2"
-        Me.lblRegPh2.Size = New System.Drawing.Size(93, 33)
+        Me.lblRegPh2.Size = New System.Drawing.Size(68, 26)
         Me.lblRegPh2.TabIndex = 3348
         Me.lblRegPh2.Text = "Rew4T55"
         '
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.Location = New System.Drawing.Point(42, 219)
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label6.Location = New System.Drawing.Point(42, 218)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(193, 33)
+        Me.Label6.Size = New System.Drawing.Size(133, 26)
         Me.Label6.TabIndex = 3347
-        Me.Label6.Text = "Registered Phone 2:"
+        Me.Label6.Text = "Registered Phone 2"
         '
         'lblSrvAdd
         '
         Me.lblSrvAdd.AutoSize = True
-        Me.lblSrvAdd.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSrvAdd.ForeColor = System.Drawing.Color.Blue
-        Me.lblSrvAdd.Location = New System.Drawing.Point(226, 272)
+        Me.lblSrvAdd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSrvAdd.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblSrvAdd.Location = New System.Drawing.Point(496, 109)
         Me.lblSrvAdd.Name = "lblSrvAdd"
-        Me.lblSrvAdd.Size = New System.Drawing.Size(93, 33)
+        Me.lblSrvAdd.Size = New System.Drawing.Size(68, 26)
         Me.lblSrvAdd.TabIndex = 3350
         Me.lblSrvAdd.Text = "Rew4T55"
+        Me.lblSrvAdd.Visible = False
         '
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.Location = New System.Drawing.Point(42, 273)
+        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label8.Location = New System.Drawing.Point(364, 109)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(155, 33)
+        Me.Label8.Size = New System.Drawing.Size(107, 26)
         Me.Label8.TabIndex = 3349
         Me.Label8.Text = "Server Address:"
+        Me.Label8.Visible = False
         '
         'lblDBName
         '
         Me.lblDBName.AutoSize = True
-        Me.lblDBName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblDBName.ForeColor = System.Drawing.Color.Blue
-        Me.lblDBName.Location = New System.Drawing.Point(226, 326)
+        Me.lblDBName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDBName.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblDBName.Location = New System.Drawing.Point(496, 163)
         Me.lblDBName.Name = "lblDBName"
-        Me.lblDBName.Size = New System.Drawing.Size(93, 33)
+        Me.lblDBName.Size = New System.Drawing.Size(68, 26)
         Me.lblDBName.TabIndex = 3352
         Me.lblDBName.Text = "Rew4T55"
+        Me.lblDBName.Visible = False
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.Location = New System.Drawing.Point(42, 327)
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label10.Location = New System.Drawing.Point(364, 163)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(162, 33)
+        Me.Label10.Size = New System.Drawing.Size(116, 26)
         Me.Label10.TabIndex = 3351
         Me.Label10.Text = "Database Name:"
+        Me.Label10.Visible = False
         '
         'MenuStrip1
         '
@@ -272,11 +271,40 @@ Partial Class UCSet_USrAcc
         Me.MenuStrip1.TabIndex = 3353
         Me.MenuStrip1.Text = "ကက"
         '
+        'Button4
+        '
+        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Button4.ForeColor = System.Drawing.Color.White
+        Me.Button4.Location = New System.Drawing.Point(979, 216)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(110, 35)
+        Me.Button4.TabIndex = 3394
+        Me.Button4.Text = "New Account"
+        Me.Button4.UseVisualStyleBackColor = False
+        '
+        'PictureBox7
+        '
+        Me.PictureBox7.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox7.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
+        Me.PictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox7.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox7.Location = New System.Drawing.Point(246, 14)
+        Me.PictureBox7.Name = "PictureBox7"
+        Me.PictureBox7.Size = New System.Drawing.Size(37, 37)
+        Me.PictureBox7.TabIndex = 3393
+        Me.PictureBox7.TabStop = False
+        Me.PictureBox7.Visible = False
+        '
         'UCSet_USrAcc
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Button4)
+        Me.Controls.Add(Me.PictureBox7)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.lblDBName)
         Me.Controls.Add(Me.Label10)
@@ -289,21 +317,18 @@ Partial Class UCSet_USrAcc
         Me.Controls.Add(Me.lblReg)
         Me.Controls.Add(Me.DgvCust)
         Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.lblShopName)
-        Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCSet_USrAcc"
         Me.Size = New System.Drawing.Size(1092, 612)
         CType(Me.DgvCust, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
 
     Friend WithEvents Label3 As Label
-    Friend WithEvents lblShopName As Label
-    Friend WithEvents Panel1 As Panel
     Friend WithEvents DgvCust As DataGridView
     Friend WithEvents lblReg As Label
     Friend WithEvents lblRegPh1 As Label
@@ -314,11 +339,14 @@ Partial Class UCSet_USrAcc
     Friend WithEvents Label8 As Label
     Friend WithEvents lblDBName As Label
     Friend WithEvents Label10 As Label
+    Friend WithEvents MenuStrip1 As MenuStrip
+    Friend WithEvents PictureBox7 As PictureBox
+    Friend WithEvents Button4 As Button
     Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewCheckBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
-    Friend WithEvents MenuStrip1 As MenuStrip
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
 End Class

@@ -35,7 +35,16 @@ Partial Class FrmAddCustomer
         Me.txtAddress = New System.Windows.Forms.TextBox()
         Me.AID = New System.Windows.Forms.TextBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.cboDivision = New System.Windows.Forms.ComboBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtLAmt = New System.Windows.Forms.TextBox()
+        Me.cboTown = New System.Windows.Forms.ComboBox()
+        Me.txtRemark = New System.Windows.Forms.TextBox()
+        Me.Label6 = New System.Windows.Forms.Label()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.txtOrgName = New System.Windows.Forms.TextBox()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -43,29 +52,31 @@ Partial Class FrmAddCustomer
         '
         Me.txtPhNo.BackColor = System.Drawing.Color.White
         Me.txtPhNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPhNo.Location = New System.Drawing.Point(129, 55)
+        Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtPhNo.Location = New System.Drawing.Point(153, 50)
         Me.txtPhNo.Name = "txtPhNo"
-        Me.txtPhNo.Size = New System.Drawing.Size(215, 30)
-        Me.txtPhNo.TabIndex = 36
+        Me.txtPhNo.Size = New System.Drawing.Size(215, 33)
+        Me.txtPhNo.TabIndex = 2
         '
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.Location = New System.Drawing.Point(4, 160)
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(5, 347)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(108, 22)
+        Me.Label7.Size = New System.Drawing.Size(122, 26)
         Me.Label7.TabIndex = 48
-        Me.Label7.Text = "စာရင်းဖွင်ရရန်ရှိငွေ"
+        Me.Label7.Text = "စာရင်းဖွင့်ရရန်ကျန်"
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.Location = New System.Drawing.Point(4, 27)
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label10.Location = New System.Drawing.Point(5, 20)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(43, 22)
+        Me.Label10.Size = New System.Drawing.Size(50, 26)
         Me.Label10.TabIndex = 34
         Me.Label10.Text = "အမည်"
         '
@@ -73,30 +84,32 @@ Partial Class FrmAddCustomer
         '
         Me.txtYaAmt.BackColor = System.Drawing.Color.White
         Me.txtYaAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtYaAmt.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtYaAmt.Location = New System.Drawing.Point(129, 154)
+        Me.txtYaAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtYaAmt.Location = New System.Drawing.Point(153, 341)
         Me.txtYaAmt.Name = "txtYaAmt"
-        Me.txtYaAmt.Size = New System.Drawing.Size(215, 30)
-        Me.txtYaAmt.TabIndex = 41
+        Me.txtYaAmt.Size = New System.Drawing.Size(215, 33)
+        Me.txtYaAmt.TabIndex = 8
         Me.txtYaAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label14
         '
         Me.Label14.AutoSize = True
-        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label14.Location = New System.Drawing.Point(4, 61)
+        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label14.Location = New System.Drawing.Point(5, 56)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(58, 22)
+        Me.Label14.Size = New System.Drawing.Size(71, 26)
         Me.Label14.TabIndex = 37
-        Me.Label14.Text = "ဖုန်နံပါတ်"
+        Me.Label14.Text = "ဖုန်းနံပါတ်"
         '
         'Label15
         '
         Me.Label15.AutoSize = True
-        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label15.Location = New System.Drawing.Point(4, 94)
+        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label15.Location = New System.Drawing.Point(5, 91)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(46, 22)
+        Me.Label15.Size = New System.Drawing.Size(53, 26)
         Me.Label15.TabIndex = 39
         Me.Label15.Text = "လိပ်စာ"
         '
@@ -104,46 +117,48 @@ Partial Class FrmAddCustomer
         '
         Me.txtName.BackColor = System.Drawing.Color.White
         Me.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtName.Location = New System.Drawing.Point(129, 22)
+        Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtName.Location = New System.Drawing.Point(153, 15)
         Me.txtName.Name = "txtName"
-        Me.txtName.Size = New System.Drawing.Size(215, 30)
-        Me.txtName.TabIndex = 35
+        Me.txtName.Size = New System.Drawing.Size(215, 33)
+        Me.txtName.TabIndex = 1
         '
         'Label16
         '
         Me.Label16.AutoSize = True
-        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.Location = New System.Drawing.Point(4, 127)
+        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label16.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label16.Location = New System.Drawing.Point(5, 311)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(120, 22)
+        Me.Label16.Size = New System.Drawing.Size(135, 26)
         Me.Label16.TabIndex = 46
-        Me.Label16.Text = "စာရင်းဖွင်ပေးရန်ရှိငွေ"
+        Me.Label16.Text = "စာရင်းဖွင့်ပေးရန်ကျန်"
         '
         'txtPayAmt
         '
         Me.txtPayAmt.BackColor = System.Drawing.Color.White
         Me.txtPayAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtPayAmt.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPayAmt.Location = New System.Drawing.Point(129, 121)
+        Me.txtPayAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtPayAmt.Location = New System.Drawing.Point(153, 305)
         Me.txtPayAmt.Name = "txtPayAmt"
-        Me.txtPayAmt.Size = New System.Drawing.Size(215, 30)
-        Me.txtPayAmt.TabIndex = 40
+        Me.txtPayAmt.Size = New System.Drawing.Size(215, 33)
+        Me.txtPayAmt.TabIndex = 7
         Me.txtPayAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtAddress
         '
         Me.txtAddress.BackColor = System.Drawing.Color.White
         Me.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtAddress.Location = New System.Drawing.Point(129, 88)
+        Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtAddress.Location = New System.Drawing.Point(153, 85)
+        Me.txtAddress.Multiline = True
         Me.txtAddress.Name = "txtAddress"
-        Me.txtAddress.Size = New System.Drawing.Size(215, 30)
-        Me.txtAddress.TabIndex = 38
+        Me.txtAddress.Size = New System.Drawing.Size(215, 80)
+        Me.txtAddress.TabIndex = 3
         '
         'AID
         '
-        Me.AID.Location = New System.Drawing.Point(6, 206)
+        Me.AID.Location = New System.Drawing.Point(15, 437)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(30, 28)
         Me.AID.TabIndex = 49
@@ -151,6 +166,14 @@ Partial Class FrmAddCustomer
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.Label3)
+        Me.GroupBox1.Controls.Add(Me.Label1)
+        Me.GroupBox1.Controls.Add(Me.cboDivision)
+        Me.GroupBox1.Controls.Add(Me.Label2)
+        Me.GroupBox1.Controls.Add(Me.txtLAmt)
+        Me.GroupBox1.Controls.Add(Me.cboTown)
+        Me.GroupBox1.Controls.Add(Me.txtRemark)
+        Me.GroupBox1.Controls.Add(Me.Label6)
         Me.GroupBox1.Controls.Add(Me.txtName)
         Me.GroupBox1.Controls.Add(Me.txtPhNo)
         Me.GroupBox1.Controls.Add(Me.Label7)
@@ -163,33 +186,134 @@ Partial Class FrmAddCustomer
         Me.GroupBox1.Controls.Add(Me.Label16)
         Me.GroupBox1.Location = New System.Drawing.Point(6, 6)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(350, 194)
+        Me.GroupBox1.Size = New System.Drawing.Size(376, 416)
         Me.GroupBox1.TabIndex = 50
         Me.GroupBox1.TabStop = False
         '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label3.Location = New System.Drawing.Point(4, 172)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(98, 26)
+        Me.Label3.TabIndex = 61
+        Me.Label3.Text = "တိုင်း/ပြည်နယ်"
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(5, 380)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(144, 26)
+        Me.Label1.TabIndex = 57
+        Me.Label1.Text = "အကြွေး limit Amount"
+        '
+        'cboDivision
+        '
+        Me.cboDivision.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboDivision.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
+        Me.cboDivision.ForeColor = System.Drawing.Color.Black
+        Me.cboDivision.FormattingEnabled = True
+        Me.cboDivision.Location = New System.Drawing.Point(153, 168)
+        Me.cboDivision.Name = "cboDivision"
+        Me.cboDivision.Size = New System.Drawing.Size(215, 34)
+        Me.cboDivision.TabIndex = 4
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(4, 209)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(30, 26)
+        Me.Label2.TabIndex = 59
+        Me.Label2.Text = "မြို့"
+        '
+        'txtLAmt
+        '
+        Me.txtLAmt.BackColor = System.Drawing.Color.White
+        Me.txtLAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtLAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtLAmt.Location = New System.Drawing.Point(153, 377)
+        Me.txtLAmt.Name = "txtLAmt"
+        Me.txtLAmt.Size = New System.Drawing.Size(215, 33)
+        Me.txtLAmt.TabIndex = 9
+        Me.txtLAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'cboTown
+        '
+        Me.cboTown.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboTown.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
+        Me.cboTown.ForeColor = System.Drawing.Color.Black
+        Me.cboTown.FormattingEnabled = True
+        Me.cboTown.Location = New System.Drawing.Point(153, 205)
+        Me.cboTown.Name = "cboTown"
+        Me.cboTown.Size = New System.Drawing.Size(215, 34)
+        Me.cboTown.TabIndex = 5
+        '
+        'txtRemark
+        '
+        Me.txtRemark.BackColor = System.Drawing.Color.White
+        Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtRemark.Location = New System.Drawing.Point(153, 242)
+        Me.txtRemark.Multiline = True
+        Me.txtRemark.Name = "txtRemark"
+        Me.txtRemark.Size = New System.Drawing.Size(215, 60)
+        Me.txtRemark.TabIndex = 6
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label6.Location = New System.Drawing.Point(5, 244)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(64, 26)
+        Me.Label6.TabIndex = 53
+        Me.Label6.Text = "မှတ်ချက်"
+        '
         'Button4
         '
-        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.Button4.BackColor = System.Drawing.Color.White
+        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(251, 202)
+        Me.Button4.Location = New System.Drawing.Point(283, 427)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(99, 35)
-        Me.Button4.TabIndex = 51
+        Me.Button4.TabIndex = 10
         Me.Button4.Text = "Ok"
         Me.Button4.UseVisualStyleBackColor = False
+        '
+        'txtOrgName
+        '
+        Me.txtOrgName.Location = New System.Drawing.Point(51, 431)
+        Me.txtOrgName.Name = "txtOrgName"
+        Me.txtOrgName.Size = New System.Drawing.Size(30, 28)
+        Me.txtOrgName.TabIndex = 51
+        Me.txtOrgName.Visible = False
         '
         'FrmAddCustomer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(360, 239)
+        Me.ClientSize = New System.Drawing.Size(390, 467)
+        Me.Controls.Add(Me.txtOrgName)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.AID)
-        Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
@@ -198,7 +322,7 @@ Partial Class FrmAddCustomer
         Me.Name = "FrmAddCustomer"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ဖောက်သည်အသစ်ထည့်ရန်"
+        Me.Text = "Add New Customer"
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         Me.ResumeLayout(False)
@@ -219,4 +343,13 @@ Partial Class FrmAddCustomer
     Friend WithEvents AID As TextBox
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents Button4 As Button
+    Friend WithEvents txtRemark As TextBox
+    Friend WithEvents Label6 As Label
+    Friend WithEvents txtOrgName As TextBox
+    Friend WithEvents Label1 As Label
+    Friend WithEvents txtLAmt As TextBox
+    Friend WithEvents Label2 As Label
+    Friend WithEvents cboTown As ComboBox
+    Friend WithEvents Label3 As Label
+    Friend WithEvents cboDivision As ComboBox
 End Class

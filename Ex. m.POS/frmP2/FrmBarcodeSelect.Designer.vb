@@ -115,9 +115,9 @@ Partial Class FrmBarcodeSelect
         '
         'btnPrint
         '
-        Me.btnPrint.BackColor = System.Drawing.Color.Black
+        Me.btnPrint.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnPrint.Font = New System.Drawing.Font("Zawgyi-One", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.btnPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnPrint.ForeColor = System.Drawing.Color.White
         Me.btnPrint.Location = New System.Drawing.Point(497, 682)
         Me.btnPrint.Name = "btnPrint"

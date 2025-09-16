@@ -46,7 +46,7 @@ Partial Class FrmOTP
         Me.Panel3.BackColor = System.Drawing.Color.Black
         Me.Panel3.Location = New System.Drawing.Point(476, 294)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(186, 2)
+        Me.Panel3.Size = New System.Drawing.Size(186, 1)
         Me.Panel3.TabIndex = 3362
         '
         'lblRegPhNo

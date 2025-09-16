@@ -27,77 +27,104 @@ Partial Class FrmLogin
         Me.txtUName = New System.Windows.Forms.TextBox()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.txtPwd = New System.Windows.Forms.TextBox()
+        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
+        Me.lblRegPhNo = New System.Windows.Forms.Label()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.lblFocus = New System.Windows.Forms.Label()
+        Me.chkPwdSav = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        resources.ApplyResources(Me.Button1, "Button1")
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(516, 412)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(150, 42)
-        Me.Button1.TabIndex = 4
-        Me.Button1.Text = "LOGIN"
         Me.Button1.UseVisualStyleBackColor = False
         '
         'txtUName
         '
         Me.txtUName.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtUName.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        resources.ApplyResources(Me.txtUName, "txtUName")
         Me.txtUName.ForeColor = System.Drawing.Color.Silver
-        Me.txtUName.Location = New System.Drawing.Point(471, 230)
         Me.txtUName.Name = "txtUName"
-        Me.txtUName.Size = New System.Drawing.Size(205, 23)
-        Me.txtUName.TabIndex = 2
-        Me.txtUName.Text = "Enter Username . . ."
         '
         'Button2
         '
-        Me.Button2.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        resources.ApplyResources(Me.Button2, "Button2")
         Me.Button2.ForeColor = System.Drawing.Color.White
-        Me.Button2.Location = New System.Drawing.Point(135, 421)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(104, 27)
-        Me.Button2.TabIndex = 1
-        Me.Button2.Text = "အသေးစိတ်သိရှိရန်"
         Me.Button2.UseVisualStyleBackColor = False
         '
         'txtPwd
         '
         Me.txtPwd.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtPwd.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        resources.ApplyResources(Me.txtPwd, "txtPwd")
         Me.txtPwd.ForeColor = System.Drawing.Color.Silver
-        Me.txtPwd.Location = New System.Drawing.Point(471, 288)
         Me.txtPwd.Name = "txtPwd"
-        Me.txtPwd.Size = New System.Drawing.Size(195, 23)
-        Me.txtPwd.TabIndex = 3
-        Me.txtPwd.Text = "Password . . ."
+        '
+        'LinkLabel1
+        '
+        resources.ApplyResources(Me.LinkLabel1, "LinkLabel1")
+        Me.LinkLabel1.BackColor = System.Drawing.Color.White
+        Me.LinkLabel1.Name = "LinkLabel1"
+        Me.LinkLabel1.TabStop = True
+        '
+        'lblRegPhNo
+        '
+        resources.ApplyResources(Me.lblRegPhNo, "lblRegPhNo")
+        Me.lblRegPhNo.BackColor = System.Drawing.Color.White
+        Me.lblRegPhNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.lblRegPhNo.Name = "lblRegPhNo"
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        resources.ApplyResources(Me.Panel2, "Panel2")
+        Me.Panel2.Name = "Panel2"
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        resources.ApplyResources(Me.Panel1, "Panel1")
+        Me.Panel1.Name = "Panel1"
+        '
+        'lblFocus
+        '
+        resources.ApplyResources(Me.lblFocus, "lblFocus")
+        Me.lblFocus.Name = "lblFocus"
+        '
+        'chkPwdSav
+        '
+        resources.ApplyResources(Me.chkPwdSav, "chkPwdSav")
+        Me.chkPwdSav.BackColor = System.Drawing.Color.White
+        Me.chkPwdSav.ForeColor = System.Drawing.Color.Black
+        Me.chkPwdSav.Name = "chkPwdSav"
+        Me.chkPwdSav.UseVisualStyleBackColor = False
         '
         'FrmLogin
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
+        resources.ApplyResources(Me, "$this")
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.WindowFrame
-        Me.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.login
-        Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.ClientSize = New System.Drawing.Size(784, 521)
+        Me.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Newsignin
+        Me.Controls.Add(Me.chkPwdSav)
+        Me.Controls.Add(Me.lblFocus)
+        Me.Controls.Add(Me.Panel1)
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.lblRegPhNo)
+        Me.Controls.Add(Me.LinkLabel1)
         Me.Controls.Add(Me.txtUName)
         Me.Controls.Add(Me.txtPwd)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
         Me.DoubleBuffered = True
-        Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmLogin"
-        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "LOGIN"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -107,4 +134,10 @@ Partial Class FrmLogin
     Friend WithEvents txtUName As TextBox
     Friend WithEvents Button2 As Button
     Friend WithEvents txtPwd As TextBox
+    Friend WithEvents LinkLabel1 As LinkLabel
+    Friend WithEvents lblRegPhNo As Label
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents lblFocus As Label
+    Friend WithEvents chkPwdSav As CheckBox
 End Class
