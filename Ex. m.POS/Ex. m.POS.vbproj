@@ -431,6 +431,18 @@
     <Compile Include="frmInOut\UCGenrealLedger.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmReport\UCReportAccount.Designer.vb">
+      <DependentUpon>UCReportAccount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\UCReportAccount.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmReport\UCReportOut.Designer.vb">
+      <DependentUpon>UCReportOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\UCReportOut.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmSetting\frmCashAccount\FrmAddCAccount.Designer.vb">
       <DependentUpon>FrmAddCAccount.vb</DependentUpon>
     </Compile>
@@ -1401,6 +1413,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCGenrealLedger.resx">
       <DependentUpon>UCGenrealLedger.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\UCReportAccount.resx">
+      <DependentUpon>UCReportAccount.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\UCReportOut.resx">
+      <DependentUpon>UCReportOut.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmCashAccount\FrmAddCAccount.resx">
       <DependentUpon>FrmAddCAccount.vb</DependentUpon>

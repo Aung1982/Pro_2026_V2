@@ -64,7 +64,7 @@ Public Class UCGenrealLedger
         Try
             DgvRow.Rows.Clear()
             dt_.Rows.Clear()
-            Dim dt As DataTable = getLedger_SP_dt(LoginStore, txtSDate.Text, txtEDate.Text) 'empty ဆို ရင် အားလုံး
+            Dim dt As DataTable = getLedger_SP_dt(LoginStore, txtSDate.Text, txtEDate.Text, 1) 'empty ဆို ရင် အားလုံး
             If dt.Rows().Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)

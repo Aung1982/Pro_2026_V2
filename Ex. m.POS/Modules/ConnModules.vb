@@ -573,7 +573,7 @@ Module ConnModules
         End Try
     End Function
 
-    Public Function getLedger_SP_dt(ByVal st As String, ByVal stDate As String, ByVal edDate As String) As DataTable
+    Public Function getLedger_SP_dt(ByVal st As String, ByVal stDate As String, ByVal edDate As String, ByVal isLedger As Integer) As DataTable
         Try
             '           If (String.IsNullOrEmpty(store), DBNull.Value, store) Then
             '               CREATE PROCEDURE [dbo].[sp_LedgerGet]
@@ -587,7 +587,8 @@ Module ConnModules
             cmd.Parameters.AddWithValue("@rKey", RegKey)
             cmd.Parameters.AddWithValue("@stDate", stDate)
             cmd.Parameters.AddWithValue("@edDate", edDate)
-            ' DataAdapter & DataSet
+            cmd.Parameters.AddWithValue("@isLedger", isLedger)
+            ' DataAdapter & DataSet @isLedger INT
             Dim da As New SqlDataAdapter(cmd)
             Dim ds As New DataSet()
             ' Fill dataset

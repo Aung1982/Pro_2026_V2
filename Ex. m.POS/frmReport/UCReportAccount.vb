@@ -1,0 +1,395 @@
+﻿Imports System.Data.SqlClient
+Imports System.Runtime.InteropServices.ComTypes
+Imports System.Security.Cryptography
+
+Public Class UCReportAccount
+    Public Shared U As UCReportAccount
+    Public Shared AddCtrlStd As Boolean
+    Public Shared Dgv_Tri As DataGridView
+    Public Shared dt_ As DataTable = New DataTable()
+    Public Sub New()
+        InitializeComponent()
+        U = Me
+    End Sub
+    Public Sub LoadIni()
+        cboStore.DataSource = Store_Table
+        cboStore.DisplayMember = "Store"
+        btn_color()
+        Dgv_Tri.Visible = True
+        Button1.BackColor = Color.LightGray
+        CboSearch.SelectedIndex = 0
+        cboYear.Items.Clear()
+        For i As Integer = 2025 To Today.Year
+            cboYear.Items.Add(i.ToString)
+        Next
+        cboYear.SelectedIndex = 0
+        CtrlAdd()
+        If dt_.Columns.Count = 0 Then
+            dt_.Columns.AddRange(New DataColumn() {
+          New DataColumn("Title", GetType(String)),
+          New DataColumn("Plus", GetType(String)),
+           New DataColumn("Minus", GetType(String)),
+            New DataColumn("Action", GetType(String)),
+               New DataColumn("Color", GetType(Font))
+          })
+        End If
+    End Sub
+    Public Sub btn_color()
+        Button1.BackColor = Color.White
+        Button2.BackColor = Color.White
+        Button3.BackColor = Color.White
+        Button4.BackColor = Color.White
+    End Sub
+    Public Sub CtrlAdd()
+        AddCtrlStd = True
+    End Sub
+    Public Sub CtrlRemove()
+        AddCtrlStd = False
+    End Sub
+    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+        If Me.Visible = False AndAlso AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
+    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+        If AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+        End With
+    End Sub
+    Private Sub UCReportAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
+        DesignDGV(DgvTri)
+        DesignDGV(DgvDetails)
+
+        Dgv_Tri = Me.DgvTri
+
+        'Dgv_Tri.Location = New Point(1, 144)
+        'Dgv_Tri.Width = 1091
+        'Dgv_Tri.Height = 465
+    End Sub
+
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
+        Dgv_Tri.Rows.Clear()
+        DgvTri.Rows.Clear()
+        dt_.Rows.Clear()
+        If CboSearch.Text = "ယခုလအတွက်" Then
+            Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+            Dim curDate As String = Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+            Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stMonth, curDate, 0)
+            If dt.Rows().Count > 0 Then
+                For i As Integer = 0 To dt.Rows().Count - 1
+                    With dt.Rows(i)
+                        If .Item("ft") = 0 Then
+                            AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
+                        ElseIf .Item("ft") = 1 Then
+                            AddRow(.Item("Description"), "", "", "", Ft11b)
+                        End If
+                    End With
+                Next
+                LoadToDgv()
+            End If
+        Else
+            Dim yr As Integer = ChangeNumber(cboYear.Text)
+            Dim stMonth As String = New Date(yr, CboSearch.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
+            Dim st As String = ""
+            If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
+            'Sum
+            Dim g As String = " Group By Description,Type,ft"
+            Dim str As String = "Select Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "' And IDate = '" & stMonth & "'" & st & g
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(str, conn)
+            da.Fill(ds, "E")
+            Dim dt As DataTable = ds.Tables("E")
+            If dt.Rows().Count > 0 Then
+                For i As Integer = 0 To dt.Rows().Count - 1
+                    With dt.Rows(i)
+                        If .Item("ft") = 0 Then
+                            AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
+                        ElseIf .Item("ft") = 1 Then
+                            AddRow(.Item("Description"), "", "", "", Ft11b)
+                        End If
+                    End With
+                Next
+                LoadToDgv()
+            End If
+        End If
+
+        'Case "January"
+        '    Case "February"
+        '            Case "March"
+        '            Case "April"
+        '            Case "May"
+        '            Case "June"
+        '            Case "July"
+        '            Case "August"
+        '            Case "September"
+        '            Case "October"
+        '            Case "November"
+        '            Case "December"
+        '        End Select
+    End Sub
+    Private Sub LoadToDgv()
+        If dt_.Rows().Count > 0 Then
+            For i As Integer = 0 To dt_.Rows().Count - 1
+                Dim clr As Font = dt_.Rows(i).Item("Color")
+                AssignToRow(dt_.Rows(i).Item("Title"), dt_.Rows(i).Item("Plus"), dt_.Rows(i).Item("Minus"), dt_.Rows(i).Item("Action"), clr)
+            Next
+        End If
+    End Sub
+    Public Sub AddRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
+        dt_.Rows.Add(New Object() {Acc, plus, minus, act, f1})
+    End Sub
+    Public Sub AssignToRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
+        Dgv_Tri.Rows.Add()
+        Dim rw As Integer = Dgv_Tri.Rows.Count - 1
+        Dgv_Tri.Rows(rw).Cells(0).Value = Acc
+        Dgv_Tri.Rows(rw).Cells(1).Value = plus
+        Dgv_Tri.Rows(rw).Cells(2).Value = minus
+        Dgv_Tri.Rows(rw).Cells(3).Value = act
+        Dgv_Tri.Rows(rw).Cells(0).Style.Font = f1
+    End Sub
+    Private Sub Dgv_Tri_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvTri.CellContentClick
+        Try
+            Dim senderGrid = DirectCast(sender, DataGridView)
+            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+            e.RowIndex >= 0 Then
+                Dim chk As String = Dgv_Tri.CurrentRow.Cells(3).Value.ToString
+                If e.ColumnIndex = 0 Then
+                    Label1.Text = "Details: " & Dgv_Tri.CurrentRow.Cells(0).Value.ToString
+                    DetailClick(chk)
+                End If
+            End If
+        Catch ex As Exception
+            MsgBox("error: " & ex.Message)
+        End Try
+
+    End Sub
+    Private Sub DetailClick(ByVal cName As String)
+        Dim yr As Integer = ChangeNumber(cboYear.Text)
+        Dim dt As String = "" ' " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
+        Dim stMonth As Date
+        If CboSearch.Text = "ယခုလအတွက်" Then
+            stMonth = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+            Dim curDate As String = Today.ToString("MM/dd/yyyy")
+            dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
+        Else
+            stMonth = New Date(yr, CboSearch.SelectedIndex, 1)
+            Dim curDate As Date = stMonth.AddMonths(1).AddDays(-1)
+            dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
+        End If
+        Dim rw As String = "ROW_NUMBER() OVER(ORDER BY d.IDate ASC) AS Row,"
+        Dim r As String = "ROW_NUMBER() OVER(ORDER BY IDate ASC) AS Row,"
+        Dim st As String = ""
+        Dim st_d As String = ""
+        If cboStore.Text <> "" Then
+            st = " AND Store = N'" & cboStore.Text & "'"
+            st_d = " AND d.Store = N'" & cboStore.Text & "'"
+        End If
+        DgvDetails.DataSource = Nothing
+        Select Case cName
+            Case "CAOpening"
+                Dim dtOpening As Date = stMonth.AddDays(-1)
+                Dim Sq As String = "Select CONVERT(VARCHAR, " & stMonth & ", 103) as IDate,CashAccount  as VNo,(OpAmt + OpAmt_b) as  Amt TblCA_OpeningDaily Where  rKey = '" & RegKey &
+            "'" & dt & st
+                ShowDetails(Sq)
+            Case "SLE"
+                Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,VNo,(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
+                    "' and Type ='SLE' and isCrdSale = '0'" & dt & st
+                ShowDetails(a)
+
+            Case "CrdSale"
+                Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,VNo,(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
+                    "' and Type ='SLE' and isCrdSale = '1'" & dt & st
+                ShowDetails(a)
+
+            Case "CInByAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type IN ('CInByAmt', 'CInByVou')  AND d.CAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "CInSaYan"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInSaYan'  AND d.CAID > 0 " & dt & st & ";"
+                ShowDetails(sq_)
+
+            Case "CInCODYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.DName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblDProfile AS j
+    ON j.AID = d.DliAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'CInCODYa'  AND d.DliAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "CInYaYanShiYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'CInYaYanShiYa'  AND d.CAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "SInSaYanBack"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SInSaYanBack'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "SInYaYanShiYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SInYaYanShiYa'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "OthInKyoYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInKyoYa'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "OthInBnk"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInBnk'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "OthInGenYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInGenYa'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+            Case "TrIn"
+                Dim Sq_ As String = "Select " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where rKey = '" &
+                    RegKey & "' and Type ='TrIn'" & dt & st
+                ShowDetails(Sq_)
+
+            Case "pReturn"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'PRA'" & dt & st
+                ShowDetails(Sq_)
+                '########################## out #####################
+            Case "PUR"
+                Dim Sq_ As String = "Select  " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'PUR' and isCrdPurchase = 0" & dt & st
+                ShowDetails(Sq_)
+            Case "CrdPUR"
+                Dim Sq_ As String = "Select  " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'PUR' and isCrdPurchase = 1" & dt & st
+                ShowDetails(Sq_)
+
+            Case "COutPayYanShiPay"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'COutPayYanShiPay'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "COutSaYanBack"
+                Dim sq_ As String = "SELECT " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'COutSaYanBack'  AND d.CAID > 0 " & dt & st_d & ");"
+                ShowDetails(sq_)
+
+            Case "SOutByAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type IN ('SOutByAmt', 'SOutByVou')  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "SOutSaYanPay"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutSaYanPay'  AND d.SAID > 0  " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "SOutPayYanShiPay"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutPayYanShiPay'  AND d.SAID > 0  " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "SOutConsg"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutConsg'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "OthOutKyoAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthOutKyoAmt'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "SOutBankAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutBankAmt'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+
+            Case "Refund"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'SRA'" & dt & st
+                ShowDetails(Sq_)
+
+            Case "VCost"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = N'VC§'" & dt & st
+                ShowDetails(Sq_)
+
+            Case "OutSyFixed"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = 'OutSyFixed'" & dt & st
+                ShowDetails(Sq_)
+
+            Case "OutFxAsst"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = 'OutFxAsst'" & dt & st
+                ShowDetails(Sq_)
+
+            Case "pDrawing"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = N'PD§'" & dt & st
+                ShowDetails(Sq_)
+
+            Case "TrOut"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,d.IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = 'TrOut'" & dt & st
+                ShowDetails(Sq_)
+            Case "Expense§"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Abt as VNo,SUM(OutAmt + OutAmt_b) as Amt From TblBalance Where  rKey = '" +
+                    RegKey + "' and Type = N'Expense§'" & dt & " and Title = N'" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString & "'" & st & "  Group By Abt,rKey,Type,IDate"
+                ShowDetails(Sq_)
+        End Select
+    End Sub
+    Public Sub ShowDetails(ByVal sq As String) ', ByVal isVisi As Boolean)
+        Try
+            Me.Cursor = Cursors.WaitCursor
+            Dim dt As DataTable
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(sq, conn)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            With DgvDetails
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 4
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "Amt"
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                End If
+            End With
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+
+End Class

@@ -14,7 +14,10 @@ Public Class Form1
     Dim UC_SetAdding As UCSet_Shop = New UCSet_Shop
 
     Dim UC_RptOut As UCRptOut = New UCRptOut
+    Dim UC_ReportOut As UCReportOut = New UCReportOut
     Dim UC_RptPSale As UCRpt_PS = New UCRpt_PS
+
+    Dim UC_ReportAccount As UCReportAccount = New UCReportAccount
     Dim UC_Credit As UCCredit = New UCCredit
     Dim UC_Supplier As UCSupplierCredit = New UCSupplierCredit
     Dim UC_AccountingOut As UCAccountOut = New UCAccountOut
@@ -509,24 +512,22 @@ Public Class Form1
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         btnBalance.BackColor = Sl_MainLeft
+        'If pb_SP = 1 Then
+        UCFormPanel(UC_ReportAccount, Panel_Main)
+        'UC_ReportAccount.AddCombo()
+        UC_ReportAccount.LoadIni()
+        'UC_ReportAccount.IniClr()
+        'UC_ReportAccount.DGVSale.Visible = True
+        'UC_ReportAccount.DoSle = "Sale"
+        'UC_ReportAccount.cboSType.Visible = True
+        'UC_ReportAccount.cboSType.SelectedIndex = 0
+        'Else
+        '    MsgBox("Not Allowed!")
+        'End If
 
-
-        If pb_SP = 1 Then
-            UCFormPanel(UC_RptPSale, Panel_Main)
-            UC_RptPSale.AddCombo()
-            UC_RptPSale.LoadIni()
-            UC_RptPSale.IniClr()
-            UC_RptPSale.DGVSale.Visible = True
-            UC_RptPSale.DoSle = "Sale"
-            UC_RptPSale.cboSType.Visible = True
-            UC_RptPSale.cboSType.SelectedIndex = 0
-        Else
-            MsgBox("Not Allowed!")
-        End If
-
-        UCFormPanel(UC_RptOut, Panel_Out)
-        UC_RptOut.InClr()
-        UC_RptOut.LoadIni()
+        UCFormPanel(UC_ReportOut, Panel_Out)
+        UC_ReportOut.InClr()
+        UC_ReportOut.LoadIni()
     End Sub
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnInOut.Click
         If SrvCloud = "f" Then
