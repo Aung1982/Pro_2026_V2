@@ -113,9 +113,9 @@ Public Class UCReportAccount
             Dim stMonth As String = New Date(yr, CboSearch.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
             Dim st As String = ""
             If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
-            'Sum
-            Dim g As String = " Group By Description,Type,ft"
-            Dim str As String = "Select Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "' And IDate = '" & stMonth & "'" & st & g
+            'အစဉ်လိုက် မဖြစ်သေး
+            Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
+            Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "' And IDate = '" & stMonth & "'" & st & g
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
             da = New SqlDataAdapter(str, conn)
