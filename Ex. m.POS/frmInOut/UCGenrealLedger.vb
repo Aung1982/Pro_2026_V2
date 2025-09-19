@@ -60,11 +60,50 @@ Public Class UCGenrealLedger
     End Sub
     Private Sub DataSetFrom_()
         Me.Cursor = Cursors.WaitCursor
+        Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+        Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+        Select Case cboDate.Text
+            Case "Today"
+                stDate = Today.ToString("MM/dd/yyyy")
+                edDate = Today.ToString("MM/dd/yyyy")
+            Case "This Week"
+                Dim today As Date = Date.Today
+                ' Sunday = 0, Monday = 1, ... Saturday = 6
+                Dim dow As Integer = CInt(today.DayOfWeek)
+
+                ' Monday ကို start of week လိုချင်တာမလားဆိုတော့
+                ' Sunday (0) ဆိုရင် 6 နေ့နောက်သွား, အခြားနေ့တွေဆိုရင် dow - 1 နဲ့နောက်သွား
+                Dim offset As Integer = If(dow = 0, -6, (1 - dow))
+
+                Dim startOfWeek As Date = today.AddDays(offset)
+                Dim endOfWeek As Date = startOfWeek.AddDays(6)
+
+                ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
+                Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
+                Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
+
+                If startOfWeek < firstDayOfMonth Then
+                    startOfWeek = firstDayOfMonth
+                End If
+                If endOfWeek > lastDayOfMonth Then
+                    endOfWeek = lastDayOfMonth
+                End If
+                stDate = startOfWeek.ToString("MM/dd/yyyy")
+                edDate = endOfWeek.ToString("MM/dd/yyyy")
+            Case "This Month"
+                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                stDate = mth
+                edDate = mth.AddMonths(1).AddDays(-1)
+            Case "Custom"
+                stDate = txtSDate.Text
+                edDate = txtEDate.Text
+        End Select
+
         '  Dim q As String = "Select IDate,Store,rKey,Description,Amt,Amt_b From dbo.fn_CashBookSummaryToday(NULL, N'mPosReg7764');" -- NULL ထည့်ရင် Store အားလုံး
         Try
             DgvRow.Rows.Clear()
             dt_.Rows.Clear()
-            Dim dt As DataTable = getLedger_SP_dt(LoginStore, txtSDate.Text, txtEDate.Text, 1) 'empty ဆို ရင် အားလုံး
+            Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
             If dt.Rows().Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
@@ -272,13 +311,6 @@ Public Class UCGenrealLedger
     End Sub
     Public Sub ShowDetails(ByVal sq As String) ', ByVal isVisi As Boolean)
         Try
-            'CASE WHEN (InAmt = 0 and InAmtC > 0 and CuryRate >0 ) THEN  (CuryRate * InAmtC) ELSE InAmt END
-
-            'CASE WHEN (OutAmt = 0 and OutAmtC > 0 and CuryRate >0 ) THEN  ISNULL(SUM((CuryRate * OutAmtC)),0) ELSE OutAmt END
-
-            '            Dim k As String = "SELECT     ROUND(SUM(CASE WHEN isFOC = 0 THEN Qty * (Price + Tax - Discount) ELSE 0 END), 2) AS Total,VNo FROM TblSale AS S
-            'WHERE Qty <> 0  AND IDate = '" & LoginDate & "'  AND isReturn = 0 GROUP BY VNo;"
-            'DgvDetails.Columns(2).Visible = isVisi
             Me.Cursor = Cursors.WaitCursor
             Dim dt As DataTable
             Dim da As SqlDataAdapter
@@ -306,204 +338,12 @@ Public Class UCGenrealLedger
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-    '    Public Sub getLedger()
-    '        Dim dt As String = " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
-    '        BackgroundWorker1.ReportProgress(0)
 
-    '        AddRow("ဝင်ငွေများ", "", "", "", Ft11b)
-    '        Dim CashSaleq As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '  "' and Type ='SLE' and isCrdSale = '0'" & dt
-    '        AddRow("လက်ငင်းအရောင်း", "", GetString_to_Double(CashSaleq), "CashSale", Ft11)
-    '        BackgroundWorker1.ReportProgress(3)
+    Private Sub UCGenrealLedger_Load(sender As Object, e As EventArgs) Handles Me.Load
+        cboStore.DataSource = Store_Table
+        cboStore.DisplayMember = "Store"
+        cboDate.SelectedIndex = 0
+        cboStore.Text = LoginStore
+    End Sub
 
-    '        Dim crdSaleq As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    ' "' and Type ='SLE' and isCrdSale = '1'" & dt
-    '        AddRow("အကြွေးအရောင်း", "", GetString_to_Double(crdSaleq), "CrdSale", Ft11)
-    '        BackgroundWorker1.ReportProgress(6)
-
-    '        Dim a1 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '           "' and (Type ='CInByAmt' or Type = 'CInByVou') and CAID > 0" & dt
-    '        AddRow("Customer ဆီမှ အကြွေးရငွေ", "", GetString_to_Double(a1), "CInByAmt", Ft11)
-    '        BackgroundWorker1.ReportProgress(9)
-
-    '        Dim a5 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type ='CInSaYan' and CAID > 0" & dt
-    '        AddRow("Customer ဆီမှ စရံရငွေ", "", GetString_to_Double(a5), "CInSaYan", Ft11)
-    '        BackgroundWorker1.ReportProgress(12)
-
-    '        Dim a9 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'CInCODYa' and DliAID > '0'" & dt
-    '        AddRow("Customer ဆီမှ Deli COD ရငွေ", "", GetString_to_Double(a9), "CInCODYa", Ft11)
-    '        BackgroundWorker1.ReportProgress(15)
-
-    '        Dim a7 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '      "' and Type = 'CInYaYanShiYa' and CAID > '0'" & dt
-    '        AddRow("Customer ဆီမှ ရရန်ရှိ (ရ)", "", GetString_to_Double(a7), "CInYaYanShiYa", Ft11)
-    '        BackgroundWorker1.ReportProgress(18)
-
-    '        Dim a17 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    ' "' and Type = 'SInSaYanBack'  and SAID > 0" & dt
-    '        AddRow("Supplier ဆီမှ စရံပြန်အမ်း", "", GetString_to_Double(a17), "SInSaYanBack", Ft11)
-    '        BackgroundWorker1.ReportProgress(21)
-
-    '        Dim a21 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type ='SInYaYanShiYa' and SAID >0" & dt
-    '        AddRow("Supplier ဆီမှ ရရန်ရှိ (ရ)", "", GetString_to_Double(a21), "SInYaYanShiYa", Ft11)
-    '        BackgroundWorker1.ReportProgress(24)
-
-    '        Dim a29 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'OthInKyoYa'" & dt
-    '        AddRow("အခြားဆီမှငွေပြန်ရ", "", GetString_to_Double(a29), "OthInKyoYa", Ft11) 'ကြိုငွေပြန်ရ ထည့်ထား
-    '        BackgroundWorker1.ReportProgress(27)
-
-    '        Dim a26 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '           "' and Type = 'OthInBnk'" & dt
-    '        AddRow("အခြားဆီမှ ဘဏ်ချေးငွေရ", "", GetString_to_Double(a26), "OthInBnk", Ft11)
-    '        BackgroundWorker1.ReportProgress(30)
-
-    '        Dim a28 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'OthInGenYa'" & dt
-    '        AddRow("အခြားဆီမှ အထွေထွေရ", "", GetString_to_Double(a28), "OthInGenYa", Ft11)
-    '        BackgroundWorker1.ReportProgress(33)
-
-    '        Dim a31 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'TrIn'" & dt
-    '        AddRow("လုပ်ငန်းတွင်းလွှဲငွေ (ဝင်)", "", GetString_to_Double(a31), "TrIn", Ft11)
-    '        BackgroundWorker1.ReportProgress(36)
-
-    '        Dim a20 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type ='PRA'" & dt
-    '        AddRow("Purchase Return", "", GetString_to_Double(a20), "pReturn", Ft11)
-    '        BackgroundWorker1.ReportProgress(39)
-
-    '        AddRow("ထွက်ငွေများ", "", "", "", Ft11b) 'here
-
-    '        Dim a13 As String = "Select Top(1) SUM(OutAmt+ OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'PUR' and isCrdPurchase = 0" & dt
-    '        AddRow("ကုန်ပစ္စည်းဝယ်လက်ငင်း", GetString_to_Double(a13), "", "CashPurchase", Ft11)
-    '        BackgroundWorker1.ReportProgress(42)
-
-    '        Dim n1 As String = "Select Top(1) SUM(OutAmt+ OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'PUR' and isCrdPurchase = 1" & dt
-    '        AddRow("ကုန်ပစ္စည်းအကြွေးဝယ်", GetString_to_Double(n1), "", "CrdPurchase", Ft11) 'New
-    '        BackgroundWorker1.ReportProgress(45)
-
-    '        Dim a8 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '    "' and Type = 'COutPayYanShiPay' and CAID > '0'" & dt
-    '        AddRow("Customer ဆီသို့ ပေးရန်ရှိ (ပေး)", GetString_to_Double(a8), "", "COutPayYanShiPay", Ft11)
-    '        BackgroundWorker1.ReportProgress(48)
-
-    '        Dim a6 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '          "' and Type = 'COutSaYanBack' and CAID > '0'" & dt
-    '        AddRow("Customer သို့စရံငွေပြန်အမ်း", GetString_to_Double(a6), "", "COutSaYanBack", Ft11)
-    '        BackgroundWorker1.ReportProgress(51)
-
-    '        Dim a15 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '          "' and (Type = 'SOutByAmt' or Type ='SOutByVou') and SAID > '0'" & dt
-    '        AddRow("Supplier ဆီသို့ အကြွေးဆပ်", GetString_to_Double(a15), "", "SOutByAmt", Ft11)
-    '        BackgroundWorker1.ReportProgress(54)
-
-    '        Dim a16 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '         "' and Type = 'SOutSaYanPay'  and SAID > 0" & dt
-    '        AddRow("Supplier ဆီသို့ စရံပေး", GetString_to_Double(a16), "", "SOutSaYanPay", Ft11)
-    '        BackgroundWorker1.ReportProgress(57)
-
-    '        Dim a22 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type ='SOutPayYanShiPay' and SAID >0" & dt
-    '        AddRow("Supplier ဆီသို့ ပေးရန်ရှိ (ပေး)", GetString_to_Double(a22), "", "SOutPayYanShiPay", Ft11)
-    '        BackgroundWorker1.ReportProgress(60)
-
-    '        Dim a24 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type ='SOutConsg' and SAID >0" & dt
-    '        AddRow("Supplier ဆီသို့ Consigment ပေးငွေ", GetString_to_Double(a24), "", "SOutConsg", Ft11)
-    '        BackgroundWorker1.ReportProgress(63)
-
-    '        Dim a30 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'OthOutKyoAmt'" & dt
-    '        AddRow("အခြားဆီသို့ ကြိုငွေပေး", GetString_to_Double(a30), "", "OthOutKyoAmt", Ft11)
-    '        BackgroundWorker1.ReportProgress(66)
-
-    '        Dim a27 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '    "' and Type = 'SOutBankAmt'" & dt
-    '        AddRow("အခြားဆီသို့ ဘဏ်ချေးငွေဆပ်", GetString_to_Double(a27), "", "SOutBankAmt", Ft11)
-    '        BackgroundWorker1.ReportProgress(69)
-
-    '        Dim a2 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '     "' and Type = 'SRA'" & dt
-    '        AddRow("Sale Refund", GetString_to_Double(a2), "", "Refund", Ft11)
-    '        BackgroundWorker1.ReportProgress(72)
-
-    '        AddRow("အသုံးစားရိတ်", "", "", "", Ft11b) 'ခေါင်းစဉ်
-    '        load_Expense(dt)
-    '        BackgroundWorker1.ReportProgress(82)
-    '        'Loop
-    '        Dim a25 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type ='VC§'" & dt
-    '        AddRow("Variable Cost", GetString_to_Double(a25), "", "VCost", Ft11)
-    '        BackgroundWorker1.ReportProgress(85)
-
-    '        AddRow("ပုံသေပိုင်", "", "", "", Ft11b) 'ခေါင်းစဉ်
-    '        'load_FixedAsst(dt)
-    '        Dim a11 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'OutSyFixed'" & dt
-    '        AddRow("ပုံသေပိုင်အတွက် စရံပေး", GetString_to_Double(a11), "", "OutSyFixed", Ft11) 'New
-    '        BackgroundWorker1.ReportProgress(88)
-
-    '        Dim n2 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'OutFxAsst'" & dt
-    '        AddRow("ပုံသေပိုင်ဝယ်/ငှား(fixed assets)", GetString_to_Double(n2), "", "OutFxAsst", Ft11) 'New
-    '        BackgroundWorker1.ReportProgress(91)
-
-    '        Dim a33 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'PD§'" & dt
-    '        AddRow("ပိုင်ရှင်ယူငွေ", GetString_to_Double(a33), "", "pDrawing", Ft11)
-    '        BackgroundWorker1.ReportProgress(94)
-
-    '        Dim a32 As String = "Select Top(1) SUM(OutAmt + OutAmt_b) from TblBalance Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '"' and Type = 'TrOut'" & dt
-    '        AddRow("လုပ်ငန်းတွင်းလွှဲငွေ (ထွက်)", GetString_to_Double(a32), "", "TrOut", Ft11)
-    '        BackgroundWorker1.ReportProgress(100)
-
-    '    End Sub
-    'Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
-    '    getLedger()
-    'End Sub
-    'Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged
-    '    ProgressBar1.Value = e.ProgressPercentage
-    '    lblProgrssStd.Text = "Processing....." & ProgressBar1.Value.ToString() & "%"
-    'End Sub
-    'Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
-    '    LoadToDgv()
-    '    pnlLoading.Visible = False
-    'End Sub
-    'Private Sub load_Expense(ByVal dt_ As String)
-    '    '        Dim a31 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance as J Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '    '"' and Type = 'OthInGenYa'" & dt_
-    '    Dim qry As String = "Select Title,SUM(OutAmt + OutAmt_b) as amt From TblBalance Where  rKey = '" + RegKey +
-    '        "' and Type = N'Expense§'" & dt_ & "  Group By Title,rKey,Type" ' "' and " & ftr
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    da = New SqlDataAdapter(qry, conn)
-    '    da.Fill(ds, "E")
-    '    If ds.Tables("E").Rows().Count > 0 Then
-    '        For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
-    '            AddRow(ds.Tables("E").Rows(i).Item("Title"), ds.Tables("E").Rows(i).Item("amt"), "", "Expense§", Ft11)
-    '        Next
-    '    End If
-    'End Sub
-    'Private Sub load_FixedAsst(ByVal dt_ As String)
-    '    '        Dim a31 As String = "Select Top(1) SUM(InAmt + InAmt_b) from TblBalance as J Where Store = N'" & LoginStore & "' and rKey = '" & RegKey &
-    '    '"' and Type = 'OthInGenYa'" & dt_
-    '    Dim qry As String = "Select Abt,SUM(OutAmt + OutAmt_b) as amt From TblBalance Where  rKey = '" + RegKey +
-    '        "' and Type = N'OutFxAsst'" & dt_ & "  Group By Abt,rKey,Type" ' "' and " & ftr
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    da = New SqlDataAdapter(qry, conn)
-    '    da.Fill(ds, "E")
-    '    If ds.Tables("E").Rows().Count > 0 Then
-    '        For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
-    '            AddRow(ds.Tables("E").Rows(i).Item("Abt"), ds.Tables("E").Rows(i).Item("amt"), "", "OutFxAsst", Ft11)
-    '        Next
-    '    End If
-    'End Sub
 End Class

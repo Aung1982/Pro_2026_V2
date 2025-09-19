@@ -45,6 +45,8 @@ Partial Class UCGenrealLedger
         Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
+        Me.cboStore = New System.Windows.Forms.ComboBox()
+        Me.cboDate = New System.Windows.Forms.ComboBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -135,7 +137,7 @@ Partial Class UCGenrealLedger
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(371, 54)
+        Me.PictureBox4.Location = New System.Drawing.Point(613, 53)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(43, 43)
         Me.PictureBox4.TabIndex = 3533
@@ -146,9 +148,9 @@ Partial Class UCGenrealLedger
         Me.txtSDate.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(99, 64)
+        Me.txtSDate.Location = New System.Drawing.Point(234, 63)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(130, 33)
+        Me.txtSDate.Size = New System.Drawing.Size(100, 33)
         Me.txtSDate.TabIndex = 3532
         '
         'txtEDate
@@ -156,9 +158,9 @@ Partial Class UCGenrealLedger
         Me.txtEDate.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(235, 64)
+        Me.txtEDate.Location = New System.Drawing.Point(340, 63)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(130, 33)
+        Me.txtEDate.Size = New System.Drawing.Size(100, 33)
         Me.txtEDate.TabIndex = 3531
         '
         'DgvDetails
@@ -249,11 +251,40 @@ Partial Class UCGenrealLedger
         Me.Label2.TabIndex = 3537
         Me.Label2.Text = "Genreal Ledger " & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9)
         '
+        'cboStore
+        '
+        Me.cboStore.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.cboStore.BackColor = System.Drawing.Color.White
+        Me.cboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboStore.ForeColor = System.Drawing.Color.Black
+        Me.cboStore.FormattingEnabled = True
+        Me.cboStore.Location = New System.Drawing.Point(446, 62)
+        Me.cboStore.Name = "cboStore"
+        Me.cboStore.Size = New System.Drawing.Size(162, 34)
+        Me.cboStore.TabIndex = 3538
+        '
+        'cboDate
+        '
+        Me.cboDate.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.cboDate.BackColor = System.Drawing.Color.White
+        Me.cboDate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboDate.ForeColor = System.Drawing.Color.Black
+        Me.cboDate.FormattingEnabled = True
+        Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "Custom"})
+        Me.cboDate.Location = New System.Drawing.Point(99, 62)
+        Me.cboDate.Name = "cboDate"
+        Me.cboDate.Size = New System.Drawing.Size(129, 34)
+        Me.cboDate.TabIndex = 3539
+        '
         'UCGenrealLedger
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.cboDate)
+        Me.Controls.Add(Me.cboStore)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.DgvDetails)
@@ -287,4 +318,6 @@ Partial Class UCGenrealLedger
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
+    Friend WithEvents cboStore As ComboBox
+    Friend WithEvents cboDate As ComboBox
 End Class

@@ -197,7 +197,7 @@ Public Class FrmExpenseOut
             'qy_in = "InAmt_b"
         End If
         Dim t As String = GetDoType()
-
+        ' D Abt where Type ='Variable Cost'
         Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,Title) values (" &
  "N'အသုံးစားရိတ်','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
 "',N'" & txtCashAccount.Text & "','" & t & "',N'" & rmk & "',N'" & Me.Text & "');"

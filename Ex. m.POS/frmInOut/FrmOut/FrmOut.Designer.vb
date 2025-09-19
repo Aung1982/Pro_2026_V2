@@ -50,7 +50,7 @@ Partial Class FrmOut
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Blue
-        Me.Button3.Location = New System.Drawing.Point(7, 341)
+        Me.Button3.Location = New System.Drawing.Point(7, 336)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(242, 39)
         Me.Button3.TabIndex = 3249
@@ -116,7 +116,7 @@ Partial Class FrmOut
         '
         Me.Button7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button7.ForeColor = System.Drawing.Color.Black
-        Me.Button7.Location = New System.Drawing.Point(7, 298)
+        Me.Button7.Location = New System.Drawing.Point(7, 293)
         Me.Button7.Name = "Button7"
         Me.Button7.Size = New System.Drawing.Size(242, 39)
         Me.Button7.TabIndex = 3254
@@ -127,7 +127,7 @@ Partial Class FrmOut
         '
         Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button6.ForeColor = System.Drawing.Color.Black
-        Me.Button6.Location = New System.Drawing.Point(7, 253)
+        Me.Button6.Location = New System.Drawing.Point(7, 251)
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(242, 39)
         Me.Button6.TabIndex = 3255
@@ -139,7 +139,7 @@ Partial Class FrmOut
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(257, 386)
+        Me.ClientSize = New System.Drawing.Size(257, 383)
         Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button7)
         Me.Controls.Add(Me.Button5)

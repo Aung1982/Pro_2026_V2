@@ -328,14 +328,13 @@ Partial Class FrmFixedAssets
         Me.pikEDate.Name = "pikEDate"
         Me.pikEDate.Size = New System.Drawing.Size(123, 33)
         Me.pikEDate.TabIndex = 3562
-        Me.pikEDate.Visible = False
         '
         'txtFixedMonth
         '
         Me.txtFixedMonth.BackColor = System.Drawing.Color.White
         Me.txtFixedMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtFixedMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtFixedMonth.Location = New System.Drawing.Point(349, 361)
+        Me.txtFixedMonth.Location = New System.Drawing.Point(349, 348)
         Me.txtFixedMonth.Name = "txtFixedMonth"
         Me.txtFixedMonth.Size = New System.Drawing.Size(34, 33)
         Me.txtFixedMonth.TabIndex = 3560
@@ -359,9 +358,9 @@ Partial Class FrmFixedAssets
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label7.Location = New System.Drawing.Point(4, 352)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(122, 26)
+        Me.Label7.Size = New System.Drawing.Size(114, 26)
         Me.Label7.TabIndex = 3564
-        Me.Label7.Text = "သက်တမ်းကုန်ရက်"
+        Me.Label7.Text = "စတင်သုံးမည့်ရက်"
         '
         'GroupBox3
         '

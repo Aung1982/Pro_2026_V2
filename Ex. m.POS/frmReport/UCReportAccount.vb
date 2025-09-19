@@ -6,6 +6,7 @@ Public Class UCReportAccount
     Public Shared U As UCReportAccount
     Public Shared AddCtrlStd As Boolean
     Public Shared Dgv_Tri As DataGridView
+    Public Shared Dgv_PL As DataGridView
     Public Shared dt_ As DataTable = New DataTable()
     Public Sub New()
         InitializeComponent()
@@ -15,7 +16,11 @@ Public Class UCReportAccount
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
         btn_color()
+        AddTiral()
+        cboGpType.Visible = False
         Dgv_Tri.Visible = True
+        Dgv_PL.Visible = False
+        DgvDetails.Visible = True
         Button1.BackColor = Color.LightGray
         CboSearch.SelectedIndex = 0
         cboYear.Items.Clear()
@@ -23,6 +28,7 @@ Public Class UCReportAccount
             cboYear.Items.Add(i.ToString)
         Next
         cboYear.SelectedIndex = 0
+        cboGpType.SelectedIndex = 0
         CtrlAdd()
         If dt_.Columns.Count = 0 Then
             dt_.Columns.AddRange(New DataColumn() {
@@ -80,8 +86,10 @@ Public Class UCReportAccount
     Private Sub UCReportAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DgvTri)
         DesignDGV(DgvDetails)
+        DesignDGV(DgvPL)
 
         Dgv_Tri = Me.DgvTri
+        Dgv_PL = Me.DgvPL
 
         'Dgv_Tri.Location = New Point(1, 144)
         'Dgv_Tri.Width = 1091
@@ -92,62 +100,58 @@ Public Class UCReportAccount
         Dgv_Tri.Rows.Clear()
         DgvTri.Rows.Clear()
         dt_.Rows.Clear()
-        If CboSearch.Text = "ယခုလအတွက်" Then
-            Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-            Dim curDate As String = Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
-            Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stMonth, curDate, 0)
-            If dt.Rows().Count > 0 Then
-                For i As Integer = 0 To dt.Rows().Count - 1
-                    With dt.Rows(i)
-                        If .Item("ft") = 0 Then
-                            AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
-                        ElseIf .Item("ft") = 1 Then
-                            AddRow(.Item("Description"), "", "", "", Ft11b)
-                        End If
-                    End With
-                Next
-                LoadToDgv()
+        If Dgv_Tri.Visible = True Then
+            If CboSearch.Text = "ယခုလအတွက်" Then
+                Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+                Dim curDate As String = Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+                Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stMonth, curDate, 0)
+                If dt.Rows().Count > 0 Then
+                    For i As Integer = 0 To dt.Rows().Count - 1
+                        With dt.Rows(i)
+                            If .Item("ft") = 0 Then
+                                If .Item("Type") = "CAClosing" Or .Item("Type") = "CAOpening" Then
+                                    AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11b)
+                                Else
+                                    AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
+                                End If
+                            ElseIf .Item("ft") = 1 Then
+                                AddRow(.Item("Description"), "", "", "", Ft11b)
+                            End If
+                        End With
+                    Next
+                    LoadToDgv()
+                End If
+            Else
+                Dim yr As Integer = ChangeNumber(cboYear.Text)
+                Dim stMth As Date = New Date(yr, CboSearch.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
+                Dim stMonth As String = stMth.AddMonths(1).AddDays(-1)
+                Dim st As String = ""
+                If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
+                'အစဉ်လိုက် မဖြစ်သေး
+                Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
+                Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "' And IDate = '" & stMonth & "'" & st & g
+                Dim da As SqlDataAdapter
+                Dim ds As New DataSet
+                da = New SqlDataAdapter(str, conn)
+                da.Fill(ds, "E")
+                Dim dt As DataTable = ds.Tables("E")
+                If dt.Rows().Count > 0 Then
+                    For i As Integer = 0 To dt.Rows().Count - 1
+                        With dt.Rows(i)
+                            If .Item("ft") = 0 Then
+                                AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
+                            ElseIf .Item("ft") = 1 Then
+                                AddRow(.Item("Description"), "", "", "", Ft11b)
+                            End If
+                        End With
+                    Next
+                    LoadToDgv()
+                End If
             End If
         Else
-            Dim yr As Integer = ChangeNumber(cboYear.Text)
-            Dim stMonth As String = New Date(yr, CboSearch.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
-            Dim st As String = ""
-            If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
-            'အစဉ်လိုက် မဖြစ်သေး
-            Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
-            Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "' And IDate = '" & stMonth & "'" & st & g
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(str, conn)
-            da.Fill(ds, "E")
-            Dim dt As DataTable = ds.Tables("E")
-            If dt.Rows().Count > 0 Then
-                For i As Integer = 0 To dt.Rows().Count - 1
-                    With dt.Rows(i)
-                        If .Item("ft") = 0 Then
-                            AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
-                        ElseIf .Item("ft") = 1 Then
-                            AddRow(.Item("Description"), "", "", "", Ft11b)
-                        End If
-                    End With
-                Next
-                LoadToDgv()
-            End If
+            ProfitLoss()
         End If
 
-        'Case "January"
-        '    Case "February"
-        '            Case "March"
-        '            Case "April"
-        '            Case "May"
-        '            Case "June"
-        '            Case "July"
-        '            Case "August"
-        '            Case "September"
-        '            Case "October"
-        '            Case "November"
-        '            Case "December"
-        '        End Select
     End Sub
     Private Sub LoadToDgv()
         If dt_.Rows().Count > 0 Then
@@ -392,4 +396,148 @@ Public Class UCReportAccount
         Me.Cursor = Cursors.Arrow
     End Sub
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        AddTiral()
+        btn_color()
+        Button1.BackColor = Color.LightGray
+        Dgv_PL.Visible = False
+        Dgv_Tri.Visible = True
+        DgvDetails.Visible = True
+        cboGpType.Visible = False
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        AddPL()
+        btn_color()
+        Button2.BackColor = Color.LightGray
+        Dgv_PL.Visible = True
+        Dgv_Tri.Visible = False
+        DgvDetails.Visible = False
+        cboGpType.Visible = True
+        '        ရောင်းရငွေ -(1 + 2) - (Refund + Discount - taxs)
+        'ကုန်ပစ္စည်းအရင်းတန်ဖိုး
+        '( sale stock value + damage stock value 
+        ' + used stock value + FOC +Variable Cost)
+        'အကြမ်းအမြတ်
+        '        အသုံးစရိတ်
+        '        Depreciation
+        '(+) အခြားဝင်ငွေ (အထွေထွေရ)
+
+        'အသားတင်အမြတ်
+    End Sub
+    Private Sub AddTiral()
+        CboSearch.Items.Clear()
+        CboSearch.Items.Add("ယခုလအတွက်")
+        CboSearch.Items.Add("January")
+        CboSearch.Items.Add("February")
+        CboSearch.Items.Add("March")
+        CboSearch.Items.Add("April")
+        CboSearch.Items.Add("May")
+        CboSearch.Items.Add("June")
+        CboSearch.Items.Add("July")
+        CboSearch.Items.Add("August")
+        CboSearch.Items.Add("September")
+        CboSearch.Items.Add("October")
+        CboSearch.Items.Add("November")
+        CboSearch.Items.Add("December")
+    End Sub
+    Private Sub AddPL()
+        CboSearch.Items.Clear()
+        CboSearch.Items.Add("")
+        CboSearch.Items.Add("January")
+        CboSearch.Items.Add("February")
+        CboSearch.Items.Add("March")
+        CboSearch.Items.Add("April")
+        CboSearch.Items.Add("May")
+        CboSearch.Items.Add("June")
+        CboSearch.Items.Add("July")
+        CboSearch.Items.Add("August")
+        CboSearch.Items.Add("September")
+        CboSearch.Items.Add("October")
+        CboSearch.Items.Add("November")
+        CboSearch.Items.Add("December")
+    End Sub
+
+    'Private Sub ProfitLoss()
+    '    Dgv_PL.Rows.Clear()
+    '    Dim yr As Integer = ChangeNumber(cboYear.Text)
+    '    Dim stMth As Integer = CboSearch.SelectedIndex + 1 ' New Date(yr, CboSearch.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
+    '    'Dim stMonth As String = stMth.AddMonths(1).AddDays(-1)
+    '    'လ နဲ့ နှစ်ပဲ ထည့်ရမယ် - date မထည့်ရ
+    '    '    လ မပါရင် တစ်နှစ်စာ PL
+    '    '    TblProfitLossMonthly (Description, Amt, Type, ft,Store,rKey,Amt_Lp,Amt_Avg,IDate)
+    '    Dim dt As DataTable = sp_ProfitLossGet_dt(cboStore.Text, yr, stMth, 0)
+    '    '(Description, Amt, Type, ft)
+    '    If dt.Rows().Count > 0 Then
+    '        For i As Integer = 0 To dt.Rows().Count - 1
+    '            With dt.Rows(i)
+    '                AssignToPL(.Item("Description"), Tp(.Item("Amt")), .Item("Type"), .Item("ft"))
+    '            End With
+    '        Next
+    '    End If
+    'End Sub
+    Private Sub ProfitLoss()
+        Dgv_PL.Rows.Clear()
+        Dim yr As Integer = ChangeNumber(cboYear.Text)
+        Dim mtQ As String = ""
+        If CboSearch.Text <> "" Then
+            Dim stMth As Date = New Date(yr, CboSearch.SelectedIndex, 1)   'TblProfitLossMonthly (Description, Amt, Type,ft,Store,rKey,Amt_Lp,Amt_Avg,IDate)
+            Dim stMonth As String = stMth.AddMonths(1).AddDays(-1)
+            mtQ = " And IDate = '" & stMonth & "'"
+        Else
+            Dim stMth_m As Date = New Date(yr, 1, 1)
+            Dim edMth_m As Date = New Date(yr, 12, 31)
+            mtQ = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+        End If
+        Dim st As String = ""
+        If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
+        Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
+        Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt) as Amt,Type,ft,Sum(Amt_Lp) as Lp,Sum(Amt_Avg) as Avg From TblProfitLossMonthly Where rKey = '" & RegKey & "'" &
+            st & mtQ & g
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(str, conn)
+        da.Fill(ds, "E")
+        Dim dt As DataTable = ds.Tables("E")
+        If dt.Rows().Count > 0 Then
+            For i As Integer = 0 To dt.Rows().Count - 1
+                With dt.Rows(i)
+                    Select Case cboGpType.SelectedIndex
+                        Case 0
+                            AssignToPL(.Item("Description"), Tp(.Item("Amt")), .Item("Type"), .Item("ft"))
+                        Case 1
+                            AssignToPL(.Item("Description"), Tp(.Item("Lp")), .Item("Type"), .Item("ft"))
+                        Case 2
+                            AssignToPL(.Item("Description"), Tp(.Item("Avg")), .Item("Type"), .Item("ft"))
+                    End Select
+                End With
+            Next
+        End If
+    End Sub
+    Public Sub AssignToPL(ByVal Acc As String, ByVal amt As String, ByVal act As String, ByVal f1 As Integer)
+        Dgv_PL.Rows.Add()
+        Dim rw As Integer = Dgv_PL.Rows.Count - 1
+        Dgv_PL.Rows(rw).Cells(0).Value = Acc
+        Dgv_PL.Rows(rw).Cells(2).Value = act
+        Select Case f1
+            Case 0
+                Dgv_PL.Rows(rw).Cells(1).Value = amt
+                Dgv_PL.Rows(rw).Cells(0).Style.Font = Ft11
+                Dgv_PL.Rows(rw).Cells(0).Style.Alignment = DataGridViewContentAlignment.MiddleLeft
+            Case 1
+                Dgv_PL.Rows(rw).Cells(1).Value = ""
+                Dgv_PL.Rows(rw).Cells(0).Style.Font = Ft11b
+                Dgv_PL.Rows(rw).Cells(0).Style.Alignment = DataGridViewContentAlignment.MiddleLeft
+            Case 2
+                Dgv_PL.Rows(rw).Cells(1).Value = ""
+                Dgv_PL.Rows(rw).Cells(0).Style.Font = Ft11b
+                Dgv_PL.Rows(rw).Cells(0).Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+            Case 3
+                Dgv_PL.Rows(rw).Cells(1).Value = amt
+                Dgv_PL.Rows(rw).Cells(0).Style.Font = Ft12b
+                Dgv_PL.Rows(rw).Cells(0).Style.ForeColor = Color.Orange
+                Dgv_PL.Rows(rw).Cells(0).Style.Alignment = DataGridViewContentAlignment.MiddleLeft
+        End Select
+
+    End Sub
 End Class

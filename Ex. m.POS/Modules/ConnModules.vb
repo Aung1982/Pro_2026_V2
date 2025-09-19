@@ -524,8 +524,6 @@ Module ConnModules
             cmd.Parameters.AddWithValue("@CAID", ID)
             cmd.Parameters.AddWithValue("@stDate", sd)
             cmd.Parameters.AddWithValue("@edDate", ed)
-            'cmd.Parameters.Add("@rKey", SqlDbType.NVarChar, 50).Value = RegKey
-            ' DataAdapter & DataSet
             Dim da As New SqlDataAdapter(cmd)
             Dim ds As New DataSet()
             ' Fill dataset
@@ -542,7 +540,7 @@ Module ConnModules
             Dim cmd As SqlCommand = New SqlCommand(spName, conn)
             cmd.CommandType = CommandType.StoredProcedure
             cmd.Parameters.AddWithValue("@rKey", RegKey)
-            cmd.Parameters.AddWithValue("@Store", st)
+            cmd.Parameters.AddWithValue("@Store", If(st = "", DBNull.Value, st)) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
             Dim da As New SqlDataAdapter(cmd)
             Dim ds As New DataSet()
             ' Fill dataset
@@ -573,17 +571,37 @@ Module ConnModules
         End Try
     End Function
 
+    Public Function sp_ProfitLossGet_dt(ByVal st As String, ByVal yr As Integer, ByVal mth As Integer, ByVal GP_Type As Integer) As DataTable
+        Try
+            '          @Store NVARCHAR(50) = NULL,
+            '@rKey NVARCHAR(50),
+            '@Yr INT,
+            '@Mth INT,
+            '@GP_Type INT
+            Dim cmd As SqlCommand = New SqlCommand("sp_ProfitLossGet", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@Store", If(st = "", DBNull.Value, st)) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@Yr", yr)
+            cmd.Parameters.AddWithValue("@Mth", mth)
+            cmd.Parameters.AddWithValue("@GP_Type", GP_Type)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            ' Fill dataset
+            da.Fill(ds)
+            ' Access the first table
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+
     Public Function getLedger_SP_dt(ByVal st As String, ByVal stDate As String, ByVal edDate As String, ByVal isLedger As Integer) As DataTable
         Try
-            '           If (String.IsNullOrEmpty(store), DBNull.Value, store) Then
-            '               CREATE PROCEDURE [dbo].[sp_LedgerGet]
-            '   @Store NVARCHAR(50) = NULL,
-            '   @rKey NVARCHAR(50) ,
-            '@stDate DATE,
-            '@edDate DATE
             Dim cmd As SqlCommand = New SqlCommand("sp_LedgerGet", conn)
             cmd.CommandType = CommandType.StoredProcedure
-            cmd.Parameters.AddWithValue("@Store", If(String.IsNullOrEmpty(st), DBNull.Value, st))
+            cmd.Parameters.AddWithValue("@Store", If(st = "", DBNull.Value, st)) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
             cmd.Parameters.AddWithValue("@rKey", RegKey)
             cmd.Parameters.AddWithValue("@stDate", stDate)
             cmd.Parameters.AddWithValue("@edDate", edDate)
