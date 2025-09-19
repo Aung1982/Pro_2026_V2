@@ -140,7 +140,9 @@ Public Class FrmLogin
                 Exit Sub
             End If
             'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd
-            Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin_79_2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
+            Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/Splesh/getLogin_79_2/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
+            'rkey/uname/pwd/IsDeliRmk"
+            'api/SpleshData/getLogin_79_2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
             Dim dt As DataTable = Api_DtTable(url_)
             If dt.Rows.Count > 0 Then
                 Dim LoginAA As String = txtUName.Text.Substring(0, 2)

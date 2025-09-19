@@ -153,21 +153,20 @@ Public Class FrmSplesh
                         'ti.Version,ti.vDetails,ti.url,ti.AndroidVr as c2,ti.AndroidUrl as c3,ti.Server as c4,'4500' as c5
                         'vDetails = Ex.m.POS.Pro(06-07-2025)v6.2.zip£Administrator£ServerNo10For2024StandardBriPiAs@
                         '(CName,gData,d1,d2,d3,d4,d5)
-                        If i = 38 Then
-                            sf_versionNew = .Rows(38).Item("CName").ToString()
-                            Dim vr As String = .Rows(38).Item("gData").ToString()
+                        If i = 37 Then
+                            sf_versionNew = .Rows(i).Item("CName").ToString()
+                            Dim vr As String = .Rows(i).Item("gData").ToString()
                             Dim App_D() As String = vr.Split("£")
                             sf_details = App_D(0)
-                            sf_url = .Rows(38).Item("d1").ToString()
-                            Item_row_limit = ChangeNumber(.Rows(38).Item("d5").ToString)
+                            sf_url = .Rows(i).Item("d1").ToString()
+                            Item_row_limit = ChangeNumber(.Rows(i).Item("d5").ToString)
                             sf_additionalfileNew = "" ' .Rows(38).Item("d3").ToString
-
                         End If
 
                         'If i > 2 Then
                         '    Db_Youtbue(.Rows(i).Item("CName").ToString(), .Rows(i).Item("gData").ToString())
                         'End If
-                        If (i = 37) Then
+                        If (i = 36) Then
                             Banner_Img = .Rows(i).Item("CName").ToString()
                             sf_SrvPwd = .Rows(i).Item("gData").ToString() 'ftp pwd
                             Banner_Link = .Rows(i).Item("d1").ToString()
