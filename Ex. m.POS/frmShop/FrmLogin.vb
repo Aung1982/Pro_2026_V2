@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.Net.NetworkInformation
+Imports Newtonsoft.Json.Linq
 Public Class FrmLogin
     Private myProcess As Process
     'Private myProcess_B As Process
@@ -140,8 +141,10 @@ Public Class FrmLogin
                 Exit Sub
             End If
             'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd
-            Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin_79_2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
-            Dim dt As DataTable = Api_DtTable(url_)
+            'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin_79_2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
+            'Dim dt As DataTable = Api_DtTable(url_)
+            Dim dt As System.Data.DataTable
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/getLogin_79_2/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark)
             If dt.Rows.Count > 0 Then
                 Dim LoginAA As String = txtUName.Text.Substring(0, 2)
                 Store_AccLogin = dt.Rows(0).Item("PrttStore").ToString
@@ -179,52 +182,77 @@ Public Class FrmLogin
                 Dim UpdMac As String = ",Mac = '" & GuidString & "'"
 
                 Dim LogAID As Integer = dt.Rows(0).Item("AID").ToString()
-                Dim UpdSql As String = "Update TblAccount Set LogInStd_79 = '1'" & UpdMac & ",RegPhNo1 = '" & RegPhNo & "',RegPhNo2 = '" & RegPhNo2 & "' Where AID = '" & dt.Rows(0).Item("AID").ToString() & "' and rKey = '" & RegKey & "';"
-                UpdSql = UpdSql & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Acc Login',N'" & txtUName.Text & "','" & RegKey & "');"
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("UpdMac") = UpdMac
 
-                UpdSql = UpdSql & "IF NOT EXISTS (SELECT Top(1) OutAmt FROM TblTopup"
-                UpdSql = UpdSql & " WHERE IDate = { fn CURDATE() } AND rKey= '" & RegKey & "' and AccNo = N'" & txtUName.Text &
-                     "') BEGIN INSERT INTO TblTopup (IDate,InAmt,OutAmt,AccNo,Abt,Remark,rKey) values ({ fn CURDATE() }"
-                UpdSql = UpdSql & ",'0','0',N'" & txtUName.Text & "',N'နေ့စဉ်အသုံးပြုခြင်း','','" & RegKey & "') End;"
+                jsonObjectnew("RegPhNo") = RegPhNo
+                jsonObjectnew("RegPhNo2") = RegPhNo2
 
-                UpdSql = UpdSql & "Update TblAccount Set ExpDate = '" & Today.Date & "' Where  rKey = '" & RegKey & "';"
+                jsonObjectnew("AID") = dt.Rows(0).Item("AID").ToString()
+                jsonObjectnew("txtUName") = txtUName.Text
 
-                'UpdSql = UpdSql & "Delete From TblNoti WHERE SysDate < DATEADD(hour, - 24, GETDATE()) and rKey = '" & RegKey & "';"
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
+                If responseDictnew.ContainsKey("std") Then
+                    If responseDictnew("std") = 0 Then
+                        If Intr_Condi = True Then KillPrvExe()
+                        SaveUserNameAndpwd()
+                        RegAcNo = txtUName.Text
+                        txtPwd.Text = ""
 
-                UpdSql = UpdSql & "Delete From TblStockUpd Where AcNo = '" & txtUName.Text & "' and rKey = '" & RegKey & "';" 'Update လုပ်တဲ့အခါဖျက်ရန်
-                UpdSql = UpdSql & "WITH CTE AS ( SELECT *,ROW_NUMBER() OVER (PARTITION BY sUName ORDER BY sUName) AS RN FROM TblSaleUnit where rKey = '" & RegKey & "') DELETE FROM CTE WHERE RN<>1 and rKey = '" & RegKey & "';"
-
-                Dim Qry_Acc As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getAccount/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-                Dim dt_Acc As DataTable = Api_DtTable(Qry_Acc)
-                Dim k As Integer = 0
-                For i As Integer = 0 To dt_Acc.Rows.Count - 1
-                    Dim LoginAdm As String = dt_Acc.Rows(i).Item("UserName").ToString.Substring(0, 2)
-                    If ChkLoginAdmin(LoginAdm) = False And dt_Acc.Rows(i).Item("UserName").ToString <> txtUName.Text Then
-                        k += 1
+                        Form1.Show()
+                        Me.Hide()
                     End If
-                Next
-                ReDim Oth_AccountNo(k - 1)
-                Dim x As Integer = 0
-                For i As Integer = 0 To dt_Acc.Rows.Count - 1
-                    Dim LoginAdm As String = dt_Acc.Rows(i).Item("UserName").ToString.Substring(0, 2)
-                    If ChkLoginAdmin(LoginAdm) = False And dt_Acc.Rows(i).Item("UserName").ToString <> txtUName.Text And x <= k Then
-                        Oth_AccountNo(x) = dt_Acc.Rows(i).Item("UserName").ToString
-                        x += 1
-                    End If
-                Next
-
-                If CreateTBL(UpdSql) = True Then
-                    If Intr_Condi = True Then KillPrvExe()
-                    SaveUserNameAndpwd()
-                    RegAcNo = txtUName.Text
-                    txtPwd.Text = ""
-
-                    Form1.Show()
-                    Me.Hide()
-                    'GotoLogin(LogAID)
+                Else
+                    MsgBox("Wrong User Name or Password!")
                 End If
-            Else
-                MsgBox("Wrong User Name or Password!")
+                '    Dim UpdSql As String = "Update TblAccount Set LogInStd_79 = '1'" & UpdMac & ",RegPhNo1 = '" & RegPhNo & "',RegPhNo2 = '" & RegPhNo2 & "' Where AID = '" & dt.Rows(0).Item("AID").ToString() & "' and rKey = '" & RegKey & "';"
+                '    UpdSql = UpdSql & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Acc Login',N'" & txtUName.Text & "','" & RegKey & "');"
+
+                '    UpdSql = UpdSql & "IF NOT EXISTS (SELECT Top(1) OutAmt FROM TblTopup"
+                '    UpdSql = UpdSql & " WHERE IDate = { fn CURDATE() } AND rKey= '" & RegKey & "' and AccNo = N'" & txtUName.Text &
+                '         "') BEGIN INSERT INTO TblTopup (IDate,InAmt,OutAmt,AccNo,Abt,Remark,rKey) values ({ fn CURDATE() }"
+                '    UpdSql = UpdSql & ",'0','0',N'" & txtUName.Text & "',N'နေ့စဉ်အသုံးပြုခြင်း','','" & RegKey & "') End;"
+
+                '    UpdSql = UpdSql & "Update TblAccount Set ExpDate = '" & Today.Date & "' Where  rKey = '" & RegKey & "';"
+
+                '    'UpdSql = UpdSql & "Delete From TblNoti WHERE SysDate < DATEADD(hour, - 24, GETDATE()) and rKey = '" & RegKey & "';"
+
+                '    UpdSql = UpdSql & "Delete From TblStockUpd Where AcNo = '" & txtUName.Text & "' and rKey = '" & RegKey & "';" 'Update လုပ်တဲ့အခါဖျက်ရန်
+                '    UpdSql = UpdSql & "WITH CTE AS ( SELECT *,ROW_NUMBER() OVER (PARTITION BY sUName ORDER BY sUName) AS RN FROM TblSaleUnit where rKey = '" & RegKey & "') DELETE FROM CTE WHERE RN<>1 and rKey = '" & RegKey & "';"
+
+                '    Dim Qry_Acc As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getAccount/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
+                '    Dim dt_Acc As DataTable = Api_DtTable(Qry_Acc)
+                '    Dim k As Integer = 0
+                '    For i As Integer = 0 To dt_Acc.Rows.Count - 1
+                '        Dim LoginAdm As String = dt_Acc.Rows(i).Item("UserName").ToString.Substring(0, 2)
+                '        If ChkLoginAdmin(LoginAdm) = False And dt_Acc.Rows(i).Item("UserName").ToString <> txtUName.Text Then
+                '            k += 1
+                '        End If
+                '    Next
+                '    ReDim Oth_AccountNo(k - 1)
+                '    Dim x As Integer = 0
+                '    For i As Integer = 0 To dt_Acc.Rows.Count - 1
+                '        Dim LoginAdm As String = dt_Acc.Rows(i).Item("UserName").ToString.Substring(0, 2)
+                '        If ChkLoginAdmin(LoginAdm) = False And dt_Acc.Rows(i).Item("UserName").ToString <> txtUName.Text And x <= k Then
+                '            Oth_AccountNo(x) = dt_Acc.Rows(i).Item("UserName").ToString
+                '            x += 1
+                '        End If
+                '    Next
+
+                '    If CreateTBL(UpdSql) = True Then
+                '        If Intr_Condi = True Then KillPrvExe()
+                '        SaveUserNameAndpwd()
+                '        RegAcNo = txtUName.Text
+                '        txtPwd.Text = ""
+
+                '        Form1.Show()
+                '        Me.Hide()
+                '        'GotoLogin(LogAID)
+                '    End If
+                'Else
+                '    MsgBox("Wrong User Name or Password!")
             End If
         End If
     End Sub

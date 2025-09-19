@@ -377,4 +377,179 @@ Module Mod_WebApi
     '        End If
     '    End Using
     'End Function
+
+
+    Public Function GetDataFromApi(ByVal mPosCode As String) As String
+
+        Dim responseText As String = String.Empty
+
+        Try
+            ' Create a web request
+            Dim request As WebRequest = WebRequest.Create(mPosCode)
+            request.Method = "GET"
+            request.Timeout = 30000 ' 30 seconds timeout
+
+            ' Get response from server
+            Using response As WebResponse = request.GetResponse()
+                Using dataStream As Stream = response.GetResponseStream()
+                    Using reader As New StreamReader(dataStream)
+                        responseText = reader.ReadToEnd()
+                    End Using
+                End Using
+            End Using
+
+        Catch ex As WebException
+            ' Handle network errors
+            Using stream = ex.Response?.GetResponseStream()
+                If stream IsNot Nothing Then
+                    Using reader As New StreamReader(stream)
+                        responseText = "API Error: " & reader.ReadToEnd()
+                    End Using
+                Else
+                    responseText = "Request Error: " & ex.Message
+                End If
+            End Using
+        Catch ex As Exception
+            ' Handle other errors
+            responseText = "General Error: " & ex.Message
+        End Try
+
+        Return responseText
+    End Function
+
+    'Return DataSet'
+    Public Function GetDataSetFromApi(ByVal mPosCode As String) As DataSet
+
+        Dim ds As New DataSet()
+
+        Try
+            ' Create a web request
+            Dim request As WebRequest = WebRequest.Create(mPosCode)
+            request.Method = "GET"
+            request.Timeout = 30000 ' 30 seconds timeout
+
+            ' Get response from server
+            Using response As WebResponse = request.GetResponse()
+                Using dataStream As Stream = response.GetResponseStream()
+                    Using reader As New StreamReader(dataStream)
+                        Dim json As String = reader.ReadToEnd()
+
+                        ' Convert JSON to DataSet
+                        ds = JsonConvert.DeserializeObject(Of DataSet)(json)
+                    End Using
+                End Using
+            End Using
+
+        Catch ex As WebException
+            ' Handle network errors
+            Throw New Exception("API request failed: " & ex.Message)
+        Catch ex As Exception
+            ' Handle other errors
+            Throw New Exception("General Error: " & ex.Message)
+        End Try
+
+        Return ds
+    End Function
+    Public Function GetData2valFromApi(ByVal url As String) As String()
+        Dim responseText As String = String.Empty
+        Dim result() As String = {"0", "0"} ' default return
+
+        Try
+            ' Create a web request
+            Dim request As WebRequest = WebRequest.Create(url)
+            request.Method = "GET"
+            request.Timeout = 30000 ' 30 seconds timeout
+
+            ' Get response from server
+            Using response As WebResponse = request.GetResponse()
+                Using dataStream As Stream = response.GetResponseStream()
+                    Using reader As New StreamReader(dataStream)
+                        responseText = reader.ReadToEnd()
+                    End Using
+                End Using
+            End Using
+
+            ' Deserialize JSON response into string array
+            result = JsonConvert.DeserializeObject(Of String())(responseText)
+
+        Catch ex As WebException
+            ' Handle network errors
+            Using stream = ex.Response?.GetResponseStream()
+                If stream IsNot Nothing Then
+                    Using reader As New StreamReader(stream)
+                        responseText = reader.ReadToEnd()
+                        result = {"API Error: " & responseText, "0"}
+                    End Using
+                Else
+                    result = {"Request Error: " & ex.Message, "0"}
+                End If
+            End Using
+        Catch ex As Exception
+            ' Handle other errors
+            result = {"General Error: " & ex.Message, "0"}
+        End Try
+
+        Return result
+    End Function
+
+    Public Function PostJsonToApi(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
+        Dim result As New Dictionary(Of String, Object)()
+
+        Try
+            Using client As New HttpClient()
+                client.BaseAddress = New Uri("http://150.95.89.109:8090/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+
+                ' ✅ Properly encode JSON string
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+
+                ' ✅ Post JSON to API
+                Dim response As HttpResponseMessage = client.PostAsync(subUrl, content).Result
+
+                Dim responseString As String = response.Content.ReadAsStringAsync().Result
+
+                ' ✅ Check response
+                If response.IsSuccessStatusCode Then
+                    Dim jsonObject As JObject = JObject.Parse(responseString)
+                    result = JsonToDictionary(jsonObject)
+                Else
+                    MsgBox("API Error " & CInt(response.StatusCode) & " - " & response.ReasonPhrase & vbCrLf & responseString)
+                End If
+            End Using
+
+        Catch ex As Exception
+            MsgBox("Error in PostJsonToApi: " & ex.Message)
+        End Try
+
+        Return result
+    End Function
+    Public Function PostMethodToAPISimple(apiUrl As String) As Boolean
+        Using client As New HttpClient()
+            Try
+                ' Send POST request synchronously
+                Dim response As HttpResponseMessage = client.PostAsync(apiUrl, Nothing).Result
+
+                ' Check if success
+                If response.IsSuccessStatusCode Then
+                    Dim result As String = response.Content.ReadAsStringAsync().Result
+                    Return Boolean.Parse(result)
+                Else
+                    Return False
+                End If
+
+            Catch ex As Exception
+                MessageBox.Show("API Call Error: " & ex.Message)
+                Return False
+            End Try
+        End Using
+    End Function
+    ' Convert JObject to Dictionary(Of String, Object)
+    Public Function JsonToDictionary(json As JObject) As Dictionary(Of String, Object)
+        Dim dict As New Dictionary(Of String, Object)()
+        For Each prop As JProperty In json.Properties()
+            dict(prop.Name) = prop.Value
+        Next
+        Return dict
+    End Function
 End Module

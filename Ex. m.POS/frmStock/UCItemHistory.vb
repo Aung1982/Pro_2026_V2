@@ -413,25 +413,26 @@ Public Class UCItemHistory
         If cboType.Text = "အရေအတွက်ညှိခြင်း" Then
             Sr_Type = cboType.Text
 
-            'Dgv_RptStkAdj.Visible = True
-            'Dgv_history.Visible = False
+            ''Dgv_RptStkAdj.Visible = True
+            ''Dgv_history.Visible = False
 
-            Dim Str As String = " Where IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' and rKey = '" & RegKey & "'"
+            'Dim Str As String = " Where IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' and rKey = '" & RegKey & "'"
 
-            If CboSerch.Text <> "" Then
-                Select Case cboDoType.Text
-                    Case "Barcode"
-                        Str = Str & " and Barcode = N'" & CboSerch.Text & "'"
-                    Case "အမည်"
-                        Str = Str & " and StockName = N'" & CboSerch.Text & "'"
-                    Case "အမျိုးအစား"
-                        Str = Str & " and Catg = N'" & CboSerch.Text & "'"
-                    Case "နေရာ"
-                        Str = Str & " and Store = N'" & CboSerch.Text & "'"
-                End Select
-            End If
+            'If CboSerch.Text <> "" Then
+            '    Select Case cboDoType.Text
+            '        Case "Barcode"
+            '            Str = Str & " and Barcode = N'" & CboSerch.Text & "'"
+            '        Case "အမည်"
+            '            Str = Str & " and StockName = N'" & CboSerch.Text & "'"
+            '        Case "အမျိုးအစား"
+            '            Str = Str & " and Catg = N'" & CboSerch.Text & "'"
+            '        Case "နေရာ"
+            '            Str = Str & " and Store = N'" & CboSerch.Text & "'"
+            '    End Select
+            'End If
 
-            SearchStkAdj(Str & " Order by AID")
+            'SearchStkAdj(Str & " Order by AID")
+            SearchStkAdj()
         ElseIf cboType.Text = "ပစ္စည်းရာဇဝင်ကြည့်ရန်" Then
             If CboSerch.Text = "" Then
                 MsgBox("Select barcode!")
@@ -455,55 +456,23 @@ Public Class UCItemHistory
         ElseIf cboType.Text = "Conversion Record" Then
             RptConv()
         Else
-            ReportSellByDate(GetTbl(), cboDoType.SelectedIndex.ToString)
+            'ReportSellByDate(GetTbl(), cboDoType.SelectedIndex.ToString)
+            ReportSellByDate(cboDoType.SelectedIndex.ToString)
         End If
     End Sub
-
     Public Sub RptConv()
         Try
             'TblConversion (CBarcode,CStore,Barcode,Store,Qty,Unit,SalePrice,PurPrice,rKey)
             'TblConversionCreate (IDate,ITime,CBarcode,CStore,Barcode,Store,Qty,Price,cQty,rKey
-            Dim Sq_Tran As String = ""
-            If cboStore.Text <> "" Then
-                Sq_Tran = Sq_Tran & " and Store = N'" & cboStore.Text & "'"
-            End If
-            Dim c_ As String = "(Select Top(1) StockName From TblStock as j Where j.rKey = s.rKey and j.Barcode = s.cBarcode and j.Store = s.Store) as cName,"
-            'Dim q_ As String = "(Select Top(1) Max(cQty) From TblConversionCreate as j Where j.rKey = s.rKey and j.cBarcode = s.cBarcode and j.Store = s.Store) as cName,"
-            Dim u_ As String = "(Select Top(1) UName From TblStock as j Where j.rKey = s.rKey and j.Barcode = s.Barcode and j.Store = s.Store) as unit,"
-            Dim n_ As String = "(Select Top(1) StockName From TblStock as j Where j.rKey = s.rKey and j.Barcode = s.Barcode and j.Store = s.Store) as SName"
-            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,cBarcode,Barcode,Store,ROUND(cQty,5) as cQty,ROUND(Qty,5) as Qty,Price,"
 
-            'Row,IDate,cBarcode,Barcode,Store,cQty,Qty,Price,cName,unit,SName
-            Sq_ = Sq_ & c_ & u_ & n_ & " From TblConversionCreate as s  Where rKey = '" &
-                    RegKey & "'" & Sq_Tran & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
+            Dim store As String = If(String.IsNullOrWhiteSpace(cboStore.Text), "NULL", cboStore.Text)
+            Dim dts As String = txtSDate.Text.Replace("/", "^")
+            Dim dte As String = txtEDate.Text.Replace("/", "^")
 
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
-            BuildTreeGrid(ds.Tables("E"))
-            'With Dgv_Conv
-            '    .DataSource = Nothing
-            '    If ds.Tables("E").Rows().Count > 0 Then
-            '        .AutoGenerateColumns = False
-            '        .ColumnCount = 9
-            '        .Columns(0).DataPropertyName = "Row"
-            '        .Columns(1).DataPropertyName = "IDate"
-            '        .Columns(2).DataPropertyName = "Barcode"
-            '        .Columns(3).DataPropertyName = "SName"
-            '        .Columns(4).DataPropertyName = "Store"
-            '        .Columns(5).DataPropertyName = "Qty"
-            '        .Columns(6).DataPropertyName = "unit"
-            '        .Columns(7).DataPropertyName = "Price"
-            '        .Columns(8).DataPropertyName = "AID"
+            Dim dt As System.Data.DataTable
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/RptConv/" & RegKey & "/" & dts & "/" & dte & "/" & store)
+            BuildTreeGrid(dt)
 
-            '        Dim R As DataRow = ds.Tables("E").NewRow
-            '        Dim r2 As Double = ds.Tables("E").Compute("SUM(Qty)", "")
-
-            '        R("Store") = "Total"
-            '        R("Qty") = r2
-            '        ds.Tables("E").Rows.Add(R)
-            '        .DataSource = ds.Tables("E")
             Dgv_Conv.DefaultCellStyle.WrapMode = DataGridViewTriState.True
             Dgv_Conv.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             '    End If
@@ -512,6 +481,59 @@ Public Class UCItemHistory
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
+    'Public Sub RptConv()
+    '    Try
+    '        'TblConversion (CBarcode,CStore,Barcode,Store,Qty,Unit,SalePrice,PurPrice,rKey)
+    '        'TblConversionCreate (IDate,ITime,CBarcode,CStore,Barcode,Store,Qty,Price,cQty,rKey
+    '        Dim Sq_Tran As String = ""
+    '        If cboStore.Text <> "" Then
+    '            Sq_Tran = Sq_Tran & " and Store = N'" & cboStore.Text & "'"
+    '        End If
+    '        Dim c_ As String = "(Select Top(1) StockName From TblStock as j Where j.rKey = s.rKey and j.Barcode = s.cBarcode and j.Store = s.Store) as cName,"
+    '        'Dim q_ As String = "(Select Top(1) Max(cQty) From TblConversionCreate as j Where j.rKey = s.rKey and j.cBarcode = s.cBarcode and j.Store = s.Store) as cName,"
+    '        Dim u_ As String = "(Select Top(1) UName From TblStock as j Where j.rKey = s.rKey and j.Barcode = s.Barcode and j.Store = s.Store) as unit,"
+    '        Dim n_ As String = "(Select Top(1) StockName From TblStock as j Where j.rKey = s.rKey and j.Barcode = s.Barcode and j.Store = s.Store) as SName"
+    '        Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,cBarcode,Barcode,Store,ROUND(cQty,5) as cQty,ROUND(Qty,5) as Qty,Price,"
+
+    '        'Row,IDate,cBarcode,Barcode,Store,cQty,Qty,Price,cName,unit,SName
+    '        Sq_ = Sq_ & c_ & u_ & n_ & " From TblConversionCreate as s  Where rKey = '" &
+    '                RegKey & "'" & Sq_Tran & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
+
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        da = New SqlDataAdapter(Sq_, conn)
+    '        da.Fill(ds, "E")
+    '        BuildTreeGrid(ds.Tables("E"))
+    '        'With Dgv_Conv
+    '        '    .DataSource = Nothing
+    '        '    If ds.Tables("E").Rows().Count > 0 Then
+    '        '        .AutoGenerateColumns = False
+    '        '        .ColumnCount = 9
+    '        '        .Columns(0).DataPropertyName = "Row"
+    '        '        .Columns(1).DataPropertyName = "IDate"
+    '        '        .Columns(2).DataPropertyName = "Barcode"
+    '        '        .Columns(3).DataPropertyName = "SName"
+    '        '        .Columns(4).DataPropertyName = "Store"
+    '        '        .Columns(5).DataPropertyName = "Qty"
+    '        '        .Columns(6).DataPropertyName = "unit"
+    '        '        .Columns(7).DataPropertyName = "Price"
+    '        '        .Columns(8).DataPropertyName = "AID"
+
+    '        '        Dim R As DataRow = ds.Tables("E").NewRow
+    '        '        Dim r2 As Double = ds.Tables("E").Compute("SUM(Qty)", "")
+
+    '        '        R("Store") = "Total"
+    '        '        R("Qty") = r2
+    '        '        ds.Tables("E").Rows.Add(R)
+    '        '        .DataSource = ds.Tables("E")
+    '        Dgv_Conv.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '        Dgv_Conv.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '        '    End If
+    '        'End With
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    'End Sub
     Private Sub BuildTreeGrid(dt As DataTable)
         ' Clear
         Dgv_Conv.Columns.Clear()
@@ -568,15 +590,19 @@ Public Class UCItemHistory
             Next
         Next
     End Sub
-    Public Sub ReportSellByDate(ByVal v1 As String, ByVal FindType As String)
+    Public Sub ReportSellByDate(ByVal FindType As String)
         Try
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(v1, conn)
-            da.Fill(ds, "E")
+            Dim dt As System.Data.DataTable
+
+
+            Dim store As String = If(String.IsNullOrWhiteSpace(cboStore.Text), "NULL", cboStore.Text)
+
+            Dim dts As String = txtSDate.Text.Replace("/", "^")
+            Dim dte As String = txtEDate.Text.Replace("/", "^")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/ReportSellByDate/" & RegKey & "/" & dts & "/" & dte & "/" & store & "/" & cboType.Text)
             With Dgv_Rpt
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 18
                     .Columns(0).DataPropertyName = "Row"
@@ -649,16 +675,16 @@ Public Class UCItemHistory
                     Else
                         .Columns(13).Visible = False
                     End If
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(Total)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     If FindType = "1" Then
-                        Dim r3 As Double = ds.Tables("E").Compute("SUM(TotalF)", "")
+                        Dim r3 As Double = dt.Compute("SUM(TotalF)", "")
                         R("TotalF") = r3
                     End If
                     R("Store") = "Total"
                     R("Total") = r2
-                    ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    dt.Rows.Add(R)
+                    .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                 End If
@@ -667,51 +693,204 @@ Public Class UCItemHistory
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
+    'Public Sub ReportSellByDate(ByVal v1 As String, ByVal FindType As String)
+    '    Try
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        da = New SqlDataAdapter(v1, conn)
+    '        da.Fill(ds, "E")
+    '        With Dgv_Rpt
+    '            .DataSource = Nothing
+    '            If ds.Tables("E").Rows().Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 18
+    '                .Columns(0).DataPropertyName = "Row"
+    '                .Columns(1).DataPropertyName = "RDate"
+    '                .Columns(2).DataPropertyName = "VNo"
+    '                .Columns(3).DataPropertyName = "Barcode"
+    '                .Columns(4).DataPropertyName = "StockName"
+    '                .Columns(5).DataPropertyName = "Catg"
+    '                .Columns(6).DataPropertyName = "Store"
+    '                .Columns(7).DataPropertyName = "Qt"
+    '                .Columns(8).DataPropertyName = "Total"
+    '                .Columns(9).DataPropertyName = "TotalF"
+    '                .Columns(6).HeaderText = "ဆိုင်"
+    '                .Columns(2).Visible = False
+    '                .Columns(8).Visible = False
+    '                .Columns(9).Visible = False
+    '                .Columns(10).Visible = False
+    '                .Columns(11).Visible = False
+    '                .Columns(12).Visible = False
+
+    '                .Columns(11).HeaderText = "Record Date"
+    '                .Columns(12).HeaderText = "Record Qty"
+    '                .Columns(10).DataPropertyName = "SC_Name"
+    '                .Columns(11).DataPropertyName = "RDateRcd"
+    '                .Columns(12).DataPropertyName = "RQtyRcd"
+    '                .Columns(13).DataPropertyName = "Rmk"
+
+    '                .Columns(14).DataPropertyName = "U_Std"
+    '                .Columns(15).DataPropertyName = "PPrice"
+    '                .Columns(16).DataPropertyName = "AID"
+    '                .Columns(17).DataPropertyName = "pQty"
+    '                .Columns(14).Visible = False
+    '                .Columns(15).Visible = False
+    '                .Columns(16).Visible = False
+    '                .Columns(17).Visible = False
+
+    '                Select Case FindType
+    '                    Case "0"
+    '                        .Columns(2).Visible = True
+    '                        .Columns(8).Visible = True
+    '                        .Columns(10).Visible = True
+    '                        .Columns(10).HeaderText = "ဖေါက်သည်"
+    '                    Case "1"
+    '                        .Columns(2).Visible = True
+    '                        .Columns(8).Visible = True
+    '                        .Columns(9).Visible = True
+    '                        .Columns(10).Visible = True
+    '                        .Columns(10).HeaderText = "ကုန်သွင်းသူ"
+    '                        .Columns(11).Visible = True
+    '                        .Columns(12).Visible = True
+    '                    Case "2"
+    '                        .Columns(1).HeaderText = "ရက်စွဲ"
+    '                        .Columns(6).HeaderText = "Unit"
+    '                        .Columns(10).HeaderText = "ဆိုင်မှ"
+    '                        .Columns(11).HeaderText = "ဆိုင်သို့"
+    '                        .Columns(12).HeaderText = "မှတ်ချက်"
+    '                        .Columns(8).HeaderText = "Total (ဝယ်ဈေး)"
+    '                        .Columns(8).Visible = True
+    '                        .Columns(10).Visible = True
+    '                        .Columns(11).Visible = True
+    '                        .Columns(12).Visible = True
+    '                    Case "3", "4"
+    '                        .Columns(1).HeaderText = "ရက်စွဲ"
+    '                        .Columns(12).HeaderText = "မှတ်ချက်"
+    '                        .Columns(8).Visible = True
+    '                        .Columns(12).Visible = True
+    '                End Select
+    '                If FindType = "1" Or FindType = "0" Then
+    '                    .Columns(13).Visible = True
+    '                Else
+    '                    .Columns(13).Visible = False
+    '                End If
+    '                Dim R As DataRow = ds.Tables("E").NewRow
+    '                Dim r2 As Double = ds.Tables("E").Compute("SUM(Total)", "")
+    '                If FindType = "1" Then
+    '                    Dim r3 As Double = ds.Tables("E").Compute("SUM(TotalF)", "")
+    '                    R("TotalF") = r3
+    '                End If
+    '                R("Store") = "Total"
+    '                R("Total") = r2
+    '                ds.Tables("E").Rows.Add(R)
+    '                .DataSource = ds.Tables("E")
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '            End If
+    '        End With
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    'End Sub
+    '    Public Sub IMEI_History()
+    '        Try
+    '            'Dim InQty As Double = 0
+    '            'Dim OutQty As Double = 0
+    '            Dim bc_ As String = CboSerch.Text
+    '            Dim st_ As String = cboDoType.Text
+
+    '            Dim Qy As String = "DECLARE @Barcode nvarchar(50) = N'" & bc_ & "';
+    'DECLARE @Store   nvarchar(50) = N'" & st_ & "'; -- corrected
+    'DECLARE @rKey    nvarchar(50) = '" & RegKey & "';
+    '/*— Purchases (stock in) —*/
+    'SELECT IMEI AS InImei,N'အဝယ်' AS TranType,CONVERT(varchar(10), IDate, 101) AS IDate,'' AS OutImei, '' AS StockImei FROM TblPurchaseIMEI
+    'WHERE Barcode = @Barcode   AND Store = @Store  AND rKey = @rKey  AND isReturn = '0' UNION ALL
+    '/*— Stock transfer IN —*/
+    'SELECT IMEI,N'အပြောင်းအ‌ရွှေ့ အဝင်',CONVERT(varchar(10), IDate, 101),'','' FROM TblStockTranfer
+    'WHERE Barcode = @Barcode  AND ToStore = @Store  AND rKey = @rKey AND IMEI <> '' UNION ALL
+    '/*— Stock transfer OUT —*/
+    'SELECT '',N'အပြောင်းအ‌ရွှေ့ အထွက်',CONVERT(varchar(10), IDate, 101),IMEI,'' FROM TblStockTranfer
+    'WHERE Barcode = @Barcode  AND FrmStore = @Store  AND rKey = @rKey AND IMEI <> '' UNION ALL
+    '/*— Sales —*/
+    'SELECT '',N'အရောင်း',CONVERT(varchar(10), IDate, 101),IMEI,'' FROM TblSale
+    'WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND IMEI <> '' UNION ALL
+    '/*— Internal use (U_Std = 1) —*/
+    'SELECT '',N'ဆိုင်သုံး',CONVERT(varchar(10), IDate, 101),ExpDate,'' FROM TblUsgDmg
+    'WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND U_Std = '1'  AND ExpDate <> '' UNION ALL
+    '/*— Damaged (U_Std = 2) —*/
+    'SELECT '',N'အပျက်',CONVERT(varchar(10), IDate, 101),ExpDate,'' FROM TblUsgDmg
+    'WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND U_Std = '2'  AND ExpDate <> '' UNION ALL
+    '/*— Customer order drafts —*/
+    'SELECT '',N'အော်ဒါ',CONVERT(varchar(10), IDate, 101),ExpDate,'' FROM TblSSaveDraft
+    'WHERE BCode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND OdType = '1'  AND ExpDate <> '' UNION ALL
+    '/*—လက်ကျန်—*/
+    'SELECT '',N'လက်ကျန်','' AS IDate,'',IMEI FROM TblStockIMEI
+    'WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey ;"
+    '            Dim da As SqlDataAdapter
+    '            Dim ds As New DataSet
+
+    '            da = New SqlDataAdapter(Qy, conn)
+    '            da.Fill(ds, "E")
+
+    '            Dgv_IMEI.Rows.Clear()
+    '                If ds.Tables("E").Rows().Count > 0 Then
+    '                    For j As Integer = 0 To ds.Tables("E").Rows().Count - 1
+    '                    Dgv_IMEI.Rows.Add()
+    '                    With ds.Tables("E").Rows(j)
+    '                        Dgv_IMEI.Rows(j).Cells(0).Value = j + 1
+    '                        Dgv_IMEI.Rows(j).Cells(1).Value = .Item("IDate").ToString
+    '                        Dgv_IMEI.Rows(j).Cells(2).Value = .Item("TranType").ToString
+    '                        Dgv_IMEI.Rows(j).Cells(3).Value = .Item("InImei").ToString
+    '                        Dgv_IMEI.Rows(j).Cells(4).Value = .Item("OutImei").ToString
+    '                        Dgv_IMEI.Rows(j).Cells(5).Value = .Item("StockImei").ToString
+    '                        'InQty += .Item("InQty")
+    '                        '    OutQty += .Item("OutQty")
+    '                    End With
+    '                    Next
+
+    '                'Dgv_IMEI.Rows.Add()
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(2).Value = "Total"
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Value = InQty
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(4).Value = OutQty
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Style.Font = Ft11b
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(4).Style.Font = Ft11b
+    '                'Dim stQy As String = "Select Qty From TblStock WHERE  (Barcode = N'" &
+    '                '                                             bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
+    '                '    Dim rQty As Double = GetString_to_Double(stQy)
+
+    '                'Dgv_IMEI.Rows.Add()
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(2).Value = "ဆိုင်လက်ကျန်"
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Value = rQty
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(4).Value = 0
+    '                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Style.Font = Ft13b
+
+    '                Dgv_IMEI.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                Dgv_IMEI.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+
+    '            End If
+
+    '            'MsgBox(Sq_)
+    '        Catch ex As Exception
+    '            Me.Cursor = Cursors.Arrow
+    '            MsgBox("Error: " & ex.Message)
+    '        End Try
+    '    End Sub
     Public Sub IMEI_History()
         Try
-            'Dim InQty As Double = 0
-            'Dim OutQty As Double = 0
+
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
 
-            Dim Qy As String = "DECLARE @Barcode nvarchar(50) = N'" & bc_ & "';
-DECLARE @Store   nvarchar(50) = N'" & st_ & "'; -- corrected
-DECLARE @rKey    nvarchar(50) = '" & RegKey & "';
-/*— Purchases (stock in) —*/
-SELECT IMEI AS InImei,N'အဝယ်' AS TranType,CONVERT(varchar(10), IDate, 101) AS IDate,'' AS OutImei, '' AS StockImei FROM TblPurchaseIMEI
-WHERE Barcode = @Barcode   AND Store = @Store  AND rKey = @rKey  AND isReturn = '0' UNION ALL
-/*— Stock transfer IN —*/
-SELECT IMEI,N'အပြောင်းအ‌ရွှေ့ အဝင်',CONVERT(varchar(10), IDate, 101),'','' FROM TblStockTranfer
-WHERE Barcode = @Barcode  AND ToStore = @Store  AND rKey = @rKey AND IMEI <> '' UNION ALL
-/*— Stock transfer OUT —*/
-SELECT '',N'အပြောင်းအ‌ရွှေ့ အထွက်',CONVERT(varchar(10), IDate, 101),IMEI,'' FROM TblStockTranfer
-WHERE Barcode = @Barcode  AND FrmStore = @Store  AND rKey = @rKey AND IMEI <> '' UNION ALL
-/*— Sales —*/
-SELECT '',N'အရောင်း',CONVERT(varchar(10), IDate, 101),IMEI,'' FROM TblSale
-WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND IMEI <> '' UNION ALL
-/*— Internal use (U_Std = 1) —*/
-SELECT '',N'ဆိုင်သုံး',CONVERT(varchar(10), IDate, 101),ExpDate,'' FROM TblUsgDmg
-WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND U_Std = '1'  AND ExpDate <> '' UNION ALL
-/*— Damaged (U_Std = 2) —*/
-SELECT '',N'အပျက်',CONVERT(varchar(10), IDate, 101),ExpDate,'' FROM TblUsgDmg
-WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND U_Std = '2'  AND ExpDate <> '' UNION ALL
-/*— Customer order drafts —*/
-SELECT '',N'အော်ဒါ',CONVERT(varchar(10), IDate, 101),ExpDate,'' FROM TblSSaveDraft
-WHERE BCode = @Barcode  AND Store = @Store  AND rKey = @rKey  AND OdType = '1'  AND ExpDate <> '' UNION ALL
-/*—လက်ကျန်—*/
-SELECT '',N'လက်ကျန်','' AS IDate,'',IMEI FROM TblStockIMEI
-WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey ;"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
+            Dim dt As System.Data.DataTable
 
-            da = New SqlDataAdapter(Qy, conn)
-            da.Fill(ds, "E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/IMEI_History/" & RegKey & "/" & st_ & "/" & bc_)
+
 
             Dgv_IMEI.Rows.Clear()
-                If ds.Tables("E").Rows().Count > 0 Then
-                    For j As Integer = 0 To ds.Tables("E").Rows().Count - 1
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
                     Dgv_IMEI.Rows.Add()
-                    With ds.Tables("E").Rows(j)
+                    With dt.Rows(j)
                         Dgv_IMEI.Rows(j).Cells(0).Value = j + 1
                         Dgv_IMEI.Rows(j).Cells(1).Value = .Item("IDate").ToString
                         Dgv_IMEI.Rows(j).Cells(2).Value = .Item("TranType").ToString
@@ -721,7 +900,7 @@ WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey ;"
                         'InQty += .Item("InQty")
                         '    OutQty += .Item("OutQty")
                     End With
-                    Next
+                Next
 
                 'Dgv_IMEI.Rows.Add()
                 'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(2).Value = "Total"
@@ -756,129 +935,22 @@ WHERE Barcode = @Barcode  AND Store = @Store  AND rKey = @rKey ;"
             Dim OutQty As Double = 0
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
-            'Dim Ord As String = " UNION ALL SELECT '0' AS InQty,N'အော်ဒါ' AS Expr1,convert(varchar,IDate,101) as IDate,Qty AS OutQty,UName FROM TblSSaveDraft AS tout WHERE  (BCode = N'" &
-            '    bc_ & "') AND (rKey = '" & RegKey & "') AND (OdType = '1') and (Store = N'" & st_ & "') "
-            'Dim Qy As String = "SELECT Qty AS InQty, N'အဝယ်' AS ID,convert(varchar,IDate,101) as IDate, '0' AS OutQty,UName FROM TblPurchase AS p" &
-            '    " WHERE  (Barcode = N'" & bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "') UNION ALL" &
-            '    " SELECT Qty AS InQty,N'အပြောင်းအ‌ရွှေ့ အဝင်' AS Expr1,convert(varchar,IDate,101) as IDate,'0' AS OutQty,UName" &
-            '    " FROM TblStockTranfer AS tin WHERE  (Barcode = N'" & bc_ & "') AND (ToStore = N'" & st_ & "') AND (rKey = '" & RegKey & "') UNION ALL" &
-            '    " SELECT '0' AS InQty, N'အပြောင်းအ‌ရွှေ့ အထွက်' AS Expr1,convert(varchar,IDate,101) as IDate,Qty AS OutQty,UName FROM TblStockTranfer" &
-            '    " AS tout WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (FrmStore = N'" & st_ & "') UNION ALL" &
-            '    " SELECT '0' AS InQty,N'အရောင်း' AS Expr1,convert(varchar,IDate,101) as IDate, Qty AS OutQty,UName FROM TblSale AS tout" &
-            '    " WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (Store = N'" & st_ & "') UNION ALL" &
-            '    " SELECT   CASE   WHEN dfQty > 0 THEN  dfQty  ELSE '0'  END AS InQty,N'အရေအတွက်ညှိ' AS Expr1," &
-            '    "convert(varchar,IDate,101) as IDate,CASE WHEN dfQty < 0 THEN ((-1) * dfQty)  ELSE '0'  END AS OutQty," &
-            '    "Unit as UName FROM TblStkAdj AS tin WHERE  (Barcode = N'" & bc_ & "') AND (Store = N'" & st_ &
-            '    "') AND (rKey = '" & RegKey & "') UNION ALL" &
-            '    " SELECT '0' AS InQty,N'ဆိုင်သုံး' AS Expr1,convert(varchar,IDate,101) as IDate,Qty AS OutQty,UName FROM TblUsgDmg" &
-            '    " AS tout WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (U_Std = '1') and (Store = N'" & st_ & "') UNION ALL" &
-            '    " SELECT '0' AS InQty,N'အပျက်' AS Expr1,convert(varchar,IDate,101) as IDate, Qty AS OutQty,UName FROM TblUsgDmg AS tout" &
-            '    " WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (U_Std = '2') and (Store = N'" & st_ & "') " & Ord & " ORDER BY IDate ASC"
+            Dim dt As System.Data.DataTable
 
-            Dim Qy As String = "DECLARE @Barcode nvarchar(50) = N'" & bc_ & "';
-DECLARE @Store   nvarchar(50) = N'" & st_ & "';       -- <-- put your real store name here
-DECLARE @rKey    nvarchar(50) = '" & RegKey & "';                 -- current rKey
-DECLARE @zero    decimal(18,5) = 0;                  -- typed constant 0
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/StockHistory/" & RegKey & "/" & st_ & "/" & bc_)
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
 
-/*— Purchases (stock in) —*/
-SELECT  Qty                                          AS InQty,
-        N'အဝယ်'                                     AS TranType,
-        CONVERT(varchar(10), IDate, 101)             AS IDate,
-        @zero                                        AS OutQty,
-        UName
-FROM    TblPurchase
-WHERE   Barcode = @Barcode
-  AND   Store   = @Store
-  AND   rKey    = @rKey
-UNION ALL        /*— Stock transfer IN —*/
-SELECT  Qty,
-        N'အပြောင်းအ‌ရွှေ့ အဝင်',
-        CONVERT(varchar(10), IDate, 101),
-        @zero,
-        UName
-FROM    TblStockTranfer
-WHERE   Barcode = @Barcode
-  AND   ToStore = @Store
-  AND   rKey    = @rKey
-UNION ALL        /*— Stock transfer OUT —*/
-SELECT  @zero,
-        N'အပြောင်းအ‌ရွှေ့ အထွက်',
-        CONVERT(varchar(10), IDate, 101),
-        Qty,
-        UName
-FROM    TblStockTranfer
-WHERE   Barcode  = @Barcode
-  AND   FrmStore = @Store
-  AND   rKey     = @rKey
-UNION ALL        /*— Sales —*/
-SELECT  @zero,
-        N'အရောင်း',
-        CONVERT(varchar(10), IDate, 101),
-        Qty,
-        UName
-FROM    TblSale
-WHERE   Barcode = @Barcode
-  AND   Store   = @Store
-  AND   rKey    = @rKey
 
-UNION ALL        /*— Stock adjustment (positive / negative) —*/
-SELECT  CASE WHEN dfQty > 0 THEN dfQty ELSE @zero END,
-        N'အရေအတွက်ညှိ',
-        CONVERT(varchar(10), IDate, 101),
-        CASE WHEN dfQty < 0 THEN -dfQty ELSE @zero END,
-        Unit     -- original column name
-FROM    TblStkAdj
-WHERE   Barcode = @Barcode
-  AND   Store   = @Store
-  AND   rKey    = @rKey
 
-UNION ALL        /*— Internal use (U_Std = 1) —*/
-SELECT  @zero,
-        N'ဆိုင်သုံး',
-        CONVERT(varchar(10), IDate, 101),
-        Qty,
-        UName
-FROM    TblUsgDmg
-WHERE   Barcode = @Barcode
-  AND   Store   = @Store
-  AND   rKey    = @rKey
-  AND   U_Std   = '1'
-
-UNION ALL        /*— Damaged (U_Std = 2) —*/
-SELECT  @zero,
-        N'အပျက်',
-        CONVERT(varchar(10), IDate, 101),
-        Qty,
-        UName
-FROM    TblUsgDmg
-WHERE   Barcode = @Barcode
-  AND   Store   = @Store
-  AND   rKey    = @rKey
-  AND   U_Std   = '2'
-
-UNION ALL        /*— Customer order drafts —*/
-SELECT  @zero,
-        N'အော်ဒါ',
-        CONVERT(varchar(10), IDate, 101),
-        Qty,
-        UName
-FROM    TblSSaveDraft
-WHERE   BCode  = @Barcode
-  AND   Store  = @Store
-  AND   rKey   = @rKey
-  AND   OdType = '1'
-ORDER BY IDate, TranType;"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-
-            da = New SqlDataAdapter(Qy, conn)
-            da.Fill(ds, "E")
+            'da = New SqlDataAdapter(Qy, conn)
+            'da.Fill(ds, "E")
             With Dgv_history
                 .Rows.Clear()
-                If ds.Tables("E").Rows().Count > 0 Then
-                    For j As Integer = 0 To ds.Tables("E").Rows().Count - 1
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    For j As Integer = 0 To dt.Rows().Count - 1
                         Dgv_history.Rows.Add()
-                        With ds.Tables("E").Rows(j)
+                        With dt.Rows(j)
                             Dgv_history.Rows(j).Cells(0).Value = j + 1
                             Dgv_history.Rows(j).Cells(1).Value = .Item("IDate").ToString
                             Dgv_history.Rows(j).Cells(2).Value = .Item("TranType").ToString
@@ -896,10 +968,12 @@ ORDER BY IDate, TranType;"
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Value = OutQty
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Style.Font = Ft11b
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Style.Font = Ft11b
-                    Dim stQy As String = "Select Qty From TblStock WHERE  (Barcode = N'" &
-                                                             bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
-                    Dim rQty As Double = GetString_to_Double(stQy)
+                    'Dim stQy As String = "Select Qty From TblStock WHERE  (Barcode = N'" &
+                    '                                         bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
 
+                    'Dim rQty As Double = GetString_to_Double(stQy)
+
+                    Dim rQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Stock/StockHistoryGetQty/" & RegKey & "/" & st_ & "/" & bc_)
                     Dgv_history.Rows.Add()
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(2).Value = "ဆိုင်လက်ကျန်"
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Value = rQty
@@ -917,16 +991,228 @@ ORDER BY IDate, TranType;"
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-    Public Sub SearchStkAdj(ByVal v1 As String)
-        Try '    ' TblStkAdj(IDate,ITime,Barcode,StockName,Catg,Store,Unit,oQty,eQty) 
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,ITime,Barcode,StockName,Catg,Store,Unit,oQty,eQty from TblStkAdj  " & v1
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+    '    Public Sub StockHistory()
+    '        Try
+    '            Dim InQty As Double = 0
+    '            Dim OutQty As Double = 0
+    '            Dim bc_ As String = CboSerch.Text
+    '            Dim st_ As String = cboDoType.Text
+    '            'Dim Ord As String = " UNION ALL SELECT '0' AS InQty,N'အော်ဒါ' AS Expr1,convert(varchar,IDate,101) as IDate,Qty AS OutQty,UName FROM TblSSaveDraft AS tout WHERE  (BCode = N'" &
+    '            '    bc_ & "') AND (rKey = '" & RegKey & "') AND (OdType = '1') and (Store = N'" & st_ & "') "
+    '            'Dim Qy As String = "SELECT Qty AS InQty, N'အဝယ်' AS ID,convert(varchar,IDate,101) as IDate, '0' AS OutQty,UName FROM TblPurchase AS p" &
+    '            '    " WHERE  (Barcode = N'" & bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "') UNION ALL" &
+    '            '    " SELECT Qty AS InQty,N'အပြောင်းအ‌ရွှေ့ အဝင်' AS Expr1,convert(varchar,IDate,101) as IDate,'0' AS OutQty,UName" &
+    '            '    " FROM TblStockTranfer AS tin WHERE  (Barcode = N'" & bc_ & "') AND (ToStore = N'" & st_ & "') AND (rKey = '" & RegKey & "') UNION ALL" &
+    '            '    " SELECT '0' AS InQty, N'အပြောင်းအ‌ရွှေ့ အထွက်' AS Expr1,convert(varchar,IDate,101) as IDate,Qty AS OutQty,UName FROM TblStockTranfer" &
+    '            '    " AS tout WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (FrmStore = N'" & st_ & "') UNION ALL" &
+    '            '    " SELECT '0' AS InQty,N'အရောင်း' AS Expr1,convert(varchar,IDate,101) as IDate, Qty AS OutQty,UName FROM TblSale AS tout" &
+    '            '    " WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (Store = N'" & st_ & "') UNION ALL" &
+    '            '    " SELECT   CASE   WHEN dfQty > 0 THEN  dfQty  ELSE '0'  END AS InQty,N'အရေအတွက်ညှိ' AS Expr1," &
+    '            '    "convert(varchar,IDate,101) as IDate,CASE WHEN dfQty < 0 THEN ((-1) * dfQty)  ELSE '0'  END AS OutQty," &
+    '            '    "Unit as UName FROM TblStkAdj AS tin WHERE  (Barcode = N'" & bc_ & "') AND (Store = N'" & st_ &
+    '            '    "') AND (rKey = '" & RegKey & "') UNION ALL" &
+    '            '    " SELECT '0' AS InQty,N'ဆိုင်သုံး' AS Expr1,convert(varchar,IDate,101) as IDate,Qty AS OutQty,UName FROM TblUsgDmg" &
+    '            '    " AS tout WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (U_Std = '1') and (Store = N'" & st_ & "') UNION ALL" &
+    '            '    " SELECT '0' AS InQty,N'အပျက်' AS Expr1,convert(varchar,IDate,101) as IDate, Qty AS OutQty,UName FROM TblUsgDmg AS tout" &
+    '            '    " WHERE  (Barcode = N'" & bc_ & "') AND (rKey = '" & RegKey & "') AND (U_Std = '2') and (Store = N'" & st_ & "') " & Ord & " ORDER BY IDate ASC"
+
+    '            Dim Qy As String = "DECLARE @Barcode nvarchar(50) = N'" & bc_ & "';
+    'DECLARE @Store   nvarchar(50) = N'" & st_ & "';       -- <-- put your real store name here
+    'DECLARE @rKey    nvarchar(50) = '" & RegKey & "';                 -- current rKey
+    'DECLARE @zero    decimal(18,5) = 0;                  -- typed constant 0
+
+    '/*— Purchases (stock in) —*/
+    'SELECT  Qty                                          AS InQty,
+    '        N'အဝယ်'                                     AS TranType,
+    '        CONVERT(varchar(10), IDate, 101)             AS IDate,
+    '        @zero                                        AS OutQty,
+    '        UName
+    'FROM    TblPurchase
+    'WHERE   Barcode = @Barcode
+    '  AND   Store   = @Store
+    '  AND   rKey    = @rKey
+    'UNION ALL        /*— Stock transfer IN —*/
+    'SELECT  Qty,
+    '        N'အပြောင်းအ‌ရွှေ့ အဝင်',
+    '        CONVERT(varchar(10), IDate, 101),
+    '        @zero,
+    '        UName
+    'FROM    TblStockTranfer
+    'WHERE   Barcode = @Barcode
+    '  AND   ToStore = @Store
+    '  AND   rKey    = @rKey
+    'UNION ALL        /*— Stock transfer OUT —*/
+    'SELECT  @zero,
+    '        N'အပြောင်းအ‌ရွှေ့ အထွက်',
+    '        CONVERT(varchar(10), IDate, 101),
+    '        Qty,
+    '        UName
+    'FROM    TblStockTranfer
+    'WHERE   Barcode  = @Barcode
+    '  AND   FrmStore = @Store
+    '  AND   rKey     = @rKey
+    'UNION ALL        /*— Sales —*/
+    'SELECT  @zero,
+    '        N'အရောင်း',
+    '        CONVERT(varchar(10), IDate, 101),
+    '        Qty,
+    '        UName
+    'FROM    TblSale
+    'WHERE   Barcode = @Barcode
+    '  AND   Store   = @Store
+    '  AND   rKey    = @rKey
+
+    'UNION ALL        /*— Stock adjustment (positive / negative) —*/
+    'SELECT  CASE WHEN dfQty > 0 THEN dfQty ELSE @zero END,
+    '        N'အရေအတွက်ညှိ',
+    '        CONVERT(varchar(10), IDate, 101),
+    '        CASE WHEN dfQty < 0 THEN -dfQty ELSE @zero END,
+    '        Unit     -- original column name
+    'FROM    TblStkAdj
+    'WHERE   Barcode = @Barcode
+    '  AND   Store   = @Store
+    '  AND   rKey    = @rKey
+
+    'UNION ALL        /*— Internal use (U_Std = 1) —*/
+    'SELECT  @zero,
+    '        N'ဆိုင်သုံး',
+    '        CONVERT(varchar(10), IDate, 101),
+    '        Qty,
+    '        UName
+    'FROM    TblUsgDmg
+    'WHERE   Barcode = @Barcode
+    '  AND   Store   = @Store
+    '  AND   rKey    = @rKey
+    '  AND   U_Std   = '1'
+
+    'UNION ALL        /*— Damaged (U_Std = 2) —*/
+    'SELECT  @zero,
+    '        N'အပျက်',
+    '        CONVERT(varchar(10), IDate, 101),
+    '        Qty,
+    '        UName
+    'FROM    TblUsgDmg
+    'WHERE   Barcode = @Barcode
+    '  AND   Store   = @Store
+    '  AND   rKey    = @rKey
+    '  AND   U_Std   = '2'
+
+    'UNION ALL        /*— Customer order drafts —*/
+    'SELECT  @zero,
+    '        N'အော်ဒါ',
+    '        CONVERT(varchar(10), IDate, 101),
+    '        Qty,
+    '        UName
+    'FROM    TblSSaveDraft
+    'WHERE   BCode  = @Barcode
+    '  AND   Store  = @Store
+    '  AND   rKey   = @rKey
+    '  AND   OdType = '1'
+    'ORDER BY IDate, TranType;"
+    '            Dim da As SqlDataAdapter
+    '            Dim ds As New DataSet
+
+    '            da = New SqlDataAdapter(Qy, conn)
+    '            da.Fill(ds, "E")
+    '            With Dgv_history
+    '                .Rows.Clear()
+    '                If ds.Tables("E").Rows().Count > 0 Then
+    '                    For j As Integer = 0 To ds.Tables("E").Rows().Count - 1
+    '                        Dgv_history.Rows.Add()
+    '                        With ds.Tables("E").Rows(j)
+    '                            Dgv_history.Rows(j).Cells(0).Value = j + 1
+    '                            Dgv_history.Rows(j).Cells(1).Value = .Item("IDate").ToString
+    '                            Dgv_history.Rows(j).Cells(2).Value = .Item("TranType").ToString
+    '                            Dgv_history.Rows(j).Cells(3).Value = .Item("InQty")
+    '                            Dgv_history.Rows(j).Cells(4).Value = .Item("OutQty")
+    '                            Dgv_history.Rows(j).Cells(5).Value = .Item("UName").ToString
+    '                            InQty += .Item("InQty")
+    '                            OutQty += .Item("OutQty")
+    '                        End With
+    '                    Next
+
+    '                    Dgv_history.Rows.Add()
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(2).Value = "Total"
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Value = InQty
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Value = OutQty
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Style.Font = Ft11b
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Style.Font = Ft11b
+    '                    Dim stQy As String = "Select Qty From TblStock WHERE  (Barcode = N'" &
+    '                                                             bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
+    '                    'Dim rQty As Double = GetString_to_Double(stQy)
+    '                    Dim rQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Stock/StockHistoryGetQty/" & RegKey & "/" & st_ & "/" & bc_)
+    '                    Dgv_history.Rows.Add()
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(2).Value = "ဆိုင်လက်ကျန်"
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Value = rQty
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Value = 0
+    '                    Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Style.Font = Ft13b
+
+    '                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+
+    '                End If
+    '            End With
+    '            'MsgBox(Sq_)
+    '        Catch ex As Exception
+    '            Me.Cursor = Cursors.Arrow
+    '            MsgBox("Error: " & ex.Message)
+    '        End Try
+    '    End Sub
+    'Public Sub SearchStkAdj(ByVal v1 As String)
+    '    Try '    ' TblStkAdj(IDate,ITime,Barcode,StockName,Catg,Store,Unit,oQty,eQty) 
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,ITime,Barcode,StockName,Catg,Store,Unit,oQty,eQty from TblStkAdj  " & v1
+    '        da = New SqlDataAdapter(Sq_, conn)
+    '        da.Fill(ds, "E")
+    '        With Dgv_RptStkAdj
+    '            .DataSource = Nothing
+    '            If ds.Tables("E").Rows().Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 10
+    '                .Columns(0).DataPropertyName = "Row"
+    '                .Columns(1).DataPropertyName = "IDate"
+    '                .Columns(2).DataPropertyName = "ITime"
+    '                .Columns(3).DataPropertyName = "Barcode"
+    '                .Columns(4).DataPropertyName = "StockName"
+    '                .Columns(5).DataPropertyName = "Catg"
+    '                .Columns(6).DataPropertyName = "Store"
+    '                .Columns(7).DataPropertyName = "oQty"
+    '                .Columns(8).DataPropertyName = "eQty"
+    '                .Columns(9).DataPropertyName = "Unit"
+
+    '                Dim R As DataRow = ds.Tables("E").NewRow
+    '                Dim r1 As Double = ds.Tables("E").Compute("SUM(eQty)", "")
+
+    '                'R("Store") = "Total"
+    '                'R("Qt") = r1
+    '                'ds.Tables("E").Rows.Add(R)
+    '                .DataSource = ds.Tables("E")
+
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+    '            End If
+    '        End With
+    '        'MsgBox(Sq_)
+    '    Catch ex As Exception
+    '        Me.Cursor = Cursors.Arrow
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    'End Sub
+    Public Sub SearchStkAdj()
+        Try
+
+            Dim dts As String = txtSDate.Text.Replace("/", "^")
+            Dim dte As String = txtEDate.Text.Replace("/", "^")
+            Dim dt As System.Data.DataTable
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/SearchStkAdjHistory/" & RegKey & "/" & dts & "/" & dte & "/" & cboDoType.Text & "/" & CboSerch.Text)
+
+
             With Dgv_RptStkAdj
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                'If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 10
                     .Columns(0).DataPropertyName = "Row"
@@ -940,17 +1226,14 @@ ORDER BY IDate, TranType;"
                     .Columns(8).DataPropertyName = "eQty"
                     .Columns(9).DataPropertyName = "Unit"
 
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r1 As Double = ds.Tables("E").Compute("SUM(eQty)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(eQty)", "")
 
-                    'R("Store") = "Total"
-                    'R("Qt") = r1
-                    'ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    .DataSource = dt
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+
                 End If
             End With
             'MsgBox(Sq_)

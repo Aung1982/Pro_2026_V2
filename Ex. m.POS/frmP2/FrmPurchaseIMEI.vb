@@ -127,7 +127,8 @@
                 End If
                 'txtIMEI.Text = Un
                 Try
-                    Dim haveIMEI As String = GetID_to_String("Select Top(1)  VNo From TblPurchaseIMEI Where rKey = '" & RegKey & "' and IMEI = N'" & txtIMEI.Text & "' and isReturn ='0'")
+                    'Dim haveIMEI As String = GetID_to_String("Select Top(1)  VNo From TblPurchaseIMEI Where rKey = '" & RegKey & "' and IMEI = N'" & txtIMEI.Text & "' and isReturn ='0'")
+                    Dim haveIMEI As String = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseIMEIKeyDown/" & RegKey & "/" & txtIMEI.Text)
                     If haveIMEI <> "" Then
                         haveIMEI = " Vou. No. " & haveIMEI
                     End If

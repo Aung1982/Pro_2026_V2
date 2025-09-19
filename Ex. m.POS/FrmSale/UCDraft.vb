@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Windows.Input
+Imports Newtonsoft.Json.Linq
 
 Public Class UCDraft
     Public Shared U As UCDraft
@@ -16,23 +17,19 @@ Public Class UCDraft
     Public Sub CallDraft(ByVal val As String)
         Try
             Dim dt As DataTable
-            'Dim Acc_ As String = LoginStore.Replace("+", "§")
-            'Acc_ = Acc_.Replace("/", "^")
 
-            'Dim type As String = val.Replace("+", "§")
-            'type = type.Replace("/", "^")
-
-            'Dim url_ As String = "http://" & SrvIPAddress & ":8015/api/MiniPosGet/GetDraft/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & Acc_ & "/" & type
-            'dt = Api_DtTable(url_)
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(CID) As S_AID,Max(CName) as CName,Max(OdType) as OdType,"
-            Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo,Sum(sQty * (Price - ((Discount * Price) / 100))) as total,"
-            sq = sq & "Sum(sQty) As Qt FROM TblSSaveDraft As S Where rKey = '" & RegKey & "' and Store = N'" & LoginStore &
-                "' and OdType = '" & val & "' group by VrNo"
-            da = New SqlDataAdapter(sq, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(CID) As S_AID,Max(CName) as CName,Max(OdType) as OdType,"
+            'Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo,Sum(sQty * (Price - ((Discount * Price) / 100))) as total,"
+            'sq = sq & "Sum(sQty) As Qt FROM TblSSaveDraft As S Where rKey = '" & RegKey & "' and Store = N'" & LoginStore &
+            '    "' and OdType = '" & val & "' group by VrNo"
+            'da = New SqlDataAdapter(sq, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            Dim type As String = val.Replace("+", "§")
+            type = type.Replace("/", "^")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/CallDraft/" & type & "/" & LoginStore & "/" & RegKey)
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
 
@@ -222,7 +219,8 @@ Public Class UCDraft
     Private Sub ViewDetails()
         MenuStrip1.Hide()
         Try
-            LoadAllDraft(" Where VrNo = N'" & Dgv_Draft.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'")
+            'LoadAllDraft(" Where VrNo = N'" & Dgv_Draft.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'")
+            LoadAllDraft(Dgv_Draft.CurrentRow.Cells(1).Value.ToString)
         Catch ex As Exception
 
         End Try
@@ -236,51 +234,68 @@ Public Class UCDraft
                 Dim rtn As String = ""
                 Dim Val As String = Dgv_Draft.CurrentRow.Cells(8).Value.ToString
 
-                Dim Sqlite_Qry As String = ""
-                Dim StUpdSqLiteOth As String = ""
-                Dim off_m As String = ""
+                'Dim Sqlite_Qry As String = ""
+                'Dim StUpdSqLiteOth As String = ""
+                'Dim off_m As String = ""
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("rkey") = RegKey
+                jsonObjectnew("Val") = Val
+                jsonObjectnew("vno") = vno
+                jsonObjectnew("isStockQtyNoSale") = is_StockQtyNoSale
 
-                If Val = "1" Then
-                    Dim da As SqlDataAdapter
-                    Dim ds As New DataSet
-                    'TblSSaveDraft (IDate,VrNo,StockName,Qty,BCode,Catg,Discount,Price,Store,Time,CID,Total,CName,rKey,Order
-                    Dim Sq_ As String = "Select BCode,Qty,Store  from TblSSaveDraft Where rKey = '" & RegKey & "' and VrNo = N'" & vno & "' and OdType = '1'"
-                    da = New SqlDataAdapter(Sq_, conn)
-                    da.Fill(ds, "E")
-                    If ds.Tables("E").Rows().Count > 0 Then
-                        For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
-                            Dim UpdSqlite() As String
-                            UpdSqlite = UpdStock(ds.Tables("E").Rows(i).Item("BCode").ToString, ds.Tables("E").Rows(i).Item("Store").ToString, ds.Tables("E").Rows(i).Item("Qty"))
-                            StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
-                            off_m = off_m & UpdSqlite(0)
-                            Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
-                        Next
-                        off_m = off_m & "DELETE From TblSSaveDraft Where VrNo = N'" & vno & "' and rKey = '" & RegKey & "';"
-                        off_m = off_m & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-                        If off_m <> "" Then
-                            If CreateTBL(off_m) = True Then
-                                If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
-                                Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
-                                MsgBox("Delete Complete")
-                            End If
-                        End If
-                    End If
-                Else
-                    'Dim Acc_ As String = vno.Replace("+", "§")
-                    'Acc_ = Acc_.Replace("/", "^")
-                    'Dim url_ As String = "http://" & SrvIPAddress & ":8015/api/MiniPosGet/GetDeleteDraft/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & Acc_
-                    'rtn = Api_String(url_)
-                    Dim q_ As String = "DELETE From TblSSaveDraft Where VrNo = N'" + vno + "' and rKey = '" + RegKey + "';"
-                    If CreateTBL(q_) Then
-                        Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
-                        MsgBox("Delete Complete")
-                    Else
-                        MsgBox("Delete Fail!")
-                    End If
+                jsonObjectnew("RegAcNo") = RegAcNo
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UCDraft_Delete", jsonToSendnew)
+                If responseDictnew.ContainsKey("Sqlite_Qry") Then
+                    Dim Sqlite_Qry As String = responseDictnew("Sqlite_Qry").ToString
+                    If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
+
                 End If
-            Else
-                Exit Sub
+                Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
+                MsgBox("Delete Complete")
             End If
+            '    If Val = "1" Then
+            '        Dim da As SqlDataAdapter
+            '        Dim ds As New DataSet
+            '        'TblSSaveDraft (IDate,VrNo,StockName,Qty,BCode,Catg,Discount,Price,Store,Time,CID,Total,CName,rKey,Order
+            '        Dim Sq_ As String = "Select BCode,Qty,Store  from TblSSaveDraft Where rKey = '" & RegKey & "' and VrNo = N'" & vno & "' and OdType = '1'"
+            '        da = New SqlDataAdapter(Sq_, conn)
+            '        da.Fill(ds, "E")
+            '        If ds.Tables("E").Rows().Count > 0 Then
+            '            For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
+            '                Dim UpdSqlite() As String
+            'UpdSqlite = UpdStock(ds.Tables("E").Rows(i).Item("BCode").ToString, ds.Tables("E").Rows(i).Item("Store").ToString, ds.Tables("E").Rows(i).Item("Qty"))
+            '                StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
+            '                off_m = off_m & UpdSqlite(0)
+            '                Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
+            '            Next
+            '            off_m = off_m & "DELETE From TblSSaveDraft Where VrNo = N'" & vno & "' and rKey = '" & RegKey & "';"
+            '            off_m = off_m & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+            '            If off_m <> "" Then
+            '                If CreateTBL(off_m) = True Then
+            '                    If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
+            '                    Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
+            '                    MsgBox("Delete Complete")
+            '                End If
+            '            End If
+            '        End If
+            '    Else
+            '        'Dim Acc_ As String = vno.Replace("+", "§")
+            '        'Acc_ = Acc_.Replace("/", "^")
+            '        'Dim url_ As String = "http://" & SrvIPAddress & ":8015/api/MiniPosGet/GetDeleteDraft/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & Acc_
+            '        'rtn = Api_String(url_)
+            '        Dim q_ As String = "DELETE From TblSSaveDraft Where VrNo = N'" + vno + "' and rKey = '" + RegKey + "';"
+            '        If CreateTBL(q_) Then
+            '            Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
+            '            MsgBox("Delete Complete")
+            '        Else
+            '            MsgBox("Delete Fail!")
+            '        End If
+            '    End If
+            'Else
+            '    Exit Sub
+            'End If
         Catch ex As Exception
         End Try
     End Sub
@@ -340,17 +355,14 @@ Public Class UCDraft
             Label2.Text = "အမည်"
 
             Dim dt As DataTable
-            'Dim Acc_ As String = nSq.Replace("+", "§")
-            'Acc_ = Acc_.Replace("/", "^")
 
-            'Dim url_ As String = "http://" & SrvIPAddress & ":8015/api/MiniPosGet/GetAllDraft_V2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & Acc_
-            'dt = Api_DtTable(url_)
 
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter("SELECT * FROM TblSSaveDraft As S " & nSq & " Order by VrNo", conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter("SELECT * FROM TblSSaveDraft As S " & nSq & " Order by VrNo", conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/LoadAllDraft/" & nSq & "/" & RegKey)
             Dim total As Double = 0
             If dt.Rows().Count > 0 Then
                 Dgv_All.Rows.Clear()
@@ -363,12 +375,12 @@ Public Class UCDraft
                         Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("BCode").ToString
                         Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
                         Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("dQty").ToString
-                        Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("dQty").ToString & " x " & ds.Tables("E").Rows(j).Item("DpyPrice").ToString
+                        Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("dQty").ToString & " x " & dt.Rows(j).Item("DpyPrice").ToString
                         Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("DpyPrice").ToString
 
-                        Dim DRate As Double = ((ds.Tables("E").Rows(j).Item("DpyPrice") * ChangeNumber(ds.Tables("E").Rows(j).Item("Discount").ToString)) / 100) 'Item("Discount")
-                        Dgv_All.Rows(j).Cells(6).Value = DRate * ds.Tables("E").Rows(j).Item("sQty")
-                        Dgv_All.Rows(j).Cells(7).Value = CStr(ds.Tables("E").Rows(j).Item("Total") - (DRate * ds.Tables("E").Rows(j).Item("sQty"))) & " ks"
+                        Dim DRate As Double = ((dt.Rows(j).Item("DpyPrice") * ChangeNumber(dt.Rows(j).Item("Discount").ToString)) / 100) 'Item("Discount")
+                        Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("sQty")
+                        Dgv_All.Rows(j).Cells(7).Value = CStr(dt.Rows(j).Item("Total") - (DRate * dt.Rows(j).Item("sQty"))) & " ks"
                         Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("CName").ToString
                         Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("ExpDate").ToString '
                         Dgv_All.Rows(j).Height = 40
@@ -421,21 +433,22 @@ Public Class UCDraft
         Try
             Dim dt As DataTable
 
-            Dim S_SName As String = "StockName,Catg,UName,"
-            Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.BCode ASC) AS Row,"
-            Sq = Sq + "sQty,BCode FROM TblSSaveDraft As S Where rKey = '" + RegKey + "' and Store = N'" + LoginStore +
-            "' and OdType = '" + val + "'"
-
-            'Dim S_SName As String = "Max(StockName) As StockName,Max(Catg) as Catg,Max(sUName) as Unit,"
+            'Dim S_SName As String = "StockName,Catg,UName,"
             'Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.BCode ASC) AS Row,"
-            'Sq = Sq + "Sum(sQty) As Qt,BCode FROM TblSSaveDraft As S Where rKey = '" + RegKey + "' and Store = N'" + LoginStore +
-            '"' and OdType = '" + val + "' group by BCode"
+            'Sq = Sq + "sQty,BCode FROM TblSSaveDraft As S Where rKey = '" + RegKey + "' and Store = N'" + LoginStore +
+            '"' and OdType = '" + val + "'"
 
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+
+
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            Dim type As String = val.Replace("+", "§")
+            type = type.Replace("/", "^")
+
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/CallDraftByItem/" & type & "/" & LoginStore & "/" & RegKey)
             With Dgv_Item
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then

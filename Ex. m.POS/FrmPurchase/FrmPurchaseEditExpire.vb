@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmPurchaseEditExpire
 #Region "Text Over lay"
@@ -75,20 +76,47 @@ Public Class FrmPurchaseEditExpire
 
             Dim eQty As Double = ChangeNumber(txtPQty.Text)
             Dim ex_q As String = "Update TblPurchase Set ExpDate = '" & St_Dt & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
-            ex_q = ex_q & GetPPrice_EditPPrice(txtSID.Text, eQty, txtStore.Text, St_Dt)
+            '    ex_q = ex_q & GetPPrice_EditPPrice(txtSID.Text, eQty, txtStore.Text, St_Dt)
+            '    Dim SqLite As String = GetPPrice_EditExp_Lite(txtSID.Text, eQty, txtStore.Text, St_Dt)
+            '    'Sqlite Sync အတွက် Function သီးသန့်ရေးရန်လို
+            '    If ex_q <> "" Then
+            '        If CreateTBL(ex_q) = True Then
+            '            If SqLite <> "" Then CreateTBL_Off(SqLite)
+            '            MsgBox("Expired Date ပြင်ပြီးပါပြီ။")
+            '            Me.Close()
+            '        Else
+            '            MsgBox("Error")
+            '        End If
+            '    End If
+            'End If
+            Dim jsonObjectnew As New JObject()
+            jsonObjectnew("ExpDt") = St_Dt
+            jsonObjectnew("AID") = AID.Text
+            jsonObjectnew("RegKey") = RegKey
+            jsonObjectnew("txtOrgExpDate") = txtOrgExpDate.Text
+
+            jsonObjectnew("SName") = txtSID.Text
+            jsonObjectnew("Qty") = eQty
+            jsonObjectnew("BStore") = txtStore.Text
+
+
+
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/GetPPrice_EditPPrice", jsonToSendnew)
+
             Dim SqLite As String = GetPPrice_EditExp_Lite(txtSID.Text, eQty, txtStore.Text, St_Dt)
-            'Sqlite Sync အတွက် Function သီးသန့်ရေးရန်လို
-            If ex_q <> "" Then
-                If CreateTBL(ex_q) = True Then
+
+
+
+            If responseDictnew.ContainsKey("message") Then
+
+                If responseDictnew("std") = 0 Then
                     If SqLite <> "" Then CreateTBL_Off(SqLite)
-                    MsgBox("Expired Date ပြင်ပြီးပါပြီ။")
                     Me.Close()
-                Else
-                    MsgBox("Error")
                 End If
+                MsgBox(responseDictnew("message").ToString())
             End If
         End If
-
     End Sub
 
     Private Sub FrmPurchaseEditExpire_Load(sender As Object, e As EventArgs) Handles Me.Load

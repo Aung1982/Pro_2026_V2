@@ -83,7 +83,8 @@ Public Class UCShop
         Else
             If Intr_Condi = True Then
                 Off_to_On_Sale_Check()
-                LoginBalance = GetString_to_Double("Select SUM(InAmt- OutAmt) As Blc From TblTopup Where rKey = '" & RegKey & "' Group By rKey")
+                LoginBalance = GetDataFromApi("http://150.95.89.109:8090/api/Shop/LoginBalanceApi/" & RegKey)
+                'LoginBalance = GetString_to_Double("Select SUM(InAmt- OutAmt) As Blc From TblTopup Where rKey = '" & RegKey & "' Group By rKey")
             Else
             End If
         End If
@@ -218,15 +219,38 @@ Public Class UCShop
     'Store NVARCHAR(50),	
     'Cash FLOAT,
     'Bank FLOAT
+    'Private Function Prv_ClosingAmt() As DataTable
+    '    If Intr_Condi = True Or SrvCloud = "f" Then
+    '        Dim dt As DataTable = sp_getLoginAllCashAccountAmount()
+
+    '        'Dim da1 As SqlDataAdapter
+    '        'Dim ds1 As New DataSet
+    '        'Dim sq As String = "SELECT CashAccount,InAmt,OutAmt,InAmtB,OutAmtB  FROM dbo.GetCashAccountAmt"
+    '        'da1 = New SqlDataAdapter(sq & "('" & RegKey & "')", conn)
+    '        'da1.Fill(ds1, "F")
+    '        If dt.Rows().Count > 0 Then
+    '            Return dt
+    '        Else
+    '            Return Nothing
+    '        End If
+    '    Else
+    '        Dim da1 As SQLiteDataAdapter
+    '        Dim ds1 As New DataSet
+    '        da1 = New SQLiteDataAdapter("", con_off)
+    '        da1.Fill(ds1, "F")
+    '        If ds1.Tables("F").Rows().Count > 0 Then
+    '            Return ds1.Tables("F")
+    '        Else
+    '            Return Nothing
+    '        End If
+    '    End If
+    'End Function
     Private Function Prv_ClosingAmt() As DataTable
         If Intr_Condi = True Or SrvCloud = "f" Then
-            Dim dt As DataTable = sp_getLoginAllCashAccountAmount()
-            'Dim da1 As SqlDataAdapter
-            'Dim ds1 As New DataSet
-            'Dim sq As String = "SELECT CashAccount,InAmt,OutAmt,InAmtB,OutAmtB  FROM dbo.GetCashAccountAmt"
-            'da1 = New SqlDataAdapter(sq & "('" & RegKey & "')", conn)
-            'da1.Fill(ds1, "F")
-            If dt.Rows().Count > 0 Then
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getLoginAllCashAccountAmount/" & RegKey)
+
+
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Return dt
             Else
                 Return Nothing
@@ -270,66 +294,67 @@ Public Class UCShop
         '    Form1.BtnExit.Text = "ဆိုင်ပိတ်ရန်"
         'End If
     End Sub
-    Private Sub OnlineCLoginNotOpening()
-        isStockAdjFinish = False
-        Dim SrvDate As String = ""
-        Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
-        Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
-        Dim St_Sql As String = "Select Top(1)  StoreDate,ISNULL(StartVrNo,0) As StartVrNo,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" & RegKey &
-            "' and Store = N'" & cboStore.Text & "' and StoreDate =  '" + Today.Date + "'"
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(St_Sql, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Dim Adjday_ As Integer = ds.Tables("E").Rows(0).Item("AdjDay")
-            Dim curDay As Integer = Today.Day
-            If (Adjday_ = curDay) Then isStockAdjFinish = True
+    'Private Sub OnlineCLoginNotOpening()
+    '    isStockAdjFinish = False
+    '    Dim SrvDate As String = ""
+    '    Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
+    '    Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
+    '    Dim St_Sql As String = "Select Top(1)  StoreDate,ISNULL(StartVrNo,0) As StartVrNo,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" & RegKey &
+    '        "' and Store = N'" & cboStore.Text & "' and StoreDate =  '" + Today.Date + "'"
+    '    Dim ds As New DataSet
+    '    Dim da As SqlDataAdapter
+    '    da = New SqlDataAdapter(St_Sql, conn)
+    '    da.Fill(ds, "E")
+    '    If ds.Tables("E").Rows.Count > 0 Then
+    '        Dim Adjday_ As Integer = ds.Tables("E").Rows(0).Item("AdjDay")
+    '        Dim curDay As Integer = Today.Day
+    '        If (Adjday_ = curDay) Then isStockAdjFinish = True
 
-            LoginStVrNo = ChangeNumber(ds.Tables("E").Rows(0).Item("StartVrNo").ToString) + 1
-            SrvDate = ds.Tables("E").Rows(0).Item("FormattedDateTime").ToString
-        Else
-            Dim Get_() As String
-            Get_ = GetString_to_2Val("Select Top(1) FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" &
-                                     RegKey & "' and Store = N'" & cboStore.Text & "'")
+    '        LoginStVrNo = ChangeNumber(ds.Tables("E").Rows(0).Item("StartVrNo").ToString) + 1
+    '        SrvDate = ds.Tables("E").Rows(0).Item("FormattedDateTime").ToString
+    '    Else
+    '        Dim Get_() As String
+    '        Get_ = GetString_to_2Val("Select Top(1) FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" &
+    '                                 RegKey & "' and Store = N'" & cboStore.Text & "'")
 
-            Dim Adjday_ As Integer = CInt(Get_(1))
-            Dim curDay As Integer = Today.Day
-            If (Adjday_ = curDay) Then isStockAdjFinish = True
+    '        Dim Adjday_ As Integer = CInt(Get_(1))
+    '        Dim curDay As Integer = Today.Day
+    '        If (Adjday_ = curDay) Then isStockAdjFinish = True
 
-            SrvDate = Get_(0)
-            If SrvDate <> "" Then
-                Dim upd_ As String = "Update TblStore Set StoreDate = '" + SrvDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + cboStore.Text + "';"
-                If CreateTBL(upd_) = False Then
-                    MsgBox("Error Login")
-                    Exit Sub
-                Else
-                    LoginStVrNo = 1
-                End If
-            Else
-                MsgBox("Invalid  store!")
-                Exit Sub
-            End If
-        End If
-        With FrmCPwd
-            txtSDate.Text = SrvDate
-            LoginDate = SrvDate
-            .St_ = cboStore.Text
-            .CashAc_ = cbo_CashAc.Text
-            .Usr_ = CboUName.Text
-            .CashAmt = CAmt
-            .BankAmt = BAmt
-            .ShowDialog()
-            txtSDate.Text = SrvDate
-            If SrvCloud = "f" Then SetSrtName()
-            If .loginStd = True Then
-                Button3.Visible = False
-                pnlLogInSuccess.BackgroundImage = img_LoginFinish
-                pnlLogInSuccess.Visible = True
-            End If
-            '@@@@@@@@@@@@@@@@@
-        End With
-    End Sub
+    '        SrvDate = Get_(0)
+    '        If SrvDate <> "" Then
+    '            Dim upd_ As String = "Update TblStore Set StoreDate = '" + SrvDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + cboStore.Text + "';"
+    '            If CreateTBL(upd_) = False Then
+    '                MsgBox("Error Login")
+    '                Exit Sub
+    '            Else
+    '                LoginStVrNo = 1
+    '            End If
+    '        Else
+    '            MsgBox("Invalid  store!")
+    '            Exit Sub
+    '        End If
+    '    End If
+    '    With FrmCPwd
+    '        txtSDate.Text = SrvDate
+    '        LoginDate = SrvDate
+    '        .St_ = cboStore.Text
+    '        .CashAc_ = cbo_CashAc.Text
+    '        .Usr_ = CboUName.Text
+    '        .CashAmt = CAmt
+    '        .BankAmt = BAmt
+    '        .ShowDialog()
+    '        txtSDate.Text = SrvDate
+    '        If SrvCloud = "f" Then SetSrtName()
+    '        If .loginStd = True Then
+    '            Button3.Visible = False
+    '            pnlLogInSuccess.BackgroundImage = img_LoginFinish
+    '            pnlLogInSuccess.Visible = True
+    '        End If
+    '        '@@@@@@@@@@@@@@@@@
+    '    End With
+    'End Sub
+
     'Private Sub OnlineCLogin()
     '    If cboStore.Text = "" Then
     '        MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ")
@@ -383,6 +408,67 @@ Public Class UCShop
     '        MsgBox("Invalid pwd or Empty store!")
     '    End If
     'End Sub
+    Private Sub OnlineCLoginNotOpening()
+        isStockAdjFinish = False
+        Dim SrvDate As String = ""
+        Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
+        Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
+        Dim dt As DataTable
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Shop/OnlineCLoginNotOpening/" & RegKey & "/" & cboStore.Text)
+
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            Dim Adjday_ As Integer = dt.Rows(0).Item("AdjDay")
+            Dim curDay As Integer = Today.Day
+            If (Adjday_ = curDay) Then isStockAdjFinish = True
+
+            LoginStVrNo = ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
+            SrvDate = dt.Rows(0).Item("FormattedDateTime").ToString
+        Else
+            Dim Get_() As String
+
+            Get_ = GetData2valFromApi("http://150.95.89.109:8090/api/Shop/OnlineCLoginNotOpening2val/" & RegKey & "/" & cboStore.Text)
+            'Get_ = GetString_to_2Val("Select Top(1) FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" &
+            '                         RegKey & "' and Store = N'" & cboStore.Text & "'")
+
+            Dim Adjday_ As Integer = CInt(Get_(1))
+            Dim curDay As Integer = Today.Day
+            If (Adjday_ = curDay) Then isStockAdjFinish = True
+
+            SrvDate = Get_(0)
+            If SrvDate <> "" Then
+                SrvDate = ConvertandSplit(SrvDate)
+                Dim std As Boolean = PostMethodToAPISimple("http://150.95.89.109:8090/api/Shop/Update_OnlineCLogin/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
+                'Dim upd_ As String = "Update TblStore Set StoreDate = '" + SrvDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + cboStore.Text + "';"
+                If std = False Then
+                    MsgBox("Error Login")
+                    Exit Sub
+                Else
+                    LoginStVrNo = 1
+                End If
+            Else
+                MsgBox("Invalid  store!")
+                Exit Sub
+            End If
+        End If
+        With FrmCPwd
+            txtSDate.Text = SrvDate
+            LoginDate = SrvDate
+            .St_ = cboStore.Text
+            .CashAc_ = cbo_CashAc.Text
+            .Usr_ = CboUName.Text
+            .CashAmt = CAmt
+            .BankAmt = BAmt
+            .ShowDialog()
+            txtSDate.Text = SrvDate
+            If SrvCloud = "f" Then SetSrtName()
+            If .loginStd = True Then
+                Button3.Visible = False
+                pnlLogInSuccess.BackgroundImage = img_LoginFinish
+                pnlLogInSuccess.Visible = True
+            End If
+            '@@@@@@@@@@@@@@@@@
+        End With
+    End Sub
     Private Sub SetSrtName()
         Dim Ins_1 As String = ""
         Dim ds As New DataSet

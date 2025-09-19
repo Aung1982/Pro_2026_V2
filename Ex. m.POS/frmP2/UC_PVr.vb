@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SqlClient
+Imports Newtonsoft.Json.Linq
 Public Class UC_PVr
     Public Shared U As UC_PVr
     Public Shared Dgv_All As DataGridView
@@ -13,13 +14,16 @@ Public Class UC_PVr
         MenuStrip1.Hide()
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
-            Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
-                                                       DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
+            'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
+            '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
+            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value)
+            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/SRtn_RtnQty_Purchase/" & Vno)
             If SaleQty > RtnQty Then
                 'Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
-                Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                GetRefund(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
+                'GetRefund(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+                GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
                 Button3.Visible = True
             Else
                 MsgBox("ငွေပြန်အမ်းပြီးသား ဘောင်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
@@ -50,8 +54,9 @@ Public Class UC_PVr
             End If
             Dim d2 As Integer = MessageBox.Show(ChangeStd, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                Dim rtn As String = BankCashChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'", toCh)
+                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
+                'Dim rtn As String = BankCashChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'", toCh)
+                Dim rtn As String = BankCashChange(DgvVr.CurrentRow.Cells(2).Value.ToString, toCh)
                 MsgBox(rtn)
             End If
 
@@ -61,62 +66,82 @@ Public Class UC_PVr
     End Sub
     Public Function BankCashChange(ByVal v1 As String, ByVal toChange As String) As String
         Try
-            Dim M_ As String = ""
-            Dim CAmt As Double = 0
-            Dim BAmt As Double = 0
+            'Dim M_ As String = ""
+            'Dim CAmt As Double = 0
+            'Dim BAmt As Double = 0
             Dim BName As String = ""
-            Dim AID_ As Integer = 0
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim Sq_ As String = "Select Top(1) OutAmt,OutAmt_b,AID,VNo,bankName from TblBalance As S " & v1
-            Dim VNo As String = ""
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim AID_ As Integer = 0
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim Sq_ As String = "Select Top(1) OutAmt,OutAmt_b,AID,VNo,bankName from TblBalance As S " & v1
+            'Dim VNo As String = ""
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
 
-            If ds.Tables("E").Rows().Count > 0 Then
-                CAmt = ds.Tables("E").Rows(0).Item("OutAmt")
-                BAmt = ds.Tables("E").Rows(0).Item("OutAmt_b")
-                BName = ds.Tables("E").Rows(0).Item("bankName").ToString
-                VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-                AID_ = ds.Tables("E").Rows(0).Item("AID")
-            End If
-            If CAmt = 0 And BAmt = 0 Then
-                Return "ငွေ Amount များ သုည ဖြစ်နေသည်။ ပြောင်းမရပါ။"
+            'If ds.Tables("E").Rows().Count > 0 Then
+            '    CAmt = ds.Tables("E").Rows(0).Item("OutAmt")
+            '    BAmt = ds.Tables("E").Rows(0).Item("OutAmt_b")
+            '    BName = ds.Tables("E").Rows(0).Item("bankName").ToString
+            '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
+            '    AID_ = ds.Tables("E").Rows(0).Item("AID")
+            'End If
+            'If CAmt = 0 And BAmt = 0 Then
+            '    Return "ငွေ Amount များ သုည ဖြစ်နေသည်။ ပြောင်းမရပါ။"
+            'Else
+            If toChange = "CASH" Then
+                'M_ = "Update TblBalance Set OutAmt = OutAmt + '" & BAmt &
+                '    "',OutAmt_b = '0',bankName = '' Where AID = '" &
+                '   AID_ & "' and rKey = '" & RegKey & "';"
             Else
-                If toChange = "CASH" Then
-                    M_ = "Update TblBalance Set OutAmt = OutAmt + '" & BAmt &
-                        "',OutAmt_b = '0',bankName = '' Where AID = '" &
-                       AID_ & "' and rKey = '" & RegKey & "';"
-                Else
                     With FrmRefundCashBank
                         .ShowDialog()
                         BName = .cboBankName.Text
                     End With
-                    M_ = "Update TblBalance Set OutAmt_b = OutAmt_b + '" & CAmt &
-                       "',OutAmt = '0',bankName = N'" & BName & "' Where AID = '" &
-                      AID_ & "' and rKey = '" & RegKey & "';"
-                End If
-
-                M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'CASH / BANK ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-                    "',N'Vou. " & VNo & ", Cash Amount၊ " & CAmt & ", Bank Amount၊ " & BAmt & "," & toChange & " သို့ပြောင်းခြင်း');"
-
-                If M_ <> "" Then
-                    If CreateTBL(M_) = True Then
-                        If toChange = "CASH" Then
-                            DgvVr.CurrentRow.Cells(8).Value = "CASH"
-                        Else
-                            DgvVr.CurrentRow.Cells(8).Value = BName
-                        End If
-
-                        Return "Change Complete!"
-                    Else
-                        Return "Error!"
-                    End If
-                Else
-                    Return "Error!"
-                End If
+                'M_ = "Update TblBalance Set OutAmt_b = OutAmt_b + '" & CAmt &
+                '   "',OutAmt = '0',bankName = N'" & BName & "' Where AID = '" &
+                '  AID_ & "' and rKey = '" & RegKey & "';"
             End If
 
+            '    M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'CASH / BANK ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
+            '        "',N'Vou. " & VNo & ", Cash Amount၊ " & CAmt & ", Bank Amount၊ " & BAmt & "," & toChange & " သို့ပြောင်းခြင်း');"
+
+            '    If M_ <> "" Then
+            '        If CreateTBL(M_) = True Then
+            '            If toChange = "CASH" Then
+            '                DgvVr.CurrentRow.Cells(8).Value = "CASH"
+            '            Else
+            '                DgvVr.CurrentRow.Cells(8).Value = BName
+            '            End If
+
+            '            Return "Change Complete!"
+            '        Else
+            '            Return "Error!"
+            '        End If
+            '    Else
+            '        Return "Error!"
+            '    End If
+            'End If
+            Dim jsonObjectnew As New JObject()
+
+            jsonObjectnew("Vno") = v1
+            jsonObjectnew("toChange") = toChange
+            jsonObjectnew("BName") = BName
+            jsonObjectnew("RegAcNo") = RegAcNo
+            jsonObjectnew("RegKey") = RegKey
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/BankCashChange", jsonToSendnew)
+            If responseDictnew.ContainsKey("message") Then
+
+                If responseDictnew("std") = 0 Then
+                    If toChange = "CASH" Then
+                        DgvVr.CurrentRow.Cells(8).Value = "CASH"
+                    Else
+                        DgvVr.CurrentRow.Cells(8).Value = BName
+                    End If
+                End If
+                Return responseDictnew("message").ToString()
+
+            End If
         Catch ex As Exception
             Return ("Error: " & ex.Message)
         End Try
@@ -143,40 +168,56 @@ Public Class UC_PVr
     End Sub
     Public Function CashierChange(ByVal v1 As String) As String
         Try
-            Dim M_ As String = ""
+            'Dim M_ As String = ""
             Dim CName As String = ""
-            Dim AID_ As Integer = 0
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim Sq_ As String = "Select Top(1) Staff,AID,VNo from TblPurchase As S " & v1 & " and isReturn = 0"
-            Dim VNo As String = ""
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim AID_ As Integer = 0
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim Sq_ As String = "Select Top(1) Staff,AID,VNo from TblPurchase As S " & v1 & " and isReturn = 0"
+            'Dim VNo As String = ""
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
 
-            If ds.Tables("E").Rows().Count > 0 Then
-                CName = ds.Tables("E").Rows(0).Item("Staff").ToString
-                VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-                AID_ = ds.Tables("E").Rows(0).Item("AID")
-            End If
+            'If ds.Tables("E").Rows().Count > 0 Then
+            '    CName = ds.Tables("E").Rows(0).Item("Staff").ToString
+            '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
+            '    AID_ = ds.Tables("E").Rows(0).Item("AID")
+            'End If
 
             With FrmChangeStaffGetName
                 .ShowDialog()
                 CName = .cboBankName.Text
             End With
-            M_ = "Update TblPurchase Set Staff = N'" & CName & "' Where VNo = N'" &
-                      VNo & "' and rKey = '" & RegKey & "';"
-            M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဝန်ထမ်းအမည်ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-                    "',N'Vou. " & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း'
+            'M_ = "Update TblPurchase Set Staff = N'" & CName & "' Where VNo = N'" &
+            '          VNo & "' and rKey = '" & RegKey & "';"
+            'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဝန်ထမ်းအမည်ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
+            '        "',N'Vou. " & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း'
 
-            If M_ <> "" Then
-                If CreateTBL(M_) = True Then
+            'If M_ <> "" Then
+            '    If CreateTBL(M_) = True Then
+            '        DgvVr.CurrentRow.Cells(9).Value = CName
+            '        Return "Change Complete!"
+            '    Else
+            '        Return "Error!"
+            '    End If
+            'Else
+            '    Return "Error!"
+            'End If
+            Dim jsonObjectnew As New JObject()
+
+            jsonObjectnew("Vno") = v1
+            jsonObjectnew("CName") = CName
+            jsonObjectnew("RegAcNo") = RegAcNo
+            jsonObjectnew("RegKey") = RegKey
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/ChangeCashier", jsonToSendnew)
+            If responseDictnew.ContainsKey("message") Then
+
+                If responseDictnew("std") = 0 Then
                     DgvVr.CurrentRow.Cells(9).Value = CName
-                    Return "Change Complete!"
-                Else
-                    Return "Error!"
                 End If
-            Else
-                Return "Error!"
+                Return responseDictnew("message").ToString()
+
             End If
         Catch ex As Exception
             Return ("Error: " & ex.Message)
@@ -317,13 +358,16 @@ Public Class UC_PVr
         Try
             Dim imei_ As String = ""
             Dim dt As DataTable
-            Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "' and VNo = N'" & lblVrNo.Text & "' and isReturn = '0'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(qy, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
-            If dt.Rows().Count > 0 Then
+            Dim Vno As String = ConvertandSplit(lblVrNo.Text)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/ImeiClick_Return/" & RegKey & "/" & bar_ & "/" & S_ & "/" & Vno)
+            'Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "' and VNo = N'" & lblVrNo.Text & "' and isReturn = '0'"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(qy, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            'If dt.Rows().Count > 0 Then
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j = 0 To dt.Rows.Count - 1
                     If dt.Rows(j).Item("IMEI").ToString <> "" Then
                         imei_ = imei_ & dt.Rows(j).Item("IMEI").ToString & "£"
@@ -531,45 +575,41 @@ Public Class UC_PVr
             MsgBox("Select End Date!")
             Exit Sub
         End If
-        'Dim CSign As String = ",'' as CSign"
-        'If Std_Currency <> "" Then
-        '    CSign = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign"
-        'End If
 
-        Dim Sq_ As String = " Where S.IDate  Between '" & dt1 & "' and '" & dt2 & "' and S.rKey = '" & RegKey & "'"
-        If Store <> "" Then Sq_ = Sq_ & " and S.Store = N'" & Store & "'"
-        If VrNo <> "" Then Sq_ = Sq_ & " and S.VNo = N'" & VrNo & "'"
-        If cboCustomer.Text <> "" Then Sq_ = Sq_ & " and S.SID = (Select Top(1) AID From TblSProfile Where SName = N'" & cboCustomer.Text & "' and rKey = '" & RegKey & "')"
 
-        Dim tQry As String = "ROUND(SUM(Qty * Price), 2) AS Total,"
-        'If is_PurchaseFocUsed Then
-        '    tQry = "CASE WHEN MAX(S.isFOC) = 0 THEN ROUND(SUM(S.Qty * S.Price), 2) ELSE 0 END AS Total,"
-        'End If
+        ''        Dim Sq_ As String = " Where S.IDate  Between '" & dt1 & "' and '" & dt2 & "' and S.rKey = '" & RegKey & "'"
+        ''        If Store <> "" Then Sq_ = Sq_ & " and S.Store = N'" & Store & "'"
+        ''        If VrNo <> "" Then Sq_ = Sq_ & " and S.VNo = N'" & VrNo & "'"
+        ''        If cboCustomer.Text <> "" Then Sq_ = Sq_ & " and S.SID = (Select Top(1) AID From TblSProfile Where SName = N'" & cboCustomer.Text & "' and rKey = '" & RegKey & "')"
+
+        ''        Dim tQry As String = "ROUND(SUM(Qty * Price), 2) AS Total,"
+
+        ''        Dim dt As DataTable
+
+
+        ''        Dim pmz As String = "SELECT CONVERT(varchar, MIN(S.IDate), 103) AS IDate,
+        ''    MAX(S.UName) AS UName,COALESCE(MAX(CASE WHEN B.InAmt_b > 0 THEN B.bankName END), 'CASH') AS bankName,
+        ''    ISNULL(MAX(P.SName),'') AS CName,MAX(S.Staff) AS Staff,ROW_NUMBER() OVER (ORDER BY MAX(S.AID) ASC) AS Row,
+        ''    S.VNo,SUM(S.Qty) AS Qty," & tQry & "CASE WHEN MAX(S.FPrice) > 0 THEN N'" & Std_Currency &
+        ''    "' ELSE 'Ks' END AS CSign,MAX(S.AID) AS MaxAID FROM TblPurchase AS S LEFT JOIN TblBalance AS B " &
+        ''    " ON B.VNo = S.VNo AND B.rKey = S.rKey LEFT JOIN TblSProfile AS P ON P.AID = S.SID AND P.rKey = S.rKey" & Sq_ &
+        ''"   AND S.Qty <> 0 AND S.isFOC = 0 GROUP BY S.VNo ORDER BY MaxAID ASC;"
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter(pmz, conn)
+        'da.Fill(ds, "E")
+        'dt = ds.Tables("E")
         Dim dt As DataTable
-        'Dim qy As String = "SELECT IDate,UName,bankName,CName,Staff,ROW_NUMBER() OVER (ORDER BY MaxAID ASC) AS Row,VNo,Qty,Total,CSign,MaxAID
-        'FROM (SELECT  (SELECT TOP(1) CONVERT(varchar, IDate, 103) FROM TblPurchase AS D WHERE D.VNo = S.VNo AND D.rKey = '" & RegKey & "') AS IDate,
-        '(SELECT TOP(1) UName FROM TblPurchase AS D WHERE D.VNo = S.VNo AND D.rKey = '" & RegKey & "') AS UName,
-        ' (SELECT TOP(1) CASE WHEN D.InAmt_b > 0 THEN D.bankName ELSE 'CASH' END FROM TblBalance AS D WHERE D.VNo = S.VNo AND D.rKey = '" & RegKey & "') AS bankName,
-        ' (SELECT TOP(1) D.SName FROM TblSProfile AS D WHERE D.AID = (SELECT TOP(1) j.SID FROM TblPurchase AS j WHERE j.VNo = S.VNo AND j.rKey = '" & RegKey & "') AND D.rKey = '" & RegKey & "') AS CName,
-        ' (SELECT TOP(1) Staff FROM TblPurchase AS D WHERE D.VNo = S.VNo AND D.rKey = '" & RegKey & "') AS Staff,
-        ' VNo, SUM(Qty) AS Qty," & tQry & ",CASE WHEN MAX(FPrice) > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END AS CSign,
-        ' MAX(AID) AS MaxAID FROM TblPurchase AS S  " & Sq_ & "  AND Qty <> 0 GROUP BY VNo) AS T ORDER BY MaxAID ASC"
+        Dim dts As String = dt1.Replace("/", "^")
+        Dim dte As String = dt2.Replace("/", "^")
 
-        Dim pmz As String = "SELECT CONVERT(varchar, MIN(S.IDate), 103) AS IDate,
-    MAX(S.UName) AS UName,COALESCE(MAX(CASE WHEN B.InAmt_b > 0 THEN B.bankName END), 'CASH') AS bankName,
-    ISNULL(MAX(P.SName),'') AS CName,MAX(S.Staff) AS Staff,ROW_NUMBER() OVER (ORDER BY MAX(S.AID) ASC) AS Row,
-    S.VNo,SUM(S.Qty) AS Qty," & tQry & "CASE WHEN MAX(S.FPrice) > 0 THEN N'" & Std_Currency &
-    "' ELSE 'Ks' END AS CSign,MAX(S.AID) AS MaxAID FROM TblPurchase AS S LEFT JOIN TblBalance AS B " &
-    " ON B.VNo = S.VNo AND B.rKey = S.rKey LEFT JOIN TblSProfile AS P ON P.AID = S.SID AND P.rKey = S.rKey" & Sq_ &
-"   AND S.Qty <> 0 AND S.isFOC = 0 GROUP BY S.VNo ORDER BY MaxAID ASC;"
-        Dim da As SqlDataAdapter
-        Dim ds As New DataSet
-        da = New SqlDataAdapter(pmz, conn)
-        da.Fill(ds, "E")
-        dt = ds.Tables("E")
+        Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", ConvertandSplit(VrNo))
+        Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
+        Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/FindVrNo/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte & "/" & Std_CurrencyParam)
         With DgvVr
             .Rows.Clear()
-            If dt.Rows().Count > 0 Then
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j = 0 To dt.Rows.Count - 1
                     .Rows.Add()
                     .Rows(j).Cells(0).Value = dt.Rows(j).Item("Row").ToString
@@ -662,15 +702,15 @@ Public Class UC_PVr
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         'If ChkDelVr() = True Then
         With FrmSetRntRmk
-                .ShowDialog()
-                RePrint = 2
-                For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-                    With Dgv_Refund.Rows(i)
-                        .Cells(2).Value = 0
-                        .Cells(15).Value = "1"
-                        .Cells(23).Value = "All"
-                    End With
-                Next
+            .ShowDialog()
+            RePrint = 2
+            For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
+                With Dgv_Refund.Rows(i)
+                    .Cells(2).Value = 0
+                    .Cells(15).Value = "1"
+                    .Cells(23).Value = "All"
+                End With
+            Next
                 Edit_Purchaseing(.txtRmk.Text)
             End With
         'End If
@@ -693,45 +733,46 @@ Public Class UC_PVr
     Public Function GetRefund(ByVal v1 As String) As Boolean
         Try
             '####
-            Dim a_ As String = "StockName"
-            If is_PurchaseFocUsed Then
-                a_ = "(StockName + (Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
-            End If
-            'Dim cName As String = "ISNULL((Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID and rKey = '" & RegKey & "'),'') As CName,"
-            'Dim Sq_ As String = "Select  " & cName & "ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,AID,Barcode,(StockName + " & a_ & "," &
-            '    "Store,convert(varchar,IDate,103) as IDate,VNo,dQty,(Qty * (Price - Discount)) as Total,(Price - Discount) As SRate," &
-            '    "Qty,pQty,CID,PPrice,'' as edit,isCrdSale,IMEI,isConsign,Discount,Tax,(Qty * Tax) as TaxTotal,isFOC from TblSale As S " & v1 & " and isReturn = 0"
-            '####
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim CSign As String = ",'' as CSign"
-            Dim isCurrencyPurchase As String = ",'0' as isCurrencyPurchase"
-            Dim Rate As String = "Price"
-            If Std_Currency <> "" Then
-                CSign = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign"
-                isCurrencyPurchase = ",CASE WHEN FPrice > 0 THEN '1' ELSE '0' END as isCurrencyPurchase"
-                Rate = "(CASE WHEN FPrice > 0 THEN FPrice ELSE Price END)"
-            End If
-            Dim imei As String = ",'' as IMEI"
-            If is_ImeiUsed = True Then
-                imei = ",Case When (Select Count(IMEI) From TblPurchaseIMEI as i Where i.Barcode = S.Barcode and rKey = '" & RegKey &
-                    "' and i.Store = S.Store) > 0  THEN 'IMEI'  Else 'None' END as IMEI,'' as del_IMEI,'' as Org_IMEI"
-            End If
-            Dim f_ As String = ",CASE WHEN isFOC = 1 THEN (Qty * " & Rate & ") ELSE 0 END as FOC"
-            Dim rQty As String = ",(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As Qty," &
-                "(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As OrgQty"
-            Dim StkQty As String = ",(Select top(1) (Qty) From TblStock As D Where D.Barcode = S.Barcode and rKey = '" & RegKey & "' and D.Store = S.Store) As StockQty"
-            Dim cName As String = ",ISNULL((Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID and rKey = '" & RegKey & "'),'') As SName"
-            Dim qy As String = "Select   ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row," & a_ + ",UName,(Qty * " & Rate & ") as Total," &
-                "VNo,Barcode,Store,SID,AID,isCreditPurchase,'' as Edit" & CSign & imei & isCurrencyPurchase & cName & "," & Rate & " as bPrice," & Rate &
-                " as OrgPrice,ExpDate,CONVERT(VARCHAR, IDate, 103) as IDate" & StkQty & rQty & ",isConsig,isFOC" & f_ & "  From TblPurchase as S " & v1 & " and isReturn = 0"
-            da = New SqlDataAdapter(qy, conn)
-            da.Fill(ds, "E")
+            'Dim a_ As String = "StockName"
+            'If is_PurchaseFocUsed Then
+            '    a_ = "(StockName + (Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
+            'End If
+
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim CSign As String = ",'' as CSign"
+            'Dim isCurrencyPurchase As String = ",'0' as isCurrencyPurchase"
+            'Dim Rate As String = "Price"
+            'If Std_Currency <> "" Then
+            '    CSign = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign"
+            '    isCurrencyPurchase = ",CASE WHEN FPrice > 0 THEN '1' ELSE '0' END as isCurrencyPurchase"
+            '    Rate = "(CASE WHEN FPrice > 0 THEN FPrice ELSE Price END)"
+            'End If
+            'Dim imei As String = ",'' as IMEI"
+            'If is_ImeiUsed = True Then
+            '    imei = ",Case When (Select Count(IMEI) From TblPurchaseIMEI as i Where i.Barcode = S.Barcode and rKey = '" & RegKey &
+            '        "' and i.Store = S.Store) > 0  THEN 'IMEI'  Else 'None' END as IMEI,'' as del_IMEI,'' as Org_IMEI"
+            'End If
+            'Dim f_ As String = ",CASE WHEN isFOC = 1 THEN (Qty * " & Rate & ") ELSE 0 END as FOC"
+            'Dim rQty As String = ",(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As Qty," &
+            '    "(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As OrgQty"
+            'Dim StkQty As String = ",(Select top(1) (Qty) From TblStock As D Where D.Barcode = S.Barcode and rKey = '" & RegKey & "' and D.Store = S.Store) As StockQty"
+            'Dim cName As String = ",ISNULL((Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID and rKey = '" & RegKey & "'),'') As SName"
+            'Dim qy As String = "Select   ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row," & a_ + ",UName,(Qty * " & Rate & ") as Total," &
+            '    "VNo,Barcode,Store,SID,AID,isCreditPurchase,'' as Edit" & CSign & imei & isCurrencyPurchase & cName & "," & Rate & " as bPrice," & Rate &
+            '    " as OrgPrice,ExpDate,CONVERT(VARCHAR, IDate, 103) as IDate" & StkQty & rQty & ",isConsig,isFOC" & f_ & "  From TblPurchase as S " & v1 & " and isReturn = 0"
+            'da = New SqlDataAdapter(qy, conn)
+            'da.Fill(ds, "E")
+
+            Dim dt As DataTable
+            Dim Vno As String = ConvertandSplit(v1)
+            Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/GetRefund/" & Vno & "/" & RegKey & "/" & Std_CurrencyParam & "/" & is_ImeiUsed & "/" & is_PurchaseFocUsed)
             With Dgv_Refund
                 .EditMode = DataGridViewEditMode.EditProgrammatically
                 .DataSource = Nothing
                 .Visible = True
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 26
                     .Columns(0).DataPropertyName = "Row"
@@ -761,9 +802,9 @@ Public Class UC_PVr
                     .Columns(24).DataPropertyName = "Org_IMEI"
                     .Columns(25).DataPropertyName = "isFOC"
                     'IMEI 21
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(Total)", "")
-                    Dim r1 As Double = ds.Tables("E").Compute("SUM(FOC)", "")
-                    .DataSource = ds.Tables("E")
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim r1 As Double = dt.Compute("SUM(FOC)", "")
+                    .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b

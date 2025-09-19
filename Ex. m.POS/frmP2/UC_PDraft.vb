@@ -16,21 +16,22 @@ Public Class UC_PDraft
     Public Sub CallDraft()
         Try
             Dim dt As DataTable
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim q_ As String = "CASE WHEN Max(SelectedCurrency) != '' THEN Max(SelectedCurrency) ELSE 'Ks' END AS Cry"
-            Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(SID) As S_AID,Max(SName) as CName,"
-            Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo," &
-                "Sum(Qty * (BPrice - ((BDisPer * BDisPer) / 100))) as total," & q_ & ","
-            sq = sq & "Sum(Qty) As Qt FROM TblPSaveDraft As S Where rKey = '" & RegKey & "' and Station = N'" & LoginStore &
-                "' group by VrNo"
-            da = New SqlDataAdapter(sq, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim q_ As String = "CASE WHEN Max(SelectedCurrency) != '' THEN Max(SelectedCurrency) ELSE 'Ks' END AS Cry"
+            'Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(SID) As S_AID,Max(SName) as CName,"
+            'Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo," &
+            '    "Sum(Qty * (BPrice - ((BDisPer * BDisPer) / 100))) as total," & q_ & ","
+            'sq = sq & "Sum(Qty) As Qt FROM TblPSaveDraft As S Where rKey = '" & RegKey & "' and Station = N'" & LoginStore &
+            '    "' group by VrNo"
+            'da = New SqlDataAdapter(sq, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/CallDraft/" & RegKey & "/" & LoginStore)
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
 
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 9
                     .Columns(0).DataPropertyName = "Row"
@@ -217,7 +218,8 @@ Public Class UC_PDraft
     Private Sub ViewDetails()
         MenuStrip1.Hide()
         Try
-            LoadAllDraft(" Where VrNo = N'" & Dgv_Draft.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'")
+            'LoadAllDraft(" Where VrNo = N'" & Dgv_Draft.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'")
+            LoadAllDraft(RegKey, Dgv_Draft.CurrentRow.Cells(1).Value.ToString)
         Catch ex As Exception
 
         End Try
@@ -227,7 +229,10 @@ Public Class UC_PDraft
         Try
             Dim d2 As Integer = MessageBox.Show("You want to delete Draft?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                If CreateTBL("DELETE From TblPSaveDraft Where VrNo = N'" & DGV_AllList.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'") = True Then
+                Dim Vno As String = ConvertandSplit(DGV_AllList.CurrentRow.Cells(1).Value.ToString)
+                Dim std As Boolean = PostMethodToAPISimple("http://150.95.89.109:8090/api/Purchase/DeleteCallSaveDraft/" & RegKey & "/" & Vno)
+                'If CreateTBL("DELETE From TblPSaveDraft Where VrNo = N'" & DGV_AllList.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'") = True Then
+                If std = True Then
                     DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
                     MsgBox("Delete Complete")
                 Else
@@ -269,53 +274,100 @@ Public Class UC_PDraft
             .RowTemplate.Height = 38
         End With
     End Sub
-    Public Sub LoadAllDraft(ByVal nSq As String)
+    'Public Sub LoadAllDraft(ByVal nSq As String)
+    '    Try
+    '        Label2.Text = "အမည်"
+    '        Dim dt As DataTable
+    '        Dim q_ As String = ",CASE WHEN SelectedCurrency != '' THEN SelectedCurrency ELSE 'Ks' END AS Cry"
+    '        Dim i_ As String = ",CASE WHEN IMEI_List != '' THEN 'IMEI' ELSE 'None' END AS im_"
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        da = New SqlDataAdapter("SELECT IMEI_List,Barcode,StockName,Qty,BPrice,BDis,SName" & q_ & i_ & " FROM TblPSaveDraft As S " & nSq & " Order by VrNo", conn)
+    '        da.Fill(ds, "E")
+    '        dt = ds.Tables("E")
+    '        Dim total As Double = 0
+    '        If dt.Rows().Count > 0 Then
+    '            Dgv_All.Rows.Clear()
+    '            If dt.Rows().Count > 0 Then
+    '                For j = 0 To dt.Rows.Count - 1
+    '                    'BCode,StockName,Qty,
+    '                    Dgv_All.Rows.Add()
+    '                    Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
+    '                    Dgv_All.Rows(j).Cells(0).Value = j + 1
+    '                    Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("Barcode").ToString
+    '                    Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
+    '                    Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("Qty").ToString
+
+    '                    Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("Qty").ToString & " " &
+    '                        dt.Rows(j).Item("SName").ToString & " x " & dt.Rows(j).Item("BPrice").ToString & " " &
+    '                        dt.Rows(j).Item("Cry").ToString
+    '                    Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("BPrice").ToString
+
+    '                    Dim DRate As Double = ((ds.Tables("E").Rows(j).Item("BPrice") * ChangeNumber(ds.Tables("E").Rows(j).Item("BDis").ToString)) / 100) 'Item("Discount")
+    '                    Dgv_All.Rows(j).Cells(6).Value = DRate * ds.Tables("E").Rows(j).Item("Qty")
+    '                    Dgv_All.Rows(j).Cells(7).Value = CStr((ds.Tables("E").Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice")) - (DRate * ds.Tables("E").Rows(j).Item("Qty"))) & " " & dt.Rows(j).Item("Cry").ToString
+
+    '                    Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("SName").ToString
+
+    '                    Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("im_").ToString
+    '                    Dgv_All.Rows(j).Cells(10).Value = dt.Rows(j).Item("IMEI_List").ToString
+    '                    Dgv_All.Rows(j).Height = 40
+
+    '                    total += (ds.Tables("E").Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice"))
+    '                Next
+    '                Dgv_All.Columns(1).Visible = False
+    '                Dgv_All.Columns(2).Width = 280
+    '                lblAmount.Text = Tp(total)
+    '                lblName.Text = dt.Rows(0).Item("SName").ToString
+    '                Label1.Text = dt.Rows(0).Item("Cry").ToString
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '    End Try
+    'End Sub
+    Public Sub LoadAllDraft(ByVal rkey As String, ByVal Vno As String)
         Try
             Label2.Text = "အမည်"
             Dim dt As DataTable
-            Dim q_ As String = ",CASE WHEN SelectedCurrency != '' THEN SelectedCurrency ELSE 'Ks' END AS Cry"
-            Dim i_ As String = ",CASE WHEN IMEI_List != '' THEN 'IMEI' ELSE 'None' END AS im_"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter("SELECT IMEI_List,Barcode,StockName,Qty,BPrice,BDis,SName" & q_ & i_ & " FROM TblPSaveDraft As S " & nSq & " Order by VrNo", conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
-            Dim total As Double = 0
-            If dt.Rows().Count > 0 Then
-                Dgv_All.Rows.Clear()
-                If dt.Rows().Count > 0 Then
-                    For j = 0 To dt.Rows.Count - 1
-                        'BCode,StockName,Qty,
-                        Dgv_All.Rows.Add()
-                        Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
-                        Dgv_All.Rows(j).Cells(0).Value = j + 1
-                        Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("Barcode").ToString
-                        Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
-                        Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("Qty").ToString
+            Dim no As String = ConvertandSplit(Vno)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/LoadAllDraft/" & rkey & "/" & no)
 
-                        Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("Qty").ToString & " " &
+            Dim total As Double = 0
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                Dgv_All.Rows.Clear()
+
+                For j = 0 To dt.Rows.Count - 1
+                    'BCode,StockName,Qty,
+                    Dgv_All.Rows.Add()
+                    Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
+                    Dgv_All.Rows(j).Cells(0).Value = j + 1
+                    Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("Barcode").ToString
+                    Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
+                    Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("Qty").ToString
+
+                    Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("Qty").ToString & " " &
                             dt.Rows(j).Item("SName").ToString & " x " & dt.Rows(j).Item("BPrice").ToString & " " &
                             dt.Rows(j).Item("Cry").ToString
-                        Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("BPrice").ToString
+                    Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("BPrice").ToString
 
-                        Dim DRate As Double = ((ds.Tables("E").Rows(j).Item("BPrice") * ChangeNumber(ds.Tables("E").Rows(j).Item("BDis").ToString)) / 100) 'Item("Discount")
-                        Dgv_All.Rows(j).Cells(6).Value = DRate * ds.Tables("E").Rows(j).Item("Qty")
-                        Dgv_All.Rows(j).Cells(7).Value = CStr((ds.Tables("E").Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice")) - (DRate * ds.Tables("E").Rows(j).Item("Qty"))) & " " & dt.Rows(j).Item("Cry").ToString
+                    Dim DRate As Double = ((dt.Rows(j).Item("BPrice") * ChangeNumber(dt.Rows(j).Item("BDis").ToString)) / 100) 'Item("Discount")
+                    Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("Qty")
+                    Dgv_All.Rows(j).Cells(7).Value = CStr((dt.Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice")) - (DRate * dt.Rows(j).Item("Qty"))) & " " & dt.Rows(j).Item("Cry").ToString
 
-                        Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("SName").ToString
+                    Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("SName").ToString
 
-                        Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("im_").ToString
-                        Dgv_All.Rows(j).Cells(10).Value = dt.Rows(j).Item("IMEI_List").ToString
-                        Dgv_All.Rows(j).Height = 40
+                    Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("im_").ToString
+                    Dgv_All.Rows(j).Cells(10).Value = dt.Rows(j).Item("IMEI_List").ToString
+                    Dgv_All.Rows(j).Height = 40
 
-                        total += (ds.Tables("E").Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice"))
-                    Next
-                    Dgv_All.Columns(1).Visible = False
-                    Dgv_All.Columns(2).Width = 280
-                    lblAmount.Text = Tp(total)
-                    lblName.Text = dt.Rows(0).Item("SName").ToString
-                    Label1.Text = dt.Rows(0).Item("Cry").ToString
-                End If
+                    total += (dt.Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice"))
+                Next
+                Dgv_All.Columns(1).Visible = False
+                Dgv_All.Columns(2).Width = 280
+                lblAmount.Text = Tp(total)
+                lblName.Text = dt.Rows(0).Item("SName").ToString
+                Label1.Text = dt.Rows(0).Item("Cry").ToString
+
             End If
         Catch ex As Exception
         End Try
@@ -342,18 +394,19 @@ Public Class UC_PDraft
     Public Sub CallDraftByItem()
         Try
             Dim dt As DataTable
-            Dim S_SName As String = "StockName,Catg,UName,"
-            Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,"
-            Sq = Sq + "Qty,Barcode,(Qty * BPrice) As Total FROM TblPSaveDraft As S Where rKey = '" +
-                RegKey + "' and Station = N'" + LoginStore + "'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim S_SName As String = "StockName,Catg,UName,"
+            'Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,"
+            'Sq = Sq + "Qty,Barcode,(Qty * BPrice) As Total FROM TblPSaveDraft As S Where rKey = '" +
+            '    RegKey + "' and Station = N'" + LoginStore + "'"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/CallDraftByItem/" & RegKey & "/" & LoginStore)
             With Dgv_Item
                 .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 6
                     .Columns(0).DataPropertyName = "Row"

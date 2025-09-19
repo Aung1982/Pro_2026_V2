@@ -27,7 +27,8 @@
                     Dim pQtyStr As String = (defQty).ToString
                     Dim SStr As String = txtStore.Text
                     Dim pAidStr As String = txtpAID.Text
-                    Dim Str As String = GetID_to_String("SELECT  dbo.chk_pRtn_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "','" & pAidStr & "','" & pQtyStr & "','|') AS Result")
+                    'Dim Str As String = GetID_to_String("SELECT  dbo.chk_pRtn_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "','" & pAidStr & "','" & pQtyStr & "','|') AS Result")
+                    Dim Str As String = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseEdit/" & BStr & "/" & QStr & "/" & SStr & "/" & RegKey & "/" & pAidStr & "/" & pQtyStr)
                     If Str <> "" Then
                         MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
                         Exit Sub

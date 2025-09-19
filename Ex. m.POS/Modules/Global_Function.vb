@@ -227,6 +227,12 @@ Module Global_Function
         rtn = rtn.Replace("""", "")
         Return rtn
     End Function
+    Public Function ConvertandSplit(ByVal str As String) As String
+
+        Dim n_Str As String = str.Replace("/", "^")
+
+        Return n_Str
+    End Function
     Public Function MMWords(ByVal str As String) As String
         Dim A1 As String = "[\u1000-\u1021]\u103A"
         Dim A2 As String = "[\u1000-\u1021]\u103A\u1037"
@@ -802,72 +808,73 @@ Module Global_Function
         Try
             Dim dt As DataTable
             'If SrvCloud = "f" Then
-            Dim ad As String = "pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
-                ad = ad & "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,p_SC_IO,pb_SP_S_Prt"
-                Dim sq As String = "Select Top(1) AID,UserName,PWD,LoginType,Mac,LogInStd,rKey,"
-                sq = sq & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,"
-                sq = sq & "p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,"
-                sq = sq & "p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,p_Setting,ps_rePrint,ps_EdSale," & ad & " from TblLogin Where  UserName = N'" & UName & "'  and PWD = N'" & Pwd & "'"
-                Dim da As SqlDataAdapter
-                Dim ds As New DataSet
-                da = New SqlDataAdapter(sq, conn)
-                ds = New DataSet()
-                da.Fill(ds, "A")
-                dt = ds.Tables("A")
-                'Else
-                '    Dim u_ As String = UName.Replace("/", "£")
-                '    Dim p_ As String = Pwd.Replace("/", "£")
-                '    Dim Qry_Login As String = "http://" & SrvIPAddress & ":8090/api/Global/loadPermissionV71/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & u_ & "/" & p_
-                '    dt = Api_DtTable(Qry_Login)
-                'End If
-
-                If dt.Rows().Count > 0 Then
+            'Dim ad As String = "pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
+            '    ad = ad & "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,p_SC_IO,pb_SP_S_Prt"
+            '    Dim sq As String = "Select Top(1) AID,UserName,PWD,LoginType,Mac,LogInStd,rKey,"
+            '    sq = sq & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,"
+            '    sq = sq & "p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,"
+            '    sq = sq & "p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,p_Setting,ps_rePrint,ps_EdSale," & ad & " from TblLogin Where  UserName = N'" & UName & "'  and PWD = N'" & Pwd & "'"
+            '    Dim da As SqlDataAdapter
+            '    Dim ds As New DataSet
+            '    da = New SqlDataAdapter(sq, conn)
+            '    ds = New DataSet()
+            '    da.Fill(ds, "A")
+            '    dt = ds.Tables("A")
+            '    'Else
+            '    '    Dim u_ As String = UName.Replace("/", "£")
+            '    '    Dim p_ As String = Pwd.Replace("/", "£")
+            '    '    Dim Qry_Login As String = "http://" & SrvIPAddress & ":8090/api/Global/loadPermissionV71/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & u_ & "/" & p_
+            '    '    dt = Api_DtTable(Qry_Login)
+            '    'End If
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Global/loadPermission/" & UName & "/" & Pwd)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                'If dt.Rows().Count > 0 Then
                 'If LoginAdmin = True Then
                 '    FreeAccLogin()
                 'Else
                 p_Sale = dt.Rows(0).Item("p_Sale")
-                    ps_Sale = dt.Rows(0).Item("ps_Sale")
-                    ps_Draft = dt.Rows(0).Item("ps_Draft")
-                    ps_Transfer = dt.Rows(0).Item("ps_Transfer")
-                    p_Purchase = dt.Rows(0).Item("p_Purchase")
-                    pp_Purchase = dt.Rows(0).Item("pp_Purchase")
-                    pp_Draft = dt.Rows(0).Item("pp_Draft")
-                    pp_Supplier = dt.Rows(0).Item("pp_Supplier")
-                    p_Return = dt.Rows(0).Item("p_Return")
-                    pr_Sale = dt.Rows(0).Item("pr_Sale")
-                    pr_Purchase = dt.Rows(0).Item("pr_Purchase")
-                    pr_Edit = dt.Rows(0).Item("pr_Edit")
-                    pr_Record = dt.Rows(0).Item("pr_Record")
-                    p_InOut = dt.Rows(0).Item("p_InOut")
-                    pio_In = dt.Rows(0).Item("pio_In")
-                    pio_Out = dt.Rows(0).Item("pio_Out")
-                    pio_Fix = dt.Rows(0).Item("pio_Fix")
-                    p_Balance = dt.Rows(0).Item("p_Balance")
-                    pb_SP = dt.Rows(0).Item("pb_SP")
-                    pb_CS = dt.Rows(0).Item("pb_CS")
-                    pb_IO = dt.Rows(0).Item("pb_IO")
-                    pb_PL = dt.Rows(0).Item("pb_PL")
-                    p_Setting = dt.Rows(0).Item("p_Setting")
-                    ps_rePrint = dt.Rows(0).Item("ps_rePrint")
-                    ps_edSale = dt.Rows(0).Item("ps_EdSale")
-                    pb_SP_S = dt.Rows(0).Item("pb_SP_S")
-                    pb_SP_P = dt.Rows(0).Item("pb_SP_P")
-                    pb_SP_St = dt.Rows(0).Item("pb_SP_St")
-                    pb_CS_C = dt.Rows(0).Item("pb_CS_C")
-                    pb_CS_S = dt.Rows(0).Item("pb_CS_S")
-                    pb_IO_In = dt.Rows(0).Item("pb_IO_In")
-                    pb_IO_Out = dt.Rows(0).Item("pb_IO_Out")
-                    pb_PL_PL = dt.Rows(0).Item("pb_PL_PL")
-                    pb_PL_BL = dt.Rows(0).Item("pb_PL_BL")
-                    p_Set_Info = dt.Rows(0).Item("p_Set_Info")
-                    p_Set_Ac = dt.Rows(0).Item("p_Set_Ac")
-                    p_Set_Add = dt.Rows(0).Item("p_Set_Add")
-                    p_Set_Ptr = dt.Rows(0).Item("p_Set_Ptr")
-                    p_Set_Log = dt.Rows(0).Item("p_Set_Log")
-                    p_Set_Paid = dt.Rows(0).Item("p_Set_Paid")
-                    p_Set_Per = dt.Rows(0).Item("p_Set_Per")
-                    p_SC_IO = dt.Rows(0).Item("p_SC_IO")
-                    pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
+                ps_Sale = dt.Rows(0).Item("ps_Sale")
+                ps_Draft = dt.Rows(0).Item("ps_Draft")
+                ps_Transfer = dt.Rows(0).Item("ps_Transfer")
+                p_Purchase = dt.Rows(0).Item("p_Purchase")
+                pp_Purchase = dt.Rows(0).Item("pp_Purchase")
+                pp_Draft = dt.Rows(0).Item("pp_Draft")
+                pp_Supplier = dt.Rows(0).Item("pp_Supplier")
+                p_Return = dt.Rows(0).Item("p_Return")
+                pr_Sale = dt.Rows(0).Item("pr_Sale")
+                pr_Purchase = dt.Rows(0).Item("pr_Purchase")
+                pr_Edit = dt.Rows(0).Item("pr_Edit")
+                pr_Record = dt.Rows(0).Item("pr_Record")
+                p_InOut = dt.Rows(0).Item("p_InOut")
+                pio_In = dt.Rows(0).Item("pio_In")
+                pio_Out = dt.Rows(0).Item("pio_Out")
+                pio_Fix = dt.Rows(0).Item("pio_Fix")
+                p_Balance = dt.Rows(0).Item("p_Balance")
+                pb_SP = dt.Rows(0).Item("pb_SP")
+                pb_CS = dt.Rows(0).Item("pb_CS")
+                pb_IO = dt.Rows(0).Item("pb_IO")
+                pb_PL = dt.Rows(0).Item("pb_PL")
+                p_Setting = dt.Rows(0).Item("p_Setting")
+                ps_rePrint = dt.Rows(0).Item("ps_rePrint")
+                ps_edSale = dt.Rows(0).Item("ps_EdSale")
+                pb_SP_S = dt.Rows(0).Item("pb_SP_S")
+                pb_SP_P = dt.Rows(0).Item("pb_SP_P")
+                pb_SP_St = dt.Rows(0).Item("pb_SP_St")
+                pb_CS_C = dt.Rows(0).Item("pb_CS_C")
+                pb_CS_S = dt.Rows(0).Item("pb_CS_S")
+                pb_IO_In = dt.Rows(0).Item("pb_IO_In")
+                pb_IO_Out = dt.Rows(0).Item("pb_IO_Out")
+                pb_PL_PL = dt.Rows(0).Item("pb_PL_PL")
+                pb_PL_BL = dt.Rows(0).Item("pb_PL_BL")
+                p_Set_Info = dt.Rows(0).Item("p_Set_Info")
+                p_Set_Ac = dt.Rows(0).Item("p_Set_Ac")
+                p_Set_Add = dt.Rows(0).Item("p_Set_Add")
+                p_Set_Ptr = dt.Rows(0).Item("p_Set_Ptr")
+                p_Set_Log = dt.Rows(0).Item("p_Set_Log")
+                p_Set_Paid = dt.Rows(0).Item("p_Set_Paid")
+                p_Set_Per = dt.Rows(0).Item("p_Set_Per")
+                p_SC_IO = dt.Rows(0).Item("p_SC_IO")
+                pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
                 'End If
                 Return dt.Rows(0).Item("AID")
             Else

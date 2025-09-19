@@ -1,4 +1,6 @@
-﻿Public Class FrmCPwd
+﻿Imports Newtonsoft.Json.Linq
+
+Public Class FrmCPwd
     Dim UC_Shop As UCShop = New UCShop
     Public St_ As String
     Public CashAc_ As String
@@ -39,13 +41,31 @@ FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELEC
 
 
                 Dim Log_Std As Boolean = True
-                Dim lgRmk As String = "ဆိုင်/ဆိုင်ခွဲ၊ " & St_ & ", Cash Account: " & CashAc_ & "(Cash: " & Tp(CashAmt) & ", Bank: " & Tp(BankAmt) & ")"
-                Dim Sq As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Shop Login',N'" & LoginUser & "','" & RegKey & "',N'" & lgRmk & "');"
-                Sq = Sq & "Update TblStore Set StoreDate = '" + LoginDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + St_ + "';"
+                'Dim lgRmk As String = "ဆိုင်/ဆိုင်ခွဲ၊ " & St_ & ", Cash Account: " & CashAc_ & "(Cash: " & Tp(CashAmt) & ", Bank: " & Tp(BankAmt) & ")"
+                'Dim Sq As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Shop Login',N'" & LoginUser & "','" & RegKey & "',N'" & lgRmk & "');"
+                'Sq = Sq & "Update TblStore Set StoreDate = '" + LoginDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + St_ + "';"
 
+                'If Intr_Condi = True Or SrvCloud = "f" Then
+                '    Log_Std = CreateTBL(Sq)
+                'End If
                 If Intr_Condi = True Or SrvCloud = "f" Then
-                    Log_Std = CreateTBL(Sq)
+
+                    Dim jsonObject As New JObject()
+                    jsonObject("LoginDate") = LoginDate
+                    jsonObject("CashAc_") = CashAc_
+                    jsonObject("CashAmt") = CashAmt.ToString
+                    jsonObject("BankAmt") = BankAmt.ToString
+                    jsonObject("LoginUser") = LoginUser
+                    jsonObject("rKey") = RegKey
+                    jsonObject("Store") = St_
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Shop/LoginCPwd", jsonToSend)
+                    If responseDict("std") = 0 Then
+                        Log_Std = True
+                    End If
+                    'Log_Std = PostMethodToAPISimple("http://150.95.89.109:8090/api/Global/PostLog/" & St_ & LoginUser & "/" & RegKey & "/" & CashAc_ & "/" & CashAmt & "/" & BankAmt & "/" & LoginDate)
                 End If
+
                 If Log_Std = True Then
                     LoginStore = St_
                     LoginUser = Usr_
