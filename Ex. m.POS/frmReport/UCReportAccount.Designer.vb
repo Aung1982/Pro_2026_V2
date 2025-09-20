@@ -35,6 +35,11 @@ Partial Class UCReportAccount
         Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
@@ -47,6 +52,7 @@ Partial Class UCReportAccount
         Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cboStore = New System.Windows.Forms.ComboBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.cboGpType = New System.Windows.Forms.ComboBox()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.cboYear = New System.Windows.Forms.ComboBox()
         Me.CboSearch = New System.Windows.Forms.ComboBox()
@@ -60,12 +66,19 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.cboGpType = New System.Windows.Forms.ComboBox()
+        Me.DgvBS = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvPL, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.DgvBS, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Button1
@@ -214,6 +227,19 @@ Partial Class UCReportAccount
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(534, 48)
         Me.Panel1.TabIndex = 3534
+        '
+        'cboGpType
+        '
+        Me.cboGpType.BackColor = System.Drawing.Color.White
+        Me.cboGpType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboGpType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboGpType.ForeColor = System.Drawing.Color.Black
+        Me.cboGpType.FormattingEnabled = True
+        Me.cboGpType.Items.AddRange(New Object() {"FIFO", "Last Price", "Average"})
+        Me.cboGpType.Location = New System.Drawing.Point(387, 9)
+        Me.cboGpType.Name = "cboGpType"
+        Me.cboGpType.Size = New System.Drawing.Size(98, 34)
+        Me.cboGpType.TabIndex = 3538
         '
         'PictureBox4
         '
@@ -403,24 +429,102 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
         Me.DataGridViewTextBoxColumn10.Visible = False
         '
-        'cboGpType
+        'DgvBS
         '
-        Me.cboGpType.BackColor = System.Drawing.Color.White
-        Me.cboGpType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboGpType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboGpType.ForeColor = System.Drawing.Color.Black
-        Me.cboGpType.FormattingEnabled = True
-        Me.cboGpType.Items.AddRange(New Object() {"FIFO", "Last Price", "Average"})
-        Me.cboGpType.Location = New System.Drawing.Point(387, 9)
-        Me.cboGpType.Name = "cboGpType"
-        Me.cboGpType.Size = New System.Drawing.Size(98, 34)
-        Me.cboGpType.TabIndex = 3538
+        Me.DgvBS.AllowUserToAddRows = False
+        Me.DgvBS.AllowUserToDeleteRows = False
+        Me.DgvBS.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
+        Me.DgvBS.BackgroundColor = System.Drawing.Color.White
+        Me.DgvBS.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.DgvBS.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
+        DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle14.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle14.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DgvBS.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle14
+        Me.DgvBS.ColumnHeadersHeight = 30
+        Me.DgvBS.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        Me.DgvBS.ColumnHeadersVisible = False
+        Me.DgvBS.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn9, Me.DataGridViewTextBoxColumn11, Me.Column3, Me.Column4, Me.DataGridViewTextBoxColumn12, Me.Column5})
+        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle17.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
+        DataGridViewCellStyle17.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle17.ForeColor = System.Drawing.Color.Blue
+        DataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
+        DataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
+        DataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DgvBS.DefaultCellStyle = DataGridViewCellStyle17
+        Me.DgvBS.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
+        Me.DgvBS.EnableHeadersVisualStyles = False
+        Me.DgvBS.GridColor = System.Drawing.Color.White
+        Me.DgvBS.Location = New System.Drawing.Point(60, 78)
+        Me.DgvBS.Name = "DgvBS"
+        DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle18.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle18.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DgvBS.RowHeadersDefaultCellStyle = DataGridViewCellStyle18
+        Me.DgvBS.RowHeadersVisible = False
+        Me.DgvBS.RowHeadersWidth = 51
+        Me.DgvBS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
+        Me.DgvBS.Size = New System.Drawing.Size(963, 531)
+        Me.DgvBS.TabIndex = 3539
+        Me.DgvBS.Visible = False
+        '
+        'DataGridViewTextBoxColumn9
+        '
+        Me.DataGridViewTextBoxColumn9.HeaderText = "Left Title"
+        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
+        Me.DataGridViewTextBoxColumn9.Width = 300
+        '
+        'DataGridViewTextBoxColumn11
+        '
+        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle15
+        Me.DataGridViewTextBoxColumn11.HeaderText = "Left Amount"
+        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
+        Me.DataGridViewTextBoxColumn11.Width = 180
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Right Title"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 300
+        '
+        'Column4
+        '
+        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column4.DefaultCellStyle = DataGridViewCellStyle16
+        Me.Column4.HeaderText = "Right Amount"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Width = 180
+        '
+        'DataGridViewTextBoxColumn12
+        '
+        Me.DataGridViewTextBoxColumn12.HeaderText = "inKey"
+        Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
+        Me.DataGridViewTextBoxColumn12.Visible = False
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "k2"
+        Me.Column5.Name = "Column5"
+        Me.Column5.Visible = False
         '
         'UCReportAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.DgvBS)
         Me.Controls.Add(Me.DgvPL)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.DgvDetails)
@@ -439,6 +543,7 @@ Partial Class UCReportAccount
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvPL, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.DgvBS, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -470,4 +575,11 @@ Partial Class UCReportAccount
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
     Friend WithEvents cboGpType As ComboBox
+    Friend WithEvents DgvBS As DataGridView
+    Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewTextBoxColumn
+    Friend WithEvents Column4 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn12 As DataGridViewTextBoxColumn
+    Friend WithEvents Column5 As DataGridViewTextBoxColumn
 End Class

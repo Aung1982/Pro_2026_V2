@@ -4,21 +4,18 @@
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Me.Hide()
+        'Me.Hide()
         FrmOtherInSelect.ShowDialog()
     End Sub
 
     Private Sub Button16_Click(sender As Object, e As EventArgs) Handles Button16.Click
-        Me.Hide()
+        'Me.Hide()
         FrmCustomerInSelect.ShowDialog()
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        Me.Hide()
+        'Me.Hide()
         FrmSupplierSelect.ShowDialog()
-
-
-
     End Sub
 
     Private Sub FrmIn_Load(sender As Object, e As EventArgs) Handles Me.Load

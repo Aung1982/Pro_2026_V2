@@ -619,6 +619,22 @@ Module ConnModules
             Return Nothing
         End Try
     End Function
+    Public Function sp_BalanceSheetGet_dt(ByVal st As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_BalanceSheetGet", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@Store", If(st = "", DBNull.Value, st)) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+
     Public Function sp_getLoginAllCashAccountAmount() As DataTable
         Try
             Dim cmd As SqlCommand = New SqlCommand("sp_getLoginAllCashAccountAmount", conn)

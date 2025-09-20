@@ -2,7 +2,7 @@
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         FrmSupplierOut.Text = ""
         Me.Close()
-        FrmOut.Show()
+        'FrmOut.Show()
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
