@@ -29,6 +29,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
+        If Chk_Db_Off("SELECT  AID FROM TblCfTitle Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblCfTitle (AID INTEGER,Description TEXT,Type TEXT,PRIMARY KEY(AID AUTOINCREMENT))"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
         If Chk_Db_Off("SELECT  AID FROM TblErrLog Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblErrLog (AID INTEGER,IDate TEXT,SvData TEXT,SvData2 TEXT,PRIMARY KEY(AID AUTOINCREMENT))"
             If CreateTBL_Off(CrSql_) = False Then

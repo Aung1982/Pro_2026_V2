@@ -1,6 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
-Imports System.Security.Cryptography
+
 Public Class UCCreditAll
     Public Shared U As UCCreditAll
     Public Shared Dgv_Sup As DataGridView

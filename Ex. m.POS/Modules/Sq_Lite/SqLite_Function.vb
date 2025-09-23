@@ -356,6 +356,23 @@ Module SqLite_Function
         ExpenseTitle_Table = dt
         FillCopy_SqLite_Dt("Delete From TblTitle", "TblTitle", dt)
     End Sub
+
+    Public Sub Get_CashFlowTitle()
+
+        Dim qry As String = "Select DISTINCT Description,Type From TblCashBookSummary Where  rKey = '" + RegKey + "' and (Type = 'Inflow' Or Type = 'Outflow') and (CF_InAmt > 0 or CF_OutAmt >0)"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        'dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_ExpenseTitle/" & RegKey)
+        Dim R As DataRow = dt.NewRow
+        R("Description") = ""
+        dt.Rows.InsertAt(R, 0)
+        CashFlowTitle_Table = dt
+        FillCopy_SqLite_Dt("Delete From TblCfTitle", "TblCfTitle", dt)
+    End Sub
     'Public Sub ReLoad_SaleUnit()
     '    Dim Qry_SUnit As String = "http://" & SrvIPAddress & ":8090/api/RptPro/getSaleUnit/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
     '    FillCopy_SqLite_JsonAsp("TblSaleUnit", Qry_SUnit)

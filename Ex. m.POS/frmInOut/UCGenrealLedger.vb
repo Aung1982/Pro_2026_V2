@@ -20,6 +20,8 @@ Public Class UCGenrealLedger
           })
         End If
         loadData()
+
+        cboDate.SelectedIndex = 0
     End Sub
     Private Sub loadData()
         DesignDGV(DgvRow)
@@ -158,10 +160,50 @@ Public Class UCGenrealLedger
 
     End Sub
     Private Sub DetailClick(ByVal cName As String)
-        Dim dt As String = " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
+        Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+        Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+        Select Case cboDate.Text
+            Case "Today"
+                stDate = Today.ToString("MM/dd/yyyy")
+                edDate = Today.ToString("MM/dd/yyyy")
+            Case "This Week"
+                Dim today As Date = Date.Today
+                ' Sunday = 0, Monday = 1, ... Saturday = 6
+                Dim dow As Integer = CInt(today.DayOfWeek)
+
+                ' Monday ကို start of week လိုချင်တာမလားဆိုတော့
+                ' Sunday (0) ဆိုရင် 6 နေ့နောက်သွား, အခြားနေ့တွေဆိုရင် dow - 1 နဲ့နောက်သွား
+                Dim offset As Integer = If(dow = 0, -6, (1 - dow))
+
+                Dim startOfWeek As Date = today.AddDays(offset)
+                Dim endOfWeek As Date = startOfWeek.AddDays(6)
+
+                ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
+                Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
+                Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
+
+                If startOfWeek < firstDayOfMonth Then
+                    startOfWeek = firstDayOfMonth
+                End If
+                If endOfWeek > lastDayOfMonth Then
+                    endOfWeek = lastDayOfMonth
+                End If
+                stDate = startOfWeek.ToString("MM/dd/yyyy")
+                edDate = endOfWeek.ToString("MM/dd/yyyy")
+            Case "This Month"
+                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                stDate = mth
+                edDate = mth.AddMonths(1).AddDays(-1)
+            Case "Custom"
+                stDate = txtSDate.Text
+                edDate = txtEDate.Text
+        End Select
+
+        Dim dt As String = " and IDate Between '" & stDate & "' and '" & edDate & "'"
         DgvDetails.DataSource = Nothing
         Select Case cName
             Case "SLE"
+                'လအလိုက် group ဖြင့် ပြရန်
                 Dim a As String = "Select CONVERT(VARCHAR, IDate, 103) as IDate,VNo,(InAmt + InAmt_b) as Amt from TblBalance Where Store = N'" &
                     LoginStore & "' and rKey = '" & RegKey & "' and Type ='SLE' and isCrdSale = '0'" & dt
                 ShowDetails(a)
@@ -218,12 +260,12 @@ Public Class UCGenrealLedger
             Case "TrIn"
                 Dim Sq_ As String = "Select CONVERT(VARCHAR,d.IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where Store = N'" &
                     LoginStore & "' and rKey = '" & RegKey & "' and Type ='TrIn'" & dt
-                ShowDetails(sq_)
+                ShowDetails(Sq_)
 
             Case "pReturn"
                 Dim Sq_ As String = "Select CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where Store = N'" &
                     LoginStore & "' and rKey = '" & RegKey & "' and Type = 'PRA'" & dt
-                ShowDetails(sq_)
+                ShowDetails(Sq_)
                 '########################## out #####################
             Case "PUR"
                 Dim Sq_ As String = "Select  CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt from TblBalance Where Store = N'" &
@@ -346,4 +388,13 @@ Public Class UCGenrealLedger
         cboStore.Text = LoginStore
     End Sub
 
+    Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
+        If cboDate.Text = "Custom" Then
+            txtSDate.Visible = True
+            txtEDate.Visible = True
+        Else
+            txtSDate.Visible = False
+            txtEDate.Visible = False
+        End If
+    End Sub
 End Class

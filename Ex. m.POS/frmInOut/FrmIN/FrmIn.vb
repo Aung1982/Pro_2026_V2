@@ -4,21 +4,28 @@
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Me.Hide()
+        Me.Width = 5
+        Me.Height = 5
         FrmOtherInSelect.ShowDialog()
+        '257, 217
+        Me.Width = 257
+        Me.Height = 217
     End Sub
 
     Private Sub Button16_Click(sender As Object, e As EventArgs) Handles Button16.Click
-        Me.Hide()
+        Me.Width = 5
+        Me.Height = 5
         FrmCustomerInSelect.ShowDialog()
+        Me.Width = 257
+        Me.Height = 217
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        Me.Hide()
+        Me.Width = 5
+        Me.Height = 5
         FrmSupplierSelect.ShowDialog()
-
-
-
+        Me.Width = 257
+        Me.Height = 217
     End Sub
 
     Private Sub FrmIn_Load(sender As Object, e As EventArgs) Handles Me.Load

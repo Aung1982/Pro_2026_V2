@@ -91,10 +91,18 @@ Public Class UCCashBook
                         nf = Ft11
                     End If
                     Dim inT As Double = ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
-                    If inT > 0 Or outT > 0 Then
+                    If inT <> 0 Or outT <> 0 Then
                         AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
                                 dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
                                 dt_left.Rows(i).Item("Key"), dt_right.Rows(i).Item("Key"))
+                    ElseIf inT <> 0 Then
+                        AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
+                               "", "", "", "", nf, Ft11,
+                               dt_left.Rows(i).Item("Key"), "")
+                    ElseIf outT <> 0 Then
+                        AssignToRow("", "", "", "",
+         dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
+       "", dt_right.Rows(i).Item("Key"))
                     End If
                     in_c += ChangeNumber(dt_left.Rows(i).Item("Cash").ToString)
                     in_b += ChangeNumber(dt_left.Rows(i).Item("Bank").ToString)
@@ -105,7 +113,7 @@ Public Class UCCashBook
                     Else
                         nf = Ft11
                     End If
-                    If outT > 0 Then
+                    If outT <> 0 Then
                         AssignToRow("", "", "", "",
                               dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), Ft11, nf,
 "", dt_right.Rows(i).Item("Key"))

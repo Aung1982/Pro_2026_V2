@@ -137,7 +137,7 @@ Partial Class UCGenrealLedger
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(613, 53)
+        Me.PictureBox4.Location = New System.Drawing.Point(663, 54)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(43, 43)
         Me.PictureBox4.TabIndex = 3533
@@ -148,7 +148,7 @@ Partial Class UCGenrealLedger
         Me.txtSDate.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(234, 63)
+        Me.txtSDate.Location = New System.Drawing.Point(227, 63)
         Me.txtSDate.Name = "txtSDate"
         Me.txtSDate.Size = New System.Drawing.Size(100, 33)
         Me.txtSDate.TabIndex = 3532
@@ -158,7 +158,7 @@ Partial Class UCGenrealLedger
         Me.txtEDate.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(340, 63)
+        Me.txtEDate.Location = New System.Drawing.Point(333, 63)
         Me.txtEDate.Name = "txtEDate"
         Me.txtEDate.Size = New System.Drawing.Size(100, 33)
         Me.txtEDate.TabIndex = 3531
@@ -245,7 +245,7 @@ Partial Class UCGenrealLedger
         Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(3, 76)
+        Me.Label2.Location = New System.Drawing.Point(552, 76)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(90, 21)
         Me.Label2.TabIndex = 3537
@@ -259,9 +259,9 @@ Partial Class UCGenrealLedger
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(446, 62)
+        Me.cboStore.Location = New System.Drawing.Point(3, 62)
         Me.cboStore.Name = "cboStore"
-        Me.cboStore.Size = New System.Drawing.Size(162, 34)
+        Me.cboStore.Size = New System.Drawing.Size(112, 34)
         Me.cboStore.TabIndex = 3538
         '
         'cboDate
@@ -273,9 +273,9 @@ Partial Class UCGenrealLedger
         Me.cboDate.ForeColor = System.Drawing.Color.Black
         Me.cboDate.FormattingEnabled = True
         Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "Custom"})
-        Me.cboDate.Location = New System.Drawing.Point(99, 62)
+        Me.cboDate.Location = New System.Drawing.Point(121, 62)
         Me.cboDate.Name = "cboDate"
-        Me.cboDate.Size = New System.Drawing.Size(129, 34)
+        Me.cboDate.Size = New System.Drawing.Size(100, 34)
         Me.cboDate.TabIndex = 3539
         '
         'UCGenrealLedger

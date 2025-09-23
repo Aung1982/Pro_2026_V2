@@ -46,6 +46,7 @@ Public Class FrmAddCAccount
         AID.Text = ""
     End Sub
     Private Sub SaveUpdate()
+
         Dim sq As String = ""
         Dim Cash_ As Double = ChangeNumber(txtCash.Text)
         If AID.Text = "" Then
@@ -69,7 +70,8 @@ Public Class FrmAddCAccount
                 End If
             Next
         End If
-
+        'VNo =  "N'Cash Account Opening' bankName  ='CASH'
+        'VNo =  "N'Cash Account Opening' bankName  <> 'CASH'
         If CreateTBL(sq) Then
             DgvRow.Rows.Clear()
             txtCash.Text = ""

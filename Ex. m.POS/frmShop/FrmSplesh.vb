@@ -238,25 +238,14 @@ Public Class FrmSplesh
         Get_ExpenseTitle()
         BackgroundWorker1.ReportProgress(98)
         Get_OtherName()
-        'Dim Qry_Store As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getStore/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-        'FillCopy_SqLite_JsonAsp("TblStore", Qry_Store)
-        'TblStore,TblCounter,TblAccount,TblTopup,TblServices,TblCurrency,TblSaleUnit,TblCProfile,TblSProfile
 
-        'String qry = "Select AID,UserName,PWD,ISNULL(ps_EdSale,0) as ps_EdSale From TblLogin Where rKey = '" + RegKey + "'";
-        'String qry = "Select AID,UserName,Pwd,RegPhNo1,RegPhNo2,PrttStore as LoginType From TblAccount Where rKey = '" + RegKey + "'";
-        'String sq = "Select AID,Store,StoreStd,StoreDate,StartVrNo,StartNum from TblStore As S Where rKey = '" + RegKey + "'";
-        'String qry = "Select SName,Max(UName) As UName,Max(Price) as Price From TblServices As S Where rKey = '" + RegKey + "' Group By SName";
-        '        String qry = "Select Top(1) AID,Amt From TblCurrency Where rKey = '" + RegKey + "' Order By AID DESC";
-        '      String qry = "Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where rKey = '" + RegKey + "'";
-        'Dim Qry_Acc As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getAccount/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-        'FillCopy_SqLite_JsonAsp("TblAccount", Qry_Acc)
-        'Dim Qry_Login As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-        'FillCopy_SqLite_JsonAsp("TblLogin", Qry_Login)
+        BackgroundWorker1.ReportProgress(99)
+        isAppInRealWorkflow = False
+        Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
+        If ARW = 1 Then isAppInRealWorkflow = True
+        BackgroundWorker1.ReportProgress(100)
 
-        'CashAccount From TblCashAccount
-        'BackgroundWorker1.ReportProgress(92)
-        'Dim Qry_Pump As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getPump/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-        'FillCopy_SqLite_JsonAsp("TblPump", Qry_Pump)
+        Get_CashFlowTitle() ' အသစ်ထည့်ထား
     End Sub
     Private Sub GetInfoBanner()
         Dim Path_ As String = Application.StartupPath & "\InfoBanner"
