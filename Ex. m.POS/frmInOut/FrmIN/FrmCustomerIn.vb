@@ -1,4 +1,4 @@
-﻿Imports System.Data.Entity.Core.Common.EntitySql
+﻿
 Imports System.Data.SqlClient
 
 Public Class FrmCustomerIn

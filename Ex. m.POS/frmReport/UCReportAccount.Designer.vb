@@ -40,6 +40,13 @@ Partial Class UCReportAccount
         Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle24 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle25 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
@@ -51,7 +58,10 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cboStore = New System.Windows.Forms.ComboBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.pnlTriPs = New System.Windows.Forms.Panel()
+        Me.cboYearTo = New System.Windows.Forms.ComboBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.cboMonth = New System.Windows.Forms.ComboBox()
         Me.cboGpType = New System.Windows.Forms.ComboBox()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.cboYear = New System.Windows.Forms.ComboBox()
@@ -73,21 +83,40 @@ Partial Class UCReportAccount
         Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.lblSearch = New System.Windows.Forms.Label()
+        Me.DgvCF = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.cboYear_CF = New System.Windows.Forms.ComboBox()
+        Me.cboMonth_CF = New System.Windows.Forms.ComboBox()
+        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
+        Me.pnlCF = New System.Windows.Forms.Panel()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.cboMonthTo_CF = New System.Windows.Forms.ComboBox()
+        Me.cboYearTo_CF = New System.Windows.Forms.ComboBox()
+        Me.Label3 = New System.Windows.Forms.Label()
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel1.SuspendLayout()
+        Me.pnlTriPs.SuspendLayout()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvPL, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvBS, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.DgvCF, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlCF.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.LightGray
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.Location = New System.Drawing.Point(3, 39)
+        Me.Button1.Location = New System.Drawing.Point(3, 76)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(135, 32)
+        Me.Button1.Size = New System.Drawing.Size(95, 32)
         Me.Button1.TabIndex = 0
         Me.Button1.Text = "Tiral Balance" & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9)
         Me.Button1.UseVisualStyleBackColor = False
@@ -95,9 +124,9 @@ Partial Class UCReportAccount
         'Button2
         '
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.Location = New System.Drawing.Point(141, 39)
+        Me.Button2.Location = New System.Drawing.Point(98, 76)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(135, 32)
+        Me.Button2.Size = New System.Drawing.Size(95, 32)
         Me.Button2.TabIndex = 1
         Me.Button2.Text = "Profit / Loss"
         Me.Button2.UseVisualStyleBackColor = True
@@ -105,9 +134,9 @@ Partial Class UCReportAccount
         'Button3
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.Location = New System.Drawing.Point(280, 39)
+        Me.Button3.Location = New System.Drawing.Point(193, 76)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(135, 32)
+        Me.Button3.Size = New System.Drawing.Size(95, 32)
         Me.Button3.TabIndex = 2
         Me.Button3.Text = "Balance Sheet" & Global.Microsoft.VisualBasic.ChrW(9)
         Me.Button3.UseVisualStyleBackColor = True
@@ -115,11 +144,11 @@ Partial Class UCReportAccount
         'Button4
         '
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.Location = New System.Drawing.Point(418, 39)
+        Me.Button4.Location = New System.Drawing.Point(288, 76)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(135, 32)
+        Me.Button4.Size = New System.Drawing.Size(95, 32)
         Me.Button4.TabIndex = 3
-        Me.Button4.Text = "Cash Flow Statement" & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9)
+        Me.Button4.Text = "Cash Flow" & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9)
         Me.Button4.UseVisualStyleBackColor = True
         '
         'DgvTri
@@ -152,7 +181,7 @@ Partial Class UCReportAccount
         Me.DgvTri.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvTri.EnableHeadersVisualStyles = False
         Me.DgvTri.GridColor = System.Drawing.Color.White
-        Me.DgvTri.Location = New System.Drawing.Point(23, 73)
+        Me.DgvTri.Location = New System.Drawing.Point(23, 114)
         Me.DgvTri.Name = "DgvTri"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -165,7 +194,7 @@ Partial Class UCReportAccount
         Me.DgvTri.RowHeadersVisible = False
         Me.DgvTri.RowHeadersWidth = 51
         Me.DgvTri.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvTri.Size = New System.Drawing.Size(628, 536)
+        Me.DgvTri.Size = New System.Drawing.Size(628, 495)
         Me.DgvTri.TabIndex = 3532
         '
         'DataGridViewTextBoxColumn1
@@ -211,22 +240,61 @@ Partial Class UCReportAccount
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(4, 9)
+        Me.cboStore.Location = New System.Drawing.Point(2, 10)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(143, 34)
         Me.cboStore.TabIndex = 3533
         '
-        'Panel1
+        'pnlTriPs
         '
-        Me.Panel1.Controls.Add(Me.cboGpType)
-        Me.Panel1.Controls.Add(Me.PictureBox4)
-        Me.Panel1.Controls.Add(Me.cboYear)
-        Me.Panel1.Controls.Add(Me.CboSearch)
-        Me.Panel1.Controls.Add(Me.cboStore)
-        Me.Panel1.Location = New System.Drawing.Point(555, 23)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(534, 48)
-        Me.Panel1.TabIndex = 3534
+        Me.pnlTriPs.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlTriPs.Controls.Add(Me.cboYearTo)
+        Me.pnlTriPs.Controls.Add(Me.Label2)
+        Me.pnlTriPs.Controls.Add(Me.cboMonth)
+        Me.pnlTriPs.Controls.Add(Me.cboGpType)
+        Me.pnlTriPs.Controls.Add(Me.PictureBox4)
+        Me.pnlTriPs.Controls.Add(Me.cboYear)
+        Me.pnlTriPs.Controls.Add(Me.CboSearch)
+        Me.pnlTriPs.Controls.Add(Me.cboStore)
+        Me.pnlTriPs.Location = New System.Drawing.Point(415, 60)
+        Me.pnlTriPs.Name = "pnlTriPs"
+        Me.pnlTriPs.Size = New System.Drawing.Size(675, 48)
+        Me.pnlTriPs.TabIndex = 3534
+        '
+        'cboYearTo
+        '
+        Me.cboYearTo.BackColor = System.Drawing.Color.White
+        Me.cboYearTo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboYearTo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboYearTo.ForeColor = System.Drawing.Color.Black
+        Me.cboYearTo.FormattingEnabled = True
+        Me.cboYearTo.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
+        Me.cboYearTo.Location = New System.Drawing.Point(464, 10)
+        Me.cboYearTo.Name = "cboYearTo"
+        Me.cboYearTo.Size = New System.Drawing.Size(57, 34)
+        Me.cboYearTo.TabIndex = 3541
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Location = New System.Drawing.Point(322, 16)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(23, 21)
+        Me.Label2.TabIndex = 3540
+        Me.Label2.Text = "To"
+        '
+        'cboMonth
+        '
+        Me.cboMonth.BackColor = System.Drawing.Color.White
+        Me.cboMonth.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboMonth.ForeColor = System.Drawing.Color.Black
+        Me.cboMonth.FormattingEnabled = True
+        Me.cboMonth.Items.AddRange(New Object() {"", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
+        Me.cboMonth.Location = New System.Drawing.Point(347, 10)
+        Me.cboMonth.Name = "cboMonth"
+        Me.cboMonth.Size = New System.Drawing.Size(111, 34)
+        Me.cboMonth.TabIndex = 3539
         '
         'cboGpType
         '
@@ -236,18 +304,17 @@ Partial Class UCReportAccount
         Me.cboGpType.ForeColor = System.Drawing.Color.Black
         Me.cboGpType.FormattingEnabled = True
         Me.cboGpType.Items.AddRange(New Object() {"FIFO", "Last Price", "Average"})
-        Me.cboGpType.Location = New System.Drawing.Point(387, 9)
+        Me.cboGpType.Location = New System.Drawing.Point(524, 10)
         Me.cboGpType.Name = "cboGpType"
         Me.cboGpType.Size = New System.Drawing.Size(98, 34)
         Me.cboGpType.TabIndex = 3538
         '
         'PictureBox4
         '
-        Me.PictureBox4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(488, 0)
+        Me.PictureBox4.Location = New System.Drawing.Point(627, 2)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(43, 43)
         Me.PictureBox4.TabIndex = 3537
@@ -261,9 +328,9 @@ Partial Class UCReportAccount
         Me.cboYear.ForeColor = System.Drawing.Color.Black
         Me.cboYear.FormattingEnabled = True
         Me.cboYear.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
-        Me.cboYear.Location = New System.Drawing.Point(286, 9)
+        Me.cboYear.Location = New System.Drawing.Point(262, 10)
         Me.cboYear.Name = "cboYear"
-        Me.cboYear.Size = New System.Drawing.Size(98, 34)
+        Me.cboYear.Size = New System.Drawing.Size(57, 34)
         Me.cboYear.TabIndex = 3536
         '
         'CboSearch
@@ -274,16 +341,16 @@ Partial Class UCReportAccount
         Me.CboSearch.ForeColor = System.Drawing.Color.Black
         Me.CboSearch.FormattingEnabled = True
         Me.CboSearch.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
-        Me.CboSearch.Location = New System.Drawing.Point(151, 9)
+        Me.CboSearch.Location = New System.Drawing.Point(148, 10)
         Me.CboSearch.Name = "CboSearch"
-        Me.CboSearch.Size = New System.Drawing.Size(132, 34)
+        Me.CboSearch.Size = New System.Drawing.Size(111, 34)
         Me.CboSearch.TabIndex = 3535
         '
         'Label1
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(591, -1)
+        Me.Label1.Location = New System.Drawing.Point(19, 19)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(44, 21)
         Me.Label1.TabIndex = 3537
@@ -319,7 +386,7 @@ Partial Class UCReportAccount
         Me.DgvDetails.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvDetails.EnableHeadersVisualStyles = False
         Me.DgvDetails.GridColor = System.Drawing.Color.White
-        Me.DgvDetails.Location = New System.Drawing.Point(671, 73)
+        Me.DgvDetails.Location = New System.Drawing.Point(671, 114)
         Me.DgvDetails.Name = "DgvDetails"
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -332,7 +399,7 @@ Partial Class UCReportAccount
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(418, 532)
+        Me.DgvDetails.Size = New System.Drawing.Size(418, 491)
         Me.DgvDetails.TabIndex = 3536
         '
         'Column2
@@ -391,7 +458,7 @@ Partial Class UCReportAccount
         Me.DgvPL.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvPL.EnableHeadersVisualStyles = False
         Me.DgvPL.GridColor = System.Drawing.Color.White
-        Me.DgvPL.Location = New System.Drawing.Point(216, 73)
+        Me.DgvPL.Location = New System.Drawing.Point(24, 114)
         Me.DgvPL.Name = "DgvPL"
         DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -404,7 +471,7 @@ Partial Class UCReportAccount
         Me.DgvPL.RowHeadersVisible = False
         Me.DgvPL.RowHeadersWidth = 51
         Me.DgvPL.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvPL.Size = New System.Drawing.Size(628, 536)
+        Me.DgvPL.Size = New System.Drawing.Size(628, 495)
         Me.DgvPL.TabIndex = 3538
         '
         'DataGridViewTextBoxColumn7
@@ -460,7 +527,7 @@ Partial Class UCReportAccount
         Me.DgvBS.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvBS.EnableHeadersVisualStyles = False
         Me.DgvBS.GridColor = System.Drawing.Color.White
-        Me.DgvBS.Location = New System.Drawing.Point(60, 78)
+        Me.DgvBS.Location = New System.Drawing.Point(60, 119)
         Me.DgvBS.Name = "DgvBS"
         DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle18.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -473,7 +540,7 @@ Partial Class UCReportAccount
         Me.DgvBS.RowHeadersVisible = False
         Me.DgvBS.RowHeadersWidth = 51
         Me.DgvBS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvBS.Size = New System.Drawing.Size(963, 531)
+        Me.DgvBS.Size = New System.Drawing.Size(963, 490)
         Me.DgvBS.TabIndex = 3539
         Me.DgvBS.Visible = False
         '
@@ -519,31 +586,240 @@ Partial Class UCReportAccount
         Me.Column5.Name = "Column5"
         Me.Column5.Visible = False
         '
+        'lblSearch
+        '
+        Me.lblSearch.AutoSize = True
+        Me.lblSearch.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSearch.Location = New System.Drawing.Point(3, 15)
+        Me.lblSearch.Name = "lblSearch"
+        Me.lblSearch.Size = New System.Drawing.Size(0, 21)
+        Me.lblSearch.TabIndex = 3541
+        '
+        'DgvCF
+        '
+        Me.DgvCF.AllowUserToAddRows = False
+        Me.DgvCF.AllowUserToDeleteRows = False
+        Me.DgvCF.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
+        Me.DgvCF.BackgroundColor = System.Drawing.Color.White
+        Me.DgvCF.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.DgvCF.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
+        DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle19.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle19.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle19.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DgvCF.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle19
+        Me.DgvCF.ColumnHeadersHeight = 30
+        Me.DgvCF.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        Me.DgvCF.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn13, Me.DataGridViewTextBoxColumn14, Me.Column6, Me.Column7, Me.Column9, Me.DataGridViewTextBoxColumn15})
+        DataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle24.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
+        DataGridViewCellStyle24.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle24.ForeColor = System.Drawing.Color.Blue
+        DataGridViewCellStyle24.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
+        DataGridViewCellStyle24.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
+        DataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DgvCF.DefaultCellStyle = DataGridViewCellStyle24
+        Me.DgvCF.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
+        Me.DgvCF.EnableHeadersVisualStyles = False
+        Me.DgvCF.GridColor = System.Drawing.Color.White
+        Me.DgvCF.Location = New System.Drawing.Point(166, 114)
+        Me.DgvCF.Name = "DgvCF"
+        DataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle25.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle25.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle25.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle25.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle25.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DgvCF.RowHeadersDefaultCellStyle = DataGridViewCellStyle25
+        Me.DgvCF.RowHeadersVisible = False
+        Me.DgvCF.RowHeadersWidth = 51
+        Me.DgvCF.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
+        Me.DgvCF.Size = New System.Drawing.Size(802, 495)
+        Me.DgvCF.TabIndex = 3542
+        '
+        'DataGridViewTextBoxColumn13
+        '
+        Me.DataGridViewTextBoxColumn13.HeaderText = "လ"
+        Me.DataGridViewTextBoxColumn13.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn13.Name = "DataGridViewTextBoxColumn13"
+        Me.DataGridViewTextBoxColumn13.Width = 200
+        '
+        'DataGridViewTextBoxColumn14
+        '
+        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn14.DefaultCellStyle = DataGridViewCellStyle20
+        Me.DataGridViewTextBoxColumn14.HeaderText = "စာရင်းဖွင့်"
+        Me.DataGridViewTextBoxColumn14.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn14.Name = "DataGridViewTextBoxColumn14"
+        Me.DataGridViewTextBoxColumn14.Width = 150
+        '
+        'Column6
+        '
+        DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column6.DefaultCellStyle = DataGridViewCellStyle21
+        Me.Column6.HeaderText = "Inflow"
+        Me.Column6.Name = "Column6"
+        Me.Column6.Width = 150
+        '
+        'Column7
+        '
+        DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column7.DefaultCellStyle = DataGridViewCellStyle22
+        Me.Column7.HeaderText = "Outflow"
+        Me.Column7.Name = "Column7"
+        Me.Column7.Width = 150
+        '
+        'Column9
+        '
+        DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column9.DefaultCellStyle = DataGridViewCellStyle23
+        Me.Column9.HeaderText = "စာရင်းပိတ်"
+        Me.Column9.Name = "Column9"
+        Me.Column9.Width = 150
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        Me.DataGridViewTextBoxColumn15.HeaderText = "month"
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Visible = False
+        '
+        'cboYear_CF
+        '
+        Me.cboYear_CF.BackColor = System.Drawing.Color.White
+        Me.cboYear_CF.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboYear_CF.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboYear_CF.ForeColor = System.Drawing.Color.Black
+        Me.cboYear_CF.FormattingEnabled = True
+        Me.cboYear_CF.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
+        Me.cboYear_CF.Location = New System.Drawing.Point(117, 11)
+        Me.cboYear_CF.Name = "cboYear_CF"
+        Me.cboYear_CF.Size = New System.Drawing.Size(57, 34)
+        Me.cboYear_CF.TabIndex = 3543
+        '
+        'cboMonth_CF
+        '
+        Me.cboMonth_CF.BackColor = System.Drawing.Color.White
+        Me.cboMonth_CF.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboMonth_CF.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboMonth_CF.ForeColor = System.Drawing.Color.Black
+        Me.cboMonth_CF.FormattingEnabled = True
+        Me.cboMonth_CF.Items.AddRange(New Object() {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
+        Me.cboMonth_CF.Location = New System.Drawing.Point(3, 11)
+        Me.cboMonth_CF.Name = "cboMonth_CF"
+        Me.cboMonth_CF.Size = New System.Drawing.Size(111, 34)
+        Me.cboMonth_CF.TabIndex = 3542
+        '
+        'MenuStrip1
+        '
+        Me.MenuStrip1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
+        Me.MenuStrip1.Location = New System.Drawing.Point(543, 304)
+        Me.MenuStrip1.Name = "MenuStrip1"
+        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.TabIndex = 3550
+        Me.MenuStrip1.Text = "ကက"
+        '
+        'pnlCF
+        '
+        Me.pnlCF.Controls.Add(Me.PictureBox1)
+        Me.pnlCF.Controls.Add(Me.cboMonthTo_CF)
+        Me.pnlCF.Controls.Add(Me.cboYearTo_CF)
+        Me.pnlCF.Controls.Add(Me.Label3)
+        Me.pnlCF.Controls.Add(Me.cboMonth_CF)
+        Me.pnlCF.Controls.Add(Me.cboYear_CF)
+        Me.pnlCF.Location = New System.Drawing.Point(665, 59)
+        Me.pnlCF.Name = "pnlCF"
+        Me.pnlCF.Size = New System.Drawing.Size(424, 49)
+        Me.pnlCF.TabIndex = 3551
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(375, 3)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox1.TabIndex = 3547
+        Me.PictureBox1.TabStop = False
+        '
+        'cboMonthTo_CF
+        '
+        Me.cboMonthTo_CF.BackColor = System.Drawing.Color.White
+        Me.cboMonthTo_CF.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboMonthTo_CF.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboMonthTo_CF.ForeColor = System.Drawing.Color.Black
+        Me.cboMonthTo_CF.FormattingEnabled = True
+        Me.cboMonthTo_CF.Items.AddRange(New Object() {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
+        Me.cboMonthTo_CF.Location = New System.Drawing.Point(201, 11)
+        Me.cboMonthTo_CF.Name = "cboMonthTo_CF"
+        Me.cboMonthTo_CF.Size = New System.Drawing.Size(111, 34)
+        Me.cboMonthTo_CF.TabIndex = 3545
+        '
+        'cboYearTo_CF
+        '
+        Me.cboYearTo_CF.BackColor = System.Drawing.Color.White
+        Me.cboYearTo_CF.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboYearTo_CF.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboYearTo_CF.ForeColor = System.Drawing.Color.Black
+        Me.cboYearTo_CF.FormattingEnabled = True
+        Me.cboYearTo_CF.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
+        Me.cboYearTo_CF.Location = New System.Drawing.Point(315, 11)
+        Me.cboYearTo_CF.Name = "cboYearTo_CF"
+        Me.cboYearTo_CF.Size = New System.Drawing.Size(57, 34)
+        Me.cboYearTo_CF.TabIndex = 3546
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Location = New System.Drawing.Point(179, 17)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(23, 21)
+        Me.Label3.TabIndex = 3544
+        Me.Label3.Text = "To"
+        '
         'UCReportAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.DgvBS)
+        Me.Controls.Add(Me.pnlCF)
+        Me.Controls.Add(Me.MenuStrip1)
+        Me.Controls.Add(Me.DgvCF)
         Me.Controls.Add(Me.DgvPL)
+        Me.Controls.Add(Me.lblSearch)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.DgvDetails)
-        Me.Controls.Add(Me.Panel1)
+        Me.Controls.Add(Me.pnlTriPs)
         Me.Controls.Add(Me.DgvTri)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
+        Me.Controls.Add(Me.DgvBS)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCReportAccount"
         Me.Size = New System.Drawing.Size(1092, 612)
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel1.ResumeLayout(False)
+        Me.pnlTriPs.ResumeLayout(False)
+        Me.pnlTriPs.PerformLayout()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvPL, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvBS, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.DgvCF, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlCF.ResumeLayout(False)
+        Me.pnlCF.PerformLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -555,7 +831,7 @@ Partial Class UCReportAccount
     Friend WithEvents Button4 As Button
     Friend WithEvents DgvTri As DataGridView
     Friend WithEvents cboStore As ComboBox
-    Friend WithEvents Panel1 As Panel
+    Friend WithEvents pnlTriPs As Panel
     Friend WithEvents CboSearch As ComboBox
     Friend WithEvents cboYear As ComboBox
     Friend WithEvents PictureBox4 As PictureBox
@@ -582,4 +858,23 @@ Partial Class UCReportAccount
     Friend WithEvents Column4 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn12 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
+    Friend WithEvents cboMonth As ComboBox
+    Friend WithEvents cboYearTo As ComboBox
+    Friend WithEvents Label2 As Label
+    Friend WithEvents lblSearch As Label
+    Friend WithEvents DgvCF As DataGridView
+    Friend WithEvents cboYear_CF As ComboBox
+    Friend WithEvents cboMonth_CF As ComboBox
+    Friend WithEvents MenuStrip1 As MenuStrip
+    Friend WithEvents DataGridViewTextBoxColumn13 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn14 As DataGridViewTextBoxColumn
+    Friend WithEvents Column6 As DataGridViewTextBoxColumn
+    Friend WithEvents Column7 As DataGridViewTextBoxColumn
+    Friend WithEvents Column9 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
+    Friend WithEvents pnlCF As Panel
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents cboMonthTo_CF As ComboBox
+    Friend WithEvents cboYearTo_CF As ComboBox
+    Friend WithEvents Label3 As Label
 End Class

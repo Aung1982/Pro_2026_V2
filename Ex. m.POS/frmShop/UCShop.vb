@@ -61,6 +61,11 @@ Public Class UCShop
         'LoadLanEng()
         'LoadLanMM()
 
+        If isAppInRealWorkflow = False Then
+            btnStarting.Visible = True
+        Else
+            btnStarting.Visible = False
+        End If
         LnUShop_Std_off = "အသုံးပြုသူ ဝင်ရောက်ထားခြင်းမရှိပါ"
         LnUShop_Std_on = "အသုံးပြုသူ ဝင်ရောက်ပြီးဖြစ်ပါသည်။"
         lan_FillDetails = "အချက်အလက်ပြည့်စုံစွာထည့်ပါ"
@@ -612,6 +617,10 @@ Public Class UCShop
         End If
         UC_Notif.InClr()
         Form1.UCFormPanel(UC_Notif, Form1.Panel_Main)
+    End Sub
+
+    Private Sub btnStarting_Click(sender As Object, e As EventArgs) Handles btnStarting.Click
+        MsgBox("ရေးရန်ကျန်")
     End Sub
 
     Private Sub SaveNotiLogo()

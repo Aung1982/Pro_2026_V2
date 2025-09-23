@@ -1716,12 +1716,17 @@ Public Class UC_P2
             '        End If
             '    End If
             'End If
+            'Opening အတွက် TblPurchase မှာ ထည့်ရန်
+            Dim op_clm As String = ""
+            Dim op_dta As String = ""
+            If isAppInRealWorkflow = False Then
+                op_clm = ",isOpening"
+                op_dta = ",(SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
+            End If
+
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
-
             Dim jsonObjectnew As New JObject()
-
             For Each row As DataRow In dt_Src.Rows
-
                 Dim map As New Dictionary(Of String, String)()
                 map("UName") = row("UName").ToString()
                 map("sUName") = row("sUName").ToString()
@@ -1790,10 +1795,7 @@ Public Class UC_P2
                 P_Vrlist.Add(dict)
             Next
             jsonObjectnew("P_lbllist") = JArray.FromObject(P_lbllist)
-
-
             jsonObjectnew("P_Dtalist") = JArray.FromObject(P_Dtalist)
-
             jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()

@@ -2,6 +2,8 @@
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         FrmCustomerIn.Text = ""
         Me.Close()
+        'FrmIn.Width = 257
+        'FrmIn.Width = 217
         'FrmIn.Show()
     End Sub
 

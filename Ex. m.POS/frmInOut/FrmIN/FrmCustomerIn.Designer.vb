@@ -150,9 +150,9 @@ Partial Class FrmCustomerIn
         Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip1.Location = New System.Drawing.Point(18, 277)
+        Me.MenuStrip1.Location = New System.Drawing.Point(16, 279)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
         Me.MenuStrip1.TabIndex = 3532
         Me.MenuStrip1.Text = "ကက"
         '

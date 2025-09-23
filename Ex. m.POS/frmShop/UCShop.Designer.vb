@@ -56,6 +56,7 @@ Partial Class UCShop
         Me.lblShopName = New System.Windows.Forms.Label()
         Me.txtOpAmtB = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.btnStarting = New System.Windows.Forms.Button()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -491,11 +492,26 @@ Partial Class UCShop
         Me.Label3.TabIndex = 3416
         Me.Label3.Text = "Bank Balance"
         '
+        'btnStarting
+        '
+        Me.btnStarting.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStarting.BackColor = System.Drawing.Color.Red
+        Me.btnStarting.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnStarting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnStarting.ForeColor = System.Drawing.Color.Yellow
+        Me.btnStarting.Location = New System.Drawing.Point(22, 36)
+        Me.btnStarting.Name = "btnStarting"
+        Me.btnStarting.Size = New System.Drawing.Size(355, 35)
+        Me.btnStarting.TabIndex = 3418
+        Me.btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ရန်"
+        Me.btnStarting.UseVisualStyleBackColor = False
+        '
         'UCShop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.btnStarting)
         Me.Controls.Add(Me.txtOpAmtB)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.lblShopName)
@@ -576,4 +592,5 @@ Partial Class UCShop
     Friend WithEvents lblShopName As Label
     Friend WithEvents txtOpAmtB As TextBox
     Friend WithEvents Label3 As Label
+    Friend WithEvents btnStarting As Button
 End Class

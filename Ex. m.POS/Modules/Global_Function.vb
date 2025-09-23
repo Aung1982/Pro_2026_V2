@@ -8,6 +8,7 @@ Imports System.Text.RegularExpressions
 Module Global_Function
     Public Intr_Condi As Boolean ' = False
     Public ExpenseTitle_Table As DataTable = Nothing
+    Public CashFlowTitle_Table As DataTable = Nothing
     Public Std_Currency As String = ""
     Public RegKey As String '= "AA"
     Public SrvAddress As String
@@ -219,6 +220,8 @@ Module Global_Function
     Public x_RptPrinter As String = ""
     Public isStockAdjFinish As Boolean
     Public CashAccount_Table As DataTable
+
+    Public isAppInRealWorkflow As Boolean
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
         rtn = str.Trim

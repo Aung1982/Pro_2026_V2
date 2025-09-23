@@ -431,6 +431,12 @@
     <Compile Include="frmInOut\UCGenrealLedger.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmReport\frmCF_Inflow.Designer.vb">
+      <DependentUpon>frmCF_Inflow.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\frmCF_Inflow.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\UCReportAccount.Designer.vb">
       <DependentUpon>UCReportAccount.vb</DependentUpon>
     </Compile>
@@ -1413,6 +1419,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCGenrealLedger.resx">
       <DependentUpon>UCGenrealLedger.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\frmCF_Inflow.resx">
+      <DependentUpon>frmCF_Inflow.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\UCReportAccount.resx">
       <DependentUpon>UCReportAccount.vb</DependentUpon>

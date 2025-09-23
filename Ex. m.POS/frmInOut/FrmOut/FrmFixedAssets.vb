@@ -235,9 +235,15 @@ Public Class FrmFixedAssets
         'Select Title,ISNULL(PerAmt,0) As InAmt,AID,Store,Remark From TbFixedAccess Where LstDate >='" & SDt & "' and IDate <= '" & SDt & "'" & StoStr
         'Select Abt,PerAmt From TblBalance  Where LstDate >='" & SDt & "' and fixStDate <= '" & SDt & "'" & StoStr
 
-        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,PrdMonth,LstDate,PerAmt,SY_AID_Fixed,fixStDate) values (" &
+        Dim op_clm As String = ""
+        Dim op_dta As String = ""
+        If isAppInRealWorkflow = False Then
+            op_clm = ",isOpening"
+            op_dta = ",(SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
+        End If
+        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,PrdMonth,LstDate,PerAmt,SY_AID_Fixed,fixStDate" & op_clm & ") values (" &
   "N'ပုံသေပိုင်ဝယ် (fixed assets)','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
-"',N'" & txtCashAccount.Text & "','OutFxAsst',N'" & rmk & "','" & PerMonth & "','" & EDate.Date & "','" & NetAmt & "','" & FrmSaYanForFixed.SY_AID & "','" & Dt_e & "');"
+"',N'" & txtCashAccount.Text & "','OutFxAsst',N'" & rmk & "','" & PerMonth & "','" & EDate.Date & "','" & NetAmt & "','" & FrmSaYanForFixed.SY_AID & "','" & Dt_e & "'" & op_dta & ");"
 
         sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
         If CreateTBL(sq & FrmSaYanForFixed.SY_Qry) = True Then
