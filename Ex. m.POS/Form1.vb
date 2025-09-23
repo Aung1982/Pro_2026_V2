@@ -272,6 +272,7 @@ Public Class Form1
         End Try
     End Function
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
+
         is_ExpiredUsed = False
         is_ImeiUsed = True
         is_Consigment = True
@@ -297,6 +298,15 @@ Public Class Form1
         lblNet.Text = ""
         If SrvCloud = "f" Or Intr_Condi = True Then
             CashAccount_Table = sp_getCashAccountCashBankAmount()
+
+
+            If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
+
+            If LoginStore = "" Then LoginStore = "Nothing"
+
+
+            CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+
             GetAppSetting()
         Else
             GetAppSetting_Off()
@@ -380,6 +390,7 @@ Public Class Form1
 
         Me.Cursor = Cursors.Arrow
     End Sub
+
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles BtnSetting.Click
         If SrvCloud = "f" Then
             If LoginStore = "" Then

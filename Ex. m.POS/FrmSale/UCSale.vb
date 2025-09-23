@@ -704,8 +704,8 @@ Public Class UCSale
             isCong = 0
             'If SrvCloud = "f" Then
             '##################################
-            Dim ds As New DataSet
-            ds = New DataSet()
+            'Dim ds As New DataSet
+            'ds = New DataSet()
             Dim dt As DataTable
             If SrvCloud = "c" And Intr_Condi = False Then
                 'ဒီ Internet မရတဲ့ အခြေအနေကို နောက်မှ လုပ်မယ်
@@ -729,8 +729,8 @@ Public Class UCSale
                 dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/BarCode_KeyDown/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed)
             End If
             dt_TSUPrice.Rows.Clear()
-            If ds.Tables("A").Rows().Count > 0 Then
-                With ds.Tables("A").Rows(0)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                With dt.Rows(0)
                     gImei = .Item("imei")
                     gExp = .Item("exp")
                     StkQty = .Item("Qty")

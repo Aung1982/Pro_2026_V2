@@ -140,6 +140,7 @@ Public Class FrmLogin
                 txtPwd.Focus()
                 Exit Sub
             End If
+
             'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd
             'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin_79_2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
             'Dim dt As DataTable = Api_DtTable(url_)
@@ -257,9 +258,39 @@ Public Class FrmLogin
         End If
     End Sub
 
+    'Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    '    Task.Run(Sub()
+    '                 Try
+    '                     Dim client As New SignalRClient()
+
+    '                     ' Start connection (blocking)
+    '                     client.StartAsync().GetAwaiter().GetResult()
+
+    '                     ' Join group
+    '                     client.JoinGroup(RegKey).GetAwaiter().GetResult()
+
+    '                     ' Send message
+    '                     client.SendMessage(RegKey, "Hello from VB client!").GetAwaiter().GetResult()
+
+    '                     ' UI update must be invoked
+    '                     Me.Invoke(Sub()
+    '                                   LoginDo()
+    '                               End Sub)
+
+    '                 Catch ex As Exception
+    '                     ' UI thread invoke for message box
+    '                     Me.Invoke(Sub()
+    '                                   MessageBox.Show("SignalR Error: " & ex.Message)
+    '                               End Sub)
+    '                 End Try
+    '             End Sub)
+    'End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         LoginDo()
     End Sub
+
+    ' Optional logging for this Form
+
 
     Private Sub FrmLogin_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         End

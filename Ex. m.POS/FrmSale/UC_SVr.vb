@@ -38,7 +38,8 @@ Public Class UC_SVr
             'da = New SqlDataAdapter(sq, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/ReportSellByDate/" & v1 & "/" & RegKey)
+            Dim Vno As String = ConvertandSplit(v1)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/ReportSellByDate/" & Vno & "/" & RegKey)
             Prt_Vr_DGV_2.Rows.Clear()
             Dgv_All.Rows.Clear()
             Dim total As Double = 0
@@ -159,7 +160,8 @@ Public Class UC_SVr
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
-            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & Vno)
             If SaleQty > RtnQty Then
                 Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
@@ -167,7 +169,7 @@ Public Class UC_SVr
                 PnlDeli.Visible = False
                 'Dim Sq As String = " Where rKey = '" & RegKey & "'"
                 'GetRefund(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
-                GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
+                GetRefund(Vno)
                 Button3.Visible = True
                 btnOk.Text = "Save"
             Else
@@ -311,8 +313,10 @@ Public Class UC_SVr
 
             Dim d2 As Integer = MessageBox.Show("အရောင်းဝန်ထမ်း အမည်ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                Dim rtn As String = CashierChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
+                'Dim rtn As String = CashierChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+
+                Dim rtn As String = CashierChange(DgvVr.CurrentRow.Cells(2).Value.ToString)
                 MsgBox(rtn)
             End If
 
@@ -1341,7 +1345,10 @@ Public Class UC_SVr
         Try
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
-            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString())
+
+            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & Vno)
+
             If RtnQty > 0 Then
                 MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောင်ချာ ဖြစ်ပါသည်။ Deli pick သုံးမရပါ။")
                 Exit Sub
@@ -1350,14 +1357,15 @@ Public Class UC_SVr
             Dgv_Refund.Visible = False
             DGVDeliPick.Visible = True
             PnlDeli.Visible = True
-            Dim Sq As String = " Where rKey = '" & RegKey & "'"
-            GetDeliPick(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+            'Dim Sq As String = " Where rKey = '" & RegKey & "'"
+            'GetDeliPick(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+            GetDeliPick(Vno)
             Button3.Visible = False
             Button2.Text = "Pick Deli"
             Button2.Visible = True
             btnOk.Visible = True
         Catch ex As Exception
-
+            MsgBox(ex)
         End Try
     End Sub
     Private Sub GetRemoveDeli(ByVal v1 As String, ByVal DAID As String)
@@ -1443,7 +1451,8 @@ Public Class UC_SVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
             'ISNULL((Select Sum(ISNULL(RQty,0)) as OQty From TblSale As J " & v1 & " and j.StockName = S.StockName and refund = '1' Group By J.StockName),0))
-            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & Vno)
             If RtnQty > 0 Then
                 MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောင်ချာ ဖြစ်ပါသည်။ Remove Deli သုံးမရပါ။")
                 Exit Sub
@@ -1457,8 +1466,10 @@ Public Class UC_SVr
                 MsgBox("Deli အပ်ထားခြင်းမရှိပါ။")
                 Exit Sub
             End If
-            Dim Sq As String = " Where rKey = '" & RegKey & "'"
-            GetRemoveDeli(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'", CStr(DelID))
+            'Dim Sq As String = " Where rKey = '" & RegKey & "'"
+            'GetRemoveDeli(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'", CStr(DelID))
+
+            GetRemoveDeli(DgvVr.CurrentRow.Cells(2).Value.ToString, CStr(DelID))
             Button3.Visible = False
             Button2.Text = "Save"
             Button2.Visible = False

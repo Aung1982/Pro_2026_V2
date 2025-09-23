@@ -1,5 +1,6 @@
 ﻿Imports System.Data.Entity.Core.Common.EntitySql
 Imports System.Data.SqlClient
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerIn
     Public CAID As Integer
@@ -54,35 +55,30 @@ Public Class FrmCustomerIn
     '    End If
     'End Sub
     Private Sub cboName_TextChanged()
-        '(Item + Our) - IN
-        '        Dim Cust As String = "SELECT TOP (1)  S.AID,S.OAmt + ISNULL(SUM_Sale.TotalSale, 0) - ISNULL(SUM_Balance.TotalBalance, 0) AS Amt
-        'FROM TblCProfile AS S LEFT JOIN (SELECT  D.CID,SUM(((D.Price + D.Tax) - D.Discount) * D.Qty  - ((D.Price + D.Tax) - D.Discount) * D.RQty) AS TotalSale
-        '    FROM TblSale AS D  WHERE D.rKey = '" & RegKey & "'  and D.isFOC = 0  GROUP BY D.CID) AS SUM_Sale   ON SUM_Sale.CID = S.AID LEFT JOIN (SELECT  D1.CAID,
-        'SUM((D1.InAmt + D1.DisAmt + D1.InAmt_b) - (D1.OutAmt + D1.OutAmt_b)) AS TotalBalance  FROM TblBalance AS D1 WHERE D1.rKey = '" & RegKey & "'
-        '      AND D1.DliCashType != 'COD' GROUP BY D1.CAID) AS SUM_Balance  ON SUM_Balance.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = N'" & CAID & "';"
 
-        Dim c2 As String = "SELECT  S.AID, ( ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0)   + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)
-    ) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)    - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
-           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "'    GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = '" & CAID & "';"
-        If Me.Text = "Deli COD ရငွေ" Then 'D1.DliCashType != 'COD' ဒီ အကြောင်းအရာကိုပြန်စစ်ရန်
+        '        Dim c2 As String = "SELECT  S.AID, ( ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0)   + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)
+        '    ) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)    - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
+        '    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
+        '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
+        '    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "'    GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = '" & CAID & "';"
+        '        If Me.Text = "Deli COD ရငွေ" Then 'D1.DliCashType != 'COD' ဒီ အကြောင်းအရာကိုပြန်စစ်ရန်
 
-            c2 = "SELECT  S.AID, (ISNULL(S.OAmt,0) + ISNULL(SaleData.SaleAmt,0)  + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblDProfile AS S
-LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    FROM TblSale AS D    WHERE D.rKey ='" & RegKey & "' AND D.isFOC = 0    GROUP BY D.DliAID) SaleData ON SaleData.DliAID = S.AID LEFT JOIN (SELECT D1.DliAID,
-           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,
-           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
-) BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = '" & CAID & "';"
-
-        End If
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(c2, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Dim Amt As Double = ds.Tables("E").Rows(0).Item("Amt")
+        '            c2 = "SELECT  S.AID, (ISNULL(S.OAmt,0) + ISNULL(SaleData.SaleAmt,0)  + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblDProfile AS S
+        'LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
+        '    FROM TblSale AS D    WHERE D.rKey ='" & RegKey & "' AND D.isFOC = 0    GROUP BY D.DliAID) SaleData ON SaleData.DliAID = S.AID LEFT JOIN (SELECT D1.DliAID,
+        '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,
+        '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
+        '    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
+        ') BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = '" & CAID & "';"
+        Dim MeText As String = ConvertandSplit(Me.Text)
+        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/cboName_TextChanged/" & RegKey & "/" & CAID & "/" & MeText)
+        'End If
+        '    Dim ds As New DataSet
+        'Dim da As SqlDataAdapter
+        'da = New SqlDataAdapter(c2, conn)
+        'da.Fill(ds, "E")
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
                 txtAmtIn.Text = Tp(Amt)
                 Label6.Text = "စုစုပေါင်းရရန်ကျန်"
@@ -254,6 +250,7 @@ LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((
         DoAction()
     End Sub
     Private Sub DoAction()
+
         If txtCashAccount.Text = "" Then
             MsgBox("invalid your cash account!")
             Exit Sub
@@ -274,48 +271,96 @@ LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((
             MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
         End If
-
+        If TranAmt = 0 Then
+            MsgBox("Set the Cash Amount!")
+            Exit Sub
+        End If
         Dim abt As String = UnUsedRemove(cboAboutTitle.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
+
+
+
         Dim CustOrDli As String = "CAID"
         If Me.Text = "Deli COD ရငွေ" Then CustOrDli = "DliAID"
         Dim Disc As Double = ChangeNumber(txtDiscount.Text)
         'Dim OutAmt As Double = ChangeNumber(txtCash.Text)
         Dim q_clm As String = ""
         Dim q_data As String = ""
-        If TranAmt = 0 Then
-            MsgBox("Set the Cash Amount!")
-            Exit Sub
+
+
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("txtCashAccount") = txtCashAccount.Text
+        jsonObjectnew("cboCashBank") = cboCashBank.Text
+
+        jsonObjectnew("Amt") = Amt.ToString
+        jsonObjectnew("TranAmt") = TranAmt.ToString
+        jsonObjectnew("Disc") = Disc.ToString
+        jsonObjectnew("CAID") = CAID.ToString
+        jsonObjectnew("abt") = abt
+
+        jsonObjectnew("rmk") = rmk
+        jsonObjectnew("MeText") = Me.Text
+
+
+        jsonObjectnew("RegKey") = RegKey
+        jsonObjectnew("LoginStore") = LoginStore
+
+        jsonObjectnew("RegAcNo") = RegAcNo
+
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoAction", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+                Dim t As String = GetDoType()
+                Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
+                If Dr.Length = 0 Then
+                    Dim R As DataRow = ExpenseTitle_Table.NewRow
+                    R("Abt") = abt
+                    R("Type") = t
+                    ExpenseTitle_Table.Rows.InsertAt(R, 0)
+                End If
+                LoadAbt()
+                cboCashBank.SelectedIndex = 0
+                CAID = 0
+                CName = ""
+                txtClrs()
+
+                loadToday()
+            End If
+            MsgBox(responseDictnew("message").ToString)
         End If
 
-        If cboCashBank.Text <> "CASH" Then
-            q_clm = "InAmt_b"
-            q_data = "'" & TranAmt & "'"
-        Else
-            q_clm = "InAmt,DisAmt"
-            q_data = "'" & TranAmt & "','" & Disc & "'"
-        End If
-        Dim t As String = GetDoType()
-        Dim sq As String = "INSERT INTO TblBalance (VNo," & q_clm & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark," & CustOrDli & ",Title) values (" &
-  "N'Customer ဆီမှ'," & q_data & ",N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text & "',N'" & txtCashAccount.Text &
-"',N'" & t & "',N'" & rmk & "','" & CAID & "',N'" & Me.Text & "');"
-        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
-        If CreateTBL(sq) = True Then
-            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
-            If Dr.Length = 0 Then
-                Dim R As DataRow = ExpenseTitle_Table.NewRow
-                R("Abt") = abt
-                R("Type") = t
-                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-            End If
-            LoadAbt()
-            cboCashBank.SelectedIndex = 0
-            CAID = 0
-            CName = ""
-            txtClrs()
-            MsgBox("Save complete!")
-            loadToday()
-        End If
+
+
+
+        '        If cboCashBank.Text <> "CASH" Then
+        '            q_clm = "InAmt_b"
+        '            q_data = "'" & TranAmt & "'"
+        '        Else
+        '            q_clm = "InAmt,DisAmt"
+        '            q_data = "'" & TranAmt & "','" & Disc & "'"
+        '        End If
+        '        Dim t As String = GetDoType()
+        '        Dim sq As String = "INSERT INTO TblBalance (VNo," & q_clm & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark," & CustOrDli & ",Title) values (" &
+        '  "N'Customer ဆီမှ'," & q_data & ",N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text & "',N'" & txtCashAccount.Text &
+        '"',N'" & t & "',N'" & rmk & "','" & CAID & "',N'" & Me.Text & "');"
+        '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
+        '        If CreateTBL(sq) = True Then
+        '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
+        '            If Dr.Length = 0 Then
+        '                Dim R As DataRow = ExpenseTitle_Table.NewRow
+        '                R("Abt") = abt
+        '                R("Type") = t
+        '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
+        '            End If
+        '            LoadAbt()
+        '            cboCashBank.SelectedIndex = 0
+        '            CAID = 0
+        '            CName = ""
+        '            txtClrs()
+        '            MsgBox("Save complete!")
+        '            loadToday()
+        'End If
     End Sub
     Private Function GetDoType() As String
         Dim rtn As String = ""
