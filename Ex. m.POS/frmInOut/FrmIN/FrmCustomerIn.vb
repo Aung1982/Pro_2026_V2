@@ -142,18 +142,39 @@ Public Class FrmCustomerIn
             If aid <> "" Then
                 Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-                Dim dAmt As Double = cash
-                Dim cb As String = "CASH"
-                If bank > 0 Then
-                    cb = "BANK"
-                    dAmt = bank
+
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("aid") = aid
+                jsonObjectnew("cash") = cash.ToString
+                jsonObjectnew("bank") = bank.ToString
+
+
+                jsonObjectnew("MeText") = Me.Text
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+
+
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        loadToday()
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
                 End If
-                Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-                d = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
-                If CreateTBL(d) Then
-                    DgvRow.Rows.Remove(DgvRow.CurrentRow)
-                    MsgBox("Delete complete!")
-                End If
+                'Dim dAmt As Double = cash
+                'Dim cb As String = "CASH"
+                'If bank > 0 Then
+                '    cb = "BANK"
+                '    dAmt = bank
+                'End If
+                'Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
+                'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
+                'If CreateTBL(d) Then
+                '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
+                '    MsgBox("Delete complete!")
+                'End If
             End If
         Catch ex As Exception
 
@@ -165,27 +186,49 @@ Public Class FrmCustomerIn
             Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
             Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
             Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-            Dim cb As String = "CASH"
-            Dim qy_ As String = "InAmt"
+            'Dim cb As String = "CASH"
+            'Dim qy_ As String = "InAmt"
             If aid <> "" Then
                 With FrmEditInCashAccount
                     If bank > 0 Then
-                        cb = "BANK"
-                        qy_ = "InAmt_b"
+                        'cb = "BANK"
+                        'qy_ = "InAmt_b"
                         .txtAmt.Text = Tp(bank)
                     Else
                         .txtAmt.Text = Tp(cash)
                     End If
                     .ShowDialog()
                     Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
-                    Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
-                    ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
-                    If CreateTBL(ed_) Then
-                        loadToday()
-                        MsgBox("Update complete!")
-                        txtClrs()
-                        cboCashBank.SelectedText = 0
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("aid") = aid
+                    jsonObjectnew("cash") = cash.ToString
+                    jsonObjectnew("bank") = bank.ToString
+                    jsonObjectnew("eAmt") = eAmt.ToString
+
+                    jsonObjectnew("MeText") = Me.Text
+                    jsonObjectnew("RegAcNo") = RegAcNo
+                    jsonObjectnew("RegKey") = RegKey
+
+
+
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerIn", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            loadToday()
+                            txtClrs()
+                            cboCashBank.SelectedText = 0
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
                     End If
+                    'Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
+                    'ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
+                    'If CreateTBL(ed_) Then
+                    '    loadToday()
+                    '    MsgBox("Update complete!")
+                    '    txtClrs()
+                    '    cboCashBank.SelectedText = 0
+                    'End If
                 End With
             End If
         Catch ex As Exception
@@ -194,29 +237,33 @@ Public Class FrmCustomerIn
     End Sub
     Private Sub loadToday()
         Try
-            Dim Sq_ As String = "Select bankName,InAmt,InAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-                "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+
+            'Dim Sq_ As String = "Select bankName,InAmt,InAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
+            '    "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
+            Dim LDate As String = ConvertandSplit(LoginDate)
+            Dim st As String = ConvertandSplit(GetDoType())
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
             With DgvRow
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 4
                     .Columns(0).DataPropertyName = "bankName"
                     .Columns(1).DataPropertyName = "InAmt"
                     .Columns(2).DataPropertyName = "InAmt_b"
                     .Columns(3).DataPropertyName = "AID"
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r1 As Double = ds.Tables("E").Compute("SUM(InAmt)", "")
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(InAmt_b)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(InAmt)", "")
+                    Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "")
                     R("bankName") = "Total"
                     R("InAmt") = r1
                     R("InAmt_b") = r2
-                    ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    dt.Rows.Add(R)
+                    .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -284,8 +331,8 @@ Public Class FrmCustomerIn
         If Me.Text = "Deli COD ရငွေ" Then CustOrDli = "DliAID"
         Dim Disc As Double = ChangeNumber(txtDiscount.Text)
         'Dim OutAmt As Double = ChangeNumber(txtCash.Text)
-        Dim q_clm As String = ""
-        Dim q_data As String = ""
+        'Dim q_clm As String = ""
+        'Dim q_data As String = ""
 
 
         Dim jsonObjectnew As New JObject()
@@ -447,18 +494,25 @@ Public Class FrmCustomerIn
         Dim dte2 As String = txtEDate.Text
 
         'If txtSCName.Text <> "" Then
-        Dim qy As String = " Where S.rKey = '" & RegKey & "'"
-        'If cboStation.Text <> "" Then
-        qy = qy & " and S.Store = N'" & LoginStore & "'"
-        'End If
+        'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
+        ''If cboStation.Text <> "" Then
+        'qy = qy & " and S.Store = N'" & LoginStore & "'"
+        ''End If
         Dim isdli As Boolean = False
-        Dim sq_l As String = " and S.CID ='" & CAID & "'"
+        'Dim sq_l As String = " and S.CID ='" & CAID & "'"
         If Me.Text = "Deli COD ရငွေ" Then
             isdli = True
-            sq_l = " and S.DliAID = '" & CAID & "'"
+
         End If
         'FrmCustomerInPaidByVr.PaidByVoucher(qy & " and S.IDate BETWEEN '" & dte2 & "' AND '" & dte1 & "'" & sq_l, isdli)
-        FrmCustomerInPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte2 & "' AND '" & dte1 & "'" & sq_l
+        'FrmCustomerInPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte2 & "' AND '" & dte1 & "'" & sq_l
+        FrmCustomerInPaidByVr.sdte = dte2
+
+        FrmCustomerInPaidByVr.edte = dte1
+
+        FrmCustomerInPaidByVr.CID = CAID
+        FrmCustomerInPaidByVr.findString = "CustomerIn"
+        FrmCustomerInPaidByVr.MeText = Me.Text
         FrmCustomerInPaidByVr.findString_Deli = isdli
         FrmCustomerInPaidByVr.ShowDialog()
     End Sub

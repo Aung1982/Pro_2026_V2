@@ -409,6 +409,16 @@ Public Class FrmSupplierOut
         Dim sq_l As String = " and S.SID = '" & SAID & "'"
 
         FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
+
+        'FrmCustomerInPaidByVr.sdte = dte1
+
+        'FrmCustomerInPaidByVr.edte = dte2
+
+        'FrmCustomerInPaidByVr.CID = SAID
+        'FrmCustomerInPaidByVr.findString = "supplierout"
+        'FrmCustomerInPaidByVr.MeText = "nothing"
+        'FrmCustomerInPaidByVr.findString_Deli = False
+
         FrmSupplierOutPaidByVr.ShowDialog()
     End Sub
 End Class
