@@ -1,9 +1,11 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.Net.NetworkInformation
+Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
 Public Class FrmLogin
     Private myProcess As Process
+    'Private client As SignalRClient
     'Private myProcess_B As Process
     Private Sub KillPrvExe()
         Try
@@ -258,34 +260,21 @@ Public Class FrmLogin
         End If
     End Sub
 
+
     'Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-    '    Task.Run(Sub()
-    '                 Try
-    '                     Dim client As New SignalRClient()
-
-    '                     ' Start connection (blocking)
-    '                     client.StartAsync().GetAwaiter().GetResult()
-
-    '                     ' Join group
-    '                     client.JoinGroup(RegKey).GetAwaiter().GetResult()
-
-    '                     ' Send message
-    '                     client.SendMessage(RegKey, "Hello from VB client!").GetAwaiter().GetResult()
-
-    '                     ' UI update must be invoked
-    '                     Me.Invoke(Sub()
-    '                                   LoginDo()
-    '                               End Sub)
-
-    '                 Catch ex As Exception
-    '                     ' UI thread invoke for message box
-    '                     Me.Invoke(Sub()
-    '                                   MessageBox.Show("SignalR Error: " & ex.Message)
-    '                               End Sub)
-    '                 End Try
-    '             End Sub)
+    '    Try
+    '        Await SignalRClient.HubConnection.InvokeAsync("SendMessage", "ppk", "Update TblStore Set StartNum = StartNum + 1 where Store = '" & LoginStore & "';")
+    '    MessageBox.Show("Message sent successfully!")
+    '    Catch ex As Exception
+    '        MessageBox.Show("Send error: " & ex.Message)
+    '    End Try
+    '    LoginDo()
     'End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
+
+
+
         LoginDo()
     End Sub
 
@@ -321,6 +310,7 @@ Public Class FrmLogin
     'End Sub
 
     Private Sub FrmLogin_Load(sender As Object, e As EventArgs) Handles Me.Load
+
         LoadUserNameAndpwd()
         lblRegPhNo.Text = "Please call to register your shop
  " & Ln_PhNo

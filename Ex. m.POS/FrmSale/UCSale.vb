@@ -2,6 +2,7 @@
 Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.IO.Ports
+Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
 'Imports System.Windows
 
@@ -45,9 +46,15 @@ Public Class UCSale
     Public Shared Sale_Dis_ As Double = 0
     Public Shared Sale_Tax_ As Double = 0
     Public Shared Sale_Foc_ As Double = 0
+    Private client As SignalRClient
     Public Sub New()
         InitializeComponent()
         U = Me
+        client = New SignalRClient()
+
+        Task.Run(Async Function()
+                     Await client.InitConnection(RegAcNo)
+                 End Function)
     End Sub
 
     Private Sub DgvDesign(ByVal dgv As DataGridView)
@@ -2456,6 +2463,9 @@ Public Class UCSale
                 sale_Exp = 1
             End If
 
+            Task.Run(Async Function()
+                         Await client.HubConnection.InvokeAsync("SendMessage", RegAcNo, "Update TblStore Set StartNum = StartNum + 1")
+                     End Function)
             Online_Sale = Online_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Offline_Sale = Offline_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Dim CompleteStd As Boolean = False
