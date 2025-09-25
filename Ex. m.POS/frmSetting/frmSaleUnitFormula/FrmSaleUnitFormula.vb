@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmSaleUnitFormula
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -9,14 +10,16 @@ Public Class FrmSaleUnitFormula
     Public Sub LoadDgv()
         Try
             'pUName,sUName
-            Dim Sq As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty,rKey,AID From TblSaleUnit Where rKey = '" & RegKey & "'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq, conn)
-            da.Fill(ds, "E")
+            'Dim Sq As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty,rKey,AID From TblSaleUnit Where rKey = '" & RegKey & "'"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq, conn)
+            'da.Fill(ds, "E")
+            Dim dt As DataTable
+            dt = Api_DtTable("http://localhost:5244/api/Stock/LoadDgv_Sale_UnitFormula/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 12
                     .Columns(0).DataPropertyName = "Row"
@@ -31,10 +34,10 @@ Public Class FrmSaleUnitFormula
                     .Columns(9).DataPropertyName = "u4Name"
                     .Columns(10).DataPropertyName = "u4Qty"
                     .Columns(11).DataPropertyName = "AID"
-                    .DataSource = ds.Tables("E")
+                    .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If SrvCloud = "c" Then FillCopy_SqLite_FromDtTable("TblSaleUnit", ds.Tables("E"))
+                    If SrvCloud = "c" Then FillCopy_SqLite_FromDtTable("TblSaleUnit", dt)
                     'ReLoad_SaleUnit()
                 End If
             End With
@@ -106,21 +109,38 @@ Public Class FrmSaleUnitFormula
                 Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim AID_SqLite As Integer = 0
+                    Dim jsonObjectnew As New JObject()
                     Dim SName_ As String = DgvEdit.CurrentRow.Cells(2).Value.ToString
-                    Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where sUName = N'" & SName_ & "' and rKey = '" & RegKey & "'")
-                    If Chk_AID > 0 Then
-                        MsgBox("Already Used, Can't Delete!")
-                        Exit Sub
-                    Else
-                        AID_SqLite = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & SName_ & "' LIMIT 1")
+                    jsonObjectnew("Name_") = SName_
+                    jsonObjectnew("RegKey") = RegKey
+                    jsonObjectnew("AID_") = DgvEdit.CurrentRow.Cells(11).Value.ToString
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/Dele_Stock_PurchaseUnit_Chk_AID", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            AID_SqLite = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & SName_ & "' LIMIT 1")
+                            If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & AID_SqLite & "'")
+                            DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
                     End If
-                    If CreateTBL("Delete From TblSaleUnit where AID = '" & DgvEdit.CurrentRow.Cells(11).Value.ToString & "'") = True Then
-                        If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & AID_SqLite & "'")
-                        DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
-                        MsgBox("Delete Complete!")
-                    Else
-                        MsgBox("Delete Fails!")
-                    End If
+
+                    'Dim AID_SqLite As Integer = 0
+                    'Dim SName_ As String = DgvEdit.CurrentRow.Cells(2).Value.ToString
+                    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where sUName = N'" & SName_ & "' and rKey = '" & RegKey & "'")
+                    'If Chk_AID > 0 Then
+                    '    MsgBox("Already Used, Can't Delete!")
+                    '    Exit Sub
+                    'Else
+                    '    AID_SqLite = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & SName_ & "' LIMIT 1")
+                    'End If
+                    'If CreateTBL("Delete From TblSaleUnit where AID = '" & DgvEdit.CurrentRow.Cells(11).Value.ToString & "'") = True Then
+                    '    If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & AID_SqLite & "'")
+                    '    DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
+                    '    MsgBox("Delete Complete!")
+                    'Else
+                    '    MsgBox("Delete Fails!")
+                    'End If
                 End If
             End If
         Catch ex As Exception
@@ -184,11 +204,11 @@ Public Class FrmSaleUnitFormula
         If SrvCloud = "f" Then
             Dim da As SqlDataAdapter
             da = New SqlDataAdapter("Select UName From TblUnit where rKey = '" & RegKey & "'", conn)
-        da.Fill(ds, "A")
+            da.Fill(ds, "A")
         Else
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
-        da.Fill(ds, "A")
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
+            da.Fill(ds, "A")
         End If
 
         Dim R As DataRow = ds.Tables("A").NewRow

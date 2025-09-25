@@ -148,11 +148,11 @@ Public Class FrmFindStockItem
                     '    UCItemSetPrice.U.ReportSellByDate(Sq)
                     'End If
                     If SearchFrom = "1" Then
-                        If SrvCloud = "f" Then UCItemRegister.U.ReportSellByDate(Sq)
+                        'If SrvCloud = "f" Then UCItemRegister.U.ReportSellByDate(Sq)
                         UCItemRegister.U.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
                     ElseIf SearchFrom = "2" Then
 
-                        If SrvCloud = "f" Then UCItemSetPrice.U.ReportSellByDate(Sq)
+                        'If SrvCloud = "f" Then UCItemSetPrice.U.ReportSellByDate(Sq)
                         UCItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
 
                     End If

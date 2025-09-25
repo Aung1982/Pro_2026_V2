@@ -1242,53 +1242,53 @@ Public Class UCItemHistory
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-    Private Function GetTbl() As String
-        Dim Rnt As String = "" '"TblSale"
+    'Private Function GetTbl() As String
+    '    Dim Rnt As String = "" '"TblSale"
 
-        Dim Sq As String = ""
-        If cboStore.Text <> "" Then
-            Sq = Sq & " and Store = N'" & cboStore.Text & "'"
-        End If
+    '    Dim Sq As String = ""
+    '    If cboStore.Text <> "" Then
+    '        Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+    '    End If
 
-        Select Case cboType.Text
-            Case "အရောင်းပြန်ဝင်"
-                Dim SupName As String = "(Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID  and rKey = '" & RegKey & "') As SC_Name,"
-                Dim Stro As String = "Catg,duPriceName as UName,RQtyRcd,RDateRcd,Barcode,Barcode,0 as U_Std,0 as PPrice,AID,"
-                Dim Sq_ As String = "Select " & SupName & Stro & "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,(RQtyRcd) As Qt,(RQty * (Price - Discount)) as Total,Remark  as Rmk"
-                Sq_ = Sq_ & ",0 as pQty from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & "' and RDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order by AID"
-                Rnt = Sq_
-                'Dgv_Rpt.Columns(9).HeaderText = "ကျသင့်ငွေ (" & Std_Currency & ")"
-            Case "အဝယ်ပြန်ပို့"
-                Dim SupName As String = "(Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID and rKey = '" & RegKey & "')  As SC_Name,"
-                Dim P_Std As String = "(RQty * Price)  As Total,"
-                Dim P_StdF As String = "(RQty * FPrice)  As TotalF,"
-                Dim Stro As String = "Catg,UName,RQtyRcd,RDateRcd,Barcode,Barcode,0 as U_Std,0 as PPrice,AID,"
+    '    Select Case cboType.Text
+    '        Case "အရောင်းပြန်ဝင်"
+    '            Dim SupName As String = "(Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID  and rKey = '" & RegKey & "') As SC_Name,"
+    '            Dim Stro As String = "Catg,duPriceName as UName,RQtyRcd,RDateRcd,Barcode,Barcode,0 as U_Std,0 as PPrice,AID,"
+    '            Dim Sq_ As String = "Select " & SupName & Stro & "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,(RQtyRcd) As Qt,(RQty * (Price - Discount)) as Total,Remark  as Rmk"
+    '            Sq_ = Sq_ & ",0 as pQty from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & "' and RDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order by AID"
+    '            Rnt = Sq_
+    '            'Dgv_Rpt.Columns(9).HeaderText = "ကျသင့်ငွေ (" & Std_Currency & ")"
+    '        Case "အဝယ်ပြန်ပို့"
+    '            Dim SupName As String = "(Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID and rKey = '" & RegKey & "')  As SC_Name,"
+    '            Dim P_Std As String = "(RQty * Price)  As Total,"
+    '            Dim P_StdF As String = "(RQty * FPrice)  As TotalF,"
+    '            Dim Stro As String = "Catg,UName,RQtyRcd,RDateRcd,Barcode,Barcode,0 as U_Std,0 as PPrice,AID,"
 
-                Dim Sq_ As String = "Select " & SupName & Stro & P_Std & P_StdF & "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,(RQty) As Qt,rRemark as Rmk,0 as pQty"
-                Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & "' and RDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-                Rnt = Sq_
-            Case "အပြောင်းအရွှေ့"
-                Dim Sq_Tran As String = ""
-                If cboStore.Text <> "" Then
-                    Sq_Tran = Sq_Tran & " and FrmStore = N'" & cboStore.Text & "'"
-                End If
-                Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' as  VNo,Barcode,StockName,Catg,(UName) as Store,ROUND(Qty,5) as Qt,"
-                Sq_ = Sq_ & "FrmStore as SC_Name,ToStore as RDateRcd,(Remark) as RQtyRcd,(Qty * PPrice) as Total,0  as TotalF,Barcode,0 as U_Std,0 as PPrice,AID,0 as pQty From TblStockTranfer  Where rKey = '" &
-                    RegKey & "'" & Sq_Tran & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-                Rnt = Sq_
-            Case "အပျက်စာရင်း"
-                Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' As VNo,Barcode,StockName,Catg,(dQty) as Qt,"
-                Sq_ = Sq_ & "Store,(Qty * SPrice) As Total,(sUName) as SC_Name,(Remark) as RQtyRcd,0  As TotalF,U_Std,PPrice,AID,pQty From TblUsgDmg Where U_Std = 2 and rKey = '" &
-                    RegKey & "'" & Sq & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-                Rnt = Sq_
-            Case "ဆိုင်သုံးစာရင်း"
-                Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' As VNo,Barcode,StockName,Catg,(dQty) as Qt,"
-                Sq_ = Sq_ & "Store,(Qty * SPrice) As Total,(sUName) as SC_Name,(Remark) as RQtyRcd,0  As TotalF,U_Std,PPrice,AID,pQty From TblUsgDmg Where U_Std = 1 and rKey = '" &
-                    RegKey & "'" & Sq & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-                Rnt = Sq_
-        End Select
-        Sr_Type = cboDoType.Text
-        Return Rnt
-    End Function
+    '            Dim Sq_ As String = "Select " & SupName & Stro & P_Std & P_StdF & "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,(RQty) As Qt,rRemark as Rmk,0 as pQty"
+    '            Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & "' and RDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
+    '            Rnt = Sq_
+    '        Case "အပြောင်းအရွှေ့"
+    '            Dim Sq_Tran As String = ""
+    '            If cboStore.Text <> "" Then
+    '                Sq_Tran = Sq_Tran & " and FrmStore = N'" & cboStore.Text & "'"
+    '            End If
+    '            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' as  VNo,Barcode,StockName,Catg,(UName) as Store,ROUND(Qty,5) as Qt,"
+    '            Sq_ = Sq_ & "FrmStore as SC_Name,ToStore as RDateRcd,(Remark) as RQtyRcd,(Qty * PPrice) as Total,0  as TotalF,Barcode,0 as U_Std,0 as PPrice,AID,0 as pQty From TblStockTranfer  Where rKey = '" &
+    '                RegKey & "'" & Sq_Tran & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
+    '            Rnt = Sq_
+    '        Case "အပျက်စာရင်း"
+    '            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' As VNo,Barcode,StockName,Catg,(dQty) as Qt,"
+    '            Sq_ = Sq_ & "Store,(Qty * SPrice) As Total,(sUName) as SC_Name,(Remark) as RQtyRcd,0  As TotalF,U_Std,PPrice,AID,pQty From TblUsgDmg Where U_Std = 2 and rKey = '" &
+    '                RegKey & "'" & Sq & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
+    '            Rnt = Sq_
+    '        Case "ဆိုင်သုံးစာရင်း"
+    '            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' As VNo,Barcode,StockName,Catg,(dQty) as Qt,"
+    '            Sq_ = Sq_ & "Store,(Qty * SPrice) As Total,(sUName) as SC_Name,(Remark) as RQtyRcd,0  As TotalF,U_Std,PPrice,AID,pQty From TblUsgDmg Where U_Std = 1 and rKey = '" &
+    '                RegKey & "'" & Sq & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
+    '            Rnt = Sq_
+    '    End Select
+    '    Sr_Type = cboDoType.Text
+    '    Return Rnt
+    'End Function
 
 End Class

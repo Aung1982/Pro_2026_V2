@@ -72,7 +72,7 @@ Public Class FrmUpdateCatgBrdName
         jsonObjectnew("txtOName") = txtOName.Text
         jsonObjectnew("RegKey") = RegKey
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/Dele_Stock_PurchaseUnit_Chk_AID", jsonToSendnew)
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/doStore_UpdateCatgBdrName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 Task.Run(Async Function()
