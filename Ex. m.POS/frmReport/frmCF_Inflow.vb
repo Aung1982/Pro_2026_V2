@@ -1,6 +1,8 @@
 ﻿Imports System.Data.SqlClient
 
 Public Class frmCF_Inflow
+    Public InsMonth As Integer
+    Public InsYear As Integer
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -42,16 +44,16 @@ Public Class frmCF_Inflow
         Try
             Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
             If aid <> "" Then
-                Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-                Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-                Dim dAmt As Double = cash
-                Dim cb As String = "CASH"
-                If bank > 0 Then
-                    cb = "BANK"
-                    dAmt = bank
-                End If
+                'Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+                'Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+                'Dim dAmt As Double = cash
+                'Dim cb As String = "CASH"
+                'If bank > 0 Then
+                '    cb = "BANK"
+                '    dAmt = bank
+                'End If
                 Dim d As String = "Delete From TblCashBookSummary Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-                d = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
+                d = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'Title: " & DgvRow.CurrentRow.Cells(0).Value.ToString & "');"
                 If CreateTBL(d) Then
                     DgvRow.Rows.Remove(DgvRow.CurrentRow)
                     MsgBox("Delete complete!")
@@ -105,7 +107,7 @@ Public Class frmCF_Inflow
             'SELECT TOP (200) AID, IDate, Store, rKey, Description, Amt, Amt_b, TotalAmt, CreatedAt, Type, IOs, CF_InAmt, CF_OutAmt
             'From TblCashBookSummary
             Dim Sq_ As String = "Select Description,CF_InAmt,CF_OutAmt,AID From TblCashBookSummary Where rKey = '" & RegKey &
-                "' and Type = N'" & Me.Text & "' AND MONTH(IDate) = MONTH(getdate())"
+                "' and Type = N'" & Me.Text & "' AND MONTH(IDate) = '" & InsMonth & "' AND YEAR(IDate) ='" & InsYear & "'"
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
             da = New SqlDataAdapter(Sq_, conn)
@@ -164,8 +166,8 @@ Public Class frmCF_Inflow
         'SELECT TOP (200) AID, IDate, Store, rKey, Description, Amt, Amt_b, TotalAmt, CreatedAt, Type, IOs, CF_InAmt, CF_OutAmt
         'From TblCashBookSummary
 
-        Dim today As Date = Date.Today        ' လကုန်ရက်
-        Dim endOfMonth As Date = New DateTime(today.Year, today.Month, DateTime.DaysInMonth(today.Year, today.Month))
+        'Dim today As Date = Date.Today        ' လကုန်ရက်
+        Dim endOfMonth As Date = New DateTime(InsYear, InsMonth, DateTime.DaysInMonth(InsYear, InsMonth))
         Dim sq As String = "INSERT INTO TblCashBookSummary (IDate," & q_clm & ",Description,rKey,Store,Type) values ('" & endOfMonth & "','" &
   TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & Me.Text & "');"
         sq = sq & "INSERT INTO TblLog (Date,Action,Usr,rKey,Remark) values ('" & endOfMonth & "',N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'Amount: " & Tp(TranAmt) & "');"

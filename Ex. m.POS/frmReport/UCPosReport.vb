@@ -1,0 +1,1369 @@
+﻿Imports System.Data.SqlClient
+Imports System.Data.SQLite
+Imports System.Reflection.Emit
+
+Public Class UCPosReport
+    Public Shared U As UCPosReport
+    Public Shared Dgv_Sale As DataGridView
+    Public Shared DGV_SaleTaxDisTax As DataGridView
+    Public Shared Dgv_SaleBSelling As DataGridView
+    Public Shared Dgv_Purchase As DataGridView
+    'Public Shared Dgv_Stock As DataGridView
+    'Public Shared Dgv_Sale3 As DataGridView
+    Public Shared Dgv_Sale4 As DataGridView
+    Public Shared Dgv_Sale2 As DataGridView
+    Public Shared Dgv_Expired As DataGridView
+    Public Shared Dgv_Deli As DataGridView
+    Public Sub New()
+        InitializeComponent()
+        U = Me
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+        End With
+    End Sub
+    Private Sub UCPosReport_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+        DGVPurchase.Columns(9).HeaderText = "ဝယ်ဈေးနှုန်း (" & Std_Currency & ")"
+        DGVPurchase.Columns(12).HeaderText = "ကျသင့်ငွေ (" & Std_Currency & ")"
+        DGVPurchase.Columns(15).HeaderText = Std_Currency & " (ပေါက်ဈေး)"
+
+        DesignDGV(DGVSaleByItem)
+        DesignDGV(DGVSaleBSelling)
+        DesignDGV(DGVPurchase)
+        DesignDGV(DgvExpired)
+        DesignDGV(DGVSaleTaxDisTax)
+        'DesignDGV(DGVSale3)
+        DesignDGV(DGVSaleByTotal)
+        DesignDGV(DGVSaleByVou)
+        DesignDGV(DGVDeli)
+
+        Dgv_Purchase = Me.DGVPurchase
+        Dgv_Sale4 = Me.DGVSaleByTotal
+        Dgv_Sale2 = Me.DGVSaleByVou
+        Dgv_Sale = Me.DGVSaleByItem
+        Dgv_SaleBSelling = Me.DGVSaleBSelling
+        Dgv_Deli = Me.DGVDeli
+        DGV_SaleTaxDisTax = Me.DGVSaleTaxDisTax
+        Dgv_Expired = Me.DgvExpired
+
+        Dgv_Expired.Location = New Point(1, 144)
+        Dgv_Expired.Width = 1091
+        Dgv_Expired.Height = 465
+
+        DGV_SaleTaxDisTax.Location = New Point(1, 144)
+        DGV_SaleTaxDisTax.Width = 1091
+        DGV_SaleTaxDisTax.Height = 465
+
+        Dgv_Purchase.Location = New Point(1, 144)
+        Dgv_Purchase.Width = 1091
+        Dgv_Purchase.Height = 465
+
+        Dgv_Sale4.Location = New Point(1, 144)
+        Dgv_Sale4.Width = 1091
+        Dgv_Sale4.Height = 465
+
+        Dgv_Sale2.Location = New Point(1, 144)
+        Dgv_Sale2.Width = 1091
+        Dgv_Sale2.Height = 465
+
+        Dgv_Sale.Location = New Point(1, 144)
+        Dgv_Sale.Width = 1091
+        Dgv_Sale.Height = 465
+
+        Dgv_SaleBSelling.Location = New Point(1, 144)
+        Dgv_SaleBSelling.Width = 1091
+        Dgv_SaleBSelling.Height = 465
+
+        Dgv_Deli.Location = New Point(1, 136)
+        Dgv_Deli.Width = 1091
+        Dgv_Deli.Height = 474
+    End Sub
+
+    Public Sub LoadIni()
+        cboStore.DataSource = Store_Table
+        cboStore.DisplayMember = "Store"
+
+        cboSearch.DataSource = Nothing
+        cboRptType.SelectedIndex = 0
+
+        cboSType.SelectedIndex = 0
+        pnlDeli.Visible = False
+        IniVisivle()
+        Dgv_Sale.Visible = True
+        AddCombo()
+
+        PnlExpired.Visible = False
+        txtSDate.Visible = False
+        txtEDate.Visible = False
+        cboDate.Visible = True
+        cboDate.SelectedIndex = 0
+        SaleRptType()
+        cboStore.SelectedIndex = 1
+    End Sub
+
+
+    Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
+        If cboDate.Text = "Custom" Then
+            txtSDate.Visible = True
+            txtEDate.Visible = True
+            cboDate.Visible = False
+        Else
+            txtSDate.Visible = False
+            txtEDate.Visible = False
+            cboDate.Visible = True
+        End If
+    End Sub
+    Private Sub SaleRptType()
+        cboSType.Items.Clear()
+        cboSType.Items.Add("By item")
+        cboSType.Items.Add("By Voucher")
+        cboSType.Items.Add("By Date")
+        cboSType.Items.Add("By Total")
+    End Sub
+    Private Sub SaleRptType_Vr()
+        cboSType.Items.Clear()
+        cboSType.Items.Add("By item")
+        cboSType.Items.Add("By Voucher")
+        cboSType.Items.Add("By Date")
+    End Sub
+    Private Sub cboDoType_DropDownClosed(sender As Object, e As EventArgs) Handles cboDoType.DropDownClosed
+        SaleRptType()
+        pnlDeli.Visible = False
+        cboSearch.Visible = True
+        If cboRptType.Text = "အရောင်းစာရင်း" Then
+            cboSType.Visible = True
+        Else
+            cboSType.Visible = False
+        End If
+
+        Dim qyLite As String = ""
+        If cboStore.Text <> "" Then
+            qyLite = " Where Store = '" & cboStore.Text & "'"
+        End If
+        Select Case cboDoType.Text
+            Case "Delivery"
+                IniVisivle()
+                Dgv_Deli.Visible = True
+                pnlDeli.Visible = True
+                cboSearch.Visible = False
+                cboSType.Visible = False
+                '"ဆိုင်အလိုက်"
+            Case "ကုန်ပစ္စည်းအမည်"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select StockName From TblStock " & qyLite & " Group By StockName", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("StockName") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("A")
+                cboSearch.DisplayMember = "StockName"
+            Case "Barcode"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & " Group By Barcode", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("Barcode") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("A")
+                cboSearch.DisplayMember = "Barcode"
+            Case "အမျိုးအစား"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("Catg") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("A")
+                cboSearch.DisplayMember = "Catg"
+            Case "အမျိုးအစားခွဲ"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select SubCatg From TblSubCatg", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("SubCatg") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("A")
+                cboSearch.DisplayMember = "SubCatg"
+            Case "Brand"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select BrdnName From TblBrdnName", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("BrdnName") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("A")
+                cboSearch.DisplayMember = "BrdnName"
+            Case "Cash Account အလိုက်"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select CashAccount From TblCashAccount", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("CashAccount") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("A")
+                cboSearch.DisplayMember = "CashAccount"
+            Case "Customer Name"
+                SaleRptType_Vr()
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
+                da.Fill(ds, "E")
+                Dim R As DataRow = ds.Tables("E").NewRow
+                R("CName") = ""
+                ds.Tables("E").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("E")
+                cboSearch.DisplayMember = "CName"
+            Case "အရောင်းဝန်ထမ်း တစ်ဦးချင်း"
+                Dim qry As String = "Select Staff From TblStaff"
+                Dim ds As New DataSet
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                Dim R As DataRow = ds.Tables("E").NewRow
+                R("Staff") = ""
+                ds.Tables("E").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("E")
+                cboSearch.DisplayMember = "Staff"
+            Case "ဒေသအလိုက်ရောင်းအား"
+                '"Select  name From tbltownship where dvi_name = N'" & cboDivision.Text & "'"
+                Dim qry As String = "Select  name From tbltownship where dvi_name <> ''"
+                Dim ds As New DataSet
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                Dim R As DataRow = ds.Tables("E").NewRow
+                R("name") = ""
+                ds.Tables("E").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("E")
+                cboSearch.DisplayMember = "name"
+            Case "FOC",
+                   "Discount များ",
+             "Taxes များ", "ဘောက်ချာနံပါတ်"
+                cboSearch.DataSource = Nothing
+                SaleRptType_Vr()
+            Case "အရောင်းဝန်ထမ်း နှိုင်းယှဉ်ချက်"
+
+            Case "လက်ငင်းအရောင်း",
+             "အကြွေးရောင်း",
+             "လက်လီအရောင်း",
+             "လက်ကားစုစုပေါင်းအရောင်း",
+             "လအလိုက်ရောင်းအား",
+             "နှစ်အလိုက်ရောင်းအား",
+             "အရောင်းကောင်းဆုံး ကုန်ပစ္စည်းများ",
+                 "အရောင်းထိုင်းသော ကုန်ပစ္စည်းများ"
+                cboSearch.DataSource = Nothing
+            Case "အမြတ်အများဆုံး ကုန်ပစ္စည်းများ"
+                Dim qry As String = "Select Staff From TblStaff Where Staff = 'xxbfjasdasdadsadaadas'"
+                Dim ds As New DataSet
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                Dim R As DataRow = ds.Tables("E").NewRow
+                R("Staff") = "FIFO"
+                ds.Tables("E").Rows.InsertAt(R, 0)
+                '@@@@
+                Dim R1 As DataRow = ds.Tables("E").NewRow
+                R1("Staff") = "Last Price"
+                ds.Tables("E").Rows.InsertAt(R1, 0)
+                '@@@@
+                Dim R2 As DataRow = ds.Tables("E").NewRow
+                R2("Staff") = "Average"
+                ds.Tables("E").Rows.InsertAt(R2, 0)
+                '@@@@ "FIFO","Last Price""Average"
+                cboSearch.DataSource = ds.Tables("E")
+                cboSearch.DisplayMember = "Staff"
+                cboSearch.SelectedIndex = 0
+        End Select
+        cboSType.SelectedIndex = 0
+    End Sub
+    Private Sub cboSType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSType.DropDownClosed
+        Select Case cboSType.Text
+            Case "By Item"
+                IniVisivle()
+                Dgv_Sale.Visible = True
+            Case "By Voucher"
+                '@SDate, @EDate,@rKey,@Store, @Counter,@VNo,@CName,@Staff,@Town,@isCrdSale,@SaleType
+                IniVisivle()
+                Dgv_Sale2.Visible = True
+            Case "By Date"
+            Case "By Total"
+                IniVisivle()
+                Dgv_Sale4.Visible = True
+        End Select
+    End Sub
+    Private Sub IniVisivle()
+        Dgv_Purchase.Visible = False
+        Dgv_Sale4.Visible = False
+        Dgv_Sale2.Visible = False
+        Dgv_Sale.Visible = False
+        Dgv_SaleBSelling.Visible = False
+        Dgv_Deli.Visible = False
+        DGV_SaleTaxDisTax.Visible = False
+        Dgv_Expired.Visible = False
+        'pnlDeli.Visible = False
+    End Sub
+
+    Public Sub AddCombo()
+        cboDoType.Items.Clear()
+        cboDoType.Items.Add("")
+        cboDoType.Items.Add("ကုန်ပစ္စည်းအမည်")
+        cboDoType.Items.Add("Barcode")
+        cboDoType.Items.Add("အမျိုးအစား")
+        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        cboDoType.Items.Add("Brand")
+        cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
+        cboDoType.Items.Add("Cash Account အလိုက်")
+        cboDoType.Items.Add("Customer Name")
+        cboDoType.Items.Add("အရောင်းဝန်ထမ်း တစ်ဦးချင်း")
+        cboDoType.Items.Add("အရောင်းဝန်ထမ်း နှိုင်းယှဉ်ချက်")
+        cboDoType.Items.Add("လက်ငင်းအရောင်း")
+        cboDoType.Items.Add("အကြွေးရောင်း")
+        cboDoType.Items.Add("လက်လီအရောင်း")
+        cboDoType.Items.Add("လက်ကားစုစုပေါင်းအရောင်း")
+        cboDoType.Items.Add("FOC")
+        cboDoType.Items.Add("လအလိုက်ရောင်းအား")
+        cboDoType.Items.Add("နှစ်အလိုက်ရောင်းအား")
+        cboDoType.Items.Add("ဒေသအလိုက်ရောင်းအား")
+        cboDoType.Items.Add("Discount များ")
+        cboDoType.Items.Add("Taxes များ")
+        cboDoType.Items.Add("အရောင်းကောင်းဆုံး ကုန်ပစ္စည်းများ")
+        cboDoType.Items.Add("အရောင်းထိုင်းသော ကုန်ပစ္စည်းများ")
+        cboDoType.Items.Add("အမြတ်အများဆုံး ကုန်ပစ္စည်းများ")
+        If is_Delivery Then cboDoType.Items.Add("Delivery")
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        Select Case cboRptType.Text
+            Case "အရောင်းစာရင်း"
+                SaleRpt()
+            Case "အဝယ်စာရင်း"
+                PurchaseRpt()
+            Case "လက်ကျန်စာရင်း"
+
+            Case "Expired Stock"
+                ReportExpired()
+        End Select
+    End Sub
+    Public Sub ReportExpired()
+        Try
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            Dim val As String = ""
+            Dim bDay As Integer = ChangeNumber(txtbfDay.Text)
+            If bDay > 0 Then
+                Dim chkDt As Date = Today.AddDays(bDay)
+                'Sq = Sq & " and S.ExpDate <= '" & chkDt & "'"
+                val = chkDt.ToString("yyyy-MM-dd")
+                'Else
+                '    If chkAllExpStock.Checked = True Then
+                '        Sq = Sq & " and CAST(S.ExpDate AS DATE) < CAST(GETDATE() AS DATE)"
+                '    End If
+            End If
+
+            Dim dt As DataTable = sp_ReportExpired_dt(val, Sq)
+            '            Dim dt As DataTable
+            '            Dim qry As String = "SELECT ROW_NUMBER() OVER (ORDER BY S.SName ASC) AS Row,S.SName,ROUND(S.Qty, 5) AS Qty,ROUND(S.Price * ROUND(S.Qty, 5), 2) AS Amt,
+            '    S.Store,D.StockName,D.UName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10), S.ExpDate, 103) END AS ExpDate FROM TblPurchasePrice AS S
+            'LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store = D.Store " + v1
+            '            Dim da As SqlDataAdapter
+            '            Dim ds As New DataSet
+            '            da = New SqlDataAdapter(qry, conn)
+            '            da.Fill(ds, "E")
+            '            dt = ds.Tables("E")
+            With Dgv_Expired
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 7
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "SName"
+                    .Columns(2).DataPropertyName = "StockName"
+                    .Columns(3).DataPropertyName = "Qty"
+                    .Columns(4).DataPropertyName = "UName"
+                    .Columns(5).DataPropertyName = "ExpDate"
+                    .Columns(6).DataPropertyName = "Store"
+
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(Qty)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Amt)", "")
+                    R("StockName") = "Total"
+                    R("Qty") = Math.Round(r1, 2)
+                    'R("Amt") = Math.Round(r2, 2)
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    'lblTotalQty.Text = Tp(CStr(r1))
+                    lblTotal.Text = Tp(CStr(r2))
+                    'lblTotalQty.Visible = True
+                    'Label2.Visible = True
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Sub PurchaseRpt()
+        Dim Sdt As String = ""
+        Dim Edt As String = ""
+        Select Case cboDate.Text
+            Case "Today"
+                Sdt = Today.ToString("yyyy-MM-dd")
+                Edt = Today.ToString("yyyy-MM-dd")
+            Case "This Week"
+                Dim today As Date = Date.Today
+                ' Sunday = 0, Monday = 1, ... Saturday = 6
+                Dim dow As Integer = CInt(today.DayOfWeek)
+                Dim offset As Integer = If(dow = 0, -6, (1 - dow))
+                Dim startOfWeek As Date = today.AddDays(offset)
+                Dim endOfWeek As Date = startOfWeek.AddDays(6)
+                ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
+                Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
+                Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
+                If startOfWeek < firstDayOfMonth Then
+                    startOfWeek = firstDayOfMonth
+                End If
+                If endOfWeek > lastDayOfMonth Then
+                    endOfWeek = lastDayOfMonth
+                End If
+                Sdt = startOfWeek.ToString("MM/dd/yyyy")
+                Edt = endOfWeek.ToString("MM/dd/yyyy")
+            Case "This Month"
+                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                Sdt = mth.ToString("yyyy-MM-dd")
+                Edt = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
+            Case "Custom"
+                Sdt = txtSDate.Value.ToString("yyyy-MM-dd")
+                Edt = txtEDate.Value.ToString("yyyy-MM-dd")
+        End Select
+        Dim p_ As String = ""
+        Dim v_ As String = ""
+        If cboSearch.Text <> "" Then v_ = cboSearch.Text
+        Select Case cboDoType.Text
+            Case "ကုန်ပစ္စည်းအမည်"
+                p_ = "@StockName"
+            Case "Barcode"
+                p_ = "@Barcode"
+            Case "အမျိုးအစား"
+                p_ = "@Catg"
+            Case "အမျိုးအစားခွဲ"
+                p_ = "@SubCatg"
+            Case "Brand"
+                p_ = "@BrdnName"
+            Case "ဘောက်ချာနံပါတ်"
+                p_ = "@VNo"
+            Case "Cash Account အလိုက်"
+                p_ = "@Counter"
+            Case "Supplier Name"
+                p_ = "@SName"
+            Case "လက်ငင်းအဝယ်"
+                p_ = "@isCreditPurchase"
+                v_ = "0"
+            Case "အကြွေးအဝယ်"
+                p_ = "@isCreditPurchase"
+                v_ = "1"
+            Case "FOC"
+                p_ = "@isFOC"
+                v_ = "1"
+            Case "Discount များ"
+                p_ = "@isDis"
+                v_ = "1"
+            Case "Consigment"
+                p_ = "@isConsig"
+                v_ = "1"
+            Case "စာရင်းဖွင့်ကုန်ပစ္စည်း"
+                Dim d1 As Date = New Date(1990, 1, 1)
+                Sdt = d1.ToString("yyyy-MM-dd")
+                Edt = Today.ToString("yyyy-MM-dd")
+
+                p_ = "@isOpening"
+                v_ = "1"
+            Case "လအလိုက်ရောင်းအား"
+            Case "နှစ်အလိုက်ရောင်းအား"
+
+        End Select
+        ReportPurchase(p_, v_, Sdt, Edt)
+    End Sub
+    Private Sub SaleRpt()
+        Dim Sdt As String = ""
+        Dim Edt As String = ""
+        Select Case cboDate.Text
+            Case "Today"
+                Sdt = Today.ToString("yyyy-MM-dd")
+                Edt = Today.ToString("yyyy-MM-dd")
+            Case "This Week"
+                Dim today As Date = Date.Today
+                ' Sunday = 0, Monday = 1, ... Saturday = 6
+                Dim dow As Integer = CInt(today.DayOfWeek)
+                Dim offset As Integer = If(dow = 0, -6, (1 - dow))
+                Dim startOfWeek As Date = today.AddDays(offset)
+                Dim endOfWeek As Date = startOfWeek.AddDays(6)
+                ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
+                Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
+                Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
+                If startOfWeek < firstDayOfMonth Then
+                    startOfWeek = firstDayOfMonth
+                End If
+                If endOfWeek > lastDayOfMonth Then
+                    endOfWeek = lastDayOfMonth
+                End If
+                Sdt = startOfWeek.ToString("MM/dd/yyyy")
+                Edt = endOfWeek.ToString("MM/dd/yyyy")
+            Case "This Month"
+                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                Sdt = mth.ToString("yyyy-MM-dd")
+                Edt = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
+            Case "Custom"
+                Sdt = txtSDate.Value.ToString("yyyy-MM-dd")
+                Edt = txtEDate.Value.ToString("yyyy-MM-dd")
+        End Select
+
+        If cboSType.Text = "" Then
+            MsgBox("အချက်အလက်ပြည့်စုံစွာထည့်ပါ")
+            Exit Sub
+        End If
+
+        Me.Cursor = Cursors.WaitCursor
+        Dim Sq As String = " and S.rKey = '" & RegKey & "'"
+        If cboStore.Text <> "" Then
+            Sq = Sq & " and S.Store = N'" & cboStore.Text & "'"
+        End If
+        Dim p_ As String = ""
+        Dim v_ As String = ""
+        If cboSearch.Text <> "" Then v_ = cboSearch.Text
+        Select Case cboDoType.Text
+            Case "Delivery"
+                IniVisivle()
+                Dgv_Deli.Visible = True
+                ReportSell_ByDelivery(Sdt, Edt)
+                'UCRptOut.U.Do_Dgv = "Deli"
+                Exit Sub
+                '"ဆိုင်အလိုက်" StockName,Barcode,Catg,SubCatg,BrdnName,Counter
+            Case "ကုန်ပစ္စည်းအမည်"
+                p_ = "@StockName"
+            Case "Barcode"
+                p_ = "@Barcode"
+            Case "အမျိုးအစား"
+                p_ = "@Catg"
+            Case "အမျိုးအစားခွဲ"
+                p_ = "@SubCatg"
+            Case "Brand"
+                p_ = "@BrdnName"
+            Case "ဘောက်ချာနံပါတ်"
+                p_ = "@VNo"
+            Case "Cash Account အလိုက်"
+                p_ = "@Counter"
+            Case "Customer Name"
+                p_ = "@CName"
+            Case "အရောင်းဝန်ထမ်း တစ်ဦးချင်း"
+                p_ = "@Staff"
+            Case "ဒေသအလိုက်ရောင်းအား"
+                p_ = "@Town"
+            Case "လက်ငင်းအရောင်း"
+                p_ = "@isCrdSale"
+                v_ = "0"
+            Case "အကြွေးရောင်း"
+                p_ = "@isCrdSale"
+                v_ = "1"
+            Case "လက်လီအရောင်း"
+                p_ = "@SaleType"
+                v_ = "လက်လီ"
+            Case "လက်ကားစုစုပေါင်းအရောင်း"
+                p_ = "@SaleType2"
+                v_ = "လက်လီ"
+            Case "FOC"
+                IniVisivle()
+                v_ = "FOC"
+            Case "Discount များ"
+                IniVisivle()
+                v_ = "Dis"
+            Case "Taxes များ"
+                IniVisivle()
+                v_ = "Tax"
+            Case "အရောင်းဝန်ထမ်း နှိုင်းယှဉ်ချက်"
+            Case "လအလိုက်ရောင်းအား"
+            Case "နှစ်အလိုက်ရောင်းအား"
+            Case "အရောင်းကောင်းဆုံး ကုန်ပစ္စည်းများ"
+                IniVisivle()
+                Dgv_SaleBSelling.Visible = True
+                ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Qty DESC", "FifoPrice")
+                Exit Sub
+            Case "အရောင်းထိုင်းသော ကုန်ပစ္စည်းများ"
+                IniVisivle()
+                Dgv_SaleBSelling.Visible = True
+                ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Qty ASC", "FifoPrice")
+                Exit Sub
+            Case "အမြတ်အများဆုံး ကုန်ပစ္စည်းများ"
+                IniVisivle()
+                Dgv_SaleBSelling.Visible = True
+                Dim b As String = "FifoPrice"
+                Select Case cboDoType.Text
+                    Case "Last Price"
+                        b = "PPriceLP"
+                    Case "Average"
+                        b = "PPrice"
+                End Select
+                ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Amt DESC", b)
+                Exit Sub
+        End Select
+
+        Select Case cboSType.Text
+            Case "By item"
+                If cboDoType.Text = "FOC" Or cboDoType.Text = "Discount များ" Or cboDoType.Text = "Taxes များ" Then
+                    DGV_SaleTaxDisTax.Visible = True
+                    ReportSell_ByItem_FocTax_Dis(v_, Sdt, Edt)
+                Else
+                    ReportSell_ByItem(p_, v_, Sdt, Edt)
+                End If
+            Case "By Voucher"
+                IniVisivle()
+                Dgv_Sale2.Visible = True
+                ReportSell_ByVoucher(p_, v_, Sdt, Edt)
+           '@SDate, @EDate,@rKey,@Store, @Counter,@VNo,@CName,@Staff,@Town,@isCrdSale,@SaleType
+            Case "By Date"
+                IniVisivle()
+                Dgv_Sale2.Visible = True
+                ReportSell_ByDate(p_, v_, Sdt, Edt)
+            Case "By Total"
+                IniVisivle()
+                Dgv_Sale4.Visible = True
+                ReportSell_ByTotal(p_, v_, Sdt, Edt)
+        End Select
+        cboDate.SelectedIndex = 0
+    End Sub
+    Public Sub ReportSell_ByItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+        Try
+            '        Dim N_q As String = "SELECT CASE WHEN ISNULL(S.Barcode,'') <> '' THEN S.duPriceName ELSE '' END AS duPName,
+            'COALESCE(C.CName,'') + ', ' + COALESCE(S.Town,'') + ',' + COALESCE(S.Division,'') AS CName,S.Counter,S.Cashier,
+            'ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.Barcode,(S.StockName + CASE WHEN S.isFOC = 1 THEN ' #(FOC)' ELSE '' END) AS StockName,
+            'S.Store, S.IDate,S.VNo,S.Qty,S.Price,ROUND((S.Qty * ((S.Price + S.Tax) - S.Discount)),2) AS Total,S.dQty,ROUND((S.Qty * S.Discount),2) AS DisTotal,
+            'ROUND((S.Qty * S.Tax),2) AS TaxTotal,S.Catg,S.SaleType,CONVERT(VARCHAR(10), S.ExpDate, 103) AS ExpDate,S.Staff,
+            'CASE WHEN S.isFOC = 1 THEN (S.Price * S.Qty) ELSE 0 END AS FOC FROM TblSale AS S OUTER APPLY ( SELECT TOP(1) D1.CName
+            'FROM TblCProfile AS D1 WHERE D1.AID = S.CID) AS C " + dt_f + v1 + " and Qty <> 0  Order By AID ASC"
+
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = sp_ReportSaleByItem_dt(d1, d2, para, vlue, Sq)
+            With Dgv_Sale
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 17
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "Barcode"
+                    .Columns(4).DataPropertyName = "StockName"
+                    .Columns(5).DataPropertyName = "Catg"
+                    .Columns(6).DataPropertyName = "dQty"
+                    .Columns(7).DataPropertyName = "duPName"
+                    .Columns(8).DataPropertyName = "Price"
+                    .Columns(9).DataPropertyName = "Total"
+                    .Columns(10).DataPropertyName = "ExpDate"
+                    .Columns(11).DataPropertyName = "SaleType"
+                    .Columns(12).DataPropertyName = "Store"
+                    .Columns(13).DataPropertyName = "CName"
+                    .Columns(14).DataPropertyName = "Counter"
+                    .Columns(15).DataPropertyName = "Cashier"
+                    .Columns(16).DataPropertyName = "Staff"
+                    'Refund Amount တွေ ဖေါ်ပြပေးရန်လို
+                    .Columns(11).Visible = is_ExpiredUsed
+                    Dim R As DataRow = dt.NewRow
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim fo As Double = dt.Compute("SUM(FOC)", "")
+                    R("duPName") = "#FOC " & fo
+                    R("Catg") = "Total (-FOC)"
+                    R("Total") = r2 - fo
+                    R("FOC") = fo
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    lblBalanceC.Visible = False
+                    lblCury.Visible = False
+                    lblTotal.Text = Tp(CStr(r2))
+
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Public Sub ReportSell_ByItem_FocTax_Dis(ByVal para As String, ByVal d1 As String, ByVal d2 As String)
+        Try
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = sp_ReportSaleByItem_FocDisTax_dt(d1, d2, Sq, para)
+            With DGV_SaleTaxDisTax
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 8
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "Barcode"
+                    .Columns(4).DataPropertyName = "StockName"
+                    .Columns(5).DataPropertyName = "dQty"
+                    .Columns(6).DataPropertyName = "Total"
+                    .Columns(7).DataPropertyName = "Store"
+                    .Columns(6).HeaderText = "Total " & para
+                    Dim R As DataRow = dt.NewRow
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    R("StockName") = "Total"
+                    R("Total") = r2
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    lblBalanceC.Visible = False
+                    lblCury.Visible = False
+                    lblTotal.Text = Tp(CStr(r2))
+
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Public Sub ReportSell_BSelItm(ByVal dt_f As String, ByVal v1 As String, ByVal Ord As String, ByVal pPrice As String)
+        Try
+            ' "FIFO","Last Price""Average"
+
+            Dim dt As DataTable
+            Dim sq As String = "Select ROW_NUMBER() OVER(ORDER BY Sum(Qty) ASC) AS Row,Max(Barcode) As Barcode,Store,Max(StockName) As StockName," &
+             "Max(sUName) As sUName,Max(Catg) As Catg,Max(UName) As UName,Sum(pQty) As Qty,Sum(   ((Price - Discount + Tax) - " & pPrice & ") *  Qty) as Amt,'' as suQty  From TblSale " &
+          dt_f & v1 & " And (Barcode Is Not NULL) And (Barcode <> '') and Qty <> 0  Group By Barcode,Store"
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(sq, conn)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            With Dgv_SaleBSelling
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 7
+                    For j As Integer = 0 To dt.Rows.Count - 1
+                        With dt.Rows(j)
+                            Dim CalDta As String = Cal_USaleUnit_Sqlite(.Item("Qty"), .Item("sUName").ToString)
+                            .Item("suQty") = CalDta
+                        End With
+                    Next
+
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "Barcode"
+                    .Columns(2).DataPropertyName = "StockName"
+                    .Columns(3).DataPropertyName = "Catg"
+                    .Columns(4).DataPropertyName = "Qty"
+                    .Columns(5).DataPropertyName = "UName"
+                    .Columns(6).DataPropertyName = "Store"
+
+                    dt.DefaultView.Sort = Ord
+                    .DataSource = dt 'ds.Tables("E")
+                    Dim r1 As Double = dt.Compute("SUM(Qty)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Amt)", "")
+
+                    For P As Integer = 0 To .Rows.Count - 1
+                        .Rows(P).Cells(0).Value = P + 1
+                    Next
+
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    'lblTotalQty.Text = CStr(r1)
+                    'lblTotalQty.Visible = False
+                    'Label2.Visible = False
+                    'lblTotal.Text = CStr(r2)
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Public Sub ReportSell_ByVoucher(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+        Try
+            '            Dim n_ As String = "SELECT    ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,ISNULL(J.CName, '') AS CName,
+            '    MIN(S.IDate) AS IDate,MIN(S.Store) AS Store,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
+            '    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * (S.Price + S.Tax - S.Discount)), 2) AS Total,
+            '    S.VNo FROM TblSale AS S LEFT JOIN TblCProfile AS J ON J.rKey = S.rKey  AND J.AID = S.CID " + dt_f + v1 + " AND S.Qty <> 0   AND S.isReturn = 0
+            'GROUP BY S.VNo, S.rKey, J.CName;"
+            Dgv_Sale2.Columns(2).Visible = True
+            Dgv_Sale2.Columns(8).Visible = True
+
+            Dgv_Sale2.Columns(3).Visible = False
+            Dgv_Sale2.Columns(4).Visible = False
+            Dgv_Sale2.Columns(5).Visible = False
+            Dgv_Sale2.Columns(6).Visible = False
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByVoucher")
+            With Dgv_Sale2
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 9
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "DisTotal"
+                    .Columns(4).DataPropertyName = "TaxTotal"
+                    .Columns(5).DataPropertyName = "Total"
+                    .Columns(6).DataPropertyName = "FOC"
+                    .Columns(7).DataPropertyName = "Store"
+                    .Columns(8).DataPropertyName = "CName"
+
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(TaxTotal)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
+                    Dim r4 As Double = dt.Compute("SUM(FOC)", "")
+                    R("VNo") = "Total"
+                    R("TaxTotal") = r1
+                    R("Total") = r2
+                    R("DisTotal") = r3
+                    R("FOC") = r4
+
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+
+                    Select Case cboDoType.Text
+                        Case "FOC"
+                            Dgv_Sale2.Columns(6).Visible = True
+                            lblTotal.Text = Tp(r4)
+                        Case "Discount များ"
+                            Dgv_Sale2.Columns(3).Visible = True
+                            lblTotal.Text = Tp(r3)
+                        Case "Taxes များ"
+                            Dgv_Sale2.Columns(4).Visible = True
+                            lblTotal.Text = Tp(r1)
+                        Case Else
+                            Dgv_Sale2.Columns(5).Visible = True
+                            lblTotal.Text = Tp(r2)
+                    End Select
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Public Sub ReportSell_ByDate(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+        Try
+            '            Dim n_ As String = "SELECT    ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,ISNULL(J.CName, '') AS CName,
+            '    MIN(S.IDate) AS IDate,MIN(S.Store) AS Store,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
+            '    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * (S.Price + S.Tax - S.Discount)), 2) AS Total,
+            '    S.VNo FROM TblSale AS S LEFT JOIN TblCProfile AS J ON J.rKey = S.rKey  AND J.AID = S.CID " + dt_f + v1 + " AND S.Qty <> 0   AND S.isReturn = 0
+            'GROUP BY S.VNo, S.rKey, J.CName;"
+            Dgv_Sale2.Columns(2).Visible = False
+            Dgv_Sale2.Columns(8).Visible = False
+
+            Dgv_Sale2.Columns(3).Visible = False
+            Dgv_Sale2.Columns(4).Visible = False
+            Dgv_Sale2.Columns(5).Visible = False
+            Dgv_Sale2.Columns(6).Visible = False
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByDate")
+            With Dgv_Sale2
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 9
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    '.Columns(2).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "DisTotal"
+                    .Columns(4).DataPropertyName = "TaxTotal"
+                    .Columns(5).DataPropertyName = "Total"
+                    .Columns(6).DataPropertyName = "FOC"
+                    .Columns(7).DataPropertyName = "Store"
+                    '.Columns(8).DataPropertyName = "CName"
+
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(TaxTotal)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
+                    Dim r4 As Double = dt.Compute("SUM(FOC)", "")
+                    'R("IDate") = "Total"
+                    R("TaxTotal") = r1
+                    R("Total") = r2
+                    R("DisTotal") = r3
+                    R("FOC") = r4
+
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+
+                    Select Case cboDoType.Text
+                        Case "FOC"
+                            Dgv_Sale2.Columns(6).Visible = True
+                            lblTotal.Text = Tp(r4)
+                        Case "Discount များ"
+                            Dgv_Sale2.Columns(3).Visible = True
+                            lblTotal.Text = Tp(r3)
+                        Case "Taxes များ"
+                            Dgv_Sale2.Columns(4).Visible = True
+                            lblTotal.Text = Tp(r1)
+                        Case Else
+                            Dgv_Sale2.Columns(5).Visible = True
+                            lblTotal.Text = Tp(r2)
+                    End Select
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Public Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+        Try
+            '            Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
+            '    ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
+            '    ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
+            '    '' AS SaleQty,'' AS StockQty FROM TblSale AS S OUTER APPLY (SELECT TOP 1 D1.sUName  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
+            '    ORDER BY D1.AID DESC) su OUTER APPLY (SELECT TOP 1 D1.StockName, D1.Catg   FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
+            '    ORDER BY D1.AID DESC) sname LEFT JOIN TblStock st ON st.Barcode = S.Barcode AND st.Store = S.Store " + dt_f + v1 + "   AND S.Qty <> 0  GROUP BY S.Barcode,
+            'S.Store, su.sUName, st.Qty, sname.StockName, sname.Catg ORDER BY S.Barcode ASC;"
+            'Dim dt As DataTable
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Optz, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByTotal")
+            With Dgv_Sale4
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 11
+                    For j As Integer = 0 To dt.Rows.Count - 1
+                        With dt.Rows(j)
+                            Dim CalDta As String = Cal_USaleUnit_Sqlite(.Item("Qty"), .Item("sUName").ToString)
+                            .Item("SaleQty") = CalDta
+                            Dim CalDta_2 As String = Cal_USaleUnit_Sqlite(.Item("SQty"), .Item("sUName").ToString)
+                            .Item("StockQty") = CalDta_2
+                        End With
+                    Next
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "Barcode"
+                    .Columns(2).DataPropertyName = "SName"
+                    .Columns(3).DataPropertyName = "Cg"
+                    .Columns(4).DataPropertyName = "SaleQty"
+                    .Columns(5).DataPropertyName = "DisTotal"
+                    .Columns(6).DataPropertyName = "TaxTotal"
+                    .Columns(7).DataPropertyName = "Total"
+                    .Columns(8).DataPropertyName = "FOC"
+                    .Columns(9).DataPropertyName = "StockQty"
+                    .Columns(10).DataPropertyName = "Store"
+                    'Counter,Cashier
+                    Dim R As DataRow = dt.NewRow
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
+                    Dim r4 As Double = dt.Compute("SUM(TaxTotal)", "")
+                    Dim r5 As Double = dt.Compute("SUM(FOC)", "")
+                    R("Cg") = "Total"
+                    R("Total") = r2
+                    R("DisTotal") = r3
+                    R("TaxTotal") = r4
+                    R("FOC") = r5
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    lblTotal.Text = Tp(CStr(r2))
+
+                    Dgv_Sale2.Columns(5).Visible = False
+                    Dgv_Sale2.Columns(6).Visible = False
+                    Dgv_Sale2.Columns(7).Visible = False
+                    Dgv_Sale2.Columns(8).Visible = False
+                    Select Case cboDoType.Text
+                        Case "FOC"
+                            Dgv_Sale2.Columns(8).Visible = True
+                            lblTotal.Text = Tp(r5)
+                        Case "Discount များ"
+                            Dgv_Sale2.Columns(5).Visible = True
+                            lblTotal.Text = Tp(r3)
+                        Case "Taxes များ"
+                            Dgv_Sale2.Columns(6).Visible = True
+                            lblTotal.Text = Tp(r4)
+                        Case Else
+                            Dgv_Sale2.Columns(7).Visible = True
+                            lblTotal.Text = Tp(r2)
+                    End Select
+
+                    'lblTotalQty.Visible = False
+                    'Label2.Visible = False
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Public Sub ReportSell_ByDelivery(ByVal d1 As String, ByVal d2 As String)
+        Try
+            '       CREATE PROCEDURE [dbo].[sp_ReportSaleDeliReport]
+            '   @rKey NVARCHAR(50), 
+            '   @SDate DATE,
+            '   @EDate DATE,
+            '@Store NVARCHAR(100)  = NULL,
+            '@DlAID INT  = NULL,
+            '@DMAID INT  = NULL,
+            '@isPk INT = NULL
+            Dim para As String = ""
+            Dim vlue As String = ""
+            Select Case CboDeliDoType.Text
+                Case "Deli Name"
+                    para = "@DlAID"
+                    If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
+                    'If cboDeliSearch.Text <> "" Then dt_f = dt_f & " and S.DliAID = (Select Top(1) AID From TblDProfile Where DName = N'" &
+                    'cboDeliSearch.Text & "' and rKey = '" & RegKey & "')"
+                Case "Delivery Men"
+                    para = "@DMAID"
+                    If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
+          '          If cboDeliSearch.Text <> "" Then dt_f = dt_f & " and S.DMenAID = (Select Top(1) AID From TblDMenProfile Where MName = N'" &
+          'cboDeliSearch.Text & "' and rKey = '" & RegKey & "')"
+                Case "Picked Deli"
+                    para = "@isPk"
+                    vlue = "1"
+                    'dt_f = dt_f & " and isPick = '1'"
+                Case "unPick Deli"
+                    para = "@isPk"
+                    vlue = "1"
+                    'dt_f = dt_f & " and isPick = '0'"
+            End Select
+
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleDeliReport")
+            With Dgv_Deli
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 17
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "DName"
+                    .Columns(3).DataPropertyName = "MName"
+                    .Columns(4).DataPropertyName = "COD"
+                    .Columns(5).DataPropertyName = "CName"
+                    .Columns(6).DataPropertyName = "VNo"
+                    .Columns(7).DataPropertyName = "Qty"
+                    .Columns(8).DataPropertyName = "DisTotal"
+                    .Columns(9).DataPropertyName = "Total"
+                    .Columns(10).DataPropertyName = "paidAmt"
+                    .Columns(11).DataPropertyName = "BlcAmt"
+                    .Columns(12).DataPropertyName = "Store"
+                    .Columns(13).DataPropertyName = "pDate"
+                    .Columns(14).DataPropertyName = "pTime"
+                    .Columns(15).DataPropertyName = "isPick"
+                    .Columns(16).DataPropertyName = "dliRmk"
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(Qty)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
+                    Dim r4 As Double = dt.Compute("SUM(paidAmt)", "")
+                    Dim r5 As Double = dt.Compute("SUM(BlcAmt)", "")
+                    R("VNo") = "Total"
+                    R("Qty") = r1
+                    R("Total") = r2
+                    R("DisTotal") = r3
+                    R("paidAmt") = r4
+                    R("BlcAmt") = r5
+                    '##########
+                    dt.Rows.Add(R)
+
+                    'New Version 2
+                    Dim netTotal As Double = r2
+                    Dim netQty As Double = r1
+                    'If ref <> "1" And shAl = "" Then Sum(RQty) as RtnQty,
+                    '  Sum(rQty * (Price - ISNULL(Discount, 0))) As RtnAmt,
+                    'Dim rFAmt() As String
+                    '  rFAmt = GetString_to_2Val("Select Sum(RQty) as Qty,Sum(RQty * (Price  -  ISNULL(Discount,0))) as Amt From TblSale As S " & dt_f & " and DliAID > 0 ")
+                    Dim rQty As Double = dt.Compute("SUM(RtnQty)", "") 'ChangeNumber(rFAmt(0))
+                    Dim rAmt As Double = dt.Compute("SUM(RtnAmt)", "") 'ChangeNumber(rFAmt(1))
+                    Dim Rw1 As DataRow = dt.NewRow
+                    Rw1("VNo") = "Refund Item"
+                    Rw1("Total") = rAmt
+                    Rw1("Qty") = rQty
+                    dt.Rows.Add(Rw1)
+
+                    Dim Rw2 As DataRow = dt.NewRow
+                    Rw2("VNo") = "Net Total"
+                    Rw2("Total") = r2 - rAmt
+                    Rw2("Qty") = r1 - rQty
+                    dt.Rows.Add(Rw2)
+                    netTotal = r2 - rAmt
+                    netQty = r1 - rQty
+
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    'lblTotal.Text = Tp(CStr(r2))
+                    'lblTotalQty.Text = Tp(CStr(netQty))
+                    lblTotal.Text = Tp(CStr(netTotal))
+                End If
+            End With
+
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Sub CboDeliDoType_DropDownClosed(sender As Object, e As EventArgs) Handles CboDeliDoType.DropDownClosed
+        Select Case CboDeliDoType.Text
+            Case "Deli Name"
+                cboDeliSearch.Visible = True
+                Dim bTable As DataTable = Get_DeliOff()
+                Dim Rd As DataRow = bTable.NewRow
+                Rd("DName") = ""
+                bTable.Rows.InsertAt(Rd, 0)
+                cboDeliSearch.DataSource = bTable
+                cboDeliSearch.DisplayMember = "DName"
+            Case "Delivery Men"
+                cboDeliSearch.Visible = True
+                Dim bTable As DataTable = Get_DeliManOffAll()
+                Dim R As DataRow = bTable.NewRow
+                R("MName") = ""
+                bTable.Rows.InsertAt(R, 0)
+                cboDeliSearch.DataSource = bTable
+                cboDeliSearch.DisplayMember = "MName"
+            Case "Picked Deli"
+                cboDeliSearch.Visible = False
+            Case "unPick Deli"
+                cboDeliSearch.Visible = False
+        End Select
+        'Deli Name
+        '        Delivery Men
+        'Pick Deli
+        'unPick Deli
+    End Sub
+    Private Sub cboRptType_DropDownClosed(sender As Object, e As EventArgs) Handles cboRptType.DropDownClosed
+        cboSType.Visible = False
+        pnlDeli.Visible = False
+        pnlDate.Visible = False
+        cboDoType.Visible = False
+        cboSearch.Visible = False
+        cboSType.Visible = False
+        PnlExpired.Visible = False
+        Select Case cboRptType.Text
+            Case "အရောင်းစာရင်း"
+                AddCombo()
+                pnlDate.Visible = True
+                cboDoType.Visible = True
+                cboSearch.Visible = True
+                cboSType.Visible = True
+                IniVisivle()
+                Dgv_Sale.Visible = True
+            Case "အဝယ်စာရင်း"
+                AddComboPurchase()
+                IniVisivle()
+                Dgv_Purchase.Visible = True
+                pnlDate.Visible = True
+                cboDoType.Visible = True
+                cboSearch.Visible = True
+                cboSType.Visible = False
+            Case "လက်ကျန်စာရင်း"
+
+            Case "Expired Stock"
+                IniVisivle()
+                pnlDate.Visible = False
+                cboDoType.Visible = False
+                cboSearch.Visible = False
+                cboSType.Visible = False
+                PnlExpired.Visible = True
+                Dgv_Expired.Visible = True
+        End Select
+    End Sub
+    Public Sub AddComboPurchase()
+        cboDoType.Items.Clear()
+        cboDoType.Items.Add("")
+        cboDoType.Items.Add("ကုန်ပစ္စည်းအမည်")
+        cboDoType.Items.Add("Barcode")
+        cboDoType.Items.Add("အမျိုးအစား")
+        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        cboDoType.Items.Add("Brand")
+        cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
+        cboDoType.Items.Add("Cash Account အလိုက်")
+        cboDoType.Items.Add("Supplier Name")
+        cboDoType.Items.Add("လက်ငင်းအဝယ်")
+        cboDoType.Items.Add("အကြွေးအဝယ်")
+        cboDoType.Items.Add("FOC")
+        cboDoType.Items.Add("လအလိုက်အဝယ်")
+        cboDoType.Items.Add("နှစ်အလိုက်အဝယ်")
+        cboDoType.Items.Add("Discount များ")
+        cboDoType.Items.Add("Consigment")
+        cboDoType.Items.Add("စာရင်းဖွင့်ကုန်ပစ္စည်း")
+    End Sub
+    Public Sub ReportPurchase(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+        Try
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportPurchase")
+            '        Dim dt As DataTable
+            '        Dim imei_1 As String = ",'' as IMEI"
+            '        Dim imei_2 As String = ""
+            '        If is_ImeiUsed = True Then
+            '            imei_1 = ",CASE WHEN PI.Barcode IS NOT NULL THEN 'IMEI' ELSE 'None' END AS IMEI"
+            '            imei_2 = "LEFT JOIN (SELECT DISTINCT Barcode, Store, rKey   FROM TblPurchaseIMEI
+            '                            WHERE rKey = '" & RegKey & "') AS PI  ON PI.Barcode = S.Barcode   AND PI.Store = S.Store"
+            '        End If
+            '        Dim n_ As String = "SELECT  ISNULL(D1.SName, '') AS SName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10),S.ExpDate, 103) END AS ExpDate,
+            'ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,S.Barcode,S.StockName,S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) AS Total,
+            '(S.Qty * S.FPrice) AS FTotal,S.Catg,S.UName,S.Remark" & imei_1 & " FROM TblPurchase AS S LEFT JOIN TblSProfile AS D1 ON D1.AID = S.SID " & imei_2 & dt_f & v1 &
+            '"  AND S.Qty <> 0 ORDER BY S.AID ASC;"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(n_, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            With Dgv_Purchase
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 19
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "Barcode"
+                    .Columns(4).DataPropertyName = "StockName"
+                    .Columns(5).DataPropertyName = "Catg"
+                    .Columns(6).DataPropertyName = "Qty"
+                    .Columns(7).DataPropertyName = "UName"
+                    .Columns(8).DataPropertyName = "Price"
+                    .Columns(9).DataPropertyName = "FPrice"
+                    .Columns(10).DataPropertyName = "DisTotal"
+                    .Columns(11).DataPropertyName = "Total"
+                    .Columns(12).DataPropertyName = "FTotal"
+                    .Columns(13).DataPropertyName = "Store"
+                    .Columns(14).DataPropertyName = "SName"
+                    .Columns(15).DataPropertyName = "CrRate"
+                    .Columns(16).DataPropertyName = "expDate"
+                    .Columns(17).DataPropertyName = "IMEI"
+                    .Columns(18).DataPropertyName = "Remark"
+
+                    .Columns(16).Visible = is_ExpiredUsed
+                    .Columns(17).Visible = is_ImeiUsed
+                    If Std_Currency <> "" Then
+                        .Columns(9).Visible = True
+                        .Columns(12).Visible = True
+                        .Columns(15).Visible = True
+                    Else
+                        .Columns(9).Visible = False
+                        .Columns(12).Visible = False
+                        .Columns(15).Visible = False
+                    End If
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(Qty)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim dis As Double = dt.Compute("SUM(DisTotal)", "")
+                    R("Catg") = "Total"
+                    R("Qty") = r1
+                    R("Total") = r2
+                    R("DisTotal") = dis
+
+                    Dim r3 As Double = dt.Compute("SUM(FTotal)", "")
+                    R("FTotal") = r3
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    lblTotal.Text = Tp(CStr(r2))
+                    lblBalanceC.Text = Tp(CStr(r3))
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+        cboDate.SelectedIndex = 0
+    End Sub
+End Class

@@ -497,6 +497,12 @@
     <Compile Include="frmReport\frmCF_Inflow.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmReport\UCPosReport.Designer.vb">
+      <DependentUpon>UCPosReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\UCPosReport.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmReport\UCReportAccount.Designer.vb">
       <DependentUpon>UCReportAccount.vb</DependentUpon>
     </Compile>
@@ -557,10 +563,10 @@
     <Compile Include="frmInOut\FrmOut\FrmSupplierPaidByVr.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmRpt\FrmReportExpiredDate.Designer.vb">
+    <Compile Include="frmReport\FrmReportExpiredDate.Designer.vb">
       <DependentUpon>FrmReportExpiredDate.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmRpt\FrmReportExpiredDate.vb">
+    <Compile Include="frmReport\FrmReportExpiredDate.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmIMEIEditPurchase.Designer.vb">
@@ -773,16 +779,16 @@
     <Compile Include="frmInOut\UCAccountOut.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmRpt\FrmRptOption.Designer.vb">
+    <Compile Include="frmReport\FrmRptOption.Designer.vb">
       <DependentUpon>FrmRptOption.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmRpt\FrmRptOption.vb">
+    <Compile Include="frmReport\FrmRptOption.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmRpt\UCRpt_PS.Designer.vb">
+    <Compile Include="frmReport\UCRpt_PS.Designer.vb">
       <DependentUpon>UCRpt_PS.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmRpt\UCRpt_PS.vb">
+    <Compile Include="frmReport\UCRpt_PS.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmCustomerList.Designer.vb">
@@ -1485,6 +1491,9 @@
     <EmbeddedResource Include="frmReport\frmCF_Inflow.resx">
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\UCPosReport.resx">
+      <DependentUpon>UCPosReport.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmReport\UCReportAccount.resx">
       <DependentUpon>UCReportAccount.vb</DependentUpon>
     </EmbeddedResource>
@@ -1515,7 +1524,7 @@
     <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierPaidByVr.resx">
       <DependentUpon>FrmSupplierPaidByVr.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\FrmReportExpiredDate.resx">
+    <EmbeddedResource Include="frmReport\FrmReportExpiredDate.resx">
       <DependentUpon>FrmReportExpiredDate.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmIMEIEditPurchase.resx">
@@ -1623,10 +1632,10 @@
     <EmbeddedResource Include="frmInOut\UCAccountOut.resx">
       <DependentUpon>UCAccountOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\FrmRptOption.resx">
+    <EmbeddedResource Include="frmReport\FrmRptOption.resx">
       <DependentUpon>FrmRptOption.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\UCRpt_PS.resx">
+    <EmbeddedResource Include="frmReport\UCRpt_PS.resx">
       <DependentUpon>UCRpt_PS.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmAddCustomer.en.resx">

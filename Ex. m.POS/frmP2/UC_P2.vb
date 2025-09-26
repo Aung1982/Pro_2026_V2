@@ -1719,7 +1719,7 @@ Public Class UC_P2
             'Opening အတွက် TblPurchase မှာ ထည့်ရန်
             Dim op_clm As String = ""
             Dim op_dta As String = ""
-            If isAppInRealWorkflow = False Then
+            If isAppInRealWorkflow = False Then ' ဆိုင် မဖွင့်သေးဘူးဆိုရင်  isOpening = 1 ဖြစ်မယ် ဖွင့်ပြီးနောက်ပိုင်း 0
                 op_clm = ",isOpening"
                 op_dta = ",(SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
             End If

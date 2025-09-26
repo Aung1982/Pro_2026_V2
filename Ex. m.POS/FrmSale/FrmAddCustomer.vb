@@ -131,7 +131,7 @@
     Private Sub cboDivision_TextChanged(sender As Object, e As EventArgs) Handles cboDivision.TextChanged
         Try
             If cboDivision.Text <> "" Then
-                LoadComboxAID(cboTown, "Select  name From tbltownship where dvi_name = N'" & cboDivision.Text & "' ")
+                LoadComboxAID_off(cboTown, "Select  name From tbltownship where dvi_name = '" & cboDivision.Text & "'")
             End If
         Catch ex As Exception
             MsgBox("Message: " & ex.Message)

@@ -689,6 +689,77 @@ Module ConnModules
             Return False
         End Try
     End Function
+
+    Public Function sp_ReportSaleByItem_dt(ByVal sDt As String, ByVal eDt As String, ByVal AsgPara As String, ByVal AsgValue As String, ByVal st As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_ReportSaleByItem", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@SDate", sDt)
+            cmd.Parameters.AddWithValue("@EDate", eDt)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            If AsgPara <> "" Then cmd.Parameters.AddWithValue(AsgPara, AsgValue)
+            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_ReportSaleByItem_FocDisTax_dt(ByVal sDt As String, ByVal eDt As String, ByVal st As String, ByVal tp As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_ReportSaleByItem_FocDisTax", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@SDate", sDt)
+            cmd.Parameters.AddWithValue("@EDate", eDt)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            cmd.Parameters.AddWithValue("@Type", tp)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_ReportSaleByVoucher_dt(ByVal sDt As String, ByVal eDt As String, ByVal AsgPara As String, ByVal AsgValue As String, ByVal st As String, ByVal spName As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand(spName, conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@SDate", sDt)
+            cmd.Parameters.AddWithValue("@EDate", eDt)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            If AsgPara <> "" Then cmd.Parameters.AddWithValue(AsgPara, AsgValue)
+            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_ReportExpired_dt(ByVal AsgValue As String, ByVal st As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_ReportExpired", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            If AsgValue <> "" Then cmd.Parameters.AddWithValue("@ExpDate", AsgValue)
+            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
     Public Async Function CreateTBLAsync(ByVal v1 As String) As Task(Of Boolean)
         Dim cmd As SqlCommand
         Try

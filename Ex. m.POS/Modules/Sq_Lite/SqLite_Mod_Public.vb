@@ -200,6 +200,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
+        If Chk_Db_Off("SELECT  AID FROM tbltownship Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE tbltownship (AID INTEGER ,name TEXT,dvi_name TEXT)"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
         If Chk_Db_Off("SELECT  AID FROM TblDMenProfile Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblDMenProfile (AID INTEGER,DAID INTEGER,IDNo TEXT,MName TEXT,PhNo TEXT,Address TEXT,Town TEXT)"
             If CreateTBL_Off(CrSql_) = False Then

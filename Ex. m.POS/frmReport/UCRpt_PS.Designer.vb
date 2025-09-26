@@ -176,7 +176,6 @@ Partial Class UCRpt_PS
         Me.Column48 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtEDate = New System.Windows.Forms.DateTimePicker()
         Me.txtSDate = New System.Windows.Forms.DateTimePicker()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.cboStore = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.lblTotal = New System.Windows.Forms.Label()
@@ -213,7 +212,6 @@ Partial Class UCRpt_PS
         Me.Column27 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.chkStock = New System.Windows.Forms.CheckBox()
         Me.cboSearch = New System.Windows.Forms.ComboBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.lblCury = New System.Windows.Forms.Label()
         Me.lblBalanceC = New System.Windows.Forms.Label()
         Me.cboSType = New System.Windows.Forms.ComboBox()
@@ -272,8 +270,6 @@ Partial Class UCRpt_PS
         Me.chkAllExpStock = New System.Windows.Forms.CheckBox()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.txtbfDay = New System.Windows.Forms.TextBox()
-        Me.PicrSDate = New System.Windows.Forms.PictureBox()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.cboRptType = New System.Windows.Forms.ComboBox()
         Me.DGVDeli = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn48 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -296,20 +292,22 @@ Partial Class UCRpt_PS
         Me.pnlDeli = New System.Windows.Forms.Panel()
         Me.cboDeliSearch = New System.Windows.Forms.ComboBox()
         Me.CboDeliDoType = New System.Windows.Forms.ComboBox()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.cboDate = New System.Windows.Forms.ComboBox()
+        Me.pnlDate = New System.Windows.Forms.Panel()
+        Me.cboAbout = New System.Windows.Forms.ComboBox()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVSale, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVSaleBSelling, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVPurchase, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVSale3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVSale4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVSale2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvExpired, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PnlExpired.SuspendLayout()
-        CType(Me.PicrSDate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlDeli.SuspendLayout()
+        Me.pnlDate.SuspendLayout()
         Me.SuspendLayout()
         '
         'DGVStock
@@ -937,37 +935,21 @@ Partial Class UCRpt_PS
         '
         'txtEDate
         '
-        Me.txtEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(890, 98)
+        Me.txtEDate.Location = New System.Drawing.Point(94, 3)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(115, 33)
+        Me.txtEDate.Size = New System.Drawing.Size(90, 33)
         Me.txtEDate.TabIndex = 3332
         '
         'txtSDate
         '
-        Me.txtSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(737, 98)
+        Me.txtSDate.Location = New System.Drawing.Point(2, 3)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(115, 33)
+        Me.txtSDate.Size = New System.Drawing.Size(90, 33)
         Me.txtSDate.TabIndex = 3331
-        '
-        'Button4
-        '
-        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(1043, 97)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(45, 45)
-        Me.Button4.TabIndex = 3328
-        Me.Button4.UseVisualStyleBackColor = False
         '
         'cboStore
         '
@@ -976,7 +958,7 @@ Partial Class UCRpt_PS
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(152, 96)
+        Me.cboStore.Location = New System.Drawing.Point(7, 49)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(122, 34)
         Me.cboStore.TabIndex = 3327
@@ -1046,7 +1028,7 @@ Partial Class UCRpt_PS
         Me.cboDoType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboDoType.ForeColor = System.Drawing.Color.Black
         Me.cboDoType.FormattingEnabled = True
-        Me.cboDoType.Location = New System.Drawing.Point(276, 96)
+        Me.cboDoType.Location = New System.Drawing.Point(351, 7)
         Me.cboDoType.Name = "cboDoType"
         Me.cboDoType.Size = New System.Drawing.Size(170, 34)
         Me.cboDoType.TabIndex = 3317
@@ -1341,7 +1323,7 @@ Partial Class UCRpt_PS
         Me.chkStock.AutoSize = True
         Me.chkStock.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStock.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkStock.Location = New System.Drawing.Point(737, 103)
+        Me.chkStock.Location = New System.Drawing.Point(739, 99)
         Me.chkStock.Name = "chkStock"
         Me.chkStock.Size = New System.Drawing.Size(119, 26)
         Me.chkStock.TabIndex = 3337
@@ -1350,31 +1332,16 @@ Partial Class UCRpt_PS
         '
         'cboSearch
         '
-        Me.cboSearch.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboSearch.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboSearch.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboSearch.BackColor = System.Drawing.Color.White
         Me.cboSearch.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSearch.ForeColor = System.Drawing.Color.Black
         Me.cboSearch.FormattingEnabled = True
-        Me.cboSearch.Location = New System.Drawing.Point(448, 96)
+        Me.cboSearch.Location = New System.Drawing.Point(527, 8)
         Me.cboSearch.Name = "cboSearch"
-        Me.cboSearch.Size = New System.Drawing.Size(88, 34)
+        Me.cboSearch.Size = New System.Drawing.Size(179, 34)
         Me.cboSearch.TabIndex = 3338
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(74, 9)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(37, 37)
-        Me.PictureBox1.TabIndex = 3394
-        Me.PictureBox1.TabStop = False
-        Me.PictureBox1.Visible = False
         '
         'lblCury
         '
@@ -1401,16 +1368,15 @@ Partial Class UCRpt_PS
         '
         'cboSType
         '
-        Me.cboSType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboSType.BackColor = System.Drawing.Color.White
         Me.cboSType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboSType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboSType.ForeColor = System.Drawing.Color.Black
         Me.cboSType.FormattingEnabled = True
-        Me.cboSType.Items.AddRange(New Object() {"Type 1", "Type 2", "Type 3", "Type 4"})
-        Me.cboSType.Location = New System.Drawing.Point(538, 97)
+        Me.cboSType.Items.AddRange(New Object() {"By item", "By Date", "By Voucher", "By Total"})
+        Me.cboSType.Location = New System.Drawing.Point(712, 9)
         Me.cboSType.Name = "cboSType"
-        Me.cboSType.Size = New System.Drawing.Size(196, 34)
+        Me.cboSType.Size = New System.Drawing.Size(118, 34)
         Me.cboSType.TabIndex = 3397
         '
         'DGVSale3
@@ -1630,7 +1596,7 @@ Partial Class UCRpt_PS
         Me.DGVSale4.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVSale4.EnableHeadersVisualStyles = False
         Me.DGVSale4.GridColor = System.Drawing.Color.White
-        Me.DGVSale4.Location = New System.Drawing.Point(3, 144)
+        Me.DGVSale4.Location = New System.Drawing.Point(3, 334)
         Me.DGVSale4.Name = "DGVSale4"
         DataGridViewCellStyle72.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle72.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1643,7 +1609,7 @@ Partial Class UCRpt_PS
         Me.DGVSale4.RowHeadersVisible = False
         Me.DGVSale4.RowHeadersWidth = 51
         Me.DGVSale4.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVSale4.Size = New System.Drawing.Size(936, 465)
+        Me.DGVSale4.Size = New System.Drawing.Size(936, 275)
         Me.DGVSale4.TabIndex = 3399
         '
         'DataGridViewTextBoxColumn52
@@ -1858,7 +1824,7 @@ Partial Class UCRpt_PS
         Me.chkStockSUnit.AutoSize = True
         Me.chkStockSUnit.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStockSUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkStockSUnit.Location = New System.Drawing.Point(863, 103)
+        Me.chkStockSUnit.Location = New System.Drawing.Point(866, 98)
         Me.chkStockSUnit.Name = "chkStockSUnit"
         Me.chkStockSUnit.Size = New System.Drawing.Size(172, 26)
         Me.chkStockSUnit.TabIndex = 3401
@@ -1981,9 +1947,9 @@ Partial Class UCRpt_PS
         Me.PnlExpired.Controls.Add(Me.Label5)
         Me.PnlExpired.Controls.Add(Me.txtbfDay)
         Me.PnlExpired.Controls.Add(Me.Label1)
-        Me.PnlExpired.Location = New System.Drawing.Point(539, 97)
+        Me.PnlExpired.Location = New System.Drawing.Point(356, 86)
         Me.PnlExpired.Name = "PnlExpired"
-        Me.PnlExpired.Size = New System.Drawing.Size(367, 38)
+        Me.PnlExpired.Size = New System.Drawing.Size(377, 38)
         Me.PnlExpired.TabIndex = 3405
         '
         'chkAllExpStock
@@ -2018,26 +1984,6 @@ Partial Class UCRpt_PS
         Me.txtbfDay.TabIndex = 3405
         Me.txtbfDay.Text = "0"
         '
-        'PicrSDate
-        '
-        Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrSDate.Location = New System.Drawing.Point(1006, 98)
-        Me.PicrSDate.Name = "PicrSDate"
-        Me.PicrSDate.Size = New System.Drawing.Size(32, 32)
-        Me.PicrSDate.TabIndex = 3488
-        Me.PicrSDate.TabStop = False
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Location = New System.Drawing.Point(853, 98)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox2.TabIndex = 3489
-        Me.PictureBox2.TabStop = False
-        '
         'cboRptType
         '
         Me.cboRptType.BackColor = System.Drawing.Color.White
@@ -2046,7 +1992,7 @@ Partial Class UCRpt_PS
         Me.cboRptType.ForeColor = System.Drawing.Color.Black
         Me.cboRptType.FormattingEnabled = True
         Me.cboRptType.Items.AddRange(New Object() {"အရောင်းစာရင်း", "အဝယ်စာရင်း", "လက်ကျန်စာရင်း", "Expired Stock"})
-        Me.cboRptType.Location = New System.Drawing.Point(1, 96)
+        Me.cboRptType.Location = New System.Drawing.Point(132, 49)
         Me.cboRptType.Name = "cboRptType"
         Me.cboRptType.Size = New System.Drawing.Size(148, 34)
         Me.cboRptType.TabIndex = 3490
@@ -2226,7 +2172,7 @@ Partial Class UCRpt_PS
         '
         Me.pnlDeli.Controls.Add(Me.cboDeliSearch)
         Me.pnlDeli.Controls.Add(Me.CboDeliDoType)
-        Me.pnlDeli.Location = New System.Drawing.Point(448, 93)
+        Me.pnlDeli.Location = New System.Drawing.Point(17, 85)
         Me.pnlDeli.Name = "pnlDeli"
         Me.pnlDeli.Size = New System.Drawing.Size(333, 39)
         Me.pnlDeli.TabIndex = 3492
@@ -2259,19 +2205,70 @@ Partial Class UCRpt_PS
         Me.CboDeliDoType.Size = New System.Drawing.Size(165, 34)
         Me.CboDeliDoType.TabIndex = 3474
         '
+        'Button4
+        '
+        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button4.BackColor = System.Drawing.Color.White
+        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.White
+        Me.Button4.Location = New System.Drawing.Point(1043, 97)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(45, 45)
+        Me.Button4.TabIndex = 3328
+        Me.Button4.UseVisualStyleBackColor = False
+        '
+        'cboDate
+        '
+        Me.cboDate.BackColor = System.Drawing.Color.White
+        Me.cboDate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboDate.ForeColor = System.Drawing.Color.Black
+        Me.cboDate.FormattingEnabled = True
+        Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "Custom"})
+        Me.cboDate.Location = New System.Drawing.Point(2, 6)
+        Me.cboDate.Name = "cboDate"
+        Me.cboDate.Size = New System.Drawing.Size(182, 34)
+        Me.cboDate.TabIndex = 3493
+        '
+        'pnlDate
+        '
+        Me.pnlDate.Controls.Add(Me.cboDate)
+        Me.pnlDate.Controls.Add(Me.txtSDate)
+        Me.pnlDate.Controls.Add(Me.txtEDate)
+        Me.pnlDate.Location = New System.Drawing.Point(161, 2)
+        Me.pnlDate.Name = "pnlDate"
+        Me.pnlDate.Size = New System.Drawing.Size(187, 43)
+        Me.pnlDate.TabIndex = 3494
+        '
+        'cboAbout
+        '
+        Me.cboAbout.BackColor = System.Drawing.Color.White
+        Me.cboAbout.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboAbout.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboAbout.ForeColor = System.Drawing.Color.Black
+        Me.cboAbout.FormattingEnabled = True
+        Me.cboAbout.Items.AddRange(New Object() {"ရောင်းရငွေ", "ရောင်းအကောင်းဆုံး", "အရောင်းထိုင်းကုန်ပစ္စည်း", "အကြမ်းအမြတ်အများဆုံး"})
+        Me.cboAbout.Location = New System.Drawing.Point(4, 0)
+        Me.cboAbout.Name = "cboAbout"
+        Me.cboAbout.Size = New System.Drawing.Size(153, 34)
+        Me.cboAbout.TabIndex = 3495
+        '
         'UCRpt_PS
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.cboAbout)
+        Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.DGVSale4)
         Me.Controls.Add(Me.pnlDeli)
         Me.Controls.Add(Me.DGVDeli)
         Me.Controls.Add(Me.DGVSale2)
         Me.Controls.Add(Me.DGVSale)
         Me.Controls.Add(Me.cboRptType)
-        Me.Controls.Add(Me.PictureBox2)
-        Me.Controls.Add(Me.PicrSDate)
         Me.Controls.Add(Me.DGVStock)
         Me.Controls.Add(Me.DgvExpired)
         Me.Controls.Add(Me.chkStockSUnit)
@@ -2279,12 +2276,8 @@ Partial Class UCRpt_PS
         Me.Controls.Add(Me.DGVSale3)
         Me.Controls.Add(Me.cboSType)
         Me.Controls.Add(Me.lblCury)
-        Me.Controls.Add(Me.lblBalanceC)
-        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.cboSearch)
         Me.Controls.Add(Me.chkStock)
-        Me.Controls.Add(Me.txtEDate)
-        Me.Controls.Add(Me.txtSDate)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.cboStore)
         Me.Controls.Add(Me.Label3)
@@ -2295,6 +2288,7 @@ Partial Class UCRpt_PS
         Me.Controls.Add(Me.cboDoType)
         Me.Controls.Add(Me.DGVSaleBSelling)
         Me.Controls.Add(Me.PnlExpired)
+        Me.Controls.Add(Me.lblBalanceC)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCRpt_PS"
@@ -2303,17 +2297,15 @@ Partial Class UCRpt_PS
         CType(Me.DGVSale, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVSaleBSelling, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVPurchase, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVSale3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVSale4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVSale2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvExpired, System.ComponentModel.ISupportInitialize).EndInit()
         Me.PnlExpired.ResumeLayout(False)
         Me.PnlExpired.PerformLayout()
-        CType(Me.PicrSDate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVDeli, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlDeli.ResumeLayout(False)
+        Me.pnlDate.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -2341,7 +2333,6 @@ Partial Class UCRpt_PS
     Friend WithEvents DGVPurchase As DataGridView
     Friend WithEvents chkStock As CheckBox
     Friend WithEvents cboSearch As ComboBox
-    Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents lblCury As Label
     Friend WithEvents lblBalanceC As Label
     Friend WithEvents cboSType As ComboBox
@@ -2362,8 +2353,6 @@ Partial Class UCRpt_PS
     Friend WithEvents Column44 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn60 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn66 As DataGridViewTextBoxColumn
-    Friend WithEvents PicrSDate As PictureBox
-    Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents cboRptType As ComboBox
     Friend WithEvents DataGridViewTextBoxColumn17 As DataGridViewTextBoxColumn
     Friend WithEvents Column24 As DataGridViewTextBoxColumn
@@ -2501,4 +2490,7 @@ Partial Class UCRpt_PS
     Friend WithEvents Column53 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn64 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn65 As DataGridViewTextBoxColumn
+    Friend WithEvents cboDate As ComboBox
+    Friend WithEvents pnlDate As Panel
+    Friend WithEvents cboAbout As ComboBox
 End Class
