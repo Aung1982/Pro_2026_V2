@@ -118,7 +118,8 @@ Public Class FrmCustomerIn
         'Account NVARCHAR(50),
         'Amt FLOAT	
         'Get_BankCADataTable(1, LoginCashAccount, True)
-        CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 

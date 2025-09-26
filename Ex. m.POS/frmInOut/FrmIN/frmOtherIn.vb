@@ -25,7 +25,8 @@ Public Class frmOtherIn
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtCashAccount.Text = LoginCashAccount
-        CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+          CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 

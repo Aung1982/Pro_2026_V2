@@ -85,8 +85,8 @@ Public Class FrmSupplierOutPaidConsign
         SAID = 0
         CName = ""
         txtCashAccount.Text = LoginCashAccount
-
-        CashAccount_Table = sp_getCashAccountCashBankAmount()
+        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        'CashAccount_Table = sp_getCashAccountCashBankAmount()
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
         'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)

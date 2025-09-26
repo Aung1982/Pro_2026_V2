@@ -3,7 +3,14 @@ Imports System.Data.SqlClient
 Imports System.Data.SQLite
 
 Public Class FrmSupplierOutPaidByVr
+
+    Public sdte As String
+    Public edte As String
+    Public CID As Integer
+
+    Public MeText As String
     Public findString As String
+
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -33,7 +40,8 @@ Public Class FrmSupplierOutPaidByVr
         MenuStrip2.Hide()
         AddHandler DGVVr.MouseClick, AddressOf DataGridView2_MouseClick
         DgvDesign2(DGVVr)
-        PaidByVoucher(findString)
+        'PaidByVoucher(findString)
+        PaidByVoucher(sdte, edte, CID, findString)
     End Sub
     Private Sub PaidByVr()
         MenuStrip2.Hide()
@@ -212,45 +220,139 @@ Public Class FrmSupplierOutPaidByVr
     Private Sub MenuStrip2_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip2.Paint
         Form_Gradient(Me.MenuStrip2, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
     End Sub
-    Public Sub PaidByVoucher(ByVal dt_f As String)
+    'Public Sub PaidByVoucher(ByVal dt_f As String)
+    '    Try
+    '        Me.Cursor = Cursors.WaitCursor
+    '        Dim dt As DataTable
+
+    '        Dim CSign As String = "'' as CSign,"
+    '        Dim Price_ As String = "S.Price"
+    '        If Std_Currency <> "" Then
+    '            CSign = "CASE WHEN MAX(S.FPrice) > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign,"
+    '            Price_ = "(CASE WHEN  S.FPrice > 0 THEN S.FPrice ELSE S.Price END)"
+    '            DGVVr.Columns(8).Visible = True
+    '        Else
+    '            DGVVr.Columns(8).Visible = False
+    '        End If
+
+    '        Dim A1 As String = "(Select Top(1) D.IDate from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As IDate,"
+    '        Dim A2 As String = "(Select Top(1) D.Store from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As Store,"
+    '        Dim A3 As String = "(Select Top(1) D.SName from TblSProfile As D where D.AID = S.SID and rKey = '" & RegKey & "') As CName,"
+    '        Dim sq As String = "Select " + A1 + A2 + A3 + CSign & "ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,VNo,SID,Sum(Qty) As Qty,ROUND(SUM((Qty *  " & Price_ & ")),2) as Total,"
+    '        sq = sq + "SUM(VrPaid) as paidAmt,ROUND(SUM((Qty * " & Price_ & ")) -SUM(VrPaid),2)  as BlcAmt from TblPurchase As S " +
+    '            dt_f + " and Qty <> 0 and isCreditPurchase = 1 and isFOC = 0  Group By VNo,SID Order by Max(AID) ASC"
+
+    '        'Dim s_ As String = "SName = N'" & sName & "'"
+    '        'If sid > 0 Then s_ = "AID = '" & sid & "'"
+    '        'Dim q_ As String = "WITH SupplierInfo AS (SELECT AID FROM TblSProfile WHERE " & s_ & " AND rKey = '" & RegKey & "')," &
+    '        '    "PurchaseData AS (SELECT  S.VNo,S.SID,MAX(S.IDate) AS IDate,MAX(S.Store) AS Store,SUM(S.Qty) AS Qty,SUM(S.VrPaid) AS paidAmt," &
+    '        '    "ROUND(SUM(S.Qty * " & Price_ & "), 2) AS Total," &
+    '        '    "ROUND(SUM(S.Qty * " & Price_ & ") - SUM(S.VrPaid), 2) AS BlcAmt," & CSign & 'CASE WHEN MAX(S.FPrice) > 0 THEN N'EUB' ELSE 'Ks' END AS CSign
+    '        '" From TblPurchase AS S " & dt_f & ") SELECT  ROW_NUMBER() OVER (ORDER BY VNo ASC) AS Row,P.IDate," &
+    '        '"P.Store,SProf.SName AS CName,P.CSign,P.VNo,P.SID,P.Qty,P.Total,P.paidAmt,P.BlcAmt FROM PurchaseData AS P LEFT JOIN TblSProfile AS SProf ON" &
+    '        '" SProf.AID = P.SID AND SProf.rKey = ''  ORDER BY VNo ASC;"
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        da = New SqlDataAdapter(sq, conn)
+    '        da.Fill(ds, "E")
+    '        dt = ds.Tables("E")
+    '        With DGVVr
+    '            .DataSource = Nothing
+    '            If dt.Rows().Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 11
+    '                .Columns(0).DataPropertyName = "Row"
+    '                .Columns(1).DataPropertyName = "IDate"
+    '                .Columns(2).DataPropertyName = "VNo"
+    '                .Columns(3).DataPropertyName = "CName"
+    '                .Columns(4).DataPropertyName = "Qty"
+    '                .Columns(5).DataPropertyName = "Total"
+    '                .Columns(6).DataPropertyName = "paidAmt"
+    '                .Columns(7).DataPropertyName = "BlcAmt"
+    '                .Columns(8).DataPropertyName = "CSign"
+    '                .Columns(9).DataPropertyName = "Store"
+    '                .Columns(10).DataPropertyName = "SID"
+
+    '                'Dim R As DataRow = dt.NewRow
+    '                'Dim r1 As Double = dt.Compute("SUM(Qty)", "")
+    '                'Dim r2 As Double = dt.Compute("SUM(Total)", "")
+    '                'Dim r4 As Double = dt.Compute("SUM(paidAmt)", "")
+    '                'Dim r5 As Double = dt.Compute("SUM(BlcAmt)", "")
+    '                'R("VNo") = "Total"
+    '                'R("Qty") = r1
+    '                'R("Total") = r2
+    '                'R("paidAmt") = r4
+    '                'R("BlcAmt") = r5
+
+    '                'dt.Rows.Add(R)
+    '                .DataSource = dt
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '                'lbl_YaAmt.Text = Tp(CStr(r2))
+    '                'lblTotal.Text = Tp(CStr(r2))
+    '                'If Std_Currency <> "" Then
+    '                '    lbl_TotalKs.Text = ""
+    '                '    .Columns(8).Visible = True
+    '                'Else
+    '                '    .Columns(8).Visible = False
+    '                '    lbl_TotalKs.Text = "Ks"
+    '                'End If
+    '            End If
+    '        End With
+
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
+    Public Sub PaidByVoucher(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer, ByVal findtype As String)
         Try
             Me.Cursor = Cursors.WaitCursor
             Dim dt As DataTable
 
-            Dim CSign As String = "'' as CSign,"
-            Dim Price_ As String = "S.Price"
+            'Dim CSign As String = "'' as CSign,"
+            'Dim Price_ As String = "S.Price"
+            Dim Currency As String = ""
             If Std_Currency <> "" Then
-                CSign = "CASE WHEN MAX(S.FPrice) > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign,"
-                Price_ = "(CASE WHEN  S.FPrice > 0 THEN S.FPrice ELSE S.Price END)"
+                'CSign = "CASE WHEN MAX(S.FPrice) > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign,"
+                'Price_ = "(CASE WHEN  S.FPrice > 0 THEN S.FPrice ELSE S.Price END)"
                 DGVVr.Columns(8).Visible = True
+                Currency = Std_Currency
             Else
+                Currency = "Nothing"
                 DGVVr.Columns(8).Visible = False
             End If
+            Dim stde As String = ConvertandSplit(sdt)
+            Dim etde As String = ConvertandSplit(edt)
 
-            Dim A1 As String = "(Select Top(1) D.IDate from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As IDate,"
-            Dim A2 As String = "(Select Top(1) D.Store from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As Store,"
-            Dim A3 As String = "(Select Top(1) D.SName from TblSProfile As D where D.AID = S.SID and rKey = '" & RegKey & "') As CName,"
-            Dim sq As String = "Select " + A1 + A2 + A3 + CSign & "ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,VNo,SID,Sum(Qty) As Qty,ROUND(SUM((Qty *  " & Price_ & ")),2) as Total,"
-            sq = sq + "SUM(VrPaid) as paidAmt,ROUND(SUM((Qty * " & Price_ & ")) -SUM(VrPaid),2)  as BlcAmt from TblPurchase As S " +
-                dt_f + " and Qty <> 0 and isCreditPurchase = 1 and isFOC = 0  Group By VNo,SID Order by Max(AID) ASC"
+            'Dim dt As DataTable
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/PaidByVouchersupplier/" & RegKey & "/" & LoginStore & "/" & ID & "/" & stde & "/" & etde & "/" & findtype & "/" & Currency)
 
-            'Dim s_ As String = "SName = N'" & sName & "'"
-            'If sid > 0 Then s_ = "AID = '" & sid & "'"
-            'Dim q_ As String = "WITH SupplierInfo AS (SELECT AID FROM TblSProfile WHERE " & s_ & " AND rKey = '" & RegKey & "')," &
-            '    "PurchaseData AS (SELECT  S.VNo,S.SID,MAX(S.IDate) AS IDate,MAX(S.Store) AS Store,SUM(S.Qty) AS Qty,SUM(S.VrPaid) AS paidAmt," &
-            '    "ROUND(SUM(S.Qty * " & Price_ & "), 2) AS Total," &
-            '    "ROUND(SUM(S.Qty * " & Price_ & ") - SUM(S.VrPaid), 2) AS BlcAmt," & CSign & 'CASE WHEN MAX(S.FPrice) > 0 THEN N'EUB' ELSE 'Ks' END AS CSign
-            '" From TblPurchase AS S " & dt_f & ") SELECT  ROW_NUMBER() OVER (ORDER BY VNo ASC) AS Row,P.IDate," &
-            '"P.Store,SProf.SName AS CName,P.CSign,P.VNo,P.SID,P.Qty,P.Total,P.paidAmt,P.BlcAmt FROM PurchaseData AS P LEFT JOIN TblSProfile AS SProf ON" &
-            '" SProf.AID = P.SID AND SProf.rKey = ''  ORDER BY VNo ASC;"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(sq, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim A1 As String = "(Select Top(1) D.IDate from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As IDate,"
+            'Dim A2 As String = "(Select Top(1) D.Store from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As Store,"
+            'Dim A3 As String = "(Select Top(1) D.SName from TblSProfile As D where D.AID = S.SID and rKey = '" & RegKey & "') As CName,"
+            'Dim sq As String = "Select " + A1 + A2 + A3 + CSign & "ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,VNo,SID,Sum(Qty) As Qty,ROUND(SUM((Qty *  " & Price_ & ")),2) as Total,"
+            'sq = sq + "SUM(VrPaid) as paidAmt,ROUND(SUM((Qty * " & Price_ & ")) -SUM(VrPaid),2)  as BlcAmt from TblPurchase As S " +
+            '    dt_f + " and Qty <> 0 and isCreditPurchase = 1 and isFOC = 0  Group By VNo,SID Order by Max(AID) ASC"
+
+            ''Dim s_ As String = "SName = N'" & sName & "'"
+            ''If sid > 0 Then s_ = "AID = '" & sid & "'"
+            ''Dim q_ As String = "WITH SupplierInfo AS (SELECT AID FROM TblSProfile WHERE " & s_ & " AND rKey = '" & RegKey & "')," &
+            ''    "PurchaseData AS (SELECT  S.VNo,S.SID,MAX(S.IDate) AS IDate,MAX(S.Store) AS Store,SUM(S.Qty) AS Qty,SUM(S.VrPaid) AS paidAmt," &
+            ''    "ROUND(SUM(S.Qty * " & Price_ & "), 2) AS Total," &
+            ''    "ROUND(SUM(S.Qty * " & Price_ & ") - SUM(S.VrPaid), 2) AS BlcAmt," & CSign & 'CASE WHEN MAX(S.FPrice) > 0 THEN N'EUB' ELSE 'Ks' END AS CSign
+            ''" From TblPurchase AS S " & dt_f & ") SELECT  ROW_NUMBER() OVER (ORDER BY VNo ASC) AS Row,P.IDate," &
+            ''"P.Store,SProf.SName AS CName,P.CSign,P.VNo,P.SID,P.Qty,P.Total,P.paidAmt,P.BlcAmt FROM PurchaseData AS P LEFT JOIN TblSProfile AS SProf ON" &
+            ''" SProf.AID = P.SID AND SProf.rKey = ''  ORDER BY VNo ASC;"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(sq, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
             With DGVVr
                 .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 11
                     .Columns(0).DataPropertyName = "Row"

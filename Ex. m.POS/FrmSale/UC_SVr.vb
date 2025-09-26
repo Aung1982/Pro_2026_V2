@@ -244,10 +244,10 @@ Public Class UC_SVr
                 '    "',InAmt_b = '0',bankName = 'CASH' Where AID = '" &
                 '   AID_ & "' and rKey = '" & RegKey & "';"
             Else
-                    With FrmRefundCashBank
-                        .ShowDialog()
-                        BName = .cboBankName.Text
-                    End With
+                With FrmRefundCashBank
+                    .ShowDialog()
+                    BName = .cboBankName.Text
+                End With
                 'M_ = "Update TblBalance Set InAmt_b = InAmt_b + '" & CAmt &
                 '   "',InAmt = '0',bankName = N'" & BName & "' Where AID = '" &
                 '  AID_ & "' and rKey = '" & RegKey & "';"

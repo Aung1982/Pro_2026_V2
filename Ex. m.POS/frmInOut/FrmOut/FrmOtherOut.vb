@@ -33,7 +33,8 @@ Public Class FrmOtherOut
         'bTable.Rows.InsertAt(R, 0)
         'cboCashBank.DataSource = bTable
         'cboCashBank.DisplayMember = "Account"
-        CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 

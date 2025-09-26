@@ -25,7 +25,8 @@ Public Class FrmCB_CATransfer
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtOCAccount.Text = LoginCashAccount
 
-        CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboOAccount.DataSource = CashAccount_Table
         cboOAccount.DisplayMember = "Account"
 
