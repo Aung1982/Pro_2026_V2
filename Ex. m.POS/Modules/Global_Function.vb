@@ -701,16 +701,17 @@ Module Global_Function
         Try
             'TblAppSett (Currency,NumSale,St_SaleInDis," &
             '"St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer
-            Dim str As String = " Where rKey = '" & RegKey & "'"
+            'Dim str As String = " Where rKey = '" & RegKey & "'"
             Dim dt As DataTable
-            Dim Qry_Login As String = "Select Top(1) Currency,NumSale,St_SaleInDis," &
-            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer From TblAppSett" & str
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(Qry_Login, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
-            If dt.Rows().Count > 0 Then
+            'Dim Qry_Login As String = "Select Top(1) Currency,NumSale,St_SaleInDis," &
+            '"St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer From TblAppSett" & str
+            'Dim ds As New DataSet
+            'Dim da As SqlDataAdapter
+            'da = New SqlDataAdapter(Qry_Login, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Global/GetAppSetting/" & RegKey)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Std_Currency = dt.Rows(0).Item("Currency").ToString
                 St_NumSalePrice = dt.Rows(0).Item("NumSale")
 
@@ -810,25 +811,7 @@ Module Global_Function
     Public Function loadPermission(ByVal UName As String, ByVal Pwd As String) As Integer
         Try
             Dim dt As DataTable
-            'If SrvCloud = "f" Then
-            'Dim ad As String = "pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
-            '    ad = ad & "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,p_SC_IO,pb_SP_S_Prt"
-            '    Dim sq As String = "Select Top(1) AID,UserName,PWD,LoginType,Mac,LogInStd,rKey,"
-            '    sq = sq & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,"
-            '    sq = sq & "p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,"
-            '    sq = sq & "p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,p_Setting,ps_rePrint,ps_EdSale," & ad & " from TblLogin Where  UserName = N'" & UName & "'  and PWD = N'" & Pwd & "'"
-            '    Dim da As SqlDataAdapter
-            '    Dim ds As New DataSet
-            '    da = New SqlDataAdapter(sq, conn)
-            '    ds = New DataSet()
-            '    da.Fill(ds, "A")
-            '    dt = ds.Tables("A")
-            '    'Else
-            '    '    Dim u_ As String = UName.Replace("/", "£")
-            '    '    Dim p_ As String = Pwd.Replace("/", "£")
-            '    '    Dim Qry_Login As String = "http://" & SrvIPAddress & ":8090/api/Global/loadPermissionV71/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & u_ & "/" & p_
-            '    '    dt = Api_DtTable(Qry_Login)
-            '    'End If
+
             dt = Api_DtTable("http://150.95.89.109:8090/api/Global/loadPermission/" & UName & "/" & Pwd)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 'If dt.Rows().Count > 0 Then

@@ -61,6 +61,7 @@ Public Class FrmCashierPwd
             'Dim g() As Double = GetString_to_Double2Val(sq)
 
             Dim g() As String = GetData2valFromApi("http://150.95.89.109:8090/api/Shop/GetClosingCA/" & RegKey & "/" & St_ & "/" & CashAc_ & "/" & LoginDate)
+
             opAmt_c = g(0)
             opAmt_b = g(1)
         Catch ex As Exception

@@ -51,31 +51,35 @@ Public Class FrmEditCatgBrdN
         End Try
     End Sub
     Private Sub cboType_DropDownClosed(sender As Object, e As EventArgs) Handles cboType.DropDownClosed
-        Select Case cboType.Text
-            Case "အမျိုးအစား"
-                Dim b As String = "Select DISTINCT Catg as dta From TblStock Where Catg <>'' and Catg IS NOT NULL"
-                Load_data(b)
-            Case "အမျိုးအစား ခွဲ"
-                Dim b As String = "Select DISTINCT SubCatg as dta From TblStock Where SubCatg <>'' and SubCatg IS NOT NULL"
-                Load_data(b)
-            Case "Brand Name"
-                Dim b As String = "Select DISTINCT BrdnName as dta From TblStock Where BrdnName <>'' and BrdnName IS NOT NULL"
-                Load_data(b)
-        End Select
+        'Select Case cboType.Text
+        '    Case "အမျိုးအစား"
+        '        Dim b As String = "Select DISTINCT Catg as dta From TblStock Where Catg <>'' and Catg IS NOT NULL"
+        '        Load_data(b)
+        '    Case "အမျိုးအစား ခွဲ"
+        '        Dim b As String = "Select DISTINCT SubCatg as dta From TblStock Where SubCatg <>'' and SubCatg IS NOT NULL"
+        '        Load_data(b)
+        '    Case "Brand Name"
+        '        Dim b As String = "Select DISTINCT BrdnName as dta From TblStock Where BrdnName <>'' and BrdnName IS NOT NULL"
+        '        Load_data(b)
+        'End Select
+        Load_data(cboType.Text)
     End Sub
     Public Sub Load_data(ByVal v1 As String)
         Try
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(v1, conn)
-            da.Fill(ds, "E")
+            'Dim da As SqlDataAdapter
+            Dim dt As DataTable
+            'da = New SqlDataAdapter(v1, conn)
+            'da.Fill(ds, "E")
+
+            'dt = Api_DtTable("http://localhost:5244/api/Stock/Load_data_EditCatgBrdN/" & v1)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/Load_data_EditCatgBrdN/" & v1)
             With DgvEdit
                 .Rows.Clear()
-                If ds.Tables("E").Rows().Count > 0 Then
-                    For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    For i As Integer = 0 To dt.Rows().Count - 1
                         .Rows.Add()
                         .Rows(i).Cells(0).Value = i + 1
-                        .Rows(i).Cells(1).Value = ds.Tables("E").Rows(i).Item("dta").ToString
+                        .Rows(i).Cells(1).Value = dt.Rows(i).Item("dta").ToString
                     Next
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders

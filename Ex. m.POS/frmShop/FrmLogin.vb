@@ -1,9 +1,11 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.Net.NetworkInformation
+Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
 Public Class FrmLogin
     Private myProcess As Process
+    'Private client As SignalRClient
     'Private myProcess_B As Process
     Private Sub KillPrvExe()
         Try
@@ -140,6 +142,7 @@ Public Class FrmLogin
                 txtPwd.Focus()
                 Exit Sub
             End If
+
             'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd
             'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin_79_2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
             'Dim dt As DataTable = Api_DtTable(url_)
@@ -257,9 +260,26 @@ Public Class FrmLogin
         End If
     End Sub
 
+
+    'Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    '    Try
+    '        Await SignalRClient.HubConnection.InvokeAsync("SendMessage", "ppk", "Update TblStore Set StartNum = StartNum + 1 where Store = '" & LoginStore & "';")
+    '    MessageBox.Show("Message sent successfully!")
+    '    Catch ex As Exception
+    '        MessageBox.Show("Send error: " & ex.Message)
+    '    End Try
+    '    LoginDo()
+    'End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
+
+
+
         LoginDo()
     End Sub
+
+    ' Optional logging for this Form
+
 
     Private Sub FrmLogin_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         End
@@ -290,6 +310,7 @@ Public Class FrmLogin
     'End Sub
 
     Private Sub FrmLogin_Load(sender As Object, e As EventArgs) Handles Me.Load
+
         LoadUserNameAndpwd()
         lblRegPhNo.Text = "Please call to register your shop
  " & Ln_PhNo

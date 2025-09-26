@@ -171,40 +171,62 @@ Public Class UCItemRegister
             End If
             Dim d2 As Integer = MessageBox.Show("You want to Delete Stock?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim isConvert As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(12).Value.ToString)
-                Dim Qty_ As Double = ChangeNumber(Dgv_Row.CurrentRow.Cells(13).Value)
-                If isConvert = 0 Then
-                    If Qty_ > 0.0001 Or Qty_ < 0 Then
-                        MsgBox("ဖျက်မရပါ၊ လက်ကျန်အရေအတွက်ရှိနေပါသည်။")
-                        Exit Sub
+
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("isConvert") = Dgv_Row.CurrentRow.Cells(12).Value.ToString
+                jsonObjectnew("Qty_") = Dgv_Row.CurrentRow.Cells(13).Value.ToString
+
+                jsonObjectnew("Store") = LoginStore
+                jsonObjectnew("Barcode") = Dgv_Row.CurrentRow.Cells(2).Value.ToString
+                jsonObjectnew("RegAcNo") = RegAcNo
+
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DeleteStock", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        Dim delStr As String = responseDictnew("delStr").ToString
+                        CreateTBL_Off(delStr)
+
+                        Dgv_Row.Rows.Remove(Dgv_Row.CurrentRow)
                     End If
-                End If
-                Dim Del_Srv As String = ""
-                Dim StUpdSqLiteOth As String = ""
-                Dim ExcuteSLite As String = ""
-                If isConvert = 1 And Qty_ > 0 Then
-                    Dim UpdSqlite() As String
-                    UpdSqlite = DelConvertItem(Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString, Qty_) ' ဖျက်ပြီးသွားတဲ့ item တွေ အတွက် create new ကျန်
-                    Del_Srv = Del_Srv & UpdSqlite(0)
-                    StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
-                    ExcuteSLite = ExcuteSLite & UpdSqlite(1)
-                End If
-
-                Dim Qy As String = "Barcode = N'" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "'"
-                Del_Srv = Del_Srv & "Delete From TblStock Where " & Qy & " and Store = N'" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "';"
-                Dim delStr As String = "Delete From TblStock Where UPPER(Barcode) = UPPER('" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "') and UPPER(Store) = UPPER('" &
-                    Dgv_Row.CurrentRow.Cells(1).Value.ToString & "');"
-
-                Del_Srv = Del_Srv & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Stock',N'" &
-                    RegAcNo & "','" & RegKey & "',N'Stock Name: " & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "');"
-
-                If SrvCloud = "c" Then Del_Srv = Del_Srv & SqLiteUpdateStock(delStr, "TblStockUpd")
-                If CreateTBL(Del_Srv) = True Then
-                    CreateTBL_Off(delStr)
-                    MsgBox("Delete Complete!")
-                    Dgv_Row.Rows.Remove(Dgv_Row.CurrentRow)
+                    MsgBox(responseDictnew("message").ToString)
                 End If
             End If
+            '    Dim isConvert As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(12).Value.ToString)
+            '    Dim Qty_ As Double = ChangeNumber(Dgv_Row.CurrentRow.Cells(13).Value)
+            '    If isConvert = 0 Then
+            '        If Qty_ > 0.0001 Or Qty_ < 0 Then
+            '            MsgBox("ဖျက်မရပါ၊ လက်ကျန်အရေအတွက်ရှိနေပါသည်။")
+            '            Exit Sub
+            '        End If
+            '    End If
+            '    Dim Del_Srv As String = ""
+            '    Dim StUpdSqLiteOth As String = ""
+            '    Dim ExcuteSLite As String = ""
+            '    If isConvert = 1 And Qty_ > 0 Then
+            '        Dim UpdSqlite() As String
+            '        UpdSqlite = DelConvertItem(Qty_, Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString) ' ဖျက်ပြီးသွားတဲ့ item တွေ အတွက် create new ကျန်
+            '        Del_Srv = Del_Srv & UpdSqlite(0)
+            '        StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
+            '        ExcuteSLite = ExcuteSLite & UpdSqlite(1)
+            '    End If
+
+            '    Dim Qy As String = "Barcode = N'" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "'"
+            '    Del_Srv = Del_Srv & "Delete From TblStock Where " & Qy & " and Store = N'" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "';"
+            '    Dim delStr As String = "Delete From TblStock Where UPPER(Barcode) = UPPER('" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "') and UPPER(Store) = UPPER('" &
+            '        Dgv_Row.CurrentRow.Cells(1).Value.ToString & "');"
+
+            '    Del_Srv = Del_Srv & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Stock',N'" &
+            '        RegAcNo & "','" & RegKey & "',N'Stock Name: " & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "');"
+
+            '    If SrvCloud = "c" Then Del_Srv = Del_Srv & SqLiteUpdateStock(delStr, "TblStockUpd")
+            '    If CreateTBL(Del_Srv) = True Then
+            '        CreateTBL_Off(delStr)
+            '        MsgBox("Delete Complete!")
+            '        Dgv_Row.Rows.Remove(Dgv_Row.CurrentRow)
+            '    End If
+            'End If
 
         Catch ex As Exception
 
