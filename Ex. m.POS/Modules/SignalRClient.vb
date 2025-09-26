@@ -18,8 +18,9 @@ Public Class SignalRClient
         ' ReceiveMessage handler register
         HubConnection.On(Of String, String)("ReceiveMessage",
             Sub(senderAcc, query)
-
-                CreateTBL_Off(query)
+                If _accountNo = senderAcc Then
+                    CreateTBL_Off(query)
+                End If
             End Sub)
 
         ' Handle connection closed → try reconnect

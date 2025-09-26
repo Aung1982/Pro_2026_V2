@@ -115,7 +115,7 @@ Public Class FrmSaleUnitFormula
                     jsonObjectnew("RegKey") = RegKey
                     jsonObjectnew("AID_") = DgvEdit.CurrentRow.Cells(11).Value.ToString
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/Dele_Stock_PurchaseUnit_Chk_AID", jsonToSendnew)
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/Dele_SaleUnitFormula", jsonToSendnew)
                     If responseDictnew.ContainsKey("message") Then
                         If responseDictnew("std") = 0 Then
                             AID_SqLite = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & SName_ & "' LIMIT 1")
