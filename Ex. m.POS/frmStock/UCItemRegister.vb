@@ -502,17 +502,9 @@ AA:             qry = " AID > '0'"
     Private Sub LoadBrdName()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            '"Select DISTINCT Catg From TblStock Where  Catg <>''"
-            da = New SqlDataAdapter("Select DISTINCT BrdnName From TblStock Where BrdnName <>'' and BrdnName IS NOT NULL", conn) 'Group By Catg
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select BrdnName From TblBrdnName", con_off) 'Group By Catg
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select BrdnName From TblBrdnName", con_off) 'Group By Catg
-            da.Fill(ds, "A")
-        End If
-
         Dim R As DataRow = ds.Tables("A").NewRow
         R("BrdnName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -522,18 +514,9 @@ AA:             qry = " AID > '0'"
     Private Sub LoadUnit()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select DISTINCT UName From TblStock Where UName <>'' and UName IS NOT NULL", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            '"Select UName From TblUnit"
-            '"Select DISTINCT UName From TblStock Where UName != '' and UName IS NOT NULL"
-            da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
-            da.Fill(ds, "A")
-        End If
-
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -543,15 +526,9 @@ AA:             qry = " AID > '0'"
     Private Sub LoadSaleUnit()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select sUName From TblSaleUnit", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select sUName From TblSaleUnit", con_off)
-            da.Fill(ds, "A")
-        End If
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select sUName From TblSaleUnit", con_off)
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("sUName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)

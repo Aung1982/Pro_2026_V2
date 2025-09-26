@@ -51,6 +51,7 @@ Partial Class FrmReportExpiredDate
         Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.SaleDgv.ColumnHeadersHeight = 50
         Me.SaleDgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        Me.SaleDgv.ColumnHeadersVisible = False
         Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column5})
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))

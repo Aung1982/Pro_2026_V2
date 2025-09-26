@@ -245,6 +245,7 @@ Public Class FrmSplesh
         BackgroundWorker1.ReportProgress(100)
 
         Get_CashFlowTitle() ' အသစ်ထည့်ထား
+        Get_Township() 'အသစ်ထည့်ထား
     End Sub
     Private Sub GetInfoBanner()
         Dim Path_ As String = Application.StartupPath & "\InfoBanner"

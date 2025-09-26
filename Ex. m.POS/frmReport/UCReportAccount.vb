@@ -32,6 +32,7 @@ Public Class UCReportAccount
         Dgv_BS.Visible = False
         Dgv_CF.Visible = False
         pnlCF.Visible = False
+        lblCf.Visible = False
         Button1.BackColor = Color.LightGray
         CboSearch.SelectedIndex = 0
         cboYear.Items.Clear()
@@ -149,9 +150,13 @@ Public Class UCReportAccount
         MenuStrip1.Hide()
         Try
             Dim click_M As Integer = Dgv_CF.CurrentRow.Cells(5).Value
-            Dim Now_ As Integer = Today.Month
-            If click_M >= Now_ Then
+            Dim click_Yr As Integer = Dgv_CF.CurrentRow.Cells(6).Value
+            Dim Now_m As Integer = Today.Month
+            Dim Now_y As Integer = Today.Year
+            If (click_M >= Now_m And click_Yr = Now_y) Or (click_Yr > Now_y) Then
                 With frmCF_Inflow
+                    .InsMonth = click_M
+                    .InsYear = Now_y
                     .Text = "Inflow"
                     .ShowDialog()
                 End With
@@ -168,9 +173,13 @@ Public Class UCReportAccount
         MenuStrip1.Hide()
         Try
             Dim click_M As Integer = Dgv_CF.CurrentRow.Cells(5).Value
-            Dim Now_ As Integer = Today.Month
-            If click_M >= Now_ Then
+            Dim click_Yr As Integer = Dgv_CF.CurrentRow.Cells(6).Value
+            Dim Now_m As Integer = Today.Month
+            Dim Now_y As Integer = Today.Year
+            If (click_M >= Now_m And click_Yr = Now_y) Or (click_Yr > Now_y) Then
                 With frmCF_Inflow
+                    .InsMonth = click_M
+                    .InsYear = Now_y
                     .Text = "Outflow"
                     .ShowDialog()
                 End With
@@ -201,13 +210,32 @@ Public Class UCReportAccount
                     Next
                 End If
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DgvCF.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X + 330, e.Y + 100)
-                        MenuStrip1.Show()
+                    Dim click_M As Integer = Dgv_CF.CurrentRow.Cells(5).Value
+                    Dim click_Yr As Integer = Dgv_CF.CurrentRow.Cells(6).Value
+                    Dim Now_m As Integer = Today.Month
+                    Dim Now_y As Integer = Today.Year
+                    If (click_M >= Now_m And click_Yr = Now_y) Or (click_Yr > Now_y) Then
+                        Dim c_ As Integer = Dgv_CF.CurrentCell.ColumnIndex
+                        MenuStrip1.Items.Clear()
+                        If c_ = 2 Then
+                            MenuStrip1.Items.Add("Inflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewIn))
+                            'MenuStrip1.Items.Add("Outflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewOut))
+                        End If
+                        If c_ = 3 Then
+                            'MenuStrip1.Items.Add("Inflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewIn))
+                            MenuStrip1.Items.Add("Outflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewOut))
+                        End If
+                        hitTestInfo = DgvCF.HitTest(e.X, e.Y)
+                        If c_ = 2 Or c_ = 3 Then
+                            If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+                                MenuStrip1.Location = New Point(e.X + 350, e.Y + 100)
+                                MenuStrip1.Show()
+                            End If
+                        End If
+                    End If
+
                     End If
                 End If
-            End If
         Catch ex As Exception
 
         End Try
@@ -597,6 +625,7 @@ Public Class UCReportAccount
         Dgv_CF.Visible = False
         pnlCF.Visible = False
         DgvDetails.DataSource = Nothing
+        lblCf.Visible = False
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
@@ -612,6 +641,7 @@ Public Class UCReportAccount
         Dgv_CF.Visible = False
         pnlCF.Visible = False
         DgvDetails.DataSource = Nothing
+        lblCf.Visible = False
     End Sub
     Private Sub AddTiral()
         CboSearch.Items.Clear()
@@ -740,6 +770,7 @@ Public Class UCReportAccount
         Dgv_CF.Visible = False
         pnlCF.Visible = False
         BalanceSheet()
+        lblCf.Visible = False
         'sp_BalanceSheetGet   @Store NVARCHAR(50) = NULL,
         '@rKey NVARCHAR(50)
         'AID Int IDENTITY(1, 1) Not NULL,
@@ -970,37 +1001,11 @@ Public Class UCReportAccount
         pnlTriPs.Visible = False
         Dgv_CF.Visible = True
         pnlCF.Visible = True
+        lblCf.Visible = True
     End Sub
 
     Public Sub Cal_CashFlow()
-        '       SUM(CASE WHEN h.IOs = 0 And h.IDate < CAST(GETDATE() As Date) Then h.CF_InAmt Else 0 End) + -- CF Amt လကုန်ရက်ဖြင့်ထည့်ရန်
-        '   SUM(CASE WHEN h.IOs = 0 And h.Type <> N'CAOpening' THEN h.TotalAmt ELSE 0 END) AS Inflow,
 
-        '   -- Monthly Outflow
-        ' SUM(CASE WHEN h.IOs = 1 And h.IDate < CAST(GETDATE() As Date) Then h.CF_OutAmt Else 0 End) +
-        '   SUM(CASE WHEN h.IOs = 1 And h.Type <> N'CAClosing' THEN h.TotalAmt ELSE 0 END) AS Outflow,
-
-        '   -- Monthly Closing
-        '   (SELECT TOP(1) j.TotalAmt 
-        '    From TblCashBookSummary As j
-        '    Where j.rKey = @rKey 
-        '      And j.Type = N'CAClosing'
-        '      And YEAR(j.IDate) = YEAR(h.IDate) 
-        '      And MONTH(j.IDate) = MONTH(h.IDate) 
-        '    ORDER BY j.AID ASC) AS Closing,'' as Type
-
-        'From TblCashBookSummary As h
-        '   Where h.IDate BETWEEN @stDate And @edDate
-        'GROUP BY YEAR(h.IDate), MONTH(h.IDate)
-        'ORDER BY YEAR(h.IDate), MONTH(h.IDate);		
-        '      AID Int IDENTITY(1, 1) Not NULL,
-        'YM NVARCHAR(50),
-        '      Opening FLOAT,
-        '      Inflow FLOAT,
-        '      Outflow FLOAT,
-        '      Closing FLOAT,
-        '      Type NVARCHAR(50)
-        'လျှာထားချက် / Find ထည့်ရန်ကျန်
         Dgv_CF.Rows.Clear()
         If cboMonth_CF.Text = "" Then
             MsgBox("Select Starting Month")
@@ -1024,7 +1029,7 @@ Public Class UCReportAccount
             If dt.Rows().Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
-                        AssignToCF(.Item("YM"), Tp(.Item("Opening")), Tp(.Item("Inflow")), Tp(.Item("Outflow")), Tp(.Item("Closing")), .Item("MthPos"))
+                        AssignToCF(.Item("YM"), Tp(.Item("Opening")), Tp(.Item("Inflow")), Tp(.Item("Outflow")), Tp(.Item("Closing")), .Item("MthPos"), .Item("YrPos"))
                     End With
                 Next
                 LoadAll_BS()
@@ -1036,7 +1041,7 @@ Public Class UCReportAccount
 
     End Sub
 
-    Public Sub AssignToCF(ByVal Mth As String, ByVal Op As String, ByVal InF As String, ByVal OutF As String, ByVal Cl As String, ByVal m_pos As Integer)
+    Public Sub AssignToCF(ByVal Mth As String, ByVal Op As String, ByVal InF As String, ByVal OutF As String, ByVal Cl As String, ByVal m_pos As Integer, ByVal y_pos As Integer)
         Dgv_CF.Rows.Add()
         Dim rw As Integer = Dgv_CF.Rows.Count - 1
         Dgv_CF.Rows(rw).Cells(0).Value = Mth
@@ -1045,6 +1050,18 @@ Public Class UCReportAccount
         Dgv_CF.Rows(rw).Cells(3).Value = OutF
         Dgv_CF.Rows(rw).Cells(4).Value = Cl
         Dgv_CF.Rows(rw).Cells(5).Value = m_pos
+        Dgv_CF.Rows(rw).Cells(6).Value = y_pos
+        If ChangeNumber(Cl) < 0 Then
+            Dgv_CF.Rows(rw).Cells(4).Style.BackColor = Color.Red
+        End If
+
+        'Dim click_M As Integer = Dgv_CF.CurrentRow.Cells(5).Value
+        'Dim click_Yr As Integer = Dgv_CF.CurrentRow.Cells(6).Value
+        Dim Now_m As Integer = Today.Month
+        Dim Now_y As Integer = Today.Year
+        If (m_pos >= Now_m And y_pos = Now_y) Or (y_pos > Now_y) Then
+            Dgv_CF.Rows(rw).DefaultCellStyle.BackColor = Color.LightGray
+        End If
         'Select Case f1
         '    Case 0
         '        Dgv_PL.Rows(rw).Cells(1).Value = amt

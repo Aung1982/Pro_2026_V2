@@ -340,6 +340,26 @@ Module SqLite_Function
 
         End Try
     End Sub
+    Public Sub Get_Township()
+        'TblOProfile (AID,CName,PhNo,Address,isFixed 
+        Try
+            Dim aid_ As Integer = GetString_to_ID_off("Select Top(1) AID From tbltownship")
+            If aid_ = 0 Then
+                Dim qry As String = "Select name,dvi_name from tbltownship"
+                Dim dt_s As DataTable
+                Dim da As SqlDataAdapter
+                Dim ds As New DataSet
+                da = New SqlDataAdapter(qry, conn)
+                da.Fill(ds, "E")
+                dt_s = ds.Tables("E")
+                'dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_OtherName/" & RegKey)
+                FillCopy_SqLite_Dt("Delete From tbltownship", "tbltownship", dt_s)
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
     Public Sub Get_ExpenseTitle()
 
         'Dim qry As String = "Select DISTINCT Abt,Type From TblBalance Where  rKey = '" + RegKey + "'" ' "' and " & ftr

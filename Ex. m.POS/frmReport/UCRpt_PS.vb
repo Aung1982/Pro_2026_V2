@@ -14,8 +14,6 @@ Public Class UCRpt_PS
     Public Shared Dgv_Expired As DataGridView
     Public Shared Dgv_Deli As DataGridView
     Public Shared DoSle As String
-    Dim img_entr As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\enter_img.png")
-    Dim img_Cldr As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\calender.png")
     Public Shared AddCtrlStd As Boolean
     Public Sub New()
         InitializeComponent()
@@ -212,10 +210,6 @@ Public Class UCRpt_PS
     End Sub
 
     Private Sub UCRptPurSell_Load(sender As Object, e As EventArgs) Handles Me.Load
-
-        Button4.BackgroundImage = img_entr
-        PicrSDate.BackgroundImage = img_Cldr
-        PictureBox2.BackgroundImage = img_Cldr
         'LoadIni()
         DGVStock.Columns(24 + 1).HeaderText = "Unit 1 လက်လီ (" & Std_Currency & ")"
         DGVStock.Columns(25 + 1).HeaderText = "Unit 2 လက်လီ (" & Std_Currency & ")"
@@ -234,7 +228,7 @@ Public Class UCRpt_PS
 
         DGVPurchase.Columns(9).HeaderText = "ဝယ်ဈေးနှုန်း (" & Std_Currency & ")"
         DGVPurchase.Columns(11).HeaderText = "ကျသင့်ငွေ (" & Std_Currency & ")"
-        DGVPurchase.Columns(15).HeaderText = Std_Currency & " (ပေါက်ဈေး)"
+        DGVPurchase.Columns(14).HeaderText = Std_Currency & " (ပေါက်ဈေး)"
 
         DesignDGV(DGVSale)
         DesignDGV(DGVSaleBSelling)
@@ -507,35 +501,7 @@ Public Class UCRpt_PS
                 cboSearch.DisplayMember = "UserName"
         End Select
     End Sub
-    Public Sub AddCombo()
-        cboDoType.Items.Clear()
-        cboDoType.Items.Add("")
-        cboDoType.Items.Add("Barcode")
-        cboDoType.Items.Add("အမည်")
-        cboDoType.Items.Add("အမျိုးအစား")
-        cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
-        cboDoType.Items.Add("ဝယ်သူအမည်")
-        cboDoType.Items.Add("မြို့အမည်")
-        cboDoType.Items.Add("တိုင်း/ပြည်နယ်")
-        cboDoType.Items.Add("အရောင်းဝန်ထမ်း")
-        cboDoType.Items.Add("ကောင်တာ")
-        cboDoType.Items.Add("အသုံးပြုသူအမည်")
-        cboDoType.Items.Add("အရောင်းအကောင်းဆုံးပစ္စည်းများ")
-        cboDoType.Items.Add("အရောင်းထိုင်းသောပစ္စည်းများ")
-        cboDoType.Items.Add("အမြတ်အများဆုံးပစ္စည်းစာရင်း")
-        cboDoType.Items.Add("အားလုံးရှာရန်")
 
-        cboDoType.Items.Add("လက်လီ")
-        If St_NumSalePrice > 1 Then cboDoType.Items.Add("လက်ကား ၁")
-        If St_NumSalePrice > 2 Then cboDoType.Items.Add("လက်ကား ၂")
-        'If St_NumSalePrice > 3 Then cboDoType.Items.Add("လက်ကား ၃")
-        cboDoType.Items.Add("လက်ဆောင်")
-        If cboSType.Text = "Type 1" Then
-            cboDoType.Items.Add("လက်ငင်းအရောင်း")
-            cboDoType.Items.Add("အကြွေးအရောင်း")
-        End If
-        If is_Delivery Then cboDoType.Items.Add("Deli")
-    End Sub
     Public Sub AddCombo_Purchase()
         cboDoType.Items.Clear()
         cboDoType.Items.Add("")
@@ -564,11 +530,11 @@ Public Class UCRpt_PS
         txtSDate.Visible = Std
         txtEDate.Visible = Std
 
-        PicrSDate.Visible = Std
-        PictureBox2.Visible = Std
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Me.Cursor = Cursors.WaitCursor
+        Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
         Select Case DoSle
             Case "Sale"
                 If pb_SP_S = 0 Then
@@ -582,6 +548,7 @@ Public Class UCRpt_PS
                     Sq = Sq & " and S.Store = N'" & cboStore.Text & "'"
                 End If
                 'cboSType.Visible = False
+
                 Select Case cboDoType.Text
                     Case "Barcode"
                         If cboSearch.Text <> "" Then Sq = Sq & " and S.Barcode = N'" & cboSearch.Text & "'"
@@ -594,7 +561,6 @@ Public Class UCRpt_PS
                     'Case "ဝယ်သူအမည် (အကြွေး)"
                     Case "ဝယ်သူအမည်"
                         If cboSearch.Text <> "" Then Sq = Sq & " and S.CID = (Select Top(1) AID From TblCProfile Where CName = N'" & cboSearch.Text & "' and rKey = '" & RegKey & "')"
-                        'If cboSearch.Text <> "" Then Sq = Sq & " and ChCustomer = N'" & cboSearch.Text & "'"
                     Case "မြို့အမည်"
                         If cboSearch.Text <> "" Then Sq = Sq & " and S.Town =N'" & cboSearch.Text & "'"
                     Case "တိုင်း/ပြည်နယ်"
@@ -607,15 +573,16 @@ Public Class UCRpt_PS
                         If cboSearch.Text <> "" Then Sq = Sq & " and S.Cashier = N'" & cboSearch.Text & "'"
                     Case "အရောင်းအကောင်းဆုံးပစ္စည်းများ"
                         UCRptOut.U.Do_Dgv = "Sale2"
-                        ReportSell_BSelItm(" where IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq, "Qty DESC")
+                        ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Qty DESC")
                         Exit Sub
                     Case "အရောင်းထိုင်းသောပစ္စည်းများ"
                         UCRptOut.U.Do_Dgv = "Sale2"
-                        ReportSell_BSelItm(" where IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq, "Qty ASC")
+
+                        ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Qty ASC")
                         Exit Sub
                     Case "အမြတ်အများဆုံးပစ္စည်းစာရင်း"
                         UCRptOut.U.Do_Dgv = "Sale2"
-                        ReportSell_BSelItm(" where IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq, "Amt DESC")
+                        ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Amt DESC")
                         Exit Sub
                     Case "အားလုံးရှာရန်"
                     Case "လက်လီ"
@@ -641,16 +608,16 @@ Public Class UCRpt_PS
                 Select Case cboSType.SelectedIndex
                     Case 0
                         UCRptOut.U.Do_Dgv = "Sale1"
-                        ReportSell(" Where S.IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq)
+                        ReportSell(" Where S.IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq)
                     Case 1
                         UCRptOut.U.Do_Dgv = "Sale3"
-                        ReportSell_2(" Where S.IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq)
+                        ReportSell_2(" Where S.IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq)
                     Case 2
                         UCRptOut.U.Do_Dgv = "Sale4"
-                        ReportSell_3(" Where S.IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq)
+                        ReportSell_3(" Where S.IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq)
                     Case 3
                         UCRptOut.U.Do_Dgv = "Sale5"
-                        ReportSell_4(" Where S.IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq)
+                        ReportSell_4(" Where S.IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq)
                 End Select
 
             Case "Purchase"
@@ -661,28 +628,26 @@ Public Class UCRpt_PS
                 End If
                 StLblVisi(True)
                 UCRptOut.U.Do_Dgv = "Purchase"
-                Dim Sq As String = " and rKey = '" & RegKey & "'"
+                Dim Sq As String = " and S.rKey = '" & RegKey & "'"
                 If cboStore.Text <> "" Then
-                    Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+                    Sq = Sq & " and S.Store = N'" & cboStore.Text & "'"
                 End If
                 Select Case cboDoType.Text
                     Case "Barcode"
-                        If cboSearch.Text <> "" Then Sq = Sq & " and Barcode = N'" & cboSearch.Text & "'"
+                        If cboSearch.Text <> "" Then Sq = Sq & " and S.Barcode = N'" & cboSearch.Text & "'"
                     Case "အမည်"
-                        If cboSearch.Text <> "" Then Sq = Sq & " and StockName = N'" & cboSearch.Text & "'"
+                        If cboSearch.Text <> "" Then Sq = Sq & " and S.StockName = N'" & cboSearch.Text & "'"
                     Case "အမျိုးအစား"
-                        If cboSearch.Text <> "" Then Sq = Sq & " and Catg = N'" & cboSearch.Text & "'"
+                        If cboSearch.Text <> "" Then Sq = Sq & " and S.Catg = N'" & cboSearch.Text & "'"
                     Case "ဘောက်ချာနံပါတ်"
-                        If cboSearch.Text <> "" Then Sq = Sq & " and VNo = N'" & cboSearch.Text & "'"
-                    'Case "ကုန်သွင်းသူအမည် (အကြွေး)"
-                    '    If cboSearch.Text <> "" Then Sq = Sq & " and S.SID = (Select Top(1) AID From TblSProfile Where SName = N'" & cboSearch.Text & "' and rKey = '" & RegKey & "')"
+                        If cboSearch.Text <> "" Then Sq = Sq & " and S.VNo = N'" & cboSearch.Text & "'"
                     Case "ကုန်သွင်းသူအမည်"
                         If cboSearch.Text <> "" Then Sq = Sq & " and S.Ch_sup = N'" & cboSearch.Text & "'"
                     Case "Consigment"
-                        Sq = Sq & " and isConsig = '1'"
+                        Sq = Sq & " and S.isConsig = '1'"
                     Case "အားလုံးရှာရန်"
                 End Select
-                ReportPurchase(" where S.IDate BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "'", Sq)
+                ReportPurchase(" where S.IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq)
 
             Case "Stock"
                 If pb_SP_St = 0 Then
@@ -924,13 +889,6 @@ ORDER BY ss.MaxAID ASC;"
     Public Sub ReportExpired(ByVal v1 As String)
         Try
             Dim dt As DataTable
-            'TblPurchasePrice (SName,Qty,Price,Store,rKey
-            'If SrvCloud = "f" Then
-            'Dim StQry As String = "Select  ROW_NUMBER() OVER(ORDER BY S.SName ASC) AS Row,S.SName,ROUND(S.Qty,5) As Qty,(S.Price * ROUND(S.Qty,5)) as Amt,S.Store,D.StockName,D.UName,"
-            '    StQry = StQry + "CASE WHEN S.expDate IS NULL THEN ''  ELSE CONVERT(VARCHAR(10), S.ExpDate, 103) END as expDate"
-            '    StQry = StQry + " From TblPurchasePrice As S Left Join TblStock As D On S.SName = D.Barcode and S.rKey = D.rKey and S.Store = D.Store"
-            'StQry = StQry + v1
-
             Dim qry As String = "SELECT ROW_NUMBER() OVER (ORDER BY S.SName ASC) AS Row,S.SName,ROUND(S.Qty, 5) AS Qty,ROUND(S.Price * ROUND(S.Qty, 5), 2) AS Amt,
     S.Store,D.StockName,D.UName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10), S.ExpDate, 103) END AS ExpDate FROM TblPurchasePrice AS S
 LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store = D.Store " + v1
@@ -940,12 +898,6 @@ LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store =
             da = New SqlDataAdapter(qry, conn)
             da.Fill(ds, "E")
             dt = ds.Tables("E")
-            'Else
-            '    Dim v_ As String = v1.Replace("/", "^")
-            '    v_ = v_.Replace("+", "§")
-            '    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptPro/getStockExpired/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & v_
-            '    dt = Api_DtTable(url_)
-            'End If
             With Dgv_Expired
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -985,11 +937,8 @@ LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store =
     End Sub
     Public Sub ReportStock(ByVal v1 As String, ByVal OrdBy As String)
         Try
-
             Dim imei As String = ",'' as IMEI"
             If is_ImeiUsed = True Then
-                'imei = ",Case When ISNULL((Select Count(IMEI) From TblStockIMEI as i Where i.Barcode = S.Barcode and rKey = '" & RegKey &
-                '    "' and i.Store = S.Store),0) > 0  THEN 'IMEI'  Else 'None' END as IMEI"
                 imei = ",CASE WHEN EXISTS (SELECT 1  FROM TblStockIMEI AS i  WHERE i.Barcode = S.Barcode   AND i.rKey = '" & RegKey & "' 
               AND i.Store = S.Store ) THEN 'IMEI' ELSE 'None' END AS IMEI"
             End If
@@ -1000,7 +949,6 @@ LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store =
             End If
 
             Dim dt As DataTable
-            'If SrvCloud = "f" Then
             Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty As u1Qty,D.u2Qty As u2Qty,D.u3Qty As u3Qty,D.u4Qty As u4Qty,'' As uSaleUnit" & imei & exp
             Dim StQry As String = "Select  ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
             StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,(S.SPrice1 * Qty) as Sp1Amt,"
@@ -1012,12 +960,6 @@ LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store =
             da = New SqlDataAdapter(StQry, conn)
             da.Fill(ds, "E")
             dt = ds.Tables("E")
-            'Else
-            '    Dim v_ As String = v1.Replace("/", "^")
-            '    v_ = v_.Replace("+", "§")
-            '    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptPro/RptStock/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & v_ & OrdBy
-            '    dt = Api_DtTable(url_)
-            'End If
             With Dgv_Stock
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -1165,40 +1107,22 @@ LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store =
     Public Sub ReportPurchase(ByVal dt_f As String, ByVal v1 As String)
         Try
             Dim dt As DataTable
-            'If SrvCloud = "f" Then
-            'Dim SupName As String = "(Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID) As SName,"
-            '    SupName = SupName & "CASE WHEN expDate IS NULL THEN ''  ELSE CONVERT(VARCHAR(10), ExpDate, 103) END as expDate,"
-            '    Dim sq As String = "Select " + SupName + "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,Barcode,StockName,Store,IDate,VNo,ROUND(Qty,5) As Qty,Price,FPrice,(Qty * Price) as Total,"
-            'sq = sq + "(Qty * FPrice) as FTotal,Catg,UName,Remark,CrRate,Ch_sup As Ch_sup from TblPurchase As S " + dt_f + v1 + " and Qty <> 0 Order by AID ASC"
-
-            Dim imei As String = ",'' as IMEI"
+            Dim imei_1 As String = ",'' as IMEI"
+            Dim imei_2 As String = ""
             If is_ImeiUsed = True Then
-                imei = ",CASE WHEN EXISTS (SELECT 1  FROM TblPurchaseIMEI AS i  WHERE i.Barcode = S.Barcode   AND i.rKey = '" & RegKey & "' 
-              AND i.Store = S.Store ) THEN 'IMEI' ELSE 'None' END AS IMEI"
+                imei_1 = ",CASE WHEN PI.Barcode IS NOT NULL THEN 'IMEI' ELSE 'None' END AS IMEI"
+                imei_2 = "LEFT JOIN (SELECT DISTINCT Barcode, Store, rKey   FROM TblPurchaseIMEI
+                                WHERE rKey = '" & RegKey & "') AS PI  ON PI.Barcode = S.Barcode   AND PI.Store = S.Store"
             End If
-            'Dim exp As String = ",'' as exp"
-            'If is_ExpiredUsed = True Then
-            '    exp = ",Case When ISNULL((Select Count(ExpDate)  From TblPurchasePrice as i Where i.SName = S.Barcode and rKey = '" & RegKey &
-            '      "' and i.Store = S.Store),0) > 0 THEN 'Expired'  Else 'None' END as exp"
-            'End If
-
-            Dim qry As String = "SELECT  (SELECT TOP 1 D1.SName  FROM TblSProfile AS D1  WHERE D1.AID = S.SID) AS SName,CASE   WHEN S.ExpDate IS NULL THEN ''  
-ELSE CONVERT(VARCHAR(10), S.ExpDate, 103)  END AS ExpDate,ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,S.Barcode,S.StockName,
-S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) AS Total,(S.Qty * S.FPrice) AS FTotal,S.Catg,S.UName,S.Remark" + imei +
- " FROM TblPurchase AS S " + dt_f + v1 + " AND S.Qty <> 0 ORDER BY S.AID ASC;"
+            Dim n_ As String = "SELECT  ISNULL(D1.SName, '') AS SName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10), S.ExpDate, 103) END AS ExpDate,
+    ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,S.Barcode,S.StockName,S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) AS Total,
+    (S.Qty * S.FPrice) AS FTotal,S.Catg,S.UName,S.Remark" & imei_1 & " FROM TblPurchase AS S LEFT JOIN TblSProfile AS D1 ON D1.AID = S.SID " & imei_2 & dt_f & v1 &
+    "  AND S.Qty <> 0 ORDER BY S.AID ASC;"
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
-            da = New SqlDataAdapter(qry, conn)
+            da = New SqlDataAdapter(n_, conn)
             da.Fill(ds, "E")
             dt = ds.Tables("E")
-            'Else
-            '    Dim dtf As String = dt_f.Replace("/", "^")
-            '    Dim v_ As String = v1.Replace("/", "^")
-            '    v_ = v_.Replace("+", "§")
-            '    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptPro/RptPurchase/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & dtf & "/" & v_
-            '    dt = Api_DtTable(url_)
-            'End If
-
             With Dgv_Purchase
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -1328,29 +1252,32 @@ S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) 
     End Sub
     Public Sub ReportSell(ByVal dt_f As String, ByVal v1 As String)
         Try
+            Dim N_q As String = "SELECT CASE WHEN ISNULL(S.Barcode,'') <> '' THEN S.duPriceName ELSE '' END AS duPName,
+    COALESCE(C.CName,'') + ', ' + COALESCE(S.Town,'') + ',' + COALESCE(S.Division,'') AS CName,S.Counter,S.Cashier,
+    ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.Barcode,(S.StockName + CASE WHEN S.isFOC = 1 THEN ' #(FOC)' ELSE '' END) AS StockName,
+    S.Store, S.IDate,S.VNo,S.Qty,S.Price,ROUND((S.Qty * ((S.Price + S.Tax) - S.Discount)),2) AS Total,S.dQty,ROUND((S.Qty * S.Discount),2) AS DisTotal,
+    ROUND((S.Qty * S.Tax),2) AS TaxTotal,S.Catg,S.SaleType,CONVERT(VARCHAR(10), S.ExpDate, 103) AS ExpDate,S.Staff,
+    CASE WHEN S.isFOC = 1 THEN (S.Price * S.Qty) ELSE 0 END AS FOC FROM TblSale AS S OUTER APPLY ( SELECT TOP(1) D1.CName
+    FROM TblCProfile AS D1 WHERE D1.AID = S.CID) AS C " + dt_f + v1 + " and Qty <> 0  Order By AID ASC"
+            'WHERE S.IDate BETWEEN '2025-09-01' AND '2025-09-24'
+            '  AND S.rKey = 'mPosReg7764'
+            '  AND S.Store = N'Main Store'
+            '  AND S.Qty <> 0
+            'ORDER BY S.AID ASC;"
             Dim dt As DataTable
-            'If SrvCloud = "f" Then
-            Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
-            Dim foc As String = "(Case When isFOC = 1 Then (Price * Qty) else 0 END) as FOC"
-            Dim Stro As String = "CASE WHEN Barcode != '' THEN duPriceName  ELSE '' END as duPName,"
-            'Dim gp As String = "CASE WHEN Qty > 0  THEN ((Qty * Price) - ((Qty * Discount) + (pQty * PPrice)))  ELSE 0 END as gProfit,"
-            Dim SupName As String = "((Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID) + ', ' + Town + ',' + Division) As CName,Counter,Cashier,"
-            Dim sq As String = "Select " + Stro + SupName + "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,Barcode,(StockName + " & a_ & "," &
-                    "Store,IDate,VNo,Qty,Price,ROUND((Qty * ((Price + Tax) - Discount)),2) as Total,dQty,ROUND((Qty * Discount),2)" &
-                    " as DisTotal,ROUND((Qty * Tax),2) as TaxTotal,Catg,SaleType,CONVERT(VARCHAR(10), ExpDate, 103) AS ExpDate," &
-                 "Staff," & foc & " from TblSale As S " + dt_f + v1 + " and Qty <> 0  Order By AID ASC"
+            'Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
+            'Dim foc As String = "(Case When isFOC = 1 Then (Price * Qty) else 0 END) as FOC"
+            'Dim Stro As String = "CASE WHEN Barcode != '' THEN duPriceName  ELSE '' END as duPName,"
+            'Dim SupName As String = "((Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID) + ', ' + Town + ',' + Division) As CName,Counter,Cashier,"
+            'Dim sq As String = "Select " + Stro + SupName + "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,Barcode,(StockName + " & a_ & "," &
+            '        "Store,IDate,VNo,Qty,Price,ROUND((Qty * ((Price + Tax) - Discount)),2) as Total,dQty,ROUND((Qty * Discount),2)" &
+            '        " as DisTotal,ROUND((Qty * Tax),2) as TaxTotal,Catg,SaleType,CONVERT(VARCHAR(10), ExpDate, 103) AS ExpDate," &
+            '     "Staff," & foc & " from TblSale As S " + dt_f + v1 + " and Qty <> 0  Order By AID ASC"
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
-            da = New SqlDataAdapter(sq, conn)
+            da = New SqlDataAdapter(N_q, conn)
             da.Fill(ds, "E")
             dt = ds.Tables("E")
-            'Else
-            '    Dim v_ As String = v1.Replace("/", "^")
-            '    v_ = v_.Replace("+", "§")
-            '    Dim dtf As String = dt_f.Replace("/", "^")
-            '    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptPro/RptSale/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & dtf & "/" & v_
-            '    dt = Api_DtTable(url_)
-            'End If
 
             With Dgv_Sale
                 .DataSource = Nothing
@@ -1451,46 +1378,22 @@ S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) 
     Public Sub ReportSell_2(ByVal dt_f As String, ByVal v1 As String)
         Try
 
-            'Dim qy As String = "Select ROUND(SUM(Qty * Discount), 2) AS DisTotal,ROUND(SUM(Qty * Tax), 2) AS TaxTotal," &
-            '    "(Case When isFOC = 1 Then ROUND(SUM(Price * Qty),2) else 0 END) as FOC," &
-            '    "ROUND(SUM(Qty * ((Price + Tax) - Discount)), 2) AS Total,VNo From TblSale As S " + dt_f + v1 + " and Qty <> 0 and isReturn = 0 Group By VNo,rKey"
-
-            'Dim IDate, Store, CName
-
             Dim CName As String = "ISNULL((Select Top(1) CName From TblCProfile AS J Where j.rKey = S.rKey and J.AID = MIN(S.CID)),'') as CName,"
             Dim fixed As String = "SELECT  ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row," & CName & "MIN(IDate) AS IDate, MIN(Store) AS Store," &
                 "SUM(CASE WHEN isFOC = 1 THEN ROUND(Price * Qty, 2) ELSE 0 END) AS FOC,ROUND(SUM(Qty * Discount), 2) AS DisTotal,
-    ROUND(SUM(Qty * Tax), 2) AS TaxTotal,ROUND(SUM(Qty * (Price + Tax - Discount)), 2) AS Total,VNo FROM TblSale AS S WHERE Qty <> 0 AND isReturn = 0 GROUP BY VNo,rKey;"
+    ROUND(SUM(Qty * Tax), 2) AS TaxTotal,ROUND(SUM(Qty * (Price + Tax - Discount)), 2) AS Total,VNo FROM TblSale AS S " + dt_f + v1 + " AND Qty <> 0 AND isReturn = 0 GROUP BY VNo,rKey;"
 
+            Dim n_ As String = "SELECT    ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,ISNULL(J.CName, '') AS CName,
+    MIN(S.IDate) AS IDate,MIN(S.Store) AS Store,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
+    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * (S.Price + S.Tax - S.Discount)), 2) AS Total,
+    S.VNo FROM TblSale AS S LEFT JOIN TblCProfile AS J ON J.rKey = S.rKey  AND J.AID = S.CID " + dt_f + v1 + " AND S.Qty <> 0   AND S.isReturn = 0
+GROUP BY S.VNo, S.rKey, J.CName;"
             Dim dt As DataTable
-            '            Dim foc As String = "(Case When isFOC = 1 Then ROUND(SUM(Price * Qty),2) else 0 END) as FOC,"
-            '            Dim qry As String = "WITH SaleSummary AS (SELECT VNo,MAX(AID) AS MaxAID,SUM(pQty) AS Qty,ROUND(SUM(Qty * ((Price + Tax) - Discount)), 2) AS Total," & foc &
-            '        "ROUND(SUM(Qty * Discount), 2) AS DisTotal,ROUND(SUM(Qty * Tax), 2) AS TaxTotal  FROM TblSale AS S " + dt_f + v1 + " AND Qty <> 0 GROUP BY VNo)
-            'SELECT (SELECT TOP 1 D.IDate FROM TblSale AS D WHERE D.VNo = S.VNo) AS IDate,(SELECT TOP 1 D.Store FROM TblSale AS D WHERE D.VNo = S.VNo) AS Store,
-            '    ISNULL((SELECT TOP 1 P.CName FROM TblCProfile AS P WHERE P.AID = (SELECT TOP 1 D.CID FROM TblSale AS D WHERE D.VNo = S.VNo)),'') AS CName,
-            '(SELECT TOP 1 D.Staff FROM TblSale AS D WHERE D.VNo = S.VNo) AS Staff,ROW_NUMBER() OVER (ORDER BY S.MaxAID ASC) AS Row,S.VNo,S.Qty,S.Total,S.DisTotal,S.TaxTotal,S.FOC
-            'FROM SaleSummary AS S ORDER BY S.MaxAID ASC;"
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
-            da = New SqlDataAdapter(fixed, conn)
+            da = New SqlDataAdapter(n_, conn)
             da.Fill(ds, "E")
             dt = ds.Tables("E")
-            'Else
-            'Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
-            'Dim foc As String = "(Case When isFOC = 1 Then (Price * Qty) else 0 END) as FOC"
-            'Dim Stro As String = "CASE WHEN Barcode != '' THEN duPriceName  ELSE '' END as duPName,"
-            'Dim SupName As String = "((Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID) + ', ' + Town + ',' + Division) As CName,Counter,Cashier,"
-            'Dim sq As String = "Select " + Stro + SupName + "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,Barcode,(StockName + " & a_ & "," &
-            '        "Store,IDate,VNo,Qty,Price,ROUND((Qty * ((Price + Tax) - Discount)),2) as Total,dQty,ROUND((Qty * Discount),2)" &
-            '        " as DisTotal,ROUND((Qty * Tax),2) as TaxTotal,Catg,SaleType,CONVERT(VARCHAR(10), ExpDate, 103) AS ExpDate," &
-            '     "Staff," & foc & " from TblSale As S " + dt_f + v1 + " and Qty <> 0  Order By AID ASC"
-
-            '    Dim v_ As String = v1.Replace("/", "^")
-            '    v_ = v_.Replace("+", "§")
-            '    Dim dtf As String = dt_f.Replace("/", "^")
-            '    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptPro/RptSale3/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & dtf & "/" & v_
-            '    dt = Api_DtTable(url_)
-            'End If
 
             With Dgv_Sale2
                 .DataSource = Nothing
@@ -1542,25 +1445,23 @@ S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) 
             Dim All_Disc As Double = 0
             Dim All_FOC As Double = 0
             Dim dt As DataTable
-            Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
-            Dim foc As String = "(Case When isFOC = 1 Then ROUND(Price * Qty,2) else 0 END) as FOC,"
-            Dim qry As String = "SELECT " & foc & "ISNULL((SELECT TOP 1 D1.CName FROM TblCProfile AS D1 WHERE D1.AID = S.CID),'') AS CName," &
-                "ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,Barcode,(StockName + " & a_ & ",Store,CONVERT(VARCHAR(10), IDate, 103) AS IDate,VNo,dQty,Qty," &
-                "ROUND(Price, 2) AS Price,ROUND(Qty * ((Price + Tax) - Discount), 2) AS Total,ROUND(Qty * Discount, 2) AS DisTotal,ROUND(Qty * Tax, 2) AS TaxTotal,
-    Catg,duPriceName FROM TblSale AS S " + dt_f + v1 + " AND Qty <> 0 ORDER BY S.AID ASC;"
-            ',SaleType,Staff,Counter,Cashier
+            '        Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
+            '        Dim foc As String = "(Case When isFOC = 1 Then ROUND(Price * Qty,2) else 0 END) as FOC,"
+            '        Dim qry As String = "SELECT " & foc & "ISNULL((SELECT TOP 1 D1.CName FROM TblCProfile AS D1 WHERE D1.AID = S.CID),'') AS CName," &
+            '            "ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,Barcode,(StockName + " & a_ & ",Store,CONVERT(VARCHAR(10), IDate, 103) AS IDate,VNo,dQty,Qty," &
+            '            "ROUND(Price, 2) AS Price,ROUND(Qty * ((Price + Tax) - Discount), 2) AS Total,ROUND(Qty * Discount, 2) AS DisTotal,ROUND(Qty * Tax, 2) AS TaxTotal,
+            'Catg,duPriceName FROM TblSale AS S " + dt_f + v1 + " AND Qty <> 0 ORDER BY S.AID ASC;"
+
+            Dim n_ As String = "SELECT  CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END AS FOC,ISNULL(D1.CName, '') AS CName,
+    ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,S.Barcode,(S.StockName + CASE WHEN S.isFOC = 1 THEN ' #(FOC)' ELSE '' END) AS StockName,
+    S.Store,CONVERT(VARCHAR(10), S.IDate, 103) AS IDate,S.VNo,S.dQty,S.Qty,ROUND(S.Price, 2) AS Price,ROUND(S.Qty * ((S.Price + S.Tax) - S.Discount), 2) AS Total,
+    ROUND(S.Qty * S.Discount, 2) AS DisTotal,ROUND(S.Qty * S.Tax, 2) AS TaxTotal,S.Catg,S.duPriceName FROM TblSale AS S LEFT JOIN TblCProfile AS D1 
+       ON D1.AID = S.CID  AND D1.rKey = S.rKey " + dt_f + v1 + "  AND S.Qty <> 0 ORDER BY S.AID ASC;"
             Dim da As SqlDataAdapter
             Dim ds1 As New DataSet
-            da = New SqlDataAdapter(qry, conn)
+            da = New SqlDataAdapter(n_, conn)
             da.Fill(ds1, "F")
             dt = ds1.Tables("F")
-            'Else
-            '    Dim v_ As String = v1.Replace("/", "^")
-            '    v_ = v_.Replace("+", "§")
-            '    Dim dtf As String = dt_f.Replace("/", "^")
-            '    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptPro/RptSale4/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & dtf & "/" & v_
-            '    dt = Api_DtTable(url_)
-            'End If
             With Dgv_Sale3
                 Dgv_Sale3.Columns(6).Visible = True
                 .Rows.Clear()
@@ -1650,60 +1551,26 @@ S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) 
     Public Sub ReportSell_4(ByVal dt_f As String, ByVal v1 As String)
         Try
             Dim dt As DataTable
+            '            Dim foc As String = "(Case When isFOC = 1 Then ROUND(SUM(S.Price * S.Qty),2) else 0 END) as FOC,"
+            '            Dim qry As String = "SELECT  (SELECT TOP 1 D1.sUName   FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  ORDER BY AID DESC) AS sUName,
+            'CASE WHEN S.Barcode != '' THEN (SELECT TOP 1 D1.Qty FROM TblStock AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store) ELSE '0' END AS SQty,
+            'CASE  WHEN S.Barcode != '' THEN  (SELECT TOP 1 D1.StockName  FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  ORDER BY AID DESC)  ELSE 'Services'  END AS SName,
+            '(SELECT TOP 1 D1.Catg  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  ORDER BY AID DESC) AS Cg,
+            'ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode, S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
+            ' ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal," & foc & "'' AS SaleQty,'' AS StockQty FROM TblSale AS S " + dt_f + v1 + " AND S.Qty <> 0 GROUP BY   S.Barcode,S.Store"
 
-            Dim foc As String = "(Case When isFOC = 1 Then ROUND(SUM(S.Price * S.Qty),2) else 0 END) as FOC,"
-            Dim qry As String = "SELECT  (SELECT TOP 1 D1.sUName   FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  ORDER BY AID DESC) AS sUName,
-CASE WHEN S.Barcode != '' THEN (SELECT TOP 1 D1.Qty FROM TblStock AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store) ELSE '0' END AS SQty,
-CASE  WHEN S.Barcode != '' THEN  (SELECT TOP 1 D1.StockName  FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  ORDER BY AID DESC)  ELSE 'Services'  END AS SName,
-(SELECT TOP 1 D1.Catg  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  ORDER BY AID DESC) AS Cg,
-ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode, S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
- ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal," & foc & "'' AS SaleQty,'' AS StockQty FROM TblSale AS S " + dt_f + v1 + " AND S.Qty <> 0 GROUP BY   S.Barcode,S.Store"
-
-            Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,
-    ISNULL(sname.StockName, 'Services') AS SName,
-    sname.Catg AS Cg,
-    ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,
-    S.Barcode, 
-    S.Store,
-    SUM(S.pQty) AS Qty,
-    ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
-    ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,
-    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,
-    SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
-    '' AS SaleQty,
-    '' AS StockQty
-FROM TblSale AS S
-OUTER APPLY (
-    SELECT TOP 1 D1.sUName
-    FROM TblSale AS D1  
-    WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
-    ORDER BY D1.AID DESC
-) su
-OUTER APPLY (
-    SELECT TOP 1 D1.StockName, D1.Catg
-    FROM TblSale AS D1  
-    WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
-    ORDER BY D1.AID DESC
-) sname
-LEFT JOIN TblStock st 
-    ON st.Barcode = S.Barcode 
-   AND st.Store = S.Store
-" + dt_f + v1 + "   AND S.Qty <> 0
-GROUP BY S.Barcode, S.Store, su.sUName, st.Qty, sname.StockName, sname.Catg
-ORDER BY S.Barcode ASC;"
+            Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,    ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
+    ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
+    ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
+    '' AS SaleQty,'' AS StockQty FROM TblSale AS S OUTER APPLY (SELECT TOP 1 D1.sUName  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
+    ORDER BY D1.AID DESC) su OUTER APPLY (SELECT TOP 1 D1.StockName, D1.Catg   FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
+    ORDER BY D1.AID DESC) sname LEFT JOIN TblStock st ON st.Barcode = S.Barcode AND st.Store = S.Store " + dt_f + v1 + "   AND S.Qty <> 0  GROUP BY S.Barcode,
+S.Store, su.sUName, st.Qty, sname.StockName, sname.Catg ORDER BY S.Barcode ASC;"
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
             da = New SqlDataAdapter(Optz, conn)
             da.Fill(ds, "E")
             dt = ds.Tables("E")
-            'Else
-            '    Dim v_ As String = v1.Replace("/", "^")
-            '    v_ = v_.Replace("+", "§")
-            '    Dim dtf As String = dt_f.Replace("/", "^")
-            '    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/RptPro/RptSale5/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & dtf & "/" & v_
-            '    dt = Api_DtTable(url_)
-            'End If
-
             With Dgv_Sale4
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -1767,10 +1634,10 @@ ORDER BY S.Barcode ASC;"
     Private Sub cboRptType_DropDownClosed(sender As Object, e As EventArgs) Handles cboRptType.DropDownClosed
         Select Case cboRptType.Text
             Case "အရောင်းစာရင်း"
-                If pb_SP_S = 0 Then
-                    MsgBox("Not Allowed!")
-                    Exit Sub
-                End If
+                'If pb_SP_S = 0 Then
+                '    MsgBox("Not Allowed!")
+                '    Exit Sub
+                'End If
                 chkStock.Visible = False
                 chkStockSUnit.Visible = False
                 cboSType.Visible = True
@@ -1906,8 +1773,45 @@ ORDER BY S.Barcode ASC;"
         'unPick Deli
     End Sub
 
-    Private Sub PicrSDate_Click(sender As Object, e As EventArgs) Handles PicrSDate.Click
-
+    Private Sub cboAbout_DropDownClosed(sender As Object, e As EventArgs) Handles cboAbout.DropDownClosed
+        Select Case cboAbout.Text
+            Case "ရောင်းရငွေ"
+                AddCombo()
+            Case "ရောင်းအကောင်းဆုံး"
+                cboDoType.Items.Clear()
+            Case "အရောင်းထိုင်းကုန်ပစ္စည်း"
+                cboDoType.Items.Clear()
+            Case "အကြမ်းအမြတ်အများဆုံး"
+                AddCombo_SaleProfit()
+        End Select
+    End Sub
+    Public Sub AddCombo_SaleProfit()
+        cboDoType.Items.Clear()
+        cboDoType.Items.Add("")
+        cboDoType.Items.Add("FIFO")
+        cboDoType.Items.Add("Last Price")
+        cboDoType.Items.Add("Average")
+    End Sub
+    Public Sub AddCombo()
+        cboDoType.Items.Clear()
+        cboDoType.Items.Add("")
+        cboDoType.Items.Add("ဆိုင်/ဆိုင်ခွဲ")
+        cboDoType.Items.Add("Barcode")
+        cboDoType.Items.Add("အမည်")
+        cboDoType.Items.Add("အမျိုးအစား")
+        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        cboDoType.Items.Add("Brand")
+        cboDoType.Items.Add("လက်ငင်းအရောင်း")
+        cboDoType.Items.Add("အကြွေးအရောင်း")
+        cboDoType.Items.Add("မြို့အမည်")
+        cboDoType.Items.Add("အရောင်းဝန်ထမ်း")
+        cboDoType.Items.Add("ဝယ်သူအမည်")
+        cboDoType.Items.Add("Cash Account")
+        cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
+        cboDoType.Items.Add("FOC")
+        cboDoType.Items.Add("Diascount")
+        cboDoType.Items.Add("Tax")
+        If is_Delivery Then cboDoType.Items.Add("Delivery")
     End Sub
 End Class
 

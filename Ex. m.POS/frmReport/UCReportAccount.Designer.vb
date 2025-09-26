@@ -85,12 +85,6 @@ Partial Class UCReportAccount
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.lblSearch = New System.Windows.Forms.Label()
         Me.DgvCF = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cboYear_CF = New System.Windows.Forms.ComboBox()
         Me.cboMonth_CF = New System.Windows.Forms.ComboBox()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
@@ -99,6 +93,14 @@ Partial Class UCReportAccount
         Me.cboMonthTo_CF = New System.Windows.Forms.ComboBox()
         Me.cboYearTo_CF = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.lblCf = New System.Windows.Forms.Label()
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTriPs.SuspendLayout()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -613,7 +615,7 @@ Partial Class UCReportAccount
         Me.DgvCF.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle19
         Me.DgvCF.ColumnHeadersHeight = 30
         Me.DgvCF.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvCF.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn13, Me.DataGridViewTextBoxColumn14, Me.Column6, Me.Column7, Me.Column9, Me.DataGridViewTextBoxColumn15})
+        Me.DgvCF.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn13, Me.DataGridViewTextBoxColumn14, Me.Column6, Me.Column7, Me.Column9, Me.DataGridViewTextBoxColumn15, Me.Column10})
         DataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle24.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle24.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -640,52 +642,6 @@ Partial Class UCReportAccount
         Me.DgvCF.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DgvCF.Size = New System.Drawing.Size(802, 495)
         Me.DgvCF.TabIndex = 3542
-        '
-        'DataGridViewTextBoxColumn13
-        '
-        Me.DataGridViewTextBoxColumn13.HeaderText = "လ"
-        Me.DataGridViewTextBoxColumn13.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn13.Name = "DataGridViewTextBoxColumn13"
-        Me.DataGridViewTextBoxColumn13.Width = 200
-        '
-        'DataGridViewTextBoxColumn14
-        '
-        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn14.DefaultCellStyle = DataGridViewCellStyle20
-        Me.DataGridViewTextBoxColumn14.HeaderText = "စာရင်းဖွင့်"
-        Me.DataGridViewTextBoxColumn14.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn14.Name = "DataGridViewTextBoxColumn14"
-        Me.DataGridViewTextBoxColumn14.Width = 150
-        '
-        'Column6
-        '
-        DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column6.DefaultCellStyle = DataGridViewCellStyle21
-        Me.Column6.HeaderText = "Inflow"
-        Me.Column6.Name = "Column6"
-        Me.Column6.Width = 150
-        '
-        'Column7
-        '
-        DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column7.DefaultCellStyle = DataGridViewCellStyle22
-        Me.Column7.HeaderText = "Outflow"
-        Me.Column7.Name = "Column7"
-        Me.Column7.Width = 150
-        '
-        'Column9
-        '
-        DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column9.DefaultCellStyle = DataGridViewCellStyle23
-        Me.Column9.HeaderText = "စာရင်းပိတ်"
-        Me.Column9.Name = "Column9"
-        Me.Column9.Width = 150
-        '
-        'DataGridViewTextBoxColumn15
-        '
-        Me.DataGridViewTextBoxColumn15.HeaderText = "month"
-        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Visible = False
         '
         'cboYear_CF
         '
@@ -723,7 +679,7 @@ Partial Class UCReportAccount
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(543, 304)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3550
         Me.MenuStrip1.Text = "ကက"
         '
@@ -786,11 +742,75 @@ Partial Class UCReportAccount
         Me.Label3.TabIndex = 3544
         Me.Label3.Text = "To"
         '
+        'DataGridViewTextBoxColumn13
+        '
+        Me.DataGridViewTextBoxColumn13.HeaderText = "လ"
+        Me.DataGridViewTextBoxColumn13.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn13.Name = "DataGridViewTextBoxColumn13"
+        Me.DataGridViewTextBoxColumn13.Width = 200
+        '
+        'DataGridViewTextBoxColumn14
+        '
+        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn14.DefaultCellStyle = DataGridViewCellStyle20
+        Me.DataGridViewTextBoxColumn14.HeaderText = "စာရင်းဖွင့်"
+        Me.DataGridViewTextBoxColumn14.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn14.Name = "DataGridViewTextBoxColumn14"
+        Me.DataGridViewTextBoxColumn14.Width = 150
+        '
+        'Column6
+        '
+        DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column6.DefaultCellStyle = DataGridViewCellStyle21
+        Me.Column6.HeaderText = "Inflow"
+        Me.Column6.Name = "Column6"
+        Me.Column6.Width = 150
+        '
+        'Column7
+        '
+        DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column7.DefaultCellStyle = DataGridViewCellStyle22
+        Me.Column7.HeaderText = "Outflow"
+        Me.Column7.Name = "Column7"
+        Me.Column7.Width = 150
+        '
+        'Column9
+        '
+        DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column9.DefaultCellStyle = DataGridViewCellStyle23
+        Me.Column9.HeaderText = "စာရင်းပိတ်"
+        Me.Column9.Name = "Column9"
+        Me.Column9.Width = 150
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        Me.DataGridViewTextBoxColumn15.HeaderText = "month"
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Visible = False
+        '
+        'Column10
+        '
+        Me.Column10.HeaderText = "Year"
+        Me.Column10.Name = "Column10"
+        Me.Column10.Visible = False
+        '
+        'lblCf
+        '
+        Me.lblCf.AutoSize = True
+        Me.lblCf.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCf.ForeColor = System.Drawing.SystemColors.GrayText
+        Me.lblCf.Location = New System.Drawing.Point(418, 36)
+        Me.lblCf.Name = "lblCf"
+        Me.lblCf.Size = New System.Drawing.Size(286, 21)
+        Me.lblCf.TabIndex = 3552
+        Me.lblCf.Text = "ဇယားကို right click နိပ်၍ inflow, out flow ထည့်နိုင်သည်။"
+        '
         'UCReportAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.lblCf)
         Me.Controls.Add(Me.pnlCF)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.DgvCF)
@@ -866,15 +886,17 @@ Partial Class UCReportAccount
     Friend WithEvents cboYear_CF As ComboBox
     Friend WithEvents cboMonth_CF As ComboBox
     Friend WithEvents MenuStrip1 As MenuStrip
+    Friend WithEvents pnlCF As Panel
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents cboMonthTo_CF As ComboBox
+    Friend WithEvents cboYearTo_CF As ComboBox
+    Friend WithEvents Label3 As Label
     Friend WithEvents DataGridViewTextBoxColumn13 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn14 As DataGridViewTextBoxColumn
     Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
     Friend WithEvents Column9 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
-    Friend WithEvents pnlCF As Panel
-    Friend WithEvents PictureBox1 As PictureBox
-    Friend WithEvents cboMonthTo_CF As ComboBox
-    Friend WithEvents cboYearTo_CF As ComboBox
-    Friend WithEvents Label3 As Label
+    Friend WithEvents Column10 As DataGridViewTextBoxColumn
+    Friend WithEvents lblCf As Label
 End Class

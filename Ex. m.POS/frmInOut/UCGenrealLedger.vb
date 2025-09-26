@@ -22,6 +22,7 @@ Public Class UCGenrealLedger
         loadData()
 
         cboDate.SelectedIndex = 0
+        cboDate.Visible = True
     End Sub
     Private Sub loadData()
         DesignDGV(DgvRow)
@@ -66,15 +67,12 @@ Public Class UCGenrealLedger
         Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
         Select Case cboDate.Text
             Case "Today"
-                stDate = Today.ToString("MM/dd/yyyy")
-                edDate = Today.ToString("MM/dd/yyyy")
+                stDate = Today.ToString("yyyy-MM-dd")
+                edDate = Today.ToString("yyyy-MM-dd")
             Case "This Week"
                 Dim today As Date = Date.Today
-                ' Sunday = 0, Monday = 1, ... Saturday = 6
-                Dim dow As Integer = CInt(today.DayOfWeek)
 
-                ' Monday ကို start of week လိုချင်တာမလားဆိုတော့
-                ' Sunday (0) ဆိုရင် 6 နေ့နောက်သွား, အခြားနေ့တွေဆိုရင် dow - 1 နဲ့နောက်သွား
+                Dim dow As Integer = CInt(today.DayOfWeek)
                 Dim offset As Integer = If(dow = 0, -6, (1 - dow))
 
                 Dim startOfWeek As Date = today.AddDays(offset)
@@ -94,11 +92,11 @@ Public Class UCGenrealLedger
                 edDate = endOfWeek.ToString("MM/dd/yyyy")
             Case "This Month"
                 Dim mth As Date = New Date(Today.Year, Today.Month, 1)
-                stDate = mth
-                edDate = mth.AddMonths(1).AddDays(-1)
+                stDate = mth.ToString("yyyy-MM-dd")
+                edDate = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
             Case "Custom"
-                stDate = txtSDate.Text
-                edDate = txtEDate.Text
+                stDate = txtSDate.Value.ToString("yyyy-MM-dd")
+                edDate = txtEDate.Value.ToString("yyyy-MM-dd")
         End Select
 
         '  Dim q As String = "Select IDate,Store,rKey,Description,Amt,Amt_b From dbo.fn_CashBookSummaryToday(NULL, N'mPosReg7764');" -- NULL ထည့်ရင် Store အားလုံး
@@ -136,6 +134,7 @@ Public Class UCGenrealLedger
 
 
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
+
         DataSetFrom_()
         'pnlLoading.Visible = True
         'dt_.Rows.Clear()
@@ -350,6 +349,7 @@ Public Class UCGenrealLedger
                     RegKey + "' and Type = N'Expense§'" & dt & " and Title = N'" & DgvRow.CurrentRow.Cells(0).Value.ToString & "'  Group By Abt,rKey,Type,IDate"
                 ShowDetails(Sq_)
         End Select
+        cboDate.SelectedIndex = 0
     End Sub
     Public Sub ShowDetails(ByVal sq As String) ', ByVal isVisi As Boolean)
         Try
@@ -387,14 +387,16 @@ Public Class UCGenrealLedger
         cboDate.SelectedIndex = 0
         cboStore.Text = LoginStore
     End Sub
-
     Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
         If cboDate.Text = "Custom" Then
             txtSDate.Visible = True
             txtEDate.Visible = True
+            cboDate.Visible = False
         Else
             txtSDate.Visible = False
             txtEDate.Visible = False
+            cboDate.Visible = True
         End If
     End Sub
+
 End Class
