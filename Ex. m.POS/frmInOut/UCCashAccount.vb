@@ -4,6 +4,7 @@
 Public Class UCCashAccount
     Public Shared U As UCCashAccount
     Public Shared Dgv_CA As DataGridView
+    Dim AddCtrlStd As Boolean
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -28,17 +29,17 @@ Public Class UCCashAccount
             .RowTemplate.Height = 38
         End With
     End Sub
-    Private Sub btnCounter_Click(sender As Object, e As EventArgs) Handles btnCounter.Click
-        FrmCashAccount.ShowDialog()
-        Try
-            Me.Cursor = Cursors.WaitCursor
-            Get_CA_Account()
-            Get_CashAccount()
-            Me.Cursor = Cursors.Arrow
-        Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
-        End Try
-    End Sub
+    'Private Sub btnCounter_Click(sender As Object, e As EventArgs) Handles btnCounter.Click
+    '    FrmCashAccount.ShowDialog()
+    '    Try
+    '        Me.Cursor = Cursors.WaitCursor
+    '        Get_CA_Account()
+    '        Get_CashAccount()
+    '        Me.Cursor = Cursors.Arrow
+    '    Catch ex As Exception
+    '        Me.Cursor = Cursors.Arrow
+    '    End Try
+    'End Sub
 
     Private Sub UCCashAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DgvCA)
@@ -75,7 +76,30 @@ Public Class UCCashAccount
         txtCA_Name.Text = ""
         CboType.SelectedText = 1
     End Sub
-
+    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+        If Me.Visible = False AndAlso AddCtrlStd = True Then
+            Try
+                Me.Cursor = Cursors.WaitCursor
+                Get_CA_Account()
+                Get_CashAccount()
+                Me.Cursor = Cursors.Arrow
+            Catch ex As Exception
+                Me.Cursor = Cursors.Arrow
+            End Try
+        End If
+    End Sub
+    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+        If AddCtrlStd = True Then
+            Try
+                Me.Cursor = Cursors.WaitCursor
+                Get_CA_Account()
+                Get_CashAccount()
+                Me.Cursor = Cursors.Arrow
+            Catch ex As Exception
+                Me.Cursor = Cursors.Arrow
+            End Try
+        End If
+    End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
 
     End Sub
