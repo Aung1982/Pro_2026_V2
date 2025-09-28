@@ -42,6 +42,7 @@ Public Class FrmAddPUnit
                     Me.Close()
                 End If
             End If
+            AID.Text = ""
             MsgBox(responseDictnew("message").ToString)
         End If
 

@@ -342,14 +342,14 @@ Module SqLite_Function
         Try
             Dim aid_ As Integer = GetString_to_ID_off("Select Top(1) AID From tbltownship")
             If aid_ = 0 Then
-                Dim qry As String = "Select name,dvi_name from tbltownship"
+                'Dim qry As String = "Select name,dvi_name from tbltownship"
                 Dim dt_s As DataTable
-                Dim da As SqlDataAdapter
-                Dim ds As New DataSet
-                da = New SqlDataAdapter(qry, conn)
-                da.Fill(ds, "E")
-                dt_s = ds.Tables("E")
-                'dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_OtherName/" & RegKey)
+                'Dim da As SqlDataAdapter
+                'Dim ds As New DataSet
+                'da = New SqlDataAdapter(qry, conn)
+                'da.Fill(ds, "E")
+                'dt_s = ds.Tables("E")
+                dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_Township/")
                 FillCopy_SqLite_Dt("Delete From tbltownship", "tbltownship", dt_s)
             End If
         Catch ex As Exception
@@ -389,14 +389,15 @@ Module SqLite_Function
 
     Public Sub Get_CashFlowTitle()
 
-        Dim qry As String = "Select DISTINCT Description,Type From TblCashBookSummary Where  rKey = '" + RegKey + "' and (Type = 'Inflow' Or Type = 'Outflow') and (CF_InAmt > 0 or CF_OutAmt >0)"
+        'Dim qry As String = "Select DISTINCT Description,Type From TblCashBookSummary Where  rKey = '" + RegKey + "' and (Type = 'Inflow' Or Type = 'Outflow') and (CF_InAmt > 0 or CF_OutAmt >0)"
         Dim dt As DataTable
-        Dim da As SqlDataAdapter
-        Dim ds As New DataSet
-        da = New SqlDataAdapter(qry, conn)
-        da.Fill(ds, "E")
-        dt = ds.Tables("E")
-        'dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_ExpenseTitle/" & RegKey)
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter(qry, conn)
+        'da.Fill(ds, "E")
+        'dt = ds.Tables("E")
+
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CashFlowTitle/" & RegKey)
         Dim R As DataRow = dt.NewRow
         R("Description") = ""
         dt.Rows.InsertAt(R, 0)
@@ -546,20 +547,14 @@ Module SqLite_Function
             End If
             Dim dt As DataTable
             Dim ds As New DataSet
-            If SrvCloud = "f" Then
-                Dim qry As String = "SELECT CashAccount From TblCashAccount Where rKey = '" + RegKey + "'" & st
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(qry, conn)
-                da.Fill(ds, "E")
-                dt = ds.Tables("E")
-            Else
 
-                Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
+
+            Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(qry, con_off)
                 da.Fill(ds, "E")
                 dt = ds.Tables("E")
-            End If
+
             Return dt
         Catch ex As Exception
             Return Nothing

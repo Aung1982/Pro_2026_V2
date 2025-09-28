@@ -169,16 +169,16 @@ Public Class UCCashBook
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             'If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
-                    With dt.Rows(i)
-                        If .Item("IOs") = 0 Then
-                            dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
-                        ElseIf .Item("IOs") = 1 Then
-                            dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
-                        End If
-                    End With 'dt.Rows(i).Item("Type")
-                Next
-            End If
-            LoadAll()
+                With dt.Rows(i)
+                    If .Item("IOs") = 0 Then
+                        dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
+                    ElseIf .Item("IOs") = 1 Then
+                        dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
+                    End If
+                End With 'dt.Rows(i).Item("Type")
+            Next
+        End If
+        LoadAll()
         'Catch ex As Exception
 
         'End Try

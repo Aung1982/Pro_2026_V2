@@ -1,4 +1,6 @@
-﻿Imports System.Data.SqlClient
+﻿Imports System.Data.Entity.Core.Common.EntitySql
+Imports System.Data.SqlClient
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmCB_CATransfer
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
@@ -25,7 +27,8 @@ Public Class FrmCB_CATransfer
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtOCAccount.Text = LoginCashAccount
 
-        CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboOAccount.DataSource = CashAccount_Table
         cboOAccount.DisplayMember = "Account"
 
@@ -111,55 +114,88 @@ Public Class FrmCB_CATransfer
             MsgBox("လက်ကျန်ငွေ Amount ထက် လွဲငွေက များနေပါသည်")
             Exit Sub
         End If
-        Dim abt1 As String = "To: CA. " & txtToCAccount.Text & ", CASH/BANK: " & txtToAccount.Text & "."
-        Dim abt2 As String = "From: CA. " & txtOCAccount.Text & ", CASH/BANK: " & cboOAccount.Text '& " -> to: CA. " & txtToCAccount.Text & ", " & txtToAccount.Text & "."
 
-        Dim qy_ As String = "OutAmt"
-        Dim qy_in As String = "InAmt"
-        If cboOAccount.Text <> "CASH" Then
-            qy_ = "OutAmt_b"
-            qy_in = "InAmt_b"
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("txtOCAccount") = txtOCAccount.Text
+        jsonObjectnew("cboOAccount") = cboOAccount.Text
+        jsonObjectnew("txtToAccount") = txtToAccount.Text
+        jsonObjectnew("Amt") = Amt.ToString
+        jsonObjectnew("txtToCAccount") = txtToCAccount.ToString
+        jsonObjectnew("TranAmt") = TranAmt.ToString
+
+        jsonObjectnew("RegKey") = RegKey
+        jsonObjectnew("LoginStore") = LoginStore
+        jsonObjectnew("RegAcNo") = RegAcNo
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmCB_CATransfer_DoAction", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+                cboOAccount.SelectedIndex = 0
+                txtToCAccount.SelectedIndex = 0
+                txtToAccount.SelectedIndex = 0
+                txtOBalance.Text = ""
+                txtTranAmount.Text = ""
+                MsgBox("Transfer complete!")
+                loadToday()
+            End If
+            MsgBox(responseDictnew("message").ToString)
         End If
-        'TIn
-        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
- "N'လုပ်ငန်းငွေလွှဲ','" & TranAmt & "',N'" & abt1 & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboOAccount.Text & "',N'" & txtOCAccount.Text & "','TrOut');"
-        'TOt
-        sq = sq & "INSERT INTO TblBalance (VNo," & qy_in & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
- "N'လုပ်ငန်းငွေလက်ခံ','" & TranAmt & "',N'" & abt2 & "','" & RegKey & "',N'" & LoginStore & "',N'" & txtToCAccount.Text & "',N'" & txtToAccount.Text & "','TrIn');"
-        If CreateTBL(sq) = True Then
-            cboOAccount.SelectedIndex = 0
-            txtToCAccount.SelectedIndex = 0
-            txtToAccount.SelectedIndex = 0
-            txtOBalance.Text = ""
-            txtTranAmount.Text = ""
-            MsgBox("Transfer complete!")
-            loadToday()
-        End If
+
+
+
+
+
+
+        '       Dim abt1 As String = "To: CA. " & txtToCAccount.Text & ", CASH/BANK: " & txtToAccount.Text & "."
+        '       Dim abt2 As String = "From: CA. " & txtOCAccount.Text & ", CASH/BANK: " & cboOAccount.Text '& " -> to: CA. " & txtToCAccount.Text & ", " & txtToAccount.Text & "."
+
+        '       Dim qy_ As String = "OutAmt"
+        '       Dim qy_in As String = "InAmt"
+        '       If cboOAccount.Text <> "CASH" Then
+        '           qy_ = "OutAmt_b"
+        '           qy_in = "InAmt_b"
+        '       End If
+        '       'TIn
+        '       Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
+        '"N'လုပ်ငန်းငွေလွှဲ','" & TranAmt & "',N'" & abt1 & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboOAccount.Text & "',N'" & txtOCAccount.Text & "','TrOut');"
+        '       'TOt
+        '       sq = sq & "INSERT INTO TblBalance (VNo," & qy_in & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
+        '"N'လုပ်ငန်းငွေလက်ခံ','" & TranAmt & "',N'" & abt2 & "','" & RegKey & "',N'" & LoginStore & "',N'" & txtToCAccount.Text & "',N'" & txtToAccount.Text & "','TrIn');"
+        '       If CreateTBL(sq) = True Then
+        '           cboOAccount.SelectedIndex = 0
+        '           txtToCAccount.SelectedIndex = 0
+        '           txtToAccount.SelectedIndex = 0
+        '           txtOBalance.Text = ""
+        '           txtTranAmount.Text = ""
+        '           MsgBox("Transfer complete!")
+        '           loadToday()
+        '       End If
     End Sub
     Private Sub loadToday()
         Try
-            Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-                "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and (Type = 'TrOut')" 'Type = 'TrIn' or 
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
+            '    "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and (Type = 'TrOut')" 'Type = 'TrIn' or 
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCB_CATransfer_loadToday/" & RegKey & "/" & LoginDate & "/" & LoginCashAccount)
             With DgvRow
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 3
                     .Columns(0).DataPropertyName = "bankName"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r1 As Double = ds.Tables("E").Compute("SUM(OutAmt)", "")
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(OutAmt_b)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
+                    Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
                     R("bankName") = "Total"
                     R("OutAmt") = r1
                     R("OutAmt_b") = r2
-                    ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    dt.Rows.Add(R)
+                    .DataSource = dt
 
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True

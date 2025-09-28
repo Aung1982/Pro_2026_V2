@@ -71,7 +71,7 @@ Public Class FrmEditCatgBrdN
             'da = New SqlDataAdapter(v1, conn)
             'da.Fill(ds, "E")
 
-            'dt = Api_DtTable("http://localhost:5244/api/Stock/Load_data_EditCatgBrdN/" & v1)
+            'dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/Load_data_EditCatgBrdN/" & v1)
             dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/Load_data_EditCatgBrdN/" & v1)
             With DgvEdit
                 .Rows.Clear()

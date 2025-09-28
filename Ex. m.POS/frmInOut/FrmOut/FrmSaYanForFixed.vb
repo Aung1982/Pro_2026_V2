@@ -34,17 +34,18 @@ Public Class FrmSaYanForFixed
 
     Private Sub loadToday()
         Try
-            ' FrmFixedAssets.OName = txtSCName.Text
-            'FrmFixedAssets.OAID = cAID
-            Dim Sq_ As String = "Select CashAccount,bankName,OutAmt,OutAmt_b,Abt,AID,1 as std From TblBalance Where rKey = '" & RegKey &
-                "' and isSYFixedUsed = '0' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'SyFixed' and OAID = '" & FrmFixedAssets.OAID & "'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            '' FrmFixedAssets.OName = txtSCName.Text
+            ''FrmFixedAssets.OAID = cAID
+            'Dim Sq_ As String = "Select CashAccount,bankName,OutAmt,OutAmt_b,Abt,AID,1 as std From TblBalance Where rKey = '" & RegKey &
+            '    "' and isSYFixedUsed = '0' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'SyFixed' and OAID = '" & FrmFixedAssets.OAID & "'"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmSayanForFixed_loadToday/" & RegKey & "/" & FrmFixedAssets.OAID)
             With DgvRow
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 7
                     .Columns(0).DataPropertyName = "CashAccount"
@@ -61,7 +62,7 @@ Public Class FrmSaYanForFixed
                     'R("OutAmt") = r1
                     'R("OutAmt_b") = r2
                     'ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    .DataSource = dt
                     'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     '.DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     '.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -119,7 +120,8 @@ Public Class FrmSaYanForFixed
                     Dim isChk As Boolean = DgvRow.Rows(i).Cells(5).Value
                     If isChk Then
                         SY_AID = SY_AID & DgvRow.Rows(i).Cells(6).Value.ToString & "#"
-                        SY_Qry = SY_Qry & "Update TblBalance Set isSYFixedUsed = '1' Where AID = '" & DgvRow.Rows(i).Cells(6).Value.ToString & "' and rKey = '" & RegKey & "';"
+                        'SY_Qry = SY_Qry & "Update TblBalance Set isSYFixedUsed = '1' Where AID = '" & DgvRow.Rows(i).Cells(6).Value.ToString & "' and rKey = '" & RegKey & "';"
+                        SY_Qry = SY_Qry & DgvRow.Rows(i).Cells(6).Value.ToString & "+"
                     End If
                 End With
             Next

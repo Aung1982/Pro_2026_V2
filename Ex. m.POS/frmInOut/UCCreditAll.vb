@@ -130,16 +130,19 @@ Public Class UCCreditAll
     End Sub
     Private Sub Find_CustDeli_ByOne()
         Dim dt As DataTable
-        Select Case cboRptType.Text
-            Case "Customer"
-                dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditCustomerLedger")
-            Case "Deli"
-                dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditDeliLedger")
-            Case "Other"
-                dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditOtherLedger")
-            Case "Supplier"
-                dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditSupplierLedger")
-        End Select
+        'Select Case cboRptType.Text
+        '    Case "Customer"
+        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditCustomerLedger")
+        '    Case "Deli"
+        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditDeliLedger")
+        '    Case "Other"
+        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditOtherLedger")
+        '    Case "Supplier"
+        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditSupplierLedger")
+        'End Select
+        Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
+        Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/Find_CustDeli_ByOne/" & pAID & "/" & stDate & "/" & edDate & "/" & RegKey & "/" & cboRptType.Text)
 
         Try
             Select Case cboRptType.Text
@@ -151,7 +154,7 @@ Public Class UCCreditAll
                         DGV_Oth.Visible = False
                         Dgv_ByOneSup.Visible = False
                         .DataSource = Nothing
-                        If dt.Rows().Count > 0 Then
+                        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                             .AutoGenerateColumns = False
                             .ColumnCount = 11
                             .Columns(0).DataPropertyName = "AID"
@@ -178,7 +181,7 @@ Public Class UCCreditAll
                         Dgv_ByOne.Visible = False
                         Dgv_ByOneSup.Visible = False
                         .DataSource = Nothing
-                        If dt.Rows().Count > 0 Then
+                        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                             .AutoGenerateColumns = False
                             .ColumnCount = 9
                             .Columns(0).DataPropertyName = "AID"
@@ -203,7 +206,7 @@ Public Class UCCreditAll
                         DGV_Oth.Visible = False
                         Dgv_ByOne.Visible = False
                         .DataSource = Nothing
-                        If dt.Rows().Count > 0 Then
+                        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                             .AutoGenerateColumns = False
                             .ColumnCount = 13
                             .Columns(0).DataPropertyName = "AID"
@@ -263,67 +266,67 @@ Public Class UCCreditAll
     End Sub
     Public Sub LoadDgvAllCust() 'ByVal v1 As String, ByVal str As String)
         Try
-            Dim adding As String = ""
-            If isAllFilter Then
-                Select Case cboSearchType.Text
-                    Case "အမည်"
-                        adding = " and S.CName = N'" & txtFindBySelect.Text & "'"
-                    Case "ဖုန်းနံပါတ်"
-                        adding = " and S.PhNo = N'" & txtFindBySelect.Text & "'"
-                    Case "လိပ်စာ"
-                        adding = " and S.Address = N'" & txtFindBySelect.Text & "'"
-                    Case "မြို့အမည်"
-                        adding = " and S.Town = N'" & txtFindBySelect.Text & "'"
-                End Select
-            End If
+            '            Dim adding As String = ""
+            '            If isAllFilter Then
+            '                Select Case cboSearchType.Text
+            '                    Case "အမည်"
+            '                        adding = " and S.CName = N'" & txtFindBySelect.Text & "'"
+            '                    Case "ဖုန်းနံပါတ်"
+            '                        adding = " and S.PhNo = N'" & txtFindBySelect.Text & "'"
+            '                    Case "လိပ်စာ"
+            '                        adding = " and S.Address = N'" & txtFindBySelect.Text & "'"
+            '                    Case "မြို့အမည်"
+            '                        adding = " and S.Town = N'" & txtFindBySelect.Text & "'"
+            '                End Select
+            '            End If
 
-            Dim qy As String = ""
-            Select Case cboRptType.Text
-                Case "Customer"
-                    '                  qy = "SELECT ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.AID,S.CName AS SName,S.PhNo,S.Address,S.OAmt,ISNULL(Sale.Amt,0) + S.OAmt - ISNULL(Bal.Amt,0) AS Blc,
-                    '  S.Remark,S.limitAmt,(S.Town + ', ' + S.Division) AS TwnDivi FROM TblCProfile AS S LEFT JOIN (SELECT CID, SUM((Price - Discount + Tax) * Qty) AS Amt   FROM TblSale   WHERE isFOC = 0           
-                    '  GROUP BY CID) AS Sale ON Sale.CID = S.AID LEFT JOIN (SELECT CAID, SUM(((InAmt + InAmt_b) + DisAmt) - (OutAmt + OutAmt_b)) AS Amt  FROM TblBalance  GROUP BY CAID) AS Bal ON Bal.CAID = S.AID WHERE S.AID > 0  
-                    'AND S.rKey = '" & RegKey & "'" & adding & ";"
+            '            Dim qy As String = ""
+            '            Select Case cboRptType.Text
+            '                Case "Customer"
+            '                    '                  qy = "SELECT ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.AID,S.CName AS SName,S.PhNo,S.Address,S.OAmt,ISNULL(Sale.Amt,0) + S.OAmt - ISNULL(Bal.Amt,0) AS Blc,
+            '                    '  S.Remark,S.limitAmt,(S.Town + ', ' + S.Division) AS TwnDivi FROM TblCProfile AS S LEFT JOIN (SELECT CID, SUM((Price - Discount + Tax) * Qty) AS Amt   FROM TblSale   WHERE isFOC = 0           
+            '                    '  GROUP BY CID) AS Sale ON Sale.CID = S.AID LEFT JOIN (SELECT CAID, SUM(((InAmt + InAmt_b) + DisAmt) - (OutAmt + OutAmt_b)) AS Amt  FROM TblBalance  GROUP BY CAID) AS Bal ON Bal.CAID = S.AID WHERE S.AID > 0  
+            '                    'AND S.rKey = '" & RegKey & "'" & adding & ";"
 
-                    qy = "SELECT  ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.CName AS SName,S.PhNo,S.Address,S.OAmt,S.AID,S.Remark,S.limitAmt,
-(S.Town + ', ' + S.Division) AS TwnDivi,( ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0)   + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)
-    ) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)    - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
-           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "' GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
-                Case "Deli"
-                    '                  qy = "SELECT ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.AID,S.DName AS SName,S.PhNo,S.Address,0 as OAmt,ISNULL(Sale.Amt,0)  - ISNULL(Bal.Amt,0) AS Blc,
-                    '  '' as Remark,0 as limitAmt,'' AS TwnDivi FROM TblDProfile AS S LEFT JOIN (SELECT DliAID, SUM((Price - Discount + Tax) * Qty) AS Amt   FROM TblSale   WHERE isFOC = 0           
-                    '  GROUP BY DliAID) AS Sale ON Sale.DliAID = S.AID LEFT JOIN (SELECT DliAID, SUM(((InAmt + InAmt_b) + DisAmt) - (OutAmt + OutAmt_b)) AS Amt  FROM TblBalance  GROUP BY DliAID) AS Bal ON Bal.DliAID = S.AID WHERE S.AID > 0  
-                    'AND S.rKey = '" & RegKey & "'" & adding & ";"
+            '                    qy = "SELECT  ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.CName AS SName,S.PhNo,S.Address,S.OAmt,S.AID,S.Remark,S.limitAmt,
+            '(S.Town + ', ' + S.Division) AS TwnDivi,( ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0)   + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)
+            '    ) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)    - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
+            '    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
+            '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
+            '    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "' GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
+            '                Case "Deli"
+            '                    '                  qy = "SELECT ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.AID,S.DName AS SName,S.PhNo,S.Address,0 as OAmt,ISNULL(Sale.Amt,0)  - ISNULL(Bal.Amt,0) AS Blc,
+            '                    '  '' as Remark,0 as limitAmt,'' AS TwnDivi FROM TblDProfile AS S LEFT JOIN (SELECT DliAID, SUM((Price - Discount + Tax) * Qty) AS Amt   FROM TblSale   WHERE isFOC = 0           
+            '                    '  GROUP BY DliAID) AS Sale ON Sale.DliAID = S.AID LEFT JOIN (SELECT DliAID, SUM(((InAmt + InAmt_b) + DisAmt) - (OutAmt + OutAmt_b)) AS Amt  FROM TblBalance  GROUP BY DliAID) AS Bal ON Bal.DliAID = S.AID WHERE S.AID > 0  
+            '                    'AND S.rKey = '" & RegKey & "'" & adding & ";"
 
-                    qy = "SELECT   ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.DName AS SName,S.PhNo,S.Address,S.OAmt,S.AID,'' as Remark,0 as limitAmt,
-S.Town AS TwnDivi,(ISNULL(S.OAmt,0) + ISNULL(SaleData.SaleAmt,0)  + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblDProfile AS S
-LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    FROM TblSale AS D    WHERE D.rKey ='" & RegKey & "' AND D.isFOC = 0    GROUP BY D.DliAID) SaleData ON SaleData.DliAID = S.AID LEFT JOIN (SELECT D1.DliAID,
-           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,
-           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
-) BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
+            '                    qy = "SELECT   ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.DName AS SName,S.PhNo,S.Address,S.OAmt,S.AID,'' as Remark,0 as limitAmt,
+            'S.Town AS TwnDivi,(ISNULL(S.OAmt,0) + ISNULL(SaleData.SaleAmt,0)  + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblDProfile AS S
+            'LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
+            '    FROM TblSale AS D    WHERE D.rKey ='" & RegKey & "' AND D.isFOC = 0    GROUP BY D.DliAID) SaleData ON SaleData.DliAID = S.AID LEFT JOIN (SELECT D1.DliAID,
+            '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,
+            '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
+            '    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
+            ') BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
 
-                Case "Other"
-                    Dim Q As String = "(SELECT ISNULL(SUM(D1.OutAmt + D1.OutAmt_b),0)  - ISNULL(SUM(D1.InAmt + D1.InAmt_b),0) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Amt"
-                    qy = "SELECT  CName AS SName,PhNo,Address,0 as OAmt,'' as Remark,0 as limitAmt,'' AS TwnDivi," & Q & " FROM    TblOProfile As S Where S.rKey = '" & RegKey & "'" & adding & ""
-            End Select
+            '                Case "Other"
+            '                    Dim Q As String = "(SELECT ISNULL(SUM(D1.OutAmt + D1.OutAmt_b),0)  - ISNULL(SUM(D1.InAmt + D1.InAmt_b),0) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Amt"
+            '                    qy = "SELECT  CName AS SName,PhNo,Address,0 as OAmt,'' as Remark,0 as limitAmt,'' AS TwnDivi," & Q & " FROM    TblOProfile As S Where S.rKey = '" & RegKey & "'" & adding & ""
+            '            End Select
 
             Dim dt As DataTable
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(qy, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(qy, conn)
+            'da.Fill(ds, "E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadDgvAllCust/" & isAllFilter & "/" & cboSearchType.Text & "/" & txtFindBySelect.Text & "/" & cboRptType.Text & "/" & RegKey)
             With DGV_Cust
                 .Visible = True
                 Dgv_ByOne.Visible = False
                 Dgv_Sup.Visible = False
                 DGV_Oth.Visible = False
                 .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 10
                     .Columns(0).DataPropertyName = "Row"
@@ -374,43 +377,43 @@ LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((
     End Sub
     Public Sub LoadDgvAllSup()
         Try
-            Dim adding As String = ""
-            If isAllFilter Then
-                Select Case cboSearchType.Text
-                    Case "အမည်"
-                        adding = " and S.SName = N'" & txtFindBySelect.Text & "'"
-                    Case "ဖုန်းနံပါတ်"
-                        adding = " and S.PhNo = N'" & txtFindBySelect.Text & "'"
-                    Case "လိပ်စာ"
-                        adding = " and S.Address = N'" & txtFindBySelect.Text & "'"
-                    Case "မြို့အမည်"
-                        adding = " and S.Town = N'" & txtFindBySelect.Text & "'"
-                End Select
-            End If
+            'Dim adding As String = ""
+            'If isAllFilter Then
+            '    Select Case cboSearchType.Text
+            '        Case "အမည်"
+            '            adding = " and S.SName = N'" & txtFindBySelect.Text & "'"
+            '        Case "ဖုန်းနံပါတ်"
+            '            adding = " and S.PhNo = N'" & txtFindBySelect.Text & "'"
+            '        Case "လိပ်စာ"
+            '            adding = " and S.Address = N'" & txtFindBySelect.Text & "'"
+            '        Case "မြို့အမည်"
+            '            adding = " and S.Town = N'" & txtFindBySelect.Text & "'"
+            '    End Select
+            'End If
             Dim dt As DataTable
-
-            '            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,(S.Town + ', ' + S.Division) as TwnDivi,
-            '    ISNULL(P.PAmt, 0) + S.OAmt - ISNULL(B.BAmt, 0) AS Blc,ISNULL(P.FAmt, 0) + S.FAmt - ISNULL(B.BAmtC, 0) AS Blc2 FROM TblSProfile AS S
-            'LEFT JOIN (SELECT SID, SUM(Price * Qty) AS PAmt, SUM(FPrice * Qty) AS FAmt  FROM TblPurchase  GROUP BY SID) AS P ON P.SID = S.AID
-            'LEFT JOIN (SELECT SAID, SUM(OutAmt + DisAmt) AS BAmt, SUM(OutAmtC + DisAmtC) AS BAmtC  FROM TblBalance Where  isFOC = 0    GROUP BY SAID) AS B ON B.SAID = S.AID
-            'WHERE S.AID > 0  AND S.rKey = '" & RegKey & "'" & adding & ";"
-            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,
-(S.Town + ', ' + S.Division) as TwnDivi,(ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
-        - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
-        - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
-           SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
-           SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
-    FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
-    GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN ( SELECT D1.SAID,
-           SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
-           SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
-           SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
-    FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(qy, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadDgvAllSup/" & isAllFilter & "/" & cboSearchType.Text & "/" & txtFindBySelect.Text & "/" & RegKey)
+            '            '            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,(S.Town + ', ' + S.Division) as TwnDivi,
+            '            '    ISNULL(P.PAmt, 0) + S.OAmt - ISNULL(B.BAmt, 0) AS Blc,ISNULL(P.FAmt, 0) + S.FAmt - ISNULL(B.BAmtC, 0) AS Blc2 FROM TblSProfile AS S
+            '            'LEFT JOIN (SELECT SID, SUM(Price * Qty) AS PAmt, SUM(FPrice * Qty) AS FAmt  FROM TblPurchase  GROUP BY SID) AS P ON P.SID = S.AID
+            '            'LEFT JOIN (SELECT SAID, SUM(OutAmt + DisAmt) AS BAmt, SUM(OutAmtC + DisAmtC) AS BAmtC  FROM TblBalance Where  isFOC = 0    GROUP BY SAID) AS B ON B.SAID = S.AID
+            '            'WHERE S.AID > 0  AND S.rKey = '" & RegKey & "'" & adding & ";"
+            '            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,
+            '(S.Town + ', ' + S.Division) as TwnDivi,(ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
+            '        - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
+            '        - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
+            '           SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
+            '           SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
+            '    FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
+            '    GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN ( SELECT D1.SAID,
+            '           SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
+            '           SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
+            '           SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
+            '    FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
+            '            Dim da As SqlDataAdapter
+            '            Dim ds As New DataSet
+            '            da = New SqlDataAdapter(qy, conn)
+            '            da.Fill(ds, "E")
+            '            dt = ds.Tables("E")
             With Dgv_Sup
                 .Visible = True
                 Dgv_ByOne.Visible = False

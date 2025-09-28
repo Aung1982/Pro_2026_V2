@@ -93,10 +93,10 @@ Public Class UC_PVr
                 '    "',OutAmt_b = '0',bankName = '' Where AID = '" &
                 '   AID_ & "' and rKey = '" & RegKey & "';"
             Else
-                    With FrmRefundCashBank
-                        .ShowDialog()
-                        BName = .cboBankName.Text
-                    End With
+                With FrmRefundCashBank
+                    .ShowDialog()
+                    BName = .cboBankName.Text
+                End With
                 'M_ = "Update TblBalance Set OutAmt_b = OutAmt_b + '" & CAmt &
                 '   "',OutAmt = '0',bankName = N'" & BName & "' Where AID = '" &
                 '  AID_ & "' and rKey = '" & RegKey & "';"
@@ -711,8 +711,8 @@ Public Class UC_PVr
                     .Cells(23).Value = "All"
                 End With
             Next
-                Edit_Purchaseing(.txtRmk.Text)
-            End With
+            Edit_Purchaseing(.txtRmk.Text)
+        End With
         'End If
     End Sub
     Public Function ChkDelVr() As Boolean
