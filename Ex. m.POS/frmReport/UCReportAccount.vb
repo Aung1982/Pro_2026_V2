@@ -257,7 +257,12 @@ Public Class UCReportAccount
                         lblSearch.Text = "Tiral: " & CboSearch.Text
                         Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
                         Dim curDate As String = Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
-                        Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stMonth, curDate, 0)
+                        Dim st = "All"
+                        If (cboStore.Text <> "") Then st = cboStore.Text
+                        Dim stDate As String = ConvertandSplit(stMonth)
+                        Dim edDate As String = ConvertandSplit(curDate)
+                        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_SP_dt/" & CboSearch.Text & "/" & st & "/" & RegKey & "/" & 0 & "/" & stDate & "/" & edDate)
+                        'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stMonth, curDate, 0)
                         If dt.Rows().Count > 0 Then
                             For i As Integer = 0 To dt.Rows().Count - 1
                                 With dt.Rows(i)

@@ -492,12 +492,12 @@ Public Class FrmSupplierOut
         Dim dte1 As String = txtSDate.Text
         Dim dte2 As String = txtEDate.Text
 
-        Dim qy As String = " Where S.rKey = '" & RegKey & "'"
-        qy = qy & " and S.Store = N'" & LoginStore & "'"
+        'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
+        'qy = qy & " and S.Store = N'" & LoginStore & "'"
 
-        Dim sq_l As String = " and S.SID = '" & SAID & "'"
+        'Dim sq_l As String = " and S.SID = '" & SAID & "'"
 
-     //   FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
+        'FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
 
         'FrmCustomerInPaidByVr.sdte = dte1
 

@@ -3,6 +3,7 @@ Imports System.IO
 Imports System.Net
 Imports System.Net.Http
 Imports System.Net.NetworkInformation
+Imports System.Security.Cryptography
 Imports System.Text
 Imports System.Windows.Input
 Imports Newtonsoft.Json
@@ -241,7 +242,9 @@ Public Class FrmSplesh
 
         BackgroundWorker1.ReportProgress(99)
         isAppInRealWorkflow = False
-        Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
+
+        'Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
+        Dim ARW As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Splesh/ARW_Return/" & RegKey)
         If ARW = 1 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(100)
 
