@@ -1,7 +1,4 @@
 ﻿Imports Microsoft.AspNetCore.SignalR.Client
-
-
-
 Public Class SignalRClient
     Public HubConnection As HubConnection
     Private _accountNo As String

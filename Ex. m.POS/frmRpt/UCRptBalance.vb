@@ -93,35 +93,6 @@ Public Class UCRptBalance
         Dgv_Rpt.Height = 443
     End Sub
 
-    Private Sub btnProfit_Click(sender As Object, e As EventArgs)
-        If pb_PL_PL = 0 Then
-            MsgBox("Not Allowed!")
-            Exit Sub
-        End If
-        UCRptOut.U.Do_Dgv = "Profit"
-        IniClr()
-        DoSle = "Profit"
-        PnlProfitLoss.Visible = True
-        'btnProfit.BackColor = Sl_MainLeft
-        'btnProfit.ForeColor = Color.White
-        'Std_Visi(False)
-        'Button1.Visible = True
-    End Sub
-
-    Private Sub btnBalance_Click(sender As Object, e As EventArgs)
-        If pb_PL_BL = 0 Then
-            MsgBox("Not Allowed!")
-            Exit Sub
-        End If
-        UCRptOut.U.Do_Dgv = "Balance"
-        IniClr()
-        DoSle = "Balance"
-        Dgv_Balance.Visible = True
-        'btnBalance.BackColor = Sl_MainLeft
-        'btnBalance.ForeColor = Color.White
-        'Std_Visi(True)
-        'Button1.Visible = False
-    End Sub
 
     Private Sub AddDgvProfit()
         Dim r_dt As DataTable = New DataTable()
@@ -726,7 +697,7 @@ Public Class UCRptBalance
                     Me.Cursor = Cursors.Arrow
                     Exit Sub
                 End If
-                UCRptOut.U.Do_Dgv = "Balance"
+                'UCRptOut.U.Do_Dgv = "Balance"
                 'If SrvCloud = "f" Then
                 Dim Dt1 As String = " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
                     Dim Dt2 As String = " and RDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
@@ -799,7 +770,7 @@ Public Class UCRptBalance
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
-                UCRptOut.U.Do_Dgv = "Balance"
+                'UCRptOut.U.Do_Dgv = "Balance"
                 IniClr()
                 DoSle = "Balance"
                 Dgv_Balance.Visible = True
@@ -808,7 +779,7 @@ Public Class UCRptBalance
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
-                UCRptOut.U.Do_Dgv = "Profit"
+                'UCRptOut.U.Do_Dgv = "Profit"
                 IniClr()
                 DoSle = "Profit"
                 PnlProfitLoss.Visible = True

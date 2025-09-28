@@ -63,6 +63,10 @@ Public Class FrmFixedAssets
             If aid <> "" Then
                 Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+                Dim isOp As Integer = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
+                If isAppInRealWorkflow = True And isOp = 1 Then
+
+                End If
                 Dim dAmt As Double = cash
                 Dim cb As String = "CASH"
                 If bank > 0 Then
@@ -93,42 +97,10 @@ Public Class FrmFixedAssets
 
         End Try
     End Sub
-    Private Sub Edit()
-        MenuStrip1.Hide()
-        Try
-            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-            Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-            Dim cb As String = "CASH"
-            Dim qy_ As String = "OutAmt"
-            If aid <> "" Then
-                With FrmEditInCashAccount
-                    If bank > 0 Then
-                        cb = "BANK"
-                        qy_ = "OutAmt_b"
-                        .txtAmt.Text = Tp(bank)
-                    Else
-                        .txtAmt.Text = Tp(cash)
-                    End If
-                    .ShowDialog()
-                    Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
-                    Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
-                    ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
-                    If CreateTBL(ed_) Then
-                        loadToday()
-                        MsgBox("Update complete!")
-                        txtClrs()
-                        cboCashBank.SelectedText = 0
-                    End If
-                End With
-            End If
-        Catch ex As Exception
 
-        End Try
-    End Sub
     Private Sub loadToday()
         Try
-            Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID,SY_AID_Fixed From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
+            Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID,SY_AID_Fixed,isOpening From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
                 "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'OutFxAsst'"
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
@@ -138,12 +110,13 @@ Public Class FrmFixedAssets
                 .DataSource = Nothing
                 If ds.Tables("E").Rows().Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 5
+                    .ColumnCount = 6
                     .Columns(0).DataPropertyName = "bankName"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
                     .Columns(3).DataPropertyName = "AID"
                     .Columns(4).DataPropertyName = "SY_AID_Fixed"
+                    .Columns(5).DataPropertyName = "isOpening"
                     Dim R As DataRow = ds.Tables("E").NewRow
                     Dim r1 As Double = ds.Tables("E").Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = ds.Tables("E").Compute("SUM(OutAmt_b)", "")

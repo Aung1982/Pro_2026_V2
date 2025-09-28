@@ -8,12 +8,13 @@ Public Class UCPosReport
     Public Shared DGV_SaleTaxDisTax As DataGridView
     Public Shared Dgv_SaleBSelling As DataGridView
     Public Shared Dgv_Purchase As DataGridView
-    'Public Shared Dgv_Stock As DataGridView
+    Public Shared Dgv_Stock As DataGridView
     'Public Shared Dgv_Sale3 As DataGridView
     Public Shared Dgv_Sale4 As DataGridView
     Public Shared Dgv_Sale2 As DataGridView
     Public Shared Dgv_Expired As DataGridView
     Public Shared Dgv_Deli As DataGridView
+    Public Shared AddCtrlStd As Boolean
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -40,6 +41,20 @@ Public Class UCPosReport
         End With
     End Sub
     Private Sub UCPosReport_Load(sender As Object, e As EventArgs) Handles Me.Load
+        DGVStock.Columns(24 + 1).HeaderText = "Unit 1 လက်လီ (" & Std_Currency & ")"
+        DGVStock.Columns(25 + 1).HeaderText = "Unit 2 လက်လီ (" & Std_Currency & ")"
+        DGVStock.Columns(26 + 1).HeaderText = "Unit 3 လက်လီ (" & Std_Currency & ")"
+        DGVStock.Columns(27 + 1).HeaderText = "Unit 4 လက်လီ (" & Std_Currency & ")"
+
+        DGVStock.Columns(28 + 1).HeaderText = "Unit 1 လက်ကား ၁ (" & Std_Currency & ")"
+        DGVStock.Columns(29 + 1).HeaderText = "Unit 2 လက်ကား ၁ (" & Std_Currency & ")"
+        DGVStock.Columns(30 + 1).HeaderText = "Unit 3 လက်ကား ၁ (" & Std_Currency & ")"
+        DGVStock.Columns(31 + 1).HeaderText = "Unit 4 လက်ကား ၁ (" & Std_Currency & ")"
+
+        DGVStock.Columns(32 + 1).HeaderText = "Unit 1 လက်ကား ၂ (" & Std_Currency & ")"
+        DGVStock.Columns(33 + 1).HeaderText = "Unit 2 လက်ကား ၂ (" & Std_Currency & ")"
+        DGVStock.Columns(34 + 1).HeaderText = "Unit 3 လက်ကား ၂ (" & Std_Currency & ")"
+        DGVStock.Columns(35 + 1).HeaderText = "Unit 4 လက်ကား ၂ (" & Std_Currency & ")"
 
         DGVPurchase.Columns(9).HeaderText = "ဝယ်ဈေးနှုန်း (" & Std_Currency & ")"
         DGVPurchase.Columns(12).HeaderText = "ကျသင့်ငွေ (" & Std_Currency & ")"
@@ -50,7 +65,7 @@ Public Class UCPosReport
         DesignDGV(DGVPurchase)
         DesignDGV(DgvExpired)
         DesignDGV(DGVSaleTaxDisTax)
-        'DesignDGV(DGVSale3)
+        DesignDGV(DGVStock)
         DesignDGV(DGVSaleByTotal)
         DesignDGV(DGVSaleByVou)
         DesignDGV(DGVDeli)
@@ -63,6 +78,7 @@ Public Class UCPosReport
         Dgv_Deli = Me.DGVDeli
         DGV_SaleTaxDisTax = Me.DGVSaleTaxDisTax
         Dgv_Expired = Me.DgvExpired
+        Dgv_Stock = Me.DGVStock
 
         Dgv_Expired.Location = New Point(1, 144)
         Dgv_Expired.Width = 1091
@@ -95,6 +111,10 @@ Public Class UCPosReport
         Dgv_Deli.Location = New Point(1, 136)
         Dgv_Deli.Width = 1091
         Dgv_Deli.Height = 474
+
+        Dgv_Stock.Location = New Point(1, 136)
+        Dgv_Stock.Width = 1091
+        Dgv_Stock.Height = 474
     End Sub
 
     Public Sub LoadIni()
@@ -110,6 +130,9 @@ Public Class UCPosReport
         Dgv_Sale.Visible = True
         AddCombo()
 
+        chkStock.Visible = False
+        chkStockSUnit.Visible = False
+
         PnlExpired.Visible = False
         txtSDate.Visible = False
         txtEDate.Visible = False
@@ -117,8 +140,181 @@ Public Class UCPosReport
         cboDate.SelectedIndex = 0
         SaleRptType()
         cboStore.SelectedIndex = 1
-    End Sub
 
+        Dgv_Stock.Columns(37).Visible = is_ImeiUsed
+        Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
+        CtrlAdd()
+    End Sub
+    Public Sub CtrlAdd()
+        AddCtrlStd = True
+        Dgv_Stock = Me.DGVStock
+        Dgv_Purchase = Me.DGVPurchase
+        Dgv_Deli = Me.DGVDeli
+        AddHandler Dgv_Stock.CellContentClick, AddressOf Dgv_Stock_CellContentClick
+        AddHandler Dgv_Purchase.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
+    End Sub
+    Public Sub CtrlRemove()
+        AddCtrlStd = False
+        RemoveHandler Dgv_Stock.CellContentClick, AddressOf Dgv_Stock_CellContentClick
+        RemoveHandler Dgv_Purchase.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
+        Dgv_Stock.Controls.Clear()
+        Dgv_Purchase.Controls.Clear()
+        Dgv_Deli.Controls.Clear()
+    End Sub
+    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+        If Me.Visible = False AndAlso AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
+    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+        If AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
+    Private Sub Dgv_Purchase_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs)
+        Dim senderGrid = DirectCast(sender, DataGridView)
+        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
+        e.RowIndex >= 0 Then
+            Dim imei_ As String = Dgv_Purchase.CurrentRow.Cells(17).Value.ToString
+            'Dim exp As String = Dgv_Purchase.CurrentRow.Cells(38).Value.ToString
+            Try
+                Dim b_ As String = Dgv_Purchase.CurrentRow.Cells(3).Value.ToString
+                Dim s_ As String = Dgv_Purchase.CurrentRow.Cells(12).Value.ToString
+                Dim q_ As String = Dgv_Purchase.CurrentRow.Cells(2).Value.ToString
+
+                If e.ColumnIndex = 17 Then
+                    If imei_ = "None" Then
+                        MsgBox("IMEI ဖြင့် အဝယ်သွင်းထားခြင်းမရှိပါ။")
+                    Else
+                        ImeiClickPurchase(b_, s_, q_)
+                    End If
+                End If
+            Catch ex As Exception
+                MsgBox("error: " & ex.Message)
+            End Try
+        End If
+    End Sub
+    Public Sub ImeiClickPurchase(ByVal bar_ As String, ByVal S_ As String, ByVal vno As String)
+        Try
+            Dim q_ As Integer = 0
+            Dim imei_ As String = ""
+            Dim dt As DataTable
+            Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ &
+                "' and VNo = N'" & vno & "' and isReturn = '1'"
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(qy, conn)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            If dt.Rows().Count > 0 Then
+                For j = 0 To dt.Rows.Count - 1
+                    If dt.Rows(j).Item("IMEI").ToString <> "" Then
+                        imei_ = imei_ & dt.Rows(j).Item("IMEI").ToString & "£"
+                        q_ += 1
+                    End If
+                Next
+            End If
+            With FrmPurchaseIMEI
+                .isEditType = 3
+                .lblQty.Text = "Qty: " & q_
+                .PurchasedIMEI = ""
+                .PurchasedIMEI = imei_
+                .ShowDialog()
+            End With
+        Catch ex As Exception
+            MsgBox("error: " & ex.Message)
+        End Try
+    End Sub
+    Private Sub Dgv_Stock_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs)
+        Dim senderGrid = DirectCast(sender, DataGridView)
+        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
+        e.RowIndex >= 0 Then
+            Dim imei_ As String = Dgv_Stock.CurrentRow.Cells(37).Value.ToString
+            Dim exp As String = Dgv_Stock.CurrentRow.Cells(38).Value.ToString
+            Try
+                Dim b_ As String = Dgv_Stock.CurrentRow.Cells(1).Value.ToString
+                Dim s_ As String = Dgv_Stock.CurrentRow.Cells(4).Value.ToString
+                'Dim q_ As String = Dgv_Refund.CurrentRow.Cells(16).Value.ToString
+
+                If e.ColumnIndex = 37 Then
+                    If imei_ = "None" Then
+                        MsgBox("IMEI ဖြင့် အဝယ်သွင်းထားခြင်းမရှိပါ။")
+                    Else
+                        ImeiClick(b_, s_)
+                    End If
+                ElseIf e.ColumnIndex = 38 Then
+
+                    If exp = "None" Then
+                        MsgBox("Expired ဖြင့် အဝယ်သွင်းထားခြင်းမရှိပါ။")
+                    Else
+                        ExpClick(b_, s_)
+                    End If
+                End If
+            Catch ex As Exception
+                MsgBox("error: " & ex.Message)
+            End Try
+        End If
+    End Sub
+    Public Sub ExpClick(ByVal bar_ As String, ByVal S_ As String)
+        Try
+            Dim q_ As Integer = 0
+            Dim imei_ As String = ""
+            Dim dt As DataTable
+            Dim qy As String = "Select CONVERT(VARCHAR(10), ExpDate, 103) as ExpDate From TblPurchasePrice Where rKey = '" & RegKey & "' and SName = N'" & bar_ & "' and Store = N'" & S_ & "' and Qty > 0  and ExpDate IS NOT NULL"
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(qy, conn)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            If dt.Rows().Count > 0 Then
+                For j = 0 To dt.Rows.Count - 1
+                    If dt.Rows(j).Item("ExpDate").ToString <> "" Then
+                        imei_ = imei_ & dt.Rows(j).Item("ExpDate").ToString & "£"
+                        q_ += 1
+                    End If
+                Next
+            End If
+            With FrmReportExpiredDate
+                .ExipredDate = ""
+                .ExipredDate = imei_
+                .ShowDialog()
+
+            End With
+        Catch ex As Exception
+            MsgBox("error: " & ex.Message)
+        End Try
+    End Sub
+    Public Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String)
+        Try
+            Dim q_ As Integer = 0
+            Dim imei_ As String = ""
+            Dim dt As DataTable
+            Dim qy As String = "Select IMEI From TblStockIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "'"
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(qy, conn)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            If dt.Rows().Count > 0 Then
+                For j = 0 To dt.Rows.Count - 1
+                    If dt.Rows(j).Item("IMEI").ToString <> "" Then
+                        imei_ = imei_ & dt.Rows(j).Item("IMEI").ToString & "£"
+                        q_ += 1
+                    End If
+                Next
+            End If
+            With FrmPurchaseIMEI
+                .isEditType = 3
+                .lblQty.Text = "Qty: " & q_
+                .PurchasedIMEI = ""
+                .PurchasedIMEI = imei_
+                .ShowDialog()
+
+            End With
+        Catch ex As Exception
+            MsgBox("error: " & ex.Message)
+        End Try
+    End Sub
 
     Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
         If cboDate.Text = "Custom" Then
@@ -331,7 +527,7 @@ Public Class UCPosReport
         Dgv_Deli.Visible = False
         DGV_SaleTaxDisTax.Visible = False
         Dgv_Expired.Visible = False
-        'pnlDeli.Visible = False
+        Dgv_Stock.Visible = False
     End Sub
 
     Public Sub AddCombo()
@@ -370,7 +566,7 @@ Public Class UCPosReport
             Case "အဝယ်စာရင်း"
                 PurchaseRpt()
             Case "လက်ကျန်စာရင်း"
-
+                ReportStock()
             Case "Expired Stock"
                 ReportExpired()
         End Select
@@ -623,24 +819,24 @@ Public Class UCPosReport
             Case "အရောင်းကောင်းဆုံး ကုန်ပစ္စည်းများ"
                 IniVisivle()
                 Dgv_SaleBSelling.Visible = True
-                ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Qty DESC", "FifoPrice")
+                ReportSell_BSelItm(Sdt, Edt, "Qty DESC", 0)
                 Exit Sub
             Case "အရောင်းထိုင်းသော ကုန်ပစ္စည်းများ"
                 IniVisivle()
                 Dgv_SaleBSelling.Visible = True
-                ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Qty ASC", "FifoPrice")
+                ReportSell_BSelItm(Sdt, Edt, "Qty ASC", 0)
                 Exit Sub
             Case "အမြတ်အများဆုံး ကုန်ပစ္စည်းများ"
                 IniVisivle()
                 Dgv_SaleBSelling.Visible = True
-                Dim b As String = "FifoPrice"
+                Dim b As Integer = 0 ' "FifoPrice"
                 Select Case cboDoType.Text
                     Case "Last Price"
-                        b = "PPriceLP"
+                        b = 1' "PPriceLP"
                     Case "Average"
-                        b = "PPrice"
+                        b = 2 '"PPrice"
                 End Select
-                ReportSell_BSelItm(" where IDate BETWEEN '" & Sdt & "' AND '" & Edt & "'", Sq, "Amt DESC", b)
+                ReportSell_BSelItm(Sdt, Edt, "Amt DESC", b)
                 Exit Sub
         End Select
 
@@ -777,19 +973,26 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Public Sub ReportSell_BSelItm(ByVal dt_f As String, ByVal v1 As String, ByVal Ord As String, ByVal pPrice As String)
+    Public Sub ReportSell_BSelItm(ByVal d1 As String, ByVal d2 As String, ByVal Ord As String, ByVal pPrice As Integer)
         Try
             ' "FIFO","Last Price""Average"
+            '  Dim dt As DataTable
+            '  Dim sq As String = "Select ROW_NUMBER() OVER(ORDER BY Sum(Qty) ASC) AS Row,Max(Barcode) As Barcode,Store,Max(StockName) As StockName," &
+            '   "Max(sUName) As sUName,Max(Catg) As Catg,Max(UName) As UName,Sum(pQty) As Qty,Sum(((Price - Discount + Tax) - " & pPrice & ") *  Qty) as Amt,'' as suQty  From TblSale " &
+            'dt_f & v1 & " And (Barcode Is Not NULL) And (Barcode <> '') and Qty <> 0  Group By Barcode,Store"
+            cboDate.SelectedIndex = 0
+            Dim st As String = ""
+            If cboStore.Text <> "" Then
+                st = cboStore.Text
+            End If
 
-            Dim dt As DataTable
-            Dim sq As String = "Select ROW_NUMBER() OVER(ORDER BY Sum(Qty) ASC) AS Row,Max(Barcode) As Barcode,Store,Max(StockName) As StockName," &
-             "Max(sUName) As sUName,Max(Catg) As Catg,Max(UName) As UName,Sum(pQty) As Qty,Sum(   ((Price - Discount + Tax) - " & pPrice & ") *  Qty) as Amt,'' as suQty  From TblSale " &
-          dt_f & v1 & " And (Barcode Is Not NULL) And (Barcode <> '') and Qty <> 0  Group By Barcode,Store"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(sq, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            Dim dt As DataTable = sp_ReportSaleBsetSelling_dt(d1, d2, pPrice, st)
+            'sp_ReportSaleBsetSelling
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(sq, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
             With Dgv_SaleBSelling
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -841,6 +1044,7 @@ Public Class UCPosReport
             '    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * (S.Price + S.Tax - S.Discount)), 2) AS Total,
             '    S.VNo FROM TblSale AS S LEFT JOIN TblCProfile AS J ON J.rKey = S.rKey  AND J.AID = S.CID " + dt_f + v1 + " AND S.Qty <> 0   AND S.isReturn = 0
             'GROUP BY S.VNo, S.rKey, J.CName;"
+            cboDate.SelectedIndex = 0
             Dgv_Sale2.Columns(2).Visible = True
             Dgv_Sale2.Columns(8).Visible = True
 
@@ -916,6 +1120,8 @@ Public Class UCPosReport
             '    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * (S.Price + S.Tax - S.Discount)), 2) AS Total,
             '    S.VNo FROM TblSale AS S LEFT JOIN TblCProfile AS J ON J.rKey = S.rKey  AND J.AID = S.CID " + dt_f + v1 + " AND S.Qty <> 0   AND S.isReturn = 0
             'GROUP BY S.VNo, S.rKey, J.CName;"
+            cboDate.SelectedIndex = 0
+
             Dgv_Sale2.Columns(2).Visible = False
             Dgv_Sale2.Columns(8).Visible = False
 
@@ -1087,6 +1293,7 @@ Public Class UCPosReport
             '@DlAID INT  = NULL,
             '@DMAID INT  = NULL,
             '@isPk INT = NULL
+            cboDate.SelectedIndex = 0
             Dim para As String = ""
             Dim vlue As String = ""
             Select Case CboDeliDoType.Text
@@ -1228,6 +1435,9 @@ Public Class UCPosReport
         cboSearch.Visible = False
         cboSType.Visible = False
         PnlExpired.Visible = False
+
+        chkStock.Visible = False
+        chkStockSUnit.Visible = False
         Select Case cboRptType.Text
             Case "အရောင်းစာရင်း"
                 AddCombo()
@@ -1246,7 +1456,17 @@ Public Class UCPosReport
                 cboSearch.Visible = True
                 cboSType.Visible = False
             Case "လက်ကျန်စာရင်း"
+                AddComboStock()
+                IniVisivle()
+                Dgv_Stock.Visible = True
 
+                pnlDate.Visible = False
+                cboDoType.Visible = True
+                cboSearch.Visible = True
+                cboSType.Visible = False
+
+                chkStock.Visible = True
+                chkStockSUnit.Visible = True
             Case "Expired Stock"
                 IniVisivle()
                 pnlDate.Visible = False
@@ -1276,6 +1496,20 @@ Public Class UCPosReport
         cboDoType.Items.Add("Discount များ")
         cboDoType.Items.Add("Consigment")
         cboDoType.Items.Add("စာရင်းဖွင့်ကုန်ပစ္စည်း")
+    End Sub
+    Public Sub AddComboStock()
+        cboDoType.Items.Clear()
+        cboDoType.Items.Add("")
+        cboDoType.Items.Add("ကုန်ပစ္စည်းအမည်")
+        cboDoType.Items.Add("Barcode")
+        cboDoType.Items.Add("အမျိုးအစား")
+        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        cboDoType.Items.Add("Brand")
+        cboDoType.Items.Add("အနည်းဆုံးလက်ကျန်အောက်")
+        cboDoType.Items.Add("အများဆုံးလက်ကျန်")
+        cboDoType.Items.Add("အနည်းဆုံးလက်ကျန်")
+        cboDoType.Items.Add("လက်ကျန်မရှိသောစာရင်း")
+        cboDoType.Items.Add("Discount %")
     End Sub
     Public Sub ReportPurchase(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
@@ -1365,5 +1599,219 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
         cboDate.SelectedIndex = 0
+    End Sub
+
+    Public Sub ReportStock()
+        Try
+            'Dim imei As String = ",'' as IMEI"
+            'If is_ImeiUsed = True Then
+            '    imei = ",CASE WHEN EXISTS (SELECT 1  FROM TblStockIMEI AS i  WHERE i.Barcode = S.Barcode   AND i.rKey = '" & RegKey & "' 
+            '  AND i.Store = S.Store ) THEN 'IMEI' ELSE 'None' END AS IMEI"
+            'End If
+            'Dim exp As String = ",'' as exp"
+            'If is_ExpiredUsed = True Then
+            '    exp = ",Case When ISNULL((Select Count(ExpDate)  From TblPurchasePrice as i Where i.SName = S.Barcode and rKey = '" & RegKey &
+            '      "' and i.Store = S.Store),0) > 0 THEN 'Expired'  Else 'None' END as exp"
+            'End If
+            'Dim dt As DataTable
+            'Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty As u1Qty,D.u2Qty As u2Qty,D.u3Qty As u3Qty,D.u4Qty As u4Qty,'' As uSaleUnit" & imei & exp
+            'Dim StQry As String = "Select  ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
+            'StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,(S.SPrice1 * Qty) as Sp1Amt,"
+            'StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
+            'StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName and S.rKey = D.rKey "
+            'StQry = StQry + v1 + OrdBy
+
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(StQry, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            Dim p_ As String = ""
+            Dim v_ As String = ""
+            If cboSearch.Text <> "" Then v_ = cboSearch.Text
+            Dim Sq As String = ""
+            If cboStore.Text <> "" Then
+                Sq = cboStore.Text
+            End If
+            Dim Odr As Integer = 2
+            Dim Type As Integer = 0
+            If is_ImeiUsed = True Then Type = 1
+            If is_ExpiredUsed = True Then Type = 2
+            'Dim Sq2 As String = ""
+            Select Case cboDoType.Text
+                Case "ကုန်ပစ္စည်းအမည်"
+                    p_ = "@StockName"
+                Case "Barcode"
+                    p_ = "@Barcode"
+                Case "အမျိုးအစား"
+                    p_ = "@Catg"
+                Case "အမျိုးအစားခွဲ"
+                    p_ = "@SubCatg"
+                Case "Brand"
+                    p_ = "@BrdnName"
+                Case "အနည်းဆုံးလက်ကျန်အောက်"
+                    p_ = "@Reorder"
+                    v_ = "1"
+                'Sq = Sq & " AND (S.Qty <= S.Reorder)"
+                Case "အများဆုံးလက်ကျန်"
+                    p_ = ""
+                    Odr = 0
+                'Sq2 = Sq2 & " Order By (S.Qty) DESC"
+                Case "အနည်းဆုံးလက်ကျန်"
+                    p_ = ""
+                    Odr = 1
+                'Sq2 = Sq2 & " Order By (S.Qty) ASC "
+                Case "လက်ကျန်မရှိသောစာရင်း"
+                    p_ = "@Qty"
+                    v_ = "0"
+                'Sq2 = Sq2 & " And S.Qty <= '0' Order By (S.Qty) ASC "
+                Case "Discount %"
+                    p_ = "@Dis"
+                    v_ = "0"
+            End Select
+            'sp_ReportStock_dt(ByVal typ As Integer, ByVal Odr As Integer, ByVal st As String, ByVal AsgPara As String, ByVal AsgValue As String) 
+            Dim dt As DataTable = sp_ReportStock_dt(Type, Odr, Sq, p_, v_)
+            With Dgv_Stock
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    If chkStockSUnit.Checked = True Then
+                        Dgv_Stock.Columns(7).Visible = True
+                        For j As Integer = 0 To dt.Rows.Count - 1
+                            '"D.u1Name, d.u2Name, d.u3Name, d.u4Name, d.u1Qty, d.u2Qty, d.u3Qty, d.u4Qty,'' As uSaleUnit"
+                            With dt.Rows(j)
+                                If .Item("StockName").ToString <> "" Then
+                                    Dim CalDta As String = Cal_USaleUnit(.Item("Qty"), .Item("u1Name").ToString, .Item("u2Name").ToString, .Item("u3Name").ToString, .Item("u4Name").ToString, .Item("u1Qty"), .Item("u2Qty"), .Item("u3Qty"), .Item("u4Qty"))
+                                    .Item("uSaleUnit") = CalDta
+                                End If
+                            End With
+                        Next
+                    Else
+                        Dgv_Stock.Columns(7).Visible = False
+                    End If
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 39
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "Barcode"
+                    .Columns(2).DataPropertyName = "StockName"
+                    .Columns(3).DataPropertyName = "Catg"
+                    .Columns(4).DataPropertyName = "Store"
+                    .Columns(5).DataPropertyName = "Qt"
+                    .Columns(6).DataPropertyName = "UName"
+                    .Columns(7).DataPropertyName = "uSaleUnit"
+                    .Columns(8).DataPropertyName = "Reorder"
+                    .Columns(9).DataPropertyName = "sUName"
+
+                    .Columns(10).DataPropertyName = "SPrice1"
+                    .Columns(11).DataPropertyName = "Su2Price1"
+                    .Columns(12).DataPropertyName = "Su3Price1"
+                    .Columns(13).DataPropertyName = "Su4Price1"
+
+                    .Columns(14).DataPropertyName = "D1"
+                    .Columns(15).DataPropertyName = "D2"
+                    .Columns(16).DataPropertyName = "D3"
+
+                    .Columns(17).DataPropertyName = "SPrice2"
+                    .Columns(18).DataPropertyName = "Su2Price2"
+                    .Columns(19).DataPropertyName = "Su3Price2"
+                    .Columns(20).DataPropertyName = "Su4Price2"
+
+                    .Columns(21).DataPropertyName = "SPrice3"
+                    .Columns(22).DataPropertyName = "Su2Price3"
+                    .Columns(23).DataPropertyName = "Su3Price3"
+                    .Columns(24).DataPropertyName = "Su4Price3"
+
+                    .Columns(25).DataPropertyName = "FSPrice1"
+                    .Columns(26).DataPropertyName = "FSu2Price1"
+                    .Columns(27).DataPropertyName = "FSu3Price1"
+                    .Columns(28).DataPropertyName = "FSu4Price1"
+
+                    .Columns(29).DataPropertyName = "FSPrice2"
+                    .Columns(30).DataPropertyName = "FSu2Price2"
+                    .Columns(31).DataPropertyName = "FSu3Price2"
+                    .Columns(32).DataPropertyName = "FSu4Price2"
+
+                    .Columns(33).DataPropertyName = "FSPrice3"
+                    .Columns(34).DataPropertyName = "FSu2Price3"
+                    .Columns(35).DataPropertyName = "FSu3Price3"
+                    .Columns(36).DataPropertyName = "FSu4Price3"
+
+                    .Columns(37).DataPropertyName = "IMEI"
+                    .Columns(38).DataPropertyName = "exp"
+                    'IMEI 37
+                    'Expired
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(Qt)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Sp1Amt)", "")
+
+                    R("Store") = "Total"
+                    R("Qt") = Math.Round(r1, 2)
+
+                    dt.Rows.Add(R)
+                    .DataSource = dt ' ds.Tables("E")
+
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    'lblTotalQty.Text = Tp(CStr(r1))
+                    lblTotal.Text = Tp(CStr(r2))
+                    'lblTotalQty.Visible = True
+                    'Label2.Visible = True
+                    Dgv_Stock.Columns(37).Visible = is_ImeiUsed
+                    Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
+                    If chkStock.Checked = False Then
+                        ChkVisi(False)
+                    Else
+                        ChkVisi(True)
+                        Visi_Std()
+                    End If
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Sub ChkVisi(ByVal Std As Boolean)
+        With Dgv_Stock
+            For i = 13 + 1 To 35 + 1
+                .Columns(i).Visible = Std
+            Next
+        End With
+    End Sub
+    Public Sub Visi_Std()
+        With Dgv_Stock
+            Select Case St_NumSalePrice
+                Case 2
+                    ' .Columns(1).Visible = False
+                    .Columns(15 + 1).Visible = False
+
+                    .Columns(20 + 1).Visible = False
+                    .Columns(21 + 1).Visible = False
+                    .Columns(22 + 1).Visible = False
+                    .Columns(23 + 1).Visible = False
+                Case 1
+                    For i = 14 + 1 To 23 + 1
+                        .Columns(i).Visible = False
+                    Next
+            End Select
+
+            If Std_Currency <> "" Then
+                Select Case St_NumSalePrice
+                    Case 2
+                        For r As Integer = 32 + 1 To 35 + 1
+                            .Columns(r).Visible = False
+                        Next
+                    Case 1
+                        For r As Integer = 28 + 1 To 35 + 1
+                            .Columns(r).Visible = False
+                        Next
+                End Select
+            Else
+                For r As Integer = 24 + 1 To 35 + 1
+                    .Columns(r).Visible = False
+                Next
+            End If
+        End With
     End Sub
 End Class

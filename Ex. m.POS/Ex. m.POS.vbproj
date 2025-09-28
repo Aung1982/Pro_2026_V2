@@ -217,6 +217,7 @@
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
     <Reference Include="System.Net.ServerSentEvents, Version=9.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Net.ServerSentEvents.9.0.9\lib\net462\System.Net.ServerSentEvents.dll</HintPath>
     </Reference>
@@ -479,6 +480,12 @@
     <Compile Include="frmInOut\FrmOut\FrmSaYanForFixedAst.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\UCCashAccount.Designer.vb">
+      <DependentUpon>UCCashAccount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UCCashAccount.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmInOut\UCCreditAll.Designer.vb">
       <DependentUpon>UCCreditAll.vb</DependentUpon>
     </Compile>
@@ -515,10 +522,10 @@
     <Compile Include="frmReport\UCReportOut.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmAddCAccount.Designer.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmAddCAccount.Designer.vb">
       <DependentUpon>FrmAddCAccount.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmAddCAccount.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmAddCAccount.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmCB_CATransfer.Designer.vb">
@@ -785,12 +792,6 @@
     <Compile Include="frmReport\FrmRptOption.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmReport\UCRpt_PS.Designer.vb">
-      <DependentUpon>UCRpt_PS.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmReport\UCRpt_PS.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="FrmSale\FrmCustomerList.Designer.vb">
       <DependentUpon>FrmCustomerList.vb</DependentUpon>
     </Compile>
@@ -881,22 +882,22 @@
     <Compile Include="frmSetting\FrmAccSetStore.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmAddAccount.Designer.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmAddAccount.Designer.vb">
       <DependentUpon>FrmAddAccount.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmAddAccount.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmAddAccount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmCashAccount.Designer.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmCashAccount.Designer.vb">
       <DependentUpon>FrmCashAccount.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmCashAccount.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmCashAccount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmCashAccountName.Designer.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmCashAccountName.Designer.vb">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmCashAccountName.vb">
+    <Compile Include="frmInOut\frmCashAccount\FrmCashAccountName.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\frmDeli\FrmAddDeli.Designer.vb">
@@ -1104,28 +1105,10 @@
     <Compile Include="FrmReturn\UCRtnRcd.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmRpt\rptTemp\UCRptBalance.Designer.vb">
+    <Compile Include="frmRpt\UCRptBalance.Designer.vb">
       <DependentUpon>UCRptBalance.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmRpt\rptTemp\UCRptBalance.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmRpt\rptTemp\UCRptInOut.Designer.vb">
-      <DependentUpon>UCRptInOut.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmRpt\rptTemp\UCRptInOut.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmRpt\UCRptOut.Designer.vb">
-      <DependentUpon>UCRptOut.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmRpt\UCRptOut.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmRpt\rptTemp\UCSupCust.Designer.vb">
-      <DependentUpon>UCSupCust.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmRpt\rptTemp\UCSupCust.vb">
+    <Compile Include="frmRpt\UCRptBalance.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmAddCustomer.Designer.vb">
@@ -1230,6 +1213,12 @@
     <Compile Include="frmShop\FrmSplesh.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmShop\FrmStartAppUsing.Designer.vb">
+      <DependentUpon>FrmStartAppUsing.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmShop\FrmStartAppUsing.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmShop\FrmSyncDatabase.Designer.vb">
       <DependentUpon>FrmSyncDatabase.vb</DependentUpon>
     </Compile>
@@ -1270,12 +1259,6 @@
       <DependentUpon>UCShopOut.vb</DependentUpon>
     </Compile>
     <Compile Include="frmShop\UCShopOut.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmShop\UCWebChat.Designer.vb">
-      <DependentUpon>UCWebChat.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\UCWebChat.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmStock\FrmFindStockItem.Designer.vb">
@@ -1337,24 +1320,6 @@
     </Compile>
     <Compile Include="frmStock\UCStockBalance.vb">
       <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="FrmTestApi.Designer.vb">
-      <DependentUpon>FrmTestApi.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmTestApi.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmUploadWeb\FrmToWeb.Designer.vb">
-      <DependentUpon>FrmToWeb.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmUploadWeb\FrmToWeb.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmUploadWeb\FrmWebPost.Designer.vb">
-      <DependentUpon>FrmWebPost.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmUploadWeb\FrmWebPost.vb">
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Modules\Cls_Global.vb" />
     <Compile Include="Modules\ComPort.vb" />
@@ -1482,6 +1447,9 @@
     <EmbeddedResource Include="frmInOut\FrmOut\FrmSaYanForFixedAst.resx">
       <DependentUpon>FrmSaYanForFixedAst.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UCCashAccount.resx">
+      <DependentUpon>UCCashAccount.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCCreditAll.resx">
       <DependentUpon>UCCreditAll.vb</DependentUpon>
     </EmbeddedResource>
@@ -1500,7 +1468,7 @@
     <EmbeddedResource Include="frmReport\UCReportOut.resx">
       <DependentUpon>UCReportOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmAddCAccount.resx">
+    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmAddCAccount.resx">
       <DependentUpon>FrmAddCAccount.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmCB_CATransfer.resx">
@@ -1635,9 +1603,6 @@
     <EmbeddedResource Include="frmReport\FrmRptOption.resx">
       <DependentUpon>FrmRptOption.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmReport\UCRpt_PS.resx">
-      <DependentUpon>UCRpt_PS.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmAddCustomer.en.resx">
       <DependentUpon>FrmAddCustomer.vb</DependentUpon>
     </EmbeddedResource>
@@ -1692,13 +1657,13 @@
     <EmbeddedResource Include="frmSetting\FrmAccSetStore.resx">
       <DependentUpon>FrmAccSetStore.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmAddAccount.resx">
+    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmAddAccount.resx">
       <DependentUpon>FrmAddAccount.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCashAccount.resx">
+    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmCashAccount.resx">
       <DependentUpon>FrmCashAccount.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCashAccountName.resx">
+    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmCashAccountName.resx">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmDeli\FrmAddDeli.resx">
@@ -1806,17 +1771,8 @@
     <EmbeddedResource Include="FrmReturn\UCRtnRcd.resx">
       <DependentUpon>UCRtnRcd.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\rptTemp\UCRptBalance.resx">
+    <EmbeddedResource Include="frmRpt\UCRptBalance.resx">
       <DependentUpon>UCRptBalance.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\rptTemp\UCRptInOut.resx">
-      <DependentUpon>UCRptInOut.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\UCRptOut.resx">
-      <DependentUpon>UCRptOut.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\rptTemp\UCSupCust.resx">
-      <DependentUpon>UCSupCust.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmAddCustomer.resx">
       <DependentUpon>FrmAddCustomer.vb</DependentUpon>
@@ -1869,6 +1825,9 @@
     <EmbeddedResource Include="frmShop\FrmSplesh.resx">
       <DependentUpon>FrmSplesh.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmShop\FrmStartAppUsing.resx">
+      <DependentUpon>FrmStartAppUsing.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmSyncDatabase.resx">
       <DependentUpon>FrmSyncDatabase.vb</DependentUpon>
     </EmbeddedResource>
@@ -1889,9 +1848,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\UCShopOut.resx">
       <DependentUpon>UCShopOut.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\UCWebChat.resx">
-      <DependentUpon>UCWebChat.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmStock\FrmFindStockItem.resx">
       <DependentUpon>FrmFindStockItem.vb</DependentUpon>
@@ -1922,15 +1878,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmStock\UCStockBalance.resx">
       <DependentUpon>UCStockBalance.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmTestApi.resx">
-      <DependentUpon>FrmTestApi.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmUploadWeb\FrmToWeb.resx">
-      <DependentUpon>FrmToWeb.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmUploadWeb\FrmWebPost.resx">
-      <DependentUpon>FrmWebPost.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>

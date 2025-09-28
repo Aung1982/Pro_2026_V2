@@ -12,10 +12,7 @@ Public Class Form1
     Dim UC_SaleOut As UCSaleOut = New UCSaleOut
     Dim UC_SettingOut As UCSettingOutLine = New UCSettingOutLine
     Dim UC_SetAdding As UCSet_Shop = New UCSet_Shop
-
-    Dim UC_RptOut As UCRptOut = New UCRptOut
     Dim UC_ReportOut As UCReportOut = New UCReportOut
-    Dim UC_RptPSale As UCRpt_PS = New UCRpt_PS
 
     Dim UC_ReportAccount As UCReportAccount = New UCReportAccount
     Dim UC_Credit As UCCredit = New UCCredit
@@ -273,15 +270,15 @@ Public Class Form1
     End Function
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
 
-        is_ExpiredUsed = False
-        is_ImeiUsed = True
-        is_Consigment = True
-        is_Delivery = True
-        is_TaxInclude = True
-        is_SaleDueDate = True
-        is_SaleFocUsed = True
-        is_PurchaseFocUsed = True
-        If is_TaxInclude Then get_TaxPer = 5.0
+        'is_ExpiredUsed = False
+        'is_ImeiUsed = True
+        'is_Consigment = True
+        'is_Delivery = True
+        'is_TaxInclude = True
+        'is_SaleDueDate = True
+        'is_SaleFocUsed = True
+        'is_PurchaseFocUsed = True
+        'If is_TaxInclude Then get_TaxPer = 5.0
 
         lblConnection.Visible = False
         Me.Cursor = Cursors.WaitCursor

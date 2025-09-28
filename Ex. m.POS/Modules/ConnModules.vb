@@ -689,7 +689,24 @@ Module ConnModules
             Return False
         End Try
     End Function
-
+    Public Function sp_ReportSaleBsetSelling_dt(ByVal sDt As String, ByVal eDt As String, ByVal p As Integer, ByVal st As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_ReportSaleBsetSelling", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@SDate", sDt)
+            cmd.Parameters.AddWithValue("@EDate", eDt)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@pPrice", p)
+            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
     Public Function sp_ReportSaleByItem_dt(ByVal sDt As String, ByVal eDt As String, ByVal AsgPara As String, ByVal AsgValue As String, ByVal st As String) As DataTable
         Try
             Dim cmd As SqlCommand = New SqlCommand("sp_ReportSaleByItem", conn)
@@ -751,6 +768,24 @@ Module ConnModules
             cmd.Parameters.AddWithValue("@rKey", RegKey)
             If AsgValue <> "" Then cmd.Parameters.AddWithValue("@ExpDate", AsgValue)
             If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_ReportStock_dt(ByVal typ As Integer, ByVal Odr As Integer, ByVal st As String, ByVal AsgPara As String, ByVal AsgValue As String) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_ReportStock", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@Type", typ)
+            cmd.Parameters.AddWithValue("@Odr", Odr)
+            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            If AsgPara <> "" Then cmd.Parameters.AddWithValue(AsgPara, AsgValue)
             Dim da As New SqlDataAdapter(cmd)
             Dim ds As New DataSet()
             da.Fill(ds)

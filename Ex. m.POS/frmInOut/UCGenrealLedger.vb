@@ -101,6 +101,7 @@ Public Class UCGenrealLedger
 
         '  Dim q As String = "Select IDate,Store,rKey,Description,Amt,Amt_b From dbo.fn_CashBookSummaryToday(NULL, N'mPosReg7764');" -- NULL ထည့်ရင် Store အားလုံး
         Try
+            cboDate.SelectedIndex = 0
             DgvRow.Rows.Clear()
             dt_.Rows.Clear()
             Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
@@ -119,6 +120,7 @@ Public Class UCGenrealLedger
         Catch ex As Exception
 
         End Try
+
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadToDgv()

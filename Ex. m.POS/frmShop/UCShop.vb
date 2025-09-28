@@ -76,7 +76,7 @@ Public Class UCShop
         lan_CloudToLocal = "Cloud database မှ data များကို local database သို့ ထည့်မည်(synchronizing)"
         lan_OfftoCloud = "Excellent Multi POS (offline) data များကို mPOS cloud database သို့ ပြောင်းမည်။"
 
-        btnOfftoOn.Visible = False
+        'btnOfftoOn.Visible = False
         If SrvCloud = "f" Then
             LoginBalance = 0
             lblExpAmt.Visible = False
@@ -87,8 +87,8 @@ Public Class UCShop
             lblNotiPlus.Visible = False
         Else
             If Intr_Condi = True Then
-                Off_to_On_Sale_Check()
-                LoginBalance = GetDataFromApi("http://150.95.89.109:8090/api/Shop/LoginBalanceApi/" & RegKey)
+                'Off_to_On_Sale_Check()
+                'LoginBalance = GetDataFromApi("http://150.95.89.109:8090/api/Shop/LoginBalanceApi/" & RegKey)
                 'LoginBalance = GetString_to_Double("Select SUM(InAmt- OutAmt) As Blc From TblTopup Where rKey = '" & RegKey & "' Group By rKey")
             Else
             End If
@@ -139,10 +139,6 @@ Public Class UCShop
                 lbl_ChatPlus.Text = ""
             End If
         End If
-
-        LoadImg(PictureBox1, Application.StartupPath & "\xData\ShopLogo.jpg")
-        LoadImg(PictureBox2, Application.StartupPath & "\xData\NotiLogo.jpg")
-
 
     End Sub
     Private Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
@@ -201,60 +197,10 @@ Public Class UCShop
         'End If
         Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub Off_to_On_Sale_Data()
-        If IsConnectedToInternet() = True Then
-            Me.Cursor = Cursors.WaitCursor
-            BackgroundWorker1.RunWorkerAsync()
-            btnOfftoOn.Visible = False
-        Else
-            MsgBox("no internet connection")
-        End If
-    End Sub
 
-    Private Sub Off_to_On_Sale_Check()
-        If IsConnectedToInternet() = True Then
-            Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale LIMIT 1")
-            If Chk <> 0 Then
-                btnOfftoOn.Visible = True
-            End If
-        End If
-    End Sub
-    'sp_getLoginAllCashAccountAmount
-    '            CashAccount NVARCHAR(50),
-    'Store NVARCHAR(50),	
-    'Cash FLOAT,
-    'Bank FLOAT
-    'Private Function Prv_ClosingAmt() As DataTable
-    '    If Intr_Condi = True Or SrvCloud = "f" Then
-    '        Dim dt As DataTable = sp_getLoginAllCashAccountAmount()
-
-    '        'Dim da1 As SqlDataAdapter
-    '        'Dim ds1 As New DataSet
-    '        'Dim sq As String = "SELECT CashAccount,InAmt,OutAmt,InAmtB,OutAmtB  FROM dbo.GetCashAccountAmt"
-    '        'da1 = New SqlDataAdapter(sq & "('" & RegKey & "')", conn)
-    '        'da1.Fill(ds1, "F")
-    '        If dt.Rows().Count > 0 Then
-    '            Return dt
-    '        Else
-    '            Return Nothing
-    '        End If
-    '    Else
-    '        Dim da1 As SQLiteDataAdapter
-    '        Dim ds1 As New DataSet
-    '        da1 = New SQLiteDataAdapter("", con_off)
-    '        da1.Fill(ds1, "F")
-    '        If ds1.Tables("F").Rows().Count > 0 Then
-    '            Return ds1.Tables("F")
-    '        Else
-    '            Return Nothing
-    '        End If
-    '    End If
-    'End Function
     Private Function Prv_ClosingAmt() As DataTable
         If Intr_Condi = True Or SrvCloud = "f" Then
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getLoginAllCashAccountAmount/" & RegKey)
-
-
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Return dt
             Else
@@ -539,6 +485,8 @@ Public Class UCShop
             MsgBox("Empty store!")
         End If
     End Sub
+
+
     Private Sub UCShop_Load(sender As Object, e As EventArgs) Handles Me.Load
 
         Ctr_Closing = Prv_ClosingAmt()
@@ -547,56 +495,6 @@ Public Class UCShop
     Public Sub Relogin()
         Ctr_Closing = Prv_ClosingAmt()
     End Sub
-    Private Sub LoadShopImg()
-        Try
-            ServicePointManager.Expect100Continue = True
-            ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
-            Dim json As String = (New WebClient).DownloadString(HostApi & "/get/data/" & RegKey)
-            Dim dt As DataTable = Tabulate(json)
-            If dt.Rows.Count > 0 Then
-                Dim _iImg1 As String = dt.Rows(0).Item("img1").ToString
-                Dim _iImg2 As String = dt.Rows(0).Item("img2").ToString
-                Dim _ivalue As Integer = dt.Rows(0).Item("value")
-                If _ivalue > w_LogoStd Then
-                    If _iImg1 <> "" Then
-                        Me.Cursor = Cursors.WaitCursor
-                        Dim tClient As WebClient = New WebClient
-                        Dim tImage As Bitmap = Bitmap.FromStream(New MemoryStream(tClient.DownloadData(HostApi & "/" & _iImg1)))
-                        PictureBox1.BackgroundImage = tImage
-                        SaveLocal()
-                        Me.Cursor = Cursors.Arrow
-                    End If
-                    If _iImg2 <> "" Then
-                        Me.Cursor = Cursors.WaitCursor
-                        Dim tClient As WebClient = New WebClient
-                        Dim tImage As Bitmap = Bitmap.FromStream(New MemoryStream(tClient.DownloadData(HostApi & "/" & _iImg2)))
-                        PictureBox2.BackgroundImage = tImage
-                        SaveNotiLogo()
-                        Me.Cursor = Cursors.Arrow
-                    End If
-                Else
-                    LoadImg(PictureBox1, Application.StartupPath & "\xData\ShopLogo.jpg")
-                    LoadImg(PictureBox2, Application.StartupPath & "\xData\NotiLogo.jpg")
-                End If
-            End If
-        Catch ex As Exception
-            LoadImg(PictureBox1, Application.StartupPath & "\xData\ShopLogo.jpg")
-            LoadImg(PictureBox2, Application.StartupPath & "\xData\NotiLogo.jpg")
-        End Try
-    End Sub
-    Private Sub SaveLocal()
-        Dim file_name As String = Application.StartupPath & "\xData\ShopLogo.jpg"
-        If File.Exists(file_name) Then
-            IO.File.Delete(file_name)
-        End If
-        Dim bm As Bitmap = PictureBox1.BackgroundImage
-        Dim bmp As New Bitmap(480, 370)
-        Using g As Graphics = Graphics.FromImage(bmp)
-            g.DrawImage(bm, 0, 0, bmp.Width, bmp.Height)
-            bmp.Save(file_name)
-        End Using
-    End Sub
-
 
     Private Sub btnInfo_Click(sender As Object, e As EventArgs) Handles btnNoti.Click
         If SrvLogin = False Then
@@ -623,51 +521,6 @@ Public Class UCShop
         MsgBox("ရေးရန်ကျန်")
     End Sub
 
-    Private Sub SaveNotiLogo()
-        Try
-            Dim file_name As String = Application.StartupPath & "\xData\NotiLogo.jpg"
-            If File.Exists(file_name) Then
-                IO.File.Delete(file_name)
-            End If
-            Dim bm As Bitmap = PictureBox2.BackgroundImage
-            Dim bmp As New Bitmap(48, 48)
-            Using g As Graphics = Graphics.FromImage(bmp)
-                g.DrawImage(bm, 0, 0, bmp.Width, bmp.Height)
-                bmp.Save(file_name)
-            End Using
-            SaveChatLogo()
-        Catch ex As Exception
-
-        End Try
-    End Sub
-
-    Private Sub SaveChatLogo()
-        Dim file_name As String = Application.StartupPath & "\xData\ChatLogo.jpg"
-        If File.Exists(file_name) Then
-            IO.File.Delete(file_name)
-        End If
-        Dim bm As Bitmap = PictureBox3.BackgroundImage
-        Dim bmp As New Bitmap(16, 16)
-        Using g As Graphics = Graphics.FromImage(bmp)
-            g.DrawImage(bm, 0, 0, bmp.Width, bmp.Height)
-            bmp.Save(file_name)
-        End Using
-    End Sub
-
-
-    Private Sub Button2_Click_1(sender As Object, e As EventArgs)
-        If SrvLogin = False Then
-            If Intr_Condi = False Then
-                MsgBox(lan_InvOffUsed)
-                Exit Sub
-            End If
-        End If
-        If LoginStore = "" Then
-            MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Exit Sub
-        End If
-        FrmWebPost.ShowDialog()
-    End Sub
     Private Sub cboCounter_TextChanged(sender As Object, e As EventArgs) 'Handles cboCounter.TextChanged
         If Ctr_Closing Is Nothing = False Then
             For i As Integer = 0 To Ctr_Closing.Rows.Count - 1
@@ -730,24 +583,6 @@ Public Class UCShop
         End If
     End Sub
 
-    'Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
-    '    If l_Shop <> "" Then NavigateWebURL(l_Shop, l_Browser)
-    'End Sub
-
-
-    Private Sub btnOfftoOn_Click(sender As Object, e As EventArgs) Handles btnOfftoOn.Click
-        If SrvLogin = False Then
-            If Intr_Condi = False Then
-                MsgBox(lan_InvOffUsed)
-                Exit Sub
-            End If
-        End If
-        If LoginStore = "" Then
-            MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Exit Sub
-        End If
-        Off_to_On_Sale_Data()
-    End Sub
 
     Private Sub cboStore_DropDownClosed(sender As Object, e As EventArgs) Handles cboStore.DropDownClosed
         If cboStore.Text <> "" Then
@@ -759,22 +594,4 @@ Public Class UCShop
         End If
     End Sub
 
-    'Private Sub Duplicate_Stock()
-    '    '     SELECT  Item_ID, Station FROM Purchase GROUP BY Item_ID, Station HAVING  (COUNT(Item_ID) > 1)
-    '    Dim DelSql As String = ""
-    '    'Dim InsSql As String = ""
-    '    Dim da As SqlClient.SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    Dim Sq As String = "SELECT  Barcode,Store FROM TblStock  Where rKey = '" & RegKey & "' GROUP BY Barcode,Store HAVING  (COUNT(Barcode) > 1)"
-    '    da = New SqlDataAdapter(Sq, conn)
-    '    da.Fill(ds, "E")
-    '    If ds.Tables("E").Rows().Count > 0 Then
-    '        For j As Integer = 0 To ds.Tables("E").Rows().Count - 1
-    '            DelSql = DelSql & "Delete Top(1) From  TblStock  where Barcode= N'" & ds.Tables("E").Rows(j).Item("Barcode").ToString & "' and Store = N'" & ds.Tables("E").Rows(j).Item("Store").ToString & "' and rKey = '" & RegKey & "';"
-    '            'InsSql = InsSql & Ins_Stock(ds.Tables("E").Rows(j).Item("Item_ID").ToString, ds.Tables("E").Rows(j).Item("Station").ToString)
-    '        Next
-    '    End If
-    '    If DelSql <> "" Then CreateTBL(DelSql)
-    '    'If InsSql <> "" Then CreateTBL(InsSql)
-    'End Sub
 End Class

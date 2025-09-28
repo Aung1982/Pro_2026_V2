@@ -504,16 +504,16 @@ AA:             qry = " AID > '0'"
     Private Sub LoadSubCatg()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            '"Select DISTINCT Catg From TblStock Where  Catg <>''"
-            da = New SqlDataAdapter("Select DISTINCT SubCatg From TblStock Where SubCatg <>'' and SubCatg IS NOT NULL", conn) 'Group By Catg
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
+        'If SrvCloud = "f" Then
+        '    Dim da As SqlDataAdapter
+        '    '"Select DISTINCT Catg From TblStock Where  Catg <>''"
+        '    da = New SqlDataAdapter("Select DISTINCT SubCatg From TblStock Where SubCatg <>'' and SubCatg IS NOT NULL", conn) 'Group By Catg
+        '    da.Fill(ds, "A")
+        'Else
+        Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select SubCatg From TblSubCatg", con_off) 'Group By Catg
             da.Fill(ds, "A")
-        End If
+        'End If
 
         Dim R As DataRow = ds.Tables("A").NewRow
         R("SubCatg") = ""

@@ -40,27 +40,18 @@ Partial Class UCShop
         Me.btnChat = New System.Windows.Forms.Button()
         Me.btnNoti = New System.Windows.Forms.Button()
         Me.lblChatPlus = New System.Windows.Forms.Label()
-        Me.btnOfftoOn = New System.Windows.Forms.Button()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.lblRegPhNo = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.btnChat2 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.lblShopName = New System.Windows.Forms.Label()
         Me.txtOpAmtB = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.btnStarting = New System.Windows.Forms.Button()
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Button3 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'lblNotiPlus
@@ -296,20 +287,6 @@ Partial Class UCShop
         Me.lblChatPlus.TabIndex = 3397
         Me.lblChatPlus.Visible = False
         '
-        'btnOfftoOn
-        '
-        Me.btnOfftoOn.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnOfftoOn.BackColor = System.Drawing.Color.Red
-        Me.btnOfftoOn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnOfftoOn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnOfftoOn.ForeColor = System.Drawing.Color.Yellow
-        Me.btnOfftoOn.Location = New System.Drawing.Point(3, 464)
-        Me.btnOfftoOn.Name = "btnOfftoOn"
-        Me.btnOfftoOn.Size = New System.Drawing.Size(161, 35)
-        Me.btnOfftoOn.TabIndex = 3398
-        Me.btnOfftoOn.Text = "Offline Sale to Online"
-        Me.btnOfftoOn.UseVisualStyleBackColor = False
-        '
         'BackgroundWorker1
         '
         Me.BackgroundWorker1.WorkerReportsProgress = True
@@ -367,21 +344,6 @@ Partial Class UCShop
         Me.btnChat2.TextAlign = System.Drawing.ContentAlignment.BottomCenter
         Me.btnChat2.UseVisualStyleBackColor = False
         '
-        'Button3
-        '
-        Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Button3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(507, 478)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(153, 68)
-        Me.Button3.TabIndex = 3412
-        Me.Button3.Text = "OK"
-        Me.Button3.UseVisualStyleBackColor = True
-        '
         'Panel2
         '
         Me.Panel2.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -391,70 +353,6 @@ Partial Class UCShop
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(153, 35)
         Me.Panel2.TabIndex = 3411
-        '
-        'Panel3
-        '
-        Me.Panel3.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Panel3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Sale_Logo
-        Me.Panel3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Panel3.Location = New System.Drawing.Point(504, 61)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(159, 117)
-        Me.Panel3.TabIndex = 3414
-        '
-        'PictureBox4
-        '
-        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
-        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(962, 27)
-        Me.PictureBox4.Name = "PictureBox4"
-        Me.PictureBox4.Size = New System.Drawing.Size(40, 40)
-        Me.PictureBox4.TabIndex = 3394
-        Me.PictureBox4.TabStop = False
-        Me.PictureBox4.Visible = False
-        '
-        'PictureBox3
-        '
-        Me.PictureBox3.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox3.BackColor = System.Drawing.Color.Gainsboro
-        Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox3.Location = New System.Drawing.Point(111, 234)
-        Me.PictureBox3.Name = "PictureBox3"
-        Me.PictureBox3.Size = New System.Drawing.Size(16, 16)
-        Me.PictureBox3.TabIndex = 3369
-        Me.PictureBox3.TabStop = False
-        Me.PictureBox3.Visible = False
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox2.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.PictureBox2.Location = New System.Drawing.Point(80, 106)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(48, 48)
-        Me.PictureBox2.TabIndex = 3367
-        Me.PictureBox2.TabStop = False
-        Me.PictureBox2.Visible = False
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox1.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.PictureBox1.Location = New System.Drawing.Point(10, 112)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(64, 48)
-        Me.PictureBox1.TabIndex = 0
-        Me.PictureBox1.TabStop = False
-        Me.PictureBox1.Visible = False
         '
         'lblShopName
         '
@@ -499,12 +397,37 @@ Partial Class UCShop
         Me.btnStarting.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnStarting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnStarting.ForeColor = System.Drawing.Color.Yellow
-        Me.btnStarting.Location = New System.Drawing.Point(22, 36)
+        Me.btnStarting.Location = New System.Drawing.Point(170, 80)
         Me.btnStarting.Name = "btnStarting"
-        Me.btnStarting.Size = New System.Drawing.Size(355, 35)
+        Me.btnStarting.Size = New System.Drawing.Size(212, 146)
         Me.btnStarting.TabIndex = 3418
         Me.btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ရန်"
         Me.btnStarting.UseVisualStyleBackColor = False
+        '
+        'Panel3
+        '
+        Me.Panel3.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.Panel3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Sale_Logo
+        Me.Panel3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Panel3.Location = New System.Drawing.Point(504, 61)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(159, 117)
+        Me.Panel3.TabIndex = 3414
+        '
+        'Button3
+        '
+        Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.Button3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.White
+        Me.Button3.Location = New System.Drawing.Point(507, 478)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(153, 68)
+        Me.Button3.TabIndex = 3412
+        Me.Button3.Text = "OK"
+        Me.Button3.UseVisualStyleBackColor = True
         '
         'UCShop
         '
@@ -523,11 +446,7 @@ Partial Class UCShop
         Me.Controls.Add(Me.lblRegPhNo)
         Me.Controls.Add(Me.lblNotiPlus)
         Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.btnOfftoOn)
         Me.Controls.Add(Me.lblChatPlus)
-        Me.Controls.Add(Me.PictureBox4)
-        Me.Controls.Add(Me.PictureBox3)
-        Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.lblExpAmt)
         Me.Controls.Add(Me.CboUName)
         Me.Controls.Add(Me.cboCashAccount)
@@ -544,21 +463,14 @@ Partial Class UCShop
         Me.Controls.Add(Me.lblOther)
         Me.Controls.Add(Me.btnNoti)
         Me.Controls.Add(Me.btnChat)
-        Me.Controls.Add(Me.PictureBox1)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCShop"
         Me.Size = New System.Drawing.Size(1092, 612)
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents btnChat As Button
     Friend WithEvents btnNoti As Button
     Friend WithEvents lblNotiPlus As Label
@@ -576,11 +488,7 @@ Partial Class UCShop
     Friend WithEvents cboCashAccount As ComboBox
     Friend WithEvents CboUName As ComboBox
     Friend WithEvents lblExpAmt As Label
-    Friend WithEvents PictureBox2 As PictureBox
-    Friend WithEvents PictureBox3 As PictureBox
-    Friend WithEvents PictureBox4 As PictureBox
     Friend WithEvents lblChatPlus As Label
-    Friend WithEvents btnOfftoOn As Button
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
     Friend WithEvents Label1 As Label
     Friend WithEvents lblRegPhNo As Label
