@@ -9,6 +9,8 @@ Module Global_Function
     Public Intr_Condi As Boolean ' = False
     Public ExpenseTitle_Table As DataTable = Nothing
     Public CashFlowTitle_Table As DataTable = Nothing
+    Public LogActionTitle_Table As DataTable = Nothing
+
     Public Std_Currency As String = ""
     Public RegKey As String '= "AA"
     Public SrvAddress As String

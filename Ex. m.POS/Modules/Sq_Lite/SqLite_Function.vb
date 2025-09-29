@@ -10,11 +10,8 @@ Module SqLite_Function
     Dim UC_SaleOut As UCSaleOut = New UCSaleOut
     Dim UC_RtnRcd As UCRtnRcd = New UCRtnRcd
     Dim UC_RptBalance As UCRptBalance = New UCRptBalance
-    Dim UC_RptInOut As UCRptInOut = New UCRptInOut
-    Dim UC_RptPS As UCRpt_PS = New UCRpt_PS
     Public Store_Table As DataTable = Nothing
     Public Store_AccLogin As String = ""
-    'Public Cust_Table As DataTable = Nothing
     Public Store_TableForTransfer As DataTable = Nothing
     Dim UC_Pur As UC_P2 = New UC_P2
     Public Function Get_DeliOff() As DataTable
@@ -359,7 +356,20 @@ Module SqLite_Function
 
         End Try
     End Sub
-
+    Public Sub Get_LogTitle()
+        Dim qry As String = "Select DISTINCT Action From TblLog Where  rKey = '" + RegKey + "' and Action <>''"
+        Dim dt As DataTable
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(qry, conn)
+        da.Fill(ds, "E")
+        dt = ds.Tables("E")
+        Dim R As DataRow = dt.NewRow
+        R("Action") = ""
+        dt.Rows.InsertAt(R, 0)
+        LogActionTitle_Table = dt
+        'FillCopy_SqLite_Dt("Delete From TbFixedAccess", "TbFixedAccess", dt)
+    End Sub
     Public Sub Get_ExpenseTitle()
 
         'Dim qry As String = "Select DISTINCT Abt,Type From TblBalance Where  rKey = '" + RegKey + "'" ' "' and " & ftr

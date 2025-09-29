@@ -31,10 +31,13 @@ Partial Class UCAccountOut
         Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.lblCredit = New System.Windows.Forms.Label()
         Me.btnCredit = New System.Windows.Forms.PictureBox()
+        Me.lblCA = New System.Windows.Forms.Label()
+        Me.btnCA = New System.Windows.Forms.PictureBox()
         CType(Me.imgFix, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgCashBook, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnCredit, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnCA, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'lblCashBook
@@ -44,7 +47,7 @@ Partial Class UCAccountOut
         Me.lblCashBook.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCashBook.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCashBook.ForeColor = System.Drawing.Color.White
-        Me.lblCashBook.Location = New System.Drawing.Point(972, 14)
+        Me.lblCashBook.Location = New System.Drawing.Point(869, 14)
         Me.lblCashBook.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblCashBook.Name = "lblCashBook"
         Me.lblCashBook.Size = New System.Drawing.Size(75, 26)
@@ -58,7 +61,7 @@ Partial Class UCAccountOut
         Me.lblFix.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblFix.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblFix.ForeColor = System.Drawing.Color.White
-        Me.lblFix.Location = New System.Drawing.Point(1092, 14)
+        Me.lblFix.Location = New System.Drawing.Point(989, 14)
         Me.lblFix.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblFix.Name = "lblFix"
         Me.lblFix.Size = New System.Drawing.Size(54, 26)
@@ -80,7 +83,7 @@ Partial Class UCAccountOut
         Me.imgFix.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.imgFix.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
         Me.imgFix.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgFix.Location = New System.Drawing.Point(1082, 43)
+        Me.imgFix.Location = New System.Drawing.Point(979, 43)
         Me.imgFix.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
         Me.imgFix.Name = "imgFix"
         Me.imgFix.Size = New System.Drawing.Size(75, 11)
@@ -92,7 +95,7 @@ Partial Class UCAccountOut
         Me.imgCashBook.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.imgCashBook.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
         Me.imgCashBook.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgCashBook.Location = New System.Drawing.Point(973, 43)
+        Me.imgCashBook.Location = New System.Drawing.Point(870, 43)
         Me.imgCashBook.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
         Me.imgCashBook.Name = "imgCashBook"
         Me.imgCashBook.Size = New System.Drawing.Size(75, 11)
@@ -119,7 +122,7 @@ Partial Class UCAccountOut
         Me.lblCredit.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCredit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCredit.ForeColor = System.Drawing.Color.White
-        Me.lblCredit.Location = New System.Drawing.Point(1192, 14)
+        Me.lblCredit.Location = New System.Drawing.Point(1089, 14)
         Me.lblCredit.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblCredit.Name = "lblCredit"
         Me.lblCredit.Size = New System.Drawing.Size(58, 26)
@@ -131,12 +134,38 @@ Partial Class UCAccountOut
         Me.btnCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnCredit.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
         Me.btnCredit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnCredit.Location = New System.Drawing.Point(1185, 43)
+        Me.btnCredit.Location = New System.Drawing.Point(1082, 43)
         Me.btnCredit.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
         Me.btnCredit.Name = "btnCredit"
         Me.btnCredit.Size = New System.Drawing.Size(75, 11)
         Me.btnCredit.TabIndex = 3335
         Me.btnCredit.TabStop = False
+        '
+        'lblCA
+        '
+        Me.lblCA.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblCA.AutoSize = True
+        Me.lblCA.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblCA.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCA.ForeColor = System.Drawing.Color.White
+        Me.lblCA.Location = New System.Drawing.Point(1173, 14)
+        Me.lblCA.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.lblCA.Name = "lblCA"
+        Me.lblCA.Size = New System.Drawing.Size(98, 26)
+        Me.lblCA.TabIndex = 3336
+        Me.lblCA.Text = "Cash Account"
+        '
+        'btnCA
+        '
+        Me.btnCA.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnCA.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.btnCA.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnCA.Location = New System.Drawing.Point(1185, 43)
+        Me.btnCA.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
+        Me.btnCA.Name = "btnCA"
+        Me.btnCA.Size = New System.Drawing.Size(75, 11)
+        Me.btnCA.TabIndex = 3337
+        Me.btnCA.TabStop = False
         '
         'UCAccountOut
         '
@@ -144,6 +173,8 @@ Partial Class UCAccountOut
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Controls.Add(Me.lblCA)
+        Me.Controls.Add(Me.btnCA)
         Me.Controls.Add(Me.lblCredit)
         Me.Controls.Add(Me.btnCredit)
         Me.Controls.Add(Me.lblCashBook)
@@ -159,6 +190,7 @@ Partial Class UCAccountOut
         CType(Me.imgCashBook, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnCredit, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnCA, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -171,4 +203,6 @@ Partial Class UCAccountOut
     Friend WithEvents btnOption As PictureBox
     Friend WithEvents lblCredit As Label
     Friend WithEvents btnCredit As PictureBox
+    Friend WithEvents lblCA As Label
+    Friend WithEvents btnCA As PictureBox
 End Class

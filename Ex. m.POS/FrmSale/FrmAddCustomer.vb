@@ -1,5 +1,5 @@
 ﻿Public Class FrmAddCustomer
-    Private New_Old As Integer
+    'Private New_Old As Integer
     Public Sub txtClrs()
         txtAddress.Text = ""
         txtName.Text = ""
@@ -41,7 +41,7 @@
                     txtName.Focus()
                     Exit Sub
                 End If
-                New_Old = 1
+                'New_Old = 1
                 M_ = M_ & "IF NOT EXISTS (SELECT Top(1) CName FROM TblCProfile" & " WHERE CName = N'" & txtName.Text & "' AND rKey= '" & RegKey &
                     "') BEGIN INSERT INTO TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt,Town,Division) values (N'"
                 M_ = M_ & txtName.Text & "',N'" & txtPhNo.Text & "',N'" & txtAddress.Text & "',N'" &
@@ -54,7 +54,7 @@
                         txtName.Focus()
                         Exit Sub
                     End If
-                    New_Old = 0
+                    'New_Old = 0
                     M_ = M_ & "Update TblCProfile Set CName = N'" & txtName.Text & "',PhNo = N'" &
                         txtPhNo.Text & "',Address = N'" & txtAddress.Text & "',OAmt = '" & SvAmt &
                         "',Remark = N'" & txtRemark.Text & "',limitAmt = '" & ChangeNumber(txtLAmt.Text) &
@@ -74,9 +74,9 @@
                 End If
                 M_ = M_ & SqLiteUpdateStock("Customer©" & AID.Text, "TblStockUpd")
             End If
-            If New_Old = 1 Then M_ = M_ & SqLiteUpdateStock("Customer©0", "TblStockUpd")
+            'If New_Old = 1 Then M_ = M_ & SqLiteUpdateStock("Customer©0", "TblStockUpd")
             If CreateTBL(M_) = True Then
-                'Last_C_Name = txtName.Text
+
                 If sqLiteUpdate <> "" Then
                     CreateTBL_Off(sqLiteUpdate)
                 Else
@@ -110,23 +110,10 @@
 
     Private Sub FrmAddCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtName.Enabled = True
-        If AID.Text = "" Then
-            New_Old = 1
-        Else
-            New_Old = 0
-        End If
+
     End Sub
 
-    'Private Sub cboDivision_DropDownClosed(sender As Object, e As EventArgs) Handles cboDivision.DropDownClosed
-    '    Try
-    '        If cboDivision.Text <> "" Then
-    '            LoadComboxAID(cboTown, "Select  name From tbltownship where dvi_name = N'" & cboDivision.Text & "' ")
-    '        End If
-    '    Catch ex As Exception
-    '        MsgBox("Message: " & ex.Message)
-    '    End Try
 
-    'End Sub
 
     Private Sub cboDivision_TextChanged(sender As Object, e As EventArgs) Handles cboDivision.TextChanged
         Try

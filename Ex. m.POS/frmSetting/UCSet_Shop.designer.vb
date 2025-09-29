@@ -23,7 +23,6 @@ Partial Class UCSet_Shop
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.chkStockPM = New System.Windows.Forms.CheckBox()
         Me.chkSalePPrice = New System.Windows.Forms.CheckBox()
@@ -43,7 +42,6 @@ Partial Class UCSet_Shop
         Me.PictureBox7 = New System.Windows.Forms.PictureBox()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.btnServices = New System.Windows.Forms.PictureBox()
-        Me.btnCounter = New System.Windows.Forms.PictureBox()
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.chkExpDate = New System.Windows.Forms.CheckBox()
         Me.chkIMEI = New System.Windows.Forms.CheckBox()
@@ -58,7 +56,6 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnCounter, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -68,23 +65,11 @@ Partial Class UCSet_Shop
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(243, 181)
+        Me.Label4.Location = New System.Drawing.Point(243, 201)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(161, 26)
         Me.Label4.TabIndex = 3349
         Me.Label4.Text = "ဆိုင်/ဆိုင်ခွဲ သတ်မှတ်ခြင်း"
-        '
-        'Label5
-        '
-        Me.Label5.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(243, 214)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(183, 26)
-        Me.Label5.TabIndex = 3351
-        Me.Label5.Text = "Cash Account သတ်မှတ်ခြင်း"
         '
         'Label8
         '
@@ -325,25 +310,13 @@ Partial Class UCSet_Shop
         Me.btnServices.TabIndex = 3356
         Me.btnServices.TabStop = False
         '
-        'btnCounter
-        '
-        Me.btnCounter.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnCounter.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
-        Me.btnCounter.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnCounter.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnCounter.Location = New System.Drawing.Point(207, 210)
-        Me.btnCounter.Name = "btnCounter"
-        Me.btnCounter.Size = New System.Drawing.Size(30, 30)
-        Me.btnCounter.TabIndex = 3350
-        Me.btnCounter.TabStop = False
-        '
         'btnStore
         '
         Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btnStore.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
         Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnStore.Location = New System.Drawing.Point(207, 177)
+        Me.btnStore.Location = New System.Drawing.Point(207, 197)
         Me.btnStore.Name = "btnStore"
         Me.btnStore.Size = New System.Drawing.Size(30, 30)
         Me.btnStore.TabIndex = 3348
@@ -483,8 +456,6 @@ Partial Class UCSet_Shop
         Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.Label8)
         Me.Controls.Add(Me.btnServices)
-        Me.Controls.Add(Me.Label5)
-        Me.Controls.Add(Me.btnCounter)
         Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.btnStore)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -497,7 +468,6 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnCounter, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -505,8 +475,6 @@ Partial Class UCSet_Shop
     End Sub
     Friend WithEvents btnStore As PictureBox
     Friend WithEvents Label4 As Label
-    Friend WithEvents Label5 As Label
-    Friend WithEvents btnCounter As PictureBox
     Friend WithEvents Label8 As Label
     Friend WithEvents btnServices As PictureBox
     Friend WithEvents PictureBox2 As PictureBox

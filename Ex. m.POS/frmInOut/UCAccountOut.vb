@@ -2,7 +2,7 @@
     Public Shared U As UCAccountOut
 
     Dim UC_Sale As UCSale = New UCSale
-    'Dim UC_Credit As UCCredit = New UCCredit
+    Dim UC_CashAccount As UCCashAccount = New UCCashAccount
     Dim UC_CreditAll As UCCreditAll = New UCCreditAll
     Dim UC_CashBook As UCCashBook = New UCCashBook
     Dim UC_GenrealLedger As UCGenrealLedger = New UCGenrealLedger
@@ -17,11 +17,8 @@
         imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
         imgFix.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
         btnCredit.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
     End Sub
-    'Public Sub LoadIni()
-    '    imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-    '    imgFix.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-    'End Sub
 
     Private Function ChkData_Sale() As Boolean
         If UCSale.dt_Src.Rows.Count > 0 Then
@@ -81,5 +78,12 @@
         Form1.UCFormPanel(UC_CreditAll, Form1.Panel_Main)
         UC_CreditAll.LoadIni()
         btnCredit.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+    End Sub
+
+    Private Sub lblCA_Click(sender As Object, e As EventArgs) Handles lblCA.Click
+        InClr()
+        Form1.UCFormPanel(UC_CashAccount, Form1.Panel_Main)
+        'UC_CreditAll.LoadIni()
+        btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
 End Class

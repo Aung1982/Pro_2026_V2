@@ -144,7 +144,7 @@ Public Class FrmSplesh
                         If i = 0 Then
                             RegPhNo = .Rows(0).Item("CName").ToString()
                             RegPhNo2 = .Rows(0).Item("gData").ToString()
-                            HostApi = .Rows(0).Item("d1").ToString()
+                            'HostApi = .Rows(0).Item("d1").ToString()
                             RegMail = .Rows(0).Item("d3").ToString
                         End If
                         If i = 1 Then
@@ -152,9 +152,7 @@ Public Class FrmSplesh
                             Ho_BankAcc = .Rows(1).Item("gData").ToString()
                             Ln_PhNo = .Rows(1).Item("d1").ToString()
                         End If
-                        'ti.Version,ti.vDetails,ti.url,ti.AndroidVr as c2,ti.AndroidUrl as c3,ti.Server as c4,'4500' as c5
-                        'vDetails = Ex.m.POS.Pro(06-07-2025)v6.2.zip£Administrator£ServerNo10For2024StandardBriPiAs@
-                        '(CName,gData,d1,d2,d3,d4,d5)
+
                         If i = 37 Then
                             sf_versionNew = .Rows(i).Item("CName").ToString()
                             Dim vr As String = .Rows(i).Item("gData").ToString()
@@ -649,61 +647,61 @@ Public Class FrmSplesh
     End Sub
 
 
-    Async Function AccessTheWebAsync() As Task(Of String)
-        Using client As New HttpClient()
-            Dim getStringTask As Task(Of String) =
-                client.GetStringAsync("https://drive.google.com/file/d/1DRlffewEkcz3AKcMPBlO3zr4edzuCkdq/view?usp=sharing")
-            Dim urlContents As String = Await getStringTask
-            Return urlContents
+    'Async Function AccessTheWebAsync() As Task(Of String)
+    '    Using client As New HttpClient()
+    '        Dim getStringTask As Task(Of String) =
+    '            client.GetStringAsync("https://drive.google.com/file/d/1DRlffewEkcz3AKcMPBlO3zr4edzuCkdq/view?usp=sharing")
+    '        Dim urlContents As String = Await getStringTask
+    '        Return urlContents
 
-        End Using
+    '    End Using
 
-    End Function
-    Async Function DownloadAsync(ByVal url As String) As Task(Of String)
-        ServicePointManager.Expect100Continue = True
-        ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
-        Dim tClient As WebClient = New WebClient
-        'tClient.DownloadDataAsync()
-        Dim Str = Await tClient.DownloadDataTaskAsync(url)
-        Dim get_ As String = Encoding.UTF8.GetString(Str)
+    'End Function
+    'Async Function DownloadAsync(ByVal url As String) As Task(Of String)
+    '    ServicePointManager.Expect100Continue = True
+    '    ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
+    '    Dim tClient As WebClient = New WebClient
+    '    'tClient.DownloadDataAsync()
+    '    Dim Str = Await tClient.DownloadDataTaskAsync(url)
+    '    Dim get_ As String = Encoding.UTF8.GetString(Str)
 
-        Using client As New HttpClient()
-            Dim getStringTask As Task(Of String) = client.GetStringAsync(New Uri(url))
-            Dim urlContents As String = Await getStringTask
-            Return urlContents
-        End Using
+    '    Using client As New HttpClient()
+    '        Dim getStringTask As Task(Of String) = client.GetStringAsync(New Uri(url))
+    '        Dim urlContents As String = Await getStringTask
+    '        Return urlContents
+    '    End Using
 
-    End Function
-    Public Function GetSrvConn() As String
-        ServicePointManager.Expect100Continue = True
-        ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
-        Dim tClient As WebClient = New WebClient
-        Dim dl As String = "https://fs13n4.sendspace.com/dl/8e961edcb35f8dd16558800758ac2ac8/618537cd66669c4b/654fyq/ExConn.dll"
-        Dim Str = tClient.DownloadData("https://drive.google.com/uc?export=download&id=14XrXUllKXLLQKm7ZEsKURkrqYLVjtxBr") ' tClient.DownloadData(url)
-        Dim get_ As String = Encoding.UTF8.GetString(Str)
+    'End Function
+    'Public Function GetSrvConn() As String
+    '    ServicePointManager.Expect100Continue = True
+    '    ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
+    '    Dim tClient As WebClient = New WebClient
+    '    Dim dl As String = "https://fs13n4.sendspace.com/dl/8e961edcb35f8dd16558800758ac2ac8/618537cd66669c4b/654fyq/ExConn.dll"
+    '    Dim Str = tClient.DownloadData("https://drive.google.com/uc?export=download&id=14XrXUllKXLLQKm7ZEsKURkrqYLVjtxBr") ' tClient.DownloadData(url)
+    '    Dim get_ As String = Encoding.UTF8.GetString(Str)
 
-        Return get_ ' "DATA SOURCE=150.95.88.225,1433; Initial Catalog = DBRegExPOS; User Id =sa; Password =eXCELLENt@2021;" 'get_
-    End Function
-    Private Sub ChatTest()
-        Dim data(1) As String
-        data(0) = RegKey
+    '    Return get_ ' "DATA SOURCE=150.95.88.225,1433; Initial Catalog = DBRegExPOS; User Id =sa; Password =eXCELLENt@2021;" 'get_
+    'End Function
+    'Private Sub ChatTest()
+    '    Dim data(1) As String
+    '    data(0) = RegKey
 
-        Dim dt As DataTable = SetChat(data, "/chat/shop/get/buddies")
-        If dt.Rows.Count > 0 Then
+    '    Dim dt As DataTable = SetChat(data, "/chat/shop/get/buddies")
+    '    If dt.Rows.Count > 0 Then
 
-        End If
-    End Sub
-    Public Function SetChat(ByVal dta() As String, ByVal subUrl As String) As DataTable
-        Dim dt As New DataTable
-        Dim params = New Dictionary(Of String, String)
-        params.Add("rkey", dta(0))
-        Dim jsonResult = CallWebService("http://www.emarketmm.com/api/chat/shop/get/buddies", params)
-        Try
-            dt = JsonConvert.DeserializeObject(Of DataTable)(jsonResult.Item("result").ToString)
-            Return dt
-        Catch ex As Exception
-            Return dt
-        End Try
-    End Function
+    '    End If
+    'End Sub
+    'Public Function SetChat(ByVal dta() As String, ByVal subUrl As String) As DataTable
+    '    Dim dt As New DataTable
+    '    Dim params = New Dictionary(Of String, String)
+    '    params.Add("rkey", dta(0))
+    '    Dim jsonResult = CallWebService("http://www.emarketmm.com/api/chat/shop/get/buddies", params)
+    '    Try
+    '        dt = JsonConvert.DeserializeObject(Of DataTable)(jsonResult.Item("result").ToString)
+    '        Return dt
+    '    Catch ex As Exception
+    '        Return dt
+    '    End Try
+    'End Function
 
 End Class

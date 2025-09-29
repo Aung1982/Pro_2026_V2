@@ -44,6 +44,9 @@ Public Class UCSet_Shop
         ChkConsign.Checked = is_Consigment
         chkDeliUsed.Checked = is_Delivery
         chkTax.Checked = is_TaxInclude
+        If chkTax.Checked Then
+            txtTaxPer.Text = get_TaxPer
+        End If
         chkDueDate.Checked = is_SaleDueDate
         ChkFOC.Checked = is_SaleFocUsed
 
@@ -272,7 +275,7 @@ Public Class UCSet_Shop
         FrmStore.ShowDialog()
     End Sub
 
-    Private Sub btnCounter_Click(sender As Object, e As EventArgs) Handles btnCounter.Click
+    Private Sub btnCounter_Click(sender As Object, e As EventArgs)
         FrmCashAccount.ShowDialog()
         Try
             Me.Cursor = Cursors.WaitCursor
