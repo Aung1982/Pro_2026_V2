@@ -106,11 +106,11 @@ Public Class UCGenrealLedger
             dt_.Rows.Clear()
             Dim st = "All"
             If (cboStore.Text <> "") Then st = cboStore.Text
-            'Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
-            'Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
-
-            'Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_SP_dt/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
-            Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
+            Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
+            Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
+            'Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/Cash/getLedger_SP_dt/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_SP_dt/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
+            'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
