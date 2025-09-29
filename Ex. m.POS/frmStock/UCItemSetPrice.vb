@@ -165,8 +165,8 @@ Public Class UCItemSetPrice
 
 
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/ReportSellByDateSetPrice/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
-
+            'dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/ReportSellByDateSetPrice/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
+            dt = Api_DtTable("http://localhost:5244/api/Stock/ReportSellByDateSetPrice/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Dgv_Row.Rows.Clear()
                 For i As Integer = 0 To dt.Rows().Count - 1
@@ -297,7 +297,7 @@ e.RowIndex >= 0 Then
                         Dim jsonObjectnew As New JObject()
                         jsonObjectnew("rkey") = RegKey
 
-                        jsonObjectnew("Cell4") = Dgv_Row.CurrentRow.Cells(4).Value.ToString
+                        jsonObjectnew("Cell4") = Dgv_Row.CurrentRow.Cells(5).Value.ToString
                         jsonObjectnew("Reorder") = .Cells(20 + 1).Value.ToString
                         jsonObjectnew("D1") = .Cells(5 + 1).Value.ToString
                         jsonObjectnew("D2") = .Cells(6 + 1).Value.ToString
@@ -321,14 +321,8 @@ e.RowIndex >= 0 Then
                         jsonObjectnew("Store") = .Cells(1).Value.ToString
                         jsonObjectnew("Barcode") = .Cells(2).Value.ToString
                         jsonObjectnew("RegAcNo") = RegAcNo
-
-
-
                         Dim jsonToSendnew As String = jsonObjectnew.ToString()
                         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdatePricePurchase", jsonToSendnew)
-
-
-
                         If responseDictnew.ContainsKey("message") Then
 
                             If responseDictnew("std") = 0 Then
