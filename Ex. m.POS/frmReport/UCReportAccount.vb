@@ -291,51 +291,41 @@ Public Class UCReportAccount
                         End If
                         Dim yr As Integer = ChangeNumber(cboYear.Text)
                         Dim dt_ft As String = ""
-                        Dim stMonth As String = "0"
-                        Dim stMth_m As Date
-                        Dim edMth_m As Date
                         If CboSearch.Text = "" Then 'Yearly Search
                             lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
-                            stMth_m = New Date(yr, 1, 1)
-                            edMth_m = New Date(yr, 12, 31)
-                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+                            Dim stMth_m As Date = New Date(yr, 1, 1)
+                            Dim edMth_m As Date = New Date(yr, 12, 31)
+                            dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
                         ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
                             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
                             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
-                            stMth_m = New Date(yr, CboSearch.SelectedIndex - 1, 1)
+                            Dim stMth_m As Date = New Date(yr, CboSearch.SelectedIndex - 1, 1)
 
                             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
-                            edMth_m = endM.AddMonths(1).AddDays(-1)
+                            Dim edMth_m As Date = endM.AddMonths(1).AddDays(-1)
 
-                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+                            dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
                         ElseIf CboSearch.Text <> "" Then 'Monthly
                             isMonthly = True
                             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " အတွက်"
                             Dim stMth As Date = New Date(yr, CboSearch.SelectedIndex - 1, 1)   ' လ current ရဲ့ 1ရက်
-                            stMonth = stMth.AddMonths(1).AddDays(-1)
-                            'dt_ft = " And IDate = '" & stMonth & "'"
+                            Dim stMonth As String = stMth.AddMonths(1).AddDays(-1)
+                            dt_ft = " And IDate = '" & stMonth & "'"
                         End If
                         'month to month
                         ' yearly
 
-                        'Dim st As String = ""
-                        'If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
-                        ''အစဉ်လိုက် မဖြစ်သေး
-                        'Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
-                        'Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "'" & dt_ft & st & g
-                        'Dim da As SqlDataAdapter
-                        'Dim ds As New DataSet
-                        'da = New SqlDataAdapter(str, conn)
-                        'da.Fill(ds, "E")
-                        'Dim dt As DataTable = ds.Tables("E")
-                        'If dt.Rows().Count > 0 Then
-
-                        Dim StMMonth As String = ConvertandSplit(stMth_m.ToString("MM/dd/yyyy"))
-                        Dim EdMMonth As String = ConvertandSplit(edMth_m.ToString("MM/dd/yyyy"))
-                        Dim st As String = "Nothing"
-                        If cboStore.Text <> "" Then st = cboStore.Text
-                        Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/RptPro/PictureBox4_Click/" & cboStore.Text & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
-                        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                        Dim st As String = ""
+                        If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
+                        'အစဉ်လိုက် မဖြစ်သေး
+                        Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
+                        Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "'" & dt_ft & st & g
+                        Dim da As SqlDataAdapter
+                        Dim ds As New DataSet
+                        da = New SqlDataAdapter(str, conn)
+                        da.Fill(ds, "E")
+                        Dim dt As DataTable = ds.Tables("E")
+                        If dt.Rows().Count > 0 Then
                             For i As Integer = 0 To dt.Rows().Count - 1
                                 With dt.Rows(i)
                                     If .Item("ft") = 0 Then
@@ -417,216 +407,184 @@ Public Class UCReportAccount
             Exit Sub
         End If
         Dim yr As Integer = ChangeNumber(cboYear.Text)
-        'Dim dt As String = "" ' " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
+        Dim dt As String = "" ' " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
         Dim stMonth As Date
-        Dim curDate As String
         If CboSearch.Text = "ယခုလအတွက်" Then
             stMonth = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-            curDate = Today.ToString("MM/dd/yyyy")
-            'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
+            Dim curDate As String = Today.ToString("MM/dd/yyyy")
+            dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
         Else
             If CboSearch.SelectedIndex < 0 Then
                 MsgBox("Select Month again!")
                 Exit Sub
             End If
             stMonth = New Date(yr, CboSearch.SelectedIndex - 1, 1)
-            curDate = stMonth.AddMonths(1).AddDays(-1)
-            'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
+            Dim curDate As Date = stMonth.AddMonths(1).AddDays(-1)
+            dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
         End If
-
-        'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
-        'Dim rw As String = "ROW_NUMBER() OVER(ORDER BY d.IDate ASC) AS Row,"
-        'Dim r As String = "ROW_NUMBER() OVER(ORDER BY IDate ASC) AS Row,"
-        'Dim st As String = ""
-        'Dim st_d As String = ""
-        'If cboStore.Text <> "" Then
-        '    st = " AND Store = N'" & cboStore.Text & "'"
-        '    st_d = " AND d.Store = N'" & cboStore.Text & "'"
-        'End If
+        Dim rw As String = "ROW_NUMBER() OVER(ORDER BY d.IDate ASC) AS Row,"
+        Dim r As String = "ROW_NUMBER() OVER(ORDER BY IDate ASC) AS Row,"
+        Dim st As String = ""
+        Dim st_d As String = ""
+        If cboStore.Text <> "" Then
+            st = " AND Store = N'" & cboStore.Text & "'"
+            st_d = " AND d.Store = N'" & cboStore.Text & "'"
+        End If
         DgvDetails.Columns(2).Visible = True
         DgvDetails.DataSource = Nothing
-        '    Select Case cName
-        '        Case "CAOpening"
-        '            Dim dtOpening As Date = stMonth.AddDays(-1)
-        '            Dim Sq As String = "Select CONVERT(VARCHAR, " & stMonth & ", 103) as IDate,CashAccount  as VNo,(OpAmt + OpAmt_b) as  Amt TblCA_OpeningDaily Where  rKey = '" & RegKey &
-        '        "'" & dt & st
-        '            ShowDetails(Sq)
-        '        Case "SLE"
-        '            Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
-        '                "' and Type ='SLE' and isCrdSale = '0'" & dt & st & " Group By IDate"
-        '            ShowDetails(a)
+        Select Case cName
+            Case "CAOpening"
+                Dim dtOpening As Date = stMonth.AddDays(-1)
+                Dim Sq As String = "Select CONVERT(VARCHAR, " & stMonth & ", 103) as IDate,CashAccount  as VNo,(OpAmt + OpAmt_b) as  Amt TblCA_OpeningDaily Where  rKey = '" & RegKey &
+            "'" & dt & st
+                ShowDetails(Sq)
+            Case "SLE"
+                Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
+                    "' and Type ='SLE' and isCrdSale = '0'" & dt & st & " Group By IDate"
+                ShowDetails(a)
 
-        '        Case "CrdSale"
-        '            Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
-        '                "' and Type ='SLE' and isCrdSale = '1'" & dt & st & " Group By IDate"
-        '            ShowDetails(a)
+            Case "CrdSale"
+                Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
+                    "' and Type ='SLE' and isCrdSale = '1'" & dt & st & " Group By IDate"
+                ShowDetails(a)
 
-        '        Case "CInByAmt"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        'ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type IN ('CInByAmt', 'CInByVou')  AND d.CAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "CInByAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type IN ('CInByAmt', 'CInByVou')  AND d.CAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "CInSaYan"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        'ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInSaYan'  AND d.CAID > 0 " & dt & st & ";"
-        '            ShowDetails(sq_)
+            Case "CInSaYan"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInSaYan'  AND d.CAID > 0 " & dt & st & ";"
+                ShowDetails(sq_)
 
-        '        Case "CInCODYa"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.DName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblDProfile AS j
-        'ON j.AID = d.DliAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'CInCODYa'  AND d.DliAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "CInCODYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.DName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblDProfile AS j
+    ON j.AID = d.DliAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'CInCODYa'  AND d.DliAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "CInYaYanShiYa"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        'ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'CInYaYanShiYa'  AND d.CAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "CInYaYanShiYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'CInYaYanShiYa'  AND d.CAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "SInSaYanBack"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        'ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SInSaYanBack'  AND d.SAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "SInSaYanBack"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SInSaYanBack'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "SInYaYanShiYa"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        'ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SInYaYanShiYa'  AND d.SAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "SInYaYanShiYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SInYaYanShiYa'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "OthInKyoYa"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        'ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInKyoYa'  AND d.OAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "OthInKyoYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInKyoYa'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "OthInBnk"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        'ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInBnk'  AND d.OAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "OthInBnk"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInBnk'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "OthInGenYa"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        'ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInGenYa'  AND d.OAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
-        '        Case "TrIn"
-        '            Dim Sq_ As String = "Select " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where rKey = '" &
-        '                RegKey & "' and Type ='TrIn'" & dt & st
-        '            ShowDetails(Sq_)
+            Case "OthInGenYa"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.InAmt + d.InAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthInGenYa'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
+            Case "TrIn"
+                Dim Sq_ As String = "Select " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where rKey = '" &
+                    RegKey & "' and Type ='TrIn'" & dt & st
+                ShowDetails(Sq_)
 
-        '        Case "pReturn"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" &
-        '                RegKey & "' and Type = 'PRA'" & dt & st
-        '            ShowDetails(Sq_)
-        '            '########################## out #####################
-        '        Case "PUR"
-        '            Dim Sq_ As String = "Select  " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt from TblBalance Where  rKey = '" &
-        '                RegKey & "' and Type = 'PUR' and isCrdPurchase = 0" & dt & st
-        '            ShowDetails(Sq_)
-        '        Case "CrdPUR"
-        '            Dim Sq_ As String = "Select  " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
-        '                RegKey & "' and Type = 'PUR' and isCrdPurchase = 1" & dt & st
-        '            ShowDetails(Sq_)
+            Case "pReturn"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'PRA'" & dt & st
+                ShowDetails(Sq_)
+                '########################## out #####################
+            Case "PUR"
+                Dim Sq_ As String = "Select  " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'PUR' and isCrdPurchase = 0" & dt & st
+                ShowDetails(Sq_)
+            Case "CrdPUR"
+                Dim Sq_ As String = "Select  " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'PUR' and isCrdPurchase = 1" & dt & st
+                ShowDetails(Sq_)
 
-        '        Case "COutPayYanShiPay"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        'ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'COutPayYanShiPay'  AND d.SAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "COutPayYanShiPay"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'COutPayYanShiPay'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "COutSaYanBack"
-        '            Dim sq_ As String = "SELECT " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        'ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'COutSaYanBack'  AND d.CAID > 0 " & dt & st_d & ");"
-        '            ShowDetails(sq_)
+            Case "COutSaYanBack"
+                Dim sq_ As String = "SELECT " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    ON j.AID = d.CAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'COutSaYanBack'  AND d.CAID > 0 " & dt & st_d & ");"
+                ShowDetails(sq_)
 
-        '        Case "SOutByAmt"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        'ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type IN ('SOutByAmt', 'SOutByVou')  AND d.SAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "SOutByAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type IN ('SOutByAmt', 'SOutByVou')  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "SOutSaYanPay"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        'ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutSaYanPay'  AND d.SAID > 0  " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "SOutSaYanPay"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutSaYanPay'  AND d.SAID > 0  " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "SOutPayYanShiPay"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        'ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutPayYanShiPay'  AND d.SAID > 0  " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "SOutPayYanShiPay"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutPayYanShiPay'  AND d.SAID > 0  " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "SOutConsg"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        'ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutConsg'  AND d.SAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "SOutConsg"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.SName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    ON j.AID = d.SAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutConsg'  AND d.SAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "OthOutKyoAmt"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        'ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthOutKyoAmt'  AND d.OAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "OthOutKyoAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'OthOutKyoAmt'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "SOutBankAmt"
-        '            Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        'ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutBankAmt'  AND d.OAID > 0 " & dt & st_d & ";"
-        '            ShowDetails(sq_)
+            Case "SOutBankAmt"
+                Dim sq_ As String = "SELECT  " & rw & "CONVERT(VARCHAR,d.IDate, 103) as IDate,j.CName as VNo,(d.OutAmt + d.OutAmt_b) AS Amt FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    ON j.AID = d.OAID AND j.rKey = d.rKey WHERE  d.rKey = '" & RegKey & "'  AND d.Type = 'SOutBankAmt'  AND d.OAID > 0 " & dt & st_d & ";"
+                ShowDetails(sq_)
 
-        '        Case "Refund"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
-        '                RegKey & "' and Type = 'SRA'" & dt & st
-        '            ShowDetails(Sq_)
+            Case "Refund"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'SRA'" & dt & st
+                ShowDetails(Sq_)
 
-        '        Case "VCost"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
-        '                RegKey & "' and Type = N'VC§'" & dt & st
-        '            ShowDetails(Sq_)
+            Case "VCost"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = N'VC§'" & dt & st
+                ShowDetails(Sq_)
 
-        '        Case "OutSyFixed"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
-        '                RegKey & "' and Type = 'OutSyFixed'" & dt & st
-        '            ShowDetails(Sq_)
+            Case "OutSyFixed"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = 'OutSyFixed'" & dt & st
+                ShowDetails(Sq_)
 
-        '        Case "OutFxAsst"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
-        '                RegKey & "' and Type = 'OutFxAsst'" & dt & st
-        '            ShowDetails(Sq_)
+            Case "OutFxAsst"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = 'OutFxAsst'" & dt & st
+                ShowDetails(Sq_)
 
-        '        Case "pDrawing"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
-        '                RegKey & "' and Type = N'PD§'" & dt & st
-        '            ShowDetails(Sq_)
+            Case "pDrawing"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = N'PD§'" & dt & st
+                ShowDetails(Sq_)
 
-        '        Case "TrOut"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,d.IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
-        '                RegKey & "' and Type = 'TrOut'" & dt & st
-        '            ShowDetails(Sq_)
-        '        Case "Expense§"
-        '            Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Abt as VNo,SUM(OutAmt + OutAmt_b) as Amt From TblBalance Where  rKey = '" +
-        '                RegKey + "' and Type = N'Expense§'" & dt & " and Title = N'" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString & "'" & st & "  Group By Abt,rKey,Type,IDate"
-        '            ShowDetails(Sq_)
-        '    End Select
-        Try
-            Me.Cursor = Cursors.WaitCursor
-            Dim dt As DataTable
-            Dim Sto As String = "Nothing"
-            If (cboStore.Text <> "") Then Sto = cboStore.Text
-            Dim StMMonth As String = ConvertandSplit(stMonth.ToString("MM/dd/yyyy"))
-
-            curDate = ConvertandSplit(curDate)
-            dt = Api_DtTable("http://localhost:5244/api/RptPro/DetailClick/" & Sto & "/" & cboGpType.Text & "/" & cName & "/" & RegKey & "/" & StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
-            With DgvDetails
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "IDate"
-                    .Columns(2).DataPropertyName = "VNo"
-                    .Columns(3).DataPropertyName = "Amt"
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
-
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-
-        End Try
-        Me.Cursor = Cursors.Arrow
+            Case "TrOut"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,d.IDate, 103) as IDate,Title as VNo,(OutAmt + OutAmt_b) as Amt  from TblBalance Where rKey = '" &
+                    RegKey & "' and Type = 'TrOut'" & dt & st
+                ShowDetails(Sq_)
+            Case "Expense§"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,Abt as VNo,SUM(OutAmt + OutAmt_b) as Amt From TblBalance Where  rKey = '" +
+                    RegKey + "' and Type = N'Expense§'" & dt & " and Title = N'" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString & "'" & st & "  Group By Abt,rKey,Type,IDate"
+                ShowDetails(Sq_)
+        End Select
     End Sub
     Public Sub ShowDetails(ByVal sq As String) ', ByVal isVisi As Boolean)
         Try
@@ -733,49 +691,39 @@ Public Class UCReportAccount
         End If
         Dim yr As Integer = ChangeNumber(cboYear.Text)
         Dim dt_ft As String = ""
-        Dim stMth_m As Date
-        Dim edMth_m As Date
-        Dim stMonth As String = "0"
         If CboSearch.Text = "" Then 'Yearly Search
             lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
-            stMth_m = New Date(yr, 1, 1)
-            edMth_m = New Date(yr, 12, 31)
-            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+            Dim stMth_m As Date = New Date(yr, 1, 1)
+            Dim edMth_m As Date = New Date(yr, 12, 31)
+            dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
         ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
-            stMth_m = New Date(yr, CboSearch.SelectedIndex - 1, 1)
+            Dim stMth_m As Date = New Date(yr, CboSearch.SelectedIndex - 1, 1)
 
             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
-            edMth_m = endM.AddMonths(1).AddDays(-1)
+            Dim edMth_m As Date = endM.AddMonths(1).AddDays(-1)
 
-            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+            dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
         ElseIf CboSearch.Text <> "" Then 'Monthly
             isMonthly = True
             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " အတွက်"
             Dim stMth As Date = New Date(yr, CboSearch.SelectedIndex - 1, 1)   ' လ current ရဲ့ 1ရက်
-            stMonth = stMth.AddMonths(1).AddDays(-1)
-            'dt_ft = " And IDate = '" & stMonth & "'"
+            Dim stMonth As String = stMth.AddMonths(1).AddDays(-1)
+            dt_ft = " And IDate = '" & stMonth & "'"
         End If
 
-        'Dim st As String = "Nothing"
-        'If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
-        'Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
-        'Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt) as Amt,Type,ft,Sum(Amt_Lp) as Lp,Sum(Amt_Avg) as Avg From TblProfitLossMonthly Where rKey = '" & RegKey & "'" &
-        '    st & dt_ft & g
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'da = New SqlDataAdapter(str, conn)
-        'da.Fill(ds, "E")
-        'Dim dt As DataTable = ds.Tables("E")
-
-        Dim St_Mth As String = ConvertandSplit(stMth_m.ToString("MM/dd/yyyy"))
-        Dim Ed_Mth As String = ConvertandSplit(edMth_m.ToString("MM/dd/yyyy"))
-
-        Dim st As String = "Nothing"
-        If cboStore.Text <> "" Then st = cboStore.Text
-        Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/RptPro/ProfitLoss/" & cboStore.Text & "/" & RegKey & "/" & St_Mth & "/" & Ed_Mth & "/" & stMonth)
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+        Dim st As String = ""
+        If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
+        Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
+        Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt) as Amt,Type,ft,Sum(Amt_Lp) as Lp,Sum(Amt_Avg) as Avg From TblProfitLossMonthly Where rKey = '" & RegKey & "'" &
+            st & dt_ft & g
+        Dim da As SqlDataAdapter
+        Dim ds As New DataSet
+        da = New SqlDataAdapter(str, conn)
+        da.Fill(ds, "E")
+        Dim dt As DataTable = ds.Tables("E")
+        If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)
                     Select Case cboGpType.SelectedIndex
@@ -969,118 +917,84 @@ Public Class UCReportAccount
             Exit Sub
         End If
         Dim yr As Integer = ChangeNumber(cboYear.Text)
-        'Dim dt As String = "" ' " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
+        Dim dt As String = "" ' " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
         Dim stMonth As Date
-        Dim curDate As String
         If CboSearch.Text = "ယခုလအတွက်" Then
             stMonth = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-            curDate = Today.ToString("MM/dd/yyyy")
-            'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
+            Dim curDate As String = Today.ToString("MM/dd/yyyy")
+            dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
         Else
             If CboSearch.SelectedIndex < 0 Then
                 MsgBox("Select Month again!")
                 Exit Sub
             End If
             stMonth = New Date(yr, CboSearch.SelectedIndex - 1, 1)
-            curDate = stMonth.AddMonths(1).AddDays(-1)
-            'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
+            Dim curDate As Date = stMonth.AddMonths(1).AddDays(-1)
+            dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
         End If
-
-        'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
-        'Dim rw As String = "ROW_NUMBER() OVER(ORDER BY d.IDate ASC) AS Row,"
-        'Dim r As String = "ROW_NUMBER() OVER(ORDER BY IDate ASC) AS Row,"
-        'Dim st As String = ""
-        'Dim st_d As String = ""
-        'If cboStore.Text <> "" Then
-        '    st = " AND Store = N'" & cboStore.Text & "'"
-        '    st_d = " AND d.Store = N'" & cboStore.Text & "'"
-        'End If
-        ''တစ်ခြားဟာတွေက Details ပါပြီးသားဖြစ်တဲ့ အတွက် မထည့်ထားတာဖြစ်တယ်
-        'Dim p_ As String = "FifoPrice"
-        'Select Case cboGpType.Text
-        '    Case "FIFO"
-        '        p_ = "FifoPrice"
-        '    Case "Last Price"
-        '        p_ = "PPriceLP"
-        '    Case "Average"
-        '        p_ = "PPrice"
-        'End Select
+        Dim rw As String = "ROW_NUMBER() OVER(ORDER BY d.IDate ASC) AS Row,"
+        Dim r As String = "ROW_NUMBER() OVER(ORDER BY IDate ASC) AS Row,"
+        Dim st As String = ""
+        Dim st_d As String = ""
+        If cboStore.Text <> "" Then
+            st = " AND Store = N'" & cboStore.Text & "'"
+            st_d = " AND d.Store = N'" & cboStore.Text & "'"
+        End If
+        'တစ်ခြားဟာတွေက Details ပါပြီးသားဖြစ်တဲ့ အတွက် မထည့်ထားတာဖြစ်တယ်
+        Dim p_ As String = "FifoPrice"
+        Select Case cboGpType.Text
+            Case "FIFO"
+                p_ = "FifoPrice"
+            Case "Last Price"
+                p_ = "PPriceLP"
+            Case "Average"
+                p_ = "PPrice"
+        End Select
         DgvDetails.Columns(2).Visible = False
         DgvDetails.DataSource = Nothing
-        'Select Case cName
-        '    Case "SLE"
-        '        Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
-        '            "' and Type ='SLE' and isCrdSale = '0'" & dt & st & " Group By IDate"
-        '        ShowDetails(a)
+        Select Case cName
+            Case "SLE"
+                Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
+                    "' and Type ='SLE' and isCrdSale = '0'" & dt & st & " Group By IDate"
+                ShowDetails(a)
 
-        '    Case "CrdSale"
-        '        Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
-        '            "' and Type ='SLE' and isCrdSale = '1'" & dt & st & " Group By IDate"
-        '        ShowDetails(a)
+            Case "CrdSale"
+                Dim a As String = "Select " & r & "CONVERT(VARCHAR, IDate, 103) as IDate,'' as VNo,Sum(InAmt + InAmt_b) as Amt from TblBalance Where  rKey = '" & RegKey &
+                    "' and Type ='SLE' and isCrdSale = '1'" & dt & st & " Group By IDate"
+                ShowDetails(a)
 
-        '    Case "SRA"
-        '        Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,Sum(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
-        '            RegKey & "' and Type = 'SRA'" & dt & st & " Group By IDate"
-        '        ShowDetails(Sq_)
+            Case "SRA"
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,Sum(OutAmt + OutAmt_b) as Amt  from TblBalance Where  rKey = '" &
+                    RegKey & "' and Type = 'SRA'" & dt & st & " Group By IDate"
+                ShowDetails(Sq_)
 
-        '    Case "Tax" 'New
-        '        Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo, ISNULL(SUM(Tax * Qty),0) as Amt  from TblSale Where  rKey = '" &
-        '            RegKey & "' and isFOC = 0 AND isReturn = 0" & dt & st & " Group By IDate"
-        '        ShowDetails(Sq_)
+            Case "Tax" 'New
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo, ISNULL(SUM(Tax * Qty),0) as Amt  from TblSale Where  rKey = '" &
+                    RegKey & "' and isFOC = 0 AND isReturn = 0" & dt & st & " Group By IDate"
+                ShowDetails(Sq_)
 
-        '    Case "StkValue" 'New
-        '        Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblSale Where  rKey = '" &
-        '            RegKey & "' and isFOC = 0 AND isReturn = 0" & dt & st & " Group By IDate"
-        '        ShowDetails(Sq_)
+            Case "StkValue" 'New
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblSale Where  rKey = '" &
+                    RegKey & "' and isFOC = 0 AND isReturn = 0" & dt & st & " Group By IDate"
+                ShowDetails(Sq_)
 
-        '    Case "DmgValue" 'New
-        '        Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblUsgDmg Where  rKey = '" &
-        '            RegKey & "' AND U_Std = 2" & dt & st & " Group By IDate"
-        '        ShowDetails(Sq_)
+            Case "DmgValue" 'New
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblUsgDmg Where  rKey = '" &
+                    RegKey & "' AND U_Std = 2" & dt & st & " Group By IDate"
+                ShowDetails(Sq_)
 
-        '    Case "UsgValue" 'New
-        '        Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblUsgDmg Where  rKey = '" &
-        '            RegKey & "' AND U_Std = 1" & dt & st & " Group By IDate"
-        '        ShowDetails(Sq_)
+            Case "UsgValue" 'New
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblUsgDmg Where  rKey = '" &
+                    RegKey & "' AND U_Std = 1" & dt & st & " Group By IDate"
+                ShowDetails(Sq_)
 
-        '    Case "FOC" 'New
-        '        Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblSale Where  rKey = '" &
-        '            RegKey & "' and isFOC = 0 AND isReturn = 0" & dt & st & " Group By IDate"
-        '        ShowDetails(Sq_)
-
-
-        'End Select
+            Case "FOC" 'New
+                Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblSale Where  rKey = '" &
+                    RegKey & "' and isFOC = 0 AND isReturn = 0" & dt & st & " Group By IDate"
+                ShowDetails(Sq_)
 
 
-        Try
-            Me.Cursor = Cursors.WaitCursor
-            Dim dt As DataTable
-            Dim Sto As String = "Nothing"
-            If (cboStore.Text <> "") Then Sto = cboStore.Text
-
-            Dim ST_month As String = ConvertandSplit(stMonth.ToString("MM/dd/yyyy"))
-            curDate = ConvertandSplit(curDate)
-            dt = Api_DtTable("http://localhost:5244/api/RptPro/DetailClick_PL/" & Sto & "/" & cName & "/" & RegKey & "/" & ST_month & "/" & curDate)
-            With DgvDetails
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "IDate"
-                    .Columns(2).DataPropertyName = "VNo"
-                    .Columns(3).DataPropertyName = "Amt"
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
-
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-
-        End Try
-        Me.Cursor = Cursors.Arrow
+        End Select
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         btn_color()
@@ -1116,9 +1030,8 @@ Public Class UCReportAccount
             dt_right.Rows.Clear()
             dt_left.Rows.Clear()
             Dgv_BS.Rows.Clear()
-            Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/RptPro/Cal_CashFlow/" & RegKey & "/" & y_ & "/" & m & "/" & To_y & "/" & To_m)
-            'Dim dt As DataTable = sp_getCashFlow_dt(y_, m, To_y, To_m) 'sp_getCashFlow
-            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            Dim dt As DataTable = sp_getCashFlow_dt(y_, m, To_y, To_m) 'sp_getCashFlow
+            If dt.Rows().Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
                         AssignToCF(.Item("YM"), Tp(.Item("Opening")), Tp(.Item("Inflow")), Tp(.Item("Outflow")), Tp(.Item("Closing")), .Item("MthPos"), .Item("YrPos"))

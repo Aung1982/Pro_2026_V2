@@ -298,7 +298,7 @@ Public Class Form1
         lblNet.Text = ""
         If SrvCloud = "f" Or Intr_Condi = True Then
             'CashAccount_Table = sp_getCashAccountCashBankAmount()
-            'CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
 
             If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
 

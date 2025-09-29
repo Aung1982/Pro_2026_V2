@@ -37,12 +37,7 @@ Public Class FrmSaleUnitFormula
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    Dim dtCopy As DataTable = dt.Copy()
-                    If dtCopy.Columns.Contains("Row") Then
-                        dtCopy.Columns.Remove("Row")
-                    End If
-
-                    If SrvCloud = "c" Then FillCopy_SqLite_FromDtTable("TblSaleUnit", dtCopy)
+                    If SrvCloud = "c" Then FillCopy_SqLite_FromDtTable("TblSaleUnit", dt)
                     'ReLoad_SaleUnit()
                 End If
             End With
