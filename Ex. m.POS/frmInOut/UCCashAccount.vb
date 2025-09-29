@@ -71,10 +71,21 @@ Public Class UCCashAccount
 
         DesignDGV(DGV_CAName)
         DesignDGV(DGV_CBName)
-        LoadCashAcName()
+        'LoadCashAcName()
         txtCA_AID.Text = ""
         txtCA_Name.Text = ""
-        CboType.SelectedText = 1
+        'CboType.SelectedText = 1
+
+        pnlCashAccount.Visible = False
+
+        cboCashAccount.Visible = True
+        cboCashBank.Visible = True
+        pnlDate.Visible = True
+        Button4.Visible = True
+        Dgv_CA.Visible = True
+
+        cboCashAccount.DataSource = Get_CashAccountDataTable("") 'cboStore.Text)
+        cboCashAccount.DisplayMember = "CashAccount"
     End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
         If Me.Visible = False AndAlso AddCtrlStd = True Then
@@ -100,13 +111,7 @@ Public Class UCCashAccount
             End Try
         End If
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
 
-    End Sub
-
-    Private Sub CboType_DropDownClosed(sender As Object, e As EventArgs) Handles CboType.DropDownClosed
-
-    End Sub
 
     Private Sub CboType_TextChanged(sender As Object, e As EventArgs) Handles CboType.TextChanged
         If CboType.Text = "Cash Account" Then
@@ -116,6 +121,8 @@ Public Class UCCashAccount
             cboCashBank.Visible = False
             pnlDate.Visible = False
             Button4.Visible = False
+            Dgv_CA.Visible = False
+            LoadCashAcName()
         Else
             pnlCashAccount.Visible = False
 
@@ -123,6 +130,7 @@ Public Class UCCashAccount
             cboCashBank.Visible = True
             pnlDate.Visible = True
             Button4.Visible = True
+            Dgv_CA.Visible = True
         End If
         '        Cash Account
         'ငွေသွင်း/ ငွေထုတ် မှတ်တမ်း
@@ -365,6 +373,161 @@ Public Class UCCashAccount
     End Sub
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
-        FrmAddCAccount.ShowDialog()
+        If isAppInRealWorkflow = True Then
+            MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
+            Exit Sub
+        Else
+            Dim ARW As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Splesh/ARW_Return/" & RegKey)
+            If ARW = 0 Then isAppInRealWorkflow = True
+            If isAppInRealWorkflow = False Then
+                FrmAddCAccount.ShowDialog()
+            End If
+        End If
+    End Sub
+
+    Private Sub cboCashAccount_TextChanged(sender As Object, e As EventArgs) Handles cboCashAccount.TextChanged
+        If cboCashAccount.Text <> "" Then
+            CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            cboCashBank.DataSource = CashAccount_Table
+            cboCashBank.DisplayMember = "Account"
+        End If
+    End Sub
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+
+        If cboCashAccount.Text = "" Then
+            MsgBox("Cash Account ရွေးပါ။")
+            Exit Sub
+        End If
+        If cboCashBank.Text = "" Then
+            MsgBox("Cash / Bank ရွေးပါ။")
+            Exit Sub
+        End If
+        Me.Cursor = Cursors.WaitCursor
+        Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+        Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+        Select Case cboDate.Text
+            Case "Today"
+                stDate = Today.ToString("yyyy-MM-dd")
+                edDate = Today.ToString("yyyy-MM-dd")
+            Case "This Week"
+                Dim today As Date = Date.Today
+
+                Dim dow As Integer = CInt(today.DayOfWeek)
+                Dim offset As Integer = If(dow = 0, -6, (1 - dow))
+
+                Dim startOfWeek As Date = today.AddDays(offset)
+                Dim endOfWeek As Date = startOfWeek.AddDays(6)
+
+                ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
+                Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
+                Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
+
+                If startOfWeek < firstDayOfMonth Then
+                    startOfWeek = firstDayOfMonth
+                End If
+                If endOfWeek > lastDayOfMonth Then
+                    endOfWeek = lastDayOfMonth
+                End If
+                stDate = startOfWeek.ToString("MM/dd/yyyy")
+                edDate = endOfWeek.ToString("MM/dd/yyyy")
+            Case "This Month"
+                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                stDate = mth.ToString("yyyy-MM-dd")
+                edDate = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
+            Case "Custom"
+                stDate = txtSDate.Value.ToString("yyyy-MM-dd")
+                edDate = txtEDate.Value.ToString("yyyy-MM-dd")
+            Case "All Record"
+                Dim sth As Date = New Date(2010, Today.Month, 1)
+                stDate = sth.ToString("yyyy-MM-dd")
+
+                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                edDate = mth.ToString("yyyy-MM-dd")
+        End Select
+        '        Select Case Top(200) AID, IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CuryRate, rKey, Store, Type, sTime, bankName, CashAccount,
+        '        DliAID, DMenAID, DliCashType, CrdSaleAmt, 
+        '                         CrdPurchaseAmt, isCrdSale, isCrdPurchase, dueDay, InAmt_b, OutAmt_b, PrdMonth, LstDate, PerAmt, isSYFixedUsed, SY_AID_Fixed, OAID, Title, fixStDate, isOpening
+        'From TblBalance sp_ReportCashAccountHistory
+        'Dim in_ As String = "(InAmt_b - DisAmt) as inA,"
+        'Dim out_ As String = "(OutAmt_b - DisAmt) as OutA,"
+        Dim isC As Integer = 0
+        If cboCashBank.Text = "CASH" Then
+            isC = 1
+            'in_ = "(InAmt - DisAmt) as inA,"
+            'out_ = "(OutAmt - DisAmt) as outA,"
+            If Std_Currency <> "" Then
+                Dgv_CA.Columns(5).Visible = True
+                Dgv_CA.Columns(6).Visible = True
+            End If
+        Else
+            Dgv_CA.Columns(5).Visible = False
+            Dgv_CA.Columns(6).Visible = False
+        End If
+
+        '        Dim qy As String = " Where rKey = '" & RegKey & "' and IDate Between '" & stDate & "' and '" & edDate & "' and CashAccount = N'" &
+        '            cboCashAccount.Text & "' and bankName = N'" & cboCashBank.Text & "' Order By AID"
+
+        '        Dim sq As String = "Select ROW_NUMBER() OVER (ORDER BY AID ASC) AS Row,CONVERT(VARCHAR(10),IDate, 103) AS IDate," & in_ & out_ &
+        '"InAmtC,OutAmtC,IDate,VNo,Abt,Remark,sTime From TblBalance " & qy
+
+        'New
+        Try
+            Dim dt As DataTable = sp_ReportCashAccountHistory_dt(stDate, edDate, cboCashAccount.Text, cboCashBank.Text, isC)
+            'Dim dt As DataTable
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(sq, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            With Dgv_CA
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 10
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "sTime"
+                    .Columns(3).DataPropertyName = "inA"
+                    .Columns(4).DataPropertyName = "OutA"
+                    .Columns(5).DataPropertyName = "InAmtC"
+                    .Columns(6).DataPropertyName = "OutAmtC"
+                    .Columns(7).DataPropertyName = "VNo"
+                    .Columns(8).DataPropertyName = "Abt"
+                    .Columns(9).DataPropertyName = "Remark"
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(inA)", "")
+                    Dim r2 As Double = dt.Compute("SUM(OutA)", "")
+                    Dim r3 As Double = dt.Compute("SUM(InAmtC)", "")
+                    Dim r4 As Double = dt.Compute("SUM(OutAmtC)", "")
+                    R("sTime") = "Total"
+                    R("inA") = r1
+                    R("OutA") = r2
+                    R("InAmtC") = r3
+                    R("OutAmtC") = r4
+
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                End If
+            End With
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+
+        Me.Cursor = Cursors.Arrow
+        cboDate.SelectedIndex = 0
+    End Sub
+    Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
+        If cboDate.Text = "Custom" Then
+            txtSDate.Visible = True
+            txtEDate.Visible = True
+            cboDate.Visible = False
+        Else
+            txtSDate.Visible = False
+            txtEDate.Visible = False
+            cboDate.Visible = True
+        End If
     End Sub
 End Class

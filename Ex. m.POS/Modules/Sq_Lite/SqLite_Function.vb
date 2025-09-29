@@ -19,15 +19,9 @@ Module SqLite_Function
             Dim dt As DataTable
             Dim ds As New DataSet
             Dim qry As String = "SELECT DName From TblDProfile"
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(qry, conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
                 da.Fill(ds, "E")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
-            End If
             dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
@@ -38,20 +32,11 @@ Module SqLite_Function
         Try
             Dim dt As DataTable
             Dim ds As New DataSet
-            'blDMenProfile (IDNo,MName,PhNo,rKey,Town,DAID
-            If SrvCloud = "f" Then
-                Dim Dli As String = "(Select Top(1) AID From TblDProfile Where DName = N'" & dName & "')"
-                Dim qry As String = "SELECT MName From TblDMenProfile Where DAID =  " & Dli
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(qry, conn)
-                da.Fill(ds, "E")
-            Else
-                Dim Dli As String = "(Select AID From TblDProfile Where DName = '" & dName & "' LIMIT 1)"
-                Dim qry As String = "SELECT MName From TblDMenProfile Where DAID =  " & Dli
+            Dim Dli As String = "(Select AID From TblDProfile Where DName = '" & dName & "' LIMIT 1)"
+            Dim qry As String = "SELECT MName From TblDMenProfile Where DAID =  " & Dli
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(qry, con_off)
                 da.Fill(ds, "E")
-            End If
             dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
@@ -62,18 +47,10 @@ Module SqLite_Function
         Try
             Dim dt As DataTable
             Dim ds As New DataSet
-            'blDMenProfile (IDNo,MName,PhNo,rKey,Town,DAID
-            'Dim Dli As String = "(Select AID From TblDProfile Where DName = '" & dName & "' LIMIT 1)"
             Dim qry As String = "SELECT MName From TblDMenProfile"
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(qry, conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
                 da.Fill(ds, "E")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
-            End If
             dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
@@ -97,16 +74,9 @@ Module SqLite_Function
     Public Sub StoreTransferLoad()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Store From TblStore", conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            da.Fill(ds, "A")
-        End If
-
         Dim R_ As DataRow = ds.Tables("A").NewRow
         R_("Store") = ""
         ds.Tables("A").Rows.InsertAt(R_, 0)
@@ -116,16 +86,9 @@ Module SqLite_Function
         If Store_AccLogin = "" Then
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Store From TblStore", conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-                da.Fill(ds, "A")
-            End If
-
             Dim R As DataRow = ds.Tables("A").NewRow
             R("Store") = ""
             ds.Tables("A").Rows.InsertAt(R, 0)
@@ -514,21 +477,12 @@ Module SqLite_Function
             End If
             Dim dt As DataTable
             Dim ds As New DataSet
-            If SrvCloud = "f" Then
-                Dim str As String = " and CA_AID = (Select Top(1) AID From TblCashAccount Where CashAccount = N'" & CashAccount & "' and rKey ='" & RegKey & "')"
-                Dim qry As String = "SELECT Account From TblCA_Account Where rKey = '" + RegKey + "'" & k_ & str
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(qry, conn)
-                da.Fill(ds, "E")
-                dt = ds.Tables("E")
-            Else
-                Dim str As String = " CA_AID = (Select AID From TblCashAccount Where CashAccount = '" & CashAccount & "' LIMIT 1)"
-                Dim qry As String = "SELECT Account From TblCA_Account " & k_lite & str
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
-                dt = ds.Tables("E")
-            End If
+            Dim str As String = " CA_AID = (Select AID From TblCashAccount Where CashAccount = '" & CashAccount & "' LIMIT 1)"
+            Dim qry As String = "SELECT Account From TblCA_Account " & k_lite & str
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
             Return Nothing
@@ -537,8 +491,6 @@ Module SqLite_Function
 
     Public Function Get_CashAccountDataTable(ByVal Store As String) As DataTable
         Try
-            'TblCashAccount        TOP (200) AID, Store, CashAccount, rKey
-            'TblCA_Account AID, CA_AID, Account, isBank, rKey
             Dim st As String = ""
             Dim st_off As String = ""
             If Store <> "" Then
@@ -547,80 +499,26 @@ Module SqLite_Function
             End If
             Dim dt As DataTable
             Dim ds As New DataSet
-
-
             Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
-                dt = ds.Tables("E")
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
 
             Return dt
         Catch ex As Exception
             Return Nothing
         End Try
     End Function
-    Public Function Get_CustomerDataTable() As DataTable
-        Try
-            Dim dt As DataTable
-            Dim ds As New DataSet
-            If SrvCloud = "f" Then
-                Dim qry As String = "Select CName From TblCProfile"
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(qry, conn)
-                da.Fill(ds, "E")
-                dt = ds.Tables("E")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select CName From TblCProfile", con_off)
-                da.Fill(ds, "E")
-                dt = ds.Tables("E")
-            End If
-            Return dt
 
-        Catch ex As Exception
-            Return Nothing
-        End Try
-
-    End Function
-
-    'Public Function Get_SupplierDataTable() As DataTable
-    '    Try
-    '        Dim dt As DataTable
-    '        Dim ds As New DataSet
-    '        If SrvCloud = "f" Then
-    '            Dim qry As String = "Select SName From TblSProfile"
-    '            Dim da As SqlDataAdapter
-    '            da = New SqlDataAdapter(qry, conn)
-    '            da.Fill(ds, "E")
-    '            dt = ds.Tables("E")
-    '        Else
-    '            Dim da As SQLiteDataAdapter
-    '            da = New SQLiteDataAdapter("Select SName From TblSProfile", con_off)
-    '            da.Fill(ds, "E")
-    '            dt = ds.Tables("E")
-    '        End If
-    '        Return dt
-
-    '    Catch ex As Exception
-    '        Return Nothing
-    '    End Try
-
-    'End Function
     Public Function Get_SuppliterDataTable() As DataTable
         Try
             Dim dt As DataTable
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select  SName From TblSProfile Order By SName", conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select  SName From TblSProfile Order By SName", con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select  SName From TblSProfile Order By SName", con_off)
-                da.Fill(ds, "A")
-            End If
             dt = ds.Tables("A")
             Dim R As DataRow = ds.Tables("A").NewRow
             R("SName") = ""

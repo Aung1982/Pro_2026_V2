@@ -285,15 +285,9 @@ Public Class UCItemHistory
                 'End If
                 Dim ds As New DataSet
                 ds = New DataSet()
-                If SrvCloud = "f" Then
-                    Dim da As SqlDataAdapter
-                    da = New SqlDataAdapter("Select StockName From TblStock " & qy & " Group By StockName", conn)
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select StockName From TblStock  " & qyLite & " Group By StockName", con_off)
                     da.Fill(ds, "A")
-                Else
-                    Dim da As SQLiteDataAdapter
-                    da = New SQLiteDataAdapter("Select StockName From TblStock  " & qyLite & " Group By StockName", con_off)
-                    da.Fill(ds, "A")
-                End If
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("StockName") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
@@ -302,15 +296,9 @@ Public Class UCItemHistory
             Case "အမျိုးအစား"
                 Dim ds As New DataSet
                 ds = New DataSet()
-                If SrvCloud = "f" Then
-                    Dim da As SqlDataAdapter
-                    da = New SqlDataAdapter("Select DISTINCT Catg From TblStock Where Catg <>'' and Catg IS NOT NULL", conn)
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
                     da.Fill(ds, "A")
-                Else
-                    Dim da As SQLiteDataAdapter
-                    da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
-                    da.Fill(ds, "A")
-                End If
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("Catg") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
@@ -344,15 +332,9 @@ Public Class UCItemHistory
     Private Sub LoadShop()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Store From TblStore", conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            da.Fill(ds, "A")
-        End If
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Store") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -362,39 +344,22 @@ Public Class UCItemHistory
     Private Sub Load_Store()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Store From TblStore", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            da.Fill(ds, "A")
-        End If
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
+        da.Fill(ds, "A")
         cboDoType.Items.Clear()
         For i As Integer = 0 To ds.Tables("A").Rows.Count - 1
             If ds.Tables("A").Rows(i).Item("Store").ToString <> "" Then cboDoType.Items.Add(ds.Tables("A").Rows(i).Item("Store").ToString)
         Next
-
     End Sub
     Private Sub SetBarcode()
-        Dim qy As String = ""
-        Dim qyLite As String = ""
-
-        qy = " Where Store = N'" & LoginStore & "'"
-        qyLite = " Where Store = '" & LoginStore & "'"
-
+        Dim qy As String = " Where Store = N'" & LoginStore & "'"
+        Dim qyLite As String = " Where Store = '" & LoginStore & "'"
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Barcode From TblStock " & qy & " Group By Barcode", conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & " Group By Barcode", con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & " Group By Barcode", con_off)
-            da.Fill(ds, "A")
-        End If
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Barcode") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -412,26 +377,6 @@ Public Class UCItemHistory
 
         If cboType.Text = "အရေအတွက်ညှိခြင်း" Then
             Sr_Type = cboType.Text
-
-            ''Dgv_RptStkAdj.Visible = True
-            ''Dgv_history.Visible = False
-
-            'Dim Str As String = " Where IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' and rKey = '" & RegKey & "'"
-
-            'If CboSerch.Text <> "" Then
-            '    Select Case cboDoType.Text
-            '        Case "Barcode"
-            '            Str = Str & " and Barcode = N'" & CboSerch.Text & "'"
-            '        Case "အမည်"
-            '            Str = Str & " and StockName = N'" & CboSerch.Text & "'"
-            '        Case "အမျိုးအစား"
-            '            Str = Str & " and Catg = N'" & CboSerch.Text & "'"
-            '        Case "နေရာ"
-            '            Str = Str & " and Store = N'" & CboSerch.Text & "'"
-            '    End Select
-            'End If
-
-            'SearchStkAdj(Str & " Order by AID")
             SearchStkAdj()
         ElseIf cboType.Text = "ပစ္စည်းရာဇဝင်ကြည့်ရန်" Then
             If CboSerch.Text = "" Then

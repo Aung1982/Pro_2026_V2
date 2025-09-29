@@ -81,11 +81,7 @@ Public Class FrmPurchaseSupplier
         txtAddress.Text = ""
         txtPhNo.Text = ""
         txtSCName.Text = ""
-        If SrvCloud = "c" Then
-            chkPrvAmt.Visible = Intr_Condi
-        Else
-            chkPrvAmt.Visible = True
-        End If
+        chkPrvAmt.Visible = Intr_Condi
         LoadCustomer()
         CashLabelStd()
 
@@ -100,10 +96,8 @@ Public Class FrmPurchaseSupplier
         txtCurStd.Text = ""
     End Sub
     Private Sub chkPrvAmt_CheckedChanged(sender As Object, e As EventArgs) Handles chkPrvAmt.CheckedChanged
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             CashLabelStd()
-            'Else
-            '    CashLabelStd_off()
         End If
     End Sub
 

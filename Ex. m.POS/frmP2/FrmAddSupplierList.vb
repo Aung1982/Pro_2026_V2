@@ -9,15 +9,9 @@ Public Class FrmAddSupplierList
         Dim dt As DataTable
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select  AID,SName,PhNo,Address,Town,isConsign,Division From TblSProfile " & v1, conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select  AID,SName,PhNo,Address,Town,isConsign,Division From TblSProfile " & v1, con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select  AID,SName,PhNo,Address,Town,isConsign,Division From TblSProfile " & v1, con_off)
-            da.Fill(ds, "A")
-        End If
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
             For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
@@ -54,11 +48,7 @@ Public Class FrmAddSupplierList
                     Case "မြို့"
                         fit = "Town"
                 End Select
-                If SrvCloud = "f" Then
-                    LoadCustomer(" Where " & fit & " like '%" & txtSCName.Text & "%'  order by SName")
-                Else
-                    LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  order by SName")
-                End If
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  order by SName")
             Else
                 LoadCustomer("")
             End If
@@ -109,13 +99,8 @@ Public Class FrmAddSupplierList
                 End If
             Case Keys.Enter
                 Dim cAID() As Integer
-                If SrvCloud = "f" Then
-                    cAID = GetString_to_ID_2Val("Select Top(1) AID,isConsign From TblSProfile Where SName = N'" &
-                                           txtSCName.Text & "'")
-                Else
-                    cAID = GetString_to_ID_off2Val("Select AID,isConsign From TblSProfile Where SName = '" &
+                cAID = GetString_to_ID_off2Val("Select AID,isConsign From TblSProfile Where SName = '" &
                                                txtSCName.Text & "' LIMIT 1")
-                End If
                 UC_P2.CustName = txtSCName.Text
                 UC_P2.CustID = cAID(0)
                 UC_P2.ConsigID = cAID(1)
@@ -264,13 +249,7 @@ Public Class FrmAddSupplierList
 
         frmSupplierSub.ChkConsig.Enabled = True
         frmSupplierSub.ShowDialog()
-
-        Dim cAID As String = ""
-        If SrvCloud = "f" Then
-            cAID = GetID_to_String("Select Top(1) SName From TblSProfile Order by AID DESC")
-        Else
-            cAID = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")
-        End If
+        Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
     End Sub
 End Class

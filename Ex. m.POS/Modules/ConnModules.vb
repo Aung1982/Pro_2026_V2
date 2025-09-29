@@ -11,7 +11,21 @@ Module ConnModules
     Public LoginConn As New SqlConnection() 'connDeclare)
     Public Color1 As Color = Color.FromArgb(102, 102, 102) 'Color.White
     Public Color2 As Color = Color.FromArgb(102, 102, 102) '(191, 219, 255)
-
+    Public Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
+        Try
+            Dim rtn As Integer = 0
+            Dim dt As DataTable = New DataTable()
+            Dim api_ As String = "http://150.95.91.28:8010/api/RptData/" + "load_msg_for_client/" + sdr + "/" + rec
+            dt = Api_DtTable(api_)
+            If dt.Rows.Count > 0 Then
+                rtn = ChangeNumber(dt.Rows(0)(0).ToString())
+            End If
+            Return rtn
+        Catch ex As Exception
+            MsgBox(ex.Message)
+            Return Nothing
+        End Try
+    End Function
     Public Sub LoadComboxAID(ByVal v1 As ComboBox, ByVal v2 As String)
         v1.Items.Clear()
         v1.Items.Add("")
@@ -795,6 +809,71 @@ Module ConnModules
             Return Nothing
         End Try
     End Function
+
+    Public Function sp_ReportCashAccountHistory_dt(ByVal sDt As String, ByVal eDt As String, ByVal CA As String, ByVal BN As String, ByVal isCash As Integer) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_ReportCashAccountHistory", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@CashAccount", CA)
+            cmd.Parameters.AddWithValue("@BankName", BN)
+            cmd.Parameters.AddWithValue("@SDate", sDt)
+            cmd.Parameters.AddWithValue("@EDate", eDt)
+            cmd.Parameters.AddWithValue("@isCash", isCash)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function sp_setAppStarting_String() As Integer
+        Try
+            Dim cmd As New SqlCommand("sp_setAppStarting", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            'cmd.Parameters.AddWithValue("@oDate", sDt)
+            ' Return Value parameter
+            Dim returnParam As New SqlParameter()
+            returnParam.Direction = ParameterDirection.ReturnValue
+            cmd.Parameters.Add(returnParam)
+            conn.Open()
+            cmd.ExecuteNonQuery()
+            Dim result As Integer = Convert.ToInt32(returnParam.Value)
+            Return result
+        Catch ex As Exception
+            Return 0
+        End Try
+    End Function
+
+    Public Function sp_DeleteConversionItem_dt(ByVal bCode As String, ByVal Store As String, ByVal Usr As String, ByVal isConv As Integer, ByVal stkName As String) As String
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_DeleteConversionItem", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@Barcode", bCode)
+            cmd.Parameters.AddWithValue("@Store", Store)
+            cmd.Parameters.AddWithValue("@rKey", RegKey)
+            cmd.Parameters.AddWithValue("@Usr", Usr)
+            cmd.Parameters.AddWithValue("@isConvert", isConv)
+            cmd.Parameters.AddWithValue("@StockName", stkName)
+            Dim ret As Integer = cmd.ExecuteScalar()
+            If ret = 1 Then
+                Return "Success"
+            Else
+                Return "Failed"
+            End If
+            'Dim da As New SqlDataAdapter(cmd)
+            'Dim ds As New DataSet()
+            'da.Fill(ds)
+            'Dim dt As DataTable = ds.Tables(0)
+            'Return dt
+        Catch ex As Exception
+            Return ex.Message
+        End Try
+    End Function
+
     Public Async Function CreateTBLAsync(ByVal v1 As String) As Task(Of Boolean)
         Dim cmd As SqlCommand
         Try

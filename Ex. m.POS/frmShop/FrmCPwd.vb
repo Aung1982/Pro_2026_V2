@@ -29,7 +29,7 @@ FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELEC
         Select Case e.KeyData
             Case Keys.Enter
                 Dim AID As Integer = 0
-                If Intr_Condi = True Or SrvCloud = "f" Then
+                If Intr_Condi = True Then
                     AID = loadPermission(Usr_, txtPwd.Text)
                 Else
                     AID = loadPermission_off(Usr_, txtPwd.Text)
@@ -38,18 +38,8 @@ FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELEC
                     MsgBox("အသုံးပြုသူနှင့် လျှိုဝှက်နံပါတ်မှားနေသည် (သို့) အသုံးပြုသူသည် အခြားစက်တွင်အသုံးပြုနေသည်။")
                     Exit Sub
                 End If
-
-
                 Dim Log_Std As Boolean = True
-                'Dim lgRmk As String = "ဆိုင်/ဆိုင်ခွဲ၊ " & St_ & ", Cash Account: " & CashAc_ & "(Cash: " & Tp(CashAmt) & ", Bank: " & Tp(BankAmt) & ")"
-                'Dim Sq As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Shop Login',N'" & LoginUser & "','" & RegKey & "',N'" & lgRmk & "');"
-                'Sq = Sq & "Update TblStore Set StoreDate = '" + LoginDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + St_ + "';"
-
-                'If Intr_Condi = True Or SrvCloud = "f" Then
-                '    Log_Std = CreateTBL(Sq)
-                'End If
-                If Intr_Condi = True Or SrvCloud = "f" Then
-
+                If Intr_Condi = True Then
                     Dim jsonObject As New JObject()
                     jsonObject("LoginDate") = LoginDate
                     jsonObject("CashAc_") = CashAc_
@@ -71,7 +61,7 @@ FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELEC
                     LoginUser = Usr_
                     LoginCashAccount = CashAc_
                     loginStd = True
-                    If SrvCloud = "c" And SqlCopyRun = False And Intr_Condi = True Then
+                    If SqlCopyRun = False And Intr_Condi = True Then
                         If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
                             Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore & "£" & sf_SrvPwd & "£" & Item_row_limit)
                             Form1.dwn_DefineStore = 1
@@ -80,12 +70,6 @@ FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELEC
                             MsgBox("File မစုံပါ။ Excellent နှင့်ဆက်သွယ်ပါ။")
                             End
                         End If
-                        'If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
-                        '    Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore)
-                        'Else
-                        '    MsgBox("File မစုံပါ။ Excellent နှင့်ဆက်သွယ်ပါ။")
-                        '    End
-                        'End If
                         SqlCopyRun = True
                     End If
                 Else
@@ -102,7 +86,7 @@ FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELEC
     End Sub
 
     Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
-        If Intr_Condi = False And SrvCloud = "c" Then
+        If Intr_Condi = False Then
             MsgBox("no internet connection!")
             Exit Sub
         End If

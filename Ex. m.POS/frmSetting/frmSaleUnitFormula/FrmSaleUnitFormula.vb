@@ -37,7 +37,7 @@ Public Class FrmSaleUnitFormula
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If SrvCloud = "c" Then FillCopy_SqLite_FromDtTable("TblSaleUnit", dt)
+                    FillCopy_SqLite_FromDtTable("TblSaleUnit", dt)
                     'ReLoad_SaleUnit()
                 End If
             End With
@@ -201,16 +201,9 @@ Public Class FrmSaleUnitFormula
     Public Sub LoadUnit()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select UName From TblUnit where rKey = '" & RegKey & "'", conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
-            da.Fill(ds, "A")
-        End If
-
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -229,26 +222,18 @@ Public Class FrmSaleUnitFormula
 
         DgvEdit.DefaultCellStyle.Font = Ft9b
         DgvEdit.ColumnHeadersDefaultCellStyle.Font = Ft11
-
         LoadDgv()
-
         LoadUnit()
-        If SrvCloud = "f" Then
-            Dim sq As String = "Select DISTINCT u1Name From TblSaleUnit where rKey = '" & RegKey & "'"
-            LoadComboxAID(FrmSaleUnitFormulaADD.cbo1Unit, sq)
-            LoadComboxAID(FrmSaleUnitFormulaADD.cbo2Unit, "Select DISTINCT u2Name From TblSaleUnit where rKey = '" & RegKey & "'")
-            LoadComboxAID(FrmSaleUnitFormulaADD.cbo3Unit, "Select DISTINCT u3Name From TblSaleUnit where rKey = '" & RegKey & "'")
-            LoadComboxAID(FrmSaleUnitFormulaADD.cbo4Unit, "Select DISTINCT u4Name From TblSaleUnit where rKey = '" & RegKey & "'")
-        Else
-            Dim sq As String = "Select DISTINCT u1Name From TblSaleUnit"
+
+        Dim sq As String = "Select DISTINCT u1Name From TblSaleUnit"
             LoadComboxAID_off(FrmSaleUnitFormulaADD.cbo1Unit, sq)
             LoadComboxAID_off(FrmSaleUnitFormulaADD.cbo2Unit, "Select DISTINCT u2Name From TblSaleUnit")
             LoadComboxAID_off(FrmSaleUnitFormulaADD.cbo3Unit, "Select DISTINCT u3Name From TblSaleUnit")
             LoadComboxAID_off(FrmSaleUnitFormulaADD.cbo4Unit, "Select DISTINCT u4Name From TblSaleUnit")
-        End If
+
     End Sub
 
     Private Sub FrmSaleUnitFormula_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
-        If SrvCloud = "c" Then Get_CloudTblSaleUnit() 'ReLoad_SaleUnit()
+        Get_CloudTblSaleUnit() 'ReLoad_SaleUnit()
     End Sub
 End Class

@@ -314,28 +314,19 @@ e.RowIndex >= 0 Then
 
                         jsonObjectnew("Su4Price2") = .Cells(15 + 1).Value.ToString
                         jsonObjectnew("SPrice3") = .Cells(16 + 1).Value.ToString
-
                         jsonObjectnew("Su2Price3") = .Cells(17 + 1).Value.ToString
                         jsonObjectnew("Su3Price3") = .Cells(18 + 1).Value.ToString
                         jsonObjectnew("Su4Price3") = .Cells(19 + 1).Value.ToString
                         jsonObjectnew("Store") = .Cells(1).Value.ToString
                         jsonObjectnew("Barcode") = .Cells(2).Value.ToString
                         jsonObjectnew("RegAcNo") = RegAcNo
-
-
-
                         Dim jsonToSendnew As String = jsonObjectnew.ToString()
                         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdatePricePurchase", jsonToSendnew)
-
-
-
                         If responseDictnew.ContainsKey("message") Then
-
                             If responseDictnew("std") = 0 Then
                                 Dim upd_SLite As String = responseDictnew("upd_SLite").ToString
-                                If SrvCloud = "c" Then
-                                    CreateTBL_Off(upd_SLite)
-                                End If
+                                CreateTBL_Off(upd_SLite)
+
                                 .Cells(4).Value = "Updated"
                                 .Cells(4).Style.ForeColor = Color.Gray
                                 .Cells(4).Style.Font = Ft11I
@@ -344,11 +335,8 @@ e.RowIndex >= 0 Then
                             End If
                         End If
                     End With
-
                 ElseIf e.ColumnIndex = 6 Then
-
                 End If
-
             Catch ex As Exception
                 Me.Cursor = Cursors.Arrow
             End Try

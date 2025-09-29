@@ -22,10 +22,11 @@ Public Class Form1
     Dim UC_ShopOut As UCShopOut = New UCShopOut
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     Dim UC_ShopClose As UCCloseShop = New UCCloseShop
+    Dim UC_Bonus As UCBonus = New UCBonus
     'Public Loading_DfStore As Boolean
     Dim UC_CashBook As UCCashBook = New UCCashBook
-    Dim img_staff As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\staff.png")
-    Dim img_staff2 As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\staff2.png")
+    'Dim img_staff As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\staff.png")
+    'Dim img_staff2 As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\staff2.png")
 
     Public dwn_DefineStore As Integer
     Public chkDownTimer As Timer
@@ -54,46 +55,35 @@ Public Class Form1
         End If
     End Function
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnPurchase.Click
-        'LoadNoti()
+        If LoginStore = "" Then
+            MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
 
-        If SrvCloud = "f" Then
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        If SrvLogin = False Then
+            If Intr_Condi = False Then
+                MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
                 Exit Sub
             End If
-
-        Else
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
-            End If
-
-            If SrvLogin = False Then
-                If Intr_Condi = False Then
-                    MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
-                    Exit Sub
-                End If
-                If IsConnectedToInternet() = False Then
-                    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                    Select Case result
-                        Case DialogResult.Yes
-                            Intr_Condi = False
-                            UC_ShopClose.Close_ShopFunction()
-                        Case DialogResult.No
-                            Exit Sub
-                    End Select
-                End If
-                Dim ChkInt As String = ChkLoginUserStd()
-                If ChkInt <> "" Then
-                    If ChkInt = "Internet connection မရပါ။" Then
-                        MsgBox(ChkInt)
+            If IsConnectedToInternet() = False Then
+                Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Select Case result
+                    Case DialogResult.Yes
+                        Intr_Condi = False
+                        UC_ShopClose.Close_ShopFunction()
+                    Case DialogResult.No
                         Exit Sub
-                    Else
-                        MsgBox(ChkInt)
-                        End
-                    End If
+                End Select
+            End If
+            Dim ChkInt As String = ChkLoginUserStd()
+            If ChkInt <> "" Then
+                If ChkInt = "Internet connection မရပါ။" Then
+                    MsgBox(ChkInt)
+                    Exit Sub
+                Else
+                    MsgBox(ChkInt)
+                    End
                 End If
-
             End If
         End If
 
@@ -112,15 +102,8 @@ Public Class Form1
         'UC_PurchaseOut.lblPurchase.ForeColor = Sl_Clr
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnSale.Click
-        'LoadNoti()
-        If SrvCloud = "f" Then
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
-            End If
 
-        Else
-            If LoginStore = "" Then
+        If LoginStore = "" Then
                 MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Exit Sub
             End If
@@ -147,7 +130,6 @@ Public Class Form1
                     End If
                 End If
             End If
-        End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -172,11 +154,11 @@ Public Class Form1
         btnSale.BackColor = N_Clr
         btnPurchase.BackColor = N_Clr
         btnItemReg.BackColor = N_Clr
+        btnBonus.BackColor = N_Clr
     End Sub
     Private Function ChkData_Purchase() As Boolean
         Try
-
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 If UC_P2.dt_Src.Rows.Count > 0 Then
                     Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ခဏသိမ်းမည် Press(Yes), မသိမ်းပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
                     Select Case result
@@ -220,7 +202,7 @@ Public Class Form1
     Private Function ChkData_Sale() As Boolean
         Try
 
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 'For Cutter
                 Select Case is_ExpiredUsed
                     Case True
@@ -279,6 +261,13 @@ Public Class Form1
         'is_SaleFocUsed = True
         'is_PurchaseFocUsed = True
         'If is_TaxInclude Then get_TaxPer = 5.0
+        If IsConnectedToInternet() = True Then
+            btnConnection.BackgroundImage = My.Resources.connect ' img_cont
+
+            'If chk_Down = False Then CkDownToLocal()
+        Else
+            btnConnection.BackgroundImage = My.Resources.connect_no ' img_Nocont
+        End If
 
         lblConnection.Visible = False
         Me.Cursor = Cursors.WaitCursor
@@ -293,15 +282,9 @@ Public Class Form1
         CreateDGV_2(8)
         CreateDGV(8)
         lblNet.Text = ""
-        If SrvCloud = "f" Or Intr_Condi = True Then
-            'CashAccount_Table = sp_getCashAccountCashBankAmount()
-            CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
-
+        If Intr_Condi = True Then
             If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
-
             If LoginStore = "" Then LoginStore = "Nothing"
-
-
             CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
 
             GetAppSetting()
@@ -309,40 +292,26 @@ Public Class Form1
             GetAppSetting_Off()
         End If
         AllStoreLoad()
-        'AllLoadCust()
-        If SrvCloud = "f" Then
-            btnHalder.ForeColor = Color.White ' Color.FromArgb(255, 102, 0)
-            btnHalder.Text = "Excellent Offline POS"
-            If Std_Currency <> "" Then
-                Currency_Rate = GetString_to_ID("Select Top(1) Amt From TblCurrency Order by AID DESC")
-                Currency_AID = GetString_to_ID("Select Top(1) AID From TblCurrency Order by AID DESC")
-            End If
-            'Get_StaffName()
-        Else
-            'PicLogo.BackgroundImage = img_Cloud
-            'AddDtRow()
-            'If Intr_Condi = True Then
-            '    loadNitification()
-            'End If
-            If Std_Currency <> "" Then
+
+        'PicLogo.BackgroundImage = img_Cloud
+        'AddDtRow()
+        'If Intr_Condi = True Then
+        '    loadNitification()
+        'End If
+        If Std_Currency <> "" Then
                 Currency_Rate = GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
                 Currency_AID = GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
             End If
+        Timer1.Start()
 
-            If SrvCloud = "c" Then
-                Timer1.Start()
-            Else
-                Timer1.Stop()
-            End If
-
-            If Intr_Condi = False Then
+        If Intr_Condi = False Then
                 btnHalder.Text = "Excellent POS (OFFLINE)"
                 btnHalder.ForeColor = Color.Gray
             Else
                 btnHalder.Text = "Excellent POS"
                 btnHalder.ForeColor = Color.White
             End If
-        End If
+
 
         UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
@@ -374,7 +343,7 @@ Public Class Form1
         btnSale.BackColor = Color.FromArgb(102, 102, 102)
         btnPurchase.BackColor = Color.FromArgb(102, 102, 102)
 
-        PictureBox3.BackgroundImage = img_staff
+        PictureBox3.BackgroundImage = My.Resources.staff
         Selected_SalePerson = ""
         lblSalerName.Text = "အရောင်းဝန်ထမ်း
 ရွေးချယ်ရန်"
@@ -385,58 +354,61 @@ Public Class Form1
         chkDownTimer = Me.Timer1
         AddHandler chkDownTimer.Tick, AddressOf Timer1_Tick
 
+        If Intr_Condi = True Then
+            If FrmLiveChatClient.u_chat_to = "" Then
+                FrmLiveChatClient.LoadRegXml()
+                FrmLiveChatClient.load_user()
+            End If
+            Timer2.Start()
+            Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
+            If m_ct > 0 Then
+                lblChatPlus.Text = m_ct
+            Else
+                lblChatPlus.Text = ""
+            End If
+        End If
+
         Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles BtnSetting.Click
-        If SrvCloud = "f" Then
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+
+        If Intr_Condi = False Then
+                MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
                 Exit Sub
             End If
+        If SrvLogin = False Then
             If p_Setting = 0 Then
                 MsgBox("Not Allowed!")
                 Exit Sub
             End If
-        Else
 
-            If Intr_Condi = False Then
-                MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
-                Exit Sub
-            End If
-            If SrvLogin = False Then
-                If p_Setting = 0 Then
-                    MsgBox("Not Allowed!")
-                    Exit Sub
-                End If
-
-                If IsConnectedToInternet() = False Then
-                    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                    Select Case result
-                        Case DialogResult.Yes
-                            Intr_Condi = False
-                            UC_ShopClose.Close_ShopFunction()
-                        Case DialogResult.No
-                            Exit Sub
-                    End Select
-                End If
-                Dim ChkInt As String = ChkLoginUserStd()
-                If ChkInt <> "" Then
-                    If ChkInt = "Internet connection မရပါ။" Then
-                        MsgBox(ChkInt)
+            If IsConnectedToInternet() = False Then
+                Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Select Case result
+                    Case DialogResult.Yes
+                        Intr_Condi = False
+                        UC_ShopClose.Close_ShopFunction()
+                    Case DialogResult.No
                         Exit Sub
-                    Else
-                        MsgBox(ChkInt)
-                        End
-                    End If
+                End Select
+            End If
+            Dim ChkInt As String = ChkLoginUserStd()
+            If ChkInt <> "" Then
+                If ChkInt = "Internet connection မရပါ။" Then
+                    MsgBox(ChkInt)
+                    Exit Sub
+                Else
+                    MsgBox(ChkInt)
+                    End
                 End If
             End If
-
-            If LoginStore = "" Then
+        End If
+        If LoginStore = "" Then
                 MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Exit Sub
             End If
-        End If
+
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -456,35 +428,20 @@ Public Class Form1
             CreateTBL("Update TblAccount Set LogInStd_79 = '0' Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "';")
             End
         End If
-        If LoginStore = "" And SrvCloud = "f" Then
-            CreateTBL("Update TblAccount Set LogInStd_79 = '0' Where UserName = N'" & RegAcNo & "';")
-            End
-        End If
+
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         BtnExit.BackColor = Sl_MainLeft
         UCFormPanel(UC_ShopClose, Panel_Main)
         UCFormPanel(UC_ShopOut, Panel_Out)
-        'If Intr_Condi = True Or SrvCloud = "f" Then
-        '    UC_ShopClose.btnDay.BackColor = Sl_MainLeft
-        '    UC_ShopClose.btnDay.ForeColor = Color.White
-        'Else
-        '    UC_ShopClose.btnSection.BackColor = Sl_MainLeft
-        '    UC_ShopClose.btnSection.ForeColor = Color.White
-        'End If
+
         UC_ShopClose.loadIni()
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles btnBalance.Click
-        If SrvCloud = "f" Then
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
-            End If
 
-        Else
-            If SrvLogin = False Then
+        If SrvLogin = False Then
                 If Intr_Condi = False Then
                     MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
                     Exit Sub
@@ -515,42 +472,20 @@ Public Class Form1
                 MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Exit Sub
             End If
-        End If
+
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         btnBalance.BackColor = Sl_MainLeft
-        'If pb_SP = 1 Then
         UCFormPanel(UC_ReportAccount, Panel_Main)
-        'UC_ReportAccount.AddCombo()
         UC_ReportAccount.LoadIni()
-        'UC_ReportAccount.IniClr()
-        'UC_ReportAccount.DGVSale.Visible = True
-        'UC_ReportAccount.DoSle = "Sale"
-        'UC_ReportAccount.cboSType.Visible = True
-        'UC_ReportAccount.cboSType.SelectedIndex = 0
-        'Else
-        '    MsgBox("Not Allowed!")
-        'End If
-
         UCFormPanel(UC_ReportOut, Panel_Out)
         UC_ReportOut.InClr()
         UC_ReportOut.LoadIni()
     End Sub
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnInOut.Click
-        If SrvCloud = "f" Then
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
-            End If
 
-            If p_InOut = 0 Then
-                MsgBox("Not Allowed!")
-                Exit Sub
-            End If
-
-        Else
-            If LoginStore = "" Then
+        If LoginStore = "" Then
                 MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Exit Sub
             End If
@@ -578,18 +513,17 @@ Public Class Form1
                     End Select
                 End If
                 Dim ChkInt As String = ChkLoginUserStd()
-                If ChkInt <> "" Then
-                    If ChkInt = "Internet connection မရပါ။" Then
-                        MsgBox(ChkInt)
-                        Exit Sub
-                    Else
-                        MsgBox(ChkInt)
-                        End
-                    End If
+            If ChkInt <> "" Then
+                If ChkInt = "Internet connection မရပါ။" Then
+                    MsgBox(ChkInt)
+                    Exit Sub
+                Else
+                    MsgBox(ChkInt)
+                    End
                 End If
-
             End If
         End If
+
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -629,11 +563,14 @@ Public Class Form1
     'End Sub
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) 'Handles Timer1.Tick
         If IsConnectedToInternet() = True Then
-            'btnConnection.BackgroundImage = My.Resources.connect
-            If chk_Down = False Then CkDownToLocal()
+            btnConnection.BackgroundImage = My.Resources.connect
+            'If chk_Down = False Then CkDownToLocal()
         Else
-            'btnConnection.BackgroundImage = My.Resources.connect_no
+            btnConnection.BackgroundImage = My.Resources.connect_no
         End If
+
+
+
     End Sub
 
     Private Sub bgWorker_DoWork(sender As Object, e As DoWorkEventArgs) Handles bgWorker.DoWork
@@ -782,44 +719,35 @@ Public Class Form1
     End Sub
 
     Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles btnItemReg.Click
-        If SrvCloud = "f" Then
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        If LoginStore = "" Then
+            MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
+
+        If SrvLogin = False Then
+            If Intr_Condi = False Then
+                MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
                 Exit Sub
             End If
-
-        Else
-            If LoginStore = "" Then
-                MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
-            End If
-
-            If SrvLogin = False Then
-                If Intr_Condi = False Then
-                    MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
-                    Exit Sub
-                End If
-                If IsConnectedToInternet() = False Then
-                    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                    Select Case result
-                        Case DialogResult.Yes
-                            Intr_Condi = False
-                            UC_ShopClose.Close_ShopFunction()
-                        Case DialogResult.No
-                            Exit Sub
-                    End Select
-                End If
-                Dim ChkInt As String = ChkLoginUserStd()
-                If ChkInt <> "" Then
-                    If ChkInt = "Internet connection မရပါ။" Then
-                        MsgBox(ChkInt)
+            If IsConnectedToInternet() = False Then
+                Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Select Case result
+                    Case DialogResult.Yes
+                        Intr_Condi = False
+                        UC_ShopClose.Close_ShopFunction()
+                    Case DialogResult.No
                         Exit Sub
-                    Else
-                        MsgBox(ChkInt)
-                        End
-                    End If
+                End Select
+            End If
+            Dim ChkInt As String = ChkLoginUserStd()
+            If ChkInt <> "" Then
+                If ChkInt = "Internet connection မရပါ။" Then
+                    MsgBox(ChkInt)
+                    Exit Sub
+                Else
+                    MsgBox(ChkInt)
+                    End
                 End If
-
             End If
         End If
 
@@ -827,14 +755,10 @@ Public Class Form1
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         btnItemReg.BackColor = Sl_MainLeft
-        'btnPurchase.Image = img_SPurchase
         UCFormPanel(UC_ItemRegister, Panel_Main)
         UCFormPanel(UC_ItemOut, Panel_Out)
-        ' UC_PurchaseOut.OthClick(True)
         UC_ItemRegister.LoadIni()
-
         UC_ItemOut.InClr()
-        'UC_ItemOut.IniLoad()
         UC_ItemOut.imgItem.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
 
     End Sub
@@ -842,19 +766,19 @@ Public Class Form1
     Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click, lblSalerName.Click
         FrmSelectSalePerson.ShowDialog()
         If Selected_SalePerson = "" Then
-            PictureBox3.BackgroundImage = img_staff
+            PictureBox3.BackgroundImage = My.Resources.staff
             lblSalerName.Text = "အရောင်းဝန်ထမ်း
 ရွေးချယ်ရန်"
         Else
             lblSalerName.Text = Selected_SalePerson
-            PictureBox3.BackgroundImage = img_staff2
+            PictureBox3.BackgroundImage = My.Resources.staff2
         End If
     End Sub
 
     Public Sub Close_ShopFunction()
         Me.Cursor = Cursors.WaitCursor
         Try
-            If IsConnectedToInternet() = False And SrvCloud = "c" And Intr_Condi = True Then
+            If IsConnectedToInternet() = False And Intr_Condi = True Then
                 Intr_Condi = False
             End If
 
@@ -863,13 +787,11 @@ Public Class Form1
                 End
             End If
 
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 Dim Ct_msg As String = "(" & LoginCashAccount & ") မှထွက်ပြီးဖြစ်ပါသည်။"
                 Dim Sq As String = "Update TblLogin Set LogInStd = 0 where rKey = '" & RegKey & "' and UserName = N'" & LoginUser & "';"
                 Sq = Sq & "Update TblAccount Set LogInStd_79 = '0' Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "';"
-
                 Sq = Sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Logout Counter',N'" & LoginUser & "','" & RegKey & "',N'ဆိုင်/ဆိုင်ခွဲ၊ " & LoginStore & ", Cash Account: " & LoginCashAccount & "');"
-
                 Dim ShpOpStd As Integer = GetString_to_ID("Select Top(1) StoreStd From TblStore Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'")
                 '################################
                 If ShpOpStd = 1 Then
@@ -932,4 +854,55 @@ Public Class Form1
             End If
         End If
     End Sub
+
+    Private Sub btnBonus_Click(sender As Object, e As EventArgs) Handles btnBonus.Click
+        If Intr_Condi = False Then
+            MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
+            Exit Sub
+        End If
+        If ChkData_Purchase() = False Then Exit Sub
+        If ChkData_Sale() = False Then Exit Sub
+        SetClr()
+        btnBonus.BackColor = Sl_MainLeft
+        UCFormPanel(UC_Bonus, Panel_Main)
+        UCFormPanel(UC_ShopOut, Panel_Out)
+        UC_Bonus.loadIni()
+    End Sub
+
+    Private Sub Timer2_Tick(sender As Object, e As EventArgs) Handles Timer2.Tick
+        If Intr_Condi = True Then
+            Try
+                Timer2.Stop()
+                Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
+                If m_ct > 0 Then
+                    lblChatPlus.Text = m_ct
+                Else
+                    lblChatPlus.Text = ""
+                End If
+                Timer2.Start()
+            Catch ex As Exception
+
+            End Try
+        End If
+    End Sub
+
+    Private Sub btnChat_Click(sender As Object, e As EventArgs) Handles btnChat.Click
+        If SrvLogin = False Then
+            If Intr_Condi = False Then
+                MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
+                Exit Sub
+            End If
+            If ChkLoginUserStd() <> "" Then
+                MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
+                Exit Sub
+            End If
+        End If
+        If LoginStore = "" Then
+            MessageBox.Show("အချက်များဖြည့်ပြီး Login ကိုနိပ်ပါ", "Must Do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+            End
+        End If
+        FrmLiveChatClient.ShowDialog()
+    End Sub
+
 End Class

@@ -331,21 +331,14 @@ Public Class UCSupplierCredit
         Try
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "c" Then
-                Dim sLite As String = "Select  AID,SName,PhNo,Address From TblSProfile Where  AID = '" & aid & "'"
-                Dim da As SQLiteDataAdapter
+            Dim sLite As String = "Select  AID,SName,PhNo,Address From TblSProfile Where  AID = '" & aid & "'"
+            Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(sLite, con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim sLite As String = "Select Top(100) AID,SName,PhNo,Address From TblSProfile Where AID = '" & aid & "'"
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(sLite, conn)
-                da.Fill(ds, "A")
-            End If
-            If ds.Tables("A").Rows().Count > 0 Then
-                txtPhNo.Text = ds.Tables("A").Rows(0).Item("PhNo").ToString
-                txtAddress.Text = ds.Tables("A").Rows(0).Item("Address").ToString
-            End If
+                If ds.Tables("A").Rows().Count > 0 Then
+                    txtPhNo.Text = ds.Tables("A").Rows(0).Item("PhNo").ToString
+                    txtAddress.Text = ds.Tables("A").Rows(0).Item("Address").ToString
+                End If
         Catch ex As Exception
             MsgBox("Error : " & ex.Message)
         End Try
@@ -1225,17 +1218,10 @@ Public Class UCSupplierCredit
             DataGridView2.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "c" Then
-                Dim sLite As String = "Select  AID,SName,PhNo,Address From TblSProfile Where UPPER(SName) like UPPER('%" & v1 & "%')" & c_ & "  order by SName LIMIT 100"
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(sLite, con_off)
-                da.Fill(ds, "A")
-            Else 'AID,SName,PhNo,Address From TblSProfile
-                Dim sLite As String = "Select Top(100) AID,SName,PhNo,Address From TblSProfile Where SName like '%" & v1 & "%' " & c_ & " order by SName"
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(sLite, conn)
-                da.Fill(ds, "A")
-            End If
+            Dim sLite As String = "Select  AID,SName,PhNo,Address From TblSProfile Where UPPER(SName) like UPPER('%" & v1 & "%')" & c_ & "  order by SName LIMIT 100"
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(sLite, con_off)
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView2.Rows.Add()

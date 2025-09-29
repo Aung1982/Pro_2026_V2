@@ -40,12 +40,15 @@ Partial Class Form1
         Me.lblSfVr = New System.Windows.Forms.Label()
         Me.lblDfStore = New System.Windows.Forms.Label()
         Me.bgWorker = New System.ComponentModel.BackgroundWorker()
-        Me.lblSType = New System.Windows.Forms.Label()
         Me.btnItemReg = New System.Windows.Forms.Button()
         Me.btnBonus = New System.Windows.Forms.Button()
         Me.pnlTypeSection = New System.Windows.Forms.Panel()
         Me.lblSalerName = New System.Windows.Forms.Label()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
+        Me.btnConnection = New System.Windows.Forms.Button()
+        Me.lblChatPlus = New System.Windows.Forms.Label()
+        Me.btnChat = New System.Windows.Forms.Button()
+        Me.Timer2 = New System.Windows.Forms.Timer(Me.components)
         Me.pnlTypeSection.SuspendLayout()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -60,9 +63,9 @@ Partial Class Form1
         Me.btnHalder.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnHalder.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
         Me.btnHalder.ForeColor = System.Drawing.Color.White
-        Me.btnHalder.Location = New System.Drawing.Point(0, 0)
+        Me.btnHalder.Location = New System.Drawing.Point(169, 0)
         Me.btnHalder.Name = "btnHalder"
-        Me.btnHalder.Size = New System.Drawing.Size(1264, 32)
+        Me.btnHalder.Size = New System.Drawing.Size(1095, 32)
         Me.btnHalder.TabIndex = 3179
         Me.btnHalder.Text = "Excellent POS"
         Me.btnHalder.UseVisualStyleBackColor = False
@@ -74,9 +77,9 @@ Partial Class Form1
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel_Main.BackColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer))
-        Me.Panel_Main.Location = New System.Drawing.Point(169, 0)
+        Me.Panel_Main.Location = New System.Drawing.Point(169, 30)
         Me.Panel_Main.Name = "Panel_Main"
-        Me.Panel_Main.Size = New System.Drawing.Size(1095, 663)
+        Me.Panel_Main.Size = New System.Drawing.Size(1095, 633)
         Me.Panel_Main.TabIndex = 3185
         '
         'Panel_Out
@@ -104,7 +107,7 @@ Partial Class Form1
         Me.lblConnection.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblConnection.BackColor = System.Drawing.Color.White
         Me.lblConnection.ForeColor = System.Drawing.Color.Red
-        Me.lblConnection.Location = New System.Drawing.Point(8, 577)
+        Me.lblConnection.Location = New System.Drawing.Point(8, 603)
         Me.lblConnection.Name = "lblConnection"
         Me.lblConnection.Size = New System.Drawing.Size(139, 21)
         Me.lblConnection.TabIndex = 3199
@@ -125,7 +128,7 @@ Partial Class Form1
         Me.BtnExit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.BtnExit.ForeColor = System.Drawing.Color.White
         Me.BtnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.BtnExit.Location = New System.Drawing.Point(12, 505)
+        Me.BtnExit.Location = New System.Drawing.Point(84, 627)
         Me.BtnExit.Name = "BtnExit"
         Me.BtnExit.Size = New System.Drawing.Size(79, 22)
         Me.BtnExit.TabIndex = 3184
@@ -143,7 +146,7 @@ Partial Class Form1
         Me.BtnSetting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.BtnSetting.ForeColor = System.Drawing.Color.White
         Me.BtnSetting.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.BtnSetting.Location = New System.Drawing.Point(2, 419)
+        Me.BtnSetting.Location = New System.Drawing.Point(4, 474)
         Me.BtnSetting.Name = "BtnSetting"
         Me.BtnSetting.Size = New System.Drawing.Size(161, 60)
         Me.BtnSetting.TabIndex = 3183
@@ -160,7 +163,7 @@ Partial Class Form1
         Me.btnInOut.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnInOut.ForeColor = System.Drawing.Color.White
         Me.btnInOut.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnInOut.Location = New System.Drawing.Point(2, 301)
+        Me.btnInOut.Location = New System.Drawing.Point(4, 356)
         Me.btnInOut.Name = "btnInOut"
         Me.btnInOut.Size = New System.Drawing.Size(161, 60)
         Me.btnInOut.TabIndex = 3182
@@ -177,7 +180,7 @@ Partial Class Form1
         Me.btnBalance.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnBalance.ForeColor = System.Drawing.Color.White
         Me.btnBalance.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnBalance.Location = New System.Drawing.Point(2, 360)
+        Me.btnBalance.Location = New System.Drawing.Point(4, 415)
         Me.btnBalance.Name = "btnBalance"
         Me.btnBalance.Size = New System.Drawing.Size(161, 60)
         Me.btnBalance.TabIndex = 3181
@@ -194,7 +197,7 @@ Partial Class Form1
         Me.btnPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnPurchase.ForeColor = System.Drawing.Color.White
         Me.btnPurchase.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnPurchase.Location = New System.Drawing.Point(2, 183)
+        Me.btnPurchase.Location = New System.Drawing.Point(4, 238)
         Me.btnPurchase.Name = "btnPurchase"
         Me.btnPurchase.Size = New System.Drawing.Size(161, 60)
         Me.btnPurchase.TabIndex = 3178
@@ -211,7 +214,7 @@ Partial Class Form1
         Me.btnSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnSale.ForeColor = System.Drawing.Color.White
         Me.btnSale.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnSale.Location = New System.Drawing.Point(2, 124)
+        Me.btnSale.Location = New System.Drawing.Point(4, 179)
         Me.btnSale.Name = "btnSale"
         Me.btnSale.Size = New System.Drawing.Size(161, 60)
         Me.btnSale.TabIndex = 3177
@@ -228,7 +231,7 @@ Partial Class Form1
         Me.btnHome.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnHome.ForeColor = System.Drawing.Color.White
         Me.btnHome.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnHome.Location = New System.Drawing.Point(2, 65)
+        Me.btnHome.Location = New System.Drawing.Point(4, 120)
         Me.btnHome.Name = "btnHome"
         Me.btnHome.Size = New System.Drawing.Size(161, 60)
         Me.btnHome.TabIndex = 3175
@@ -240,7 +243,7 @@ Partial Class Form1
         '
         Me.lblSfVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblSfVr.ForeColor = System.Drawing.Color.Black
-        Me.lblSfVr.Location = New System.Drawing.Point(4, 620)
+        Me.lblSfVr.Location = New System.Drawing.Point(6, 596)
         Me.lblSfVr.Name = "lblSfVr"
         Me.lblSfVr.Size = New System.Drawing.Size(159, 22)
         Me.lblSfVr.TabIndex = 3204
@@ -262,18 +265,6 @@ Partial Class Form1
         '
         Me.bgWorker.WorkerReportsProgress = True
         '
-        'lblSType
-        '
-        Me.lblSType.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblSType.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.lblSType.Location = New System.Drawing.Point(2, 4)
-        Me.lblSType.Name = "lblSType"
-        Me.lblSType.Size = New System.Drawing.Size(387, 21)
-        Me.lblSType.TabIndex = 3206
-        Me.lblSType.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.lblSType.Visible = False
-        '
         'btnItemReg
         '
         Me.btnItemReg.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
@@ -283,7 +274,7 @@ Partial Class Form1
         Me.btnItemReg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnItemReg.ForeColor = System.Drawing.Color.White
         Me.btnItemReg.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnItemReg.Location = New System.Drawing.Point(2, 242)
+        Me.btnItemReg.Location = New System.Drawing.Point(4, 297)
         Me.btnItemReg.Name = "btnItemReg"
         Me.btnItemReg.Size = New System.Drawing.Size(161, 60)
         Me.btnItemReg.TabIndex = 3207
@@ -300,7 +291,7 @@ Partial Class Form1
         Me.btnBonus.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnBonus.ForeColor = System.Drawing.Color.White
         Me.btnBonus.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnBonus.Location = New System.Drawing.Point(2, 478)
+        Me.btnBonus.Location = New System.Drawing.Point(4, 533)
         Me.btnBonus.Name = "btnBonus"
         Me.btnBonus.Size = New System.Drawing.Size(161, 60)
         Me.btnBonus.TabIndex = 3208
@@ -312,7 +303,7 @@ Partial Class Form1
         '
         Me.pnlTypeSection.Controls.Add(Me.lblSalerName)
         Me.pnlTypeSection.Controls.Add(Me.PictureBox3)
-        Me.pnlTypeSection.Location = New System.Drawing.Point(5, 0)
+        Me.pnlTypeSection.Location = New System.Drawing.Point(5, 49)
         Me.pnlTypeSection.Name = "pnlTypeSection"
         Me.pnlTypeSection.Size = New System.Drawing.Size(158, 63)
         Me.pnlTypeSection.TabIndex = 3407
@@ -330,6 +321,7 @@ Partial Class Form1
         '
         'PictureBox3
         '
+        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.staff2
         Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox3.Location = New System.Drawing.Point(4, 4)
@@ -338,12 +330,60 @@ Partial Class Form1
         Me.PictureBox3.TabIndex = 3406
         Me.PictureBox3.TabStop = False
         '
+        'btnConnection
+        '
+        Me.btnConnection.BackColor = System.Drawing.Color.Transparent
+        Me.btnConnection.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.connect
+        Me.btnConnection.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnConnection.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnConnection.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnConnection.ForeColor = System.Drawing.Color.White
+        Me.btnConnection.Location = New System.Drawing.Point(70, 13)
+        Me.btnConnection.Name = "btnConnection"
+        Me.btnConnection.Size = New System.Drawing.Size(26, 20)
+        Me.btnConnection.TabIndex = 3413
+        Me.btnConnection.TextAlign = System.Drawing.ContentAlignment.BottomCenter
+        Me.btnConnection.UseVisualStyleBackColor = False
+        '
+        'lblChatPlus
+        '
+        Me.lblChatPlus.AutoSize = True
+        Me.lblChatPlus.BackColor = System.Drawing.Color.Red
+        Me.lblChatPlus.Font = New System.Drawing.Font("Pyidaungsu", 6.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblChatPlus.ForeColor = System.Drawing.Color.White
+        Me.lblChatPlus.Location = New System.Drawing.Point(140, 0)
+        Me.lblChatPlus.Name = "lblChatPlus"
+        Me.lblChatPlus.Size = New System.Drawing.Size(0, 16)
+        Me.lblChatPlus.TabIndex = 3415
+        '
+        'btnChat
+        '
+        Me.btnChat.BackColor = System.Drawing.Color.White
+        Me.btnChat.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.chat1
+        Me.btnChat.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnChat.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnChat.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnChat.ForeColor = System.Drawing.Color.White
+        Me.btnChat.Location = New System.Drawing.Point(126, 8)
+        Me.btnChat.Name = "btnChat"
+        Me.btnChat.Size = New System.Drawing.Size(26, 25)
+        Me.btnChat.TabIndex = 3414
+        Me.btnChat.TextAlign = System.Drawing.ContentAlignment.BottomCenter
+        Me.btnChat.UseVisualStyleBackColor = False
+        '
+        'Timer2
+        '
+        Me.Timer2.Interval = 60000
+        '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1264, 729)
+        Me.Controls.Add(Me.lblChatPlus)
+        Me.Controls.Add(Me.btnChat)
+        Me.Controls.Add(Me.btnConnection)
         Me.Controls.Add(Me.pnlTypeSection)
         Me.Controls.Add(Me.btnBonus)
         Me.Controls.Add(Me.btnItemReg)
@@ -359,7 +399,6 @@ Partial Class Form1
         Me.Controls.Add(Me.btnPurchase)
         Me.Controls.Add(Me.btnSale)
         Me.Controls.Add(Me.btnHome)
-        Me.Controls.Add(Me.lblSType)
         Me.Controls.Add(Me.lblConnection)
         Me.Controls.Add(Me.Panel_Main)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
@@ -393,10 +432,13 @@ Partial Class Form1
     Friend WithEvents lblSfVr As Label
     Friend WithEvents lblDfStore As Label
     Friend WithEvents bgWorker As System.ComponentModel.BackgroundWorker
-    Friend WithEvents lblSType As Label
     Friend WithEvents btnItemReg As Button
     Friend WithEvents btnBonus As Button
     Friend WithEvents pnlTypeSection As Panel
     Friend WithEvents lblSalerName As Label
     Friend WithEvents PictureBox3 As PictureBox
+    Friend WithEvents btnConnection As Button
+    Friend WithEvents lblChatPlus As Label
+    Friend WithEvents btnChat As Button
+    Friend WithEvents Timer2 As Timer
 End Class

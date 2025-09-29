@@ -31,7 +31,7 @@
         End If
         If Intr_Condi = True Then M_ = M_ & SqLiteUpdateStock(M_Lite, "TblStockUpd")
         If CreateTBL(M_) = True Then
-            If SrvCloud = "c" Then CreateTBL_Off(M_Lite)
+            CreateTBL_Off(M_Lite)
             txtName.Text = ""
             txtPrice.Text = "0"
             cboUnit.Text = ""

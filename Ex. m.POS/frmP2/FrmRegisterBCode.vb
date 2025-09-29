@@ -89,45 +89,27 @@ Public Class FrmRegisterBCode
     Private Sub LoadUnit()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select UName From TblUnit Where UName !='' and UName IS NOT NULL", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            '"Select UName From TblUnit"
-            '"Select DISTINCT UName From TblStock Where UName != '' and UName IS NOT NULL"
-            da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
-            da.Fill(ds, "A")
-        End If
-
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
         PUDtSet = ds.Tables("A")
-        ' cboUnitII.DisplayMember = "UName"
     End Sub
     Private Sub LoadSaleUnit()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select sUName From TblSaleUnit", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select sUName From TblSaleUnit", con_off)
-            da.Fill(ds, "A")
-        End If
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select sUName From TblSaleUnit", con_off)
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("sUName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
         SUDtSet = ds.Tables("A")
-
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-
         For i As Integer = 0 To DGVSell.RowCount - 1
             Dim U1 As String = ""
             Dim U2 As String = ""
@@ -205,20 +187,10 @@ Public Class FrmRegisterBCode
                     'End
                 End With
             Next
-            'Edit
-            'If SrvCloud = "f" Then
-            'Else
-            '    If Intr_Condi = False Then
-            '        MsgBox("Internet မရပါ။")
-            '        Exit Sub
-            '    End If
-            'End If 'Edit ပြင်ထားသည်
-            '    If Intr_Condi = True Then
+
             If M_ <> "" Then
                 If CreateTBL(M_) = True Then
-                    If SrvCloud = "c" Then
-                        If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
-                    End If
+                    If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
                     DGVSell.Rows.Clear()
                     Me.Cursor = Cursors.Arrow
                     Me.Close()

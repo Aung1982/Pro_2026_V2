@@ -14,22 +14,15 @@ Public Class UCShopOut
     End Sub
     Private Sub btnChatWeb_Click(sender As Object, e As EventArgs)
 
-
-
     End Sub
 
     Public Sub Ini()
-
-        If SrvCloud = "f" Then
-            lblInfo.Visible = False
-        Else
-            lblInfo.Visible = True
-        End If
+        lblInfo.Visible = True
         lblInfo.Text = Ho_Information
     End Sub
 
     Private Sub UCShopOut_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        'visi_(False)
+
     End Sub
 
     Private Sub picInfo_Click(sender As Object, e As EventArgs) Handles picInfo.Click

@@ -14,22 +14,8 @@ Public Class FrmSerchStockItem
             Me.Cursor = Cursors.WaitCursor
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim QQ As String = ",(Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode  Order By AID DESC) As Price,"
-                QQ = QQ + "(Select Top(1) D.FPrice from TblPurchase As D where D.Barcode = S.Barcode   Order By AID DESC) As FPrice"
-                Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty,'' As uSaleUnit"
-                Dim StQry As String = "Select  Top(5) ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS AID,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
-                StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
-                StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + QQ + " From TblStock As S "
-                StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName "
-                StQry = StQry + v1
 
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(StQry, conn)
-                da.Fill(ds, "A")
-                dt = ds.Tables("A")
-            Else
-                Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty,'' As uSaleUnit"
+            Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty,'' As uSaleUnit"
                 Dim StQry As String = "Select  Price,FPrice,ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS AID,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
                 StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
                 StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
@@ -40,7 +26,6 @@ Public Class FrmSerchStockItem
                 da = New SQLiteDataAdapter(StQry & " LIMIT 50", con_off)
                 da.Fill(ds, "A")
                 dt = ds.Tables("A")
-            End If
 
             With DGVStock
                 .DataSource = Nothing
@@ -115,12 +100,12 @@ Public Class FrmSerchStockItem
                     Else
                         DGVStock.Columns(38).Visible = is_SalePPrice
                     End If
-                        'Else
-                        '    DGVStock.Columns(37).Visible = False
-                        '    DGVStock.Columns(38).Visible = False
-                        'End If
+                    'Else
+                    '    DGVStock.Columns(37).Visible = False
+                    '    DGVStock.Columns(38).Visible = False
+                    'End If
 
-                        Dim R As DataRow = dt.NewRow
+                    Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(Qty)", "")
                     Dim r2 As Double = dt.Compute("SUM(SPrice1)", "")
 
@@ -183,93 +168,17 @@ Public Class FrmSerchStockItem
         Dim Sq_ As String = ""
         Select Case True
             Case Rad1.Checked
-                If SrvCloud = "f" Then
-                    Sq_ = " Where StockName like N'" & TxtName.Text & "%' and Store = N'" & StName & "'"
-                Else
-                    Sq_ = " Where UPPER(StockName) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
-                End If
+                Sq_ = " Where UPPER(StockName) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
             Case Rad1_S.Checked
-                If SrvCloud = "c" Then
-                    Sq_ = "Where UPPER(SrtSName) like UPPER('%" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
-                Else
-                    Sq_ = " Where SrtSName like N'%" & TxtName.Text & "%' and Store = N'" & StName & "'"
-                End If
+                Sq_ = "Where UPPER(SrtSName) like UPPER('%" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
             Case Rad2.Checked
-                If SrvCloud = "f" Then
-                    Sq_ = " Where Barcode like N'" & TxtName.Text & "%' and Store = N'" & StName & "'"
-                Else
-                    Sq_ = " Where UPPER(Barcode) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
-                End If
-
+                Sq_ = " Where UPPER(Barcode) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
             Case Rad3.Checked
-                If SrvCloud = "f" Then
-                    Sq_ = " Where Catg like N'" & TxtName.Text & "%' and Store = N'" & StName & "'"
-                Else
-                    Sq_ = " Where UPPER(Catg) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
-                End If
-
+                Sq_ = " Where UPPER(Catg) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
         End Select
         LoadDGV(Sq_)
     End Sub
-    'Private Sub cboDoType_TextChanged(sender As Object, e As EventArgs)
-    '    Dim Sq As String = " Where Store = N'" & LoginStore & "'"
-    '    Dim SqLite_ As String = " Where Store = '" & LoginStore & "'"
-    '    Select Case cboDoType.Text
-    '        Case "အမျိုးအစား"
-    '            Dim ds As New DataSet
-    '            ds = New DataSet()
-    '            If SrvCloud = "f" Then
-    '                Dim da As SqlDataAdapter
-    '                da = New SqlDataAdapter("Select Catg From TblCatg" & Sq, conn)
-    '                da.Fill(ds, "A")
-    '            Else
-    '                Dim da As SQLiteDataAdapter
-    '                da = New SQLiteDataAdapter("Select Catg From TblCatg" & SqLite_, con_off)
-    '                da.Fill(ds, "A")
-    '            End If
-    '            Dim R As DataRow = ds.Tables("A").NewRow
-    '            R("Catg") = ""
-    '            ds.Tables("A").Rows.InsertAt(R, 0)
-    '            cboSearch.DataSource = ds.Tables("A")
-    '            cboSearch.DisplayMember = "Catg"
 
-    '        Case "အမည်"
-    '            Dim ds As New DataSet
-    '            ds = New DataSet()
-    '            If SrvCloud = "f" Then
-    '                Dim da As SqlDataAdapter
-    '                da = New SqlDataAdapter("Select StockName From TblStock " & Sq & " Group By StockName", conn)
-    '                da.Fill(ds, "A")
-    '            Else
-    '                Dim da As SQLiteDataAdapter
-    '                da = New SQLiteDataAdapter("Select StockName From TblStock " & SqLite_ & " Group By StockName", con_off)
-    '                da.Fill(ds, "A")
-    '            End If
-    '            Dim R As DataRow = ds.Tables("A").NewRow
-    '            R("StockName") = ""
-    '            ds.Tables("A").Rows.InsertAt(R, 0)
-    '            cboSearch.DataSource = ds.Tables("A")
-    '            cboSearch.DisplayMember = "StockName"
-
-    '        Case "Barcode"
-    '            Dim ds As New DataSet
-    '            ds = New DataSet()
-    '            If SrvCloud = "f" Then
-    '                Dim da As SqlDataAdapter
-    '                da = New SqlDataAdapter("Select Barcode From TblStock " & Sq & "  Group By Barcode", conn)
-    '                da.Fill(ds, "A")
-    '            Else
-    '                Dim da As SQLiteDataAdapter
-    '                da = New SQLiteDataAdapter("Select Barcode From TblStock " & SqLite_ & " Group By Barcode", con_off)
-    '                da.Fill(ds, "A")
-    '            End If
-    '            Dim R As DataRow = ds.Tables("A").NewRow
-    '            R("Barcode") = ""
-    '            ds.Tables("A").Rows.InsertAt(R, 0)
-    '            cboSearch.DataSource = ds.Tables("A")
-    '            cboSearch.DisplayMember = "Barcode"
-    '    End Select
-    'End Sub
     Private Sub ChkVisi(ByVal Std As Boolean)
         With DGVStock
             For i = 13 + 1 To 35 + 1
@@ -496,25 +405,11 @@ Public Class FrmSerchStockItem
         Dim Sq_ As String = ""
         Select Case True
             Case Rad1.Checked
-                If SrvCloud = "c" Then
-                    Sq_ = " Where UPPER(StockName) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
-                Else
-                    Sq_ = " Where  StockName like N'" & TxtName.Text & "%' and Store = N'" & StName & "'"
-                End If
-
+                Sq_ = " Where UPPER(StockName) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
             Case Rad2.Checked
-                If SrvCloud = "c" Then
-                    Sq_ = " Where UPPER(Barcode) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
-                Else
-                    Sq_ = " Where  Barcode like N'" & TxtName.Text & "%' and Store = N'" & StName & "'"
-                End If
-
+                Sq_ = " Where UPPER(Barcode) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
             Case Rad3.Checked
-                If SrvCloud = "c" Then
-                    Sq_ = " Where UPPER(Catg) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
-                Else
-                    Sq_ = " Where Catg like N'" & TxtName.Text & "%' and Store = N'" & StName & "'"
-                End If
+                Sq_ = " Where UPPER(Catg) like UPPER('" & TxtName.Text & "%') and UPPER(Store) = UPPER('" & StName & "')"
         End Select
         LoadDGV(Sq_)
     End Sub

@@ -65,7 +65,12 @@ Public Class FrmFixedAssets
             If aid <> "" Then
                 Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-
+                Dim op As Integer = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
+                'If isAppInRealWorkflow = False Then
+                If op = 1 And isAppInRealWorkflow = True Then
+                    MsgBox("Opening fixed assets များကို ဖျက်မရပါ")
+                    Exit Sub
+                End If
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
@@ -283,9 +288,6 @@ Public Class FrmFixedAssets
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-
-
-
         '        Dim EDate As Date = Dt_e.AddMonths(PerMonth)
         '        EDate = EDate.AddDays(-1)
         '        Dim NetAmt As Double = (TranAmt / PerMonth) ' / 30.41666

@@ -3,22 +3,12 @@ Imports System.Data.SQLite
 
 Public Class FrmPQtyBySQty
     Private Sub load_()
-
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            Dim sQy As String = "Select D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D Where sUName = N'" & txtSaleUnit.Text & "'"
-            da = New SqlDataAdapter(sQy, conn)
-            da.Fill(ds, "A")
-        Else
-            Dim sQy As String = "Select D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D Where sUName = '" & txtSaleUnit.Text & "'"
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter(sQy, con_off)
-            da.Fill(ds, "A")
-        End If
-
-
+        Dim sQy As String = "Select D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D Where sUName = '" & txtSaleUnit.Text & "'"
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter(sQy, con_off)
+        da.Fill(ds, "A")
         If ds.Tables("A").Rows().Count > 0 Then
             With ds.Tables("A").Rows(0)
                 lbl1Unit.Text = .Item("u1Name").ToString

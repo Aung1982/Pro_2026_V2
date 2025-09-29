@@ -9,16 +9,9 @@ Public Class FrmOtherUserList
         Dim dt As DataTable
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select AID,CName,PhNo,Address From TblOProfile " & v1, conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select AID,CName,PhNo,Address From TblOProfile " & v1, con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select AID,CName,PhNo,Address From TblOProfile " & v1, con_off)
-            da.Fill(ds, "A")
-        End If
-
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
             For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
@@ -30,7 +23,6 @@ Public Class FrmOtherUserList
                     DGV_AllList.Rows(j).Cells(3).Value = .Item("AID")
                     DGV_AllList.Rows(j).Height = 30
                     DGV_AllList.Rows(j).DefaultCellStyle.Font = Ft11
-
                 End With
             Next
         End If
@@ -46,11 +38,7 @@ Public Class FrmOtherUserList
                     Case "ဖုန်းနံပါတ်"
                         fit = "PhNo"
                 End Select
-                If SrvCloud = "f" Then
-                    LoadCustomer(" Where " & fit & " like '%" & txtSCName.Text & "%' and isFixed = '" & isFixed & "'  order by CName")
-                Else
-                    LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  and isFixed = '" & isFixed & "' order by CName")
-                End If
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  and isFixed = '" & isFixed & "' order by CName")
             Else
                 LoadCustomer("")
             End If
@@ -118,13 +106,7 @@ Public Class FrmOtherUserList
                     DGV_AllList.Rows(0).Selected = True
                 End If
             Case Keys.Enter
-                Dim cAID As String = ""
-                If SrvCloud = "f" Then
-                    cAID = GetID_to_String("Select Top(1) AID From TblOProfile Where CName = N'" & txtSCName.Text & "' and isFixed = '" & isFixed & "'")
-                Else
-                    cAID = GetID_to_String_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and isFixed = '" & isFixed & "' LIMIT 1")
-                End If
-
+                Dim cAID As String = GetID_to_String_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and isFixed = '" & isFixed & "' LIMIT 1")
                 If cAID <> "" Then
                     frmOtherIn.OName = txtSCName.Text
                     frmOtherIn.OAID = cAID
@@ -253,12 +235,7 @@ Public Class FrmOtherUserList
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         FrmOtherUserAdd.ShowDialog()
-        Dim cAID As String = ""
-        If SrvCloud = "f" Then
-            cAID = GetID_to_String("Select Top(1) CName From TblOProfile  Where isFixed = '" & isFixed & "' Order by AID DESC")
-        Else
-            cAID = GetID_to_String_off("Select CName From TblOProfile Where isFixed = '" & isFixed & "' Order by AID DESC LIMIT 1")
-        End If
+        Dim cAID As String = GetID_to_String_off("Select CName From TblOProfile Where isFixed = '" & isFixed & "' Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
     End Sub
 End Class

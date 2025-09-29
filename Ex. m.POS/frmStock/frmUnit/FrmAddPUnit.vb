@@ -32,7 +32,7 @@ Public Class FrmAddPUnit
                     Sq_Lite = Sq_Lite & "Update TblStock Set UName = '" & txtUnit.Text & "' Where UName = '" & txtOName.Text & "';"
                 End If
                 If Sq_Lite <> "" Then
-                    If SrvCloud = "c" Then CreateTBL_Off(Sq_Lite)
+                    CreateTBL_Off(Sq_Lite)
                     AllStoreLoad()
                 End If
                 txtUnit.Text = ""

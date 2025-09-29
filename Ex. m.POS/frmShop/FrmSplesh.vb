@@ -18,7 +18,7 @@ Public Class FrmSplesh
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         If Intr_Condi = True Then
             If RegStd = True Then
-                'If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite.exe") Then Process.Start(Application.StartupPath & "\Cloud_Sqlite.exe", "2")
+                BandwidthUpdateTimer.Stop()
                 FrmLogin.Show()
                 Me.Hide()
             Else
@@ -36,6 +36,7 @@ Public Class FrmSplesh
             End
         End If
         conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
+        BandwidthUpdateTimer.Stop()
         FrmLogin.Show()
         Me.Hide()
     End Sub
@@ -47,7 +48,6 @@ Public Class FrmSplesh
             Select Case result
                 Case DialogResult.Yes
                     Intr_Condi = False
-                    SrvCloud = "c"
                     BackgroundWorker1.ReportProgress(100)
                     Exit Sub
                 Case DialogResult.No
@@ -241,9 +241,9 @@ Public Class FrmSplesh
         BackgroundWorker1.ReportProgress(99)
         isAppInRealWorkflow = False
 
-        'Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
+        'Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
         Dim ARW As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Splesh/ARW_Return/" & RegKey)
-        If ARW = 1 Then isAppInRealWorkflow = True
+        If ARW = 0 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(100)
 
         Get_CashFlowTitle() ' အသစ်ထည့်ထား
@@ -297,6 +297,7 @@ Public Class FrmSplesh
             RegStd = False
             Intr_Condi = False
             SrvLogin = False
+            BandwidthUpdateTimer.Stop()
             FrmLogin.Show()
             Me.Width = 1
             Me.Height = 1
@@ -325,13 +326,12 @@ Public Class FrmSplesh
                 GetConfig()
                 If DbName = "" Or SrvAddress = "" Or SrvPassword = "" Then
                     FrmSFType.ShowDialog()
-
-                Else
-                    If SrvCloud = "f" Then
-                        Me.Hide()
-                        LoadOffReg()
-                        Exit Sub
-                    End If
+                    'Else
+                    '    If SrvCloud = "f" Then
+                    '        Me.Hide()
+                    '        LoadOffReg()
+                    '        Exit Sub
+                    '    End If
                 End If
             End If
             'End Offline
@@ -374,8 +374,6 @@ Public Class FrmSplesh
                     conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
                     SrvLogin = True
                     Dload_Sqlite()
-
-                    'If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite.exe") Then Process.Start(Application.StartupPath & "\Cloud_Sqlite.exe", "2")
                     RegAcNo = "Ex HO Acc"
                     Form1.Show()
                     Me.Visible = False
@@ -646,62 +644,5 @@ Public Class FrmSplesh
         End If
     End Sub
 
-
-    'Async Function AccessTheWebAsync() As Task(Of String)
-    '    Using client As New HttpClient()
-    '        Dim getStringTask As Task(Of String) =
-    '            client.GetStringAsync("https://drive.google.com/file/d/1DRlffewEkcz3AKcMPBlO3zr4edzuCkdq/view?usp=sharing")
-    '        Dim urlContents As String = Await getStringTask
-    '        Return urlContents
-
-    '    End Using
-
-    'End Function
-    'Async Function DownloadAsync(ByVal url As String) As Task(Of String)
-    '    ServicePointManager.Expect100Continue = True
-    '    ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
-    '    Dim tClient As WebClient = New WebClient
-    '    'tClient.DownloadDataAsync()
-    '    Dim Str = Await tClient.DownloadDataTaskAsync(url)
-    '    Dim get_ As String = Encoding.UTF8.GetString(Str)
-
-    '    Using client As New HttpClient()
-    '        Dim getStringTask As Task(Of String) = client.GetStringAsync(New Uri(url))
-    '        Dim urlContents As String = Await getStringTask
-    '        Return urlContents
-    '    End Using
-
-    'End Function
-    'Public Function GetSrvConn() As String
-    '    ServicePointManager.Expect100Continue = True
-    '    ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
-    '    Dim tClient As WebClient = New WebClient
-    '    Dim dl As String = "https://fs13n4.sendspace.com/dl/8e961edcb35f8dd16558800758ac2ac8/618537cd66669c4b/654fyq/ExConn.dll"
-    '    Dim Str = tClient.DownloadData("https://drive.google.com/uc?export=download&id=14XrXUllKXLLQKm7ZEsKURkrqYLVjtxBr") ' tClient.DownloadData(url)
-    '    Dim get_ As String = Encoding.UTF8.GetString(Str)
-
-    '    Return get_ ' "DATA SOURCE=150.95.88.225,1433; Initial Catalog = DBRegExPOS; User Id =sa; Password =eXCELLENt@2021;" 'get_
-    'End Function
-    'Private Sub ChatTest()
-    '    Dim data(1) As String
-    '    data(0) = RegKey
-
-    '    Dim dt As DataTable = SetChat(data, "/chat/shop/get/buddies")
-    '    If dt.Rows.Count > 0 Then
-
-    '    End If
-    'End Sub
-    'Public Function SetChat(ByVal dta() As String, ByVal subUrl As String) As DataTable
-    '    Dim dt As New DataTable
-    '    Dim params = New Dictionary(Of String, String)
-    '    params.Add("rkey", dta(0))
-    '    Dim jsonResult = CallWebService("http://www.emarketmm.com/api/chat/shop/get/buddies", params)
-    '    Try
-    '        dt = JsonConvert.DeserializeObject(Of DataTable)(jsonResult.Item("result").ToString)
-    '        Return dt
-    '    Catch ex As Exception
-    '        Return dt
-    '    End Try
-    'End Function
 
 End Class

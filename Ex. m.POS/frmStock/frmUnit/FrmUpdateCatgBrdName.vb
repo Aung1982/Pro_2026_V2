@@ -79,8 +79,7 @@ Public Class FrmUpdateCatgBrdName
                              Await client.HubConnection.InvokeAsync("SendMessage", RegAcNo, Sq_Lite)
                          End Function)
                 If Sq_Lite <> "" Then
-                    If SrvCloud = "c" Then CreateTBL_Off(Sq_Lite)
-                    'AllStoreLoad()
+                    CreateTBL_Off(Sq_Lite)
                 End If
                 txtName.Text = ""
                 FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)
@@ -109,8 +108,7 @@ Public Class FrmUpdateCatgBrdName
             If Intr_Condi = True Then TblName = TblName & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
             If CreateTBL(TblName) = True Then
                 If Sq_Lite <> "" Then
-                    If SrvCloud = "c" Then CreateTBL_Off(Sq_Lite)
-                    'AllStoreLoad()
+                    CreateTBL_Off(Sq_Lite)
                 End If
                 txtName.Text = ""
                 FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)

@@ -42,13 +42,9 @@ Public Class UCSet_Printer
         LoadImgA4(Application.StartupPath & "\xData\A4Logo.jpg")
         LoadImgA5(Application.StartupPath & "\xData\A5Logo.jpg")
         LoadImgSlip(Application.StartupPath & "\xData\SlipLogo.jpg")
-        If SrvCloud = "f" Then
-            grpDatabase.Visible = True
-            chkOffUpd.Visible = True
-        Else
-            grpDatabase.Visible = False
-            chkOffUpd.Visible = False
-        End If
+
+        grpDatabase.Visible = False
+        chkOffUpd.Visible = False
     End Sub
     Private Sub LoadImgSlip(ByVal loc_ As String)
         If File.Exists(loc_) Then

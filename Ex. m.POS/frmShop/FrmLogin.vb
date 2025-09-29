@@ -118,18 +118,10 @@ Public Class FrmLogin
             MsgBox("Fill User Name!")
             Exit Sub
         End If
-
         If txtPwd.Text = "" Or txtPwd.Text = "Password . . ." Then
             MsgBox("Fill User Password!")
             Exit Sub
         End If
-
-        If SrvCloud = "f" Then
-            OffRegLogin()
-
-            Exit Sub
-        End If
-
         If Intr_Condi = False Then
             offLogIn()
             Exit Sub
@@ -298,7 +290,7 @@ Public Class FrmLogin
     End Sub
 
     Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
-        If Intr_Condi = False And SrvCloud = "c" Then
+        If Intr_Condi = False Then
             MsgBox("no internet connection!")
             Exit Sub
         End If

@@ -1681,7 +1681,7 @@ Partial Class UCPosReport
         Me.DGVStock.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
-        Me.DGVStock.Location = New System.Drawing.Point(319, 226)
+        Me.DGVStock.Location = New System.Drawing.Point(3, 126)
         Me.DGVStock.Name = "DGVStock"
         DataGridViewCellStyle85.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle85.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1694,7 +1694,7 @@ Partial Class UCPosReport
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 51
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(488, 396)
+        Me.DGVStock.Size = New System.Drawing.Size(1086, 483)
         Me.DGVStock.TabIndex = 3525
         '
         'DataGridViewTextBoxColumn26

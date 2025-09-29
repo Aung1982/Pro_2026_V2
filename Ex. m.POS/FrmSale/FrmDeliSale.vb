@@ -325,7 +325,7 @@ Public Class FrmDeliSale
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
 
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             CashLabelStd()
         Else
             CashLabelStd_off()

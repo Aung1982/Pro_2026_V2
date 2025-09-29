@@ -16,7 +16,7 @@ Module Global_Function
     Public SrvAddress As String
     Public SrvIPAddress As String
     Public SrvPassword As String
-    Public SrvCloud As String
+    'Public SrvCloud As String
     'Public SrvSerData As String
     Public DbName As String
     Public RegPhNo As String
@@ -262,7 +262,7 @@ Module Global_Function
     'Public Function UnUsedRe()
     Public Function SqLiteUpdateStock(ByVal qry As String, ByVal tbl As String) As String 'TblStockUpd
         Dim Rtn As String = ""
-        If SrvCloud = "c" And qry <> "" Then
+        If qry <> "" Then
             Dim Sv_StUpdSqLiteOth As String = qry.Replace("'", "£")
             For t As Integer = 0 To Oth_AccountNo.Length - 1
                 If Oth_AccountNo(t) <> "" And Oth_AccountNo(t) <> RegAcNo Then
@@ -572,133 +572,7 @@ Module Global_Function
             get_TaxPer = 0
         End If
     End Sub
-    'Public Function GetStockUpdateApi() As Boolean
-    '    'Qty အတိုး အလျော့ , Supplier , customer Balance အတိုး အလျော့များ ဒီ နေရတွင်မရေးရန် - 
-    '    If Intr_Condi = False Then
-    '        Return True
-    '    End If
-    '    Dim Q1 As String = ""
-    '    Dim Q2 As String = ""
-    '    Try
-    '        Dim CtoL As Boolean = True
-    '        Dim pName As String = "Cloud_Sqlite_DefineStore"
-    '        Dim psList() As Process
-    '        Try
-    '            psList = Process.GetProcesses()
-    '            For Each p As Process In psList
-    '                If (pName = p.ProcessName) Then
-    '                    CtoL = False
-    '                    Exit Function
-    '                End If
-    '            Next p
-    '        Catch ex As Exception
-    '            Exit Function
-    '        End Try
-    '        If CtoL = True Then
-    '            Dim Qry_Login As String = "http://" & SrvIPAddress & ":8090/api/Global/getStockUpdate/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & RegAcNo
-    '            Dim dt As DataTable = Api_DtTable(Qry_Login)
-    '            If dt.Rows().Count > 0 Then
-    '                For j As Integer = 0 To dt.Rows().Count - 1
-    '                    With dt.Rows(j)
-    '                        Dim tmp As String = .Item("Qry").ToString.Replace("£", "'")
-    '                        Dim St_PP() As String = tmp.Split("«")
-    '                        If St_PP.Length >= 2 Then
-    '                            For g As Integer = 0 To St_PP.Length - 1
-    '                                If St_PP(g) <> "" Then
-    '                                    'Q1 = Q1 & PPrice_MinusUpd(St_PP(g))
-    '                                End If
-    '                            Next
-    '                            Q2 = Q2 & "Delete From TblStockUpd Where AID = '" & .Item("AID").ToString & "';"
-    '                        Else
 
-    '                            Dim St() As String = tmp.Split("¢")
-    '                            If St.Length >= 4 Then
-    '                                Dim spl As Integer = St.Length \ 4
-    '                                For g As Integer = 0 To spl - 1
-    '                                    If St(g * 4) <> "" And St((g * 4) + 1) <> "" And St((g * 4) + 2) <> "" And St((g * 4) + 3) <> "" Then
-    '                                        If GetID_to_String_off("Select Barcode From TblStock Where UPPER(Barcode) = UPPER('" & St((g * 4) + 2) & "') and UPPER(Store) = UPPER('" & St((g * 4) + 3) & "')") = "" Then
-    '                                            CreateTBL_OffNonRtn(St((g * 4) + 0))
-    '                                        Else
-    '                                            Q1 = Q1 & St((g * 4) + 1)
-    '                                        End If
-    '                                    End If
-    '                                Next
-    '                            Else
-    '                                Dim St_SC() As String = tmp.Split("©")
-    '                                If St_SC.Length = 2 Then
-    '                                    Dim sc_aid As Integer = ChangeNumber(St_SC(1))
-    '                                    If St_SC(0) = "Customer" Then
-    '                                        Get_CustomerByOne_Sync(sc_aid)
-    '                                    Else
-    '                                        Get_SupplierByOne_Sync(sc_aid) 'ပြန်စစ်ရန်
-    '                                        'Get_SupllierByOne_Sync(sc_aid)
-    '                                        ' Get_Supllier()
-    '                                    End If
-    '                                Else
-    '                                    Q1 = Q1 & tmp
-    '                                End If
-    '                            End If
-    '                            Q2 = Q2 & "Delete From TblStockUpd Where AID = '" & .Item("AID").ToString & "';"
-    '                        End If
-    '                    End With
-    '                Next
-    '            End If
-    '            If Q1 <> "" Then
-    '                CreateTBL_OffNonRtn(Q1)
-    '            End If
-    '            If Q2 <> "" Then
-    '                Return CreateTBL(Q2)
-    '            End If
-    '        End If
-    '        Return True
-    '    Catch ex As Exception
-    '        Return False
-    '    End Try
-    'End Function
-    'Public Sub Get_CustomerByOne_Sync(ByVal aid_ As Integer)
-    '    Dim s_Qry As String = ""
-    '    If aid_ > 0 Then
-    '        s_Qry = " and AID = '" & aid_ & "'"
-    '    End If
-    '    Dim qry As String = "Select Top(1) AID,CName,PhNo,Address,OAmt,0 As Balance,limitAmt from TblCProfile As S Where rKey = '" & RegKey & "'" & s_Qry & " Order By AID DESC"
-    '    Dim dt_s As DataTable
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    da = New SqlDataAdapter(qry, conn)
-    '    da.Fill(ds, "E")
-    '    dt_s = ds.Tables("E")
-    '    If dt_s.Rows.Count > 0 Then
-    '        FillCopy_SqLite_Dt("Delete From TblSProfile", "TblSProfile", dt_s)
-    '        'If aid_ > 0 Then
-    '        '    With dt_s.Rows(0)
-    '        '        Dim Upd As String = "Update TblCProfile Set Balance = '" & .Item("Balance") & "',CName = '" & .Item("CName") & "',PhNo = '" & .Item("PhNo") & "',Address = '"
-    '        '        Upd = Upd & .Item("Address") & "',OAmt = '" & .Item("OAmt") & "',limitAmt = '" & .Item("limitAmt") & "' Where AID = '" & aid_ & "'"
-    '        '        CreateTBL_Off(Upd)
-    '        '    End With
-    '        'Else
-    '        '    FillCopy_SqLite_Dt("Delete From TblCProfile", "TblCProfile", dt_s)
-    '        'AllLoadCust()
-    '        'End If
-    '    End If
-    'End Sub
-    'Public Sub Get_SupplierByOne_Sync(ByVal aid_ As Integer)
-    '    Dim s_Qry As String = ""
-    '    If aid_ > 0 Then
-    '        s_Qry = " and AID = '" & aid_ & "'"
-    '    End If
-    '    Dim qry As String = "Select Top(1) Remark,AID,SName,PhNo,Address,OAmt,FAmt,0 as Amt,0 as FrAmt from TblSProfile As S Where rKey = '" & RegKey & "'" & s_Qry & " Order By AID DESC"
-    '    Dim dt_s As DataTable
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    da = New SqlDataAdapter(qry, conn)
-    '    da.Fill(ds, "E")
-    '    dt_s = ds.Tables("E")
-    '    If dt_s.Rows.Count > 0 Then
-    '        'If aid_ > 0 Then
-    '        FillCopy_SqLite_Dt("Delete From TblSProfile", "TblSProfile", dt_s)
-
-    '    End If
-    'End Sub
     Public Sub GetAppSetting()
         Try
             'TblAppSett (Currency,NumSale,St_SaleInDis," &
@@ -920,25 +794,14 @@ Module Global_Function
     End Function
     Public Function Cal_USaleUnit_Sqlite(ByVal pQty As Double, ByVal s_UName As String) As String
         Dim dt As DataTable
-        If SrvCloud = "f" Then
-            Dim ds As New DataSet
-            ds = New DataSet()
-            Dim da As SqlDataAdapter
-            Dim str As String = "Select Top(1) D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D "
-            Dim strQuery As String = " Where sUName = N'" & s_UName & "'"
-            da = New SqlDataAdapter(str & strQuery, conn)
-            da.Fill(ds, "A")
-            dt = ds.Tables("A")
-        Else
-            Dim ds As New DataSet 'TblSaleUnit ကို sqlite offline က ယူရန်
-            ds = New DataSet()
+        Dim ds As New DataSet 'TblSaleUnit ကို sqlite offline က ယူရန်
+        ds = New DataSet()
             Dim da As SQLiteDataAdapter
             Dim str As String = "Select D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D "
             Dim strQuery As String = " Where UPPER(sUName) = UPPER('" & s_UName & "') LIMIT 1"
             da = New SQLiteDataAdapter(str & strQuery, con_off)
             da.Fill(ds, "A")
             dt = ds.Tables("A")
-        End If
         If dt.Rows().Count > 0 Then
             With dt.Rows(0)
                 Dim un1 As String = .Item("u1Name")

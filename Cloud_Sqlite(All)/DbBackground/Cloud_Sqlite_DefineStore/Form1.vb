@@ -5,7 +5,6 @@ Public Class Form1
     Private SConn As New SqlConnection
     Private rAccNo As String
     Public Sub SqLite_IniCopy()
-
         Try
             Dim Q1 As String = ""
             Dim Q2 As String = ""
@@ -24,24 +23,11 @@ Public Class Form1
                                                            "') and UPPER(Store) = UPPER('" & St((g * 4) + 3) & "')") = "" Then
                                         Dim updQry As String = St((g * 4) + 0)
                                         If updQry <> "" Then CreateTBL_OffNonRtn(updQry)
-                                        'CreateTBL_OffNonRtn(St((g * 4) + 0))
                                     Else
                                         Q1 = Q1 & St((g * 4) + 1)
                                     End If
                                 End If
                             Next
-                            'Dim spl As Integer = St.Length \ 4
-                            'For g As Integer = 0 To spl - 1
-                            '    If St(g * 4) <> "" And St((g * 4) + 1) <> "" And St((g * 4) + 2) <> "" And St((g * 4) + 3) <> "" Then
-                            '        If GetID_to_String_off("Select StockName From TblStock Where UPPER(StockName) = UPPER('" & St((g * 4) + 2) &
-                            '                               "') and UPPER(Store) = UPPER('" & St((g * 4) + 3) & "')") = "" Then
-                            '            Dim updQry As String = St((g * 4) + 0)
-                            '            If updQry <> "" Then CreateTBL_OffNonRtn(St((g * 4) + 0))
-                            '        Else
-                            '            Q1 = Q1 & St((g * 4) + 1)
-                            '        End If
-                            '    End If
-                            'Next
                         Else
                             '"Cyrrency©0©" & M_
                             Dim St_SC() As String = tmp.Split("©")
@@ -75,13 +61,11 @@ Public Class Form1
             End Try
             Try
                 If Q2 <> "" Then
-                    CreateTBL(Q2, SConn)
+                    CreateTBL(Q2, SConn) ' Api ရေးရန်
                 End If
             Catch ex As Exception
 
             End Try
-
-
         Catch ex As Exception
 
         End Try
@@ -116,10 +100,10 @@ Public Class Form1
         SConn.ConnectionString = SrvC
         rAccNo = ChkOwner()
         Timer1.Start()
-        'BackgroundWorker2.RunWorkerAsync()
+
     End Sub
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
-        BackgroundWorker2.RunWorkerAsync()
+        ' BackgroundWorker2.RunWorkerAsync() ခနပိတ်ထားတယ်နောက်မှ ပြန်ထည့်ရန်
     End Sub
 End Class

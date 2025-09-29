@@ -38,7 +38,7 @@ Public Class UCCloseShop
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnCloseShop.Click
-        If IsConnectedToInternet() = False And SrvCloud = "c" And Intr_Condi = True Then
+        If IsConnectedToInternet() = False And Intr_Condi = True Then
             Intr_Condi = False
         End If
         If LoginStore = "" Then
@@ -51,7 +51,7 @@ Public Class UCCloseShop
             Exit Sub
         End If
 
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             Dim Ct_msg As String = ""
             Dim Sq As String = "Update TblLogin Set LogInStd = 0 where rKey = '" & RegKey & "' and UserName = N'" & LoginUser & "';"
             Sq = Sq & "Update TblAccount Set getLogin_79 = '0' Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "';"
@@ -65,7 +65,6 @@ Public Class UCCloseShop
                 StockClosing()
                 UpdCurrentStock() 'Purchase Price တွင် Expire အတွက် ပြန်စစ်ရန် Sale Rtn အတွက် နုတ်တာ မှားနေ 
                 Sq = Sq & "Update TblStore Set StoreStd = 0,CashOpening =0,BankOpening=0 where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "';"
-
                 Ct_msg = Ct_msg & " (" & LoginStore & ") ဆိုင်ပိတ်ပြီး ဖြစ်ပါသည်။"
             Else
                 MsgBox("(" & LoginStore & ") ဆိုင်ပိတ်ပြီးထားပြီး ဖြစ်ပါသည်။ ဆိုင်ပိတ်ရန်မလိုပါ")
@@ -128,7 +127,7 @@ BEGIN  " & str & " END ELSE BEGIN DELETE FROM TblStockOpn
         Close_ShopFunction()
     End Sub
     Public Sub Close_ShopFunction()
-        If IsConnectedToInternet() = False And SrvCloud = "c" And Intr_Condi = True Then
+        If IsConnectedToInternet() = False And Intr_Condi = True Then
             Intr_Condi = False
         End If
 
@@ -137,7 +136,7 @@ BEGIN  " & str & " END ELSE BEGIN DELETE FROM TblStockOpn
         End If
         'Dim CtrBlcAmt As Double = ChangeNumber(txtBalance.Text)
 
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             Dim Ct_msg As String = "(" & LoginCashAccount & ") မှထွက်ပြီးဖြစ်ပါသည်။"
             Dim Sq As String = "Update TblLogin Set LogInStd = 0 where rKey = '" & RegKey & "' and UserName = N'" & LoginUser & "';"
             Sq = Sq & "Update TblAccount Set LogInStd_79 = '0' Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "';"

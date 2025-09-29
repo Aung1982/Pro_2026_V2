@@ -16,16 +16,9 @@ Public Class frmServices
     Private Sub LoadUnit()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select DISTINCT UName From TblStock Where UName <>'' and UName IS NOT NULL", conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
-            da.Fill(ds, "A")
-        End If
-
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)

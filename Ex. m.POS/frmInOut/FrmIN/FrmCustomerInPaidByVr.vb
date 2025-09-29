@@ -108,17 +108,10 @@ Public Class FrmCustomerInPaidByVr
         Try
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "c" Then
-                Dim sLite As String = "Select  AID,CName,PhNo,Address From TblCProfile Where  AID = '" & aid & "'"
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(sLite, con_off)
-                da.Fill(ds, "A")
-            Else
-                Dim sLite As String = "Select Top(100) AID,CName,PhNo,Address From TblCProfile Where AID = '" & aid & "'"
-                Dim da As SqlDataAdapter
+            Dim sLite As String = "Select Top(100) AID,CName,PhNo,Address From TblCProfile Where AID = '" & aid & "'"
+            Dim da As SqlDataAdapter
                 da = New SqlDataAdapter(sLite, conn)
                 da.Fill(ds, "A")
-            End If
             If ds.Tables("A").Rows().Count > 0 Then
                 Rtn(0) = ds.Tables("A").Rows(0).Item("PhNo").ToString
                 Rtn(1) = ds.Tables("A").Rows(0).Item("Address").ToString

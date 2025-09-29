@@ -17,17 +17,9 @@ Public Class FrmAddServices
         If CboName.Text <> "" Then
             Dim ds As New DataSet
             ds = New DataSet()
-
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Top(1) UName,Price From TblServices Where SName = N'" & CboName.Text & "'", conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select UName,Price From TblServices Where SName = '" & CboName.Text & "' LIMIT 1", con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select UName,Price From TblServices Where SName = '" & CboName.Text & "' LIMIT 1", con_off)
-                da.Fill(ds, "A")
-            End If
-
             If ds.Tables("A").Rows().Count > 0 Then
                 txtPrice.Text = ds.Tables("A").Rows(0).Item("Price")
                 cboUnit.Text = ds.Tables("A").Rows(0).Item("UName").ToString

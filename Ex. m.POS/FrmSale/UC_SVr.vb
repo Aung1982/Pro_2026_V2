@@ -936,7 +936,7 @@ Public Class UC_SVr
             dt_Cgn.Columns.Add("rKey", GetType(String))
 
             '====================
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 'Dim StUpdSqLiteOth As String = ""
                 Dim DefAmt As Double = 0
                 Dim ExSq As String = ""

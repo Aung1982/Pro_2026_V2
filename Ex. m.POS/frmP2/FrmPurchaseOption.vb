@@ -38,6 +38,10 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub btnCrdSale_Click(sender As Object, e As EventArgs) Handles btnCrdSale.Click
+        If isAppInRealWorkflow = False Then
+            MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+            Exit Sub
+        End If
         Me.Close()
         If UC_P2.dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
@@ -65,6 +69,10 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub btnBank_Click(sender As Object, e As EventArgs) Handles btnBank.Click
+        If isAppInRealWorkflow = False Then
+            MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Bank ဖြင့် သွင်းမရပါ။")
+            Exit Sub
+        End If
         Me.Close()
         UCP2.CashByBank(True)
     End Sub

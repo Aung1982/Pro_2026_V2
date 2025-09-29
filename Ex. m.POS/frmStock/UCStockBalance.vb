@@ -83,18 +83,9 @@ Public Class UCStockBalance
     Private Sub UCRtnEdit_Load(sender As Object, e As EventArgs) Handles Me.Load
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Store From TblStore", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            da.Fill(ds, "A")
-        End If
-        'Dim R As DataRow = ds.Tables("A").NewRow
-        'R("Store") = ""
-        'ds.Tables("A").Rows.InsertAt(R, 0)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
+        da.Fill(ds, "A")
 
         DataGridView1.Location = New Point(1, 134)
         DataGridView1.Width = 1091
@@ -394,16 +385,9 @@ Public Class UCStockBalance
         'End If
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Barcode From TblStock " & qy & " Group By Barcode", conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & "  Group By Barcode", con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & "  Group By Barcode", con_off)
-            da.Fill(ds, "A")
-        End If
-
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Barcode") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -420,16 +404,9 @@ Public Class UCStockBalance
             Case "အမျိုးအစား"
                 Dim ds As New DataSet
                 ds = New DataSet()
-                If SrvCloud = "f" Then
-                    Dim da As SqlDataAdapter
-                    da = New SqlDataAdapter("Select DISTINCT Catg From TblStock Where Catg <>'' and Catg IS NOT NULL", conn)
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
                     da.Fill(ds, "A")
-                Else
-                    Dim da As SQLiteDataAdapter
-                    da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
-                    da.Fill(ds, "A")
-                End If
-
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("Catg") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
@@ -441,16 +418,9 @@ Public Class UCStockBalance
             Case "နေရာ"
                 Dim ds As New DataSet
                 ds = New DataSet()
-                If SrvCloud = "f" Then
-                    Dim da As SqlDataAdapter
-                    da = New SqlDataAdapter("Select Store From TblStore", conn)
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
                     da.Fill(ds, "A")
-                Else
-                    Dim da As SQLiteDataAdapter
-                    da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-                    da.Fill(ds, "A")
-                End If
-
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("Store") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
@@ -459,28 +429,13 @@ Public Class UCStockBalance
                 CboSerch.DisplayMember = "Store"
 
             Case "အမည်"
-                Dim qy As String = ""
-                Dim qyLite As String = ""
-                'If LoginAdmin = True And cboStore.Text <> "" Then
-                '    qy = " Where Store = N'" & cboStore.Text & "'"
-                '    qyLite = " Where Store = '" & cboStore.Text & "'"
-                'Else
-                qy = " Where Store = N'" & LoginStore & "'"
-                qyLite = " Where Store = '" & LoginStore & "'"
-                'End If
-
+                Dim qy As String = " Where Store = N'" & LoginStore & "'"
+                Dim qyLite As String = " Where Store = '" & LoginStore & "'"
                 Dim ds As New DataSet
                 ds = New DataSet()
-                If SrvCloud = "f" Then
-                    Dim da As SqlDataAdapter
-                    da = New SqlDataAdapter("Select StockName From TblStock " & qy & " Group By StockName", conn)
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select StockName From TblStock " & qyLite & " Group By StockName", con_off)
                     da.Fill(ds, "A")
-                Else
-                    Dim da As SQLiteDataAdapter
-                    da = New SQLiteDataAdapter("Select StockName From TblStock " & qyLite & " Group By StockName", con_off)
-                    da.Fill(ds, "A")
-                End If
-
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("StockName") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
@@ -499,59 +454,25 @@ Public Class UCStockBalance
             Case "အမျိုးအစား"
                 Dim ds As New DataSet
                 ds = New DataSet()
-                If SrvCloud = "f" Then
-                    Dim da As SqlDataAdapter
-                    da = New SqlDataAdapter("Select DISTINCT Catg From TblStock Where Catg <>'' and Catg IS NOT NULL", conn)
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
                     da.Fill(ds, "A")
-                Else
-                    Dim da As SQLiteDataAdapter
-                    da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
-                    da.Fill(ds, "A")
-                End If
-
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("Catg") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 CboBlcSerch.DataSource = ds.Tables("A")
                 CboBlcSerch.DisplayMember = "Catg"
             'Case "နေရာ"
-            '    Dim ds As New DataSet
-            '    ds = New DataSet()
-            '    If SrvCloud = "f" Then
-            '        Dim da As SqlDataAdapter
-            '        da = New SqlDataAdapter("Select Store From TblStore", conn)
-            '        da.Fill(ds, "A")
-            '    Else
-            '        Dim da As SQLiteDataAdapter
-            '        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            '        da.Fill(ds, "A")
-            '    End If
-
-            '    Dim R As DataRow = ds.Tables("A").NewRow
-            '    R("Store") = ""
-            '    ds.Tables("A").Rows.InsertAt(R, 0)
-
-            '    CboSerch.DataSource = ds.Tables("A")
-            '    CboSerch.DisplayMember = "Store"
 
             Case "အမည်"
-                Dim qy As String = ""
-                Dim qyLite As String = ""
-                qy = " Where Store = N'" & LoginStore & "'"
-                qyLite = " Where Store = '" & LoginStore & "'"
+                Dim qy As String = " Where Store = N'" & LoginStore & "'"
+                Dim qyLite As String = " Where Store = '" & LoginStore & "'"
 
                 Dim ds As New DataSet
                 ds = New DataSet()
-                If SrvCloud = "f" Then
-                    Dim da As SqlDataAdapter
-                    da = New SqlDataAdapter("Select StockName From TblStock " & qy & " Group By StockName", conn)
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select StockName From TblStock " & qyLite & " Group By StockName", con_off)
                     da.Fill(ds, "A")
-                Else
-                    Dim da As SQLiteDataAdapter
-                    da = New SQLiteDataAdapter("Select StockName From TblStock " & qyLite & " Group By StockName", con_off)
-                    da.Fill(ds, "A")
-                End If
-
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("StockName") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
@@ -828,11 +749,9 @@ Public Class UCStockBalance
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DoStkAdj", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     exq_l = responseDictnew("exq_l").ToString
-                    If SrvCloud = "c" Then CreateTBL_Off(exq_l)
-
+                    CreateTBL_Off(exq_l)
                     Dgv_StkAdj.DataSource = Nothing
                     Me.Cursor = Cursors.Arrow
                 End If

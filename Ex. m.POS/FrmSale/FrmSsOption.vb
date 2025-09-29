@@ -273,7 +273,7 @@ Public Class FrmSsOption
                     gPPrice = GetDataFromApi("http://150.95.89.109:8090/api/Sale/GetP_Price_For_Conversion/" & .Item("BCode").ToString & "/" & .Item("Store").ToString & "/" & RegKey)
                 End If
 
-                'If Intr_Condi = True Or SrvCloud = "f" Then
+                'If Intr_Condi = True  Then
                 '    asdasd
                 '    Get_PPrice = UC_Sale.GetPPrice_Exp(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, .Item("ExpDate").ToString)
                 'Else

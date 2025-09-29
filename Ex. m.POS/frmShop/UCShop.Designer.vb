@@ -37,9 +37,7 @@ Partial Class UCShop
         Me.cboCashAccount = New System.Windows.Forms.ComboBox()
         Me.CboUName = New System.Windows.Forms.ComboBox()
         Me.lblExpAmt = New System.Windows.Forms.Label()
-        Me.btnChat = New System.Windows.Forms.Button()
         Me.btnNoti = New System.Windows.Forms.Button()
-        Me.lblChatPlus = New System.Windows.Forms.Label()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.lblRegPhNo = New System.Windows.Forms.Label()
@@ -61,10 +59,11 @@ Partial Class UCShop
         Me.lblNotiPlus.BackColor = System.Drawing.Color.Red
         Me.lblNotiPlus.Font = New System.Drawing.Font("Pyidaungsu", 6.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblNotiPlus.ForeColor = System.Drawing.Color.White
-        Me.lblNotiPlus.Location = New System.Drawing.Point(1034, 26)
+        Me.lblNotiPlus.Location = New System.Drawing.Point(1023, 248)
         Me.lblNotiPlus.Name = "lblNotiPlus"
         Me.lblNotiPlus.Size = New System.Drawing.Size(0, 16)
         Me.lblNotiPlus.TabIndex = 3296
+        Me.lblNotiPlus.Visible = False
         '
         'lblOther
         '
@@ -243,22 +242,6 @@ Partial Class UCShop
         Me.lblExpAmt.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.lblExpAmt.Visible = False
         '
-        'btnChat
-        '
-        Me.btnChat.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnChat.BackColor = System.Drawing.Color.White
-        Me.btnChat.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnChat.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnChat.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnChat.ForeColor = System.Drawing.Color.White
-        Me.btnChat.Location = New System.Drawing.Point(893, 149)
-        Me.btnChat.Name = "btnChat"
-        Me.btnChat.Size = New System.Drawing.Size(45, 40)
-        Me.btnChat.TabIndex = 3294
-        Me.btnChat.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnChat.UseVisualStyleBackColor = False
-        Me.btnChat.Visible = False
-        '
         'btnNoti
         '
         Me.btnNoti.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -267,25 +250,13 @@ Partial Class UCShop
         Me.btnNoti.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnNoti.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnNoti.ForeColor = System.Drawing.Color.White
-        Me.btnNoti.Location = New System.Drawing.Point(1012, 26)
+        Me.btnNoti.Location = New System.Drawing.Point(1001, 248)
         Me.btnNoti.Name = "btnNoti"
         Me.btnNoti.Size = New System.Drawing.Size(35, 43)
         Me.btnNoti.TabIndex = 3295
         Me.btnNoti.TextAlign = System.Drawing.ContentAlignment.BottomCenter
         Me.btnNoti.UseVisualStyleBackColor = False
-        '
-        'lblChatPlus
-        '
-        Me.lblChatPlus.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblChatPlus.AutoSize = True
-        Me.lblChatPlus.BackColor = System.Drawing.Color.Red
-        Me.lblChatPlus.Font = New System.Drawing.Font("Pyidaungsu", 6.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblChatPlus.ForeColor = System.Drawing.Color.White
-        Me.lblChatPlus.Location = New System.Drawing.Point(921, 146)
-        Me.lblChatPlus.Name = "lblChatPlus"
-        Me.lblChatPlus.Size = New System.Drawing.Size(0, 16)
-        Me.lblChatPlus.TabIndex = 3397
-        Me.lblChatPlus.Visible = False
+        Me.btnNoti.Visible = False
         '
         'BackgroundWorker1
         '
@@ -324,10 +295,11 @@ Partial Class UCShop
         Me.Label2.BackColor = System.Drawing.Color.Red
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 6.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.White
-        Me.Label2.Location = New System.Drawing.Point(938, 23)
+        Me.Label2.Location = New System.Drawing.Point(927, 245)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(0, 16)
         Me.Label2.TabIndex = 3406
+        Me.Label2.Visible = False
         '
         'btnChat2
         '
@@ -337,12 +309,13 @@ Partial Class UCShop
         Me.btnChat2.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnChat2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnChat2.ForeColor = System.Drawing.Color.White
-        Me.btnChat2.Location = New System.Drawing.Point(906, 27)
+        Me.btnChat2.Location = New System.Drawing.Point(895, 249)
         Me.btnChat2.Name = "btnChat2"
         Me.btnChat2.Size = New System.Drawing.Size(46, 40)
         Me.btnChat2.TabIndex = 3405
         Me.btnChat2.TextAlign = System.Drawing.ContentAlignment.BottomCenter
         Me.btnChat2.UseVisualStyleBackColor = False
+        Me.btnChat2.Visible = False
         '
         'Panel2
         '
@@ -392,16 +365,16 @@ Partial Class UCShop
         '
         'btnStarting
         '
-        Me.btnStarting.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStarting.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.btnStarting.BackColor = System.Drawing.Color.Red
         Me.btnStarting.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnStarting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnStarting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnStarting.ForeColor = System.Drawing.Color.Yellow
-        Me.btnStarting.Location = New System.Drawing.Point(170, 80)
+        Me.btnStarting.Location = New System.Drawing.Point(393, 558)
         Me.btnStarting.Name = "btnStarting"
-        Me.btnStarting.Size = New System.Drawing.Size(212, 146)
+        Me.btnStarting.Size = New System.Drawing.Size(390, 51)
         Me.btnStarting.TabIndex = 3418
-        Me.btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ရန်"
+        Me.btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်"
         Me.btnStarting.UseVisualStyleBackColor = False
         '
         'Panel3
@@ -446,7 +419,6 @@ Partial Class UCShop
         Me.Controls.Add(Me.lblRegPhNo)
         Me.Controls.Add(Me.lblNotiPlus)
         Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.lblChatPlus)
         Me.Controls.Add(Me.lblExpAmt)
         Me.Controls.Add(Me.CboUName)
         Me.Controls.Add(Me.cboCashAccount)
@@ -462,7 +434,6 @@ Partial Class UCShop
         Me.Controls.Add(Me.cboStore)
         Me.Controls.Add(Me.lblOther)
         Me.Controls.Add(Me.btnNoti)
-        Me.Controls.Add(Me.btnChat)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCShop"
@@ -471,7 +442,6 @@ Partial Class UCShop
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents btnChat As Button
     Friend WithEvents btnNoti As Button
     Friend WithEvents lblNotiPlus As Label
     Friend WithEvents lblOther As Label
@@ -488,7 +458,6 @@ Partial Class UCShop
     Friend WithEvents cboCashAccount As ComboBox
     Friend WithEvents CboUName As ComboBox
     Friend WithEvents lblExpAmt As Label
-    Friend WithEvents lblChatPlus As Label
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
     Friend WithEvents Label1 As Label
     Friend WithEvents lblRegPhNo As Label

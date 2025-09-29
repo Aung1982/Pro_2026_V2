@@ -51,24 +51,10 @@ Public Class UCSet_USrAcc
     End Sub
 
     Private Sub UCSet_USrAcc_Load(sender As Object, e As EventArgs) Handles Me.Load
-        If SrvCloud = "f" Then
-            'PictureBox7.Visible = False
-            Button4.Visible = True
-
-            MenuStrip1.Items.Clear()
-            MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-            MenuStrip1.Items.Add("ခွင့်ပြု ဆိုင်/ဂိုထောင် သတ်မှတ်ရန်", Nothing, New EventHandler(AddressOf Define_Store))
-            MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-            MenuStrip1.Hide()
-        Else
-            MenuStrip1.Items.Clear()
-            MenuStrip1.Items.Add("ခွင့်ပြု ဆိုင်/ဂိုထောင် သတ်မှတ်ရန်", Nothing, New EventHandler(AddressOf Define_Store))
-            MenuStrip1.Hide()
-            Button4.Visible = False
-        End If
-        'Dgv_Sale = Me.DgvCust
-        'DesignDGV(Dgv_Sale)
-        'AddHandler Dgv_Sale.MouseClick, AddressOf Dgv_Sale_MouseClick
+        MenuStrip1.Items.Clear()
+        MenuStrip1.Items.Add("ခွင့်ပြု ဆိုင်/ဂိုထောင် သတ်မှတ်ရန်", Nothing, New EventHandler(AddressOf Define_Store))
+        MenuStrip1.Hide()
+        Button4.Visible = False
     End Sub
     Private Sub Define_Store()
         MenuStrip1.Hide()

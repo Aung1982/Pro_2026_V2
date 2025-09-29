@@ -11,15 +11,9 @@ Public Class FrmCustomerInList
         Dim dt As DataTable
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select  " & sq & v1, conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
+        Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select  " & sq & v1, con_off)
-            da.Fill(ds, "A")
-        End If
+        da.Fill(ds, "A")
         'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
@@ -58,11 +52,7 @@ Public Class FrmCustomerInList
                 End Select
                 Dim odr As String = " order by CName"
                 If isDeli Then odr = " order by DName"
-                If SrvCloud = "f" Then
-                    LoadCustomer(" Where " & fit & " like '%" & txtSCName.Text & "%'" & odr)
-                Else
-                    LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & odr)
-                End If
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & odr)
             Else
                 LoadCustomer("")
             End If
@@ -118,17 +108,9 @@ Public Class FrmCustomerInList
                     DGV_AllList.Rows(0).Selected = True
                 End If
             Case Keys.Enter
-                'TblDProfile   AID,DName, PhNo, Address, OAmt, Town, rKey
-                Dim cAID As String = ""
-                If SrvCloud = "f" Then
-                    Dim sq As String = "Select Top(1) AID From TblCProfile Where CName = N'" & txtSCName.Text & "'"
-                    If isDeli Then sq = "Select Top(1) AID From TblDProfile Where DName = N'" & txtSCName.Text & "'"
-                    cAID = GetID_to_String(sq)
-                Else
-                    Dim sq As String = "Select Top(1) AID From TblCProfile Where CName = '" & txtSCName.Text & "' LIMIT 1"
-                    If isDeli Then sq = "Select Top(1) AID From TblDProfile Where DName = '" & txtSCName.Text & "' LIMIT 1"
-                    cAID = GetID_to_String_off(sq)
-                End If
+                Dim sq As String = "Select Top(1) AID From TblCProfile Where CName = '" & txtSCName.Text & "' LIMIT 1"
+                If isDeli Then sq = "Select Top(1) AID From TblDProfile Where DName = '" & txtSCName.Text & "' LIMIT 1"
+                Dim cAID As String = GetID_to_String_off(sq)
 
                 If cAID <> "" Then
                     FrmCustomerIn.CName = txtSCName.Text

@@ -53,7 +53,7 @@ Public Class FrmAddStore
             If Intr_Condi = True Then TblName = TblName & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
             If CreateTBL(TblName) = True Then
                 If Sq_Lite <> "" Then
-                    If SrvCloud = "c" Then CreateTBL_Off(Sq_Lite)
+                    CreateTBL_Off(Sq_Lite)
                     AllStoreLoad()
                 End If
                 txtStore.Text = ""

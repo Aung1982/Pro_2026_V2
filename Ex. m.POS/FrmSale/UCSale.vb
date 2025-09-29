@@ -128,16 +128,9 @@ Public Class UCSale
     Private Sub LoadSrvName()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select SName From TblServices Group By SName", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
+        Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
-            da.Fill(ds, "A")
-        End If
-
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("SName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -147,26 +140,15 @@ Public Class UCSale
     End Sub
     Public Sub LoadSaleSetting()
         CtrlAdd()
-        If SrvCloud = "f" Then
+        If Intr_Condi = True Then
             If ps_Sale = 0 Then
                 txtBarCode.Enabled = False
                 MsgBox("Not Allowed!")
             Else
                 txtBarCode.Enabled = True
             End If
-        Else
-            If Intr_Condi = True Then
-                If ps_Sale = 0 Then
-                    txtBarCode.Enabled = False
-                    MsgBox("Not Allowed!")
-                Else
-                    'GetStockUpdateApi()
-                    txtBarCode.Enabled = True
-                End If
-            End If
         End If
         LoadQtyChk()
-
         LoadSrvName()
         SDgv.Columns(10).Visible = False
         Dgv_Upper.Columns(10).Visible = False
@@ -548,7 +530,7 @@ Public Class UCSale
             Case Keys.F4
                 FrmAddServices.ShowDialog()
             Case Keys.F6
-                If Intr_Condi = True Or SrvCloud = "f" Then
+                If Intr_Condi = True Then
                     If is_Delivery = 1 Then
                         If CustID <> 0 Then
                             DeliSale()
@@ -575,19 +557,13 @@ Public Class UCSale
             Case Keys.F7
                 CustSale()
             Case Keys.F8
-                If Intr_Condi = True Or SrvCloud = "f" Then
+                If Intr_Condi = True Then
                     Dim CName As String = ""
                     If CustID <> 0 Then
                         Dim ds As New DataSet
-                        If SrvCloud = "f" Then
-                            Dim da As SqlDataAdapter
-                            da = New SqlDataAdapter("Select Top(1) CName From TblCProfile Where AID = '" & CustID & "'", conn)
+                        Dim da As SQLiteDataAdapter
+                        da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
                             da.Fill(ds, "E")
-                        Else
-                            Dim da As SQLiteDataAdapter
-                            da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
-                            da.Fill(ds, "E")
-                        End If
                         If ds.Tables("E").Rows.Count > 0 Then
                             CName = ds.Tables("E").Rows(0).Item("CName").ToString
                         End If
@@ -608,20 +584,13 @@ Public Class UCSale
                 End If
 
             Case Keys.F9
-                If Intr_Condi = True Or SrvCloud = "f" Then
+                If Intr_Condi = True Then
                     Dim CName As String = ""
                     If CustID <> 0 Then
                         Dim ds As New DataSet
-                        If SrvCloud = "f" Then
-                            Dim da As SqlDataAdapter
-                            da = New SqlDataAdapter("Select Top(1) CName From TblCProfile Where AID = '" & CustID & "'", conn)
+                        Dim da As SQLiteDataAdapter
+                        da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
                             da.Fill(ds, "E")
-                        Else
-                            Dim da As SQLiteDataAdapter
-                            da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
-                            da.Fill(ds, "E")
-                        End If
-
                         If ds.Tables("E").Rows.Count > 0 Then
                             CName = ds.Tables("E").Rows(0).Item("CName").ToString
                         End If
@@ -634,12 +603,7 @@ Public Class UCSale
                         If CustID <> 0 Then
                             lbl_CustomerName.Text = CustName
                             Btn_New.BackgroundImage = img_Sale_CAdd
-                            If SrvCloud = "f" Then
-                                CName = GetID_to_String("Select Top(1) CName From TblCProfile Where AID = '" & CustID & "'")
-                            Else
-                                CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
-                            End If
-
+                            CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
                         Else
                             MsgBox("ဝယ်သူမရွေးချယ်ထားပါ။")
                             Exit Sub
@@ -714,7 +678,7 @@ Public Class UCSale
             'Dim ds As New DataSet
             'ds = New DataSet()
             Dim dt As DataTable
-            If SrvCloud = "c" And Intr_Condi = False Then
+            If Intr_Condi = False Then
                 'ဒီ Internet မရတဲ့ အခြေအနေကို နောက်မှ လုပ်မယ်
             Else
                 'Dim strQuery As String = " Where S.Barcode = N'" & txtBarCode.Text & "' and S.Store = N'" & LoginStore & "'"
@@ -1373,15 +1337,9 @@ Public Class UCSale
         Dim dt As DataTable
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Top(1) CName,PhNo,Address,Town,Division From TblCProfile Where AID = '" & CustID & "'", conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select  CName,PhNo,Address,Town,Division From TblCProfile  Where AID = '" & CustID & "' LIMIT 1", con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select  CName,PhNo,Address,Town,Division From TblCProfile  Where AID = '" & CustID & "' LIMIT 1", con_off)
-            da.Fill(ds, "A")
-        End If
         'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
@@ -1406,7 +1364,7 @@ Public Class UCSale
             Exit Sub
         End If
         '############
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             Dim dt As New DataTable()
             dt.Columns.Add("Barcode", GetType(String))
             dt.Columns.Add("Qty", GetType(Double))
@@ -1506,7 +1464,7 @@ Public Class UCSale
         End If
         'Check Stk
         If Odr = 1 Then
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 Dim dt As New DataTable()
                 dt.Columns.Add("Barcode", GetType(String))
                 dt.Columns.Add("Qty", GetType(Double))
@@ -1605,7 +1563,7 @@ Public Class UCSale
         dt_Exp.Columns.Add("ExpDate", GetType(String))
         '===========================================
         If is_StockQtyNoSale = False Then
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 Dim dt As New DataTable()
                 dt.Columns.Add("Barcode", GetType(String))
                 dt.Columns.Add("Qty", GetType(Double))
@@ -1803,7 +1761,7 @@ Public Class UCSale
         'dt_Exp.Columns.Add("rKey", GetType(String))
         'dt_Exp.Columns.Add("ExpDate", GetType(String))
         If is_StockQtyNoSale = False Then
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 Dim dt As New DataTable()
                 dt.Columns.Add("Barcode", GetType(String))
                 dt.Columns.Add("Qty", GetType(Double))
@@ -1895,7 +1853,7 @@ Public Class UCSale
                           "') and UPPER(Store) = UPPER('" & .Item("Store").ToString & "') and CrStd = '" & .Item("CrStd") & "';"
                 End With
             Next
-            If SqLite_Sq <> "" And SrvCloud = "c" Then CreateTBL_Off(SqLite_Sq)
+            If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
             MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
             SDgv.Rows.Clear()
             dt_Src.Rows.Clear()
@@ -2026,7 +1984,7 @@ Public Class UCSale
             'Dim std As Boolean = CheckPRtnExpireReduce(M_, dt_Exp, sale_Exp)
             'If std Then
             If CreateTBL(M_) = True Then
-                If SqLite_Sq <> "" And SrvCloud = "c" Then CreateTBL_Off(SqLite_Sq)
+                If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
                 MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
                 SDgv.Rows.Clear()
                 dt_Src.Rows.Clear()
@@ -2151,7 +2109,7 @@ Public Class UCSale
         Dim StVr As Integer = 1
         Dim Pre_ As String = ""
         Try
-            If i_Std = 1 Or SrvCloud = "f" Then
+            If i_Std = 1 Then
                 Dim a As String = "Select Top(1) StartNum,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblStore  Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
                 Dim get2() As String = GetString_to_2Val(a)
                 StVr = ChangeNumber(get2(0)) + 1
@@ -2273,7 +2231,7 @@ Public Class UCSale
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
                         ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String)
         Try
-            If IsConnectedToInternet() = False And SrvCloud = "c" And Intr_Condi = True Then
+            If IsConnectedToInternet() = False And Intr_Condi = True Then
                 Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းလုပ်မည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 Select Case result
                     Case DialogResult.Yes
@@ -2422,13 +2380,11 @@ Public Class UCSale
                         M_ = M_ & .Item("StockName").ToString & "','" & .Item("oPrice") & "',N'" & .Item("pUName").ToString & "','" & RegKey & "') End;"
 
                         'ToSave SQLite
-                        If SrvCloud = "c" Then
-                            Dim Std As String = GetID_to_String_off("SELECT SName FROM TblServices  WHERE UPPER(SName )= UPPER('" &
-                                                                .Item("StockName").ToString & "') LIMIT 1")
-                            If Std = "" Then
-                                Sqlite_Qry = Sqlite_Qry & "INSERT INTO TblServices (SName,Price,UName) values ('" &
+                        Dim Std As String = GetID_to_String_off("SELECT SName FROM TblServices  WHERE UPPER(SName )= UPPER('" &
+                                                       .Item("StockName").ToString & "') LIMIT 1")
+                        If Std = "" Then
+                            Sqlite_Qry = Sqlite_Qry & "INSERT INTO TblServices (SName,Price,UName) values ('" &
                                 .Item("StockName").ToString & "','" & .Item("oPrice").ToString & "','" & .Item("pUName").ToString & "');"
-                            End If
                         End If
                         SrvStd = True
                     End If
@@ -2469,31 +2425,23 @@ Public Class UCSale
             Online_Sale = Online_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Offline_Sale = Offline_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Dim CompleteStd As Boolean = False
-            If SrvCloud = "f" Then
-                CompleteStd = DoSaleProcedure(Online_Sale, P_Vr(3), sale_Consig, dt_Consign, dt_Exp, sale_Exp)
-            Else
-                Select Case SaleType
-                    Case 1
-                        CompleteStd = DoSaleProcedure(Online_Sale, P_Vr(3), sale_Consig, dt_Consign, dt_Exp, sale_Exp)
-                    Case 2
-                        Dim SqLiteSave As String = "INSERT INTO TblOffSale (IDate,SvData,SvData2,VrNo) values ('" & Today.Date & "',""" & Offline_Sale & """,""" & Offline_Sale2 & """,'" & P_Vr(3) & "')"
-                        CompleteStd = CreateTBL_Off(SqLiteSave)
-                    Case 3
-                        Exit Sub
-                End Select
-            End If
+            Select Case SaleType
+                Case 1
+                    CompleteStd = DoSaleProcedure(Online_Sale, P_Vr(3), sale_Consig, dt_Consign, dt_Exp, sale_Exp)
+                Case 2
+                    Dim SqLiteSave As String = "INSERT INTO TblOffSale (IDate,SvData,SvData2,VrNo) values ('" & Today.Date & "',""" & Offline_Sale & """,""" & Offline_Sale2 & """,'" & P_Vr(3) & "')"
+                    CompleteStd = CreateTBL_Off(SqLiteSave)
+                Case 3
+                    Exit Sub
+            End Select
             'When online sale false to off sale
-            If SaleType = 1 And CompleteStd = False And SrvCloud = "c" Then
+            If SaleType = 1 And CompleteStd = False Then
                 Dim SqLiteSave As String = "INSERT INTO TblOffSale (IDate,SvData,SvData2,VrNo) values ('" & Today.Date & "',""" & Offline_Sale & """,""" & Offline_Sale2 & """,'" & P_Vr(3) & "')"
                 CompleteStd = CreateTBL_Off(SqLiteSave)
             End If
             'end 
             If CompleteStd = True Then
-                If SrvCloud = "c" Then
-                    If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
-                    'If Intr_Condi = True Then GetStockUpdateApi() 'ဒီ Function ကို ပြင်ရန်
-                End If
-
+                If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
                 If Prt = True Then
                     AddToVrDGV()
                     Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
@@ -2530,7 +2478,7 @@ Public Class UCSale
                     LoadSrvName()
                 End If
 
-                If SaleType = 1 And SrvCloud = "c" Then
+                If SaleType = 1 Then
                     If SrvLogin = False Then
                         Dim ChkInt As String = ChkLoginUserStd()
                         If ChkInt <> "" Then
@@ -2862,11 +2810,7 @@ Public Class UCSale
     Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarCode.TextChanged
         If txtBarCode.Text <> "" Then
             Panel3.Visible = True
-            If SrvCloud = "f" Then
-                Find_List("Barcode like N'" & txtBarCode.Text & "%' and Store = N'" & LoginStore & "'  order by Barcode")
-            Else
-                Find_List("UPPER(Barcode) like UPPER('" & txtBarCode.Text & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
-            End If
+            Find_List("UPPER(Barcode) like UPPER('" & txtBarCode.Text & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
         Else
             Panel3.Visible = False
         End If
@@ -2876,16 +2820,9 @@ Public Class UCSale
             DataGridView2.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Top(100) * From TblStock Where " & v1, conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select * From TblStock Where " & v1 & " LIMIT 100", con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select * From TblStock Where " & v1 & " LIMIT 100", con_off)
-                da.Fill(ds, "A")
-            End If
-
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView2.Rows.Add()
@@ -2936,7 +2873,7 @@ Public Class UCSale
             Exit Sub
         End If
 
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             If CustID <> 0 Then
                 With FrmSaleCustomer
                     .txtVNo.Text = ""

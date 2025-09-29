@@ -71,7 +71,7 @@ Public Class FrmCashierPwd
     End Sub
     Private Sub Login()
         Dim AID As Integer = 0
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             AID = loadPermission(Usr_, txtPwd.Text)
         Else
             AID = loadPermission_off(Usr_, txtPwd.Text)
@@ -103,7 +103,7 @@ Public Class FrmCashierPwd
 
         'Save 
         Dim Std As Boolean
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             If responseDict("std") = 0 Then
                 Std = True
             End If
@@ -119,7 +119,7 @@ Public Class FrmCashierPwd
             LoginDate = txtDate.Text
             LoginCashAccount = CashAc_
             LoginStVrNo = txtPrDefine.Text
-            If SrvCloud = "c" And SqlCopyRun = False And Intr_Condi = True Then
+            If SqlCopyRun = False And Intr_Condi = True Then
                 If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
                     Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore)
                 Else

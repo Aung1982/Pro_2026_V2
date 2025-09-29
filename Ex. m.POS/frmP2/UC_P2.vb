@@ -52,6 +52,7 @@ Public Class UC_P2
     '    End If
     'End Sub
     Private Sub DgvDesign(ByVal dgv As DataGridView)
+
         With dgv
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft10
@@ -95,6 +96,12 @@ Public Class UC_P2
         DgvDesign(DgvColumn)
     End Sub
     Public Sub LoadIni()
+
+        If isAppInRealWorkflow = False Then
+            Dim ARW As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Splesh/ARW_Return/" & RegKey)
+            If ARW = 0 Then isAppInRealWorkflow = True
+        End If
+
         isImei_ = 0
         _PUnit = ""
         _SUnit = ""
@@ -557,13 +564,7 @@ Public Class UC_P2
                 St_Dt = New Date(eYear, eMonth, eDay)
             End If
         End If
-
-        Dim ChkSUnitExits As Integer = 0
-        If SrvCloud = "f" Then
-            ChkSUnitExits = GetString_to_ID("Select Top(1) AID From TblSaleUnit Where sUName = N'" & _SUnit & "'")
-        Else
-            ChkSUnitExits = GetString_to_ID_off("Select AID From TblSaleUnit Where sUName = '" & _SUnit & "' LIMIT 1")
-        End If
+        Dim ChkSUnitExits As Integer = GetString_to_ID_off("Select AID From TblSaleUnit Where sUName = '" & _SUnit & "' LIMIT 1")
         If ChkSUnitExits = 0 Then
             MsgBox("Sale Unit မှားနေပါသည် ပြန်ရွေးပါ။")
             Return False
@@ -571,17 +572,9 @@ Public Class UC_P2
 
         txtBCode.Text = UnUsedRemove(txtBCode.Text)
         cboItemName.Text = UnUsedRemove(cboItemName.Text)
-        Dim ChkPUnitExits As Integer = 0
-        Dim CrySaleItem As Integer = 0
-        If SrvCloud = "f" Then
-            ChkPUnitExits = GetString_to_ID("Select Top(1) AID From TblStock Where UName = N'" & _PUnit & "'")
-            CrySaleItem = GetString_to_ID("Select Top(1) CrStd From TblStock Where Barcode = N'" & txtBCode.Text.Trim &
-                                          "' and Station = N'" & LoginStore & "'")
-        Else
-            ChkPUnitExits = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & _PUnit & "' LIMIT 1")
-            CrySaleItem = GetString_to_ID_off("Select CrStd From TblUnit Where Barcode = '" & txtBCode.Text.Trim &
+        Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & _PUnit & "' LIMIT 1")
+        Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblUnit Where Barcode = '" & txtBCode.Text.Trim &
                                               "' and Station = '" & LoginStore & "' LIMIT 1")
-        End If
         If ChkPUnitExits = 0 Then
             MsgBox("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
             Return False
@@ -714,7 +707,7 @@ Public Class UC_P2
             Exit Sub
         End If
 
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             If CustID <> 0 Then
                 With FrmPurchaseSupplier
                     .txtRemKs.Text = "0"
@@ -758,14 +751,8 @@ Public Class UC_P2
         End If
     End Sub
     Private Function Chk_MMKCur() As Boolean
-        Dim ChkAID As Integer
-        If SrvCloud = "f" Then
-            Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
-            ChkAID = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
-        Else
-            Dim strQuery As String = " Barcode = '" & txtBCode.Text & "' and Store = '" & LoginStore & "'"
-            ChkAID = GetString_to_ID_off("Select  CrStd From TblStock Where " & strQuery & " LIMIT 1")
-        End If
+        Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
+        Dim ChkAID As Integer = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
         If ChkAID > 0 Then
             Return False
         Else
@@ -1016,14 +1003,8 @@ Public Class UC_P2
             If FrmPurchaseOption.ChkConsig.Checked Then
                 Cv = " and isConsign = '1'"
             End If
-
-            If SrvCloud = "f" Then
-                Find_List(" Barcode like N'" & txtBCode.Text & "%' and Store = N'" & LoginStore &
-                          "' and isConversion != '1'" & Cv & "  order by Barcode")
-            Else
-                Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
-                          "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion != '1'" & Cv & " order by Barcode")
-            End If
+            Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
+                   "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion != '1'" & Cv & " order by Barcode")
         Else
             Panel3.Visible = False
         End If
@@ -1034,17 +1015,9 @@ Public Class UC_P2
             Dim q_ As String = ",CASE WHEN CrStd > 0 THEN '" & SelectedCurrency & "' ELSE 'Ks' END AS Cry"
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Top(100) Barcode,StockName,Catg,Store" & q_ & " From TblStock Where " & v1, conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select Barcode,StockName,Catg,Store" & q_ & " From TblStock Where " & v1 & " LIMIT 100", con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select Barcode,StockName,Catg,Store" & q_ & " From TblStock Where " & v1 & " LIMIT 100", con_off)
-                da.Fill(ds, "A")
-            End If
-            'CrStd
-
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView2.Rows.Add()
@@ -1058,10 +1031,8 @@ Public Class UC_P2
                     End With
                 Next
             Else
-                If SrvCloud = "c" Then
-                    If CkDownToSqLite() <> "" Then
-                        MsgBox("Cloud မှ Data များ Local Database အတွင်း Download လုပ်နေသောကြောင့် ခဏစောင့်ပေးပါ။")
-                    End If
+                If CkDownToSqLite() <> "" Then
+                    MsgBox("Cloud မှ Data များ Local Database အတွင်း Download လုပ်နေသောကြောင့် ခဏစောင့်ပေးပါ။")
                 End If
                 Panel3.Visible = False
             End If
@@ -1126,6 +1097,10 @@ Public Class UC_P2
                 End If
                 'FrmSelectBank
             Case Keys.F7
+                If isAppInRealWorkflow = False Then
+                    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+                    Exit Sub
+                End If
                 toCash()
             Case Keys.F3
                 Try
@@ -1188,25 +1163,10 @@ Public Class UC_P2
             Panel3.Visible = False
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                Dim QQ As String = "AID,Barcode,StockName,Catg,Qty,Reorder,UName,Store,CrStd,sUName," &
-                    "SubCatg,BrdnName,SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3," +
-               "Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,FSPrice1,FSPrice2,FSPrice3," +
-            "FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3,"
-                QQ = QQ + "ISNULL((Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode  Order By AID DESC),0) As Price,"
-                QQ = QQ + "ISNULL((Select Top(1) D.FPrice from TblPurchase As D where D.Barcode = S.Barcode  Order By AID DESC),0) As FPrice"
-                Dim qry As String = "Select Top(1) " + QQ + ",isIMEI From TblStock As S Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
-                da = New SqlDataAdapter(qry, conn)
-                da.Fill(ds, "A")
-
-            Else
-                Dim da As SQLiteDataAdapter
-                Dim strQuery As String = " UPPER(Barcode) = UPPER('" & txtBCode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
+            Dim da As SQLiteDataAdapter
+            Dim strQuery As String = " UPPER(Barcode) = UPPER('" & txtBCode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
                 da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery & " LIMIT 1", con_off)
                 da.Fill(ds, "A")
-            End If
-
             If ds.Tables("A").Rows().Count > 0 Then
                 With ds.Tables("A").Rows(0)
                     If .Item("CrStd") > 0 And SelectedCurrency = "" Then
@@ -1265,19 +1225,10 @@ Public Class UC_P2
                             .Rows(3).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu4Price3")
                         End With
                     End If
-
                     If SelectedCurrency <> "" Then
-                        If SrvCloud = "f" Then
-                            txtPPrice.Text = Math.Round(.Item("FPrice"), 2)
-                        Else
-                            txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                        End If
+                        txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
                     Else
-                        If SrvCloud = "f" Then
-                            txtPPrice.Text = Math.Round(.Item("Price"), 2)
-                        Else
-                            txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                        End If
+                        txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
                     End If
                     ItSelected = True
                     _PUnit = .Item("UName")
@@ -1297,10 +1248,8 @@ Public Class UC_P2
                 MsgBox("ကုန်ပစ္စည်းစာရင်းသွင်းထားခြင်းမရှိပါ။")
                 txtBCode.Text = ""
                 txtBCode.Focus()
-
             End If
         Else
-
             txtClrs()
             MsgBox("ကုန်ပစ္စည်းစာရင်းသွင်းထားခြင်းမရှိပါ။")
             txtBCode.Text = ""
@@ -1401,19 +1350,11 @@ Public Class UC_P2
         'Dim dt As DataTable
         Dim rtn() As String
         ReDim rtn(2)
-        If SrvCloud = "f" Then
-            Dim qry As String = "Select Top(1) SName,PhNo,Address" &
-                " from TblSProfile Where AID = '" & CustID & "'"
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(qry, conn)
-            da.Fill(ds, "E")
-        Else
-            Dim qry As String = "Select SName,PhNo,Address" &
+        Dim qry As String = "Select SName,PhNo,Address" &
                 " from TblSProfile Where AID = '" & CustID & "' LIMIT 1"
-            Dim da As SQLiteDataAdapter
+        Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(qry, con_off)
             da.Fill(ds, "E")
-        End If
         If ds.Tables("E").Rows.Count > 0 Then
             rtn(0) = ds.Tables("E").Rows(0).Item("PhNo").ToString
             rtn(1) = ds.Tables("E").Rows(0).Item("Address").ToString
@@ -1529,7 +1470,12 @@ Public Class UC_P2
         Catch ex As Exception
 
         End Try
-        rtn(0) = "p." & LoginDate & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
+        Dim pre As String = "p." & LoginDate & "."
+        If isAppInRealWorkflow = False Then
+            pre = "Opening - "
+        End If
+
+        rtn(0) = pre & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
         rtn(1) = StVr
         Return rtn
     End Function
@@ -1717,12 +1663,12 @@ Public Class UC_P2
             '    End If
             'End If
             'Opening အတွက် TblPurchase မှာ ထည့်ရန်
-            Dim op_clm As String = ""
-            Dim op_dta As String = ""
-            If isAppInRealWorkflow = False Then ' ဆိုင် မဖွင့်သေးဘူးဆိုရင်  isOpening = 1 ဖြစ်မယ် ဖွင့်ပြီးနောက်ပိုင်း 0
-                op_clm = ",isOpening"
-                op_dta = ",(SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
-            End If
+            'Dim op_clm As String = ""
+            'Dim op_dta As String = ""
+            'If isAppInRealWorkflow = False Then ' ဆိုင် မဖွင့်သေးဘူးဆိုရင်  isOpening = 1 ဖြစ်မယ် ဖွင့်ပြီးနောက်ပိုင်း 0
+            '    op_clm = ",isOpening"
+            '    op_dta = ",(SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
+            'End If
 
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
             Dim jsonObjectnew As New JObject()
@@ -1776,6 +1722,7 @@ Public Class UC_P2
             jsonObjectnew("BankAmt") = BankAmt
             jsonObjectnew("Currency_Rate") = Currency_Rate
             jsonObjectnew("Machinetype") = "Pc"
+            jsonObjectnew("isAppInRealWorkflow") = isAppInRealWorkflow
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
             Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
@@ -1801,12 +1748,7 @@ Public Class UC_P2
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveToPurchase", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
-                    If SrvCloud = "c" Then
-                        'If SqLite_Sq <> "" Then SqLiteSave() 'CreateTBL_Off(SqLite_Sq)
-                        'If Intr_Condi = True Then GetStockUpdateApi()
-                    End If
                     If Prt Then
                         AddToVrDGV()
                         Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0)) ', "")
@@ -1824,7 +1766,7 @@ Public Class UC_P2
                     CustName = ""
                     lbl_CustomerName.Text = ""
 
-                    If SrvLogin = False And SrvCloud = "c" Then
+                    If SrvLogin = False Then
                         Dim ChkInt As String = ChkLoginUserStd()
                         If ChkInt <> "" Then
                             If ChkInt = "Internet connection မရပါ။" Then
@@ -1991,15 +1933,9 @@ Public Class UC_P2
             FrmPurchaseInSalePriceShow.DgvRow.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Top(1) pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where sUName = N'" & v1 & "'", conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where sUName = '" & v1 & "' LIMIT 1", con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where sUName = '" & v1 & "' LIMIT 1", con_off)
-                da.Fill(ds, "A")
-            End If
             If ds.Tables("A").Rows().Count > 0 Then
                 With ds.Tables("A").Rows(0)
                     Dim s_ As String = .Item("u1Qty") & " - " & .Item("u1Name")
@@ -2008,7 +1944,6 @@ Public Class UC_P2
                     If .Item("u4Name") <> "" Then s_ = s_ & ", " & .Item("u4Qty") & " - " & .Item("u4Name")
                     sUAID.Text = .Item("sUName").ToString
                     With FrmPurchaseInSalePriceShow.DgvRow
-
                         .Rows.Add()
                         .Rows(0).Cells(0).Value = ds.Tables("A").Rows(0).Item("u1Name")
                         .Rows(0).Height = 38
@@ -2082,6 +2017,10 @@ Public Class UC_P2
         ' MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
     End Function
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
+        If isAppInRealWorkflow = False Then
+            MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+            Exit Sub
+        End If
         Btn_New.BackgroundImage = img_Sale_C
         CustID = 0
         ConsigID = 0

@@ -89,7 +89,7 @@ Public Class FrmSaleCustomer
         Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
         Dim Total As Double = (UCSale.Sale_SubTotal_ + Tax_) - (Discount_)
         txtTotal.Text = Total
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             CashLabelStd()
         Else
             CashLabelStd_off()
@@ -125,7 +125,7 @@ Public Class FrmSaleCustomer
             End If
         End If
         '############
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             Dim dt As New DataTable()
             dt.Columns.Add("Barcode", GetType(String))
             dt.Columns.Add("Qty", GetType(Double))
@@ -336,7 +336,7 @@ Public Class FrmSaleCustomer
         txtFOC.Enabled = False
         isDisKDownAmt = 0
         isDiscountKDownAmt = 0
-        If IsConnectedToInternet() = False And SrvCloud = "c" And Intr_Condi = True Then
+        If IsConnectedToInternet() = False And Intr_Condi = True Then
             Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             Select Case result
                 Case DialogResult.Yes
@@ -359,7 +359,7 @@ Public Class FrmSaleCustomer
         cboBankAcc.DisplayMember = "Account"
         cboBankAcc.Text = "CASH"
 
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             CashLabelStd()
         Else
             CashLabelStd_off()
@@ -388,7 +388,7 @@ Public Class FrmSaleCustomer
             End With
         Next
         UC_Sale.AddingToDgv()
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             CashLabelStd()
         Else
             CashLabelStd_off()
@@ -426,14 +426,14 @@ Public Class FrmSaleCustomer
             End With
         Next
         UC_Sale.AddingToDgv()
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             CashLabelStd()
         Else
             CashLabelStd_off()
         End If
     End Sub
     Private Sub chkPrvAmt_CheckedChanged(sender As Object, e As EventArgs) Handles chkPrvAmt.CheckedChanged
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             CashLabelStd()
         End If
     End Sub

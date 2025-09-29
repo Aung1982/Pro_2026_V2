@@ -40,7 +40,7 @@
         sq = sq & txtStore.Text & "၊ " & txtCatg.Text & "၊ " & cboDoType.Text & ")',N'" & LoginUser & "," & LoginCashAccount & "','" & RegKey & "');"
         If Intr_Condi = True Then updQy = updQy & SqLiteUpdateStock(Str_Sqlite, "TblStockUpd")
         If CreateTBL(updQy & sq) = True Then
-            If SrvCloud = "c" Then CreateTBL_Off(Str_Sqlite)
+            CreateTBL_Off(Str_Sqlite)
             MsgBox("Update Complete")
             Me.Close()
         End If

@@ -80,41 +80,41 @@ Public Class UCPosReport
         Dgv_Expired = Me.DgvExpired
         Dgv_Stock = Me.DGVStock
 
-        Dgv_Expired.Location = New Point(1, 144)
-        Dgv_Expired.Width = 1091
-        Dgv_Expired.Height = 465
+        Dgv_Expired.Location = New Point(1, 126)
+        Dgv_Expired.Width = 1092
+        Dgv_Expired.Height = 483
 
-        DGV_SaleTaxDisTax.Location = New Point(1, 144)
-        DGV_SaleTaxDisTax.Width = 1091
-        DGV_SaleTaxDisTax.Height = 465
+        DGV_SaleTaxDisTax.Location = New Point(1, 126)
+        DGV_SaleTaxDisTax.Width = 1092
+        DGV_SaleTaxDisTax.Height = 483
 
-        Dgv_Purchase.Location = New Point(1, 144)
-        Dgv_Purchase.Width = 1091
-        Dgv_Purchase.Height = 465
+        Dgv_Purchase.Location = New Point(1, 126)
+        Dgv_Purchase.Width = 1092
+        Dgv_Purchase.Height = 483
 
-        Dgv_Sale4.Location = New Point(1, 144)
-        Dgv_Sale4.Width = 1091
-        Dgv_Sale4.Height = 465
+        Dgv_Sale4.Location = New Point(1, 126)
+        Dgv_Sale4.Width = 1092
+        Dgv_Sale4.Height = 483
 
-        Dgv_Sale2.Location = New Point(1, 144)
-        Dgv_Sale2.Width = 1091
-        Dgv_Sale2.Height = 465
+        Dgv_Sale2.Location = New Point(1, 126)
+        Dgv_Sale2.Width = 1092
+        Dgv_Sale2.Height = 483
 
-        Dgv_Sale.Location = New Point(1, 144)
-        Dgv_Sale.Width = 1091
-        Dgv_Sale.Height = 465
+        Dgv_Sale.Location = New Point(1, 126)
+        Dgv_Sale.Width = 1092
+        Dgv_Sale.Height = 483
 
-        Dgv_SaleBSelling.Location = New Point(1, 144)
-        Dgv_SaleBSelling.Width = 1091
-        Dgv_SaleBSelling.Height = 465
+        Dgv_SaleBSelling.Location = New Point(1, 126)
+        Dgv_SaleBSelling.Width = 1092
+        Dgv_SaleBSelling.Height = 483
 
-        Dgv_Deli.Location = New Point(1, 136)
-        Dgv_Deli.Width = 1091
-        Dgv_Deli.Height = 474
+        Dgv_Deli.Location = New Point(1, 126)
+        Dgv_Deli.Width = 1092
+        Dgv_Deli.Height = 483
 
-        Dgv_Stock.Location = New Point(1, 136)
-        Dgv_Stock.Width = 1091
-        Dgv_Stock.Height = 474
+        Dgv_Stock.Location = New Point(1, 126)
+        Dgv_Stock.Width = 1092
+        Dgv_Stock.Height = 483
     End Sub
 
     Public Sub LoadIni()

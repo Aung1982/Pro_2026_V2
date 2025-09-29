@@ -25,17 +25,10 @@ Public Class FrmSelectBarcode
         Try
             Dim ds As New DataSet
             ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            Dim sQy As String = "Select D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D Where sUName = N'" & sUnit & "'"
-            da = New SqlDataAdapter(sQy, conn)
-            da.Fill(ds, "A")
-        Else
             Dim sQy As String = "Select D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D Where sUName = '" & sUnit & "'"
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(sQy, con_off)
             da.Fill(ds, "A")
-        End If
             If ds.Tables("A").Rows().Count > 0 Then
                 With ds.Tables("A").Rows(0)
                     Dim Ou1 As Double = ChangeNumber(.Item("u1Qty").ToString)
@@ -66,33 +59,15 @@ Public Class FrmSelectBarcode
         For i As Integer = 1 To DataGridView2.RowCount - 2
             If DataGridView2.Rows(i).Cells(0).Value.ToString <> "" Then 'And DataGridView2.Rows(i).Cells(1).Value.ToString <> "" And DataGridView2.Rows(i).Cells(2).Value.ToString <> "" Then
                 With DataGridView2.Rows(i)
-                    Dim ckStk As String = ""
-                    If SrvCloud = "f" Then
-                        ckStk = GetID_to_String("Select Top(1) Barcode From TblStock As S Where Barcode = N'" & DataGridView2.Rows(i).Cells(0).Value.ToString & "' and Store = N'" & LoginStore & "'")
-                    Else
-                        ckStk = GetID_to_String_off("Select Barcode From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                    End If
+                    Dim ckStk As String = GetID_to_String_off("Select Barcode From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
                     If ckStk = "" Then
                         MsgBox("Barcode: " & DataGridView2.Rows(i).Cells(0).Value.ToString & "  ကို register လုပ်မရပါ။")
                     Else
-
-                        Dim pUnit As String = ""
-                        Dim SUnit As String = ""
-                        Dim SCatg As String = ""
-                        If SrvCloud = "f" Then
-                            pUnit = GetID_to_String("Select Top(1) UName From TblStock As S Where Barcode = N'" & DataGridView2.Rows(i).Cells(0).Value.ToString & "' and Store = N'" & LoginStore & "'")
-                            SUnit = GetID_to_String("Select Top(1) sUName From TblStock As S Where Barcode = N'" & DataGridView2.Rows(i).Cells(0).Value.ToString & "' and Store = N'" & LoginStore & "'")
-                            SCatg = GetID_to_String("Select Top(1) Catg From TblStock As S Where Barcode = N'" & DataGridView2.Rows(i).Cells(0).Value.ToString & "' and Store = N'" & LoginStore & "'")
-                        Else
-                            pUnit = GetID_to_String_off("Select UName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                            SUnit = GetID_to_String_off("Select sUName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                            SCatg = GetID_to_String_off("Select Catg From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                        End If
-
+                        Dim pUnit As String = GetID_to_String_off("Select UName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
+                        Dim SUnit As String = GetID_to_String_off("Select sUName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
+                        Dim SCatg As String = GetID_to_String_off("Select Catg From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
                         Dim CrStd As Integer = 0
-
                         Dim Rdr As Double = ChangeNumber(.Cells(2).Value.ToString)
-
                         Dim Q1U As Double = ChangeNumber(.Cells(3).Value.ToString)
                         Dim Q2U As Double = ChangeNumber(.Cells(4).Value.ToString)
                         Dim Q3U As Double = ChangeNumber(.Cells(5).Value.ToString)
@@ -210,17 +185,10 @@ Public Class FrmSelectBarcode
                         'Check 
                         Dim ds As New DataSet
                         ds = New DataSet()
-                        If SrvCloud = "f" Then
-                            Dim da As SqlDataAdapter
-                            Dim qry As String = "Select Top(1) CrStd From TblStock As S Where Barcode = N'" & bCode & "' and Store = N'" & LoginStore & "'"
-                            da = New SqlDataAdapter(qry, conn)
-                            da.Fill(ds, "A")
-                        Else
-                            Dim da As SQLiteDataAdapter
-                            Dim strQuery As String = " UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
+                        Dim da As SQLiteDataAdapter
+                        Dim strQuery As String = " UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
                             da = New SQLiteDataAdapter("Select CrStd From TblStock Where " & strQuery & " LIMIT 1", con_off)
                             da.Fill(ds, "A")
-                        End If
                         If ds.Tables("A").Rows().Count > 0 Then
                             With ds.Tables("A").Rows(0)
                                 If .Item("CrStd") <> CrStd Then

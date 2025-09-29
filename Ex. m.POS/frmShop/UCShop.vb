@@ -9,7 +9,7 @@ Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar
 Public Class UCShop
     Public Shared U As UCShop
     Public Shared lbl_NotiPlus As Label
-    Public Shared lbl_ChatPlus As Label
+
     Dim UC_Notif As UCNotification = New UCNotification
     Dim UC_ShopOut As UCShopOut = New UCShopOut
     Public Shared cbo_CashAc As ComboBox
@@ -32,7 +32,7 @@ Public Class UCShop
     Const SWP_SHOWWINDOW = &H40
     Declare Auto Function ShowWindow Lib "User32.dll" (handle As IntPtr, nCmdShow As Integer) As Boolean
     Declare Auto Function IsIconic Lib "User32.dll" (handle As IntPtr) As Boolean
-    Private api_srv As String = "http://150.95.91.28:8010/api/RptData/"
+    'Private api_srv As String = "http://150.95.91.28:8010/api/RptData/"
 
     Public Shared img_LoginFinish As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\succcess.png")
     Private Sub StartOrShowProcess(ByVal strProcessName As String)
@@ -76,29 +76,10 @@ Public Class UCShop
         lan_CloudToLocal = "Cloud database မှ data များကို local database သို့ ထည့်မည်(synchronizing)"
         lan_OfftoCloud = "Excellent Multi POS (offline) data များကို mPOS cloud database သို့ ပြောင်းမည်။"
 
-        'btnOfftoOn.Visible = False
-        If SrvCloud = "f" Then
-            LoginBalance = 0
-            lblExpAmt.Visible = False
-
-            btnChat2.Visible = False
-            btnNoti.Visible = False
-            lblChatPlus.Visible = False
-            lblNotiPlus.Visible = False
-        Else
-            If Intr_Condi = True Then
-                'Off_to_On_Sale_Check()
-                'LoginBalance = GetDataFromApi("http://150.95.89.109:8090/api/Shop/LoginBalanceApi/" & RegKey)
-                'LoginBalance = GetString_to_Double("Select SUM(InAmt- OutAmt) As Blc From TblTopup Where rKey = '" & RegKey & "' Group By rKey")
-            Else
-            End If
-        End If
         Load_User()
-        'Load_Counter()
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
 
-        lbl_ChatPlus = Me.lblChatPlus
         lbl_NotiPlus = Me.lblNotiPlus
         cbo_CashAc = Me.cboCashAccount
         pnlLogInSuccess = Me.Panel2
@@ -126,58 +107,34 @@ Public Class UCShop
             pnlLogInSuccess.Enabled = False
         End If
         lbl_NotiPlus.Text = ""
-
-        If Intr_Condi = True Then
-            'Dim Nti_ As Integer = GetString_to_ID("Select Count(AID) From TblNoti Where RStd = '0' and rKey = '" & RegKey & "'")
-            'If Nti_ > 0 Then
-            '    lbl_NotiPlus.Text = CStr(Nti_) & "+"
-            'End If
-            Dim m_ct As Integer = load_msg_count("Excellent POS", RegPhNo)
-            If m_ct > 0 Then
-                lbl_ChatPlus.Text = m_ct
-            Else
-                lbl_ChatPlus.Text = ""
-            End If
-        End If
-
     End Sub
-    Private Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
-        Try
-            Dim rtn As Integer = 0
-            Dim dt As DataTable = New DataTable()
-            Dim api_ As String = api_srv + "load_msg_for_client/" + sdr + "/" + rec
-            dt = Api_DtTable(api_)
-            If dt.Rows.Count > 0 Then
-                rtn = ChangeNumber(dt.Rows(0)(0).ToString())
-            End If
-            Return rtn
-        Catch ex As Exception
-            MsgBox(ex.Message)
-            Return Nothing
-        End Try
-    End Function
+    'Private Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
+    '    Try
+    '        Dim rtn As Integer = 0
+    '        Dim dt As DataTable = New DataTable()
+    '        Dim api_ As String = api_srv + "load_msg_for_client/" + sdr + "/" + rec
+    '        dt = Api_DtTable(api_)
+    '        If dt.Rows.Count > 0 Then
+    '            rtn = ChangeNumber(dt.Rows(0)(0).ToString())
+    '        End If
+    '        Return rtn
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '        Return Nothing
+    '    End Try
+    'End Function
     Public Sub New()
         InitializeComponent()
         U = Me
     End Sub
-    Public Sub Load_Counter()
-
-    End Sub
     Private Sub Load_User()
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select UserName From TblLogin", conn)
-            da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
+
+        Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select UserName From TblLogin", con_off)
             da.Fill(ds, "A")
-        End If
-        'If LoginAdmin = True Then
-        '    LoginUser = ds.Tables("A").Rows(0).Item(0)
-        'End If
+
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UserName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -189,17 +146,11 @@ Public Class UCShop
     End Sub
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         Form1.lblNet.Text = ""
-        'Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale LIMIT 1")
-        'If Chk = 0 Then
-        '    If IsConnectedToInternet() = True Then
-        '        If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite.exe") Then Process.Start(Application.StartupPath & "\Cloud_Sqlite.exe", "1")
-        '    End If
-        'End If
+
         Me.Cursor = Cursors.Arrow
     End Sub
-
     Private Function Prv_ClosingAmt() As DataTable
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getLoginAllCashAccountAmount/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Return dt
@@ -233,7 +184,7 @@ Public Class UCShop
             Exit Sub
         End If
 
-        If Intr_Condi = True Or SrvCloud = "f" Then
+        If Intr_Condi = True Then
             OnlineCLoginNotOpening()
             'OnlineCLogin()
         Else
@@ -411,7 +362,6 @@ Public Class UCShop
             .BankAmt = BAmt
             .ShowDialog()
             txtSDate.Text = SrvDate
-            If SrvCloud = "f" Then SetSrtName()
             If .loginStd = True Then
                 Button3.Visible = False
                 pnlLogInSuccess.BackgroundImage = img_LoginFinish
@@ -420,29 +370,28 @@ Public Class UCShop
             '@@@@@@@@@@@@@@@@@
         End With
     End Sub
-    Private Sub SetSrtName()
-        Dim Ins_1 As String = ""
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter("Select StockName,Barcode,Store From TblStock Where Store = N'" & LoginStore & "'", conn)
-        da.Fill(ds, "A")
-        If ds.Tables("A").Rows().Count > 0 Then
-            For i As Integer = 0 To ds.Tables("A").Rows().Count - 1
-                With ds.Tables("A").Rows(i)
-                    Ins_1 = Ins_1 & "Update TblStock set SrtSName = N'" & MMWords(.Item("StockName").ToString) & "' Where Barcode = N'" & .Item("Barcode").ToString & "' and Store = N'" & .Item("Store").ToString & "';"
-                End With
-                If (i / 500) = 0 Then
-                    CreateTBL(Ins_1)
-                    Ins_1 = ""
-                End If
-            Next
-            If Ins_1 <> "" Then
-                CreateTBL(Ins_1)
-            End If
-        End If
-    End Sub
-
+    'Private Sub SetSrtName()
+    '    Dim Ins_1 As String = ""
+    '    Dim ds As New DataSet
+    '    ds = New DataSet()
+    '    Dim da As SqlDataAdapter
+    '    da = New SqlDataAdapter("Select StockName,Barcode,Store From TblStock Where Store = N'" & LoginStore & "'", conn)
+    '    da.Fill(ds, "A")
+    '    If ds.Tables("A").Rows().Count > 0 Then
+    '        For i As Integer = 0 To ds.Tables("A").Rows().Count - 1
+    '            With ds.Tables("A").Rows(i)
+    '                Ins_1 = Ins_1 & "Update TblStock set SrtSName = N'" & MMWords(.Item("StockName").ToString) & "' Where Barcode = N'" & .Item("Barcode").ToString & "' and Store = N'" & .Item("Store").ToString & "';"
+    '            End With
+    '            If (i / 500) = 0 Then
+    '                CreateTBL(Ins_1)
+    '                Ins_1 = ""
+    '            End If
+    '        Next
+    '        If Ins_1 <> "" Then
+    '            CreateTBL(Ins_1)
+    '        End If
+    '    End If
+    'End Sub
     Private Sub OfflineCLogin()
         'Dim OAmt As Double = ChangeNumber(txtOpAmt.Text)
         Dim St_Sql As String = "Select StoreStd,StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
@@ -486,6 +435,26 @@ Public Class UCShop
         End If
     End Sub
 
+    Private Sub btnChat_Click(sender As Object, e As EventArgs)
+
+        If SrvLogin = False Then
+            If Intr_Condi = False Then
+                MsgBox(lan_InvOffUsed)
+                Exit Sub
+            End If
+            If ChkLoginUserStd() <> "" Then
+                MsgBox(RegAcNo & lan_UsedOthCom)
+                Exit Sub
+            End If
+        End If
+
+        If LoginStore = "" Then
+            MessageBox.Show(lan_PressLogin, "Must Do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+            End
+        End If
+        FrmLiveChatClient.ShowDialog()
+    End Sub
 
     Private Sub UCShop_Load(sender As Object, e As EventArgs) Handles Me.Load
 
@@ -518,7 +487,16 @@ Public Class UCShop
     End Sub
 
     Private Sub btnStarting_Click(sender As Object, e As EventArgs) Handles btnStarting.Click
-        MsgBox("ရေးရန်ကျန်")
+        With FrmStartAppUsing
+            .ShowDialog()
+            If .Success = 1 Then
+                MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
+                btnStarting.Visible = False
+            Else
+                MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
+            End If
+        End With
+        '  MsgBox("ရေးရန်ကျန်")
     End Sub
 
     Private Sub cboCounter_TextChanged(sender As Object, e As EventArgs) 'Handles cboCounter.TextChanged
@@ -579,7 +557,6 @@ Public Class UCShop
                 MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Exit Sub
             End If
-            'If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite.exe") Then Process.Start(Application.StartupPath & "\Cloud_Sqlite.exe", "0")
         End If
     End Sub
 

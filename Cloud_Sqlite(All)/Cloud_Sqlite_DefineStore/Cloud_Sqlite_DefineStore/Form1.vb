@@ -11,20 +11,7 @@ Public Class Form1
     Public sf_SrvPcPwd As String
     Public New_fileName As String
     Private Item_row_limit As Integer = 0
-    'Public Sub SqLite_IniCopy(ByVal tp As String)
-    '    SrvIPAddress = SrvAddress.Replace("-", ".")
-    '    wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-    '    wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
-    '    wDbName = KeyHide(DbName).Replace("/", "£")
 
-    '    Dim SrvC As String = "DATA SOURCE=" & SrvAddress & ",1433;Initial Catalog = " & DbName & ";User Id =sa; Password = " & SrvPassword & ";"
-    '    Dim SConn As New SqlConnection(SrvC)
-
-    '    Dim RtnStr As String = FillCopy_SqLite_Stock("TblStock", RegKey, SConn, tp)
-    '    If RtnStr <> "" Then
-    '        FillCopy_SqLite_Stock("TblStock", RegKey, SConn, tp)
-    '    End If
-    'End Sub
     Public Sub SqLite_IniCopy(ByVal tp As String)
         SrvIPAddress = SrvAddress.Replace("-", ".")
         wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
@@ -79,35 +66,47 @@ Public Class Form1
         'If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_OthStore.exe") Then Process.Start(Application.StartupPath & "\Cloud_Sqlite_OthStore.exe", StoreList)
         End
     End Sub
-
+    Public Function sp_GetStockForAppStart_dt(ByVal rKey As String, ByVal st As String, ByVal conn_ As SqlConnection) As DataTable
+        Try
+            Dim cmd As SqlCommand = New SqlCommand("sp_GetStockForAppStart", conn_)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@rKey", rKey)
+            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+            Dim da As New SqlDataAdapter(cmd)
+            Dim ds As New DataSet()
+            da.Fill(ds)
+            Dim dt As DataTable = ds.Tables(0)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
     Public Function FillCopy_SqLite_Stock(ByVal TblName As String, ByVal rkey As String, ByVal conn_ As SqlConnection, ByVal st As String) As String
-        'Dim qylite As String = ""
+
         Dim qySql As String = ""
         If st <> "" Then
             'qylite = " Where Store = '" & st & "'"
             qySql = " and Store = N'" & st & "'"
         End If
         Try
-
-            Dim SLite As String = "Select Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3," &
-       "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3," &
-        "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1," &
-        "FSu4Price2,FSu4Price3,SubCatg,BrdnName,isConversion,isConsign,isIMEI From TblStock Where rKey = '" & rkey & "'" + qySql
-            '   isConversion,isConsign,isIMEI
-            'Dim QQ As String = "AID,Barcode,StockName,Catg,Qty,Reorder,UName,sUName,Store,PackSize,CrStd,"
-            'QQ = QQ + "ISNULL(D1,0) As D1,ISNULL(D2,0) As D2,ISNULL(D3,0) As D3,"
-            'QQ = QQ + "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
-            'QQ = QQ + "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3,"
-            'QQ = QQ + "ISNULL((Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + rkey + "' Order By AID DESC),0) As Price,"
-            'QQ = QQ + "0 As FPrice"
-            'Dim str As String = "Select " + QQ + " From TblStock As S Where rKey = '" & rkey & "'" + qySql
-
-            Dim ds As New DataSet
-            ds = New DataSet()
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(SLite, conn_)
-            da.Fill(ds, "A")
-            Dim dt As DataTable = ds.Tables("A")
+            Dim dt As DataTable = sp_GetStockForAppStart_dt(rkey, st, conn_)
+            '     Dim SLite As String = "Select Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3," &
+            '"SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3," &
+            ' "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1," &
+            ' "FSu4Price2,FSu4Price3,SubCatg,BrdnName,isConversion,isConsign,isIMEI From TblStock Where rKey = '" & rkey & "'" + qySql
+            '     '%%%%%%%%%%%%%%%%%
+            '    "Select Barcode, StockName, Catg, Qty, SPrice1, SPrice2, Reorder, Store, rKey, SPrice3, SPrice4, DSP1, DSP2, DSP3, DSP4, UName,
+            '     FSPrice1, FSPrice2, FSPrice3, FSPrice4, CrStd, D1, D2, D3, D4, PkSale1, PkSale2,PkSale3, PkSale4, FPkSale1, FPkSale2, FPkSale3, FPkSale4, PackSize,
+            '     sUName, Su2Price1, Su2Price2, Su2Price3, Su3Price1, Su3Price2, Su3Price3, Su4Price1, Su4Price2, Su4Price3, FSu2Price1, FSu2Price2, FSu2Price3,
+            '     FSu3Price1, FSu3Price2, FSu3Price3, FSu4Price1, FSu4Price2, FSu4Price3, PkUName, SrtSName, SubCatg, BrdnName,isConversion,isConsign,isIMEI
+            '     From TblStock Where rKey = @rKey and Store = @Store"
+            '%%%%%%%%%%%%%
+            'Dim ds As New DataSet
+            'ds = New DataSet()
+            'Dim da As SqlDataAdapter
+            'da = New SqlDataAdapter(SLite, conn_)
+            'da.Fill(ds, "A")
+            'Dim dt As DataTable = ds.Tables("A")
             Dim DelSq As String = "Delete From " & TblName '& qylite
             If CreateTBL_Off(DelSq) = True Then
                 If dt.Rows.Count > 0 Then

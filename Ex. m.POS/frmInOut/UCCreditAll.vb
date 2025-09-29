@@ -516,29 +516,13 @@ Public Class UCCreditAll
                 Case "Customer"
                     Select Case cboSearchType.Text
                         Case "အမည်"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,CName,PhNo,Address From TblCProfile Where CName like N'%" & txtFindBySelect.Text & "%' order by CName")
-                            Else
-                                Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(CName) like UPPER('%" & txtFindBySelect.Text & "%')  order by CName")
-                            End If
+                            Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(CName) like UPPER('%" & txtFindBySelect.Text & "%')  order by CName")
                         Case "ဖုန်းနံပါတ်"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,CName,PhNo,Address From TblCProfile Where PhNo like N'%" & txtFindBySelect.Text & "%' order by PhNo")
-                            Else
-                                Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(PhNo) like UPPER('%" & txtFindBySelect.Text & "%')  order by PhNo")
-                            End If
+                            Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(PhNo) like UPPER('%" & txtFindBySelect.Text & "%')  order by PhNo")
                         Case "လိပ်စာ"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,CName,PhNo,Address From TblCProfile Where Address like N'%" & txtFindBySelect.Text & "%' order by Address")
-                            Else
-                                Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
-                            End If
+                            Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
                         Case "မြို့အမည်"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,CName,PhNo,Address From TblCProfile Where Town  like N'%" & txtFindBySelect.Text & "%' order by Town")
-                            Else
-                                Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(Town) like UPPER('%" & txtFindBySelect.Text & "%')  order by Town")
-                            End If
+                            Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(Town) like UPPER('%" & txtFindBySelect.Text & "%')  order by Town")
                     End Select
                 Case "Supplier"
                     Select Case cboSearchType.Text
@@ -555,44 +539,20 @@ Public Class UCCreditAll
                     'ဒီနေရာက စရန်
                     Select Case cboSearchType.Text
                         Case "အမည်"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,DName as CName,PhNo,Address From TblDProfile Where DName like N'%" & txtFindBySelect.Text & "%' order by DName")
-                            Else
-                                Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(DName) like UPPER('%" & txtFindBySelect.Text & "%')  order by DName")
-                            End If
+                            Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(DName) like UPPER('%" & txtFindBySelect.Text & "%')  order by DName")
                         Case "ဖုန်းနံပါတ်"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,DName as CName,PhNo,Address From TblDProfile Where PhNo like N'%" & txtFindBySelect.Text & "%' order by PhNo")
-                            Else
-                                Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(PhNo) like UPPER('%" & txtFindBySelect.Text & "%')  order by PhNo")
-                            End If
+                            Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(PhNo) like UPPER('%" & txtFindBySelect.Text & "%')  order by PhNo")
                         Case "လိပ်စာ"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,DName as CName,PhNo,Address From TblDProfile Where Address like N'%" & txtFindBySelect.Text & "%' order by Address")
-                            Else
-                                Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
-                            End If
+                            Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
                     End Select
                 Case "Other"
                     Select Case cboSearchType.Text
                         Case "အမည်"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,CName,PhNo,Address From TblOProfile Where CName like N'%" & txtFindBySelect.Text & "%' order by CName")
-                            Else
-                                Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFindBySelect.Text & "%')  order by CName")
-                            End If
+                            Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFindBySelect.Text & "%')  order by CName")
                         Case "ဖုန်းနံပါတ်"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,CName,PhNo,Address From TblOProfile Where PhNo like N'%" & txtFindBySelect.Text & "%' order by PhNo")
-                            Else
-                                Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFindBySelect.Text & "%')  order by PhNo")
-                            End If
+                            Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFindBySelect.Text & "%')  order by PhNo")
                         Case "လိပ်စာ"
-                            If SrvCloud = "f" Then
-                                Find_List_All("Select Top(100)  AID,CName,PhNo,Address From TblOProfile Where Address like N'%" & txtFindBySelect.Text & "%' order by Address")
-                            Else
-                                Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
-                            End If
+                            Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
                     End Select
             End Select
         Else
@@ -617,15 +577,9 @@ Public Class UCCreditAll
             DataGridView1.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(v1, conn)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(v1, con_off)
-                da.Fill(ds, "A")
-            End If
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView1.Rows.Add()
@@ -649,17 +603,10 @@ Public Class UCCreditAll
             DataGridView1.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "f" Then
-                Dim sq As String = "Select Top(100)  AID,SName,PhNo,Address From TblSProfile Where " & clm & " Like N'" & v1 & "%'"
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(sq, conn)
-                da.Fill(ds, "A")
-            Else
-                Dim sq As String = "Select  AID,SName,PhNo,Address From TblSProfile Where " & clm & " Like '" & v1 & "%' LIMIT 100"
-                Dim da As SQLiteDataAdapter
+            Dim sq As String = "Select  AID,SName,PhNo,Address From TblSProfile Where " & clm & " Like '" & v1 & "%' LIMIT 100"
+            Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(sq, con_off)
                 da.Fill(ds, "A")
-            End If
             If ds.Tables("A").Rows().Count > 0 Then
                 For i As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView1.Rows.Add()

@@ -369,17 +369,10 @@ Public Class UCCredit
         Try
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "c" Then
-                Dim sLite As String = "Select  AID,CName,PhNo,Address From TblCProfile Where  AID = '" & aid & "'"
+            Dim sLite As String = "Select  AID,CName,PhNo,Address From TblCProfile Where  AID = '" & aid & "'"
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(sLite, con_off)
                 da.Fill(ds, "A")
-            Else
-                Dim sLite As String = "Select Top(100) AID,CName,PhNo,Address From TblCProfile Where AID = '" & aid & "'"
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(sLite, conn)
-                da.Fill(ds, "A")
-            End If
             If ds.Tables("A").Rows().Count > 0 Then
                 txtPhNo.Text = ds.Tables("A").Rows(0).Item("PhNo").ToString
                 txtAddress.Text = ds.Tables("A").Rows(0).Item("Address").ToString
@@ -1003,25 +996,13 @@ Public Class UCCredit
             DataGridView2.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
-            If SrvCloud = "c" Then
-                Dim sLite As String = "Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(CName) like UPPER('%" & v1 & "%')  order by CName LIMIT 100"
-                If cboSearchType.Text = "Deli COD အကြွေး (ရ) ငွေ" Then
-                    ' TblDProfile (DName,PhNo,Address,OAmt,rKey,Town)
-                    sLite = "Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(DName) like UPPER('%" & v1 & "%')  order by DName LIMIT 100"
-                End If
-
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(sLite, con_off)
-                da.Fill(ds, "A")
-            Else
-                Dim sLite As String = "Select Top(100) AID,CName,PhNo,Address From TblCProfile Where CName like N'%" & v1 & "%' order by CName"
-                If cboSearchType.Text = "Deli COD အကြွေး (ရ) ငွေ" Then
-                    sLite = "Select Top(100)   AID,DName as CName,PhNo,Address From TblDProfile Where DName like N'%" & v1 & "%'  order by DName"
-                End If
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(sLite, conn)
-                da.Fill(ds, "A")
+            Dim sLite As String = "Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(CName) like UPPER('%" & v1 & "%')  order by CName LIMIT 100"
+            If cboSearchType.Text = "Deli COD အကြွေး (ရ) ငွေ" Then
+                sLite = "Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(DName) like UPPER('%" & v1 & "%')  order by DName LIMIT 100"
             End If
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(sLite, con_off)
+                da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView2.Rows.Add()

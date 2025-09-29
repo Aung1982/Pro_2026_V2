@@ -227,13 +227,7 @@ Public Class UCSaleOut
         '    MsgBox("အပြောင်းအရွှေ့ လုပ်မရပါ၊")
         'End If
 
-        If SrvCloud = "c" And Intr_Condi = True Then
-            'If ps_Draft = 0 Then
-            '    MsgBox("Not Allowed!")
-            '    Exit Sub
-            'End If
-        End If
-        If Intr_Condi = False And SrvCloud = "c" Then
+        If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
@@ -247,13 +241,7 @@ Public Class UCSaleOut
     End Sub
 
     Private Sub btnDraft_Click(sender As Object, e As EventArgs) Handles lblDraft.Click
-        If SrvCloud = "c" And Intr_Condi = True Then
-            'If ps_Draft = 0 Then
-            '    MsgBox("Not Allowed!")
-            '    Exit Sub
-            'End If
-        End If
-        If Intr_Condi = False And SrvCloud = "c" Then
+        If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
@@ -275,28 +263,18 @@ Public Class UCSaleOut
 
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles lblVr.Click
-        'If ps_rePrint = 0 Then
-        '    MsgBox("Not Allowed!")
-        '    Exit Sub
-        'End If
-        If Intr_Condi = False And SrvCloud = "c" Then
+        If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
         If ChkData_Sale() = False Then Exit Sub
         InClr()
-
         Form1.UCFormPanel(UC_Reprint, Form1.Panel_Main)
         UC_Reprint.LoadIni()
-
         imgVr.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-
     End Sub
 
-
-
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-        'FrmSsOption.ShowDialog()
         If Sl_Type = "Draft" Then
             FrmDraftOption.ShowDialog()
         Else

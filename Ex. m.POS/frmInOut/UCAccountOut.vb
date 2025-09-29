@@ -83,7 +83,7 @@
     Private Sub lblCA_Click(sender As Object, e As EventArgs) Handles lblCA.Click
         InClr()
         Form1.UCFormPanel(UC_CashAccount, Form1.Panel_Main)
-        'UC_CreditAll.LoadIni()
+        UC_CashAccount.LoadIni()
         btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
 End Class

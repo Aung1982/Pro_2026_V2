@@ -9,16 +9,9 @@ Public Class FrmCustomerList
         Dim dt As DataTable
         Dim ds As New DataSet
         ds = New DataSet()
-        If SrvCloud = "f" Then
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select  AID,CName,PhNo,Address,Town,Division From TblCProfile " & v1, conn)
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select  AID,CName,PhNo,Address,Town,Division From TblCProfile " & v1, con_off)
             da.Fill(ds, "A")
-        Else
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select  AID,CName,PhNo,Address,Town,Division From TblCProfile " & v1, con_off)
-            da.Fill(ds, "A")
-        End If
-        'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
             For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
@@ -57,11 +50,7 @@ Public Class FrmCustomerList
                     Case "မြို့"
                         fit = "Town"
                 End Select
-                If SrvCloud = "f" Then
-                    LoadCustomer(" Where " & fit & " like '%" & txtSCName.Text & "%'  order by CName")
-                Else
-                    LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  order by CName")
-                End If
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  order by CName")
             Else
                 LoadCustomer("")
             End If
@@ -111,13 +100,7 @@ Public Class FrmCustomerList
                     DGV_AllList.Rows(0).Selected = True
                 End If
             Case Keys.Enter
-                Dim cAID As String = ""
-                If SrvCloud = "f" Then
-                    cAID = GetID_to_String("Select Top(1) AID From TblCProfile Where CName = N'" & txtSCName.Text & "'")
-                Else
-                    cAID = GetID_to_String_off("Select AID From TblCProfile Where CName = '" & txtSCName.Text & "' LIMIT 1")
-                End If
-
+                Dim cAID As String = GetID_to_String_off("Select AID From TblCProfile Where CName = '" & txtSCName.Text & "' LIMIT 1")
                 If cAID <> "" Then
                     UCSale.CustName = txtSCName.Text
                     UCSale.CustID = cAID
@@ -260,19 +243,8 @@ Public Class FrmCustomerList
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        'If Intr_Condi = False Then
-        '    MsgBox("Offline mode ဖြင့် ဝယ်သူအမည် အသစ်ထည့်မရပါ")
-        '    Exit Sub
-        'End If
-
         FrmAddCustomer.ShowDialog()
-        'Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order By AID DESC LIMIT 1")
-        Dim cAID As String = ""
-        If SrvCloud = "f" Then
-            cAID = GetID_to_String("Select Top(1) CName From TblCProfile Order by AID DESC")
-        Else
-            cAID = GetID_to_String_off("Select CName From TblCProfile Order by AID DESC LIMIT 1")
-        End If
+        Dim cAID As String = GetID_to_String_off("Select CName From TblCProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
     End Sub
 End Class

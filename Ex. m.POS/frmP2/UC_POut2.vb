@@ -136,7 +136,7 @@ Public Class UC_POut2
         End If
     End Sub
     Private Sub lblReprint_Click(sender As Object, e As EventArgs) Handles lblReprint.Click
-        If Intr_Condi = False And SrvCloud = "c" Then
+        If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If

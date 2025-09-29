@@ -238,7 +238,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         RegPhNo2 = ""
         'sf_version = "2.0.1.0"
         sf_additionalfile = ""
-        SrvCloud = ""
+        'SrvCloud = ""
 
         bC_bWidth = 126
         bC_bHeight = 75
@@ -413,7 +413,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "SrvPassword" Then SrvPassword = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo" Then RegPhNo = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo2" Then RegPhNo2 = DeCer(.Item("Valx"))
-                    If .Item("Title") = "SrvCloud" Then SrvCloud = .Item("Valx")
+                    'If .Item("Title") = "SrvCloud" Then SrvCloud = .Item("Valx")
                 End With
             Next
         End If

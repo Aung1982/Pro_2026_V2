@@ -837,7 +837,7 @@ Public Class UC_PVr
     Public Sub Edit_Purchaseing(ByVal rmk As String) ', ByVal DelStd As Boolean)
         Try
             If is_StockQtyNoSale = False Then
-                If Intr_Condi = True Or SrvCloud = "f" Then
+                If Intr_Condi = True Then
                     Dim BStr As String = ""
                     Dim QStr As String = ""
                     Dim pQtyStr As String = ""
@@ -877,7 +877,7 @@ Public Class UC_PVr
                 End If
             End If
 
-            If Intr_Condi = True Or SrvCloud = "f" Then
+            If Intr_Condi = True Then
                 Dim isCuryPurchase As Integer = Dgv_Refund.Rows(0).Cells(14).Value
                 If isCuryPurchase = 0 Then
                     Edit_MMK_Purchaseing(rmk)

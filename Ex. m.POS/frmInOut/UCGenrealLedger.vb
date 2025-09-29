@@ -63,41 +63,41 @@ Public Class UCGenrealLedger
     End Sub
     Private Sub DataSetFrom_()
         Me.Cursor = Cursors.WaitCursor
-        'Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-        'Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
-        'Select Case cboDate.Text
-        '    Case "Today"
-        '        stDate = Today.ToString("yyyy-MM-dd")
-        '        edDate = Today.ToString("yyyy-MM-dd")
-        '    Case "This Week"
-        '        Dim today As Date = Date.Today
+        Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+        Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+        Select Case cboDate.Text
+            Case "Today"
+                stDate = Today.ToString("yyyy-MM-dd")
+                edDate = Today.ToString("yyyy-MM-dd")
+            Case "This Week"
+                Dim today As Date = Date.Today
 
-        '        Dim dow As Integer = CInt(today.DayOfWeek)
-        '        Dim offset As Integer = If(dow = 0, -6, (1 - dow))
+                Dim dow As Integer = CInt(today.DayOfWeek)
+                Dim offset As Integer = If(dow = 0, -6, (1 - dow))
 
-        '        Dim startOfWeek As Date = today.AddDays(offset)
-        '        Dim endOfWeek As Date = startOfWeek.AddDays(6)
+                Dim startOfWeek As Date = today.AddDays(offset)
+                Dim endOfWeek As Date = startOfWeek.AddDays(6)
 
-        '        ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
-        '        Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
-        '        Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
+                ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
+                Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
+                Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
 
-        '        If startOfWeek < firstDayOfMonth Then
-        '            startOfWeek = firstDayOfMonth
-        '        End If
-        '        If endOfWeek > lastDayOfMonth Then
-        '            endOfWeek = lastDayOfMonth
-        '        End If
-        '        stDate = startOfWeek.ToString("MM/dd/yyyy")
-        '        edDate = endOfWeek.ToString("MM/dd/yyyy")
-        '    Case "This Month"
-        '        Dim mth As Date = New Date(Today.Year, Today.Month, 1)
-        '        stDate = mth.ToString("yyyy-MM-dd")
-        '        edDate = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
-        '    Case "Custom"
-        '        stDate = txtSDate.Value.ToString("yyyy-MM-dd")
-        '        edDate = txtEDate.Value.ToString("yyyy-MM-dd")
-        'End Select
+                If startOfWeek < firstDayOfMonth Then
+                    startOfWeek = firstDayOfMonth
+                End If
+                If endOfWeek > lastDayOfMonth Then
+                    endOfWeek = lastDayOfMonth
+                End If
+                stDate = startOfWeek.ToString("MM/dd/yyyy")
+                edDate = endOfWeek.ToString("MM/dd/yyyy")
+            Case "This Month"
+                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                stDate = mth.ToString("yyyy-MM-dd")
+                edDate = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
+            Case "Custom"
+                stDate = txtSDate.Value.ToString("yyyy-MM-dd")
+                edDate = txtEDate.Value.ToString("yyyy-MM-dd")
+        End Select
 
         '  Dim q As String = "Select IDate,Store,rKey,Description,Amt,Amt_b From dbo.fn_CashBookSummaryToday(NULL, N'mPosReg7764');" -- NULL ထည့်ရင် Store အားလုံး
         Try
@@ -106,11 +106,11 @@ Public Class UCGenrealLedger
             dt_.Rows.Clear()
             Dim st = "All"
             If (cboStore.Text <> "") Then st = cboStore.Text
-            Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
-            Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
-            'Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/Cash/getLedger_SP_dt/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_SP_dt/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
-            'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
+            'Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
+            'Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
+
+            'Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_SP_dt/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
+            Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
