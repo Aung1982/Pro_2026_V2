@@ -58,115 +58,111 @@ Public Class UCItemSetPrice
         FrmFindStockItem.SearchFrom = "2"
         FrmFindStockItem.ShowDialog()
     End Sub
-    Public Sub ReportSellByDate(ByVal v1 As String)
-        Try
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
+    'Public Sub ReportSellByDate(ByVal v1 As String)
+    '    Try
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        Dim Sq_ As String = "Select StockName,CrStd," &
+    '            "Store,Barcode,UName,sUName,SubCatg,Reorder,AID,D1,D2,D3,SPrice1,Su2Price1,Su3Price1," &
+    '            "Su4Price1,SPrice2,Su2Price2,Su3Price2,Su4Price2,SPrice3,Su2Price3,Su3Price3,Su4Price3 from TblStock " & v1
+    '        da = New SqlDataAdapter(Sq_, conn)
+    '        da.Fill(ds, "E")
 
-            Dim Sq_ As String = "Select StockName,CrStd," &
-                "Store,Barcode,UName,sUName,SubCatg,Reorder,AID,D1,D2,D3,SPrice1,Su2Price1,Su3Price1," &
-                "Su4Price1,SPrice2,Su2Price2,Su3Price2,Su4Price2,SPrice3,Su2Price3,Su3Price3,Su4Price3 from TblStock " & v1
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+    '        If ds.Tables("E").Rows().Count > 0 Then
+    '            Dgv_Row.Rows.Clear()
+    '            For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
+    '                Dgv_Row.Rows.Add()
+    '                With Dgv_Row.Rows(i)
+    '                    .Cells(0).Value = i + 1
+    '                    .Cells(1).Value = ds.Tables("E").Rows(i).Item("Store").ToString
+    '                    .Cells(2).Value = ds.Tables("E").Rows(i).Item("Barcode").ToString
+    '                    .Cells(3).Value = ds.Tables("E").Rows(i).Item("StockName").ToString
+    '                    .Cells(4).Value = "Update"
+    '                    .Cells(4).Style.ForeColor = Color.Black
+    '                    If ds.Tables("E").Rows(i).Item("CrStd") = 0 Then
+    '                        .Cells(5).Value = "Ks"
+    '                    Else
+    '                        .Cells(5).Value = Std_Currency
+    '                    End If
 
-            If ds.Tables("E").Rows().Count > 0 Then
-                Dgv_Row.Rows.Clear()
-                For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
-                    Dgv_Row.Rows.Add()
-                    With Dgv_Row.Rows(i)
-                        .Cells(0).Value = i + 1
-                        .Cells(1).Value = ds.Tables("E").Rows(i).Item("Store").ToString
-                        .Cells(2).Value = ds.Tables("E").Rows(i).Item("Barcode").ToString
-                        .Cells(3).Value = ds.Tables("E").Rows(i).Item("StockName").ToString
-                        .Cells(4).Value = "Update"
-                        .Cells(4).Style.ForeColor = Color.Black
-                        If ds.Tables("E").Rows(i).Item("CrStd") = 0 Then
-                            .Cells(5).Value = "Ks"
-                        Else
-                            .Cells(5).Value = Std_Currency
-                        End If
+    '                    .Cells(5 + 1).Value = ds.Tables("E").Rows(i).Item("D1") ' "D1"
+    '                    .Cells(6 + 1).Value = ds.Tables("E").Rows(i).Item("D2") ' "D2"
+    '                    .Cells(7 + 1).Value = ds.Tables("E").Rows(i).Item("D3") '"D3"
+    '                    'D1,D2,D3,SPrice1,Su2Price1,Su3Price1,Su4Price1,SPrice2,Su2Price2,Su3Price2,Su4Price2,SPrice3,Su2Price3,Su3Price3,Su4Price3
+    '                    .Cells(8 + 1).Value = ds.Tables("E").Rows(i).Item("SPrice1") ' "SPrice1"
+    '                    .Cells(9 + 1).Value = ds.Tables("E").Rows(i).Item("Su2Price1") ' "Su2Price1"
+    '                    .Cells(10 + 1).Value = ds.Tables("E").Rows(i).Item("Su3Price1") ' "Su3Price1"
+    '                    .Cells(11 + 1).Value = ds.Tables("E").Rows(i).Item("Su4Price1") '"Su4Price1"
+    '                    'SPrice2,Su2Price2,Su3Price2,Su4Price2,SPrice3,Su2Price3,Su3Price3,Su4Price3
+    '                    .Cells(12 + 1).Value = ds.Tables("E").Rows(i).Item("SPrice2") ' "SPrice2"
+    '                    .Cells(13 + 1).Value = ds.Tables("E").Rows(i).Item("Su2Price2") '"Su2Price2"
+    '                    .Cells(14 + 1).Value = ds.Tables("E").Rows(i).Item("Su3Price2") '"Su3Price2"
+    '                    .Cells(15 + 1).Value = ds.Tables("E").Rows(i).Item("Su4Price2") '"Su4Price2"
+    '                    'SPrice3,Su2Price3,Su3Price3,Su4Price3
+    '                    .Cells(16 + 1).Value = ds.Tables("E").Rows(i).Item("SPrice3") '"SPrice3"
+    '                    .Cells(17 + 1).Value = ds.Tables("E").Rows(i).Item("Su2Price3") ' "Su2Price3"
+    '                    .Cells(18 + 1).Value = ds.Tables("E").Rows(i).Item("Su3Price3") '"Su3Price3"
+    '                    .Cells(19 + 1).Value = ds.Tables("E").Rows(i).Item("Su4Price3") ' "Su4Price3"
 
-                        .Cells(5 + 1).Value = ds.Tables("E").Rows(i).Item("D1") ' "D1"
-                        .Cells(6 + 1).Value = ds.Tables("E").Rows(i).Item("D2") ' "D2"
-                        .Cells(7 + 1).Value = ds.Tables("E").Rows(i).Item("D3") '"D3"
-                        'D1,D2,D3,SPrice1,Su2Price1,Su3Price1,Su4Price1,SPrice2,Su2Price2,Su3Price2,Su4Price2,SPrice3,Su2Price3,Su3Price3,Su4Price3
-                        .Cells(8 + 1).Value = ds.Tables("E").Rows(i).Item("SPrice1") ' "SPrice1"
-                        .Cells(9 + 1).Value = ds.Tables("E").Rows(i).Item("Su2Price1") ' "Su2Price1"
-                        .Cells(10 + 1).Value = ds.Tables("E").Rows(i).Item("Su3Price1") ' "Su3Price1"
-                        .Cells(11 + 1).Value = ds.Tables("E").Rows(i).Item("Su4Price1") '"Su4Price1"
-                        'SPrice2,Su2Price2,Su3Price2,Su4Price2,SPrice3,Su2Price3,Su3Price3,Su4Price3
-                        .Cells(12 + 1).Value = ds.Tables("E").Rows(i).Item("SPrice2") ' "SPrice2"
-                        .Cells(13 + 1).Value = ds.Tables("E").Rows(i).Item("Su2Price2") '"Su2Price2"
-                        .Cells(14 + 1).Value = ds.Tables("E").Rows(i).Item("Su3Price2") '"Su3Price2"
-                        .Cells(15 + 1).Value = ds.Tables("E").Rows(i).Item("Su4Price2") '"Su4Price2"
-                        'SPrice3,Su2Price3,Su3Price3,Su4Price3
-                        .Cells(16 + 1).Value = ds.Tables("E").Rows(i).Item("SPrice3") '"SPrice3"
-                        .Cells(17 + 1).Value = ds.Tables("E").Rows(i).Item("Su2Price3") ' "Su2Price3"
-                        .Cells(18 + 1).Value = ds.Tables("E").Rows(i).Item("Su3Price3") '"Su3Price3"
-                        .Cells(19 + 1).Value = ds.Tables("E").Rows(i).Item("Su4Price3") ' "Su4Price3"
+    '                    .Cells(20 + 1).Value = ds.Tables("E").Rows(i).Item("Reorder") '"Reorder"
+    '                    .Cells(21 + 1).Value = ds.Tables("E").Rows(i).Item("AID")
 
-                        .Cells(20 + 1).Value = ds.Tables("E").Rows(i).Item("Reorder") '"Reorder"
-                        .Cells(21 + 1).Value = ds.Tables("E").Rows(i).Item("AID")
+    '                    .Cells(0).ReadOnly = True
+    '                    .Cells(1).ReadOnly = True
+    '                    .Cells(2).ReadOnly = True
+    '                    .Cells(3).ReadOnly = True
+    '                    .Cells(4).ReadOnly = True
+    '                    .Cells(5).ReadOnly = True
+    '                    .Cells(6).ReadOnly = False
+    '                    .Cells(7).ReadOnly = False
+    '                    .Cells(8).ReadOnly = False
+    '                    .Cells(9).ReadOnly = False
+    '                    .Cells(10).ReadOnly = False
+    '                    .Cells(11).ReadOnly = False
+    '                    .Cells(12).ReadOnly = False
+    '                    .Cells(13).ReadOnly = False
+    '                    .Cells(14).ReadOnly = False
+    '                    .Cells(15).ReadOnly = False
+    '                    .Cells(16).ReadOnly = False
+    '                    .Cells(17).ReadOnly = False
+    '                    .Cells(18).ReadOnly = False
+    '                    .Cells(19).ReadOnly = False
+    '                    .Cells(20).ReadOnly = False
+    '                    .Cells(21).ReadOnly = False
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSPrice1"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu2Price1"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu3Price1"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu4Price1"
 
-                        .Cells(0).ReadOnly = True
-                        .Cells(1).ReadOnly = True
-                        .Cells(2).ReadOnly = True
-                        .Cells(3).ReadOnly = True
-                        .Cells(4).ReadOnly = True
-                        .Cells(5).ReadOnly = True
-                        .Cells(6).ReadOnly = False
-                        .Cells(7).ReadOnly = False
-                        .Cells(8).ReadOnly = False
-                        .Cells(9).ReadOnly = False
-                        .Cells(10).ReadOnly = False
-                        .Cells(11).ReadOnly = False
-                        .Cells(12).ReadOnly = False
-                        .Cells(13).ReadOnly = False
-                        .Cells(14).ReadOnly = False
-                        .Cells(15).ReadOnly = False
-                        .Cells(16).ReadOnly = False
-                        .Cells(17).ReadOnly = False
-                        .Cells(18).ReadOnly = False
-                        .Cells(19).ReadOnly = False
-                        .Cells(20).ReadOnly = False
-                        .Cells(21).ReadOnly = False
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSPrice1"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu2Price1"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu3Price1"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu4Price1"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSPrice2"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu2Price2"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu3Price2"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu4Price2"
 
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSPrice2"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu2Price2"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu3Price2"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu4Price2"
-
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSPrice3"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu2Price3"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu3Price3"
-                        '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu4Price3"
-                        'If ds.Tables("E").Rows(i).Item("Cost") = 0 Then
-                        '    .Cells(11).Style.BackColor = Color.FromArgb(255, 255, 0)
-                        'End If
-                        'If ds.Tables("E").Rows(i).Item("Qt") <= 0 Then
-                        '    .Cells(5).Style.BackColor = Color.FromArgb(255, 255, 0)
-                        'End If
-                        '.Cells(12).Value = ds.Tables("E").Rows(i).Item("TradeMark").ToString
-                        .Height = 38
-                    End With
-                Next
-            End If
-        Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
-            MsgBox("Error: " & ex.Message)
-        End Try
-    End Sub
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSPrice3"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu2Price3"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") '"FSu3Price3"
+    '                    '.Cells(4).Value = ds.Tables("E").Rows(i).Item("StockName") ' "FSu4Price3"
+    '                    'If ds.Tables("E").Rows(i).Item("Cost") = 0 Then
+    '                    '    .Cells(11).Style.BackColor = Color.FromArgb(255, 255, 0)
+    '                    'End If
+    '                    'If ds.Tables("E").Rows(i).Item("Qt") <= 0 Then
+    '                    '    .Cells(5).Style.BackColor = Color.FromArgb(255, 255, 0)
+    '                    'End If
+    '                    '.Cells(12).Value = ds.Tables("E").Rows(i).Item("TradeMark").ToString
+    '                    .Height = 38
+    '                End With
+    '            Next
+    '        End If
+    '    Catch ex As Exception
+    '        Me.Cursor = Cursors.Arrow
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    'End Sub
     Public Sub ReportSellByDate(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
-
-
             Dim dt As System.Data.DataTable
             dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/ReportSellByDateSetPrice/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
-
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Dgv_Row.Rows.Clear()
                 For i As Integer = 0 To dt.Rows().Count - 1
@@ -297,7 +293,7 @@ e.RowIndex >= 0 Then
                         Dim jsonObjectnew As New JObject()
                         jsonObjectnew("rkey") = RegKey
 
-                        jsonObjectnew("Cell4") = Dgv_Row.CurrentRow.Cells(4).Value.ToString
+                        jsonObjectnew("Cell4") = Dgv_Row.CurrentRow.Cells(5).Value.ToString
                         jsonObjectnew("Reorder") = .Cells(20 + 1).Value.ToString
                         jsonObjectnew("D1") = .Cells(5 + 1).Value.ToString
                         jsonObjectnew("D2") = .Cells(6 + 1).Value.ToString
@@ -326,7 +322,6 @@ e.RowIndex >= 0 Then
                             If responseDictnew("std") = 0 Then
                                 Dim upd_SLite As String = responseDictnew("upd_SLite").ToString
                                 CreateTBL_Off(upd_SLite)
-
                                 .Cells(4).Value = "Updated"
                                 .Cells(4).Style.ForeColor = Color.Gray
                                 .Cells(4).Style.Font = Ft11I
