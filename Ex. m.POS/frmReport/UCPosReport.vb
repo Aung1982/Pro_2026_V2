@@ -1,7 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
-Imports System.Reflection.Emit
-Imports System.Runtime.InteropServices
+Imports System.Security.Cryptography
 
 Public Class UCPosReport
     Public Shared U As UCPosReport
@@ -144,8 +143,162 @@ Public Class UCPosReport
         Dgv_Stock.Location = New Point(1, 126)
         Dgv_Stock.Width = 1092
         Dgv_Stock.Height = 483
-    End Sub
 
+        MenuStrip1.Font = Ft11
+        MenuStrip1.ForeColor = Color.White
+        MenuStrip1.Items.Clear()
+        MenuStrip1.Items.Add("အပျက်စာရင်း (or) ဆိုင်သုံးစာရင်း ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele_Dmg_Usage))
+        MenuStrip1.Hide()
+
+    End Sub
+    Private Sub Dele_Dmg_Usage()
+        MenuStrip1.Hide()
+        Try
+            Dim str As String = ""
+            Dim std As Double = ChangeNumber(Dgv_DmgUsed.CurrentRow.Cells(10).Value.ToString)
+            Select Case std
+                Case 1
+                    str = "ဆိုင်သုံးစာရင်း"
+                Case 2
+                    str = "အပျက်စာရင်း"
+                Case Else
+                    Exit Sub
+            End Select
+            Dim d2 As Integer = MessageBox.Show(str + " ဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim Qty As Double = ChangeNumber(Dgv_DmgUsed.CurrentRow.Cells(11).Value.ToString)
+                If Qty > 0 Then
+                    Delete_(str)
+                Else
+                    MsgBox("Invalid Qty!")
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
+    Public Sub Delete_(ByVal Del_Section As String)
+        Try
+
+            'Dim StUpdSqLiteOth As String = ""
+            Dim ExSq As String = ""
+            'Dim Ex_Sqlite As String = ""
+            Dim sName As String = Dgv_DmgUsed.CurrentRow.Cells(3).Value
+            Dim DefQty As Double = 0
+            With Dgv_DmgUsed.CurrentRow
+                DefQty = .Cells(11).Value
+                Dim K_Bcode As String = .Cells(2).Value
+                Dim K_Store As String = .Cells(8).Value
+                'Dim K_Date As Date = .Cells(1).Value
+                Dim K_exp As String = .Cells(13).Value
+                Dim AID As Integer = .Cells(12).Value
+                Dim K_PPrice As Double = .Cells(6).Value
+                If DefQty <> 0 Then
+                    '    ExSq = ExSq & "Delete From TblUsgDmg  WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+                    If K_Bcode <> "" Then
+                        '        ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where Barcode = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
+                        'Ex_Sqlite = "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
+                        '        'StUpdSqLiteOth = StUpdSqLiteOth & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
+                        '        If K_exp <> "" Then
+                        '            If is_ExpiredUsed = True Then
+                        '                Try
+                        '                    Dim spd As String = K_exp.ToString("yyyy-MM-dd")
+                        '                    ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate) values (N'" & K_Bcode & "','" &
+                        '                   DefQty & "','" & K_PPrice & "',N'" & K_Store & "','" & RegKey & "','" & spd & "');"
+                        '                Catch ex As Exception
+
+                        '                End Try
+                        '            ElseIf is_ImeiUsed = True Then
+                        '                ExSq = ExSq & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & K_Bcode & "',N'" & K_Store & "',N'" & K_exp & "','" & RegKey & "');"
+                        '            End If
+                        Dim cmd As New SqlCommand("sp_ReportDeleteUsgDmg", conn)
+                        cmd.CommandType = CommandType.StoredProcedure
+                            cmd.Parameters.AddWithValue("@AID", AID)
+                            cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
+                            cmd.Parameters.AddWithValue("@Store", K_Store)
+                            cmd.Parameters.AddWithValue("@rKey", RegKey)
+                            cmd.Parameters.AddWithValue("@DefQty", DefQty)
+                            cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
+                            cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
+                            cmd.Parameters.AddWithValue("@Usr", LoginUser)
+                            cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
+                            cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
+                            cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
+                            cmd.Parameters.AddWithValue("@Imei", K_exp)
+                        cmd.Parameters.AddWithValue("@StockName", sName)
+                        ' OUTPUT parameter
+                        Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 500)
+                            outMsg.Direction = ParameterDirection.Output
+                            cmd.Parameters.Add(outMsg)
+                            cmd.ExecuteNonQuery()
+                            ' String return ကို ထုတ်ယူ
+                            Dim resultMessage As String = outMsg.Value.ToString()
+                            MsgBox(resultMessage)
+                            Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
+                                           End If
+                End If
+                'End If
+            End With
+            'Next
+            'If ExSq <> "" Then
+            'ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" + Del_Section + " ဖျက်ခြင်း',N'" & LoginUser & "','" & RegKey & "',N'" & sName & ", Qty(" & DefQty & ")');"
+            'If Intr_Condi = True Then
+            '    ExSq = ExSq & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+            'End If
+            'If ExSq <> "" Then
+            'If CreateTBL(ExSq) = True Then
+            '    'If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
+            '    Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
+            '    MsgBox(Del_Section + " ဖျက်ပြီးပါပြီ။")
+            'Else
+            '    MsgBox("Error")
+            'End If
+            'End If
+            'End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+    End Sub
+    Public Function pp() As String
+
+
+    End Function
+    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
+        MenuStrip1.Hide()
+    End Sub
+    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
+        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+    Private Sub Dgv_DmgUsed_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvDmgUsed.MouseClick
+        Try
+            'Dim Qty As Double = ChangeNumber(DataGridView1.CurrentRow.Cells(14).Value.ToString)
+            'If Qty <= 0 Then
+            '    'MsgBox("Invalid Delete!")
+            '    Exit Sub
+            'End If
+            If Dgv_DmgUsed.Rows.Count > 1 Then
+                Dim hitTestInfo As DataGridView.HitTestInfo
+                Dim RIndex As Integer = Dgv_DmgUsed.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+                Dim IndexRow As Integer
+                If RIndex > 0 Then
+                    For i As Integer = 0 To RIndex - 1
+                        IndexRow = Dgv_DmgUsed.CurrentRow.Index
+                    Next
+                End If
+                If (e.Button = Windows.Forms.MouseButtons.Right) Then
+                    hitTestInfo = Dgv_DmgUsed.HitTest(e.X, e.Y)
+                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+                        MenuStrip1.Location = New Point(e.X, e.Y + 120)
+                        MenuStrip1.Show()
+                    End If
+                End If
+            End If
+            '     End If
+        Catch ex As Exception
+            MsgBox("Invalid Edit!")
+        End Try
+    End Sub
     Public Sub LoadIni()
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
@@ -2000,7 +2153,7 @@ Public Class UCPosReport
             Sq = Sq & " and Store = N'" & cboStore.Text & "'"
         End If
         Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,Barcode,StockName,Catg,dQty,Store,
-                    (Qty * FifoPrice) As Total,FifoPrice,Remark From TblUsgDmg Where U_Std = " & t & " and rKey = '" & RegKey & "'" & Sq & getOtherFilter() &
+                    (Qty * FifoPrice) As Total,FifoPrice,Remark,U_Std,pQty,AID,ISNULL(ExpDate,'') As ExpDate From TblUsgDmg Where U_Std = " & t & " and rKey = '" & RegKey & "'" & Sq & getOtherFilter() &
                     " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
         Try 'FifoPrice,PPriceLP,PPrice
             Dim dt As DataTable
@@ -2013,7 +2166,7 @@ Public Class UCPosReport
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 10
+                    .ColumnCount = 13
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "IDate"
                     .Columns(2).DataPropertyName = "Barcode"
@@ -2024,6 +2177,10 @@ Public Class UCPosReport
                     .Columns(7).DataPropertyName = "Total"
                     .Columns(8).DataPropertyName = "Store"
                     .Columns(9).DataPropertyName = "Remark"
+                    .Columns(10).DataPropertyName = "U_Std"
+                    .Columns(11).DataPropertyName = "pQty"
+                    .Columns(12).DataPropertyName = "AID"
+                    .Columns(13).DataPropertyName = "ExpDate"
                     Dim R As DataRow = dt.NewRow
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     R("Catg") = "Total"

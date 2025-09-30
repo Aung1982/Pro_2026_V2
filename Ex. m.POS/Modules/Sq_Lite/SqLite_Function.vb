@@ -714,10 +714,9 @@ Module SqLite_Function
         FillCopy_SqLite_Dt("Delete From TblStore", "TblStore", dt)
     End Sub
     Public Sub Get_CloudTblAppSett()
-
         'Dim qry As String = "Select Currency,NumSale,St_SaleInDis,St_SalePPrice,St_StockQtyNoSale," &
         '    "St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed," &
-        '    "St_TaxInclude,get_TaxPer from TblAppSett As S Where rKey = '" + RegKey + "'"
+        '    "St_TaxInclude,get_TaxPer,IDate from TblAppSett As S Where rKey = '" + RegKey + "'"
         Dim dt As DataTable
         'Dim da As SqlDataAdapter
         'Dim ds As New DataSet

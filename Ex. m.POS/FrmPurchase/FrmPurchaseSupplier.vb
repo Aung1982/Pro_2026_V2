@@ -237,7 +237,7 @@ Public Class FrmPurchaseSupplier
         V_lbl(9) = town_
         V_lbl(10) = dividion_
 
-        UC_P2.U.SaveToPurchase(1, CashTp, prt_, Lbl_P, Lbl_Dta, V_lbl, Cash_Amt, Bank_Amt, RemainAmt)
+        UC_P2.U.SaveToPurchase(1, CashTp, prt_, Lbl_P, Lbl_Dta, V_lbl, Cash_Amt, Bank_Amt, RemainAmt, True)
         Me.Close()
     End Sub
     Private Sub txtCash_TextChanged(sender As Object, e As EventArgs) Handles txtCash.TextChanged ', txtDiscount.TextChanged

@@ -482,5 +482,9 @@ Public Class FrmSaleCustomer
         SaveToPurchase()
     End Sub
 
+    Private Sub PicPrinter_Click(sender As Object, e As EventArgs) Handles PicPrinter.Click
+
+    End Sub
+
     'End
 End Class

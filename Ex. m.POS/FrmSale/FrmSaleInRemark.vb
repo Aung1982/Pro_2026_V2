@@ -12,7 +12,5 @@
         txtRmk.Text = txtRmk.Text.Replace(vbCrLf, " ")
         txtRmk.Text = txtRmk.Text.Replace("'", "")
         txtRmk.Text = txtRmk.Text.Replace("""", "")
-
-
     End Sub
 End Class

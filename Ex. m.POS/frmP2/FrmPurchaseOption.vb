@@ -38,7 +38,7 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub btnCrdSale_Click(sender As Object, e As EventArgs) Handles btnCrdSale.Click
-        If isAppInRealWorkflow = False Then
+        If isAppInRealWorkflow = False And chkOpening.Checked = True Then
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
             Exit Sub
         End If
@@ -69,7 +69,7 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub btnBank_Click(sender As Object, e As EventArgs) Handles btnBank.Click
-        If isAppInRealWorkflow = False Then
+        If isAppInRealWorkflow = False And chkOpening.Checked = True Then
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Bank ဖြင့် သွင်းမရပါ။")
             Exit Sub
         End If
@@ -171,45 +171,42 @@ Public Class FrmPurchaseOption
 
 
     Private Sub FrmPurchaseOption_Load(sender As Object, e As EventArgs) Handles Me.Load
+        If isAppInRealWorkflow = False Then
+            chkOpening.Visible = True
+            btnClose.Width = 113
+            chkOpening.Checked = True
+        Else
+            chkOpening.Visible = False
+            btnClose.Width = 210
+            chkOpening.Checked = False
+        End If
+
         If is_Consigment = True And Std_Currency <> "" Then
             ChkConsig.Visible = True
             ChkPurByCury.Visible = True
             Me.Height = 522
             btnClose.Location = New Point(1, 479)
+            chkOpening.Location = New Point(120, 479 + 7)
         ElseIf is_Consigment = True And Std_Currency = "" Then
             ChkConsig.Visible = True
             ChkPurByCury.Visible = False
             Me.Height = 483
             btnClose.Location = New Point(1, 441)
+            chkOpening.Location = New Point(120, 441 + 7)
         ElseIf is_Consigment = False And Std_Currency <> "" Then
             ChkConsig.Visible = False
             ChkPurByCury.Visible = True
             Me.Height = 483
             ChkPurByCury.Location = New Point(13, 408)
             btnClose.Location = New Point(1, 441)
-
+            chkOpening.Location = New Point(120, 441 + 7)
         ElseIf is_Consigment = False And Std_Currency = "" Then
             ChkConsig.Visible = False
             ChkPurByCury.Visible = False
             Me.Height = 450
             btnClose.Location = New Point(1, 406)
+            chkOpening.Location = New Point(120, 406 + 7)
         End If
-        'If Currency_Rate > 0 Then
-        '    If Std_Currency = "" Then
-        '        ChkPurByCury.Visible = False
-        '        lblCurcy.Text = "Ks"
-        '    Else
-        '        Chk_PurByCury.Visible = True
-        '        If Chk_PurByCury.Checked = True Then
-        '            lblCurcy.Text = SelectedCurrency
-        '        Else
-        '            lblCurcy.Text = "Ks"
-        '        End If
-        '    End If
-        'Else
-        '    Chk_PurByCury.Visible = False
-        '    lblCurcy.Text = "Ks"
-        'End If
 
         If UC_P2.dt_Src.Rows.Count > 0 Then
             ChkConsig.Enabled = False

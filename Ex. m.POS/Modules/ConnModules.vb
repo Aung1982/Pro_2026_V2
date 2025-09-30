@@ -588,11 +588,6 @@ Module ConnModules
 
     Public Function sp_ProfitLossGet_dt(ByVal st As String, ByVal yr As Integer, ByVal mth As Integer, ByVal GP_Type As Integer) As DataTable
         Try
-            '          @Store NVARCHAR(50) = NULL,
-            '@rKey NVARCHAR(50),
-            '@Yr INT,
-            '@Mth INT,
-            '@GP_Type INT
             Dim cmd As SqlCommand = New SqlCommand("sp_ProfitLossGet", conn)
             cmd.CommandType = CommandType.StoredProcedure
             cmd.Parameters.AddWithValue("@Store", If(st = "", DBNull.Value, st)) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
@@ -858,17 +853,35 @@ Module ConnModules
             cmd.Parameters.AddWithValue("@Usr", Usr)
             cmd.Parameters.AddWithValue("@isConvert", isConv)
             cmd.Parameters.AddWithValue("@StockName", stkName)
-            Dim ret As Integer = cmd.ExecuteScalar()
-            If ret = 1 Then
-                Return "Success"
-            Else
-                Return "Failed"
-            End If
+            'If ret = 1 Then
+            '    Return "Success"
+            'Else
+            '    Return "Failed"
+            'End If
+
             'Dim da As New SqlDataAdapter(cmd)
-            'Dim ds As New DataSet()
-            'da.Fill(ds)
-            'Dim dt As DataTable = ds.Tables(0)
-            'Return dt
+            ' 👉 OUTPUT parameter
+            Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 200)
+            outMsg.Direction = ParameterDirection.Output
+            cmd.Parameters.Add(outMsg)
+
+            ' 👉 Return value parameter
+            Dim retVal As New SqlParameter()
+            retVal.Direction = ParameterDirection.ReturnValue
+            cmd.Parameters.Add(retVal)
+
+            If conn.State = ConnectionState.Closed Then conn.Open()
+            ' Run the SP
+            cmd.ExecuteNonQuery()
+            If conn.State = ConnectionState.Open Then conn.Close()
+            ' Get values back
+            Dim resultMessage As String = outMsg.Value.ToString()
+            Dim returnValue As Integer = Convert.ToInt32(retVal.Value)
+
+            'MessageBox.Show("Return Value: " & returnValue.ToString() &
+            '                vbCrLf & "Message: " & resultMessage)
+
+            Return resultMessage
         Catch ex As Exception
             Return ex.Message
         End Try

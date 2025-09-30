@@ -7,7 +7,7 @@ Imports System.Runtime.InteropServices
 Public Class UCItemHistory
     Public Shared U As UCItemHistory
     Public Shared Dgv_history As DataGridView
-    Public Shared Dgv_RptStkAdj, Dgv_Rpt, Dgv_Conv, Dgv_IMEI As DataGridView
+    Public Shared Dgv_RptStkAdj, Dgv_Conv, Dgv_IMEI As DataGridView
     Public Shared Sr_Type As String
     Public Sub New()
         InitializeComponent()
@@ -36,149 +36,158 @@ Public Class UCItemHistory
     Public Sub LoadIni()
         Dgv_history = Me.DgvHistory
         Dgv_RptStkAdj = Me.DataGridView2
-        Dgv_Rpt = Me.DataGridView1
+        'Dgv_Rpt = Me.DataGridView1
         Dgv_Conv = Me.DataGridView3
         Dgv_IMEI = Me.DgvIMEI
         LoadShop()
 
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("အပျက်စာရင်း (or) ဆိုင်သုံးစာရင်း ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele_Dmg_Usage))
-        MenuStrip1.Hide()
+        'MenuStrip1.Items.Clear()
+        'MenuStrip1.Items.Add("အပျက်စာရင်း (or) ဆိုင်သုံးစာရင်း ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele_Dmg_Usage))
+        'MenuStrip1.Hide()
         AddCombo()
         If is_ImeiUsed = True Then
             cboType.Items.Add("IMEI ရာဇဝင်ကြည့်ရန်")
         End If
+
+        '        အရေအတွက်ညှိခြင်း
+        '        ပစ္စည်းရာဇဝင်ကြည့်ရန်
+        '        Conversion Record
+        'အရောင်းပြန်ဝင်
+        '        အဝယ်ပြန်ပို့
+        '        အပြောင်းအရွှေ့
+        '        အပျက်စာရင်း
+        '        ဆိုင်သုံးစာရင်း
     End Sub
     Public Sub AddCombo()
         cboType.Items.Clear()
         cboType.Items.Add("အရေအတွက်ညှိခြင်း")
         cboType.Items.Add("ပစ္စည်းရာဇဝင်ကြည့်ရန်")
         cboType.Items.Add("Conversion Record")
-        cboType.Items.Add("အရောင်းပြန်ဝင်")
-        cboType.Items.Add("အဝယ်ပြန်ပို့")
-        cboType.Items.Add("အပြောင်းအရွှေ့")
-        cboType.Items.Add("အပျက်စာရင်း")
-        cboType.Items.Add("ဆိုင်သုံးစာရင်း")
+        'cboType.Items.Add("အရောင်းပြန်ဝင်")
+        'cboType.Items.Add("အဝယ်ပြန်ပို့")
+        'cboType.Items.Add("အပြောင်းအရွှေ့")
+        'cboType.Items.Add("အပျက်စာရင်း")
+        'cboType.Items.Add("ဆိုင်သုံးစာရင်း")
     End Sub
-    Private Sub Dele_Dmg_Usage()
-        MenuStrip1.Hide()
-        Try
-            Dim str As String = ""
-            Dim std As Double = ChangeNumber(Dgv_Rpt.CurrentRow.Cells(14).Value.ToString)
-            Select Case std
-                Case 1
-                    str = "ဆိုင်သုံးစာရင်း"
-                Case 2
-                    str = "အပျက်စာရင်း"
-                Case Else
-                    Exit Sub
-            End Select
-            Dim d2 As Integer = MessageBox.Show(str + " ဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim Qty As Double = ChangeNumber(Dgv_Rpt.CurrentRow.Cells(7).Value.ToString)
-                If Qty > 0 Then
-                    Delete_(str)
-                Else
+    'Private Sub Dele_Dmg_Usage()
+    '    MenuStrip1.Hide()
+    '    Try
+    '        Dim str As String = ""
+    '        Dim std As Double = ChangeNumber(Dgv_Rpt.CurrentRow.Cells(14).Value.ToString)
+    '        Select Case std
+    '            Case 1
+    '                str = "ဆိုင်သုံးစာရင်း"
+    '            Case 2
+    '                str = "အပျက်စာရင်း"
+    '            Case Else
+    '                Exit Sub
+    '        End Select
+    '        Dim d2 As Integer = MessageBox.Show(str + " ဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
+    '            Dim Qty As Double = ChangeNumber(Dgv_Rpt.CurrentRow.Cells(7).Value.ToString)
+    '            If Qty > 0 Then
+    '                Delete_(str)
+    '            Else
 
-                    MsgBox("Invalid Qty!")
-                End If
-            End If
-        Catch ex As Exception
+    '                MsgBox("Invalid Qty!")
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
+    '    End Try
 
-    End Sub
-    Public Sub Delete_(ByVal Del_Section As String)
-        Try
-            Dim StUpdSqLiteOth As String = ""
-            Dim ExSq As String = ""
-            Dim Ex_Sqlite As String = ""
-            'For i As Integer = 0 To Dgv_Rpt.Rows.Count - 3
-            With Dgv_Rpt.CurrentRow
-                Dim DefQty As Double = .Cells(17).Value
-                Dim K_Bcode As String = .Cells(3).Value
-                Dim K_Store As String = .Cells(6).Value
-                Dim K_Date As Date = .Cells(1).Value
-                Dim K_BPrice As Double = .Cells(15).Value
-                Dim AID As Integer = .Cells(16).Value
-                If DefQty <> 0 Then
-                    ExSq = ExSq & "Delete From TblUsgDmg  WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
-                    If K_Bcode <> "" Then
-                        ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where Barcode = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
-                        Ex_Sqlite = Ex_Sqlite & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
-                        StUpdSqLiteOth = StUpdSqLiteOth & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
-                        ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey) values (N'"
-                        ExSq = ExSq & K_Bcode & "','" & DefQty & "','" & K_BPrice & "',N'" & K_Store & "','" & RegKey & "');"
-                    End If
-                End If
-            End With
-            'Next
+    'End Sub
+    'Public Sub Delete_(ByVal Del_Section As String)
+    '    Try
+    '        Dim StUpdSqLiteOth As String = ""
+    '        Dim ExSq As String = ""
+    '        Dim Ex_Sqlite As String = ""
+    '        'For i As Integer = 0 To Dgv_Rpt.Rows.Count - 3
+    '        With Dgv_Rpt.CurrentRow
+    '            Dim DefQty As Double = .Cells(17).Value
+    '            Dim K_Bcode As String = .Cells(3).Value
+    '            Dim K_Store As String = .Cells(6).Value
+    '            Dim K_Date As Date = .Cells(1).Value
+    '            Dim K_BPrice As Double = .Cells(15).Value
+    '            Dim AID As Integer = .Cells(16).Value
+    '            If DefQty <> 0 Then
+    '                ExSq = ExSq & "Delete From TblUsgDmg  WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+    '                If K_Bcode <> "" Then
+    '                    ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where Barcode = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
+    '                    Ex_Sqlite = Ex_Sqlite & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
+    '                    StUpdSqLiteOth = StUpdSqLiteOth & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
+    '                    ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey) values (N'"
+    '                    ExSq = ExSq & K_Bcode & "','" & DefQty & "','" & K_BPrice & "',N'" & K_Store & "','" & RegKey & "');"
+    '                End If
+    '            End If
+    '        End With
+    '        'Next
 
-            If ExSq <> "" Then
-                ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey) values (N'" + Del_Section + " ဖျက်ခြင်း',N'" & LoginUser & "','" & RegKey & "');"
-                If Intr_Condi = True Then
-                    ExSq = ExSq & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-                End If
-                If ExSq <> "" Then
-                    If CreateTBL(ExSq) = True Then
-                        If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
-                        Dgv_Rpt.Rows.Remove(Dgv_Rpt.CurrentRow)
-                        MsgBox(Del_Section + " ဖျက်ပြီးပါပြီ။")
-                    Else
-                        MsgBox("Error")
-                    End If
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DataGridView1.MouseClick
-        Try
-            Dim Qty As Double = ChangeNumber(DataGridView1.CurrentRow.Cells(14).Value.ToString)
-            If Qty <= 0 Then
-                'MsgBox("Invalid Delete!")
-                Exit Sub
-            End If
-            If DataGridView1.Rows.Count > 1 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DataGridView1.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DataGridView1.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DataGridView1.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 120)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-            MsgBox("Invalid Edit!")
-        End Try
-    End Sub
+    '        If ExSq <> "" Then
+    '            ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey) values (N'" + Del_Section + " ဖျက်ခြင်း',N'" & LoginUser & "','" & RegKey & "');"
+    '            If Intr_Condi = True Then
+    '                ExSq = ExSq & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+    '            End If
+    '            If ExSq <> "" Then
+    '                If CreateTBL(ExSq) = True Then
+    '                    If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
+    '                    Dgv_Rpt.Rows.Remove(Dgv_Rpt.CurrentRow)
+    '                    MsgBox(Del_Section + " ဖျက်ပြီးပါပြီ။")
+    '                Else
+    '                    MsgBox("Error")
+    '                End If
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
+    'Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
+    '    MenuStrip1.Hide()
+    'End Sub
+    'Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
+    '    Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    'End Sub
+    'Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs)
+    '    Try
+    '        Dim Qty As Double = ChangeNumber(DataGridView1.CurrentRow.Cells(14).Value.ToString)
+    '        If Qty <= 0 Then
+    '            'MsgBox("Invalid Delete!")
+    '            Exit Sub
+    '        End If
+    '        If DataGridView1.Rows.Count > 1 Then
+    '            Dim hitTestInfo As DataGridView.HitTestInfo
+    '            Dim RIndex As Integer = DataGridView1.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+    '            Dim IndexRow As Integer
+    '            If RIndex > 0 Then
+    '                For i As Integer = 0 To RIndex - 1
+    '                    IndexRow = DataGridView1.CurrentRow.Index
+    '                Next
+    '            End If
+    '            If (e.Button = Windows.Forms.MouseButtons.Right) Then
+    '                hitTestInfo = DataGridView1.HitTest(e.X, e.Y)
+    '                If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+    '                    MenuStrip1.Location = New Point(e.X, e.Y + 120)
+    '                    MenuStrip1.Show()
+    '                End If
+    '            End If
+    '        End If
+    '        '     End If
+    '    Catch ex As Exception
+    '        MsgBox("Invalid Edit!")
+    '    End Try
+    'End Sub
     Private Sub UCItemHistory_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(DgvHistory)
         DgvDesign2(DataGridView2)
-        DgvDesign2(DataGridView1)
+        'DgvDesign2(DataGridView1)
         DgvDesign2(DataGridView3)
         DgvDesign2(DgvIMEI)
         LoadIni()
 
         Dgv_history.Visible = False
         Dgv_RptStkAdj.Visible = False
-        Dgv_Rpt.Visible = True
+        'Dgv_Rpt.Visible = True
 
         Dgv_RptStkAdj.Location = New Point(1, 82)
         Dgv_RptStkAdj.Width = 1091
@@ -188,9 +197,9 @@ Public Class UCItemHistory
         Dgv_history.Width = 1091
         Dgv_history.Height = 530
 
-        Dgv_Rpt.Location = New Point(1, 82)
-        Dgv_Rpt.Width = 1091
-        Dgv_Rpt.Height = 530
+        'Dgv_Rpt.Location = New Point(1, 82)
+        'Dgv_Rpt.Width = 1091
+        'Dgv_Rpt.Height = 530
 
         Dgv_Conv.Location = New Point(1, 82)
         Dgv_Conv.Width = 1091
@@ -220,24 +229,24 @@ Public Class UCItemHistory
                 Dgv_IMEI.Visible = False
                 Dgv_history.Visible = True
                 Dgv_RptStkAdj.Visible = False
-                Dgv_Rpt.Visible = False
+                'Dgv_Rpt.Visible = False
                 Dgv_Conv.Visible = False
                 'cboStore.Visible = False
-            Case "အပြောင်းအရွှေ့"
-                'cboStore.Visible = False
-                AddComboTran()
-                Dgv_IMEI.Visible = False
-                Dgv_history.Visible = False
-                Dgv_RptStkAdj.Visible = False
-                Dgv_Rpt.Visible = True
-                Dgv_Conv.Visible = False
+            'Case "အပြောင်းအရွှေ့"
+            '    'cboStore.Visible = False
+            '    AddComboTran()
+            '    Dgv_IMEI.Visible = False
+            '    Dgv_history.Visible = False
+            '    Dgv_RptStkAdj.Visible = False
+            '    'Dgv_Rpt.Visible = True
+            '    Dgv_Conv.Visible = False
             Case "အရေအတွက်ညှိခြင်း"
                 'cboStore.Visible = False
                 AddComboNormal()
                 Dgv_IMEI.Visible = False
                 Dgv_history.Visible = False
                 Dgv_RptStkAdj.Visible = True
-                Dgv_Rpt.Visible = False
+                'Dgv_Rpt.Visible = False
                 Dgv_Conv.Visible = False
 
             Case "Conversion Record"
@@ -247,7 +256,7 @@ Public Class UCItemHistory
                 Dgv_IMEI.Visible = False
                 Dgv_history.Visible = False
                 Dgv_RptStkAdj.Visible = False
-                Dgv_Rpt.Visible = False
+                'Dgv_Rpt.Visible = False
                 Dgv_Conv.Visible = True
                 cboStore.Visible = True
 
@@ -261,15 +270,15 @@ Public Class UCItemHistory
                 Dgv_IMEI.Visible = True
                 Dgv_history.Visible = False
                 Dgv_RptStkAdj.Visible = False
-                Dgv_Rpt.Visible = False
+                'Dgv_Rpt.Visible = False
                 Dgv_Conv.Visible = False
-            Case Else
-                'cboStore.Visible = True
-                AddComboNormal()
-                Dgv_history.Visible = False
-                Dgv_RptStkAdj.Visible = False
-                Dgv_Rpt.Visible = True
-                Dgv_Conv.Visible = False
+                'Case Else
+                '    'cboStore.Visible = True
+                '    AddComboNormal()
+                '    Dgv_history.Visible = False
+                '    Dgv_RptStkAdj.Visible = False
+                '    Dgv_Rpt.Visible = True
+                '    Dgv_Conv.Visible = False
         End Select
     End Sub
     Private Sub cboDoType_DropDownClosed(sender As Object, e As EventArgs) Handles cboDoType.TextChanged
@@ -319,15 +328,15 @@ Public Class UCItemHistory
         cboDoType.Items.Add("အမျိုးအစား")
         cboDoType.Items.Add("နေရာ")
     End Sub
-    Public Sub AddComboTran()
-        cboDoType.Items.Clear()
-        cboDoType.Items.Add("")
-        cboDoType.Items.Add("Barcode")
-        cboDoType.Items.Add("အမည်")
-        cboDoType.Items.Add("အမျိုးအစား")
-        cboDoType.Items.Add("နေရာ မှ")
-        cboDoType.Items.Add("နေရာ သို့")
-    End Sub
+    'Public Sub AddComboTran()
+    '    cboDoType.Items.Clear()
+    '    cboDoType.Items.Add("")
+    '    cboDoType.Items.Add("Barcode")
+    '    cboDoType.Items.Add("အမည်")
+    '    cboDoType.Items.Add("အမျိုးအစား")
+    '    cboDoType.Items.Add("နေရာ မှ")
+    '    cboDoType.Items.Add("နေရာ သို့")
+    'End Sub
 
     Private Sub LoadShop()
         Dim ds As New DataSet
@@ -400,9 +409,9 @@ Public Class UCItemHistory
             IMEI_History()
         ElseIf cboType.Text = "Conversion Record" Then
             RptConv()
-        Else
-            'ReportSellByDate(GetTbl(), cboDoType.SelectedIndex.ToString)
-            ReportSellByDate(cboDoType.SelectedIndex.ToString)
+            'Else
+            '    'ReportSellByDate(GetTbl(), cboDoType.SelectedIndex.ToString)
+            '    ReportSellByDate(cboDoType.SelectedIndex.ToString)
         End If
     End Sub
     Public Sub RptConv()
@@ -535,109 +544,107 @@ Public Class UCItemHistory
             Next
         Next
     End Sub
-    Public Sub ReportSellByDate(ByVal FindType As String)
-        Try
-            Dim dt As System.Data.DataTable
+    'Public Sub ReportSellByDate(ByVal FindType As String)
+    '    Try
+    '        Dim dt As System.Data.DataTable
+    '        Dim store As String = If(String.IsNullOrWhiteSpace(cboStore.Text), "NULL", cboStore.Text)
 
+    '        Dim dts As String = txtSDate.Text.Replace("/", "^")
+    '        Dim dte As String = txtEDate.Text.Replace("/", "^")
+    '        dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/ReportSellByDate/" & RegKey & "/" & dts & "/" & dte & "/" & store & "/" & cboType.Text)
+    '        With Dgv_Rpt
+    '            .DataSource = Nothing
+    '            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 18
+    '                .Columns(0).DataPropertyName = "Row"
+    '                .Columns(1).DataPropertyName = "RDate"
+    '                .Columns(2).DataPropertyName = "VNo"
+    '                .Columns(3).DataPropertyName = "Barcode"
+    '                .Columns(4).DataPropertyName = "StockName"
+    '                .Columns(5).DataPropertyName = "Catg"
+    '                .Columns(6).DataPropertyName = "Store"
+    '                .Columns(7).DataPropertyName = "Qt"
+    '                .Columns(8).DataPropertyName = "Total"
+    '                .Columns(9).DataPropertyName = "TotalF"
+    '                .Columns(6).HeaderText = "ဆိုင်"
+    '                .Columns(2).Visible = False
+    '                .Columns(8).Visible = False
+    '                .Columns(9).Visible = False
+    '                .Columns(10).Visible = False
+    '                .Columns(11).Visible = False
+    '                .Columns(12).Visible = False
 
-            Dim store As String = If(String.IsNullOrWhiteSpace(cboStore.Text), "NULL", cboStore.Text)
+    '                .Columns(11).HeaderText = "Record Date"
+    '                .Columns(12).HeaderText = "Record Qty"
+    '                .Columns(10).DataPropertyName = "SC_Name"
+    '                .Columns(11).DataPropertyName = "RDateRcd"
+    '                .Columns(12).DataPropertyName = "RQtyRcd"
+    '                .Columns(13).DataPropertyName = "Rmk"
 
-            Dim dts As String = txtSDate.Text.Replace("/", "^")
-            Dim dte As String = txtEDate.Text.Replace("/", "^")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/ReportSellByDate/" & RegKey & "/" & dts & "/" & dte & "/" & store & "/" & cboType.Text)
-            With Dgv_Rpt
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 18
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "RDate"
-                    .Columns(2).DataPropertyName = "VNo"
-                    .Columns(3).DataPropertyName = "Barcode"
-                    .Columns(4).DataPropertyName = "StockName"
-                    .Columns(5).DataPropertyName = "Catg"
-                    .Columns(6).DataPropertyName = "Store"
-                    .Columns(7).DataPropertyName = "Qt"
-                    .Columns(8).DataPropertyName = "Total"
-                    .Columns(9).DataPropertyName = "TotalF"
-                    .Columns(6).HeaderText = "ဆိုင်"
-                    .Columns(2).Visible = False
-                    .Columns(8).Visible = False
-                    .Columns(9).Visible = False
-                    .Columns(10).Visible = False
-                    .Columns(11).Visible = False
-                    .Columns(12).Visible = False
+    '                .Columns(14).DataPropertyName = "U_Std"
+    '                .Columns(15).DataPropertyName = "PPrice"
+    '                .Columns(16).DataPropertyName = "AID"
+    '                .Columns(17).DataPropertyName = "pQty"
+    '                .Columns(14).Visible = False
+    '                .Columns(15).Visible = False
+    '                .Columns(16).Visible = False
+    '                .Columns(17).Visible = False
 
-                    .Columns(11).HeaderText = "Record Date"
-                    .Columns(12).HeaderText = "Record Qty"
-                    .Columns(10).DataPropertyName = "SC_Name"
-                    .Columns(11).DataPropertyName = "RDateRcd"
-                    .Columns(12).DataPropertyName = "RQtyRcd"
-                    .Columns(13).DataPropertyName = "Rmk"
-
-                    .Columns(14).DataPropertyName = "U_Std"
-                    .Columns(15).DataPropertyName = "PPrice"
-                    .Columns(16).DataPropertyName = "AID"
-                    .Columns(17).DataPropertyName = "pQty"
-                    .Columns(14).Visible = False
-                    .Columns(15).Visible = False
-                    .Columns(16).Visible = False
-                    .Columns(17).Visible = False
-
-                    Select Case FindType
-                        Case "0"
-                            .Columns(2).Visible = True
-                            .Columns(8).Visible = True
-                            .Columns(10).Visible = True
-                            .Columns(10).HeaderText = "ဖေါက်သည်"
-                        Case "1"
-                            .Columns(2).Visible = True
-                            .Columns(8).Visible = True
-                            .Columns(9).Visible = True
-                            .Columns(10).Visible = True
-                            .Columns(10).HeaderText = "ကုန်သွင်းသူ"
-                            .Columns(11).Visible = True
-                            .Columns(12).Visible = True
-                        Case "2"
-                            .Columns(1).HeaderText = "ရက်စွဲ"
-                            .Columns(6).HeaderText = "Unit"
-                            .Columns(10).HeaderText = "ဆိုင်မှ"
-                            .Columns(11).HeaderText = "ဆိုင်သို့"
-                            .Columns(12).HeaderText = "မှတ်ချက်"
-                            .Columns(8).HeaderText = "Total (ဝယ်ဈေး)"
-                            .Columns(8).Visible = True
-                            .Columns(10).Visible = True
-                            .Columns(11).Visible = True
-                            .Columns(12).Visible = True
-                        Case "3", "4"
-                            .Columns(1).HeaderText = "ရက်စွဲ"
-                            .Columns(12).HeaderText = "မှတ်ချက်"
-                            .Columns(8).Visible = True
-                            .Columns(12).Visible = True
-                    End Select
-                    If FindType = "1" Or FindType = "0" Then
-                        .Columns(13).Visible = True
-                    Else
-                        .Columns(13).Visible = False
-                    End If
-                    Dim R As DataRow = dt.NewRow
-                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
-                    If FindType = "1" Then
-                        Dim r3 As Double = dt.Compute("SUM(TotalF)", "")
-                        R("TotalF") = r3
-                    End If
-                    R("Store") = "Total"
-                    R("Total") = r2
-                    dt.Rows.Add(R)
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
-    End Sub
+    '                Select Case FindType
+    '                    Case "0"
+    '                        .Columns(2).Visible = True
+    '                        .Columns(8).Visible = True
+    '                        .Columns(10).Visible = True
+    '                        .Columns(10).HeaderText = "ဖေါက်သည်"
+    '                    Case "1"
+    '                        .Columns(2).Visible = True
+    '                        .Columns(8).Visible = True
+    '                        .Columns(9).Visible = True
+    '                        .Columns(10).Visible = True
+    '                        .Columns(10).HeaderText = "ကုန်သွင်းသူ"
+    '                        .Columns(11).Visible = True
+    '                        .Columns(12).Visible = True
+    '                    Case "2"
+    '                        .Columns(1).HeaderText = "ရက်စွဲ"
+    '                        .Columns(6).HeaderText = "Unit"
+    '                        .Columns(10).HeaderText = "ဆိုင်မှ"
+    '                        .Columns(11).HeaderText = "ဆိုင်သို့"
+    '                        .Columns(12).HeaderText = "မှတ်ချက်"
+    '                        .Columns(8).HeaderText = "Total (ဝယ်ဈေး)"
+    '                        .Columns(8).Visible = True
+    '                        .Columns(10).Visible = True
+    '                        .Columns(11).Visible = True
+    '                        .Columns(12).Visible = True
+    '                    Case "3", "4"
+    '                        .Columns(1).HeaderText = "ရက်စွဲ"
+    '                        .Columns(12).HeaderText = "မှတ်ချက်"
+    '                        .Columns(8).Visible = True
+    '                        .Columns(12).Visible = True
+    '                End Select
+    '                If FindType = "1" Or FindType = "0" Then
+    '                    .Columns(13).Visible = True
+    '                Else
+    '                    .Columns(13).Visible = False
+    '                End If
+    '                Dim R As DataRow = dt.NewRow
+    '                Dim r2 As Double = dt.Compute("SUM(Total)", "")
+    '                If FindType = "1" Then
+    '                    Dim r3 As Double = dt.Compute("SUM(TotalF)", "")
+    '                    R("TotalF") = r3
+    '                End If
+    '                R("Store") = "Total"
+    '                R("Total") = r2
+    '                dt.Rows.Add(R)
+    '                .DataSource = dt
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '            End If
+    '        End With
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    'End Sub
     'Public Sub ReportSellByDate(ByVal v1 As String, ByVal FindType As String)
     '    Try
     '        Dim da As SqlDataAdapter
@@ -822,15 +829,10 @@ Public Class UCItemHistory
     '    End Sub
     Public Sub IMEI_History()
         Try
-
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
-
             Dim dt As System.Data.DataTable
-
             dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/IMEI_History/" & RegKey & "/" & st_ & "/" & bc_)
-
-
             Dgv_IMEI.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -881,13 +883,9 @@ Public Class UCItemHistory
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
             Dim dt As System.Data.DataTable
-
             dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/StockHistory/" & RegKey & "/" & st_ & "/" & bc_)
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
-
-
-
             'da = New SqlDataAdapter(Qy, conn)
             'da.Fill(ds, "E")
             With Dgv_history

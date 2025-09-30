@@ -20,12 +20,6 @@
                 Me.Close()
                 UC_Sale.UsgDmg(2, txtRemark.Text, "အပျက်စာရင်းသွင်းပြီးပါပြီ။")
             Case "အသုံးစာရင်းသွင်းရန်"
-                'With FrmSaleInRemark
-                '    .ChkTrnPrice.Visible = False
-                '    .ShowDialog()
-                '    rmk = .txtRmk.Text
-                'End With
-                'rmk = .txtRmk.Text
                 Me.Close()
                 UC_Sale.UsgDmg(1, txtRemark.Text, "အသုံးစာရင်းသွင်းပြီးပါပြီ။")
             Case "ပြောင်းရွှေ့ရန်"
@@ -41,17 +35,8 @@
                     MsgBox("Select Store!")
                     Exit Sub
                 End If
-                'With FrmSaleInRemark
-                '    Dim str As String = LoginStore & " - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or" & vbCrLf
-                '    str = str & cboToStore.Text & " ရောင်းဈေး အတိုင်းထားမည် (Uncheck)။"
-                '    .ChkTrnPrice.Text = str
-                '    .ChkTrnPrice.Visible = True
-                '    .ChkTrnPrice.Checked = False
-                '    .ShowDialog()
-                '    rmk = .txtRmk.Text
-                'End With
                 Me.Close()
-                UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, FrmSaleInRemark.ChkTrnPrice.Checked)
+                UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, FrmSaleInRemark.ChkTrnPrice.Checked, FrmSaleInRemark.chkPrint.Checked)
         End Select
     End Sub
 

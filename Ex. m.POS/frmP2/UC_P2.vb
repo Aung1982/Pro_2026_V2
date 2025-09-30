@@ -209,11 +209,14 @@ Public Class UC_P2
         'txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 131)
 
         If is_PurchaseFocUsed Then
+            '(FOC)ဝယ်ဈေးနှုန်း
+            DgvColumn.Columns(4).HeaderText = "(FOC)ဝယ်ဈေးနှုန်း"
             chkFoc.Visible = True
             txtPPrice.Width = 80
             chkFoc.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 140)
             txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1 + 17, 131)
         Else
+            DgvColumn.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
             chkFoc.Visible = False
             txtPPrice.Width = 98
             txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 131)
@@ -1097,7 +1100,7 @@ Public Class UC_P2
                 End If
                 'FrmSelectBank
             Case Keys.F7
-                If isAppInRealWorkflow = False Then
+                If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
                     MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
                     Exit Sub
                 End If
@@ -1441,7 +1444,11 @@ Public Class UC_P2
         V_lbl(9) = ""
         V_lbl(10) = ""
         'End
-        SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, 0)
+        Dim isPurchacing As Boolean = True
+        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+            isPurchacing = False
+        End If
+        SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, 0, isPurchacing)
     End Sub
 
     Public Function GetVrNo()
@@ -1471,7 +1478,7 @@ Public Class UC_P2
 
         End Try
         Dim pre As String = "p." & LoginDate & "."
-        If isAppInRealWorkflow = False Then
+        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
             pre = "Opening - "
         End If
 
@@ -1481,7 +1488,7 @@ Public Class UC_P2
     End Function
     Public Sub SaveToPurchase(ByVal isCreditPurchase As Integer, ByVal CashType As String,
                               ByVal Prt As Boolean, ByVal P_lbl() As String, ByVal P_Dta() As String,
-                              ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double, ByVal CreditAmt As Double)
+                              ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double, ByVal CreditAmt As Double, ByVal isAppInRW As Boolean)
 
         Me.Cursor = Cursors.WaitCursor
         Try
@@ -1665,6 +1672,7 @@ Public Class UC_P2
             'Opening အတွက် TblPurchase မှာ ထည့်ရန်
             'Dim op_clm As String = ""
             'Dim op_dta As String = ""
+
             'If isAppInRealWorkflow = False Then ' ဆိုင် မဖွင့်သေးဘူးဆိုရင်  isOpening = 1 ဖြစ်မယ် ဖွင့်ပြီးနောက်ပိုင်း 0
             '    op_clm = ",isOpening"
             '    op_dta = ",(SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
@@ -1722,7 +1730,7 @@ Public Class UC_P2
             jsonObjectnew("BankAmt") = BankAmt
             jsonObjectnew("Currency_Rate") = Currency_Rate
             jsonObjectnew("Machinetype") = "Pc"
-            jsonObjectnew("isAppInRealWorkflow") = isAppInRealWorkflow
+            jsonObjectnew("isAppInRealWorkflow") = isAppInRW ' isAppInRealWorkflow
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
             Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
@@ -2017,7 +2025,7 @@ Public Class UC_P2
         ' MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
     End Function
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
-        If isAppInRealWorkflow = False Then
+        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
             Exit Sub
         End If

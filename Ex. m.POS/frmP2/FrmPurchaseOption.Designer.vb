@@ -22,8 +22,8 @@ Partial Class FrmPurchaseOption
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPurchaseOption))
         Me.btnClose = New System.Windows.Forms.Button()
         Me.btnFindStock = New System.Windows.Forms.Button()
@@ -39,6 +39,7 @@ Partial Class FrmPurchaseOption
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.ChkConsig = New System.Windows.Forms.CheckBox()
         Me.ChkPurByCury = New System.Windows.Forms.CheckBox()
+        Me.chkOpening = New System.Windows.Forms.CheckBox()
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -54,10 +55,9 @@ Partial Class FrmPurchaseOption
         Me.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnClose.Location = New System.Drawing.Point(1, 479)
         Me.btnClose.Name = "btnClose"
-        Me.btnClose.Size = New System.Drawing.Size(200, 43)
+        Me.btnClose.Size = New System.Drawing.Size(113, 43)
         Me.btnClose.TabIndex = 3323
         Me.btnClose.Text = "Close"
-        Me.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnClose.UseVisualStyleBackColor = False
         '
         'btnFindStock
@@ -72,7 +72,7 @@ Partial Class FrmPurchaseOption
         Me.btnFindStock.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnFindStock.Location = New System.Drawing.Point(1, 91)
         Me.btnFindStock.Name = "btnFindStock"
-        Me.btnFindStock.Size = New System.Drawing.Size(200, 43)
+        Me.btnFindStock.Size = New System.Drawing.Size(210, 43)
         Me.btnFindStock.TabIndex = 3321
         Me.btnFindStock.Text = "FIND STOCK                    F3"
         Me.btnFindStock.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -90,7 +90,7 @@ Partial Class FrmPurchaseOption
         Me.btnDraft.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDraft.Location = New System.Drawing.Point(1, 181)
         Me.btnDraft.Name = "btnDraft"
-        Me.btnDraft.Size = New System.Drawing.Size(200, 43)
+        Me.btnDraft.Size = New System.Drawing.Size(210, 43)
         Me.btnDraft.TabIndex = 3320
         Me.btnDraft.Text = "ခဏသိမ်း / Preorder         F8"
         Me.btnDraft.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -108,7 +108,7 @@ Partial Class FrmPurchaseOption
         Me.btnCashPrint.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnCashPrint.Location = New System.Drawing.Point(1, 46)
         Me.btnCashPrint.Name = "btnCashPrint"
-        Me.btnCashPrint.Size = New System.Drawing.Size(200, 43)
+        Me.btnCashPrint.Size = New System.Drawing.Size(210, 43)
         Me.btnCashPrint.TabIndex = 3319
         Me.btnCashPrint.Text = "CASH      Print                  F2"
         Me.btnCashPrint.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -126,7 +126,7 @@ Partial Class FrmPurchaseOption
         Me.btnBarcodeLabel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnBarcodeLabel.Location = New System.Drawing.Point(1, 361)
         Me.btnBarcodeLabel.Name = "btnBarcodeLabel"
-        Me.btnBarcodeLabel.Size = New System.Drawing.Size(200, 43)
+        Me.btnBarcodeLabel.Size = New System.Drawing.Size(210, 43)
         Me.btnBarcodeLabel.TabIndex = 3316
         Me.btnBarcodeLabel.Text = "Barcode label print"
         Me.btnBarcodeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -144,7 +144,7 @@ Partial Class FrmPurchaseOption
         Me.btnIptExcel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnIptExcel.Location = New System.Drawing.Point(1, 316)
         Me.btnIptExcel.Name = "btnIptExcel"
-        Me.btnIptExcel.Size = New System.Drawing.Size(200, 43)
+        Me.btnIptExcel.Size = New System.Drawing.Size(210, 43)
         Me.btnIptExcel.TabIndex = 3315
         Me.btnIptExcel.Text = "Import from excel"
         Me.btnIptExcel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -162,7 +162,7 @@ Partial Class FrmPurchaseOption
         Me.btnCrdSale.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnCrdSale.Location = New System.Drawing.Point(1, 136)
         Me.btnCrdSale.Name = "btnCrdSale"
-        Me.btnCrdSale.Size = New System.Drawing.Size(200, 43)
+        Me.btnCrdSale.Size = New System.Drawing.Size(210, 43)
         Me.btnCrdSale.TabIndex = 3314
         Me.btnCrdSale.Text = "အကြွေးဝယ်                      F7"
         Me.btnCrdSale.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -180,7 +180,7 @@ Partial Class FrmPurchaseOption
         Me.btnBank.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnBank.Location = New System.Drawing.Point(1, 271)
         Me.btnBank.Name = "btnBank"
-        Me.btnBank.Size = New System.Drawing.Size(200, 43)
+        Me.btnBank.Size = New System.Drawing.Size(210, 43)
         Me.btnBank.TabIndex = 3313
         Me.btnBank.Text = "ဘဏ်ဖြင့်ငွေချေ                F11"
         Me.btnBank.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -198,7 +198,7 @@ Partial Class FrmPurchaseOption
         Me.btnDiscount.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDiscount.Location = New System.Drawing.Point(1, 226)
         Me.btnDiscount.Name = "btnDiscount"
-        Me.btnDiscount.Size = New System.Drawing.Size(200, 43)
+        Me.btnDiscount.Size = New System.Drawing.Size(210, 43)
         Me.btnDiscount.TabIndex = 3312
         Me.btnDiscount.Text = "Discount                          F10"
         Me.btnDiscount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -216,7 +216,7 @@ Partial Class FrmPurchaseOption
         Me.btnCash.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnCash.Location = New System.Drawing.Point(1, 1)
         Me.btnCash.Name = "btnCash"
-        Me.btnCash.Size = New System.Drawing.Size(200, 43)
+        Me.btnCash.Size = New System.Drawing.Size(210, 43)
         Me.btnCash.TabIndex = 3311
         Me.btnCash.Text = "CASH                              F1"
         Me.btnCash.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -225,19 +225,19 @@ Partial Class FrmPurchaseOption
         'DataGridView7
         '
         Me.DataGridView7.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle1
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridView7.Location = New System.Drawing.Point(89, 239)
         Me.DataGridView7.Name = "DataGridView7"
         Me.DataGridView7.RowHeadersWidth = 51
-        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView7.RowsDefaultCellStyle = DataGridViewCellStyle2
+        DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView7.RowsDefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridView7.RowTemplate.DefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView7.Size = New System.Drawing.Size(25, 17)
         Me.DataGridView7.TabIndex = 3324
@@ -258,11 +258,11 @@ Partial Class FrmPurchaseOption
         Me.ChkConsig.AutoSize = True
         Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkConsig.Location = New System.Drawing.Point(13, 408)
+        Me.ChkConsig.Location = New System.Drawing.Point(5, 408)
         Me.ChkConsig.Name = "ChkConsig"
-        Me.ChkConsig.Size = New System.Drawing.Size(176, 30)
+        Me.ChkConsig.Size = New System.Drawing.Size(114, 30)
         Me.ChkConsig.TabIndex = 3347
-        Me.ChkConsig.Text = "Consignment Purchase"
+        Me.ChkConsig.Text = "Consignment"
         Me.ChkConsig.UseVisualStyleBackColor = True
         '
         'ChkPurByCury
@@ -270,18 +270,31 @@ Partial Class FrmPurchaseOption
         Me.ChkPurByCury.AutoSize = True
         Me.ChkPurByCury.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkPurByCury.ForeColor = System.Drawing.Color.Green
-        Me.ChkPurByCury.Location = New System.Drawing.Point(13, 445)
+        Me.ChkPurByCury.Location = New System.Drawing.Point(5, 445)
         Me.ChkPurByCury.Name = "ChkPurByCury"
         Me.ChkPurByCury.Size = New System.Drawing.Size(149, 30)
         Me.ChkPurByCury.TabIndex = 3348
         Me.ChkPurByCury.Text = "Currency Purchase"
         Me.ChkPurByCury.UseVisualStyleBackColor = True
         '
+        'chkOpening
+        '
+        Me.chkOpening.AutoSize = True
+        Me.chkOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkOpening.ForeColor = System.Drawing.Color.Black
+        Me.chkOpening.Location = New System.Drawing.Point(120, 486)
+        Me.chkOpening.Name = "chkOpening"
+        Me.chkOpening.Size = New System.Drawing.Size(88, 30)
+        Me.chkOpening.TabIndex = 3349
+        Me.chkOpening.Text = "စာရင်းဖွင့်"
+        Me.chkOpening.UseVisualStyleBackColor = True
+        '
         'FrmPurchaseOption
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(202, 522)
+        Me.ClientSize = New System.Drawing.Size(213, 522)
+        Me.Controls.Add(Me.chkOpening)
         Me.Controls.Add(Me.ChkPurByCury)
         Me.Controls.Add(Me.ChkConsig)
         Me.Controls.Add(Me.DataGridView7)
@@ -325,4 +338,5 @@ Partial Class FrmPurchaseOption
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents ChkConsig As CheckBox
     Friend WithEvents ChkPurByCury As CheckBox
+    Friend WithEvents chkOpening As CheckBox
 End Class

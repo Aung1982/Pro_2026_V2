@@ -1592,8 +1592,6 @@ Public Class UCSale
                 Dim jsonObject As New JObject()
                 jsonObject("address") = JArray.FromObject(orderList)
                 Dim jsonToSend As String = jsonObject.ToString()
-
-
                 Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Global/CheckSaledInQtyReturn", jsonToSend)
                 If orderList.Count > 0 Then Str = responseDict("message").ToString()
                 If Str <> "" Then
@@ -1641,10 +1639,9 @@ Public Class UCSale
             map("BrdnName") = row("BrdnName").ToString()
             map("CrStd") = row("CrStd").ToString()
             map("isConsign") = row("isConsign").ToString()
-
             orderListnew.Add(map)
-
         Next
+
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
         jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
@@ -1668,6 +1665,8 @@ Public Class UCSale
             CustName = ""
             lbl_CustomerName.Text = ""
             txtBarCode.Focus()
+        Else
+            MsgBox("Error!")
         End If
 
         'For i As Integer = 0 To dt_Src.Rows.Count - 1
@@ -1752,7 +1751,7 @@ Public Class UCSale
         'End If
     End Sub
 
-    Public Sub StoreTransfer(ByVal FrmStore As String, ByVal ToStore As String, ByVal Rmk As String, ByVal P_Std As Boolean)
+    Public Sub StoreTransfer(ByVal FrmStore As String, ByVal ToStore As String, ByVal Rmk As String, ByVal P_Std As Boolean, ByVal prt As Boolean)
         ''===================================
         'Dim dt_Exp As New DataTable()
         'dt_Exp.Columns.Add("Barcode", GetType(String))
@@ -1830,6 +1829,20 @@ Public Class UCSale
             orderListnew.Add(map)
         Next
 
+        Dim CaNo As String = ""
+        If LoginStore.Count > 1 Then
+            CaNo = LoginStore.Substring(0, 1)
+        Else
+            CaNo = LoginStore
+        End If
+        Dim AcNo As String = ""
+        If RegAcNo.Count > 1 Then
+            AcNo = RegAcNo.Substring(0, 1)
+        Else
+            AcNo = RegAcNo
+        End If
+
+        Dim VNo As String = "Trn." & LoginDate & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
         jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
@@ -1839,6 +1852,7 @@ Public Class UCSale
         jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
         jsonObjectnew("P_Std") = P_Std
+        jsonObjectnew("VNo") = VNo
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/StoreTransfer", jsonToSendnew)
@@ -1852,6 +1866,10 @@ Public Class UCSale
                 End With
             Next
             If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
+            If prt Then
+                'AddToVrDGV()
+                'Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
+            End If
             MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
             SDgv.Rows.Clear()
             dt_Src.Rows.Clear()

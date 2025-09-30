@@ -60,12 +60,29 @@ Public Class UCShop
     Public Sub loadIni()
         'LoadLanEng()
         'LoadLanMM()
-
-        If isAppInRealWorkflow = False Then
-            btnStarting.Visible = True
-        Else
-            btnStarting.Visible = False
+        If Intr_Condi Then
+            If isAppInRealWorkflow = False Then
+                btnStarting.Visible = True
+                Dim currentDate As Date = DateTime.Now
+                Dim daysDiff As Integer = DateDiff(DateInterval.Day, St_AppRegDate, currentDate)
+                Dim Remain_d As Integer = (30 - daysDiff)
+                btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်, လက်ကျန် ရက် (" & Remain_d & " ရက်)"
+                If Remain_d <= 0 Then
+                    MsgBox("လုပ်ငန်းစတင်လည်ပါတ်ရန် သတ်မှတ်ချိန်ပြည့်သွားပါသဖြင့် , Auto သတ်မှတ်ပါမည်။")
+                    Dim Success As Integer = sp_setAppStarting_String()
+                    If Success = 1 Then
+                        MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
+                        btnStarting.Visible = False
+                        isAppInRealWorkflow = True
+                    Else
+                        MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
+                    End If
+                End If
+            Else
+                btnStarting.Visible = False
+            End If
         End If
+
         LnUShop_Std_off = "အသုံးပြုသူ ဝင်ရောက်ထားခြင်းမရှိပါ"
         LnUShop_Std_on = "အသုံးပြုသူ ဝင်ရောက်ပြီးဖြစ်ပါသည်။"
         lan_FillDetails = "အချက်အလက်ပြည့်စုံစွာထည့်ပါ"
@@ -492,6 +509,7 @@ Public Class UCShop
             If .Success = 1 Then
                 MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
                 btnStarting.Visible = False
+                isAppInRealWorkflow = True
             Else
                 MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
             End If

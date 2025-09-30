@@ -29,6 +29,14 @@ Public Class FrmFixedAssets
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtCashAccount.Text = LoginCashAccount
 
+        If isAppInRealWorkflow = False Then
+            chkOpening.Visible = True
+            chkOpening.Checked = True
+        Else
+            chkOpening.Visible = False
+            chkOpening.Checked = False
+        End If
+
         'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
         'Dim R As DataRow = bTable.NewRow
         'R("Account") = ""
@@ -212,6 +220,10 @@ Public Class FrmFixedAssets
         DoAction()
     End Sub
     Private Sub DoAction()
+        Dim isNotOpening As Boolean = True
+        If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+            isNotOpening = False
+        End If
 
         If txtCashAccount.Text = "" Then
             MsgBox("invalid your cash account!")
@@ -260,7 +272,6 @@ Public Class FrmFixedAssets
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         Dim jsonObjectnew As New JObject()
 
-
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text
         jsonObjectnew("Amt") = Amt.ToString
@@ -274,7 +285,7 @@ Public Class FrmFixedAssets
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
-        jsonObjectnew("isAppInRealWorkflow") = isAppInRealWorkflow
+        jsonObjectnew("isAppInRealWorkflow") = isNotOpening 'isAppInRealWorkflow
         jsonObjectnew("SY_Qry") = FrmSaYanForFixed.SY_Qry
 
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
