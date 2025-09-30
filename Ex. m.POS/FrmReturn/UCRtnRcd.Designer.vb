@@ -139,7 +139,7 @@ Partial Class UCRtnRcd
         Me.DataGridView1.RowHeadersDefaultCellStyle = DataGridViewCellStyle6
         Me.DataGridView1.RowHeadersVisible = False
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(1091, 256)
+        Me.DataGridView1.Size = New System.Drawing.Size(1020, 210)
         Me.DataGridView1.TabIndex = 3289
         '
         'ID

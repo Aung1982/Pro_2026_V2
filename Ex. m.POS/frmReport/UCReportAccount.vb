@@ -256,7 +256,7 @@ Public Class UCReportAccount
                         isMonthly = True
                         lblSearch.Text = "Tiral: " & CboSearch.Text
                         Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-                        Dim curDate As String = Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+                        Dim curDate As String = Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
                         Dim st = "All"
                         If (cboStore.Text <> "") Then st = cboStore.Text
                         Dim stDate As String = ConvertandSplit(stMonth)
@@ -298,7 +298,7 @@ Public Class UCReportAccount
                             lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
                             stMth_m = New Date(yr, 1, 1)
                             edMth_m = New Date(yr, 12, 31)
-                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("yyyy-MM-dd") & "' AND '" & edMth_m.ToString("yyyy-MM-dd") & "'"
                         ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
                             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
                             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
@@ -307,7 +307,7 @@ Public Class UCReportAccount
                             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
                             edMth_m = endM.AddMonths(1).AddDays(-1)
 
-                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("yyyy-MM-dd") & "' AND '" & edMth_m.ToString("yyyy-MM-dd") & "'"
                         ElseIf CboSearch.Text <> "" Then 'Monthly
                             isMonthly = True
                             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " အတွက်"
@@ -330,8 +330,8 @@ Public Class UCReportAccount
                         'Dim dt As DataTable = ds.Tables("E")
                         'If dt.Rows().Count > 0 Then
 
-                        Dim StMMonth As String = ConvertandSplit(stMth_m.ToString("MM/dd/yyyy"))
-                        Dim EdMMonth As String = ConvertandSplit(edMth_m.ToString("MM/dd/yyyy"))
+                        Dim StMMonth As String = ConvertandSplit(stMth_m.ToString("yyyy-MM-dd"))
+                        Dim EdMMonth As String = ConvertandSplit(edMth_m.ToString("yyyy-MM-dd"))
                         Dim st As String = "Nothing"
                         If cboStore.Text <> "" Then st = cboStore.Text
                         Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/RptPro/PictureBox4_Click/" & cboStore.Text & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
@@ -422,7 +422,7 @@ Public Class UCReportAccount
         Dim curDate As String
         If CboSearch.Text = "ယခုလအတွက်" Then
             stMonth = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-            curDate = Today.ToString("MM/dd/yyyy")
+            curDate = Today.ToString("yyyy-MM-dd")
             'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
         Else
             If CboSearch.SelectedIndex < 0 Then
@@ -603,7 +603,7 @@ Public Class UCReportAccount
             Dim dt As DataTable
             Dim Sto As String = "Nothing"
             If (cboStore.Text <> "") Then Sto = cboStore.Text
-            Dim StMMonth As String = ConvertandSplit(stMonth.ToString("MM/dd/yyyy"))
+            Dim StMMonth As String = ConvertandSplit(stMonth.ToString("yyyy-MM-dd"))
 
             curDate = ConvertandSplit(curDate)
             dt = Api_DtTable("http://localhost:5244/api/RptPro/DetailClick/" & Sto & "/" & cboGpType.Text & "/" & cName & "/" & RegKey & "/" & StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
@@ -740,7 +740,7 @@ Public Class UCReportAccount
             lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
             stMth_m = New Date(yr, 1, 1)
             edMth_m = New Date(yr, 12, 31)
-            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("yyyy-MM-dd") & "' AND '" & edMth_m.ToString("yyyy-MM-dd") & "'"
         ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
@@ -749,7 +749,7 @@ Public Class UCReportAccount
             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
             edMth_m = endM.AddMonths(1).AddDays(-1)
 
-            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("MM/dd/yyyy") & "' AND '" & edMth_m.ToString("MM/dd/yyyy") & "'"
+            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("yyyy-MM-dd") & "' AND '" & edMth_m.ToString("yyyy-MM-dd") & "'"
         ElseIf CboSearch.Text <> "" Then 'Monthly
             isMonthly = True
             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " အတွက်"
@@ -769,8 +769,8 @@ Public Class UCReportAccount
         'da.Fill(ds, "E")
         'Dim dt As DataTable = ds.Tables("E")
 
-        Dim St_Mth As String = ConvertandSplit(stMth_m.ToString("MM/dd/yyyy"))
-        Dim Ed_Mth As String = ConvertandSplit(edMth_m.ToString("MM/dd/yyyy"))
+        Dim St_Mth As String = ConvertandSplit(stMth_m.ToString("yyyy-MM-dd"))
+        Dim Ed_Mth As String = ConvertandSplit(edMth_m.ToString("yyyy-MM-dd"))
 
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
@@ -974,7 +974,7 @@ Public Class UCReportAccount
         Dim curDate As String
         If CboSearch.Text = "ယခုလအတွက်" Then
             stMonth = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-            curDate = Today.ToString("MM/dd/yyyy")
+            curDate = Today.ToString("yyyy-MM-dd")
             'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
         Else
             If CboSearch.SelectedIndex < 0 Then
@@ -1058,7 +1058,7 @@ Public Class UCReportAccount
             Dim Sto As String = "Nothing"
             If (cboStore.Text <> "") Then Sto = cboStore.Text
 
-            Dim ST_month As String = ConvertandSplit(stMonth.ToString("MM/dd/yyyy"))
+            Dim ST_month As String = ConvertandSplit(stMonth.ToString("yyyy-MM-dd"))
             curDate = ConvertandSplit(curDate)
             dt = Api_DtTable("http://localhost:5244/api/RptPro/DetailClick_PL/" & Sto & "/" & cName & "/" & RegKey & "/" & ST_month & "/" & curDate)
             With DgvDetails

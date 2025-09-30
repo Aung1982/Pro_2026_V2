@@ -744,7 +744,7 @@ Public Class UCStockBalance
             jsonObjectnew("rkey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("St_StockAdj") = St_StockAdj.ToString
-            jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
+            jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
             jsonObjectnew("address") = JArray.FromObject(orderList)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DoStkAdj", jsonToSendnew)

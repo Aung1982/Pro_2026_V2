@@ -324,7 +324,7 @@ Public Class UCCashBook
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
         Dim dtime As Date = txtSDate.Value.Date
-        Dim serDate As String = dtime.ToString("MM/dd/yyyy")
+        Dim serDate As String = dtime.ToString("yyyy-MM-dd")
         serDate = ConvertandSplit(serDate)
         Dim title As String = ConvertandSplit(DgvCB.CurrentRow.Cells(4).Value.ToString)
         Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/DetailClick/" & RegKey & "/" & st & "/" & serDate & "/" & cName & "/" & title)
@@ -360,7 +360,7 @@ Public Class UCCashBook
         '   End If
 
         '   Dim dt As Date = txtSDate.Value.Date
-        '   Dim serDate As String = dt.ToString("MM/dd/yyyy")
+        '   Dim serDate As String = dt.ToString("yyyy-MM-dd")
         '   Select Case cName
         '       Case "CAOpening"
         '           Dim dtOpening As Date = dt.AddDays(-1)

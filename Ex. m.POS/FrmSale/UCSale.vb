@@ -1647,7 +1647,7 @@ Public Class UCSale
         Next
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
-        jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
+        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("Rmk") = Rmk
 
@@ -1792,7 +1792,6 @@ Public Class UCSale
                 jsonObject("address") = JArray.FromObject(orderList)
                 Dim jsonToSend As String = jsonObject.ToString()
 
-
                 Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Global/CheckSaledInQtyReturn", jsonToSend)
                 If orderList.Count > 0 Then Str = responseDict("message").ToString()
                 If Str <> "" Then
@@ -1828,13 +1827,12 @@ Public Class UCSale
             map("SubCatg") = row("SubCatg").ToString()
             map("CrStd") = row("CrStd").ToString()
             map("BrdnName") = row("BrdnName").ToString()
-
             orderListnew.Add(map)
-
         Next
+
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
-        jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
+        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
         jsonObjectnew("Rmk") = Rmk
         jsonObjectnew("FrmStore") = FrmStore
         jsonObjectnew("ToStore") = ToStore

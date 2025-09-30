@@ -947,7 +947,7 @@ Public Class UC_SVr
                 'Dim STime As String = Now.TimeOfDay().ToString()
                 'Dim kd_ As Date = DgvVr.Rows(0).Cells(1).Value.ToString
                 'Dim gDate As String = DgvVr.Rows(0).Cells(1).Value.ToString
-                'Dim dateFormat As String = "MM/dd/yyyy"
+                'Dim dateFormat As String = "yyyy-MM-dd"
                 'Dim K_Date As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
                 'If convertedDate <> Today.Date Then
                 '    MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
