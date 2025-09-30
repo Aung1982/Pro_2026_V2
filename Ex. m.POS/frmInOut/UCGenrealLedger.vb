@@ -64,7 +64,7 @@ Public Class UCGenrealLedger
     Private Sub DataSetFrom_()
         Me.Cursor = Cursors.WaitCursor
         Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-        Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+        Dim edDate As String = "" 'Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
         Select Case cboDate.Text
             Case "Today"
                 stDate = Today.ToString("yyyy-MM-dd")
@@ -88,8 +88,8 @@ Public Class UCGenrealLedger
                 If endOfWeek > lastDayOfMonth Then
                     endOfWeek = lastDayOfMonth
                 End If
-                stDate = startOfWeek.ToString("MM/dd/yyyy")
-                edDate = endOfWeek.ToString("MM/dd/yyyy")
+                stDate = startOfWeek.ToString("yyyy-MM-dd")
+                edDate = endOfWeek.ToString("yyyy-MM-dd")
             Case "This Month"
                 Dim mth As Date = New Date(Today.Year, Today.Month, 1)
                 stDate = mth.ToString("yyyy-MM-dd")
@@ -168,11 +168,11 @@ Public Class UCGenrealLedger
     End Sub
     Private Sub DetailClick(ByVal cName As String)
         '    Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-        '    Dim edDate As String = "" 'Today.ToString("MM/dd/yyyy")         ' လက်ရှိ Date အပြည့်
+        '    Dim edDate As String = "" 'Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
         '    Select Case cboDate.Text
         '        Case "Today"
-        '            stDate = Today.ToString("MM/dd/yyyy")
-        '            edDate = Today.ToString("MM/dd/yyyy")
+        '            stDate = Today.ToString("yyyy-MM-dd")
+        '            edDate = Today.ToString("yyyy-MM-dd")
         '        Case "This Week"
         '            Dim today As Date = Date.Today
         '            ' Sunday = 0, Monday = 1, ... Saturday = 6
@@ -195,8 +195,8 @@ Public Class UCGenrealLedger
         '            If endOfWeek > lastDayOfMonth Then
         '                endOfWeek = lastDayOfMonth
         '            End If
-        '            stDate = startOfWeek.ToString("MM/dd/yyyy")
-        '            edDate = endOfWeek.ToString("MM/dd/yyyy")
+        '            stDate = startOfWeek.ToString("yyyy-MM-dd")
+        '            edDate = endOfWeek.ToString("yyyy-MM-dd")
         '        Case "This Month"
         '            Dim mth As Date = New Date(Today.Year, Today.Month, 1)
         '            stDate = mth

@@ -693,8 +693,8 @@ Public Class UCPosReport
                 If endOfWeek > lastDayOfMonth Then
                     endOfWeek = lastDayOfMonth
                 End If
-                Sdt = startOfWeek.ToString("MM/dd/yyyy")
-                Edt = endOfWeek.ToString("MM/dd/yyyy")
+                Sdt = startOfWeek.ToString("yyyy-MM-dd")
+                Edt = endOfWeek.ToString("yyyy-MM-dd")
             Case "This Month"
                 Dim mth As Date = New Date(Today.Year, Today.Month, 1)
                 Sdt = mth.ToString("yyyy-MM-dd")
@@ -770,8 +770,8 @@ Public Class UCPosReport
                 If endOfWeek > lastDayOfMonth Then
                     endOfWeek = lastDayOfMonth
                 End If
-                Sdt = startOfWeek.ToString("MM/dd/yyyy")
-                Edt = endOfWeek.ToString("MM/dd/yyyy")
+                Sdt = startOfWeek.ToString("yyyy-MM-dd")
+                Edt = endOfWeek.ToString("yyyy-MM-dd")
             Case "This Month"
                 Dim mth As Date = New Date(Today.Year, Today.Month, 1)
                 Sdt = mth.ToString("yyyy-MM-dd")
@@ -1893,8 +1893,8 @@ Public Class UCPosReport
                 If endOfWeek > lastDayOfMonth Then
                     endOfWeek = lastDayOfMonth
                 End If
-                Sdt = startOfWeek.ToString("MM/dd/yyyy")
-                Edt = endOfWeek.ToString("MM/dd/yyyy")
+                Sdt = startOfWeek.ToString("yyyy-MM-dd")
+                Edt = endOfWeek.ToString("yyyy-MM-dd")
             Case "This Month"
                 Dim mth As Date = New Date(Today.Year, Today.Month, 1)
                 Sdt = mth.ToString("yyyy-MM-dd")

@@ -859,7 +859,7 @@ Public Class UC_P2
         jsonObjectnew("VID") = VID
         jsonObjectnew("SelectedCurrency") = SelectedCurrency
 
-        jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
+        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
         jsonObjectnew("pName") = pName
         jsonObjectnew("isConsign") = isConsign.ToString
 
@@ -1708,7 +1708,7 @@ Public Class UC_P2
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
             jsonObjectnew("isCreditPurchase") = isCreditPurchase
-            jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
+            jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
             jsonObjectnew("VrAID") = VrAID
             jsonObjectnew("CustID") = CustID
             jsonObjectnew("CashType") = CashType
