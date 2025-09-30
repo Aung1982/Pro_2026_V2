@@ -1647,7 +1647,7 @@ Public Class UCSale
         Next
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
-        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+        jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("Rmk") = Rmk
 
@@ -1655,6 +1655,8 @@ Public Class UCSale
         jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
         jsonObjectnew("Std") = Std
+        jsonObjectnew("Std_Currency") = Std_Currency.ToString
+        jsonObjectnew("Currency_Rate") = Currency_Rate.ToString
 
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -1670,86 +1672,86 @@ Public Class UCSale
             txtBarCode.Focus()
         End If
 
-        'For i As Integer = 0 To dt_Src.Rows.Count - 1
-        '    With dt_Src.Rows(i)
-        '        If .Item("BCode").ToString <> "" Then
-        '            Dim expClm As String = ""
-        '            Dim expDta As String = ""
-        '            If is_ExpiredUsed = True Then
-        '                If .Item("ExpDate").ToString <> "" And .Item("Services").ToString <> "1" And .Item("BCode").ToString <> "" Then
-        '                    dt_Exp.Rows.Add(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, RegKey, .Item("ExpDate").ToString)
-        '                    expClm = ",ExpDate"
-        '                    expDta = ",'" & .Item("ExpDate").ToString & "'"
-        '                    Try
-        '                        Dim DtSplt() As String = .Item("ExpDate").ToString.Split("/")
-        '                        Dim NDate As New Date(CInt(DtSplt(2)), CInt(DtSplt(1)), CInt(DtSplt(0)), 0, 0, 0)
-        '                        Dim spd As String = NDate.ToString("yyyy-MM-dd")
-        '                        expDta = ",'" & spd & "'"
-        '                    Catch ex As Exception
-        '                    End Try
+        '    For i As Integer = 0 To dt_Src.Rows.Count - 1
+        '        With dt_Src.Rows(i)
+        '            If .Item("BCode").ToString <> "" Then
+        '                Dim expClm As String = ""
+        '                Dim expDta As String = ""
+        '                If is_ExpiredUsed = True Then
+        '                    If .Item("ExpDate").ToString <> "" And .Item("Services").ToString <> "1" And .Item("BCode").ToString <> "" Then
+        '                        dt_Exp.Rows.Add(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, RegKey, .Item("ExpDate").ToString)
+        '                        expClm = ",ExpDate"
+        '                        expDta = ",'" & .Item("ExpDate").ToString & "'"
+        '                        Try
+        '                            Dim DtSplt() As String = .Item("ExpDate").ToString.Split("/")
+        '                            Dim NDate As New Date(CInt(DtSplt(2)), CInt(DtSplt(1)), CInt(DtSplt(0)), 0, 0, 0)
+        '                            Dim spd As String = NDate.ToString("yyyy-MM-dd")
+        '                            expDta = ",'" & spd & "'"
+        '                        Catch ex As Exception
+        '                        End Try
+        '                    End If
+        '                ElseIf is_ImeiUsed = True Then
+        '                    If .Item("ExpDate").ToString <> "" And .Item("Services").ToString <> "1" And .Item("BCode").ToString <> "" Then
+        '                        expClm = ",IMEI"
+        '                        expDta = ",N'" & .Item("ExpDate").ToString & "'"
+        '                        M_ = M_ & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" & .Item("ExpDate").ToString & "' and Barcode = N'" & .Item("BCode").ToString &
+        '                        "' and Store = N'" & .Item("Store").ToString & "';"
+        '                    End If
         '                End If
-        '            ElseIf is_ImeiUsed = True Then
-        '                If .Item("ExpDate").ToString <> "" And .Item("Services").ToString <> "1" And .Item("BCode").ToString <> "" Then
-        '                    expClm = ",IMEI"
-        '                    expDta = ",N'" & .Item("ExpDate").ToString & "'"
-        '                    M_ = M_ & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" & .Item("ExpDate").ToString & "' and Barcode = N'" & .Item("BCode").ToString &
-        '                    "' and Store = N'" & .Item("Store").ToString & "';"
+        '                '   Dim gPPrice As String = "'0'"
+        '                '   If .Item("BCode").ToString <> "" Then
+        '                '       gPPrice = "(SELECT Top(50) CASE WHEN SUM(Qty) = 0 THEN 0  ELSE SUM(Price * Qty) / SUM(Qty)  END AS AvgPrice FROM TblPurchasePrice Where rKey = '" & RegKey &
+        '                '"' and Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" & .Item("Store").ToString & "' and Price > 0 Order By AID DESC)"
+        '                '   End If
+
+        '                M_ = M_ & "INSERT INTO TblUsgDmg (IDate,Barcode,StockName,Catg,Qty,SPrice,Store,UName,Remark,U_Std,uFormula," &
+        '    "duPriceName,dQty,pQty,sUName,SaveSuName,SaveSuQtyFList,SaveSuQty,rKey" & expClm & ",SubCatg,BrdnName,Std_Currency,Currency_Rate) values ('" &
+        'LoginDate & "',N'" & .Item("BCode").ToString & "',N'" & .Item("StockName").ToString & "',N'" &
+        '.Item("Catg").ToString & "',N'" & .Item("sQty") & "','" & .Item("oPrice") & "',N'" & .Item("Store").ToString &
+        '"',N'" & .Item("pUName").ToString & "',N'" & Rmk & "','" & Std & "',N'" &
+        '.Item("uFormula").ToString & "',N'" & .Item("duPriceName").ToString & "',N'" & .Item("dQty").ToString &
+        '"',N'" & .Item("pQty").ToString & "',N'" & .Item("sUName").ToString & "',N'" & .Item("SaveSuName").ToString &
+        '"',N'" & .Item("SaveSuQtyFList").ToString & "',N'" & .Item("SaveSuQty").ToString & "','" & RegKey & "'" &
+        'expDta & ",N'" & .Item("SubCatg").ToString & "',N'" & .Item("BrdnName").ToString & "',N'" & Std_Currency & "','" & Currency_Rate & "');"
+        '                'SubCatg, BrdnName
+        '                Noti_ = Noti_ & .Item("StockName").ToString & " . " & .Item("pQty").ToString & ", "
+
+        '                Dim Upd As String = "UPDATE TblStock SET Qty= Round(Qty - '" & .Item("pQty") & "',5) WHERE Barcode = N'" & .Item("BCode").ToString &
+        '                "' and Store = N'" & .Item("Store").ToString & "' and rKey = '" & RegKey & "' and CrStd = '" & .Item("CrStd") & "';"
+
+        '                M_ = M_ & Upd
+        '                If .Item("isConsign") = 1 And is_Consigment Then
+        '                    dt_Consign.Rows.Add(.Item("BCode").ToString, .Item("pQty"), LoginStore, RegKey)
         '                End If
+
         '            End If
-        '            '   Dim gPPrice As String = "'0'"
-        '            '   If .Item("BCode").ToString <> "" Then
-        '            '       gPPrice = "(SELECT Top(50) CASE WHEN SUM(Qty) = 0 THEN 0  ELSE SUM(Price * Qty) / SUM(Qty)  END AS AvgPrice FROM TblPurchasePrice Where rKey = '" & RegKey &
-        '            '"' and Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" & .Item("Store").ToString & "' and Price > 0 Order By AID DESC)"
-        '            '   End If
+        '        End With
+        '    Next
 
-        '            M_ = M_ & "INSERT INTO TblUsgDmg (IDate,Barcode,StockName,Catg,Qty,SPrice,Store,UName,Remark,U_Std,uFormula," &
-        '            "duPriceName,dQty,pQty,sUName,SaveSuName,SaveSuQtyFList,SaveSuQty,rKey" & expClm & ",SubCatg,BrdnName,Std_Currency,Currency_Rate) values ('" &
-        '        LoginDate & "',N'" & .Item("BCode").ToString & "',N'" & .Item("StockName").ToString & "',N'" &
-        '        .Item("Catg").ToString & "',N'" & .Item("sQty") & "','" & .Item("oPrice") & "',N'" & .Item("Store").ToString &
-        '        "',N'" & .Item("pUName").ToString & "',N'" & Rmk & "','" & Std & "',N'" &
-        '        .Item("uFormula").ToString & "',N'" & .Item("duPriceName").ToString & "',N'" & .Item("dQty").ToString &
-        '        "',N'" & .Item("pQty").ToString & "',N'" & .Item("sUName").ToString & "',N'" & .Item("SaveSuName").ToString &
-        '        "',N'" & .Item("SaveSuQtyFList").ToString & "',N'" & .Item("SaveSuQty").ToString & "','" & RegKey & "'" &
-        '        expDta & ",N'" & .Item("SubCatg").ToString & "',N'" & .Item("BrdnName").ToString & "',N'" & Std_Currency & "','" & Currency_Rate & "');"
-        '            'SubCatg, BrdnName
-        '            Noti_ = Noti_ & .Item("StockName").ToString & " . " & .Item("pQty").ToString & ", "
-
-        '            Dim Upd As String = "UPDATE TblStock SET Qty= Round(Qty - '" & .Item("pQty") & "',5) WHERE Barcode = N'" & .Item("BCode").ToString &
-        '            "' and Store = N'" & .Item("Store").ToString & "' and rKey = '" & RegKey & "' and CrStd = '" & .Item("CrStd") & "';"
-
-        '            M_ = M_ & Upd
-        '            If .Item("isConsign") = 1 And is_Consigment Then
-        '                dt_Consign.Rows.Add(.Item("BCode").ToString, .Item("pQty"), LoginStore, RegKey)
-        '            End If
-
+        '    If M_ <> "" Then
+        '        Dim sale_Exp As Integer = 0
+        '        If dt_Exp.Rows.Count > 0 Then
+        '            sale_Exp = 1
         '        End If
-        '    End With
-        'Next
-
-        'If M_ <> "" Then
-        '    Dim sale_Exp As Integer = 0
-        '    If dt_Exp.Rows.Count > 0 Then
-        '        sale_Exp = 1
+        '        Dim sale_Consig As Integer = 0
+        '        If dt_Consign.Rows.Count > 0 Then
+        '            sale_Consig = 1
+        '        End If
+        '        '   CompleteStd = DoSaleProcedure(Online_Sale, P_Vr(3), sale_Consig, dt_Consign, dt_Exp, sale_Exp)
+        '        Dim std_ As Boolean = ExcuteUseDmg(M_, sale_Consig, dt_Consign, dt_Exp, sale_Exp) 'Expired Date Item အထွက်
+        '        If std_ Then
+        '            'If CreateTBL(M_) = True Then
+        '            'If Sqlite_Qry <> "" And SrvCloud = "c" Then CreateTBL_Off(Sqlite_Qry)
+        '            MsgBox(Msg)
+        '            SDgv.Rows.Clear()
+        '            dt_Src.Rows.Clear()
+        '            txtClrs_2()
+        '            CustID = 0
+        '            CustName = ""
+        '            lbl_CustomerName.Text = ""
+        '            txtBarCode.Focus()
+        '        End If
         '    End If
-        '    Dim sale_Consig As Integer = 0
-        '    If dt_Consign.Rows.Count > 0 Then
-        '        sale_Consig = 1
-        '    End If
-        '    '   CompleteStd = DoSaleProcedure(Online_Sale, P_Vr(3), sale_Consig, dt_Consign, dt_Exp, sale_Exp)
-        '    Dim std_ As Boolean = ExcuteUseDmg(M_, sale_Consig, dt_Consign, dt_Exp, sale_Exp) 'Expired Date Item အထွက်
-        '    If std_ Then
-        '        'If CreateTBL(M_) = True Then
-        '        'If Sqlite_Qry <> "" And SrvCloud = "c" Then CreateTBL_Off(Sqlite_Qry)
-        '        MsgBox(Msg)
-        '        SDgv.Rows.Clear()
-        '        dt_Src.Rows.Clear()
-        '        txtClrs_2()
-        '        CustID = 0
-        '        CustName = ""
-        '        lbl_CustomerName.Text = ""
-        '        txtBarCode.Focus()
-        '    End If
-        'End If
     End Sub
 
     Public Sub StoreTransfer(ByVal FrmStore As String, ByVal ToStore As String, ByVal Rmk As String, ByVal P_Std As Boolean)

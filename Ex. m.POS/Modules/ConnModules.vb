@@ -858,6 +858,7 @@ Module ConnModules
             cmd.Parameters.AddWithValue("@Usr", Usr)
             cmd.Parameters.AddWithValue("@isConvert", isConv)
             cmd.Parameters.AddWithValue("@StockName", stkName)
+            conn.Open()
             Dim ret As Integer = cmd.ExecuteScalar()
             If ret = 1 Then
                 Return "Success"
