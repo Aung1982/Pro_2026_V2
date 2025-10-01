@@ -1,0 +1,89 @@
+﻿Public Class UCAccountOut
+    Public Shared U As UCAccountOut
+
+    Dim UC_Sale As UCSale = New UCSale
+    Dim UC_CashAccount As UCCashAccount = New UCCashAccount
+    Dim UC_CreditAll As UCCreditAll = New UCCreditAll
+    Dim UC_CashBook As UCCashBook = New UCCashBook
+    Dim UC_GenrealLedger As UCGenrealLedger = New UCGenrealLedger
+    Private _toolTip As New ToolTip()
+    Public Shared Sl_Type As String
+    Public Shared Do_Dgv As String
+    Public Sub New()
+        InitializeComponent()
+        U = Me
+    End Sub
+    Public Sub InClr()
+        imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        imgFix.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        btnCredit.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+    End Sub
+
+    Private Function ChkData_Sale() As Boolean
+        If UCSale.dt_Src.Rows.Count > 0 Then
+            Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ခဏသိမ်းမည် Press(Yes), မသိမ်းပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+            Select Case result
+                Case DialogResult.Cancel
+                    Return False
+                Case DialogResult.Yes
+                    Dim CName As String = ""
+                    Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                    If d2 = 6 Then
+                        With FrmSaleSdraftCName
+                            .ShowDialog()
+                            CName = .txtSearch.Text
+                        End With
+                    End If
+                    UC_Sale.SaveDraft(CName, 0, ChangeNumber(UC_Sale.CustID))
+                    Return True
+                Case DialogResult.No
+                    UCSale.dt_Src.Rows.Clear()
+                    UCSale.SDgv.DataSource = Nothing
+                    Return True
+                Case Else
+                    Return True
+            End Select
+        Else
+            Return True
+        End If
+    End Function
+
+    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+        'If Sl_Type = "Draft" Then
+        '    FrmDraftOption.ShowDialog()
+        'Else
+        '    FrmSsOption.ShowDialog()
+        'End If
+    End Sub
+
+
+    Private Sub lblCashBook_Click(sender As Object, e As EventArgs) Handles lblCashBook.Click
+        'If ChkData_Sale() = False Then Exit Sub
+        InClr()
+        Form1.UCFormPanel(UC_CashBook, Form1.Panel_Main)
+        UC_CashBook.LoadIni()
+        imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+    End Sub
+
+    Private Sub lblFix_Click(sender As Object, e As EventArgs) Handles lblFix.Click
+        InClr()
+        Form1.UCFormPanel(UC_GenrealLedger, Form1.Panel_Main)
+        UC_GenrealLedger.LoadIni()
+        imgFix.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+    End Sub
+
+    Private Sub lblCredit_Click(sender As Object, e As EventArgs) Handles lblCredit.Click
+        InClr()
+        Form1.UCFormPanel(UC_CreditAll, Form1.Panel_Main)
+        UC_CreditAll.LoadIni()
+        btnCredit.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+    End Sub
+
+    Private Sub lblCA_Click(sender As Object, e As EventArgs) Handles lblCA.Click
+        InClr()
+        Form1.UCFormPanel(UC_CashAccount, Form1.Panel_Main)
+        UC_CashAccount.LoadIni()
+        btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+    End Sub
+End Class

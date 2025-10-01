@@ -28,18 +28,15 @@ Partial Class UC_POut2
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
         Me.lblDraft = New System.Windows.Forms.Label()
-        Me.lblSup = New System.Windows.Forms.Label()
         Me.lblPurchase = New System.Windows.Forms.Label()
         Me.lblReprint = New System.Windows.Forms.Label()
         Me.imgVr = New System.Windows.Forms.PictureBox()
-        Me.btnSupplier = New System.Windows.Forms.PictureBox()
         Me.btnDraft = New System.Windows.Forms.PictureBox()
         Me.btnPurchase = New System.Windows.Forms.PictureBox()
         Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.PicExLogo = New System.Windows.Forms.PictureBox()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnSupplier, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -104,20 +101,6 @@ Partial Class UC_POut2
         Me.lblDraft.TabIndex = 3260
         Me.lblDraft.Text = "ခဏသိမ်း"
         '
-        'lblSup
-        '
-        Me.lblSup.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblSup.AutoSize = True
-        Me.lblSup.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblSup.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblSup.ForeColor = System.Drawing.Color.White
-        Me.lblSup.Location = New System.Drawing.Point(645, 7)
-        Me.lblSup.Name = "lblSup"
-        Me.lblSup.Size = New System.Drawing.Size(64, 26)
-        Me.lblSup.TabIndex = 3261
-        Me.lblSup.Text = "Supplier"
-        Me.lblSup.Visible = False
-        '
         'lblPurchase
         '
         Me.lblPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -154,18 +137,6 @@ Partial Class UC_POut2
         Me.imgVr.Size = New System.Drawing.Size(75, 11)
         Me.imgVr.TabIndex = 3324
         Me.imgVr.TabStop = False
-        '
-        'btnSupplier
-        '
-        Me.btnSupplier.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnSupplier.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
-        Me.btnSupplier.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnSupplier.Location = New System.Drawing.Point(640, 37)
-        Me.btnSupplier.Name = "btnSupplier"
-        Me.btnSupplier.Size = New System.Drawing.Size(75, 11)
-        Me.btnSupplier.TabIndex = 3322
-        Me.btnSupplier.TabStop = False
-        Me.btnSupplier.Visible = False
         '
         'btnDraft
         '
@@ -218,12 +189,10 @@ Partial Class UC_POut2
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.Controls.Add(Me.imgVr)
         Me.Controls.Add(Me.lblReprint)
-        Me.Controls.Add(Me.btnSupplier)
         Me.Controls.Add(Me.btnDraft)
         Me.Controls.Add(Me.btnPurchase)
         Me.Controls.Add(Me.btnOption)
         Me.Controls.Add(Me.lblPurchase)
-        Me.Controls.Add(Me.lblSup)
         Me.Controls.Add(Me.lblDraft)
         Me.Controls.Add(Me.DataGridView2)
         Me.Controls.Add(Me.lblExRate)
@@ -235,7 +204,6 @@ Partial Class UC_POut2
         Me.Size = New System.Drawing.Size(1280, 65)
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnSupplier, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
@@ -250,12 +218,10 @@ Partial Class UC_POut2
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents DataGridView2 As DataGridView
     Friend WithEvents lblDraft As Label
-    Friend WithEvents lblSup As Label
     Friend WithEvents lblPurchase As Label
     Friend WithEvents btnOption As PictureBox
     Friend WithEvents btnPurchase As PictureBox
     Friend WithEvents btnDraft As PictureBox
-    Friend WithEvents btnSupplier As PictureBox
     Friend WithEvents imgVr As PictureBox
     Friend WithEvents lblReprint As Label
 End Class

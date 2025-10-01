@@ -1,8 +1,6 @@
 ﻿Imports Newtonsoft.Json.Linq
-Imports System.Data.Entity.Core.Common.EntitySql
 
 Public Class FrmCEditByVr
-    Dim Uc_InAmt As UCCredit = New UCCredit
 
     Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles uiBtnAdd.Click
 

@@ -1,7 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Windows.Input
-
-Public Class UC_PDraft
+﻿Public Class UC_PDraft
     Public Shared U As UC_PDraft
     Dim UC_Purchase As UC_P2 = New UC_P2
     Public Shared Dgv_Draft As DataGridView
@@ -90,7 +87,9 @@ Public Class UC_PDraft
         Dgv_Item.Visible = False
 
         cboSearchType.SelectedIndex = 0
+
         CallDraft()
+
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()

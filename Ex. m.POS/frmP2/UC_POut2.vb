@@ -1,14 +1,12 @@
 ﻿Imports System.IO
 Public Class UC_POut2
-    Dim UC_SupByOne As UC_PSup2 = New UC_PSup2
     Dim UC_Draft As UC_PDraft = New UC_PDraft
     Dim UC_Pr2 As UC_P2 = New UC_P2
     Dim UCPVr As UC_PVr = New UC_PVr
     Public Shared U As UC_POut2
     Public Shared lbl_SubTotal As Label
     Public Shared Sl_Type As String
-    Public Shared UC_Supplier As UCSupplierCredit = New UCSupplierCredit
-    Public Shared btn_Purchase, btn_Draft, btn_Supplier, img_Vr As PictureBox
+    Public Shared btn_Purchase, btn_Draft, img_Vr As PictureBox
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -19,13 +17,11 @@ Public Class UC_POut2
         'ToolTpLoad()
         btn_Purchase = Me.btnPurchase
         btn_Draft = Me.btnDraft
-        btn_Supplier = Me.btnSupplier
         img_Vr = Me.imgVr
     End Sub
     Public Sub InClr()
         btn_Purchase.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
         btn_Draft.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        btn_Supplier.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
         img_Vr.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
     End Sub
     Public Sub IniLoad()
@@ -62,19 +58,7 @@ Public Class UC_POut2
         btnOption.Visible = True
     End Sub
 
-    Private Sub btnSupplier_Click(sender As Object, e As EventArgs) Handles lblSup.Click
-        If pp_Supplier = 0 Then
-            MsgBox("Not Allowed!")
-            Exit Sub
-        End If
-        If ChkData_Purchase() = False Then Exit Sub
-        InClr()
-        btn_Supplier.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-        OthClick(False)
-        Form1.UCFormPanel(UC_Supplier, Form1.Panel_Main)
-        UC_Supplier.LoadIni()
-        btnOption.Visible = False
-    End Sub
+
     Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles lblPurchase.Click
         If ChkData_Purchase() = False Then Exit Sub
         InClr()

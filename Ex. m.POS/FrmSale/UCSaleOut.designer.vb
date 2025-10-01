@@ -25,18 +25,15 @@ Partial Class UCSaleOut
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(UCSaleOut))
         Me.lblExRate = New System.Windows.Forms.Label()
         Me.lblDraft = New System.Windows.Forms.Label()
-        Me.lblCredit = New System.Windows.Forms.Label()
         Me.lblSale = New System.Windows.Forms.Label()
         Me.lblVr = New System.Windows.Forms.Label()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.imgVr = New System.Windows.Forms.PictureBox()
-        Me.imgCredit = New System.Windows.Forms.PictureBox()
         Me.imgDraft = New System.Windows.Forms.PictureBox()
         Me.imgSale = New System.Windows.Forms.PictureBox()
         Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.PicExLogo = New System.Windows.Forms.PictureBox()
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgCredit, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgDraft, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgSale, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -66,20 +63,6 @@ Partial Class UCSaleOut
         Me.lblDraft.Size = New System.Drawing.Size(67, 26)
         Me.lblDraft.TabIndex = 3245
         Me.lblDraft.Text = "ခဏသိမ်း"
-        '
-        'lblCredit
-        '
-        Me.lblCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblCredit.AutoSize = True
-        Me.lblCredit.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblCredit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCredit.ForeColor = System.Drawing.Color.White
-        Me.lblCredit.Location = New System.Drawing.Point(712, 14)
-        Me.lblCredit.Name = "lblCredit"
-        Me.lblCredit.Size = New System.Drawing.Size(72, 26)
-        Me.lblCredit.TabIndex = 3246
-        Me.lblCredit.Text = "Customer"
-        Me.lblCredit.Visible = False
         '
         'lblSale
         '
@@ -127,18 +110,6 @@ Partial Class UCSaleOut
         Me.imgVr.Size = New System.Drawing.Size(75, 11)
         Me.imgVr.TabIndex = 3324
         Me.imgVr.TabStop = False
-        '
-        'imgCredit
-        '
-        Me.imgCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgCredit.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
-        Me.imgCredit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgCredit.Location = New System.Drawing.Point(712, 43)
-        Me.imgCredit.Name = "imgCredit"
-        Me.imgCredit.Size = New System.Drawing.Size(75, 11)
-        Me.imgCredit.TabIndex = 3323
-        Me.imgCredit.TabStop = False
-        Me.imgCredit.Visible = False
         '
         'imgDraft
         '
@@ -189,13 +160,11 @@ Partial Class UCSaleOut
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.Controls.Add(Me.imgVr)
-        Me.Controls.Add(Me.imgCredit)
         Me.Controls.Add(Me.imgDraft)
         Me.Controls.Add(Me.imgSale)
         Me.Controls.Add(Me.btnOption)
         Me.Controls.Add(Me.lblVr)
         Me.Controls.Add(Me.lblSale)
-        Me.Controls.Add(Me.lblCredit)
         Me.Controls.Add(Me.lblDraft)
         Me.Controls.Add(Me.lblExRate)
         Me.Controls.Add(Me.PicExLogo)
@@ -204,7 +173,6 @@ Partial Class UCSaleOut
         Me.Name = "UCSaleOut"
         Me.Size = New System.Drawing.Size(1280, 65)
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgCredit, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgDraft, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgSale, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
@@ -216,13 +184,11 @@ Partial Class UCSaleOut
     Friend WithEvents lblExRate As Label
     Friend WithEvents PicExLogo As PictureBox
     Friend WithEvents lblDraft As Label
-    Friend WithEvents lblCredit As Label
     Friend WithEvents lblSale As Label
     Friend WithEvents lblVr As Label
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents btnOption As PictureBox
     Friend WithEvents imgSale As PictureBox
     Friend WithEvents imgDraft As PictureBox
-    Friend WithEvents imgCredit As PictureBox
     Friend WithEvents imgVr As PictureBox
 End Class

@@ -606,18 +606,6 @@
     <Compile Include="FrmSale\FrmSaleVrChangeTax.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmSale\UCCredit.Designer.vb">
-      <DependentUpon>UCCredit.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\UCCredit.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmP2\UCSupplierCredit.Designer.vb">
-      <DependentUpon>UCSupplierCredit.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmP2\UCSupplierCredit.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="frmP2\FrmAddSupplierList.Designer.vb">
       <DependentUpon>FrmAddSupplierList.vb</DependentUpon>
     </Compile>
@@ -754,18 +742,6 @@
       <DependentUpon>FrmSetRntRmk.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmSetRntRmk.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmSale\FrmInEditAmt.designer.vb">
-      <DependentUpon>FrmInEditAmt.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\FrmInEditAmt.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmP2\FrmOutEditAmt.designer.vb">
-      <DependentUpon>FrmOutEditAmt.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmP2\FrmOutEditAmt.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmP2\FrmBarcodeSelect.Designer.vb">
@@ -1085,12 +1061,6 @@
       <DependentUpon>UC_POut2.vb</DependentUpon>
     </Compile>
     <Compile Include="frmP2\UC_POut2.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmP2\UC_PSup2.Designer.vb">
-      <DependentUpon>UC_PSup2.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmP2\UC_PSup2.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="FrmPurchase\FrmPurchaseSupplier.designer.vb">
@@ -1528,12 +1498,6 @@
     <EmbeddedResource Include="FrmSale\FrmSaleVrChangeTax.resx">
       <DependentUpon>FrmSaleVrChangeTax.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\UCCredit.resx">
-      <DependentUpon>UCCredit.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmP2\UCSupplierCredit.resx">
-      <DependentUpon>UCSupplierCredit.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmAddSupplierList.resx">
       <DependentUpon>FrmAddSupplierList.vb</DependentUpon>
     </EmbeddedResource>
@@ -1602,12 +1566,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSetRntRmk.resx">
       <DependentUpon>FrmSetRntRmk.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\FrmInEditAmt.resx">
-      <DependentUpon>FrmInEditAmt.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmP2\FrmOutEditAmt.resx">
-      <DependentUpon>FrmOutEditAmt.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmBarcodeSelect.resx">
       <DependentUpon>FrmBarcodeSelect.vb</DependentUpon>
@@ -1779,9 +1737,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmP2\UC_POut2.resx">
       <DependentUpon>UC_POut2.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmP2\UC_PSup2.resx">
-      <DependentUpon>UC_PSup2.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\FrmPurchaseSupplier.resx">
       <DependentUpon>FrmPurchaseSupplier.vb</DependentUpon>

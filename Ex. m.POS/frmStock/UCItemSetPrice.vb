@@ -1,7 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Menu
-Imports Microsoft.Office.Interop.Excel
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 
 Public Class UCItemSetPrice
     Public Shared U As UCItemSetPrice

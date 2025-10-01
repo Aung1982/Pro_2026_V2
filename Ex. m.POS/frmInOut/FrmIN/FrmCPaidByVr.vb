@@ -1,7 +1,4 @@
 ﻿Imports Newtonsoft.Json.Linq
-Imports System.Security.Cryptography
-Imports System.Security.Policy
-Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar
 
 Public Class FrmCPaidByVr
     Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles uiBtnAdd.Click

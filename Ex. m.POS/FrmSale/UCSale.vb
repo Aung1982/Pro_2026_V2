@@ -4,7 +4,6 @@ Imports System.Data.SQLite
 Imports System.IO.Ports
 Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
-'Imports System.Windows
 
 Public Class UCSale
     Public Shared dt_Src As DataTable = New DataTable()
@@ -1652,6 +1651,8 @@ Public Class UCSale
         jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
         jsonObjectnew("Std") = Std
+        jsonObjectnew("Std_Currency") = Std_Currency.ToString
+        jsonObjectnew("Currency_Rate") = Currency_Rate.ToString
 
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -2438,6 +2439,7 @@ Public Class UCSale
             Task.Run(Async Function()
                          Await client.HubConnection.InvokeAsync("SendMessage", RegAcNo, "Update TblStore Set StartNum = StartNum + 1")
                      End Function)
+
             Online_Sale = Online_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Offline_Sale = Offline_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Dim CompleteStd As Boolean = False

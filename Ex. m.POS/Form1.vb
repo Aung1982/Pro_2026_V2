@@ -5,7 +5,6 @@ Imports System.Data.SqlClient
 Public Class Form1
     Dim UC_ItemRegister As UCItemRegister = New UCItemRegister
     Dim UC_ItemOut As UCItemOut = New UCItemOut
-
     Dim UC_Purchase As UC_P2 = New UC_P2
     Dim UC_PurchaseOut As UC_POut2 = New UC_POut2
     Dim UC_Sale As UCSale = New UCSale
@@ -13,20 +12,14 @@ Public Class Form1
     Dim UC_SettingOut As UCSettingOutLine = New UCSettingOutLine
     Dim UC_SetAdding As UCSet_Shop = New UCSet_Shop
     Dim UC_ReportOut As UCReportOut = New UCReportOut
-
     Dim UC_ReportAccount As UCReportAccount = New UCReportAccount
-    Dim UC_Credit As UCCredit = New UCCredit
-    Dim UC_Supplier As UCSupplierCredit = New UCSupplierCredit
     Dim UC_AccountingOut As UCAccountOut = New UCAccountOut
     Dim UC_Shop As UCShop = New UCShop
     Dim UC_ShopOut As UCShopOut = New UCShopOut
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     Dim UC_ShopClose As UCCloseShop = New UCCloseShop
     Dim UC_Bonus As UCBonus = New UCBonus
-    'Public Loading_DfStore As Boolean
     Dim UC_CashBook As UCCashBook = New UCCashBook
-    'Dim img_staff As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\staff.png")
-    'Dim img_staff2 As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\staff2.png")
 
     Public dwn_DefineStore As Integer
     Public chkDownTimer As Timer

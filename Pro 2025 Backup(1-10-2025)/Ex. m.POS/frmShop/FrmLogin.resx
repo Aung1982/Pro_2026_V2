@@ -1,0 +1,711 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Button1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="Button1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Pyidaungsu, 15pt, style=Bold</value>
+  </data>
+  <data name="Button1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>500, 343</value>
+  </data>
+  <data name="Button1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>150, 42</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Button1.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="Button1.Text" xml:space="preserve">
+    <value>LOGIN</value>
+  </data>
+  <data name="&gt;&gt;Button1.Name" xml:space="preserve">
+    <value>Button1</value>
+  </data>
+  <data name="&gt;&gt;Button1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Button1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Button1.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="txtUName.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Pyidaungsu, 9.75pt</value>
+  </data>
+  <data name="txtUName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>471, 230</value>
+  </data>
+  <data name="txtUName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>205, 23</value>
+  </data>
+  <data name="txtUName.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="txtUName.Text" xml:space="preserve">
+    <value>Enter Account No. . . .</value>
+  </data>
+  <data name="&gt;&gt;txtUName.Name" xml:space="preserve">
+    <value>txtUName</value>
+  </data>
+  <data name="&gt;&gt;txtUName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtUName.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;txtUName.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="Button2.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="Button2.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Pyidaungsu, 8.25pt</value>
+  </data>
+  <data name="Button2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>136, 413</value>
+  </data>
+  <data name="Button2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>99, 27</value>
+  </data>
+  <data name="Button2.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="Button2.Text" xml:space="preserve">
+    <value>Term and Policy</value>
+  </data>
+  <data name="&gt;&gt;Button2.Name" xml:space="preserve">
+    <value>Button2</value>
+  </data>
+  <data name="&gt;&gt;Button2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Button2.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Button2.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="txtPwd.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Pyidaungsu, 9.75pt</value>
+  </data>
+  <data name="txtPwd.Location" type="System.Drawing.Point, System.Drawing">
+    <value>471, 288</value>
+  </data>
+  <data name="txtPwd.Size" type="System.Drawing.Size, System.Drawing">
+    <value>195, 23</value>
+  </data>
+  <data name="txtPwd.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="txtPwd.Text" xml:space="preserve">
+    <value>Password . . .</value>
+  </data>
+  <data name="&gt;&gt;txtPwd.Name" xml:space="preserve">
+    <value>txtPwd</value>
+  </data>
+  <data name="&gt;&gt;txtPwd.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtPwd.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;txtPwd.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="LinkLabel1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="LinkLabel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>581, 404</value>
+  </data>
+  <data name="LinkLabel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>105, 21</value>
+  </data>
+  <data name="LinkLabel1.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="LinkLabel1.Text" xml:space="preserve">
+    <value>Change password.</value>
+  </data>
+  <data name="&gt;&gt;LinkLabel1.Name" xml:space="preserve">
+    <value>LinkLabel1</value>
+  </data>
+  <data name="&gt;&gt;LinkLabel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LinkLabel1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;LinkLabel1.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="lblRegPhNo.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblRegPhNo.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Pyidaungsu, 9.75pt, style=Bold</value>
+  </data>
+  <data name="lblRegPhNo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>457, 9</value>
+  </data>
+  <data name="lblRegPhNo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>186, 44</value>
+  </data>
+  <data name="lblRegPhNo.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="lblRegPhNo.Text" xml:space="preserve">
+    <value>Please call to register your shop
+091234567 0943244321</value>
+  </data>
+  <data name="lblRegPhNo.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;lblRegPhNo.Name" xml:space="preserve">
+    <value>lblRegPhNo</value>
+  </data>
+  <data name="&gt;&gt;lblRegPhNo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblRegPhNo.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblRegPhNo.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="Panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>471, 310</value>
+  </data>
+  <data name="Panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>198, 1</value>
+  </data>
+  <data name="Panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>3235</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Name" xml:space="preserve">
+    <value>Panel2</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel2.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Panel2.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="Panel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>471, 253</value>
+  </data>
+  <data name="Panel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>198, 1</value>
+  </data>
+  <data name="Panel1.TabIndex" type="System.Int32, mscorlib">
+    <value>3236</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Name" xml:space="preserve">
+    <value>Panel1</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Panel1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Panel1.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="lblFocus.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblFocus.Location" type="System.Drawing.Point, System.Drawing">
+    <value>405, 436</value>
+  </data>
+  <data name="lblFocus.Size" type="System.Drawing.Size, System.Drawing">
+    <value>0, 21</value>
+  </data>
+  <data name="lblFocus.TabIndex" type="System.Int32, mscorlib">
+    <value>3237</value>
+  </data>
+  <data name="&gt;&gt;lblFocus.Name" xml:space="preserve">
+    <value>lblFocus</value>
+  </data>
+  <data name="&gt;&gt;lblFocus.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblFocus.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblFocus.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="chkPwdSav.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="chkPwdSav.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="chkPwdSav.Location" type="System.Drawing.Point, System.Drawing">
+    <value>453, 402</value>
+  </data>
+  <data name="chkPwdSav.Size" type="System.Drawing.Size, System.Drawing">
+    <value>112, 25</value>
+  </data>
+  <data name="chkPwdSav.TabIndex" type="System.Int32, mscorlib">
+    <value>3238</value>
+  </data>
+  <data name="chkPwdSav.Text" xml:space="preserve">
+    <value> Save Password.</value>
+  </data>
+  <data name="&gt;&gt;chkPwdSav.Name" xml:space="preserve">
+    <value>chkPwdSav</value>
+  </data>
+  <data name="&gt;&gt;chkPwdSav.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;chkPwdSav.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;chkPwdSav.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 21</value>
+  </data>
+  <data name="$this.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>784, 511</value>
+  </data>
+  <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Pyidaungsu, 9pt</value>
+  </data>
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAEAQEAAAAEAIAAoQgAAFgAAACgAAABAAAAAgAAAAAEAIAAAAAAAAEIAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwAA35sAAN+b
+        AADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+b
+        AADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+b
+        AADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+b
+        AADfmwAA35sAPN+bAIjfmwCz35sAwd+bAMHfmwDB35sAwd+bAMHfmwDB35sAwd+bAMHfmwDB35sAwd+b
+        AMHfmwDB35sAwd+bAMHfmwDB35sAwd+bAMHfmwDB35sAwd+bAMHfmwDB35sAwd+bAMHfmwDB35sAwd+b
+        AMHfmwDB35sAwd+bAMHfmwDB35sAwd+bAMHfmwDB35sAwd+bAMHfmwC835sAnd+bAF7fmwAL35sAAN+b
+        AADfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AADfmwAA35sAAN+bAADfmwAu35sAwt+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA7N+bAGvfmwAA35sAAN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwBO35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sApd+bAADfmwAA35sAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwAv35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwCT35sAAN+b
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADalwAA35sA2t+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bADngnAAA35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AADfmwAA3ZoAS9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwC725gAAN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAADfmwAA35sAAN+bAKbfmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/daVAA/fmwAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDU35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/hnAA535sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA39+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sASd+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AADfmwAA35sAAN+bAN7fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBI35sAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA3t+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sASN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+b
+        AN7fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35oA/96aAP/emQD/3pkA/96Z
+        AP/emQD/3pkA/96ZAP/emgD/3poA/96aAP/emgD/3poA/96aAP/emgD/3poA/96aAP/emgD/3poA/96a
+        AP/emgD/3pkA/96ZAP/emQD/3pkA/96ZAP/emQD/3pkA/96aAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/dlAD/25AA/92V
+        AP/emQD/3pkA/96ZAP/emQD/3pkA/96ZAP/emQD/3pgA/96YAP/emAD/3pgA/96YAP/emAD/3pgA/96Y
+        AP/emAD/3pgA/96YAP/emAD/3pgA/96ZAP/emQD/3pkA/96ZAP/emQD/3pkA/96ZAP/dlgD/25AA/9yT
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBI35sAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA3t+bAP/fmwD/35sA/9+bAP/fmwD/35sA/96Y
+        AP/bjwD/46gp/+/Pif/36Mb/+vLe//vz4P/78uD/+/Pg//vz4P/78+D/+/Lg//rx2//68Nv/+vHb//rx
+        2//68dv/+vHb//rx2//68dv/+vHb//rx2//68dv/+vHb//rw2//68t//+/Lg//vy4P/78uD/+/Lg//vy
+        4P/78t//+OvO//HWmf/lsT7/25EA/92VAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sASN+b
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+bAN7fmwD/35sA/9+b
+        AP/fmwD/35sA/92WAP/clAD/8NKR////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////
+        //////////////////////////////////////////////Tfsv/fnBD/3JMA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+b
+        AADfmwDe35sA/9+bAP/fmwD/35sA/92YAP/ckwD/9eO5//////////////////////////////////7+
+        /v/9/fz/////////////////////////////////////////////////////////////////////////
+        ///////////////////+/v7/////////////////////////////////////////////////+/Pf/9+d
+        Ef/clAD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBI35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAN+bAADfmwAA35sA3t+bAP/fmwD/35sA/9+bAP/ajgD/8dWS////////////////////
+        ///////////////////+/v7/wa2Y/3NFJv+HXzj/hV05/4pjRv/w6+T/////////////////////////
+        ////////ybek/5BrVv+aeFf/m3pX/4hhR/+0nIP//f39////////////////////////////////////
+        ///////////////////36cf/25IA/96ZAP/fmwD/35sA/9+bAP/fmwD/35sASN+bAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+bAN7fmwD/35sA/9+bAP/ckwD/46kk////
+        //////////////////////////////////////////////v6+f+efmD/RAYA/1UcAP9PFAD/ajkT/+ni
+        2v//////////////////////wa2X/1MZAP9SGQD/Vh4A/0IDAP9yRB3/6eLb////////////////////
+        /////////////////////////////////////////////+m9Vf/bkAD/35sA/9+bAP/fmwD/35sA/9+b
+        AEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDe35sA/9+b
+        AP/fmwD/2o8A//DSjP///////////////////////////////////////////////////////////7mi
+        jP9dKAD/ZzUA/10nAP9sPAv/5NvS////////////vaiR/1MaAP9iLQD/ZzQA/1EXAP+KY0L//v78////
+        ///////////////////////////////////////////////////////////////////358T/25IA/96a
+        AP/fmwD/35sA/9+bAP/fmwBI35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+b
+        AADfmwAA35sA3t+bAP/fmwD/3poA/9yUAP/46sv/////////////////////////////////////////
+        ////////////////////////1si5/45pRP+Sbkj/iWI7/5FtSP/y7ur/w7Cc/0cKAP9kMAD/ZjMA/1AW
+        AP+Sbk//////////////////////////////////////////////////////////////////////////
+        /////////fv2/9+eCf/dlwD/35sA/9+bAP/fmwD/35sASN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAADfmwAA35sAAN+bAN7fmwD/35sA/92ZAP/emAD/+/Pi////////////////////
+        ///////////////////////////////////////////////////w6+b/y7qp/8y8q//Gs6D/zb2t/+HX
+        zv97Tyz/UxoA/1EXAP+cfF//////////////////////////////////////////////////////////
+        ///////////////////////////////////iph7/3JQA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/emQD/3ZcA//rx
+        3P//////////////////////////////////////////////////////////////////////////////
+        ///39fP/+ff2//Tx7v///////Pz5/35UNP+fgGL/////////////////////////////////////////
+        ///////////////////////////////////////////////////+////4aQX/9yVAP/fmwD/35sA/9+b
+        AP/fmwBI35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA3t+b
+        AP/fmwD/35sA/9uRAP/14rf/////////////////////////////////////////////////////////
+        //////////////////////////////79/f//////+/r4//7+/v//////////////////////////////
+        ////////////////////////////////////////////////////////////////////////+/Xn/96Z
+        Af/dmQD/35sA/9+bAP/fmwD/35sASN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AADfmwAA35sAAN+bAN7fmwD/35sA/9+bAP/ajwD/68Jj////////////////////////////////////
+        ////////////////////////////////////////6+Te/9XHuf/Yy77/1Ma4/9LDtf/7+/n/mnhg/9HD
+        sf//////////////////////////////////////////////////////////////////////////////
+        //////////////LYnv/ajwD/35sA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/fmwD/3ZcA/96ZBv/8+O3/////////
+        ////////////////////////////////////////////////////////x7Wi/5VyT/+ce1n/mHZT/5Bs
+        SP/bz8P/l3RV/0sQAP9aJAD/z7+u////////////////////////////////////////////////////
+        ///////////////////////////////////ipyP/3JQA/9+bAP/fmwD/35sA/9+bAP/fmwBI35sAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA3t+bAP/fmwD/35sA/9+b
+        AP/bkAD/5rRE////////////////////////////////////////////////////////////pIVr/10o
+        AP9sOwj/ZzQH/1wmAP/Ovq7/9fLv/2MvA/9ZIgD/YSwA/1YeAP/Dr5v/////////////////////////
+        ///////////////////////////////////////////////////tyXb/2o4A/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sASN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+b
+        AN7fmwD/35sA/9+bAP/fmwD/35sA/9qOAP/pvV3/////////////////////////////////////////
+        ////////lHBS/1AWAP9kMAD/XigA/1MaAP/Fsp/////////////t5+D/bz8b/1cfAP9jLwD/UxoA/7mi
+        i//////////////////////////////////////////////////////////////////v0Ij/248A/96Z
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/2o8A/+OqL//14rn/////////
+        ///////////////////t5+H/ek4o/0IEAP9YIAD/VBsA/1YeAP/Kuab///////////////////////Lu
+        5/9zRSH/VR0A/2QxAP9RFwD/rpN5////////////////////////////////////////////////////
+        ///rxGn/2YsA/96ZAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBI35sAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA3t+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/ckwD/2o4A/+WwNv//////////////////////4tjP/7ull//NvKn/y7qp/8azqf/e1Mf/////////
+        ////////////////////////9vPt/3hLKP9UHAD/ZTIA/1AWAP+ig2f/////////////////////////
+        ////////////////////////4qcg/9uSAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sASN+b
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+bAN7fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/96aAP/ZiwD/8tme////////////////////////////////////
+        ///////////////////////////////////////////////////49vL/fVMw/1MaAP9mNAD/UBYA/5h2
+        WP///////////////////////////////////////v36/+CgDf/dlgD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+b
+        AADfmwDe35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/3ZYA/92ZB//6897/////////
+        //////////////////////////////////////////////////////////////////////////////v7
+        +P+DWTf/UhkA/2c0AP9RFwD/jGZG/////f////////////////////////////fpyf/ckwD/3poA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBI35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAN+bAADfmwAA35sA3t+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/ckwD/4KAY//nu1P//////////////////////////////////////////////////////////////
+        /////////////////////////v78/4hhQP9SGAD/ZzUA/1IYAP+CWDb/+vj0////////////////////
+        ///sxGn/2o8A/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sASN+bAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+bAN7fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35wA/9yTAP/dlwP/78+K//368///////////////////////////////
+        ////////////////////////////////////////////////////////jmlJ/1QbAP9cJgD/RwkA/2o5
+        Ef/i2M///v7+///////8+fH/3poH/92XAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDe35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/3pcA/9uPAP/gnxD/6btW/+/P
+        h//y15n/8NGK/+m7Yf/79OL/////////////////////////////////////////////////////////
+        ///g1tD/2s7D/9PEtP+5opb/z7+v//7+/f//////6r5a/9qPAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwBI35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+b
+        AADfmwAA35sA3t+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/3ZcA/9uRAP/bkAD/25AA/9uQAP/YiQD/5K00////////////////////////////////////
+        ////////////////////////////////////////////////////////89uj/9qPAP/emgD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sASN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAADfmwAA35sAAN+bAN7fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9qOAP/ntkz/////////
+        ////////////////////////////////////////////////////////////////////////9N+u/9uS
+        AP/dlwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/2o4A/+OrNP/68Nr/////////////////////////////////////////////////////////
+        ////////7s2E/9uRAP/dlwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwBI35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA3t+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/bkQD/3ZgD/+3Ief/78+T/////////////////////////
+        //////////////7+///03rD/46oy/9qOAP/emQD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sASN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AADfmwAA35sAAN+bAN7fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/96YAP/bjwD/3pkC/+a0
+        RP/uzYL/9N2o//bku//14bP/8dWW/+rAY//hpB7/25EA/9yTAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/96ZAP/ckgD/25AA/9yRAP/ckwD/3JIA/9uQAP/bkAD/3ZYA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBI35sAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sA3t+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sASN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+b
+        AN7fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAEjfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAA35sAAN+bAADfmwDe35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBH35sAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+bAADfmwAA35sAyN+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sALN+b
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAOCbAIzfmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA79SUAATfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN+b
+        AADbmAAp35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAJTfmwAA35sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAADfmwAA3JkAAN+bAKbfmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAPrfmwAU35sAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAOCcAADfmwAH35sA2t+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwBO35sAAN+b
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfmwAA35sAAN+b
+        ABLfmwDI35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        APnfmwBX35sAAN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAN+bAADfmwAA35sAAN+bAHDfmwDe35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+bAP/fmwD/35sA/9+b
+        AP/fmwD/35sA99+bAKPfmwAg35sAAN+bAADfmwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAAAAAADfmwAA35sAAN+bADPfmwBc35sAat+b
+        AGrfmwBq35sAat+bAGrfmwBq35sAat+bAGrfmwBq35sAat+bAGrfmwBq35sAat+bAGrfmwBq35sAat+b
+        AGrfmwBq35sAat+bAGrfmwBq35sAat+bAGrfmwBq35sAat+bAGrfmwBq35sAat+bAGrfmwBq35sAat+b
+        AGrfmwBq35sAat+bAGrfmwBl35sARt+bABLfmwAA35sAAN+bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA35sAAN+b
+        AADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+b
+        AADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+b
+        AADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAADfmwAA35sAAN+bAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAA///////////////////////////////////////////////////////wAAAAAA///8AAAAAA
+        A///gAAAAAAB//8AAAAAAAD//gAAAAAAAP/+AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wA
+        AAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//AAAAAAA
+        AH/8AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wA
+        AAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//AAAAAAA
+        AH/8AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wA
+        AAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//AAAAAAAAH/8AAAAAAAAf/wAAAAAAAB//gAAAAAA
+        AH/+AAAAAAAA//8AAAAAAAH//4AAAAAAAf//wAAAAAAH///4AAAAAD//////////////////////////
+        //////////////////////////////////////////////////8=
+</value>
+  </data>
+  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 5, 3, 5</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>LOGIN</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>FrmLogin</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+</root>

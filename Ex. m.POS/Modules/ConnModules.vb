@@ -975,15 +975,17 @@ Module ConnModules
         End Try
         Return notEnoughItems
     End Function
-    Public Function CheckPRtnExpireReduce(ByVal qry As String, ByVal d_ As DataTable, ByVal isExp As Integer) As Boolean
-
+    Public Function CheckPRtnExpireReduce(ByVal qry As String, ByVal d_ As DataTable, ByVal isExp As Integer, ByVal d_imei As DataTable, ByVal isImei As Integer) As Boolean
         Try
             Dim cmd As New SqlCommand("ExcuteExpired_PRtn", conn)
             cmd.CommandType = CommandType.StoredProcedure
             cmd.Parameters.AddWithValue("@ExcuteQry", qry)
             cmd.Parameters.AddWithValue("@rKey", RegKey)
             cmd.Parameters.AddWithValue("@isExpired", isExp)
+            cmd.Parameters.AddWithValue("@isIMEI", d_imei)
             cmd.Parameters.AddWithValue("@SaleItems", d_)
+            cmd.Parameters.AddWithValue("@IMEIItems", isImei)
+
             Dim returnValue As New SqlParameter("@return_value", SqlDbType.NVarChar, -1)
             returnValue.Direction = ParameterDirection.Output
             cmd.Parameters.Add(returnValue)

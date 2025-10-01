@@ -140,7 +140,6 @@ Public Class UC_PVr
                     End If
                 End If
                 Return responseDictnew("message").ToString()
-
             End If
         Catch ex As Exception
             Return ("Error: " & ex.Message)
@@ -567,16 +566,6 @@ Public Class UC_PVr
         Dim dt2 As String = txtEDate.Text
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
-        If dt1 = "Start Date" Then
-            MsgBox("Select Start Date!")
-            Exit Sub
-        End If
-        If dt2 = "End Date" Then
-            MsgBox("Select End Date!")
-            Exit Sub
-        End If
-
-
         ''        Dim Sq_ As String = " Where S.IDate  Between '" & dt1 & "' and '" & dt2 & "' and S.rKey = '" & RegKey & "'"
         ''        If Store <> "" Then Sq_ = Sq_ & " and S.Store = N'" & Store & "'"
         ''        If VrNo <> "" Then Sq_ = Sq_ & " and S.VNo = N'" & VrNo & "'"
@@ -726,44 +715,43 @@ Public Class UC_PVr
                 End If
             End With
         Next
-
         Return True
     End Function
     'New Adding
+
+    '####
+    'Dim a_ As String = "StockName"
+    'If is_PurchaseFocUsed Then
+    '    a_ = "(StockName + (Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
+    'End If
+
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'Dim CSign As String = ",'' as CSign"
+    'Dim isCurrencyPurchase As String = ",'0' as isCurrencyPurchase"
+    'Dim Rate As String = "Price"
+    'If Std_Currency <> "" Then
+    '    CSign = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign"
+    '    isCurrencyPurchase = ",CASE WHEN FPrice > 0 THEN '1' ELSE '0' END as isCurrencyPurchase"
+    '    Rate = "(CASE WHEN FPrice > 0 THEN FPrice ELSE Price END)"
+    'End If
+    'Dim imei As String = ",'' as IMEI"
+    'If is_ImeiUsed = True Then
+    '    imei = ",Case When (Select Count(IMEI) From TblPurchaseIMEI as i Where i.Barcode = S.Barcode and rKey = '" & RegKey &
+    '        "' and i.Store = S.Store) > 0  THEN 'IMEI'  Else 'None' END as IMEI,'' as del_IMEI,'' as Org_IMEI"
+    'End If
+    'Dim f_ As String = ",CASE WHEN isFOC = 1 THEN (Qty * " & Rate & ") ELSE 0 END as FOC"
+    'Dim rQty As String = ",(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As Qty," &
+    '    "(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As OrgQty"
+    'Dim StkQty As String = ",(Select top(1) (Qty) From TblStock As D Where D.Barcode = S.Barcode and rKey = '" & RegKey & "' and D.Store = S.Store) As StockQty"
+    'Dim cName As String = ",ISNULL((Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID and rKey = '" & RegKey & "'),'') As SName"
+    'Dim qy As String = "Select   ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row," & a_ + ",UName,(Qty * " & Rate & ") as Total," &
+    '    "VNo,Barcode,Store,SID,AID,isCreditPurchase,'' as Edit" & CSign & imei & isCurrencyPurchase & cName & "," & Rate & " as bPrice," & Rate &
+    '    " as OrgPrice,ExpDate,CONVERT(VARCHAR, IDate, 103) as IDate" & StkQty & rQty & ",isConsig,isFOC" & f_ & "  From TblPurchase as S " & v1 & " and isReturn = 0"
+    'da = New SqlDataAdapter(qy, conn)
+    'da.Fill(ds, "E")
     Public Function GetRefund(ByVal v1 As String) As Boolean
         Try
-            '####
-            'Dim a_ As String = "StockName"
-            'If is_PurchaseFocUsed Then
-            '    a_ = "(StockName + (Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
-            'End If
-
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim CSign As String = ",'' as CSign"
-            'Dim isCurrencyPurchase As String = ",'0' as isCurrencyPurchase"
-            'Dim Rate As String = "Price"
-            'If Std_Currency <> "" Then
-            '    CSign = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign"
-            '    isCurrencyPurchase = ",CASE WHEN FPrice > 0 THEN '1' ELSE '0' END as isCurrencyPurchase"
-            '    Rate = "(CASE WHEN FPrice > 0 THEN FPrice ELSE Price END)"
-            'End If
-            'Dim imei As String = ",'' as IMEI"
-            'If is_ImeiUsed = True Then
-            '    imei = ",Case When (Select Count(IMEI) From TblPurchaseIMEI as i Where i.Barcode = S.Barcode and rKey = '" & RegKey &
-            '        "' and i.Store = S.Store) > 0  THEN 'IMEI'  Else 'None' END as IMEI,'' as del_IMEI,'' as Org_IMEI"
-            'End If
-            'Dim f_ As String = ",CASE WHEN isFOC = 1 THEN (Qty * " & Rate & ") ELSE 0 END as FOC"
-            'Dim rQty As String = ",(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As Qty," &
-            '    "(Qty - ISNULL((Select Sum(ISNULL(RQty,0)) From TblPurchase As J " & v1 & " and j.Barcode = S.Barcode and isReturn = '1' and J.Store = S.Store Group By J.Barcode,J.Store),0)) As OrgQty"
-            'Dim StkQty As String = ",(Select top(1) (Qty) From TblStock As D Where D.Barcode = S.Barcode and rKey = '" & RegKey & "' and D.Store = S.Store) As StockQty"
-            'Dim cName As String = ",ISNULL((Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID and rKey = '" & RegKey & "'),'') As SName"
-            'Dim qy As String = "Select   ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row," & a_ + ",UName,(Qty * " & Rate & ") as Total," &
-            '    "VNo,Barcode,Store,SID,AID,isCreditPurchase,'' as Edit" & CSign & imei & isCurrencyPurchase & cName & "," & Rate & " as bPrice," & Rate &
-            '    " as OrgPrice,ExpDate,CONVERT(VARCHAR, IDate, 103) as IDate" & StkQty & rQty & ",isConsig,isFOC" & f_ & "  From TblPurchase as S " & v1 & " and isReturn = 0"
-            'da = New SqlDataAdapter(qy, conn)
-            'da.Fill(ds, "E")
-
             Dim dt As DataTable
             Dim Vno As String = ConvertandSplit(v1)
             Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
@@ -893,8 +881,20 @@ Public Class UC_PVr
     End Sub
     Public Sub Edit_MMK_Purchaseing(ByVal rmk As String) ', ByVal DelStd_ As Boolean)
         Try
+            Dim dt_Exp As New DataTable()
+            dt_Exp.Columns.Add("Barcode", GetType(String))
+            dt_Exp.Columns.Add("Qty", GetType(Double))
+            dt_Exp.Columns.Add("Store", GetType(String))
+            dt_Exp.Columns.Add("rKey", GetType(String))
+            dt_Exp.Columns.Add("ExpDate", GetType(String))
+
+            Dim dt_IMEI As New DataTable()
+            dt_IMEI.Columns.Add("BCode", GetType(String))
+            dt_IMEI.Columns.Add("VNo", GetType(Double))
+            dt_IMEI.Columns.Add("imeiList", GetType(String))
+            dt_IMEI.Columns.Add("rKey", GetType(String))
+
             Dim DefAmt As Double = 0
-            Dim ExSq As String = ""
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
@@ -916,11 +916,78 @@ Public Class UC_PVr
                     End With
                 Next
             End If
+
             Dim CashBank As String = ""
             With FrmRefundCashBank
                 .ShowDialog()
                 CashBank = .cboBankName.Text
             End With
+
+            Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
+            'Cust pay back - TblPurchase ထဲမှာ Expire Date တစ်ခုပဲထားတယ် price တွေ သက်ရောက်မှု မရှိတော့
+            For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
+                With Dgv_Refund.Rows(i)
+                    If .Cells(15).Value = "1" Then
+                        Dim DefQty As Double = .Cells(16).Value - .Cells(2).Value
+                        Dim K_BPrice As Double = .Cells(4).Value
+                        Dim K_OrgPrice As Double = .Cells(17).Value
+                        Dim isFOc As Integer = .Cells(25).Value
+                        Dim K_Bcode As String = .Cells(8).Value
+                        If DefQty <> 0 Then
+                            If is_ImeiUsed And .Cells(23).Value.ToString <> "All" And .Cells(23).Value.ToString <> "" Then
+                                Dim g As String = reFund_IMEI_PreCheck(K_Bcode, VrNo, .Cells(23).Value.ToString) 'API
+                                If g <> "" Then
+                                    MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
+                                    Exit Sub
+                                End If
+                            End If
+                            If isFOc = 0 Then DefAmt += DefQty * K_BPrice
+                        Else
+                            If isFOc = 0 Then DefAmt += .Cells(2).Value * (K_OrgPrice - K_BPrice)
+                        End If
+                    End If
+                End With
+            Next
+
+            Dim ReFundAmt As Double = DefAmt
+            If isCrdPurchase = 1 And b_SAID <> 0 Then ' API ရေးရန်
+                Dim CashAmt() As Double = GetString_to_Double3Val("Select Top(1) OutAmt,OutAmt_b,AID From TblBalance  Where IDate = '" & IDate & "' and VNo = N'" & VrNo &
+                                                            "' and CAID = '" & b_SAID & "' and rKey = '" & RegKey & "'")
+                Dim OutAmt As Double = CashAmt(0)
+                Dim OutAmt_b As Double = CashAmt(1)
+                Dim Blc_AID As Integer = CInt(CashAmt(2))
+                Dim isPaidedBank As Integer = 0
+                If OutAmt_b > 0 Then isPaidedBank = 1
+                Dim Blc_Upd As Double = 0
+                Dim StrMsg As String = ""
+                If DefAmt < OutAmt Then
+                    Blc_Upd = DefAmt
+                Else
+                    Blc_Upd = OutAmt
+                End If
+                If isPaidedBank = 0 Then
+                    StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+                Else
+                    StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+                End If
+                If Blc_Upd > 0 Then
+                    Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                    If d2 = 6 Then
+                        ReFundAmt = Blc_Upd
+                        isCrdPurchase = 1
+                    Else
+                        ReFundAmt = 0
+                        isCrdPurchase = 0
+                    End If
+                Else
+                    ReFundAmt = 0
+                    isCrdPurchase = 0
+                End If
+            End If
+
+            'End Back
+            'ဒီ နေရာက စပြီး api ရေးရမယ်
+            Dim ExSq As String = ""
             For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
                 With Dgv_Refund.Rows(i)
                     If .Cells(15).Value = "1" Then
@@ -928,8 +995,9 @@ Public Class UC_PVr
                         Dim K_Bcode As String = .Cells(8).Value
                         Dim AID As Integer = .Cells(12).Value
                         Dim K_BPrice As Double = .Cells(4).Value
-                        Dim K_OrgPrice As Double = .Cells(17).Value
-                        Dim isFOc As Integer = .Cells(25).Value
+                        'Dim K_OrgPrice As Double = .Cells(17).Value
+                        'Dim isFOc As Integer = .Cells(25).Value
+
                         If DefQty <> 0 Then
                             ExSq = ExSq & "INSERT INTO TblPurchase (IDate,VNo,Barcode,StockName,Catg,Qty,Price,Store,SID,rKey,Remark,AVrID,UName,FPrice,CuryRate,ExpDate," &
                                 "rRemark,bankName,SubCatg,BrdnName,isReturn,isCreditPurchase,Staff,Counter,Cashier,Device,isConsig,RQty,RDate,isFOC) SELECT Top(1) " &
@@ -941,72 +1009,28 @@ Public Class UC_PVr
                             ExSq = ExSq & "Update TblStock Set Qty = Round(Qty - '" & DefQty & "',5) Where StockName = N'" & K_Bcode &
                                 "' and  Store = N'" & Store & "' and rKey = '" & RegKey & "';"
 
-                            'If isConsign_ = 1 Then ExSq = ExSq & GetPPrice(K_Bcode, DefQty, Store, K_BPrice) ' Check Function ဒီနေရာမှားနေ
                             If isConsign_ = 1 Then
-                                ExSq = ExSq & "Update TblPurchase Set ConQty = ConQty + '" & DefQty & "',ConPaidQty = ConPaidQty + '" & DefQty & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+                                ExSq = ExSq & "Update TblPurchase Set ConQty = ConQty + '" & DefQty & "',ConPaidQty = ConPaidQty + '" & DefQty &
+                                    "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
                             End If
 
-                            If is_ImeiUsed And .Cells(23).Value.ToString <> "All" And .Cells(23).Value.ToString <> "" Then
-                                Dim g() As String = reFund_IMEI(K_Bcode, VrNo, .Cells(23).Value.ToString)
-                                If g(1) <> "" Then
-                                    MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
-                                    Exit Sub
-                                Else
-                                    ExSq = ExSq & g(0)
-                                End If
+                            Dim expDate As String = .Cells(18).Value.ToString
+                            Dim isD As Boolean = isDateExp(expDate)
+                            If isD And is_ExpiredUsed Then
+                                dt_Exp.Rows.Add(K_Bcode, DefQty, LoginStore, RegKey, expDate)
                             End If
-                            If isFOc = 0 Then DefAmt += DefQty * K_BPrice
+
+                            If is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
+                                dt_IMEI.Rows.Add(K_Bcode, VrNo, .Cells(23).Value.ToString, RegKey)
+                                'ExSq = ExSq & reFund_IMEI(K_Bcode, VrNo, .Cells(23).Value.ToString)
+                            End If
                         Else
-                            'ရောင်းဈေးပြင်ခြင်း
                             ExSq = ExSq & "Update TblPurchase set Price = '" & K_BPrice & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
-                            If isFOc = 0 Then DefAmt += .Cells(2).Value * (K_OrgPrice - K_BPrice)
                         End If
                     End If
                 End With
             Next
 
-            Dim ReFundAmt As Double = DefAmt
-            Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
-            If isCrdPurchase = 1 And b_SAID <> 0 Then
-                If ExSq <> "" Then
-                    Dim CashAmt() As Double = GetString_to_Double3Val("Select Top(1) OutAmt,OutAmt_b,AID From TblBalance  Where IDate = '" & IDate & "' and VNo = N'" & VrNo &
-                                                            "' and CAID = '" & b_SAID & "' and rKey = '" & RegKey & "'")
-
-                    Dim OutAmt As Double = CashAmt(0)
-                    Dim OutAmt_b As Double = CashAmt(1)
-                    Dim Blc_AID As Integer = CInt(CashAmt(2))
-
-                    Dim isPaidedBank As Integer = 0
-                    If OutAmt_b > 0 Then isPaidedBank = 1
-                    Dim Blc_Upd As Double = 0
-                    Dim StrMsg As String = ""
-                    If DefAmt < OutAmt Then
-                        Blc_Upd = DefAmt
-                    Else
-                        Blc_Upd = OutAmt
-                    End If
-
-                    If isPaidedBank = 0 Then
-                        StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
-                    Else
-                        StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
-                    End If
-
-                    If Blc_Upd > 0 Then
-                        Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                        If d2 = 6 Then
-                            ReFundAmt = Blc_Upd
-                            isCrdPurchase = 1
-                        Else
-                            ReFundAmt = 0
-                            isCrdPurchase = 0
-                        End If
-                    Else
-                        ReFundAmt = 0
-                        isCrdPurchase = 0
-                    End If
-                End If
-            End If
             If ReFundAmt > 0 Then
                 Dim Abt As String = "ကုန်ဝယ် ဘောက်ချာ " & VrNo & " အတွက် ပြန်အမ်းငွေ ရရှိခြင်း"
                 If ReFundAmt > 0 Then
@@ -1024,8 +1048,19 @@ Public Class UC_PVr
 
             ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
                 "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+
             If ExSq <> "" Then
-                If CreateTBL(ExSq) = True Then
+                Dim sale_Exp As Integer = 0
+                If dt_Exp.Rows.Count > 0 Then
+                    sale_Exp = 1
+                End If
+
+                Dim p_imei As Integer = 0
+                If dt_IMEI.Rows.Count > 0 Then
+                    p_imei = 1
+                End If
+                Dim std As Boolean = CheckPRtnExpireReduce(ExSq, dt_Exp, sale_Exp, dt_IMEI, p_imei)
+                If std = True Then
                     Try
                         DgvVr.Rows.Remove(DgvVr.CurrentRow)
                     Catch ex As Exception
@@ -1036,25 +1071,18 @@ Public Class UC_PVr
                     MsgBox("အဝယ်ပြန်ပို့ ပြီးပါပြီ။")
                     btnOk.Visible = False
                     Button3.Visible = False
-
                 Else
                     MsgBox("Error")
                 End If
             End If
-
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Function reFund_IMEI(ByVal bcode As String, ByVal vNo As String, ByVal imeiList As String) As Array
-        Dim rtm() As String
-        ReDim rtm(2)
-        'Dim StkImeiChk As String = ""
-        Dim dt As New DataTable()
-        dt.Columns.Add("IMEI", GetType(String))
-        dt.Columns.Add("rKey", GetType(String))
 
-        If imeiList = "All" Then rtm(0) = rtm(0) & "Update TblPurchaseIMEI Set isReturn = '1' Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo & "';"
+    Public Function reFund_IMEI(ByVal bcode As String, ByVal vNo As String, ByVal imeiList As String) As String
+        Dim rtm As String = ""
+        If imeiList = "All" Then rtm = rtm & "Update TblPurchaseIMEI Set isReturn = '1' Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo & "';"
         If imeiList = "All" Then
             Dim da As SqlDataAdapter
             Dim ds As New DataSet
@@ -1063,10 +1091,8 @@ Public Class UC_PVr
             da.Fill(ds, "F")
             If ds.Tables("F").Rows().Count > 0 Then
                 For i As Integer = 0 To ds.Tables("F").Rows.Count - 1
-                    rtm(0) = rtm(0) & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" &
+                    rtm = rtm & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" &
                         ds.Tables("F").Rows(i).Item("IMEI").ToString & "' and Barcode = N'" & bcode & "';"
-                    dt.Rows.Add(ds.Tables("F").Rows(i).Item("IMEI").ToString, RegKey)
-                    'StkImeiChk = StkImeiChk & ds.Tables("F").Rows(i).Item("IMEI").ToString & "|"
                 Next
             End If
         Else
@@ -1074,24 +1100,50 @@ Public Class UC_PVr
             If IMEI.Count > 0 Then
                 For i As Integer = 0 To IMEI.Count - 2
                     If IMEI(i).ToString <> "" Then
-                        rtm(0) = rtm(0) & "Update TblPurchaseIMEI Set isReturn = '1' Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo & "' and IMEI = N'" & IMEI(i).ToString & "';"
-                        rtm(0) = rtm(0) & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" &
+                        rtm = rtm & "Update TblPurchaseIMEI Set isReturn = '1' Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo &
+                            "' and IMEI = N'" & IMEI(i).ToString & "';"
+                        rtm = rtm & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" &
                     IMEI(i).ToString & "' and Barcode = N'" & bcode & "';"
-                        dt.Rows.Add(IMEI(i).ToString, RegKey)
-                        'StkImeiChk = StkImeiChk & IMEI(i).ToString & "¢"
                     End If
                 Next
             End If
-            'တစ်ခုချင်း Update
-        End If
-        'CheckPRtnIMEICheck
-        If dt.Rows.Count > 0 Then
-            rtm(1) = CheckPRtnIMEICheck(dt, bcode)
-        Else
-            rtm(1) = ""
         End If
         Return rtm
     End Function
+
+    Public Function reFund_IMEI_PreCheck(ByVal bcode As String, ByVal vNo As String, ByVal imeiList As String) As String
+        Dim dt As New DataTable()
+        dt.Columns.Add("IMEI", GetType(String))
+        dt.Columns.Add("rKey", GetType(String))
+
+        If imeiList = "All" Then
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet 'API ရေးရန်
+            Dim qy As String = "Select IMEI from TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo & "'"
+            da = New SqlDataAdapter(qy, conn)
+            da.Fill(ds, "F")
+            If ds.Tables("F").Rows().Count > 0 Then
+                For i As Integer = 0 To ds.Tables("F").Rows.Count - 1
+                    dt.Rows.Add(ds.Tables("F").Rows(i).Item("IMEI").ToString, RegKey)
+                Next
+            End If
+        Else
+            Dim IMEI() As String = imeiList.Split("£")
+            If IMEI.Count > 0 Then
+                For i As Integer = 0 To IMEI.Count - 2
+                    If IMEI(i).ToString <> "" Then
+                        dt.Rows.Add(IMEI(i).ToString, RegKey)
+                    End If
+                Next
+            End If
+        End If
+        Dim rtn As String = ""
+        If dt.Rows.Count > 0 Then
+            rtn = CheckPRtnIMEICheck(dt, bcode)
+        End If
+        Return rtn
+    End Function
+
     Public Sub Edit_Currency_Purchaseing(ByVal rmk As String)
         Try
             Dim dt_Exp As New DataTable()
@@ -1101,6 +1153,12 @@ Public Class UC_PVr
             dt_Exp.Columns.Add("rKey", GetType(String))
             dt_Exp.Columns.Add("ExpDate", GetType(String))
             '====================
+            Dim dt_IMEI As New DataTable()
+            dt_IMEI.Columns.Add("BCode", GetType(String))
+            dt_IMEI.Columns.Add("VNo", GetType(Double))
+            dt_IMEI.Columns.Add("imeiList", GetType(String))
+            dt_IMEI.Columns.Add("rKey", GetType(String))
+
             Dim DefAmtF As Double = 0
             Dim ExSq As String = ""
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
@@ -1138,10 +1196,10 @@ Public Class UC_PVr
                             If isD And is_ExpiredUsed Then
                                 dt_Exp.Rows.Add(K_Bcode, DefQty, LoginStore, RegKey, expDate)
                             End If
-                            If is_ImeiUsed And .Cells(23).Value.ToString <> "All" And .Cells(23).Value.ToString <> "" Then
+                            If is_ImeiUsed And .Cells(23).Value.ToString <> "" Then 'And .Cells(23).Value.ToString <> "All"
                                 'If is_ImeiUsed = 1 Then
-                                Dim g() As String = reFund_IMEI(K_Bcode, VrNo, .Cells(23).Value.ToString)
-                                If g(1) <> "" Then
+                                Dim g As String = reFund_IMEI(K_Bcode, VrNo, .Cells(23).Value.ToString)
+                                If g <> "" Then
                                     MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
                                     Exit Sub
                                 Else
@@ -1199,7 +1257,6 @@ Public Class UC_PVr
                                 "',N'" & LoginCashAccount & "','" & isCrdPurchase & "','" & Currency_Rate & "');"
                 End If
             End If
-
             ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
                 "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
             '#######
@@ -1210,7 +1267,7 @@ Public Class UC_PVr
                 If dt_Exp.Rows.Count > 0 Then
                     sale_Exp = 1
                 End If
-                Dim std As Boolean = CheckPRtnExpireReduce(ExSq, dt_Exp, sale_Exp)
+                Dim std As Boolean = True ' CheckPRtnExpireReduce(ExSq, dt_Exp, sale_Exp)
                 'If CreateTBL(ExSq) = True Then
                 If std Then
                     'If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
@@ -1234,6 +1291,7 @@ Public Class UC_PVr
             MsgBox(ex.Message)
         End Try
     End Sub
+
     Private Function isDateExp(ByVal str As String) As Boolean
         Try
             Dim result As Date
@@ -1242,114 +1300,349 @@ Public Class UC_PVr
             Return False
         End Try
     End Function
-    'Private Function GetPPrice(ByVal SName As String, ByVal Qty As Double, ByVal BStore As String, ByVal o_Price As Double) As String
-    '    Dim Rtn As String = ""
-    '    Dim hole_ As Integer = GetString_to_ID("Select Top(1) AID from TblPurchasePrice Where SName = N'" & SName &
-    '                                           "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty = '" & Qty & "' and Price = '" & o_Price & "'")
-    '    If hole_ > 0 Then
-    '        Return "Delete From TblPurchasePrice  WHERE AID = N'" & hole_ & "' and rKey = '" & RegKey & "';"
-    '        Exit Function
-    '    End If
+    'Public Sub Edit_Currency_Purchaseing(ByVal rmk As String)
+    '    Try
+    '        Dim dt_Exp As New DataTable()
+    '        dt_Exp.Columns.Add("Barcode", GetType(String))
+    '        dt_Exp.Columns.Add("Qty", GetType(Double))
+    '        dt_Exp.Columns.Add("Store", GetType(String))
+    '        dt_Exp.Columns.Add("rKey", GetType(String))
+    '        dt_Exp.Columns.Add("ExpDate", GetType(String))
+    '        '====================
+    '        Dim DefAmtF As Double = 0
+    '        Dim ExSq As String = ""
+    '        Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
+    '        Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
+    '        Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
+    '        Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value
+    '        Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
+    '        For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
+    '            With Dgv_Refund.Rows(i)
+    '                If .Cells(15).Value = "1" Then
+    '                    Dim DefQty As Double = .Cells(16).Value - .Cells(2).Value
+    '                    Dim K_Bcode As String = .Cells(8).Value
+    '                    Dim AID As Integer = .Cells(12).Value
+    '                    Dim K_BPrice As Double = .Cells(4).Value
+    '                    Dim K_OrgPrice As Double = .Cells(17).Value
+    '                    Dim isFOc As Integer = .Cells(25).Value
+    '                    If DefQty <> 0 Then
+    '                        ExSq = ExSq & "INSERT INTO TblPurchase (IDate,VNo,Barcode,StockName,Catg,Qty,Price,Store,SID,rKey,Remark,AVrID,UName,FPrice,CuryRate,ExpDate," &
+    '                            "rRemark,bankName,SubCatg,BrdnName,isReturn,isCreditPurchase,Staff,Counter,Cashier,Device,isConsig,RQty,RDate,isFOC) SELECT Top(1) " &
+    '                            "IDate,VNo,Barcode,StockName,Catg,'0' as Qty,'0' as Price,Store,SID,rKey,Remark,AVrID,UName,''" & K_BPrice & "' as FPrice,'" & Currency_Rate & "' as CuryRate,ExpDate," &
+    '                            "N'" & rmk & "' & rRemark,N'CASH' as bankName,SubCatg,BrdnName,'1' as isReturn,isCreditPurchase,N'" & Selected_SalePerson &
+    '                            "' as Staff,Counter,Cashier,'Pc' as Device,isConsig,'" & DefQty & "' as RQty,'" & LoginDate &
+    '                            "' as RDate,isFOC FROM TblPurchase  WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
 
-    '    Dim OQty As Double = Qty
-    '    '###
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    da = New SqlDataAdapter("Select Qty as Qty,AID,Price as Price from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty > 0 and Price = '" & o_Price & "' Order By AID ASC", conn)
-    '    da.Fill(ds, "F")
-    '    If ds.Tables("F").Rows().Count > 0 Then
-    '        For i As Integer = 0 To ds.Tables("F").Rows.Count - 1
-    '            If OQty > 0 Then
-    '                If ds.Tables("F").Rows(i).Item("Qty") >= OQty Then
-    '                    If ds.Tables("F").Rows(i).Item("Qty") = OQty Then Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = N'" & ds.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    If ds.Tables("F").Rows(i).Item("Qty") > OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Qty = Round(Qty - '" & OQty & "',5) WHERE AID = N'" & ds.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    Return Rtn
-    '                Else
-    '                    OQty = OQty - ds.Tables("F").Rows(i).Item("Qty")
-    '                    Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = N'" & ds.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
+    '                        ExSq = ExSq & "Update TblStock Set Qty = Round(Qty - '" & DefQty & "',5) Where StockName = N'" & K_Bcode &
+    '                            "' and  Store = N'" & Store & "' and rKey = '" & RegKey & "';"
+
+    '                        If isConsign_ = 1 Then
+    '                            ExSq = ExSq & "Update TblPurchase Set ConQty = ConQty + '" & DefQty & "',ConPaidQty = ConPaidQty + '" & DefQty & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+    '                            'ExSq = ExSq & GetPPrice(K_Bcode, DefQty, Store, K_BPrice * Currency_Rate) ' Check Function
+    '                        End If
+    '                        'Expire item အတွက် ကျန်  / အရောင်းမှာ လဲ လုပ်ရန်ကျန်
+    '                        Dim expDate As String = .Cells(18).Value.ToString
+    '                        Dim isD As Boolean = isDateExp(expDate)
+    '                        If isD And is_ExpiredUsed Then
+    '                            dt_Exp.Rows.Add(K_Bcode, DefQty, LoginStore, RegKey, expDate)
+    '                        End If
+    '                        If is_ImeiUsed And .Cells(23).Value.ToString <> "All" And .Cells(23).Value.ToString <> "" Then
+    '                            'If is_ImeiUsed = 1 Then
+    '                            Dim g() As String = reFund_IMEI(K_Bcode, VrNo, .Cells(23).Value.ToString)
+    '                            If g(1) <> "" Then
+    '                                MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
+    '                                Exit Sub
+    '                            Else
+    '                                ExSq = ExSq & g(0)
+    '                            End If
+    '                        End If
+    '                        If isFOc = 0 Then DefAmtF += DefQty * K_BPrice
+    '                    Else
+    '                        ExSq = ExSq & "Update TblPurchase set FPrice = '" & K_BPrice & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+    '                        If isFOc = 0 Then DefAmtF += .Cells(2).Value * (K_OrgPrice - K_BPrice)
+    '                    End If
     '                End If
-    '            Else
-    '                Return Rtn
-    '            End If
-    '        Next
-    '    End If
-    '    '###
 
-    '    Dim da1 As SqlDataAdapter
-    '    Dim ds1 As New DataSet
-    '    da1 = New SqlDataAdapter("Select Qty as Qty,AID,Price as Price from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty > 0 Order By AID ASC", conn) ' and Store = N'" & St & "'
-    '    da1.Fill(ds1, "F")
-    '    If ds1.Tables("F").Rows().Count > 0 Then
-    '        For i As Integer = 0 To ds1.Tables("F").Rows.Count - 1
-    '            If OQty > 0 Then
-    '                If ds1.Tables("F").Rows(i).Item("Qty") >= OQty Then
-    '                    If ds1.Tables("F").Rows(i).Item("Qty") = OQty Then Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    If ds1.Tables("F").Rows(i).Item("Qty") > OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Qty = Round(Qty - '" & OQty & "',5) WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    Return Rtn
+    '            End With
+    '        Next
+
+    '        Dim ReFundAmt As Double = DefAmtF
+    '        Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
+    '        If isCrdPurchase = 1 And b_SAID <> 0 Then
+    '            If ExSq <> "" Then
+
+    '                Dim CashAmt() As Double = GetString_to_Double3Val("Select Top(1) OutAmtC,'0' as OutAmtC_b,AID From TblBalance  Where IDate = '" &
+    '                                                                   IDate & "' and VNo = N'" & VrNo & "' and CAID = '" & b_SAID & "' and rKey = '" & RegKey & "'")
+
+    '                Dim OutAmt As Double = CashAmt(0)
+    '                Dim Blc_AID As Integer = CInt(CashAmt(2))
+    '                'အဝယ် currency bank ဖြင့် ဝယ်မရ
+    '                Dim Blc_Upd As Double = 0
+    '                Dim StrMsg As String = ""
+    '                If DefAmtF < OutAmt Then
+    '                    Blc_Upd = DefAmtF
     '                Else
-    '                    OQty = OQty - ds1.Tables("F").Rows(i).Item("Qty")
-    '                    Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
+    '                    Blc_Upd = OutAmt
     '                End If
-    '            Else
-    '                Return Rtn
+    '                If Blc_Upd > 0 Then
+    '                    Dim d2 As Integer = MessageBox.Show("ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " (" & Std_Currency & ") ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " (" & Std_Currency & ") ကိုနုတ်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '                    If d2 = 6 Then
+    '                        ReFundAmt = Blc_Upd
+    '                        isCrdPurchase = 1
+    '                    Else
+    '                        isCrdPurchase = 0
+    '                        ReFundAmt = 0
+    '                    End If
+    '                Else
+    '                    isCrdPurchase = 0
+    '                    ReFundAmt = 0
+    '                End If
     '            End If
-    '        Next
-    '    End If
+    '        End If
+    '        If ReFundAmt > 0 Then
+    '            Dim Abt As String = "ကုန်ဝယ် ဘောက်ချာ " & VrNo & " အတွက် ပြန်အမ်းငွေ ရရှိခြင်း"
+    '            If ReFundAmt > 0 Then
+    '                Dim O_ As String = "INSERT INTO TblBalance (VNo,InAmtC,SAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdPurchase,CuryRate) values ("
+    '                O_ = O_ & "N'" & VrNo & "','" & ReFundAmt & "','" & b_SAID & "',N'" & Abt & "',N'" & LoginStore & "','PRA','" & RegKey & "',N'CASH" &
+    '                            "',N'" & LoginCashAccount & "','" & isCrdPurchase & "','" & Currency_Rate & "');"
+    '            End If
+    '        End If
 
-    '    Return Rtn
+    '        ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
+    '            "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+    '        '#######
+
+    '        '#########
+    '        If ExSq <> "" Then
+    '            Dim sale_Exp As Integer = 0
+    '            If dt_Exp.Rows.Count > 0 Then
+    '                sale_Exp = 1
+    '            End If
+    '            Dim std As Boolean = CheckPRtnExpireReduce(ExSq, dt_Exp, sale_Exp)
+    '            'If CreateTBL(ExSq) = True Then
+    '            If std Then
+    '                'If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
+    '                Try
+    '                    DgvVr.Rows.Remove(DgvVr.CurrentRow)
+    '                Catch ex As Exception
+    '                    DgvVr.Rows.Clear()
+    '                End Try
+
+    '                Dgv_Refund.DataSource = Nothing
+    '                MsgBox("အဝယ်ပြန်ပို့ ပြီးပါပြီ။")
+    '                btnOk.Visible = False
+    '                Button3.Visible = False
+
+    '            Else
+    '                MsgBox("Error")
+    '            End If
+    '        End If
+
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
+
+    'Public Sub Edit_MMK_Purchaseing(ByVal rmk As String) ', ByVal DelStd_ As Boolean)
+    '    Try
+    '        Dim DefAmt As Double = 0
+    '        Dim ExSq As String = ""
+    '        Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
+    '        Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
+    '        Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
+    '        Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value
+    '        Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
+    '        Dim PPriceUpd_Off As String = ""
+
+    '        If is_ImeiUsed Then
+    '            For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
+    '                With Dgv_Refund.Rows(i)
+    '                    If .Cells(15).Value = "1" And .Cells(21).Value = "IMEI" Then
+    '                        Dim imei() As String = .Cells(24).Value.ToString.Split("£")
+    '                        Dim Qty As Double = .Cells(2).Value
+    '                        If (imei.Count - 1) <> Qty Then
+    '                            MsgBox("ဖုန်းအရေအတွက်နှင့် IMEI အရေအတွက် မတူပါ။ အမည်၊ " & .Cells(1).Value.ToString)
+    '                            Exit Sub
+    '                        End If
+    '                    End If
+    '                End With
+    '            Next
+    '        End If
+    '        Dim CashBank As String = ""
+    '        With FrmRefundCashBank
+    '            .ShowDialog()
+    '            CashBank = .cboBankName.Text
+    '        End With
+    '        For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
+    '            With Dgv_Refund.Rows(i)
+    '                If .Cells(15).Value = "1" Then
+    '                    Dim DefQty As Double = .Cells(16).Value - .Cells(2).Value
+    '                    Dim K_Bcode As String = .Cells(8).Value
+    '                    Dim AID As Integer = .Cells(12).Value
+    '                    Dim K_BPrice As Double = .Cells(4).Value
+    '                    Dim K_OrgPrice As Double = .Cells(17).Value
+    '                    Dim isFOc As Integer = .Cells(25).Value
+    '                    If DefQty <> 0 Then
+    '                        ExSq = ExSq & "INSERT INTO TblPurchase (IDate,VNo,Barcode,StockName,Catg,Qty,Price,Store,SID,rKey,Remark,AVrID,UName,FPrice,CuryRate,ExpDate," &
+    '                            "rRemark,bankName,SubCatg,BrdnName,isReturn,isCreditPurchase,Staff,Counter,Cashier,Device,isConsig,RQty,RDate,isFOC) SELECT Top(1) " &
+    '                            "IDate,VNo,Barcode,StockName,Catg,'0' as Qty,'" & K_BPrice & "' as Price,Store,SID,rKey,Remark,AVrID,UName,'0' as FPrice,'" & Currency_Rate & "' as CuryRate,ExpDate," &
+    '                            "N'" & rmk & "' as rRemark,N'" & CashBank & "' as bankName,SubCatg,BrdnName,'1' as isReturn,isCreditPurchase,N'" & Selected_SalePerson &
+    '                            "' as Staff,Counter,Cashier,'Pc' as Device,isConsig,'" & DefQty & "' as RQty,'" & LoginDate &
+    '                            "' as RDate,isFOC FROM TblPurchase  WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+
+    '                        ExSq = ExSq & "Update TblStock Set Qty = Round(Qty - '" & DefQty & "',5) Where StockName = N'" & K_Bcode &
+    '                            "' and  Store = N'" & Store & "' and rKey = '" & RegKey & "';"
+
+    '                        'If isConsign_ = 1 Then ExSq = ExSq & GetPPrice(K_Bcode, DefQty, Store, K_BPrice) ' Check Function ဒီနေရာမှားနေ
+    '                        If isConsign_ = 1 Then
+    '                            ExSq = ExSq & "Update TblPurchase Set ConQty = ConQty + '" & DefQty & "',ConPaidQty = ConPaidQty + '" & DefQty & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+    '                        End If
+
+    '                        If is_ImeiUsed And .Cells(23).Value.ToString <> "All" And .Cells(23).Value.ToString <> "" Then
+    '                            Dim g() As String = reFund_IMEI(K_Bcode, VrNo, .Cells(23).Value.ToString)
+    '                            If g(1) <> "" Then
+    '                                MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
+    '                                Exit Sub
+    '                            Else
+    '                                ExSq = ExSq & g(0)
+    '                            End If
+    '                        End If
+    '                        If isFOc = 0 Then DefAmt += DefQty * K_BPrice
+    '                    Else
+    '                        'ရောင်းဈေးပြင်ခြင်း
+    '                        ExSq = ExSq & "Update TblPurchase set Price = '" & K_BPrice & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+    '                        If isFOc = 0 Then DefAmt += .Cells(2).Value * (K_OrgPrice - K_BPrice)
+    '                    End If
+    '                End If
+    '            End With
+    '        Next
+
+    '        Dim ReFundAmt As Double = DefAmt
+    '        Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
+    '        If isCrdPurchase = 1 And b_SAID <> 0 Then
+    '            If ExSq <> "" Then
+    '                Dim CashAmt() As Double = GetString_to_Double3Val("Select Top(1) OutAmt,OutAmt_b,AID From TblBalance  Where IDate = '" & IDate & "' and VNo = N'" & VrNo &
+    '                                                        "' and CAID = '" & b_SAID & "' and rKey = '" & RegKey & "'")
+
+    '                Dim OutAmt As Double = CashAmt(0)
+    '                Dim OutAmt_b As Double = CashAmt(1)
+    '                Dim Blc_AID As Integer = CInt(CashAmt(2))
+
+    '                Dim isPaidedBank As Integer = 0
+    '                If OutAmt_b > 0 Then isPaidedBank = 1
+    '                Dim Blc_Upd As Double = 0
+    '                Dim StrMsg As String = ""
+    '                If DefAmt < OutAmt Then
+    '                    Blc_Upd = DefAmt
+    '                Else
+    '                    Blc_Upd = OutAmt
+    '                End If
+
+    '                If isPaidedBank = 0 Then
+    '                    StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+    '                Else
+    '                    StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+    '                End If
+
+    '                If Blc_Upd > 0 Then
+    '                    Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '                    If d2 = 6 Then
+    '                        ReFundAmt = Blc_Upd
+    '                        isCrdPurchase = 1
+    '                    Else
+    '                        ReFundAmt = 0
+    '                        isCrdPurchase = 0
+    '                    End If
+    '                Else
+    '                    ReFundAmt = 0
+    '                    isCrdPurchase = 0
+    '                End If
+    '            End If
+    '        End If
+    '        If ReFundAmt > 0 Then
+    '            Dim Abt As String = "ကုန်ဝယ် ဘောက်ချာ " & VrNo & " အတွက် ပြန်အမ်းငွေ ရရှိခြင်း"
+    '            If ReFundAmt > 0 Then
+    '                If CashBank = "CASH" Then 'လက်ငင်း အရောင်း customer ကို ငွေပြန်ပေး cash / bank , အကြွေးဖြစ်ခဲ့ရင် ငွေပြန်မပေး or ငွေပြန်ပေး cash / bank
+    '                    Dim O_ As String = "INSERT INTO TblBalance (VNo,InAmt,SAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdPurchase) values ("
+    '                    O_ = O_ & "N'" & VrNo & "','" & ReFundAmt & "','" & b_SAID & "',N'" & Abt & "',N'" & LoginStore & "','PRA','" & RegKey & "',N'" & CashBank &
+    '                            "',N'" & LoginCashAccount & "','" & isCrdPurchase & "');"
+    '                Else
+    '                    Dim O_ As String = "INSERT INTO TblBalance (VNo,InAmt_b,CAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdPurchase) values ("
+    '                    O_ = O_ & "N'" & VrNo & "','" & ReFundAmt & "','" & b_SAID & "',N'" & Abt & "',N'" & LoginStore & "','PRA','" & RegKey & "',N'" & CashBank &
+    '                            "',N'" & LoginCashAccount & "','" & isCrdPurchase & "');"
+    '                End If
+    '            End If
+    '        End If
+
+    '        ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
+    '            "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+    '        If ExSq <> "" Then
+    '            If CreateTBL(ExSq) = True Then
+    '                Try
+    '                    DgvVr.Rows.Remove(DgvVr.CurrentRow)
+    '                Catch ex As Exception
+    '                    DgvVr.Rows.Clear()
+    '                End Try
+
+    '                Dgv_Refund.DataSource = Nothing
+    '                MsgBox("အဝယ်ပြန်ပို့ ပြီးပါပြီ။")
+    '                btnOk.Visible = False
+    '                Button3.Visible = False
+
+    '            Else
+    '                MsgBox("Error")
+    '            End If
+    '        End If
+
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
+    'Public Function reFund_IMEI(ByVal bcode As String, ByVal vNo As String, ByVal imeiList As String) As Array
+    '    Dim rtm() As String
+    '    ReDim rtm(2)
+    '    Dim dt As New DataTable()
+    '    dt.Columns.Add("IMEI", GetType(String))
+    '    dt.Columns.Add("rKey", GetType(String))
+
+    '    If imeiList = "All" Then rtm(0) = rtm(0) & "Update TblPurchaseIMEI Set isReturn = '1' Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo & "';"
+    '    If imeiList = "All" Then
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        Dim qy As String = "Select IMEI from TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo & "'"
+    '        da = New SqlDataAdapter(qy, conn)
+    '        da.Fill(ds, "F")
+    '        If ds.Tables("F").Rows().Count > 0 Then
+    '            For i As Integer = 0 To ds.Tables("F").Rows.Count - 1
+    '                rtm(0) = rtm(0) & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" &
+    '                    ds.Tables("F").Rows(i).Item("IMEI").ToString & "' and Barcode = N'" & bcode & "';"
+    '                dt.Rows.Add(ds.Tables("F").Rows(i).Item("IMEI").ToString, RegKey)
+    '            Next
+    '        End If
+    '    Else
+    '        Dim IMEI() As String = imeiList.Split("£")
+    '        If IMEI.Count > 0 Then
+    '            For i As Integer = 0 To IMEI.Count - 2
+    '                If IMEI(i).ToString <> "" Then
+    '                    rtm(0) = rtm(0) & "Update TblPurchaseIMEI Set isReturn = '1' Where rKey = '" & RegKey & "' and Barcode = N'" & bcode & "' and VNo = N'" & vNo &
+    '                        "' and IMEI = N'" & IMEI(i).ToString & "';"
+    '                    rtm(0) = rtm(0) & "Delete From TblStockIMEI Where rKey = '" & RegKey & "' and IMEI = N'" &
+    '                IMEI(i).ToString & "' and Barcode = N'" & bcode & "';"
+    '                    dt.Rows.Add(IMEI(i).ToString, RegKey)
+    '                End If
+    '            Next
+    '        End If
+    '        'တစ်ခုချင်း Update
+    '    End If
+    '    'CheckPRtnIMEICheck
+    '    If dt.Rows.Count > 0 Then
+    '        rtm(1) = CheckPRtnIMEICheck(dt, bcode)
+    '    Else
+    '        rtm(1) = ""
+    '    End If
+    '    Return rtm
     'End Function
-    'Private Function GetPPrice_EditPPrice(ByVal SName As String, ByVal Qty As Double, ByVal BStore As String, ByVal E_Price As Double, ByVal o_Price As Double) As String
-    '    Dim Rtn As String = ""
-    '    Dim hole_ As Integer = GetString_to_ID("Select Top(1) AID from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty = '" & Qty & "' and Price = '" & o_Price & "'")
-    '    If hole_ > 0 Then
-    '        Return "UPDATE TblPurchasePrice SET Price =  '" & E_Price & "' WHERE AID = '" & hole_ & "' and rKey = '" & RegKey & "';"
-    '        Exit Function
-    '    End If
-    '    Dim OQty As Double = Qty
-    '    '###
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    da = New SqlDataAdapter("Select Qty as Qty,AID,Price as Price from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty > 0 and Price = '" & o_Price & "' Order By AID ASC", conn)
-    '    da.Fill(ds, "F")
-    '    If ds.Tables("F").Rows().Count > 0 Then
-    '        For i As Integer = 0 To ds.Tables("F").Rows.Count - 1
-    '            If OQty > 0 Then
-    '                If ds.Tables("F").Rows(i).Item("Qty") >= OQty Then
-    '                    If ds.Tables("F").Rows(i).Item("Qty") = OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Price =  '" & E_Price & "' WHERE AID = N'" & ds.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    If ds.Tables("F").Rows(i).Item("Qty") > OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Price =  '" & E_Price & "' WHERE AID = N'" & ds.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    Return Rtn
-    '                Else
-    '                    OQty = OQty - ds.Tables("F").Rows(i).Item("Qty")
-    '                    Rtn = Rtn & "UPDATE TblPurchasePrice SET Price =  '" & E_Price & "' WHERE AID = N'" & ds.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                End If
-    '            Else
-    '                Return Rtn
-    '            End If
-    '        Next
-    '    End If
-    '    '###
-    '    Dim da1 As SqlDataAdapter
-    '    Dim ds1 As New DataSet
-    '    da1 = New SqlDataAdapter("Select Qty as Qty,AID,Price as Price from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty > 0 Order By AID ASC", conn) ' and Store = N'" & St & "'
-    '    da1.Fill(ds1, "F")
-    '    If ds1.Tables("F").Rows().Count > 0 Then
-    '        For i As Integer = 0 To ds1.Tables("F").Rows.Count - 1
-    '            If OQty > 0 Then
-    '                If ds1.Tables("F").Rows(i).Item("Qty") >= OQty Then
-    '                    If ds1.Tables("F").Rows(i).Item("Qty") = OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Price =  '" & E_Price & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';" '"Delete From TblPurchasePrice  WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    If ds1.Tables("F").Rows(i).Item("Qty") > OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Price =  '" & E_Price & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                    Return Rtn
-    '                Else
-    '                    OQty = OQty - ds1.Tables("F").Rows(i).Item("Qty")
-    '                    Rtn = Rtn & "UPDATE TblPurchasePrice SET Price =  '" & E_Price & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                End If
-    '            Else
-    '                Return Rtn
-    '            End If
-    '        Next
-    '    End If
-    '    Return Rtn
-    'End Function
+
 
 End Class
 

@@ -1,0 +1,308 @@
+﻿Imports System.Data.SqlClient
+Public Class UCSet_Shop
+    Public Shared U As UCSet_Shop
+
+    Dim St_SaleD, SalePPrice, StockPM, St_StkAdj, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc As Boolean
+    Dim St_NumSP As Integer
+    Dim cury_ As String
+    Public Sub New()
+        InitializeComponent()
+        U = Me
+    End Sub
+    Private Sub chkTax_CheckedChanged(sender As Object, e As EventArgs) Handles chkTax.CheckedChanged
+        txtTaxPer.Text = ""
+        txtTaxPer.Enabled = chkTax.Checked
+    End Sub
+
+    Public Sub LoadIni()
+
+        St_NumSP = St_NumSalePrice
+        cury_ = Std_Currency
+        St_SaleD = is_SaleInDis
+        SalePPrice = is_SalePPrice
+        StockPM = is_StockQtyNoSale
+        St_StkAdj = St_StockAdj
+        is_Expired = is_ExpiredUsed
+        is_Imei = is_ImeiUsed
+        is_Consig = is_Consigment
+        is_Deli = is_Delivery
+        is_Tax = is_TaxInclude
+        is_SaleDuDt = is_SaleDueDate
+        is_SaleFoc = is_SaleFocUsed
+        is_PurchaseFoc = is_PurchaseFocUsed
+
+        chkDis.Checked = is_SaleInDis
+        chkSalePPrice.Checked = is_SalePPrice
+        chkStockPM.Checked = is_StockQtyNoSale
+        If St_StockAdj = 1 Then
+            ChkStkAdj.Checked = True
+        Else
+            ChkStkAdj.Checked = False
+        End If
+        chkExpDate.Checked = is_ExpiredUsed
+        chkIMEI.Checked = is_ImeiUsed
+        ChkConsign.Checked = is_Consigment
+        chkDeliUsed.Checked = is_Delivery
+        chkTax.Checked = is_TaxInclude
+        If chkTax.Checked Then
+            txtTaxPer.Text = get_TaxPer
+        End If
+        chkDueDate.Checked = is_SaleDueDate
+        ChkFOC.Checked = is_SaleFocUsed
+
+        ChkFOCPurchase.Checked = is_PurchaseFocUsed
+
+        txtTaxPer.Enabled = is_TaxInclude
+        'New ############
+
+        Dim Path_ As String = Application.StartupPath & "\xData\xCurrency"
+        cboCurrency.Items.Clear()
+        cboCurrency.Items.Add("")
+        Dim fileEntries As String() = IO.Directory.GetFiles(Path_, "*.png")
+        Dim fileName As String
+        For Each fileName In fileEntries
+            If (System.IO.File.Exists(fileName)) Then
+                Dim Of_ As String = fileName.Substring(Path_.Count + 1, 3)
+                cboCurrency.Items.Add(Of_)
+            End If
+        Next
+
+        cboCurrency.Text = Std_Currency
+        If St_NumSalePrice = 4 Then
+            St_NumSalePrice = 3
+        End If
+        cboSalePrice.SelectedIndex = St_NumSalePrice - 1
+
+    End Sub
+    Private Sub UCSet_Adding_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+        UpdAddingData()
+    End Sub
+
+    Private Sub UpdAddingData()
+        Dim StrCry As String = ""
+        If cboCurrency.Text <> "" Then StrCry = "Select Currency(" & cboCurrency.Text & "),"
+        Dim lg As String = ""
+
+        cury_ = cboCurrency.Text
+        If cury_ <> Std_Currency Then
+            If StrCry <> "" Then
+                lg = lg & StrCry
+            Else
+                lg = lg & Std_Currency & "  (Off),"
+            End If
+        End If
+
+        St_SaleD = chkDis.Checked
+        If is_SaleInDis <> St_SaleD Then
+            If chkDis.Checked = True Then
+                lg = lg & "အရောင်းတွင် Item တစ်ခုချင်းအား Discount ပေးမည် (On),"
+            Else
+                lg = lg & "အရောင်းတွင် Item တစ်ခုချင်းအား Discount ပေးမည် (Off),"
+            End If
+        End If
+        SalePPrice = chkSalePPrice.Checked
+        If is_SalePPrice <> SalePPrice Then
+            If chkSalePPrice.Checked = True Then
+                lg = lg & "အရောင်း ပစ္စည်းရှာခြင်းတွင် ဝယ်ဈေးဖေါ်ပြမည် (On),"
+            Else
+                lg = lg & "အရောင်း ပစ္စည်းရှာခြင်းတွင် ဝယ်ဈေးဖေါ်ပြမည် (Off),"
+            End If
+        End If
+
+        StockPM = chkStockPM.Checked
+        If StockPM <> is_StockQtyNoSale Then
+            If chkStockPM.Checked = True Then
+                lg = lg & "stock လက်ကျန်မရှိပဲ အနုတ် (-) ဖြင့်ရောင်းခွင့်ပြုမည် (On),"
+            Else
+                lg = lg & "stock လက်ကျန်မရှိပဲ အနုတ် (-) ဖြင့်ရောင်းခွင့်ပြုမည် (Off),"
+            End If
+        End If
+
+        St_StkAdj = chkStockPM.Checked
+        If St_StkAdj <> St_StockAdj Then
+            If chkStockPM.Checked = True Then
+                lg = lg & "အရေအတွက်ညှိသည့် Function ကို အသုံးပြုမည် (On),"
+            Else
+                lg = lg & "အရေအတွက်ညှိသည့် Function ကို အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        is_Expired = chkExpDate.Checked
+        If is_Expired <> is_ExpiredUsed Then
+            If chkExpDate.Checked = True Then
+                lg = lg & "Expired Date အသုံးပြုမည် (On),"
+            Else
+                lg = lg & "Expired Date အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        is_Imei = chkIMEI.Checked
+        If is_Imei <> is_ImeiUsed Then
+            If chkIMEI.Checked = True Then
+                lg = lg & "IMEI အသုံးပြုမည် (On),"
+            Else
+                lg = lg & "IMEI အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        is_Consig = ChkConsign.Checked
+        If is_Consig <> is_Consigment Then
+            If ChkConsign.Checked = True Then
+                lg = lg & "Consigment အဝယ် အသုံးပြုမည် (On),"
+            Else
+                lg = lg & "Consigment အဝယ် အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        is_Deli = chkDeliUsed.Checked
+        If is_Deli <> is_Delivery Then
+            If chkDeliUsed.Checked = True Then
+                lg = lg & "Deli Setting (On),"
+            Else
+                lg = lg & "Deli Setting (Off),"
+            End If
+        End If
+
+        is_Tax = chkTax.Checked
+        If is_Tax <> is_TaxInclude Then
+            If chkTax.Checked = True Then
+                lg = lg & "အရောင်းတွင် Tax အသုံးပြုမည် (On), "
+                lg = lg & "Tax(" & ChangeNumber(txtTaxPer.Text) & "),"
+            Else
+                lg = lg & "အရောင်းတွင် Tax အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        is_SaleDuDt = chkDueDate.Checked
+        If is_SaleDuDt <> is_SaleDueDate Then
+            If chkDueDate.Checked = True Then
+                lg = lg & "အရောင်း Due Date အသုံးပြုမည် (On),"
+            Else
+                lg = lg & "အရောင်း Due Date အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        is_SaleFoc = ChkFOC.Checked
+        If is_SaleFoc <> is_SaleFocUsed Then
+            If ChkFOC.Checked = True Then
+                lg = lg & "အရောင်း FOC အသုံးပြုမည် (On),"
+            Else
+                lg = lg & "အရောင်း FOC အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        is_PurchaseFoc = ChkFOCPurchase.Checked
+        If is_PurchaseFoc <> is_PurchaseFocUsed Then
+            If ChkFOCPurchase.Checked = True Then
+                lg = lg & "အဝယ် FOC အသုံးပြုမည် (On),"
+            Else
+                lg = lg & "အဝယ် FOC အသုံးပြုမည် (Off),"
+            End If
+        End If
+
+        St_NumSP = cboSalePrice.SelectedIndex + 1
+        Dim StrSp As String = "ရောင်းဈေး(" & St_NumSP & "),"
+        If St_NumSP <> St_NumSalePrice Then
+            lg = lg & StrSp & " သို့ ပြင်ခြင်း,"
+        End If
+
+        'cury_ = Std_Currency
+        'St_NumSP = St_NumSalePrice
+        'St_SaleD = is_SaleInDis
+        'SalePPrice = is_SalePPrice
+        'StockPM = is_StockQtyNoSale
+        'St_StkAdj = St_StockAdj
+        'is_Expired = is_ExpiredUsed
+        'is_Imei = is_ImeiUsed
+        'is_Consig = is_Consigment
+        'is_Deli = is_Delivery
+        'is_Tax = is_TaxInclude
+        'is_SaleDuDt = is_SaleDueDate
+        'is_SaleFoc = is_SaleFocUsed
+        Dim tx As Double = ChangeNumber(txtTaxPer.Text)
+        Dim M_ As String = ""
+        M_ = M_ & "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett" &
+        " WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
+        "St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate," &
+        "St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_PurchaseFocUsed) values (N'" & cboCurrency.Text & "','" & St_NumSP & "','" & rv(St_SaleD) & "','" &
+        rv(SalePPrice) & "','" & rv(StockPM) & "','" & RegKey & "','" & rv(St_StkAdj) & "','" & rv(is_Deli) & "','" & rv(is_Expired) & "','" & rv(is_Imei) & "','" &
+        rv(is_Consig) & "','" & rv(is_SaleDuDt) & "','" & rv(is_SaleFoc) & "','" & rv(is_Tax) & "','" & tx & "','" & rv(is_PurchaseFoc) &
+        "') End ELSE Update TblAppSett Set Currency = N'" & cboCurrency.Text & "',NumSale = '" & St_NumSP & "',St_SaleInDis = '" & rv(St_SaleD) & "',St_SalePPrice = '" & rv(SalePPrice) &
+        "',St_StockQtyNoSale = '" & rv(StockPM) & "',St_StockAdj = '" & rv(St_StkAdj) & "',St_Delivery = '" & rv(is_Deli) & "',St_ExpiredUsed = '" & rv(is_Expired) &
+        "',St_ImeiUsed = '" & rv(is_Imei) & "',St_Consigment = '" & rv(is_Consig) & "',St_SaleDueDate = '" & rv(is_SaleDuDt) & "',St_SaleFocUsed = '" & rv(is_SaleFoc) &
+        "',St_TaxInclude = '" & rv(is_Tax) & "',get_TaxPer = '" & tx & "',St_PurchaseFocUsed = '" & rv(is_PurchaseFoc) & "' Where rKey = '" & RegKey & "';"
+
+        Dim Act As String = "ဖြည့်စွတ်အသုံးပြုရန်"
+        M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Act & "',N'" & LoginUser & "','" & RegKey & "',N'" & lg & "');"
+
+        If CreateTBL(M_) = True Then
+            Std_Currency = cboCurrency.Text
+            St_NumSalePrice = St_NumSP
+            is_SaleInDis = chkDis.Checked
+            is_SalePPrice = chkSalePPrice.Checked
+            is_StockQtyNoSale = chkStockPM.Checked
+            St_StockAdj = ChkStkAdj.Checked
+
+            'St_TypeOfShop = TypeOfShop
+            is_ExpiredUsed = chkExpDate.Checked
+            is_ImeiUsed = chkIMEI.Checked
+            is_Consigment = ChkConsign.Checked
+            is_Delivery = chkDeliUsed.Checked
+            is_TaxInclude = chkTax.Checked
+            is_SaleDueDate = chkDueDate.Checked
+            is_SaleFocUsed = ChkFOC.Checked
+            is_PurchaseFocUsed = ChkFOCPurchase.Checked
+            get_TaxPer = 0
+            If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
+            'St_SaleInSP = StSaleInSP
+        End If
+    End Sub
+    Private Function rv(ByVal ck As Boolean) As Integer
+        If ck Then
+            Return 1
+        Else
+            Return 0
+        End If
+    End Function
+
+    Private Sub chkStockPM_MouseClick(sender As Object, e As MouseEventArgs) Handles chkStockPM.MouseClick
+        If chkStockPM.Checked = True Then
+            MsgBox("stock လက်ကျန်မရှိပဲ (-)အနုတ်ဖြင့်ရောင်းလျင် အရှုံးအမြတ်နှင့်စာရင်းချုပ် မမှန်နိုင်ပါ။")
+        End If
+    End Sub
+
+    Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
+        FrmStore.ShowDialog()
+    End Sub
+
+    Private Sub btnCounter_Click(sender As Object, e As EventArgs)
+        FrmCashAccount.ShowDialog()
+        Try
+            Me.Cursor = Cursors.WaitCursor
+            Get_CA_Account()
+            Get_CashAccount()
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
+        frmServices.ShowDialog()
+    End Sub
+
+    'Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+    '    If l_SetInfo <> "" Then NavigateWebURL(l_SetInfo, l_Browser)
+    'End Sub
+
+    Private Sub btnDeli_Click(sender As Object, e As EventArgs) Handles btnDeli.Click
+        FrmDeli.ShowDialog()
+    End Sub
+
+    Private Sub chkExpDate_CheckedChanged(sender As Object, e As EventArgs) Handles chkExpDate.CheckedChanged
+        If chkExpDate.Checked Then
+            chkIMEI.Checked = False
+        Else
+            chkIMEI.Checked = True
+        End If
+    End Sub
+End Class

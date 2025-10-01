@@ -1,0 +1,2098 @@
+﻿Imports System.Data.SqlClient
+Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
+
+Public Class UC_P2
+    Private GridPrinter As DataGridPrinter
+    Public Shared dt_Src As DataTable = New DataTable()
+    Public Shared U As UC_P2
+    Public Shared SelectedCurrency As String
+    Public Shared Dgv As DataGridView
+    Public Shared lbl_Total, lbl_CustomerName, lbl_Qty, lbl_CurySign As Label
+    Dim ItSelected As Boolean
+    Private _toolTip As New ToolTip()
+    Dim BCodeEnter As Boolean
+    Dim _PUnit, _SUnit, _Catg, _SubCatg, _BrdName As String
+    Dim isImei_ As Integer
+    Public Shared CustName As String
+    Public Shared CustID As Integer
+    Public Shared ConsigID As Integer
+    Dim img_Sale_CAdd As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\added_customer.png")
+    Dim img_Sale_C As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\add_customer.png")
+    Public Shared Btn_New As Button
+    Public Shared txt_Barcode As TextBox
+    Public PurchasedIMEI As String
+    Public Shared AddCtrlStd As Boolean
+    Public Sub New()
+        InitializeComponent()
+        U = Me
+    End Sub
+    'Currency ဖြင့် Consign မရပါ
+    'Private Sub ChkPurByCury_CheckedChanged(sender As Object, e As EventArgs)
+    '    If Chk_PurByCury.Checked = True Then
+    '        SelectedCurrency = Std_Currency
+    '        lblCurcy.Text = SelectedCurrency
+    '    Else
+    '        SelectedCurrency = ""
+    '        lblCurcy.Text = "Ks"
+    '    End If
+    'End Sub
+    'Private Sub Dgv_RowAdd(ByVal sender As Object, e As DataGridViewRowsAddedEventArgs)
+    '    If Dgv.Rows.Count > 0 Then
+    '        Chk_PurByCury.Enabled = False
+    '    Else
+    '        Chk_PurByCury.Enabled = True
+    '    End If
+    'End Sub
+    'Private Sub Dgv_RowRmv(ByVal sender As Object, e As DataGridViewRowsRemovedEventArgs)
+    '    If Dgv.Rows.Count > 0 Then
+    '        Chk_PurByCury.Enabled = False
+    '    Else
+    '        Chk_PurByCury.Enabled = True
+    '    End If
+    'End Sub
+    Private Sub DgvDesign(ByVal dgv As DataGridView)
+
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft10
+            .ColumnHeadersDefaultCellStyle.Font = Ft10
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke
+
+            .DefaultCellStyle.BackColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
+    Private Sub DgvDesign2(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
+    Private Sub UC_P2_Load(sender As Object, e As EventArgs) Handles Me.Load
+        DgvDesign2(DGVSell)
+        DgvDesign(DgvColumn)
+    End Sub
+    Public Sub LoadIni()
+
+        If isAppInRealWorkflow = False Then
+            Dim ARW As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Splesh/ARW_Return/" & RegKey)
+            If ARW = 0 Then isAppInRealWorkflow = True
+        End If
+
+        isImei_ = 0
+        _PUnit = ""
+        _SUnit = ""
+        _Catg = ""
+        _SubCatg = ""
+        _BrdName = ""
+        If pp_Purchase = 0 Then
+            txtBCode.Enabled = False
+            MsgBox("Not Allowed!")
+        Else
+            txtBCode.Enabled = True
+            'If Intr_Condi = True Then
+            '    GetStockUpdateApi()
+            'End If
+        End If
+        BCodeEnter = False
+        Panel3.Visible = False
+        CtrlAdd()
+        lbl_CurySign.Text = "Ks"
+        UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+
+        If dt_Src.Columns.Count = 0 Then
+            dt_Src.Columns.AddRange(New DataColumn() {
+          New DataColumn("No.", GetType(Integer)),
+          New DataColumn("Barcode", GetType(String)),
+          New DataColumn("StockName", GetType(String)),
+          New DataColumn("Catg", GetType(String)),
+         New DataColumn("Reorder", GetType(Double)),
+         New DataColumn("UName", GetType(String)),
+         New DataColumn("BPrice", GetType(Double)),
+         New DataColumn("BDisPer", GetType(Double)),
+         New DataColumn("BDis", GetType(Double)),
+         New DataColumn("SPrice1", GetType(Double)),
+         New DataColumn("SPrice2", GetType(Double)),
+         New DataColumn("SPrice3", GetType(Double)),
+         New DataColumn("Su2Price1", GetType(Double)),
+         New DataColumn("Su2Price2", GetType(Double)),
+         New DataColumn("Su2Price3", GetType(Double)),
+        New DataColumn("Su3Price1", GetType(Double)),
+         New DataColumn("Su3Price2", GetType(Double)),
+         New DataColumn("Su3Price3", GetType(Double)),
+         New DataColumn("Su4Price1", GetType(Double)),
+         New DataColumn("Su4Price2", GetType(Double)),
+         New DataColumn("Su4Price3", GetType(Double)),
+         New DataColumn("Qty", GetType(Double)),
+         New DataColumn("Remark", GetType(String)),
+         New DataColumn("Station", GetType(String)),
+          New DataColumn("CrStd", GetType(Integer)),
+         New DataColumn("Total", GetType(Double)),
+         New DataColumn("sUName", GetType(String)),
+           New DataColumn("ExpDate", GetType(String)),
+            New DataColumn("SubCatg", GetType(String)),
+             New DataColumn("BrdnName", GetType(String)),
+              New DataColumn("IMEI_List", GetType(String)),
+                New DataColumn("isIMEI", GetType(Integer)),
+                 New DataColumn("isFOC", GetType(Integer))
+        })
+        End If
+
+        dt_Src.Rows.Clear()
+        ItSelected = False
+        ToolTpLoad()
+        txtClrs_1()
+
+        MenuStrip1.Font = Ft11
+        MenuStrip1.ForeColor = Color.White
+        MenuStrip1.Items.Clear()
+        MenuStrip1.Items.Add("စာရင်းအား ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
+        MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
+        MenuStrip1.Hide()
+
+
+        If is_ExpiredUsed = True Then
+            txtExpDay.Visible = True
+            txtExpMonth.Visible = True
+            txtExpYear.Visible = True
+            Dgv.Columns(7).Visible = True
+            DgvColumn.Columns(5).Visible = True
+
+            DgvColumn.Columns(9).Visible = False
+            Dgv.Columns(13).Visible = False
+            btnImei.Visible = False
+        Else
+            txtExpDay.Visible = False
+            txtExpMonth.Visible = False
+            txtExpYear.Visible = False
+            Dgv.Columns(7).Visible = False
+            DgvColumn.Columns(5).Visible = False
+
+            If is_ImeiUsed = True Then
+                DgvColumn.Columns(9).Visible = True
+                Dgv.Columns(13).Visible = True
+                btnImei.Visible = True
+            Else
+                DgvColumn.Columns(9).Visible = False
+                Dgv.Columns(13).Visible = False
+                btnImei.Visible = False
+            End If
+        End If
+        Dim StNameClmW As Integer = Dgv.Columns(2).Width - 3
+
+        cboItemName.Width = StNameClmW
+        txtQty.Location = New Point(cboItemName.Location.X + StNameClmW + 1, 131)
+        btnQtyDetails.Location = New Point(txtQty.Location.X + txtQty.Width + 0, 131)
+        'txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 131)
+
+        If is_PurchaseFocUsed Then
+            '(FOC)ဝယ်ဈေးနှုန်း
+            DgvColumn.Columns(4).HeaderText = "(FOC)ဝယ်ဈေးနှုန်း"
+            chkFoc.Visible = True
+            txtPPrice.Width = 80
+            chkFoc.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 140)
+            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1 + 17, 131)
+        Else
+            DgvColumn.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
+            chkFoc.Visible = False
+            txtPPrice.Width = 98
+            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 131)
+        End If
+
+        If is_ExpiredUsed = True Then
+            txtExpDay.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 131)
+            txtExpMonth.Location = New Point(txtExpDay.Location.X + txtExpDay.Width + 1, 131)
+            txtExpYear.Location = New Point(txtExpMonth.Location.X + txtExpMonth.Width + 1, 131)
+
+            txtDiscountDgv.Location = New Point(txtExpYear.Location.X + txtExpYear.Width + 1, 131)
+            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 131)
+            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 131)
+        Else
+            txtDiscountDgv.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 131)
+            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 131)
+            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 131)
+
+            'If IS_IMEI = True Then
+            '    DgvColumn.Columns(9).Visible = True
+            '    Dgv.Columns(13).Visible = True
+            '    btnImei.Visible = True
+            'Else
+            '    DgvColumn.Columns(9).Visible = False
+            '    Dgv.Columns(13).Visible = False
+            '    btnImei.Visible = False
+            'End If
+        End If
+        Select Case St_NumSalePrice
+            Case 1
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(2).Visible = False
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).Visible = False
+            Case 2
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).Visible = False
+        End Select
+        AddHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
+        Btn_New.BackgroundImage = img_Sale_C
+        CustID = 0
+        ConsigID = 0
+        CustName = ""
+    End Sub
+    Public Sub CtrlAdd()
+        AddCtrlStd = True
+        Dgv = Me.DGVSell
+        lbl_Total = Me.lblTotal
+        lbl_CurySign = Me.lblCurSign
+        lbl_CustomerName = Me.lblCustomerName
+        lbl_Qty = Me.lblQty
+        Btn_New = Me.BtnNew
+        txt_Barcode = Me.txtBCode
+        AddHandler Dgv.MouseClick, AddressOf DataGridView1_MouseClick
+    End Sub
+    Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
+        If AddCtrlStd = False Then
+            CtrlAdd()
+        End If
+    End Sub
+    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+        If Me.Visible = False AndAlso AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
+    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+        If AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
+    Public Sub CtrlRemove()
+        AddCtrlStd = False
+        RemoveHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
+        Dgv.Controls.Clear()
+        lbl_Total.Controls.Clear()
+        lbl_CurySign.Controls.Clear()
+        lbl_CustomerName.Controls.Clear()
+        lbl_Qty.Controls.Clear()
+        Btn_New.Controls.Clear()
+        txt_Barcode.Controls.Clear()
+    End Sub
+    Public Sub ImeiClick(ByVal bar_ As String)
+        Dim rows As DataRow() = dt_Src.Select(" Barcode = '" & bar_ & "'")
+        If rows.Count > 0 Then
+            Dim suName As String = rows(0).Item("sUName")
+            'u2Qty
+            'Dim SecondUnit As Double = GetString_to_Double("Select Top(1) u2Qty From TblSaleUnit Where rKey = '" & RegKey & "' and sUName = N'" & suName & "'")
+            'Unit သည် တစ်ခုဝင် တစ်ခုထွက် ဖြစ်ရမည်
+            Dim SecondUnit As Double = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/ImeiClick/" & RegKey & "/" & suName)
+            If SecondUnit > 0 Then
+                MsgBox("IMEI အသုံးပြုရာတွင် အရောင်း Unit ကို  ၁ ခု ဝင် ၁ ထွက် Unit ကို အသုံးပြုရမည်")
+            Else
+                FrmPurchaseIMEI.isEditType = 1
+                FrmPurchaseIMEI.lblQty.Text = "Qty: " & rows(0).Item("Qty").ToString
+                FrmPurchaseIMEI.PurchasedIMEI = rows(0).Item("IMEI_List").ToString
+                FrmPurchaseIMEI.ShowDialog()
+                rows(0).Item("IMEI_List") = FrmPurchaseIMEI.PurchasedIMEI
+                Dim i_count() As String = FrmPurchaseIMEI.PurchasedIMEI.Split("£")
+                Dgv.CurrentRow.Cells(13).Value = CStr(i_count.Count - 1)
+            End If
+        End If
+    End Sub
+    Private Sub DataGridView1_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) ' Handles DataGridView1.CellContentClick
+        Dim senderGrid = DirectCast(sender, DataGridView)
+        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
+        e.RowIndex >= 0 Then
+            Dim b_ As String = Dgv.CurrentRow.Cells(1).Value.ToString
+            Try
+                If e.ColumnIndex = 13 And b_ <> "" Then
+                    ImeiClick(b_)
+                Else
+                    If e.ColumnIndex = 12 And b_ <> "" Then
+                        Dim rows As DataRow() = dt_Src.Select(" Barcode = '" & b_ & "'")
+                        If rows.Count > 0 Then
+                            '//////////////////////
+                            Find_SaleUnit(rows(0).Item("sUName"))
+                            Dim CrStd As Integer = ChangeNumber(rows(0).Item("CrStd").ToString)
+
+                            With FrmPurchaseInSalePriceShow.DgvRow
+                                If CrStd = 0 Then
+                                    .Columns(1).HeaderText = "လက်လီ Ks"
+                                    .Columns(2).HeaderText = "လက်ကား Ks"
+                                    .Columns(3).HeaderText = "လက်ကား Ks"
+                                Else
+                                    .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
+                                    .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
+                                    .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
+                                End If
+                                .Rows(0).Cells(1).Value = rows(0).Item("SPrice1")
+                                .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
+                                .Rows(0).Cells(3).Value = rows(0).Item("SPrice3")
+
+                                .Rows(1).Cells(1).Value = rows(0).Item("Su2Price1")
+                                .Rows(1).Cells(2).Value = rows(0).Item("Su2Price2")
+                                .Rows(1).Cells(3).Value = rows(0).Item("Su2Price3")
+
+                                .Rows(2).Cells(1).Value = rows(0).Item("Su3Price1")
+                                .Rows(2).Cells(2).Value = rows(0).Item("Su3Price2")
+                                .Rows(2).Cells(3).Value = rows(0).Item("Su3Price3")
+
+                                .Rows(3).Cells(1).Value = rows(0).Item("Su4Price1")
+                                .Rows(3).Cells(2).Value = rows(0).Item("Su4Price2")
+                                .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
+
+                            End With
+                            FrmPurchaseInSalePriceShow.ShowDialog()
+                            With FrmPurchaseInSalePriceShow.DgvRow
+                                For Each row As DataRow In dt_Src.Rows
+                                    If row("Barcode") = b_ Then
+                                        row("SPrice1") = ChangeNumber(.Rows(0).Cells(1).Value.ToString)
+                                        row("SPrice2") = ChangeNumber(.Rows(0).Cells(2).Value.ToString)
+                                        row("SPrice3") = ChangeNumber(.Rows(0).Cells(3).Value.ToString)
+
+                                        row("Su2Price1") = ChangeNumber(.Rows(1).Cells(1).Value.ToString)
+                                        row("Su2Price2") = ChangeNumber(.Rows(1).Cells(2).Value.ToString)
+                                        row("Su2Price3") = ChangeNumber(.Rows(1).Cells(3).Value.ToString)
+
+                                        row("Su3Price1") = ChangeNumber(.Rows(2).Cells(1).Value.ToString)
+                                        row("Su3Price2") = ChangeNumber(.Rows(2).Cells(2).Value.ToString)
+                                        row("Su3Price3") = ChangeNumber(.Rows(2).Cells(3).Value.ToString)
+
+                                        row("Su4Price1") = ChangeNumber(.Rows(3).Cells(1).Value.ToString)
+                                        row("Su4Price2") = ChangeNumber(.Rows(3).Cells(2).Value.ToString)
+                                        row("Su4Price3") = ChangeNumber(.Rows(3).Cells(3).Value.ToString)
+                                        Exit For
+                                    End If
+                                Next
+                            End With
+                            dt_Src.AcceptChanges()
+                            '/////////////////////
+                        End If
+                    End If
+                End If
+            Catch ex As Exception
+                Me.Cursor = Cursors.Arrow
+            End Try
+            Me.Cursor = Cursors.Arrow
+        End If
+
+    End Sub
+    Private Sub Edit_()
+        MenuStrip1.Hide()
+        Try
+            If Dgv.CurrentRow.Cells(1).Value.ToString = "" Then
+                MsgBox("Can't Edit!")
+                Exit Sub
+            End If
+            Dim rows As DataRow() = dt_Src.Select(" Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
+            If rows.Count > 0 Then
+                txt_Barcode.Text = rows(0).Item("Barcode").ToString
+                cboItemName.Text = rows(0).Item("StockName").ToString
+                txtPPrice.Text = rows(0).Item("BPrice").ToString
+                txtQty.Text = rows(0).Item("Qty").ToString
+                If is_ExpiredUsed = True Then
+                    Dim St_Dt As String = rows(0).Item("ExpDate").ToString
+                    If St_Dt <> "" Then
+                        Try
+                            Dim StDt As Date = St_Dt
+                            txtExpDay.Text = StDt.Day
+                            txtExpMonth.Text = StDt.Month
+                            txtExpYear.Text = StDt.Year
+                        Catch ex As Exception
+
+                        End Try
+                    End If
+                End If
+
+                If is_ImeiUsed = True Then
+                    PurchasedIMEI = rows(0).Item("IMEI_List").ToString
+                Else
+                    PurchasedIMEI = ""
+                End If
+
+                _PUnit = rows(0).Item("UName").ToString
+                _SUnit = rows(0).Item("sUName").ToString
+                isImei_ = rows(0).Item("isIMEI")
+                txtBCode.Enabled = False
+                Find_SaleUnit(rows(0).Item("sUName").ToString)
+
+                Dim CrStd As Integer = ChangeNumber(rows(0).Item("CrStd").ToString)
+                With FrmPurchaseInSalePriceShow.DgvRow
+                    If CrStd = 0 Then
+                        .Columns(1).HeaderText = "လက်လီ Ks"
+                        .Columns(2).HeaderText = "လက်ကား Ks"
+                        .Columns(3).HeaderText = "လက်ကား Ks"
+                    Else
+                        .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
+                        .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
+                        .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
+                    End If
+                    .Rows(0).Cells(1).Value = rows(0).Item("SPrice1")
+                    .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
+                    .Rows(0).Cells(3).Value = rows(0).Item("SPrice3")
+
+                    .Rows(1).Cells(1).Value = rows(0).Item("Su2Price1")
+                    .Rows(1).Cells(2).Value = rows(0).Item("Su2Price2")
+                    .Rows(1).Cells(3).Value = rows(0).Item("Su2Price3")
+
+                    .Rows(2).Cells(1).Value = rows(0).Item("Su3Price1")
+                    .Rows(2).Cells(2).Value = rows(0).Item("Su3Price2")
+                    .Rows(2).Cells(3).Value = rows(0).Item("Su3Price3")
+
+                    .Rows(3).Cells(1).Value = rows(0).Item("Su4Price1")
+                    .Rows(3).Cells(2).Value = rows(0).Item("Su4Price2")
+                    .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
+                End With
+
+                BCodeEnter = True
+                Panel3.Visible = False
+                txtQty.Focus()
+
+                Dim Dr() As DataRow
+                Dr = dt_Src.Select("Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
+                For i As Integer = 0 To Dr.Length - 1
+                    If Dr(i).Item("Barcode") = Dgv.CurrentRow.Cells(1).Value.ToString Then
+                        dt_Src.Rows.Remove(Dr(i))
+                        Exit For
+                    End If
+                Next
+                dt_Src.AcceptChanges()
+                AddingToDgv()
+            Else
+                txtBCode.Enabled = True
+            End If
+
+        Catch ex As Exception
+            MsgBox("error: " & ex.Message)
+        End Try
+    End Sub
+    Private Sub DeleteStock()
+        MenuStrip1.Hide()
+        Try
+            If Dgv.CurrentRow.Cells(1).Value.ToString = "" Then
+                MsgBox("Can't Delete!")
+                Exit Sub
+            End If
+            Dim d2 As Integer = MessageBox.Show("You want to Delete Stock?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim Dr() As DataRow
+                Dr = dt_Src.Select("Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
+                For i As Integer = 0 To Dr.Length - 1
+                    If Dr(i).Item("Barcode") = Dgv.CurrentRow.Cells(1).Value.ToString Then
+                        dt_Src.Rows.Remove(Dr(i))
+                        Exit For
+                    End If
+                Next
+                dt_Src.AcceptChanges()
+                AddingToDgv()
+            End If
+        Catch ex As Exception
+            MsgBox("error: " & ex.Message)
+        End Try
+    End Sub
+    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
+        MenuStrip1.Hide()
+    End Sub
+    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
+        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+    Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
+        Try
+            If Dgv.Rows.Count > 0 Then
+                Dim hitTestInfo As DataGridView.HitTestInfo
+                Dim RIndex As Integer = Dgv.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+                Dim IndexRow As Integer
+                If RIndex > 0 Then
+                    For i As Integer = 0 To RIndex - 1
+                        IndexRow = Dgv.CurrentRow.Index
+                    Next
+                End If
+                If (e.Button = Windows.Forms.MouseButtons.Right) Then
+                    hitTestInfo = Dgv.HitTest(e.X, e.Y)
+                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+                        MenuStrip1.Location = New Point(e.X, e.Y + 110)
+                        MenuStrip1.Show()
+                    End If
+                End If
+            End If
+            '     End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub ToolTpLoad()
+
+        Dim Info1 As String = "F1 (ADD Stock),F2 (CASH),F7 (CASH By Supplier),F8 (SAVE DRAFT)."
+
+        _toolTip.Active = True
+        _toolTip.AutoPopDelay = 5000
+        _toolTip.IsBalloon = True
+        _toolTip.InitialDelay = 100
+        _toolTip.ToolTipIcon = ToolTipIcon.Info
+
+        '_toolTip.SetToolTip(txtQty, "F4 (PACKING).")
+        ' _toolTip.SetToolTip(txtBCode, "F2 (CASH),F3 (FIND STOCK),F6 (SALE By C. Rate),F7 (CASH By Supplier),F8 (SAVE DRAFT),F10 (SET DISCOUNT).")
+        _toolTip.SetToolTip(txtBCode, "F1 (Purchase Not Print),F2 (Purchase and Print),F3 (FIND STOCK),F6 (Purchase By C. Rate),F7 (CASH By Supplier),F8 (SAVE DRAFT),F10 (SET DISCOUNT).")
+
+    End Sub
+    Private Function SaveToDt(ByVal Qty As Double) As Boolean
+        Dim St_Dt As String = ""
+        If is_ExpiredUsed = True Then
+            If txtExpDay.Text <> "ရက်" And txtExpMonth.Text <> "လ" And txtExpYear.Text <> "နှစ်" And txtExpDay.Text <> "" And txtExpMonth.Text <> "" And txtExpYear.Text <> "" Then
+                Dim eDay As Integer = ChangeNumber(txtExpDay.Text)
+                Dim eMonth As Integer = ChangeNumber(txtExpMonth.Text)
+                Dim eYear As Integer = ChangeNumber(txtExpYear.Text)
+                If DateCheck(eDay, eMonth, eYear) = False Then
+                    MsgBox("Expire Date ထည့်သွင်းရာတွင်မပြည့်စုံခြင်း (သို့) Date Format မှားနေပါသည် Format(DD/MM/YYYY)")
+                    txtExpDay.Focus()
+                    Return False
+                End If
+                St_Dt = New Date(eYear, eMonth, eDay)
+            End If
+        End If
+        Dim ChkSUnitExits As Integer = GetString_to_ID_off("Select AID From TblSaleUnit Where sUName = '" & _SUnit & "' LIMIT 1")
+        If ChkSUnitExits = 0 Then
+            MsgBox("Sale Unit မှားနေပါသည် ပြန်ရွေးပါ။")
+            Return False
+        End If
+
+        txtBCode.Text = UnUsedRemove(txtBCode.Text)
+        cboItemName.Text = UnUsedRemove(cboItemName.Text)
+        Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & _PUnit & "' LIMIT 1")
+        Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblUnit Where Barcode = '" & txtBCode.Text.Trim &
+                                              "' and Station = '" & LoginStore & "' LIMIT 1")
+        If ChkPUnitExits = 0 Then
+            MsgBox("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
+            Return False
+        End If
+
+        Dim BPrice As Double = ChangeNumber(txtPPrice.Text)
+        'Dim BDisPer As Double = 0 ' ChangeNumber(txtBDisPer.Text)
+        Dim BDis As Double = ChangeNumber(txtDiscountDgv.Text)
+
+        Dim SPrice1 As Double = 0
+        Dim SPrice2 As Double = 0
+        Dim SPrice3 As Double = 0
+
+        Dim Spk1 As Double = 0
+        Dim Spk2 As Double = 0
+        Dim Spk3 As Double = 0
+
+        Dim u3Spk1 As Double = 0
+        Dim u3Spk2 As Double = 0
+        Dim u3Spk3 As Double = 0
+
+        Dim u4Spk1 As Double = 0
+        Dim u4Spk2 As Double = 0
+        Dim u4Spk3 As Double = 0
+
+        With FrmPurchaseInSalePriceShow.DgvRow
+            SPrice1 = ChangeNumber(.Rows(0).Cells(1).Value.ToString)
+            SPrice2 = ChangeNumber(.Rows(0).Cells(2).Value.ToString)
+            SPrice3 = ChangeNumber(.Rows(0).Cells(3).Value.ToString)
+
+            Spk1 = ChangeNumber(.Rows(1).Cells(1).Value.ToString)
+            Spk2 = ChangeNumber(.Rows(1).Cells(2).Value.ToString)
+            Spk3 = ChangeNumber(.Rows(1).Cells(3).Value.ToString)
+
+            u3Spk1 = ChangeNumber(.Rows(2).Cells(1).Value.ToString)
+            u3Spk2 = ChangeNumber(.Rows(2).Cells(2).Value.ToString)
+            u3Spk3 = ChangeNumber(.Rows(2).Cells(3).Value.ToString)
+
+            u4Spk1 = ChangeNumber(.Rows(3).Cells(1).Value.ToString)
+            u4Spk2 = ChangeNumber(.Rows(3).Cells(2).Value.ToString)
+            u4Spk3 = ChangeNumber(.Rows(3).Cells(3).Value.ToString)
+        End With
+        Dim isFoc_ As Integer = 0
+        If chkFoc.Checked Then isFoc_ = 1
+        Dim qy As String = " Barcode = '" & txtBCode.Text.Trim & "' and Station = '" & LoginStore & "' and isFOC = '" & isFoc_ & "'"
+        If is_ExpiredUsed = True Then qy = " Barcode = '" & txtBCode.Text.Trim & "' and Station = '" & LoginStore & "' and ExpDate = '" & St_Dt & "' and isFOC = '" & isFoc_ & "'"
+        Dim rows As DataRow() = dt_Src.Select(qy)
+        If rows.Count > 0 Then
+            If rows(0).Item("CrStd") > 0 And SelectedCurrency = "" Then
+                MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
+                txtBCode.Text = ""
+                txtBCode.Focus()
+                Return False
+            End If
+            Dim updQty As Double = Qty + rows(0).Item("Qty")
+            rows(0).Item("Qty") = updQty
+            rows(0).Item("Reorder") = 0
+            rows(0).Item("UName") = _PUnit
+            rows(0).Item("BPrice") = BPrice
+            rows(0).Item("BDisPer") = 0
+            rows(0).Item("BDis") = BDis
+            rows(0).Item("SPrice1") = SPrice1
+            rows(0).Item("SPrice2") = SPrice2
+            rows(0).Item("SPrice3") = SPrice3
+            rows(0).Item("Su2Price1") = Spk1
+            rows(0).Item("Su2Price2") = Spk2
+            rows(0).Item("Su2Price3") = Spk3
+            rows(0).Item("Su3Price1") = u3Spk1
+            rows(0).Item("Su3Price2") = u3Spk2
+            rows(0).Item("Su3Price3") = u3Spk3
+            rows(0).Item("Su4Price1") = u4Spk1
+            rows(0).Item("Su4Price2") = u4Spk2
+            rows(0).Item("Su4Price3") = u4Spk3
+            rows(0).Item("Remark") = ""
+            rows(0).Item("Station") = LoginStore
+            rows(0).Item("sUName") = _SUnit
+            rows(0).Item("Total") = (BPrice - BDis) * updQty '(rows(0).Item("Qty"))
+            rows(0).Item("ExpDate") = St_Dt
+        Else
+            Dim PrvImei As String = ""
+            If is_ImeiUsed = True Then
+                PrvImei = PurchasedIMEI
+            End If
+            dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
+                    _Catg, 0, _PUnit, BPrice, 0, 0, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
+                    u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
+                    CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
+            'PurchasedIMEI = ""
+        End If
+        AddingToDgv()
+        Return True
+    End Function
+    Private Sub txtClrs()
+        cboItemName.Text = ""
+        txtPPrice.Text = ""
+        txtQty.Text = "1"
+        _PUnit = ""
+        _SUnit = ""
+        isImei_ = 0
+        ItSelected = False
+        txtBCode.Enabled = True
+        sUAID.Text = ""
+        txtExpDay.Text = "ရက်"
+        txtExpMonth.Text = "လ"
+        txtExpYear.Text = "နှစ်"
+    End Sub
+    Private Sub itmBcode_QtyEnter(ByVal cryItem As Integer)
+        Dim Qty As Double = ChangeNumber(txtQty.Text)
+        If cboItemName.Text.Trim = "" Or txtBCode.Text = "" Then
+            MsgBox("Fill Data Complete!")
+            Exit Sub
+        Else
+            If Chk_MMKCur() = False Then
+                Dim msg As String = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                msg = "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                MsgBox(msg)
+                cboItemName.Focus()
+                Exit Sub
+            End If
+            If SaveToDt(Qty) = True Then
+                txtBCode.Text = ""
+                txtQty.Text = "1"
+                txtBCode.Focus()
+            End If
+        End If
+    End Sub
+    Public Sub toCash()
+        If dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
+
+        If Intr_Condi = True Then
+            If CustID <> 0 Then
+                With FrmPurchaseSupplier
+                    .txtRemKs.Text = "0"
+                    .txtRemC.Text = "0"
+                    .txtRemain.Text = "0"
+                    .txtTotalRemain.Text = "0"
+                    .txtSubTotal.Text = FrmPurchaseDiscount.lblSubTotal.Text
+                    .txtDiscount.Text = FrmPurchaseDiscount.txtDiscount.Text
+                    .txtTotal.Text = lbl_Total.Text
+                    .txtCurStd.Text = SelectedCurrency
+                    .ShowDialog()
+                End With
+            Else
+                Btn_New.BackgroundImage = img_Sale_C
+                CustID = 0
+                ConsigID = 0
+                CustName = ""
+                lbl_CustomerName.Text = ""
+                FrmAddSupplierList.ShowDialog()
+                If CustID <> 0 Then
+                    lbl_CustomerName.Text = CustName
+                    Btn_New.BackgroundImage = img_Sale_CAdd
+                    With FrmPurchaseSupplier
+                        .txtRemKs.Text = "0"
+                        .txtRemC.Text = "0"
+                        .txtRemain.Text = "0"
+                        .txtTotalRemain.Text = "0"
+                        .txtSubTotal.Text = FrmPurchaseDiscount.lblSubTotal.Text
+                        .txtDiscount.Text = FrmPurchaseDiscount.txtDiscount.Text
+                        .txtTotal.Text = lbl_Total.Text
+                        .txtCurStd.Text = SelectedCurrency
+                        .ShowDialog()
+                    End With
+                Else
+                    MsgBox("ဖေါက်သည်အမည် ရွေးချယ်ပါ။")
+                    Exit Sub
+                End If
+            End If
+        Else
+            MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့် စာရင်းသွင်းမရပါ")
+        End If
+    End Sub
+    Private Function Chk_MMKCur() As Boolean
+        Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
+        Dim ChkAID As Integer = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
+        If ChkAID > 0 Then
+            Return False
+        Else
+            Return True
+        End If
+    End Function
+    Public Sub SaveDraft(ByVal pName As String)
+        Panel3.Visible = False
+        If dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
+        Dim CaNo As String = ""
+        If LoginUser.Count > 1 Then
+            CaNo = LoginUser.Substring(0, 2)
+        Else
+            CaNo = LoginUser
+        End If
+        Dim isConsign As Integer = 0
+        If FrmPurchaseOption.ChkConsig.Checked = True Then
+            isConsign = 1
+        End If
+        Dim SID_ As Integer = ChangeNumber(CustID)
+        'Dim VrAID As Integer = GetString_to_ID("Select Top(1) AVrID  From  TblPurchase Where rKey = '" & RegKey & "' Order By AID DESC")
+        Dim VrAID As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/VrAID/" & RegKey)
+        Dim VID As String = "p." & CaNo & "." & VrAID + 1 & Now.Year & Now.Day & Now.Minute & Now.Second
+        'Dim M_ As String = ""
+        'For i As Integer = 0 To dt_Src.Rows.Count - 1
+        '    With dt_Src.Rows(i)
+        '        M_ = M_ & "INSERT INTO TblPSaveDraft (IDate,VrNo,Barcode,StockName,Catg,Reorder,UName,BPrice,BDisPer,BDis,Qty," &
+        '            "Remark,Station,SID,SelectedCurrency,rKey,CrStd,Total,sUName,SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2," &
+        '            "Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,ExpDate,SName,IMEI_List,isConsign,SubCatg,BrdnName,isIMEI,isFOC) values ('" &
+        '            LoginDate & "',N'" & VID & "',N'" & .Item("Barcode").ToString & "',N'" & .Item("StockName").ToString & "',N'" &
+        '            .Item("Catg").ToString & "','" & .Item("Reorder") & "',N'" & .Item("UName").ToString & "','" & .Item("BPrice") &
+        '         "','" & .Item("BDisPer") & "','" & .Item("BDis") & "','" & .Item("Qty") & "',N'" & .Item("Remark").ToString &
+        '        "',N'" & .Item("Station").ToString & "','" & SID_ & "','" & SelectedCurrency & "','" & RegKey & "','" &
+        '        .Item("CrStd") & "','" & .Item("Total") & "',N'" & .Item("sUName") & "','" & .Item("SPrice1") & "','" &
+        '            .Item("SPrice2") & "','" & .Item("SPrice3") & "','" & .Item("Su2Price1") & "','" & .Item("Su2Price2") & "','" & .Item("Su2Price3") &
+        '             "','" & .Item("Su3Price1") & "','" & .Item("Su3Price2") & "','" & .Item("Su3Price3") & "','" & .Item("Su4Price1") & "','" & .Item("Su4Price2") &
+        '             "','" & .Item("Su4Price3") & "','" & .Item("ExpDate") & "',N'" & pName & "',N'" & .Item("IMEI_List").ToString & "','" & isConsign & "',N'" &
+        '             .Item("SubCatg").ToString & "',N'" & .Item("BrdnName").ToString & "','" & .Item("isIMEI") & "','" & .Item("isFOC") & "');"
+        '    End With
+        'Next
+
+
+        'If M_ <> "" Then
+        '    If CreateTBL(M_) = True Then
+        '        MsgBox("Save Complete!")
+        '        FrmPurchaseOption.ChkConsig.Checked = False
+        '        dt_Src.Rows.Clear()
+        '        Dgv.Rows.Clear()
+        '        txtClrs()
+        '        txtBCode.Text = ""
+        '        txtBCode.Focus()
+        '        lbl_Total.Text = "0"
+        '        CustID = 0
+        '        ConsigID = 0
+        '        CustName = ""
+        '        lbl_CustomerName.Text = ""
+        '    End If
+        'End If
+        Dim ss As String = SelectedCurrency
+        Dim orderListnew As New List(Of Dictionary(Of String, String))()
+        For Each row As DataRow In dt_Src.Rows
+            Dim map As New Dictionary(Of String, String)()
+            map("Barcode") = row("Barcode").ToString()
+            map("StockName") = row("StockName").ToString()
+            map("Catg") = row("Catg").ToString()
+            map("Reorder") = row("Reorder").ToString()
+            map("UName") = row("UName").ToString()
+            map("BPrice") = row("BPrice").ToString()
+            map("BDisPer") = row("BDisPer").ToString()
+            map("BDis") = row("BDis").ToString()
+            map("Qty") = row("Qty").ToString()
+            map("Remark") = row("Remark").ToString()
+            map("Station") = row("Station").ToString()
+            map("CrStd") = row("CrStd").ToString()
+            map("Total") = row("Total").ToString()
+            map("sUName") = row("sUName").ToString()
+            map("SPrice1") = row("SPrice1").ToString()
+            map("SPrice2") = row("SPrice2").ToString()
+            map("SPrice3") = row("SPrice3").ToString()
+            map("Su2Price1") = row("Su2Price1").ToString()
+            map("Su2Price2") = row("Su2Price2").ToString()
+            map("Su2Price3") = row("Su2Price3").ToString()
+            map("Su3Price1") = row("Su3Price1").ToString()
+            map("Su3Price2") = row("Su3Price2").ToString()
+            map("Su3Price3") = row("Su3Price3").ToString()
+            map("Su4Price1") = row("Su4Price1").ToString()
+            map("Su4Price2") = row("Su4Price2").ToString()
+            map("Su4Price3") = row("Su4Price3").ToString()
+            map("ExpDate") = row("ExpDate").ToString()
+            map("IMEI_List") = row("IMEI_List").ToString()
+            map("SubCatg") = row("SubCatg").ToString()
+            map("BrdnName") = row("BrdnName").ToString()
+            map("isIMEI") = row("isIMEI").ToString()
+
+            orderListnew.Add(map)
+
+        Next
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("rkey") = RegKey
+        jsonObjectnew("SID_") = SID_.ToString
+        jsonObjectnew("VID") = VID
+        jsonObjectnew("SelectedCurrency") = SelectedCurrency
+
+        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+        jsonObjectnew("pName") = pName
+        jsonObjectnew("isConsign") = isConsign.ToString
+
+
+        jsonObjectnew("address") = JArray.FromObject(orderListnew)
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveDraft", jsonToSendnew)
+        Dim std As Boolean
+        std = responseDictnew("std")
+        If std = True Then
+            MsgBox("Save Complete!")
+            FrmPurchaseOption.ChkConsig.Checked = False
+            dt_Src.Rows.Clear()
+            Dgv.Rows.Clear()
+            txtClrs()
+            txtBCode.Text = ""
+            txtBCode.Focus()
+            lbl_Total.Text = "0"
+            CustID = 0
+            ConsigID = 0
+            CustName = ""
+            lbl_CustomerName.Text = ""
+        End If
+    End Sub
+    Public Sub CallSaveDraft(ByVal val As String, ByVal Cury_Std As String)
+        If SelectedCurrency <> "" Then
+            If Cury_Std <> SelectedCurrency Then
+                MsgBox("Save Draft သိမ်းစည်းမှုသည် Currency နှင့်ကိုက်ညီမှုမရှိပါ။ Change Currency Type!")
+                Exit Sub
+            End If
+        End If
+        Dim d_cid As Integer = 0
+        Dim Purchase_Consign As Integer = 0
+        dt_Src.Rows.Clear()
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter("SELECT * FROM TblPSaveDraft As S Where S.rKey = '" & RegKey & "' and VrNo = '" & val & "'", conn)
+        'da.Fill(ds, "E")
+        Dim dt As DataTable
+        Dim Vno As String = ConvertandSplit(val)
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/CallSaveDraft/" & RegKey & "/" & Vno)
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            For j As Integer = 0 To dt.Rows().Count - 1
+                With dt.Rows(j)
+                    d_cid = ChangeNumber(dt.Rows(0).Item("SID").ToString)
+                    Purchase_Consign = dt.Rows(0).Item("isConsign")
+                    dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, .Item("Barcode").ToString, .Item("StockName").ToString,
+                              .Item("Catg").ToString, .Item("Reorder"), .Item("UName").ToString, .Item("BPrice"), .Item("BDisPer"),
+                              .Item("BDis"), .Item("SPrice1"),
+                             .Item("SPrice2"), .Item("SPrice3"), .Item("Su2Price1"), .Item("Su2Price2"), .Item("Su2Price3"),
+                             .Item("Su3Price1"), .Item("Su3Price2"), .Item("Su3Price3"),
+                            .Item("Su4Price1"), .Item("Su4Price2"), .Item("Su4Price3"), .Item("Qty"),
+                            .Item("Remark").ToString, .Item("Station").ToString,
+                             .Item("CrStd"), .Item("Total"), .Item("sUName"), .Item("ExpDate"), .Item("SubCatg").ToString,
+                             .Item("BrdnName").ToString, .Item("IMEI_List").ToString, .Item("isIMEI"), .Item("isFOC")})
+                End With
+            Next
+            Dim std As Boolean = PostMethodToAPISimple("http://150.95.89.109:8090/api/Purchase/DeleteCallSaveDraft/" & RegKey & "/" & val)
+            'If CreateTBL("Delete From TblPSaveDraft Where rKey = '" & RegKey & "' and VrNo = '" & val & "'") = False Then
+            If std = False Then
+                MsgBox("Delete Draft Error!")
+                d_cid = 0
+                Purchase_Consign = 0
+                dt_Src.Rows.Clear()
+                Exit Sub
+            End If
+            If d_cid > 0 Then
+                CustID = d_cid
+                'ConsigID = GetString_to_ID("SELECT isConsign FROM TblPSaveDraft As S Where S.rKey = '" & RegKey & "' and VrNo = '" & val & "' and SID = '" & d_cid & "'")
+                Dim Vrno As String = ConvertandSplit(val)
+                ConsigID = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/ReturnCallSaveDraftInt/" & RegKey & "/" & Vrno & "/" & d_cid)
+                lbl_CustomerName.Text = GetID_to_String_off("Select SName From TblSProfile Where AID = '" & CustID & "' LIMIT 1")
+                Btn_New.BackgroundImage = img_Sale_CAdd
+            Else
+                CustID = 0
+                ConsigID = 0
+                CustName = ""
+                lbl_CustomerName.Text = ""
+                Btn_New.BackgroundImage = img_Sale_C
+            End If
+            If Purchase_Consign > 0 And is_Consigment = True Then
+                FrmPurchaseOption.ChkConsig.Checked = True
+            Else
+                FrmPurchaseOption.ChkConsig.Checked = False
+            End If
+            AddingToDgv()
+            txtClrs()
+            If Cury_Std <> "Ks" And Std_Currency <> "" Then
+                SelectedCurrency = Std_Currency
+                lbl_CurySign.Text = SelectedCurrency
+                FrmPurchaseOption.ChkPurByCury.Checked = True
+            Else
+                SelectedCurrency = ""
+                lbl_CurySign.Text = "Ks"
+                FrmPurchaseOption.ChkPurByCury.Checked = False
+                'Chk_PurByCury.Enabled = False
+            End If
+            txtBCode.Text = ""
+            txtBCode.Focus()
+            MsgBox("Draft Call Complete")
+        End If
+    End Sub
+    Public Sub AddingToDgv()
+        Dgv.Rows.Clear()
+        For j = 0 To dt_Src.Rows.Count - 1
+            With dt_Src.Rows(j)
+                Dgv.Rows.Add()
+                Dgv.Rows(j).Cells(0).Value = .Item("No.")
+                Dgv.Rows(j).Cells(1).Value = .Item("Barcode")
+                If .Item("isFOC") = 1 Then
+                    Dgv.Rows(j).Cells(2).Value = .Item("StockName") & " #FOC"
+                Else
+                    Dgv.Rows(j).Cells(2).Value = .Item("StockName")
+                End If
+
+                Dgv.Rows(j).Cells(3).Value = .Item("Qty")
+                Dgv.Rows(j).Cells(4).Value = .Item("BPrice")
+                Dgv.Rows(j).Cells(5).Value = .Item("Total")
+                Dgv.Rows(j).Cells(6).Value = .Item("sUName")
+                Dgv.Rows(j).Cells(7).Value = .Item("ExpDate")
+                Dgv.Rows(j).Cells(8).Value = .Item("SPrice1")
+                Dgv.Rows(j).Cells(9).Value = .Item("BDisPer")
+                Dgv.Rows(j).Cells(10).Value = .Item("Total")
+                Dgv.Rows(j).Cells(11).Value = .Item("UName")
+                Dgv.Rows(j).Cells(12).Value = "..."
+                'Dgv.Rows(j).Cells(13).Value = "..."
+
+                Dim i_ As String = .Item("IMEI_List").ToString
+                Dim i_count() As String = i_.Split("£")
+                Dgv.Rows(j).Cells(13).Value = CStr(i_count.Count - 1)
+
+                Dgv.Rows(j).Height = 38
+            End With
+        Next
+        Cal_Total()
+    End Sub
+    Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBCode.TextChanged
+        If txtBCode.Text <> "" Then
+            Panel3.Visible = True
+            Dim Cv As String = ""
+            If FrmPurchaseOption.ChkConsig.Checked Then
+                Cv = " and isConsign = '1'"
+            End If
+            Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
+                   "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion != '1'" & Cv & " order by Barcode")
+        Else
+            Panel3.Visible = False
+        End If
+    End Sub
+    Private Sub Find_List(ByVal v1 As String)
+        Try
+            DataGridView2.Rows.Clear()
+            Dim q_ As String = ",CASE WHEN CrStd > 0 THEN '" & SelectedCurrency & "' ELSE 'Ks' END AS Cry"
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select Barcode,StockName,Catg,Store" & q_ & " From TblStock Where " & v1 & " LIMIT 100", con_off)
+                da.Fill(ds, "A")
+            If ds.Tables("A").Rows().Count > 0 Then
+                For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
+                    DataGridView2.Rows.Add()
+                    With ds.Tables("A").Rows(j)
+                        DataGridView2.Rows(j).Cells(0).Value = .Item("Barcode").ToString
+                        DataGridView2.Rows(j).Cells(1).Value = .Item("StockName").ToString
+                        DataGridView2.Rows(j).Cells(2).Value = .Item("Catg").ToString
+                        DataGridView2.Rows(j).Cells(3).Value = .Item("Store").ToString
+                        DataGridView2.Rows(j).Cells(4).Value = .Item("Cry").ToString
+                        DataGridView2.Rows(j).Height = 25
+                    End With
+                Next
+            Else
+                If CkDownToSqLite() <> "" Then
+                    MsgBox("Cloud မှ Data များ Local Database အတွင်း Download လုပ်နေသောကြောင့် ခဏစောင့်ပေးပါ။")
+                End If
+                Panel3.Visible = False
+            End If
+
+        Catch ex As Exception
+            MsgBox("Error : " & ex.Message)
+        End Try
+    End Sub
+    Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DataGridView2.CellDoubleClick
+        Try
+            txtBCode.Text = DataGridView2.CurrentRow.Cells(0).Value
+            txtBCode.Focus()
+        Catch ex As Exception
+        End Try
+        Panel3.Visible = False
+    End Sub
+    Private Sub DataGridView2_KeyDown(sender As Object, e As KeyEventArgs) Handles DataGridView2.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                Try
+                    txtBCode.Text = DataGridView2.CurrentRow.Cells(0).Value
+                    txtBCode.Focus()
+                Catch ex As Exception
+                End Try
+                Panel3.Visible = False
+            Case Keys.Up
+                If Panel3.Visible = True And DataGridView2.RowCount > 1 And DataGridView2.CurrentRow.Index = 0 Then
+                    txtBCode.Focus()
+                End If
+        End Select
+    End Sub
+    Private Sub txtBCode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBCode.KeyDown
+        Select Case e.KeyData
+            Case Keys.F8
+                Dim CName As String = ""
+                If lbl_CustomerName.Text = "" Then
+                    Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                    If d2 = 6 Then
+                        With FrmPurchaseDraftPName
+                            .ShowDialog()
+                            CName = .txtSearch.Text
+                        End With
+                    End If
+                Else
+                    CName = lbl_CustomerName.Text
+                End If
+
+                SaveDraft(CName)
+            Case Keys.Enter
+                NoItmBCode_BEnter()
+            Case Keys.F2
+                Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောက်ချာထုတ်မည် Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 = 6 Then
+                    Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
+                    CashSave(True, "CASH", PayAmt, 0)
+                End If
+            Case Keys.F1
+                Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောက်ချာမထုတ်ပါ Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 = 6 Then
+                    Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
+                    CashSave(False, "CASH", PayAmt, 0)
+                End If
+                'FrmSelectBank
+            Case Keys.F7
+                If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+                    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+                    Exit Sub
+                End If
+                toCash()
+            Case Keys.F3
+                Try
+                    If Intr_Condi = True Then
+                        With FrmSerchStockItem
+                            .lblAll.Visible = True
+                            .lblF1.Visible = True
+                        End With
+                    Else
+                        With FrmSerchStockItem
+                            .lblAll.Visible = False
+                            .lblF1.Visible = False
+                        End With
+                    End If
+                    Dim pName As String = "Cloud_Sqlite_DefineStore"
+                    Dim psList() As Process
+                    psList = Process.GetProcesses()
+                    For Each p As Process In psList
+                        If (pName = p.ProcessName) Then
+                            With FrmSerchStockItem
+                                .lblAll.Visible = False
+                                .lblF1.Visible = False
+                            End With
+                        End If
+                    Next p
+                Catch ex As Exception
+                End Try
+                Panel3.Visible = False
+                With FrmSerchStockItem
+                    .StName = LoginStore
+                    .ShowDialog()
+                    txtBCode.Text = .SelectBCode
+                End With
+                Panel3.Hide()
+            Case Keys.Down
+                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
+                    DataGridView2.Focus()
+                    DataGridView2.Rows(0).Selected = True
+                End If
+            Case Keys.F6
+                'If chkSaleCury.Checked = True Then
+                '    chkSaleCury.Checked = False
+                'Else
+                '    chkSaleCury.Checked = True
+                'End If
+            Case Keys.F10
+                FrmPurchaseDiscount.ShowDialog()
+            Case Keys.F11
+                CashByBank(True)
+                'If UC_POut2.SetBank = True And St_BankCash = 1 Then
+                '    UC_POut2.U.chkBankSale.Checked = False
+                'Else
+                '    UC_POut2.U.chkBankSale.Checked = True
+                'End If
+        End Select
+    End Sub
+    Private Sub NoItmBCode_BEnter()
+        If txtBCode.Text <> "" Then
+            BCodeEnter = True
+            Panel3.Visible = False
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            Dim strQuery As String = " UPPER(Barcode) = UPPER('" & txtBCode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
+                da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery & " LIMIT 1", con_off)
+                da.Fill(ds, "A")
+            If ds.Tables("A").Rows().Count > 0 Then
+                With ds.Tables("A").Rows(0)
+                    If .Item("CrStd") > 0 And SelectedCurrency = "" Then
+                        MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
+                        txtBCode.Text = ""
+                        txtBCode.Focus()
+                        Exit Sub
+                    End If
+                    'If .Item("CrStd") <> CrStd Then
+                    '    MsgBox("Barcode: " & txtBCode.Text & " ရောင်းဈေးသတ်မှတ်ထားသည့် Currency မတူသဖြင့် စာရင်းသွင်းမရပါ။")
+                    '    Exit Sub
+                    'End If
+                    Find_SaleUnit(.Item("sUName"))
+                    cboItemName.Text = .Item("StockName").ToString
+
+                    If .Item("CrStd") = 0 Then
+                        With FrmPurchaseInSalePriceShow.DgvRow
+                            .Columns(1).HeaderText = "လက်လီ Ks"
+                            .Columns(2).HeaderText = "လက်ကား Ks"
+                            .Columns(3).HeaderText = "လက်ကား Ks"
+                            .Rows(0).Cells(1).Value = ds.Tables("A").Rows(0).Item("SPrice1")
+                            .Rows(0).Cells(2).Value = ds.Tables("A").Rows(0).Item("SPrice2")
+                            .Rows(0).Cells(3).Value = ds.Tables("A").Rows(0).Item("SPrice3")
+
+                            .Rows(1).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su2Price1")
+                            .Rows(1).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su2Price2")
+                            .Rows(1).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su2Price3")
+
+                            .Rows(2).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su3Price1")
+                            .Rows(2).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su3Price2")
+                            .Rows(2).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su3Price3")
+
+                            .Rows(3).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su4Price1")
+                            .Rows(3).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su4Price2")
+                            .Rows(3).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su4Price3")
+                        End With
+                    Else
+                        With FrmPurchaseInSalePriceShow.DgvRow
+                            .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
+                            .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
+                            .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
+                            .Rows(0).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSPrice1")
+                            .Rows(0).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSPrice2")
+                            .Rows(0).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSPrice3")
+
+                            .Rows(1).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSu2Price1")
+                            .Rows(1).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSu2Price2")
+                            .Rows(1).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu2Price3")
+
+                            .Rows(2).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSu3Price1")
+                            .Rows(2).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSu3Price2")
+                            .Rows(2).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu3Price3")
+
+                            .Rows(3).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSu4Price1")
+                            .Rows(3).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSu4Price2")
+                            .Rows(3).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu4Price3")
+                        End With
+                    End If
+                    If SelectedCurrency <> "" Then
+                        txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
+                    Else
+                        txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
+                    End If
+                    ItSelected = True
+                    _PUnit = .Item("UName")
+                    _SUnit = .Item("sUName")
+                    _Catg = .Item("Catg").ToString
+                    isImei_ = .Item("isIMEI")
+                    _SubCatg = .Item("SubCatg").ToString
+                    _BrdName = .Item("BrdnName").ToString
+
+                    txtQty.Enabled = True
+                    If txtBCode.Text <> "" Then
+                        txtQty.Focus()
+                    End If
+                End With
+            Else
+                txtClrs()
+                MsgBox("ကုန်ပစ္စည်းစာရင်းသွင်းထားခြင်းမရှိပါ။")
+                txtBCode.Text = ""
+                txtBCode.Focus()
+            End If
+        Else
+            txtClrs()
+            MsgBox("ကုန်ပစ္စည်းစာရင်းသွင်းထားခြင်းမရှိပါ။")
+            txtBCode.Text = ""
+            txtBCode.Focus()
+        End If
+    End Sub
+    Private Sub txtPPrice_TextChanged(sender As Object, e As EventArgs) Handles txtPPrice.TextChanged
+        txtTotalDgv.Text = Tp((ChangeNumber(txtPPrice.Text) - ChangeNumber(txtDiscountDgv.Text)) * ChangeNumber(txtQty.Text))
+    End Sub
+    Private Sub AddingtoPList()
+        If BCodeEnter = False Then
+            MessageBox.Show("Barcode ထည့်ပြီး Enter နိပ်ရမည်", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            txtBCode.Focus()
+            Exit Sub
+        End If
+        If txtBCode.Text = "" Then
+            MsgBox("Barcode ထည့်ပါ။")
+            Exit Sub
+        End If
+        Dim Qty As Double = ChangeNumber(txtQty.Text)
+        If cboItemName.Text.Trim = "" Then
+            MsgBox("Fill Data Complete!")
+            Exit Sub
+        Else
+            If Chk_MMKCur() = False Then
+                Dim msg As String = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                msg = "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                MsgBox(msg)
+                txtBCode.Focus()
+                Exit Sub
+            End If
+            If SaveToDt(Qty) = True Then
+                txtBCode.Enabled = True
+                txtQty.Enabled = True
+                txtClrs()
+                BCodeEnter = False
+                txtBCode.Text = ""
+                chkFoc.Checked = False
+                txtBCode.Focus()
+            End If
+        End If
+    End Sub
+    Private Sub txtQty_KeyDown(sender As Object, e As KeyEventArgs) Handles txtQty.KeyDown ', txtRemark.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If BCodeEnter = False Then
+                    MessageBox.Show("Barcode ထည့်ပြီး Enter နိပ်ရမည်", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    txtBCode.Focus()
+                ElseIf txtPPrice.Enabled = True Then
+                    txtPPrice.SelectAll()
+                    txtPPrice.Focus()
+                ElseIf txtExpDay.Visible = True Then
+                    txtExpDay.Focus()
+                ElseIf txtDiscountDgv.Enabled = True Then
+                    txtDiscountDgv.SelectAll()
+                    txtDiscountDgv.Focus()
+                Else
+                    AddingtoPList()
+                End If
+            Case Keys.F4
+                With FrmPQtyBySQty
+                    .txtSaleUnit.Text = _SUnit
+                    .ShowDialog()
+                    txtQty.Text = .txtPQty.Text
+                End With
+        End Select
+    End Sub
+    Private Sub txtSPrice1_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPPrice.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If BCodeEnter = False Then
+                    MessageBox.Show("Barcode ထည့်ပြီး Enter နိပ်ရမည်", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    txtBCode.Focus()
+                ElseIf txtExpDay.Visible = True Then
+                    txtExpDay.Focus()
+                ElseIf txtDiscountDgv.Enabled = True Then
+                    txtDiscountDgv.SelectAll()
+                    txtDiscountDgv.Focus()
+                Else
+                    AddingtoPList()
+                End If
+
+        End Select
+    End Sub
+    Private Sub txtDiscountDgv_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDiscountDgv.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If BCodeEnter = False Then
+                    MessageBox.Show("Barcode ထည့်ပြီး Enter နိပ်ရမည်", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    txtBCode.Focus()
+                Else
+                    AddingtoPList()
+                End If
+        End Select
+    End Sub
+    Private Function VrInSupData() As Array
+        Dim ds As New DataSet
+        'Dim dt As DataTable
+        Dim rtn() As String
+        ReDim rtn(2)
+        Dim qry As String = "Select SName,PhNo,Address" &
+                " from TblSProfile Where AID = '" & CustID & "' LIMIT 1"
+        Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+        If ds.Tables("E").Rows.Count > 0 Then
+            rtn(0) = ds.Tables("E").Rows(0).Item("PhNo").ToString
+            rtn(1) = ds.Tables("E").Rows(0).Item("Address").ToString
+        Else
+            rtn(0) = ""
+            rtn(1) = ""
+        End If
+        Return rtn
+    End Function
+    Public Sub CashByBank(ByVal Pt_ As Boolean)
+        Dim CAmt_ As Double = 0
+        Dim BAmt_ As Double = 0
+        Dim CashTp_ As String = "CASH"
+        Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
+        'If UC_POut2.SetBank = True And St_BankCash = 1 Then
+        With FrmSelectBank
+            .txtTotal.Text = PayAmt
+            .txtBankAmt.Text = PayAmt
+            .ShowDialog()
+            If .SaleDone = False Then
+                Exit Sub
+            End If
+            CashTp_ = .cboBankName.Text
+            CAmt_ = ChangeNumber(.txtCash.Text)
+            BAmt_ = ChangeNumber(.txtBankAmt.Text)
+            Pt_ = .chkPrint.CheckState
+        End With
+        'End If
+        CashSave(Pt_, CashTp_, CAmt_, BAmt_)
+    End Sub
+    Public Sub CashSave(ByVal Prt_ As Boolean, ByVal CashTp As String, ByVal CAmt As Double, ByVal BAmt As Double)
+        If dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
+        Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
+
+        Dim pName As String = lbl_CustomerName.Text
+        Dim supDta() As String = VrInSupData()
+        Dim pAdd As String = supDta(1)
+        Dim pPh As String = supDta(0)
+
+        'New Adding 
+        Dim S_Total As Double = ChangeNumber(FrmPurchaseDiscount.lblSubTotal.Text)
+        Dim D_Amt As Double = ChangeNumber(FrmPurchaseDiscount.txtDiscount.Text)
+
+        Dim Lbl_P() As String
+        ReDim Lbl_P(9)
+        Lbl_P(0) = Vr_Footer_SubTotal
+        Lbl_P(1) = Vr_Footer_Dis
+        Lbl_P(2) = ""
+        Lbl_P(3) = ""
+        Lbl_P(4) = Vr_Footer_Total
+        Lbl_P(5) = Vr_Footer_Ca_Cash
+        Lbl_P(6) = ""
+        Lbl_P(7) = ""
+        Lbl_P(8) = ""
+        Lbl_P(9) = ""
+
+        Dim Lbl_Dta() As String
+        ReDim Lbl_Dta(9)
+        Lbl_Dta(0) = Tpc(S_Total)
+        Lbl_Dta(1) = Tpc(D_Amt)
+        Lbl_Dta(2) = Tpc(0)
+        Lbl_Dta(3) = Tpc(0)
+        Lbl_Dta(4) = Tpc(PayAmt)
+        Lbl_Dta(5) = Tpc(PayAmt) '"Cash_Show
+        Lbl_Dta(6) = "0"
+        Lbl_Dta(7) = ""
+        Lbl_Dta(8) = ""
+        Lbl_Dta(9) = ""
+
+        Dim V_lbl() As String
+        ReDim V_lbl(11)
+        V_lbl(0) = pName 'CName
+        V_lbl(1) = pAdd
+        V_lbl(2) = pPh
+        V_lbl(3) = ""
+        V_lbl(4) = LoginDate & ": " & TimeOfDay()
+        V_lbl(5) = LoginUser
+        V_lbl(6) = ""
+        V_lbl(7) = "0"
+        V_lbl(8) = ""
+        V_lbl(9) = ""
+        V_lbl(10) = ""
+        'End
+        Dim isPurchacing As Boolean = True
+        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+            isPurchacing = False
+        End If
+        SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, 0, isPurchacing)
+    End Sub
+
+    Public Function GetVrNo()
+        Dim rtn() As String
+        ReDim rtn(1)
+        Dim CaNo As String = ""
+        If LoginStore.Count > 1 Then
+            CaNo = LoginStore.Substring(0, 1)
+        Else
+            CaNo = LoginStore
+        End If
+        Dim AcNo As String = ""
+        If RegAcNo.Count > 1 Then
+            AcNo = RegAcNo.Substring(0, 1)
+        Else
+            AcNo = RegAcNo
+        End If
+        Dim StVr As Integer = 1
+
+        Try
+            'Dim a As String = "Select Top(1) AVrID,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblPurchase  Where rKey = '" & RegKey & "' Order By AID DESC"
+            'Dim get2() As String = GetString_to_2Val(a)
+            Dim get2() As String = GetData2valFromApi("http://150.95.89.109:8090/api/Purchase/GetVrNo/" & RegKey)
+            StVr = ChangeNumber(get2(0)) + 1
+            LoginDate = get2(1)
+        Catch ex As Exception
+
+        End Try
+        Dim pre As String = "p." & LoginDate & "."
+        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+            pre = "Opening - "
+        End If
+
+        rtn(0) = pre & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
+        rtn(1) = StVr
+        Return rtn
+    End Function
+    Public Sub SaveToPurchase(ByVal isCreditPurchase As Integer, ByVal CashType As String,
+                              ByVal Prt As Boolean, ByVal P_lbl() As String, ByVal P_Dta() As String,
+                              ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double, ByVal CreditAmt As Double, ByVal isAppInRW As Boolean)
+
+        Me.Cursor = Cursors.WaitCursor
+        Try
+            Dim isConsign As Integer = 0
+            If FrmPurchaseOption.ChkConsig.Checked = True And is_Consigment = True Then
+                If isCreditPurchase = 0 Or ConsigID = 0 Then
+                    MsgBox("Consigment Supplier ရွေးချယ်ပါ။")
+                    Me.Cursor = Cursors.Arrow
+                    Exit Sub
+                Else
+                    isConsign = 1
+                End If
+            End If
+
+            If is_ImeiUsed = True Then
+                For i As Integer = 0 To dt_Src.Rows.Count - 1
+                    With dt_Src.Rows(i)
+                        If .Item("IMEI_List").ToString <> "" Then
+                            Dim imei() As String = .Item("IMEI_List").ToString.Split("£")
+                            Dim Qty As Double = .Item("Qty")
+                            If (imei.Count - 1) <> Qty Then
+                                MsgBox("ဖုန်းအရေအတွက်နှင့် IMEI အရေအတွက် မတူပါ။ အမည်၊ " & .Item("StockName").ToString)
+                                Exit Sub
+                            End If
+                        Else
+                            If .Item("isIMEI") = 1 Then
+                                MsgBox("IMEI သတ်မှတ်ထားသော Stock ဖြစ်သည်။ အမည်၊ " & .Item("StockName").ToString & " ကို IMEI ထည့်သွင်းရမည်။")
+                                Exit Sub
+                            End If
+                        End If
+                    End With
+                Next
+            End If
+
+            Dim g() As String = GetVrNo()
+            P_Vr(3) = g(0)
+            Dim VrAID As Integer = ChangeNumber(g(0))
+            'Dim M_ As String = ""
+            'For i As Integer = 0 To dt_Src.Rows.Count - 1
+            '    With dt_Src.Rows(i)
+            '        Dim _unit As String = .Item("UName").ToString
+            '        Dim _SUnit As String = .Item("sUName").ToString
+            '        If _unit = "" Or _SUnit = "" Then
+            '            MsgBox("အဝယ် unit နှင့် အရောင်း unit မရှိပါ၊ အဝယ်စာရင်းသွင်းမရပါ။")
+            '            Exit Sub
+            '        End If
+            '        Dim BCode As String = .Item("Barcode").ToString
+            '        Dim P_cur_Price As String = "'" & .Item("BPrice") - .Item("BDis") & "','0'"
+            '        Dim u_cur_Price As String = "Price = '" & .Item("BPrice") - .Item("BDis") & "',FPrice = '0'"
+            '        If SelectedCurrency <> "" Then
+            '            P_cur_Price = "'0','" & .Item("BPrice") - .Item("BDis") & "'"
+            '            u_cur_Price = "Price = '0',FPrice = '" & .Item("BPrice") - .Item("BDis") & "'"
+            '        End If
+
+            '        Dim isImei As String = ""
+            '        If is_ImeiUsed = True And .Item("IMEI_List").ToString <> "" Then
+            '            isImei = ",isIMEI ='1'"
+            '        End If
+
+            '        If .Item("CrStd") = 0 Then
+            '            M_ = M_ & "Update TblStock set Qty = Qty + '" & .Item("Qty") & "',SPrice1 = '" & .Item("SPrice1") &
+            '                "',SPrice2 = '" & .Item("SPrice2") & "',SPrice3 = '" & .Item("SPrice3") & "',Su2Price1 = '" & .Item("Su2Price1") &
+            '                "',Su2Price2 = '" & .Item("Su2Price2") & "',Su2Price3 = '" & .Item("Su2Price3") & "',Su3Price1 = '" &
+            '                .Item("Su3Price1") & "',Su3Price2 = '" & .Item("Su3Price2") & "',Su3Price3 = '" & .Item("Su3Price3") &
+            '                "',Su4Price1 = '" & .Item("Su4Price1") & "',Su4Price2 = '" & .Item("Su4Price2") & "',Su4Price3 = '" &
+            '                .Item("Su4Price3") & "'" & isImei & " Where Barcode = N'" & BCode & "' and rKey = '" & RegKey &
+            '                "' and Store = N'" & .Item("Station").ToString & "';"
+            '        Else
+            '            M_ = M_ & "Update TblStock set Qty = Qty + '" & .Item("Qty") & "',FSPrice1 = '" &
+            '                .Item("SPrice1") & "',FSPrice2 = '" & .Item("SPrice2") & "',FSPrice3 = '" & .Item("SPrice3") &
+            '             "',FSu2Price1 = '" & .Item("Su2Price1") & "',FSu2Price2 = '" & .Item("Su2Price2") & "',FSu2Price3 = '" &
+            '             .Item("Su2Price3") & "',FSu3Price1 = '" & .Item("Su3Price1") & "',FSu3Price2 = '" & .Item("Su3Price2") &
+            '           "',FSu3Price3 = '" & .Item("Su3Price3") & "',FSu4Price1 = '" & .Item("Su4Price1") & "',FSu4Price2 = '" &
+            '           .Item("Su4Price2") & "',FSu4Price3 = '" & .Item("Su4Price3") & "'" & isImei & " Where Barcode = N'" & BCode &
+            '           "' and rKey = '" & RegKey & "' and Store = N'" & .Item("Station").ToString & "';"
+            '        End If
+
+            '        Dim expClm As String = ""
+            '        Dim expDta As String = ""
+            '        Dim expDta_Lite As String = ""
+            '        If .Item("ExpDate").ToString <> "" And is_ExpiredUsed = True Then
+            '            expClm = ",ExpDate"
+            '            expDta = ",'" & .Item("ExpDate").ToString & "'"
+            '            Try
+            '                Dim xmlDate_0 As DateTime = CDate(.Item("ExpDate").ToString)
+            '                Dim spd As String = xmlDate_0.ToString("dd/MM/yyyy")
+            '                expDta_Lite = ",'" & spd & "'"
+            '            Catch ex As Exception
+            '                expDta_Lite = ",'" & .Item("ExpDate").ToString & "'"
+            '            End Try
+            '        End If
+
+            '        Dim s_paid_c As Double = 0
+            '        If isCreditPurchase = 1 And i = 0 Then s_paid_c = CashAmt + BankAmt
+            '        If SelectedCurrency = "" Then
+            '            M_ = M_ & "INSERT INTO TblPurchase (VNo,Barcode,StockName,Catg,Qty,Price,Store,AVrID,UName,Remark,SID," &
+            '                "bankName,rKey" & expClm & ",isCreditPurchase,Staff,SubCatg,BrdnName,Counter,Cashier,Device,isConsig,Town,Division,VrPaid,FifoQty,isFOC,Discount) values (N'" &
+            '                  P_Vr(3) & "',N'" & BCode & "',N'" & .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" & .Item("Qty") & "','" &
+            '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Station").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
+            '                CustID & "',N'" & CashType & "','" & RegKey & "'" & expDta & ",'" & isCreditPurchase & "',N'" & Selected_SalePerson & "',N'" & .Item("SubCatg").ToString &
+            '                "',N'" & .Item("BrdnName").ToString & "',N'" & LoginCashAccount & "',N'" & LoginUser & "','Pc','" & isConsign & "',N'" & P_Vr(9) & "',N'" & P_Vr(10) &
+            '                "','" & s_paid_c & "','" & .Item("Qty") & "','" & .Item("isFOC") & "','" & .Item("BDis") & "');"
+            '            If expClm <> "" Then
+            '                M_ = M_ & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" & BCode & "','" &
+            '                .Item("Qty") & "','" & .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Station").ToString & "','" & RegKey &
+            '                "'" & expDta & ");"
+            '            End If
+            '        Else
+            '            M_ = M_ & "INSERT INTO TblPurchase (VNo,Barcode,StockName,Catg,Qty,FPrice,Store,AVrID,UName,Remark,SID," &
+            '                "bankName,rKey" & expClm & ",isCreditPurchase,Staff,SubCatg,BrdnName,Counter,Cashier,Device,CuryRate,isConsig,Town,Division,VrPaid,FifoQty,isFOC,Discount) values (N'" &
+            '                 P_Vr(3) & "',N'" & BCode & "',N'" & .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" & .Item("Qty") & "','" &
+            '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Station").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
+            '                CustID & "',N'" & CashType & "','" & RegKey & "'" & expDta & ",'" & isCreditPurchase & "',N'" & Selected_SalePerson & "',N'" & .Item("SubCatg").ToString &
+            '                "',N'" & .Item("BrdnName").ToString & "',N'" & LoginCashAccount & "',N'" & LoginUser & "','Pc','" & Currency_Rate & "','" & isConsign & "',N'" & P_Vr(9) &
+            '                "',N'" & P_Vr(10) & "','" & s_paid_c & "','" & .Item("Qty") & "','" & .Item("isFOC") & "','" & .Item("BDis") & "');"
+            '            If expClm <> "" Then ' Consign နဲ့  expire မှာ TblPurchasePrice isConsign = 1 Or
+            '                M_ = M_ & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" & BCode & "','" &
+            '                .Item("Qty") & "','" & (.Item("BPrice") - .Item("BDis")) * Currency_Rate & "',N'" & .Item("Station").ToString &
+            '                "','" & RegKey & "'" & expDta & ");"
+            '            End If
+            '        End If
+            '        If is_ImeiUsed = True Then
+            '            M_ = M_ & SaveIMEI(.Item("IMEI_List").ToString, BCode, P_Vr(3))
+            '        End If
+            '    End With
+            'Next
+
+            'Dim Abt As String = "ကုန်ဝယ်အတွက် ပေးငွေ"
+            'If SelectedCurrency = "" Then
+            '    M_ = M_ & "INSERT INTO TblBalance (VNo,OutAmt,SAID,Abt,Type,Store,bankName,rKey,CashAccount,CrdPurchaseAmt,OutAmt_b,isCrdPurchase) values (" &
+            '         "N'" & P_Vr(3) & "','" & CashAmt & "','" & CustID & "',N'" & Abt & "','PUR',N'" & LoginStore & "',N'" & CashType & "','" & RegKey &
+            '        "',N'" & LoginCashAccount & "','" & CreditAmt & "','" & BankAmt & "','" & isCreditPurchase & "');"
+            'Else
+            '    M_ = M_ & "INSERT INTO TblBalance (VNo,OutAmtC,SAID,Abt,Type,Store,bankName,rKey,CashAccount,CrdPurchaseAmt,OutAmt_b,isCrdPurchase,CuryRate) values (" &
+            '         "N'" & P_Vr(3) & "','" & CashAmt & "','" & CustID & "',N'" & Abt & "','PUR',N'" & LoginStore & "',N'" & CashType & "','" & RegKey &
+            '        "',N'" & LoginCashAccount & "','" & CreditAmt & "','" & BankAmt & "','" & isCreditPurchase & "','" & Currency_Rate & "');"
+            'End If
+            ''If Intr_Condi = True Then
+            ''M_ = M_ & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+            ''If PPriceIns_Sync <> "" Then M_ = M_ & SqLiteUpdateStock(PPriceIns_Sync, "TblStockUpd")
+            ''End If
+            'If M_ <> "" Then
+            'Dim isTrue As Boolean = DoPurchaseProcedure(M_, P_Vr(3))
+            '    'If CreateTBL(M_) = True Then
+            '    If isTrue Then
+            '        If SrvCloud = "c" Then
+            '            'If SqLite_Sq <> "" Then SqLiteSave() 'CreateTBL_Off(SqLite_Sq)
+            '            'If Intr_Condi = True Then GetStockUpdateApi()
+            '        End If
+            '        If Prt Then
+            '            AddToVrDGV()
+            '            Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0)) ', "")
+            '        End If
+            '        Me.Cursor = Cursors.Arrow
+            '        MsgBox("Save Complete!")
+            '        Dgv.Rows.Clear()
+            '        dt_Src.Rows.Clear()
+            '        FrmPurchaseOption.ChkConsig.Checked = False
+            '        FrmPurchaseOption.ChkPurByCury.Checked = False
+            '        lblCurSign.Text = "Ks"
+            '        txtClrs_1()
+            '        CustID = 0
+            '        ConsigID = 0
+            '        CustName = ""
+            '        lbl_CustomerName.Text = ""
+
+            '        If SrvLogin = False And SrvCloud = "c" Then
+            '            Dim ChkInt As String = ChkLoginUserStd()
+            '            If ChkInt <> "" Then
+            '                If ChkInt = "Internet connection မရပါ။" Then
+            '                    MsgBox(ChkInt)
+            '                    Exit Sub
+            '                Else
+            '                    MsgBox(ChkInt)
+            '                    End
+            '                End If
+            '            End If
+            '        End If
+            '    End If
+            'End If
+            'Opening အတွက် TblPurchase မှာ ထည့်ရန်
+            'Dim op_clm As String = ""
+            'Dim op_dta As String = ""
+
+            'If isAppInRealWorkflow = False Then ' ဆိုင် မဖွင့်သေးဘူးဆိုရင်  isOpening = 1 ဖြစ်မယ် ဖွင့်ပြီးနောက်ပိုင်း 0
+            '    op_clm = ",isOpening"
+            '    op_dta = ",(SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
+            'End If
+
+            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+            Dim jsonObjectnew As New JObject()
+            For Each row As DataRow In dt_Src.Rows
+                Dim map As New Dictionary(Of String, String)()
+                map("UName") = row("UName").ToString()
+                map("sUName") = row("sUName").ToString()
+                map("Barcode") = row("Barcode").ToString()
+                map("BPrice") = row("BPrice").ToString()
+                map("BDis") = row("BDis").ToString()
+                map("IMEI_List") = row("IMEI_List").ToString()
+                map("CrStd") = row("CrStd").ToString()
+                map("Qty") = row("Qty").ToString()
+                map("SPrice1") = row("SPrice1").ToString()
+                map("SPrice2") = row("SPrice2").ToString()
+                map("SPrice3") = row("SPrice3").ToString()
+                map("Su2Price1") = row("Su2Price1").ToString()
+                map("Su2Price2") = row("Su2Price2").ToString()
+                map("Su2Price3") = row("Su2Price3").ToString()
+                map("Su3Price1") = row("Su3Price1").ToString()
+                map("Su3Price2") = row("Su3Price2").ToString()
+                map("Su3Price3") = row("Su3Price3").ToString()
+                map("Su4Price1") = row("Su4Price1").ToString()
+                map("Su4Price2") = row("Su4Price2").ToString()
+                map("Su4Price3") = row("Su4Price3").ToString()
+                map("Station") = row("Station").ToString()
+                map("ExpDate") = row("ExpDate").ToString()
+                map("StockName") = row("StockName").ToString()
+                map("Catg") = row("Catg").ToString()
+                map("Remark") = row("Remark").ToString()
+                map("SubCatg") = row("SubCatg").ToString()
+                map("BrdnName") = row("BrdnName").ToString()
+                orderListnew.Add(map)
+            Next
+            jsonObjectnew("SelectedCurrency") = SelectedCurrency
+            jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
+            jsonObjectnew("RegKey") = RegKey
+            jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
+            jsonObjectnew("isCreditPurchase") = isCreditPurchase
+            jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+            jsonObjectnew("VrAID") = VrAID
+            jsonObjectnew("CustID") = CustID
+            jsonObjectnew("CashType") = CashType
+            jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
+            jsonObjectnew("LoginCashAccount") = LoginCashAccount
+            jsonObjectnew("LoginUser") = LoginUser
+            jsonObjectnew("LoginStore") = LoginStore
+            jsonObjectnew("isConsign") = isConsign
+            jsonObjectnew("CashAmt") = CashAmt
+            jsonObjectnew("CreditAmt") = CreditAmt
+            jsonObjectnew("BankAmt") = BankAmt
+            jsonObjectnew("Currency_Rate") = Currency_Rate
+            jsonObjectnew("Machinetype") = "Pc"
+            jsonObjectnew("isAppInRealWorkflow") = isAppInRW ' isAppInRealWorkflow
+            Dim P_lbllist As New List(Of Dictionary(Of String, String))()
+            Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
+            Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
+            For Each lbl As String In P_lbl
+                Dim dict As New Dictionary(Of String, String)()
+                dict("Label") = lbl
+                P_lbllist.Add(dict)
+            Next
+            For Each lbl As String In P_Dta
+                Dim dict As New Dictionary(Of String, String)()
+                dict("Label") = lbl
+                P_Dtalist.Add(dict)
+            Next
+            For Each lbl As String In P_Vr
+                Dim dict As New Dictionary(Of String, String)()
+                dict("Label") = lbl
+                P_Vrlist.Add(dict)
+            Next
+            jsonObjectnew("P_lbllist") = JArray.FromObject(P_lbllist)
+            jsonObjectnew("P_Dtalist") = JArray.FromObject(P_Dtalist)
+            jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
+            jsonObjectnew("address") = JArray.FromObject(orderListnew)
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveToPurchase", jsonToSendnew)
+            If responseDictnew.ContainsKey("message") Then
+                If responseDictnew("std") = 0 Then
+                    If Prt Then
+                        AddToVrDGV()
+                        Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0)) ', "")
+                    End If
+                    Me.Cursor = Cursors.Arrow
+
+                    Dgv.Rows.Clear()
+                    dt_Src.Rows.Clear()
+                    FrmPurchaseOption.ChkConsig.Checked = False
+                    FrmPurchaseOption.ChkPurByCury.Checked = False
+                    lblCurSign.Text = "Ks"
+                    txtClrs_1()
+                    CustID = 0
+                    ConsigID = 0
+                    CustName = ""
+                    lbl_CustomerName.Text = ""
+
+                    If SrvLogin = False Then
+                        Dim ChkInt As String = ChkLoginUserStd()
+                        If ChkInt <> "" Then
+                            If ChkInt = "Internet connection မရပါ။" Then
+                                MsgBox(ChkInt)
+                                Exit Sub
+                            Else
+                                MsgBox(ChkInt)
+                                End
+                            End If
+                        End If
+                    End If
+                End If
+
+                MsgBox(responseDictnew("message").ToString())
+            End If
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Function SaveIMEI(ByVal imei As String, ByVal bcode As String, ByVal vNo As String) As String
+        Dim rtn As String = ""
+        Dim Imei_() As String = imei.Split("£")
+        If Imei_.Count > 0 Then
+            For i As Integer = 0 To Imei_.Count - 2
+                If Imei_(i).ToString <> "" Then
+                    rtn = rtn & "Insert Into TblPurchaseIMEI (Barcode,Store,IMEI,rKey,VNo) values (N'" & bcode &
+                        "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "',N'" & vNo & "');"
+
+                    rtn = rtn & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & bcode &
+                     "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "');"
+                End If
+            Next
+        End If
+        Return rtn
+    End Function
+
+    Private Sub AddToVrDGV()
+        Prt_Vr_DGV_2.Rows.Clear()
+        For j = 0 To Dgv.RowCount - 2
+            With Dgv.Rows(j)
+                Prt_Vr_DGV_2.Rows.Add()
+                Prt_Vr_DGV_2.Rows(j).Cells(0).Value = .Cells(0).Value
+                Prt_Vr_DGV_2.Rows(j).Cells(1).Value = .Cells(2).Value
+                Prt_Vr_DGV_2.Rows(j).Cells(2).Value = .Cells(3).Value & " " & .Cells(11).Value.ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(3).Value = Tpc(.Cells(4).Value)
+                Prt_Vr_DGV_2.Rows(j).Cells(5).Value = Tpc(.Cells(9).Value) 'Dis Adding
+                Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tpc(.Cells(10).Value)
+                ' Dgv.Rows(j).Cells(10).Value = "" ' unit .Cells(4).Value.ToString
+
+                'Dim Pk As Double = ChangeNumber(.Cells(10).Value)
+                'If Pk > 0 Then
+                '    Prt_Vr_DGV_2.Rows(j).Cells(6).Value = .Cells(11).Value.ToString
+                'Else
+                Prt_Vr_DGV_2.Rows(j).Cells(6).Value = .Cells(11).Value.ToString
+
+            End With
+        Next
+    End Sub
+    Private Sub txtClrs_1()
+        lbl_Qty.Text = ""
+        lbl_Total.Text = "0"
+        UC_POut2.lbl_SubTotal.Text = "0"
+    End Sub
+    Public Sub Cal_Total()
+        Dim Total_ As Double = 0
+        Dim Dis_ As Double = 0
+        Dim Qty_ As Double = 0
+        Dim Foc_ As Double = 0
+        'For i As Integer = 0 To Dgv.Rows.Count - 1
+        For j As Integer = 0 To dt_Src.Rows.Count - 1
+            With dt_Src.Rows(j)
+                If .Item("isFOC") = 1 Then
+                    Foc_ += .Item("Qty") * .Item("BPrice")
+                Else
+                    Total_ += .Item("Qty") * .Item("BPrice")
+                    Dis_ += .Item("BDisPer")
+                    Qty_ += .Item("Qty")
+                End If
+                'If i < Dgv.Rows.Count - 1 Then Dgv.Rows(j).Cells(0).Value = j + 1
+                'Total_ += Dgv.Rows(i).Cells(3).Value * Dgv.Rows(i).Cells(4).Value
+                'Dis_ += Dgv.Rows(i).Cells(9).Value
+                'Qty_ += Dgv.Rows(i).Cells(3).Value
+                'If i < Dgv.Rows.Count - 1 Then Dgv.Rows(i).Cells(0).Value = i + 1
+            End With
+        Next
+        lbl_Total.Text = Tp(Total_ - Dis_)
+        UC_POut2.lbl_SubTotal.Text = Tp(Total_ - Dis_)
+        lbl_Qty.Text = Tp(Qty_)
+
+        FrmPurchaseDiscount.lblSubTotal.Text = Tp(Total_)
+        FrmPurchaseDiscount.txtDiscount.Text = Tp(Dis_)
+
+        FrmPurchaseSupplier.txtSubTotal.Text = Tp(Total_)
+        FrmPurchaseSupplier.txtDiscount.Text = Tp(Dis_)
+        FrmPurchaseSupplier.txtFOC.Text = Tp(Foc_)
+    End Sub
+#Region "Text Over lay"
+    'Expire Date
+    Private Sub txtExpDay_TextChanged(sender As Object, e As EventArgs) Handles txtExpDay.TextChanged
+        If (txtExpDay.Text = "ရက်") Then
+            txtExpDay.ForeColor = Color.Silver
+            txtExpDay.Font = Ft14I
+        Else
+            txtExpDay.ForeColor = Color.Black
+            txtExpDay.Font = Ft14
+        End If
+    End Sub
+    Private Sub txtExpMonth_TextChanged(sender As Object, e As EventArgs) Handles txtExpMonth.TextChanged
+        If (txtExpMonth.Text = "လ") Then
+            txtExpMonth.ForeColor = Color.Silver
+            txtExpMonth.Font = Ft14I
+        Else
+            txtExpMonth.ForeColor = Color.Black
+            txtExpMonth.Font = Ft14b
+        End If
+    End Sub
+    Private Sub txtExpYear_TextChanged(sender As Object, e As EventArgs) Handles txtExpYear.TextChanged
+        If (txtExpYear.Text = "နှစ်") Then
+            txtExpYear.ForeColor = Color.Silver
+            txtExpYear.Font = Ft14I
+        Else
+            txtExpYear.ForeColor = Color.Black
+            txtExpYear.Font = Ft14b
+        End If
+    End Sub
+
+    Private Sub txtExpDay_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpDay.MouseDown
+        If txtExpDay.Text = "ရက်" Then
+            txtExpDay.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpMonth_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpMonth.MouseDown
+        If txtExpMonth.Text = "လ" Then
+            txtExpMonth.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpYear_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpYear.MouseDown
+        If txtExpYear.Text = "နှစ်" Then
+            txtExpYear.Text = ""
+        End If
+    End Sub
+
+    Private Sub txtExpDay_GotFocus(sender As Object, e As EventArgs) Handles txtExpDay.GotFocus
+        If txtExpDay.Text = "ရက်" Then
+            txtExpDay.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpMonth_GotFocus(sender As Object, e As EventArgs) Handles txtExpMonth.GotFocus
+        If txtExpMonth.Text = "လ" Then
+            txtExpMonth.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpYear_GotFocus(sender As Object, e As EventArgs) Handles txtExpYear.GotFocus
+        If txtExpYear.Text = "နှစ်" Then
+            txtExpYear.Text = ""
+        End If
+    End Sub
+
+
+#End Region
+
+    Private Sub Find_SaleUnit(ByVal v1 As String)
+        Try
+            FrmPurchaseInSalePriceShow.DgvRow.Rows.Clear()
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where sUName = '" & v1 & "' LIMIT 1", con_off)
+                da.Fill(ds, "A")
+            If ds.Tables("A").Rows().Count > 0 Then
+                With ds.Tables("A").Rows(0)
+                    Dim s_ As String = .Item("u1Qty") & " - " & .Item("u1Name")
+                    If .Item("u2Name") <> "" Then s_ = s_ & ", " & .Item("u2Qty") & " - " & .Item("u2Name")
+                    If .Item("u3Name") <> "" Then s_ = s_ & ", " & .Item("u3Qty") & " - " & .Item("u3Name")
+                    If .Item("u4Name") <> "" Then s_ = s_ & ", " & .Item("u4Qty") & " - " & .Item("u4Name")
+                    sUAID.Text = .Item("sUName").ToString
+                    With FrmPurchaseInSalePriceShow.DgvRow
+                        .Rows.Add()
+                        .Rows(0).Cells(0).Value = ds.Tables("A").Rows(0).Item("u1Name")
+                        .Rows(0).Height = 38
+                        .Rows(0).Cells(0).ReadOnly = True
+                        .Rows(0).Cells(1).ReadOnly = False
+                        .Rows(0).Cells(2).ReadOnly = False
+                        .Rows(0).Cells(3).ReadOnly = False
+
+                        .Rows.Add()
+                        .Rows(1).Cells(0).Value = ds.Tables("A").Rows(0).Item("u2Name")
+                        .Rows(1).Height = 38
+                        .Rows(1).Cells(0).ReadOnly = True
+                        .Rows(1).Cells(1).ReadOnly = False
+                        .Rows(1).Cells(2).ReadOnly = False
+                        .Rows(1).Cells(3).ReadOnly = False
+                        If ds.Tables("A").Rows(0).Item("u2Name").ToString = "" Then .Rows(1).Visible = False
+
+                        .Rows.Add()
+                        .Rows(2).Cells(0).Value = ds.Tables("A").Rows(0).Item("u3Name")
+                        .Rows(2).Height = 38
+                        .Rows(2).Cells(0).ReadOnly = True
+                        .Rows(2).Cells(1).ReadOnly = False
+                        .Rows(2).Cells(2).ReadOnly = False
+                        .Rows(2).Cells(3).ReadOnly = False
+                        If ds.Tables("A").Rows(0).Item("u3Name").ToString = "" Then .Rows(2).Visible = False
+
+                        .Rows.Add()
+                        .Rows(3).Cells(0).Value = ds.Tables("A").Rows(0).Item("u4Name")
+                        .Rows(3).Height = 38
+                        .Rows(3).Cells(0).ReadOnly = True
+                        .Rows(3).Cells(1).ReadOnly = False
+                        .Rows(3).Cells(2).ReadOnly = False
+                        .Rows(3).Cells(3).ReadOnly = False
+                        If ds.Tables("A").Rows(0).Item("u4Name").ToString = "" Then .Rows(3).Visible = False
+                    End With
+
+                    FrmPurchaseInSalePriceShow.lblSaleUnit.Text = "အရောင်း Unit (" & s_ & ")"
+                    'lblU1Sale.Text = .Item("u1Name")
+                    'lblU2Sale.Text = .Item("u2Name")
+                    'lblU3Sale.Text = .Item("u3Name")
+                    'lblU4Sale.Text = .Item("u4Name")
+                    'Visi_SUnit()
+                End With
+
+            Else
+                FrmPurchaseInSalePriceShow.DgvRow.Rows.Clear()
+                sUAID.Text = ""
+                'lblSaleUnit.Text = ""
+                'LbluPrc()
+            End If
+
+        Catch ex As Exception
+            MsgBox("Error : " & ex.Message)
+        End Try
+    End Sub
+    Private Function CkDownToSqLite() As String
+        Dim pName As String = "Cloud_Sqlite_DefineStore"
+        Dim psList() As Process
+        Try
+            psList = Process.GetProcesses()
+            For Each p As Process In psList
+                If (pName = p.ProcessName) Then
+                    Return "Cloud မှ Data များ Local Database အတွင်း Download လုပ်နေသောကြောင့် ခဏစောင့်ပေးပါ။"
+                    '  Exit Sub
+                End If
+            Next p
+        Catch ex As Exception
+            Return ""
+        End Try
+        Return ""
+        ' MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
+    End Function
+    Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
+        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+            MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+            Exit Sub
+        End If
+        Btn_New.BackgroundImage = img_Sale_C
+        CustID = 0
+        ConsigID = 0
+        lbl_CustomerName.Text = ""
+        CustName = ""
+        FrmAddSupplierList.ShowDialog()
+        If CustID <> 0 Then
+            lbl_CustomerName.Text = CustName
+            Btn_New.BackgroundImage = img_Sale_CAdd
+        End If
+    End Sub
+    'Private Sub PSidxSUnit(ByVal str As String)
+    '    Dim ixd As Integer = FrmPQtyBySQty.cboSaleUnit.FindString(str)
+    '    FrmPQtyBySQty.cboSaleUnit.SelectedIndex = ixd
+    '    If str <> "" Then
+    '        FrmPQtyBySQty.cboSaleUnit.Enabled = False
+    '    Else
+    '        FrmPQtyBySQty.cboSaleUnit.Enabled = True
+    '    End If
+    'End Sub
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnQtyDetails.Click
+        If _SUnit <> "" Then
+            With FrmPQtyBySQty
+                .txtSaleUnit.Text = _SUnit
+                'PSidxSUnit(cboSaleUnit.Text)
+                .ShowDialog()
+                txtQty.Text = .txtPQty.Text
+            End With
+        Else
+            MsgBox("Select data first!")
+        End If
+    End Sub
+    Private Sub btnShowPrice_Click(sender As Object, e As EventArgs) Handles btnShowPrice.Click
+        If _SUnit <> "" Then
+            FrmPurchaseInSalePriceShow.ShowDialog()
+        End If
+    End Sub
+    Private Sub txtExpDay_KeyDown(sender As Object, e As KeyEventArgs) Handles txtExpDay.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                txtExpMonth.Text = ""
+                txtExpMonth.Focus()
+        End Select
+    End Sub
+    Private Sub txtExpMonth_KeyDown(sender As Object, e As KeyEventArgs) Handles txtExpMonth.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                txtExpYear.Text = ""
+                txtExpYear.Focus()
+        End Select
+    End Sub
+    Private Sub txtExpYear_KeyDown(sender As Object, e As KeyEventArgs) Handles txtExpYear.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If BCodeEnter = False Then
+                    MessageBox.Show("Barcode ထည့်ပြီး Enter နိပ်ရမည်", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    txtBCode.Focus()
+                ElseIf txtDiscountDgv.Enabled = True Then
+                    txtDiscountDgv.SelectAll()
+                    txtDiscountDgv.Focus()
+                Else
+                    AddingtoPList()
+                End If
+        End Select
+    End Sub
+End Class
+

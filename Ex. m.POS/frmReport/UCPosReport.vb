@@ -214,29 +214,31 @@ Public Class UCPosReport
                         '            End If
                         Dim cmd As New SqlCommand("sp_ReportDeleteUsgDmg", conn)
                         cmd.CommandType = CommandType.StoredProcedure
-                            cmd.Parameters.AddWithValue("@AID", AID)
-                            cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
-                            cmd.Parameters.AddWithValue("@Store", K_Store)
-                            cmd.Parameters.AddWithValue("@rKey", RegKey)
-                            cmd.Parameters.AddWithValue("@DefQty", DefQty)
-                            cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
-                            cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
-                            cmd.Parameters.AddWithValue("@Usr", LoginUser)
-                            cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
-                            cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
-                            cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
-                            cmd.Parameters.AddWithValue("@Imei", K_exp)
+                        cmd.Parameters.AddWithValue("@AID", AID)
+                        cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
+                        cmd.Parameters.AddWithValue("@Store", K_Store)
+                        cmd.Parameters.AddWithValue("@rKey", RegKey)
+                        cmd.Parameters.AddWithValue("@DefQty", DefQty)
+                        cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
+                        cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
+                        cmd.Parameters.AddWithValue("@Usr", LoginUser)
+                        cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
+                        cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
+                        cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
+                        cmd.Parameters.AddWithValue("@Imei", K_exp)
                         cmd.Parameters.AddWithValue("@StockName", sName)
                         ' OUTPUT parameter
                         Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 500)
-                            outMsg.Direction = ParameterDirection.Output
-                            cmd.Parameters.Add(outMsg)
-                            cmd.ExecuteNonQuery()
-                            ' String return ကို ထုတ်ယူ
-                            Dim resultMessage As String = outMsg.Value.ToString()
-                            MsgBox(resultMessage)
-                            Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
-                                           End If
+                        outMsg.Direction = ParameterDirection.Output
+                        cmd.Parameters.Add(outMsg)
+                        If conn.State = ConnectionState.Closed Then conn.Open()
+                        cmd.ExecuteNonQuery()
+                        If conn.State = ConnectionState.Open Then conn.Close()
+                        ' String return ကို ထုတ်ယူ
+                        Dim resultMessage As String = outMsg.Value.ToString()
+                        MsgBox(resultMessage)
+                        Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
+                    End If
                 End If
                 'End If
             End With
@@ -257,6 +259,7 @@ Public Class UCPosReport
             'End If
             'End If
         Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
             MsgBox(ex.Message)
         End Try
     End Sub
@@ -2057,10 +2060,10 @@ Public Class UCPosReport
                 Edt = txtEDate.Value.ToString("yyyy-MM-dd")
         End Select
 
-        If cboSType.Text = "" Then
-            MsgBox("အချက်အလက်ပြည့်စုံစွာထည့်ပါ")
-            Exit Sub
-        End If
+        'If cboSType.Text = "" Then
+        '    MsgBox("အချက်အလက်ပြည့်စုံစွာထည့်ပါ")
+        '    Exit Sub
+        'End If
         Select Case cboRptType.Text
             Case "Refund စာရင်း"
                 IniVisivle()
@@ -2073,12 +2076,12 @@ Public Class UCPosReport
 
             Case "အပြောင်းအရွှေ့စာရင်း"
                 IniVisivle()
-                Dgv_Return.Visible = True
-                getReturn(Sdt, Edt)
-            Case "ပျက်စီးစာရင်း"
-                IniVisivle()
                 Dgv_Tranfer.Visible = True
                 getTranser(Sdt, Edt)
+            Case "ပျက်စီးစာရင်း"
+                IniVisivle()
+                Dgv_DmgUsed.Visible = True
+                GetDmgOrUsaged(Sdt, Edt, 2)
             Case "ဆိုင်သုံးစာရင်း"
                 IniVisivle()
                 Dgv_DmgUsed.Visible = True
@@ -2166,7 +2169,7 @@ Public Class UCPosReport
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 13
+                    .ColumnCount = 14
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "IDate"
                     .Columns(2).DataPropertyName = "Barcode"

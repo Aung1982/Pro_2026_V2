@@ -1,0 +1,168 @@
+﻿Imports System.Data.SqlClient
+Imports System.Data.SQLite
+
+Public Class UCSet_ULog
+    Public Shared U As UCSet_ULog
+    Public Shared Dgv_Log As DataGridView
+    Public Shared Dgv_Topup As DataGridView
+    'Public Shared DoSle As String
+
+    Public Sub New()
+        InitializeComponent()
+        U = Me
+    End Sub
+    Public Sub LoadIni()
+        cboSearchType.SelectedIndex = 1
+        Dgv_Topup.Visible = False
+        Dgv_Log.Visible = True
+        Try
+            If LogActionTitle_Table.Rows.Count = 0 Then
+                Get_LogTitle()
+            End If
+        Catch ex As Exception
+            Get_LogTitle()
+        End Try
+        CboAction.DataSource = LogActionTitle_Table
+        CboAction.DisplayMember = "Action"
+    End Sub
+
+    Private Sub UCSet_ULog_Load(sender As Object, e As EventArgs) Handles Me.Load
+        DesignDGV(DgvLog)
+        DesignDGV(DgvTopup)
+
+        Dgv_Log = Me.DgvLog
+
+        Dgv_Log.Location = New Point(1, 135)
+        Dgv_Log.Width = 1091
+        Dgv_Log.Height = 474
+
+        Dgv_Topup = Me.DgvTopup
+        Dgv_Topup.Location = New Point(1, 135)
+        Dgv_Topup.Width = 1091
+        Dgv_Topup.Height = 474
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+        End With
+    End Sub
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        Select Case cboSearchType.Text
+            Case "မှတ်တမ်း"
+                Dim sq_ As String = ""
+                If CboAction.Text <> "" Then
+                    sq_ = " and Action = N'" & CboAction.Text & "'"
+                End If
+                LoadLog(" Where Date BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "' and rKey = '" & RegKey & "'" & sq_)
+            Case "Server Fee"
+                LoadServerFee(" and IDate Between '" & txtSDate.Text & "'  and '" & txtEDate.Text & "'")
+        End Select
+    End Sub
+
+    Public Sub LoadLog(ByVal v1 As String)
+        Try
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Action,Date,DTime,Remark,Usr from TblLog " & v1 & " Order By AID DESC"
+            da = New SqlDataAdapter(Sq_, conn)
+            da.Fill(ds, "E")
+            With Dgv_Log
+                .DataSource = Nothing
+                If ds.Tables("E").Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 6
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "Date"
+                    .Columns(2).DataPropertyName = "DTime"
+                    .Columns(3).DataPropertyName = "Action"
+                    .Columns(4).DataPropertyName = "Usr"
+                    .Columns(5).DataPropertyName = "Remark"
+                    .DataSource = ds.Tables("E")
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                End If
+            End With
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+    End Sub
+
+
+    Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
+        Select Case cboSearchType.Text
+            Case "Server Fee"
+                Dgv_Log.Visible = False
+                Dgv_Topup.Visible = True
+                CboAction.DataSource = Nothing
+
+            Case "မှတ်တမ်း"
+                CboAction.DataSource = LogActionTitle_Table
+                CboAction.DisplayMember = "Action"
+                Dgv_Log.Visible = True
+                Dgv_Topup.Visible = False
+        End Select
+    End Sub
+    Public Sub LoadServerFee(ByVal sq As String)
+        Try
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID DESC) AS Row,IDate,InAmt,OutAmt,AccNo,Remark,Abt,rKey from TblTopup" &
+                " Where rKey = '" & RegKey & "'" & sq & " and OutAmt > 0 Order By AID DESC"
+            da = New SqlDataAdapter(Sq_, conn)
+            da.Fill(ds, "E")
+            With Dgv_Topup
+                .DataSource = Nothing
+                If ds.Tables("E").Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 7
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "InAmt"
+                    .Columns(3).DataPropertyName = "OutAmt"
+                    .Columns(4).DataPropertyName = "AccNo"
+                    .Columns(5).DataPropertyName = "Abt"
+                    .Columns(6).DataPropertyName = "Remark"
+
+                    Dim R As DataRow = ds.Tables("E").NewRow
+                    Dim r0 As Double = ds.Tables("E").Compute("SUM(InAmt)", "")
+                    Dim r2 As Double = ds.Tables("E").Compute("SUM(OutAmt)", "")
+                    'R("Address") = "Total"
+                    R("InAmt") = r0
+                    R("OutAmt") = r2
+                    ds.Tables("E").Rows.Add(R)
+
+                    Dim Topup As Double = GetString_to_Double("Select (Sum(InAmt) - Sum(OutAmt)) As Blc from TblTopup Where rKey = '" & RegKey & "' Group By rKey")
+                    Dim R1 As DataRow = ds.Tables("E").NewRow
+                    R1("AccNo") = "Total"
+                    R1("InAmt") = Topup
+
+                    ds.Tables("E").Rows.Add(R1)
+                    .DataSource = ds.Tables("E")
+
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    'lblTotal.Text = Tp(r0 - r2)
+                End If
+            End With
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+    End Sub
+End Class

@@ -247,9 +247,9 @@ Public Class UCStockBalance
     '      End Try
     '  End Sub
     Public Sub StockBalance()
-
         Dim dts As String = txtSDate.Text.Replace("/", "^")
         Dim dte As String = txtEDate.Text.Replace("/", "^")
+
         Dim strBlcType As String = cboBlcType.Text
         Dim strBlcSerch As String = CboBlcSerch.Text
         Dim strBlcStore As String = cboBlcStore.Text
@@ -259,12 +259,9 @@ Public Class UCStockBalance
         Dim dt As DataTable
         dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/StockBalance/" & RegKey & "/" & LoginStore & "/" & strBlcType & "/" & dts & "/" & dte & "/" & strBlcSerch & "/" & strBlcStore)
 
-
         Try
 
             With Dgv_1
-                .DataSource = Nothing
-
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 15
@@ -743,7 +740,7 @@ Public Class UCStockBalance
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("rkey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
-            jsonObjectnew("St_StockAdj") = St_StockAdj.ToString
+            jsonObjectnew("St_StockAdj") = St_StockAdj
             jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
             jsonObjectnew("address") = JArray.FromObject(orderList)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -785,10 +782,10 @@ Public Class UCStockBalance
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If CboBlcSerch.Text <> "" Then
-            Dim Sq As String = " Where rKey = '" & RegKey & "'"
+        '
+        Dim Sq As String = " Where rKey = '" & RegKey & "'"
             Dim Sc_ As String = " and Store = N'" & LoginStore & "'"
-
+        If CboBlcSerch.Text <> "" Then
             Select Case cboBlcType.Text
                 Case "Barcode"
                     Sq = Sq & " and Barcode = N'" & CboBlcSerch.Text & "'" & Sc_
@@ -799,16 +796,16 @@ Public Class UCStockBalance
                 Case "အမည်"
                     Sq = Sq & " and  StockName = N'" & CboBlcSerch.Text & "'" & Sc_
             End Select
-            Me.Cursor = Cursors.WaitCursor
-
-            'If Action = "other" Then
-            'StockBalance(Sq)
-            StockBalance()
+        End If
+        Me.Cursor = Cursors.WaitCursor
+        'If Action = "other" Then
+        'StockBalance(Sq)
+        StockBalance()
             'Else
             '    SearchStkAdj(Sq)
             'End If
             Me.Cursor = Cursors.Arrow
-        End If
+        'End If
 
     End Sub
 End Class
