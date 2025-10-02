@@ -1891,8 +1891,6 @@ Public Class UCSale
         '            '    gPPrice = "(SELECT Top(50) CASE WHEN SUM(Qty) = 0 THEN 0  ELSE SUM(Price * Qty) / SUM(Qty)  END AS AvgPrice FROM TblPurchasePrice Where rKey = '" & RegKey &
         '            ' "' and Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" & .Item("Store").ToString & "' and Price > 0 Order By AID DESC)"
         '            'End If
-
-
         '            Dim expClm As String = ""
         '            Dim expDta As String = ""
         '            If is_ExpiredUsed = True Then
@@ -2112,7 +2110,6 @@ Public Class UCSale
     Public Function GetVrNo(ByVal i_Std As Integer)
         Dim CaNo As String = ""
         If LoginStore.Count > 1 Then
-            'CaNo = LoginStore.Substring(LoginStore.Count - 3, 3)
             CaNo = LoginStore.Substring(0, 1)
         Else
             CaNo = LoginStore
@@ -2141,23 +2138,7 @@ Public Class UCSale
         End Try
         Return Pre_ & LoginDate & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
     End Function
-    'Public Function GetVrNo(ByVal i_Std As Integer)
-    '    Dim rtn As String = ""
-    '    Dim StVr As Integer
-    '    If i_Std = 1 Then
-    '        Dim CaNo As String = LoginStore.Substring(0, 1)
-    '        Dim AcNo As String = RegAcNo.Substring(0, 1)
-    '        StVr = GetString_to_ID_off("Select StartNum From  TblStore  Where  Store = '" & LoginStore & "' LIMIT 1") + 1
-    '        rtn = "off." & Today.Day & "-" & Today.Month & "-" & Today.Year & "." & AcNo & GenerateChar() & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
 
-    '    Else
-    '        Dim CaNo As String = LoginStore.Substring(0, 1)
-    '        Dim AcNo As String = RegAcNo.Substring(0, 1)
-    '        StVr = GetString_to_ID_off("Select StartNum From  TblStore  Where  Store = '" & LoginStore & "' LIMIT 1") + 1
-    '        rtn = "off." & Today.Day & "-" & Today.Month & "-" & Today.Year & "." & AcNo & GenerateChar() & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
-    '    End If
-    '    Return rtn
-    'End Function
     Private Function GenerateChar() As String
         Dim str As String = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         Dim rnd As New Random(Date.Now.Millisecond)
@@ -2165,85 +2146,7 @@ Public Class UCSale
         Dim rndChar As Char = str(index)
         Return rndChar
     End Function
-    'Private Function NotiFroSalePrice(ByVal BCode As String, ByVal Store As String, ByVal Stype As String, ByVal pack As Integer) As Double
-    '    Dim Q_Sp As Double = 0
-    '    Dim pkSale As Double = 0
 
-    '    Dim ds As New DataSet
-    '    ds = New DataSet()
-    '    If SrvCloud = "f" Then
-    '        Dim da As SqlDataAdapter
-    '        Dim strQuery As String = "Barcode = N'" & BCode & "' and Store = N'" & Store & "'"
-    '        da = New SqlDataAdapter("Select Top(1) * From TblStock Where " & strQuery, conn)
-    '        da.Fill(ds, "A")
-    '    Else
-    '        Dim da As SQLiteDataAdapter
-    '        Dim strQuery As String = "UPPER( Barcode) = UPPER('" & BCode & "') and UPPER(Store) = UPPER('" & Store & "') LIMIT 1"
-    '        da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery, con_off)
-    '        da.Fill(ds, "A")
-    '    End If
-    '    If ds.Tables("A").Rows().Count > 0 Then
-    '        With ds.Tables("A").Rows(0)
-    '            StockCur_Std = .Item("CrStd")
-    '            Select Case Stype
-    '                Case "လက်လီ"
-
-    '                    Q_Sp = .Item("SPrice1")
-    '                    pkSale = .Item("PkSale1")
-    '                    If StockCur_Std = 1 Then
-    '                        If Std_Currency <> "" Then
-    '                            Q_Sp = .Item("FSPrice1") * Currency_Rate
-    '                            pkSale = .Item("FPkSale1") * Currency_Rate
-    '                        End If
-    '                    End If
-    '                Case "လက်ကား ၁"
-    '                    pkSale = .Item("PkSale2")
-    '                    Q_Sp = .Item("SPrice2")
-    '                    If StockCur_Std = 1 Then
-    '                        If Std_Currency <> "" Then
-    '                            Q_Sp = .Item("FSPrice2") * Currency_Rate
-    '                            pkSale = .Item("FPkSale2") * Currency_Rate
-    '                        End If
-    '                    End If
-
-    '                Case "လက်ကား ၂"
-    '                    pkSale = .Item("PkSale3")
-    '                    Q_Sp = .Item("SPrice3")
-    '                    If StockCur_Std = 1 Then
-    '                        If Std_Currency <> "" Then
-    '                            Q_Sp = .Item("FSPrice3") * Currency_Rate
-    '                            pkSale = .Item("FPkSale3") * Currency_Rate
-    '                        End If
-    '                    End If
-
-    '                Case "လက်ကား ၃"
-    '                    pkSale = .Item("PkSale4")
-    '                    Q_Sp = .Item("SPrice4")
-    '                    If StockCur_Std = 1 Then
-    '                        If Std_Currency <> "" Then
-    '                            Q_Sp = .Item("FSPrice4") * Currency_Rate
-    '                            pkSale = .Item("FPkSale4") * Currency_Rate
-    '                        End If
-    '                    End If
-    '                Case "လက်ဆောင်"
-    '                    Q_Sp = .Item("SPrice1")
-    '                    pkSale = .Item("PkSale1")
-    '                    If StockCur_Std = 1 Then
-    '                        If Std_Currency <> "" Then
-    '                            Q_Sp = .Item("FSPrice1") * Currency_Rate
-    '                            pkSale = .Item("FPkSale1") * Currency_Rate
-    '                        End If
-    '                    End If
-    '            End Select
-    '        End With
-    '    End If
-
-    '    If pack > 0 Then
-    '        Return pkSale
-    '    Else
-    '        Return Q_Sp
-    '    End If
-    'End Function
     Public Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
                         ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String)
@@ -2333,23 +2236,10 @@ Public Class UCSale
                     P_Dta(7) & "',N'" & P_Dta(8) & "');"
 
                     Dim FifiPrice As String = ""
-                    '    Dim AvgPrice As String = "SELECT CASE WHEN SUM(Qty) = 0 THEN 0 ELSE SUM(Price * Qty) / SUM(Qty) END 
-                    'FROM (SELECT TOP 50 Qty, Price FROM TblPurchase   WHERE rKey = '" & RegKey & "' AND Barcode = N'" & .Item("BCode").ToString & "'  ORDER BY AID DESC) AS Sub;" 'AND Store = @Store
-                    'Dim gPPriceLP As String = ""
                     If .Item("BCode").ToString <> "" Then
-                        'If Std_Currency = "" Then
-                        '    gPPriceLP = "(Select Top(1) Price  From TblPurchase Where  Barcode = N'" & .Item("BCode").ToString & "' and rKey = '" & RegKey & "' Order By AID DESC)"
-                        'Else
-                        '    gPPriceLP = "(Select Top(1) Case When Price > 0 Then Price else FPrice * " &
-                        '    Currency_Rate & " END  From TblPurchase Where  Barcode = N'" &
-                        '    .Item("BCode").ToString & "' and rKey = '" & RegKey & "' Order By AID DESC)"
-                        'End If
                         If .Item("isConsign") = 1 And is_Consigment Then
                             dt_Consign.Rows.Add(.Item("BCode").ToString, .Item("pQty"), LoginStore, RegKey)
                         End If
-                    Else
-                        'gPPriceLP = "'0'"
-                        'AvgPrice = "'0'"
                     End If
 
                     Dim DRate As Double = 0
@@ -2382,11 +2272,8 @@ Public Class UCSale
                         End If
                     End If
 
-                    'Dim fifoPrice As String = "dbo.fn_GetPurchasePrice(N'ABC123', 5, N'Main Store', N'mPosReg7764')"
                     Dim s_paid_c As Double = 0
-                    ''csh_Amt, bnk_Amt,crd_Amt,CreditSale
                     If isCrdSale = 1 And i = 0 Then s_paid_c = _CashAmt + _BnkAmt
-                    '"isConsign"
                     M_ = M_ & "INSERT INTO TblSale (IDate,VNo,Barcode,StockName,Catg,Qty,Price,Store,CID,Discount,SaleType,Tax,UName,bankName," &
                         "Counter,Cashier,uFormula,duPriceName,dQty,pQty,sUName,SaveSuName,SaveSuQtyFList,SaveSuQty,rKey" & expClm &
                         ",Staff,VrPaid,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk,isPick,isCrdSale,Device," &
@@ -2526,268 +2413,7 @@ Public Class UCSale
         txtBarCode.Focus()
     End Sub
 
-    '    Public Function GetPPrice_Exp_3(ByVal SName As String, ByVal Qty As Double, ByVal Sro As String, ByVal expDt As String) As String
-    '        Dim Rtn As String = "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
-    '        Try
-    '            Dim OQty As Double = Qty
-    '            Dim dt As New DataTable()
-    '            Dim ExpDo As Integer = 0
-    '            ' 1. Load Data
-    '            Dim query As String = "SELECT Qty, AID, Price, ExpDate FROM TblPurchasePrice " &
-    '                              "WHERE SName = N'" & SName & "' AND rKey = '" & RegKey & "' AND Store = N'" & Sro & "' ORDER BY AID ASC"
-    '            Using da As New SqlDataAdapter(query, conn)
-    '                da.Fill(dt)
-    '            End Using
-    '            If dt.Rows.Count = 0 Then Return Rtn
-    'RepeatLabel:
-    '            Dim condition As String = "AID > 0"
-    '            Dim filterDate As DateTime
-    '            If DateTime.TryParseExact(expDt, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, filterDate) Then
-    '                If ExpDo = 0 Then
-    '                    condition = "ExpDate = #" & filterDate.ToString("yyyy-MM-dd") & "#"
-    '                Else
-    '                    condition = "ExpDate <> #" & filterDate.ToString("yyyy-MM-dd") & "#"
-    '                End If
-    '            End If
-
-    '            Dim rows() As DataRow = dt.Select(condition)
-    '            For Each row In rows
-    '                Dim rowQty As Double = Convert.ToDouble(row("Qty"))
-    '                Dim aid As String = row("AID").ToString()
-    '                If OQty > 0 Then
-    '                    If rowQty >= OQty Then
-    '                        If rowQty = OQty Then
-    '                            Rtn &= "DELETE FROM TblPurchasePrice WHERE AID = '" & aid & "' AND rKey = '" & RegKey & "';"
-    '                        Else
-    '                            Rtn &= "UPDATE TblPurchasePrice SET Qty = ROUND(Qty - " & OQty & ", 5) WHERE AID = '" & aid & "' AND rKey = '" & RegKey & "';"
-    '                        End If
-    '                        Return Rtn
-    '                    Else
-    '                        Rtn &= "DELETE FROM TblPurchasePrice WHERE AID = '" & aid & "' AND rKey = '" & RegKey & "';"
-    '                        OQty -= rowQty
-    '                    End If
-    '                Else
-    '                    Exit For
-    '                End If
-    '            Next
-
-    '            If OQty > 0 And ExpDo = 0 Then
-    '                ExpDo = 1
-    '                GoTo RepeatLabel
-    '            End If
-    '            Return Rtn
-    '        Catch ex As Exception
-    '            Return ""
-    '        End Try
-    '    End Function
-
-
-    '    Public Function GetPPrice_Exp(ByVal SName As String, ByVal Qty As Double, ByVal Sro As String, ByVal expDt As String) As Array
-    '        Dim RtnLst() As String
-    '        Try
-    '            ReDim RtnLst(1)
-    '            Dim Rtn As String = "Delete From TblPurchasePrice Where Qty <= 0 and rKey = '" & RegKey & "';"
-    '            Dim RtnPrice As Double = 0
-    '            Dim LoopCount As Double = 0
-    '            Dim ExpDo As Integer = 0
-    '            Dim dt As DataTable
-    '            Dim OQty As Double = Qty
-    '            Dim da1 As SqlDataAdapter
-    '            Dim ds1 As New DataSet
-    '            Dim Stro As String = "CASE WHEN ExpDate IS NULL THEN ''  ELSE CONVERT(VARCHAR(10), ExpDate, 103) END as ExpDate"
-    '            Dim Sq_ As String = "Select Qty,AID,Price," & Stro & " from TblPurchasePrice Where SName = N'" & SName &
-    '                "' and rKey = '" & RegKey & "' and Store = N'" & Sro & "' Order By AID ASC"
-    '            da1 = New SqlDataAdapter(Sq_, conn)
-    '            da1.Fill(ds1, "F")
-    '            dt = ds1.Tables("F")
-    '            If dt.Rows().Count > 0 Then
-    '                '####
-    'AA:             Dim qy As String = " AID > '0'"
-    '                Dim expClm As String = ""
-    '                If IsDate(expDt) = True Then
-    '                    Try
-    '                        Dim dtd() As String = expDt.Split("/")
-    '                        Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-    '                        expClm = xmlDate_0.ToString("dd/MM/yyyy")
-    '                    Catch ex As Exception
-    '                        expClm = expDt
-    '                    End Try
-    '                End If
-    '                If expDt <> "" Then
-    '                    If ExpDo = 0 Then
-    '                        qy = " ExpDate = '" & expClm & "'"
-    '                    Else
-    '                        qy = " ExpDate <> '" & expClm & "'"
-    '                    End If
-    '                End If
-    '                Dim rows As DataRow() = dt.Select(qy)
-    '                For i As Integer = 0 To rows.Count - 1
-    '                    If OQty > 0 Then
-    '                        If rows(i).Item("Qty") >= OQty Then
-    '                            RtnPrice += rows(i).Item("Price") * OQty
-    '                            LoopCount += OQty
-    '                            If rows(i).Item("Qty") = OQty Then Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = '" & rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                            If rows(i).Item("Qty") > OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Qty = Round(Qty - '" & OQty & "',5) WHERE AID = '" & rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                            If LoopCount <> 0 Then
-    '                                RtnLst(0) = RtnPrice / LoopCount
-    '                            Else
-    '                                RtnLst(0) = RtnPrice
-    '                            End If
-    '                            RtnLst(1) = Rtn
-    '                            Return RtnLst
-    '                        Else
-    '                            RtnPrice += rows(i).Item("Price") * rows(i).Item("Qty")
-    '                            LoopCount += rows(i).Item("Qty")
-    '                            OQty = OQty - rows(i).Item("Qty")
-    '                            Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = '" & rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-    '                        End If
-    '                    Else
-    '                        If LoopCount <> 0 Then
-    '                            RtnLst(0) = RtnPrice / LoopCount
-    '                        Else
-    '                            RtnLst(0) = RtnPrice
-    '                        End If
-    '                        Return RtnLst
-    '                    End If
-    '                Next
-    '                '###           
-    '            Else
-    '                RtnLst(0) = GetString_to_Double("Select Top(1) Price From TblPurchase Where  Barcode = N'" & SName & "' and rKey = '" & RegKey & "' and Price > 0 Order By AID DESC")
-    '                RtnLst(1) = Rtn
-    '                Return RtnLst
-    '            End If
-
-    '            If OQty > 0 Then
-    '                If ExpDo = 0 Then 'IsDate(expDt) = True And
-    '                    ' t_expDt = ""
-    '                    ExpDo = 1
-    '                    GoTo AA
-    '                Else
-    '                    If RtnPrice = 0 Then RtnPrice = GetString_to_Double("Select Top(1) Price From TblPurchase Where  Barcode = N'" & SName & "' and rKey = '" & RegKey & "' and Price > 0 Order By AID DESC")
-    '                    If LoopCount <> 0 Then
-    '                        RtnLst(0) = RtnPrice / LoopCount
-    '                    Else
-    '                        RtnLst(0) = RtnPrice
-    '                    End If
-    '                    RtnLst(1) = Rtn
-    '                End If
-    '            End If
-    '            Return RtnLst
-    '        Catch ex As Exception
-    '            RtnLst(0) = 0
-    '            RtnLst(1) = ""
-    '            Return RtnLst
-    '        End Try
-    '    End Function
-
-    '    Public Function GetPPrice_offExp(ByVal SName As String, ByVal Qty As Double, ByVal Sro As String, ByVal expDt As String) As Array
-    '        Dim RtnLst() As String
-    '        ReDim RtnLst(1)
-    '        Dim Rtn As String = "Delete From TblPurchasePrice Where Qty <= 0;"
-    '        Dim RtnPrice As Double = 0
-    '        Dim LoopCount As Double = 0
-    '        Dim ExpDo As Integer = 0
-    '        Dim dt As DataTable
-    '        Dim OQty As Double = Qty
-    '        Dim da1 As SQLiteDataAdapter
-    '        Dim ds1 As New DataSet
-    '        Dim Sq_ As String = "Select  Qty,AID,Price,ExpDate from TblPurchasePrice Where SName = '" & SName & "' and Store = '" & Sro & "' Order By AID ASC"
-    '        da1 = New SQLiteDataAdapter(Sq_, con_off)
-    '        da1.Fill(ds1, "F")
-    '        dt = ds1.Tables("F")
-    '        If dt.Rows().Count > 0 Then
-    '            '####
-    'AA:         Dim qy As String = " AID > '0'"
-    '            Dim expClm As String = ""
-    '            If IsDate(expDt) = True Then
-    '                Try
-    '                    Dim dtd() As String = expDt.Split("/")
-    '                    Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-    '                    expClm = xmlDate_0.ToString("dd/MM/yyyy")
-    '                Catch ex As Exception
-    '                    expClm = expDt
-    '                End Try
-    '            End If
-    '            If expDt <> "" Then
-    '                If ExpDo = 0 Then
-    '                    qy = " ExpDate = '" & expClm & "'"
-    '                Else
-    '                    qy = " ExpDate <> '" & expClm & "'"
-    '                End If
-    '            End If
-    '            Dim rows As DataRow() = dt.Select(qy)
-    '            For i As Integer = 0 To rows.Count - 1
-    '                If OQty > 0 Then
-    '                    If rows(i).Item("Qty") >= OQty Then
-    '                        RtnPrice += rows(i).Item("Price") * OQty
-    '                        LoopCount += OQty
-    '                        If rows(i).Item("Qty") = OQty Then Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = '" & rows(i).Item("AID") & "';"
-    '                        If rows(i).Item("Qty") > OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET Qty = Round(Qty - '" & OQty & "',5) WHERE AID = '" & rows(i).Item("AID") & "';"
-    '                        'If LoopCount <> 0 Then
-    '                        RtnLst(0) = GetString_to_Double_off("Select Top(1) Price from TblPurchasePrice Where UPPER(SName) = UPPER('" & SName & "')and UPPER(Store) = UPPER('" & Sro & "') Order By AID DESC") 'RtnPrice / LoopCount
-    '                        'Else
-    '                        '    RtnLst(0) = RtnPrice
-    '                        'End If
-    '                        RtnLst(1) = Rtn
-    '                        Return RtnLst
-    '                    Else
-    '                        RtnPrice += rows(i).Item("Price") * rows(i).Item("Qty")
-    '                        LoopCount += rows(i).Item("Qty")
-    '                        OQty = OQty - rows(i).Item("Qty")
-    '                        Rtn = Rtn & "Delete From TblPurchasePrice  WHERE AID = '" & rows(i).Item("AID") & "';"
-    '                    End If
-    '                Else
-    '                    If LoopCount <> 0 Then
-    '                        RtnLst(0) = GetString_to_Double_off("Select Top(1) Price from TblPurchasePrice Where UPPER(SName) = UPPER('" & SName & "')and UPPER(Store) = UPPER('" & Sro & "') Order By AID DESC") 'RtnPrice / LoopCount
-    '                    Else
-    '                        RtnLst(0) = RtnPrice
-    '                    End If
-    '                    Return RtnLst
-    '                End If
-    '            Next
-    '            '###           
-    '        Else
-    '            RtnLst(0) = GetString_to_Double_off("Select Top(1) Price from TblPurchasePrice Where UPPER(SName) = UPPER('" & SName & "')and UPPER(Store) = UPPER('" & Sro & "') Order By AID DESC")
-    '            RtnLst(1) = Rtn
-    '            Return RtnLst
-    '        End If
-
-    '        If OQty > 0 Then
-    '            If ExpDo = 0 Then 'IsDate(expDt) = True And
-    '                ExpDo = 1
-    '                GoTo AA
-    '            Else
-    '                'If RtnPrice = 0 Then RtnPrice = "0" ' GetString_to_Double("Select Top(1) Price From TblPurchase Where  Barcode = N'" & SName & "' and rKey = '" & RegKey & "' and Price > 0 Order By AID DESC")
-    '                'If LoopCount <> 0 Then
-    '                '    RtnLst(0) = RtnPrice / LoopCount
-    '                'Else
-    '                '    RtnLst(0) = RtnPrice
-    '                'End If
-    '                RtnLst(0) = GetString_to_Double_off("Select Top(1) Price from TblPurchasePrice Where UPPER(SName) = UPPER('" & SName & "')and UPPER(Store) = UPPER('" & Sro & "') Order By AID DESC")
-    '                RtnLst(1) = Rtn
-    '            End If
-    '        End If
-    '        Return RtnLst
-    '    End Function
-    'Private Function UpdStock(ByVal BCode As String, ByVal St As String, ByVal Qty As Double, ByVal CrStd As Integer) As Array
-    '    Dim RtnLst() As String
-    '    ReDim RtnLst(2)
-    '    Dim Sq_ As String = "Select Top(1) Qty,AID from TblStock Where Barcode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "' and CrStd = '" & CrStd & "' Order By AID ASC"
-    '    RtnLst(0) = "UPDATE TblStock SET Qty= Round(Qty - '" & Qty & "',5) WHERE Barcode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "' and CrStd = '" & CrStd & "';"
-    '    RtnLst(1) = "UPDATE TblStock SET Qty= Round(Qty - '" & Qty & "',5) WHERE UPPER(Barcode) = UPPER('" & BCode & "') and UPPER(Store) = UPPER('" & St & "') and CrStd = '" & CrStd & "';"
-    '    RtnLst(2) = Sq_
-    '    Return RtnLst
-    'End Function
-    'Private Function UpdStock_Off(ByVal BCode As String, ByVal St As String, ByVal Qty As Double, ByVal CrStd As Integer) As Array
-    '    Dim RtnLst() As String
-    '    ReDim RtnLst(2)
-    '    Dim Sq_ As String = "Select Top(1) Qty,AID from TblStock Where Barcode = '" & BCode & "' and Store = '" & St & "' and rKey = '" & RegKey & "' and CrStd = '" & CrStd & "' Order By AID ASC"
-    '    RtnLst(0) = "UPDATE TblStock SET Qty= Round(Qty - '" & Qty & "',5) WHERE Barcode = '" & BCode & "' and Store = '" & St & "' and rKey = '" & RegKey & "' and CrStd = '" & CrStd & "';"
-    '    RtnLst(1) = "UPDATE TblStock SET Qty= Round(Qty - '" & Qty & "',5) WHERE UPPER(Barcode) = UPPER('" & BCode & "') and UPPER(Store) = UPPER('" & St & "') and CrStd = '" & CrStd & "';"
-    '    RtnLst(2) = Sq_
-    '    Return RtnLst
-    'End Function
-    Public Sub SetServices(ByVal Qty As Double, ByVal SvName As String, ByVal Sprice As Double, ByVal Uit As String, ByVal D_ As Double) ', ByVal Store_ As String)
+    Public Sub SetServices(ByVal Qty As Double, ByVal SvName As String, ByVal Sprice As Double, ByVal Uit As String, ByVal D_ As Double)
         Dim is_Foc As Integer = 0
         Dim Sale_Type As String = "လက်လီ"
         Select Case Cbo_SType.Text
@@ -2810,8 +2436,6 @@ Public Class UCSale
 
         SaveToDt(SvName, Qty & Uit, "", "Services", D_, Sprice, "", Sale_Type, "1", 0, Uit, "", Qty, Qty, "", "", "", Tax_, is_Foc)
         txtoPrice.Text = "0"
-        'SaveToDt(.Item("StockName").ToString, dQty, .Item("Barcode").ToString, .Item("Catg").ToString, Dis_, dpy_Sprice, u_Formula, Sale_Type, "0", .Item("CrStd"), .Item("UName").ToString, .Item("SaveSunit").ToString,
-        '                pQty, t_sQty, SaveSuName, SaveSuQtyFList, SaveSuQty)
         txtBcodeEnt.Text = ""
         txtBarCode.Text = ""
         sl_SubCatg = ""
@@ -2898,14 +2522,11 @@ Public Class UCSale
             If CustID <> 0 Then
                 With FrmSaleCustomer
                     .txtVNo.Text = ""
-                    '.txtDate.Text = LoginDate
-                    '.txtSubTotal.Text = UCSaleOut.lbl_SubTotal.Text
-                    '.txtDiscount.Text = UCSaleOut.lbl_Discount.Text
                     .txtDisP.Text = "0"
                     .txtFOC.Text = Tp(Sale_Foc_)
-                    .txtSubTotal.Text = Tp(Sale_SubTotal_) ' FrmSaleDiscount.lblSubTotal.Text
-                    .txtDiscount.Text = Tp(Sale_Dis_) ' FrmSaleDiscount.txtDiscount.Text
-                    .txtTotal.Text = Tp(Sale_NetTotal_) ' tx_Total.Text
+                    .txtSubTotal.Text = Tp(Sale_SubTotal_)
+                    .txtDiscount.Text = Tp(Sale_Dis_)
+                    .txtTotal.Text = Tp(Sale_NetTotal_)
                     .txtTax.Text = Tp(Sale_Tax_)
                     .txtCash.Text = "0"
                     .txtRemain.Text = "0"
@@ -2947,20 +2568,7 @@ Public Class UCSale
             MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့် အဝယ်စာရင်း သွင်းမရပါ")
         End If
     End Sub
-    'Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-    '    If DoOther = False Then
-    '        If l_Sell <> "" Then NavigateWebURL(l_Sell, l_Browser)
-    '    Else
-    '        If l_SellTransf <> "" Then NavigateWebURL(l_SellTransf, l_Browser)
-    '    End If
-    'End Sub
     Private Sub UCSale_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        'GrantAccess(Application.StartupPath & "\Config.ini")
-        'Dim IniFileConfig As New IniFile
-        'IniFileConfig.Load(Application.StartupPath & "\Config.ini")
-        'IniFileConfig.SetKeyValue("CONFIG", "SaleChkQty", chk_EditItem.Checked)
-        ''IniFileConfig.SetKeyValue("CONFIG", "SaleChkPrice", chkEditPrice.Checked)
-        'IniFileConfig.Save(Application.StartupPath & "\Config.ini")
         Dim p_ As Integer = 0
         If chk_EditItem.Checked = True Then p_ = 1
         Dim e_ As Integer = 0
@@ -2976,19 +2584,6 @@ Public Class UCSale
         Else
             chk_EditItem.Checked = False
         End If
-        'Dim ckPrc_ As Integer = GetString_to_ID_off("Select Valx From TblConfig Where Title = 'SaleChkPrice' LIMIT 1")
-        'If ckPrc_ > 0 Then
-        '    chkEditPrice.Checked = True
-        'Else
-        '    chkEditPrice.Checked = False
-        'End If
-
-        'Chk_NewLine_ini("SaleChkQty", "Config.ini", chk_EditItem.Checked)
-        ''Chk_NewLine_ini("SaleChkPrice", "Config.ini", chkEditPrice.Checked)
-        'Dim IniFileConfig As New IniFile
-        'IniFileConfig.Load(Application.StartupPath & "\Config.ini")
-        ''chkQty.Checked = IniFileConfig.GetSection("CONFIG").GetKey("SaleChkQty").Value
-        'chk_EditItem.Checked = IniFileConfig.GetSection("CONFIG").GetKey("SaleChkPrice").Value
     End Sub
     Private Sub btnFresh_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles btnFresh.LinkClicked
         'GetStockUpdateApi()
@@ -3237,20 +2832,7 @@ Public Class UCSale
             End With
         Next
 
-        'Dim NetTotal_ As Double = (Sale_SubTotal_ + Sale_Tax_) - (Sale_Dis_ + Sale_Foc_)
         Sale_NetTotal_ = (Sale_SubTotal_ + Sale_Tax_) - (Sale_Dis_)
-
-        'FrmSaleDiscount.lblSubTotal.Text = Tp(Total_)
-        'FrmSaleDiscount.txtDiscount.Text = Tp(Dis_)
-        'FrmSaleDiscount.txtTax.Text = Tp(Tax_)
-
-        'FrmSaleCustomer.txtSubTotal.Text = Tp(Total_)
-        'FrmSaleCustomer.txtDiscount.Text = Tp(Dis_)
-        'FrmSaleCustomer.txtTax.Text = Tp(Tax_)
-
-        'FrmDeliSale.txtTotal.Text = Tp(Total_)
-        'FrmDeliSale.txtDiscount.Text = Tp(Dis_)
-        'FrmDeliSale.txtTax.Text = Tp(Tax_)
         tx_Total.Text = Tp(Sale_NetTotal_)
         SendDisplay(Sale_NetTotal_, Sale_tQty)
     End Sub
@@ -3311,15 +2893,10 @@ Public Class UCSale
                         Sale_Type = "လက်ဆောင်"
                         is_Foc = 1
                 End Select
-                'Dim Dis_ As Double = ChangeNumber(txtItDiscount.Text)
-                'Dim Dis_Rate As Double = 0
-                'Dis_Rate = ChangeNumber(txtItDiscount.Text)
-                'Dis_ = (100 * Dis_Rate) / dpy_Sprice
+
                 Dim Dis_Rate As Double = ChangeNumber(txtItDiscount.Text)
                 Dim Dis_ As Double = 0
-                If is_Foc = 0 Then Dis_ = Dis_Rate ' (dpy_Sprice * Dis_Rate) / 100
-                'Dim Dis_ As Double = (100 * Dis_Rate) / dpy_Sprice
-
+                If is_Foc = 0 Then Dis_ = Dis_Rate
                 Dim Tax_ As Double = 0
                 If is_TaxInclude And get_TaxPer > 0 And is_Foc = 0 Then
                     Tax_ = (dpy_Sprice * get_TaxPer) / 100
@@ -3394,6 +2971,7 @@ Public Class UCSale
         '        End If
         '    End If
         'End If
+
         Dim exp_Imei As String = ""
         If is_ImeiUsed = True Then
             exp_Imei = cboExpDate.Text
@@ -3469,7 +3047,6 @@ Public Class UCSale
     End Sub
 
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
-        'FrmCustomerList.ShowDialog()
         Btn_New.BackgroundImage = img_Sale_C
         CustID = 0
         lbl_CustomerName.Text = ""
@@ -3523,9 +3100,6 @@ Public Class UCSale
             Else
                 tx_Price.Enabled = False
             End If
-            'If St_SaleInDis = 0 Then
-            '    txtItDiscount.Enabled = False
-            'Else
             txtItDiscount.Enabled = is_SaleInDis
             'End If
         Else
@@ -3535,7 +3109,5 @@ Public Class UCSale
 
         txtQty.Enabled = chk_EditItem.Checked
         Cbo_SType.Enabled = chk_EditItem.Checked
-        'tx_Price.Enabled = chkEditItem.Checked
-        'txtItDiscount.Enabled = chkEditItem.Checked
     End Sub
 End Class
