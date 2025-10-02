@@ -1709,6 +1709,9 @@ Public Class UC_P2
                 map("Remark") = row("Remark").ToString()
                 map("SubCatg") = row("SubCatg").ToString()
                 map("BrdnName") = row("BrdnName").ToString()
+                map("FifoQty") = row("Qty").ToString()
+                map("isFOC") = row("isFOC").ToString()
+                map("BDis") = row("BDis").ToString()
                 orderListnew.Add(map)
             Next
             jsonObjectnew("SelectedCurrency") = SelectedCurrency

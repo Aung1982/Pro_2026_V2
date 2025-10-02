@@ -118,6 +118,38 @@ Module Mod_WebApi
 
     '    Return map
     'End Function
+    Public Function GetData3valFromApi(ByVal url As String) As Double()
+        Dim responseText As String = String.Empty
+        Dim result() As Double = {0, 0, 0} ' default return
+
+        Try
+            ' Create a web request
+            Dim request As WebRequest = WebRequest.Create(url)
+            request.Method = "GET"
+            request.Timeout = 30000 ' 30 seconds timeout
+
+            ' Get response from server
+            Using response As WebResponse = request.GetResponse()
+                Using dataStream As Stream = response.GetResponseStream()
+                    Using reader As New StreamReader(dataStream)
+                        responseText = reader.ReadToEnd()
+                    End Using
+                End Using
+            End Using
+
+            ' Deserialize JSON response into double array
+            result = JsonConvert.DeserializeObject(Of Double())(responseText)
+
+        Catch ex As WebException
+            ' On network error, return default {0,0,0}
+            result = {0, 0, 0}
+        Catch ex As Exception
+            ' On other error, return default {0,0,0}
+            result = {0, 0, 0}
+        End Try
+
+        Return result
+    End Function
     Public Function CallWebService(serviceUrl As String, params As Dictionary(Of String, String)) As Dictionary(Of String, Object)
         Dim request As HttpWebRequest
         Dim writer As StreamWriter
