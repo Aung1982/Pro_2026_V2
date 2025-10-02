@@ -165,7 +165,9 @@ Public Class UCCashBook
         'Dim dt As DataTable = getCashBook_SP_dt(st) 'empty ဆို ရင် အားလုံး
         'Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & st)
         'If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & st)
+        Dim store As String = "Nothing"
+        If cboStore.Text <> "" Then store = cboStore.Text
+        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & store)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             'If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1

@@ -334,7 +334,7 @@ Public Class UCReportAccount
                         Dim EdMMonth As String = ConvertandSplit(edMth_m.ToString("yyyy-MM-dd"))
                         Dim st As String = "Nothing"
                         If cboStore.Text <> "" Then st = cboStore.Text
-                        Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/RptPro/PictureBox4_Click/" & cboStore.Text & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
+                        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/PictureBox4_Click/" & cboStore.Text & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
                         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                             For i As Integer = 0 To dt.Rows().Count - 1
                                 With dt.Rows(i)
@@ -606,7 +606,7 @@ Public Class UCReportAccount
             Dim StMMonth As String = ConvertandSplit(stMonth.ToString("yyyy-MM-dd"))
 
             curDate = ConvertandSplit(curDate)
-            dt = Api_DtTable("http://localhost:5244/api/RptPro/DetailClick/" & Sto & "/" & cboGpType.Text & "/" & cName & "/" & RegKey & "/" & StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/DetailClick/" & Sto & "/" & cboGpType.Text & "/" & cName & "/" & RegKey & "/" & StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
             With DgvDetails
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -774,7 +774,7 @@ Public Class UCReportAccount
 
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
-        Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/RptPro/ProfitLoss/" & cboStore.Text & "/" & RegKey & "/" & St_Mth & "/" & Ed_Mth & "/" & stMonth)
+        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ProfitLoss/" & cboStore.Text & "/" & RegKey & "/" & St_Mth & "/" & Ed_Mth & "/" & stMonth)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)
@@ -844,8 +844,9 @@ Public Class UCReportAccount
             dt_right.Rows.Clear()
             dt_left.Rows.Clear()
             Dgv_BS.Rows.Clear()
-            Dim dt As DataTable = sp_BalanceSheetGet_dt()
-            If dt.Rows().Count > 0 Then
+            'Dim dt As DataTable = sp_BalanceSheetGet_dt()
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/BalanceSheetGet_dt/" & RegKey)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
                         If .Item("isLeft") = 0 Then
@@ -1060,7 +1061,7 @@ Public Class UCReportAccount
 
             Dim ST_month As String = ConvertandSplit(stMonth.ToString("yyyy-MM-dd"))
             curDate = ConvertandSplit(curDate)
-            dt = Api_DtTable("http://localhost:5244/api/RptPro/DetailClick_PL/" & Sto & "/" & cName & "/" & RegKey & "/" & ST_month & "/" & curDate)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/DetailClick_PL/" & Sto & "/" & cName & "/" & RegKey & "/" & ST_month & "/" & curDate)
             With DgvDetails
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1116,7 +1117,7 @@ Public Class UCReportAccount
             dt_right.Rows.Clear()
             dt_left.Rows.Clear()
             Dgv_BS.Rows.Clear()
-            Dim dt As DataTable = Api_DtTable("http://localhost:5244/api/RptPro/Cal_CashFlow/" & RegKey & "/" & y_ & "/" & m & "/" & To_y & "/" & To_m)
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/Cal_CashFlow/" & RegKey & "/" & y_ & "/" & m & "/" & To_y & "/" & To_m)
             'Dim dt As DataTable = sp_getCashFlow_dt(y_, m, To_y, To_m) 'sp_getCashFlow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
