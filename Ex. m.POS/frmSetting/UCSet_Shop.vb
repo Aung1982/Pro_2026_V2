@@ -3,7 +3,7 @@ Public Class UCSet_Shop
     Public Shared U As UCSet_Shop
 
     Dim St_SaleD, SalePPrice, StockPM, St_StkAdj, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc As Boolean
-    Dim St_NumSP As Integer
+    Dim St_NumSP, St_Gp As Integer
     Dim cury_ As String
     Public Sub New()
         InitializeComponent()
@@ -71,6 +71,11 @@ Public Class UCSet_Shop
         If St_NumSalePrice = 4 Then
             St_NumSalePrice = 3
         End If
+        'Last Purchase Price 0
+        'Average 1
+        'FIFO 2
+        St_Gp = St_GpCalculationType
+        cboGPCalculate.SelectedIndex = St_GpCalculationType
         cboSalePrice.SelectedIndex = St_NumSalePrice - 1
 
     End Sub
@@ -206,6 +211,12 @@ Public Class UCSet_Shop
             lg = lg & StrSp & " သို့ ပြင်ခြင်း,"
         End If
 
+        St_Gp = cboGPCalculate.SelectedIndex
+        Dim StrGp As String = "အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ (" & cboGPCalculate.Text & "),"
+        If St_Gp <> St_GpCalculationType Then
+            lg = lg & StrGp & " သို့ ပြင်ခြင်း,"
+        End If
+
         'cury_ = Std_Currency
         'St_NumSP = St_NumSalePrice
         'St_SaleD = is_SaleInDis
@@ -224,18 +235,19 @@ Public Class UCSet_Shop
         M_ = M_ & "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett" &
         " WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
         "St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate," &
-        "St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_PurchaseFocUsed) values (N'" & cboCurrency.Text & "','" & St_NumSP & "','" & rv(St_SaleD) & "','" &
+        "St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_PurchaseFocUsed,St_GpCalculationType) values (N'" & cboCurrency.Text & "','" & St_NumSP & "','" & rv(St_SaleD) & "','" &
         rv(SalePPrice) & "','" & rv(StockPM) & "','" & RegKey & "','" & rv(St_StkAdj) & "','" & rv(is_Deli) & "','" & rv(is_Expired) & "','" & rv(is_Imei) & "','" &
-        rv(is_Consig) & "','" & rv(is_SaleDuDt) & "','" & rv(is_SaleFoc) & "','" & rv(is_Tax) & "','" & tx & "','" & rv(is_PurchaseFoc) &
+        rv(is_Consig) & "','" & rv(is_SaleDuDt) & "','" & rv(is_SaleFoc) & "','" & rv(is_Tax) & "','" & tx & "','" & rv(is_PurchaseFoc) & "','" & St_Gp &
         "') End ELSE Update TblAppSett Set Currency = N'" & cboCurrency.Text & "',NumSale = '" & St_NumSP & "',St_SaleInDis = '" & rv(St_SaleD) & "',St_SalePPrice = '" & rv(SalePPrice) &
         "',St_StockQtyNoSale = '" & rv(StockPM) & "',St_StockAdj = '" & rv(St_StkAdj) & "',St_Delivery = '" & rv(is_Deli) & "',St_ExpiredUsed = '" & rv(is_Expired) &
         "',St_ImeiUsed = '" & rv(is_Imei) & "',St_Consigment = '" & rv(is_Consig) & "',St_SaleDueDate = '" & rv(is_SaleDuDt) & "',St_SaleFocUsed = '" & rv(is_SaleFoc) &
-        "',St_TaxInclude = '" & rv(is_Tax) & "',get_TaxPer = '" & tx & "',St_PurchaseFocUsed = '" & rv(is_PurchaseFoc) & "' Where rKey = '" & RegKey & "';"
+        "',St_TaxInclude = '" & rv(is_Tax) & "',get_TaxPer = '" & tx & "',St_PurchaseFocUsed = '" & rv(is_PurchaseFoc) & "',St_GpCalculationType = '" & St_Gp & "' Where rKey = '" & RegKey & "';"
 
         Dim Act As String = "ဖြည့်စွတ်အသုံးပြုရန်"
         M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Act & "',N'" & LoginUser & "','" & RegKey & "',N'" & lg & "');"
 
         If CreateTBL(M_) = True Then
+            St_GpCalculationType = St_Gp
             Std_Currency = cboCurrency.Text
             St_NumSalePrice = St_NumSP
             is_SaleInDis = chkDis.Checked

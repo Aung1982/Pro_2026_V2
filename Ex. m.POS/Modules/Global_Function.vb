@@ -113,7 +113,7 @@ Module Global_Function
     Public x_Shpinfo As String
     Public x_ShpName As String
 
-    'Public St_itmPackSize As Integer
+    Public St_GpCalculationType As Integer
     Public St_NumSalePrice As Integer
     Public St_StockAdj As Integer
     Public St_AppRegDate As Date
@@ -509,15 +509,15 @@ Module Global_Function
         Dim M_ As String = ""
         If aid_ = 0 Then
             M_ = "INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
-        "St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer) values ('" &
+        "St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_GpCalculationType) values ('" &
        Std_Currency & "','" & St_NumSalePrice & "','" & rv(is_SaleInDis) & "','" & rv(is_SalePPrice) & "','" & rv(is_StockQtyNoSale) & "','" &
-        rv(St_StockAdj) & "','" & rv(is_Delivery) & "','" & rv(is_ExpiredUsed) & "','" & rv(is_ImeiUsed) & "','" & rv(is_Consigment) & "','" & rv(is_SaleDueDate) & "','" & rv(is_SaleFocUsed) & "','" & rv(is_TaxInclude) & "','" & get_TaxPer &
-        "');"
+        rv(St_StockAdj) & "','" & rv(is_Delivery) & "','" & rv(is_ExpiredUsed) & "','" & rv(is_ImeiUsed) & "','" & rv(is_Consigment) & "','" & rv(is_SaleDueDate) & "','" &
+        rv(is_SaleFocUsed) & "','" & rv(is_TaxInclude) & "','" & get_TaxPer & "','" & St_GpCalculationType & "');"
         Else
             M_ = " Update TblAppSett Set Currency = '" & Std_Currency & "',NumSale = '" & St_NumSalePrice & "',St_SaleInDis = '" & rv(is_SaleInDis) & "',St_SalePPrice = '" & rv(is_SalePPrice) &
         "',St_StockQtyNoSale = '" & rv(is_StockQtyNoSale) & "',St_StockAdj = '" & rv(St_StockAdj) & "',St_Delivery = '" & rv(is_Delivery) & "',St_ExpiredUsed = '" & rv(is_ExpiredUsed) &
         "',St_ImeiUsed = '" & rv(is_ImeiUsed) & "',St_Consigment = '" & rv(is_Consigment) & "',St_SaleDueDate = '" & rv(is_SaleDueDate) & "',St_SaleFocUsed = '" & rv(is_SaleFocUsed) &
-        "',St_TaxInclude = '" & rv(is_TaxInclude) & "',get_TaxPer = '" & get_TaxPer & "' Where AID = '" & aid_ & "';"
+        "',St_TaxInclude = '" & rv(is_TaxInclude) & "',get_TaxPer = '" & get_TaxPer & "',St_GpCalculationType = '" & St_GpCalculationType & "' Where AID = '" & aid_ & "';"
         End If
         If M_ <> "" Then
             If CreateTBL_Off(M_) = False Then
@@ -535,7 +535,7 @@ Module Global_Function
     Public Sub GetAppSetting_Off()
         Dim dt As DataTable
         Dim Qry_Login As String = "Select   Currency,NumSale,St_SaleInDis," &
-            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer From TblAppSett LIMIT 1"
+            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_GpCalculationType From TblAppSett LIMIT 1"
         Dim ds As New DataSet
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter(Qry_Login, con_off)
@@ -557,6 +557,7 @@ Module Global_Function
             is_SaleDueDate = wr(dt.Rows(0).Item("St_SaleDueDate"))
             is_SaleFocUsed = wr(dt.Rows(0).Item("St_SaleFocUsed"))
             get_TaxPer = dt.Rows(0).Item("get_TaxPer")
+            St_GpCalculationType = dt.Rows(0).Item("St_GpCalculationType")
         Else
             Std_Currency = ""
             St_NumSalePrice = 2
@@ -571,6 +572,7 @@ Module Global_Function
             is_SaleDueDate = False
             is_SaleFocUsed = False
             get_TaxPer = 0
+            St_GpCalculationType = 0
         End If
     End Sub
 
@@ -581,7 +583,7 @@ Module Global_Function
             Dim str As String = " Where rKey = '" & RegKey & "'"
             Dim dt As DataTable
             Dim Qry_Login As String = "Select Top(1) Currency,NumSale,St_SaleInDis," &
-            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,IDate From TblAppSett" & str
+            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,IDate,St_GpCalculationType From TblAppSett" & str
             Dim ds As New DataSet
             Dim da As SqlDataAdapter
             da = New SqlDataAdapter(Qry_Login, conn)
@@ -605,6 +607,7 @@ Module Global_Function
                 is_SaleFocUsed = wr(dt.Rows(0).Item("St_SaleFocUsed"))
                 get_TaxPer = dt.Rows(0).Item("get_TaxPer") 'TblAppSett
                 St_AppRegDate = dt.Rows(0).Item("IDate")
+                St_GpCalculationType = dt.Rows(0).Item("St_GpCalculationType")
             Else
                 Std_Currency = ""
                 St_NumSalePrice = 2
@@ -620,6 +623,7 @@ Module Global_Function
                 is_SaleDueDate = False
                 is_SaleFocUsed = False
                 get_TaxPer = 0
+                St_GpCalculationType = 0
             End If
         Catch ex As Exception
 

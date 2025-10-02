@@ -974,12 +974,12 @@ Public Class UC_SVr
                                 ExSq = ExSq & "INSERT INTO TblSale (IDate,VNo,Barcode,StockName,Catg,Qty,Discount,Price,Store,CID,rKey, SaleType, AvAID,PPrice," &
                                 " UName,Tax,isReturn,Counter,Cashier,uFormula,duPriceName,dQty,pQty, sUName, SaveSuName, SaveSuQtyFList," &
                                   "SaveSuQty,ExpDate,VrPaid,Remark,bankName,Staff,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk," &
-                                  "pDate,pTime,isPick,isCrdSale,Device,dueDay,RQty,RDate,RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC) SELECT Top(1) " &
+                                  "pDate,pTime,isPick,isCrdSale,Device,dueDay,RQty,RDate,RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC,isFIFOUsed) SELECT Top(1) " &
                                     "IDate,VNo,Barcode,StockName,Catg,'0' as Qty,Discount,Price,Store,CID,rKey, SaleType, AvAID,PPrice," &
                                 " UName,Tax,'1' as isReturn,Counter,Cashier,uFormula,duPriceName, dQty, pQty,sUName,SaveSuName,SaveSuQtyFList," &
                                   "SaveSuQty,ExpDate,VrPaid,Remark,N'" & CashBank & "' as bankName,N'" & Selected_SalePerson & "' as Staff,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk," &
                                   "pDate,pTime,isPick,isCrdSale,'Pc' as Device,dueDay,'" & pQty & "' as RQty,'" & LoginDate & "' as RDate,N'" & rmk &
-                                  "' as RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC From TblSale WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+                                  "' as RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC,isFIFOUsed From TblSale WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
 
                                 If K_Bcode <> "" Then
                                     ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & pQty & "' Where StockName = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"

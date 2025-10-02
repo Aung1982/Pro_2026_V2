@@ -4,6 +4,7 @@ Imports System.Data.SqlClient
 Imports System.Xml
 Imports System.Management
 Imports System.Windows.Input
+Imports Seagull.BarTender.Print
 
 Module ConnModules
     Public conn As New SqlConnection()
@@ -975,32 +976,87 @@ Module ConnModules
         End Try
         Return notEnoughItems
     End Function
-    Public Function CheckPRtnExpireReduce(ByVal qry As String, ByVal d_ As DataTable, ByVal isExp As Integer, ByVal d_imei As DataTable, ByVal isImei As Integer) As Boolean
-        Try
-            Dim cmd As New SqlCommand("ExcuteExpired_PRtn", conn)
-            cmd.CommandType = CommandType.StoredProcedure
-            cmd.Parameters.AddWithValue("@ExcuteQry", qry)
-            cmd.Parameters.AddWithValue("@rKey", RegKey)
-            cmd.Parameters.AddWithValue("@isExpired", isExp)
-            cmd.Parameters.AddWithValue("@isIMEI", d_imei)
-            cmd.Parameters.AddWithValue("@SaleItems", d_)
-            cmd.Parameters.AddWithValue("@IMEIItems", isImei)
 
-            Dim returnValue As New SqlParameter("@return_value", SqlDbType.NVarChar, -1)
-            returnValue.Direction = ParameterDirection.Output
-            cmd.Parameters.Add(returnValue)
+    Public Function sp_Purchase_Return_IMEI_PreCheck(bcode As String, vNo As String, imeiList As String) As String
+        Dim result As String = ""
+        Try
+            Dim cmd As New SqlCommand("sp_Purchase_Return_IMEI_PreCheck", conn)
+            cmd.CommandType = CommandType.StoredProcedure
+            cmd.Parameters.AddWithValue("@Barcode", bcode)
+            cmd.Parameters.AddWithValue("@VNo", vNo)
+            cmd.Parameters.AddWithValue("@ImeiList", imeiList)
+            cmd.Parameters.AddWithValue("@rKey", RegKey) ' RegKey ကို သင့် project ထဲက global variable
+            ' Output parameter
+            Dim outParam As New SqlParameter("@Result", SqlDbType.NVarChar, -1)
+            outParam.Direction = ParameterDirection.Output
+            cmd.Parameters.Add(outParam)
+            ' Run
             If conn.State = ConnectionState.Closed Then conn.Open()
             cmd.ExecuteNonQuery()
             If conn.State = ConnectionState.Open Then conn.Close()
-            If returnValue.Value = 0 Then
-                Return True
-            Else
-                Return False
-            End If
+            ' Get output value
+            result = outParam.Value.ToString()
+        Catch ex As Exception
+            If conn.State = ConnectionState.Open Then conn.Close()
+        End Try
+        Return result
+    End Function
+
+    Public Function CheckPRtnExpireReduce(ByVal qry As String, ByVal d_ As DataTable, ByVal isExp As Integer, ByVal d_imei As DataTable, ByVal isImei As Integer) As String
+        Try
+            Using cmd As New SqlCommand("ExcuteExpired_PRtn", conn)
+                cmd.CommandType = CommandType.StoredProcedure
+                cmd.Parameters.AddWithValue("@ExcuteQry", qry)
+                cmd.Parameters.AddWithValue("@rKey", RegKey)
+                cmd.Parameters.AddWithValue("@isExpired", isExp)
+                cmd.Parameters.AddWithValue("@isIMEI", isImei)
+
+                Dim p1 As SqlParameter = cmd.Parameters.AddWithValue("@SaleItems", d_)
+                p1.SqlDbType = SqlDbType.Structured
+                p1.TypeName = "dbo.Type_PRtnExpired"
+
+                Dim p2 As SqlParameter = cmd.Parameters.AddWithValue("@IMEIItems", d_imei)
+                p2.SqlDbType = SqlDbType.Structured
+                p2.TypeName = "dbo.Type_pReturn_IMEI"
+
+                Dim returnValue As New SqlParameter()
+                returnValue.Direction = ParameterDirection.ReturnValue
+                cmd.Parameters.Add(returnValue)
+
+                If conn.State = ConnectionState.Closed Then conn.Open()
+                cmd.ExecuteNonQuery()
+                If conn.State = ConnectionState.Open Then conn.Close()
+                Dim result As Integer = Convert.ToInt32(returnValue.Value)
+                If result = 0 Then
+                    Return "Success"
+                Else
+                    Return "Error number from SQL: " & result.ToString()
+                End If
+            End Using
         Catch ex As Exception
             If conn.State = ConnectionState.Open Then conn.Close()
             Return False
         End Try
+        '    Dim cmd As New SqlCommand("ExcuteExpired_PRtn", conn)
+        '    cmd.CommandType = CommandType.StoredProcedure
+        '    cmd.Parameters.AddWithValue("@ExcuteQry", qry)
+        '    cmd.Parameters.AddWithValue("@rKey", RegKey)
+        '    cmd.Parameters.AddWithValue("@isExpired", isExp)
+        '    cmd.Parameters.AddWithValue("@isIMEI", isImei)
+        '    cmd.Parameters.AddWithValue("@SaleItems", d_)
+        '    cmd.Parameters.AddWithValue("@IMEIItems", d_imei) '@IMEIItems
+
+        '    Dim returnValue As New SqlParameter("@return_value", SqlDbType.NVarChar, -1)
+        '    returnValue.Direction = ParameterDirection.Output
+        '    cmd.Parameters.Add(returnValue)
+        '    If conn.State = ConnectionState.Closed Then conn.Open()
+        '    cmd.ExecuteNonQuery()
+        '    If conn.State = ConnectionState.Open Then conn.Close()
+        '    If returnValue.Value = 0 Then
+        '        Return True
+        '    Else
+        '        Return False
+        '    End If
     End Function
     Public Function ExcuteConsign_SRtn(ByVal qry As String, ByVal d_ As DataTable, ByVal isConsign As Integer) As Boolean
         'Dim notEnoughItems As String = ""

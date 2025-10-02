@@ -50,6 +50,8 @@ Partial Class UCSet_Shop
         Me.ChkFOC = New System.Windows.Forms.CheckBox()
         Me.ChkStkAdj = New System.Windows.Forms.CheckBox()
         Me.ChkFOCPurchase = New System.Windows.Forms.CheckBox()
+        Me.cboGPCalculate = New System.Windows.Forms.ComboBox()
+        Me.Label5 = New System.Windows.Forms.Label()
         CType(Me.btnChkDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox6, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -89,7 +91,7 @@ Partial Class UCSet_Shop
         Me.chkStockPM.AutoSize = True
         Me.chkStockPM.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStockPM.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkStockPM.Location = New System.Drawing.Point(568, 347)
+        Me.chkStockPM.Location = New System.Drawing.Point(571, 398)
         Me.chkStockPM.Name = "chkStockPM"
         Me.chkStockPM.Size = New System.Drawing.Size(337, 30)
         Me.chkStockPM.TabIndex = 3420
@@ -102,7 +104,7 @@ Partial Class UCSet_Shop
         Me.chkSalePPrice.AutoSize = True
         Me.chkSalePPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSalePPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkSalePPrice.Location = New System.Drawing.Point(568, 311)
+        Me.chkSalePPrice.Location = New System.Drawing.Point(571, 362)
         Me.chkSalePPrice.Name = "chkSalePPrice"
         Me.chkSalePPrice.Size = New System.Drawing.Size(302, 30)
         Me.chkSalePPrice.TabIndex = 3418
@@ -115,7 +117,7 @@ Partial Class UCSet_Shop
         Me.chkDis.AutoSize = True
         Me.chkDis.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDis.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDis.Location = New System.Drawing.Point(568, 275)
+        Me.chkDis.Location = New System.Drawing.Point(571, 326)
         Me.chkDis.Name = "chkDis"
         Me.chkDis.Size = New System.Drawing.Size(336, 30)
         Me.chkDis.TabIndex = 3413
@@ -131,9 +133,9 @@ Partial Class UCSet_Shop
         Me.cboSalePrice.ForeColor = System.Drawing.Color.Black
         Me.cboSalePrice.FormattingEnabled = True
         Me.cboSalePrice.Items.AddRange(New Object() {"လက်လီ", "လက်ကား ၁", "လက်ကား ၂"})
-        Me.cboSalePrice.Location = New System.Drawing.Point(820, 234)
+        Me.cboSalePrice.Location = New System.Drawing.Point(779, 237)
         Me.cboSalePrice.Name = "cboSalePrice"
-        Me.cboSalePrice.Size = New System.Drawing.Size(134, 34)
+        Me.cboSalePrice.Size = New System.Drawing.Size(168, 34)
         Me.cboSalePrice.TabIndex = 3412
         '
         'cboCurrency
@@ -145,9 +147,9 @@ Partial Class UCSet_Shop
         Me.cboCurrency.ForeColor = System.Drawing.Color.Black
         Me.cboCurrency.FormattingEnabled = True
         Me.cboCurrency.Items.AddRange(New Object() {"", "$", "Bath", "Yuan"})
-        Me.cboCurrency.Location = New System.Drawing.Point(820, 192)
+        Me.cboCurrency.Location = New System.Drawing.Point(779, 195)
         Me.cboCurrency.Name = "cboCurrency"
-        Me.cboCurrency.Size = New System.Drawing.Size(134, 34)
+        Me.cboCurrency.Size = New System.Drawing.Size(168, 34)
         Me.cboCurrency.TabIndex = 3411
         '
         'Label1
@@ -181,7 +183,7 @@ Partial Class UCSet_Shop
         Me.chkDeliUsed.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkDeliUsed.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDeliUsed.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDeliUsed.Location = New System.Drawing.Point(614, 420)
+        Me.chkDeliUsed.Location = New System.Drawing.Point(617, 471)
         Me.chkDeliUsed.Name = "chkDeliUsed"
         Me.chkDeliUsed.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDeliUsed.Size = New System.Drawing.Size(104, 30)
@@ -195,7 +197,7 @@ Partial Class UCSet_Shop
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(801, 422)
+        Me.Label3.Location = New System.Drawing.Point(804, 473)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(85, 26)
         Me.Label3.TabIndex = 3483
@@ -245,7 +247,7 @@ Partial Class UCSet_Shop
         Me.btnChkDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btnChkDeli.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
         Me.btnChkDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnChkDeli.Location = New System.Drawing.Point(569, 417)
+        Me.btnChkDeli.Location = New System.Drawing.Point(572, 468)
         Me.btnChkDeli.Name = "btnChkDeli"
         Me.btnChkDeli.Size = New System.Drawing.Size(36, 36)
         Me.btnChkDeli.TabIndex = 3484
@@ -257,7 +259,7 @@ Partial Class UCSet_Shop
         Me.btnDeli.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
         Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDeli.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnDeli.Location = New System.Drawing.Point(755, 417)
+        Me.btnDeli.Location = New System.Drawing.Point(758, 468)
         Me.btnDeli.Name = "btnDeli"
         Me.btnDeli.Size = New System.Drawing.Size(36, 36)
         Me.btnDeli.TabIndex = 3482
@@ -403,7 +405,7 @@ Partial Class UCSet_Shop
         Me.ChkStkAdj.AutoSize = True
         Me.ChkStkAdj.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkStkAdj.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkStkAdj.Location = New System.Drawing.Point(568, 381)
+        Me.ChkStkAdj.Location = New System.Drawing.Point(571, 432)
         Me.ChkStkAdj.Name = "ChkStkAdj"
         Me.ChkStkAdj.Size = New System.Drawing.Size(309, 30)
         Me.ChkStkAdj.TabIndex = 3513
@@ -425,11 +427,39 @@ Partial Class UCSet_Shop
         Me.ChkFOCPurchase.Text = "အဝယ် FOC အသုံးပြုမည်"
         Me.ChkFOCPurchase.UseVisualStyleBackColor = True
         '
+        'cboGPCalculate
+        '
+        Me.cboGPCalculate.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.cboGPCalculate.BackColor = System.Drawing.Color.White
+        Me.cboGPCalculate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboGPCalculate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboGPCalculate.ForeColor = System.Drawing.Color.Black
+        Me.cboGPCalculate.FormattingEnabled = True
+        Me.cboGPCalculate.Items.AddRange(New Object() {"Last Price", "Average", "FIFO"})
+        Me.cboGPCalculate.Location = New System.Drawing.Point(779, 278)
+        Me.cboGPCalculate.Name = "cboGPCalculate"
+        Me.cboGPCalculate.Size = New System.Drawing.Size(168, 34)
+        Me.cboGPCalculate.TabIndex = 3516
+        '
+        'Label5
+        '
+        Me.Label5.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label5.Location = New System.Drawing.Point(566, 282)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(207, 26)
+        Me.Label5.TabIndex = 3515
+        Me.Label5.Text = "အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ"
+        '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.cboGPCalculate)
+        Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.ChkFOCPurchase)
         Me.Controls.Add(Me.ChkStkAdj)
         Me.Controls.Add(Me.ChkFOC)
@@ -501,4 +531,6 @@ Partial Class UCSet_Shop
     Friend WithEvents ChkFOC As CheckBox
     Friend WithEvents ChkStkAdj As CheckBox
     Friend WithEvents ChkFOCPurchase As CheckBox
+    Friend WithEvents cboGPCalculate As ComboBox
+    Friend WithEvents Label5 As Label
 End Class

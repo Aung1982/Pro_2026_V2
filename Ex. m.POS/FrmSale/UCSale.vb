@@ -2272,6 +2272,8 @@ Public Class UCSale
             dt_Exp.Columns.Add("rKey", GetType(String))
             dt_Exp.Columns.Add("ExpDate", GetType(String))
             '=========================================
+            Dim isFIFOUsed As Integer = 0
+            If St_GpCalculationType = 2 Then isFIFOUsed = 1
             Dim SaleTime As String = Now.TimeOfDay.ToString
             Dim pickSql As String = ""
             Dim pickData As String = ""
@@ -2329,18 +2331,25 @@ Public Class UCSale
                     "',N'" & P_lbl(4) & "',N'" & P_lbl(5) & "',N'" & P_lbl(6) & "',N'" & P_lbl(7) & "',N'" & P_lbl(8) & "',N'" & P_Dta(0) & "',N'" &
                     P_Dta(1) & "',N'" & P_Dta(2) & "',N'" & P_Dta(3) & "',N'" & P_Dta(4) & "',N'" & P_Dta(5) & "',N'" & P_Dta(6) & "',N'" &
                     P_Dta(7) & "',N'" & P_Dta(8) & "');"
+
+                    Dim FifiPrice As String = ""
+                    '    Dim AvgPrice As String = "SELECT CASE WHEN SUM(Qty) = 0 THEN 0 ELSE SUM(Price * Qty) / SUM(Qty) END 
+                    'FROM (SELECT TOP 50 Qty, Price FROM TblPurchase   WHERE rKey = '" & RegKey & "' AND Barcode = N'" & .Item("BCode").ToString & "'  ORDER BY AID DESC) AS Sub;" 'AND Store = @Store
+                    'Dim gPPriceLP As String = ""
                     If .Item("BCode").ToString <> "" Then
                         'If Std_Currency = "" Then
-                        '    PPriceLP = ",(Select Top(1) Price  From TblPurchase Where  Barcode = N'" & .Item("BCode").ToString & "' and rKey = '" & RegKey & "' Order By AID DESC)"
+                        '    gPPriceLP = "(Select Top(1) Price  From TblPurchase Where  Barcode = N'" & .Item("BCode").ToString & "' and rKey = '" & RegKey & "' Order By AID DESC)"
                         'Else
-                        '    PPriceLP = ",(Select Top(1) Case When Price > 0 Then Price else FPrice * " &
+                        '    gPPriceLP = "(Select Top(1) Case When Price > 0 Then Price else FPrice * " &
                         '    Currency_Rate & " END  From TblPurchase Where  Barcode = N'" &
                         '    .Item("BCode").ToString & "' and rKey = '" & RegKey & "' Order By AID DESC)"
                         'End If
-
                         If .Item("isConsign") = 1 And is_Consigment Then
                             dt_Consign.Rows.Add(.Item("BCode").ToString, .Item("pQty"), LoginStore, RegKey)
                         End If
+                    Else
+                        'gPPriceLP = "'0'"
+                        'AvgPrice = "'0'"
                     End If
 
                     Dim DRate As Double = 0
@@ -2381,7 +2390,7 @@ Public Class UCSale
                     M_ = M_ & "INSERT INTO TblSale (IDate,VNo,Barcode,StockName,Catg,Qty,Price,Store,CID,Discount,SaleType,Tax,UName,bankName," &
                         "Counter,Cashier,uFormula,duPriceName,dQty,pQty,sUName,SaveSuName,SaveSuQtyFList,SaveSuQty,rKey" & expClm &
                         ",Staff,VrPaid,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk,isPick,isCrdSale,Device," &
-                        pickSql & dueD_Clm & "Town,Division,isConsign,isFOC,Std_Currency, Currency_Rate) values ('" & 'TaxRate
+                        pickSql & dueD_Clm & "Town,Division,isConsign,isFOC,Std_Currency, Currency_Rate,isFIFOUsed) values ('" & 'TaxRate
                         LoginDate & "',N'" & P_Vr(3) & "',N'" & .Item("BCode").ToString & "',N'" & .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" &
                         .Item("sQty") & "','" & .Item("DpyPrice") & "',N'" & .Item("Store").ToString & "','" & CustID & "','" & DRate & "',N'" & .Item("SaleType").ToString &
                         "','" & TaxRate & "',N'" & .Item("pUName").ToString & "',N'" & bankName & "',N'" & LoginCashAccount & "',N'" & LoginUser & "',N'" &
@@ -2389,7 +2398,8 @@ Public Class UCSale
                         .Item("SaveSuName").ToString & "',N'" & .Item("SaveSuQtyFList").ToString & "',N'" & .Item("SaveSuQty").ToString & "','" & RegKey &
                         "'" & expDta & ",N'" & Selected_SalePerson & "','" & s_paid_c & "',N'" & .Item("SubCatg").ToString & "',N'" & .Item("BrdnName").ToString &
                         "','" & DliAID & "','" & DMenAID & "',N'" & DliCashType & "',N'" & dliRmk & "','" & DeliPick & "','" & isCrdSale & "','Pc'," &
-                        pickData & dueDate & "N'" & P_Vr(9) & "',N'" & P_Vr(10) & "','" & .Item("isConsign") & "','" & .Item("isFOC") & "',N'" & Std_Currency & "','" & Currency_Rate & "');"
+                        pickData & dueDate & "N'" & P_Vr(9) & "',N'" & P_Vr(10) & "','" & .Item("isConsign") & "','" & .Item("isFOC") & "',N'" & Std_Currency &
+                        "','" & Currency_Rate & "','" & isFIFOUsed & "');"
 
                     If .Item("Services").ToString = "1" Then
                         M_ = M_ & "IF NOT EXISTS (SELECT Top(1) SName FROM TblServices"
@@ -2436,10 +2446,6 @@ Public Class UCSale
                 sale_Exp = 1
             End If
 
-            Task.Run(Async Function()
-                         Await client.HubConnection.InvokeAsync("SendMessage", RegAcNo, "Update TblStore Set StartNum = StartNum + 1")
-                     End Function)
-
             Online_Sale = Online_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Offline_Sale = Offline_Sale & O_ & "DELETE FROM TblPurchasePrice WHERE Qty <= 0 AND rKey = '" & RegKey & "';"
             Dim CompleteStd As Boolean = False
@@ -2484,9 +2490,6 @@ Public Class UCSale
                 'chkQty.Enabled = True
                 txtQty.Enabled = True
                 txtClrs_sUnit()
-                'FrmSaleDiscount.lblSubTotal.Text = "0"
-                'FrmSaleDiscount.txtDiscount.Text = "0"
-                'FrmSaleDiscount.txtDisP.Text = "0"
 
                 CustID = 0
                 CustName = ""

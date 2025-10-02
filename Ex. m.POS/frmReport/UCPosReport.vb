@@ -671,17 +671,31 @@ Public Class UCPosReport
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(qry, con_off)
                 da.Fill(ds, "E")
-                Dim R As DataRow = ds.Tables("E").NewRow
-                R("Staff") = "FIFO"
-                ds.Tables("E").Rows.InsertAt(R, 0)
-                '@@@@
-                Dim R1 As DataRow = ds.Tables("E").NewRow
-                R1("Staff") = "Last Price"
-                ds.Tables("E").Rows.InsertAt(R1, 0)
-                '@@@@
-                Dim R2 As DataRow = ds.Tables("E").NewRow
-                R2("Staff") = "Average"
-                ds.Tables("E").Rows.InsertAt(R2, 0)
+                'Dim R As DataRow = ds.Tables("E").NewRow
+                'R("Staff") = "FIFO"
+                'ds.Tables("E").Rows.InsertAt(R, 0)
+                ''@@@@
+                'Dim R1 As DataRow = ds.Tables("E").NewRow
+                'R1("Staff") = "Last Price"
+                'ds.Tables("E").Rows.InsertAt(R1, 0)
+                ''@@@@
+                'Dim R2 As DataRow = ds.Tables("E").NewRow
+                'R2("Staff") = "Average"
+                'ds.Tables("E").Rows.InsertAt(R2, 0)
+                Select Case St_GpCalculationType
+                    Case 0
+                        Dim R As DataRow = ds.Tables("E").NewRow
+                        R("Staff") = "Last Price"
+                        ds.Tables("E").Rows.InsertAt(R, 0)
+                    Case 1
+                        Dim R As DataRow = ds.Tables("E").NewRow
+                        R("Staff") = "Average"
+                        ds.Tables("E").Rows.InsertAt(R, 0)
+                    Case 2
+                        Dim R As DataRow = ds.Tables("E").NewRow
+                        R("Staff") = "FIFO"
+                        ds.Tables("E").Rows.InsertAt(R, 0)
+                End Select
                 '@@@@ "FIFO","Last Price""Average"
                 cboSearch.DataSource = ds.Tables("E")
                 cboSearch.DisplayMember = "Staff"
@@ -1015,13 +1029,14 @@ Public Class UCPosReport
             Case "အမြတ်အများဆုံး ကုန်ပစ္စည်းများ"
                 IniVisivle()
                 Dgv_SaleBSelling.Visible = True
-                Dim b As Integer = 0 ' "FifoPrice"
+                Dim b As Integer = 1 ' "FifoPrice"
                 Select Case cboDoType.Text
                     Case "Last Price"
-                        b = 1' "PPriceLP"
+                        b = 0' "PPriceLP"
                     Case "Average"
                         b = 2 '"PPrice"
                 End Select
+
                 ReportSell_BSelItm(Sdt, Edt, "Amt DESC", b)
                 Exit Sub
         End Select

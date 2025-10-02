@@ -24,6 +24,7 @@ Public Class UCReportAccount
         cboStore.DisplayMember = "Store"
         btn_color()
         AddTiral()
+
         cboGpType.Visible = False
         pnlTriPs.Visible = True
         Dgv_Tri.Visible = True
@@ -49,7 +50,8 @@ Public Class UCReportAccount
         Next
         cboYear.SelectedIndex = 0
         cboYearTo.SelectedIndex = 0
-        cboGpType.SelectedIndex = 0
+        cboGpType.Enabled = False
+        cboGpType.SelectedIndex = St_GpCalculationType
         cboMonth_CF.SelectedIndex = 0
         cboYear_CF.SelectedIndex = 0
         cboYearTo_CF.SelectedIndex = cboYearTo_CF.Items.Count - 1
@@ -606,7 +608,7 @@ Public Class UCReportAccount
             Dim StMMonth As String = ConvertandSplit(stMonth.ToString("yyyy-MM-dd"))
 
             curDate = ConvertandSplit(curDate)
-            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/DetailClick/" & Sto & "/" & cboGpType.Text & "/" & cName & "/" & RegKey & "/" & StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/DetailClick/" & Sto & "/" & cName & "/" & RegKey & "/" & StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
             With DgvDetails
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -780,11 +782,12 @@ Public Class UCReportAccount
                 With dt.Rows(i)
                     Select Case cboGpType.SelectedIndex
                         Case 0
-                            AssignToPL(.Item("Description"), Tp(.Item("Amt")), .Item("Type"), .Item("ft"))
-                        Case 1
                             AssignToPL(.Item("Description"), Tp(.Item("Lp")), .Item("Type"), .Item("ft"))
-                        Case 2
+                        Case 1
                             AssignToPL(.Item("Description"), Tp(.Item("Avg")), .Item("Type"), .Item("ft"))
+                        Case 2
+                            AssignToPL(.Item("Description"), Tp(.Item("Amt")), .Item("Type"), .Item("ft"))
+
                     End Select
                 End With
             Next

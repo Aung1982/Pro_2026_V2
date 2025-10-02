@@ -231,8 +231,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
-        'TblAppSett (Currency,NumSale,St_SaleInDis," &
-        '"St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer
+        If Chk_Db_Off("SELECT  St_GpCalculationType FROM TblAppSett Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD St_GpCalculationType INTEGER"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
 
     End Sub
     Private Sub SetIni()
