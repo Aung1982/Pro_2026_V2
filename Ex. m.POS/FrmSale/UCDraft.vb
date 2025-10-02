@@ -1,6 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Windows.Input
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 
 Public Class UCDraft
     Public Shared U As UCDraft
@@ -9,7 +7,6 @@ Public Class UCDraft
     Public Shared Dgv_All As DataGridView
     Public Shared Dgv_Item As DataGridView
     Public Shared AddCtrlStd As Boolean
-    'Dim img_Chat As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\chat.png")
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -299,21 +296,21 @@ Public Class UCDraft
         Catch ex As Exception
         End Try
     End Sub
-    Private Function UpdStock(ByVal BCode As String, ByVal St As String, ByVal Qty As Double) As Array
-        Dim RtnLst() As String
-        ReDim RtnLst(2)
-        If is_StockQtyNoSale = False Then
-            Dim Sq_ As String = "Select Top(1) Qty,AID from TblStock Where BCode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "'"
-            RtnLst(0) = "UPDATE TblStock SET Qty= Qty + '" & Qty & "' WHERE BCode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "';"
-            RtnLst(1) = "UPDATE TblStock SET Qty=Qty + '" & Qty & "' WHERE UPPER(BCode) = UPPER('" & BCode & "') and UPPER(Store) = UPPER('" & St & "');"
-            RtnLst(2) = Sq_
-        Else
-            RtnLst(0) = ""
-            RtnLst(1) = ""
-            RtnLst(2) = ""
-        End If
-        Return RtnLst
-    End Function
+    'Private Function UpdStock(ByVal BCode As String, ByVal St As String, ByVal Qty As Double) As Array
+    '    Dim RtnLst() As String
+    '    ReDim RtnLst(2)
+    '    If is_StockQtyNoSale = False Then
+    '        Dim Sq_ As String = "Select Top(1) Qty,AID from TblStock Where BCode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "'"
+    '        RtnLst(0) = "UPDATE TblStock SET Qty= Qty + '" & Qty & "' WHERE BCode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "';"
+    '        RtnLst(1) = "UPDATE TblStock SET Qty=Qty + '" & Qty & "' WHERE UPPER(BCode) = UPPER('" & BCode & "') and UPPER(Store) = UPPER('" & St & "');"
+    '        RtnLst(2) = Sq_
+    '    Else
+    '        RtnLst(0) = ""
+    '        RtnLst(1) = ""
+    '        RtnLst(2) = ""
+    '    End If
+    '    Return RtnLst
+    'End Function
 
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)
@@ -353,10 +350,7 @@ Public Class UCDraft
         Try
             Label1.Text = "Ks"
             Label2.Text = "အမည်"
-
             Dim dt As DataTable
-
-
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter("SELECT * FROM TblSSaveDraft As S " & nSq & " Order by VrNo", conn)
@@ -432,14 +426,10 @@ Public Class UCDraft
     Public Sub CallDraftByItem(ByVal val As String)
         Try
             Dim dt As DataTable
-
             'Dim S_SName As String = "StockName,Catg,UName,"
             'Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.BCode ASC) AS Row,"
             'Sq = Sq + "sQty,BCode FROM TblSSaveDraft As S Where rKey = '" + RegKey + "' and Store = N'" + LoginStore +
             '"' and OdType = '" + val + "'"
-
-
-
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq, conn)
