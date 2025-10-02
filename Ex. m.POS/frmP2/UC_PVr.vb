@@ -1201,15 +1201,11 @@ Public Class UC_PVr
                 End With
             Next
 
-
             Dim ReFundAmt As Double = DefAmtF
             Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
             If isCrdPurchase = 1 And b_SAID <> 0 Then
                 If ExSq <> "" Then
-
-
                     Dim CashAmt() As Double = GetData3valFromApi("http://localhost:5244/api/Purchase/PurchaseCurrencyEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
-
                     Dim OutAmt As Double = CashAmt(0)
                     Dim Blc_AID As Integer = CInt(CashAmt(2))
                     'အဝယ် currency bank ဖြင့် ဝယ်မရ

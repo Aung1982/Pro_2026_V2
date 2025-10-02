@@ -1079,7 +1079,7 @@ Public Class UC_SVr
                                 "',N'" & LoginCashAccount & "','" & isCreditSale & "');"
                     End If
                 End If
-                ExSq = ExSq & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'အရောင်းပြန်ဝင်',N'" & RegAcNo & "','" & RegKey &
+                ExSq = ExSq & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'Refund',N'" & RegAcNo & "','" & RegKey &
                     "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
                 If ExSq <> "" Then
                     Dim sale_Cgn As Integer = 0
