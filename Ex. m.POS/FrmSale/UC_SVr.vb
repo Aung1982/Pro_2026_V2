@@ -932,15 +932,6 @@ Public Class UC_SVr
                 Dim VrNo As String = ""
                 Dim Store As String = ""
 
-                'Dim STime As String = Now.TimeOfDay().ToString()
-                'Dim kd_ As Date = DgvVr.Rows(0).Cells(1).Value.ToString
-                'Dim gDate As String = DgvVr.Rows(0).Cells(1).Value.ToString
-                'Dim dateFormat As String = "yyyy-MM-dd"
-                'Dim K_Date As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
-                'If convertedDate <> Today.Date Then
-                '    MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-                '    Exit Sub
-                'End If
 
                 Dim CashBank As String = ""
                 With FrmRefundCashBank
@@ -963,7 +954,9 @@ Public Class UC_SVr
                     If ExSq <> "" Then
                         Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value
                         b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
-                        Dim CashAmt() As Double = GetString_to_Double3Val("Select Top(1) InAmt,InAmt_b,AID From TblBalance  Where IDate = '" & b_Date & "' and VNo = N'" & b_VNo & "' and CAID = '" & CID_ & "' and rKey = '" & RegKey & "'")
+
+                        Dim CashAmt() As Double = GetData3valFromApi("http://localhost:5244/api/Purchase/PurchaseRefund3val/" & b_Date & "/" & VrNo & "/" & CID_ & "/" & RegKey)
+
                         Dim InAmt As Double = CashAmt(0)
                         Dim InAmt_b As Double = CashAmt(1)
                         Dim Blc_AID As Integer = CInt(CashAmt(2))
@@ -1008,98 +1001,160 @@ Public Class UC_SVr
 
                 'ဒီနေရာမှစ၍ API ရေးရန်
 
+                Dim orderListnew As New List(Of Dictionary(Of String, String))()
                 For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
                     With Dgv_Refund.Rows(i)
                         If .Cells(15).Value = "1" Then
-                            Dim pQty As Double = .Cells(13).Value
-                            Dim K_BPrice As Double = .Cells(9).Value
-                            Dim K_Bcode As String = .Cells(7).Value
-                            Dim K_Store As String = .Cells(8).Value
-                            Dim AID As Integer = .Cells(10).Value
-                            Dim isFoc As Integer = .Cells(21).Value
-                            If pQty <> 0 Then
-                                ExSq = ExSq & "INSERT INTO TblSale (IDate,VNo,Barcode,StockName,Catg,Qty,Discount,Price,Store,CID,rKey, SaleType, AvAID,PPrice," &
-                                " UName,Tax,isReturn,Counter,Cashier,uFormula,duPriceName,dQty,pQty, sUName, SaveSuName, SaveSuQtyFList," &
-                                  "SaveSuQty,ExpDate,VrPaid,Remark,bankName,Staff,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk," &
-                                  "pDate,pTime,isPick,isCrdSale,Device,dueDay,RQty,RDate,RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC,isFIFOUsed) SELECT Top(1) " &
-                                    "IDate,VNo,Barcode,StockName,Catg,'0' as Qty,Discount,Price,Store,CID,rKey, SaleType, AvAID,PPrice," &
-                                " UName,Tax,'1' as isReturn,Counter,Cashier,uFormula,duPriceName, dQty, pQty,sUName,SaveSuName,SaveSuQtyFList," &
-                                  "SaveSuQty,ExpDate,VrPaid,Remark,N'" & CashBank & "' as bankName,N'" & Selected_SalePerson & "' as Staff,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk," &
-                                  "pDate,pTime,isPick,isCrdSale,'Pc' as Device,dueDay,'" & pQty & "' as RQty,'" & LoginDate & "' as RDate,N'" & rmk &
-                                  "' as RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC,isFIFOUsed From TblSale WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
 
-                                If K_Bcode <> "" Then
-                                    ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & pQty & "' Where StockName = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
-                                    Dim expClm As String = ""
-                                    Dim Ins_Sql As String = ""
-                                    Dim eDt_sLite As String = ""
-                                    If .Cells(17).Value.ToString <> "" Then
-                                        If is_ExpiredUsed = True Then
-                                            expClm = ",ExpDate"
-                                            Ins_Sql = ",'" & .Cells(17).Value.ToString & "'"
-                                            eDt_sLite = .Cells(17).Value.ToString
-                                            Try
-                                                Dim dtd() As String = .Cells(17).Value.ToString.Split("/")
-                                                Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-                                                eDt_sLite = xmlDate_0.ToString("dd/MM/yyyy")
-                                                Ins_Sql = ",'" & xmlDate_0 & "'"
-                                            Catch ex As Exception
-                                            End Try
-                                        Else
-                                            If is_ImeiUsed = True Then
-                                                expClm = ",IMEI"
-                                                Ins_Sql = ",'" & .Cells(17).Value.ToString & "'"
-                                            End If
-                                        End If
-                                    End If
-                                    Dim isConsign As Integer = .Cells(18).Value
-                                    If isConsign = 1 And is_Consigment = True Then
-                                        dt_Cgn.Rows.Add(K_Bcode, pQty, LoginStore, RegKey)
-                                    End If
-                                    If is_ExpiredUsed = True And eDt_sLite <> "" Then
-                                        ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" &
-                                K_Bcode & "','" & pQty & "','" & K_BPrice & "',N'" & K_Store & "','" & RegKey & "'" & Ins_Sql & ")"
-                                    End If
-                                End If
-                            End If
+                            Dim map As New Dictionary(Of String, String)()
+                            map("pQty") = .Cells(13).Value.ToString()
+                            map("K_BPrice") = .Cells(9).Value.ToString()
+                            map("K_Bcode") = .Cells(7).Value.ToString()
+                            map("K_Store") = .Cells(8).Value.ToString()
+
+                            map("AID") = .Cells(10).Value.ToString()
+
+
+                            map("isConsign") = .Cells(18).Value.ToString()
+                            map("IMEI") = .Cells(17).Value.ToString()
+                            orderListnew.Add(map)
                         End If
                     End With
                 Next
-                'asdsadsadasdsa
+                Dim jsonObjectnew As New JObject()
 
-                Dim Abt As String = "ကုန်ရောင်း vr. no. " & b_VNo & " အတွက် ငွေပြန်အမ်းခြင်း"
-                If ReFundAmt > 0 Then
-                    If CashBank = "CASH" Then 'လက်ငင်း အရောင်း customer ကို ငွေပြန်ပေး cash / bank , အကြွေးဖြစ်ခဲ့ရင် ငွေပြန်မပေး or ငွေပြန်ပေး cash / bank
-                        Dim O_ As String = "INSERT INTO TblBalance (VNo,OutAmt,CAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdSale) values ("
-                        O_ = O_ & "N'" & VrNo & "','" & ReFundAmt & "','" & CID_ & "',N'" & Abt & "',N'" & LoginStore & "','SRA','" & RegKey & "',N'" & CashBank &
-                                "',N'" & LoginCashAccount & "','" & isCreditSale & "');"
-                    Else
-                        Dim O_ As String = "INSERT INTO TblBalance (VNo,OutAmt_b,CAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdSale) values ("
-                        O_ = O_ & "N'" & VrNo & "','" & ReFundAmt & "','" & CID_ & "',N'" & Abt & "',N'" & LoginStore & "','SRA','" & RegKey & "',N'" & CashBank &
-                                "',N'" & LoginCashAccount & "','" & isCreditSale & "');"
-                    End If
-                End If
-                ExSq = ExSq & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'Refund',N'" & RegAcNo & "','" & RegKey &
-                    "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
-                If ExSq <> "" Then
-                    Dim sale_Cgn As Integer = 0
-                    If dt_Cgn.Rows.Count > 0 Then
-                        sale_Cgn = 1
-                    End If
-                    Dim std As Boolean = ExcuteConsign_SRtn(ExSq, dt_Cgn, sale_Cgn)
-                    If std Then
+                jsonObjectnew("Rmk") = rmk
+
+                jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
+
+                jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+                jsonObjectnew("RegKey") = RegKey
+
+                jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
+
+                jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
+                jsonObjectnew("VrNo") = VrNo
+                jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
+
+                jsonObjectnew("LoginStore") = LoginStore
+                jsonObjectnew("LoginCashAccount") = LoginCashAccount
+                jsonObjectnew("isCreditSale") = isCreditSale.ToString
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("is_Consigment") = is_Consigment.ToString
+                jsonObjectnew("CID_") = CID_.ToString
+
+                jsonObjectnew("address") = JArray.FromObject(orderListnew)
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Edit_Refund_Purchaseing", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+
+                    If responseDictnew("std") = 0 Then
                         Try
                             DgvVr.Rows.Remove(DgvVr.CurrentRow)
                         Catch ex As Exception
                             DgvVr.Rows.Clear()
                         End Try
                         Dgv_Refund.DataSource = Nothing
-                        MsgBox("အရောင်းပြင်ပြီးပါပြီ။")
+
                         empty()
-                    Else
-                        MsgBox("Error")
                     End If
+                    MsgBox(responseDictnew("message").ToString())
                 End If
+
+
+                'For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
+                '    With Dgv_Refund.Rows(i)
+                '        If .Cells(15).Value = "1" Then
+                '            Dim pQty As Double = .Cells(13).Value
+                '            Dim K_BPrice As Double = .Cells(9).Value
+                '            Dim K_Bcode As String = .Cells(7).Value
+                '            Dim K_Store As String = .Cells(8).Value
+                '            Dim AID As Integer = .Cells(10).Value
+                '            Dim isFoc As Integer = .Cells(21).Value
+                '            If pQty <> 0 Then
+                '                ExSq = ExSq & "INSERT INTO TblSale (IDate,VNo,Barcode,StockName,Catg,Qty,Discount,Price,Store,CID,rKey, SaleType, AvAID,PPrice," &
+                '                " UName,Tax,isReturn,Counter,Cashier,uFormula,duPriceName,dQty,pQty, sUName, SaveSuName, SaveSuQtyFList," &
+                '                  "SaveSuQty,ExpDate,VrPaid,Remark,bankName,Staff,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk," &
+                '                  "pDate,pTime,isPick,isCrdSale,Device,dueDay,RQty,RDate,RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC,isFIFOUsed) SELECT Top(1) " &
+                '                    "IDate,VNo,Barcode,StockName,Catg,'0' as Qty,Discount,Price,Store,CID,rKey, SaleType, AvAID,PPrice," &
+                '                " UName,Tax,'1' as isReturn,Counter,Cashier,uFormula,duPriceName, dQty, pQty,sUName,SaveSuName,SaveSuQtyFList," &
+                '                  "SaveSuQty,ExpDate,VrPaid,Remark,N'" & CashBank & "' as bankName,N'" & Selected_SalePerson & "' as Staff,SubCatg,BrdnName,DliAID,DMenAID,DliCashType,dliRmk," &
+                '                  "pDate,pTime,isPick,isCrdSale,'Pc' as Device,dueDay,'" & pQty & "' as RQty,'" & LoginDate & "' as RDate,N'" & rmk &
+                '                  "' as RRemark,PPriceLP,IMEI,Town,Division,isConsign,isFOC,isFIFOUsed From TblSale WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
+
+                '                If K_Bcode <> "" Then
+                '                    ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & pQty & "' Where StockName = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
+                '                    Dim expClm As String = ""
+                '                    Dim Ins_Sql As String = ""
+                '                    Dim eDt_sLite As String = ""
+                '                    If .Cells(17).Value.ToString <> "" Then
+                '                        If is_ExpiredUsed = True Then
+                '                            expClm = ",ExpDate"
+                '                            Ins_Sql = ",'" & .Cells(17).Value.ToString & "'"
+                '                            eDt_sLite = .Cells(17).Value.ToString
+                '                            Try
+                '                                Dim dtd() As String = .Cells(17).Value.ToString.Split("/")
+                '                                Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
+                '                                eDt_sLite = xmlDate_0.ToString("dd/MM/yyyy")
+                '                                Ins_Sql = ",'" & xmlDate_0 & "'"
+                '                            Catch ex As Exception
+                '                            End Try
+                '                        Else
+                '                            If is_ImeiUsed = True Then
+                '                                expClm = ",IMEI"
+                '                                Ins_Sql = ",'" & .Cells(17).Value.ToString & "'"
+                '                            End If
+                '                        End If
+                '                    End If
+                '                    Dim isConsign As Integer = .Cells(18).Value
+                '                    If isConsign = 1 And is_Consigment = True Then
+                '                        dt_Cgn.Rows.Add(K_Bcode, pQty, LoginStore, RegKey)
+                '                    End If
+                '                    If is_ExpiredUsed = True And eDt_sLite <> "" Then
+                '                        ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" &
+                '                K_Bcode & "','" & pQty & "','" & K_BPrice & "',N'" & K_Store & "','" & RegKey & "'" & Ins_Sql & ")"
+                '                    End If
+                '                End If
+                '            End If
+                '        End If
+                '    End With
+                'Next
+                ''asdsadsadasdsa
+
+                'Dim Abt As String = "ကုန်ရောင်း vr. no. " & b_VNo & " အတွက် ငွေပြန်အမ်းခြင်း"
+                'Dim O_ As String = ""
+                'If ReFundAmt > 0 Then
+                '    If CashBank = "CASH" Then 'လက်ငင်း အရောင်း customer ကို ငွေပြန်ပေး cash / bank , အကြွေးဖြစ်ခဲ့ရင် ငွေပြန်မပေး or ငွေပြန်ပေး cash / bank
+                '        ExSq = ExSq & "INSERT INTO TblBalance (VNo,OutAmt,CAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdSale) values ("
+                '        ExSq = ExSq & "N'" & VrNo & "','" & ReFundAmt & "','" & CID_ & "',N'" & Abt & "',N'" & LoginStore & "','SRA','" & RegKey & "',N'" & CashBank &
+                '                "',N'" & LoginCashAccount & "','" & isCreditSale & "');"
+                '    Else
+                '        ExSq = ExSq & "INSERT INTO TblBalance (VNo,OutAmt_b,CAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdSale) values ("
+                '        ExSq = ExSq & "N'" & VrNo & "','" & ReFundAmt & "','" & CID_ & "',N'" & Abt & "',N'" & LoginStore & "','SRA','" & RegKey & "',N'" & CashBank &
+                '                "',N'" & LoginCashAccount & "','" & isCreditSale & "');"
+                '    End If
+                'End If
+                'ExSq = ExSq & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'Refund',N'" & RegAcNo & "','" & RegKey &
+                '    "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+                'If ExSq <> "" Then
+                '    Dim sale_Cgn As Integer = 0
+                '    If dt_Cgn.Rows.Count > 0 Then
+                '        sale_Cgn = 1
+                '    End If
+                '    Dim std As Boolean = ExcuteConsign_SRtn(ExSq, dt_Cgn, sale_Cgn)
+                '    If std Then
+                '        Try
+                '            DgvVr.Rows.Remove(DgvVr.CurrentRow)
+                '        Catch ex As Exception
+                '            DgvVr.Rows.Clear()
+                '        End Try
+                '        Dgv_Refund.DataSource = Nothing
+                '        MsgBox("အရောင်းပြင်ပြီးပါပြီ။")
+                '        empty()
+                '    Else
+                '        MsgBox("Error")
+                '    End If
+                'End If
             Else
                 MsgBox("Offline mode ဖြင့် သုံးမရပါ")
             End If
