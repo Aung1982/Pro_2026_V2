@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.Security.Cryptography
+Imports Newtonsoft.Json.Linq
 
 Public Class UCPosReport
     Public Shared U As UCPosReport
@@ -212,34 +213,56 @@ Public Class UCPosReport
                         '            ElseIf is_ImeiUsed = True Then
                         '                ExSq = ExSq & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & K_Bcode & "',N'" & K_Store & "',N'" & K_exp & "','" & RegKey & "');"
                         '            End If
-                        Dim cmd As New SqlCommand("sp_ReportDeleteUsgDmg", conn)
-                        cmd.CommandType = CommandType.StoredProcedure
-                        cmd.Parameters.AddWithValue("@AID", AID)
-                        cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
-                        cmd.Parameters.AddWithValue("@Store", K_Store)
-                        cmd.Parameters.AddWithValue("@rKey", RegKey)
-                        cmd.Parameters.AddWithValue("@DefQty", DefQty)
-                        cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
-                        cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
-                        cmd.Parameters.AddWithValue("@Usr", LoginUser)
-                        cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
-                        cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
-                        cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
-                        cmd.Parameters.AddWithValue("@Imei", K_exp)
-                        cmd.Parameters.AddWithValue("@StockName", sName)
-                        ' OUTPUT parameter
-                        Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 500)
-                        outMsg.Direction = ParameterDirection.Output
-                        cmd.Parameters.Add(outMsg)
-                        If conn.State = ConnectionState.Closed Then conn.Open()
-                        cmd.ExecuteNonQuery()
-                        If conn.State = ConnectionState.Open Then conn.Close()
-                        ' String return ကို ထုတ်ယူ
-                        Dim resultMessage As String = outMsg.Value.ToString()
-                        MsgBox(resultMessage)
+                        'Dim cmd As New SqlCommand("sp_ReportDeleteUsgDmg", conn)
+                        'cmd.CommandType = CommandType.StoredProcedure
+                        'cmd.Parameters.AddWithValue("@AID", AID)
+                        'cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
+                        'cmd.Parameters.AddWithValue("@Store", K_Store)
+                        'cmd.Parameters.AddWithValue("@rKey", RegKey)
+                        'cmd.Parameters.AddWithValue("@DefQty", DefQty)
+                        'cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
+                        'cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
+                        'cmd.Parameters.AddWithValue("@Usr", LoginUser)
+                        'cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
+                        'cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
+                        'cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
+                        'cmd.Parameters.AddWithValue("@Imei", K_exp)
+                        'cmd.Parameters.AddWithValue("@StockName", sName)
+                        '' OUTPUT parameter
+                        'Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 500)
+                        'outMsg.Direction = ParameterDirection.Output
+                        'cmd.Parameters.Add(outMsg)
+                        'If conn.State = ConnectionState.Closed Then conn.Open()
+                        'cmd.ExecuteNonQuery()
+                        'If conn.State = ConnectionState.Open Then conn.Close()
+                        '' String return ကို ထုတ်ယူ
+                        'Dim resultMessage As String = outMsg.Value.ToString()
+                        'MsgBox(resultMessage)
+                        'Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
+                        Dim jsonObjectnew As New JObject()
+                        jsonObjectnew("AID") = AID.ToString
+                        jsonObjectnew("K_Bcode") = K_Bcode.ToString
+                        jsonObjectnew("LoginStore") = LoginStore
+                        jsonObjectnew("K_Store") = K_Store
+
+                        jsonObjectnew("RegKey") = RegKey
+                        jsonObjectnew("DefQty") = DefQty.ToString
+                        jsonObjectnew("K_PPrice") = K_PPrice.ToString
+                        jsonObjectnew("K_exp") = K_exp.ToString
+                        jsonObjectnew("LoginUser") = LoginUser.ToString
+                        jsonObjectnew("Del_Section") = Del_Section.ToString
+                        jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
+                        jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
+
+                        jsonObjectnew("sName") = sName.ToString
+
+
+                        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("RptPro/sp_ReportDeleteUsgDmg", jsonToSendnew)
+                        If responseDictnew.ContainsKey("message") Then MsgBox(responseDictnew("message").ToString)
                         Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
+                        End If
                     End If
-                End If
                 'End If
             End With
             'Next
@@ -2271,20 +2294,39 @@ Public Class UCPosReport
         '        Select Case Top(200) AID, IDate, VNo, Barcode, StockName, Qty, Catg, FrmStore, ToStore, rKey, UName, Remark, ExpDate, PPrice, SubCatg, BrdnName, IMEI, ITime,
         '        PPriceLP, Std_Currency, Currency_Rate, FifoPrice
         'From TblStockTranfer
-        Dim Sq_Tran As String = ""
+        'Dim Sq_Tran As String = ""
+        'If cboStore.Text <> "" Then
+        '    Sq_Tran = Sq_Tran & " and FrmStore = N'" & cboStore.Text & "'"
+        'End If
+        'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,VNo,Barcode,StockName,Catg,ROUND(Qty,5) + ' ' + UName as Qty,
+        '        FrmStore,ToStore,Remark,(Qty * FifoPrice) as Total,FifoPrice From TblStockTranfer  Where rKey = '" & RegKey & "'" & Sq_Tran & getOtherFilter() &
+        '        " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
+        Dim St As String = "All"
+        Dim Search As String = "All"
+        Dim DoType As String = "All"
+        Dim RptType As String = "All"
+
         If cboStore.Text <> "" Then
-            Sq_Tran = Sq_Tran & " and FrmStore = N'" & cboStore.Text & "'"
+            St = cboStore.Text
         End If
-        Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,VNo,Barcode,StockName,Catg,ROUND(Qty,5) + ' ' + UName as Qty,
-                FrmStore,ToStore,Remark,(Qty * FifoPrice) as Total,FifoPrice From TblStockTranfer  Where rKey = '" & RegKey & "'" & Sq_Tran & getOtherFilter() &
-                " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
+        If cboSearch.Text <> "" Then
+            Search = cboSearch.Text
+        End If
+        If cboDoType.Text <> "" Then
+            DoType = cboDoType.Text
+        End If
+        If cboRptType.Text <> "" Then
+            RptType = cboRptType.Text
+        End If
+
         Try 'FifoPrice,PPriceLP,PPrice
             Dim dt As DataTable
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://localhost:5244/api/RptPro/getTranser/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
             With Dgv_Tranfer
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -2329,78 +2371,120 @@ Public Class UCPosReport
         '                         BrdnName, ITime, PPriceLP, FifoPrice, Std_Currency, Currency_Rate
         'FROM            TblUsgDmg
 
-        Dim Sq As String = ""
+        'Dim Sq As String = ""
+        'If cboStore.Text <> "" Then
+        '    Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+        'End If
+        'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,Barcode,StockName,Catg,dQty,Store,
+        '            (Qty * FifoPrice) As Total,FifoPrice,Remark,U_Std,pQty,AID,ISNULL(ExpDate,'') As ExpDate From TblUsgDmg Where U_Std = " & t & " and rKey = '" & RegKey & "'" & Sq & getOtherFilter() &
+        '            " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
+        'Try 'FifoPrice,PPriceLP,PPrice
+        Dim dt As DataTable
+        '    Dim da As SqlDataAdapter
+        '    Dim ds As New DataSet
+        '    da = New SqlDataAdapter(Sq_, conn)
+        '    da.Fill(ds, "E")
+        '    dt = ds.Tables("E")
+        Dim St As String = "All"
+        Dim Search As String = "All"
+        Dim DoType As String = "All"
+        Dim RptType As String = "All"
+
         If cboStore.Text <> "" Then
-            Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+            St = cboStore.Text
         End If
-        Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,Barcode,StockName,Catg,dQty,Store,
-                    (Qty * FifoPrice) As Total,FifoPrice,Remark,U_Std,pQty,AID,ISNULL(ExpDate,'') As ExpDate From TblUsgDmg Where U_Std = " & t & " and rKey = '" & RegKey & "'" & Sq & getOtherFilter() &
-                    " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
-        Try 'FifoPrice,PPriceLP,PPrice
-            Dim dt As DataTable
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
-            With Dgv_DmgUsed
-                .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 14
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "IDate"
-                    .Columns(2).DataPropertyName = "Barcode"
-                    .Columns(3).DataPropertyName = "StockName"
-                    .Columns(4).DataPropertyName = "Catg"
-                    .Columns(5).DataPropertyName = "dQty"
-                    .Columns(6).DataPropertyName = "FifoPrice"
-                    .Columns(7).DataPropertyName = "Total"
-                    .Columns(8).DataPropertyName = "Store"
-                    .Columns(9).DataPropertyName = "Remark"
-                    .Columns(10).DataPropertyName = "U_Std"
-                    .Columns(11).DataPropertyName = "pQty"
-                    .Columns(12).DataPropertyName = "AID"
-                    .Columns(13).DataPropertyName = "ExpDate"
-                    Dim R As DataRow = dt.NewRow
-                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
-                    R("Catg") = "Total"
-                    R("Total") = r2
-                    dt.Rows.Add(R)
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    lblBalanceC.Visible = False
-                    lblCury.Visible = False
-                    lblTotal.Text = Tp(CStr(r2))
-                End If
-            End With
-            Me.Cursor = Cursors.Arrow
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-            Me.Cursor = Cursors.Arrow
-        End Try
+        If cboSearch.Text <> "" Then
+            Search = cboSearch.Text
+        End If
+        If cboDoType.Text <> "" Then
+            DoType = cboDoType.Text
+        End If
+        If cboRptType.Text <> "" Then
+            RptType = cboRptType.Text
+        End If
+
+
+        dt = Api_DtTable("http://localhost:5244/api/RptPro/GetDmgOrUsaged/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
+        With Dgv_DmgUsed
+            .DataSource = Nothing
+            If dt.Rows().Count > 0 Then
+                .AutoGenerateColumns = False
+                .ColumnCount = 14
+                .Columns(0).DataPropertyName = "Row"
+                .Columns(1).DataPropertyName = "IDate"
+                .Columns(2).DataPropertyName = "Barcode"
+                .Columns(3).DataPropertyName = "StockName"
+                .Columns(4).DataPropertyName = "Catg"
+                .Columns(5).DataPropertyName = "dQty"
+                .Columns(6).DataPropertyName = "FifoPrice"
+                .Columns(7).DataPropertyName = "Total"
+                .Columns(8).DataPropertyName = "Store"
+                .Columns(9).DataPropertyName = "Remark"
+                .Columns(10).DataPropertyName = "U_Std"
+                .Columns(11).DataPropertyName = "pQty"
+                .Columns(12).DataPropertyName = "AID"
+                .Columns(13).DataPropertyName = "ExpDate"
+                Dim R As DataRow = dt.NewRow
+                Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                R("Catg") = "Total"
+                R("Total") = r2
+                dt.Rows.Add(R)
+                .DataSource = dt
+                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                lblBalanceC.Visible = False
+                lblCury.Visible = False
+                lblTotal.Text = Tp(CStr(r2))
+            End If
+        End With
+        Me.Cursor = Cursors.Arrow
+        'Catch ex As Exception
+        '    MsgBox("Error: " & ex.Message)
+        '    Me.Cursor = Cursors.Arrow
+        'End Try
         cboDate.SelectedIndex = 0
 
     End Sub
+
     Private Sub getRefund(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
+        Dim St As String = "All"
+        Dim Search As String = "All"
+        Dim DoType As String = "All"
+        Dim RptType As String = "All"
+
         If cboStore.Text <> "" Then
-            Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+            St = cboStore.Text
         End If
-        Dim Sq_ As String = "Select VNo,Catg,Barcode,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,RQty,(RQty * (Price - Discount + Tax)) as Total,Remark" &
-       ",Price from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order by AID"
+        If cboSearch.Text <> "" Then
+            Search = cboSearch.Text
+        End If
+        If cboDoType.Text <> "" Then
+            DoType = cboDoType.Text
+        End If
+        If cboRptType.Text <> "" Then
+            RptType = cboRptType.Text
+        End If
+        ' If cboStore.Text <> "" Then
+        '     Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+        ' End If
+
+        ' Dim Sq_ As String = "Select VNo,Catg,Barcode,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,RQty,(RQty * (Price - Discount + Tax)) as Total,Remark" &
+        '",Price from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order by AID"
+
+
         Try
             Dim dt As DataTable
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://localhost:5244/api/RptPro/getRefund/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
             With Dgv_Refund
                 .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 11
                     .Columns(0).DataPropertyName = "Row"
@@ -2439,29 +2523,49 @@ Public Class UCPosReport
     End Sub
     Private Sub getReturn(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
+        'If cboStore.Text <> "" Then
+        '    Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+        'End If
+        Dim St As String = "All"
+        Dim Search As String = "All"
+        Dim DoType As String = "All"
+        Dim RptType As String = "All"
+        Dim Curr As String = "All"
+
         If cboStore.Text <> "" Then
-            Sq = Sq & " and Store = N'" & cboStore.Text & "'"
+            St = cboStore.Text
         End If
+        If cboSearch.Text <> "" Then
+            Search = cboSearch.Text
+        End If
+        If cboDoType.Text <> "" Then
+            DoType = cboDoType.Text
+        End If
+        If cboRptType.Text <> "" Then
+            RptType = cboRptType.Text
+        End If
+        If Std_Currency <> "" Then
+            Curr = Std_Currency
+        End If
+        'Dim c As String = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'KS' END cy"
+        'Dim b As String = ",CASE WHEN FPrice > 0 THEN (RQty * FPrice)  ELSE (RQty * Price) END Total"
+        'Dim d As String = ",CASE WHEN FPrice > 0 THEN FPrice  ELSE Price END Price"
 
-        Dim c As String = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'KS' END cy"
-        Dim b As String = ",CASE WHEN FPrice > 0 THEN (RQty * FPrice)  ELSE (RQty * Price) END Total"
-        Dim d As String = ",CASE WHEN FPrice > 0 THEN FPrice  ELSE Price END Price"
+        'Dim Sq_ As String = "Select Catg,UName,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,RQty,rRemark" & c & b & d
+        'Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
 
-        Dim Sq_ As String = "Select Catg,UName,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,RQty,rRemark" & c & b & d
-        Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
 
-        ' Dim Sq_ As String = "Select VNo,Catg,Barcode,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,RQty,(RQty * (Price - Discount + Tax)) as Total,Remark" &
-        '",Price from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order by AID"
         Try
             Dim dt As DataTable
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://localhost:5244/api/RptPro/getRefund/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Std_Currency)
             With Dgv_Return
                 .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 12
                     .Columns(0).DataPropertyName = "Row"
