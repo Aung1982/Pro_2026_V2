@@ -48,7 +48,6 @@ Partial Class UCSet_Shop
         Me.ChkConsign = New System.Windows.Forms.CheckBox()
         Me.chkDueDate = New System.Windows.Forms.CheckBox()
         Me.ChkFOC = New System.Windows.Forms.CheckBox()
-        Me.ChkStkAdj = New System.Windows.Forms.CheckBox()
         Me.ChkFOCPurchase = New System.Windows.Forms.CheckBox()
         Me.cboGPCalculate = New System.Windows.Forms.ComboBox()
         Me.Label5 = New System.Windows.Forms.Label()
@@ -399,19 +398,6 @@ Partial Class UCSet_Shop
         Me.ChkFOC.Text = "အရောင်း FOC အသုံးပြုမည်"
         Me.ChkFOC.UseVisualStyleBackColor = True
         '
-        'ChkStkAdj
-        '
-        Me.ChkStkAdj.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.ChkStkAdj.AutoSize = True
-        Me.ChkStkAdj.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkStkAdj.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkStkAdj.Location = New System.Drawing.Point(571, 432)
-        Me.ChkStkAdj.Name = "ChkStkAdj"
-        Me.ChkStkAdj.Size = New System.Drawing.Size(309, 30)
-        Me.ChkStkAdj.TabIndex = 3513
-        Me.ChkStkAdj.Text = "အရေအတွက်ညှိသည့် Function ကို အသုံးပြုမည်"
-        Me.ChkStkAdj.UseVisualStyleBackColor = True
-        '
         'ChkFOCPurchase
         '
         Me.ChkFOCPurchase.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -461,7 +447,6 @@ Partial Class UCSet_Shop
         Me.Controls.Add(Me.cboGPCalculate)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.ChkFOCPurchase)
-        Me.Controls.Add(Me.ChkStkAdj)
         Me.Controls.Add(Me.ChkFOC)
         Me.Controls.Add(Me.chkDueDate)
         Me.Controls.Add(Me.ChkConsign)
@@ -529,7 +514,6 @@ Partial Class UCSet_Shop
     Friend WithEvents ChkConsign As CheckBox
     Friend WithEvents chkDueDate As CheckBox
     Friend WithEvents ChkFOC As CheckBox
-    Friend WithEvents ChkStkAdj As CheckBox
     Friend WithEvents ChkFOCPurchase As CheckBox
     Friend WithEvents cboGPCalculate As ComboBox
     Friend WithEvents Label5 As Label

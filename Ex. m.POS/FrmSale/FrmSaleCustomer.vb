@@ -3,7 +3,7 @@
 Public Class FrmSaleCustomer
     Private _toolTip As New ToolTip()
     Dim UC_Sale As UCSale = New UCSale
-    Dim UC_ShopClose As UCCloseShop = New UCCloseShop
+    'Dim UC_ShopClose As UCCloseShop = New UCCloseShop
     Private isDisKDownAmt As Double
     Private isDiscountKDownAmt As Double
     Dim town_ As String
@@ -341,7 +341,8 @@ Public Class FrmSaleCustomer
             Select Case result
                 Case DialogResult.Yes
                     Intr_Condi = False
-                    UC_ShopClose.Close_ShopFunction()
+                    End
+                    'UC_ShopClose.Close_ShopFunction()
                 Case DialogResult.No
                     Exit Sub
             End Select

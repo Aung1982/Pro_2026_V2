@@ -1,15 +1,12 @@
 ﻿
-Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.IO.Ports
-Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
 
 Public Class UCSale
     Public Shared dt_Src As DataTable = New DataTable()
     Public Shared dt_TSUPrice As DataTable = New DataTable()
     Dim tmpDt_ExpDt As New DataTable
-    Dim UC_ShopClose As UCCloseShop = New UCCloseShop
     Public Shared U As UCSale
     Public Shared SDgv, Dgv_Upper As DataGridView
     Dim StockCur_Std As Integer
@@ -45,15 +42,10 @@ Public Class UCSale
     Public Shared Sale_Dis_ As Double = 0
     Public Shared Sale_Tax_ As Double = 0
     Public Shared Sale_Foc_ As Double = 0
-    Private client As SignalRClient
+
     Public Sub New()
         InitializeComponent()
         U = Me
-        client = New SignalRClient()
-
-        Task.Run(Async Function()
-                     Await client.InitConnection(RegAcNo)
-                 End Function)
     End Sub
 
     Private Sub DgvDesign(ByVal dgv As DataGridView)
@@ -128,7 +120,7 @@ Public Class UCSale
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
+        da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("SName") = ""
@@ -562,7 +554,7 @@ Public Class UCSale
                         Dim ds As New DataSet
                         Dim da As SQLiteDataAdapter
                         da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
-                            da.Fill(ds, "E")
+                        da.Fill(ds, "E")
                         If ds.Tables("E").Rows.Count > 0 Then
                             CName = ds.Tables("E").Rows(0).Item("CName").ToString
                         End If
@@ -589,7 +581,7 @@ Public Class UCSale
                         Dim ds As New DataSet
                         Dim da As SQLiteDataAdapter
                         da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
-                            da.Fill(ds, "E")
+                        da.Fill(ds, "E")
                         If ds.Tables("E").Rows.Count > 0 Then
                             CName = ds.Tables("E").Rows(0).Item("CName").ToString
                         End If
@@ -1127,7 +1119,6 @@ Public Class UCSale
         '    da = New SQLiteDataAdapter(sq, con_off)
         '    da.Fill(dsExp, "A")
         'Else
-
         '   Dim MyNew As String = "SELECT CONVERT(VARCHAR(10), S.ExpDate, 103) AS expDate,SUM(S.Qty) AS Qty,MAX(D.sUName) AS sUName,'' AS uSaleUnit" &
         '       " From TblPurchasePrice AS S LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.Store = D.Store  AND S.rKey = D.rKey " &
         '" Where S.SName = N'" & txtBcodeEnt.Text & "' and S.Store = N'" & LoginStore & "' and S.rKey = '" & RegKey & "' and S.ExpDate IS NOT NULL group by S.expDate,S.SName"
@@ -1338,7 +1329,7 @@ Public Class UCSale
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select  CName,PhNo,Address,Town,Division From TblCProfile  Where AID = '" & CustID & "' LIMIT 1", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
@@ -2156,7 +2147,8 @@ Public Class UCSale
                 Select Case result
                     Case DialogResult.Yes
                         Intr_Condi = False
-                        UC_ShopClose.Close_ShopFunction()
+                        End
+                        'UC_ShopClose.Close_ShopFunction()
                     Case DialogResult.No
                         Exit Sub
                 End Select
@@ -2467,7 +2459,7 @@ Public Class UCSale
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select * From TblStock Where " & v1 & " LIMIT 100", con_off)
-                da.Fill(ds, "A")
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView2.Rows.Add()

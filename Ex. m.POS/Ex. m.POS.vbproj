@@ -997,12 +997,6 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSFType\Mod_OfflineReg.vb" />
-    <Compile Include="frmShop\FrmCashierPwd.Designer.vb">
-      <DependentUpon>FrmCashierPwd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\FrmCashierPwd.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmShop\FrmChangeAccPwd.Designer.vb">
       <DependentUpon>FrmChangeAccPwd.vb</DependentUpon>
     </Compile>
@@ -1212,30 +1206,6 @@
     </Compile>
     <Compile Include="frmShop\FrmSyncDatabase.vb">
       <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmShop\UCChat.Designer.vb">
-      <DependentUpon>UCChat.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\UCChat.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmShop\UCCloseShop.Designer.vb">
-      <DependentUpon>UCCloseShop.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\UCCloseShop.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmShop\UCNoti.Designer.vb">
-      <DependentUpon>UCNoti.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\UCNoti.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmShop\UCNotification.Designer.vb">
-      <DependentUpon>UCNotification.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\UCNotification.vb">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmShop\UCShop.Designer.vb">
       <DependentUpon>UCShop.vb</DependentUpon>
@@ -1702,9 +1672,6 @@
     <EmbeddedResource Include="frmSFType\FrmSFType.resx">
       <DependentUpon>FrmSFType.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\FrmCashierPwd.resx">
-      <DependentUpon>FrmCashierPwd.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmChangeAccPwd.resx">
       <DependentUpon>FrmChangeAccPwd.vb</DependentUpon>
     </EmbeddedResource>
@@ -1812,18 +1779,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmSyncDatabase.resx">
       <DependentUpon>FrmSyncDatabase.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\UCChat.resx">
-      <DependentUpon>UCChat.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\UCCloseShop.resx">
-      <DependentUpon>UCCloseShop.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\UCNoti.resx">
-      <DependentUpon>UCNoti.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\UCNotification.resx">
-      <DependentUpon>UCNotification.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\UCShop.resx">
       <DependentUpon>UCShop.vb</DependentUpon>

@@ -678,27 +678,27 @@ Module ConnModules
         End Try
     End Function
 
-    Public Function UpdCurrentStock_Stj_StoProc(ByVal Store_ As String, ByVal bCode As String) As Boolean
-        Try
-            Dim com As SqlCommand = New SqlCommand("UpdCurrentStock_Stj", conn)
-            com.CommandType = CommandType.StoredProcedure
-            com.Parameters.AddWithValue("@Store", Store_)
-            com.Parameters.AddWithValue("@Barcode", bCode)
-            com.Parameters.AddWithValue("@RegKey", RegKey)
-            com.Parameters.AddWithValue("@StAdj", St_StockAdj)
-            If conn.State = ConnectionState.Closed Then conn.Open()
-            com.ExecuteNonQuery()
-            If conn.State = ConnectionState.Open Then conn.Close()
-            'If returnValue.Value = 0 Then
-            Return True
-            'Else
-            '    Return False
-            'End If
-        Catch __unusedException1__ As Exception
-            If conn.State = ConnectionState.Open Then conn.Close()
-            Return False
-        End Try
-    End Function
+    'Public Function UpdCurrentStock_Stj_StoProc(ByVal Store_ As String, ByVal bCode As String) As Boolean
+    '    Try
+    '        Dim com As SqlCommand = New SqlCommand("UpdCurrentStock_Stj", conn)
+    '        com.CommandType = CommandType.StoredProcedure
+    '        com.Parameters.AddWithValue("@Store", Store_)
+    '        com.Parameters.AddWithValue("@Barcode", bCode)
+    '        com.Parameters.AddWithValue("@RegKey", RegKey)
+    '        com.Parameters.AddWithValue("@StAdj", St_StockAdj)
+    '        If conn.State = ConnectionState.Closed Then conn.Open()
+    '        com.ExecuteNonQuery()
+    '        If conn.State = ConnectionState.Open Then conn.Close()
+    '        'If returnValue.Value = 0 Then
+    '        Return True
+    '        'Else
+    '        '    Return False
+    '        'End If
+    '    Catch __unusedException1__ As Exception
+    '        If conn.State = ConnectionState.Open Then conn.Close()
+    '        Return False
+    '    End Try
+    'End Function
     Public Function sp_ReportSaleBsetSelling_dt(ByVal sDt As String, ByVal eDt As String, ByVal p As Integer, ByVal st As String) As DataTable
         Try
             Dim cmd As SqlCommand = New SqlCommand("sp_ReportSaleBsetSelling", conn)
