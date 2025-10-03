@@ -115,7 +115,7 @@ Module Global_Function
 
     Public St_GpCalculationType As Integer
     Public St_NumSalePrice As Integer
-    Public St_StockAdj As Integer
+    'Public St_StockAdj As Integer
     Public St_AppRegDate As Date
 
     Public is_SalePPrice As Boolean
@@ -509,13 +509,13 @@ Module Global_Function
         Dim M_ As String = ""
         If aid_ = 0 Then
             M_ = "INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
-        "St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_GpCalculationType) values ('" &
+        "St_SalePPrice,St_StockQtyNoSale,rKey,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_GpCalculationType) values ('" &
        Std_Currency & "','" & St_NumSalePrice & "','" & rv(is_SaleInDis) & "','" & rv(is_SalePPrice) & "','" & rv(is_StockQtyNoSale) & "','" &
-        rv(St_StockAdj) & "','" & rv(is_Delivery) & "','" & rv(is_ExpiredUsed) & "','" & rv(is_ImeiUsed) & "','" & rv(is_Consigment) & "','" & rv(is_SaleDueDate) & "','" &
+    rv(is_Delivery) & "','" & rv(is_ExpiredUsed) & "','" & rv(is_ImeiUsed) & "','" & rv(is_Consigment) & "','" & rv(is_SaleDueDate) & "','" &
         rv(is_SaleFocUsed) & "','" & rv(is_TaxInclude) & "','" & get_TaxPer & "','" & St_GpCalculationType & "');"
         Else
             M_ = " Update TblAppSett Set Currency = '" & Std_Currency & "',NumSale = '" & St_NumSalePrice & "',St_SaleInDis = '" & rv(is_SaleInDis) & "',St_SalePPrice = '" & rv(is_SalePPrice) &
-        "',St_StockQtyNoSale = '" & rv(is_StockQtyNoSale) & "',St_StockAdj = '" & rv(St_StockAdj) & "',St_Delivery = '" & rv(is_Delivery) & "',St_ExpiredUsed = '" & rv(is_ExpiredUsed) &
+        "',St_StockQtyNoSale = '" & rv(is_StockQtyNoSale) & "',St_Delivery = '" & rv(is_Delivery) & "',St_ExpiredUsed = '" & rv(is_ExpiredUsed) &
         "',St_ImeiUsed = '" & rv(is_ImeiUsed) & "',St_Consigment = '" & rv(is_Consigment) & "',St_SaleDueDate = '" & rv(is_SaleDueDate) & "',St_SaleFocUsed = '" & rv(is_SaleFocUsed) &
         "',St_TaxInclude = '" & rv(is_TaxInclude) & "',get_TaxPer = '" & get_TaxPer & "',St_GpCalculationType = '" & St_GpCalculationType & "' Where AID = '" & aid_ & "';"
         End If
@@ -548,7 +548,7 @@ Module Global_Function
             is_SaleInDis = wr(dt.Rows(0).Item("St_SaleInDis"))
             is_SalePPrice = wr(dt.Rows(0).Item("St_SalePPrice"))
             is_StockQtyNoSale = wr(dt.Rows(0).Item("St_StockQtyNoSale"))
-            St_StockAdj = wr(dt.Rows(0).Item("St_StockAdj"))
+            'St_StockAdj = wr(dt.Rows(0).Item("St_StockAdj"))
             is_ExpiredUsed = wr(dt.Rows(0).Item("St_ExpiredUsed"))
             is_ImeiUsed = wr(dt.Rows(0).Item("St_ImeiUsed"))
             is_Consigment = wr(dt.Rows(0).Item("St_Consigment"))
@@ -563,7 +563,7 @@ Module Global_Function
             St_NumSalePrice = 2
             is_SalePPrice = False
             is_StockQtyNoSale = False
-            St_StockAdj = False
+            ' St_StockAdj = False
             is_ExpiredUsed = False
             is_ImeiUsed = False
             is_Consigment = False
@@ -597,7 +597,7 @@ Module Global_Function
                 is_SaleInDis = wr(dt.Rows(0).Item("St_SaleInDis"))
                 is_SalePPrice = wr(dt.Rows(0).Item("St_SalePPrice"))
                 is_StockQtyNoSale = wr(dt.Rows(0).Item("St_StockQtyNoSale"))
-                St_StockAdj = wr(dt.Rows(0).Item("St_StockAdj"))
+                'St_StockAdj = wr(dt.Rows(0).Item("St_StockAdj"))
                 is_ExpiredUsed = wr(dt.Rows(0).Item("St_ExpiredUsed"))
                 is_ImeiUsed = wr(dt.Rows(0).Item("St_ImeiUsed"))
                 is_Consigment = wr(dt.Rows(0).Item("St_Consigment"))
@@ -614,7 +614,7 @@ Module Global_Function
                 is_SaleInDis = False
                 is_SalePPrice = False
                 is_StockQtyNoSale = False
-                St_StockAdj = False
+                'St_StockAdj = False
                 is_ExpiredUsed = False
                 is_ImeiUsed = False
                 is_Consigment = False

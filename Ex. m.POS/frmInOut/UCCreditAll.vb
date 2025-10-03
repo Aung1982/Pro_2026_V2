@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 
+
 Public Class UCCreditAll
     Public Shared U As UCCreditAll
     Public Shared Dgv_Sup As DataGridView
@@ -8,6 +9,7 @@ Public Class UCCreditAll
     Public Shared DGV_Cust As DataGridView
     Public Shared DGV_Oth As DataGridView
     Public Shared Dgv_ByOneSup As DataGridView
+    Public Shared DGV_DueDate As DataGridView
     Dim isAllFilter As Boolean
     Dim pAID As Integer
     Public Sub New()
@@ -18,6 +20,7 @@ Public Class UCCreditAll
         isAllFilter = False
         pAID = 0
 
+        DGV_DueDate.Visible = False
         Dgv_ByOneSup.Visible = False
         DGV_Oth.Visible = False
         DGV_Cust.Visible = False
@@ -65,6 +68,11 @@ Public Class UCCreditAll
         DesignDGV(DGVCust)
         DesignDGV(DGVOth)
         DesignDGV(DgvByOneSup)
+        DesignDGV(DGVDueDate)
+
+        DGVDueDate.Location = New Point(1, 65)
+        DGVDueDate.Width = 1091
+        DGVDueDate.Height = 547
 
         DgvByOneSup.Location = New Point(1, 65)
         DgvByOneSup.Width = 1091
@@ -86,6 +94,7 @@ Public Class UCCreditAll
         DGVCust.Width = 1091
         DGVCust.Height = 547
 
+        DGV_DueDate = Me.DGVDueDate
         Dgv_Sup = Me.DGVSup
         Dgv_ByOne = Me.DgvByOne
         DGV_Cust = Me.DGVCust
@@ -94,20 +103,96 @@ Public Class UCCreditAll
         pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
     End Sub
     Private Sub UIbyOneOrAll(ByVal v As Boolean)
-        ' cboSearchType.Visible = True
         pnlAllSC.Visible = False
-        'txtFindBySelect.Visible = True
         txtSDate.Visible = v
         PictureBox4.Visible = v
         txtEDate.Visible = v
         PictureBox3.Visible = v
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If cboAllorByOne.Text = "တစ်ဦးချင်း" Then
-            FindByOne()
-        Else
-            FindByAll()
-        End If
+        Select Case cboAllorByOne.Text
+            Case "အားလုံး"
+                FindByAll()
+            Case "တစ်ဦးချင်း"
+                FindByOne()
+            Case "By Due Date"
+                FindByDueDate()
+        End Select
+
+        'If cboAllorByOne.Text = "တစ်ဦးချင်း" Then
+        'Else
+        'End If
+    End Sub
+    Private Sub FindByDueDate()
+        Try
+            Dim byOne As String = ""
+            If pAID > 0 Then byOne = " S.CID = '" & pAID & "'"
+            Dim dt As DataTable
+            'dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/PaidByVouchercusp/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & stde & "/" & etde & "/" & FindType & "/" & findString_Deli)
+
+            Dim New_ As String = "SELECT   CONVERT(VARCHAR(10), MIN(S.dueDay), 103) AS dueDay,CONVERT(VARCHAR(10), MIN(S.IDate), 103) AS IDate,MIN(S.Store) AS Store,C.CName,Dp.DName,ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,S.VNo, 
+        S.DliAID,S.DMenAID,S.CID,SUM(S.Qty) As Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)),2) as Total,SUM(S.pQty) As pQty,ROUND(SUM(S.Qty * S.Discount),2) as DisTotal,
+        ROUND(SUM(S.Qty * S.Tax),2) as TaxTotal,SUM(S.VrPaid) as paidAmt,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)) - SUM(S.VrPaid),2) as BlcAmt,
+        MAX(S.AID) as MaxAID FROM TblSale S LEFT JOIN TblCProfile C ON C.AID = S.CID AND C.rKey = '" & RegKey & "' LEFT JOIN TblDProfile Dp ON Dp.AID = S.DliAID AND Dp.rKey = '" & RegKey & "'
+        WHERE S.rKey = '" & RegKey & "' AND dueDay <= '" & Today.ToString("yyyy-MM-dd") & "'" & byOne & " AND S.Qty <> 0  AND S.DliCashType != N'COD'  AND S.CID > 0  AND S.isCrdSale = 1  GROUP BY  S.VNo,S.CID,S.DliAID,S.DMenAID, C.CName, Dp.DName
+        ORDER BY   MaxAID ASC;"
+
+            Dim da As SqlDataAdapter
+            Dim ds As New DataSet
+            da = New SqlDataAdapter(New_, conn)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            With DGV_DueDate
+                .Visible = True
+                .DataSource = Nothing
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 15
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "CName"
+                    .Columns(4).DataPropertyName = "Qty"
+                    .Columns(5).DataPropertyName = "DisTotal"
+                    .Columns(6).DataPropertyName = "Total"
+                    .Columns(7).DataPropertyName = "paidAmt"
+                    .Columns(8).DataPropertyName = "BlcAmt"
+                    .Columns(9).DataPropertyName = "Store"
+                    .Columns(10).DataPropertyName = "CID"
+                    .Columns(11).DataPropertyName = "DName"
+                    .Columns(12).DataPropertyName = "DliAID"
+                    .Columns(13).DataPropertyName = "DMenAID"
+                    .Columns(14).DataPropertyName = "pQty"
+
+                    Dim R As DataRow = dt.NewRow
+                    'Dim r1 As Double = dt.Compute("SUM(Qty)", "")
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
+                    Dim r30 As Double = dt.Compute("SUM(TaxTotal)", "")
+                    Dim r4 As Double = dt.Compute("SUM(paidAmt)", "")
+                    Dim r5 As Double = dt.Compute("SUM(BlcAmt)", "")
+                    R("VNo") = "Total"
+                    'R("Qty") = r1
+                    R("Total") = r2
+                    R("DisTotal") = r3
+                    R("paidAmt") = r4
+                    R("BlcAmt") = r5
+                    dt.Rows.Add(R)
+
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    .Columns(5).Visible = False
+                    'lbl_YaAmt.Text = Tp(CStr(r2))
+                    'lblTotal.Text = Tp(CStr(r2))
+                End If
+            End With
+            Me.Cursor = Cursors.Arrow
+            'PnlSupCust.Visible = False
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
     End Sub
     Private Sub FindByAll()
         Select Case cboRptType.Text
@@ -122,11 +207,7 @@ Public Class UCCreditAll
             MsgBox("Find User First!")
             Exit Sub
         End If
-        'Select Case cboRptType.Text
-        '    Case "Customer", "Deli", "Other"
         Find_CustDeli_ByOne()
-        '    Case "Supplier"
-        'End Select
     End Sub
     Private Sub Find_CustDeli_ByOne()
         Dim dt As DataTable
@@ -243,24 +324,39 @@ Public Class UCCreditAll
 
     End Sub
     Private Sub cboAllorByOne_DropDownClosed(sender As Object, e As EventArgs) Handles cboAllorByOne.DropDownClosed
-        If cboAllorByOne.Text = "အားလုံး" Then
-            UIbyOneOrAll(False)
-            Dgv_ByOne.Visible = False
-            If cboRptType.Text = "Supplier" Then
-                Dgv_Sup.Visible = True
+        '        cboAllorByOne.Items.Add("By Due Date")
+        Select Case cboAllorByOne.Text
+            Case "အားလုံး"
+                UIbyOneOrAll(False)
+                Dgv_ByOne.Visible = False
+                DGV_DueDate.Visible = False
+                If cboRptType.Text = "Supplier" Then
+                    Dgv_Sup.Visible = True
+                    DGV_Cust.Visible = False
+                Else
+                    DGV_Cust.Visible = True
+                    Dgv_Sup.Visible = False
+                End If
+            Case "တစ်ဦးချင်း"
+                UIbyOneOrAll(True)
+                DGV_DueDate.Visible = False
                 DGV_Cust.Visible = False
-            Else
-                DGV_Cust.Visible = True
                 Dgv_Sup.Visible = False
-            End If
-        Else
-            UIbyOneOrAll(True)
-            DGV_Cust.Visible = False
-            Dgv_Sup.Visible = False
-            DGV_Oth.Visible = False
-            Dgv_ByOne.Visible = True
-            Dgv_ByOneSup.Visible = True
-        End If
+                DGV_Oth.Visible = False
+                Dgv_ByOne.Visible = True
+                Dgv_ByOneSup.Visible = True
+            Case "By Due Date"
+                UIbyOneOrAll(False)
+                DGV_DueDate.Visible = True
+                DGV_Cust.Visible = False
+                Dgv_Sup.Visible = False
+                DGV_Oth.Visible = False
+                Dgv_ByOne.Visible = False
+                Dgv_ByOneSup.Visible = False
+        End Select
+        'If cboAllorByOne.Text = "အားလုံး" Then
+        'Else
+        'End If
         cboSearchType.SelectedIndex = 0
         txtFindBySelect.Text = ""
     End Sub
@@ -579,7 +675,7 @@ Public Class UCCreditAll
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(v1, con_off)
-                da.Fill(ds, "A")
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView1.Rows.Add()
@@ -605,8 +701,8 @@ Public Class UCCreditAll
             ds = New DataSet()
             Dim sq As String = "Select  AID,SName,PhNo,Address From TblSProfile Where " & clm & " Like '" & v1 & "%' LIMIT 100"
             Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(sq, con_off)
-                da.Fill(ds, "A")
+            da = New SQLiteDataAdapter(sq, con_off)
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 For i As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView1.Rows.Add()
@@ -624,7 +720,18 @@ Public Class UCCreditAll
             MsgBox("Error : " & ex.Message)
         End Try
     End Sub
-
+    Private Sub AddDueDate()
+        cboAllorByOne.Items.Clear()
+        cboAllorByOne.Items.Add("တစ်ဦးချင်း")
+        cboAllorByOne.Items.Add("အားလုံး")
+        cboAllorByOne.Items.Add("By Due Date")
+    End Sub
+    Private Sub Normal()
+        cboAllorByOne.Items.Clear()
+        cboAllorByOne.Items.Add("တစ်ဦးချင်း")
+        cboAllorByOne.Items.Add("အားလုံး")
+        cboAllorByOne.Items.Add("By Due Date")
+    End Sub
     Private Sub cboRptType_DropDownClosed(sender As Object, e As EventArgs) Handles cboRptType.DropDownClosed
         Select Case cboRptType.Text
             Case "Customer"
@@ -633,18 +740,21 @@ Public Class UCCreditAll
                 DGV_Oth.Visible = False
                 Dgv_ByOneSup.Visible = False
                 AddComboTwn()
+                AddDueDate()
             Case "Supplier"
                 AddComboTwn()
                 Dgv_Sup.Visible = True
                 DGV_Cust.Visible = False
                 DGV_Oth.Visible = False
                 Dgv_ByOneSup.Visible = False
+                Normal()
             Case "Deli", "Other"
                 AddCombo()
                 DGV_Cust.Visible = True
                 Dgv_Sup.Visible = False
                 DGV_Oth.Visible = False
                 Dgv_ByOneSup.Visible = False
+                Normal()
         End Select
     End Sub
 End Class

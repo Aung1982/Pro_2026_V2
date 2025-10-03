@@ -1,16 +1,10 @@
-﻿Imports System.Data.SqlClient
-Imports System.Management
-Imports System.IO
+﻿Imports System.IO
 Imports System.Data.SQLite
-Imports System.Net
 Imports System.ComponentModel
-Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar
+
 
 Public Class UCShop
     Public Shared U As UCShop
-    Public Shared lbl_NotiPlus As Label
-
-    Dim UC_Notif As UCNotification = New UCNotification
     Dim UC_ShopOut As UCShopOut = New UCShopOut
     Public Shared cbo_CashAc As ComboBox
     Public Shared Ctr_Closing As DataTable = New DataTable()
@@ -96,8 +90,6 @@ Public Class UCShop
         Load_User()
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
-
-        lbl_NotiPlus = Me.lblNotiPlus
         cbo_CashAc = Me.cboCashAccount
         pnlLogInSuccess = Me.Panel2
         AddHandler cbo_CashAc.TextChanged, AddressOf cboCounter_TextChanged
@@ -123,7 +115,6 @@ Public Class UCShop
             pnlLogInSuccess.BackgroundImage = img_LoginFinish
             pnlLogInSuccess.Enabled = False
         End If
-        lbl_NotiPlus.Text = ""
     End Sub
     'Private Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
     '    Try
@@ -149,8 +140,8 @@ Public Class UCShop
         ds = New DataSet()
 
         Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select UserName From TblLogin", con_off)
-            da.Fill(ds, "A")
+        da = New SQLiteDataAdapter("Select UserName From TblLogin", con_off)
+        da.Fill(ds, "A")
 
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UserName") = ""
@@ -205,7 +196,7 @@ Public Class UCShop
             OnlineCLoginNotOpening()
             'OnlineCLogin()
         Else
-            OfflineCLogin()
+            'OfflineCLogin()
         End If
         'If LoginAdmin = True Then
         '    Form1.BtnExit.Text = "Exit"
@@ -339,12 +330,10 @@ Public Class UCShop
             Dim Adjday_ As Integer = dt.Rows(0).Item("AdjDay")
             Dim curDay As Integer = Today.Day
             If (Adjday_ = curDay) Then isStockAdjFinish = True
-
             LoginStVrNo = ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
             SrvDate = dt.Rows(0).Item("FormattedDateTime").ToString
         Else
             Dim Get_() As String
-
             Get_ = GetData2valFromApi("http://150.95.89.109:8090/api/Shop/OnlineCLoginNotOpening2val/" & RegKey & "/" & cboStore.Text)
             'Get_ = GetString_to_2Val("Select Top(1) FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" &
             '                         RegKey & "' and Store = N'" & cboStore.Text & "'")
@@ -409,48 +398,48 @@ Public Class UCShop
     '        End If
     '    End If
     'End Sub
-    Private Sub OfflineCLogin()
-        'Dim OAmt As Double = ChangeNumber(txtOpAmt.Text)
-        Dim St_Sql As String = "Select StoreStd,StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
-        Dim ds As New DataSet
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter(St_Sql, con_off)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            If ds.Tables("E").Rows(0).Item("StoreStd") = 0 Then
-                With FrmCashierPwd
-                    .St_ = cboStore.Text
-                    .CashAc_ = cbo_CashAc.Text
-                    .Usr_ = CboUName.Text
-                    '.Ctr_Amt = OAmt
-                    .ShowDialog()
-                    txtSDate.Text = LoginDate
-                    If .loginStd = True Then
-                        ' CtAmtSet() CashAccount အတွက် စဉ်စားရန်
-                    End If
-                End With
-            Else
-                With FrmCPwd
-                    txtSDate.Text = LoginDate
-                    LoginDate = ds.Tables("E").Rows(0).Item("StoreDate")
-                    LoginStVrNo = ds.Tables("E").Rows(0).Item("StartVrNo").ToString
-                    .St_ = cboStore.Text
-                    .CashAc_ = cbo_CashAc.Text
-                    .Usr_ = CboUName.Text
-                    '.Ctr_Amt = OAmt
-                    .ShowDialog()
-                    pnlLogInSuccess.BackgroundImage = img_LoginFinish
-                    pnlLogInSuccess.Visible = True
-                    txtSDate.Text = LoginDate
-                    If .loginStd = True Then
-                        'CtAmtSet() CashAccount အတွက် စဉ်စားရန်
-                    End If
-                End With
-            End If
-        Else
-            MsgBox("Empty store!")
-        End If
-    End Sub
+    'Private Sub OfflineCLogin()
+    '    'Dim OAmt As Double = ChangeNumber(txtOpAmt.Text)
+    '    Dim St_Sql As String = "Select StoreStd,StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
+    '    Dim ds As New DataSet
+    '    Dim da As SQLiteDataAdapter
+    '    da = New SQLiteDataAdapter(St_Sql, con_off)
+    '    da.Fill(ds, "E")
+    '    If ds.Tables("E").Rows.Count > 0 Then
+    '        If ds.Tables("E").Rows(0).Item("StoreStd") = 0 Then
+    '            With FrmCashierPwd
+    '                .St_ = cboStore.Text
+    '                .CashAc_ = cbo_CashAc.Text
+    '                .Usr_ = CboUName.Text
+    '                '.Ctr_Amt = OAmt
+    '                .ShowDialog()
+    '                txtSDate.Text = LoginDate
+    '                If .loginStd = True Then
+    '                    ' CtAmtSet() CashAccount အတွက် စဉ်စားရန်
+    '                End If
+    '            End With
+    '        Else
+    '            With FrmCPwd
+    '                txtSDate.Text = LoginDate
+    '                LoginDate = ds.Tables("E").Rows(0).Item("StoreDate")
+    '                LoginStVrNo = ds.Tables("E").Rows(0).Item("StartVrNo").ToString
+    '                .St_ = cboStore.Text
+    '                .CashAc_ = cbo_CashAc.Text
+    '                .Usr_ = CboUName.Text
+    '                '.Ctr_Amt = OAmt
+    '                .ShowDialog()
+    '                pnlLogInSuccess.BackgroundImage = img_LoginFinish
+    '                pnlLogInSuccess.Visible = True
+    '                txtSDate.Text = LoginDate
+    '                If .loginStd = True Then
+    '                    'CtAmtSet() CashAccount အတွက် စဉ်စားရန်
+    '                End If
+    '            End With
+    '        End If
+    '    Else
+    '        MsgBox("Empty store!")
+    '    End If
+    'End Sub
 
     Private Sub btnChat_Click(sender As Object, e As EventArgs)
 
@@ -482,26 +471,6 @@ Public Class UCShop
         Ctr_Closing = Prv_ClosingAmt()
     End Sub
 
-    Private Sub btnInfo_Click(sender As Object, e As EventArgs) Handles btnNoti.Click
-        If SrvLogin = False Then
-            If Intr_Condi = False Then
-                MsgBox(lan_InvOffUsed)
-                Exit Sub
-            End If
-            Dim ChkInt As String = ChkLoginUserStd()
-            If ChkInt <> "" Then
-                MsgBox(ChkInt)
-                End
-            End If
-        End If
-        If LoginStore = "" Then
-            MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Exit Sub
-            End
-        End If
-        UC_Notif.InClr()
-        Form1.UCFormPanel(UC_Notif, Form1.Panel_Main)
-    End Sub
 
     Private Sub btnStarting_Click(sender As Object, e As EventArgs) Handles btnStarting.Click
         With FrmStartAppUsing

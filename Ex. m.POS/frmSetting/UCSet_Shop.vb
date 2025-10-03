@@ -2,7 +2,7 @@
 Public Class UCSet_Shop
     Public Shared U As UCSet_Shop
 
-    Dim St_SaleD, SalePPrice, StockPM, St_StkAdj, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc As Boolean
+    Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc As Boolean
     Dim St_NumSP, St_Gp As Integer
     Dim cury_ As String
     Public Sub New()
@@ -21,7 +21,7 @@ Public Class UCSet_Shop
         St_SaleD = is_SaleInDis
         SalePPrice = is_SalePPrice
         StockPM = is_StockQtyNoSale
-        St_StkAdj = St_StockAdj
+        'St_StkAdj = St_StockAdj
         is_Expired = is_ExpiredUsed
         is_Imei = is_ImeiUsed
         is_Consig = is_Consigment
@@ -34,11 +34,7 @@ Public Class UCSet_Shop
         chkDis.Checked = is_SaleInDis
         chkSalePPrice.Checked = is_SalePPrice
         chkStockPM.Checked = is_StockQtyNoSale
-        If St_StockAdj = 1 Then
-            ChkStkAdj.Checked = True
-        Else
-            ChkStkAdj.Checked = False
-        End If
+
         chkExpDate.Checked = is_ExpiredUsed
         chkIMEI.Checked = is_ImeiUsed
         ChkConsign.Checked = is_Consigment
@@ -120,15 +116,6 @@ Public Class UCSet_Shop
                 lg = lg & "stock လက်ကျန်မရှိပဲ အနုတ် (-) ဖြင့်ရောင်းခွင့်ပြုမည် (On),"
             Else
                 lg = lg & "stock လက်ကျန်မရှိပဲ အနုတ် (-) ဖြင့်ရောင်းခွင့်ပြုမည် (Off),"
-            End If
-        End If
-
-        St_StkAdj = chkStockPM.Checked
-        If St_StkAdj <> St_StockAdj Then
-            If chkStockPM.Checked = True Then
-                lg = lg & "အရေအတွက်ညှိသည့် Function ကို အသုံးပြုမည် (On),"
-            Else
-                lg = lg & "အရေအတွက်ညှိသည့် Function ကို အသုံးပြုမည် (Off),"
             End If
         End If
 
@@ -234,12 +221,12 @@ Public Class UCSet_Shop
         Dim M_ As String = ""
         M_ = M_ & "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett" &
         " WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
-        "St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate," &
+        "St_SalePPrice,St_StockQtyNoSale,rKey,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate," &
         "St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_PurchaseFocUsed,St_GpCalculationType) values (N'" & cboCurrency.Text & "','" & St_NumSP & "','" & rv(St_SaleD) & "','" &
-        rv(SalePPrice) & "','" & rv(StockPM) & "','" & RegKey & "','" & rv(St_StkAdj) & "','" & rv(is_Deli) & "','" & rv(is_Expired) & "','" & rv(is_Imei) & "','" &
+        rv(SalePPrice) & "','" & rv(StockPM) & "','" & RegKey & "','" & rv(is_Deli) & "','" & rv(is_Expired) & "','" & rv(is_Imei) & "','" &
         rv(is_Consig) & "','" & rv(is_SaleDuDt) & "','" & rv(is_SaleFoc) & "','" & rv(is_Tax) & "','" & tx & "','" & rv(is_PurchaseFoc) & "','" & St_Gp &
         "') End ELSE Update TblAppSett Set Currency = N'" & cboCurrency.Text & "',NumSale = '" & St_NumSP & "',St_SaleInDis = '" & rv(St_SaleD) & "',St_SalePPrice = '" & rv(SalePPrice) &
-        "',St_StockQtyNoSale = '" & rv(StockPM) & "',St_StockAdj = '" & rv(St_StkAdj) & "',St_Delivery = '" & rv(is_Deli) & "',St_ExpiredUsed = '" & rv(is_Expired) &
+        "',St_StockQtyNoSale = '" & rv(StockPM) & "',St_Delivery = '" & rv(is_Deli) & "',St_ExpiredUsed = '" & rv(is_Expired) &
         "',St_ImeiUsed = '" & rv(is_Imei) & "',St_Consigment = '" & rv(is_Consig) & "',St_SaleDueDate = '" & rv(is_SaleDuDt) & "',St_SaleFocUsed = '" & rv(is_SaleFoc) &
         "',St_TaxInclude = '" & rv(is_Tax) & "',get_TaxPer = '" & tx & "',St_PurchaseFocUsed = '" & rv(is_PurchaseFoc) & "',St_GpCalculationType = '" & St_Gp & "' Where rKey = '" & RegKey & "';"
 
@@ -253,7 +240,6 @@ Public Class UCSet_Shop
             is_SaleInDis = chkDis.Checked
             is_SalePPrice = chkSalePPrice.Checked
             is_StockQtyNoSale = chkStockPM.Checked
-            St_StockAdj = ChkStkAdj.Checked
 
             'St_TypeOfShop = TypeOfShop
             is_ExpiredUsed = chkExpDate.Checked

@@ -737,10 +737,22 @@ Public Class UCStockBalance
                     End If
                 End With
             Next
+            Dim imei As Integer = 0
+            If is_ImeiUsed Then imei = 1
+            Dim exp As Integer = 0
+            If is_ExpiredUsed Then exp = 1
+
+            'cmd.Parameters.AddWithValue("@Store", LoginStore)
+            'cmd.Parameters.AddWithValue("@RegKey", RegKey)
+            'cmd.Parameters.AddWithValue("@isExpireUsed", exp)
+            'cmd.Parameters.AddWithValue("@isIMEIUsed", imei)
+            'cmd.Parameters.AddWithValue("@SingleBarcode", DBNull.Value) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
+
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("rkey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
-            jsonObjectnew("St_StockAdj") = St_StockAdj
+            jsonObjectnew("is_ExpireUsed") = exp
+            jsonObjectnew("isIMEIUsed") = imei
             jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
             jsonObjectnew("address") = JArray.FromObject(orderList)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
