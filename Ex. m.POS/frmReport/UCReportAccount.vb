@@ -1,5 +1,5 @@
 ﻿Imports System.Data.Entity.Core.Common.EntitySql
-Imports System.Data.SqlClient
+
 Imports System.Reflection
 
 Public Class UCReportAccount
@@ -630,36 +630,36 @@ Public Class UCReportAccount
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub ShowDetails(ByVal sq As String) ', ByVal isVisi As Boolean)
-        Try
-            Me.Cursor = Cursors.WaitCursor
-            Dim dt As DataTable
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(sq, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
-            With DgvDetails
-                .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "IDate"
-                    .Columns(2).DataPropertyName = "VNo"
-                    .Columns(3).DataPropertyName = "Amt"
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
+    'Public Sub ShowDetails(ByVal sq As String) ', ByVal isVisi As Boolean)
+    '    Try
+    '        Me.Cursor = Cursors.WaitCursor
+    '        Dim dt As DataTable
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        da = New SqlDataAdapter(sq, conn)
+    '        da.Fill(ds, "E")
+    '        dt = ds.Tables("E")
+    '        With DgvDetails
+    '            .DataSource = Nothing
+    '            If dt.Rows().Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 4
+    '                .Columns(0).DataPropertyName = "Row"
+    '                .Columns(1).DataPropertyName = "IDate"
+    '                .Columns(2).DataPropertyName = "VNo"
+    '                .Columns(3).DataPropertyName = "Amt"
+    '                .DataSource = dt
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '            End If
+    '        End With
 
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
 
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         AddTiral()

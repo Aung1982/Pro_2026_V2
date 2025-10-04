@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 
 Public Class frmCF_Inflow
     Public InsMonth As Integer
@@ -106,29 +106,33 @@ Public Class frmCF_Inflow
             End If
             'SELECT TOP (200) AID, IDate, Store, rKey, Description, Amt, Amt_b, TotalAmt, CreatedAt, Type, IOs, CF_InAmt, CF_OutAmt
             'From TblCashBookSummary
-            Dim Sq_ As String = "Select Description,CF_InAmt,CF_OutAmt,AID From TblCashBookSummary Where rKey = '" & RegKey &
-                "' and Type = N'" & Me.Text & "' AND MONTH(IDate) = '" & InsMonth & "' AND YEAR(IDate) ='" & InsYear & "'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim Sq_ As String = "Select Description,CF_InAmt,CF_OutAmt,AID From TblCashBookSummary Where rKey = '" & RegKey &
+            '    "' and Type = N'" & Me.Text & "' AND MONTH(IDate) = '" & InsMonth & "' AND YEAR(IDate) ='" & InsYear & "'"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            Dim dt As DataTable
+            dt = Api_DtTable("http://localhost:5244/api/RptPro/loadToday_InFlow/" & RegKey & "/" & Me.Text & "/" & InsMonth & "/" & InsYear)
+
+
             With DgvRow
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 4
                     .Columns(0).DataPropertyName = "Description"
                     .Columns(1).DataPropertyName = "CF_InAmt"
                     .Columns(2).DataPropertyName = "CF_OutAmt"
                     .Columns(3).DataPropertyName = "AID"
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r1 As Double = ds.Tables("E").Compute("SUM(CF_InAmt)", "")
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(CF_OutAmt)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(CF_InAmt)", "")
+                    Dim r2 As Double = dt.Compute("SUM(CF_OutAmt)", "")
                     R("Description") = "Total"
                     R("CF_InAmt") = r1
                     R("CF_OutAmt") = r2
-                    ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    dt.Rows.Add(R)
+                    .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders

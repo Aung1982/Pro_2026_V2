@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 
 
 Public Class FrmPurchaseSupplier
@@ -19,29 +19,31 @@ Public Class FrmPurchaseSupplier
         _toolTip.SetToolTip(txtSCName, "ENTER (Set Supplier).")
     End Sub
     Private Sub LoadCustomer()
-        Dim Q1 As String = "(( (Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID  and D.isFOC = 0 Group By D.SID) + S.OAmt) "
-        Q1 = Q1 & " -  (Select Sum((OutAmt + DisAmt + OutAmt_b) - (InAmt + InAmt_b)) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
-        Q1 = Q1 & "(((Select  Sum(D.FPrice * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.FAmt) "
-        Q1 = Q1 & " - (Select Sum(OutAmtC + DisAmtC) from TblBalance As D1 where D1.SAID = S.AID  Group By D1.SAID)) As FrAmt"
-        Dim qry As String = "Select Top(1) Remark,AID,SName,PhNo,Address,OAmt,FAmt,Town,Division," & Q1 &
-            " from TblSProfile As S   Where AID = '" & UC_Purchase.U.CustID & "' and rKey = '" & RegKey & "'"
+        'Dim Q1 As String = "(( (Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID  and D.isFOC = 0 Group By D.SID) + S.OAmt) "
+        'Q1 = Q1 & " -  (Select Sum((OutAmt + DisAmt + OutAmt_b) - (InAmt + InAmt_b)) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
+        'Q1 = Q1 & "(((Select  Sum(D.FPrice * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.FAmt) "
+        'Q1 = Q1 & " - (Select Sum(OutAmtC + DisAmtC) from TblBalance As D1 where D1.SAID = S.AID  Group By D1.SAID)) As FrAmt"
+        'Dim qry As String = "Select Top(1) Remark,AID,SName,PhNo,Address,OAmt,FAmt,Town,Division," & Q1 &
+        '    " from TblSProfile As S   Where AID = '" & UC_Purchase.U.CustID & "' and rKey = '" & RegKey & "'"
 
 
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(qry, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            txtSCName.Text = ds.Tables("E").Rows(0).Item("SName").ToString
-            txtRemKs.Text = ds.Tables("E").Rows(0).Item("Amt").ToString
+        'Dim ds As New DataSet
+        'Dim da As SqlDataAdapter
+        'da = New SqlDataAdapter(qry, conn)
+        'da.Fill(ds, "E")
+        Dim dt As DataTable
+        dt = Api_DtTable("http://localhost:5244/api/Purchase/LoadCustomer/" & RegKey & "/" & UC_Purchase.U.CustID)
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            txtSCName.Text = dt.Rows(0).Item("SName").ToString
+            txtRemKs.Text = dt.Rows(0).Item("Amt").ToString
             If txtCurStd.Text <> "" Then
-                txtRemC.Text = ds.Tables("E").Rows(0).Item("FrAmt").ToString
+                txtRemC.Text = dt.Rows(0).Item("FrAmt").ToString
             End If
-            txtAddress.Text = ds.Tables("E").Rows(0).Item("Address").ToString
-            txtPhNo.Text = ds.Tables("E").Rows(0).Item("PhNo").ToString
+            txtAddress.Text = dt.Rows(0).Item("Address").ToString
+            txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
 
-            town_ = ds.Tables("E").Rows(0).Item("Town").ToString
-            dividion_ = ds.Tables("E").Rows(0).Item("Division").ToString
+            town_ = dt.Rows(0).Item("Town").ToString
+            dividion_ = dt.Rows(0).Item("Division").ToString
         Else
             town_ = ""
             dividion_ = ""

@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 Imports System.IO
 
@@ -141,32 +141,35 @@ Public Class FrmAddSupplierList
         Try
             With frmSupplierSub
                 Dim CName_ As String = ""
-                Dim ds As New DataSet
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Top(1) AID,SName,PhNo,Address,Town,limitAmt,Remark,OAmt,FAmt,isConsign,Division From TblSProfile As S Where CName = N'" &
-                                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
-                da.Fill(ds, "E")
-                If ds.Tables("E").Rows.Count > 0 Then
+                'Dim ds As New DataSet
+                'Dim da As SqlDataAdapter
+                'da = New SqlDataAdapter("Select Top(1) AID,SName,PhNo,Address,Town,limitAmt,Remark,OAmt,FAmt,isConsign,Division From TblSProfile As S Where CName = N'" &
+                '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
+                'da.Fill(ds, "E")
+                Dim dt As DataTable
+                dt = Api_DtTable("http://localhost:5244/api/Sale/Edit_Profile_Supplier/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
+
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     frmSupplierSub.ChkConsig.Enabled = False
-                    CName_ = ds.Tables("E").Rows(0).Item("SName").ToString
-                    .txtName.Text = ds.Tables("E").Rows(0).Item("SName").ToString
-                    .txtPhNo.Text = ds.Tables("E").Rows(0).Item("PhNo").ToString
-                    .txtAddress.Text = ds.Tables("E").Rows(0).Item("Address").ToString
-                    .txtOrgName.Text = ds.Tables("E").Rows(0).Item("CName").ToString
-                    .cboTown.Text = ds.Tables("E").Rows(0).Item("Town").ToString
-                    .cboDivision.Text = ds.Tables("E").Rows(0).Item("Division").ToString
-                    If ds.Tables("E").Rows(0).Item("isConsign") = 0 Then
+                    CName_ = dt.Rows(0).Item("SName").ToString
+                    .txtName.Text = dt.Rows(0).Item("SName").ToString
+                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                    .cboTown.Text = dt.Rows(0).Item("Town").ToString
+                    .cboDivision.Text = dt.Rows(0).Item("Division").ToString
+                    If dt.Rows(0).Item("isConsign") = 0 Then
                         frmSupplierSub.ChkConsig.Checked = False
                     Else
                         frmSupplierSub.ChkConsig.Checked = True
                     End If
-                    Dim Amt_ As Double = ds.Tables("E").Rows(0).Item("OAmt")
-                    Dim Amt_f As Double = ds.Tables("E").Rows(0).Item("FAmt")
+                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+                    Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
                     .txtOAmt.Text = Tp(Amt_)
                     .txtOAmtF.Text = Tp(Amt_f)
-                    .AID.Text = ds.Tables("E").Rows(0).Item("AID").ToString
-                    .txtRemark.Text = ds.Tables("E").Rows(0).Item("Remark").ToString
+                    .AID.Text = dt.Rows(0).Item("AID").ToString
+                    .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
 
                     .ShowDialog()
                     LoadCustomer("")
