@@ -1,7 +1,5 @@
-﻿Imports System.Data.SqlClient
-Imports System.Data.SQLite
+﻿Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
-Imports Spire.Pdf
 
 Public Class FrmConversionItem
     Dim UC_Sale As UCSale = New UCSale
@@ -10,7 +8,7 @@ Public Class FrmConversionItem
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         cboStore.DataSource = ds.Tables("A")
         cboStore.DisplayMember = "Store"
     End Sub
@@ -31,7 +29,7 @@ Public Class FrmConversionItem
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select Barcode From TblStock Where isConversion = '1'", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Barcode") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -74,20 +72,20 @@ Public Class FrmConversionItem
         DgvDesign2(DGVStock)
         LoadStore()
         LoadUnit()
-        LoadBarcode()
+        'LoadBarcode()
         LoadCatg()
         'isConversion
     End Sub
 
-    Private Sub cboBarcode_DropDownClosed(sender As Object, e As EventArgs) Handles cboBarcode.DropDownClosed
-        If cboBarcode.Text <> "" Then
+    'Private Sub cboBarcode_DropDownClosed(sender As Object, e As EventArgs) Handles cboBarcode.DropDownClosed
+    '    'If cboBarcode.Text <> "" Then
 
-        End If
-        'TblConversion AID,IDate,CBarcode,CStore,Barcode,Store,Qty,SalePrice,PurPrice,Unit
-        'TblStock isConversion
-        Dim Strw As String = "CREATE TABLE TblConversion (AID int IDENTITY,IDate smalldatetime,CBarcode nvarchar(500),CStore nvarchar(50),Barcode nvarchar(500)," &
-        "Store nvarchar(50),Unit nvarchar(50),Qty float,SalePrice float,PurPrice float,rKey nvarchar(50));"
-    End Sub
+    '    'End If
+    '    ''TblConversion AID,IDate,CBarcode,CStore,Barcode,Store,Qty,SalePrice,PurPrice,Unit
+    '    ''TblStock isConversion
+    '    'Dim Strw As String = "CREATE TABLE TblConversion (AID int IDENTITY,IDate smalldatetime,CBarcode nvarchar(500),CStore nvarchar(50),Barcode nvarchar(500)," &
+    '    '"Store nvarchar(50),Unit nvarchar(50),Qty float,SalePrice float,PurPrice float,rKey nvarchar(50));"
+    'End Sub
 
     Private Sub lblSaveUpdate_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblSaveUpdate.LinkClicked
         If cboStore.Text = "" Then

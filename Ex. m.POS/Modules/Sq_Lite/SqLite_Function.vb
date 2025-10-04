@@ -737,17 +737,17 @@ Module SqLite_Function
         dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblServices/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
     End Sub
-    Public Sub Get_CloudTblCurrency()
-        'Dim qry As String = "Select Top(1) AID,Amt From TblCurrency Where rKey = '" + RegKey + "' Order By AID DESC"
-        Dim dt As DataTable
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'da = New SqlDataAdapter(qry, conn)
-        'da.Fill(ds, "E")
-        'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblCurrency/" & RegKey)
-        FillCopy_SqLite_Dt("Delete From TblCurrency", "TblCurrency", dt)
-    End Sub
+    'Public Sub Get_CloudTblCurrency()
+    '    'Dim qry As String = "Select Top(1) AID,Amt From TblCurrency Where rKey = '" + RegKey + "' Order By AID DESC"
+    '    Dim dt As DataTable
+    '    'Dim da As SqlDataAdapter
+    '    'Dim ds As New DataSet
+    '    'da = New SqlDataAdapter(qry, conn)
+    '    'da.Fill(ds, "E")
+    '    'dt = ds.Tables("E")
+    '    dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblCurrency/" & RegKey)
+    '    FillCopy_SqLite_Dt("Delete From TblCurrency", "TblCurrency", dt)
+    'End Sub
     Public Sub Get_CloudTblSaleUnit()
         'Dim qry As String = "Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where rKey = '" + RegKey + "'"
         Dim dt As DataTable

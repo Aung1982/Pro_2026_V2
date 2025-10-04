@@ -4,6 +4,7 @@ Imports System.Data.SQLite
 Imports Newtonsoft.Json
 Imports System.Net
 Imports System.Text
+Imports System
 
 Module Module1
     Public wSrvAddress As String
@@ -246,6 +247,43 @@ Module Module1
             End Select
         Next i
         Return t
+    End Function
+    Public Function GetDataFromApi(ByVal mPosCode As String) As String
+
+        Dim responseText As String = String.Empty
+
+        Try
+            ' Create a web request
+            Dim request As WebRequest = WebRequest.Create(mPosCode)
+            request.Method = "GET"
+            request.Timeout = 30000 ' 30 seconds timeout
+
+            ' Get response from server
+            Using response As WebResponse = request.GetResponse()
+                Using dataStream As Stream = response.GetResponseStream()
+                    Using reader As New StreamReader(dataStream)
+                        responseText = reader.ReadToEnd()
+                    End Using
+                End Using
+            End Using
+
+        Catch ex As WebException
+            ' Handle network errors
+            Using stream = ex.Response?.GetResponseStream()
+                If stream IsNot Nothing Then
+                    Using reader As New StreamReader(stream)
+                        responseText = "API Error: " & reader.ReadToEnd()
+                    End Using
+                Else
+                    responseText = "Request Error: " & ex.Message
+                End If
+            End Using
+        Catch ex As Exception
+            ' Handle other errors
+            responseText = "General Error: " & ex.Message
+        End Try
+
+        Return responseText
     End Function
     Public Function GetString_to_IDConn(ByVal v1 As String, ByVal con As SqlConnection) As Integer
         Dim ds As New DataSet

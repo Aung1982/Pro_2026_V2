@@ -78,14 +78,6 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        If Chk_Db_Off("SELECT  AID FROM TblCurrency Limit 1") = False Then
-            Dim CrSql_ As String = "CREATE TABLE TblCurrency (AID INTEGER,Amt float DEFAULT 0)"
-            If CreateTBL_Off(CrSql_) = False Then
-                MsgBox("Erorr")
-                End
-            End If
-        End If
-
         If Chk_Db_Off("SELECT  AID FROM TblStore Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblStore (AID INTEGER,Store TEXT,StoreStd INTEGER DEFAULT 0,StoreDate TEXT,StartVrNo TEXT,StartNum INTEGER DEFAULT 0)"
             If CreateTBL_Off(CrSql_) = False Then 'AID, Store, rKey, StoreStd, StoreDate, StartVrNo, StartNum

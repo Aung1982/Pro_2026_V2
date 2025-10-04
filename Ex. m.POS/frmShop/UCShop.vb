@@ -9,8 +9,8 @@ Public Class UCShop
     Public Shared cbo_CashAc As ComboBox
     Public Shared Ctr_Closing As DataTable = New DataTable()
     Public Shared pnlLogInSuccess As Panel
-    Dim img_Chat As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\chat.png")
-    Dim img_Noti As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\noti.png")
+    'Dim img_Chat As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\chat.png")
+    'Dim img_Noti As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\noti.png")
     'Dim culture As CultureInfo
 
     Dim lan_FillDetails, lan_NotPrtAdmin, lan_InvOffUsed, lan_UsedOthCom, lan_PressLogin, lan_CloudToLocal, lan_OfftoCloud, LnUShop_Std_off, LnUShop_Std_on As String

@@ -964,6 +964,9 @@ Partial Class UCCreditAll
         '
         Me.DGVDueDate.AllowUserToAddRows = False
         Me.DGVDueDate.AllowUserToDeleteRows = False
+        Me.DGVDueDate.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVDueDate.BackgroundColor = System.Drawing.Color.White
         Me.DGVDueDate.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle36.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter

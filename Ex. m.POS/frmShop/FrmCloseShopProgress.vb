@@ -61,48 +61,84 @@ Public Class FrmCloseShopProgress
         End Try
     End Function
 
-    '    Public Sub UpdCurrentStock()
-    '        Try
-    '            Dim Exq_ As String = ""
-    '            Dim da As SqlDataAdapter
-    '            Dim ds As New DataSet
-    '            '            Dim str As String = "SELECT Barcode, Store, rKey,ISNULL((SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStock AS S
-    '            'WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey),0) AS Quantity,
-    '            '((SELECT ROUND(SUM(Qty), 5) AS A  FROM TblPurchase AS S
-    '            'WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) +
-    '            '(SELECT ROUND(SUM(cQty), 5) AS A  FROM TblConversionCreate AS S
-    '            'WHERE (CBarcode = C.Barcode) AND (CStore = C.Store) AND (rKey = C.rKey)) +
-    '            '(SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStockTranfer AS S
-    '            'WHERE (Barcode = C.Barcode) AND (ToStore = C.Store) AND (rKey = C.rKey)) -
-    '            '(SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStockTranfer AS S
-    '            'WHERE (Barcode = C.Barcode) AND (FrmStore = C.Store) AND (rKey = C.rKey))) -(
-    '            '(SELECT ROUND(SUM(pQty), 5) AS A  FROM TblSale AS S
-    '            'WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey))  +
-    '            '(SELECT ROUND(SUM(pQty), 5) AS A  FROM TblUsgDmg AS S
-    '            'WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) +
-    '            '(SELECT ROUND(SUM(Qty), 5) AS A  FROM TblConversionCreate AS S
-    '            'WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey))),0) As EQQty,
-    '            '(SELECT ROUND(SUM(Qty), 5) AS A  FROM TblPurchasePrice AS S
-    '            'WHERE (SName = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) AS PPQty
-    '            'FROM(SELECT DISTINCT Barcode, Store, rKey  FROM TblSale
-    '            'WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
-    '            'UNION  SELECT DISTINCT Barcode, Store, rKey  FROM TblPurchase
-    '            'WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
-    '            'UNION SELECT DISTINCT CBarcode as Barcode,CStore as Store, rKey  FROM TblConversionCreate
-    '            'WHERE (rKey = '" & RegKey & "') AND (CStore = N'" & LoginStore & "') AND (CBarcode <> '')
-    '            'UNION SELECT DISTINCT Barcode, Store, rKey  FROM TblUsgDmg
-    '            'WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
-    '            'UNION SELECT DISTINCT Barcode,Store, rKey  FROM TblConversionCreate
-    '            'WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
-    '            'UNION SELECT DISTINCT Barcode,FrmStore as Store, rKey  FROM TblStockTranfer
-    '            'WHERE (rKey = '" & RegKey & "') AND (FrmStore = N'" & LoginStore & "')   AND (Barcode <> '')
-    '            'UNION SELECT DISTINCT Barcode,ToStore as Store, rKey  FROM TblStockTranfer
-    '            'WHERE (rKey = '" & RegKey & "') AND (ToStore = N'" & LoginStore & "')   AND (Barcode <> '')
-    '            'UNION SELECT DISTINCT SName as Barcode,Store, rKey  FROM TblPurchasePrice
-    '            'WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "') AND (SName <> '')
-    '            ') AS C ORDER BY Barcode"
+    'Public Sub UpdCurrentStock()
+    '    Dim str_4 As String = "SELECT Count(IMEI)   FROM TblStockIMEI AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey),0) AS Quantity,
+    '        ((SELECT ROUND(SUM(Qty), 5) AS A  FROM TblPurchase AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) +
+    '        (SELECT ROUND(SUM(cQty), 5) AS A  FROM TblConversionCreate AS S
+    '        WHERE (CBarcode = C.Barcode) AND (CStore = C.Store) AND (rKey = C.rKey)) +
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStockTranfer AS S
+    '        WHERE (Barcode = C.Barcode) AND (ToStore = C.Store) AND (rKey = C.rKey)) -
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStockTranfer AS S
+    '        WHERE (Barcode = C.Barcode) AND (FrmStore = C.Store) AND (rKey = C.rKey))) -(
+    '        (SELECT ROUND(SUM(pQty), 5) AS A  FROM TblSale AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey))  +
+    '        (SELECT ROUND(SUM(pQty), 5) AS A  FROM TblUsgDmg AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) +
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblConversionCreate AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey))),0) As EQQty,
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblPurchasePrice AS S
+    '        WHERE (SName = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) AS PPQty
+    '        FROM(SELECT DISTINCT Barcode, Store, rKey  FROM TblSale
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION  SELECT DISTINCT Barcode, Store, rKey  FROM TblPurchase
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT CBarcode as Barcode,CStore as Store, rKey  FROM TblConversionCreate
+    '        WHERE (rKey = '" & RegKey & "') AND (CStore = N'" & LoginStore & "') AND (CBarcode <> '')
+    '        UNION SELECT DISTINCT Barcode, Store, rKey  FROM TblUsgDmg
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT Barcode,Store, rKey  FROM TblConversionCreate
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT Barcode,FrmStore as Store, rKey  FROM TblStockTranfer
+    '        WHERE (rKey = '" & RegKey & "') AND (FrmStore = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT Barcode,ToStore as Store, rKey  FROM TblStockTranfer
+    '        WHERE (rKey = '" & RegKey & "') AND (ToStore = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT SName as Barcode,Store, rKey  FROM TblPurchasePrice
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "') AND (SName <> '')
+    '        ) AS C ORDER BY Barcode"
 
-    '            Dim query As String = "DECLARE @rKey  nvarchar(50) ='" & RegKey & "';        
+    '    Try
+    '        Dim Exq_ As String = ""
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        Dim str As String = "SELECT Barcode, Store, rKey,ISNULL((SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStock AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey),0) AS Quantity,
+    '        ((SELECT ROUND(SUM(Qty), 5) AS A  FROM TblPurchase AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) +
+    '        (SELECT ROUND(SUM(cQty), 5) AS A  FROM TblConversionCreate AS S
+    '        WHERE (CBarcode = C.Barcode) AND (CStore = C.Store) AND (rKey = C.rKey)) +
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStockTranfer AS S
+    '        WHERE (Barcode = C.Barcode) AND (ToStore = C.Store) AND (rKey = C.rKey)) -
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblStockTranfer AS S
+    '        WHERE (Barcode = C.Barcode) AND (FrmStore = C.Store) AND (rKey = C.rKey))) -(
+    '        (SELECT ROUND(SUM(pQty), 5) AS A  FROM TblSale AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey))  +
+    '        (SELECT ROUND(SUM(pQty), 5) AS A  FROM TblUsgDmg AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) +
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblConversionCreate AS S
+    '        WHERE (Barcode = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey))),0) As EQQty,
+    '        (SELECT ROUND(SUM(Qty), 5) AS A  FROM TblPurchasePrice AS S
+    '        WHERE (SName = C.Barcode) AND (Store = C.Store) AND (rKey = C.rKey)) AS PPQty
+    '        FROM(SELECT DISTINCT Barcode, Store, rKey  FROM TblSale
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION  SELECT DISTINCT Barcode, Store, rKey  FROM TblPurchase
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT CBarcode as Barcode,CStore as Store, rKey  FROM TblConversionCreate
+    '        WHERE (rKey = '" & RegKey & "') AND (CStore = N'" & LoginStore & "') AND (CBarcode <> '')
+    '        UNION SELECT DISTINCT Barcode, Store, rKey  FROM TblUsgDmg
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT Barcode,Store, rKey  FROM TblConversionCreate
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT Barcode,FrmStore as Store, rKey  FROM TblStockTranfer
+    '        WHERE (rKey = '" & RegKey & "') AND (FrmStore = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT Barcode,ToStore as Store, rKey  FROM TblStockTranfer
+    '        WHERE (rKey = '" & RegKey & "') AND (ToStore = N'" & LoginStore & "')   AND (Barcode <> '')
+    '        UNION SELECT DISTINCT SName as Barcode,Store, rKey  FROM TblPurchasePrice
+    '        WHERE (rKey = '" & RegKey & "') AND (Store = N'" & LoginStore & "') AND (SName <> '')
+    '        ) AS C ORDER BY Barcode"
+
+    '        Dim query As String = "DECLARE @rKey  nvarchar(50) ='" & RegKey & "';        
     'DECLARE @store nvarchar(50) = N'" & LoginStore & "';
     '/* 1. Base list of (Barcode, Store, rKey) */
     'WITH base AS (
@@ -156,8 +192,8 @@ Public Class FrmCloseShopProgress
     'LEFT JOIN draftOut       ON draftOut.Barcode    = b.Barcode AND draftOut.Store = b.Store AND draftOut.rKey = b.rKey
     'LEFT JOIN adj       ON adj.Barcode    = b.Barcode AND adj.Store    = b.Store AND adj.rKey    = b.rKey
     'ORDER BY b.Barcode;"
-    '            If is_ExpiredUsed = True Then
-    '                query = "DECLARE @rKey  nvarchar(50) ='" & RegKey & "';        
+    '        If is_ExpiredUsed = True Then
+    '            query = "DECLARE @rKey  nvarchar(50) ='" & RegKey & "';        
     'DECLARE @store nvarchar(50) = N'" & LoginStore & "';
     'WITH base AS (
     '    SELECT DISTINCT Barcode, Store, rKey
@@ -219,70 +255,54 @@ Public Class FrmCloseShopProgress
     'LEFT JOIN isExp       ON isExp.Barcode    = b.Barcode AND isExp.Store    = b.Store AND isExp.rKey    = b.rKey
     'ORDER BY b.Barcode;"
 
-    '            ElseIf is_ImeiUsed = True Then
-    '                'IMEI Adj အတွက် ထပ်ရေးရန်
+    '        ElseIf is_ImeiUsed = True Then
+    '            'IMEI Adj အတွက် ထပ်ရေးရန်
 
-    '            End If
+    '        End If
 
-    '            da = New SqlDataAdapter(query, conn)
-    '            da.Fill(ds, "E")
-    '            Dim rw As Integer = ds.Tables("E").Rows().Count
-    '            If rw > 0 Then
-    '                For j As Integer = 0 To rw - 1
-    '                    If ds.Tables("E").Rows(j).Item("Quantity") <> ds.Tables("E").Rows(j).Item("EQQty") Then
-    '                        Exq_ = Exq_ & "UPDATE TblStock  set Qty = '" & ds.Tables("E").Rows(j).Item("EQQty") & "' where  Barcode = N'" & ds.Tables("E").Rows(j).Item("Barcode").ToString & "' and Store = N'" & ds.Tables("E").Rows(j).Item("Store").ToString & "'  and rKey = '" & RegKey & "';"
-    '                    End If
+    '        da = New SqlDataAdapter(query, conn)
+    '        da.Fill(ds, "E")
+    '        Dim rw As Integer = ds.Tables("E").Rows().Count
+    '        If rw > 0 Then
+    '            For j As Integer = 0 To rw - 1
+    '                If ds.Tables("E").Rows(j).Item("Quantity") <> ds.Tables("E").Rows(j).Item("EQQty") Then
+    '                    Exq_ = Exq_ & "UPDATE TblStock  set Qty = '" & ds.Tables("E").Rows(j).Item("EQQty") & "' where  Barcode = N'" & ds.Tables("E").Rows(j).Item("Barcode").ToString & "' and Store = N'" & ds.Tables("E").Rows(j).Item("Store").ToString & "'  and rKey = '" & RegKey & "';"
+    '                End If
 
-    '                    If is_ExpiredUsed = True Then
-    '                        If ds.Tables("E").Rows(j).Item("PPQty") <> ds.Tables("E").Rows(j).Item("EQQty") And ds.Tables("E").Rows(j).Item("isExpHave") > 0 Then
-    '                            sp_UpdExpireStock(ds.Tables("E").Rows(j).Item("Barcode").ToString, ds.Tables("E").Rows(j).Item("EQQty"), ds.Tables("E").Rows(j).Item("Store").ToString)
-    '                        End If
+    '                If is_ExpiredUsed = True Then
+    '                    If ds.Tables("E").Rows(j).Item("PPQty") <> ds.Tables("E").Rows(j).Item("EQQty") And ds.Tables("E").Rows(j).Item("isExpHave") > 0 Then
+    '                        sp_UpdExpireStock(ds.Tables("E").Rows(j).Item("Barcode").ToString, ds.Tables("E").Rows(j).Item("EQQty"), ds.Tables("E").Rows(j).Item("Store").ToString)
     '                    End If
-    '                    If is_ImeiUsed = True Then
-    '                        'ဒီနေရာမှာ IMEI Adj ထပ်ရေးရန်
+    '                End If
+    '                If is_ImeiUsed = True Then
+    '                    'ဒီနေရာမှာ IMEI Adj ထပ်ရေးရန်
 
-    '                    End If
+    '                End If
 
-    '                    If (j Mod 100) = 0 Then
-    '                        If Exq_ <> "" Then
-    '                            CreateTBL(Exq_)
-    '                            Exq_ = ""
-    '                        End If
+    '                If (j Mod 100) = 0 Then
+    '                    If Exq_ <> "" Then
+    '                        CreateTBL(Exq_)
+    '                        Exq_ = ""
     '                    End If
-    '                    If rw <> 1 Then
-    '                        Dim Pc As Integer = (j * 200) / (rw - 1)
-    '                        If Pc <= 100 Then BackgroundWorker1.ReportProgress(Pc)
-    '                    Else
-    '                        BackgroundWorker1.ReportProgress(100)
-    '                    End If
-    '                Next
-    '            End If
-    '            If Exq_ <> "" Then
-    '                CreateTBL(Exq_)
-    '            End If
-    '            Exq_ = Exq_ & "Update TblStore Set AdjDay = '" & Today.Day & "' Where Store = N'" & LoginStore & "'  and rKey = '" & RegKey & "';"
+    '                End If
+    '                If rw <> 1 Then
+    '                    Dim Pc As Integer = (j * 200) / (rw - 1)
+    '                    If Pc <= 100 Then BackgroundWorker1.ReportProgress(Pc)
+    '                Else
+    '                    BackgroundWorker1.ReportProgress(100)
+    '                End If
+    '            Next
+    '        End If
+    '        If Exq_ <> "" Then
     '            CreateTBL(Exq_)
+    '        End If
+    '        Exq_ = Exq_ & "Update TblStore Set AdjDay = '" & Today.Day & "' Where Store = N'" & LoginStore & "'  and rKey = '" & RegKey & "';"
+    '        CreateTBL(Exq_)
 
-    '        Catch ex As Exception
+    '    Catch ex As Exception
 
-    '        End Try
-    '    End Sub
-    '    Public Function sp_UpdExpireStock(ByVal BCode As String, ByVal Qty As Double, ByVal Stro As String) As Boolean
-    '        Try
-    '            '    Dim com As SqlCommand = New SqlCommand("sp_UpdExpireStock", conn)
-    '            '    com.CommandType = CommandType.StoredProcedure
-    '            '    com.Parameters.AddWithValue("@BCode", BCode)
-    '            '    com.Parameters.AddWithValue("@Qty", Qty)
-    '            '    com.Parameters.AddWithValue("@Store", Stro)
-    '            '    com.Parameters.AddWithValue("@RegKey", RegKey)
-    '            '    If conn.State = ConnectionState.Closed Then conn.Open()
-    '            '    com.ExecuteNonQuery()
-    '            '    If conn.State = ConnectionState.Open Then conn.Close()
-    '            Return True
-    '        Catch __unusedException1__ As Exception
-    '            If conn.State = ConnectionState.Open Then conn.Close()
-    '            Return False
-    '        End Try
-    '    End Function
+    '    End Try
+    'End Sub
+
 
 End Class

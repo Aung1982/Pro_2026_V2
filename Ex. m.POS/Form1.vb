@@ -289,8 +289,9 @@ Public Class Form1
         '    loadNitification()
         'End If
         If Std_Currency <> "" Then
-            Currency_Rate = GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
-            Currency_AID = GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
+            Dim c() As String = GetString_to_Double2Val("Select Top(1) Amt,AID From TblCurrency Order by AID DESC")
+            Currency_Rate = c(0) ' GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
+            Currency_AID = c(1) 'GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
         End If
         Timer1.Start()
 

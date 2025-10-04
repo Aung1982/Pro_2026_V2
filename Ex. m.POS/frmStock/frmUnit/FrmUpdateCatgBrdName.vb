@@ -3,7 +3,6 @@ Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmUpdateCatgBrdName
-    Private client As SignalRClient
     Private Sub txtName_KeyDown(sender As Object, e As KeyEventArgs) Handles txtName.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
@@ -75,9 +74,6 @@ Public Class FrmUpdateCatgBrdName
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/doStore_UpdateCatgBdrName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Task.Run(Async Function()
-                             Await client.HubConnection.InvokeAsync("SendMessage", RegAcNo, Sq_Lite)
-                         End Function)
                 If Sq_Lite <> "" Then
                     CreateTBL_Off(Sq_Lite)
                 End If
@@ -121,10 +117,6 @@ Public Class FrmUpdateCatgBrdName
     End Sub
 
     Private Sub FrmUpdateCatgBrdName_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        client = New SignalRClient()
 
-        Task.Run(Async Function()
-                     Await client.InitConnection(RegAcNo)
-                 End Function)
     End Sub
 End Class

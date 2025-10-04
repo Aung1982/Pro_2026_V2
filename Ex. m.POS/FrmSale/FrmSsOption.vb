@@ -247,6 +247,18 @@ Public Class FrmSsOption
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
+
+        '    New DataColumn("ExpDate", GetType(String)),
+        For i As Integer = 0 To UC_Sale.dt_Src.Rows.Count - 1
+            With UC_Sale.dt_Src.Rows(i)
+                If .Item("ExpDate").ToString <> "" Then
+                    MsgBox("Expire ပစ္စည်းနှင့် IMEI ပစ္စည်းများကို လက်ဆောင်ခြင်းပြုလုပ်မရပါ။")
+                    Exit Sub
+                End If
+            End With
+        Next
+
+
         FrmConversionItem.DGVStock.Rows.Clear()
         Dim SAmt As Double = 0
         Dim PAmt As Double = 0
