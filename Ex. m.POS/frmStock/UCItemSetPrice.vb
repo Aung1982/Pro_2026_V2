@@ -323,8 +323,9 @@ e.RowIndex >= 0 Then
                                 .Cells(4).Style.ForeColor = Color.Gray
                                 .Cells(4).Style.Font = Ft11I
                             Else
-                                MsgBox("Update fail!")
+
                             End If
+                            MsgBox(responseDictnew("message").ToString)
                         End If
                     End With
                 ElseIf e.ColumnIndex = 6 Then

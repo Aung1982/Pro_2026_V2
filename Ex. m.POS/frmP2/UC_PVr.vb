@@ -935,7 +935,7 @@ Public Class UC_PVr
                         Dim K_Bcode As String = .Cells(8).Value
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-                                Dim g As String = GetDataFromApi("http://localhost:5244/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim g As String = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
                                 If g <> "" Then
                                     MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
                                     Exit Sub
@@ -951,7 +951,7 @@ Public Class UC_PVr
 
             Dim ReFundAmt As Double = DefAmt
             If isCrdPurchase = 1 And b_SAID <> 0 Then ' API ရေးရန်
-                Dim CashAmt() As Double = GetData3valFromApi("http://localhost:5244/api/Purchase/PurchaseMMkEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
+                Dim CashAmt() As Double = GetData3valFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseMMkEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
                 Dim OutAmt As Double = CashAmt(0)
                 Dim OutAmt_b As Double = CashAmt(1)
                 Dim Blc_AID As Integer = CInt(CashAmt(2))
@@ -1187,7 +1187,7 @@ Public Class UC_PVr
 
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-                                Dim g As String = GetDataFromApi("http://localhost:5244/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim g As String = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
                                 If g <> "" Then
                                     MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
                                     Exit Sub
@@ -1205,7 +1205,7 @@ Public Class UC_PVr
             Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
             If isCrdPurchase = 1 And b_SAID <> 0 Then
                 If ExSq <> "" Then
-                    Dim CashAmt() As Double = GetData3valFromApi("http://localhost:5244/api/Purchase/PurchaseCurrencyEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
+                    Dim CashAmt() As Double = GetData3valFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseCurrencyEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
                     Dim OutAmt As Double = CashAmt(0)
                     Dim Blc_AID As Integer = CInt(CashAmt(2))
                     'အဝယ် currency bank ဖြင့် ဝယ်မရ

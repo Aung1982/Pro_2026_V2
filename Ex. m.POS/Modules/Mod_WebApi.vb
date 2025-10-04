@@ -518,7 +518,7 @@ Module Mod_WebApi
 
         Try
             Using client As New HttpClient()
-                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                'client.BaseAddress = New Uri("http://150.95.89.109:8090/api/")
                 client.BaseAddress = New Uri("http://150.95.89.109:8090/api/")
 
                 client.DefaultRequestHeaders.Accept.Clear()

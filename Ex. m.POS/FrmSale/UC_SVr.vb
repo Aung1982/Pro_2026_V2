@@ -955,7 +955,7 @@ Public Class UC_SVr
                         Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value
                         b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
 
-                        Dim CashAmt() As Double = GetData3valFromApi("http://localhost:5244/api/Purchase/PurchaseRefund3val/" & b_Date & "/" & VrNo & "/" & CID_ & "/" & RegKey)
+                        Dim CashAmt() As Double = GetData3valFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseRefund3val/" & b_Date & "/" & VrNo & "/" & CID_ & "/" & RegKey)
 
                         Dim InAmt As Double = CashAmt(0)
                         Dim InAmt_b As Double = CashAmt(1)

@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Reflection
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmCashAccount
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -80,14 +81,16 @@ Public Class FrmCashAccount
         txtCA_Name.Text = ""
     End Sub
     Public Sub LoadCashAcName()
-        Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,AID,Store,CashAccount,rKey  From TblCashAccount Where rKey = '" & RegKey & "'"
-        Dim da As SqlDataAdapter
-        Dim ds As New DataSet
-        da = New SqlDataAdapter(Rnt, conn)
-        da.Fill(ds, "E")
+        'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,AID,Store,CashAccount,rKey  From TblCashAccount Where rKey = '" & RegKey & "'"
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter(Rnt, conn)
+        'da.Fill(ds, "E")
+        Dim dt As DataTable
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadCashAcName/" & RegKey)
         With DGV_CAName
             .DataSource = Nothing
-            If ds.Tables("E").Rows().Count > 0 Then
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 .AutoGenerateColumns = False
                 .ColumnCount = 4
                 .Columns(0).DataPropertyName = "Row"
@@ -95,7 +98,7 @@ Public Class FrmCashAccount
                 .Columns(2).DataPropertyName = "CashAccount"
                 .Columns(3).DataPropertyName = "AID"
                 .Columns(3).Visible = False
-                .DataSource = ds.Tables("E")
+                .DataSource = dt
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             End If
@@ -175,16 +178,18 @@ Public Class FrmCashAccount
     Public Sub LoadCashBank(ByVal id As Integer)
         'TblCA_Account AID, CA_AID, Account, isBank, rKey
         '",CASE WHEN  (InAmt > 0 or OutAmt> 0) THEN N'CASH' ELSE bankName END as bankName"
-        Dim a_ As String = ",CASE WHEN isBank = 1 THEN N'BANK' ELSE N'CASH' END as CB"
-        Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,CA_AID,Account,isBank,rKey" & a_ & "  From TblCA_Account Where rKey = '" &
-            RegKey & "' and CA_AID = '" & id & "'"
-        Dim da As SqlDataAdapter
-        Dim ds As New DataSet
-        da = New SqlDataAdapter(Rnt, conn)
-        da.Fill(ds, "E")
+        'Dim a_ As String = ",CASE WHEN isBank = 1 THEN N'BANK' ELSE N'CASH' END as CB"
+        'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,CA_AID,Account,isBank,rKey" & a_ & "  From TblCA_Account Where rKey = '" &
+        '    RegKey & "' and CA_AID = '" & id & "'"
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter(Rnt, conn)
+        'da.Fill(ds, "E")
+        Dim dt As DataTable
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadCashBank/" & RegKey & "/" & id)
         With DGV_CBName
             .DataSource = Nothing
-            If ds.Tables("E").Rows().Count > 0 Then
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 .AutoGenerateColumns = False
                 .ColumnCount = 6
                 .Columns(0).DataPropertyName = "Row"
@@ -194,7 +199,7 @@ Public Class FrmCashAccount
                 .Columns(4).DataPropertyName = "AID"
                 .Columns(5).DataPropertyName = "CA_AID"
 
-                .DataSource = ds.Tables("E")
+                .DataSource = dt
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             End If
@@ -233,20 +238,36 @@ Public Class FrmCashAccount
             Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
-                If AID_ > 0 Then 'ဒီ bank account မှာ balance 0 ဆိုရင် ဖျက်ခွင့်ရှိရမယ် အဲ့ဒါကိုပြင်ရင် 
-                    Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblBalance Where bankName = N'" & DGV_CBName.CurrentRow.Cells(2).Value.ToString & "' and rKey = '" & RegKey & "'")
-                    If Chk_AID > 0 Then
-                        MsgBox("Already Used, Can't Delete!")
-                        Exit Sub
-                    End If
-                    Dim Del As String = "Delete From TblCA_Account Where AID  = '" & AID_ & "' and rKey = '" & RegKey & "';"
-                    If CreateTBL(Del) = True Then
+                Dim BankName As String = DGV_CBName.CurrentRow.Cells(2).Value.ToString
+                Dim orderListnew As New List(Of Dictionary(Of String, String))()
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID_") = AID_.ToString
+                jsonObjectnew("BankName") = BankName
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_BankAccount", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
                         DGV_CBName.Rows.Remove(DGV_CBName.CurrentRow)
-                        MsgBox("Delete Complete!")
                     End If
-                Else
-                    MsgBox("Invalid Delete!")
+                    MsgBox(responseDictnew("message").ToString)
                 End If
+
+                'Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
+                'If AID_ > 0 Then 'ဒီ bank account မှာ balance 0 ဆိုရင် ဖျက်ခွင့်ရှိရမယ် အဲ့ဒါကိုပြင်ရင် 
+                '    Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblBalance Where bankName = N'" & DGV_CBName.CurrentRow.Cells(2).Value.ToString & "' and rKey = '" & RegKey & "'")
+                '    If Chk_AID > 0 Then
+                '        MsgBox("Already Used, Can't Delete!")
+                '        Exit Sub
+                '    End If
+                '    Dim Del As String = "Delete From TblCA_Account Where AID  = '" & AID_ & "' and rKey = '" & RegKey & "';"
+                '    If CreateTBL(Del) = True Then
+                '        DGV_CBName.Rows.Remove(DGV_CBName.CurrentRow)
+                '        MsgBox("Delete Complete!")
+                '    End If
+                'Else
+                '    MsgBox("Invalid Delete!")
+                'End If
             End If
         Catch ex As Exception
 
