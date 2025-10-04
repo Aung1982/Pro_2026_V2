@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmFixedAssets
@@ -65,14 +65,6 @@ Public Class FrmFixedAssets
 
         OName = ""
         OAID = 0
-
-        If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
-        Else
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
-        End If
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -171,15 +163,18 @@ Public Class FrmFixedAssets
     End Sub
     Private Sub loadToday()
         Try
-            Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID,SY_AID_Fixed,isOpening From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-                "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'OutFxAsst'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID,SY_AID_Fixed,isOpening From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
+            '    "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'OutFxAsst'"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            LoginDate = ConvertandSplit(LoginDate)
+            Dim dt As DataTable
+            dt = Api_DtTable("http://localhost:5244/api/UCFix/loadToday/" & RegKey & "/" & LoginCashAccount & "/" & LoginDate)
             With DgvRow
                 .DataSource = Nothing
-                If ds.Tables("E") IsNot Nothing AndAlso ds.Tables("E").Rows.Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 6
                     .Columns(0).DataPropertyName = "bankName"
@@ -188,14 +183,14 @@ Public Class FrmFixedAssets
                     .Columns(3).DataPropertyName = "AID"
                     .Columns(4).DataPropertyName = "SY_AID_Fixed"
                     .Columns(5).DataPropertyName = "isOpening"
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r1 As Double = ds.Tables("E").Compute("SUM(OutAmt)", "")
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(OutAmt_b)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
+                    Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
                     R("bankName") = "Total"
                     R("OutAmt") = r1
                     R("OutAmt_b") = r2
-                    ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    dt.Rows.Add(R)
+                    .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders

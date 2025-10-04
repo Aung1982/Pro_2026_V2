@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 
 Public Class FrmSupplierOutPaidConsign
@@ -15,30 +15,28 @@ Public Class FrmSupplierOutPaidConsign
         End If
     End Sub
     Private Sub cboName_TextChanged()
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        '        Dim subQry As String = "(ISNULL(S.OAmt, 0) +    ISNULL((Select Sum((D.Price * D.Qty) - (D.Price * D.RQty))  from TblPurchase As D  where D.SID = S.AID and rKey = '" & RegKey & "' and isFOC = 0), 0) -
-        'ISNULL((Select Sum(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0))   from TblBalance As D1 where D1.SAID = S.AID and rKey = '" & RegKey & "'), 0 )) As Amt," &
-        '"(ISNULL((Select Sum((D.FPrice * D.Qty) - (D.FPrice * D.RQty))  from TblPurchase As D  where D.SID = S.AID and rKey = '" & RegKey & "' and isFOC = 0), 0) -
-        'ISNULL((Select Sum(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0))   from TblBalance As D1 where D1.SAID = S.AID and rKey = '" & RegKey & "'), 0 )) As FrAmt"
-        '        Dim newQry As String = "Select Top(1)  " & subQry & " from TblSProfile As S Where rKey = '" & RegKey & "' and AID = N'" & SAID & "'"
+        '    Dim ds As New DataSet
+        '    Dim da As SqlDataAdapter
 
-        Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
-        - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
-        - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
-           SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
-           SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
-    FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
-    GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN ( SELECT D1.SAID,
-           SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
-           SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
-           SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
-    FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
+        '    Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
+        '    - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
+        '    - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
+        '       SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
+        '       SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
+        'FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
+        'GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN ( SELECT D1.SAID,
+        '       SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
+        '       SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
+        '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
+        'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
 
-        da = New SqlDataAdapter(qy, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Dim Amt As Double = ds.Tables("E").Rows(0).Item("Amt")
+        '    da = New SqlDataAdapter(qy, conn)
+        '    da.Fill(ds, "E")
+
+        Dim dt As DataTable
+        dt = Api_DtTable("http://localhost:5244/api/UCOthOut/cboName_SupplierIn/" & RegKey & "/" & SAID)
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
                 txtAmtIn.Text = Tp(Amt)
                 Label6.Text = "စုစုပေါင်းပေးရန်ကျန်"
@@ -100,16 +98,6 @@ Public Class FrmSupplierOutPaidConsign
 
         LoadAbt()
         txtClrs()
-
-        If x_VrInPoint = True Then
-            DgvConsign.Columns(7).DefaultCellStyle.Format = "N2"
-            DgvConsign.Columns(8).DefaultCellStyle.Format = "N2"
-            DgvConsign.Columns(9).DefaultCellStyle.Format = "N2"
-        Else
-            DgvConsign.Columns(7).DefaultCellStyle.Format = "N0"
-            DgvConsign.Columns(8).DefaultCellStyle.Format = "N0"
-            DgvConsign.Columns(9).DefaultCellStyle.Format = "N0"
-        End If
     End Sub
 
     Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
@@ -240,24 +228,32 @@ Public Class FrmSupplierOutPaidConsign
             MsgBox("Select supplier!")
             Exit Sub
         End If
+        Dim cons As Boolean = False
+        If chkAllConsign.Checked Then cons = True
 
         Try
-            Dim sb As String = ""
-            If chkAllConsign.Checked Then
-                sb = " and ConQty <> ConPaidQty"
-            Else
-                sb = " and IDate Between '" & dte1 & "' and '" & dte2 & "'"
-            End If
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim b_ As String = "ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,convert(varchar,IDate,103) as  IDate,VNo,Barcode,StockName," &
-            "Qty,Price,(Qty * Price) as Total,(ConPaidQty * Price) as pAmt,((ConQty - ConPaidQty) * Price) as rAmt,ConQty,ConPaidQty,Store,AID,SID,0 as std"
-            Dim qy As String = "Select " & b_ & " From TblPurchase Where rKey = '" & RegKey & "' and SID = '" & SAID & "' and isConsig = '1' and isFOC = '0'" & sb
-            da = New SqlDataAdapter(qy, conn)
-            da.Fill(ds, "E")
+            'Dim sb As String = ""
+            'If chkAllConsign.Checked Then
+            '    sb = " and ConQty <> ConPaidQty"
+            'Else
+            '    sb = " and IDate Between '" & dte1 & "' and '" & dte2 & "'"
+            'End If
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim b_ As String = "ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,convert(varchar,IDate,103) as  IDate,VNo,Barcode,StockName," &
+            '"Qty,Price,(Qty * Price) as Total,(ConPaidQty * Price) as pAmt,((ConQty - ConPaidQty) * Price) as rAmt,ConQty,ConPaidQty,Store,AID,SID,0 as std"
+            'Dim qy As String = "Select " & b_ & " From TblPurchase Where rKey = '" & RegKey & "' and SID = '" & SAID & "' and isConsig = '1' and isFOC = '0'" & sb
+            'da = New SqlDataAdapter(qy, conn)
+            'da.Fill(ds, "E")
+            dte1 = ConvertandSplit(dte1)
+            dte2 = ConvertandSplit(dte2)
+            Dim dt As DataTable
+            dt = Api_DtTable("http://localhost:5244/api/UCOthOut/FindConsign/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
+
+
             With DgvConsign
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 16
                     .Columns(0).DataPropertyName = "Row"
@@ -287,7 +283,7 @@ Public Class FrmSupplierOutPaidConsign
                     'R("rAmt") = r3
 
                     'ds.Tables("E").Rows.Add(R)
-                    .DataSource = ds.Tables("E")
+                    .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
@@ -450,8 +446,8 @@ Public Class FrmSupplierOutPaidConsign
             ds = New DataSet()
             Dim sLite As String = "Select  AID,SName,PhNo,Address From TblSProfile Where  AID = '" & SAID & "'"
             Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(sLite, con_off)
-                da.Fill(ds, "A")
+            da = New SQLiteDataAdapter(sLite, con_off)
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 g(0) = ds.Tables("A").Rows(0).Item("PhNo").ToString
                 g(1) = ds.Tables("A").Rows(0).Item("Address").ToString

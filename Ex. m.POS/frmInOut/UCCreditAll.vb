@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 
 
@@ -40,62 +40,6 @@ Public Class UCCreditAll
 
             Dgv_Sup.Columns(8).HeaderText = "စာရင်းဖွင့် (" & Std_Currency & ")"
             Dgv_Sup.Columns(6).HeaderText = "ပေးရန်ကျန် (" & Std_Currency & ")"
-        End If
-
-        If x_VrInPoint = True Then
-            DGV_Oth.Columns(5).DefaultCellStyle.Format = "N2"
-            DGV_Oth.Columns(6).DefaultCellStyle.Format = "N2"
-
-            Dgv_ByOneSup.Columns(6).DefaultCellStyle.Format = "N2"
-            Dgv_ByOneSup.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N2"
-            Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N2"
-            Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N2"
-
-            DGV_DueDate.Columns(5).DefaultCellStyle.Format = "N2"
-            DGV_DueDate.Columns(6).DefaultCellStyle.Format = "N2"
-            DGV_DueDate.Columns(7).DefaultCellStyle.Format = "N2"
-            DGV_DueDate.Columns(8).DefaultCellStyle.Format = "N2"
-
-            Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N2"
-            Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_ByOne.Columns(8).DefaultCellStyle.Format = "N2"
-
-            Dgv_Sup.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N2"
-            Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N2"
-
-            DGV_Cust.Columns(5).DefaultCellStyle.Format = "N2"
-            DGV_Cust.Columns(6).DefaultCellStyle.Format = "N2"
-            DGV_Cust.Columns(7).DefaultCellStyle.Format = "N2"
-        Else
-            DGV_Oth.Columns(5).DefaultCellStyle.Format = "N0"
-            DGV_Oth.Columns(6).DefaultCellStyle.Format = "N0"
-
-            Dgv_ByOneSup.Columns(6).DefaultCellStyle.Format = "N0"
-            Dgv_ByOneSup.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N0"
-            Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N0"
-            Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N0"
-
-            DGV_DueDate.Columns(5).DefaultCellStyle.Format = "N0"
-            DGV_DueDate.Columns(6).DefaultCellStyle.Format = "N0"
-            DGV_DueDate.Columns(7).DefaultCellStyle.Format = "N0"
-            DGV_DueDate.Columns(8).DefaultCellStyle.Format = "N0"
-
-            Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N0"
-            Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_ByOne.Columns(8).DefaultCellStyle.Format = "N0"
-
-            Dgv_Sup.Columns(5).DefaultCellStyle.Format = "N0"
-            Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N0"
-            Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N0"
-
-            DGV_Cust.Columns(5).DefaultCellStyle.Format = "N0"
-            DGV_Cust.Columns(6).DefaultCellStyle.Format = "N0"
-            DGV_Cust.Columns(7).DefaultCellStyle.Format = "N0"
         End If
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
@@ -181,23 +125,27 @@ Public Class UCCreditAll
     End Sub
     Private Sub FindByDueDate()
         Try
-            Dim byOne As String = ""
-            If pAID > 0 Then byOne = " S.CID = '" & pAID & "'"
+            'Dim byOne As String = ""
+            'If pAID > 0 Then byOne = " S.CID = '" & pAID & "'"
             Dim dt As DataTable
-            'dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/PaidByVouchercusp/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & stde & "/" & etde & "/" & FindType & "/" & findString_Deli)
+            '    'dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/PaidByVouchercusp/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & stde & "/" & etde & "/" & FindType & "/" & findString_Deli)
 
-            Dim New_ As String = "SELECT   CONVERT(VARCHAR(10), MIN(S.dueDay), 103) AS dueDay,CONVERT(VARCHAR(10), MIN(S.IDate), 103) AS IDate,MIN(S.Store) AS Store,C.CName,Dp.DName,ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,S.VNo, 
-        S.DliAID,S.DMenAID,S.CID,SUM(S.Qty) As Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)),2) as Total,SUM(S.pQty) As pQty,ROUND(SUM(S.Qty * S.Discount),2) as DisTotal,
-        ROUND(SUM(S.Qty * S.Tax),2) as TaxTotal,SUM(S.VrPaid) as paidAmt,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)) - SUM(S.VrPaid),2) as BlcAmt,
-        MAX(S.AID) as MaxAID FROM TblSale S LEFT JOIN TblCProfile C ON C.AID = S.CID AND C.rKey = '" & RegKey & "' LEFT JOIN TblDProfile Dp ON Dp.AID = S.DliAID AND Dp.rKey = '" & RegKey & "'
-        WHERE S.rKey = '" & RegKey & "' AND dueDay <= '" & Today.ToString("yyyy-MM-dd") & "'" & byOne & " AND S.Qty <> 0  AND S.DliCashType != N'COD'  AND S.CID > 0  AND S.isCrdSale = 1  GROUP BY  S.VNo,S.CID,S.DliAID,S.DMenAID, C.CName, Dp.DName
-        ORDER BY   MaxAID ASC;"
+            '    Dim New_ As String = "SELECT   CONVERT(VARCHAR(10), MIN(S.dueDay), 103) AS dueDay,CONVERT(VARCHAR(10), MIN(S.IDate), 103) AS IDate,MIN(S.Store) AS Store,C.CName,Dp.DName,ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,S.VNo, 
+            'S.DliAID,S.DMenAID,S.CID,SUM(S.Qty) As Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)),2) as Total,SUM(S.pQty) As pQty,ROUND(SUM(S.Qty * S.Discount),2) as DisTotal,
+            'ROUND(SUM(S.Qty * S.Tax),2) as TaxTotal,SUM(S.VrPaid) as paidAmt,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)) - SUM(S.VrPaid),2) as BlcAmt,
+            'MAX(S.AID) as MaxAID FROM TblSale S LEFT JOIN TblCProfile C ON C.AID = S.CID AND C.rKey = '" & RegKey & "' LEFT JOIN TblDProfile Dp ON Dp.AID = S.DliAID AND Dp.rKey = '" & RegKey & "'
+            'WHERE S.rKey = '" & RegKey & "' AND dueDay <= '" & Today.ToString("yyyy-MM-dd") & "'" & byOne & " AND S.Qty <> 0  AND S.DliCashType != N'COD'  AND S.CID > 0  AND S.isCrdSale = 1  GROUP BY  S.VNo,S.CID,S.DliAID,S.DMenAID, C.CName, Dp.DName
+            'ORDER BY   MaxAID ASC;"
 
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(New_, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            '    Dim da As SqlDataAdapter
+            '    Dim ds As New DataSet
+            '    da = New SqlDataAdapter(New_, conn)
+            '    da.Fill(ds, "E")
+            '    dt = ds.Tables("E")
+
+            dt = Api_DtTable("http://localhost:5244/api/Cash/FindByDueDate/" & RegKey & "/" & pAID)
+
+
             With DGV_DueDate
                 .Visible = True
                 .DataSource = Nothing

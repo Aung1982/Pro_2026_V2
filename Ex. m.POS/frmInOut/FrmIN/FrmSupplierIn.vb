@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmSupplierIn
@@ -17,29 +17,29 @@ Public Class FrmSupplierIn
     End Sub
     Private Sub cboName_TextChanged()
         '(Item + In) - Out
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        '        Dim subQry As String = "(ISNULL(S.OAmt, 0) +    ISNULL((Select Sum((D.Price * D.Qty) - (D.Price * D.RQty))  from TblPurchase As D  where D.SID = S.AID and rKey = '" & RegKey & "' and isFOC = 0), 0) -
-        'ISNULL((Select Sum(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0))   from TblBalance As D1 where D1.SAID = S.AID and rKey = '" & RegKey & "'), 0 )) As Amt," &
-        ' "(ISNULL((Select Sum((D.FPrice * D.Qty) - (D.FPrice * D.RQty))  from TblPurchase As D  where D.SID = S.AID and rKey = '" & RegKey & "' and isFOC = 0), 0) -
-        'ISNULL((Select Sum(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0))   from TblBalance As D1 where D1.SAID = S.AID and rKey = '" & RegKey & "'), 0 )) As FrAmt"
-        '        Dim newQry As String = "Select Top(1)  " & subQry & " from TblSProfile As S Where rKey = '" & RegKey & "' and AID = N'" & SAID & "'"
+        '    Dim ds As New DataSet
+        '    Dim da As SqlDataAdapter
 
-        Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
-        - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
-        - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
-           SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
-           SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
-    FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
-    GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN (    SELECT D1.SAID,
-           SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
-           SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
-           SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
-    FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
-        da = New SqlDataAdapter(qy, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Dim Amt As Double = ds.Tables("E").Rows(0).Item("Amt")
+
+        '    Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
+        '    - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
+        '    - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
+        '       SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
+        '       SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
+        'FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
+        'GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN (    SELECT D1.SAID,
+        '       SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
+        '       SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
+        '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
+        'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
+        Dim dt As DataTable
+        dt = Api_DtTable("http://localhost:5244/api/UCOthOut/cboName_SupplierIn/" & RegKey & "/" & SAID)
+
+
+        'da = New SqlDataAdapter(qy, conn)
+        'da.Fill(ds, "E")
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
                 txtAmtIn.Text = Tp(Amt)
                 Label6.Text = "စုစုပေါင်းပေးရန်ကျန်"
@@ -104,14 +104,6 @@ Public Class FrmSupplierIn
 
         LoadAbt()
         btnSave.Visible = True
-
-        If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
-        Else
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
-        End If
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

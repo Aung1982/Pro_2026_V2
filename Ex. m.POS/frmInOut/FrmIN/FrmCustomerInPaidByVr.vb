@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 
 Public Class FrmCustomerInPaidByVr
@@ -10,6 +10,8 @@ Public Class FrmCustomerInPaidByVr
     Public MeText As String
     Public findString As String
     Public findString_Deli As Boolean
+
+
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -41,18 +43,6 @@ Public Class FrmCustomerInPaidByVr
         DgvDesign2(DGVVr)
 
         PaidByVouchercusp(sdte, edte, CID, findString, MeText, findString_Deli)
-
-        If x_VrInPoint = True Then
-            DGVVr.Columns(5).DefaultCellStyle.Format = "N2"
-            DGVVr.Columns(6).DefaultCellStyle.Format = "N2"
-            DGVVr.Columns(7).DefaultCellStyle.Format = "N2"
-            DGVVr.Columns(8).DefaultCellStyle.Format = "N2"
-        Else
-            DGVVr.Columns(5).DefaultCellStyle.Format = "N0"
-            DGVVr.Columns(6).DefaultCellStyle.Format = "N0"
-            DGVVr.Columns(7).DefaultCellStyle.Format = "N0"
-            DGVVr.Columns(8).DefaultCellStyle.Format = "N0"
-        End If
 
     End Sub
     Private Sub PaidByVr()
@@ -116,15 +106,18 @@ Public Class FrmCustomerInPaidByVr
         Dim Rtn() As String
         ReDim Rtn(1)
         Try
-            Dim ds As New DataSet
-            ds = New DataSet()
-            Dim sLite As String = "Select Top(100) AID,CName,PhNo,Address From TblCProfile Where AID = '" & aid & "'"
-            Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(sLite, conn)
-                da.Fill(ds, "A")
-            If ds.Tables("A").Rows().Count > 0 Then
-                Rtn(0) = ds.Tables("A").Rows(0).Item("PhNo").ToString
-                Rtn(1) = ds.Tables("A").Rows(0).Item("Address").ToString
+            'Dim ds As New DataSet
+            'ds = New DataSet()
+
+            'Dim sLite As String = "Select Top(100) AID,CName,PhNo,Address From TblCProfile Where AID = '" & aid & "'"
+            'Dim da As SqlDataAdapter
+            '    da = New SqlDataAdapter(sLite, conn)
+            'da.Fill(ds, "A")
+            Dim dt As DataTable
+            dt = Api_DtTable("http://localhost:5244/api/UCOthOut/Find_CustData/" & aid)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                Rtn(0) = dt.Rows(0).Item("PhNo").ToString
+                Rtn(1) = dt.Rows(0).Item("Address").ToString
             Else
                 Rtn(0) = ""
                 Rtn(1) = ""
