@@ -88,6 +88,18 @@ Public Class UCCashAccount
 
         cboCashAccount.DataSource = Get_CashAccountDataTable("") 'cboStore.Text)
         cboCashAccount.DisplayMember = "CashAccount"
+
+        If x_VrInPoint = True Then
+            Dgv_CA.Columns(3).DefaultCellStyle.Format = "N2"
+            Dgv_CA.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv_CA.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_CA.Columns(6).DefaultCellStyle.Format = "N2"
+        Else
+            Dgv_CA.Columns(3).DefaultCellStyle.Format = "N0"
+            Dgv_CA.Columns(4).DefaultCellStyle.Format = "N0"
+            Dgv_CA.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_CA.Columns(6).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
         If Me.Visible = False AndAlso AddCtrlStd = True Then

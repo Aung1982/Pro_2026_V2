@@ -1,6 +1,4 @@
-﻿
-
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmAddCAccount
     Private Sub FrmAddCAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -10,7 +8,6 @@ Public Class FrmAddCAccount
         Dim bTable As DataTable = Get_CashAccountDataTable(LoginStore) ' Get_BankCADataTable(1, LoginCashAccount, False)
         cboCAccount.DataSource = bTable
         cboCAccount.DisplayMember = "CashAccount"
-
         cboCAccount.SelectedIndex = 0
 
         If cboCAccount.Text <> "" Then
@@ -21,6 +18,13 @@ Public Class FrmAddCAccount
             txtCash.Text = ""
             AID.Text = ""
         End If
+
+        If x_VrInPoint = True Then
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+        Else
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
+        End If
+
     End Sub
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv

@@ -44,6 +44,28 @@ Public Class UCCashBook
           })
         End If
         DataSetFrom_(LoginStore)
+
+        If x_VrInPoint = True Then
+            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(3).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(5).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
+
+            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
+        Else
+            DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
+            DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
+            DgvCB.Columns(3).DefaultCellStyle.Format = "N0"
+            DgvCB.Columns(5).DefaultCellStyle.Format = "N0"
+            DgvCB.Columns(6).DefaultCellStyle.Format = "N0"
+            DgvCB.Columns(7).DefaultCellStyle.Format = "N0"
+
+            DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
+            DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv

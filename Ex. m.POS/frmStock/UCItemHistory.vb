@@ -489,31 +489,39 @@ Public Class UCItemHistory
     '    End Try
     'End Sub
     Private Sub BuildTreeGrid(dt As DataTable)
-        ' Clear
         Dgv_Conv.Columns.Clear()
         Dgv_Conv.Rows.Clear()
         Dgv_Conv.AllowUserToAddRows = False
 
         ' Define columns
-        'Row,IDate,cBarcode,Barcode,Store,cQty,Qty,Price,cName,unit,SName
         Dgv_Conv.Columns.Add("No.", "Row")
-        'Dgv_Conv.Columns.Add("IDate", "IDate")
         Dgv_Conv.Columns.Add("Barcode", "cBarcode")
         Dgv_Conv.Columns.Add("ပစ္စည်းအမည်", "cName")
-        'Dgv_Conv.Columns.Add("Barcode", "Barcode")
         Dgv_Conv.Columns.Add("ဆိုင်/ဆိုင်ခွဲ", "Store")
-        'Dgv_Conv.Columns.Add("cQty", "cQty")
         Dgv_Conv.Columns.Add("အရေအတွက်", "Qty")
-        'Dgv_Conv.Columns.Add("Price", "Price")
-
         Dgv_Conv.Columns.Add("Unit", "unit")
-        'Dgv_Conv.Columns.Add("SName", "SName")
-        ' Group by VoucherNo + IDate
+
+        Dgv_Conv.Columns(1).Width = 200
+        Dgv_Conv.Columns(2).Width = 200
+        'Dim groups = dt.AsEnumerable().
+        '    GroupBy(Function(r) New With {
+        '        Key .cBarcode = r.Field(Of String)("cBarcode"),
+        '        Key .Date = r.Field(Of Date)("IDate")
+        '    })
         Dim groups = dt.AsEnumerable().
-            GroupBy(Function(r) New With {
-                Key .cBarcode = r.Field(Of String)("cBarcode"),
-                Key .Date = r.Field(Of Date)("IDate")
-            })
+    GroupBy(Function(r)
+                Dim dtVal As Date
+                Dim raw = r("IDate").ToString()
+                If Not Date.TryParseExact(raw, {"dd/MM/yyyy", "MM/dd/yyyy", "yyyy-MM-dd"},
+                                  Globalization.CultureInfo.InvariantCulture,
+                                  Globalization.DateTimeStyles.None, dtVal) Then
+                    dtVal = Date.MinValue
+                End If
+                Return New With {
+            Key .cBarcode = If(IsDBNull(r("cBarcode")), "", r("cBarcode").ToString()),
+            Key .Date = dtVal
+        }
+            End Function)
 
         Dim i As Integer = 1
         For Each grp In groups
@@ -521,7 +529,7 @@ Public Class UCItemHistory
             Dim cQty As Double = 0
             Dim Dr() As DataRow
             Dr = dt.Select("cBarcode = '" & grp.Key.cBarcode & "'")
-            Dim CName As String = Dr(0).Item("cName")
+            Dim CName As String = Dr(0).Item("cName").ToString
 
             For g As Integer = 0 To Dr.Length - 1
                 If Dr(g).Item("cQty") > 0 Then

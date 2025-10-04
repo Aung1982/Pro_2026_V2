@@ -261,7 +261,7 @@ Partial Class UCGenrealLedger
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(3, 62)
+        Me.cboStore.Location = New System.Drawing.Point(233, 58)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(112, 34)
         Me.cboStore.TabIndex = 3538
@@ -285,7 +285,7 @@ Partial Class UCGenrealLedger
         Me.Panel1.Controls.Add(Me.cboDate)
         Me.Panel1.Controls.Add(Me.txtEDate)
         Me.Panel1.Controls.Add(Me.txtSDate)
-        Me.Panel1.Location = New System.Drawing.Point(121, 56)
+        Me.Panel1.Location = New System.Drawing.Point(349, 55)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(187, 40)
         Me.Panel1.TabIndex = 3540

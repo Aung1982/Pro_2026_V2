@@ -10,8 +10,6 @@ Public Class FrmCustomerInPaidByVr
     Public MeText As String
     Public findString As String
     Public findString_Deli As Boolean
-
-
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -43,6 +41,18 @@ Public Class FrmCustomerInPaidByVr
         DgvDesign2(DGVVr)
 
         PaidByVouchercusp(sdte, edte, CID, findString, MeText, findString_Deli)
+
+        If x_VrInPoint = True Then
+            DGVVr.Columns(5).DefaultCellStyle.Format = "N2"
+            DGVVr.Columns(6).DefaultCellStyle.Format = "N2"
+            DGVVr.Columns(7).DefaultCellStyle.Format = "N2"
+            DGVVr.Columns(8).DefaultCellStyle.Format = "N2"
+        Else
+            DGVVr.Columns(5).DefaultCellStyle.Format = "N0"
+            DGVVr.Columns(6).DefaultCellStyle.Format = "N0"
+            DGVVr.Columns(7).DefaultCellStyle.Format = "N0"
+            DGVVr.Columns(8).DefaultCellStyle.Format = "N0"
+        End If
 
     End Sub
     Private Sub PaidByVr()

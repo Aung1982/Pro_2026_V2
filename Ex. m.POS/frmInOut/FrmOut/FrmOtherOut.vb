@@ -50,7 +50,13 @@ Public Class FrmOtherOut
         MenuStrip1.Hide()
 
         LoadAbt()
-
+        If x_VrInPoint = True Then
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
+        Else
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

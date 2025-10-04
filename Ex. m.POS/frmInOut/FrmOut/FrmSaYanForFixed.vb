@@ -10,6 +10,14 @@ Public Class FrmSaYanForFixed
         AddHandler DgvRow.CellContentClick, AddressOf Dgv_Refund_CellContentClick
         loadToday()
         Cal_Consign_Cash()
+
+        If x_VrInPoint = True Then
+            DgvRow.Columns(3).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(4).DefaultCellStyle.Format = "N2"
+        Else
+            DgvRow.Columns(3).DefaultCellStyle.Format = "N0"
+            DgvRow.Columns(4).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv

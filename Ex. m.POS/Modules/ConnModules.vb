@@ -179,7 +179,11 @@ Module ConnModules
     Public Function Tp(ByVal v1 As String) As String
         '     v1.Text = 
         If v1 <> "" Then
-            Return Format(Double.Parse(v1), "###,###,###,###,##0.00")
+            If x_VrInPoint = True Then
+                Return Format(Double.Parse(v1), "###,###,###,###,###,###,##0.00")
+            Else
+                Return Format(Double.Parse(v1), "###,###,###,###,###,###,##0")
+            End If
         Else
             Return 0.0
         End If

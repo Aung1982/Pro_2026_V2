@@ -42,6 +42,16 @@ Public Class FrmSupplierOutPaidByVr
         DgvDesign2(DGVVr)
         'PaidByVoucher(findString)
         PaidByVoucher(sdte, edte, CID, findString)
+
+        If x_VrInPoint = True Then
+            DGVVr.Columns(5).DefaultCellStyle.Format = "N2"
+            DGVVr.Columns(6).DefaultCellStyle.Format = "N2"
+            DGVVr.Columns(7).DefaultCellStyle.Format = "N2"
+        Else
+            DGVVr.Columns(5).DefaultCellStyle.Format = "N0"
+            DGVVr.Columns(6).DefaultCellStyle.Format = "N0"
+            DGVVr.Columns(7).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub PaidByVr()
         MenuStrip2.Hide()

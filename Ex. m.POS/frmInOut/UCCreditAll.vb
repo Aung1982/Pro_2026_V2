@@ -41,6 +41,62 @@ Public Class UCCreditAll
             Dgv_Sup.Columns(8).HeaderText = "စာရင်းဖွင့် (" & Std_Currency & ")"
             Dgv_Sup.Columns(6).HeaderText = "ပေးရန်ကျန် (" & Std_Currency & ")"
         End If
+
+        If x_VrInPoint = True Then
+            DGV_Oth.Columns(5).DefaultCellStyle.Format = "N2"
+            DGV_Oth.Columns(6).DefaultCellStyle.Format = "N2"
+
+            Dgv_ByOneSup.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N2"
+
+            DGV_DueDate.Columns(5).DefaultCellStyle.Format = "N2"
+            DGV_DueDate.Columns(6).DefaultCellStyle.Format = "N2"
+            DGV_DueDate.Columns(7).DefaultCellStyle.Format = "N2"
+            DGV_DueDate.Columns(8).DefaultCellStyle.Format = "N2"
+
+            Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_ByOne.Columns(8).DefaultCellStyle.Format = "N2"
+
+            Dgv_Sup.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N2"
+
+            DGV_Cust.Columns(5).DefaultCellStyle.Format = "N2"
+            DGV_Cust.Columns(6).DefaultCellStyle.Format = "N2"
+            DGV_Cust.Columns(7).DefaultCellStyle.Format = "N2"
+        Else
+            DGV_Oth.Columns(5).DefaultCellStyle.Format = "N0"
+            DGV_Oth.Columns(6).DefaultCellStyle.Format = "N0"
+
+            Dgv_ByOneSup.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N0"
+
+            DGV_DueDate.Columns(5).DefaultCellStyle.Format = "N0"
+            DGV_DueDate.Columns(6).DefaultCellStyle.Format = "N0"
+            DGV_DueDate.Columns(7).DefaultCellStyle.Format = "N0"
+            DGV_DueDate.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_ByOne.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Sup.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N0"
+
+            DGV_Cust.Columns(5).DefaultCellStyle.Format = "N0"
+            DGV_Cust.Columns(6).DefaultCellStyle.Format = "N0"
+            DGV_Cust.Columns(7).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv

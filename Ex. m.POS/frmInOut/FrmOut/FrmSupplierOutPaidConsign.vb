@@ -100,6 +100,16 @@ Public Class FrmSupplierOutPaidConsign
 
         LoadAbt()
         txtClrs()
+
+        If x_VrInPoint = True Then
+            DgvConsign.Columns(7).DefaultCellStyle.Format = "N2"
+            DgvConsign.Columns(8).DefaultCellStyle.Format = "N2"
+            DgvConsign.Columns(9).DefaultCellStyle.Format = "N2"
+        Else
+            DgvConsign.Columns(7).DefaultCellStyle.Format = "N0"
+            DgvConsign.Columns(8).DefaultCellStyle.Format = "N0"
+            DgvConsign.Columns(9).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
 
     Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed

@@ -552,6 +552,7 @@ Public Class UC_SVr
             Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
             Dgv_Refund.Columns(9).DefaultCellStyle.Format = "N0"
         End If
+
         If is_Delivery Then
             DgvVr.Columns(8).Visible = True
             DgvVr.Columns(9).Visible = True
