@@ -424,7 +424,7 @@ Public Class UCItemHistory
             Dim dte As String = txtEDate.Text.Replace("/", "^")
 
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://localhost:5244/api/Stock/RptConv/" & RegKey & "/" & dts & "/" & dte & "/" & store)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/RptConv/" & RegKey & "/" & dts & "/" & dte & "/" & store)
             BuildTreeGrid(dt)
 
             Dgv_Conv.DefaultCellStyle.WrapMode = DataGridViewTriState.True
