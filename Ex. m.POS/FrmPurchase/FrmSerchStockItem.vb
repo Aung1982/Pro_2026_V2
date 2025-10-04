@@ -1,5 +1,5 @@
 ﻿Imports System.ComponentModel
-Imports System.Data.SqlClient
+
 Imports System.Data.SQLite
 
 Public Class FrmSerchStockItem
@@ -227,25 +227,29 @@ Public Class FrmSerchStockItem
                 Case Keys.F1 ' = (Keys.Enter Or Keys.Control) 'e.KeyCode = Keys.Enter AndAlso e.Control
                     If Intr_Condi = True And lblF1.Visible = True Then
                         SLiteQry = "Delete From TblStock"
-                        Dim Sq As String = " Where S.rKey = '" & RegKey & "'"
+                        'Dim Sq As String = " Where S.rKey = '" & RegKey & "'"
+                        Dim iscon As Integer = 0
                         Select Case True
                             Case Rad2.Checked
                                 If TxtName.Text <> "" Then
-                                    Sq = Sq & " and S.Barcode = N'" & TxtName.Text & "' and S.Store = N'" & LoginStore & "'"
+                                    iscon = 1
+                                    'Sq = Sq & " and S.Barcode = N'" & TxtName.Text & "' and S.Store = N'" & LoginStore & "'"
                                     SLiteQry = SLiteQry & " Where Upper(Barcode) = Upper('" & TxtName.Text & "') and Upper(Store) = Upper('" & LoginStore & "')"
                                 End If
                             Case Rad1.Checked
                                 If TxtName.Text <> "" Then
-                                    Sq = Sq & " and S.StockName = N'" & TxtName.Text & "' and S.Store = N'" & LoginStore & "'"
+                                    iscon = 2
+                                    'Sq = Sq & " and S.StockName = N'" & TxtName.Text & "' and S.Store = N'" & LoginStore & "'"
                                     SLiteQry = SLiteQry & " Where Upper(StockName) = Upper('" & TxtName.Text & "') and Upper(Store) = Upper('" & LoginStore & "')"
                                 End If
                             Case Rad3.Checked
                                 If TxtName.Text <> "" Then
-                                    Sq = Sq & " and S.Catg = N'" & TxtName.Text & "' and S.Store = N'" & LoginStore & "'"
+                                    iscon = 3
+                                    'Sq = Sq & " and S.Catg = N'" & TxtName.Text & "' and S.Store = N'" & LoginStore & "'"
                                     SLiteQry = SLiteQry & " Where Upper(Catg) = Upper('" & TxtName.Text & "') and Upper(Store) = Upper('" & LoginStore & "')"
                                 End If
                         End Select
-                        If Sq <> "" Then Load_to_SqLite(Sq)
+                        If iscon <> 0 Then Load_to_SqLite(iscon)
                     End If
                 Case Keys.Enter
                     SelectBCode = DGVStock.CurrentRow.Cells(1).Value.ToString
@@ -330,20 +334,22 @@ Public Class FrmSerchStockItem
         End If
 
         Try
-            Dim ds As New DataSet
-            ds = New DataSet()
-            Dim QQ As String = "AID,Barcode,StockName,Catg,Qty,Reorder,UName,sUName,Store,PackSize,CrStd,"
-            QQ = QQ + "D1,D2,D3,"
-            QQ = QQ + "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
-            QQ = QQ + "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3,"
-            QQ = QQ + "(Select Top(1) D.FPrice from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + RegKey + "' Order By AID DESC) As FPrice,"
-            QQ = QQ + "(Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + RegKey + "' Order By AID DESC) As Price"
-            Dim str As String = "Select " + QQ + " From TblStock As S " + v1
-            '####
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(str, conn)
-            da.Fill(ds, "A")
-            dt = ds.Tables("A")
+            'Dim ds As New DataSet
+            'ds = New DataSet()
+            'Dim QQ As String = "AID,Barcode,StockName,Catg,Qty,Reorder,UName,sUName,Store,PackSize,CrStd,"
+            'QQ = QQ + "D1,D2,D3,"
+            'QQ = QQ + "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
+            'QQ = QQ + "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3,"
+            'QQ = QQ + "(Select Top(1) D.FPrice from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + RegKey + "' Order By AID DESC) As FPrice,"
+            'QQ = QQ + "(Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + RegKey + "' Order By AID DESC) As Price"
+            'Dim str As String = "Select " + QQ + " From TblStock As S " + v1
+            ''####
+            'Dim da As SqlDataAdapter
+            'da = New SqlDataAdapter(str, conn)
+            'da.Fill(ds, "A")
+            'dt = ds.Tables("A")
+
+            dt = Api_DtTable("http://localhost:5244/api/Purchase/Load_to_SqLite/" & RegKey & "/" & v1 & "/" & TxtName.Text & "/" & LoginStore)
             If dt.Rows().Count > 0 Then
                 BackgroundWorker1.RunWorkerAsync()
             End If

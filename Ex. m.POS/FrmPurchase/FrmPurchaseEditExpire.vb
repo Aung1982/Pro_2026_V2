@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
 
@@ -75,7 +75,7 @@ Public Class FrmPurchaseEditExpire
             St_Dt = New Date(txtExpYear.Text, txtExpMonth.Text, txtExpDay.Text)
 
             Dim eQty As Double = ChangeNumber(txtPQty.Text)
-            Dim ex_q As String = "Update TblPurchase Set ExpDate = '" & St_Dt & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
+            'Dim ex_q As String = "Update TblPurchase Set ExpDate = '" & St_Dt & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
             '    ex_q = ex_q & GetPPrice_EditPPrice(txtSID.Text, eQty, txtStore.Text, St_Dt)
             '    Dim SqLite As String = GetPPrice_EditExp_Lite(txtSID.Text, eQty, txtStore.Text, St_Dt)
             '    'Sqlite Sync အတွက် Function သီးသန့်ရေးရန်လို
@@ -190,50 +190,50 @@ Public Class FrmPurchaseEditExpire
         End If
         Return Rtn
     End Function
-    Private Function GetPPrice_EditPPrice(ByVal SName As String, ByVal Qty As Double, ByVal BStore As String, ByVal ExpDt As String) As String
-        Dim eDt As String = " and ExpDate IS NULL"
-        If txtOrgExpDate.Text <> "" Then
-            Dim expClm As String = ""
-            Try
-                Dim dtd() As String = txtOrgExpDate.Text.Split("/")
-                Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0)) '= CDate(txtOrgExpDate.Text)
-                expClm = xmlDate_0
-            Catch ex As Exception
-                expClm = CDate(txtOrgExpDate.Text)
-            End Try
-            eDt = " and ExpDate ='" & expClm & "'"
-        End If
-        Dim lAID As Integer = GetString_to_ID("Select Top(1) AID from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty = '" & Qty & "'" & eDt & " Order By AID ASC")
-        If lAID > 0 Then
-            Return "UPDATE TblPurchasePrice SET ExpDate =  '" & ExpDt & "' WHERE AID = N'" & lAID & "' and rKey = '" & RegKey & "';"
-        End If
-        Dim Rtn As String = ""
-        Dim OQty As Double = Qty
-        Dim da1 As SqlDataAdapter
-        Dim ds1 As New DataSet
-        da1 = New SqlDataAdapter("Select   Qty,AID,Price from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty > 0 " & eDt & " Order By AID ASC", conn) ' and Store = N'" & St & "'
-        da1.Fill(ds1, "F")
-        If ds1.Tables("F").Rows().Count > 0 Then
-            For i As Integer = 0 To ds1.Tables("F").Rows.Count - 1
-                If OQty > 0 Then
-                    If ds1.Tables("F").Rows(i).Item("Qty") >= OQty Then
-                        If ds1.Tables("F").Rows(i).Item("Qty") = OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET ExpDate =  '" & ExpDt & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';" '"Delete From TblPurchasePrice  WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-                        If ds1.Tables("F").Rows(i).Item("Qty") > OQty Then
-                            Rtn = Rtn & "UPDATE TblPurchasePrice SET Qty = '" & (ds1.Tables("F").Rows(i).Item("Qty") - OQty) & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-                            Rtn = Rtn & "INSERT INTO TblPurchasePrice  (SName,Store,ExpDate,Qty,rKey) Values (N'" & SName & "',N'" & BStore & "','" & ExpDt & "','" & (OQty) & "','" & RegKey & "');"
-                        End If
-                        Return Rtn
-                    Else
-                        OQty = OQty - ds1.Tables("F").Rows(i).Item("Qty")
-                        Rtn = Rtn & "UPDATE TblPurchasePrice SET ExpDate =  '" & ExpDt & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
-                    End If
-                Else
-                    Return Rtn
-                End If
-            Next
-        End If
-        Return Rtn
-    End Function
+    'Private Function GetPPrice_EditPPrice(ByVal SName As String, ByVal Qty As Double, ByVal BStore As String, ByVal ExpDt As String) As String
+    '    Dim eDt As String = " and ExpDate IS NULL"
+    '    If txtOrgExpDate.Text <> "" Then
+    '        Dim expClm As String = ""
+    '        Try
+    '            Dim dtd() As String = txtOrgExpDate.Text.Split("/")
+    '            Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0)) '= CDate(txtOrgExpDate.Text)
+    '            expClm = xmlDate_0
+    '        Catch ex As Exception
+    '            expClm = CDate(txtOrgExpDate.Text)
+    '        End Try
+    '        eDt = " and ExpDate ='" & expClm & "'"
+    '    End If
+    '    Dim lAID As Integer = GetString_to_ID("Select Top(1) AID from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty = '" & Qty & "'" & eDt & " Order By AID ASC")
+    '    If lAID > 0 Then
+    '        Return "UPDATE TblPurchasePrice SET ExpDate =  '" & ExpDt & "' WHERE AID = N'" & lAID & "' and rKey = '" & RegKey & "';"
+    '    End If
+    '    Dim Rtn As String = ""
+    '    Dim OQty As Double = Qty
+    '    Dim da1 As SqlDataAdapter
+    '    Dim ds1 As New DataSet
+    '    da1 = New SqlDataAdapter("Select   Qty,AID,Price from TblPurchasePrice Where SName = N'" & SName & "' and rKey = '" & RegKey & "' and Store = N'" & BStore & "' and Qty > 0 " & eDt & " Order By AID ASC", conn) ' and Store = N'" & St & "'
+    '    da1.Fill(ds1, "F")
+    '    If ds1.Tables("F").Rows().Count > 0 Then
+    '        For i As Integer = 0 To ds1.Tables("F").Rows.Count - 1
+    '            If OQty > 0 Then
+    '                If ds1.Tables("F").Rows(i).Item("Qty") >= OQty Then
+    '                    If ds1.Tables("F").Rows(i).Item("Qty") = OQty Then Rtn = Rtn & "UPDATE TblPurchasePrice SET ExpDate =  '" & ExpDt & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';" '"Delete From TblPurchasePrice  WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
+    '                    If ds1.Tables("F").Rows(i).Item("Qty") > OQty Then
+    '                        Rtn = Rtn & "UPDATE TblPurchasePrice SET Qty = '" & (ds1.Tables("F").Rows(i).Item("Qty") - OQty) & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
+    '                        Rtn = Rtn & "INSERT INTO TblPurchasePrice  (SName,Store,ExpDate,Qty,rKey) Values (N'" & SName & "',N'" & BStore & "','" & ExpDt & "','" & (OQty) & "','" & RegKey & "');"
+    '                    End If
+    '                    Return Rtn
+    '                Else
+    '                    OQty = OQty - ds1.Tables("F").Rows(i).Item("Qty")
+    '                    Rtn = Rtn & "UPDATE TblPurchasePrice SET ExpDate =  '" & ExpDt & "' WHERE AID = N'" & ds1.Tables("F").Rows(i).Item("AID") & "' and rKey = '" & RegKey & "';"
+    '                End If
+    '            Else
+    '                Return Rtn
+    '            End If
+    '        Next
+    '    End If
+    '    Return Rtn
+    'End Function
 
     Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
         Me.Close()

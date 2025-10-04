@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 Imports System.Security.Cryptography
 
@@ -147,19 +147,22 @@ Public Class FrmOtherUserList
         Try
             With FrmOtherUserAdd
                 Dim CName_ As String = ""
-                Dim ds As New DataSet
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address From TblOProfile As S Where CName = N'" &
-                                        DGV_AllList.CurrentRow.Cells(0).Value & "' and isFixed = '" & isFixed & "'", conn)
-                da.Fill(ds, "E")
-                If ds.Tables("E").Rows.Count > 0 Then
+                'Dim ds As New DataSet
+                'Dim da As SqlDataAdapter
+                'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address From TblOProfile As S Where CName = N'" &
+                '                        DGV_AllList.CurrentRow.Cells(0).Value & "' and isFixed = '" & isFixed & "'", conn)
+                'da.Fill(ds, "E")
+
+                Dim dt As DataTable
+                dt = Api_DtTable("http://localhost:5244/api/UCOthOut/Edit_Profile/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString & "/" & isFixed)
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
-                    CName_ = ds.Tables("E").Rows(0).Item("CName").ToString
-                    .txtName.Text = ds.Tables("E").Rows(0).Item("CName").ToString
-                    .txtPhNo.Text = ds.Tables("E").Rows(0).Item("PhNo").ToString
-                    .txtAddress.Text = ds.Tables("E").Rows(0).Item("Address").ToString
-                    .txtOrgName.Text = ds.Tables("E").Rows(0).Item("CName").ToString
-                    .AID.Text = ds.Tables("E").Rows(0).Item("AID").ToString
+                    CName_ = dt.Rows(0).Item("CName").ToString
+                    .txtName.Text = dt.Rows(0).Item("CName").ToString
+                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                    .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
                     LoadCustomer("")
                     .txtName.Enabled = True
