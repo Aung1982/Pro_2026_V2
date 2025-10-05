@@ -1,4 +1,5 @@
-﻿Imports System.Data.SqlClient
+﻿
+Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
 'Imports System.Windows
@@ -406,7 +407,8 @@ Public Class UC_SVr
             Dim d2 As Integer = MessageBox.Show("ရောင်းဈေးနှုန်း ပြင်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                Dim rtn As String = SalePriceChange(Sq & " and VNo = N'" & Dgv_Refund.CurrentRow.Cells(2).Value.ToString & "'")
+                Dim rtn As String = SalePriceChange(Dgv_Refund.CurrentRow.Cells(2).Value.ToString)
+                'Dim rtn As String = SalePriceChange(Sq & " and VNo = N'" & Dgv_Refund.CurrentRow.Cells(2).Value.ToString & "'")
                 If rtn = "" Then
                     Dim ed_AID As Integer = Dgv_Refund.CurrentRow.Cells(19).Value
                     Dim o_SRate As Double = Dgv_Refund.CurrentRow.Cells(8).Value 'Dis နုတ်ပြီးသား
@@ -470,22 +472,25 @@ Public Class UC_SVr
         Try
 
             Dim CAID_ As Integer = 0
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim Sq_ As String = "Select Top(1) CID,csh_Amt as csh_Amt,bnk_Amt as bnk_Amt," &
-                "bankName,StockName,AID,VNo from TblSale As S " & v1 & " and isReturn <> 1 and (csh_Amt > 0 or " &
-                "bnk_Amt > 0)"
-            Dim VNo As String = ""
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim Sq_ As String = "Select Top(1) CID,csh_Amt as csh_Amt,bnk_Amt as bnk_Amt," &
+            '    "bankName,StockName,AID,VNo from TblSale As S " & v1 & " and isReturn <> 1 and (csh_Amt > 0 or " &
+            '    "bnk_Amt > 0)"
+            'Dim VNo As String = ""
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            Dim dt As DataTable
+            v1 = ConvertandSplit(v1)
+            dt = Api_DtTable("http://localhost:5244/api/Sale/SalePriceChange/" & v1 & "/" & RegKey)
 
-            If ds.Tables("E").Rows().Count > 0 Then
-                ChPrice_CAmt = ds.Tables("E").Rows(0).Item("csh_Amt")
-                ChPrice_BAmt = ds.Tables("E").Rows(0).Item("bnk_Amt")
-                ChPrice_AID = ds.Tables("E").Rows(0).Item("AID")
-                CAID_ = ds.Tables("E").Rows(0).Item("CID")
-                ChPrice_VNo_StName = "Vou. " & ds.Tables("E").Rows(0).Item("VNo").ToString & ", Stock Name: " &
-                    ds.Tables("E").Rows(0).Item("StockName").ToString
+            If dt.Rows().Count > 0 Then
+                ChPrice_CAmt = dt.Rows(0).Item("csh_Amt")
+                ChPrice_BAmt = dt.Rows(0).Item("bnk_Amt")
+                ChPrice_AID = dt.Rows(0).Item("AID")
+                CAID_ = dt.Rows(0).Item("CID")
+                ChPrice_VNo_StName = "Vou. " & dt.Rows(0).Item("VNo").ToString & ", Stock Name: " &
+                    dt.Rows(0).Item("StockName").ToString
             Else
                 Return "Invalid Voucher!"
             End If
@@ -502,6 +507,42 @@ Public Class UC_SVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
+    'Public Function SalePriceChange(ByVal v1 As String) As String
+    '    Try
+
+    '        Dim CAID_ As Integer = 0
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        Dim Sq_ As String = "Select Top(1) CID,csh_Amt as csh_Amt,bnk_Amt as bnk_Amt," &
+    '            "bankName,StockName,AID,VNo from TblSale As S " & v1 & " and isReturn <> 1 and (csh_Amt > 0 or " &
+    '            "bnk_Amt > 0)"
+    '        Dim VNo As String = ""
+    '        da = New SqlDataAdapter(Sq_, conn)
+    '        da.Fill(ds, "E")
+
+    '        If ds.Tables("E").Rows().Count > 0 Then
+    '            ChPrice_CAmt = ds.Tables("E").Rows(0).Item("csh_Amt")
+    '            ChPrice_BAmt = ds.Tables("E").Rows(0).Item("bnk_Amt")
+    '            ChPrice_AID = ds.Tables("E").Rows(0).Item("AID")
+    '            CAID_ = ds.Tables("E").Rows(0).Item("CID")
+    '            ChPrice_VNo_StName = "Vou. " & ds.Tables("E").Rows(0).Item("VNo").ToString & ", Stock Name: " &
+    '                ds.Tables("E").Rows(0).Item("StockName").ToString
+    '        Else
+    '            Return "Invalid Voucher!"
+    '        End If
+    '        If ChPrice_CAmt > 0 And ChPrice_BAmt > 0 Then
+    '            Return "Bank နှင့် Cash ပေးချေထားသော ဘောက်ချာကို ပြင်မရပါ။"
+    '        End If
+    '        If CAID_ > 0 Then
+    '            Return "အကြွေးရောင်းထားသော ပစ္စည်းကို ဈေးနှုန်း ပြင်မရပါ။"
+    '        Else
+    '            Return ""
+    '        End If
+
+    '    Catch ex As Exception
+    '        Return ("Error: " & ex.Message)
+    '    End Try
+    'End Function
     Public Sub LoadIni()
         Button3.Visible = False
         Button2.Visible = False
@@ -857,7 +898,7 @@ Public Class UC_SVr
     End Sub
     Public Function GetRefund(ByVal v1 As String) As Boolean
         Try
-            Dim da As SqlDataAdapter
+
             'Dim ds As New DataSet
             'Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
             'Dim f_ As String = "CASE WHEN isFOC = 1 THEN (Qty * (Price - Discount)) ELSE 0 END as FOC,"

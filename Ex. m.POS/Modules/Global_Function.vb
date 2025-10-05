@@ -1,5 +1,5 @@
 ﻿Imports System.IO
-Imports System.Data.SqlClient
+
 Imports System.Security.AccessControl
 Imports System.Security.Principal
 Imports System.Data.SQLite
@@ -580,16 +580,16 @@ Module Global_Function
         Try
             'TblAppSett (Currency,NumSale,St_SaleInDis," &
             '"St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer
-            Dim str As String = " Where rKey = '" & RegKey & "'"
+            'Dim str As String = " Where rKey = '" & RegKey & "'"
             Dim dt As DataTable
-            Dim Qry_Login As String = "Select Top(1) Currency,NumSale,St_SaleInDis," &
-            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,IDate,St_GpCalculationType From TblAppSett" & str
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(Qry_Login, conn)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
-            'dt = Api_DtTable("http://150.95.89.109:8090/api/Global/GetAppSetting/" & RegKey)
+            'Dim Qry_Login As String = "Select Top(1) Currency,NumSale,St_SaleInDis," &
+            '"St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,IDate,St_GpCalculationType From TblAppSett" & str
+            'Dim ds As New DataSet
+            'Dim da As SqlDataAdapter
+            'da = New SqlDataAdapter(Qry_Login, conn)
+            'da.Fill(ds, "E")
+            'dt = ds.Tables("E")
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Global/GetAppSetting/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Std_Currency = dt.Rows(0).Item("Currency").ToString
                 St_NumSalePrice = dt.Rows(0).Item("NumSale")

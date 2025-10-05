@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 Imports System.Net.NetworkInformation
 Imports Microsoft.AspNetCore.SignalR.Client
@@ -88,30 +88,30 @@ Public Class FrmLogin
         End Try
 
     End Function
-    Private Sub OffRegLogin()
-        Db_Updating()
-        Dim AcBlc As String = "(Select SUM(InAmt - OutAmt) As Blc From TblTopup As D Where D.rKey = S.rKey Group By D.rKey) as Blc,"
-        Dim ESql As String = "Select  " + AcBlc + "AID,UserName,Pwd,ExpDate,LoginType,Mac,LogInStd_79,rKey,PrttStore From TblAccount As S Where UserName = N'" & txtUName.Text & "' and Pwd = N'" & txtPwd.Text & "'"
-        Dim ds As New DataSet
-        Dim da As SqlDataAdapter
-        da = New SqlDataAdapter(ESql, conn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
-            Store_AccLogin = ds.Tables("E").Rows(0).Item("PrttStore").ToString()
-            Dim LogAID As Integer = ds.Tables("E").Rows(0).Item("AID").ToString()
-            Dim UpdSql As String = "Update TblAccount Set LogInStd_79 = '1' Where AID = '" & ds.Tables("E").Rows(0).Item("AID").ToString() & "';"
-            UpdSql = UpdSql & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Login Account',N'" & txtUName.Text & "','" & RegKey & "');"
-            If CreateTBL(UpdSql) = True Then
-                SaveUserNameAndpwd()
-                RegAcNo = txtUName.Text
-                txtPwd.Text = ""
-                Form1.Show()
-                Me.Hide()
-            End If
-        Else
-            MsgBox("Wrong User Name or Password!")
-        End If
-    End Sub
+    'Private Sub OffRegLogin()
+    '    Db_Updating()
+    '    Dim AcBlc As String = "(Select SUM(InAmt - OutAmt) As Blc From TblTopup As D Where D.rKey = S.rKey Group By D.rKey) as Blc,"
+    '    Dim ESql As String = "Select  " + AcBlc + "AID,UserName,Pwd,ExpDate,LoginType,Mac,LogInStd_79,rKey,PrttStore From TblAccount As S Where UserName = N'" & txtUName.Text & "' and Pwd = N'" & txtPwd.Text & "'"
+    '    Dim ds As New DataSet
+    '    Dim da As SqlDataAdapter
+    '    da = New SqlDataAdapter(ESql, conn)
+    '    da.Fill(ds, "E")
+    '    If ds.Tables("E").Rows.Count > 0 Then
+    '        Store_AccLogin = ds.Tables("E").Rows(0).Item("PrttStore").ToString()
+    '        Dim LogAID As Integer = ds.Tables("E").Rows(0).Item("AID").ToString()
+    '        Dim UpdSql As String = "Update TblAccount Set LogInStd_79 = '1' Where AID = '" & ds.Tables("E").Rows(0).Item("AID").ToString() & "';"
+    '        UpdSql = UpdSql & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Login Account',N'" & txtUName.Text & "','" & RegKey & "');"
+    '        If CreateTBL(UpdSql) = True Then
+    '            SaveUserNameAndpwd()
+    '            RegAcNo = txtUName.Text
+    '            txtPwd.Text = ""
+    '            Form1.Show()
+    '            Me.Hide()
+    '        End If
+    '    Else
+    '        MsgBox("Wrong User Name or Password!")
+    '    End If
+    'End Sub
     Private Sub LoginDo()
         lblFocus.Focus()
         If txtUName.Text = "" Or txtUName.Text = "Enter Account No. . . ." Then

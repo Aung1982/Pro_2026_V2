@@ -244,8 +244,8 @@ Public Class UCDraft
 
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UCDraft_Delete", jsonToSendnew)
-                If responseDictnew.ContainsKey("Sqlite_Qry") Then
-                    Dim Sqlite_Qry As String = responseDictnew("Sqlite_Qry").ToString
+                If responseDictnew.ContainsKey("sqlite") Then
+                    Dim Sqlite_Qry As String = responseDictnew("sqlite").ToString
                     If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
 
                 End If

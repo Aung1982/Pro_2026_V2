@@ -1,4 +1,4 @@
-﻿Imports System.Data.SqlClient
+﻿
 Imports System.Data.SQLite
 Imports System.Windows.Input
 
@@ -320,13 +320,14 @@ Module SqLite_Function
         End Try
     End Sub
     Public Sub Get_LogTitle()
-        Dim qry As String = "Select DISTINCT Action From TblLog Where  rKey = '" + RegKey + "' and Action <>''"
+        'Dim qry As String = "Select DISTINCT Action From TblLog Where  rKey = '" + RegKey + "' and Action <>''"
         Dim dt As DataTable
-        Dim da As SqlDataAdapter
-        Dim ds As New DataSet
-        da = New SqlDataAdapter(qry, conn)
-        da.Fill(ds, "E")
-        dt = ds.Tables("E")
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter(qry, conn)
+        'da.Fill(ds, "E")
+        'dt = ds.Tables("E")
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_LogTitle/" & RegKey)
         Dim R As DataRow = dt.NewRow
         R("Action") = ""
         dt.Rows.InsertAt(R, 0)

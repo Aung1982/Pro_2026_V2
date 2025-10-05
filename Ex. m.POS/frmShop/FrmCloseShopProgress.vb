@@ -1,9 +1,17 @@
 ﻿Imports System.Data.SqlClient
+Imports System.Security.Cryptography
 Imports Seagull.BarTender.Print
 
 Public Class FrmCloseShopProgress
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
-        e.Result = UpdCurrentStock_dt()
+        'UpdCurrentStock_dt()
+        'Dim Amt As Double = GetDataFromApi("http://150.95.89.109:8090/api/Cash/CalculateB/" & RegKey & "/" & OAID)
+        Dim bcode As String = "All"
+        Dim imei As Integer = 0
+        If is_ImeiUsed Then imei = 1
+        Dim exp As Integer = 0
+        If is_ExpiredUsed Then exp = 1
+        e.Result = GetDataFromApi("http://150.95.89.109:8090/api/Shop/UpdCurrentStock_dt/" & LoginStore & "/" & bcode & "/" & RegKey & "/" & imei & "/" & exp)
     End Sub
 
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged
@@ -28,38 +36,38 @@ Public Class FrmCloseShopProgress
 
         BackgroundWorker1.RunWorkerAsync()
     End Sub
-    Public Function UpdCurrentStock_dt() As Integer
-        Dim result As Integer = -1
-        Try
-            Dim imei As Integer = 0
-            If is_ImeiUsed Then imei = 1
-            Dim exp As Integer = 0
-            If is_ExpiredUsed Then exp = 1
+    'Public Function UpdCurrentStock_dt() As Integer
+    '    Dim result As Integer = -1
+    '    Try
+    '        Dim imei As Integer = 0
+    '        If is_ImeiUsed Then imei = 1
+    '        Dim exp As Integer = 0
+    '        If is_ExpiredUsed Then exp = 1
 
-            Dim cmd As SqlCommand = New SqlCommand("sp_AdjustAllStockQtyDaily", conn)
-            cmd.CommandType = CommandType.StoredProcedure
-            cmd.Parameters.AddWithValue("@Store", LoginStore)
-            cmd.Parameters.AddWithValue("@RegKey", RegKey)
-            cmd.Parameters.AddWithValue("@isExpireUsed", exp)
-            cmd.Parameters.AddWithValue("@isIMEIUsed", imei)
-            cmd.Parameters.AddWithValue("@SingleBarcode", DBNull.Value) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
+    '        Dim cmd As SqlCommand = New SqlCommand("sp_AdjustAllStockQtyDaily", conn)
+    '        cmd.CommandType = CommandType.StoredProcedure
+    '        cmd.Parameters.AddWithValue("@Store", LoginStore)
+    '        cmd.Parameters.AddWithValue("@RegKey", RegKey)
+    '        cmd.Parameters.AddWithValue("@isExpireUsed", exp)
+    '        cmd.Parameters.AddWithValue("@isIMEIUsed", imei)
+    '        cmd.Parameters.AddWithValue("@SingleBarcode", DBNull.Value) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
 
-            Dim returnParam As New SqlParameter()
-            returnParam.Direction = ParameterDirection.ReturnValue
-            cmd.Parameters.Add(returnParam)
-            If conn.State = ConnectionState.Closed Then conn.Open()
+    '        Dim returnParam As New SqlParameter()
+    '        returnParam.Direction = ParameterDirection.ReturnValue
+    '        cmd.Parameters.Add(returnParam)
+    '        If conn.State = ConnectionState.Closed Then conn.Open()
 
-            cmd.ExecuteNonQuery()
-            If conn.State = ConnectionState.Open Then conn.Close()
-            ' Get return value
-            result = Convert.ToInt32(returnParam.Value)
+    '        cmd.ExecuteNonQuery()
+    '        If conn.State = ConnectionState.Open Then conn.Close()
+    '        ' Get return value
+    '        result = Convert.ToInt32(returnParam.Value)
 
-            Return result
-        Catch ex As Exception
-            If conn.State = ConnectionState.Open Then conn.Close()
-            Return result
-        End Try
-    End Function
+    '        Return result
+    '    Catch ex As Exception
+    '        If conn.State = ConnectionState.Open Then conn.Close()
+    '        Return result
+    '    End Try
+    'End Function
 
     'Public Sub UpdCurrentStock()
     '    Dim str_4 As String = "SELECT Count(IMEI)   FROM TblStockIMEI AS S
