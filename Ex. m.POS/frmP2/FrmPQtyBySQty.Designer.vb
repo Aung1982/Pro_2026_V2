@@ -25,6 +25,7 @@ Partial Class FrmPQtyBySQty
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPQtyBySQty))
         Me.Button1 = New System.Windows.Forms.Button()
         Me.grpQty = New System.Windows.Forms.GroupBox()
+        Me.txtSaleUnit = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtPQty = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -40,19 +41,20 @@ Partial Class FrmPQtyBySQty
         Me.txtOQty2 = New System.Windows.Forms.TextBox()
         Me.txtOQty3 = New System.Windows.Forms.TextBox()
         Me.txtOQty4 = New System.Windows.Forms.TextBox()
-        Me.txtSaleUnit = New System.Windows.Forms.Label()
         Me.grpQty.SuspendLayout()
         Me.SuspendLayout()
         '
         'Button1
         '
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(295, 210)
+        Me.Button1.Location = New System.Drawing.Point(281, 207)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(110, 35)
+        Me.Button1.Size = New System.Drawing.Size(124, 35)
         Me.Button1.TabIndex = 6
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
@@ -76,6 +78,16 @@ Partial Class FrmPQtyBySQty
         Me.grpQty.Size = New System.Drawing.Size(395, 198)
         Me.grpQty.TabIndex = 8
         Me.grpQty.TabStop = False
+        '
+        'txtSaleUnit
+        '
+        Me.txtSaleUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSaleUnit.ForeColor = System.Drawing.Color.Black
+        Me.txtSaleUnit.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.txtSaleUnit.Location = New System.Drawing.Point(80, 20)
+        Me.txtSaleUnit.Name = "txtSaleUnit"
+        Me.txtSaleUnit.Size = New System.Drawing.Size(309, 52)
+        Me.txtSaleUnit.TabIndex = 3418
         '
         'Label1
         '
@@ -230,16 +242,6 @@ Partial Class FrmPQtyBySQty
         Me.txtOQty4.Size = New System.Drawing.Size(90, 33)
         Me.txtOQty4.TabIndex = 3419
         Me.txtOQty4.Visible = False
-        '
-        'txtSaleUnit
-        '
-        Me.txtSaleUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSaleUnit.ForeColor = System.Drawing.Color.Black
-        Me.txtSaleUnit.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.txtSaleUnit.Location = New System.Drawing.Point(80, 20)
-        Me.txtSaleUnit.Name = "txtSaleUnit"
-        Me.txtSaleUnit.Size = New System.Drawing.Size(309, 52)
-        Me.txtSaleUnit.TabIndex = 3418
         '
         'FrmPQtyBySQty
         '

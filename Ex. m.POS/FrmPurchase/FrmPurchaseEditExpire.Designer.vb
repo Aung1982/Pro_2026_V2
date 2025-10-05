@@ -205,7 +205,7 @@ Partial Class FrmPurchaseEditExpire
         Me.Button1.ForeColor = System.Drawing.Color.White
         Me.Button1.Location = New System.Drawing.Point(3, 120)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(150, 35)
+        Me.Button1.Size = New System.Drawing.Size(131, 35)
         Me.Button1.TabIndex = 3297
         Me.Button1.Text = "CLOSE"
         Me.Button1.UseVisualStyleBackColor = False

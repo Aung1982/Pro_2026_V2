@@ -37,15 +37,15 @@ Partial Class frmSupplierSub
         Me.txtOAmt = New System.Windows.Forms.TextBox()
         Me.AID = New System.Windows.Forms.TextBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.cboTown = New System.Windows.Forms.ComboBox()
         Me.ChkConsig = New System.Windows.Forms.CheckBox()
+        Me.cboDivision = New System.Windows.Forms.ComboBox()
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.txtOrgName = New System.Windows.Forms.TextBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.cboDivision = New System.Windows.Forms.ComboBox()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.cboTown = New System.Windows.Forms.ComboBox()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -215,6 +215,40 @@ Partial Class frmSupplierSub
         Me.GroupBox1.TabIndex = 50
         Me.GroupBox1.TabStop = False
         '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label10.Location = New System.Drawing.Point(5, 171)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(30, 26)
+        Me.Label10.TabIndex = 64
+        Me.Label10.Text = "မြို့"
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label9.Location = New System.Drawing.Point(5, 132)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(98, 26)
+        Me.Label9.TabIndex = 65
+        Me.Label9.Text = "တိုင်း/ပြည်နယ်"
+        '
+        'cboTown
+        '
+        Me.cboTown.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboTown.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
+        Me.cboTown.ForeColor = System.Drawing.Color.Black
+        Me.cboTown.FormattingEnabled = True
+        Me.cboTown.Location = New System.Drawing.Point(136, 168)
+        Me.cboTown.Name = "cboTown"
+        Me.cboTown.Size = New System.Drawing.Size(248, 34)
+        Me.cboTown.TabIndex = 63
+        '
         'ChkConsig
         '
         Me.ChkConsig.AutoSize = True
@@ -226,6 +260,18 @@ Partial Class frmSupplierSub
         Me.ChkConsig.TabIndex = 8
         Me.ChkConsig.Text = "is Consignment Supplier"
         Me.ChkConsig.UseVisualStyleBackColor = True
+        '
+        'cboDivision
+        '
+        Me.cboDivision.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboDivision.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
+        Me.cboDivision.ForeColor = System.Drawing.Color.Black
+        Me.cboDivision.FormattingEnabled = True
+        Me.cboDivision.Location = New System.Drawing.Point(136, 132)
+        Me.cboDivision.Name = "cboDivision"
+        Me.cboDivision.Size = New System.Drawing.Size(248, 34)
+        Me.cboDivision.TabIndex = 62
         '
         'txtRemark
         '
@@ -256,9 +302,9 @@ Partial Class frmSupplierSub
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(299, 288)
+        Me.Button1.Location = New System.Drawing.Point(267, 287)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(99, 33)
+        Me.Button1.Size = New System.Drawing.Size(131, 35)
         Me.Button1.TabIndex = 9
         Me.Button1.Text = "Ok"
         Me.Button1.UseVisualStyleBackColor = False
@@ -270,52 +316,6 @@ Partial Class frmSupplierSub
         Me.txtOrgName.Size = New System.Drawing.Size(30, 28)
         Me.txtOrgName.TabIndex = 52
         Me.txtOrgName.Visible = False
-        '
-        'Label9
-        '
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(5, 132)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(98, 26)
-        Me.Label9.TabIndex = 65
-        Me.Label9.Text = "တိုင်း/ပြည်နယ်"
-        '
-        'cboDivision
-        '
-        Me.cboDivision.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cboDivision.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
-        Me.cboDivision.ForeColor = System.Drawing.Color.Black
-        Me.cboDivision.FormattingEnabled = True
-        Me.cboDivision.Location = New System.Drawing.Point(136, 132)
-        Me.cboDivision.Name = "cboDivision"
-        Me.cboDivision.Size = New System.Drawing.Size(248, 34)
-        Me.cboDivision.TabIndex = 62
-        '
-        'Label10
-        '
-        Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(5, 171)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(30, 26)
-        Me.Label10.TabIndex = 64
-        Me.Label10.Text = "မြို့"
-        '
-        'cboTown
-        '
-        Me.cboTown.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cboTown.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
-        Me.cboTown.ForeColor = System.Drawing.Color.Black
-        Me.cboTown.FormattingEnabled = True
-        Me.cboTown.Location = New System.Drawing.Point(136, 168)
-        Me.cboTown.Name = "cboTown"
-        Me.cboTown.Size = New System.Drawing.Size(248, 34)
-        Me.cboTown.TabIndex = 63
         '
         'frmSupplierSub
         '

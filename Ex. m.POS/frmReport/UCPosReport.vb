@@ -353,6 +353,15 @@ Public Class UCPosReport
         Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
         CtrlAdd()
     End Sub
+    'Private Sub DgvMoney()
+    '    If x_VrInPoint = True Then
+    '        DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+    '        DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
+    '    Else
+    '        DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
+    '        DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
+    '    End If
+    End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
         Dgv_Stock = Me.DGVStock

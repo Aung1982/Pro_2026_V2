@@ -163,6 +163,24 @@ Public Class FrmSerchStockItem
         _toolTip.IsBalloon = True
         _toolTip.InitialDelay = 100
         _toolTip.ToolTipIcon = ToolTipIcon.Info
+
+        If x_VrInPoint = True Then
+            DGVStock.Columns(10).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(11).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(12).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(13).DefaultCellStyle.Format = "N2"
+            For i = 14 + 1 To 23 + 1
+                DGVStock.Columns(i).DefaultCellStyle.Format = "N2"
+            Next
+        Else
+            DGVStock.Columns(10).DefaultCellStyle.Format = "N0"
+            DGVStock.Columns(11).DefaultCellStyle.Format = "N0"
+            DGVStock.Columns(12).DefaultCellStyle.Format = "N0"
+            DGVStock.Columns(13).DefaultCellStyle.Format = "N0"
+            For i = 14 + 1 To 23 + 1
+                DGVStock.Columns(i).DefaultCellStyle.Format = "N0"
+            Next
+        End If
     End Sub
     Private Sub TxtName_TextChanged(sender As Object, e As EventArgs) Handles TxtName.TextChanged
         Dim Sq_ As String = ""

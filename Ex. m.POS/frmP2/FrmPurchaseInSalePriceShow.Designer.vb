@@ -121,13 +121,15 @@ Partial Class FrmPurchaseInSalePriceShow
         '
         'Button1
         '
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(366, 209)
+        Me.Button1.Location = New System.Drawing.Point(340, 207)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(99, 33)
+        Me.Button1.Size = New System.Drawing.Size(124, 35)
         Me.Button1.TabIndex = 3489
         Me.Button1.Text = "Ok"
         Me.Button1.UseVisualStyleBackColor = False
@@ -139,7 +141,7 @@ Partial Class FrmPurchaseInSalePriceShow
         Me.lblSaleUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.lblSaleUnit.Location = New System.Drawing.Point(3, 210)
         Me.lblSaleUnit.Name = "lblSaleUnit"
-        Me.lblSaleUnit.Size = New System.Drawing.Size(354, 33)
+        Me.lblSaleUnit.Size = New System.Drawing.Size(314, 33)
         Me.lblSaleUnit.TabIndex = 3490
         Me.lblSaleUnit.Text = "Ks"
         '

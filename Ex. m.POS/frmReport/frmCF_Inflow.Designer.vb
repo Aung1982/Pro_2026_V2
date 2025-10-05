@@ -173,9 +173,9 @@ Partial Class frmCF_Inflow
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(189, 80)
+        Me.btnSave.Location = New System.Drawing.Point(192, 80)
         Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(134, 35)
+        Me.btnSave.Size = New System.Drawing.Size(131, 35)
         Me.btnSave.TabIndex = 3535
         Me.btnSave.Text = "SAVE"
         Me.btnSave.UseVisualStyleBackColor = False

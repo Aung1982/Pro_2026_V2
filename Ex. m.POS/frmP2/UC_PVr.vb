@@ -253,6 +253,7 @@ Public Class UC_PVr
         End Try
 
     End Sub
+
     Public Sub LoadIni()
         CtrlAdd()
         Button3.Visible = False
@@ -263,8 +264,6 @@ Public Class UC_PVr
         DgV_(DgvRefund)
 
         RePrint = 0
-
-        'Dgv_All.Visible = True
         Dgv_Refund.Visible = True
 
         MenuStrip1.Font = Ft11
@@ -281,13 +280,13 @@ Public Class UC_PVr
         cboCustomer.DisplayMember = "SName"
 
         If x_VrInPoint = True Then
-            DgvVr.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N2"
-            Dgv_Refund.Columns(9).DefaultCellStyle.Format = "N2"
+            DgvVr.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_Refund.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv_Refund.Columns(5).DefaultCellStyle.Format = "N2"
         Else
-            DgvVr.Columns(5).DefaultCellStyle.Format = "N0"
-            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
-            Dgv_Refund.Columns(9).DefaultCellStyle.Format = "N0"
+            DgvVr.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_Refund.Columns(4).DefaultCellStyle.Format = "N0"
+            Dgv_Refund.Columns(5).DefaultCellStyle.Format = "N0"
         End If
 
         MenuStrip2.Font = Ft11

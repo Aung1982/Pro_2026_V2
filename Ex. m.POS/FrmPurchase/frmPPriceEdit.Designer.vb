@@ -46,7 +46,9 @@ Partial Class frmPPriceEdit
         '
         'Button1
         '
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
@@ -63,7 +65,7 @@ Partial Class frmPPriceEdit
         Me.lblSg2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSg2.Location = New System.Drawing.Point(718, 226)
         Me.lblSg2.Name = "lblSg2"
-        Me.lblSg2.Size = New System.Drawing.Size(25, 22)
+        Me.lblSg2.Size = New System.Drawing.Size(23, 22)
         Me.lblSg2.TabIndex = 25
         Me.lblSg2.Text = "Ks"
         Me.lblSg2.Visible = False
@@ -107,7 +109,7 @@ Partial Class frmPPriceEdit
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.Location = New System.Drawing.Point(250, 223)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(14, 22)
+        Me.Label2.Size = New System.Drawing.Size(13, 22)
         Me.Label2.TabIndex = 22
         Me.Label2.Text = ":"
         Me.Label2.Visible = False
@@ -186,7 +188,7 @@ Partial Class frmPPriceEdit
         Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.Location = New System.Drawing.Point(250, 258)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(14, 22)
+        Me.Label18.Size = New System.Drawing.Size(13, 22)
         Me.Label18.TabIndex = 15
         Me.Label18.Text = ":"
         Me.Label18.Visible = False
@@ -197,7 +199,7 @@ Partial Class frmPPriceEdit
         Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label19.Location = New System.Drawing.Point(555, 227)
         Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(14, 22)
+        Me.Label19.Size = New System.Drawing.Size(13, 22)
         Me.Label19.TabIndex = 17
         Me.Label19.Text = ":"
         Me.Label19.Visible = False

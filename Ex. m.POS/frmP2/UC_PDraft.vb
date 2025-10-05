@@ -80,8 +80,24 @@
 
         End Try
     End Sub
+    Private Sub DgvMoneyColumn()
+        If x_VrInPoint = True Then
+            Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N2"
+
+            Dgv_All.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_All.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_All.Columns(7).DefaultCellStyle.Format = "N2"
+        Else
+            Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N0"
+
+            Dgv_All.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_All.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_All.Columns(7).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
     Public Sub LoadIni()
         CtrlAdd()
+        DgvMoneyColumn()
         Dgv_Draft.Visible = True
         Dgv_All.Visible = True
         Dgv_Item.Visible = False

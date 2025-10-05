@@ -95,6 +95,21 @@ Public Class UC_P2
         DgvDesign2(DGVSell)
         DgvDesign(DgvColumn)
     End Sub
+    Private Sub DgvMoneyColumn()
+        If x_VrInPoint = True Then
+            Dgv.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(10).DefaultCellStyle.Format = "N2"
+        Else
+            Dgv.Columns(4).DefaultCellStyle.Format = "N0"
+            Dgv.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv.Columns(10).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
     Public Sub LoadIni()
 
         If isAppInRealWorkflow = False Then
@@ -172,7 +187,6 @@ Public Class UC_P2
         MenuStrip1.Items.Add("စာရင်းအား ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
         MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
         MenuStrip1.Hide()
-
 
         If is_ExpiredUsed = True Then
             txtExpDay.Visible = True
@@ -257,6 +271,7 @@ Public Class UC_P2
         CustID = 0
         ConsigID = 0
         CustName = ""
+        DgvMoneyColumn()
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True

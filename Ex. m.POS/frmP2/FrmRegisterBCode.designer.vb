@@ -138,13 +138,15 @@ Partial Class FrmRegisterBCode
         '
         'Button1
         '
-        Me.Button1.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = CType(resources.GetObject("Button1.BackgroundImage"), System.Drawing.Image)
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button1.ForeColor = System.Drawing.Color.White
         Me.Button1.Location = New System.Drawing.Point(5, 675)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(110, 35)
+        Me.Button1.Size = New System.Drawing.Size(124, 35)
         Me.Button1.TabIndex = 3251
         Me.Button1.Text = "Browse Excel"
         Me.Button1.UseVisualStyleBackColor = False
@@ -172,13 +174,15 @@ Partial Class FrmRegisterBCode
         '
         'Button2
         '
-        Me.Button2.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button2.BackColor = System.Drawing.Color.White
+        Me.Button2.BackgroundImage = CType(resources.GetObject("Button2.BackgroundImage"), System.Drawing.Image)
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button2.ForeColor = System.Drawing.Color.White
-        Me.Button2.Location = New System.Drawing.Point(1131, 675)
+        Me.Button2.Location = New System.Drawing.Point(1115, 675)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(110, 35)
+        Me.Button2.Size = New System.Drawing.Size(124, 35)
         Me.Button2.TabIndex = 3253
         Me.Button2.Text = "Register"
         Me.Button2.UseVisualStyleBackColor = False
@@ -189,9 +193,9 @@ Partial Class FrmRegisterBCode
         Me.ChkPurByCury.AutoSize = True
         Me.ChkPurByCury.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkPurByCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ChkPurByCury.Location = New System.Drawing.Point(893, 681)
+        Me.ChkPurByCury.Location = New System.Drawing.Point(875, 681)
         Me.ChkPurByCury.Name = "ChkPurByCury"
-        Me.ChkPurByCury.Size = New System.Drawing.Size(232, 25)
+        Me.ChkPurByCury.Size = New System.Drawing.Size(234, 25)
         Me.ChkPurByCury.TabIndex = 3270
         Me.ChkPurByCury.Text = "Currency ဖြင့်အရောင်းစာရင်း သတ်မှတ်မည်"
         Me.ChkPurByCury.UseVisualStyleBackColor = True
