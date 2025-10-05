@@ -113,7 +113,7 @@ Public Class frmCF_Inflow
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://localhost:5244/api/RptPro/loadToday_InFlow/" & RegKey & "/" & Me.Text & "/" & InsMonth & "/" & InsYear)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/loadToday_InFlow/" & RegKey & "/" & Me.Text & "/" & InsMonth & "/" & InsYear)
 
 
             With DgvRow

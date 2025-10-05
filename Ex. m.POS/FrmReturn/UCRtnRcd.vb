@@ -70,7 +70,7 @@ Public Class UCRtnRcd
             Dim SDate As String = ConvertandSplit(txtSDate.Text)
             Dim EDate As String = ConvertandSplit(txtEDate.Text)
             Dim dt As DataTable
-            dt = Api_DtTable("http://localhost:5244/api/Sale/ReportSellByDate_FindSVrNo/" & Station & "/" & cboDoType.Text & "/" & RegKey & "/" & SDate & "/" & EDate)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/ReportSellByDate_FindSVrNo/" & Station & "/" & cboDoType.Text & "/" & RegKey & "/" & SDate & "/" & EDate)
 
             With Dgv_Rpt
                 .DataSource = Nothing

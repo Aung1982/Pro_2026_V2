@@ -114,7 +114,7 @@ Public Class FrmCustomerInPaidByVr
             '    da = New SqlDataAdapter(sLite, conn)
             'da.Fill(ds, "A")
             Dim dt As DataTable
-            dt = Api_DtTable("http://localhost:5244/api/UCOthOut/Find_CustData/" & aid)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/UCOthOut/Find_CustData/" & aid)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Rtn(0) = dt.Rows(0).Item("PhNo").ToString
                 Rtn(1) = dt.Rows(0).Item("Address").ToString

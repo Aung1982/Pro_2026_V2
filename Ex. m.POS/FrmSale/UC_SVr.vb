@@ -482,7 +482,7 @@ Public Class UC_SVr
             'da.Fill(ds, "E")
             Dim dt As DataTable
             v1 = ConvertandSplit(v1)
-            dt = Api_DtTable("http://localhost:5244/api/Sale/SalePriceChange/" & v1 & "/" & RegKey)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/SalePriceChange/" & v1 & "/" & RegKey)
 
             If dt.Rows().Count > 0 Then
                 ChPrice_CAmt = dt.Rows(0).Item("csh_Amt")
