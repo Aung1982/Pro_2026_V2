@@ -33,7 +33,7 @@ Public Class FrmSupplierIn
         '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
         'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
         Dim dt As DataTable
-        dt = Api_DtTable("http://localhost:5244/api/UCOthOut/cboName_SupplierIn/" & RegKey & "/" & SAID)
+        dt = Api_DtTable("http://150.95.89.109:8090/api/UCOthOut/cboName_SupplierIn/" & RegKey & "/" & SAID)
 
 
         'da = New SqlDataAdapter(qy, conn)

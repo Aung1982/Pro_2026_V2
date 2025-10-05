@@ -171,7 +171,7 @@ Public Class FrmFixedAssets
             'da.Fill(ds, "E")
             LoginDate = ConvertandSplit(LoginDate)
             Dim dt As DataTable
-            dt = Api_DtTable("http://localhost:5244/api/UCFix/loadToday/" & RegKey & "/" & LoginCashAccount & "/" & LoginDate)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/UCFix/loadToday/" & RegKey & "/" & LoginCashAccount & "/" & LoginDate)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

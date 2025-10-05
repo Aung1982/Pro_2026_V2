@@ -34,7 +34,7 @@ Public Class FrmSupplierOutPaidConsign
         '    da.Fill(ds, "E")
 
         Dim dt As DataTable
-        dt = Api_DtTable("http://localhost:5244/api/UCOthOut/cboName_SupplierIn/" & RegKey & "/" & SAID)
+        dt = Api_DtTable("http://150.95.89.109:8090/api/UCOthOut/cboName_SupplierIn/" & RegKey & "/" & SAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
@@ -248,7 +248,7 @@ Public Class FrmSupplierOutPaidConsign
             dte1 = ConvertandSplit(dte1)
             dte2 = ConvertandSplit(dte2)
             Dim dt As DataTable
-            dt = Api_DtTable("http://localhost:5244/api/UCOthOut/FindConsign/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/UCOthOut/FindConsign/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
 
 
             With DgvConsign

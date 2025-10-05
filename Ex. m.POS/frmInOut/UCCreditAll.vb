@@ -143,7 +143,7 @@ Public Class UCCreditAll
             '    da.Fill(ds, "E")
             '    dt = ds.Tables("E")
 
-            dt = Api_DtTable("http://localhost:5244/api/Cash/FindByDueDate/" & RegKey & "/" & pAID)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/FindByDueDate/" & RegKey & "/" & pAID)
 
 
             With DGV_DueDate

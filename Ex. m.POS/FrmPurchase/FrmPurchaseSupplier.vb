@@ -32,7 +32,7 @@ Public Class FrmPurchaseSupplier
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         Dim dt As DataTable
-        dt = Api_DtTable("http://localhost:5244/api/Purchase/LoadCustomer/" & RegKey & "/" & UC_Purchase.U.CustID)
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/LoadCustomer/" & RegKey & "/" & UC_Purchase.U.CustID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             txtSCName.Text = dt.Rows(0).Item("SName").ToString
             txtRemKs.Text = dt.Rows(0).Item("Amt").ToString
