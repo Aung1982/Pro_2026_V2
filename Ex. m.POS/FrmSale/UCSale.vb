@@ -2207,8 +2207,9 @@ Public Class UCSale
         Dim Pre_ As String = ""
         Try
             If i_Std = 1 Then
-                Dim a As String = "Select Top(1) StartNum,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblStore  Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
-                Dim get2() As String = GetString_to_2Val(a)
+                'Dim a As String = "Select Top(1) StartNum,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblStore  Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
+                Dim get2() As String = GetData2valFromApi("http://150.95.89.109:8090/api/Sale/GetVrNo/" & RegKey & "/" & LoginStore)
+                'Dim get2() As String = GetString_to_2Val(a)
                 StVr = ChangeNumber(get2(0)) + 1
                 LoginDate = get2(1)
 
