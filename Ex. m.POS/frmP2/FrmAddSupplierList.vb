@@ -1,6 +1,7 @@
 ﻿
 Imports System.Data.SQLite
 Imports System.IO
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmAddSupplierList
 
@@ -190,23 +191,42 @@ Public Class FrmAddSupplierList
         Try
             Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim Q1 As String = "(((Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.OAmt) "
-                Q1 = Q1 & " - (Select Sum(OutAmt + DisAmt) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
-                Q1 = Q1 & "(((Select  Sum(D.FPrice * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID  and D.isFOC = 0   Group By D.SID) + S.FAmt) "
-                Q1 = Q1 & " - (Select Sum(OutAmtC + DisAmtC) from TblBalance As D1 where D1.SAID = S.AID  Group By D1.SAID)) As FrAmt"
-                Dim qry As String = "Select " + Q1 + " from TblSProfile As S Where rKey = '" & RegKey
 
-                qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-                Dim Amt_() As Double = GetString_to_Double2Val(qry)
-                If Amt_(0) = 0 And Amt_(1) = 0 Then
-                    If CreateTBL("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-                        DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
+
+                jsonObjectnew("RegKey") = RegKey
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        MsgBox("Complete!")
                     End If
-                Else
-                    MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") || (" & Amt_(1) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+                    MsgBox(responseDictnew("message").ToString)
+
+
                 End If
+
+
+
+                '    Dim Q1 As String = "(((Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.OAmt) "
+                '    Q1 = Q1 & " - (Select Sum(OutAmt + DisAmt) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
+                '    Q1 = Q1 & "(((Select  Sum(D.FPrice * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID  and D.isFOC = 0   Group By D.SID) + S.FAmt) "
+                '    Q1 = Q1 & " - (Select Sum(OutAmtC + DisAmtC) from TblBalance As D1 where D1.SAID = S.AID  Group By D1.SAID)) As FrAmt"
+                '    Dim qry As String = "Select " + Q1 + " from TblSProfile As S Where rKey = '" & RegKey
+
+                '    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
+                '    Dim Amt_() As Double = GetString_to_Double2Val(qry)
+                '    If Amt_(0) = 0 And Amt_(1) = 0 Then
+                '        If CreateTBL("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
+                '            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
+                '            CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                '            MsgBox("Complete!")
+                '        End If
+                '    Else
+                '        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") || (" & Amt_(1) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+                '    End If
             End If
 
         Catch ex As Exception

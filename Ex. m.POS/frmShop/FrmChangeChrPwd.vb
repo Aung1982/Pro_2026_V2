@@ -21,20 +21,20 @@ Public Class FrmChangeChrPwd
 
             MsgBox(responseDictnew("message").ToString)
         End If
-        Dim Sq_ As String = "Select AID  from TblLogin Where UserName = '" & UsrName_ & "'  and PWD = '" & txtOldPwd.Text & "' and rKey = '" & RegKey & "'"
-        Dim ChkOld As Integer = GetString_to_ID(Sq_)
-        If ChkOld > 0 Then
-            Dim M_ As String = "Update TblLogin Set PWD = N'" & txtNewPwd.Text & "' Where AID = '" & ChkOld & "' and rKey = '" & RegKey & "';"
-            M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Shop Password change',N'" & UsrName_ & "','" & RegKey & "',N'New Password: " & txtNewPwd.Text & "' );"
-            If CreateTBL(M_) = True Then
-                MsgBox("Update Complete!")
-                Me.Close()
-            Else
-                MsgBox("Update fail!")
-            End If
-        Else
-            MsgBox("Wrong old password!")
-        End If
+        'Dim Sq_ As String = "Select AID  from TblLogin Where UserName = '" & UsrName_ & "'  and PWD = '" & txtOldPwd.Text & "' and rKey = '" & RegKey & "'"
+        'Dim ChkOld As Integer = GetString_to_ID(Sq_)
+        'If ChkOld > 0 Then
+        '    Dim M_ As String = "Update TblLogin Set PWD = N'" & txtNewPwd.Text & "' Where AID = '" & ChkOld & "' and rKey = '" & RegKey & "';"
+        '    M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Shop Password change',N'" & UsrName_ & "','" & RegKey & "',N'New Password: " & txtNewPwd.Text & "' );"
+        '    If CreateTBL(M_) = True Then
+        '        MsgBox("Update Complete!")
+        '        Me.Close()
+        '    Else
+        '        MsgBox("Update fail!")
+        '    End If
+        'Else
+        '    MsgBox("Wrong old password!")
+        'End If
 
     End Sub
 
