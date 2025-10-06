@@ -17,22 +17,24 @@ Public Class FrmDeliSale
     End Sub
     Private Sub LoadCustomer()
         Try
-            Dim Stq As String = " +  ISNULL(S.OAmt,0)"
-            Dim Q1 As String = "((ISNULL((Select  Sum(((Price -  ISNULL(Discount,0)) *  Qty) - (RQty * (Price  -  ISNULL(Discount,0)))) As Amt from TblSale As D where D.CID = S.AID  and rKey = '" & RegKey & "' and isFOC = 0 Group By D.CID),0)" & Stq & ") "
-            Q1 = Q1 & " - ISNULL((Select Sum(InAmt - OutAmt) from TblBalance As D1 where D1.CAID = S.AID  and rKey = '" & RegKey & "' Group By D1.CAID),0)) As Amt"
-            'Dim Qry As String = "Select Top(1) AID," & Q1 & " from TblCProfile As S Where rKey = '" & RegKey & "' and CName = N'" & txtSCName.Text & "'"
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address," & Q1 & ",Town,Division From TblCProfile AS S Where AID = '" & UCSale.CustID & "'", conn)
-            da.Fill(ds, "E")
-            If ds.Tables("E").Rows.Count > 0 Then
-                txtSCName.Text = ds.Tables("E").Rows(0).Item("CName").ToString
-                txtAddress.Text = ds.Tables("E").Rows(0).Item("Address").ToString
-                txtPhNo.Text = ds.Tables("E").Rows(0).Item("PhNo").ToString
-                txtPrvAmtOrg.Text = Tp(ds.Tables("E").Rows(0).Item("Amt"))
-                txtPrvAmt.Text = Tp(ds.Tables("E").Rows(0).Item("Amt"))
-                town_ = ds.Tables("E").Rows(0).Item("Town").ToString
-                dividion_ = ds.Tables("E").Rows(0).Item("Division").ToString
+            'Dim Stq As String = " +  ISNULL(S.OAmt,0)"
+            'Dim Q1 As String = "((ISNULL((Select  Sum(((Price -  ISNULL(Discount,0)) *  Qty) - (RQty * (Price  -  ISNULL(Discount,0)))) As Amt from TblSale As D where D.CID = S.AID  and rKey = '" & RegKey & "' and isFOC = 0 Group By D.CID),0)" & Stq & ") "
+            'Q1 = Q1 & " - ISNULL((Select Sum(InAmt - OutAmt) from TblBalance As D1 where D1.CAID = S.AID  and rKey = '" & RegKey & "' Group By D1.CAID),0)) As Amt"
+            ''Dim Qry As String = "Select Top(1) AID," & Q1 & " from TblCProfile As S Where rKey = '" & RegKey & "' and CName = N'" & txtSCName.Text & "'"
+            'Dim ds As New DataSet
+            'Dim da As SqlDataAdapter
+            'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address," & Q1 & ",Town,Division From TblCProfile AS S Where AID = '" & UCSale.CustID & "'", conn)
+            'da.Fill(ds, "E")
+            Dim dt As DataTable
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/LoadCustomer_Deli_Sale/" & UCSale.CustID & "/" & RegKey)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                txtSCName.Text = dt.Rows(0).Item("CName").ToString
+                txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                txtPrvAmtOrg.Text = Tp(dt.Rows(0).Item("Amt"))
+                txtPrvAmt.Text = Tp(dt.Rows(0).Item("Amt"))
+                town_ = dt.Rows(0).Item("Town").ToString
+                dividion_ = dt.Rows(0).Item("Division").ToString
             Else
                 txtPrvAmt.Text = "0"
                 txtPrvAmtOrg.Text = "0"
@@ -47,6 +49,7 @@ Public Class FrmDeliSale
             MsgBox("error: " & ex.Message)
         End Try
     End Sub
+
     Private Sub txtCash_TextChanged(sender As Object, e As EventArgs) Handles txtCash.TextChanged
         Calculate()
     End Sub

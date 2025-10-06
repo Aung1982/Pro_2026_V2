@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.IO
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerList
 
@@ -135,22 +136,24 @@ Public Class FrmCustomerList
         Try
             With FrmAddCustomer
                 Dim CName_ As String = ""
-                Dim ds As New DataSet
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address,Town,limitAmt,Remark,OAmt,Division" &
-                                        " From TblCProfile As S Where CName = N'" &
-                                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
-                da.Fill(ds, "E")
-                If ds.Tables("E").Rows.Count > 0 Then
+                'Dim ds As New DataSet
+                'Dim da As SqlDataAdapter
+                'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address,Town,limitAmt,Remark,OAmt,Division" &
+                '                        " From TblCProfile As S Where CName = N'" &
+                '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
+                'da.Fill(ds, "E")
+                Dim dt As DataTable
+                dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/Edit_Profile_Customer/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
-                    CName_ = ds.Tables("E").Rows(0).Item("CName").ToString
-                    .txtName.Text = ds.Tables("E").Rows(0).Item("CName").ToString
-                    .txtPhNo.Text = ds.Tables("E").Rows(0).Item("PhNo").ToString
-                    .txtAddress.Text = ds.Tables("E").Rows(0).Item("Address").ToString
-                    .txtOrgName.Text = ds.Tables("E").Rows(0).Item("CName").ToString
-                    .cboTown.Text = ds.Tables("E").Rows(0).Item("Town").ToString
-                    .cboDivision.Text = ds.Tables("E").Rows(0).Item("Division").ToString
-                    Dim Amt_ As Double = ds.Tables("E").Rows(0).Item("OAmt")
+                    CName_ = dt.Rows(0).Item("CName").ToString
+                    .txtName.Text = dt.Rows(0).Item("CName").ToString
+                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                    .cboTown.Text = dt.Rows(0).Item("Town").ToString
+                    .cboDivision.Text = dt.Rows(0).Item("Division").ToString
+                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
 
                     If Amt_ > 0 Then
                         .txtPayAmt.Text = 0
@@ -160,8 +163,8 @@ Public Class FrmCustomerList
                         .txtYaAmt.Text = 0
                     End If
 
-                    .AID.Text = ds.Tables("E").Rows(0).Item("AID").ToString
-                    .txtRemark.Text = ds.Tables("E").Rows(0).Item("Remark").ToString
+                    .AID.Text = dt.Rows(0).Item("AID").ToString
+                    .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
                     '.txt.Text = ds.Tables("E").Rows(0).Item("limitAmt")
                     .ShowDialog()
                     LoadCustomer("") '" Where UPPER(CName) like UPPER('%" & CName_ & "%')  order by CName")
@@ -182,24 +185,40 @@ Public Class FrmCustomerList
         Try
             Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim QQ As String = "(((Select  Sum(((D.Price - Discount) * D.Qty) - (RQty * (Price  - Discount))) As Amt" &
-                    " from TblSale As D where D.CID = S.AID and rKey = '" + RegKey + "' Group By D.CID) + S.OAmt) "
-                QQ = QQ + " - (Select Sum(InAmt  + DisAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" +
-                    RegKey + "' Group By D1.CAID)) As Balance"
-                Dim qry As String = "Select " + QQ + " from TblCProfile As S Where rKey = '" & RegKey
 
-                qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-                Dim Amt_() As Double = GetString_to_Double2Val(qry)
-                If Amt_(0) = 0 And Amt_(1) = 0 Then
-                    If CreateTBL("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-                        DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
 
+                jsonObjectnew("RegKey") = RegKey
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        MsgBox("Complete!")
                     End If
-                Else
-                    MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+                    MsgBox(responseDictnew("message").ToString)
+
+
                 End If
+                '                    MsgBox(responseDictnew("message").ToString)
+                '                    Dim QQ As String = "(((Select  Sum(((D.Price - Discount) * D.Qty) - (RQty * (Price  - Discount))) As Amt" &
+                '                    " from TblSale As D where D.CID = S.AID and rKey = '" + RegKey + "' Group By D.CID) + S.OAmt) "
+                '                    QQ = QQ + " - (Select Sum(InAmt  + DisAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" +
+                'RegKey + "' Group By D1.CAID)) As Balance"
+                '                    Dim qry As String = "Select " + QQ + " from TblCProfile As S Where rKey = '" & RegKey
+                '                    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
+                '                    Dim Amt_() As Double = GetString_to_Double2Val(qry)
+                '                    If Amt_(0) = 0 And Amt_(1) = 0 Then
+                '                        If CreateTBL("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
+                '                            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
+
+                '                            CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                '                            MsgBox("Complete!")
+                '                        End If
+                '                    Else
+                '                        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+                '                    End If
             End If
 
         Catch ex As Exception
@@ -207,6 +226,7 @@ Public Class FrmCustomerList
         End Try
 
     End Sub
+
     'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()

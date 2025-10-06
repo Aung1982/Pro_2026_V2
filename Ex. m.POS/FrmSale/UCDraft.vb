@@ -30,7 +30,7 @@ Public Class UCDraft
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
 
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 9
                     .Columns(0).DataPropertyName = "Row"
@@ -52,6 +52,7 @@ Public Class UCDraft
         Catch ex As Exception
         End Try
     End Sub
+
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
