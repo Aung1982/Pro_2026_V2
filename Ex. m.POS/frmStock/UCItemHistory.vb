@@ -33,6 +33,7 @@ Public Class UCItemHistory
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
+
     Public Sub LoadIni()
         Dgv_history = Me.DgvHistory
         Dgv_RptStkAdj = Me.DataGridView2
@@ -41,9 +42,6 @@ Public Class UCItemHistory
         Dgv_IMEI = Me.DgvIMEI
         LoadShop()
 
-        'MenuStrip1.Items.Clear()
-        'MenuStrip1.Items.Add("အပျက်စာရင်း (or) ဆိုင်သုံးစာရင်း ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele_Dmg_Usage))
-        'MenuStrip1.Hide()
         AddCombo()
         If is_ImeiUsed = True Then
             cboType.Items.Add("IMEI ရာဇဝင်ကြည့်ရန်")

@@ -630,12 +630,6 @@
     <Compile Include="frmP2\FrmChangeStaffGetName.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmP2\FrmPCashSupplier.Designer.vb">
-      <DependentUpon>FrmPCashSupplier.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmP2\FrmPCashSupplier.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmP2\FrmPDraftOption.Designer.vb">
       <DependentUpon>FrmPDraftOption.vb</DependentUpon>
     </Compile>
@@ -714,12 +708,6 @@
     <Compile Include="FrmPurchase\FrmPurchaseDiscount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmReturn\FrmEditSalePricePercent.Designer.vb">
-      <DependentUpon>FrmEditSalePricePercent.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmReturn\FrmEditSalePricePercent.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="FrmPurchase\FrmPurchaseEditExpire.Designer.vb">
       <DependentUpon>FrmPurchaseEditExpire.vb</DependentUpon>
     </Compile>
@@ -748,24 +736,6 @@
       <DependentUpon>FrmBarcodeSelect.vb</DependentUpon>
     </Compile>
     <Compile Include="frmP2\FrmBarcodeSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmReturn\FrmEditPPriceList.Designer.vb">
-      <DependentUpon>FrmEditPPriceList.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmReturn\FrmEditPPriceList.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmReturn\FrmFindPVrNo.Designer.vb">
-      <DependentUpon>FrmFindPVrNo.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmReturn\FrmFindPVrNo.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmReturn\FrmFindSVrNo.Designer.vb">
-      <DependentUpon>FrmFindSVrNo.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmReturn\FrmFindSVrNo.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmPurchase\frmPPriceEdit.Designer.vb">
@@ -1080,12 +1050,6 @@
     </Compile>
     <Compile Include="FrmSale\FrmSaleEdit.vb">
       <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmReturn\UCRtnRcd.Designer.vb">
-      <DependentUpon>UCRtnRcd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmReturn\UCRtnRcd.vb">
-      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmRpt\UCRptBalance.Designer.vb">
       <DependentUpon>UCRptBalance.vb</DependentUpon>
@@ -1478,9 +1442,6 @@
     <EmbeddedResource Include="frmP2\FrmChangeStaffGetName.resx">
       <DependentUpon>FrmChangeStaffGetName.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmP2\FrmPCashSupplier.resx">
-      <DependentUpon>FrmPCashSupplier.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmPDraftOption.resx">
       <DependentUpon>FrmPDraftOption.vb</DependentUpon>
     </EmbeddedResource>
@@ -1520,9 +1481,6 @@
     <EmbeddedResource Include="FrmPurchase\FrmPurchaseDiscount.resx">
       <DependentUpon>FrmPurchaseDiscount.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmReturn\FrmEditSalePricePercent.resx">
-      <DependentUpon>FrmEditSalePricePercent.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\FrmPurchaseEditExpire.resx">
       <DependentUpon>FrmPurchaseEditExpire.vb</DependentUpon>
     </EmbeddedResource>
@@ -1537,15 +1495,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmBarcodeSelect.resx">
       <DependentUpon>FrmBarcodeSelect.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmReturn\FrmEditPPriceList.resx">
-      <DependentUpon>FrmEditPPriceList.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmReturn\FrmFindPVrNo.resx">
-      <DependentUpon>FrmFindPVrNo.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmReturn\FrmFindSVrNo.resx">
-      <DependentUpon>FrmFindSVrNo.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\frmPPriceEdit.resx">
       <DependentUpon>frmPPriceEdit.vb</DependentUpon>
@@ -1714,9 +1663,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSaleEdit.resx">
       <DependentUpon>FrmSaleEdit.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmReturn\UCRtnRcd.resx">
-      <DependentUpon>UCRtnRcd.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmRpt\UCRptBalance.resx">
       <DependentUpon>UCRptBalance.vb</DependentUpon>

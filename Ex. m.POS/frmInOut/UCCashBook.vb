@@ -46,15 +46,15 @@ Public Class UCCashBook
         DataSetFrom_(LoginStore)
 
         If x_VrInPoint = True Then
-            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(3).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(5).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(1).DefaultCellStyle.Format = ""
+            DgvCB.Columns(2).DefaultCellStyle.Format = ""
+            DgvCB.Columns(3).DefaultCellStyle.Format = ""
+            DgvCB.Columns(5).DefaultCellStyle.Format = ""
+            DgvCB.Columns(6).DefaultCellStyle.Format = ""
+            DgvCB.Columns(7).DefaultCellStyle.Format = ""
 
-            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(1).DefaultCellStyle.Format = ""
+            DgvCB.Columns(2).DefaultCellStyle.Format = ""
         Else
             DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(2).DefaultCellStyle.Format = "N0"

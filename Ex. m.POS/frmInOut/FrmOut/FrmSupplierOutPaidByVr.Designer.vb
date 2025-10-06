@@ -136,7 +136,7 @@ Partial Class FrmSupplierOutPaidByVr
         'DataGridViewTextBoxColumn75
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle2.Format = "N2"
+        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn75.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn75.HeaderText = "အရေအတွက်"
         Me.DataGridViewTextBoxColumn75.MinimumWidth = 8
@@ -145,7 +145,6 @@ Partial Class FrmSupplierOutPaidByVr
         'DataGridViewTextBoxColumn79
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
         Me.DataGridViewTextBoxColumn79.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn79.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn79.MinimumWidth = 8
@@ -155,7 +154,6 @@ Partial Class FrmSupplierOutPaidByVr
         'DataGridViewTextBoxColumn83
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
         Me.DataGridViewTextBoxColumn83.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn83.HeaderText = "ပေးငွေ"
         Me.DataGridViewTextBoxColumn83.MinimumWidth = 8
@@ -165,7 +163,6 @@ Partial Class FrmSupplierOutPaidByVr
         'Column37
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = "N2"
         Me.Column37.DefaultCellStyle = DataGridViewCellStyle5
         Me.Column37.HeaderText = "ကျန်ငွေ"
         Me.Column37.Name = "Column37"
@@ -174,7 +171,7 @@ Partial Class FrmSupplierOutPaidByVr
         'DataGridViewTextBoxColumn78
         '
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle6.Format = "N2"
+        DataGridViewCellStyle6.Format = ""
         Me.DataGridViewTextBoxColumn78.DefaultCellStyle = DataGridViewCellStyle6
         Me.DataGridViewTextBoxColumn78.HeaderText = "$"
         Me.DataGridViewTextBoxColumn78.MinimumWidth = 8

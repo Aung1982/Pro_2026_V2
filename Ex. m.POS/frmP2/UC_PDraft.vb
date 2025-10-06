@@ -82,11 +82,11 @@
     End Sub
     Private Sub DgvMoneyColumn()
         If x_VrInPoint = True Then
-            Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Draft.Columns(5).DefaultCellStyle.Format = ""
 
-            Dgv_All.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_All.Columns(6).DefaultCellStyle.Format = "N2"
-            Dgv_All.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_All.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_All.Columns(6).DefaultCellStyle.Format = ""
+            Dgv_All.Columns(7).DefaultCellStyle.Format = ""
         Else
             Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N0"
 
@@ -130,8 +130,8 @@
             Dgv_Draft.Columns(8).Visible = False
         End If
         If x_VrInPoint = True Then
-            Dgv_All.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_Draft.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_All.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_Draft.Columns(7).DefaultCellStyle.Format = ""
         Else
             Dgv_All.Columns(5).DefaultCellStyle.Format = "N0"
             Dgv_Draft.Columns(7).DefaultCellStyle.Format = "N0"

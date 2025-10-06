@@ -115,7 +115,7 @@ Partial Class FrmSupplierInList
         'DataGridViewTextBoxColumn39
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
+        DataGridViewCellStyle4.Format = ""
         Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn39.HeaderText = "AID"
         Me.DataGridViewTextBoxColumn39.MinimumWidth = 6

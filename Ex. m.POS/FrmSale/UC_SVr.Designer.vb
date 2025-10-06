@@ -329,7 +329,7 @@ Partial Class UC_SVr
         Me.DetailsDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DetailsDgv.EnableHeadersVisualStyles = False
         Me.DetailsDgv.GridColor = System.Drawing.Color.White
-        Me.DetailsDgv.Location = New System.Drawing.Point(570, 309)
+        Me.DetailsDgv.Location = New System.Drawing.Point(570, 299)
         Me.DetailsDgv.Name = "DetailsDgv"
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -343,7 +343,7 @@ Partial Class UC_SVr
         Me.DetailsDgv.RowHeadersWidth = 51
         Me.DetailsDgv.RowTemplate.Height = 28
         Me.DetailsDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DetailsDgv.Size = New System.Drawing.Size(519, 265)
+        Me.DetailsDgv.Size = New System.Drawing.Size(519, 275)
         Me.DetailsDgv.TabIndex = 3506
         '
         'ID
@@ -389,7 +389,7 @@ Partial Class UC_SVr
         'DataGridViewTextBoxColumn1
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = "N2"
+        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn1.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn1.HeaderText = "ဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn1.MinimumWidth = 6
@@ -400,7 +400,7 @@ Partial Class UC_SVr
         'Column4
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
+        DataGridViewCellStyle3.Format = ""
         Me.Column4.DefaultCellStyle = DataGridViewCellStyle3
         Me.Column4.HeaderText = "လျှော့ငွေ"
         Me.Column4.MinimumWidth = 6
@@ -411,7 +411,7 @@ Partial Class UC_SVr
         'Column11
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
+        DataGridViewCellStyle4.Format = ""
         Me.Column11.DefaultCellStyle = DataGridViewCellStyle4
         Me.Column11.HeaderText = "ကျသင့်ငွေ"
         Me.Column11.MinimumWidth = 8
@@ -645,7 +645,7 @@ Partial Class UC_SVr
         'DataGridViewTextBoxColumn11
         '
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle9.Format = "N2"
+        DataGridViewCellStyle9.Format = ""
         Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle9
         Me.DataGridViewTextBoxColumn11.HeaderText = "သင့်ငွေ"
         Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
@@ -821,7 +821,7 @@ Partial Class UC_SVr
         'DataGridViewTextBoxColumn7
         '
         DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle14.Format = "N2"
+        DataGridViewCellStyle14.Format = ""
         Me.DataGridViewTextBoxColumn7.DefaultCellStyle = DataGridViewCellStyle14
         Me.DataGridViewTextBoxColumn7.HeaderText = "နှုန်း"
         Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
@@ -830,7 +830,7 @@ Partial Class UC_SVr
         'DataGridViewTextBoxColumn12
         '
         DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle15.Format = "N2"
+        DataGridViewCellStyle15.Format = ""
         Me.DataGridViewTextBoxColumn12.DefaultCellStyle = DataGridViewCellStyle15
         Me.DataGridViewTextBoxColumn12.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
@@ -1090,7 +1090,7 @@ Partial Class UC_SVr
         Me.DGVDeliPick.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVDeliPick.EnableHeadersVisualStyles = False
         Me.DGVDeliPick.GridColor = System.Drawing.Color.White
-        Me.DGVDeliPick.Location = New System.Drawing.Point(568, 309)
+        Me.DGVDeliPick.Location = New System.Drawing.Point(568, 299)
         Me.DGVDeliPick.Name = "DGVDeliPick"
         DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle22.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1102,7 +1102,7 @@ Partial Class UC_SVr
         Me.DGVDeliPick.RowHeadersDefaultCellStyle = DataGridViewCellStyle22
         Me.DGVDeliPick.RowHeadersVisible = False
         Me.DGVDeliPick.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGVDeliPick.Size = New System.Drawing.Size(519, 265)
+        Me.DGVDeliPick.Size = New System.Drawing.Size(519, 275)
         Me.DGVDeliPick.TabIndex = 3521
         '
         'DataGridViewTextBoxColumn19
@@ -1122,7 +1122,7 @@ Partial Class UC_SVr
         'DataGridViewTextBoxColumn24
         '
         DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle20.Format = "N2"
+        DataGridViewCellStyle20.Format = ""
         Me.DataGridViewTextBoxColumn24.DefaultCellStyle = DataGridViewCellStyle20
         Me.DataGridViewTextBoxColumn24.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn24.Name = "DataGridViewTextBoxColumn24"

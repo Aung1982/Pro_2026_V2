@@ -189,7 +189,7 @@ Partial Class UCStockBalance
         'DataGridViewTextBoxColumn6
         '
         DataGridViewCellStyle38.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle38.Format = "N2"
+        DataGridViewCellStyle38.Format = ""
         Me.DataGridViewTextBoxColumn6.DefaultCellStyle = DataGridViewCellStyle38
         Me.DataGridViewTextBoxColumn6.HeaderText = "ဆိုင်ရှိ အရေအတွက်"
         Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
@@ -201,7 +201,7 @@ Partial Class UCStockBalance
         DataGridViewCellStyle39.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle39.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         DataGridViewCellStyle39.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle39.Format = "N2"
+        DataGridViewCellStyle39.Format = ""
         Me.DataGridViewTextBoxColumn30.DefaultCellStyle = DataGridViewCellStyle39
         Me.DataGridViewTextBoxColumn30.HeaderText = "ပြင်မည့် အရေအတွက်"
         Me.DataGridViewTextBoxColumn30.MinimumWidth = 6
@@ -340,7 +340,7 @@ Partial Class UCStockBalance
         'Dept
         '
         DataGridViewCellStyle43.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle43.Format = "N2"
+        DataGridViewCellStyle43.Format = ""
         Me.Dept.DefaultCellStyle = DataGridViewCellStyle43
         Me.Dept.HeaderText = "စာရင်းဖွင့်"
         Me.Dept.MinimumWidth = 6
@@ -350,7 +350,7 @@ Partial Class UCStockBalance
         'Column4
         '
         DataGridViewCellStyle44.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle44.Format = "N2"
+        DataGridViewCellStyle44.Format = ""
         Me.Column4.DefaultCellStyle = DataGridViewCellStyle44
         Me.Column4.HeaderText = "အဝယ်"
         Me.Column4.MinimumWidth = 6
@@ -360,7 +360,7 @@ Partial Class UCStockBalance
         'Column1
         '
         DataGridViewCellStyle45.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle45.Format = "N2"
+        DataGridViewCellStyle45.Format = ""
         Me.Column1.DefaultCellStyle = DataGridViewCellStyle45
         Me.Column1.HeaderText = "Conv. Create"
         Me.Column1.MinimumWidth = 6
@@ -370,7 +370,7 @@ Partial Class UCStockBalance
         'Column2
         '
         DataGridViewCellStyle46.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle46.Format = "N2"
+        DataGridViewCellStyle46.Format = ""
         Me.Column2.DefaultCellStyle = DataGridViewCellStyle46
         Me.Column2.HeaderText = "Transfer In"
         Me.Column2.MinimumWidth = 6
@@ -380,7 +380,7 @@ Partial Class UCStockBalance
         'Column27
         '
         DataGridViewCellStyle47.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle47.Format = "N2"
+        DataGridViewCellStyle47.Format = ""
         Me.Column27.DefaultCellStyle = DataGridViewCellStyle47
         Me.Column27.HeaderText = "Sale"
         Me.Column27.Name = "Column27"
@@ -389,7 +389,7 @@ Partial Class UCStockBalance
         'Column3
         '
         DataGridViewCellStyle48.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle48.Format = "N2"
+        DataGridViewCellStyle48.Format = ""
         Me.Column3.DefaultCellStyle = DataGridViewCellStyle48
         Me.Column3.HeaderText = "Transfer Out"
         Me.Column3.MinimumWidth = 6
@@ -399,7 +399,7 @@ Partial Class UCStockBalance
         'Column5
         '
         DataGridViewCellStyle49.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle49.Format = "N2"
+        DataGridViewCellStyle49.Format = ""
         Me.Column5.DefaultCellStyle = DataGridViewCellStyle49
         Me.Column5.HeaderText = "ပျက်စီးဆုံးရှုံး"
         Me.Column5.MinimumWidth = 6
@@ -409,7 +409,7 @@ Partial Class UCStockBalance
         'Column6
         '
         DataGridViewCellStyle50.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle50.Format = "N2"
+        DataGridViewCellStyle50.Format = ""
         Me.Column6.DefaultCellStyle = DataGridViewCellStyle50
         Me.Column6.HeaderText = "ဆိုင်သုံး"
         Me.Column6.MinimumWidth = 6
@@ -419,7 +419,7 @@ Partial Class UCStockBalance
         'Column11
         '
         DataGridViewCellStyle51.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle51.Format = "N2"
+        DataGridViewCellStyle51.Format = ""
         Me.Column11.DefaultCellStyle = DataGridViewCellStyle51
         Me.Column11.HeaderText = "Conv. Create"
         Me.Column11.MinimumWidth = 6
@@ -429,7 +429,7 @@ Partial Class UCStockBalance
         'Column7
         '
         DataGridViewCellStyle52.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle52.Format = "N2"
+        DataGridViewCellStyle52.Format = ""
         Me.Column7.DefaultCellStyle = DataGridViewCellStyle52
         Me.Column7.HeaderText = "စာရင်းပိတ် လက်ကျန်"
         Me.Column7.Name = "Column7"

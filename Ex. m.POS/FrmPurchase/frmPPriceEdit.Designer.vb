@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class frmPPriceEdit
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class frmPPriceEdit
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmPPriceEdit))
         Me.Button1 = New System.Windows.Forms.Button()
@@ -40,8 +40,6 @@ Partial Class frmPPriceEdit
         Me.Label19 = New System.Windows.Forms.Label()
         Me.AID = New System.Windows.Forms.TextBox()
         Me.Label15 = New System.Windows.Forms.Label()
-        Me.GrpStore = New System.Windows.Forms.GroupBox()
-        Me.GrpStore.SuspendLayout()
         Me.SuspendLayout()
         '
         'Button1
@@ -52,7 +50,7 @@ Partial Class frmPPriceEdit
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(115, 75)
+        Me.Button1.Location = New System.Drawing.Point(95, 43)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(134, 35)
         Me.Button1.TabIndex = 3294
@@ -75,7 +73,7 @@ Partial Class frmPPriceEdit
         Me.lblSg1.AutoSize = True
         Me.lblSg1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSg1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblSg1.Location = New System.Drawing.Point(204, 23)
+        Me.lblSg1.Location = New System.Drawing.Point(202, 6)
         Me.lblSg1.Name = "lblSg1"
         Me.lblSg1.Size = New System.Drawing.Size(27, 26)
         Me.lblSg1.TabIndex = 24
@@ -137,7 +135,7 @@ Partial Class frmPPriceEdit
         'txtPrice
         '
         Me.txtPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPrice.Location = New System.Drawing.Point(58, 20)
+        Me.txtPrice.Location = New System.Drawing.Point(56, 3)
         Me.txtPrice.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtPrice.Name = "txtPrice"
         Me.txtPrice.Size = New System.Drawing.Size(141, 33)
@@ -176,7 +174,7 @@ Partial Class frmPPriceEdit
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label14.Location = New System.Drawing.Point(6, 23)
+        Me.Label14.Location = New System.Drawing.Point(4, 6)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(34, 26)
         Me.Label14.TabIndex = 2
@@ -223,24 +221,16 @@ Partial Class frmPPriceEdit
         Me.Label15.Text = "ကျသင့်ငွေ"
         Me.Label15.Visible = False
         '
-        'GrpStore
-        '
-        Me.GrpStore.Controls.Add(Me.lblSg1)
-        Me.GrpStore.Controls.Add(Me.txtPrice)
-        Me.GrpStore.Controls.Add(Me.Label14)
-        Me.GrpStore.Location = New System.Drawing.Point(12, 12)
-        Me.GrpStore.Name = "GrpStore"
-        Me.GrpStore.Size = New System.Drawing.Size(238, 60)
-        Me.GrpStore.TabIndex = 3291
-        Me.GrpStore.TabStop = False
-        '
         'frmPPriceEdit
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(256, 113)
+        Me.ClientSize = New System.Drawing.Size(233, 79)
+        Me.Controls.Add(Me.lblSg1)
         Me.Controls.Add(Me.lblSg2)
+        Me.Controls.Add(Me.txtPrice)
+        Me.Controls.Add(Me.Label14)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.txtCurStd)
         Me.Controls.Add(Me.txtAmt)
@@ -252,7 +242,6 @@ Partial Class frmPPriceEdit
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.AID)
         Me.Controls.Add(Me.txtQty)
-        Me.Controls.Add(Me.GrpStore)
         Me.Controls.Add(Me.Label18)
         Me.Controls.Add(Me.Label10)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -264,8 +253,6 @@ Partial Class frmPPriceEdit
         Me.Name = "frmPPriceEdit"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အဝယ်ပြင်ရန် (ဝယ်ဈေး)"
-        Me.GrpStore.ResumeLayout(False)
-        Me.GrpStore.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -288,5 +275,4 @@ Partial Class frmPPriceEdit
     Friend WithEvents Label19 As Label
     Friend WithEvents AID As TextBox
     Friend WithEvents Label15 As Label
-    Friend WithEvents GrpStore As GroupBox
 End Class

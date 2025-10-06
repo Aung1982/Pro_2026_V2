@@ -606,7 +606,8 @@ Module Global_Function
                 is_SaleDueDate = wr(dt.Rows(0).Item("St_SaleDueDate"))
                 is_SaleFocUsed = wr(dt.Rows(0).Item("St_SaleFocUsed"))
                 get_TaxPer = dt.Rows(0).Item("get_TaxPer") 'TblAppSett
-                St_AppRegDate = dt.Rows(0).Item("IDate")
+                St_AppRegDate = Date.ParseExact(dt.Rows(0).Item("IDate").ToString(), "dd/MM/yyyy", Globalization.CultureInfo.InvariantCulture)
+                'St_AppRegDate = dt.Rows(0).Item("IDate").ToString()
                 St_GpCalculationType = dt.Rows(0).Item("St_GpCalculationType")
             Else
                 Std_Currency = ""

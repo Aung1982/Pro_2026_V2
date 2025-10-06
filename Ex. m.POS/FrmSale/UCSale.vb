@@ -129,8 +129,22 @@ Public Class UCSale
         FrmAddServices.CboName.DisplayMember = "SName"
         'LoadSrvUnit()
     End Sub
+    Private Sub DgvMoney()
+        If x_VrInPoint = True Then
+
+            SDgv.Columns(6).DefaultCellStyle.Format = ""
+            SDgv.Columns(7).DefaultCellStyle.Format = ""
+            SDgv.Columns(8).DefaultCellStyle.Format = ""
+        Else
+            SDgv.Columns(6).DefaultCellStyle.Format = "N0"
+            SDgv.Columns(7).DefaultCellStyle.Format = "N0"
+            SDgv.Columns(8).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
+
     Public Sub LoadSaleSetting()
         CtrlAdd()
+        DgvMoney()
         If Intr_Condi = True Then
             If ps_Sale = 0 Then
                 txtBarCode.Enabled = False

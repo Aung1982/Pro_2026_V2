@@ -84,7 +84,7 @@ Public Class UCReportAccount
                New DataColumn("ft", GetType(Integer))
           })
         End If
-
+        DgvMoney()
     End Sub
     Public Sub btn_color()
         Button1.BackColor = Color.White
@@ -147,6 +147,39 @@ Public Class UCReportAccount
         MenuStrip1.Items.Add("Inflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewIn))
         MenuStrip1.Items.Add("Outflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewOut))
         MenuStrip1.Hide()
+    End Sub
+    Private Sub DgvMoney()
+        If x_VrInPoint = True Then
+            Dgv_CF.Columns(1).DefaultCellStyle.Format = ""
+            Dgv_CF.Columns(2).DefaultCellStyle.Format = ""
+            Dgv_CF.Columns(3).DefaultCellStyle.Format = ""
+            Dgv_CF.Columns(4).DefaultCellStyle.Format = ""
+
+            Dgv_BS.Columns(1).DefaultCellStyle.Format = ""
+            Dgv_BS.Columns(3).DefaultCellStyle.Format = ""
+
+            Dgv_PL.Columns(1).DefaultCellStyle.Format = ""
+
+            Dgv_Tri.Columns(1).DefaultCellStyle.Format = ""
+            Dgv_Tri.Columns(2).DefaultCellStyle.Format = ""
+
+            DgvDetails.Columns(3).DefaultCellStyle.Format = ""
+        Else
+            Dgv_CF.Columns(1).DefaultCellStyle.Format = "N0"
+            Dgv_CF.Columns(2).DefaultCellStyle.Format = "N0"
+            Dgv_CF.Columns(3).DefaultCellStyle.Format = "N0"
+            Dgv_CF.Columns(4).DefaultCellStyle.Format = "N0"
+
+            Dgv_BS.Columns(1).DefaultCellStyle.Format = "N0"
+            Dgv_BS.Columns(3).DefaultCellStyle.Format = "N0"
+
+            Dgv_PL.Columns(1).DefaultCellStyle.Format = "N0"
+
+            Dgv_Tri.Columns(1).DefaultCellStyle.Format = "N0"
+            Dgv_Tri.Columns(2).DefaultCellStyle.Format = "N0"
+
+            DgvDetails.Columns(3).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub Add_NewIn()
         MenuStrip1.Hide()

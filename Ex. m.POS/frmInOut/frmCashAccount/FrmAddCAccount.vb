@@ -20,7 +20,7 @@ Public Class FrmAddCAccount
         End If
 
         If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(1).DefaultCellStyle.Format = ""
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
         End If

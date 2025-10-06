@@ -12,6 +12,12 @@ Public Class frmServices
         loadDGV()
         LoadUnit()
         DesignDGV(DgvEdit)
+
+        If x_VrInPoint = True Then
+            DgvEdit.Columns(3).DefaultCellStyle.Format = ""
+        Else
+            DgvEdit.Columns(3).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
     Private Sub LoadUnit()
         Dim ds As New DataSet

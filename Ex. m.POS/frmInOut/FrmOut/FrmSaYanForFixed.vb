@@ -12,8 +12,8 @@ Public Class FrmSaYanForFixed
         Cal_Consign_Cash()
 
         If x_VrInPoint = True Then
-            DgvRow.Columns(3).DefaultCellStyle.Format = "N2"
-            DgvRow.Columns(4).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(3).DefaultCellStyle.Format = ""
+            DgvRow.Columns(4).DefaultCellStyle.Format = ""
         Else
             DgvRow.Columns(3).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(4).DefaultCellStyle.Format = "N0"

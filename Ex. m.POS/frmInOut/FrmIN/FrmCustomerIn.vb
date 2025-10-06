@@ -136,8 +136,8 @@ Public Class FrmCustomerIn
         LoadAbt()
 
         If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(1).DefaultCellStyle.Format = ""
+            DgvRow.Columns(2).DefaultCellStyle.Format = ""
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
@@ -155,13 +155,9 @@ Public Class FrmCustomerIn
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
                 jsonObjectnew("bank") = bank.ToString
-
-
                 jsonObjectnew("MeText") = Me.Text
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
-
-
 
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
@@ -216,8 +212,6 @@ Public Class FrmCustomerIn
                     jsonObjectnew("MeText") = Me.Text
                     jsonObjectnew("RegAcNo") = RegAcNo
                     jsonObjectnew("RegKey") = RegKey
-
-
 
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerIn", jsonToSendnew)
@@ -346,20 +340,15 @@ Public Class FrmCustomerIn
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-
         jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("TranAmt") = TranAmt.ToString
         jsonObjectnew("Disc") = Disc.ToString
         jsonObjectnew("CAID") = CAID.ToString
         jsonObjectnew("abt") = abt
-
         jsonObjectnew("rmk") = rmk
         jsonObjectnew("MeText") = Me.Text
-
-
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
-
         jsonObjectnew("RegAcNo") = RegAcNo
 
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -384,10 +373,6 @@ Public Class FrmCustomerIn
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-
-
-
-
         '        If cboCashBank.Text <> "CASH" Then
         '            q_clm = "InAmt_b"
         '            q_data = "'" & TranAmt & "'"

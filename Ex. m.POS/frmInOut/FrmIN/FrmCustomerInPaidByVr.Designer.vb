@@ -32,6 +32,7 @@ Partial Class FrmCustomerInPaidByVr
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmCustomerInPaidByVr))
         Me.DGVVr = New System.Windows.Forms.DataGridView()
+        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.DataGridViewTextBoxColumn69 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn70 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn71 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -47,7 +48,6 @@ Partial Class FrmCustomerInPaidByVr
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         CType(Me.DGVVr, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -96,6 +96,18 @@ Partial Class FrmCustomerInPaidByVr
         Me.DGVVr.Size = New System.Drawing.Size(717, 417)
         Me.DGVVr.TabIndex = 3484
         '
+        'MenuStrip2
+        '
+        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
+        Me.MenuStrip2.Location = New System.Drawing.Point(355, 206)
+        Me.MenuStrip2.Name = "MenuStrip2"
+        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip2.TabIndex = 3485
+        Me.MenuStrip2.Text = "ကက"
+        '
         'DataGridViewTextBoxColumn69
         '
         Me.DataGridViewTextBoxColumn69.HeaderText = "စဉ်"
@@ -128,7 +140,7 @@ Partial Class FrmCustomerInPaidByVr
         'DataGridViewTextBoxColumn75
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle2.Format = "N2"
+        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn75.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn75.HeaderText = "အရေအတွက်"
         Me.DataGridViewTextBoxColumn75.MinimumWidth = 8
@@ -137,7 +149,6 @@ Partial Class FrmCustomerInPaidByVr
         'DataGridViewTextBoxColumn78
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
         Me.DataGridViewTextBoxColumn78.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn78.HeaderText = "Discount"
         Me.DataGridViewTextBoxColumn78.MinimumWidth = 8
@@ -148,7 +159,6 @@ Partial Class FrmCustomerInPaidByVr
         'DataGridViewTextBoxColumn79
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
         Me.DataGridViewTextBoxColumn79.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn79.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn79.MinimumWidth = 8
@@ -157,7 +167,6 @@ Partial Class FrmCustomerInPaidByVr
         'DataGridViewTextBoxColumn83
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = "N2"
         Me.DataGridViewTextBoxColumn83.DefaultCellStyle = DataGridViewCellStyle5
         Me.DataGridViewTextBoxColumn83.HeaderText = "ပေးငွေ"
         Me.DataGridViewTextBoxColumn83.MinimumWidth = 8
@@ -166,7 +175,6 @@ Partial Class FrmCustomerInPaidByVr
         'Column37
         '
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle6.Format = "N2"
         Me.Column37.DefaultCellStyle = DataGridViewCellStyle6
         Me.Column37.HeaderText = "ကျန်ငွေ"
         Me.Column37.Name = "Column37"
@@ -209,18 +217,6 @@ Partial Class FrmCustomerInPaidByVr
         Me.Column7.Name = "Column7"
         Me.Column7.Visible = False
         '
-        'MenuStrip2
-        '
-        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip2.Location = New System.Drawing.Point(355, 206)
-        Me.MenuStrip2.Name = "MenuStrip2"
-        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip2.TabIndex = 3485
-        Me.MenuStrip2.Text = "ကက"
-        '
         'FrmCustomerInPaidByVr
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -246,6 +242,7 @@ Partial Class FrmCustomerInPaidByVr
     End Sub
 
     Friend WithEvents DGVVr As DataGridView
+    Friend WithEvents MenuStrip2 As MenuStrip
     Friend WithEvents DataGridViewTextBoxColumn69 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn70 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn71 As DataGridViewTextBoxColumn
@@ -261,5 +258,4 @@ Partial Class FrmCustomerInPaidByVr
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
-    Friend WithEvents MenuStrip2 As MenuStrip
 End Class

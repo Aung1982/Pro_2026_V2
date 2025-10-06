@@ -254,7 +254,7 @@ Partial Class UCSale
         'Column2
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
+        DataGridViewCellStyle3.Format = ""
         Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
         Me.Column2.HeaderText = "ဈေးနှုန်း"
         Me.Column2.MinimumWidth = 6
@@ -264,7 +264,7 @@ Partial Class UCSale
         'Column4
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
+        DataGridViewCellStyle4.Format = ""
         Me.Column4.DefaultCellStyle = DataGridViewCellStyle4
         Me.Column4.HeaderText = "လျော့ငွေ"
         Me.Column4.MinimumWidth = 6
@@ -274,7 +274,7 @@ Partial Class UCSale
         'Column1
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = "N2"
+        DataGridViewCellStyle5.Format = ""
         Me.Column1.DefaultCellStyle = DataGridViewCellStyle5
         Me.Column1.HeaderText = "ကျသင့်ငွေ"
         Me.Column1.MinimumWidth = 6
@@ -388,7 +388,7 @@ Partial Class UCSale
         'Column7
         '
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle9.Format = "N2"
+        DataGridViewCellStyle9.Format = ""
         Me.Column7.DefaultCellStyle = DataGridViewCellStyle9
         Me.Column7.HeaderText = "Qty"
         Me.Column7.MinimumWidth = 6
@@ -782,7 +782,7 @@ Partial Class UCSale
         'DataGridViewTextBoxColumn6
         '
         DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle14.Format = "N2"
+        DataGridViewCellStyle14.Format = ""
         Me.DataGridViewTextBoxColumn6.DefaultCellStyle = DataGridViewCellStyle14
         Me.DataGridViewTextBoxColumn6.HeaderText = "ဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
@@ -792,7 +792,7 @@ Partial Class UCSale
         'DataGridViewTextBoxColumn11
         '
         DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle15.Format = "N2"
+        DataGridViewCellStyle15.Format = ""
         Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle15
         Me.DataGridViewTextBoxColumn11.HeaderText = "လျော့ငွေ %"
         Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
@@ -802,7 +802,7 @@ Partial Class UCSale
         'DataGridViewTextBoxColumn12
         '
         DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle16.Format = "N2"
+        DataGridViewCellStyle16.Format = ""
         Me.DataGridViewTextBoxColumn12.DefaultCellStyle = DataGridViewCellStyle16
         Me.DataGridViewTextBoxColumn12.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn12.MinimumWidth = 6

@@ -1,8 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Security.Cryptography
-Imports Seagull.BarTender.Print
-
-Public Class FrmCloseShopProgress
+﻿Public Class FrmCloseShopProgress
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         'UpdCurrentStock_dt()
         'Dim Amt As Double = GetDataFromApi("http://150.95.89.109:8090/api/Cash/CalculateB/" & RegKey & "/" & OAID)
@@ -20,13 +16,12 @@ Public Class FrmCloseShopProgress
     End Sub
 
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
-        Dim result As Integer = Convert.ToInt32(e.Result)
-        If result = 0 Then
+        Dim result As String = e.Result 'Convert.ToInt32()
+        If result = "true" Then
             MessageBox.Show("✅ Stock update success!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
         Else
             MessageBox.Show("❌ Stock update failed!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End If
-
         Me.Close()
     End Sub
 

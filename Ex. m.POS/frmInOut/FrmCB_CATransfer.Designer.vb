@@ -305,7 +305,6 @@ Partial Class FrmCB_CATransfer
         'DataGridViewTextBoxColumn15
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        DataGridViewCellStyle2.Format = "N2"
         Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
         Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
@@ -315,7 +314,6 @@ Partial Class FrmCB_CATransfer
         'Column2
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
         Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
         Me.Column2.HeaderText = "BANK"
         Me.Column2.Name = "Column2"

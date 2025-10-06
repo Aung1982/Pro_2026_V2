@@ -286,10 +286,90 @@ Public Class UCPosReport
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Function pp() As String
+    Private Sub DgvMoney()
+        If x_VrInPoint = True Then
+            Dgv_Sale.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_Sale.Columns(9).DefaultCellStyle.Format = ""
 
+            For i As Integer = 10 To 36
+                Dgv_Stock.Columns(i).DefaultCellStyle.Format = ""
+            Next
 
-    End Function
+            Dgv_Deli.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_Deli.Columns(9).DefaultCellStyle.Format = ""
+            Dgv_Deli.Columns(10).DefaultCellStyle.Format = ""
+            Dgv_Deli.Columns(11).DefaultCellStyle.Format = ""
+
+            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = ""
+            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = ""
+            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = ""
+
+            For i As Integer = 8 To 12
+                Dgv_Purchase.Columns(i).DefaultCellStyle.Format = ""
+            Next
+
+            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = ""
+
+            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = ""
+            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = ""
+
+            Dgv_Refund.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_Refund.Columns(8).DefaultCellStyle.Format = ""
+
+            Dgv_Return.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_Return.Columns(8).DefaultCellStyle.Format = ""
+
+            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = ""
+
+            Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = ""
+
+        Else
+            Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N0"
+
+            For i As Integer = 10 To 36
+                Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N0"
+            Next
+
+            Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N0"
+            Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N0"
+
+            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N0"
+            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N0"
+            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N0"
+
+            For i As Integer = 8 To 12
+                Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N0"
+            Next
+
+            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N0"
+
+            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Return.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Return.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
@@ -352,16 +432,9 @@ Public Class UCPosReport
         Dgv_Stock.Columns(37).Visible = is_ImeiUsed
         Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
         CtrlAdd()
+        DgvMoney()
     End Sub
-    'Private Sub DgvMoney()
-    '    If x_VrInPoint = True Then
-    '        DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-    '        DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
-    '    Else
-    '        DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
-    '        DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
-    '    End If
-    End Sub
+
     Public Sub CtrlAdd()
         AddCtrlStd = True
         Dgv_Stock = Me.DGVStock
@@ -2108,7 +2181,9 @@ Public Class UCPosReport
                             '"D.u1Name, d.u2Name, d.u3Name, d.u4Name, d.u1Qty, d.u2Qty, d.u3Qty, d.u4Qty,'' As uSaleUnit"
                             With dt.Rows(j)
                                 If .Item("StockName").ToString <> "" Then
-                                    Dim CalDta As String = Cal_USaleUnit(.Item("Qty"), .Item("u1Name").ToString, .Item("u2Name").ToString, .Item("u3Name").ToString, .Item("u4Name").ToString, .Item("u1Qty"), .Item("u2Qty"), .Item("u3Qty"), .Item("u4Qty"))
+                                    Dim CalDta As String = Cal_USaleUnit(.Item("Qty"), .Item("u1Name").ToString, .Item("u2Name").ToString,
+                                                                         .Item("u3Name").ToString, .Item("u4Name").ToString, .Item("u1Qty").ToString,
+                                                                         .Item("u2Qty"), .Item("u3Qty"), .Item("u4Qty"))
                                     .Item("uSaleUnit") = CalDta
                                 End If
                             End With

@@ -280,9 +280,9 @@ Public Class UC_PVr
         cboCustomer.DisplayMember = "SName"
 
         If x_VrInPoint = True Then
-            DgvVr.Columns(6).DefaultCellStyle.Format = "N2"
-            Dgv_Refund.Columns(4).DefaultCellStyle.Format = "N2"
-            Dgv_Refund.Columns(5).DefaultCellStyle.Format = "N2"
+            DgvVr.Columns(6).DefaultCellStyle.Format = ""
+            Dgv_Refund.Columns(4).DefaultCellStyle.Format = ""
+            Dgv_Refund.Columns(5).DefaultCellStyle.Format = ""
         Else
             DgvVr.Columns(6).DefaultCellStyle.Format = "N0"
             Dgv_Refund.Columns(4).DefaultCellStyle.Format = "N0"

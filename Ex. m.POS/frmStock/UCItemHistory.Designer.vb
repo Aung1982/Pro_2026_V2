@@ -158,7 +158,7 @@ Partial Class UCItemHistory
         'DataGridViewTextBoxColumn15
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = "N2"
+        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn15.HeaderText = "အဝင် အရေအတွက်"
         Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
@@ -169,7 +169,7 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle3.Format = "N2"
+        DataGridViewCellStyle3.Format = ""
         Me.DataGridViewTextBoxColumn16.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn16.HeaderText = "အထွက် အရေအတွက်"
         Me.DataGridViewTextBoxColumn16.MinimumWidth = 6
@@ -365,7 +365,7 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle8.Format = "N2"
+        DataGridViewCellStyle8.Format = ""
         Me.DataGridViewTextBoxColumn30.DefaultCellStyle = DataGridViewCellStyle8
         Me.DataGridViewTextBoxColumn30.HeaderText = "ပြင်သည့် အရေအတွက်"
         Me.DataGridViewTextBoxColumn30.MinimumWidth = 6
@@ -454,7 +454,7 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle12.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle12.Format = "N2"
+        DataGridViewCellStyle12.Format = ""
         Me.DataGridViewTextBoxColumn18.DefaultCellStyle = DataGridViewCellStyle12
         Me.DataGridViewTextBoxColumn18.HeaderText = "အရေအတွက်"
         Me.DataGridViewTextBoxColumn18.MinimumWidth = 6
@@ -587,7 +587,7 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle16.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle16.Format = "N2"
+        DataGridViewCellStyle16.Format = ""
         Me.DataGridViewTextBoxColumn22.DefaultCellStyle = DataGridViewCellStyle16
         Me.DataGridViewTextBoxColumn22.HeaderText = "လက်ကျန်"
         Me.DataGridViewTextBoxColumn22.MinimumWidth = 6

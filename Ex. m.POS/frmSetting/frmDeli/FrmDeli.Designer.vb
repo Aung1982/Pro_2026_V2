@@ -208,7 +208,7 @@ Partial Class FrmDeli
         'Column6
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = "N2"
+        DataGridViewCellStyle5.Format = ""
         Me.Column6.DefaultCellStyle = DataGridViewCellStyle5
         Me.Column6.HeaderText = "ဏာရင်းဖွင့်"
         Me.Column6.Name = "Column6"

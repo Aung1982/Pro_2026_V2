@@ -82,6 +82,22 @@ Public Class UCDraft
 
         End Try
     End Sub
+    Private Sub DgvMoney()
+        If x_VrInPoint = True Then
+            Dgv_Draft.Columns(5).DefaultCellStyle.Format = ""
+
+            Dgv_All.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_All.Columns(6).DefaultCellStyle.Format = ""
+            Dgv_All.Columns(7).DefaultCellStyle.Format = ""
+        Else
+            Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N0"
+
+            Dgv_All.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_All.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_All.Columns(7).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
+
     Public Sub LoadIni()
         CtrlAdd()
 
@@ -106,8 +122,8 @@ Public Class UCDraft
         lblName.Text = ""
 
         If x_VrInPoint = True Then
-            Dgv_All.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_Draft.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_All.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_Draft.Columns(7).DefaultCellStyle.Format = ""
         Else
             Dgv_All.Columns(5).DefaultCellStyle.Format = "N0"
             Dgv_Draft.Columns(7).DefaultCellStyle.Format = "N0"
@@ -128,6 +144,7 @@ Public Class UCDraft
         cboSearchType.SelectedIndex = 0
 
         AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
+        DgvMoney()
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True

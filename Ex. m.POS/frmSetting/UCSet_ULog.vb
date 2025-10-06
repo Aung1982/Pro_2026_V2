@@ -24,6 +24,14 @@ Public Class UCSet_ULog
         End Try
         CboAction.DataSource = LogActionTitle_Table
         CboAction.DisplayMember = "Action"
+
+        If x_VrInPoint = True Then
+            Dgv_Topup.Columns(2).DefaultCellStyle.Format = ""
+            Dgv_Topup.Columns(3).DefaultCellStyle.Format = ""
+        Else
+            Dgv_Topup.Columns(2).DefaultCellStyle.Format = "N0"
+            Dgv_Topup.Columns(3).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
 
     Private Sub UCSet_ULog_Load(sender As Object, e As EventArgs) Handles Me.Load

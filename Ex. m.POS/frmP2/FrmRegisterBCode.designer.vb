@@ -119,7 +119,7 @@ Partial Class FrmRegisterBCode
         'EmployeeName
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
+        DataGridViewCellStyle3.Format = ""
         Me.EmployeeName.DefaultCellStyle = DataGridViewCellStyle3
         Me.EmployeeName.HeaderText = "အမျိုးအစား"
         Me.EmployeeName.MinimumWidth = 6

@@ -32,6 +32,7 @@ Partial Class FrmSaYanForFixed
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.txtNetAmt = New System.Windows.Forms.TextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -39,7 +40,6 @@ Partial Class FrmSaYanForFixed
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column3 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Label1 = New System.Windows.Forms.Label()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -126,6 +126,17 @@ Partial Class FrmSaYanForFixed
         Me.txtNetAmt.TabIndex = 3571
         Me.txtNetAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(7, 5)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(328, 26)
+        Me.Label1.TabIndex = 3573
+        Me.Label1.Text = "ပုံသေပိုင်အတွက် စရံပေးထားသည့်စာရင်း - ရွေးချယ်ရန်"
+        '
         'Column5
         '
         Me.Column5.HeaderText = "Cash Account"
@@ -148,7 +159,6 @@ Partial Class FrmSaYanForFixed
         'DataGridViewTextBoxColumn15
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        DataGridViewCellStyle2.Format = "N2"
         Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
         Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
@@ -158,7 +168,6 @@ Partial Class FrmSaYanForFixed
         'Column2
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
         Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
         Me.Column2.HeaderText = "BANK"
         Me.Column2.Name = "Column2"
@@ -175,17 +184,6 @@ Partial Class FrmSaYanForFixed
         Me.Column1.HeaderText = "AID"
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(7, 5)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(328, 26)
-        Me.Label1.TabIndex = 3573
-        Me.Label1.Text = "ပုံသေပိုင်အတွက် စရံပေးထားသည့်စာရင်း - ရွေးချယ်ရန်"
         '
         'FrmSaYanForFixed
         '
@@ -218,6 +216,7 @@ Partial Class FrmSaYanForFixed
     Friend WithEvents Button4 As Button
     Friend WithEvents Label8 As Label
     Friend WithEvents txtNetAmt As TextBox
+    Friend WithEvents Label1 As Label
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
     Friend WithEvents Column4 As DataGridViewTextBoxColumn
@@ -225,5 +224,4 @@ Partial Class FrmSaYanForFixed
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewCheckBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
-    Friend WithEvents Label1 As Label
 End Class

@@ -56,16 +56,16 @@ Public Class UCStockBalance
         BcodeSet()
         DgvEdit = False
         If x_VrInPoint = True Then
-            Dgv_1.Columns(4).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(6).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(8).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(9).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(10).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(11).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(12).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(13).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(4).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(6).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(9).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(10).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(11).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(12).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(13).DefaultCellStyle.Format = ""
         Else
             Dgv_1.Columns(4).DefaultCellStyle.Format = "N0"
             Dgv_1.Columns(5).DefaultCellStyle.Format = "N0"

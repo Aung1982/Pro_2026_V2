@@ -144,7 +144,7 @@ Partial Class FrmConversionItem
         'DataGridViewTextBoxColumn25
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle2.Format = "N2"
+        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn25.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn25.HeaderText = "အရေအတွက်"
         Me.DataGridViewTextBoxColumn25.MinimumWidth = 8
@@ -159,7 +159,7 @@ Partial Class FrmConversionItem
         'DataGridViewTextBoxColumn23
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
+        DataGridViewCellStyle3.Format = ""
         Me.DataGridViewTextBoxColumn23.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn23.HeaderText = "ရောင်းဈေး"
         Me.DataGridViewTextBoxColumn23.MinimumWidth = 8
@@ -169,7 +169,7 @@ Partial Class FrmConversionItem
         'Column2
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
+        DataGridViewCellStyle4.Format = ""
         Me.Column2.DefaultCellStyle = DataGridViewCellStyle4
         Me.Column2.HeaderText = "ဝယ်ဈေး"
         Me.Column2.Name = "Column2"
@@ -177,7 +177,7 @@ Partial Class FrmConversionItem
         'Column4
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = "N2"
+        DataGridViewCellStyle5.Format = ""
         Me.Column4.DefaultCellStyle = DataGridViewCellStyle5
         Me.Column4.HeaderText = "သင့်ငွေ"
         Me.Column4.Name = "Column4"

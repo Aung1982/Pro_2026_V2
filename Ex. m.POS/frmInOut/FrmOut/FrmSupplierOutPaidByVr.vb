@@ -44,9 +44,9 @@ Public Class FrmSupplierOutPaidByVr
         PaidByVoucher(sdte, edte, CID, findString)
 
         If x_VrInPoint = True Then
-            DGVVr.Columns(5).DefaultCellStyle.Format = "N2"
-            DGVVr.Columns(6).DefaultCellStyle.Format = "N2"
-            DGVVr.Columns(7).DefaultCellStyle.Format = "N2"
+            DGVVr.Columns(5).DefaultCellStyle.Format = ""
+            DGVVr.Columns(6).DefaultCellStyle.Format = ""
+            DGVVr.Columns(7).DefaultCellStyle.Format = ""
         Else
             DGVVr.Columns(5).DefaultCellStyle.Format = "N0"
             DGVVr.Columns(6).DefaultCellStyle.Format = "N0"

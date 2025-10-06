@@ -8,7 +8,7 @@ Module SqLite_Function
 
     Dim UC_Shop As UCShop = New UCShop
     Dim UC_SaleOut As UCSaleOut = New UCSaleOut
-    Dim UC_RtnRcd As UCRtnRcd = New UCRtnRcd
+
     Dim UC_RptBalance As UCRptBalance = New UCRptBalance
     Public Store_Table As DataTable = Nothing
     Public Store_AccLogin As String = ""
@@ -111,12 +111,7 @@ Module SqLite_Function
         FrmCashAccountName.cboStore.DataSource = Store_Table 'ds.Tables("A")
         FrmCashAccountName.cboStore.DisplayMember = "Store"
 
-        FrmFindPVrNo.cboStore.DataSource = Store_Table ' ds.Tables("A")
-        FrmFindPVrNo.cboStore.DisplayMember = "Store"
 
-        FrmFindSVrNo.cboStore.DataSource = Store_Table
-        FrmFindSVrNo.cboStore.DisplayMember = "Store"
-        'Store_Table = Store_Table 'ds.Tables("A")
     End Sub
     Public Sub create_sqlite_database()
         Dim PosDb As String = Application.StartupPath & "\ExPosOffile.db3"

@@ -1,14 +1,8 @@
-﻿
-Imports System.Data.SqlClient
-Imports System.Data.SQLite
+﻿Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
-'Imports System.Windows
 
 Public Class UC_SVr
     Public Shared U As UC_SVr
-    'Dim img_Chat As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\chat.png")
-    'Dim img_Enter As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\enter_img.png")
-    'Dim img_calender As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\calender.png")
 
     Public Shared Dgv_All As DataGridView
     Public Shared Dgv_Refund As DataGridView
@@ -543,6 +537,33 @@ Public Class UC_SVr
     '        Return ("Error: " & ex.Message)
     '    End Try
     'End Function
+    Private Sub DgvMoney()
+        If x_VrInPoint = True Then
+            DgvVr.Columns(5).DefaultCellStyle.Format = ""
+
+            DetailsDgv.Columns(5).DefaultCellStyle.Format = ""
+            DetailsDgv.Columns(6).DefaultCellStyle.Format = ""
+            DetailsDgv.Columns(7).DefaultCellStyle.Format = ""
+            DetailsDgv.Columns(8).DefaultCellStyle.Format = ""
+
+            Dgv_Refund.Columns(3).DefaultCellStyle.Format = ""
+            Dgv_Refund.Columns(4).DefaultCellStyle.Format = ""
+
+            DGVDeliPick.Columns(2).DefaultCellStyle.Format = ""
+        Else
+            DgvVr.Columns(5).DefaultCellStyle.Format = "N0"
+
+            DetailsDgv.Columns(5).DefaultCellStyle.Format = "N0"
+            DetailsDgv.Columns(6).DefaultCellStyle.Format = "N0"
+            DetailsDgv.Columns(7).DefaultCellStyle.Format = "N0"
+            DetailsDgv.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Refund.Columns(3).DefaultCellStyle.Format = "N0"
+            Dgv_Refund.Columns(4).DefaultCellStyle.Format = "N0"
+
+            DGVDeliPick.Columns(2).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
     Public Sub LoadIni()
         Button3.Visible = False
         Button2.Visible = False
@@ -583,16 +604,6 @@ Public Class UC_SVr
 
         cboCustomer.DataSource = ds.Tables("E")
         cboCustomer.DisplayMember = "CName"
-
-        If x_VrInPoint = True Then
-            DgvVr.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N2"
-            Dgv_Refund.Columns(9).DefaultCellStyle.Format = "N2"
-        Else
-            DgvVr.Columns(5).DefaultCellStyle.Format = "N0"
-            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
-            Dgv_Refund.Columns(9).DefaultCellStyle.Format = "N0"
-        End If
 
         If is_Delivery Then
             DgvVr.Columns(8).Visible = True
@@ -637,6 +648,8 @@ Public Class UC_SVr
         cboDeli.DataSource = bTable
         cboDeli.DisplayMember = "DName"
         PnlDeli.Visible = False
+
+        DgvMoney()
     End Sub
     Private Sub EditQty()
         MenuStrip2.Hide()

@@ -108,7 +108,7 @@ Partial Class FrmBarcodeSelect
         'Column3
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = "N2"
+        DataGridViewCellStyle2.Format = ""
         Me.Column3.DefaultCellStyle = DataGridViewCellStyle2
         Me.Column3.HeaderText = "ရောင်းဈေး"
         Me.Column3.Name = "Column3"

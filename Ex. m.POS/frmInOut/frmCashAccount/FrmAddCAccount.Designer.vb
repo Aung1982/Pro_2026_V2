@@ -195,7 +195,8 @@ Partial Class FrmAddCAccount
         '
         'Column2
         '
-        Me.Column2.HeaderText = "IDate"
+        Me.Column2.HeaderText = "
+"
         Me.Column2.Name = "Column2"
         Me.Column2.Visible = False
         '
