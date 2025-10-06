@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SQLite
+Imports Microsoft.Office.Interop.Excel
 Imports Newtonsoft.Json.Linq
 
 Public Class UC_SVr
@@ -381,87 +382,101 @@ Public Class UC_SVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-    Private Sub ChangeSalePrice()
-        MenuStrip1.Hide()
-        Try
-            Dim gDate As String = Dgv_Refund.CurrentRow.Cells(1).Value.ToString
-            Dim dateFormat As String = "dd/MM/yyyy"
-            Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
+    'Private Sub ChangeSalePrice()
+    '    MenuStrip1.Hide()
+    '    Try
+    '        Dim gDate As String = Dgv_Refund.CurrentRow.Cells(1).Value.ToString
+    '        Dim dateFormat As String = "dd/MM/yyyy"
+    '        Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
 
-            If convertedDate <> Today.Date Then
-                MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-                Exit Sub
-            End If
+    '        If convertedDate <> Today.Date Then
+    '            MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
+    '            Exit Sub
+    '        End If
 
-            ChPrice_CAmt = 0
-            ChPrice_BAmt = 0
-            ChPrice_AID = 0
+    '        ChPrice_CAmt = 0
+    '        ChPrice_BAmt = 0
+    '        ChPrice_AID = 0
 
-            Dim M_ As String = ""
-            Dim d2 As Integer = MessageBox.Show("ရောင်းဈေးနှုန်း ပြင်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                Dim rtn As String = SalePriceChange(Dgv_Refund.CurrentRow.Cells(2).Value.ToString)
-                'Dim rtn As String = SalePriceChange(Sq & " and VNo = N'" & Dgv_Refund.CurrentRow.Cells(2).Value.ToString & "'")
-                If rtn = "" Then
-                    Dim ed_AID As Integer = Dgv_Refund.CurrentRow.Cells(19).Value
-                    Dim o_SRate As Double = Dgv_Refund.CurrentRow.Cells(8).Value 'Dis နုတ်ပြီးသား
-                    Dim o_SQty As Double = Dgv_Refund.CurrentRow.Cells(6).Value
-                    Dim ed_SRate As Double = 0
-                    With FrmChangeSalePrice
-                        .txtPrice.Text = o_SRate
-                        .ShowDialog()
-                        ed_SRate = ChangeNumber(.txtPrice.Text)
-                    End With
-                    'For Bank cash update
-                    Dim upd_Qry As String = ""
-                    Dim DefPrice As Double = ed_SRate - o_SRate
-                    If ChPrice_CAmt > 0 Then
-                        If DefPrice > 0 Then
-                            upd_Qry = "csh_Amt = csh_Amt + '" & DefPrice * o_SQty & "'"
-                        Else
-                            upd_Qry = "csh_Amt = csh_Amt - '" & (-1) * (DefPrice * o_SQty) & "'"
-                        End If
-                    Else
-                        If DefPrice > 0 Then
-                            upd_Qry = "bnk_Amt = bnk_Amt + '" & DefPrice * o_SQty & "'"
-                        Else
-                            upd_Qry = "bnk_Amt = bnk_Amt - '" & (-1) * (DefPrice * o_SQty) & "'"
-                        End If
-                    End If
-                    'End update
-                    M_ = "Update TblSale Set " & upd_Qry & " Where AID = '" &
-                             ChPrice_AID & "' and rKey = '" & RegKey & "';" ' Update for Cash / Bank
+    '        Dim M_ As String = ""
+    '        Dim d2 As Integer = MessageBox.Show("ရောင်းဈေးနှုန်း ပြင်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
+    '            'Dim Sq As String = " Where rKey = '" & RegKey & "'"
+    '            Dim rtn As String = SalePriceChange(Dgv_Refund.CurrentRow.Cells(2).Value.ToString)
+    '            'Dim rtn As String = SalePriceChange(Sq & " and VNo = N'" & Dgv_Refund.CurrentRow.Cells(2).Value.ToString & "'")
+    '            If rtn = "" Then
+    '                Dim ed_AID As Integer = Dgv_Refund.CurrentRow.Cells(19).Value
+    '                Dim o_SRate As Double = Dgv_Refund.CurrentRow.Cells(8).Value 'Dis နုတ်ပြီးသား
+    '                Dim o_SQty As Double = Dgv_Refund.CurrentRow.Cells(6).Value
+    '                Dim ed_SRate As Double = 0
+    '                With FrmChangeSalePrice
+    '                    .txtPrice.Text = o_SRate
+    '                    .ShowDialog()
+    '                    ed_SRate = ChangeNumber(.txtPrice.Text)
+    '                End With
+    '                'For Bank cash update
+    '                Dim upd_Qry As String = ""
+    '                Dim DefPrice As Double = ed_SRate - o_SRate
 
-                    M_ = M_ & "Update TblSale Set Price = '" & ed_SRate & "' Where AID = '" &
-                             ed_AID & "' and rKey = '" & RegKey & "';" ' Update for price
+    '                Dim jsonObjectnew As New JObject()
+    '                jsonObjectnew("ChPrice_CAmt") = ChPrice_CAmt
+    '                jsonObjectnew("DefPrice") = DefPrice
+    '                jsonObjectnew("o_SQty") = o_SQty
+    '                jsonObjectnew("ChPrice_AID") = ChPrice_AID
 
-                    M_ = M_ & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'ရောင်းဈေး ပြင်ခြင်း','" & RegAcNo & "','" & RegKey &
-                            "',N'" & ChPrice_VNo_StName & "');"
+    '                jsonObjectnew("RegKey") = RegKey
+    '                jsonObjectnew("RegAcNo") = RegAcNo
+    '                jsonObjectnew("ChPrice_VNo_StName") = ChPrice_VNo_StName
 
-                    If CreateTBL(M_) = True Then
-                        'Dgv_Refund.Rows.Remove(Dgv_Refund.CurrentRow)
-                        Dgv_Refund.DataSource = Nothing
-                        DgvVr.Rows.Remove(DgvVr.CurrentRow)
-                        'Dgv_Refund.CurrentRow.Cells(8).Value = ed_SRate
-                        MsgBox("Change Complete!")
-                    Else
-                        MsgBox("Error!")
-                    End If
-                    ChPrice_CAmt = 0
-                    ChPrice_BAmt = 0
-                    ChPrice_AID = 0
-                    ChPrice_VNo_StName = ""
-                Else
-                    MsgBox(rtn)
-                End If
+    '                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UsgDmg", jsonToSendnew)
 
-            End If
+    '                If ChPrice_CAmt > 0 Then
+    '                    If DefPrice > 0 Then
+    '                        upd_Qry = "csh_Amt = csh_Amt + '" & DefPrice * o_SQty & "'"
+    '                    Else
+    '                        upd_Qry = "csh_Amt = csh_Amt - '" & (-1) * (DefPrice * o_SQty) & "'"
+    '                    End If
+    '                Else
+    '                    If DefPrice > 0 Then
+    '                        upd_Qry = "bnk_Amt = bnk_Amt + '" & DefPrice * o_SQty & "'"
+    '                    Else
+    '                        upd_Qry = "bnk_Amt = bnk_Amt - '" & (-1) * (DefPrice * o_SQty) & "'"
+    '                    End If
+    '                End If
+    '                'End update
+    '                M_ = "Update TblSale Set " & upd_Qry & " Where AID = '" &
+    '                         ChPrice_AID & "' and rKey = '" & RegKey & "';" ' Update for Cash / Bank
 
-        Catch ex As Exception
-            MsgBox("error! " & ex.Message)
-        End Try
-    End Sub
+    '                M_ = M_ & "Update TblSale Set Price = '" & ed_SRate & "' Where AID = '" &
+    '                         ed_AID & "' and rKey = '" & RegKey & "';" ' Update for price
+
+    '                M_ = M_ & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'ရောင်းဈေး ပြင်ခြင်း','" & RegAcNo & "','" & RegKey &
+    '                        "',N'" & ChPrice_VNo_StName & "');"
+
+    '                If CreateTBL(M_) = True Then
+    '                    'Dgv_Refund.Rows.Remove(Dgv_Refund.CurrentRow)
+    '                    Dgv_Refund.DataSource = Nothing
+    '                    DgvVr.Rows.Remove(DgvVr.CurrentRow)
+    '                    'Dgv_Refund.CurrentRow.Cells(8).Value = ed_SRate
+    '                    MsgBox("Change Complete!")
+    '                Else
+    '                    MsgBox("Error!")
+    '                End If
+    '                ChPrice_CAmt = 0
+    '                ChPrice_BAmt = 0
+    '                ChPrice_AID = 0
+    '                ChPrice_VNo_StName = ""
+    '            Else
+    '                MsgBox(rtn)
+    '            End If
+
+    '        End If
+
+    '    Catch ex As Exception
+    '        MsgBox("error! " & ex.Message)
+    '    End Try
+    'End Sub
     Public Function SalePriceChange(ByVal v1 As String) As String
         Try
 

@@ -1374,12 +1374,32 @@ Public Class UCSale
             dt.Columns.Add("Qty", GetType(Double))
             dt.Columns.Add("Store", GetType(String))
             dt.Columns.Add("rKey", GetType(String))
+            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+            Dim jsonObjectnew As New JObject()
+            'Dim fruitGroups = dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
+            'For Each grp In fruitGroups
+            '    dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
+            'Next
+            'Dim Str As String = ""
+            'If dt.Rows.Count > 0 Then Str = CheckSaledInQty(dt) ' GetID_to_String("SELECT  dbo.chk_sale_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "', '|') AS Result")
             Dim fruitGroups = dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
             For Each grp In fruitGroups
                 dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
+                Dim map As New Dictionary(Of String, String)()
+                map("BCode") = grp.First().Field(Of String)("BCode").ToString
+                map("pQty") = Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5).ToString
+                map("LoginStore") = LoginStore
+                map("RegKey") = RegKey
+
+                orderListnew.Add(map)
             Next
+            jsonObjectnew("RegKey") = RegKey
+            jsonObjectnew("address") = JArray.FromObject(orderListnew)
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveDraft_CheckQty", jsonToSendnew)
             Dim Str As String = ""
-            If dt.Rows.Count > 0 Then Str = CheckSaledInQty(dt) ' GetID_to_String("SELECT  dbo.chk_sale_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "', '|') AS Result")
+            If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
+
             If Str <> "" Then
                 If is_StockQtyNoSale = False Then
                     MsgBox("အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
@@ -1895,7 +1915,7 @@ Public Class UCSale
 
         Dim M_ As String = ""
         Dim Noti_ As String = ""
-        Dim SqLite_Sq As String = ""
+
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         For Each row As DataRow In dt_Src.Rows
             Dim map As New Dictionary(Of String, String)()
@@ -1937,33 +1957,46 @@ Public Class UCSale
         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
         jsonObjectnew("P_Std") = P_Std
         jsonObjectnew("VNo") = VNo
+        jsonObjectnew("LoginUser") = LoginUser
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/StoreTransfer", jsonToSendnew)
-        Dim std As Boolean
-        std = responseDictnew("std")
-        If (std = True) Then
-            For i As Integer = 0 To dt_Src.Rows.Count - 1
-                With dt_Src.Rows(i)
-                    SqLite_Sq = SqLite_Sq & "UPDATE TblStock SET Qty= Round(Qty - '" & .Item("pQty") & "',5) WHERE UPPER(Barcode) = UPPER('" & .Item("BCode").ToString &
-                          "') and UPPER(Store) = UPPER('" & .Item("Store").ToString & "') and CrStd = '" & .Item("CrStd") & "';"
-                End With
-            Next
-            If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
-            If prt Then
-                'AddToVrDGV()
-                'Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
+        If responseDictnew.ContainsKey("message") Then
+
+            If responseDictnew("std") = 0 Then
+                Dim SqLite_Sq As String = responseDictnew("sqlite").ToString
+                If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
+                If prt Then
+                    'AddToVrDGV()
+                    'Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
+                End If
+                MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
+                SDgv.Rows.Clear()
+                dt_Src.Rows.Clear()
+                txtClrs_2()
+                txtBarCode.Focus()
             End If
             MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
-            SDgv.Rows.Clear()
-            dt_Src.Rows.Clear()
-            txtClrs_2()
-            txtBarCode.Focus()
         End If
-        ''Dim StUpdSqLiteOth As String = ""
-        ''Dim StUpdSqLiteOth_Line As String = ""
-        ''Dim PPriceUpd_Off As String = ""
-        ''Dim PPriceUpd_Line As String = ""
+        'Dim std As Boolean
+        'std = responseDictnew("std")
+        'If (std = True) Then
+
+        '    If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
+        '    If prt Then
+        '        'AddToVrDGV()
+        '        'Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
+        '    End If
+        '    MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
+        '    SDgv.Rows.Clear()
+        '    dt_Src.Rows.Clear()
+        '    txtClrs_2()
+        '    txtBarCode.Focus()
+        'End If
+        'Dim StUpdSqLiteOth As String = ""
+        'Dim StUpdSqLiteOth_Line As String = ""
+        'Dim PPriceUpd_Off As String = ""
+        'Dim PPriceUpd_Line As String = ""
         'For i As Integer = 0 To dt_Src.Rows.Count - 1
         '    With dt_Src.Rows(i)
         '        If .Item("BCode").ToString <> "" Then
@@ -2074,22 +2107,23 @@ Public Class UCSale
         ''If PPriceUpd_Off <> "" Then M_ = M_ & SqLiteUpdateStock(PPriceUpd_Off, "TblStockUpd")
         ''End If
         ''If c_SleTrans = 1 Then M_ = M_ & InsNoti("ကုန်ပစ္စည်းအပြောင်းအရွှေ့", "From: " & FrmStore & ", To: " & ToStore & ". (" & Noti_ & ")")
-        If M_ <> "" Then
-            'Dim sale_Exp As Integer = 0
-            'If dt_Exp.Rows.Count > 0 Then
-            '    sale_Exp = 1
-            'End If
-            'Dim std As Boolean = CheckPRtnExpireReduce(M_, dt_Exp, sale_Exp)
-            'If std Then
-            If CreateTBL(M_) = True Then
-                If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
-                MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
-                SDgv.Rows.Clear()
-                dt_Src.Rows.Clear()
-                txtClrs_2()
-                txtBarCode.Focus()
-            End If
-        End If
+        'If M_ <> "" Then
+        '    'Dim sale_Exp As Integer = 0
+        '    'If dt_Exp.Rows.Count > 0 Then
+        '    '    sale_Exp = 1
+        '    'End If
+        '    'Dim std As Boolean = CheckPRtnExpireReduce(M_, dt_Exp, sale_Exp)
+        '    'If std Then
+        '    If CreateTBL(M_) = True Then
+        '        If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
+        '        MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
+        '        SDgv.Rows.Clear()
+        '        dt_Src.Rows.Clear()
+        '        txtClrs_2()
+        '        txtBarCode.Focus()
+        '    End If
+        'End If
+
     End Sub
     'Private Function StSaveSqlite(ByVal qty As Double, ByVal tStore As String, ByVal fStore As String, ByVal bCode As String) As String
     '    Dim StQry_Syn As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3,"
@@ -2170,8 +2204,8 @@ Public Class UCSale
                 End With
             Next
             'TaxRate,isFOC
-            'CreateTBL("Delete From TblSSaveDraft Where VrNo = '" & val & "'")
-            PostMethodToAPISimple("http://150.95.89.109:8090/api/Sale/DeleteSaveDraft/" & val)
+
+
             Dim c_ As Integer = ChangeNumber(d_cid)
             If c_ > 0 Then
                 CustID = c_

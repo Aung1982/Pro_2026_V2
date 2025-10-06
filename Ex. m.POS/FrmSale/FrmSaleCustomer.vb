@@ -1,5 +1,7 @@
 ﻿
 
+Imports Newtonsoft.Json.Linq
+
 Public Class FrmSaleCustomer
     Private _toolTip As New ToolTip()
     Dim UC_Sale As UCSale = New UCSale
@@ -131,13 +133,33 @@ Public Class FrmSaleCustomer
             dt.Columns.Add("Qty", GetType(Double))
             dt.Columns.Add("Store", GetType(String))
             dt.Columns.Add("rKey", GetType(String))
+            'Dim fruitGroups = UCSale.dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
+            'For Each grp In fruitGroups
+            '    dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
+            'Next
+
+            'Dim Str As String = ""
+            'If dt.Rows.Count > 0 Then Str = CheckSaledInQty(dt) ' GetID_to_String("SELECT  dbo.chk_sale_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "', '|') AS Result")
+            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+            Dim jsonObjectnew As New JObject()
+
             Dim fruitGroups = UCSale.dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
             For Each grp In fruitGroups
                 dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
-            Next
+                Dim map As New Dictionary(Of String, String)()
+                map("BCode") = grp.First().Field(Of String)("BCode").ToString
+                map("pQty") = Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5).ToString
+                map("LoginStore") = LoginStore
+                map("RegKey") = RegKey
 
+                orderListnew.Add(map)
+            Next
+            jsonObjectnew("RegKey") = RegKey
+            jsonObjectnew("address") = JArray.FromObject(orderListnew)
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveDraft_CheckQty", jsonToSendnew)
             Dim Str As String = ""
-            If dt.Rows.Count > 0 Then Str = CheckSaledInQty(dt) ' GetID_to_String("SELECT  dbo.chk_sale_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "', '|') AS Result")
+            If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
             If Str <> "" Then
                 If is_StockQtyNoSale = False Then
                     MsgBox("အရေအတွက် မလုံလောက်ပါ Barcode " & Str)

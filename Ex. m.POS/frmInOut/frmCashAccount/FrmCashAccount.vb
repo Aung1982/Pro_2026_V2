@@ -110,16 +110,32 @@ Public Class FrmCashAccount
             If d2 = 6 Then
                 Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
                 If AID_ > 0 Then 'ဒီ bank account မှာ balance 0 ဆိုရင် ဖျက်ခွင့်ရှိရမယ် အဲ့ဒါကိုပြင်ရင် 
-                    Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblBalance Where CashAccount = N'" & DGV_CAName.CurrentRow.Cells(2).Value.ToString & "' and rKey = '" & RegKey & "'")
-                    If Chk_AID > 0 Then
-                        MsgBox("Already Used, Can't Delete!")
-                        Exit Sub
+                    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblBalance Where CashAccount = N'" & DGV_CAName.CurrentRow.Cells(2).Value.ToString & "' and rKey = '" & RegKey & "'")
+                    'If Chk_AID > 0 Then
+                    '    MsgBox("Already Used, Can't Delete!")
+                    '    Exit Sub
+                    'End If
+                    'Dim Del As String = "Delete From TblCashAccount Where AID  = '" & AID_ & "' and rKey = '" & RegKey & "';"
+
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("AID_") = AID_.ToString
+                    jsonObjectnew("CashAccount") = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+                    jsonObjectnew("RegKey") = RegKey
+
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CashAccount", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            DGV_CAName.Rows.Remove(DGV_CAName.CurrentRow)
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
                     End If
-                    Dim Del As String = "Delete From TblCashAccount Where AID  = '" & AID_ & "' and rKey = '" & RegKey & "';"
-                    If CreateTBL(Del) = True Then
-                        DGV_CAName.Rows.Remove(DGV_CAName.CurrentRow)
-                        MsgBox("Delete Complete!")
-                    End If
+
+
+                    'If CreateTBL(Del) = True Then
+                    '    DGV_CAName.Rows.Remove(DGV_CAName.CurrentRow)
+                    '    MsgBox("Delete Complete!")
+                    'End If
                 Else
                     MsgBox("Invalid Delete!")
                 End If

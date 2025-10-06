@@ -376,7 +376,7 @@ Public Class UCGenrealLedger
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_DetailClick/" & cboDate.Text & "/" & cName & "/" & RegKey & "/" & LoginStore & "/" & stDate & "/" & edDate & "/" & DgvRow.CurrentRow.Cells(0).Value.ToString)
             With DgvDetails
                 .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 3
                     .Columns(0).DataPropertyName = "IDate"

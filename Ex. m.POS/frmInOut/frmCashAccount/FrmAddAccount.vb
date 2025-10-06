@@ -33,7 +33,7 @@ Public Class FrmAddAccount
         Dim jsonObjectnew As New JObject()
 
         jsonObjectnew("CA_AID") = CA_AID.ToString
-        jsonObjectnew("AID") = AID.ToString
+        jsonObjectnew("AID") = AID.Text
         jsonObjectnew("isBank") = isBank.ToString
         jsonObjectnew("txtAccount") = txtAccount.Text
 

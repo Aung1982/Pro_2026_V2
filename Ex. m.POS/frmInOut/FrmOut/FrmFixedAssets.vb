@@ -127,40 +127,40 @@ Public Class FrmFixedAssets
 
         End Try
     End Sub
-    Private Sub Edit()
-        MenuStrip1.Hide()
-        Try
+    'Private Sub Edit()
+    '    MenuStrip1.Hide()
+    '    Try
 
-            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-            Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-            Dim cb As String = "CASH"
-            Dim qy_ As String = "OutAmt"
-            If aid <> "" Then
-                With FrmEditInCashAccount
-                    If bank > 0 Then
-                        cb = "BANK"
-                        qy_ = "OutAmt_b"
-                        .txtAmt.Text = Tp(bank)
-                    Else
-                        .txtAmt.Text = Tp(cash)
-                    End If
-                    .ShowDialog()
-                    Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
-                    Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
-                    ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
-                    If CreateTBL(ed_) Then
-                        loadToday()
-                        MsgBox("Update complete!")
-                        txtClrs()
-                        cboCashBank.SelectedText = 0
-                    End If
-                End With
-            End If
-        Catch ex As Exception
+    '        Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+    '        Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+    '        Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+    '        Dim cb As String = "CASH"
+    '        Dim qy_ As String = "OutAmt"
+    '        If aid <> "" Then
+    '            With FrmEditInCashAccount
+    '                If bank > 0 Then
+    '                    cb = "BANK"
+    '                    qy_ = "OutAmt_b"
+    '                    .txtAmt.Text = Tp(bank)
+    '                Else
+    '                    .txtAmt.Text = Tp(cash)
+    '                End If
+    '                .ShowDialog()
+    '                Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
+    '                Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
+    '                ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
+    '                If CreateTBL(ed_) Then
+    '                    loadToday()
+    '                    MsgBox("Update complete!")
+    '                    txtClrs()
+    '                    cboCashBank.SelectedText = 0
+    '                End If
+    '            End With
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
     Private Sub loadToday()
         Try
             'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID,SY_AID_Fixed,isOpening From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
@@ -169,9 +169,10 @@ Public Class FrmFixedAssets
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            LoginDate = ConvertandSplit(LoginDate)
+            'LoginDate = ConvertandSplit(LoginDate)
+            Dim LDate = LoginDate.ToString("yyyy-MM-dd")
             Dim dt As DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/UCFix/loadToday/" & RegKey & "/" & LoginCashAccount & "/" & LoginDate)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/UCFix/loadToday/" & RegKey & "/" & LoginCashAccount & "/" & LDate)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -297,7 +298,7 @@ Public Class FrmFixedAssets
             If responseDictnew("std") = 0 Then
                 cboCashBank.SelectedIndex = 0
                 txtClrs()
-                MsgBox("Save complete!")
+
                 loadToday()
             End If
             MsgBox(responseDictnew("message").ToString)

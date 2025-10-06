@@ -1,6 +1,7 @@
 ﻿Imports System.IO
 Imports System.ComponentModel
 Imports System.Data.SqlClient
+Imports Newtonsoft.Json.Linq
 
 Public Class Form1
     Dim UC_ItemRegister As UCItemRegister = New UCItemRegister
@@ -762,11 +763,11 @@ Public Class Form1
                 End
             End If
             If Intr_Condi = True Then
-                Dim Ct_msg As String = "(" & LoginCashAccount & ") မှထွက်ပြီးဖြစ်ပါသည်။"
-                Dim Sq As String = "Update TblLogin Set LogInStd = 0 where rKey = '" & RegKey & "' and UserName = N'" & LoginUser & "';"
-                Sq = Sq & "Update TblAccount Set LogInStd_79 = '0' Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "';"
-                Sq = Sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Logout Counter',N'" & LoginUser & "','" & RegKey & "',N'ဆိုင်/ဆိုင်ခွဲ၊ " & LoginStore &
-                    ", Cash Account: " & LoginCashAccount & "');"
+                'Dim Ct_msg As String = "(" & LoginCashAccount & ") မှထွက်ပြီးဖြစ်ပါသည်။"
+                'Dim Sq As String = "Update TblLogin Set LogInStd = 0 where rKey = '" & RegKey & "' and UserName = N'" & LoginUser & "';"
+                'Sq = Sq & "Update TblAccount Set LogInStd_79 = '0' Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "';"
+                'Sq = Sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Logout Counter',N'" & LoginUser & "','" & RegKey & "',N'ဆိုင်/ဆိုင်ခွဲ၊ " & LoginStore &
+                '    ", Cash Account: " & LoginCashAccount & "');"
                 'Dim ShpOpStd As Integer = GetString_to_ID("Select Top(1) StoreStd From TblStore Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'")
                 '################################
                 'If ShpOpStd = 1 Then
@@ -778,14 +779,30 @@ Public Class Form1
                 '    MsgBox("(" & LoginStore & ") ဆိုင်ပိတ်ပြီးထားပြီး ဖြစ်ပါသည်။ ဆိုင်ပိတ်ရန်မလိုပါ")
                 'End If
                 '###############################
-                If CreateTBL(Sq) = True Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("LoginCashAccount") = LoginCashAccount
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("LoginUser") = LoginUser
+                jsonObjectnew("RegAcNo") = RegAcNo
+
+                jsonObjectnew("LoginStore") = LoginStore
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Logout/Close_ShopFunction", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
                     SetAppSetting_Off()
-                    'If Ct_msg <> "" Then
-                    '    MsgBox(Ct_msg)
-                    'End If
+
                     Me.Cursor = Cursors.Arrow
-                    End
                 End If
+
+                'If CreateTBL(Sq) = True Then
+                '    SetAppSetting_Off()
+                '    'If Ct_msg <> "" Then
+                '    '    MsgBox(Ct_msg)
+                '    'End If
+                '    Me.Cursor = Cursors.Arrow
+                '    End
+                'End If
             Else
                 Dim d2 As Integer = MessageBox.Show("Excellent POS မှထွက်မည် (Yes) or ကောင်တာမှထွက်မည် (No)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then

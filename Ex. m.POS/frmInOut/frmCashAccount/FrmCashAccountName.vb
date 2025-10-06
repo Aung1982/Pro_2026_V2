@@ -22,7 +22,7 @@ Public Class FrmCashAccountName
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         Dim jsonObjectnew As New JObject()
 
-        jsonObjectnew("AID_") = AID.ToString
+        jsonObjectnew("AID_") = AID.Text
         jsonObjectnew("txtCashAcName") = txtCashAcName.Text
         jsonObjectnew("cboStore") = cboStore.Text
 

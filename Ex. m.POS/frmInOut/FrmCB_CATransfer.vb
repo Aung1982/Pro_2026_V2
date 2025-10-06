@@ -187,7 +187,8 @@ Public Class FrmCB_CATransfer
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCB_CATransfer_loadToday/" & RegKey & "/" & LoginDate & "/" & LoginCashAccount)
+            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCB_CATransfer_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

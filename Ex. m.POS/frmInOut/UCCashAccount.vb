@@ -532,7 +532,7 @@ Public Class UCCashAccount
         Try
             'Dim dt As DataTable = sp_ReportCashAccountHistory_dt(stDate, edDate, cboCashAccount.Text, cboCashBank.Text, isC)
 
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Sale/LoadAllDraft/" & stDate & "/" & edDate & "/" & cboCashAccount.Text & "/" & cboCashBank.Text & "/" & isC & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/sp_ReportCashAccountHistory_dt/" & stDate & "/" & edDate & "/" & cboCashAccount.Text & "/" & cboCashBank.Text & "/" & isC & "/" & RegKey)
 
             'Dim dt As DataTable
             'Dim da As SqlDataAdapter

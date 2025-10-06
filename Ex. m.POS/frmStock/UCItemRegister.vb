@@ -215,7 +215,8 @@ Public Class UCItemRegister
             '@isConvert INT,
             '@StockName NVARCHAR(MAX)
 
-            Dim rtn As String = sp_DeleteConversionItem_dt(Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString, RegAcNo, isConvert, Dgv_Row.CurrentRow.Cells(3).Value.ToString)
+            'Dim rtn As String = sp_DeleteConversionItem_dt(Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString, RegAcNo, isConvert, Dgv_Row.CurrentRow.Cells(3).Value.ToString)
+            Dim rtn As String = GetDataFromApi("http://150.95.89.109:8090/api/Stock/sp_DeleteConversionItemdt/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
             'Dim rtn As String = GetDataFromApi("http://150.95.89.109:8090/api/Stock/sp_DeleteConversionItemdt/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
             'MsgBox(rtn)
             'Dim Del_Srv As String = ""
