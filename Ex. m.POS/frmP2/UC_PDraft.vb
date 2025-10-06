@@ -215,7 +215,7 @@
     End Sub
     Private Sub SetToSale()
         If DGV_AllList.CurrentRow.Cells(1).Value.ToString <> "" Then
-            Form1.UCFormPanel(UC_Purchase, Form1.Panel_Main)
+            FrmDeshboard.UCFormPanel(UC_Purchase, FrmDeshboard.Panel_Main)
             UC_Purchase.LoadIni()
             UC_Purchase.CallSaveDraft(DGV_AllList.CurrentRow.Cells(1).Value.ToString, DGV_AllList.CurrentRow.Cells(8).Value.ToString)
             'UC_POut2.U.OthClick(True)

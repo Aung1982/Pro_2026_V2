@@ -153,7 +153,7 @@ Public Class UCShop
         OfflineSaleOnline()
     End Sub
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
-        Form1.lblNet.Text = ""
+        FrmDeshboard.lblNet.Text = ""
 
         Me.Cursor = Cursors.Arrow
     End Sub
@@ -199,9 +199,9 @@ Public Class UCShop
             'OfflineCLogin()
         End If
         'If LoginAdmin = True Then
-        '    Form1.BtnExit.Text = "Exit"
+        '    FrmDeshboard.BtnExit.Text = "Exit"
         'Else
-        '    Form1.BtnExit.Text = "ဆိုင်ပိတ်ရန်"
+        '    FrmDeshboard.BtnExit.Text = "ဆိုင်ပိတ်ရန်"
         'End If
     End Sub
     'Private Sub OnlineCLoginNotOpening()

@@ -75,7 +75,7 @@ Public Class FrmLiveChatClient
         End Try
     End Function
 
-    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
+    Private Sub FrmDeshboard_Load(sender As Object, e As EventArgs) Handles Me.Load
         '  Button4.BackgroundImage = img_chat
         msg_body = ""
         msg_time = ""
@@ -372,7 +372,7 @@ Public Class FrmLiveChatClient
         End If
     End Function
 
-    Private Async Sub Form1_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+    Private Async Sub FrmDeshboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         Try
             Await connection.InvokeCoreAsync("UpdateMsgClient", New Object() {txtGrpName.Text, u_chat_to})
         Catch ex As Exception

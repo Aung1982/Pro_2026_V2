@@ -1,9 +1,7 @@
 ﻿Imports System.IO
-Imports System.ComponentModel
-Imports System.Data.SqlClient
 Imports Newtonsoft.Json.Linq
 
-Public Class Form1
+Public Class FrmDeshboard
     Dim UC_ItemRegister As UCItemRegister = New UCItemRegister
     Dim UC_ItemOut As UCItemOut = New UCItemOut
     Dim UC_Purchase As UC_P2 = New UC_P2
@@ -22,7 +20,7 @@ Public Class Form1
     Dim UC_CashBook As UCCashBook = New UCCashBook
 
     Public dwn_DefineStore As Integer
-    Public chkDownTimer As Timer
+    Public chkDownTimer_2 As Timer
     Dim chk_Down As Boolean
     Public Sub UCFormPanel(ByVal v1 As Object, ByVal pnl As Panel)
         If pnl.Controls.Count > 0 Then
@@ -241,21 +239,9 @@ Public Class Form1
 
         End Try
     End Function
-    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
-
-        'is_ExpiredUsed = False
-        'is_ImeiUsed = True
-        'is_Consigment = True
-        'is_Delivery = True
-        'is_TaxInclude = True
-        'is_SaleDueDate = True
-        'is_SaleFocUsed = True
-        'is_PurchaseFocUsed = True
-        'If is_TaxInclude Then get_TaxPer = 5.0
+    Private Sub FrmDeshboard_Load(sender As Object, e As EventArgs) Handles Me.Load
         If IsConnectedToInternet() = True Then
             btnConnection.BackgroundImage = My.Resources.connect ' img_cont
-
-            'If chk_Down = False Then CkDownToLocal()
         Else
             btnConnection.BackgroundImage = My.Resources.connect_no ' img_Nocont
         End If
@@ -343,8 +329,9 @@ Public Class Form1
         dwn_DefineStore = 0
         chk_Down = False
         'btnBonus.Text = Ho_Bonus
-        chkDownTimer = Me.Timer1
-        AddHandler chkDownTimer.Tick, AddressOf Timer1_Tick
+        chkDownTimer_2 = Me.Timer1
+        AddHandler chkDownTimer_2.Tick, AddressOf Timer1_Tick
+        chkDownTimer_2.Start()
 
         If Intr_Condi = True Then
             If FrmLiveChatClient.u_chat_to = "" Then
@@ -529,171 +516,15 @@ Public Class Form1
         UC_Shop.loadIni()
         UC_ShopOut.Ini()
     End Sub
-    'Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
-    '    If IsConnectedToInternet() = True Then
-    '        lblConnection.Text = ""
-    '        lblConnection.Visible = False
-    '    Else
-    '        lblConnection.Visible = True
-    '        lblConnection.Text = "No internet connection."
-    '    End If
-    'End Sub
+
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) 'Handles Timer1.Tick
         If IsConnectedToInternet() = True Then
             btnConnection.BackgroundImage = My.Resources.connect
-            'If chk_Down = False Then CkDownToLocal()
         Else
             btnConnection.BackgroundImage = My.Resources.connect_no
         End If
-
-
-
     End Sub
 
-    Private Sub bgWorker_DoWork(sender As Object, e As DoWorkEventArgs) Handles bgWorker.DoWork
-        'Loading_DfStore = True
-        SqLite_IniCopy()
-    End Sub
-    'Define Store
-    Public Sub SqLite_IniCopy()
-        Dim RtnStr As String = FillCopy_SqLite_Stock("TblStock", RegKey, conn, LoginStore)
-        If RtnStr <> "" Then
-            RtnStr = FillCopy_SqLite_Stock_Sp("TblStock", RegKey, conn, LoginStore)
-            If RtnStr <> "" Then
-                FillCopy_SqLite_Stock("TblStock", RegKey, conn, LoginStore)
-            End If
-        End If
-    End Sub
-    Public Function FillCopy_SqLite_Stock(ByVal TblName As String, ByVal rkey As String, ByVal conn_ As SqlConnection, ByVal st As String) As String
-        Dim qySql As String = " Where S.rKey = '" & RegKey & "'"
-        If st <> "" Then
-            qySql = qySql & " and S.Store = N'" & st & "'"
-        End If
-        Try
-            Dim QQ As String = "AID,Barcode,StockName,Catg,Qty,Reorder,UName,sUName,Store,PackSize,CrStd,"
-            QQ = QQ + "D1,D2,D3,"
-            QQ = QQ + "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
-            QQ = QQ + "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3,"
-            QQ = QQ + "(Select Top(1) D.FPrice from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + RegKey + "' Order By AID DESC) As FPrice,"
-            QQ = QQ + "(Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + RegKey + "' Order By AID DESC) As Price"
-            Dim str As String = "Select " + QQ + " From TblStock As S " + qySql
-
-            Dim ds As New DataSet
-            ds = New DataSet()
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(str, conn_)
-            da.Fill(ds, "A")
-            Dim dt As DataTable = ds.Tables("A")
-            Dim DelSq As String = "Delete From " & TblName '& qylite
-            If CreateTBL_Off(DelSq) = True Then
-                If dt.Rows.Count > 0 Then
-                    Dim ClmName As String = ""
-                    Dim Clm_Count As Integer = dt.Columns.Count - 1
-                    For i As Integer = 0 To Clm_Count
-                        ClmName = ClmName & dt.Columns(i).ColumnName
-                        If i <> Clm_Count Then
-                            ClmName = ClmName & ","
-                        End If
-                    Next
-                    ClmName = ClmName & ",SrtSName"
-                    Dim Ins_1 As String = "Insert Into " & TblName & " (" & ClmName & ") values "
-                    For k As Integer = 0 To dt.Rows.Count - 1
-                        Dim Add_Dta As String = "("
-                        For j As Integer = 0 To Clm_Count
-                            With dt
-                                If j = Clm_Count Then
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "','" & MMWords(.Rows(k).Item("StockName")) & "'"
-                                Else
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
-                                End If
-                            End With
-                        Next
-                        If k = dt.Rows.Count - 1 Then
-                            Add_Dta = Add_Dta & ");"
-                        Else
-                            Add_Dta = Add_Dta & "),"
-                        End If
-                        Ins_1 = Ins_1 & Add_Dta
-                    Next
-                    CreateTBL_Off(Ins_1)
-                Else
-                    CreateTBL_Off(DelSq)
-                End If
-            End If
-            Return ""
-        Catch Ex As Exception
-            Return TblName
-        End Try
-    End Function
-    Public Function FillCopy_SqLite_Stock_Sp(ByVal TblName As String, ByVal rkey As String, ByVal conn_ As SqlConnection, ByVal st As String) As String
-        Dim qylite As String = " Where Store = '" & st & "'"
-        Dim qySql As String = " and Store = N'" & st & "'"
-        'exec Get_Stock 700,1,'',N'Main Store'
-        Try
-            Dim rCount As Integer = GetString_to_ID("Select Count(AID) From TblStock Where rKey = '" & rkey & "'" + qySql)
-            Dim pg As Integer = rCount \ 2000
-            Dim ck As Double = rCount Mod 2000
-            If ck > 0 Then pg += 1
-            For g As Integer = 0 To pg - 1
-                Dim sql_cmnd As SqlCommand = New SqlCommand("Get_Stock", conn_)
-                sql_cmnd.CommandType = CommandType.StoredProcedure
-                sql_cmnd.Parameters.AddWithValue("@pagesize", SqlDbType.Int).Value = 2000
-                sql_cmnd.Parameters.AddWithValue("@pagenum", SqlDbType.Int).Value = g + 1
-                sql_cmnd.Parameters.AddWithValue("@rky", SqlDbType.NVarChar).Value = rkey
-                sql_cmnd.Parameters.AddWithValue("@stro", SqlDbType.NVarChar).Value = st
-                Dim sa As New SqlDataAdapter(sql_cmnd)
-
-                Dim ds As New DataSet
-                ds = New DataSet()
-                Dim da As SqlDataAdapter
-                da = New SqlDataAdapter(sql_cmnd)
-                da.Fill(ds, "A")
-                Dim dt As DataTable = ds.Tables("A")
-                If dt.Rows.Count > 0 Then
-                    CreateTBL_Off("Delete From " & TblName & qylite)
-                    Dim ClmName As String = ""
-                    Dim Clm_Count As Integer = dt.Columns.Count - 1
-                    For i As Integer = 0 To Clm_Count
-                        ClmName = ClmName & dt.Columns(i).ColumnName
-                        If i <> Clm_Count Then
-                            ClmName = ClmName & ","
-                        End If
-                    Next
-                    Dim Ins_1 As String = "Insert Into " & TblName & " (" & ClmName & ") values "
-                    For k As Integer = 0 To dt.Rows.Count - 1
-                        Dim Add_Dta As String = "("
-                        For j As Integer = 0 To Clm_Count
-                            With dt
-                                If j = Clm_Count Then
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "'"
-                                Else
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
-                                End If
-                            End With
-                        Next
-                        If k = dt.Rows.Count - 1 Then
-                            Add_Dta = Add_Dta & ");"
-                        Else
-                            Add_Dta = Add_Dta & "),"
-                        End If
-                        Ins_1 = Ins_1 & Add_Dta
-                    Next
-                    CreateTBL_Off(Ins_1)
-                Else
-                    CreateTBL_Off("Delete From " & TblName & qylite)
-                End If
-            Next
-            Return ""
-        Catch Ex As Exception
-            Return TblName
-        End Try
-    End Function
-    Private Sub bgWorker_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles bgWorker.RunWorkerCompleted
-        'Loading_DfStore = False
-        lblDfStore.Text = ""
-        'Dim Qry_Store As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getStore/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-        'StoreList = RtnStoreList(Qry_Store, Tp)
-    End Sub
 
     Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles btnItemReg.Click
         If LoginStore = "" Then
@@ -817,7 +648,7 @@ Public Class Form1
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Sub Form1_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+    Private Sub FrmDeshboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         Close_ShopFunction()
     End Sub
     Private Sub CkDownToLocal()

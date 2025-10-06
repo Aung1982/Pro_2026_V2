@@ -61,28 +61,28 @@
     Private Sub lblCashBook_Click(sender As Object, e As EventArgs) Handles lblCashBook.Click
         'If ChkData_Sale() = False Then Exit Sub
         InClr()
-        Form1.UCFormPanel(UC_CashBook, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_CashBook, FrmDeshboard.Panel_Main)
         UC_CashBook.LoadIni()
         imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
 
     Private Sub lblFix_Click(sender As Object, e As EventArgs) Handles lblFix.Click
         InClr()
-        Form1.UCFormPanel(UC_GenrealLedger, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_GenrealLedger, FrmDeshboard.Panel_Main)
         UC_GenrealLedger.LoadIni()
         imgFix.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
 
     Private Sub lblCredit_Click(sender As Object, e As EventArgs) Handles lblCredit.Click
         InClr()
-        Form1.UCFormPanel(UC_CreditAll, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_CreditAll, FrmDeshboard.Panel_Main)
         UC_CreditAll.LoadIni()
         btnCredit.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
 
     Private Sub lblCA_Click(sender As Object, e As EventArgs) Handles lblCA.Click
         InClr()
-        Form1.UCFormPanel(UC_CashAccount, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_CashAccount, FrmDeshboard.Panel_Main)
         UC_CashAccount.LoadIni()
         btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub

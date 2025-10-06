@@ -1,5 +1,4 @@
 ﻿Imports System.ComponentModel
-
 Imports System.Data.SQLite
 
 Public Class FrmSerchStockItem
@@ -14,18 +13,17 @@ Public Class FrmSerchStockItem
             Me.Cursor = Cursors.WaitCursor
             Dim ds As New DataSet
             ds = New DataSet()
-
             Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty,'' As uSaleUnit"
-                Dim StQry As String = "Select  Price,FPrice,ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS AID,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
-                StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
-                StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
-                StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName "
-                StQry = StQry + v1
+            Dim StQry As String = "Select  Price,FPrice,ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS AID,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
+            StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
+            StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
+            StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName "
+            StQry = StQry + v1
 
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(StQry & " LIMIT 50", con_off)
-                da.Fill(ds, "A")
-                dt = ds.Tables("A")
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(StQry & " LIMIT 50", con_off)
+            da.Fill(ds, "A")
+            dt = ds.Tables("A")
 
             With DGVStock
                 .DataSource = Nothing
@@ -439,15 +437,27 @@ Public Class FrmSerchStockItem
     End Sub
 
     Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblAll.LinkClicked
-        If Intr_Condi = True And lblAll.Visible = True Then
-            With Form1
-                If .bgWorker.IsBusy = True Then
-                    MsgBox("Busy, Try Again!")
-                Else
-                    .lblDfStore.Text = "Download data from cloud....."
-                    .bgWorker.RunWorkerAsync()
-                End If
-            End With
+        If Intr_Condi = True Then
+            If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
+                Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore & "£" & sf_SrvPwd & "£" & Item_row_limit)
+                FrmDeshboard.dwn_DefineStore = 1
+                'FrmDeshboard.chkDownTimer.Start()
+            Else
+                MsgBox("File မစုံပါ။ Excellent နှင့်ဆက်သွယ်ပါ။")
+                End
+            End If
+            'SqlCopyRun = True
         End If
+
+        'If Intr_Condi = True And lblAll.Visible = True Then
+        '    With FrmDeshboard
+        '        If .bgWorker.IsBusy = True Then
+        '            MsgBox("Busy, Try Again!")
+        '        Else
+        '            .lblDfStore.Text = "Download data from cloud....."
+        '            .bgWorker.RunWorkerAsync()
+        '        End If
+        '    End With
+        'End If
     End Sub
 End Class

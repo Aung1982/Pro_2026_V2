@@ -16,16 +16,14 @@
 
     Private Sub lblSale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         InClr()
-        Form1.UCFormPanel(UC_ReportAccount, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_ReportAccount, FrmDeshboard.Panel_Main)
         UC_ReportAccount.LoadIni()
         imgAccount.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
 
     Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
         InClr()
-        Form1.UCFormPanel(UCRptPS, Form1.Panel_Main)
-        'UCRptPS.IniClr()
-        'UCRptPS.DoSle = "Sale"
+        FrmDeshboard.UCFormPanel(UCRptPS, FrmDeshboard.Panel_Main)
         UCRptPS.DGVSaleByItem.Visible = True
         UCRptPS.LoadIni()
         'UCRptPS.AddCombo()

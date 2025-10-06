@@ -15,9 +15,9 @@
             Me.Location = New Point(x, y - 300)
         Loop
 
-        ''Me.StartPosition = Form1.StartPosition
-        ''Dim y As Integer = Form1.ge Screen.PrimaryScreen.WorkingArea.Height - Form1.Height
-        ''Dim x As Integer = x = Screen.PrimaryScreen.WorkingArea.Width - Form1.Width
+        ''Me.StartPosition = FrmDeshboard.StartPosition
+        ''Dim y As Integer = FrmDeshboard.ge Screen.PrimaryScreen.WorkingArea.Height - FrmDeshboard.Height
+        ''Dim x As Integer = x = Screen.PrimaryScreen.WorkingArea.Width - FrmDeshboard.Width
         '' Me.Location = New Point(x, y)
     End Sub
 End Class

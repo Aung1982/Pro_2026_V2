@@ -375,10 +375,10 @@ Public Class FrmSplesh
                     SrvLogin = True
                     Dload_Sqlite()
                     RegAcNo = "Ex HO Acc"
-                    Form1.Show()
+                    FrmDeshboard.Show()
                     Me.Visible = False
                     Me.Hide()
-                    Form1.BringToFront()
+                    FrmDeshboard.BringToFront()
                 End If
             End If
 

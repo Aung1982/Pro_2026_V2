@@ -31,7 +31,7 @@
         imgShop.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
 
         UC_Shop.LoadIni()
-        Form1.UCFormPanel(UC_Shop, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_Shop, FrmDeshboard.Panel_Main)
     End Sub
 
     Private Sub lblPermission_Click(sender As Object, e As EventArgs) Handles lblPermission.Click
@@ -42,7 +42,7 @@
         InClr()
         imgPermission.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
         uc_uSRpER.LoadIni()
-        Form1.UCFormPanel(uc_uSRpER, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(uc_uSRpER, FrmDeshboard.Panel_Main)
     End Sub
     Private Sub lblPrtVr_Click(sender As Object, e As EventArgs) Handles lblPrtVr.Click
         If p_Set_Ptr = 0 Then
@@ -52,7 +52,7 @@
         InClr()
         imgPtr.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
         UC_SPrinter.loadIni()
-        Form1.UCFormPanel(UC_SPrinter, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_SPrinter, FrmDeshboard.Panel_Main)
     End Sub
 
     Private Sub lblBillRpt_Click(sender As Object, e As EventArgs) Handles lblRcd.Click
@@ -61,7 +61,7 @@
             Exit Sub
         End If
         InClr()
-        Form1.UCFormPanel(uc_ULog, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(uc_ULog, FrmDeshboard.Panel_Main)
         uc_ULog.LoadIni()
         imgRcd.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
@@ -69,6 +69,6 @@
     Private Sub lblDb_Click(sender As Object, e As EventArgs) Handles lblDb.Click
         InClr()
         lblDb.ForeColor = Sl_MainLeft
-        Form1.UCFormPanel(UC_Db, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_Db, FrmDeshboard.Panel_Main)
     End Sub
 End Class

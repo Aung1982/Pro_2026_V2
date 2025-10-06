@@ -66,7 +66,7 @@ Public Class UCSaleOut
         If ChkData_Sale() = False Then Exit Sub
         InClr()
         Sl_Type = "Sale"
-        Form1.UCFormPanel(UC_Sale, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_Sale, FrmDeshboard.Panel_Main)
         UC_Sale.LoadSaleSetting()
         imgSale.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
 
@@ -108,7 +108,7 @@ Public Class UCSaleOut
         If ChkData_Sale() = False Then Exit Sub
         InClr()
         Sl_Type = "Draft"
-        Form1.UCFormPanel(UC_SaleDraft, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_SaleDraft, FrmDeshboard.Panel_Main)
         UC_SaleDraft.LoadIni()
         imgDraft.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
         btnOption.Visible = True
@@ -129,7 +129,7 @@ Public Class UCSaleOut
         End If
         If ChkData_Sale() = False Then Exit Sub
         InClr()
-        Form1.UCFormPanel(UC_Reprint, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_Reprint, FrmDeshboard.Panel_Main)
         UC_Reprint.LoadIni()
         imgVr.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub

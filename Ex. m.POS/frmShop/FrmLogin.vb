@@ -70,7 +70,7 @@ Public Class FrmLogin
             RegPhNo2 = ds.Tables("E").Rows(0).Item("RegPhNo2").ToString
             SaveUserNameAndpwd()
             txtPwd.Text = ""
-            Form1.Show()
+            FrmDeshboard.Show()
             Me.Hide()
         Else
             MsgBox("Wrong User Name or Password!")
@@ -105,7 +105,7 @@ Public Class FrmLogin
     '            SaveUserNameAndpwd()
     '            RegAcNo = txtUName.Text
     '            txtPwd.Text = ""
-    '            Form1.Show()
+    '            FrmDeshboard.Show()
     '            Me.Hide()
     '        End If
     '    Else
@@ -196,7 +196,7 @@ Public Class FrmLogin
                         RegAcNo = txtUName.Text
                         txtPwd.Text = ""
 
-                        Form1.Show()
+                        FrmDeshboard.Show()
                         Me.Hide()
                     End If
                 Else
@@ -242,7 +242,7 @@ Public Class FrmLogin
                 '        RegAcNo = txtUName.Text
                 '        txtPwd.Text = ""
 
-                '        Form1.Show()
+                '        FrmDeshboard.Show()
                 '        Me.Hide()
                 '        'GotoLogin(LogAID)
                 '    End If
