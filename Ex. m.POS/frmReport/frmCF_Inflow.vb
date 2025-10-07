@@ -1,5 +1,8 @@
 ﻿
 
+Imports Newtonsoft.Json.Linq
+Imports System.Data.Entity.Core.Common.EntitySql
+
 Public Class frmCF_Inflow
     Public InsMonth As Integer
     Public InsYear As Integer
@@ -59,12 +62,37 @@ Public Class frmCF_Inflow
                 '    cb = "BANK"
                 '    dAmt = bank
                 'End If
-                Dim d As String = "Delete From TblCashBookSummary Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-                d = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'Title: " & DgvRow.CurrentRow.Cells(0).Value.ToString & "');"
-                If CreateTBL(d) Then
-                    DgvRow.Rows.Remove(DgvRow.CurrentRow)
-                    MsgBox("Delete complete!")
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("aid") = aid
+                jsonObjectnew("title") = DgvRow.CurrentRow.Cells(0).Value.ToString
+
+                jsonObjectnew("RegKey") = RegKey
+
+                jsonObjectnew("MeText") = Me.Text
+                jsonObjectnew("RegAcNo") = RegAcNo
+
+
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CFInflow", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        DgvRow.Rows.Remove(DgvRow.CurrentRow)
+
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
                 End If
+
+
+
+
+
+                'Dim d As String = "Delete From TblCashBookSummary Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
+                'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'Title: " & DgvRow.CurrentRow.Cells(0).Value.ToString & "');"
+                'If CreateTBL(d) Then
+                '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
+                '    MsgBox("Delete complete!")
+                'End If
             End If
         Catch ex As Exception
 
@@ -169,33 +197,68 @@ Public Class frmCF_Inflow
             Exit Sub
         End If
 
-        If Me.Text = "Inflow" Then
-            q_clm = "CF_InAmt"
-        Else
-            q_clm = "CF_OutAmt"
-        End If
-        'SELECT TOP (200) AID, IDate, Store, rKey, Description, Amt, Amt_b, TotalAmt, CreatedAt, Type, IOs, CF_InAmt, CF_OutAmt
-        'From TblCashBookSummary
-
-        'Dim today As Date = Date.Today        ' လကုန်ရက်
         Dim endOfMonth As Date = New DateTime(InsYear, InsMonth, DateTime.DaysInMonth(InsYear, InsMonth))
-        Dim sq As String = "INSERT INTO TblCashBookSummary (IDate," & q_clm & ",Description,rKey,Store,Type) values ('" & endOfMonth & "','" &
-  TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & Me.Text & "');"
-        sq = sq & "INSERT INTO TblLog (Date,Action,Usr,rKey,Remark) values ('" & endOfMonth & "',N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'Amount: " & Tp(TranAmt) & "');"
-        If CreateTBL(sq) = True Then
-            Dim Dr() As DataRow = CashFlowTitle_Table.Select("Description = '" & abt & "'  and Type = '" & Me.Text & "'")
-            If Dr.Length = 0 Then
-                Dim R As DataRow = CashFlowTitle_Table.NewRow
-                R("Description") = abt
-                R("Type") = Me.Text
-                CashFlowTitle_Table.Rows.InsertAt(R, 0)
-            End If
-            LoadAbt()
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("TranAmt") = TranAmt.ToString
+        jsonObjectnew("abt") = abt
+        jsonObjectnew("endOfMonth") = endOfMonth.ToString("yyyy-MM-dd")
+        jsonObjectnew("RegKey") = RegKey
+        jsonObjectnew("LoginStore") = LoginStore
 
-            txtClrs()
-            MsgBox("Save complete!")
-            loadToday()
+        jsonObjectnew("MeText") = Me.Text
+        jsonObjectnew("RegAcNo") = RegAcNo
+
+
+
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoAction_CFInflow", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+                Dim Dr() As DataRow = CashFlowTitle_Table.Select("Description = '" & abt & "'  and Type = '" & Me.Text & "'")
+                If Dr.Length = 0 Then
+                    Dim R As DataRow = CashFlowTitle_Table.NewRow
+                    R("Description") = abt
+                    R("Type") = Me.Text
+                    CashFlowTitle_Table.Rows.InsertAt(R, 0)
+                End If
+                LoadAbt()
+
+                txtClrs()
+
+                loadToday()
+            End If
+            MsgBox(responseDictnew("message").ToString)
         End If
+
+
+
+        '      If Me.Text = "Inflow" Then
+        '          q_clm = "CF_InAmt"
+        '      Else
+        '          q_clm = "CF_OutAmt"
+        '      End If
+        '      'SELECT TOP (200) AID, IDate, Store, rKey, Description, Amt, Amt_b, TotalAmt, CreatedAt, Type, IOs, CF_InAmt, CF_OutAmt
+        '      'From TblCashBookSummary
+
+        '      'Dim today As Date = Date.Today        ' လကုန်ရက်
+
+        '      Dim sq As String = "INSERT INTO TblCashBookSummary (IDate," & q_clm & ",Description,rKey,Store,Type) values ('" & endOfMonth & "','" &
+        'TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & Me.Text & "');"
+        '      sq = sq & "INSERT INTO TblLog (Date,Action,Usr,rKey,Remark) values ('" & endOfMonth & "',N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'Amount: " & Tp(TranAmt) & "');"
+        '      If CreateTBL(sq) = True Then
+        '          Dim Dr() As DataRow = CashFlowTitle_Table.Select("Description = '" & abt & "'  and Type = '" & Me.Text & "'")
+        '          If Dr.Length = 0 Then
+        '              Dim R As DataRow = CashFlowTitle_Table.NewRow
+        '              R("Description") = abt
+        '              R("Type") = Me.Text
+        '              CashFlowTitle_Table.Rows.InsertAt(R, 0)
+        '          End If
+        '          LoadAbt()
+
+        '          txtClrs()
+        '          MsgBox("Save complete!")
+        '          loadToday()
+        '      End If
     End Sub
     Private Sub LoadAbt()
         Dim rows() As DataRow = CashFlowTitle_Table.Select("Type = '" & Me.Text & "'")

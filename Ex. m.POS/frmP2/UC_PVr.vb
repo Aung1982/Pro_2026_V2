@@ -830,14 +830,15 @@ Public Class UC_PVr
                     Dim pQtyStr As String = ""
                     Dim SStr As String = ""
                     Dim pAidStr As String = ""
-                    Dim dt As New DataTable()
-                    dt.Columns.Add("Barcode", GetType(String))
-                    dt.Columns.Add("Qty", GetType(Double))
-                    dt.Columns.Add("Store", GetType(String))
-                    dt.Columns.Add("rKey", GetType(String))
-                    dt.Columns.Add("iPAid", GetType(Integer))
-                    dt.Columns.Add("iPQty", GetType(Double))
-
+                    'Dim dt As New DataTable()
+                    'dt.Columns.Add("Barcode", GetType(String))
+                    'dt.Columns.Add("Qty", GetType(Double))
+                    'dt.Columns.Add("Store", GetType(String))
+                    'dt.Columns.Add("rKey", GetType(String))
+                    'dt.Columns.Add("iPAid", GetType(Integer))
+                    'dt.Columns.Add("iPQty", GetType(Double))
+                    Dim orderListnew As New List(Of Dictionary(Of String, String))()
+                    Dim jsonObjectnew As New JObject()
                     For i As Integer = 0 To Dgv_Refund.Rows.Count - 3
                         With Dgv_Refund.Rows(i)
                             If .Cells(15).Value = "1" Then ' အရေအတွက်ဆိုရင် 1, ရောင်းဈေး 2, Qty + Price 3
@@ -846,14 +847,34 @@ Public Class UC_PVr
                                 Dim DefQty As Double = .Cells(16).Value - .Cells(2).Value
                                 Dim AID As Integer = .Cells(12).Value
                                 If K_BCode <> "" Then
-                                    dt.Rows.Add(K_BCode, Math.Round(DefQty, 5), K_Store, RegKey, AID, Math.Round(DefQty, 5))
+                                    Dim map As New Dictionary(Of String, String)()
+                                    map("K_BCode") = K_BCode.ToString
+                                    map("DefQty") = Math.Round(DefQty, 5)
+                                    map("K_Store") = K_Store
+                                    map("RegKey") = RegKey
+                                    map("AID") = AID.ToString
+
+                                    orderListnew.Add(map)
+                                    'dt.Rows.Add(K_BCode, Math.Round(DefQty, 5), K_Store, RegKey, AID, Math.Round(DefQty, 5))
                                 End If
                             End If
                         End With
                     Next
 
+
+                    jsonObjectnew("RegKey") = RegKey
+                    jsonObjectnew("address") = JArray.FromObject(orderListnew)
+
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/PVr_CheckPRtnInQty", jsonToSendnew)
                     Dim Str As String = ""
-                    If dt.Rows.Count > 0 Then Str = CheckPRtnInQty(dt)
+                    If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
+
+
+
+
+
+                    'If dt.Rows.Count > 0 Then Str = CheckPRtnInQty(dt)
                     If Str <> "" Then
                         MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
                         Exit Sub

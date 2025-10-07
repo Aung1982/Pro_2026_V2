@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Management
 Imports System.IO
+Imports Newtonsoft.Json.Linq
 Public Class UCSet_Printer
     Public Shared U As UCSet_Printer
     Public Sub New()
@@ -418,42 +419,57 @@ Public Class UCSet_Printer
             If .OwnerPwd = True Then
                 Dim d2 As Integer = MessageBox.Show("Reset Database?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
-                    If DbReSet(RegKey) = True Then
-                        MsgBox("Reset database complete")
-                    Else
-                        MsgBox("Fails!")
+
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("LoginUser") = LoginUser
+
+                    jsonObjectnew("RegKey") = RegKey
+
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/ReSetDb", jsonToSendnew)
+
+                    If responseDictnew.ContainsKey("message") Then
+
+
+                        MsgBox(responseDictnew("message").ToString)
+
                     End If
+                    'If DbReSet(RegKey) = True Then
+                    '    MsgBox("Reset database complete")
+                    'Else
+                    '    MsgBox("Fails!")
+                    'End If
                 End If
             Else
                 MsgBox("Wrong owner password!")
             End If
         End With
     End Sub
-    Private Function DbReSet(ByVal rKey As String) As Boolean
-        'Dim SrvConn As String = "DATA SOURCE=" & sv & ",1433;Initial Catalog = " & db & ";User Id =sa; Password = " & SrvPwd & ";"
-        'Dim SConn As New SqlConnection(conn)
-        Dim Sq_ As String = "Delete From TblBalance Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblCatg Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblCProfile Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblCurrency Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblPSaveDraft Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblPurchase Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblPurchasePrice Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblSale Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblServices Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblSProfile Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblSSaveDraft Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblStock Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblStockTranfer Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblUnit Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblUsgDmg Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblLog Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblRePrint Where rKey = '" & rKey & "';"
-        Sq_ = Sq_ & "Delete From TblSaleUnit Where rKey = '" & rKey & "';"
-        '    UpdSql = UpdSql & "INSERT INTO TblLog (Action,Date,DTime,Usr,rKey) values (N'Login Account','" & LoginDate & "','" & Now.TimeOfDay().ToString() & "',N'" & txtUName.Text & "','" & RegKey & "');"
-        Sq_ = Sq_ & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Database RESET',N'" & LoginUser & "," & LoginCashAccount & "','" & rKey & "');"
-        Return CreateTBL(Sq_)
-    End Function
+    'Private Function DbReSet(ByVal rKey As String) As Boolean
+    '    'Dim SrvConn As String = "DATA SOURCE=" & sv & ",1433;Initial Catalog = " & db & ";User Id =sa; Password = " & SrvPwd & ";"
+    '    'Dim SConn As New SqlConnection(conn)
+    '    Dim Sq_ As String = "Delete From TblBalance Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblCatg Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblCProfile Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblCurrency Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblPSaveDraft Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblPurchase Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblPurchasePrice Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblSale Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblServices Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblSProfile Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblSSaveDraft Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblStock Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblStockTranfer Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblUnit Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblUsgDmg Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblLog Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblRePrint Where rKey = '" & rKey & "';"
+    '    Sq_ = Sq_ & "Delete From TblSaleUnit Where rKey = '" & rKey & "';"
+    '    '    UpdSql = UpdSql & "INSERT INTO TblLog (Action,Date,DTime,Usr,rKey) values (N'Login Account','" & LoginDate & "','" & Now.TimeOfDay().ToString() & "',N'" & txtUName.Text & "','" & RegKey & "');"
+    '    Sq_ = Sq_ & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Database RESET',N'" & LoginUser & "," & LoginCashAccount & "','" & rKey & "');"
+    '    Return CreateTBL(Sq_)
+    'End Function
 
     Private Sub chkOffUpd_Click(sender As Object, e As EventArgs) Handles chkOffUpd.Click
         Dim SConnString As String = ReadConn("ExConn.dll")

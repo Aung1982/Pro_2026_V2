@@ -1,5 +1,6 @@
 ﻿Imports System.Security.Cryptography
 Imports Microsoft.AspNetCore.SignalR.Client
+Imports Microsoft.Office.Interop.Excel
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmUpdateCatgBrdName
@@ -24,6 +25,7 @@ Public Class FrmUpdateCatgBrdName
         Dim StUpdSqLiteOth As String = ""
         'Dim b As String = ""
         Dim Sq_Lite As String = ""
+        Dim Std As String = ""
         Dim Upd_AID As Integer = 0
         Select Case FrmEditCatgBrdN.cboType.Text
             Case "အမျိုးအစား"
@@ -33,7 +35,7 @@ Public Class FrmUpdateCatgBrdName
                 '  "Update TblUsgDmg Set Catg = N'" & txtName.Text & "' Where Catg = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';" &
                 '  "Update TblStockTranfer Set Catg = N'" & txtName.Text & "' Where Catg = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';"
 
-                Dim Std As String = GetID_to_String_off("SELECT AID FROM TblCatg  WHERE Catg = '" & txtOName.Text & "' LIMIT 1")
+                Std = GetID_to_String_off("SELECT AID FROM TblCatg  WHERE Catg = '" & txtOName.Text & "' LIMIT 1")
                 Sq_Lite = "Update TblCatg Set Catg = '" & txtName.Text & "' Where AID = '" & Std & "';" &
              "Update TblStock Set Catg = '" & txtName.Text & "' Where Catg = '" & txtOName.Text & "';"
 
@@ -46,7 +48,7 @@ Public Class FrmUpdateCatgBrdName
                 '  "Update TblUsgDmg Set SubCatg = N'" & txtName.Text & "' Where SubCatg = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';" &
                 '  "Update TblStockTranfer Set SubCatg = N'" & txtName.Text & "' Where SubCatg = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';"
 
-                Dim Std As String = GetID_to_String_off("SELECT AID FROM TblSubCatg  WHERE SubCatg = '" & txtOName.Text & "' LIMIT 1")
+                Std = GetID_to_String_off("SELECT AID FROM TblSubCatg  WHERE SubCatg = '" & txtOName.Text & "' LIMIT 1")
                 Sq_Lite = "Update TblSubCatg Set SubCatg = '" & txtName.Text & "' Where AID = '" & Std & "';"
              '"Update TblSubCatg Set SubCatg = '" & txtName.Text & "' Where Catg = '" & txtOName.Text & "';"
 
@@ -59,7 +61,7 @@ Public Class FrmUpdateCatgBrdName
                 '"Update TblUsgDmg Set BrdnName = N'" & txtName.Text & "' Where BrdnName = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';" &
                 '"Update TblStockTranfer Set BrdnName = N'" & txtName.Text & "' Where BrdnName = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';"
 
-                Dim Std As String = GetID_to_String_off("SELECT AID FROM TblBrdnName  WHERE BrdnName = '" & txtOName.Text & "' LIMIT 1")
+                Std = GetID_to_String_off("SELECT AID FROM TblBrdnName  WHERE BrdnName = '" & txtOName.Text & "' LIMIT 1")
                 Sq_Lite = "Update TblBrdnName Set BrdnName = '" & txtName.Text & "' Where AID = '" & Std & "';"
                 '"Update TblBrdnName Set BrdnName = '" & txtName.Text & "' Where Catg = '" & txtOName.Text & "';"
                 'b = "Select DISTINCT BrdnName as dta From TblStock Where BrdnName <>'' and BrdnName IS NOT NULL"
@@ -70,6 +72,8 @@ Public Class FrmUpdateCatgBrdName
         jsonObjectnew("txtName") = txtName.Text
         jsonObjectnew("txtOName") = txtOName.Text
         jsonObjectnew("RegKey") = RegKey
+        jsonObjectnew("RegAcNo") = RegAcNo
+        jsonObjectnew("Std") = Std
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/doStore_UpdateCatgBdrName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -92,28 +96,28 @@ Public Class FrmUpdateCatgBrdName
         '    TblName = TblName & "IF NOT EXISTS (SELECT Top(1) Catg FROM TblCatg"
         '    TblName = TblName & " WHERE Catg = N'" & txtName.Text & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblCatg (Catg,rKey) values (N'" & txtName.Text & "','" & RegKey & "') End;"
         'Else
-        Upd_AID = GetString_to_ID("Select Top(1) AID From TblCatg  Where  Catg = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
+        'Upd_AID = GetString_to_ID("Select Top(1) AID From TblCatg  Where  Catg = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
 
-        StUpdSqLiteOth = Sq_Lite
+        'StUpdSqLiteOth = Sq_Lite
 
-        If Upd_AID <> 0 Then
-            MsgBox("နာမည်တူရှိနေပါသည် ပြင်မရပါ။")
-            Exit Sub
-        End If
-        If TblName <> "" Then
-            If Intr_Condi = True Then TblName = TblName & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-            If CreateTBL(TblName) = True Then
-                If Sq_Lite <> "" Then
-                    CreateTBL_Off(Sq_Lite)
-                End If
-                txtName.Text = ""
-                FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)
+        'If Upd_AID <> 0 Then
+        '    MsgBox("နာမည်တူရှိနေပါသည် ပြင်မရပါ။")
+        '    Exit Sub
+        'End If
+        'If TblName <> "" Then
+        '    If Intr_Condi = True Then TblName = TblName & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+        '    If CreateTBL(TblName) = True Then
+        '        If Sq_Lite <> "" Then
+        '            CreateTBL_Off(Sq_Lite)
+        '        End If
+        '        txtName.Text = ""
+        '        FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)
 
-                txtOName.Text = ""
-                Me.Close()
+        '        txtOName.Text = ""
+        '        Me.Close()
 
-            End If
-        End If
+        '    End If
+        'End If
     End Sub
 
     Private Sub FrmUpdateCatgBrdName_Load(sender As Object, e As EventArgs) Handles MyBase.Load
