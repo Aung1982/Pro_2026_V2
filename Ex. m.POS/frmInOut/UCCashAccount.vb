@@ -51,9 +51,9 @@ Public Class UCCashAccount
 
         Dgv_CA = Me.DgvCA
 
-        Dgv_CA.Location = New Point(1, 135)
+        Dgv_CA.Location = New Point(1, 105)
         Dgv_CA.Width = 1091
-        Dgv_CA.Height = 474
+        Dgv_CA.Height = 503
     End Sub
     Public Sub LoadIni()
         txtCA_AID.Text = ""

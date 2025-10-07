@@ -18,9 +18,9 @@
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         Dim result As String = e.Result 'Convert.ToInt32()
         If result = "true" Then
-            MessageBox.Show("✅ Stock update success!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            MessageBox.Show("✅ success!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
         Else
-            MessageBox.Show("❌ Stock update failed!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            MessageBox.Show("❌ failed!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End If
         Me.Close()
     End Sub
