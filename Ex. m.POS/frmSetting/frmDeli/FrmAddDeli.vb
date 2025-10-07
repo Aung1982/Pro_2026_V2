@@ -55,7 +55,7 @@ Public Class FrmAddDeli
 
 
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Deli_Add", jsonToSendnew)
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/DeliMen_Add", jsonToSendnew)
 
             If responseDictnew.ContainsKey("message") Then
 

@@ -142,8 +142,10 @@ Public Class FrmCustomerInPaidByVr
             End If
 
             Dim pQty As Double = ChangeNumber(DGVVr.CurrentRow.Cells(14).Value.ToString)
-            Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
-                                                       DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
+            'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
+            '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
+            Dim Vno As String = ConvertandSplit(DGVVr.CurrentRow.Cells(2).Value.ToString)
+            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Cash/Cash_RtnQty/" & Vno & "/" & CAID_)
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
                 Exit Sub
@@ -166,8 +168,8 @@ Public Class FrmCustomerInPaidByVr
                     .DAID.Text = DGVVr.CurrentRow.Cells(12).Value.ToString
                     .DmAID.Text = DGVVr.CurrentRow.Cells(13).Value.ToString
                     .txtDName.Text = Deli
-
-                    Dim Name_ As String = GetID_to_String("Select Top(1) CName from TblCProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
+                    Dim Name_ As String = GetDataFromApi("http://150.95.89.109:8090/api/Cash/EditByVr_Name/" & RegKey & "/" & CAID_)
+                    'Dim Name_ As String = GetID_to_String("Select Top(1) CName from TblCProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
                     If Name_ <> "" Then
                         .txtCName.Text = Name_
                     Else

@@ -1,5 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
+Imports System.Security.Cryptography
 
 Public Class frmServices
     Private Sub frmServices_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -24,7 +26,7 @@ Public Class frmServices
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -85,19 +87,35 @@ Public Class frmServices
                         MsgBox("လက်ရှိအသုံးပြုနေသော ဆိုင်/ဂိုထောင် ဖြစ်သည် ဖျက်မရပါ။")
                         Exit Sub
                     End If
-                    Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where Store = N'" & Name_ & "' and rKey = '" & RegKey & "'")
-                    If Chk_AID > 0 Then
-                        MsgBox("Already Used, Can't Delete!")
-                        Exit Sub
-                    Else
-                        StSDrt = "Delete From TblSSaveDraft Where rKey = '" & RegKey & "' and Store = '" & Name_ & "';"
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("AID") = AID_.ToString
+                    jsonObjectnew("Name_") = Name_
+                    jsonObjectnew("RegKey") = RegKey
+
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_Service", jsonToSendnew)
+
+                    If responseDictnew.ContainsKey("message") Then
+
+                        If responseDictnew("std") = 0 Then
+                            DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
+
                     End If
-                    If CreateTBL("Delete From TblStore where AID = '" & AID_ & "';" & StSDrt) = True Then
-                        DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
-                        MsgBox("Delete Complete!")
-                    End If
-                Else
-                    MsgBox("Invalid Delete!")
+                    '    Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where Store = N'" & Name_ & "' and rKey = '" & RegKey & "'")
+                    '    If Chk_AID > 0 Then
+                    '        MsgBox("Already Used, Can't Delete!")
+                    '        Exit Sub
+                    '    Else
+                    '        StSDrt = "Delete From TblSSaveDraft Where rKey = '" & RegKey & "' and Store = '" & Name_ & "';"
+                    '    End If
+                    '    If CreateTBL("Delete From TblStore where AID = '" & AID_ & "';" & StSDrt) = True Then
+                    '        DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
+                    '        MsgBox("Delete Complete!")
+                    '    End If
+                    'Else
+                    '    MsgBox("Invalid Delete!")
                 End If
             End If
         Catch ex As Exception
@@ -106,14 +124,16 @@ Public Class frmServices
     End Sub
     Public Sub loadDGV()
         Try
-            Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,SName,Price,UName,AID From TblServices Where rKey = '" & RegKey & "'"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Rnt, conn)
-            da.Fill(ds, "E")
+            'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,SName,Price,UName,AID From TblServices Where rKey = '" & RegKey & "'"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Rnt, conn)
+            'da.Fill(ds, "E")
+            Dim dt As DataTable
+            dt = Api_DtTable("http://localhost:5244/api/Setting/loadDGV_Service/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 5
                     .Columns(0).DataPropertyName = "Row"
@@ -122,7 +142,7 @@ Public Class frmServices
                     .Columns(3).DataPropertyName = "Price"
                     .Columns(4).DataPropertyName = "AID"
                     .Columns(4).Visible = False
-                    .DataSource = ds.Tables("E")
+                    .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 

@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SqlClient
+Imports Newtonsoft.Json.Linq
 Public Class UCSet_USrAcc
     Public Shared U As UCSet_USrAcc
     Public Shared Dgv_Sale As DataGridView
@@ -107,12 +108,28 @@ Public Class UCSet_USrAcc
             End If
             Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                If CreateTBL("Delete From TblAccount where AID = '" & Dgv_Sale.CurrentRow.Cells(5).Value & "';") = True Then
-                    Dgv_Sale.Rows.Remove(Dgv_Sale.CurrentRow)
-                    MsgBox("Delete Complete!")
-                Else
-                    MsgBox("Invalid Delete!")
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = Dgv_Sale.CurrentRow.Cells(5).Value.ToString
+
+
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_USrAcc", jsonToSendnew)
+
+                If responseDictnew.ContainsKey("message") Then
+
+                    If responseDictnew("std") = 0 Then
+                        Dgv_Sale.Rows.Remove(Dgv_Sale.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+
                 End If
+                'If CreateTBL("Delete From TblAccount where AID = '" & Dgv_Sale.CurrentRow.Cells(5).Value & "';") = True Then
+                '    Dgv_Sale.Rows.Remove(Dgv_Sale.CurrentRow)
+                '    MsgBox("Delete Complete!")
+                'Else
+                '    MsgBox("Invalid Delete!")
+                'End If
             End If
         Catch ex As Exception
 
