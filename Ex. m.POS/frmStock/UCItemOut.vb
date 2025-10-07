@@ -42,7 +42,7 @@
 
         InClr()
         imgItem.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-        Form1.UCFormPanel(UC_Edit, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_Edit, FrmDeshboard.Panel_Main)
         UC_Edit.LoadIni()
 
     End Sub
@@ -55,14 +55,14 @@
 
         InClr()
         imgSalePrice.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-        Form1.UCFormPanel(UC_SalePrice, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_SalePrice, FrmDeshboard.Panel_Main)
         UC_SalePrice.LoadIni()
     End Sub
 
     Private Sub lblSH_Click(sender As Object, e As EventArgs) Handles lblSH.Click
         InClr()
         imgSH.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-        Form1.UCFormPanel(UC_History, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_History, FrmDeshboard.Panel_Main)
         UC_History.LoadIni()
 
     End Sub
@@ -70,7 +70,7 @@
     Private Sub lblSB_Click(sender As Object, e As EventArgs) Handles lblSB.Click
         InClr()
         imgSB.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-        Form1.UCFormPanel(UC_StockBalance, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_StockBalance, FrmDeshboard.Panel_Main)
         UC_StockBalance.LoadIni()
     End Sub
 End Class

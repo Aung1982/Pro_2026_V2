@@ -14,7 +14,7 @@ Module Mdu_DtaDownloading
         End With
     End Sub
     Public Sub RunWorkerAsync() 'ByVal inputData As Integer)
-        'Form1.Start_Button.Enabled = False
+        'FrmDeshboard.Start_Button.Enabled = False
         'Form2.Show()
         _myBackgroundWorker.RunWorkerAsync() 'inputData)
     End Sub
@@ -22,7 +22,7 @@ Module Mdu_DtaDownloading
         _myBackgroundWorker.CancelAsync()
     End Sub
     Public Sub OnStartUploading()
-        'Form1.lblCloudtoSlite.Text = "downloading....."
+        'FrmDeshboard.lblCloudtoSlite.Text = "downloading....."
         InitializeBackgroundWorker()
         _myBackgroundWorker.RunWorkerAsync()
         'Up_Timer.Start()

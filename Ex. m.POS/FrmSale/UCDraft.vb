@@ -219,7 +219,7 @@ Public Class UCDraft
             Dim VNo8_ As String = Dgv_Draft.CurrentRow.Cells(8).Value.ToString
             Dim VNo7_ As String = Dgv_Draft.CurrentRow.Cells(7).Value.ToString
 
-            Form1.UCFormPanel(UC_Sale, Form1.Panel_Main)
+            FrmDeshboard.UCFormPanel(UC_Sale, FrmDeshboard.Panel_Main)
             UC_Sale.LoadSaleSetting()
             UC_Sale.CallSaveDraft(VNo_, VNo8_, VNo7_)
             UCSaleOut.U.InClr()
@@ -479,12 +479,12 @@ Public Class UCDraft
     'Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
     '    If x_Tooltip = "1" Then
     '        x_Tooltip = "0"
-    '        Button1.BackgroundImage = Form1.t_off
-    '        Form1.ToolTpRemove()
+    '        Button1.BackgroundImage = FrmDeshboard.t_off
+    '        FrmDeshboard.ToolTpRemove()
     '    Else
-    '        Form1.ToolTpLoad()
+    '        FrmDeshboard.ToolTpLoad()
     '        x_Tooltip = "1"
-    '        Button1.BackgroundImage = Form1.t_on
+    '        Button1.BackgroundImage = FrmDeshboard.t_on
     '    End If
     '    SetToolTip()
     'End Sub

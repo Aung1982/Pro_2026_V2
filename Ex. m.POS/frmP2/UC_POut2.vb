@@ -50,7 +50,7 @@ Public Class UC_POut2
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
         btn_Draft.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-        Form1.UCFormPanel(UC_Draft, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_Draft, FrmDeshboard.Panel_Main)
         UC_Draft.LoadIni()
         UC_Draft.Dgv_Draft.Visible = True
         Sl_Type = "Draft"
@@ -64,7 +64,7 @@ Public Class UC_POut2
         InClr()
         btn_Purchase.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
         'lblPurchase.ForeColor = Sl_Clr
-        Form1.UCFormPanel(UC_Pr2, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UC_Pr2, FrmDeshboard.Panel_Main)
         UC_Pr2.LoadIni()
         OthClick(True)
         Sl_Type = "Purchase"
@@ -127,7 +127,7 @@ Public Class UC_POut2
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
         img_Vr.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-        Form1.UCFormPanel(UCPVr, Form1.Panel_Main)
+        FrmDeshboard.UCFormPanel(UCPVr, FrmDeshboard.Panel_Main)
         UCPVr.LoadIni()
         btnOption.Visible = False
     End Sub

@@ -64,8 +64,8 @@ FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELEC
                     If SqlCopyRun = False And Intr_Condi = True Then
                         If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
                             Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore & "£" & sf_SrvPwd & "£" & Item_row_limit)
-                            Form1.dwn_DefineStore = 1
-                            Form1.chkDownTimer.Start()
+                            FrmDeshboard.dwn_DefineStore = 1
+                            'FrmDeshboard.chkDownTimer.Start()
                         Else
                             MsgBox("File မစုံပါ။ Excellent နှင့်ဆက်သွယ်ပါ။")
                             End

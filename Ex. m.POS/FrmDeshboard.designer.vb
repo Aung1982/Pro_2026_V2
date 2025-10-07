@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
-Partial Class Form1
+Partial Class FrmDeshboard
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -23,7 +23,7 @@ Partial Class Form1
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Form1))
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmDeshboard))
         Me.btnHalder = New System.Windows.Forms.Button()
         Me.Panel_Main = New System.Windows.Forms.Panel()
         Me.Panel_Out = New System.Windows.Forms.Panel()
@@ -39,7 +39,6 @@ Partial Class Form1
         Me.btnHome = New System.Windows.Forms.Button()
         Me.lblSfVr = New System.Windows.Forms.Label()
         Me.lblDfStore = New System.Windows.Forms.Label()
-        Me.bgWorker = New System.ComponentModel.BackgroundWorker()
         Me.btnItemReg = New System.Windows.Forms.Button()
         Me.btnBonus = New System.Windows.Forms.Button()
         Me.pnlTypeSection = New System.Windows.Forms.Panel()
@@ -117,7 +116,7 @@ Partial Class Form1
         '
         'Timer1
         '
-        Me.Timer1.Interval = 5000
+        Me.Timer1.Interval = 10000
         '
         'BtnExit
         '
@@ -261,10 +260,6 @@ Partial Class Form1
         Me.lblDfStore.Size = New System.Drawing.Size(0, 21)
         Me.lblDfStore.TabIndex = 3205
         '
-        'bgWorker
-        '
-        Me.bgWorker.WorkerReportsProgress = True
-        '
         'btnItemReg
         '
         Me.btnItemReg.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
@@ -375,7 +370,7 @@ Partial Class Form1
         '
         Me.Timer2.Interval = 60000
         '
-        'Form1
+        'FrmDeshboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -404,7 +399,7 @@ Partial Class Form1
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.Name = "Form1"
+        Me.Name = "FrmDeshboard"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "EXCELLENT POS - PROFESSIONAL VERSION"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
@@ -431,7 +426,6 @@ Partial Class Form1
     Friend WithEvents Timer1 As Timer
     Friend WithEvents lblSfVr As Label
     Friend WithEvents lblDfStore As Label
-    Friend WithEvents bgWorker As System.ComponentModel.BackgroundWorker
     Friend WithEvents btnItemReg As Button
     Friend WithEvents btnBonus As Button
     Friend WithEvents pnlTypeSection As Panel
