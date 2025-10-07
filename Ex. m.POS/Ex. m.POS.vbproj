@@ -954,12 +954,6 @@
     <Compile Include="frmSetting\UCSet_Printer.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmSFType\FrmRegOffline.Designer.vb">
-      <DependentUpon>FrmRegOffline.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSFType\FrmRegOffline.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmSFType\FrmSFType.Designer.vb">
       <DependentUpon>FrmSFType.vb</DependentUpon>
     </Compile>
@@ -1612,9 +1606,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Printer.resx">
       <DependentUpon>UCSet_Printer.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSFType\FrmRegOffline.resx">
-      <DependentUpon>FrmRegOffline.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSFType\FrmSFType.resx">
       <DependentUpon>FrmSFType.vb</DependentUpon>

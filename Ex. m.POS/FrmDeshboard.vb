@@ -252,7 +252,6 @@ Public Class FrmDeshboard
 
         SetClr()
         GetConfig()
-        'LoadIniPrintXml()
         VrLanCheck()
         ReadXmlPSetUp("PageSetup")
         GetPrinters(FrmSelectVrSetup.cboPrinterName)
