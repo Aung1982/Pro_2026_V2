@@ -1,5 +1,7 @@
-﻿Imports System.Data.SqlClient
+﻿
+Imports System.Data.Entity.Migrations
 Imports System.Data.SQLite
+Imports System.Security.Cryptography
 
 Public Class UCSet_ULog
     Public Shared U As UCSet_ULog
@@ -72,26 +74,36 @@ Public Class UCSet_ULog
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Select Case cboSearchType.Text
             Case "မှတ်တမ်း"
-                Dim sq_ As String = ""
-                If CboAction.Text <> "" Then
-                    sq_ = " and Action = N'" & CboAction.Text & "'"
-                End If
-                LoadLog(" Where Date BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "' and rKey = '" & RegKey & "'" & sq_)
+                'Dim sq_ As String = ""
+                'If CboAction.Text <> "" Then
+                '    sq_ = " and Action = N'" & CboAction.Text & "'"
+                'End If
+                'LoadLog(" Where Date BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "' and rKey = '" & RegKey & "'" & sq_)
+                LoadLog()
             Case "Server Fee"
-                LoadServerFee(" and IDate Between '" & txtSDate.Text & "'  and '" & txtEDate.Text & "'")
+                'LoadServerFee(" and IDate Between '" & txtSDate.Text & "'  and '" & txtEDate.Text & "'")
+                LoadServerFee()
         End Select
     End Sub
 
-    Public Sub LoadLog(ByVal v1 As String)
+    Public Sub LoadLog()
         Try
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Action,Date,DTime,Remark,Usr from TblLog " & v1 & " Order By AID DESC"
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Action,Date,DTime,Remark,Usr from TblLog " & v1 & " Order By AID DESC"
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            Dim oaction As String = "All"
+            Dim SDate As String = ConvertandSplit(txtSDate.Text)
+            Dim EDate As String = ConvertandSplit(txtEDate.Text)
+            If CboAction.Text <> "" Then oaction = CboAction.Text
+
+            Dim dt As DataTable
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Setting/LoadLog/" & oaction & "/" & SDate & "/" & EDate & "/" & RegKey)
+
             With Dgv_Log
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 6
                     .Columns(0).DataPropertyName = "Row"
@@ -100,7 +112,7 @@ Public Class UCSet_ULog
                     .Columns(3).DataPropertyName = "Action"
                     .Columns(4).DataPropertyName = "Usr"
                     .Columns(5).DataPropertyName = "Remark"
-                    .DataSource = ds.Tables("E")
+                    .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
@@ -126,17 +138,24 @@ Public Class UCSet_ULog
                 Dgv_Topup.Visible = False
         End Select
     End Sub
-    Public Sub LoadServerFee(ByVal sq As String)
+    Public Sub LoadServerFee()
         Try
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID DESC) AS Row,IDate,InAmt,OutAmt,AccNo,Remark,Abt,rKey from TblTopup" &
-                " Where rKey = '" & RegKey & "'" & sq & " and OutAmt > 0 Order By AID DESC"
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID DESC) AS Row,IDate,InAmt,OutAmt,AccNo,Remark,Abt,rKey from TblTopup" &
+            '    " Where rKey = '" & RegKey & "'" & sq & " and OutAmt > 0 Order By AID DESC"
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+
+            Dim SDate As String = ConvertandSplit(txtSDate.Text)
+            Dim EDate As String = ConvertandSplit(txtEDate.Text)
+
+
+            Dim dt As DataTable
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Setting/LoadServerFee/" & SDate & "/" & EDate & "/" & RegKey)
             With Dgv_Topup
                 .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 7
                     .Columns(0).DataPropertyName = "Row"
@@ -147,21 +166,24 @@ Public Class UCSet_ULog
                     .Columns(5).DataPropertyName = "Abt"
                     .Columns(6).DataPropertyName = "Remark"
 
-                    Dim R As DataRow = ds.Tables("E").NewRow
-                    Dim r0 As Double = ds.Tables("E").Compute("SUM(InAmt)", "")
-                    Dim r2 As Double = ds.Tables("E").Compute("SUM(OutAmt)", "")
+                    Dim R As DataRow = dt.NewRow
+                    Dim r0 As Double = dt.Compute("SUM(InAmt)", "")
+                    Dim r2 As Double = dt.Compute("SUM(OutAmt)", "")
                     'R("Address") = "Total"
                     R("InAmt") = r0
                     R("OutAmt") = r2
-                    ds.Tables("E").Rows.Add(R)
+                    dt.Rows.Add(R)
 
-                    Dim Topup As Double = GetString_to_Double("Select (Sum(InAmt) - Sum(OutAmt)) As Blc from TblTopup Where rKey = '" & RegKey & "' Group By rKey")
-                    Dim R1 As DataRow = ds.Tables("E").NewRow
+                    'Dim Topup As Double = GetString_to_Double("Select (Sum(InAmt) - Sum(OutAmt)) As Blc from TblTopup Where rKey = '" & RegKey & "' Group By rKey")
+                    Dim Topup As Double = GetDataFromApi("http://150.95.89.109:8090/api/Setting/Topup_Amount/" & RegKey)
+
+
+                    Dim R1 As DataRow = dt.NewRow
                     R1("AccNo") = "Total"
                     R1("InAmt") = Topup
 
-                    ds.Tables("E").Rows.Add(R1)
-                    .DataSource = ds.Tables("E")
+                    dt.Rows.Add(R1)
+                    .DataSource = dt
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders

@@ -259,7 +259,8 @@ Public Class FrmSplesh
             MsgBox("Openfilelocation ကို full permission ပေးဖို့လိုပါသည်။ Excellent ကို ဆက်သွယ်ပါ။")
         End Try
         Try
-            Dim g_3Val() As String = GetString_to_LogIn3Val("Select Top(1) InfoImgPro,pwd,ISNULL(linkPro,'') As linkPro from TblServer Where server = '" & SrvAddress.Trim & "'")
+            'Dim g_3Val() As String = GetString_to_LogIn3Val("Select Top(1) InfoImgPro,pwd,ISNULL(linkPro,'') As linkPro from TblServer Where server = '" & SrvAddress.Trim & "'")
+            Dim g_3Val() As String = GetData3stringFromApi("http://150.95.89.109:8090/api/Splesh/GetInfoBanner/" & SrvAddress.Trim)
             Banner_Img = g_3Val(0)
             Dim pwd As String = g_3Val(1)
             Banner_Link = g_3Val(2)

@@ -1997,7 +1997,13 @@ Public Class UCPosReport
             End If
             'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
             'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
-            Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportPurchase")
+
+            'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportPurchase")
+            Dim Store As String = "All"
+
+            If cboStore.Text <> "" Then Store = cboStore.Text
+            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportPurchase/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+
             '        Dim dt As DataTable
             '        Dim imei_1 As String = ",'' as IMEI"
             '        Dim imei_2 As String = ""

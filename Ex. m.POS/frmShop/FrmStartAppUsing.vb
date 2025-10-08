@@ -9,7 +9,8 @@ Public Class FrmStartAppUsing
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        Success = sp_setAppStarting_String() 'lblStartDate.Text) 'ToString("yyyy-MM-dd"))
+        'Success = sp_setAppStarting_String() 'lblStartDate.Text) 'ToString("yyyy-MM-dd"))
+        Success = GetDataFromApi("http://150.95.89.109:8090/api/Shop/sp_setAppStarting_String/" & RegKey) 'lblStartDate.Text) 'ToString("yyyy-MM-dd"))
         Me.Close()
         'If result = 1 Then
         '    MessageBox.Show("Success: True")
