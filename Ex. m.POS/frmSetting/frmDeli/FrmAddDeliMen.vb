@@ -53,7 +53,7 @@ Public Class FrmAddDeliMen
 
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If AID.Text = "" Then
-                        Dim cAID As Integer = GetString_to_ID("Select  AID From TblDMenProfile Where MName = '" & txtName.Text & "' LIMT 1")
+                        Dim cAID As Integer = GetString_to_ID_off("Select  AID From TblDMenProfile Where MName = '" & txtName.Text & "' LIMT 1")
                         If cAID = 0 Then
                             sqLiteUpdate = sqLiteUpdate & "INSERT INTO TblDMenProfile (IDNo,MName,PhNo,Town,DAID) Values ('" &
                                txtIDNo.Text & "','" & txtName.Text & "','" & txtPhNo.Text & "','" & txtTown.Text & "','" & DAID.Text & "');"
