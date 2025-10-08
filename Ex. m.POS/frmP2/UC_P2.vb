@@ -772,7 +772,7 @@ Public Class UC_P2
     Private Function Chk_MMKCur() As Boolean
         'Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
         'Dim ChkAID As Integer = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
-        Dim ChkAID As Integer = GetDataFromApi("http://localhost:5244/api/Purchase/Chk_MMKCur/" & txtBCode.Text & "/" & LoginStore)
+        Dim ChkAID As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/Chk_MMKCur/" & txtBCode.Text & "/" & LoginStore)
 
         If ChkAID > 0 Then
             Return False
