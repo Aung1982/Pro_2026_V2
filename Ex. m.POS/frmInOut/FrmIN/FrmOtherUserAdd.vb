@@ -38,10 +38,10 @@ Public Class FrmOtherUserAdd
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     New_Old = responseDictnew("new_old")
                     If New_Old = 1 Then
-                        Dim cAID As Integer = GetString_to_ID("Select Top(1) AID from TblOProfile Where rKey = '" & RegKey & "' Order By AID DESC")
-                        If cAID > 0 Then
-                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblOProfile (AID,CName,PhNo,Address,isFixed) values ('" & cAID & " ','" &
-                            txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & FrmOtherUserList.isFixed & "');"
+                        Dim cAID As Integer = GetString_to_ID_off("Select  AID from TblOProfile Where CName = '" & txtName.Text & "' LIMIT 1")
+                        If cAID = 0 Then
+                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblOProfile (CName,PhNo,Address,isFixed) values ('" &
+                        txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & FrmOtherUserList.isFixed & "');"
                         End If
                     End If
                     If sqLiteUpdate <> "" Then

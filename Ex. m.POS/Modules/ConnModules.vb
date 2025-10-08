@@ -1032,21 +1032,21 @@ Module ConnModules
     '    End Try
     'End Function
 
-    Public Function GetString_to_Double(ByVal v1 As String) As Double
-        Try
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(v1, conn)
-            da.Fill(ds, "E")
-            If ds.Tables("E").Rows.Count > 0 Then
-                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-            Else
-                Return 0
-            End If
-        Catch ex As Exception
-            Return 0
-        End Try
-    End Function
+    'Public Function GetString_to_Double(ByVal v1 As String) As Double
+    '    Try
+    '        Dim ds As New DataSet
+    '        Dim da As SqlDataAdapter
+    '        da = New SqlDataAdapter(v1, conn)
+    '        da.Fill(ds, "E")
+    '        If ds.Tables("E").Rows.Count > 0 Then
+    '            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+    '        Else
+    '            Return 0
+    '        End If
+    '    Catch ex As Exception
+    '        Return 0
+    '    End Try
+    'End Function
 
 
 
