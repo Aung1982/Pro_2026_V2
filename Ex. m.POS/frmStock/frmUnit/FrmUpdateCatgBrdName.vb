@@ -74,6 +74,7 @@ Public Class FrmUpdateCatgBrdName
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("Std") = Std
+        jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/doStore_UpdateCatgBdrName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then

@@ -197,7 +197,7 @@ Module Global_Function
     Public p_Set_Paid As Integer = 0
     Public p_Set_Per As Integer = 0
     Public SqlCopyRun As Boolean = False
-    Public Oth_AccountNo() As String
+    'Public Oth_AccountNo() As String
     'Public Ctr_Section_AID As Integer = 0
     Public Selected_SalePerson As String
 
@@ -223,7 +223,7 @@ Module Global_Function
     Public x_RptPrinter As String = ""
     Public isStockAdjFinish As Boolean
     Public CashAccount_Table As DataTable
-
+    Public Oth_AccountNo_List As String = ""
     Public isAppInRealWorkflow As Boolean
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
@@ -261,19 +261,20 @@ Module Global_Function
         End Try
     End Function
     'Public Function UnUsedRe()
-    Public Function SqLiteUpdateStock(ByVal qry As String, ByVal tbl As String) As String 'TblStockUpd
-        Dim Rtn As String = ""
-        If qry <> "" Then
-            Dim Sv_StUpdSqLiteOth As String = qry.Replace("'", "£")
-            For t As Integer = 0 To Oth_AccountNo.Length - 1
-                If Oth_AccountNo(t) <> "" And Oth_AccountNo(t) <> RegAcNo Then
-                    Rtn = Rtn & "Insert Into " & tbl & " (Qry,AcNo,rKey) values (N'" & Sv_StUpdSqLiteOth & "',N'"
-                    Rtn = Rtn & Oth_AccountNo(t) & "','" & RegKey & "');"
-                End If
-            Next
-        End If
-        Return Rtn
-    End Function
+
+    'Public Function SqLiteUpdateStock(ByVal qry As String, ByVal tbl As String) As String 'TblStockUpd
+    '    Dim Rtn As String = ""
+    '    If qry <> "" Then
+    '        Dim Sv_StUpdSqLiteOth As String = qry.Replace("'", "£")
+    '        For t As Integer = 0 To Oth_AccountNo.Length - 1
+    '            If Oth_AccountNo(t) <> "" And Oth_AccountNo(t) <> RegAcNo Then
+    '                Rtn = Rtn & "Insert Into " & tbl & " (Qry,AcNo,rKey) values (N'" & Sv_StUpdSqLiteOth & "',N'"
+    '                Rtn = Rtn & Oth_AccountNo(t) & "','" & RegKey & "');"
+    '            End If
+    '        Next
+    '    End If
+    '    Return Rtn
+    'End Function
     'Public Function SqLiteUpdateStock(ByVal qry As String) As String
     '    Dim Rtn As String = ""
     '    If SrvCloud = "c" And qry <> "" Then

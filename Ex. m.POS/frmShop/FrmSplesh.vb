@@ -289,25 +289,25 @@ Public Class FrmSplesh
             MsgBox("Banner image download error. " & ex.Message)
         End Try
     End Sub
-    Private Sub LoadOffReg()
-        conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ";  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
-        If RegisterCheck() = True Then
-            'ReadHelp()
-            RegKey = ""
-            RegStd = False
-            Intr_Condi = False
-            SrvLogin = False
-            BandwidthUpdateTimer.Stop()
-            FrmLogin.Show()
-            Me.Width = 1
-            Me.Height = 1
-            Me.Visible = False
-            Me.ShowInTaskbar = False
-            Me.Hide()
-        Else
-            FrmRegOffline.ShowDialog()
-        End If
-    End Sub
+    'Private Sub LoadOffReg()
+    '    conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ";  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
+    '    If RegisterCheck() = True Then
+    '        'ReadHelp()
+    '        RegKey = ""
+    '        RegStd = False
+    '        Intr_Condi = False
+    '        SrvLogin = False
+    '        BandwidthUpdateTimer.Stop()
+    '        FrmLogin.Show()
+    '        Me.Width = 1
+    '        Me.Height = 1
+    '        Me.Visible = False
+    '        Me.ShowInTaskbar = False
+    '        Me.Hide()
+    '    Else
+    '        'FrmRegOffline.ShowDialog()
+    '    End If
+    'End Sub
 
     Private Sub FrmSplesh_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Try

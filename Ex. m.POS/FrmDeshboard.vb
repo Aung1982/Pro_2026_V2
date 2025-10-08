@@ -621,8 +621,8 @@ Public Class FrmDeshboard
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Logout/Close_ShopFunction", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     SetAppSetting_Off()
-
                     Me.Cursor = Cursors.Arrow
+                    End
                 End If
 
                 'If CreateTBL(Sq) = True Then
@@ -634,7 +634,7 @@ Public Class FrmDeshboard
                 '    End
                 'End If
             Else
-                Dim d2 As Integer = MessageBox.Show("Excellent POS မှထွက်မည် (Yes) or ကောင်တာမှထွက်မည် (No)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Dim d2 As Integer = MessageBox.Show("Excellent POS မှထွက်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     End
                 Else

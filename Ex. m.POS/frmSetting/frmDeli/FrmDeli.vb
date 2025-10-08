@@ -93,10 +93,7 @@ Public Class FrmDeli
                 jsonObjectnew("RegKey") = RegKey
                 jsonObjectnew("title") = DgvMen.CurrentRow.Cells(2).Value
                 jsonObjectnew("AID") = DgvMen.CurrentRow.Cells(5).Value
-
-
-
-
+                jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_DMen", jsonToSendnew)
 
@@ -117,7 +114,7 @@ Public Class FrmDeli
                 '                                DgvMen.CurrentRow.Cells(5).Value & "';", "TblStockUpd")
 
                 ''Dim Del As String = "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';"
-                ''Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
+                'Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
 
                 'If CreateTBL("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "' and rKey = '" & RegKey & "';" & log_) Then
                 '    CreateTBL_Off("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';")

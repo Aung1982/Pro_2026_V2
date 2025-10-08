@@ -51,7 +51,7 @@ Public Class FrmAddCustomer
             jsonObjectnew("cboDivision") = cboDivision.Text
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
-
+            jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
 
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Save_Customer", jsonToSendnew)

@@ -41,21 +41,14 @@ Public Class FrmAddDeliMen
             jsonObjectnew("txtName") = txtName.Text
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("txtPhNo") = txtPhNo.Text
-
             jsonObjectnew("txtIDNo") = txtIDNo.Text
-
-
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("txtTown") = txtTown.Text
-
-
-
+            jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Deli_Add", jsonToSendnew)
-
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
 

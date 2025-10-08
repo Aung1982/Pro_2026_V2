@@ -313,6 +313,7 @@ Public Class FrmConversionItem
         jsonObject("LoginDate") = LoginDate
         jsonObject("PurchasePrice") = txtPurchasePrice.Text
         jsonObject("cStd") = cStd
+        jsonObject("Oth_AccountNo_List") = Oth_AccountNo_List
         Dim orderList As New List(Of Dictionary(Of String, String))()
         For Each row As DataGridViewRow In DGVStock.Rows
             If Not row.IsNewRow Then
@@ -329,6 +330,7 @@ Public Class FrmConversionItem
         Next
 
         jsonObject("address") = JArray.FromObject(orderList)
+
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveItem", jsonToSend)
         If responseDict.ContainsKey("message") Then

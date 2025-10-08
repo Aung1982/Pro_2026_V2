@@ -18,8 +18,8 @@ Public Class Form1
         wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
         wDbName = KeyHide(DbName).Replace("/", "£")
 
-        Dim SrvC As String = "DATA SOURCE=" & SrvAddress & ",1433;Initial Catalog = " & DbName & ";User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=True;"
-        Dim SConn As New SqlConnection(SrvC)
+        'Dim SrvC As String = "DATA SOURCE=" & SrvAddress & ",1433;Initial Catalog = " & DbName & ";User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=True;"
+        'Dim SConn As New SqlConnection(SrvC)
         Dim isWork As Boolean = False
         Dim rCount As Integer = 0
         Dim iniLoad As Boolean = False
@@ -144,12 +144,13 @@ Public Class Form1
         Dim App_D() As String = g_.Split("£")
         Dim Store As String = App_D(0)
         sf_SrvPcPwd = App_D(1)
+
         Item_row_limit = ChangeNumber(App_D(2))
         BackgroundWorker2.RunWorkerAsync(Store)
     End Sub
     Private Function ChkOwner() As String
         Dim AA As String = Command()
-        Return AA ' "Main Store" '
+        Return AA ' "Main Store£2026@ProTesting£4500"
     End Function
 
     Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal pwd As String, ByVal rKey As String, ByVal store As String) As String

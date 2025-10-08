@@ -185,8 +185,8 @@ Public Class FrmOtherUserList
             If d2 = 6 Then
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
-
                 jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
