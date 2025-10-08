@@ -62,9 +62,9 @@ Public Class FrmAddCustomer
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If aid_ = 0 Then
-                        Dim cAID As Integer = GetString_to_ID("Select Top(1) AID from TblCProfile Where rKey = '" & RegKey & "' Order By AID DESC")
-                        If cAID > 0 Then
-                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblCProfile (AID,CName,PhNo,Address,OAmt,limitAmt,Town) values ('" & cAID & " ','" &
+                        Dim cAID As Integer = GetString_to_ID_off("Select AID from TblCProfile Where CName = '" & txtName.Text & "' LIMIT 1")
+                        If cAID = 0 Then
+                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblCProfile (CName,PhNo,Address,OAmt,limitAmt,Town) values ('" &
                             txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & SvAmt & "','" &
                             ChangeNumber(txtLAmt.Text) & "','" & cboTown.Text & "');"
                         End If
