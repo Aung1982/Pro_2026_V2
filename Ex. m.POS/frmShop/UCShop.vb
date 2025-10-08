@@ -63,7 +63,8 @@ Public Class UCShop
                 btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်, လက်ကျန် ရက် (" & Remain_d & " ရက်)"
                 If Remain_d <= 0 Then
                     MsgBox("လုပ်ငန်းစတင်လည်ပါတ်ရန် သတ်မှတ်ချိန်ပြည့်သွားပါသဖြင့် , Auto သတ်မှတ်ပါမည်။")
-                    Dim Success As Integer = sp_setAppStarting_String()
+                    'Dim Success As Integer = sp_setAppStarting_String()
+                    Dim Success As Integer = GetDataFromApi("http://localhost:5244/api/Shop/sp_setAppStarting_String/" & RegKey)
                     If Success = 1 Then
                         MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
                         btnStarting.Visible = False

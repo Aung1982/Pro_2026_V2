@@ -377,23 +377,23 @@ Module ConnModules
     '        Return Nothing
     '    End Try
     'End Function
-    Public Function sp_CashBookCAClosingDetails(ByVal st As String, ByVal spName As String) As DataTable
-        Try
-            Dim cmd As SqlCommand = New SqlCommand(spName, conn)
-            cmd.CommandType = CommandType.StoredProcedure
-            cmd.Parameters.AddWithValue("@rKey", RegKey)
-            cmd.Parameters.AddWithValue("@Store", If(st = "", DBNull.Value, st)) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
-            Dim da As New SqlDataAdapter(cmd)
-            Dim ds As New DataSet()
-            ' Fill dataset
-            da.Fill(ds)
-            ' Access the first table
-            Dim dt As DataTable = ds.Tables(0)
-            Return dt
-        Catch ex As Exception
-            Return Nothing
-        End Try
-    End Function
+    'Public Function sp_CashBookCAClosingDetails(ByVal st As String, ByVal spName As String) As DataTable
+    '    Try
+    '        Dim cmd As SqlCommand = New SqlCommand(spName, conn)
+    '        cmd.CommandType = CommandType.StoredProcedure
+    '        cmd.Parameters.AddWithValue("@rKey", RegKey)
+    '        cmd.Parameters.AddWithValue("@Store", If(st = "", DBNull.Value, st)) 'If(String.IsNullOrEmpty(st), DBNull.Value, st))
+    '        Dim da As New SqlDataAdapter(cmd)
+    '        Dim ds As New DataSet()
+    '        ' Fill dataset
+    '        da.Fill(ds)
+    '        ' Access the first table
+    '        Dim dt As DataTable = ds.Tables(0)
+    '        Return dt
+    '    Catch ex As Exception
+    '        Return Nothing
+    '    End Try
+    'End Function
     'Public Function sp_getCashAccountCashBankAmount() As DataTable
     '    Try
     '        Dim cmd As SqlCommand = New SqlCommand("sp_getCashAccountCashBankAmount", conn)
@@ -558,24 +558,24 @@ Module ConnModules
     '        Return Nothing
     '    End Try
     'End Function
-    Public Function sp_ReportSaleByVoucher_dt(ByVal sDt As String, ByVal eDt As String, ByVal AsgPara As String, ByVal AsgValue As String, ByVal st As String, ByVal spName As String) As DataTable
-        Try
-            Dim cmd As SqlCommand = New SqlCommand(spName, conn)
-            cmd.CommandType = CommandType.StoredProcedure
-            cmd.Parameters.AddWithValue("@SDate", sDt)
-            cmd.Parameters.AddWithValue("@EDate", eDt)
-            cmd.Parameters.AddWithValue("@rKey", RegKey)
-            If AsgPara <> "" Then cmd.Parameters.AddWithValue(AsgPara, AsgValue)
-            If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
-            Dim da As New SqlDataAdapter(cmd)
-            Dim ds As New DataSet()
-            da.Fill(ds)
-            Dim dt As DataTable = ds.Tables(0)
-            Return dt
-        Catch ex As Exception
-            Return Nothing
-        End Try
-    End Function
+    'Public Function sp_ReportSaleByVoucher_dt(ByVal sDt As String, ByVal eDt As String, ByVal AsgPara As String, ByVal AsgValue As String, ByVal st As String, ByVal spName As String) As DataTable
+    '    Try
+    '        Dim cmd As SqlCommand = New SqlCommand(spName, conn)
+    '        cmd.CommandType = CommandType.StoredProcedure
+    '        cmd.Parameters.AddWithValue("@SDate", sDt)
+    '        cmd.Parameters.AddWithValue("@EDate", eDt)
+    '        cmd.Parameters.AddWithValue("@rKey", RegKey)
+    '        If AsgPara <> "" Then cmd.Parameters.AddWithValue(AsgPara, AsgValue)
+    '        If st <> "" Then cmd.Parameters.AddWithValue("@Store", st)
+    '        Dim da As New SqlDataAdapter(cmd)
+    '        Dim ds As New DataSet()
+    '        da.Fill(ds)
+    '        Dim dt As DataTable = ds.Tables(0)
+    '        Return dt
+    '    Catch ex As Exception
+    '        Return Nothing
+    '    End Try
+    'End Function
     'Public Function sp_ReportExpired_dt(ByVal AsgValue As String, ByVal st As String) As DataTable
     '    Try
     '        Dim cmd As SqlCommand = New SqlCommand("sp_ReportExpired", conn)
@@ -630,24 +630,24 @@ Module ConnModules
     '        Return Nothing
     '    End Try
     'End Function
-    Public Function sp_setAppStarting_String() As Integer
-        Try
-            Dim cmd As New SqlCommand("sp_setAppStarting", conn)
-            cmd.CommandType = CommandType.StoredProcedure
-            cmd.Parameters.AddWithValue("@rKey", RegKey)
-            'cmd.Parameters.AddWithValue("@oDate", sDt)
-            ' Return Value parameter
-            Dim returnParam As New SqlParameter()
-            returnParam.Direction = ParameterDirection.ReturnValue
-            cmd.Parameters.Add(returnParam)
-            conn.Open()
-            cmd.ExecuteNonQuery()
-            Dim result As Integer = Convert.ToInt32(returnParam.Value)
-            Return result
-        Catch ex As Exception
-            Return 0
-        End Try
-    End Function
+    'Public Function sp_setAppStarting_String() As Integer
+    '    Try
+    '        Dim cmd As New SqlCommand("sp_setAppStarting", conn)
+    '        cmd.CommandType = CommandType.StoredProcedure
+    '        cmd.Parameters.AddWithValue("@rKey", RegKey)
+    '        'cmd.Parameters.AddWithValue("@oDate", sDt)
+    '        ' Return Value parameter
+    '        Dim returnParam As New SqlParameter()
+    '        returnParam.Direction = ParameterDirection.ReturnValue
+    '        cmd.Parameters.Add(returnParam)
+    '        conn.Open()
+    '        cmd.ExecuteNonQuery()
+    '        Dim result As Integer = Convert.ToInt32(returnParam.Value)
+    '        Return result
+    '    Catch ex As Exception
+    '        Return 0
+    '    End Try
+    'End Function
 
     'Public Function sp_DeleteConversionItem_dt(ByVal bCode As String, ByVal Store As String, ByVal Usr As String, ByVal isConv As Integer, ByVal stkName As String) As String
     '    Try
@@ -963,74 +963,74 @@ Module ConnModules
     '    End Try
     'End Function
 
-    Public Function GetString_to_LogIn3Val(ByVal v1 As String) As Array
-        Dim Rtn() As String
-        ReDim Rtn(2)
-        Try
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(v1, LoginConn)
-            da.Fill(ds, "E")
-            If ds.Tables("E").Rows.Count > 0 Then
-                Rtn(0) = ds.Tables("E").Rows(0).Item(0)
-                Rtn(1) = ds.Tables("E").Rows(0).Item(1)
-                Rtn(2) = ds.Tables("E").Rows(0).Item(2)
-                Return Rtn
-            Else
-                Rtn(0) = 0
-                Rtn(1) = 0
-                Rtn(2) = 0
-                Return Rtn
-            End If
-        Catch ex As Exception
-            Rtn(0) = 0
-            Rtn(1) = 0
-            Rtn(2) = 0
-            Return Rtn
-        End Try
+    'Public Function GetString_to_LogIn3Val(ByVal v1 As String) As Array
+    '    Dim Rtn() As String
+    '    ReDim Rtn(2)
+    '    Try
+    '        Dim ds As New DataSet
+    '        Dim da As SqlDataAdapter
+    '        da = New SqlDataAdapter(v1, LoginConn)
+    '        da.Fill(ds, "E")
+    '        If ds.Tables("E").Rows.Count > 0 Then
+    '            Rtn(0) = ds.Tables("E").Rows(0).Item(0)
+    '            Rtn(1) = ds.Tables("E").Rows(0).Item(1)
+    '            Rtn(2) = ds.Tables("E").Rows(0).Item(2)
+    '            Return Rtn
+    '        Else
+    '            Rtn(0) = 0
+    '            Rtn(1) = 0
+    '            Rtn(2) = 0
+    '            Return Rtn
+    '        End If
+    '    Catch ex As Exception
+    '        Rtn(0) = 0
+    '        Rtn(1) = 0
+    '        Rtn(2) = 0
+    '        Return Rtn
+    '    End Try
 
-    End Function
+    'End Function
 
-    Public Function GetID_to_String(ByVal v1 As String) As String
-        Try
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(v1, conn)
-            da.Fill(ds, "E")
-            If ds.Tables("E").Rows.Count > 0 Then
-                Return ds.Tables("E").Rows(0).Item(0).ToString
-            Else
-                Return ""
-            End If
-        Catch ex As Exception
-            Return ""
-        End Try
-    End Function
+    'Public Function GetID_to_String(ByVal v1 As String) As String
+    '    Try
+    '        Dim ds As New DataSet
+    '        Dim da As SqlDataAdapter
+    '        da = New SqlDataAdapter(v1, conn)
+    '        da.Fill(ds, "E")
+    '        If ds.Tables("E").Rows.Count > 0 Then
+    '            Return ds.Tables("E").Rows(0).Item(0).ToString
+    '        Else
+    '            Return ""
+    '        End If
+    '    Catch ex As Exception
+    '        Return ""
+    '    End Try
+    'End Function
 
 
-    Public Function GetString_to_Double2Val(ByVal v1 As String) As Array
-        Dim Rtn() As Double
-        ReDim Rtn(1)
-        Try
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(v1, conn)
-            da.Fill(ds, "E")
-            If ds.Tables("E").Rows.Count > 0 Then
-                Rtn(0) = ds.Tables("E").Rows(0).Item(0)
-                Rtn(1) = ds.Tables("E").Rows(0).Item(1)
-                Return Rtn
-            Else
-                Rtn(0) = 0
-                Rtn(1) = 0
-                Return Rtn
-            End If
-        Catch ex As Exception
-            Rtn(0) = 0
-            Rtn(1) = 0
-            Return Rtn
-        End Try
-    End Function
+    'Public Function GetString_to_Double2Val(ByVal v1 As String) As Array
+    '    Dim Rtn() As Double
+    '    ReDim Rtn(1)
+    '    Try
+    '        Dim ds As New DataSet
+    '        Dim da As SqlDataAdapter
+    '        da = New SqlDataAdapter(v1, conn)
+    '        da.Fill(ds, "E")
+    '        If ds.Tables("E").Rows.Count > 0 Then
+    '            Rtn(0) = ds.Tables("E").Rows(0).Item(0)
+    '            Rtn(1) = ds.Tables("E").Rows(0).Item(1)
+    '            Return Rtn
+    '        Else
+    '            Rtn(0) = 0
+    '            Rtn(1) = 0
+    '            Return Rtn
+    '        End If
+    '    Catch ex As Exception
+    '        Rtn(0) = 0
+    '        Rtn(1) = 0
+    '        Return Rtn
+    '    End Try
+    'End Function
 
     Public Function GetString_to_Double(ByVal v1 As String) As Double
         Try

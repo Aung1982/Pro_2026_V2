@@ -565,27 +565,27 @@ Public Class UCCashBook
         '           End If
         '   End Select
     End Sub
-    Public Sub clickCloseAC()
-        Try
-            Me.Cursor = Cursors.WaitCursor
-            Dim dt As DataTable = sp_CashBookCAClosingDetails(cboStore.Text, "sp_CashBookCAClosingDetails")
-            With DgvRow
-                .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 3
-                    .Columns(0).DataPropertyName = "VNo"
-                    .Columns(1).DataPropertyName = "Amt"
-                    .Columns(2).DataPropertyName = "Amt_b"
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
+    'Public Sub clickCloseAC()
+    '    Try
+    '        Me.Cursor = Cursors.WaitCursor
+    '        Dim dt As DataTable = sp_CashBookCAClosingDetails(cboStore.Text, "sp_CashBookCAClosingDetails")
+    '        With DgvRow
+    '            .DataSource = Nothing
+    '            If dt.Rows().Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 3
+    '                .Columns(0).DataPropertyName = "VNo"
+    '                .Columns(1).DataPropertyName = "Amt"
+    '                .Columns(2).DataPropertyName = "Amt_b"
+    '                .DataSource = dt
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '            End If
+    '        End With
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
 
 End Class

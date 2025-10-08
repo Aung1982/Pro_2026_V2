@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
+Imports System.Security.Cryptography
 Imports Newtonsoft.Json.Linq
 
 Public Class UC_P2
@@ -769,8 +770,10 @@ Public Class UC_P2
         End If
     End Sub
     Private Function Chk_MMKCur() As Boolean
-        Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
-        Dim ChkAID As Integer = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
+        'Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
+        'Dim ChkAID As Integer = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
+        Dim ChkAID As Integer = GetDataFromApi("http://localhost:5244/api/Purchase/Chk_MMKCur/" & txtBCode.Text & "/" & LoginStore)
+
         If ChkAID > 0 Then
             Return False
         Else
@@ -1035,7 +1038,7 @@ Public Class UC_P2
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select Barcode,StockName,Catg,Store" & q_ & " From TblStock Where " & v1 & " LIMIT 100", con_off)
-                da.Fill(ds, "A")
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                     DataGridView2.Rows.Add()
@@ -1183,8 +1186,8 @@ Public Class UC_P2
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
             Dim strQuery As String = " UPPER(Barcode) = UPPER('" & txtBCode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
-                da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery & " LIMIT 1", con_off)
-                da.Fill(ds, "A")
+            da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery & " LIMIT 1", con_off)
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 With ds.Tables("A").Rows(0)
                     If .Item("CrStd") > 0 And SelectedCurrency = "" Then
@@ -1243,11 +1246,15 @@ Public Class UC_P2
                             .Rows(3).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu4Price3")
                         End With
                     End If
-                    If SelectedCurrency <> "" Then
-                        txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                    Else
-                        txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                    End If
+                    Dim SCurrency As String = "All"
+                    If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
+
+                    'txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
+                    txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://150.95.89.109:8090/api/Purchase/CurrencyPrice/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency)), 2).ToString()
+
+                    'Else
+                    '    txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
+                    'End If
                     ItSelected = True
                     _PUnit = .Item("UName")
                     _SUnit = .Item("sUName")
@@ -1371,7 +1378,7 @@ Public Class UC_P2
         Dim qry As String = "Select SName,PhNo,Address" &
                 " from TblSProfile Where AID = '" & CustID & "' LIMIT 1"
         Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter(qry, con_off)
+        da = New SQLiteDataAdapter(qry, con_off)
             da.Fill(ds, "E")
         If ds.Tables("E").Rows.Count > 0 Then
             rtn(0) = ds.Tables("E").Rows(0).Item("PhNo").ToString

@@ -145,7 +145,8 @@ Public Class FrmSupplierOutPaidByVr
                     .txtVr.Text = DGVVr.CurrentRow.Cells(2).Value
                     .txtSDt.Text = DGVVr.CurrentRow.Cells(1).Value
                     .CAID.Text = CAID_
-                    Dim Name_ As String = GetID_to_String("Select Top(1) SName from TblSProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
+                    'Dim Name_ As String = GetID_to_String("Select Top(1) SName from TblSProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
+                    Dim Name_ As String = GetDataFromApi("http://150.95.89.109:8090/api/Cash/SupplierEditByVr_Name/" & RegKey & "/" & CAID_)
                     If Name_ <> "" Then
                         .txtCName.Text = Name_
                     Else
