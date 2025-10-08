@@ -275,7 +275,8 @@ Public Class FrmDeshboard
         '    loadNitification()
         'End If
         If Std_Currency <> "" Then
-            Dim c() As String = GetString_to_Double2Val("Select Top(1) Amt,AID From TblCurrency Order by AID DESC")
+            'Dim c() As String = GetString_to_Double2Val("Select Top(1) Amt,AID From TblCurrency Order by AID DESC")
+            Dim c() As String = GetData2valFromApi("http://150.95.89.109:8090/api/Shop/FrmDeshboardCurrency/")
             Currency_Rate = c(0) ' GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
             Currency_AID = c(1) 'GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
         End If

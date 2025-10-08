@@ -399,7 +399,38 @@ Module Mod_WebApi
     '    End Using
     'End Function
 
+    Public Function GetData3stringFromApi(ByVal url As String) As String()
+        Dim responseText As String = String.Empty
+        Dim result() As String = {"0", "0", "0"} ' default return
 
+        Try
+            ' Create a web request
+            Dim request As WebRequest = WebRequest.Create(url)
+            request.Method = "GET"
+            request.Timeout = 30000 ' 30 seconds timeout
+
+            ' Get response from server
+            Using response As WebResponse = request.GetResponse()
+                Using dataStream As Stream = response.GetResponseStream()
+                    Using reader As New StreamReader(dataStream)
+                        responseText = reader.ReadToEnd()
+                    End Using
+                End Using
+            End Using
+
+            ' Deserialize JSON response into string array
+            result = JsonConvert.DeserializeObject(Of String())(responseText)
+
+        Catch ex As WebException
+            ' On network error, return default {"0","0","0"}
+            result = {"0", "0", "0"}
+        Catch ex As Exception
+            ' On other error, return default {"0","0","0"}
+            result = {"0", "0", "0"}
+        End Try
+
+        Return result
+    End Function
     Public Function GetDataFromApi(ByVal mPosCode As String) As String
 
         Dim responseText As String = String.Empty

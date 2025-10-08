@@ -391,9 +391,10 @@ Public Class FrmOtherOut
         ' out - in
         ' - ပေးရန်ရှိ
         ' + ရရန်ရှိ
-        Dim Q As String = "(Select Sum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
-        Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
-        Dim Amt As Double = GetString_to_Double(qry)
+        'Dim Q As String = "(Select Sum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
+        'Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
+        'Dim Amt As Double = GetString_to_Double(qry)
+        Dim Amt As Double = GetDataFromApi("http://150.95.89.109:8090/api/Cash/CalculateB/" & RegKey & "/" & OAID)
         If Amt > 0 Then
             txtAmtIn.Text = Tp(Amt)
             Label6.Text = "စုစုပေါင်းရရန်ကျန်"
