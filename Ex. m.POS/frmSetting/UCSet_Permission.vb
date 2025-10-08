@@ -1,8 +1,8 @@
-﻿Imports System.Data.SqlClient
+﻿
 Public Class UCSet_Permission
     Public Shared U As UCSet_Permission
     Public Shared Dgv_Acc As DataGridView
-    Dim img_entr As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\enter_img.png")
+
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -120,10 +120,10 @@ Public Class UCSet_Permission
             If Qty > 0 Then
                 Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
-                    If CreateTBL("Delete From TblLogin Where AID = '" & Qty & "' and rKey = '" & RegKey & "'") = True Then
-                        DgvAcc.Rows.Remove(DgvAcc.CurrentRow)
-                        MsgBox("Delete Complete!")
-                    End If
+                    'If CreateTBL("Delete From TblLogin Where AID = '" & Qty & "' and rKey = '" & RegKey & "'") = True Then
+                    '    DgvAcc.Rows.Remove(DgvAcc.CurrentRow)
+                    '    MsgBox("Delete Complete!")
+                    'End If
                 End If
             End If
         Catch ex As Exception
@@ -193,83 +193,83 @@ Public Class UCSet_Permission
 
     Public Sub loadUper()
         Try
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            Dim ad As String = "p_SC_IO,pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
-            ad = ad & "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,pb_SP_S_Prt"
-            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,AID,UserName,PWD,LoginType,Mac,LogInStd,rKey,"
-            Sq_ = Sq_ & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,"
-            Sq_ = Sq_ & "p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,"
-            Sq_ = Sq_ & "p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,p_Setting,ps_rePrint,ps_EdSale," & ad & " from TblLogin Where rKey = '" & RegKey & "' Order By AID"
-            da = New SqlDataAdapter(Sq_, conn)
-            da.Fill(ds, "E")
-            With DgvAcc
-                .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 49
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "UserName"
-                    .Columns(2).DataPropertyName = "PWD"
-                    .Columns(3).DataPropertyName = "LoginType"
-                    .Columns(4).DataPropertyName = "LogInStd"
-                    .Columns(5).DataPropertyName = "AID"
-                    'p_Sale,ps_Sale,ps_Draft,ps_Transfer,
-                    .Columns(6).DataPropertyName = "p_Sale"
-                    .Columns(7).DataPropertyName = "ps_Sale"
-                    .Columns(8).DataPropertyName = "ps_Draft"
-                    .Columns(9).DataPropertyName = "ps_Transfer"
-                    'p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,
-                    .Columns(10).DataPropertyName = "p_Purchase"
-                    .Columns(11).DataPropertyName = "pp_Purchase"
-                    .Columns(12).DataPropertyName = "pp_Draft"
-                    .Columns(13).DataPropertyName = "pp_Supplier"
-                    'p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,
-                    .Columns(14).DataPropertyName = "p_Return"
-                    .Columns(15).DataPropertyName = "pr_Sale"
-                    .Columns(16).DataPropertyName = "pr_Purchase"
-                    .Columns(17).DataPropertyName = "pr_Edit"
-                    .Columns(18).DataPropertyName = "pr_Record"
-                    'p_InOut,pio_In,pio_Out,pio_Fix,
-                    .Columns(19).DataPropertyName = "p_InOut"
-                    .Columns(20).DataPropertyName = "pio_In"
-                    .Columns(21).DataPropertyName = "pio_Out"
-                    .Columns(22).DataPropertyName = "pio_Fix"
-                    'p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,
-                    .Columns(23).DataPropertyName = "p_Balance"
-                    .Columns(24).DataPropertyName = "pb_SP"
-                    .Columns(25).DataPropertyName = "pb_CS"
-                    .Columns(26).DataPropertyName = "pb_IO"
-                    .Columns(27).DataPropertyName = "pb_PL"
-                    'p_Setting
-                    .Columns(28).DataPropertyName = "p_Setting"
-                    'ps_rePrint
-                    .Columns(29).DataPropertyName = "ps_rePrint"
-                    .Columns(30).DataPropertyName = "ps_EdSale"
-                    .Columns(31).DataPropertyName = "pb_SP_S"
-                    .Columns(32).DataPropertyName = "pb_SP_P"
-                    .Columns(33).DataPropertyName = "pb_SP_St"
-                    .Columns(34).DataPropertyName = "pb_CS_C"
-                    .Columns(35).DataPropertyName = "pb_CS_S"
-                    .Columns(36).DataPropertyName = "pb_IO_In"
-                    .Columns(37).DataPropertyName = "pb_IO_Out"
-                    .Columns(38).DataPropertyName = "pb_PL_PL"
-                    .Columns(39).DataPropertyName = "pb_PL_BL"
-                    .Columns(40).DataPropertyName = "p_Set_Info"
-                    .Columns(41).DataPropertyName = "p_Set_Ac"
-                    .Columns(42).DataPropertyName = "p_Set_Add"
-                    .Columns(43).DataPropertyName = "p_Set_Ptr"
-                    .Columns(44).DataPropertyName = "p_Set_Log"
-                    .Columns(45).DataPropertyName = "p_Set_Paid"
-                    .Columns(46).DataPropertyName = "p_Set_Per"
-                    .Columns(47).DataPropertyName = "p_SC_IO"
-                    .Columns(48).DataPropertyName = "pb_SP_S_Prt"
-                    .DataSource = ds.Tables("E")
-                    For i As Integer = 31 To 48
-                        .Columns(i).Visible = False
-                    Next
-                End If
-            End With
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'Dim ad As String = "p_SC_IO,pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
+            'ad = ad & "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,pb_SP_S_Prt"
+            'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,AID,UserName,PWD,LoginType,Mac,LogInStd,rKey,"
+            'Sq_ = Sq_ & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,"
+            'Sq_ = Sq_ & "p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,"
+            'Sq_ = Sq_ & "p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,p_Setting,ps_rePrint,ps_EdSale," & ad & " from TblLogin Where rKey = '" & RegKey & "' Order By AID"
+            'da = New SqlDataAdapter(Sq_, conn)
+            'da.Fill(ds, "E")
+            'With DgvAcc
+            '    .DataSource = Nothing
+            '    If ds.Tables("E").Rows().Count > 0 Then
+            '        .AutoGenerateColumns = False
+            '        .ColumnCount = 49
+            '        .Columns(0).DataPropertyName = "Row"
+            '        .Columns(1).DataPropertyName = "UserName"
+            '        .Columns(2).DataPropertyName = "PWD"
+            '        .Columns(3).DataPropertyName = "LoginType"
+            '        .Columns(4).DataPropertyName = "LogInStd"
+            '        .Columns(5).DataPropertyName = "AID"
+            '        'p_Sale,ps_Sale,ps_Draft,ps_Transfer,
+            '        .Columns(6).DataPropertyName = "p_Sale"
+            '        .Columns(7).DataPropertyName = "ps_Sale"
+            '        .Columns(8).DataPropertyName = "ps_Draft"
+            '        .Columns(9).DataPropertyName = "ps_Transfer"
+            '        'p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,
+            '        .Columns(10).DataPropertyName = "p_Purchase"
+            '        .Columns(11).DataPropertyName = "pp_Purchase"
+            '        .Columns(12).DataPropertyName = "pp_Draft"
+            '        .Columns(13).DataPropertyName = "pp_Supplier"
+            '        'p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,
+            '        .Columns(14).DataPropertyName = "p_Return"
+            '        .Columns(15).DataPropertyName = "pr_Sale"
+            '        .Columns(16).DataPropertyName = "pr_Purchase"
+            '        .Columns(17).DataPropertyName = "pr_Edit"
+            '        .Columns(18).DataPropertyName = "pr_Record"
+            '        'p_InOut,pio_In,pio_Out,pio_Fix,
+            '        .Columns(19).DataPropertyName = "p_InOut"
+            '        .Columns(20).DataPropertyName = "pio_In"
+            '        .Columns(21).DataPropertyName = "pio_Out"
+            '        .Columns(22).DataPropertyName = "pio_Fix"
+            '        'p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,
+            '        .Columns(23).DataPropertyName = "p_Balance"
+            '        .Columns(24).DataPropertyName = "pb_SP"
+            '        .Columns(25).DataPropertyName = "pb_CS"
+            '        .Columns(26).DataPropertyName = "pb_IO"
+            '        .Columns(27).DataPropertyName = "pb_PL"
+            '        'p_Setting
+            '        .Columns(28).DataPropertyName = "p_Setting"
+            '        'ps_rePrint
+            '        .Columns(29).DataPropertyName = "ps_rePrint"
+            '        .Columns(30).DataPropertyName = "ps_EdSale"
+            '        .Columns(31).DataPropertyName = "pb_SP_S"
+            '        .Columns(32).DataPropertyName = "pb_SP_P"
+            '        .Columns(33).DataPropertyName = "pb_SP_St"
+            '        .Columns(34).DataPropertyName = "pb_CS_C"
+            '        .Columns(35).DataPropertyName = "pb_CS_S"
+            '        .Columns(36).DataPropertyName = "pb_IO_In"
+            '        .Columns(37).DataPropertyName = "pb_IO_Out"
+            '        .Columns(38).DataPropertyName = "pb_PL_PL"
+            '        .Columns(39).DataPropertyName = "pb_PL_BL"
+            '        .Columns(40).DataPropertyName = "p_Set_Info"
+            '        .Columns(41).DataPropertyName = "p_Set_Ac"
+            '        .Columns(42).DataPropertyName = "p_Set_Add"
+            '        .Columns(43).DataPropertyName = "p_Set_Ptr"
+            '        .Columns(44).DataPropertyName = "p_Set_Log"
+            '        .Columns(45).DataPropertyName = "p_Set_Paid"
+            '        .Columns(46).DataPropertyName = "p_Set_Per"
+            '        .Columns(47).DataPropertyName = "p_SC_IO"
+            '        .Columns(48).DataPropertyName = "pb_SP_S_Prt"
+            '        .DataSource = ds.Tables("E")
+            '        For i As Integer = 31 To 48
+            '            .Columns(i).Visible = False
+            '        Next
+            '    End If
+            'End With
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
@@ -342,12 +342,12 @@ Public Class UCSet_Permission
             M_ = M_ & "',p_SC_IO = '" & ChkSCInOut.CheckState & "',pb_SP_S_Prt = '" & chkB_SP_S_Prt.CheckState & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
         End If
         If M_ <> "" Then
-            If CreateTBL(M_) = True Then
-                loadUper()
-                txtClrs()
-            Else
-                MsgBox("Fail!")
-            End If
+            'If CreateTBL(M_) = True Then
+            '    loadUper()
+            '    txtClrs()
+            'Else
+            '    MsgBox("Fail!")
+            'End If
         End If
     End Sub
     Private Sub ChkSale_CheckedChanged(sender As Object, e As EventArgs) Handles ChkSale.CheckedChanged
@@ -391,11 +391,6 @@ Public Class UCSet_Permission
     End Sub
     Private Sub UCSet_Permission_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DgvAcc)
-        Button4.BackgroundImage = img_entr
     End Sub
-
-    'Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-    '    If l_SetPerm <> "" Then NavigateWebURL(l_SetPerm, l_Browser)
-    'End Sub
 
 End Class

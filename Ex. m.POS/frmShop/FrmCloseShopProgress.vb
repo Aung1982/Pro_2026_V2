@@ -1,7 +1,6 @@
 ﻿Public Class FrmCloseShopProgress
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
-        'UpdCurrentStock_dt()
-        'Dim Amt As Double = GetDataFromApi("http://150.95.89.109:8090/api/Cash/CalculateB/" & RegKey & "/" & OAID)
+
         Dim bcode As String = "All"
         Dim imei As Integer = 0
         If is_ImeiUsed Then imei = 1

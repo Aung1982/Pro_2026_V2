@@ -46,7 +46,6 @@
     '                "(SName,PhNo,Address,OAmt,FAmt,rKey,Remark,Town,isConsign,Division) values (N'" &
     '            txtName.Text & "',N'" & txtPhNo.Text & "',N'" & txtAddress.Text & "',N'" & PAmt & "','" & YAmt & "','" &
     '                RegKey & "',N'" & txtRemark.Text & "',N'" & cboTown.Text & "','" & isConsig & "',N'" & cboDivision.Text & "') End;"
-
     '            'Dim sLite As String = "INSERT INTO TblSProfile " 'ထပ်ရေးရန်
     '        Else
     '            If txtOrgName.Text <> txtName.Text Then
@@ -177,5 +176,9 @@
         Catch ex As Exception
             MsgBox("Message: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
     End Sub
 End Class

@@ -25,6 +25,7 @@ Public Class FrmAddCustomer
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         cboTown.Text = UnUsedRemove(cboTown.Text)
         cboDivision.Text = UnUsedRemove(cboDivision.Text)
+        Dim aid_ As Integer = ChangeNumber(AID.Text)
 
         If txtName.Text <> "" Then
             Dim PAmt As Double = ChangeNumber(txtPayAmt.Text)
@@ -38,7 +39,7 @@ Public Class FrmAddCustomer
             Dim sqLiteUpdate As String = ""
             Dim M_ As String = ""
             Dim jsonObjectnew As New JObject()
-            jsonObjectnew("AID") = AID.Text
+            jsonObjectnew("AID") = aid_ 'AID.Text
             jsonObjectnew("txtName") = txtName.Text
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("txtPhNo") = txtPhNo.Text
@@ -60,9 +61,16 @@ Public Class FrmAddCustomer
 
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
+                    If aid_ = 0 Then
+                        Dim cAID As Integer = GetString_to_ID("Select Top(1) AID from TblCProfile Where rKey = '" & RegKey & "' Order By AID DESC")
+                        If cAID > 0 Then
+                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblCProfile (AID,CName,PhNo,Address,OAmt,limitAmt,Town) values ('" & cAID & " ','" &
+                            txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & SvAmt & "','" &
+                            ChangeNumber(txtLAmt.Text) & "','" & cboTown.Text & "');"
+                        End If
+                    End If
                     If sqLiteUpdate <> "" Then
                         CreateTBL_Off(sqLiteUpdate)
-
                     End If
                 End If
                 MsgBox(responseDictnew("message").ToString)
@@ -70,74 +78,75 @@ Public Class FrmAddCustomer
                 txtClrs()
                 Me.Close()
             End If
-            '        If AID.Text = "" Then
-            '            Dim ChkName As Integer = GetString_to_ID("Select Top(1) AID From TblCProfile Where CName = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
-            '            If ChkName > 0 Then
-            '                MsgBox("နာမည်တူရှိနေပါသည် အခြားအမည်း ထည့်ပါ။")
-            '                txtName.Focus()
-            '                Exit Sub
-            '            End If
-            '            New_Old = 1
-            '            M_ = M_ & "IF NOT EXISTS (SELECT Top(1) CName FROM TblCProfile" & " WHERE CName = N'" & txtName.Text & "' AND rKey= '" & RegKey &
-            '                "') BEGIN INSERT INTO TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt,Town,Division) values (N'"
-            '            M_ = M_ & txtName.Text & "',N'" & txtPhNo.Text & "',N'" & txtAddress.Text & "',N'" &
-            '                SvAmt & "','" & RegKey & "',N'" & txtRemark.Text & "','" & ChangeNumber(txtLAmt.Text) & "',N'" & cboTown.Text & "',N'" & cboDivision.Text & "') End;"
-            '        Else
-            '            If txtOrgName.Text <> txtName.Text Then
-            '                Dim ChkName As Integer = GetString_to_ID("Select Top(1) AID From TblCProfile Where CName = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
-            '                If ChkName > 0 Then
-            '                    MsgBox("နာမည်တူရှိနေပါသည် အခြားအမည်း ထည့်ပါ။")
-            '                    txtName.Focus()
-            '                    Exit Sub
-            '                End If
-            '                New_Old = 0
-            '                M_ = M_ & "Update TblCProfile Set CName = N'" & txtName.Text & "',PhNo = N'" &
-            '                    txtPhNo.Text & "',Address = N'" & txtAddress.Text & "',OAmt = '" & SvAmt &
-            '                    "',Remark = N'" & txtRemark.Text & "',limitAmt = '" & ChangeNumber(txtLAmt.Text) &
-            '                    "',Town = N'" & cboTown.Text & "',Division = N'" & cboDivision.Text & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
-
-            '                sqLiteUpdate = "Update TblCProfile Set CName = '" & txtName.Text & "',PhNo = '" & txtPhNo.Text & "',Address = '" &
-            ' txtAddress.Text & "',OAmt = '" & SvAmt & "',Remark = '" & txtRemark.Text & "',limitAmt = '" & ChangeNumber(txtLAmt.Text) &
-            '"',Town = '" & cboTown.Text & "' Where AID = '" & AID.Text & "';"
-            '            Else
-            '                M_ = M_ & "Update TblCProfile Set PhNo = N'" & txtPhNo.Text & "',Address = N'" &
-            '                    txtAddress.Text & "',OAmt = '" & SvAmt & "',Remark = N'" & txtRemark.Text &
-            '                    "',limitAmt = '" & ChangeNumber(txtLAmt.Text) & "',Town = N'" & cboTown.Text & "',Division = N'" & cboDivision.Text & "' Where AID = '" & AID.Text &
-            '                    "' and rKey = '" & RegKey & "';"
-
-            '                sqLiteUpdate = "Update TblCProfile Set PhNo = '" & txtPhNo.Text & "',Address = '" & txtAddress.Text & "',OAmt = '" & SvAmt &
-            '        "',Remark = '" & txtRemark.Text & "',limitAmt = '" & ChangeNumber(txtLAmt.Text) & "',Town = '" & cboTown.Text & "' Where AID = '" & AID.Text & "';"
-            '            End If
-            '            M_ = M_ & SqLiteUpdateStock("Customer©" & AID.Text, "TblStockUpd")
-            '        End If
-            '        'If New_Old = 1 Then M_ = M_ & SqLiteUpdateStock("Customer©0", "TblStockUpd")
-            '        If CreateTBL(M_) = True Then
-
-            '            If sqLiteUpdate <> "" Then
-            '                CreateTBL_Off(sqLiteUpdate)
-            '            Else
-            '                If AID.Text = "" Then
-            '                    Dim sqLiteInsert As String = ""
-            '                    Dim cAID As Integer = GetString_to_ID("Select Top(1) AID from TblCProfile Where rKey = '" & RegKey & "' Order By AID DESC")
-            '                    If cAID > 0 Then
-            '                        sqLiteInsert = "INSERT INTO  TblCProfile (AID,CName,PhNo,Address,OAmt,limitAmt,Town) values ('" & cAID & " ','" &
-            '                        txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & SvAmt & "','" &
-            '                        ChangeNumber(txtLAmt.Text) & "','" & cboTown.Text & "');"
-            '                    End If
-            '                    If sqLiteInsert <> "" Then
-            '                        CreateTBL_Off(sqLiteInsert)
-            '                        Dim oth_ As String = SqLiteUpdateStock("Customer©" & cAID & "©" & sqLiteInsert, "TblStockUpd")
-            '                        If oth_ <> "" Then CreateTBL(oth_)
-            '                    End If
-            '                End If
-            '            End If
-
-            '            txtName.Enabled = True
-            '            txtClrs()
-            '            Me.Close()
-            '        End If
         End If
     End Sub
+    '        If AID.Text = "" Then
+    '            Dim ChkName As Integer = GetString_to_ID("Select Top(1) AID From TblCProfile Where CName = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
+    '            If ChkName > 0 Then
+    '                MsgBox("နာမည်တူရှိနေပါသည် အခြားအမည်း ထည့်ပါ။")
+    '                txtName.Focus()
+    '                Exit Sub
+    '            End If
+    '            New_Old = 1
+    '            M_ = M_ & "IF NOT EXISTS (SELECT Top(1) CName FROM TblCProfile" & " WHERE CName = N'" & txtName.Text & "' AND rKey= '" & RegKey &
+    '                "') BEGIN INSERT INTO TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt,Town,Division) values (N'"
+    '            M_ = M_ & txtName.Text & "',N'" & txtPhNo.Text & "',N'" & txtAddress.Text & "',N'" &
+    '                SvAmt & "','" & RegKey & "',N'" & txtRemark.Text & "','" & ChangeNumber(txtLAmt.Text) & "',N'" & cboTown.Text & "',N'" & cboDivision.Text & "') End;"
+    '        Else
+    '            If txtOrgName.Text <> txtName.Text Then
+    '                Dim ChkName As Integer = GetString_to_ID("Select Top(1) AID From TblCProfile Where CName = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
+    '                If ChkName > 0 Then
+    '                    MsgBox("နာမည်တူရှိနေပါသည် အခြားအမည်း ထည့်ပါ။")
+    '                    txtName.Focus()
+    '                    Exit Sub
+    '                End If
+    '                New_Old = 0
+    '                M_ = M_ & "Update TblCProfile Set CName = N'" & txtName.Text & "',PhNo = N'" &
+    '                    txtPhNo.Text & "',Address = N'" & txtAddress.Text & "',OAmt = '" & SvAmt &
+    '                    "',Remark = N'" & txtRemark.Text & "',limitAmt = '" & ChangeNumber(txtLAmt.Text) &
+    '                    "',Town = N'" & cboTown.Text & "',Division = N'" & cboDivision.Text & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
+
+    '                sqLiteUpdate = "Update TblCProfile Set CName = '" & txtName.Text & "',PhNo = '" & txtPhNo.Text & "',Address = '" &
+    ' txtAddress.Text & "',OAmt = '" & SvAmt & "',Remark = '" & txtRemark.Text & "',limitAmt = '" & ChangeNumber(txtLAmt.Text) &
+    '"',Town = '" & cboTown.Text & "' Where AID = '" & AID.Text & "';"
+    '            Else
+    '                M_ = M_ & "Update TblCProfile Set PhNo = N'" & txtPhNo.Text & "',Address = N'" &
+    '                    txtAddress.Text & "',OAmt = '" & SvAmt & "',Remark = N'" & txtRemark.Text &
+    '                    "',limitAmt = '" & ChangeNumber(txtLAmt.Text) & "',Town = N'" & cboTown.Text & "',Division = N'" & cboDivision.Text & "' Where AID = '" & AID.Text &
+    '                    "' and rKey = '" & RegKey & "';"
+
+    '                sqLiteUpdate = "Update TblCProfile Set PhNo = '" & txtPhNo.Text & "',Address = '" & txtAddress.Text & "',OAmt = '" & SvAmt &
+    '        "',Remark = '" & txtRemark.Text & "',limitAmt = '" & ChangeNumber(txtLAmt.Text) & "',Town = '" & cboTown.Text & "' Where AID = '" & AID.Text & "';"
+    '            End If
+    '            M_ = M_ & SqLiteUpdateStock("Customer©" & AID.Text, "TblStockUpd")
+    '        End If
+    '        'If New_Old = 1 Then M_ = M_ & SqLiteUpdateStock("Customer©0", "TblStockUpd")
+    '        If CreateTBL(M_) = True Then
+
+    '            If sqLiteUpdate <> "" Then
+    '                CreateTBL_Off(sqLiteUpdate)
+    '            Else
+    '                If AID.Text = "" Then
+    '                    Dim sqLiteInsert As String = ""
+    '                    Dim cAID As Integer = GetString_to_ID("Select Top(1) AID from TblCProfile Where rKey = '" & RegKey & "' Order By AID DESC")
+    '                    If cAID > 0 Then
+    '                        sqLiteInsert = "INSERT INTO  TblCProfile (AID,CName,PhNo,Address,OAmt,limitAmt,Town) values ('" & cAID & " ','" &
+    '                        txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & SvAmt & "','" &
+    '                        ChangeNumber(txtLAmt.Text) & "','" & cboTown.Text & "');"
+    '                    End If
+    '                    If sqLiteInsert <> "" Then
+    '                        CreateTBL_Off(sqLiteInsert)
+    '                        Dim oth_ As String = SqLiteUpdateStock("Customer©" & cAID & "©" & sqLiteInsert, "TblStockUpd")
+    '                        If oth_ <> "" Then CreateTBL(oth_)
+    '                    End If
+    '                End If
+    '            End If
+
+    '            txtName.Enabled = True
+    '            txtClrs()
+    '            Me.Close()
+    '        End If
+
 
     Private Sub FrmAddCustomer_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         'If SrvCloud = "c" Then Get_Customer()
@@ -148,8 +157,6 @@ Public Class FrmAddCustomer
         txtName.Enabled = True
 
     End Sub
-
-
 
     Private Sub cboDivision_TextChanged(sender As Object, e As EventArgs) Handles cboDivision.TextChanged
         Try

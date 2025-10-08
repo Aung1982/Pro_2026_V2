@@ -5,11 +5,8 @@ Imports System.Windows.Input
 Module SqLite_Function
     Public SqLiteconnString As String = "Data Source={0};Version=3;"
     Public con_off As New SQLiteConnection(SqLiteconnString)
-
     Dim UC_Shop As UCShop = New UCShop
     Dim UC_SaleOut As UCSaleOut = New UCSaleOut
-
-    Dim UC_RptBalance As UCRptBalance = New UCRptBalance
     Public Store_Table As DataTable = Nothing
     Public Store_AccLogin As String = ""
     Public Store_TableForTransfer As DataTable = Nothing

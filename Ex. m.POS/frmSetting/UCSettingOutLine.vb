@@ -1,13 +1,10 @@
 ﻿Public Class UCSettingOutLine
     Dim UC_Shop As UCSet_Shop = New UCSet_Shop
-    Dim UC_UsrAcc As UCSet_USrAcc = New UCSet_USrAcc
     Dim uc_uSRpER As UCSet_Permission = New UCSet_Permission
     Dim uc_ULog As UCSet_ULog = New UCSet_ULog
-    Dim UC_Db As UCSet_Database = New UCSet_Database
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     Public Sub loadIni()
         imgShop.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
-
     End Sub
     Public Sub InClr()
         imgShop.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
@@ -66,9 +63,5 @@
         imgRcd.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
     End Sub
 
-    Private Sub lblDb_Click(sender As Object, e As EventArgs) Handles lblDb.Click
-        InClr()
-        lblDb.ForeColor = Sl_MainLeft
-        FrmDeshboard.UCFormPanel(UC_Db, FrmDeshboard.Panel_Main)
-    End Sub
+
 End Class

@@ -149,7 +149,6 @@ Public Class FrmAddSupplierList
                 'da.Fill(ds, "E")
                 Dim dt As DataTable
                 dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/Edit_Profile_Supplier/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
-
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     frmSupplierSub.ChkConsig.Enabled = False
@@ -204,35 +203,32 @@ Public Class FrmAddSupplierList
                         CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                     End If
                     MsgBox(responseDictnew("message").ToString)
-
-
                 End If
-
-
-
-                '    Dim Q1 As String = "(((Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.OAmt) "
-                '    Q1 = Q1 & " - (Select Sum(OutAmt + DisAmt) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
-                '    Q1 = Q1 & "(((Select  Sum(D.FPrice * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID  and D.isFOC = 0   Group By D.SID) + S.FAmt) "
-                '    Q1 = Q1 & " - (Select Sum(OutAmtC + DisAmtC) from TblBalance As D1 where D1.SAID = S.AID  Group By D1.SAID)) As FrAmt"
-                '    Dim qry As String = "Select " + Q1 + " from TblSProfile As S Where rKey = '" & RegKey
-
-                '    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-                '    Dim Amt_() As Double = GetString_to_Double2Val(qry)
-                '    If Amt_(0) = 0 And Amt_(1) = 0 Then
-                '        If CreateTBL("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-                '            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
-                '            CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                '            MsgBox("Complete!")
-                '        End If
-                '    Else
-                '        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") || (" & Amt_(1) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-                '    End If
             End If
-
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
+
+
+    '    Dim Q1 As String = "(((Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.OAmt) "
+    '    Q1 = Q1 & " - (Select Sum(OutAmt + DisAmt) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
+    '    Q1 = Q1 & "(((Select  Sum(D.FPrice * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID  and D.isFOC = 0   Group By D.SID) + S.FAmt) "
+    '    Q1 = Q1 & " - (Select Sum(OutAmtC + DisAmtC) from TblBalance As D1 where D1.SAID = S.AID  Group By D1.SAID)) As FrAmt"
+    '    Dim qry As String = "Select " + Q1 + " from TblSProfile As S Where rKey = '" & RegKey
+
+    '    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
+    '    Dim Amt_() As Double = GetString_to_Double2Val(qry)
+    '    If Amt_(0) = 0 And Amt_(1) = 0 Then
+    '        If CreateTBL("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
+    '            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
+    '            CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+    '            MsgBox("Complete!")
+    '        End If
+    '    Else
+    '        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") || (" & Amt_(1) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+    '    End If
+
 
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()

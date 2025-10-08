@@ -1166,7 +1166,7 @@ Public Class UCPosReport
         If cboStore.Text <> "" Then
             Sq = Sq & " and S.Store = N'" & cboStore.Text & "'"
         End If
-        Dim p_ As String = ""
+        Dim p_ As String = "@StockName"
         Dim v_ As String = ""
         If cboSearch.Text <> "" Then v_ = cboSearch.Text
         Select Case cboDoType.Text
@@ -1754,35 +1754,32 @@ Public Class UCPosReport
         Try
 
             cboDate.SelectedIndex = 0
-            Dim para As String = ""
-            Dim vlue As String = ""
-            Select Case CboDeliDoType.Text
-                Case "Deli Name"
-                    para = "@DlAID"
-                    If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
-                    'If cboDeliSearch.Text <> "" Then dt_f = dt_f & " and S.DliAID = (Select Top(1) AID From TblDProfile Where DName = N'" &
-                    'cboDeliSearch.Text & "' and rKey = '" & RegKey & "')"
-                Case "Delivery Men"
-                    para = "@DMAID"
-                    If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
-          '          If cboDeliSearch.Text <> "" Then dt_f = dt_f & " and S.DMenAID = (Select Top(1) AID From TblDMenProfile Where MName = N'" &
-          'cboDeliSearch.Text & "' and rKey = '" & RegKey & "')"
-                Case "Picked Deli"
-                    para = "@isPk"
-                    vlue = "1"
-                    'dt_f = dt_f & " and isPick = '1'"
-                Case "unPick Deli"
-                    para = "@isPk"
-                    vlue = "1"
-                    'dt_f = dt_f & " and isPick = '0'"
-            End Select
+            'Dim para As String = ""
+            'Dim vlue As String = ""
+            'Select Case CboDeliDoType.Text
+            '    Case "Deli Name"
+            '        para = "@DlAID"
+            '        If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
+            '        'If cboDeliSearch.Text <> "" Then dt_f = dt_f & " and S.DliAID = (Select Top(1) AID From TblDProfile Where DName = N'" &
+            '        'cboDeliSearch.Text & "' and rKey = '" & RegKey & "')"
+            '    Case "Delivery Men"
+            '        para = "@DMAID"
+            '        If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
+            '    Case "Picked Deli"
+            '        para = "@isPk"
+            '        vlue = "1"
+            '        'dt_f = dt_f & " and isPick = '1'"
+            '    Case "unPick Deli"
+            '        para = "@isPk"
+            '        vlue = "1"
+            '        'dt_f = dt_f & " and isPick = '0'"
+            'End Select
 
-            Dim Sq As String = ""
-            If cboStore.Text <> "" Then
-                Sq = cboStore.Text
-            End If
-            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
-            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            'Dim Sq As String = ""
+            'If cboStore.Text <> "" Then
+            '    Sq = cboStore.Text
+            'End If
+
             d1 = ConvertandSplit(d1)
             d2 = ConvertandSplit(d2)
             Dim DelidoType As String = "All"

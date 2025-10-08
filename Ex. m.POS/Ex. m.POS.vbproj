@@ -936,12 +936,6 @@
     <Compile Include="frmSetting\UCBonus.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmSetting\UCSet_Database.Designer.vb">
-      <DependentUpon>UCSet_Database.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\UCSet_Database.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="frmSetting\UCSet_Printer.Designer.vb">
       <DependentUpon>UCSet_Printer.vb</DependentUpon>
     </Compile>
@@ -1039,12 +1033,6 @@
     <Compile Include="FrmSale\FrmSaleEdit.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmRpt\UCRptBalance.Designer.vb">
-      <DependentUpon>UCRptBalance.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmRpt\UCRptBalance.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="FrmSale\FrmAddCustomer.Designer.vb">
       <DependentUpon>FrmAddCustomer.vb</DependentUpon>
     </Compile>
@@ -1109,12 +1097,6 @@
       <DependentUpon>UCSet_ULog.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\UCSet_ULog.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmSetting\UCSet_USrAcc.Designer.vb">
-      <DependentUpon>UCSet_USrAcc.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\UCSet_USrAcc.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmShop\FrmNewUsing.Designer.vb">
@@ -1592,9 +1574,6 @@
     <EmbeddedResource Include="frmSetting\UCBonus.resx">
       <DependentUpon>UCBonus.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\UCSet_Database.resx">
-      <DependentUpon>UCSet_Database.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Printer.resx">
       <DependentUpon>UCSet_Printer.vb</DependentUpon>
     </EmbeddedResource>
@@ -1646,9 +1625,6 @@
     <EmbeddedResource Include="FrmSale\FrmSaleEdit.resx">
       <DependentUpon>FrmSaleEdit.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRpt\UCRptBalance.resx">
-      <DependentUpon>UCRptBalance.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmAddCustomer.resx">
       <DependentUpon>FrmAddCustomer.vb</DependentUpon>
     </EmbeddedResource>
@@ -1681,9 +1657,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_ULog.resx">
       <DependentUpon>UCSet_ULog.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\UCSet_USrAcc.resx">
-      <DependentUpon>UCSet_USrAcc.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmNewUsing.resx">
       <DependentUpon>FrmNewUsing.vb</DependentUpon>

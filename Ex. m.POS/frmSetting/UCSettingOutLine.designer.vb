@@ -26,7 +26,6 @@ Partial Class UCSettingOutLine
         Me.lblPermission = New System.Windows.Forms.Label()
         Me.lblRcd = New System.Windows.Forms.Label()
         Me.lblPrtVr = New System.Windows.Forms.Label()
-        Me.lblDb = New System.Windows.Forms.Label()
         Me.imgShop = New System.Windows.Forms.PictureBox()
         Me.imgPermission = New System.Windows.Forms.PictureBox()
         Me.imgRcd = New System.Windows.Forms.PictureBox()
@@ -89,19 +88,6 @@ Partial Class UCSettingOutLine
         Me.lblPrtVr.TabIndex = 3247
         Me.lblPrtVr.Text = "Printer"
         '
-        'lblDb
-        '
-        Me.lblDb.AutoSize = True
-        Me.lblDb.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblDb.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
-        Me.lblDb.ForeColor = System.Drawing.Color.White
-        Me.lblDb.Location = New System.Drawing.Point(96, 28)
-        Me.lblDb.Name = "lblDb"
-        Me.lblDb.Size = New System.Drawing.Size(71, 26)
-        Me.lblDb.TabIndex = 3249
-        Me.lblDb.Text = "Database"
-        Me.lblDb.Visible = False
-        '
         'imgShop
         '
         Me.imgShop.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -155,7 +141,6 @@ Partial Class UCSettingOutLine
         Me.Controls.Add(Me.imgPermission)
         Me.Controls.Add(Me.imgRcd)
         Me.Controls.Add(Me.imgPtr)
-        Me.Controls.Add(Me.lblDb)
         Me.Controls.Add(Me.lblPrtVr)
         Me.Controls.Add(Me.lblRcd)
         Me.Controls.Add(Me.lblPermission)
@@ -176,7 +161,6 @@ Partial Class UCSettingOutLine
     Friend WithEvents lblPermission As Label
     Friend WithEvents lblRcd As Label
     Friend WithEvents lblPrtVr As Label
-    Friend WithEvents lblDb As Label
     Friend WithEvents imgPtr As PictureBox
     Friend WithEvents imgRcd As PictureBox
     Friend WithEvents imgPermission As PictureBox
