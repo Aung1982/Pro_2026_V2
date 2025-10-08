@@ -1963,13 +1963,12 @@ Public Class UCSale
                     'AddToVrDGV()
                     'Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
                 End If
-                MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
                 SDgv.Rows.Clear()
                 dt_Src.Rows.Clear()
                 txtClrs_2()
                 txtBarCode.Focus()
             End If
-            MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
+            MsgBox(responseDictnew("message").ToString)
         End If
         'Dim std As Boolean
         'std = responseDictnew("std")

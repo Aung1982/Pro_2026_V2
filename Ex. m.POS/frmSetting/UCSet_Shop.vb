@@ -226,7 +226,7 @@ Public Class UCSet_Shop
         jsonObjectnew("St_SaleD") = rv(St_SaleD)
         jsonObjectnew("SalePPrice") = rv(SalePPrice)
         jsonObjectnew("StockPM") = rv(StockPM)
-        jsonObjectnew("RegKey") = rv(RegKey)
+        jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("is_Deli") = rv(is_Deli)
         jsonObjectnew("is_Expired") = rv(is_Expired)
         jsonObjectnew("is_Imei") = rv(is_Imei)
