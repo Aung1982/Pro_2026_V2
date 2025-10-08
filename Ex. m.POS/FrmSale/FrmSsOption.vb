@@ -183,6 +183,8 @@ Public Class FrmSsOption
             .Text = "ပြောင်းရွှေ့ရန်"
             .cboToStore.Visible = True
             .Label1.Visible = True
+            .ChkTrnPrice.Visible = True
+            .ChkTrnPrice.Checked = False
             Me.Close()
             .ShowDialog()
         End With
@@ -193,6 +195,7 @@ Public Class FrmSsOption
             .Text = "အသုံးစာရင်းသွင်းရန်"
             .cboToStore.Visible = False
             .Label1.Visible = False
+            .ChkTrnPrice.Visible = False
             Me.Close()
             .ShowDialog()
         End With
@@ -207,6 +210,7 @@ Public Class FrmSsOption
             .Text = "အပျက်စာရင်းသွင်းရန် "
             .cboToStore.Visible = False
             .Label1.Visible = False
+            .ChkTrnPrice.Visible = False
             Me.Close()
             .ShowDialog()
         End With

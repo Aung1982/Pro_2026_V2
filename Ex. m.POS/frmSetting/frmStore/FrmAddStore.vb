@@ -27,6 +27,7 @@ Public Class FrmAddStore
 
         jsonObjectnew("txtOName") = txtOName.Text
         jsonObjectnew("RegAcNo") = RegAcNo
+        jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
         If txtOName.Text = "" Then
             'M_Lite = "INSERT INTO TblServices (SName,Price,UName) values ('"
             'M_Lite = M_Lite & txtName.Text & "','" & ChangeNumber(txtPrice.Text) & "','" & cboUnit.Text & "');"

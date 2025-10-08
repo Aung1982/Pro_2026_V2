@@ -26,20 +26,14 @@ Public Class FrmOtherUserAdd
             jsonObjectnew("txtName") = txtName.Text
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("txtPhNo") = txtPhNo.Text
-
             jsonObjectnew("txtAddress") = txtAddress.Text
             jsonObjectnew("isFixed") = FrmOtherUserList.isFixed.ToString
-
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
-
-
-
+            jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Other_UserAdd", jsonToSendnew)
-
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     New_Old = responseDictnew("new_old")

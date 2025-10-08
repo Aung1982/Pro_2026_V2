@@ -2423,7 +2423,7 @@ Public Class UCPosReport
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 12
+                    .ColumnCount = 10
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "IDate"
                     .Columns(2).DataPropertyName = "VNo"
@@ -2431,15 +2431,15 @@ Public Class UCPosReport
                     .Columns(4).DataPropertyName = "StockName"
                     .Columns(5).DataPropertyName = "Catg"
                     .Columns(6).DataPropertyName = "Qty"
-                    .Columns(7).DataPropertyName = "FifoPrice"
-                    .Columns(8).DataPropertyName = "Total"
-                    .Columns(9).DataPropertyName = "FrmStore"
-                    .Columns(10).DataPropertyName = "ToStore"
-                    .Columns(11).DataPropertyName = "Remark"
+                    '.Columns(7).DataPropertyName = "FifoPrice"
+                    '.Columns(8).DataPropertyName = "Total"
+                    .Columns(7).DataPropertyName = "FrmStore"
+                    .Columns(8).DataPropertyName = "ToStore"
+                    .Columns(9).DataPropertyName = "Remark"
                     Dim R As DataRow = dt.NewRow
-                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
-                    R("Catg") = "Total"
-                    R("Total") = r2
+                    Dim r2 As Double = dt.Compute("SUM(Qty)", "")
+                    R("Catg") = "Total Qty"
+                    R("Qty") = r2
                     dt.Rows.Add(R)
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True

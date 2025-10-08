@@ -28,6 +28,7 @@ Partial Class FrmSale_Tran_Usg_Dmg
         Me.Button1 = New System.Windows.Forms.Button()
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label5 = New System.Windows.Forms.Label()
+        Me.ChkTrnPrice = New System.Windows.Forms.CheckBox()
         Me.SuspendLayout()
         '
         'Label1
@@ -52,7 +53,7 @@ Partial Class FrmSale_Tran_Usg_Dmg
         Me.cboToStore.Items.AddRange(New Object() {"အပြောင်းအရွှေ့", "အပျက်စာရင်းသွင်ရန်", "ဆိုင်သုံးစာရင်းသွင်းရန်"})
         Me.cboToStore.Location = New System.Drawing.Point(129, 6)
         Me.cboToStore.Name = "cboToStore"
-        Me.cboToStore.Size = New System.Drawing.Size(311, 34)
+        Me.cboToStore.Size = New System.Drawing.Size(384, 34)
         Me.cboToStore.TabIndex = 3243
         '
         'Button1
@@ -63,7 +64,7 @@ Partial Class FrmSale_Tran_Usg_Dmg
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(340, 85)
+        Me.Button1.Location = New System.Drawing.Point(413, 87)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(100, 35)
         Me.Button1.TabIndex = 3242
@@ -78,7 +79,7 @@ Partial Class FrmSale_Tran_Usg_Dmg
         Me.txtRemark.ForeColor = System.Drawing.Color.Black
         Me.txtRemark.Location = New System.Drawing.Point(129, 48)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(311, 33)
+        Me.txtRemark.Size = New System.Drawing.Size(384, 33)
         Me.txtRemark.TabIndex = 3241
         '
         'Label5
@@ -93,12 +94,26 @@ Partial Class FrmSale_Tran_Usg_Dmg
         Me.Label5.Text = "မှတ်ချက်ရေးရန်"
         Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
+        'ChkTrnPrice
+        '
+        Me.ChkTrnPrice.AutoSize = True
+        Me.ChkTrnPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkTrnPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.ChkTrnPrice.Location = New System.Drawing.Point(5, 87)
+        Me.ChkTrnPrice.Name = "ChkTrnPrice"
+        Me.ChkTrnPrice.Size = New System.Drawing.Size(401, 56)
+        Me.ChkTrnPrice.TabIndex = 3245
+        Me.ChkTrnPrice.Text = "Main Store - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Main Store ရောင်းဈေး " &
+    "အတိုင်းထားမည် (Uncheck)။"
+        Me.ChkTrnPrice.UseVisualStyleBackColor = True
+        '
         'FrmSale_Tran_Usg_Dmg
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(450, 123)
+        Me.ClientSize = New System.Drawing.Size(515, 148)
+        Me.Controls.Add(Me.ChkTrnPrice)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.cboToStore)
         Me.Controls.Add(Me.Button1)
@@ -124,4 +139,5 @@ Partial Class FrmSale_Tran_Usg_Dmg
     Friend WithEvents Button1 As Button
     Friend WithEvents txtRemark As TextBox
     Friend WithEvents Label5 As Label
+    Friend WithEvents ChkTrnPrice As CheckBox
 End Class

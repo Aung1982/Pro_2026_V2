@@ -257,9 +257,7 @@ Public Class UCDraft
                 jsonObjectnew("Val") = Val
                 jsonObjectnew("vno") = vno
                 jsonObjectnew("isStockQtyNoSale") = is_StockQtyNoSale
-
                 jsonObjectnew("RegAcNo") = RegAcNo
-
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UCDraft_Delete", jsonToSendnew)
                 If responseDictnew.ContainsKey("sqlite") Then

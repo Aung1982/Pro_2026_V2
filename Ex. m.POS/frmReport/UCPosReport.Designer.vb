@@ -126,11 +126,9 @@ Partial Class UCPosReport
         Dim DataGridViewCellStyle100 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle101 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle104 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle108 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle109 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle105 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle106 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle107 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle105 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.cboRptType = New System.Windows.Forms.ComboBox()
         Me.cboStore = New System.Windows.Forms.ComboBox()
         Me.pnlDate = New System.Windows.Forms.Panel()
@@ -340,6 +338,7 @@ Partial Class UCPosReport
         Me.Column50 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column54 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DgvTranfer = New System.Windows.Forms.DataGridView()
+        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.DataGridViewTextBoxColumn106 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn115 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column39 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -347,12 +346,9 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn117 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn118 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn119 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn120 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn121 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn122 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column41 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn123 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.pnlDate.SuspendLayout()
         CType(Me.DGVSaleByTotal, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVDeli, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -576,7 +572,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn61
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = ""
         Me.DataGridViewTextBoxColumn61.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn61.HeaderText = "Discount Total"
         Me.DataGridViewTextBoxColumn61.MinimumWidth = 6
@@ -586,7 +581,6 @@ Partial Class UCPosReport
         'Column47
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = ""
         Me.Column47.DefaultCellStyle = DataGridViewCellStyle4
         Me.Column47.HeaderText = "Tax Total"
         Me.Column47.Name = "Column47"
@@ -594,7 +588,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn62
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = ""
         Me.DataGridViewTextBoxColumn62.DefaultCellStyle = DataGridViewCellStyle5
         Me.DataGridViewTextBoxColumn62.HeaderText = "စုစုပေါင်း"
         Me.DataGridViewTextBoxColumn62.MinimumWidth = 6
@@ -604,7 +597,6 @@ Partial Class UCPosReport
         'Column53
         '
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle6.Format = ""
         Me.Column53.DefaultCellStyle = DataGridViewCellStyle6
         Me.Column53.HeaderText = "FOC"
         Me.Column53.Name = "Column53"
@@ -718,7 +710,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn74
         '
         DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle10.Format = ""
         Me.DataGridViewTextBoxColumn74.DefaultCellStyle = DataGridViewCellStyle10
         Me.DataGridViewTextBoxColumn74.HeaderText = "အရေ အတွက်"
         Me.DataGridViewTextBoxColumn74.MinimumWidth = 8
@@ -728,7 +719,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn76
         '
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle11.Format = ""
         Me.DataGridViewTextBoxColumn76.DefaultCellStyle = DataGridViewCellStyle11
         Me.DataGridViewTextBoxColumn76.HeaderText = "Discount"
         Me.DataGridViewTextBoxColumn76.MinimumWidth = 8
@@ -739,7 +729,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn77
         '
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle12.Format = ""
         Me.DataGridViewTextBoxColumn77.DefaultCellStyle = DataGridViewCellStyle12
         Me.DataGridViewTextBoxColumn77.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn77.MinimumWidth = 8
@@ -749,7 +738,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn80
         '
         DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle13.Format = ""
         Me.DataGridViewTextBoxColumn80.DefaultCellStyle = DataGridViewCellStyle13
         Me.DataGridViewTextBoxColumn80.HeaderText = "ပေးငွေ"
         Me.DataGridViewTextBoxColumn80.MinimumWidth = 8
@@ -759,7 +747,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn82
         '
         DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle14.Format = ""
         Me.DataGridViewTextBoxColumn82.DefaultCellStyle = DataGridViewCellStyle14
         Me.DataGridViewTextBoxColumn82.HeaderText = "ကျန်ငွေ"
         Me.DataGridViewTextBoxColumn82.Name = "DataGridViewTextBoxColumn82"
@@ -865,7 +852,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn78
         '
         DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle18.Format = ""
         Me.DataGridViewTextBoxColumn78.DefaultCellStyle = DataGridViewCellStyle18
         Me.DataGridViewTextBoxColumn78.HeaderText = "Discount"
         Me.DataGridViewTextBoxColumn78.MinimumWidth = 6
@@ -874,7 +860,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn75
         '
         DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle19.Format = ""
         Me.DataGridViewTextBoxColumn75.DefaultCellStyle = DataGridViewCellStyle19
         Me.DataGridViewTextBoxColumn75.HeaderText = "Tax"
         Me.DataGridViewTextBoxColumn75.MinimumWidth = 6
@@ -883,7 +868,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn79
         '
         DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle20.Format = ""
         Me.DataGridViewTextBoxColumn79.DefaultCellStyle = DataGridViewCellStyle20
         Me.DataGridViewTextBoxColumn79.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn79.MinimumWidth = 6
@@ -893,7 +877,6 @@ Partial Class UCPosReport
         'Column49
         '
         DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle21.Format = ""
         Me.Column49.DefaultCellStyle = DataGridViewCellStyle21
         Me.Column49.HeaderText = "FOC"
         Me.Column49.MinimumWidth = 6
@@ -1021,7 +1004,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn10
         '
         DataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle26.Format = ""
         Me.DataGridViewTextBoxColumn10.DefaultCellStyle = DataGridViewCellStyle26
         Me.DataGridViewTextBoxColumn10.HeaderText = "ရောင်းဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn10.MinimumWidth = 6
@@ -1031,7 +1013,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn11
         '
         DataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle27.Format = ""
         Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle27
         Me.DataGridViewTextBoxColumn11.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
@@ -1337,7 +1318,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn29
         '
         DataGridViewCellStyle36.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle36.Format = ""
         Me.DataGridViewTextBoxColumn29.DefaultCellStyle = DataGridViewCellStyle36
         Me.DataGridViewTextBoxColumn29.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn29.MinimumWidth = 6
@@ -1494,7 +1474,6 @@ Partial Class UCPosReport
         'Column25
         '
         DataGridViewCellStyle41.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle41.Format = ""
         Me.Column25.DefaultCellStyle = DataGridViewCellStyle41
         Me.Column25.HeaderText = "ဝယ်ဈေးနှုန်း"
         Me.Column25.MinimumWidth = 6
@@ -1504,7 +1483,6 @@ Partial Class UCPosReport
         'Column26
         '
         DataGridViewCellStyle42.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle42.Format = ""
         Me.Column26.DefaultCellStyle = DataGridViewCellStyle42
         Me.Column26.HeaderText = "ဝယ်ဈေးနှုန်း(c)"
         Me.Column26.MinimumWidth = 6
@@ -1522,7 +1500,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn24
         '
         DataGridViewCellStyle44.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle44.Format = ""
         Me.DataGridViewTextBoxColumn24.DefaultCellStyle = DataGridViewCellStyle44
         Me.DataGridViewTextBoxColumn24.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn24.MinimumWidth = 6
@@ -1531,7 +1508,6 @@ Partial Class UCPosReport
         'Column5
         '
         DataGridViewCellStyle45.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle45.Format = ""
         Me.Column5.DefaultCellStyle = DataGridViewCellStyle45
         Me.Column5.HeaderText = "ကျသင့်ငွေ (c)"
         Me.Column5.MinimumWidth = 6
@@ -1552,7 +1528,6 @@ Partial Class UCPosReport
         'Column28
         '
         DataGridViewCellStyle46.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle46.Format = ""
         Me.Column28.DefaultCellStyle = DataGridViewCellStyle46
         Me.Column28.HeaderText = "Currency Rate"
         Me.Column28.MinimumWidth = 6
@@ -1840,7 +1815,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn35
         '
         DataGridViewCellStyle55.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle55.Format = ""
         Me.DataGridViewTextBoxColumn35.DefaultCellStyle = DataGridViewCellStyle55
         Me.DataGridViewTextBoxColumn35.HeaderText = "Reorder"
         Me.DataGridViewTextBoxColumn35.MinimumWidth = 6
@@ -1850,7 +1824,6 @@ Partial Class UCPosReport
         'Column15
         '
         DataGridViewCellStyle56.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle56.Format = ""
         Me.Column15.DefaultCellStyle = DataGridViewCellStyle56
         Me.Column15.HeaderText = "အရောင်း unit"
         Me.Column15.MinimumWidth = 6
@@ -1860,7 +1833,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn36
         '
         DataGridViewCellStyle57.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle57.Format = ""
         Me.DataGridViewTextBoxColumn36.DefaultCellStyle = DataGridViewCellStyle57
         Me.DataGridViewTextBoxColumn36.HeaderText = "Unit 1 လက်လီ"
         Me.DataGridViewTextBoxColumn36.MinimumWidth = 6
@@ -1870,7 +1842,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn37
         '
         DataGridViewCellStyle58.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle58.Format = ""
         Me.DataGridViewTextBoxColumn37.DefaultCellStyle = DataGridViewCellStyle58
         Me.DataGridViewTextBoxColumn37.HeaderText = "Unit 2 လက်လီ"
         Me.DataGridViewTextBoxColumn37.MinimumWidth = 6
@@ -1880,7 +1851,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn38
         '
         DataGridViewCellStyle59.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle59.Format = ""
         Me.DataGridViewTextBoxColumn38.DefaultCellStyle = DataGridViewCellStyle59
         Me.DataGridViewTextBoxColumn38.HeaderText = "Unit 3 လက်လီ"
         Me.DataGridViewTextBoxColumn38.MinimumWidth = 6
@@ -1890,7 +1860,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn39
         '
         DataGridViewCellStyle60.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle60.Format = ""
         Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle60
         Me.DataGridViewTextBoxColumn39.HeaderText = "Unit 4  လက်လီ"
         Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
@@ -1900,7 +1869,6 @@ Partial Class UCPosReport
         'Column11
         '
         DataGridViewCellStyle61.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle61.Format = ""
         Me.Column11.DefaultCellStyle = DataGridViewCellStyle61
         Me.Column11.HeaderText = "Dis % လက်လီ"
         Me.Column11.MinimumWidth = 6
@@ -1920,7 +1888,6 @@ Partial Class UCPosReport
         'Column13
         '
         DataGridViewCellStyle63.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle63.Format = ""
         Me.Column13.DefaultCellStyle = DataGridViewCellStyle63
         Me.Column13.HeaderText = "Dis % လက်ကား ၂"
         Me.Column13.MinimumWidth = 6
@@ -1930,7 +1897,6 @@ Partial Class UCPosReport
         'Column16
         '
         DataGridViewCellStyle64.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle64.Format = ""
         Me.Column16.DefaultCellStyle = DataGridViewCellStyle64
         Me.Column16.HeaderText = "Unit 1 လက်ကား ၁"
         Me.Column16.MinimumWidth = 6
@@ -1940,7 +1906,6 @@ Partial Class UCPosReport
         'Column17
         '
         DataGridViewCellStyle65.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle65.Format = ""
         Me.Column17.DefaultCellStyle = DataGridViewCellStyle65
         Me.Column17.HeaderText = "Unit 2 လက်ကား ၁"
         Me.Column17.MinimumWidth = 6
@@ -1950,7 +1915,6 @@ Partial Class UCPosReport
         'Column18
         '
         DataGridViewCellStyle66.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle66.Format = ""
         Me.Column18.DefaultCellStyle = DataGridViewCellStyle66
         Me.Column18.HeaderText = "Unit 3 လက်ကား ၁"
         Me.Column18.MinimumWidth = 6
@@ -1960,7 +1924,6 @@ Partial Class UCPosReport
         'Column19
         '
         DataGridViewCellStyle67.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle67.Format = ""
         Me.Column19.DefaultCellStyle = DataGridViewCellStyle67
         Me.Column19.HeaderText = "Unit 4 လက်ကား ၁"
         Me.Column19.MinimumWidth = 6
@@ -1970,7 +1933,6 @@ Partial Class UCPosReport
         'Column14
         '
         DataGridViewCellStyle68.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle68.Format = ""
         Me.Column14.DefaultCellStyle = DataGridViewCellStyle68
         Me.Column14.HeaderText = "Unit 1 လက်ကား ၂"
         Me.Column14.MinimumWidth = 6
@@ -1980,7 +1942,6 @@ Partial Class UCPosReport
         'Column29
         '
         DataGridViewCellStyle69.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle69.Format = ""
         Me.Column29.DefaultCellStyle = DataGridViewCellStyle69
         Me.Column29.HeaderText = "Unit 2 လက်ကား ၂"
         Me.Column29.MinimumWidth = 6
@@ -1990,7 +1951,6 @@ Partial Class UCPosReport
         'Column33
         '
         DataGridViewCellStyle70.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle70.Format = ""
         Me.Column33.DefaultCellStyle = DataGridViewCellStyle70
         Me.Column33.HeaderText = "Unit 3 လက်ကား ၂"
         Me.Column33.MinimumWidth = 6
@@ -2000,7 +1960,6 @@ Partial Class UCPosReport
         'Column34
         '
         DataGridViewCellStyle71.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle71.Format = ""
         Me.Column34.DefaultCellStyle = DataGridViewCellStyle71
         Me.Column34.HeaderText = "Unit 4 လက်ကား ၂"
         Me.Column34.MinimumWidth = 6
@@ -2011,7 +1970,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle72.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle72.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle72.Format = ""
         Me.DataGridViewTextBoxColumn40.DefaultCellStyle = DataGridViewCellStyle72
         Me.DataGridViewTextBoxColumn40.HeaderText = "Unit 1 လက်လီ (C)"
         Me.DataGridViewTextBoxColumn40.MinimumWidth = 6
@@ -2022,7 +1980,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle73.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle73.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle73.Format = ""
         Me.DataGridViewTextBoxColumn41.DefaultCellStyle = DataGridViewCellStyle73
         Me.DataGridViewTextBoxColumn41.HeaderText = "Unit 2 လက်လီ (C)"
         Me.DataGridViewTextBoxColumn41.MinimumWidth = 6
@@ -2033,7 +1990,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle74.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle74.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle74.Format = ""
         Me.DataGridViewTextBoxColumn42.DefaultCellStyle = DataGridViewCellStyle74
         Me.DataGridViewTextBoxColumn42.HeaderText = "Unit 3 လက်လီ (C)"
         Me.DataGridViewTextBoxColumn42.MinimumWidth = 6
@@ -2044,7 +2000,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle75.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle75.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle75.Format = ""
         Me.Column10.DefaultCellStyle = DataGridViewCellStyle75
         Me.Column10.HeaderText = "Unit 4 လက်လီ (C)"
         Me.Column10.MinimumWidth = 6
@@ -2055,7 +2010,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle76.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle76.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle76.Format = ""
         Me.Column20.DefaultCellStyle = DataGridViewCellStyle76
         Me.Column20.HeaderText = "Unit 1 လက်ကား ၁ (c)"
         Me.Column20.MinimumWidth = 6
@@ -2066,7 +2020,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle77.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle77.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle77.Format = ""
         Me.Column21.DefaultCellStyle = DataGridViewCellStyle77
         Me.Column21.HeaderText = "Unit 2 လက်ကား ၁ (c)"
         Me.Column21.MinimumWidth = 6
@@ -2077,7 +2030,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle78.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle78.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle78.Format = ""
         Me.Column22.DefaultCellStyle = DataGridViewCellStyle78
         Me.Column22.HeaderText = "Unit 3 လက်ကား ၁ (c)"
         Me.Column22.MinimumWidth = 6
@@ -2088,7 +2040,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle79.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle79.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle79.Format = ""
         Me.Column23.DefaultCellStyle = DataGridViewCellStyle79
         Me.Column23.HeaderText = "Unit 4 လက်ကား ၁ (c)"
         Me.Column23.MinimumWidth = 6
@@ -2099,7 +2050,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle80.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle80.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle80.Format = ""
         Me.Column35.DefaultCellStyle = DataGridViewCellStyle80
         Me.Column35.HeaderText = "Unit 1 လက်ကား ၂ (c)"
         Me.Column35.MinimumWidth = 6
@@ -2110,7 +2060,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle81.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle81.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle81.Format = ""
         Me.Column36.DefaultCellStyle = DataGridViewCellStyle81
         Me.Column36.HeaderText = "Unit 2 လက်ကား ၂ (c)"
         Me.Column36.MinimumWidth = 6
@@ -2121,7 +2070,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle82.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle82.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle82.Format = ""
         Me.Column37.DefaultCellStyle = DataGridViewCellStyle82
         Me.Column37.HeaderText = "Unit 3 လက်ကား ၂ (c)"
         Me.Column37.MinimumWidth = 6
@@ -2132,7 +2080,6 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle83.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle83.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
-        DataGridViewCellStyle83.Format = ""
         Me.Column38.DefaultCellStyle = DataGridViewCellStyle83
         Me.Column38.HeaderText = "Unit 4 လက်ကား ၂ (c)"
         Me.Column38.MinimumWidth = 6
@@ -2278,7 +2225,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn90
         '
         DataGridViewCellStyle88.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle88.Format = ""
         Me.DataGridViewTextBoxColumn90.DefaultCellStyle = DataGridViewCellStyle88
         Me.DataGridViewTextBoxColumn90.HeaderText = "ရောင်းဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn90.MinimumWidth = 6
@@ -2288,7 +2234,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn91
         '
         DataGridViewCellStyle89.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle89.Format = ""
         Me.DataGridViewTextBoxColumn91.DefaultCellStyle = DataGridViewCellStyle89
         Me.DataGridViewTextBoxColumn91.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn91.MinimumWidth = 6
@@ -2410,7 +2355,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn100
         '
         DataGridViewCellStyle94.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle94.Format = ""
         Me.DataGridViewTextBoxColumn100.DefaultCellStyle = DataGridViewCellStyle94
         Me.DataGridViewTextBoxColumn100.HeaderText = "ရောင်းဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn100.MinimumWidth = 6
@@ -2420,7 +2364,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn101
         '
         DataGridViewCellStyle95.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle95.Format = ""
         Me.DataGridViewTextBoxColumn101.DefaultCellStyle = DataGridViewCellStyle95
         Me.DataGridViewTextBoxColumn101.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn101.MinimumWidth = 6
@@ -2541,7 +2484,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn111
         '
         DataGridViewCellStyle100.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle100.Format = ""
         Me.DataGridViewTextBoxColumn111.DefaultCellStyle = DataGridViewCellStyle100
         Me.DataGridViewTextBoxColumn111.HeaderText = "ဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn111.MinimumWidth = 6
@@ -2551,7 +2493,6 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn112
         '
         DataGridViewCellStyle101.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle101.Format = ""
         Me.DataGridViewTextBoxColumn112.DefaultCellStyle = DataGridViewCellStyle101
         Me.DataGridViewTextBoxColumn112.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn112.MinimumWidth = 6
@@ -2615,33 +2556,45 @@ Partial Class UCPosReport
         Me.DgvTranfer.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle104
         Me.DgvTranfer.ColumnHeadersHeight = 50
         Me.DgvTranfer.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvTranfer.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn106, Me.DataGridViewTextBoxColumn115, Me.Column39, Me.DataGridViewTextBoxColumn116, Me.DataGridViewTextBoxColumn117, Me.DataGridViewTextBoxColumn118, Me.DataGridViewTextBoxColumn119, Me.DataGridViewTextBoxColumn120, Me.DataGridViewTextBoxColumn121, Me.DataGridViewTextBoxColumn122, Me.Column41, Me.DataGridViewTextBoxColumn123})
-        DataGridViewCellStyle108.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle108.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
-        DataGridViewCellStyle108.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle108.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle108.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
-        DataGridViewCellStyle108.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle108.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.DgvTranfer.DefaultCellStyle = DataGridViewCellStyle108
+        Me.DgvTranfer.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn106, Me.DataGridViewTextBoxColumn115, Me.Column39, Me.DataGridViewTextBoxColumn116, Me.DataGridViewTextBoxColumn117, Me.DataGridViewTextBoxColumn118, Me.DataGridViewTextBoxColumn119, Me.DataGridViewTextBoxColumn122, Me.Column41, Me.DataGridViewTextBoxColumn123})
+        DataGridViewCellStyle106.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle106.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
+        DataGridViewCellStyle106.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle106.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle106.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
+        DataGridViewCellStyle106.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle106.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DgvTranfer.DefaultCellStyle = DataGridViewCellStyle106
         Me.DgvTranfer.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvTranfer.EnableHeadersVisualStyles = False
         Me.DgvTranfer.GridColor = System.Drawing.Color.White
         Me.DgvTranfer.Location = New System.Drawing.Point(311, 189)
         Me.DgvTranfer.Name = "DgvTranfer"
-        DataGridViewCellStyle109.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle109.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle109.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle109.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle109.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle109.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle109.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DgvTranfer.RowHeadersDefaultCellStyle = DataGridViewCellStyle109
+        DataGridViewCellStyle107.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle107.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle107.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle107.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle107.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle107.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle107.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DgvTranfer.RowHeadersDefaultCellStyle = DataGridViewCellStyle107
         Me.DgvTranfer.RowHeadersVisible = False
         Me.DgvTranfer.RowHeadersWidth = 51
         Me.DgvTranfer.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DgvTranfer.Size = New System.Drawing.Size(470, 234)
         Me.DgvTranfer.TabIndex = 3531
+        '
+        'MenuStrip1
+        '
+        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
+        Me.MenuStrip1.Location = New System.Drawing.Point(543, 304)
+        Me.MenuStrip1.Name = "MenuStrip1"
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip1.TabIndex = 3532
+        Me.MenuStrip1.Text = "ကက"
         '
         'DataGridViewTextBoxColumn106
         '
@@ -2692,26 +2645,6 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn119.Name = "DataGridViewTextBoxColumn119"
         Me.DataGridViewTextBoxColumn119.Width = 120
         '
-        'DataGridViewTextBoxColumn120
-        '
-        DataGridViewCellStyle106.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle106.Format = ""
-        Me.DataGridViewTextBoxColumn120.DefaultCellStyle = DataGridViewCellStyle106
-        Me.DataGridViewTextBoxColumn120.HeaderText = "ဈေးနှုန်း"
-        Me.DataGridViewTextBoxColumn120.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn120.Name = "DataGridViewTextBoxColumn120"
-        Me.DataGridViewTextBoxColumn120.Width = 200
-        '
-        'DataGridViewTextBoxColumn121
-        '
-        DataGridViewCellStyle107.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle107.Format = ""
-        Me.DataGridViewTextBoxColumn121.DefaultCellStyle = DataGridViewCellStyle107
-        Me.DataGridViewTextBoxColumn121.HeaderText = "စုစုပေါင်း"
-        Me.DataGridViewTextBoxColumn121.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn121.Name = "DataGridViewTextBoxColumn121"
-        Me.DataGridViewTextBoxColumn121.Width = 125
-        '
         'DataGridViewTextBoxColumn122
         '
         Me.DataGridViewTextBoxColumn122.HeaderText = "ဆိုင် / ဆိုင်ခွဲ မှ"
@@ -2730,18 +2663,6 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn123.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn123.Name = "DataGridViewTextBoxColumn123"
         Me.DataGridViewTextBoxColumn123.Width = 180
-        '
-        'MenuStrip1
-        '
-        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip1.Location = New System.Drawing.Point(543, 304)
-        Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip1.TabIndex = 3532
-        Me.MenuStrip1.Text = "ကက"
         '
         'UCPosReport
         '
@@ -2999,18 +2920,6 @@ Partial Class UCPosReport
     Friend WithEvents DataGridViewTextBoxColumn103 As DataGridViewTextBoxColumn
     Friend WithEvents DgvDmgUsed As DataGridView
     Friend WithEvents DgvTranfer As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn106 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn115 As DataGridViewTextBoxColumn
-    Friend WithEvents Column39 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn116 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn117 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn118 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn119 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn120 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn121 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn122 As DataGridViewTextBoxColumn
-    Friend WithEvents Column41 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn123 As DataGridViewTextBoxColumn
     Friend WithEvents MenuStrip1 As MenuStrip
     Friend WithEvents DataGridViewTextBoxColumn104 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn105 As DataGridViewTextBoxColumn
@@ -3026,4 +2935,14 @@ Partial Class UCPosReport
     Friend WithEvents Column45 As DataGridViewTextBoxColumn
     Friend WithEvents Column50 As DataGridViewTextBoxColumn
     Friend WithEvents Column54 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn106 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn115 As DataGridViewTextBoxColumn
+    Friend WithEvents Column39 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn116 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn117 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn118 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn119 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn122 As DataGridViewTextBoxColumn
+    Friend WithEvents Column41 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn123 As DataGridViewTextBoxColumn
 End Class

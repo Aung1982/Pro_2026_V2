@@ -160,42 +160,42 @@ Public Class UCItemRegister
 
         End Try
     End Sub
-    Private Sub Del()
-        MenuStrip1.Hide()
-        Try
+    'Private Sub Del()
+    '    MenuStrip1.Hide()
+    '    Try
 
-            Dim aid_ As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(10).Value.ToString)
-            If aid_ = 0 Then
-                MsgBox("Can't Delete!")
-                Exit Sub
-            End If
-            Dim d2 As Integer = MessageBox.Show("You want to Delete Stock?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
+    '        Dim aid_ As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(10).Value.ToString)
+    '        If aid_ = 0 Then
+    '            MsgBox("Can't Delete!")
+    '            Exit Sub
+    '        End If
+    '        Dim d2 As Integer = MessageBox.Show("You want to Delete Stock?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
 
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("isConvert") = Dgv_Row.CurrentRow.Cells(12).Value.ToString
-                jsonObjectnew("Qty_") = Dgv_Row.CurrentRow.Cells(13).Value.ToString
+    '            Dim jsonObjectnew As New JObject()
+    '            jsonObjectnew("isConvert") = Dgv_Row.CurrentRow.Cells(12).Value.ToString
+    '            jsonObjectnew("Qty_") = Dgv_Row.CurrentRow.Cells(13).Value.ToString
 
-                jsonObjectnew("Store") = LoginStore
-                jsonObjectnew("Barcode") = Dgv_Row.CurrentRow.Cells(2).Value.ToString
-                jsonObjectnew("RegAcNo") = RegAcNo
+    '            jsonObjectnew("Store") = LoginStore
+    '            jsonObjectnew("Barcode") = Dgv_Row.CurrentRow.Cells(2).Value.ToString
+    '            jsonObjectnew("RegAcNo") = RegAcNo
 
-                jsonObjectnew("RegKey") = RegKey
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DeleteStock", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        Dim delStr As String = responseDictnew("delStr").ToString
-                        CreateTBL_Off(delStr)
-                        Dgv_Row.Rows.Remove(Dgv_Row.CurrentRow)
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
+    '            jsonObjectnew("RegKey") = RegKey
+    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DeleteStock", jsonToSendnew)
+    '            If responseDictnew.ContainsKey("message") Then
+    '                If responseDictnew("std") = 0 Then
+    '                    Dim delStr As String = responseDictnew("delStr").ToString
+    '                    CreateTBL_Off(delStr)
+    '                    Dgv_Row.Rows.Remove(Dgv_Row.CurrentRow)
+    '                End If
+    '                MsgBox(responseDictnew("message").ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
     Private Sub DeleteStock() 'DEL()
         MenuStrip1.Hide()
         Try
@@ -728,6 +728,7 @@ Public Class UCItemRegister
         jsonObject("cboSUnit") = cboSUnit.Text
         jsonObject("cboSubCatg") = cboSubCatg.Text
         jsonObject("cboBrdName") = cboBrdName.Text
+        jsonObject("Oth_AccountNo_List") = Oth_AccountNo_List
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdItem", jsonToSend)
@@ -905,6 +906,7 @@ Public Class UCItemRegister
         jsonObject("cboSUnit") = cboSUnit.Text
         jsonObject("cboSubCatg") = cboSubCatg.Text
         jsonObject("cboBrdName") = cboBrdName.Text
+        jsonObject("Oth_AccountNo_List") = Oth_AccountNo_List
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/SaveItem", jsonToSend)

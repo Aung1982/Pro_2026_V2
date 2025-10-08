@@ -286,12 +286,6 @@ Public Class FrmOtherOut
             MsgBox(responseDictnew("message").ToString)
         End If
 
-
-
-
-
-
-
         '        Dim qy_ As String = "OutAmt"
         '        If cboCashBank.Text <> "CASH" Then
         '            qy_ = "OutAmt_b"

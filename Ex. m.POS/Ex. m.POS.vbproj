@@ -774,12 +774,6 @@
     <Compile Include="FrmSale\FrmSaleDiscount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmSale\FrmSaleInRemark.Designer.vb">
-      <DependentUpon>FrmSaleInRemark.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\FrmSaleInRemark.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="FrmSale\FrmSalePacking.Designer.vb">
       <DependentUpon>FrmSalePacking.vb</DependentUpon>
     </Compile>
@@ -1510,9 +1504,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSaleDiscount.resx">
       <DependentUpon>FrmSaleDiscount.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\FrmSaleInRemark.resx">
-      <DependentUpon>FrmSaleInRemark.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSalePacking.resx">
       <DependentUpon>FrmSalePacking.vb</DependentUpon>

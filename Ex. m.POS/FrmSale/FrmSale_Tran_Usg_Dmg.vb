@@ -8,16 +8,12 @@
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        'UCSale.U.DoOther = False
+        txtRemark.Text = UnUsedRemove(txtRemark.Text)
         Dim rmk As String = ""
         Select Case Me.Text
             Case "အပျက်စာရင်းသွင်းရန် "
-                'With FrmSaleInRemark
-                '    .ChkTrnPrice.Visible = False
-                '    .ShowDialog()
-                '    rmk = .txtRmk.Text
-                'End With
                 Me.Close()
+
                 UC_Sale.UsgDmg(2, txtRemark.Text, "အပျက်စာရင်းသွင်းပြီးပါပြီ။")
             Case "အသုံးစာရင်းသွင်းရန်"
                 Me.Close()
@@ -36,7 +32,7 @@
                     Exit Sub
                 End If
                 Me.Close()
-                UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, FrmSaleInRemark.ChkTrnPrice.Checked, FrmSaleInRemark.chkPrint.Checked)
+                UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, ChkTrnPrice.Checked, False)
         End Select
     End Sub
 

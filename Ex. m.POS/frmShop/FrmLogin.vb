@@ -191,6 +191,7 @@ Public Class FrmLogin
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
                 If responseDictnew.ContainsKey("std") Then
                     If responseDictnew("std") = 0 Then
+                        Oth_AccountNo_List = responseDictnew("accountList")
                         If Intr_Condi = True Then KillPrvExe()
                         SaveUserNameAndpwd()
                         RegAcNo = txtUName.Text
