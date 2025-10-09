@@ -1,5 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Data.SQLite
+﻿Imports System.Data.SQLite
 
 Public Class FrmFindStockItem
     Public SearchFrom As String

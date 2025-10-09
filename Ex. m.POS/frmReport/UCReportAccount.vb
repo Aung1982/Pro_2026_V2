@@ -779,7 +779,7 @@ Public Class UCReportAccount
         ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
-            stMth_m = New Date(yr, CboSearch.SelectedIndex - 1, 1)
+            stMth_m = New Date(yr, CboSearch.SelectedIndex, 1)
 
             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
             edMth_m = endM.AddMonths(1).AddDays(-1)
@@ -788,7 +788,7 @@ Public Class UCReportAccount
         ElseIf CboSearch.Text <> "" Then 'Monthly
             isMonthly = True
             lblSearch.Text = "Tiral: " & CboSearch.Text & "/ " & cboYear.Text & " အတွက်"
-            Dim stMth As Date = New Date(yr, CboSearch.SelectedIndex - 1, 1)   ' လ current ရဲ့ 1ရက်
+            Dim stMth As Date = New Date(yr, CboSearch.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
             stMonth = stMth.AddMonths(1).AddDays(-1)
             'dt_ft = " And IDate = '" & stMonth & "'"
         End If

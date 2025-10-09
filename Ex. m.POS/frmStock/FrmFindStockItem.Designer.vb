@@ -74,7 +74,7 @@ Partial Class FrmFindStockItem
         Me.cboDoType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboDoType.ForeColor = System.Drawing.Color.Black
         Me.cboDoType.FormattingEnabled = True
-        Me.cboDoType.Items.AddRange(New Object() {"Barcode", "အမည်", "အမျိုးအစား", "နေရာ", "အချက်အလက်မစုံသောပစ္စည်းများ"})
+        Me.cboDoType.Items.AddRange(New Object() {"Barcode", "အမည်", "အမျိုးအစား", "နေရာ"})
         Me.cboDoType.Location = New System.Drawing.Point(111, 12)
         Me.cboDoType.Name = "cboDoType"
         Me.cboDoType.Size = New System.Drawing.Size(205, 34)

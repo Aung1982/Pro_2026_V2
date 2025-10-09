@@ -160,7 +160,7 @@ Public Class frmSupplierSub
 
             Me.Height = 436
             GroupBox1.Height = 349
-            Button1.Location = New Point(299, 360)
+            Button1.Location = New Point(267, 360)
             ChkConsig.Visible = True
 
             lblCurSymbol.Visible = True
@@ -176,7 +176,7 @@ Public Class frmSupplierSub
 
             Me.Height = 400
             GroupBox1.Height = 312
-            Button1.Location = New Point(299, 324)
+            Button1.Location = New Point(267, 324)
 
         ElseIf is_Consigment = True And Std_Currency = "" Then
             ChkConsig.Visible = True
@@ -188,7 +188,7 @@ Public Class frmSupplierSub
 
             Me.Height = 400
             GroupBox1.Height = 312
-            Button1.Location = New Point(299, 324)
+            Button1.Location = New Point(267, 324)
 
         ElseIf is_Consigment = False And Std_Currency = "" Then
             ChkConsig.Visible = False
@@ -199,7 +199,7 @@ Public Class frmSupplierSub
 
             Me.Height = 362
             GroupBox1.Height = 276
-            Button1.Location = New Point(299, 288)
+            Button1.Location = New Point(267, 288)
         End If
 
         'If AID.Text = "" Then

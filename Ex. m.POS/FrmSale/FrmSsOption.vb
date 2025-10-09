@@ -1,5 +1,4 @@
 ﻿Imports System.Drawing.Printing
-Imports System.Security.Cryptography
 
 Public Class FrmSsOption
     Public Shared SetBank As Boolean
@@ -175,7 +174,6 @@ Public Class FrmSsOption
     Private Sub btnDraft_Click(sender As Object, e As EventArgs) Handles btnDraft.Click
         Me.Close()
         UC_Sale.Action_Sale(Keys.F8)
-
     End Sub
 
     Private Sub btnTras_Click_1(sender As Object, e As EventArgs) Handles btnTras.Click
@@ -337,14 +335,18 @@ Public Class FrmSsOption
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
-        If ps_Sale = 0 Then
-            MsgBox("Not Allowed!")
-            Me.Close()
-            Exit Sub
-        End If
+        'If ps_Sale = 0 Then
+        '    MsgBox("Not Allowed!")
+        '    Me.Close()
+        '    Exit Sub
+        'End If
         Me.Close()
         UC_Sale.Action_Sale(Keys.F6)
     End Sub
 
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
+        Me.Close()
+        UC_Sale.Action_Sale(Keys.F3 And Keys.Control)
 
+    End Sub
 End Class

@@ -668,6 +668,8 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "StockName"
+                'cboSType.Items.Clear()
+                'cboSType.Items.Add("By item")
             Case "Barcode"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -679,6 +681,8 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "Barcode"
+                'cboSType.Items.Clear()
+                'cboSType.Items.Add("By item")
             Case "အမျိုးအစား"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -690,6 +694,8 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "Catg"
+                'cboSType.Items.Clear()
+                'cboSType.Items.Add("By item")
             Case "အမျိုးအစားခွဲ"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -701,6 +707,8 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "SubCatg"
+                'cboSType.Items.Clear()
+                'cboSType.Items.Add("By item")
             Case "Brand"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -712,6 +720,8 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "BrdnName"
+                'cboSType.Items.Clear()
+                'cboSType.Items.Add("By item")
             Case "Cash Account အလိုက်"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -723,6 +733,8 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "CashAccount"
+                'cboSType.Items.Clear()
+                'cboSType.Items.Add("By item")
             Case "Customer Name"
                 SaleRptType_Vr()
                 Dim ds As New DataSet
@@ -1042,10 +1054,7 @@ Public Class UCPosReport
     '    ReportPurchase(p_, v_, Sdt, Edt)
     'End Sub
     Private Sub PurchaseRpt()
-
-
         Try
-
             Dim dt1 As String = ConvertandSplit(txtSDate.Value.ToString("yyyy-MM-dd"))
             Dim dt2 As String = ConvertandSplit(txtEDate.Value.ToString("yyyy-MM-dd"))
 
@@ -1054,8 +1063,10 @@ Public Class UCPosReport
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim v_ As String = "All"
             If cboSearch.Text <> "" Then v_ = cboSearch.Text
+
             Dim dotype As String = "All"
             If cboDoType.Text <> "" Then dotype = cboDoType.Text
+
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportPurchase/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
             With Dgv_Purchase
                 .DataSource = Nothing
@@ -1166,7 +1177,7 @@ Public Class UCPosReport
         If cboStore.Text <> "" Then
             Sq = Sq & " and S.Store = N'" & cboStore.Text & "'"
         End If
-        Dim p_ As String = "@StockName"
+        Dim p_ As String = "@VNo"
         Dim v_ As String = ""
         If cboSearch.Text <> "" Then v_ = cboSearch.Text
         Select Case cboDoType.Text
@@ -1491,6 +1502,9 @@ Public Class UCPosReport
 
             Dim Store As String = "All"
 
+            If para = "" Then para = "All"
+            If vlue = "" Then vlue = "All"
+
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByVoucher_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
 
@@ -1580,8 +1594,9 @@ Public Class UCPosReport
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, "", "", Sq, "sp_ReportSaleByDateStaff")
                 dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByDateStaff_dt/" & d1 & "/" & d2 & "/" & Store & "/" & RegKey)
             Else
+                If para = "" Then para = "All"
+                If vlue = "" Then vlue = "All"
                 Dgv_Sale2.Columns(5).HeaderText = "ကျသင့်ငွေ"
-
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByDate")
                 dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByDate_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
 
@@ -1674,7 +1689,8 @@ Public Class UCPosReport
             d2 = ConvertandSplit(d2)
 
             Dim Store As String = "All"
-
+            If para = "" Then para = "All"
+            If vlue = "" Then vlue = "All"
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByTotal_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
             'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByTotal")
@@ -1989,101 +2005,101 @@ Public Class UCPosReport
         cboDoType.Items.Add("လက်ကျန်မရှိသောစာရင်း")
         cboDoType.Items.Add("Discount %")
     End Sub
-    Public Sub ReportPurchase(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
-        Try
-            Dim Sq As String = ""
-            If cboStore.Text <> "" Then
-                Sq = cboStore.Text
-            End If
-            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
-            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
+    'Public Sub ReportPurchase(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+    '    Try
+    '        Dim Sq As String = ""
+    '        If cboStore.Text <> "" Then
+    '            Sq = cboStore.Text
+    '        End If
+    '        'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
+    '        'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
-            'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportPurchase")
-            Dim Store As String = "All"
+    '        'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportPurchase")
+    '        Dim Store As String = "All"
 
-            If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportPurchase/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+    '        If cboStore.Text <> "" Then Store = cboStore.Text
+    '        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportPurchase/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
 
-            '        Dim dt As DataTable
-            '        Dim imei_1 As String = ",'' as IMEI"
-            '        Dim imei_2 As String = ""
-            '        If is_ImeiUsed = True Then
-            '            imei_1 = ",CASE WHEN PI.Barcode IS NOT NULL THEN 'IMEI' ELSE 'None' END AS IMEI"
-            '            imei_2 = "LEFT JOIN (SELECT DISTINCT Barcode, Store, rKey   FROM TblPurchaseIMEI
-            '                            WHERE rKey = '" & RegKey & "') AS PI  ON PI.Barcode = S.Barcode   AND PI.Store = S.Store"
-            '        End If
-            '        Dim n_ As String = "SELECT  ISNULL(D1.SName, '') AS SName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10),S.ExpDate, 103) END AS ExpDate,
-            'ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,S.Barcode,S.StockName,S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) AS Total,
-            '(S.Qty * S.FPrice) AS FTotal,S.Catg,S.UName,S.Remark" & imei_1 & " FROM TblPurchase AS S LEFT JOIN TblSProfile AS D1 ON D1.AID = S.SID " & imei_2 & dt_f & v1 &
-            '"  AND S.Qty <> 0 ORDER BY S.AID ASC;"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(n_, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            With Dgv_Purchase
-                .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 19
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "IDate"
-                    .Columns(2).DataPropertyName = "VNo"
-                    .Columns(3).DataPropertyName = "Barcode"
-                    .Columns(4).DataPropertyName = "StockName"
-                    .Columns(5).DataPropertyName = "Catg"
-                    .Columns(6).DataPropertyName = "Qty"
-                    .Columns(7).DataPropertyName = "UName"
-                    .Columns(8).DataPropertyName = "Price"
-                    .Columns(9).DataPropertyName = "FPrice"
-                    .Columns(10).DataPropertyName = "DisTotal"
-                    .Columns(11).DataPropertyName = "Total"
-                    .Columns(12).DataPropertyName = "FTotal"
-                    .Columns(13).DataPropertyName = "Store"
-                    .Columns(14).DataPropertyName = "SName"
-                    .Columns(15).DataPropertyName = "CrRate"
-                    .Columns(16).DataPropertyName = "expDate"
-                    .Columns(17).DataPropertyName = "IMEI"
-                    .Columns(18).DataPropertyName = "Remark"
+    '        '        Dim dt As DataTable
+    '        '        Dim imei_1 As String = ",'' as IMEI"
+    '        '        Dim imei_2 As String = ""
+    '        '        If is_ImeiUsed = True Then
+    '        '            imei_1 = ",CASE WHEN PI.Barcode IS NOT NULL THEN 'IMEI' ELSE 'None' END AS IMEI"
+    '        '            imei_2 = "LEFT JOIN (SELECT DISTINCT Barcode, Store, rKey   FROM TblPurchaseIMEI
+    '        '                            WHERE rKey = '" & RegKey & "') AS PI  ON PI.Barcode = S.Barcode   AND PI.Store = S.Store"
+    '        '        End If
+    '        '        Dim n_ As String = "SELECT  ISNULL(D1.SName, '') AS SName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10),S.ExpDate, 103) END AS ExpDate,
+    '        'ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,S.Barcode,S.StockName,S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) AS Total,
+    '        '(S.Qty * S.FPrice) AS FTotal,S.Catg,S.UName,S.Remark" & imei_1 & " FROM TblPurchase AS S LEFT JOIN TblSProfile AS D1 ON D1.AID = S.SID " & imei_2 & dt_f & v1 &
+    '        '"  AND S.Qty <> 0 ORDER BY S.AID ASC;"
+    '        'Dim da As SqlDataAdapter
+    '        'Dim ds As New DataSet
+    '        'da = New SqlDataAdapter(n_, conn)
+    '        'da.Fill(ds, "E")
+    '        'dt = ds.Tables("E")
+    '        With Dgv_Purchase
+    '            .DataSource = Nothing
+    '            If dt.Rows().Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 19
+    '                .Columns(0).DataPropertyName = "Row"
+    '                .Columns(1).DataPropertyName = "IDate"
+    '                .Columns(2).DataPropertyName = "VNo"
+    '                .Columns(3).DataPropertyName = "Barcode"
+    '                .Columns(4).DataPropertyName = "StockName"
+    '                .Columns(5).DataPropertyName = "Catg"
+    '                .Columns(6).DataPropertyName = "Qty"
+    '                .Columns(7).DataPropertyName = "UName"
+    '                .Columns(8).DataPropertyName = "Price"
+    '                .Columns(9).DataPropertyName = "FPrice"
+    '                .Columns(10).DataPropertyName = "DisTotal"
+    '                .Columns(11).DataPropertyName = "Total"
+    '                .Columns(12).DataPropertyName = "FTotal"
+    '                .Columns(13).DataPropertyName = "Store"
+    '                .Columns(14).DataPropertyName = "SName"
+    '                .Columns(15).DataPropertyName = "CrRate"
+    '                .Columns(16).DataPropertyName = "expDate"
+    '                .Columns(17).DataPropertyName = "IMEI"
+    '                .Columns(18).DataPropertyName = "Remark"
 
-                    .Columns(16).Visible = is_ExpiredUsed
-                    .Columns(17).Visible = is_ImeiUsed
-                    If Std_Currency <> "" Then
-                        .Columns(9).Visible = True
-                        .Columns(12).Visible = True
-                        .Columns(15).Visible = True
-                    Else
-                        .Columns(9).Visible = False
-                        .Columns(12).Visible = False
-                        .Columns(15).Visible = False
-                    End If
-                    Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(Qty)", "")
-                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
-                    Dim dis As Double = dt.Compute("SUM(DisTotal)", "")
-                    R("Catg") = "Total"
-                    R("Qty") = r1
-                    R("Total") = r2
-                    R("DisTotal") = dis
+    '                .Columns(16).Visible = is_ExpiredUsed
+    '                .Columns(17).Visible = is_ImeiUsed
+    '                If Std_Currency <> "" Then
+    '                    .Columns(9).Visible = True
+    '                    .Columns(12).Visible = True
+    '                    .Columns(15).Visible = True
+    '                Else
+    '                    .Columns(9).Visible = False
+    '                    .Columns(12).Visible = False
+    '                    .Columns(15).Visible = False
+    '                End If
+    '                Dim R As DataRow = dt.NewRow
+    '                Dim r1 As Double = dt.Compute("SUM(Qty)", "")
+    '                Dim r2 As Double = dt.Compute("SUM(Total)", "")
+    '                Dim dis As Double = dt.Compute("SUM(DisTotal)", "")
+    '                R("Catg") = "Total"
+    '                R("Qty") = r1
+    '                R("Total") = r2
+    '                R("DisTotal") = dis
 
-                    Dim r3 As Double = dt.Compute("SUM(FTotal)", "")
-                    R("FTotal") = r3
-                    dt.Rows.Add(R)
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    lblTotal.Text = Tp(CStr(r2))
-                    lblBalanceC.Text = Tp(CStr(r3))
-                End If
-            End With
-            Me.Cursor = Cursors.Arrow
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-            Me.Cursor = Cursors.Arrow
-        End Try
-        cboDate.SelectedIndex = 0
-    End Sub
+    '                Dim r3 As Double = dt.Compute("SUM(FTotal)", "")
+    '                R("FTotal") = r3
+    '                dt.Rows.Add(R)
+    '                .DataSource = dt
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '                If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+    '                lblTotal.Text = Tp(CStr(r2))
+    '                lblBalanceC.Text = Tp(CStr(r3))
+    '            End If
+    '        End With
+    '        Me.Cursor = Cursors.Arrow
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+    '        Me.Cursor = Cursors.Arrow
+    '    End Try
+    '    cboDate.SelectedIndex = 0
+    'End Sub
 
     Public Sub ReportStock()
         Try
@@ -2167,7 +2183,6 @@ Public Class UCPosReport
             Dim Type As Integer = 0
             If is_ImeiUsed = True Then Type = 1
             If is_ExpiredUsed = True Then Type = 2
-
 
             Dim dotype As String = "All"
             If cboDoType.Text <> "" Then

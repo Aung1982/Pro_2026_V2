@@ -268,65 +268,51 @@ Public Class UCDraft
                 Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
                 MsgBox("Delete Complete")
             End If
-            '    If Val = "1" Then
-            '        Dim da As SqlDataAdapter
-            '        Dim ds As New DataSet
-            '        'TblSSaveDraft (IDate,VrNo,StockName,Qty,BCode,Catg,Discount,Price,Store,Time,CID,Total,CName,rKey,Order
-            '        Dim Sq_ As String = "Select BCode,Qty,Store  from TblSSaveDraft Where rKey = '" & RegKey & "' and VrNo = N'" & vno & "' and OdType = '1'"
-            '        da = New SqlDataAdapter(Sq_, conn)
-            '        da.Fill(ds, "E")
-            '        If ds.Tables("E").Rows().Count > 0 Then
-            '            For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
-            '                Dim UpdSqlite() As String
-            'UpdSqlite = UpdStock(ds.Tables("E").Rows(i).Item("BCode").ToString, ds.Tables("E").Rows(i).Item("Store").ToString, ds.Tables("E").Rows(i).Item("Qty"))
-            '                StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
-            '                off_m = off_m & UpdSqlite(0)
-            '                Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
-            '            Next
-            '            off_m = off_m & "DELETE From TblSSaveDraft Where VrNo = N'" & vno & "' and rKey = '" & RegKey & "';"
-            '            off_m = off_m & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-            '            If off_m <> "" Then
-            '                If CreateTBL(off_m) = True Then
-            '                    If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
-            '                    Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
-            '                    MsgBox("Delete Complete")
-            '                End If
-            '            End If
-            '        End If
-            '    Else
-            '        'Dim Acc_ As String = vno.Replace("+", "§")
-            '        'Acc_ = Acc_.Replace("/", "^")
-            '        'Dim url_ As String = "http://" & SrvIPAddress & ":8015/api/MiniPosGet/GetDeleteDraft/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & Acc_
-            '        'rtn = Api_String(url_)
-            '        Dim q_ As String = "DELETE From TblSSaveDraft Where VrNo = N'" + vno + "' and rKey = '" + RegKey + "';"
-            '        If CreateTBL(q_) Then
-            '            Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
-            '            MsgBox("Delete Complete")
-            '        Else
-            '            MsgBox("Delete Fail!")
-            '        End If
-            '    End If
-            'Else
-            '    Exit Sub
-            'End If
         Catch ex As Exception
         End Try
     End Sub
-    'Private Function UpdStock(ByVal BCode As String, ByVal St As String, ByVal Qty As Double) As Array
-    '    Dim RtnLst() As String
-    '    ReDim RtnLst(2)
-    '    If is_StockQtyNoSale = False Then
-    '        Dim Sq_ As String = "Select Top(1) Qty,AID from TblStock Where BCode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "'"
-    '        RtnLst(0) = "UPDATE TblStock SET Qty= Qty + '" & Qty & "' WHERE BCode = N'" & BCode & "' and Store = N'" & St & "' and rKey = '" & RegKey & "';"
-    '        RtnLst(1) = "UPDATE TblStock SET Qty=Qty + '" & Qty & "' WHERE UPPER(BCode) = UPPER('" & BCode & "') and UPPER(Store) = UPPER('" & St & "');"
-    '        RtnLst(2) = Sq_
+    '    If Val = "1" Then
+    '        Dim da As SqlDataAdapter
+    '        Dim ds As New DataSet
+    '        'TblSSaveDraft (IDate,VrNo,StockName,Qty,BCode,Catg,Discount,Price,Store,Time,CID,Total,CName,rKey,Order
+    '        Dim Sq_ As String = "Select BCode,Qty,Store  from TblSSaveDraft Where rKey = '" & RegKey & "' and VrNo = N'" & vno & "' and OdType = '1'"
+    '        da = New SqlDataAdapter(Sq_, conn)
+    '        da.Fill(ds, "E")
+    '        If ds.Tables("E").Rows().Count > 0 Then
+    '            For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
+    '                Dim UpdSqlite() As String
+    'UpdSqlite = UpdStock(ds.Tables("E").Rows(i).Item("BCode").ToString, ds.Tables("E").Rows(i).Item("Store").ToString, ds.Tables("E").Rows(i).Item("Qty"))
+    '                StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
+    '                off_m = off_m & UpdSqlite(0)
+    '                Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
+    '            Next
+    '            off_m = off_m & "DELETE From TblSSaveDraft Where VrNo = N'" & vno & "' and rKey = '" & RegKey & "';"
+    '            off_m = off_m & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+    '            If off_m <> "" Then
+    '                If CreateTBL(off_m) = True Then
+    '                    If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
+    '                    Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
+    '                    MsgBox("Delete Complete")
+    '                End If
+    '            End If
+    '        End If
     '    Else
-    '        RtnLst(0) = ""
-    '        RtnLst(1) = ""
-    '        RtnLst(2) = ""
+    '        'Dim Acc_ As String = vno.Replace("+", "§")
+    '        'Acc_ = Acc_.Replace("/", "^")
+    '        'Dim url_ As String = "http://" & SrvIPAddress & ":8015/api/MiniPosGet/GetDeleteDraft/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & Acc_
+    '        'rtn = Api_String(url_)
+    '        Dim q_ As String = "DELETE From TblSSaveDraft Where VrNo = N'" + vno + "' and rKey = '" + RegKey + "';"
+    '        If CreateTBL(q_) Then
+    '            Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
+    '            MsgBox("Delete Complete")
+    '        Else
+    '            MsgBox("Delete Fail!")
+    '        End If
     '    End If
-    '    Return RtnLst
-    'End Function
+    'Else
+    '    Exit Sub
+    'End If
+
 
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)

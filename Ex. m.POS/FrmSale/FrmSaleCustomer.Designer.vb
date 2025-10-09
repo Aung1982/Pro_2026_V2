@@ -95,7 +95,7 @@ Partial Class FrmSaleCustomer
         Me.txtCash.Location = New System.Drawing.Point(139, 313)
         Me.txtCash.Name = "txtCash"
         Me.txtCash.Size = New System.Drawing.Size(202, 40)
-        Me.txtCash.TabIndex = 9
+        Me.txtCash.TabIndex = 8
         Me.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'lblCash
@@ -164,7 +164,7 @@ Partial Class FrmSaleCustomer
         Me.txtDiscount.Location = New System.Drawing.Point(139, 54)
         Me.txtDiscount.Name = "txtDiscount"
         Me.txtDiscount.Size = New System.Drawing.Size(99, 40)
-        Me.txtDiscount.TabIndex = 7
+        Me.txtDiscount.TabIndex = 1
         Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label9
@@ -238,7 +238,7 @@ Partial Class FrmSaleCustomer
         Me.cboBankAcc.Location = New System.Drawing.Point(139, 268)
         Me.cboBankAcc.Name = "cboBankAcc"
         Me.cboBankAcc.Size = New System.Drawing.Size(202, 41)
-        Me.cboBankAcc.TabIndex = 1
+        Me.cboBankAcc.TabIndex = 7
         '
         'chkPrint
         '
@@ -284,7 +284,7 @@ Partial Class FrmSaleCustomer
         Me.txtSubTotal.Location = New System.Drawing.Point(139, 140)
         Me.txtSubTotal.Name = "txtSubTotal"
         Me.txtSubTotal.Size = New System.Drawing.Size(202, 40)
-        Me.txtSubTotal.TabIndex = 3449
+        Me.txtSubTotal.TabIndex = 4
         Me.txtSubTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtPrvReamin
@@ -297,7 +297,7 @@ Partial Class FrmSaleCustomer
         Me.txtPrvReamin.Location = New System.Drawing.Point(139, 182)
         Me.txtPrvReamin.Name = "txtPrvReamin"
         Me.txtPrvReamin.Size = New System.Drawing.Size(202, 40)
-        Me.txtPrvReamin.TabIndex = 3450
+        Me.txtPrvReamin.TabIndex = 5
         Me.txtPrvReamin.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtTotal
@@ -310,7 +310,7 @@ Partial Class FrmSaleCustomer
         Me.txtTotal.Location = New System.Drawing.Point(139, 225)
         Me.txtTotal.Name = "txtTotal"
         Me.txtTotal.Size = New System.Drawing.Size(202, 40)
-        Me.txtTotal.TabIndex = 3451
+        Me.txtTotal.TabIndex = 6
         Me.txtTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtRemain
@@ -323,7 +323,7 @@ Partial Class FrmSaleCustomer
         Me.txtRemain.Location = New System.Drawing.Point(139, 356)
         Me.txtRemain.Name = "txtRemain"
         Me.txtRemain.Size = New System.Drawing.Size(202, 40)
-        Me.txtRemain.TabIndex = 3452
+        Me.txtRemain.TabIndex = 9
         Me.txtRemain.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtTotalRemain
@@ -336,7 +336,7 @@ Partial Class FrmSaleCustomer
         Me.txtTotalRemain.Location = New System.Drawing.Point(139, 399)
         Me.txtTotalRemain.Name = "txtTotalRemain"
         Me.txtTotalRemain.Size = New System.Drawing.Size(202, 40)
-        Me.txtTotalRemain.TabIndex = 3453
+        Me.txtTotalRemain.TabIndex = 10
         Me.txtTotalRemain.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Button2
@@ -350,7 +350,7 @@ Partial Class FrmSaleCustomer
         Me.Button2.Location = New System.Drawing.Point(220, 494)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(121, 35)
-        Me.Button2.TabIndex = 3456
+        Me.Button2.TabIndex = 15
         Me.Button2.Text = "ငွေရှင်းမည်"
         Me.Button2.UseVisualStyleBackColor = False
         '
@@ -408,7 +408,7 @@ Partial Class FrmSaleCustomer
         Me.chkDueDate.Name = "chkDueDate"
         Me.chkDueDate.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDueDate.Size = New System.Drawing.Size(88, 30)
-        Me.chkDueDate.TabIndex = 3547
+        Me.chkDueDate.TabIndex = 11
         Me.chkDueDate.Text = "Due Date"
         Me.chkDueDate.UseVisualStyleBackColor = True
         '
@@ -420,7 +420,7 @@ Partial Class FrmSaleCustomer
         Me.txtYear.Location = New System.Drawing.Point(156, 7)
         Me.txtYear.Name = "txtYear"
         Me.txtYear.Size = New System.Drawing.Size(36, 33)
-        Me.txtYear.TabIndex = 3546
+        Me.txtYear.TabIndex = 14
         Me.txtYear.Text = "2012"
         Me.txtYear.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -432,7 +432,7 @@ Partial Class FrmSaleCustomer
         Me.txtMonth.Location = New System.Drawing.Point(132, 7)
         Me.txtMonth.Name = "txtMonth"
         Me.txtMonth.Size = New System.Drawing.Size(22, 33)
-        Me.txtMonth.TabIndex = 3545
+        Me.txtMonth.TabIndex = 13
         Me.txtMonth.Text = "12"
         Me.txtMonth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -444,7 +444,7 @@ Partial Class FrmSaleCustomer
         Me.txtDay.Location = New System.Drawing.Point(107, 7)
         Me.txtDay.Name = "txtDay"
         Me.txtDay.Size = New System.Drawing.Size(22, 33)
-        Me.txtDay.TabIndex = 3544
+        Me.txtDay.TabIndex = 12
         Me.txtDay.Text = "12"
         Me.txtDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -469,7 +469,7 @@ Partial Class FrmSaleCustomer
         Me.txtTax.Location = New System.Drawing.Point(139, 97)
         Me.txtTax.Name = "txtTax"
         Me.txtTax.Size = New System.Drawing.Size(202, 40)
-        Me.txtTax.TabIndex = 3546
+        Me.txtTax.TabIndex = 3
         Me.txtTax.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtSCName
@@ -492,7 +492,7 @@ Partial Class FrmSaleCustomer
         Me.txtFOC.Location = New System.Drawing.Point(242, 54)
         Me.txtFOC.Name = "txtFOC"
         Me.txtFOC.Size = New System.Drawing.Size(99, 40)
-        Me.txtFOC.TabIndex = 3557
+        Me.txtFOC.TabIndex = 2
         Me.txtFOC.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'FrmSaleCustomer

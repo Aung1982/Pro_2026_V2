@@ -62,6 +62,7 @@ Public Class UC_POut2
     Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles lblPurchase.Click
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
+        'IniLoad()
         btn_Purchase.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
         'lblPurchase.ForeColor = Sl_Clr
         FrmDeshboard.UCFormPanel(UC_Pr2, FrmDeshboard.Panel_Main)
@@ -69,6 +70,7 @@ Public Class UC_POut2
         OthClick(True)
         Sl_Type = "Purchase"
         btnOption.Visible = True
+        IniLoad()
     End Sub
     Public Sub OthClick(ByVal std As Boolean)
         lblExRate.Visible = std

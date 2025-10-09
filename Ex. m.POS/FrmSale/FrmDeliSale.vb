@@ -182,39 +182,39 @@ Public Class FrmDeliSale
             lblTax.Text = "Tax (" & Tp(get_TaxPer) & ") %"
             lblTax.Visible = True
             txtTax.Visible = True
-            lblTotal.Location = New Point(26, 153)
+            lblTotal.Location = New Point(14, 153)
             txtTotal.Location = New Point(137, 143)
 
-            lblPrvAmt.Location = New Point(26, 193)
+            lblPrvAmt.Location = New Point(14, 193)
             txtPrvAmt.Location = New Point(137, 184)
 
-            lblAllTotal.Location = New Point(26, 234)
+            lblAllTotal.Location = New Point(14, 234)
             txtAllTotal.Location = New Point(137, 225)
 
-            lblBankName.Location = New Point(26, 274)
+            lblBankName.Location = New Point(14, 274)
             cboBankName.Location = New Point(137, 266)
 
-            lblCash.Location = New Point(26, 317)
+            lblCash.Location = New Point(14, 317)
             txtCash.Location = New Point(137, 308)
 
-            lblRemain.Location = New Point(26, 358)
+            lblRemain.Location = New Point(14, 358)
             txtRemain.Location = New Point(137, 349)
 
-            lblTotalRemain.Location = New Point(26, 399)
+            lblTotalRemain.Location = New Point(14, 399)
             txtTotalRemain.Location = New Point(137, 390)
 
-            lblDeli.Location = New Point(26, 441)
+            lblDeli.Location = New Point(14, 441)
             cboDeli.Location = New Point(137, 432)
 
-            lblDeliMen.Location = New Point(26, 484)
+            lblDeliMen.Location = New Point(14, 484)
             cboDeliMen.Location = New Point(137, 475)
 
             chkPickDeli.Location = New Point(140, 520)
 
-            lblDeliCashType.Location = New Point(26, 558)
+            lblDeliCashType.Location = New Point(14, 558)
             cboDeliCashType.Location = New Point(137, 549)
 
-            lblDeliRemark.Location = New Point(26, 602)
+            lblDeliRemark.Location = New Point(14, 602)
             txtDeliRemark.Location = New Point(137, 593)
 
             If is_SaleDueDate Then
@@ -241,39 +241,39 @@ Public Class FrmDeliSale
             lblTax.Visible = False
             txtTax.Visible = False
 
-            lblTotal.Location = New Point(26, 110)
+            lblTotal.Location = New Point(14, 110)
             txtTotal.Location = New Point(137, 100)
 
-            lblPrvAmt.Location = New Point(26, 153)
+            lblPrvAmt.Location = New Point(14, 153)
             txtPrvAmt.Location = New Point(137, 143)
 
-            lblAllTotal.Location = New Point(26, 193)
+            lblAllTotal.Location = New Point(14, 193)
             txtAllTotal.Location = New Point(137, 184)
 
-            lblBankName.Location = New Point(26, 234)
+            lblBankName.Location = New Point(14, 234)
             cboBankName.Location = New Point(137, 225)
 
-            lblCash.Location = New Point(26, 274)
+            lblCash.Location = New Point(14, 274)
             txtCash.Location = New Point(137, 266)
 
-            lblRemain.Location = New Point(26, 317)
+            lblRemain.Location = New Point(14, 317)
             txtRemain.Location = New Point(137, 308)
 
-            lblTotalRemain.Location = New Point(26, 358)
+            lblTotalRemain.Location = New Point(14, 358)
             txtTotalRemain.Location = New Point(137, 394)
 
-            lblDeli.Location = New Point(26, 399)
+            lblDeli.Location = New Point(14, 399)
             cboDeli.Location = New Point(137, 390)
 
-            lblDeliMen.Location = New Point(26, 441)
+            lblDeliMen.Location = New Point(14, 441)
             cboDeliMen.Location = New Point(137, 432)
 
             chkPickDeli.Location = New Point(140, 477)
 
-            lblDeliCashType.Location = New Point(26, 473)
+            lblDeliCashType.Location = New Point(14, 473)
             cboDeliCashType.Location = New Point(137, 509)
 
-            lblDeliRemark.Location = New Point(26, 515)
+            lblDeliRemark.Location = New Point(14, 515)
             txtDeliRemark.Location = New Point(137, 551)
             'ဒီနေရာ
             If is_SaleDueDate Then
@@ -328,6 +328,9 @@ Public Class FrmDeliSale
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
 
+        txtYear.Text = Today.Year
+        txtMonth.Text = Today.Month
+        txtDay.Text = Today.Day
         If Intr_Condi = True Then
             CashLabelStd()
         Else

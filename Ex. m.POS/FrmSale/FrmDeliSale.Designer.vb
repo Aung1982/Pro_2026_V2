@@ -118,7 +118,7 @@ Partial Class FrmDeliSale
         Me.btnCash.Location = New System.Drawing.Point(218, 705)
         Me.btnCash.Name = "btnCash"
         Me.btnCash.Size = New System.Drawing.Size(121, 35)
-        Me.btnCash.TabIndex = 3509
+        Me.btnCash.TabIndex = 20
         Me.btnCash.Text = "ငွေရှင်းမည်"
         Me.btnCash.UseVisualStyleBackColor = False
         '
@@ -128,7 +128,7 @@ Partial Class FrmDeliSale
         Me.chkPickDeli.Location = New System.Drawing.Point(140, 520)
         Me.chkPickDeli.Name = "chkPickDeli"
         Me.chkPickDeli.Size = New System.Drawing.Size(72, 25)
-        Me.chkPickDeli.TabIndex = 3539
+        Me.chkPickDeli.TabIndex = 13
         Me.chkPickDeli.Text = "Pick Deli"
         Me.chkPickDeli.UseVisualStyleBackColor = True
         '
@@ -137,7 +137,7 @@ Partial Class FrmDeliSale
         Me.lblDeliRemark.AutoSize = True
         Me.lblDeliRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDeliRemark.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblDeliRemark.Location = New System.Drawing.Point(26, 602)
+        Me.lblDeliRemark.Location = New System.Drawing.Point(17, 602)
         Me.lblDeliRemark.Name = "lblDeliRemark"
         Me.lblDeliRemark.Size = New System.Drawing.Size(92, 26)
         Me.lblDeliRemark.TabIndex = 3538
@@ -152,14 +152,14 @@ Partial Class FrmDeliSale
         Me.txtDeliRemark.Multiline = True
         Me.txtDeliRemark.Name = "txtDeliRemark"
         Me.txtDeliRemark.Size = New System.Drawing.Size(202, 61)
-        Me.txtDeliRemark.TabIndex = 3537
+        Me.txtDeliRemark.TabIndex = 15
         '
         'lblDeliCashType
         '
         Me.lblDeliCashType.AutoSize = True
         Me.lblDeliCashType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDeliCashType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblDeliCashType.Location = New System.Drawing.Point(26, 558)
+        Me.lblDeliCashType.Location = New System.Drawing.Point(17, 558)
         Me.lblDeliCashType.Name = "lblDeliCashType"
         Me.lblDeliCashType.Size = New System.Drawing.Size(89, 26)
         Me.lblDeliCashType.TabIndex = 3536
@@ -178,14 +178,14 @@ Partial Class FrmDeliSale
         Me.cboDeliCashType.Location = New System.Drawing.Point(137, 549)
         Me.cboDeliCashType.Name = "cboDeliCashType"
         Me.cboDeliCashType.Size = New System.Drawing.Size(202, 41)
-        Me.cboDeliCashType.TabIndex = 3535
+        Me.cboDeliCashType.TabIndex = 14
         '
         'lblDeliMen
         '
         Me.lblDeliMen.AutoSize = True
         Me.lblDeliMen.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDeliMen.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblDeliMen.Location = New System.Drawing.Point(26, 484)
+        Me.lblDeliMen.Location = New System.Drawing.Point(17, 484)
         Me.lblDeliMen.Name = "lblDeliMen"
         Me.lblDeliMen.Size = New System.Drawing.Size(92, 26)
         Me.lblDeliMen.TabIndex = 3534
@@ -203,7 +203,7 @@ Partial Class FrmDeliSale
         Me.cboDeliMen.Location = New System.Drawing.Point(137, 475)
         Me.cboDeliMen.Name = "cboDeliMen"
         Me.cboDeliMen.Size = New System.Drawing.Size(202, 41)
-        Me.cboDeliMen.TabIndex = 3533
+        Me.cboDeliMen.TabIndex = 12
         '
         'lblDeli
         '
@@ -211,7 +211,7 @@ Partial Class FrmDeliSale
         Me.lblDeli.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDeli.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDeli.ForeColor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.lblDeli.Location = New System.Drawing.Point(26, 441)
+        Me.lblDeli.Location = New System.Drawing.Point(17, 441)
         Me.lblDeli.Name = "lblDeli"
         Me.lblDeli.Size = New System.Drawing.Size(77, 26)
         Me.lblDeli.TabIndex = 3532
@@ -229,14 +229,14 @@ Partial Class FrmDeliSale
         Me.cboDeli.Location = New System.Drawing.Point(137, 432)
         Me.cboDeli.Name = "cboDeli"
         Me.cboDeli.Size = New System.Drawing.Size(202, 41)
-        Me.cboDeli.TabIndex = 3531
+        Me.cboDeli.TabIndex = 11
         '
         'lblTotalRemain
         '
         Me.lblTotalRemain.AutoSize = True
         Me.lblTotalRemain.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalRemain.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblTotalRemain.Location = New System.Drawing.Point(26, 399)
+        Me.lblTotalRemain.Location = New System.Drawing.Point(17, 399)
         Me.lblTotalRemain.Name = "lblTotalRemain"
         Me.lblTotalRemain.Size = New System.Drawing.Size(109, 26)
         Me.lblTotalRemain.TabIndex = 3530
@@ -251,7 +251,7 @@ Partial Class FrmDeliSale
         Me.txtTotalRemain.Location = New System.Drawing.Point(137, 390)
         Me.txtTotalRemain.Name = "txtTotalRemain"
         Me.txtTotalRemain.Size = New System.Drawing.Size(202, 40)
-        Me.txtTotalRemain.TabIndex = 3529
+        Me.txtTotalRemain.TabIndex = 10
         Me.txtTotalRemain.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtAllTotal
@@ -263,7 +263,7 @@ Partial Class FrmDeliSale
         Me.txtAllTotal.Location = New System.Drawing.Point(137, 225)
         Me.txtAllTotal.Name = "txtAllTotal"
         Me.txtAllTotal.Size = New System.Drawing.Size(202, 40)
-        Me.txtAllTotal.TabIndex = 3528
+        Me.txtAllTotal.TabIndex = 6
         Me.txtAllTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'lblAllTotal
@@ -271,7 +271,7 @@ Partial Class FrmDeliSale
         Me.lblAllTotal.AutoSize = True
         Me.lblAllTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblAllTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblAllTotal.Location = New System.Drawing.Point(26, 234)
+        Me.lblAllTotal.Location = New System.Drawing.Point(17, 234)
         Me.lblAllTotal.Name = "lblAllTotal"
         Me.lblAllTotal.Size = New System.Drawing.Size(106, 26)
         Me.lblAllTotal.TabIndex = 3527
@@ -286,7 +286,7 @@ Partial Class FrmDeliSale
         Me.txtPrvAmt.Location = New System.Drawing.Point(137, 184)
         Me.txtPrvAmt.Name = "txtPrvAmt"
         Me.txtPrvAmt.Size = New System.Drawing.Size(202, 40)
-        Me.txtPrvAmt.TabIndex = 3526
+        Me.txtPrvAmt.TabIndex = 5
         Me.txtPrvAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'lblPrvAmt
@@ -294,7 +294,7 @@ Partial Class FrmDeliSale
         Me.lblPrvAmt.AutoSize = True
         Me.lblPrvAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPrvAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblPrvAmt.Location = New System.Drawing.Point(26, 193)
+        Me.lblPrvAmt.Location = New System.Drawing.Point(17, 193)
         Me.lblPrvAmt.Name = "lblPrvAmt"
         Me.lblPrvAmt.Size = New System.Drawing.Size(91, 26)
         Me.lblPrvAmt.TabIndex = 3525
@@ -315,7 +315,7 @@ Partial Class FrmDeliSale
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(26, 65)
+        Me.Label7.Location = New System.Drawing.Point(17, 65)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(103, 26)
         Me.Label7.TabIndex = 3523
@@ -357,7 +357,7 @@ Partial Class FrmDeliSale
         Me.lblRemain.AutoSize = True
         Me.lblRemain.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblRemain.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblRemain.Location = New System.Drawing.Point(26, 358)
+        Me.lblRemain.Location = New System.Drawing.Point(17, 358)
         Me.lblRemain.Name = "lblRemain"
         Me.lblRemain.Size = New System.Drawing.Size(82, 26)
         Me.lblRemain.TabIndex = 3519
@@ -372,7 +372,7 @@ Partial Class FrmDeliSale
         Me.txtRemain.Location = New System.Drawing.Point(137, 349)
         Me.txtRemain.Name = "txtRemain"
         Me.txtRemain.Size = New System.Drawing.Size(202, 40)
-        Me.txtRemain.TabIndex = 3518
+        Me.txtRemain.TabIndex = 9
         Me.txtRemain.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'lblCash
@@ -380,7 +380,7 @@ Partial Class FrmDeliSale
         Me.lblCash.AutoSize = True
         Me.lblCash.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblCash.Location = New System.Drawing.Point(26, 317)
+        Me.lblCash.Location = New System.Drawing.Point(17, 317)
         Me.lblCash.Name = "lblCash"
         Me.lblCash.Size = New System.Drawing.Size(70, 26)
         Me.lblCash.TabIndex = 3517
@@ -391,7 +391,7 @@ Partial Class FrmDeliSale
         Me.lblBankName.AutoSize = True
         Me.lblBankName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBankName.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblBankName.Location = New System.Drawing.Point(26, 274)
+        Me.lblBankName.Location = New System.Drawing.Point(17, 274)
         Me.lblBankName.Name = "lblBankName"
         Me.lblBankName.Size = New System.Drawing.Size(96, 26)
         Me.lblBankName.TabIndex = 3516
@@ -409,7 +409,7 @@ Partial Class FrmDeliSale
         Me.cboBankName.Location = New System.Drawing.Point(137, 266)
         Me.cboBankName.Name = "cboBankName"
         Me.cboBankName.Size = New System.Drawing.Size(202, 41)
-        Me.cboBankName.TabIndex = 3506
+        Me.cboBankName.TabIndex = 7
         '
         'txtDisP
         '
@@ -433,7 +433,7 @@ Partial Class FrmDeliSale
         Me.txtTotal.Location = New System.Drawing.Point(137, 143)
         Me.txtTotal.Name = "txtTotal"
         Me.txtTotal.Size = New System.Drawing.Size(202, 40)
-        Me.txtTotal.TabIndex = 3513
+        Me.txtTotal.TabIndex = 4
         Me.txtTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtLimit
@@ -454,7 +454,7 @@ Partial Class FrmDeliSale
         Me.txtDiscount.Location = New System.Drawing.Point(137, 58)
         Me.txtDiscount.Name = "txtDiscount"
         Me.txtDiscount.Size = New System.Drawing.Size(99, 40)
-        Me.txtDiscount.TabIndex = 3505
+        Me.txtDiscount.TabIndex = 1
         Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtCash
@@ -465,7 +465,7 @@ Partial Class FrmDeliSale
         Me.txtCash.Location = New System.Drawing.Point(137, 308)
         Me.txtCash.Name = "txtCash"
         Me.txtCash.Size = New System.Drawing.Size(202, 40)
-        Me.txtCash.TabIndex = 3504
+        Me.txtCash.TabIndex = 8
         Me.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtSCName
@@ -484,7 +484,7 @@ Partial Class FrmDeliSale
         Me.lblTotal.AutoSize = True
         Me.lblTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblTotal.Location = New System.Drawing.Point(26, 153)
+        Me.lblTotal.Location = New System.Drawing.Point(17, 153)
         Me.lblTotal.Name = "lblTotal"
         Me.lblTotal.Size = New System.Drawing.Size(64, 26)
         Me.lblTotal.TabIndex = 3511
@@ -523,7 +523,7 @@ Partial Class FrmDeliSale
         Me.chkDueDate.Name = "chkDueDate"
         Me.chkDueDate.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDueDate.Size = New System.Drawing.Size(88, 30)
-        Me.chkDueDate.TabIndex = 3547
+        Me.chkDueDate.TabIndex = 16
         Me.chkDueDate.Text = "Due Date"
         Me.chkDueDate.UseVisualStyleBackColor = True
         '
@@ -535,7 +535,7 @@ Partial Class FrmDeliSale
         Me.txtYear.Location = New System.Drawing.Point(175, 5)
         Me.txtYear.Name = "txtYear"
         Me.txtYear.Size = New System.Drawing.Size(36, 33)
-        Me.txtYear.TabIndex = 3546
+        Me.txtYear.TabIndex = 19
         Me.txtYear.Text = "2012"
         Me.txtYear.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -547,7 +547,7 @@ Partial Class FrmDeliSale
         Me.txtMonth.Location = New System.Drawing.Point(149, 5)
         Me.txtMonth.Name = "txtMonth"
         Me.txtMonth.Size = New System.Drawing.Size(22, 33)
-        Me.txtMonth.TabIndex = 3545
+        Me.txtMonth.TabIndex = 18
         Me.txtMonth.Text = "12"
         Me.txtMonth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -559,7 +559,7 @@ Partial Class FrmDeliSale
         Me.txtDay.Location = New System.Drawing.Point(122, 5)
         Me.txtDay.Name = "txtDay"
         Me.txtDay.Size = New System.Drawing.Size(22, 33)
-        Me.txtDay.TabIndex = 3544
+        Me.txtDay.TabIndex = 17
         Me.txtDay.Text = "12"
         Me.txtDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -581,7 +581,7 @@ Partial Class FrmDeliSale
         Me.lblTax.AutoSize = True
         Me.lblTax.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTax.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblTax.Location = New System.Drawing.Point(26, 107)
+        Me.lblTax.Location = New System.Drawing.Point(17, 107)
         Me.lblTax.Name = "lblTax"
         Me.lblTax.Size = New System.Drawing.Size(62, 26)
         Me.lblTax.TabIndex = 3546
@@ -596,7 +596,7 @@ Partial Class FrmDeliSale
         Me.txtTax.Location = New System.Drawing.Point(137, 100)
         Me.txtTax.Name = "txtTax"
         Me.txtTax.Size = New System.Drawing.Size(202, 40)
-        Me.txtTax.TabIndex = 3545
+        Me.txtTax.TabIndex = 3
         Me.txtTax.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'chkPrvAmt
@@ -620,7 +620,7 @@ Partial Class FrmDeliSale
         Me.txtFoc.Location = New System.Drawing.Point(240, 58)
         Me.txtFoc.Name = "txtFoc"
         Me.txtFoc.Size = New System.Drawing.Size(99, 40)
-        Me.txtFoc.TabIndex = 3548
+        Me.txtFoc.TabIndex = 2
         Me.txtFoc.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'FrmDeliSale

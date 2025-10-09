@@ -14,12 +14,12 @@ Public Class FrmSerchStockItem
             Dim ds As New DataSet
             ds = New DataSet()
             Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty,'' As uSaleUnit"
-            Dim StQry As String = "Select  Price,FPrice,ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS AID,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
+            Dim StQry As String = "Select  ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS AID,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
             StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,"
             StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
             StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName "
             StQry = StQry + v1
-
+            'Price,FPrice,
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(StQry & " LIMIT 50", con_off)
             da.Fill(ds, "A")
@@ -42,7 +42,7 @@ Public Class FrmSerchStockItem
                         DGVStock.Columns(7).Visible = False
                     End If
                     .AutoGenerateColumns = False
-                    .ColumnCount = 39
+                    .ColumnCount = 37
                     .Columns(0).DataPropertyName = "AID"
                     .Columns(1).DataPropertyName = "Barcode"
                     .Columns(2).DataPropertyName = "StockName"
@@ -88,20 +88,16 @@ Public Class FrmSerchStockItem
                     .Columns(35).DataPropertyName = "FSu3Price3"
                     .Columns(36).DataPropertyName = "FSu4Price3"
 
-                    .Columns(37).DataPropertyName = "Price"
-                    .Columns(38).DataPropertyName = "FPrice"
+                    '.Columns(37).DataPropertyName = "Price"
+                    '.Columns(38).DataPropertyName = "FPrice"
 
-                    'If isSalePPrice = 1 Then
-                    DGVStock.Columns(37).Visible = is_SalePPrice
-                    If Std_Currency <> "" Then
-                        DGVStock.Columns(38).Visible = is_SalePPrice
-                    Else
-                        DGVStock.Columns(38).Visible = is_SalePPrice
-                    End If
+                    'DGVStock.Columns(37).Visible = is_SalePPrice
+                    'If Std_Currency <> "" Then
+                    '    DGVStock.Columns(38).Visible = is_SalePPrice
                     'Else
-                    '    DGVStock.Columns(37).Visible = False
-                    '    DGVStock.Columns(38).Visible = False
+                    '    DGVStock.Columns(38).Visible = is_SalePPrice
                     'End If
+
 
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(Qty)", "")

@@ -113,7 +113,7 @@ Public Class UCSale
         _toolTip.IsBalloon = True
         _toolTip.InitialDelay = 100
         _toolTip.ToolTipIcon = ToolTipIcon.Info
-        _toolTip.SetToolTip(txtBarCode, "F1 (Sale Not Print),F2 (Sale and Print),F3 (Find Stock),F7 (Sale with Customer),F8 (Save Draft).")
+        _toolTip.SetToolTip(txtBarCode, "F1 (Sale Not Print),F2 (Sale and Print),F7 (Sale with Customer),F8 (Save Draft).")
         _toolTip.SetToolTip(txtItDiscount, "Discount % or amount, rate.")
     End Sub
     Private Sub LoadSrvName()
@@ -282,14 +282,14 @@ Public Class UCSale
         sl_SubCatg = ""
         sl_BrdnName = ""
 
-        If is_Delivery = 1 Then
-            Dim bTable As DataTable = Get_DeliOff()
+        'If is_Delivery = 1 Then
+        Dim bTable As DataTable = Get_DeliOff()
             Dim R As DataRow = bTable.NewRow
             R("DName") = ""
             bTable.Rows.InsertAt(R, 0)
             FrmDeliSale.cboDeli.DataSource = bTable
             FrmDeliSale.cboDeli.DisplayMember = "DName"
-        End If
+        'End If
 
     End Sub
     Public Sub CtrlAdd()
@@ -411,9 +411,8 @@ Public Class UCSale
                     DataGridView2.Focus()
                     DataGridView2.Rows(0).Selected = True
                 End If
-            Case Keys.F3
-                '  Action_Sale(Keys.F3)
-                'Try
+
+            Case Keys.F3 And Keys.Control
                 If Intr_Condi = True Then
                     With FrmSerchStockItem
                         .lblAll.Visible = True
@@ -433,7 +432,8 @@ Public Class UCSale
                 End With
 
 
-                'Panel3.Hide()
+            Case Keys.F3
+                Action_Sale(Keys.F3)
             Case Keys.F2
                 Action_Sale(Keys.F2)
             Case Keys.F1
@@ -507,6 +507,24 @@ Public Class UCSale
                     '  Dim ch_ As Double = ChangeNumber(tx_Total.Text)
                     SaveToPurchase(True, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
                 End If
+            Case Keys.F3 And Keys.Control
+                If Intr_Condi = True Then
+                    With FrmSerchStockItem
+                        .lblAll.Visible = True
+                        .lblF1.Visible = True
+                    End With
+                Else
+                    With FrmSerchStockItem
+                        .lblAll.Visible = False
+                        .lblF1.Visible = False
+                    End With
+                End If
+
+                With FrmSerchStockItem
+                    .StName = LoginStore
+                    .ShowDialog()
+                    txtBarCode.Text = .SelectBCode
+                End With
             Case Keys.F3
                 Dim v_Change As String = ""
                 Dim V_Cash As String = ""
@@ -536,8 +554,8 @@ Public Class UCSale
                 FrmAddServices.ShowDialog()
             Case Keys.F6
                 If Intr_Condi = True Then
-                    If is_Delivery = 1 Then
-                        If CustID <> 0 Then
+                    'If is_Delivery = 1 Then
+                    If CustID <> 0 Then
                             DeliSale()
                         Else
                             Btn_New.BackgroundImage = img_Sale_C
@@ -553,9 +571,9 @@ Public Class UCSale
                                 Exit Sub
                             End If
                         End If
-                    Else
-                        MsgBox("Deli Setting ပိတ်ထားသည်။")
-                    End If
+                    'Else
+                    '    MsgBox("Deli Setting ပိတ်ထားသည်။")
+                    'End If
                 Else
                     MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့်ရောင်းမရပါ")
                 End If

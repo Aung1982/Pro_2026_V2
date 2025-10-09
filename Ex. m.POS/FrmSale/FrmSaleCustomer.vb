@@ -1,6 +1,4 @@
-﻿
-
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmSaleCustomer
     Private _toolTip As New ToolTip()
@@ -387,6 +385,9 @@ Public Class FrmSaleCustomer
         Else
             CashLabelStd_off()
         End If
+        txtYear.Text = Today.Year
+        txtMonth.Text = Today.Month
+        txtDay.Text = Today.Day
     End Sub
 
     Private Sub txtDiscount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDiscount.KeyDown
