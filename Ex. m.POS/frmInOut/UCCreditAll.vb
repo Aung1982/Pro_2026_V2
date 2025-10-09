@@ -413,13 +413,14 @@ Public Class UCCreditAll
             '                    Dim Q As String = "(SELECT ISNULL(SUM(D1.OutAmt + D1.OutAmt_b),0)  - ISNULL(SUM(D1.InAmt + D1.InAmt_b),0) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Amt"
             '                    qy = "SELECT  CName AS SName,PhNo,Address,0 as OAmt,'' as Remark,0 as limitAmt,'' AS TwnDivi," & Q & " FROM    TblOProfile As S Where S.rKey = '" & RegKey & "'" & adding & ""
             '            End Select
-
+            Dim SrType As String = "All"
+            If txtFindBySelect.Text <> "" Then SrType = txtFindBySelect.Text
             Dim dt As DataTable
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadDgvAllCust/" & isAllFilter & "/" & cboSearchType.Text & "/" & txtFindBySelect.Text & "/" & cboRptType.Text & "/" & RegKey)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadDgvAllCust/" & isAllFilter & "/" & cboSearchType.Text & "/" & SrType & "/" & cboRptType.Text & "/" & RegKey)
             With DGV_Cust
                 .Visible = True
                 Dgv_ByOne.Visible = False

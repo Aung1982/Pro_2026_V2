@@ -1095,7 +1095,7 @@ Public Class UC_SVr
                 jsonObjectnew("Rmk") = rmk
 
                 jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
-
+                jsonObjectnew("CashBank") = CashBank
                 jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
                 jsonObjectnew("RegKey") = RegKey
 

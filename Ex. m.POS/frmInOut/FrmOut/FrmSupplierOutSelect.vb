@@ -29,4 +29,9 @@
 
         FrmSupplierOutPaidConsign.ShowDialog()
     End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        FrmSupplierOut.Text = Button1.Text
+        FrmSupplierOut.ShowDialog()
+    End Sub
 End Class

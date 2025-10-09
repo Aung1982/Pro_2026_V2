@@ -209,7 +209,12 @@ Public Class FrmSplesh
         Get_CloudTblAppSett()
         BackgroundWorker1.ReportProgress(63)
         Get_CloudTblServices()
-        'BackgroundWorker1.ReportProgress(65)
+        BackgroundWorker1.ReportProgress(65)
+        'If st_Delivery = 1 Then
+        Get_DeliMen()
+        'If st_Delivery = 1 Then
+        Get_Deli()
+
         'Get_CloudTblCurrency()
         BackgroundWorker1.ReportProgress(68)
         Get_CloudTblSaleUnit()

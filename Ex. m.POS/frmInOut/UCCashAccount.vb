@@ -1,12 +1,12 @@
-﻿Imports System.Data.Entity.Core.Common.EntitySql
-Imports System.Data.SqlClient
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 
 
 Public Class UCCashAccount
     Public Shared U As UCCashAccount
     Public Shared Dgv_CA As DataGridView
+    Public Shared DGVCBName As DataGridView
     Dim AddCtrlStd As Boolean
+    Public Shared CA_AID As Integer
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -50,13 +50,13 @@ Public Class UCCashAccount
         DesignDGV(DGV_CBName)
 
         Dgv_CA = Me.DgvCA
-
+        DGVCBName = Me.DGV_CBName
         Dgv_CA.Location = New Point(1, 105)
         Dgv_CA.Width = 1091
         Dgv_CA.Height = 503
     End Sub
     Public Sub LoadIni()
-        txtCA_AID.Text = ""
+        CA_AID = 0
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
@@ -74,7 +74,7 @@ Public Class UCCashAccount
         DesignDGV(DGV_CAName)
         DesignDGV(DGV_CBName)
         'LoadCashAcName()
-        txtCA_AID.Text = ""
+        CA_AID = 0
         txtCA_Name.Text = ""
         'CboType.SelectedText = 1
 
@@ -139,7 +139,6 @@ Public Class UCCashAccount
             LoadCashAcName()
         Else
             pnlCashAccount.Visible = False
-
             cboCashAccount.Visible = True
             cboCashBank.Visible = True
             pnlDate.Visible = True
@@ -276,20 +275,20 @@ Public Class UCCashAccount
             Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
             If AID_ > 0 Then
                 Me.Cursor = Cursors.WaitCursor
-                txtCA_AID.Text = AID_
+                CA_AID = AID_
                 txtCA_Name.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
                 LoadCashBank(AID_)
             End If
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            txtCA_AID.Text = ""
+            CA_AID = 0
             txtCA_Name.Text = ""
             Me.Cursor = Cursors.Arrow
         End Try
 
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Dim x_ As Integer = ChangeNumber(txtCA_AID.Text)
+        Dim x_ As Integer = CA_AID ' ChangeNumber(txtCA_AID.Text)
         If x_ > 0 Then
             With FrmAddAccount
                 .txtCAName.Text = txtCA_Name.Text
@@ -312,7 +311,7 @@ Public Class UCCashAccount
         Dim dt As New DataTable
         dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadCashBank/" & RegKey & "/" & id)
 
-        With DGV_CBName
+        With DGVCBName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 .AutoGenerateColumns = False
@@ -323,7 +322,6 @@ Public Class UCCashAccount
                 .Columns(3).DataPropertyName = "isBank"
                 .Columns(4).DataPropertyName = "AID"
                 .Columns(5).DataPropertyName = "CA_AID"
-
                 .DataSource = dt
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -347,7 +345,7 @@ Public Class UCCashAccount
                         .cboCashBank.SelectedIndex = 1
                     End If
 
-                    txtCA_AID.Text = DGV_CBName.CurrentRow.Cells(5).Value
+                    CA_AID = DGV_CBName.CurrentRow.Cells(5).Value
                     .AID.Text = DGV_CBName.CurrentRow.Cells(4).Value
                     .ShowDialog()
                 End With

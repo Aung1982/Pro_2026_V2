@@ -25,7 +25,7 @@ Public Class FrmAddAccount
             Exit Sub
         End If
         Dim M_ As String = ""
-        Dim CA_AID As Integer = ChangeNumber(FrmCashAccount.txtCA_AID.Text)
+        Dim CA_AID As Integer = ChangeNumber(UCCashAccount.CA_AID)
         Dim isBank As Integer = 0
         If cboCashBank.Text <> "CASH" Then isBank = 1
 
@@ -36,18 +36,14 @@ Public Class FrmAddAccount
         jsonObjectnew("AID") = AID.Text
         jsonObjectnew("isBank") = isBank.ToString
         jsonObjectnew("txtAccount") = txtAccount.Text
-
         jsonObjectnew("RegKey") = RegKey
-
-
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Save_AddAccountName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 txtAccount.Text = ""
                 txtOName.Text = ""
-                FrmCashAccount.LoadCashBank(CA_AID)
-
+                UCCashAccount.U.LoadCashBank(CA_AID)
                 Me.Close()
             End If
             MsgBox(responseDictnew("message").ToString)

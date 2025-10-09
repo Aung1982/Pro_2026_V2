@@ -1,4 +1,5 @@
 ﻿
+Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.Windows.Input
 
@@ -18,7 +19,7 @@ Module SqLite_Function
             Dim qry As String = "SELECT DName From TblDProfile"
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(qry, con_off)
-                da.Fill(ds, "E")
+            da.Fill(ds, "E")
             dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
@@ -31,8 +32,8 @@ Module SqLite_Function
             Dim ds As New DataSet
             Dim Dli As String = "(Select AID From TblDProfile Where DName = '" & dName & "' LIMIT 1)"
             Dim qry As String = "SELECT MName From TblDMenProfile Where DAID =  " & Dli
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(qry, con_off)
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
                 da.Fill(ds, "E")
             dt = ds.Tables("E")
             Return dt
@@ -751,5 +752,34 @@ Module SqLite_Function
         'dt = ds.Tables("E")
         dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblSaleUnit/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblSaleUnit", "TblSaleUnit", dt)
+    End Sub
+    Public Sub Get_DeliMen()
+        'TblDMenProfile (IDNo,MName,PhNo,rKey,Town,DAID)
+        'Dim qry As String = "Select  AID,IDNo,MName,PhNo,Town,DAID from TblDMenProfile  Where rKey = '" &
+        '    RegKey & "' Order By AID DESC"
+        Dim dt As DataTable
+        'Dim dt_s As DataTable
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter(qry, conn)
+        'da.Fill(ds, "E")
+        'dt_s = ds.Tables("E")
+
+        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_DeliMen/" & RegKey)
+        FillCopy_SqLite_Dt("Delete From TblDMenProfile", "TblDMenProfile", dt)
+    End Sub
+    Public Sub Get_Deli()
+        'TblDProfile (DName,PhNo,Address,OAmt,rKey,Town
+        'Dim qry As String = "Select  AID,DName,PhNo,Address,OAmt,Town from TblDProfile  Where rKey = '" &
+        '    RegKey & "' Order By AID DESC"
+        Dim dt_s As DataTable
+        'Dim da As SqlDataAdapter
+        'Dim ds As New DataSet
+        'da = New SqlDataAdapter(qry, conn)
+        'da.Fill(ds, "E")
+        'dt_s = ds.Tables("E")
+
+        dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_Deli/" & RegKey)
+        FillCopy_SqLite_Dt("Delete From TblDProfile", "TblDProfile", dt_s)
     End Sub
 End Module

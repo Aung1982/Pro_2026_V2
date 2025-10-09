@@ -57,7 +57,6 @@ Partial Class UCCashAccount
         Me.CboType = New System.Windows.Forms.ComboBox()
         Me.pnlCashAccount = New System.Windows.Forms.Panel()
         Me.Button3 = New System.Windows.Forms.Button()
-        Me.txtCA_AID = New System.Windows.Forms.TextBox()
         Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
@@ -302,7 +301,6 @@ Partial Class UCCashAccount
         '
         Me.pnlCashAccount.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.pnlCashAccount.Controls.Add(Me.Button3)
-        Me.pnlCashAccount.Controls.Add(Me.txtCA_AID)
         Me.pnlCashAccount.Controls.Add(Me.MenuStrip2)
         Me.pnlCashAccount.Controls.Add(Me.Button2)
         Me.pnlCashAccount.Controls.Add(Me.Button1)
@@ -329,14 +327,6 @@ Partial Class UCCashAccount
         Me.Button3.TabIndex = 3369
         Me.Button3.Text = "စာရင်းဖွင့် ထည့်ရန်"
         Me.Button3.UseVisualStyleBackColor = False
-        '
-        'txtCA_AID
-        '
-        Me.txtCA_AID.Location = New System.Drawing.Point(774, 458)
-        Me.txtCA_AID.Name = "txtCA_AID"
-        Me.txtCA_AID.Size = New System.Drawing.Size(19, 28)
-        Me.txtCA_AID.TabIndex = 3367
-        Me.txtCA_AID.Visible = False
         '
         'MenuStrip2
         '
@@ -544,12 +534,12 @@ Partial Class UCCashAccount
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.CboType)
-        Me.Controls.Add(Me.DgvCA)
         Me.Controls.Add(Me.cboCashBank)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.cboCashAccount)
         Me.Controls.Add(Me.pnlCashAccount)
+        Me.Controls.Add(Me.DgvCA)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCCashAccount"
@@ -574,7 +564,6 @@ Partial Class UCCashAccount
     Friend WithEvents CboType As ComboBox
     Friend WithEvents pnlCashAccount As Panel
     Friend WithEvents Button3 As Button
-    Friend WithEvents txtCA_AID As TextBox
     Friend WithEvents MenuStrip2 As MenuStrip
     Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button

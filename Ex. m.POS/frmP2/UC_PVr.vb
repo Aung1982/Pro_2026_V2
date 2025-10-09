@@ -155,7 +155,7 @@ Public Class UC_PVr
                 MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
                 Exit Sub
             End If
-            Dim d2 As Integer = MessageBox.Show("အရောင်းဝန်ထမ်း အမည်ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            Dim d2 As Integer = MessageBox.Show("ဝန်ထမ်း အမည်ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim Sq As String = " Where rKey = '" & RegKey & "'"
                 Dim rtn As String = CashierChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
@@ -433,7 +433,7 @@ Public Class UC_PVr
                         .ShowDialog()
                     End With
                 Else
-                    MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အရေအတွက် ပြင်မရပါ!")
+                    MsgBox("အဝယ်ပြန်ပို့ပြီးဖြစ်ပါတယ်။ အရေအတွက် ပြင်မရပါ!")
                 End If
             End If
         Catch ex As Exception

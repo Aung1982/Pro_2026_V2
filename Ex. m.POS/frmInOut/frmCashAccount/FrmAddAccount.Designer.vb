@@ -39,18 +39,18 @@ Partial Class FrmAddAccount
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(7, 83)
+        Me.Label1.Location = New System.Drawing.Point(4, 83)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(63, 26)
+        Me.Label1.Size = New System.Drawing.Size(104, 26)
         Me.Label1.TabIndex = 3347
-        Me.Label1.Text = "Account"
+        Me.Label1.Text = "Account Name"
         '
         'lblStore
         '
         Me.lblStore.AutoSize = True
         Me.lblStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblStore.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblStore.Location = New System.Drawing.Point(7, 46)
+        Me.lblStore.Location = New System.Drawing.Point(4, 46)
         Me.lblStore.Name = "lblStore"
         Me.lblStore.Size = New System.Drawing.Size(96, 26)
         Me.lblStore.TabIndex = 3346
@@ -66,9 +66,9 @@ Partial Class FrmAddAccount
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
         Me.cboCashBank.Items.AddRange(New Object() {"BANK", "CASH"})
-        Me.cboCashBank.Location = New System.Drawing.Point(107, 42)
+        Me.cboCashBank.Location = New System.Drawing.Point(114, 42)
         Me.cboCashBank.Name = "cboCashBank"
-        Me.cboCashBank.Size = New System.Drawing.Size(203, 34)
+        Me.cboCashBank.Size = New System.Drawing.Size(196, 34)
         Me.cboCashBank.TabIndex = 2
         '
         'txtAccount
@@ -76,9 +76,9 @@ Partial Class FrmAddAccount
         Me.txtAccount.BackColor = System.Drawing.Color.White
         Me.txtAccount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtAccount.Location = New System.Drawing.Point(107, 80)
+        Me.txtAccount.Location = New System.Drawing.Point(114, 80)
         Me.txtAccount.Name = "txtAccount"
-        Me.txtAccount.Size = New System.Drawing.Size(203, 33)
+        Me.txtAccount.Size = New System.Drawing.Size(196, 33)
         Me.txtAccount.TabIndex = 3
         '
         'txtOName
@@ -117,7 +117,7 @@ Partial Class FrmAddAccount
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(7, 8)
+        Me.Label2.Location = New System.Drawing.Point(4, 8)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(98, 26)
         Me.Label2.TabIndex = 3349
@@ -129,9 +129,9 @@ Partial Class FrmAddAccount
         Me.txtCAName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCAName.Enabled = False
         Me.txtCAName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCAName.Location = New System.Drawing.Point(107, 5)
+        Me.txtCAName.Location = New System.Drawing.Point(114, 5)
         Me.txtCAName.Name = "txtCAName"
-        Me.txtCAName.Size = New System.Drawing.Size(203, 33)
+        Me.txtCAName.Size = New System.Drawing.Size(196, 33)
         Me.txtCAName.TabIndex = 1
         '
         'FrmAddAccount

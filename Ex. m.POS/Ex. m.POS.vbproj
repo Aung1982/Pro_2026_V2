@@ -846,12 +846,6 @@
     <Compile Include="frmInOut\frmCashAccount\FrmAddAccount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmCashAccount.Designer.vb">
-      <DependentUpon>FrmCashAccount.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmCashAccount.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\frmCashAccount\FrmCashAccountName.Designer.vb">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
     </Compile>
@@ -1528,9 +1522,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\frmCashAccount\FrmAddAccount.resx">
       <DependentUpon>FrmAddAccount.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmCashAccount.resx">
-      <DependentUpon>FrmCashAccount.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\frmCashAccount\FrmCashAccountName.resx">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>

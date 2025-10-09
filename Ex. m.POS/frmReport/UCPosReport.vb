@@ -2101,78 +2101,78 @@ Public Class UCPosReport
     '    cboDate.SelectedIndex = 0
     'End Sub
 
+
+    ''Dim imei As String = ",'' as IMEI"
+    ''If is_ImeiUsed = True Then
+    ''    imei = ",CASE WHEN EXISTS (SELECT 1  FROM TblStockIMEI AS i  WHERE i.Barcode = S.Barcode   AND i.rKey = '" & RegKey & "' 
+    ''  AND i.Store = S.Store ) THEN 'IMEI' ELSE 'None' END AS IMEI"
+    ''End If
+    ''Dim exp As String = ",'' as exp"
+    ''If is_ExpiredUsed = True Then
+    ''    exp = ",Case When ISNULL((Select Count(ExpDate)  From TblPurchasePrice as i Where i.SName = S.Barcode and rKey = '" & RegKey &
+    ''      "' and i.Store = S.Store),0) > 0 THEN 'Expired'  Else 'None' END as exp"
+    ''End If
+    ''Dim dt As DataTable
+    ''Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty As u1Qty,D.u2Qty As u2Qty,D.u3Qty As u3Qty,D.u4Qty As u4Qty,'' As uSaleUnit" & imei & exp
+    ''Dim StQry As String = "Select  ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
+    ''StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,(S.SPrice1 * Qty) as Sp1Amt,"
+    ''StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
+    ''StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName and S.rKey = D.rKey "
+    ''StQry = StQry + v1 + OrdBy
+
+    ''Dim da As SqlDataAdapter
+    ''Dim ds As New DataSet
+    ''da = New SqlDataAdapter(StQry, conn)
+    ''da.Fill(ds, "E")
+    ''dt = ds.Tables("E")
+    'Dim p_ As String = ""
+    'Dim v_ As String = ""
+    'If cboSearch.Text <> "" Then v_ = cboSearch.Text
+    'Dim Sq As String = ""
+    'If cboStore.Text <> "" Then
+    '    Sq = cboStore.Text
+    'End If
+    'Dim Odr As Integer = 2
+    'Dim Type As Integer = 0
+    'If is_ImeiUsed = True Then Type = 1
+    'If is_ExpiredUsed = True Then Type = 2
+
+    ''Dim Sq2 As String = ""
+    'Select Case cboDoType.Text
+    '    Case "ကုန်ပစ္စည်းအမည်"
+    '        p_ = "@StockName"
+    '    Case "Barcode"
+    '        p_ = "@Barcode"
+    '    Case "အမျိုးအစား"
+    '        p_ = "@Catg"
+    '    Case "အမျိုးအစားခွဲ"
+    '        p_ = "@SubCatg"
+    '    Case "Brand"
+    '        p_ = "@BrdnName"
+    '    Case "အနည်းဆုံးလက်ကျန်အောက်"
+    '        p_ = "@Reorder"
+    '        v_ = "1"
+    '    'Sq = Sq & " AND (S.Qty <= S.Reorder)"
+    '    Case "အများဆုံးလက်ကျန်"
+    '        p_ = ""
+    '        Odr = 0
+    '    'Sq2 = Sq2 & " Order By (S.Qty) DESC"
+    '    Case "အနည်းဆုံးလက်ကျန်"
+    '        p_ = ""
+    '        Odr = 1
+    '    'Sq2 = Sq2 & " Order By (S.Qty) ASC "
+    '    Case "လက်ကျန်မရှိသောစာရင်း"
+    '        p_ = "@Qty"
+    '        v_ = "0"
+    '    'Sq2 = Sq2 & " And S.Qty <= '0' Order By (S.Qty) ASC "
+    '    Case "Discount %"
+    '        p_ = "@Dis"
+    '        v_ = "0"
+    'End Select
+    'sp_ReportStock_dt(ByVal typ As Integer, ByVal Odr As Integer, ByVal st As String, ByVal AsgPara As String, ByVal AsgValue As String) 
+
     Public Sub ReportStock()
         Try
-            ''Dim imei As String = ",'' as IMEI"
-            ''If is_ImeiUsed = True Then
-            ''    imei = ",CASE WHEN EXISTS (SELECT 1  FROM TblStockIMEI AS i  WHERE i.Barcode = S.Barcode   AND i.rKey = '" & RegKey & "' 
-            ''  AND i.Store = S.Store ) THEN 'IMEI' ELSE 'None' END AS IMEI"
-            ''End If
-            ''Dim exp As String = ",'' as exp"
-            ''If is_ExpiredUsed = True Then
-            ''    exp = ",Case When ISNULL((Select Count(ExpDate)  From TblPurchasePrice as i Where i.SName = S.Barcode and rKey = '" & RegKey &
-            ''      "' and i.Store = S.Store),0) > 0 THEN 'Expired'  Else 'None' END as exp"
-            ''End If
-            ''Dim dt As DataTable
-            ''Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty As u1Qty,D.u2Qty As u2Qty,D.u3Qty As u3Qty,D.u4Qty As u4Qty,'' As uSaleUnit" & imei & exp
-            ''Dim StQry As String = "Select  ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
-            ''StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,(S.SPrice1 * Qty) as Sp1Amt,"
-            ''StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
-            ''StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName and S.rKey = D.rKey "
-            ''StQry = StQry + v1 + OrdBy
-
-            ''Dim da As SqlDataAdapter
-            ''Dim ds As New DataSet
-            ''da = New SqlDataAdapter(StQry, conn)
-            ''da.Fill(ds, "E")
-            ''dt = ds.Tables("E")
-            'Dim p_ As String = ""
-            'Dim v_ As String = ""
-            'If cboSearch.Text <> "" Then v_ = cboSearch.Text
-            'Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
-            'Dim Odr As Integer = 2
-            'Dim Type As Integer = 0
-            'If is_ImeiUsed = True Then Type = 1
-            'If is_ExpiredUsed = True Then Type = 2
-
-            ''Dim Sq2 As String = ""
-            'Select Case cboDoType.Text
-            '    Case "ကုန်ပစ္စည်းအမည်"
-            '        p_ = "@StockName"
-            '    Case "Barcode"
-            '        p_ = "@Barcode"
-            '    Case "အမျိုးအစား"
-            '        p_ = "@Catg"
-            '    Case "အမျိုးအစားခွဲ"
-            '        p_ = "@SubCatg"
-            '    Case "Brand"
-            '        p_ = "@BrdnName"
-            '    Case "အနည်းဆုံးလက်ကျန်အောက်"
-            '        p_ = "@Reorder"
-            '        v_ = "1"
-            '    'Sq = Sq & " AND (S.Qty <= S.Reorder)"
-            '    Case "အများဆုံးလက်ကျန်"
-            '        p_ = ""
-            '        Odr = 0
-            '    'Sq2 = Sq2 & " Order By (S.Qty) DESC"
-            '    Case "အနည်းဆုံးလက်ကျန်"
-            '        p_ = ""
-            '        Odr = 1
-            '    'Sq2 = Sq2 & " Order By (S.Qty) ASC "
-            '    Case "လက်ကျန်မရှိသောစာရင်း"
-            '        p_ = "@Qty"
-            '        v_ = "0"
-            '    'Sq2 = Sq2 & " And S.Qty <= '0' Order By (S.Qty) ASC "
-            '    Case "Discount %"
-            '        p_ = "@Dis"
-            '        v_ = "0"
-            'End Select
-            'sp_ReportStock_dt(ByVal typ As Integer, ByVal Odr As Integer, ByVal st As String, ByVal AsgPara As String, ByVal AsgValue As String) 
-
-
             Dim p_ As String = ""
             Dim v_ As String = "All"
             If cboSearch.Text <> "" Then v_ = cboSearch.Text
@@ -2199,9 +2199,14 @@ Public Class UCPosReport
                             '"D.u1Name, d.u2Name, d.u3Name, d.u4Name, d.u1Qty, d.u2Qty, d.u3Qty, d.u4Qty,'' As uSaleUnit"
                             With dt.Rows(j)
                                 If .Item("StockName").ToString <> "" Then
-                                    Dim CalDta As String = Cal_USaleUnit(.Item("Qty"), .Item("u1Name").ToString, .Item("u2Name").ToString,
+                                    Dim CalDta As String = "Invalid Unit"
+                                    Try
+                                        CalDta = Cal_USaleUnit(.Item("Qty"), .Item("u1Name").ToString, .Item("u2Name").ToString,
                                                                          .Item("u3Name").ToString, .Item("u4Name").ToString, .Item("u1Qty").ToString,
                                                                          .Item("u2Qty"), .Item("u3Qty"), .Item("u4Qty"))
+                                    Catch ex As Exception
+
+                                    End Try
                                     .Item("uSaleUnit") = CalDta
                                 End If
                             End With
@@ -2266,7 +2271,6 @@ Public Class UCPosReport
 
                     R("Store") = "Total"
                     R("Qt") = Math.Round(r1, 2)
-
                     dt.Rows.Add(R)
                     .DataSource = dt ' ds.Tables("E")
 
@@ -2726,7 +2730,7 @@ Public Class UCPosReport
                 rtn = " and SubCatg = N'" & cboSearch.Text & "'"
             Case "Brand"
                 rtn = " and BrdnName = N'" & cboSearch.Text & "'"
-            Case "ဆိုင်/ဆိုင်ခွဲ သို့"
+            Case "ဆိုင်-ဆိုင်ခွဲ သို့"
                 If cboRptType.Text = "အပြောင်းအရွှေ့စာရင်း" Then rtn = " and ToStore = N'" & cboSearch.Text & "'"
         End Select
         Return rtn
@@ -2739,7 +2743,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("အမျိုးအစား")
         cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
-        cboDoType.Items.Add("ဆိုင်/ဆိုင်ခွဲ သို့")
+        If cboRptType.Text = "အပြောင်းအရွှေ့စာရင်း" Then cboDoType.Items.Add("ဆိုင်-ဆိုင်ခွဲ သို့")
     End Sub
     'Private Function GetTbl() As String
     '    Dim Rnt As String = "" '"TblSale"

@@ -323,24 +323,10 @@ Public Class UCSet_Shop
         FrmStore.ShowDialog()
     End Sub
 
-    Private Sub btnCounter_Click(sender As Object, e As EventArgs)
-        FrmCashAccount.ShowDialog()
-        Try
-            Me.Cursor = Cursors.WaitCursor
-            Get_CA_Account()
-            Get_CashAccount()
-            Me.Cursor = Cursors.Arrow
-        Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
-        End Try
-    End Sub
     Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
         frmServices.ShowDialog()
     End Sub
 
-    'Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-    '    If l_SetInfo <> "" Then NavigateWebURL(l_SetInfo, l_Browser)
-    'End Sub
 
     Private Sub btnDeli_Click(sender As Object, e As EventArgs) Handles btnDeli.Click
         FrmDeli.ShowDialog()

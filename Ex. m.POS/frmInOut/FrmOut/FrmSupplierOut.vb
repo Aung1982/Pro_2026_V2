@@ -153,14 +153,9 @@ Public Class FrmSupplierOut
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
                 jsonObjectnew("bank") = bank.ToString
-
-
                 jsonObjectnew("MeText") = Me.Text
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
-
-
-
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
@@ -341,8 +336,6 @@ Public Class FrmSupplierOut
             MsgBox("Set the Amount!")
             Exit Sub
         End If
-
-
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text

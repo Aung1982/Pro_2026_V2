@@ -1,6 +1,7 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmCashAccountName
+    Dim UC_CashAccount As UCCashAccount = New UCCashAccount
     Private Sub txtAcNo_KeyDown(sender As Object, e As KeyEventArgs) Handles txtCashAcName.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
@@ -35,8 +36,8 @@ Public Class FrmCashAccountName
             If responseDictnew("std") = 0 Then
                 txtCashAcName.Text = ""
                 txtOName.Text = ""
-                FrmCashAccount.LoadCashAcName()
-
+                'FrmCashAccount.LoadCashAcName()
+                UCCashAccount.U.LoadCashAcName()
                 Me.Close()
             End If
             MsgBox(responseDictnew("message").ToString)

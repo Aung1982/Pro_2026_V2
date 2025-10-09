@@ -42,9 +42,9 @@ Partial Class FrmOut
         Me.Label3.ForeColor = System.Drawing.Color.Black
         Me.Label3.Location = New System.Drawing.Point(101, 7)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(50, 26)
+        Me.Label3.Size = New System.Drawing.Size(59, 26)
         Me.Label3.TabIndex = 3250
-        Me.Label3.Text = "In  (+)"
+        Me.Label3.Text = "Out  (-)"
         '
         'Button3
         '
