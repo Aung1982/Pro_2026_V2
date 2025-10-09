@@ -242,13 +242,17 @@ Public Class FrmSupplierOutPaidConsign
         '        End If
     End Sub
     Private Sub LoadAbt()
-        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'SOutConsg'")
-        Dim New_Dt As DataTable
-        If rows.Length > 0 Then
-            New_Dt = rows.CopyToDataTable()
-            cboAboutTitle.DataSource = New_Dt
-            cboAboutTitle.DisplayMember = "Abt"
-        End If
+        Try
+            Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'SOutConsg'")
+            Dim New_Dt As DataTable
+            If rows.Length > 0 Then
+                New_Dt = rows.CopyToDataTable()
+                cboAboutTitle.DataSource = New_Dt
+                cboAboutTitle.DisplayMember = "Abt"
+            End If
+        Catch ex As Exception
+
+        End Try
     End Sub
     Private Sub txtClrs()
         txtCName.Text = ""

@@ -394,13 +394,19 @@ Public Class FrmSupplierIn
         Return rtn
     End Function
     Private Sub LoadAbt()
-        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & GetDoType() & "'")
+        Try
+
+            Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & GetDoType() & "'")
         Dim New_Dt As DataTable
-        If rows.Length > 0 Then
-            New_Dt = rows.CopyToDataTable()
-            cboAboutTitle.DataSource = New_Dt
-            cboAboutTitle.DisplayMember = "Abt"
-        End If
+            If rows.Length > 0 Then
+                New_Dt = rows.CopyToDataTable()
+                cboAboutTitle.DataSource = New_Dt
+                cboAboutTitle.DisplayMember = "Abt"
+            End If
+
+        Catch ex As Exception
+
+        End Try
     End Sub
     Private Sub txtClrs()
         txtCName.Text = ""

@@ -502,6 +502,15 @@ Public Class FrmSplesh
         jsonObjectnew("rkey") = RegKey
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/NewUsr", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+
+                FrmNewUsing.ShowDialog()
+            Else
+            End If
+
+            'MsgBox("Initial data insert error! 2")
+        End If
 
         'Dim M_ As String = "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett WHERE  rKey= '" & RegKey &
         '    "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,NoItmBCode,St_SaleInDis,St_VrInDis," &
@@ -543,12 +552,7 @@ Public Class FrmSplesh
         '            'Dim Sq_lite As String = "Delete From TblSSaveDraft;"
         '            'CreateTBL_Off(Sq_lite)
         '            If CreateTBL(M_) = True Then
-        If responseDictnew("std") = 0 Then
 
-            FrmNewUsing.ShowDialog()
-        Else
-            MsgBox("Initial data insert error! 2")
-            End If
 
         'Else
         '    MsgBox("Initial data insert error! 1")
