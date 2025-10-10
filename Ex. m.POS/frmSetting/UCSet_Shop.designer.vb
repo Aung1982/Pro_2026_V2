@@ -267,7 +267,7 @@ Partial Class UCSet_Shop
         'PictureBox6
         '
         Me.PictureBox6.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox6.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.price
+        Me.PictureBox6.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.printer
         Me.PictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox6.Location = New System.Drawing.Point(571, 233)
         Me.PictureBox6.Name = "PictureBox6"

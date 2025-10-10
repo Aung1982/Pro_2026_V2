@@ -8,7 +8,6 @@ Imports Seagull.BarTender.Print.LabelFormat
 
 Public Class FrmLiveChatClient
     Dim connection As HubConnection
-    ' Dim img_chat As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Other\mychat.png")
     Dim ex_pos_std As String = ""
     Dim ur_shop As String = ""
     Public u_chat_to As String = ""

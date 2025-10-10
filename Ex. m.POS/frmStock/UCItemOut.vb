@@ -6,8 +6,6 @@
     Dim UC_History As UCItemHistory = New UCItemHistory
     Dim UC_StockBalance As UCStockBalance = New UCStockBalance
     Public Shared Do_Dgv As String
-    'Dim img_Sale As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Sale\sale_select.png")
-    'Dim img_Empty As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Sale\sale_select_empty.png")
 
     Public Sub New()
         InitializeComponent()

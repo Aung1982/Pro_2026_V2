@@ -14,7 +14,7 @@ Public Class UCSale
     Public Shared Cbo_SType As ComboBox
     Private _toolTip As New ToolTip()
     Dim DgvEdit As Boolean
-    'Public Shared DoOther As Boolean
+
     Public Shared DoDisEnter As Boolean
     Public Shared AddCtrlStd As Boolean
     Public Shared tx_Price As TextBox
@@ -23,8 +23,6 @@ Public Class UCSale
     Public Shared tx_ExpDate As TextBox
     Public Shared tx_ExpQty As TextBox
     Public Shared chk_EditItem As CheckBox
-    Public Shared img_Sale_CAdd As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\added_customer.png")
-    Public Shared img_Sale_C As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\add_customer.png")
     Public Shared Btn_New As Button
     Public Shared CustName As String
     Public Shared CustID As Integer
@@ -275,7 +273,7 @@ Public Class UCSale
         MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
         MenuStrip1.Hide()
 
-        Btn_New.BackgroundImage = img_Sale_C
+        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
         CustID = 0
         CustName = ""
         lbl_CustomerName.Text = ""
@@ -558,15 +556,15 @@ Public Class UCSale
                     If CustID <> 0 Then
                             DeliSale()
                         Else
-                            Btn_New.BackgroundImage = img_Sale_C
-                            CustID = 0
+                        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+                        CustID = 0
                             CustName = ""
                             lbl_CustomerName.Text = ""
                             FrmCustomerList.ShowDialog()
                             If CustID <> 0 Then
                                 lbl_CustomerName.Text = CustName
-                                Btn_New.BackgroundImage = img_Sale_CAdd
-                            Else
+                            Btn_New.BackgroundImage = My.Resources.added_customer ' img_Sale_CAdd
+                        Else
                                 MsgBox("ဝယ်သူအမည် ရွေးချယ်ပါ။")
                                 Exit Sub
                             End If
@@ -618,14 +616,14 @@ Public Class UCSale
                             CName = ds.Tables("E").Rows(0).Item("CName").ToString
                         End If
                     Else
-                        Btn_New.BackgroundImage = img_Sale_C
+                        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
                         CustID = 0
                         CustName = ""
                         lbl_CustomerName.Text = ""
                         FrmCustomerList.ShowDialog()
                         If CustID <> 0 Then
                             lbl_CustomerName.Text = CustName
-                            Btn_New.BackgroundImage = img_Sale_CAdd
+                            Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
                             CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
                         Else
                             MsgBox("ဝယ်သူမရွေးချယ်ထားပါ။")
@@ -2221,12 +2219,12 @@ Public Class UCSale
             If c_ > 0 Then
                 CustID = c_
                 lbl_CustomerName.Text = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
-                Btn_New.BackgroundImage = img_Sale_CAdd
+                Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
             Else
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                Btn_New.BackgroundImage = img_Sale_C
+                Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
             End If
 
             AddingToDgv()
@@ -2769,14 +2767,14 @@ Public Class UCSale
                     .ShowDialog()
                 End With
             Else
-                Btn_New.BackgroundImage = img_Sale_C
+                Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
                 FrmCustomerList.ShowDialog()
                 If CustID <> 0 Then
                     lbl_CustomerName.Text = CustName
-                    Btn_New.BackgroundImage = img_Sale_CAdd
+                    Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
 
                     With FrmSaleCustomer
                         .txtVNo.Text = ""
@@ -3282,14 +3280,14 @@ Public Class UCSale
     End Sub
 
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
-        Btn_New.BackgroundImage = img_Sale_C
+        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
         CustID = 0
         lbl_CustomerName.Text = ""
         CustName = ""
         FrmCustomerList.ShowDialog()
         If CustID <> 0 Then
             lbl_CustomerName.Text = CustName
-            Btn_New.BackgroundImage = img_Sale_CAdd
+            Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
         End If
     End Sub
 

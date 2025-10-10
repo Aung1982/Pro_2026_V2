@@ -28,14 +28,14 @@ Partial Class UC_P2
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -50,6 +50,20 @@ Partial Class UC_P2
         Me.lblCurcy = New System.Windows.Forms.Label()
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.DGVSell = New System.Windows.Forms.DataGridView()
+        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column12 = New System.Windows.Forms.DataGridViewButtonColumn()
+        Me.Column13 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.sUAID = New System.Windows.Forms.TextBox()
         Me.txtExpDay = New System.Windows.Forms.TextBox()
@@ -78,20 +92,6 @@ Partial Class UC_P2
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.lblCurSign = New System.Windows.Forms.Label()
         Me.chkFoc = New System.Windows.Forms.CheckBox()
-        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column12 = New System.Windows.Forms.DataGridViewButtonColumn()
-        Me.Column13 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.Panel3.SuspendLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVSell, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -303,6 +303,104 @@ Partial Class UC_P2
         Me.DGVSell.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DGVSell.Size = New System.Drawing.Size(1089, 448)
         Me.DGVSell.TabIndex = 3249
+        '
+        'ID
+        '
+        Me.ID.HeaderText = "စဉ်"
+        Me.ID.MinimumWidth = 6
+        Me.ID.Name = "ID"
+        Me.ID.Width = 50
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "Barcode"
+        Me.Column5.MinimumWidth = 6
+        Me.Column5.Name = "Column5"
+        Me.Column5.Width = 160
+        '
+        'EmployeeID
+        '
+        Me.EmployeeID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.EmployeeID.HeaderText = "အမျိုးအမည်"
+        Me.EmployeeID.MinimumWidth = 6
+        Me.EmployeeID.Name = "EmployeeID"
+        '
+        'EmployeeName
+        '
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.EmployeeName.DefaultCellStyle = DataGridViewCellStyle5
+        Me.EmployeeName.HeaderText = "အရေအတွက်"
+        Me.EmployeeName.MinimumWidth = 6
+        Me.EmployeeName.Name = "EmployeeName"
+        '
+        'Column2
+        '
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle6
+        Me.Column2.HeaderText = "ဝယ်ဈေးနှုန်း"
+        Me.Column2.MinimumWidth = 6
+        Me.Column2.Name = "Column2"
+        '
+        'Column1
+        '
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column1.DefaultCellStyle = DataGridViewCellStyle7
+        Me.Column1.HeaderText = "ကျသင့်ငွေ"
+        Me.Column1.MinimumWidth = 6
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        Me.Column1.Width = 120
+        '
+        'Column7
+        '
+        Me.Column7.HeaderText = "အရောင်း Unit"
+        Me.Column7.Name = "Column7"
+        Me.Column7.Visible = False
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Expired Date"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 129
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "ရောင်းဈေး ၁"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Visible = False
+        '
+        'Column6
+        '
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column6.DefaultCellStyle = DataGridViewCellStyle8
+        Me.Column6.HeaderText = "လျော့ငွေ"
+        Me.Column6.Name = "Column6"
+        '
+        'Column8
+        '
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column8.DefaultCellStyle = DataGridViewCellStyle9
+        Me.Column8.HeaderText = "ကျသင့်ငွေ"
+        Me.Column8.Name = "Column8"
+        Me.Column8.Width = 120
+        '
+        'Column9
+        '
+        Me.Column9.HeaderText = "pUnitName"
+        Me.Column9.Name = "Column9"
+        Me.Column9.Visible = False
+        '
+        'Column12
+        '
+        Me.Column12.HeaderText = "ရောင်းဈေး"
+        Me.Column12.Name = "Column12"
+        Me.Column12.Width = 90
+        '
+        'Column13
+        '
+        Me.Column13.HeaderText = "IMEI"
+        Me.Column13.Name = "Column13"
+        Me.Column13.Width = 80
         '
         'MenuStrip1
         '
@@ -576,6 +674,7 @@ Partial Class UC_P2
         '
         Me.BtnNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.BtnNew.BackColor = System.Drawing.Color.White
+        Me.BtnNew.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.added_customer
         Me.BtnNew.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.BtnNew.FlatAppearance.BorderColor = System.Drawing.Color.White
         Me.BtnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -621,105 +720,6 @@ Partial Class UC_P2
         Me.chkFoc.Size = New System.Drawing.Size(15, 14)
         Me.chkFoc.TabIndex = 5
         Me.chkFoc.UseVisualStyleBackColor = True
-        '
-        'ID
-        '
-        Me.ID.HeaderText = "စဉ်"
-        Me.ID.MinimumWidth = 6
-        Me.ID.Name = "ID"
-        Me.ID.Width = 50
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "Barcode"
-        Me.Column5.MinimumWidth = 6
-        Me.Column5.Name = "Column5"
-        Me.Column5.Width = 160
-        '
-        'EmployeeID
-        '
-        Me.EmployeeID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.EmployeeID.HeaderText = "အမျိုးအမည်"
-        Me.EmployeeID.MinimumWidth = 6
-        Me.EmployeeID.Name = "EmployeeID"
-        '
-        'EmployeeName
-        '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = ""
-        Me.EmployeeName.DefaultCellStyle = DataGridViewCellStyle5
-        Me.EmployeeName.HeaderText = "အရေအတွက်"
-        Me.EmployeeName.MinimumWidth = 6
-        Me.EmployeeName.Name = "EmployeeName"
-        '
-        'Column2
-        '
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle6
-        Me.Column2.HeaderText = "ဝယ်ဈေးနှုန်း"
-        Me.Column2.MinimumWidth = 6
-        Me.Column2.Name = "Column2"
-        '
-        'Column1
-        '
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column1.DefaultCellStyle = DataGridViewCellStyle7
-        Me.Column1.HeaderText = "ကျသင့်ငွေ"
-        Me.Column1.MinimumWidth = 6
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
-        Me.Column1.Width = 120
-        '
-        'Column7
-        '
-        Me.Column7.HeaderText = "အရောင်း Unit"
-        Me.Column7.Name = "Column7"
-        Me.Column7.Visible = False
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "Expired Date"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Width = 129
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "ရောင်းဈေး ၁"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
-        '
-        'Column6
-        '
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column6.DefaultCellStyle = DataGridViewCellStyle8
-        Me.Column6.HeaderText = "လျော့ငွေ"
-        Me.Column6.Name = "Column6"
-        '
-        'Column8
-        '
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column8.DefaultCellStyle = DataGridViewCellStyle9
-        Me.Column8.HeaderText = "ကျသင့်ငွေ"
-        Me.Column8.Name = "Column8"
-        Me.Column8.Width = 120
-        '
-        'Column9
-        '
-        Me.Column9.HeaderText = "pUnitName"
-        Me.Column9.Name = "Column9"
-        Me.Column9.Visible = False
-        '
-        'Column12
-        '
-        Me.Column12.HeaderText = "ရောင်းဈေး"
-        Me.Column12.Name = "Column12"
-        Me.Column12.Width = 90
-        '
-        'Column13
-        '
-        Me.Column13.HeaderText = "IMEI"
-        Me.Column13.Name = "Column13"
-        Me.Column13.Width = 80
         '
         'UC_P2
         '

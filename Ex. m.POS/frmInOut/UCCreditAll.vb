@@ -491,8 +491,10 @@ Public Class UCCreditAll
             '            adding = " and S.Town = N'" & txtFindBySelect.Text & "'"
             '    End Select
             'End If
+            Dim FindBySelect As String = "All"
+            If txtFindBySelect.Text <> "" Then FindBySelect = txtFindBySelect.Text
             Dim dt As DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadDgvAllSup/" & isAllFilter & "/" & cboSearchType.Text & "/" & txtFindBySelect.Text & "/" & RegKey)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadDgvAllSup/" & isAllFilter & "/" & cboSearchType.Text & "/" & FindBySelect & "/" & RegKey)
             '            '            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,(S.Town + ', ' + S.Division) as TwnDivi,
             '            '    ISNULL(P.PAmt, 0) + S.OAmt - ISNULL(B.BAmt, 0) AS Blc,ISNULL(P.FAmt, 0) + S.FAmt - ISNULL(B.BAmtC, 0) AS Blc2 FROM TblSProfile AS S
             '            'LEFT JOIN (SELECT SID, SUM(Price * Qty) AS PAmt, SUM(FPrice * Qty) AS FAmt  FROM TblPurchase  GROUP BY SID) AS P ON P.SID = S.AID

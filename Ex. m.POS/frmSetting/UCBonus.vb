@@ -6,7 +6,6 @@ Public Class UCBonus
     Dim gUrl() As String
     Dim gTitle() As String
     Dim gimg() As String
-    'Dim img_Noti As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\btnBonus.jpg")
     Public Sub loadIni()
         Me.Cursor = Cursors.WaitCursor
         LoadPreData()

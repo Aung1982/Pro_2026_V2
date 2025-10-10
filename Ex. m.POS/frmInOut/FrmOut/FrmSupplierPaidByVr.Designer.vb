@@ -286,7 +286,7 @@ Partial Class FrmSupplierPaidByVr
         '
         'PictureBox1
         '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.printer_setting
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.r_Load
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Location = New System.Drawing.Point(76, 314)
         Me.PictureBox1.Name = "PictureBox1"

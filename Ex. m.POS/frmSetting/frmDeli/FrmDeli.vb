@@ -2,7 +2,6 @@
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmDeli
-    'Dim img_plus As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Sale\plus.png")
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.FixedSingle

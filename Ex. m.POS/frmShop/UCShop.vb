@@ -9,9 +9,6 @@ Public Class UCShop
     Public Shared cbo_CashAc As ComboBox
     Public Shared Ctr_Closing As DataTable = New DataTable()
     Public Shared pnlLogInSuccess As Panel
-    'Dim img_Chat As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\chat.png")
-    'Dim img_Noti As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Deshboard\noti.png")
-    'Dim culture As CultureInfo
 
     Dim lan_FillDetails, lan_NotPrtAdmin, lan_InvOffUsed, lan_UsedOthCom, lan_PressLogin, lan_CloudToLocal, lan_OfftoCloud, LnUShop_Std_off, LnUShop_Std_on As String
     Declare Auto Function FindWindow Lib "User32.dll" (ByVal lpClassName As String, ByVal lpWindowName As String) As IntPtr
@@ -26,9 +23,7 @@ Public Class UCShop
     Const SWP_SHOWWINDOW = &H40
     Declare Auto Function ShowWindow Lib "User32.dll" (handle As IntPtr, nCmdShow As Integer) As Boolean
     Declare Auto Function IsIconic Lib "User32.dll" (handle As IntPtr) As Boolean
-    'Private api_srv As String = "http://150.95.91.28:8010/api/RptData/"
 
-    Public Shared img_LoginFinish As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\succcess.png")
     Private Sub StartOrShowProcess(ByVal strProcessName As String)
         Try
             Dim handle As IntPtr
@@ -113,7 +108,7 @@ Public Class UCShop
             cbo_CashAc.Text = LoginCashAccount
 
             Button3.Visible = False
-            pnlLogInSuccess.BackgroundImage = img_LoginFinish
+            pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
             pnlLogInSuccess.Enabled = False
         End If
     End Sub
@@ -371,7 +366,7 @@ Public Class UCShop
             txtSDate.Text = SrvDate
             If .loginStd = True Then
                 Button3.Visible = False
-                pnlLogInSuccess.BackgroundImage = img_LoginFinish
+                pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
                 pnlLogInSuccess.Visible = True
             End If
             '@@@@@@@@@@@@@@@@@

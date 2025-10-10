@@ -2,8 +2,6 @@
 
 Public Class UCShopOut
     Public Shared U As UCShopOut
-
-
     Private Sub UCShopOut_Load(sender As Object, e As EventArgs) Handles Me.Load
 
         Dim Path_ As String = Application.StartupPath & "\InfoBanner" & "\" & Banner_Img
@@ -11,9 +9,6 @@ Public Class UCShopOut
             Dim imgInfo As Image = System.Drawing.Image.FromFile(Path_)
             picInfo.Image = imgInfo
         End If
-    End Sub
-    Private Sub btnChatWeb_Click(sender As Object, e As EventArgs)
-
     End Sub
 
     Public Sub Ini()

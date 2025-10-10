@@ -120,6 +120,7 @@ Partial Class FrmSelectBank
         '
         'PicrEDate
         '
+        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.printer
         Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicrEDate.Location = New System.Drawing.Point(78, 386)
         Me.PicrEDate.Name = "PicrEDate"

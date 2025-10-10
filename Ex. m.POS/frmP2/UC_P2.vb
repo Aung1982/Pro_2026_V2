@@ -18,8 +18,7 @@ Public Class UC_P2
     Public Shared CustName As String
     Public Shared CustID As Integer
     Public Shared ConsigID As Integer
-    Dim img_Sale_CAdd As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\added_customer.png")
-    Dim img_Sale_C As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\add_customer.png")
+
     Public Shared Btn_New As Button
     Public Shared txt_Barcode As TextBox
     Public PurchasedIMEI As String
@@ -268,7 +267,7 @@ Public Class UC_P2
                 FrmPurchaseInSalePriceShow.DgvRow.Columns(3).Visible = False
         End Select
         AddHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
-        Btn_New.BackgroundImage = img_Sale_C
+        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
         CustID = 0
         ConsigID = 0
         CustName = ""
@@ -740,7 +739,7 @@ Public Class UC_P2
                     .ShowDialog()
                 End With
             Else
-                Btn_New.BackgroundImage = img_Sale_C
+                Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
                 CustID = 0
                 ConsigID = 0
                 CustName = ""
@@ -748,7 +747,7 @@ Public Class UC_P2
                 FrmAddSupplierList.ShowDialog()
                 If CustID <> 0 Then
                     lbl_CustomerName.Text = CustName
-                    Btn_New.BackgroundImage = img_Sale_CAdd
+                    Btn_New.BackgroundImage = My.Resources.added_customer '  img_Sale_CAdd
                     With FrmPurchaseSupplier
                         .txtRemKs.Text = "0"
                         .txtRemC.Text = "0"
@@ -953,13 +952,13 @@ Public Class UC_P2
                 Dim Vrno As String = ConvertandSplit(val)
                 ConsigID = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/ReturnCallSaveDraftInt/" & RegKey & "/" & Vrno & "/" & d_cid)
                 lbl_CustomerName.Text = GetID_to_String_off("Select SName From TblSProfile Where AID = '" & CustID & "' LIMIT 1")
-                Btn_New.BackgroundImage = img_Sale_CAdd
+                Btn_New.BackgroundImage = My.Resources.added_customer ' img_Sale_CAdd
             Else
                 CustID = 0
                 ConsigID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                Btn_New.BackgroundImage = img_Sale_C
+                Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
             End If
             If Purchase_Consign > 0 And is_Consigment = True Then
                 FrmPurchaseOption.ChkConsig.Checked = True
@@ -2054,7 +2053,7 @@ Public Class UC_P2
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
             Exit Sub
         End If
-        Btn_New.BackgroundImage = img_Sale_C
+        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
         CustID = 0
         ConsigID = 0
         lbl_CustomerName.Text = ""
@@ -2062,7 +2061,7 @@ Public Class UC_P2
         FrmAddSupplierList.ShowDialog()
         If CustID <> 0 Then
             lbl_CustomerName.Text = CustName
-            Btn_New.BackgroundImage = img_Sale_CAdd
+            Btn_New.BackgroundImage = My.Resources.added_customer ' img_Sale_CAdd
         End If
     End Sub
     'Private Sub PSidxSUnit(ByVal str As String)

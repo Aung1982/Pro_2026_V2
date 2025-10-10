@@ -256,17 +256,22 @@ Public Class UCDraft
                 jsonObjectnew("rkey") = RegKey
                 jsonObjectnew("Val") = Val
                 jsonObjectnew("vno") = vno
+
                 jsonObjectnew("isStockQtyNoSale") = is_StockQtyNoSale
                 jsonObjectnew("RegAcNo") = RegAcNo
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UCDraft_Delete", jsonToSendnew)
-                If responseDictnew.ContainsKey("sqlite") Then
-                    Dim Sqlite_Qry As String = responseDictnew("sqlite").ToString
-                    If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                    'Dim Sqlite_Qry As String = responseDictnew("sqlite").ToString
+                    'If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
 
                 End If
-                Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
-                MsgBox("Delete Complete")
+
+
             End If
         Catch ex As Exception
         End Try

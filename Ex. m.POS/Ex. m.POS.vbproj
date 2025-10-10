@@ -1888,6 +1888,9 @@
     <None Include="Resources\printer1.png" />
     <None Include="bin\Debug\xData\xAppImg\sale_credit_sale.png" />
     <None Include="bin\Debug\xData\xAppImg\Sale\plus.png" />
+    <None Include="bin\Debug\xData\xAppImg\succcess.png" />
+    <None Include="bin\Debug\xData\xAppImg\add_customer.png" />
+    <None Include="bin\Debug\xData\xAppImg\added_customer.png" />
     <Content Include="Excellent POS logo.ico" />
     <Content Include="m pos.ico" />
     <None Include="Resources\calender.png" />

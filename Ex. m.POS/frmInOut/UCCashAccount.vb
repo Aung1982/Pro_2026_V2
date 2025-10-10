@@ -457,8 +457,8 @@ Public Class UCCashAccount
             Exit Sub
         End If
         Me.Cursor = Cursors.WaitCursor
-        Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-        Dim edDate As String = "" 'Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
+        Dim stDate As String = "All" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
+        Dim edDate As String = "All" 'Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
         Select Case cboDate.Text
             Case "Today"
                 stDate = Today.ToString("yyyy-MM-dd")

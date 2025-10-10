@@ -158,7 +158,9 @@ Public Class UC_PVr
             Dim d2 As Integer = MessageBox.Show("ဝန်ထမ်း အမည်ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                Dim rtn As String = CashierChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+
+                'Dim rtn As String = CashierChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
+                Dim rtn As String = CashierChange(DgvVr.CurrentRow.Cells(2).Value.ToString)
                 MsgBox(rtn)
             End If
         Catch ex As Exception

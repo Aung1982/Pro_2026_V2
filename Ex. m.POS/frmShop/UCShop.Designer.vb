@@ -39,7 +39,6 @@ Partial Class UCShop
         Me.lblExpAmt = New System.Windows.Forms.Label()
         Me.btnNoti = New System.Windows.Forms.Button()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.lblRegPhNo = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.btnChat2 = New System.Windows.Forms.Button()
@@ -48,7 +47,6 @@ Partial Class UCShop
         Me.txtOpAmtB = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.btnStarting = New System.Windows.Forms.Button()
-        Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
@@ -86,7 +84,7 @@ Partial Class UCShop
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(564, 259)
+        Me.cboStore.Location = New System.Drawing.Point(564, 202)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(161, 34)
         Me.cboStore.TabIndex = 3325
@@ -97,7 +95,7 @@ Partial Class UCShop
         Me.lblOpening.AutoSize = True
         Me.lblOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblOpening.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblOpening.Location = New System.Drawing.Point(447, 339)
+        Me.lblOpening.Location = New System.Drawing.Point(447, 282)
         Me.lblOpening.Name = "lblOpening"
         Me.lblOpening.Size = New System.Drawing.Size(98, 26)
         Me.lblOpening.TabIndex = 3326
@@ -110,7 +108,7 @@ Partial Class UCShop
         Me.txtOpAmt.Enabled = False
         Me.txtOpAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtOpAmt.ForeColor = System.Drawing.Color.Black
-        Me.txtOpAmt.Location = New System.Drawing.Point(564, 335)
+        Me.txtOpAmt.Location = New System.Drawing.Point(564, 278)
         Me.txtOpAmt.Name = "txtOpAmt"
         Me.txtOpAmt.Size = New System.Drawing.Size(161, 33)
         Me.txtOpAmt.TabIndex = 3327
@@ -122,10 +120,11 @@ Partial Class UCShop
         Me.txtSDate.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(564, 222)
+        Me.txtSDate.Location = New System.Drawing.Point(564, 30)
         Me.txtSDate.Name = "txtSDate"
         Me.txtSDate.Size = New System.Drawing.Size(161, 33)
         Me.txtSDate.TabIndex = 3329
+        Me.txtSDate.Visible = False
         '
         'lblShopDate
         '
@@ -133,11 +132,12 @@ Partial Class UCShop
         Me.lblShopDate.AutoSize = True
         Me.lblShopDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblShopDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblShopDate.Location = New System.Drawing.Point(447, 229)
+        Me.lblShopDate.Location = New System.Drawing.Point(447, 37)
         Me.lblShopDate.Name = "lblShopDate"
         Me.lblShopDate.Size = New System.Drawing.Size(89, 26)
         Me.lblShopDate.TabIndex = 3330
         Me.lblShopDate.Text = "ဆိုင်ဖွင့်ရက်စွဲ"
+        Me.lblShopDate.Visible = False
         '
         'lblStore
         '
@@ -145,7 +145,7 @@ Partial Class UCShop
         Me.lblStore.AutoSize = True
         Me.lblStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblStore.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblStore.Location = New System.Drawing.Point(447, 265)
+        Me.lblStore.Location = New System.Drawing.Point(447, 208)
         Me.lblStore.Name = "lblStore"
         Me.lblStore.Size = New System.Drawing.Size(76, 26)
         Me.lblStore.TabIndex = 3331
@@ -157,7 +157,7 @@ Partial Class UCShop
         Me.lblCounter.AutoSize = True
         Me.lblCounter.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblCounter.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblCounter.Location = New System.Drawing.Point(447, 302)
+        Me.lblCounter.Location = New System.Drawing.Point(447, 245)
         Me.lblCounter.Name = "lblCounter"
         Me.lblCounter.Size = New System.Drawing.Size(98, 26)
         Me.lblCounter.TabIndex = 3332
@@ -169,7 +169,7 @@ Partial Class UCShop
         Me.lblUser.AutoSize = True
         Me.lblUser.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblUser.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblUser.Location = New System.Drawing.Point(447, 412)
+        Me.lblUser.Location = New System.Drawing.Point(447, 355)
         Me.lblUser.Name = "lblUser"
         Me.lblUser.Size = New System.Drawing.Size(113, 26)
         Me.lblUser.TabIndex = 3333
@@ -181,7 +181,7 @@ Partial Class UCShop
         Me.lblAccount.AutoSize = True
         Me.lblAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblAccount.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblAccount.Location = New System.Drawing.Point(447, 188)
+        Me.lblAccount.Location = New System.Drawing.Point(447, 169)
         Me.lblAccount.Name = "lblAccount"
         Me.lblAccount.Size = New System.Drawing.Size(67, 26)
         Me.lblAccount.TabIndex = 3337
@@ -193,7 +193,7 @@ Partial Class UCShop
         Me.lblAcNo.AutoSize = True
         Me.lblAcNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblAcNo.ForeColor = System.Drawing.Color.Black
-        Me.lblAcNo.Location = New System.Drawing.Point(564, 188)
+        Me.lblAcNo.Location = New System.Drawing.Point(565, 169)
         Me.lblAcNo.Name = "lblAcNo"
         Me.lblAcNo.Size = New System.Drawing.Size(83, 26)
         Me.lblAcNo.TabIndex = 3338
@@ -209,7 +209,7 @@ Partial Class UCShop
         Me.cboCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboCashAccount.ForeColor = System.Drawing.Color.Black
         Me.cboCashAccount.FormattingEnabled = True
-        Me.cboCashAccount.Location = New System.Drawing.Point(564, 297)
+        Me.cboCashAccount.Location = New System.Drawing.Point(564, 240)
         Me.cboCashAccount.Name = "cboCashAccount"
         Me.cboCashAccount.Size = New System.Drawing.Size(161, 34)
         Me.cboCashAccount.TabIndex = 3339
@@ -224,7 +224,7 @@ Partial Class UCShop
         Me.CboUName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.CboUName.ForeColor = System.Drawing.Color.Black
         Me.CboUName.FormattingEnabled = True
-        Me.CboUName.Location = New System.Drawing.Point(564, 408)
+        Me.CboUName.Location = New System.Drawing.Point(564, 351)
         Me.CboUName.Name = "CboUName"
         Me.CboUName.Size = New System.Drawing.Size(161, 34)
         Me.CboUName.TabIndex = 3340
@@ -261,18 +261,6 @@ Partial Class UCShop
         'BackgroundWorker1
         '
         Me.BackgroundWorker1.WorkerReportsProgress = True
-        '
-        'Label1
-        '
-        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 6.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.Gray
-        Me.Label1.Location = New System.Drawing.Point(1052, 593)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(29, 16)
-        Me.Label1.TabIndex = 3402
-        Me.Label1.Text = "1.1.0.4"
         '
         'lblRegPhNo
         '
@@ -320,9 +308,10 @@ Partial Class UCShop
         'Panel2
         '
         Me.Panel2.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.Panel2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.succcess
         Me.Panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Panel2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel2.Location = New System.Drawing.Point(507, 456)
+        Me.Panel2.Location = New System.Drawing.Point(507, 399)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(153, 35)
         Me.Panel2.TabIndex = 3411
@@ -344,7 +333,7 @@ Partial Class UCShop
         Me.txtOpAmtB.Enabled = False
         Me.txtOpAmtB.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtOpAmtB.ForeColor = System.Drawing.Color.Black
-        Me.txtOpAmtB.Location = New System.Drawing.Point(564, 371)
+        Me.txtOpAmtB.Location = New System.Drawing.Point(564, 314)
         Me.txtOpAmtB.Name = "txtOpAmtB"
         Me.txtOpAmtB.Size = New System.Drawing.Size(161, 33)
         Me.txtOpAmtB.TabIndex = 3417
@@ -357,7 +346,7 @@ Partial Class UCShop
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(447, 375)
+        Me.Label3.Location = New System.Drawing.Point(447, 318)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(99, 26)
         Me.Label3.TabIndex = 3416
@@ -370,22 +359,12 @@ Partial Class UCShop
         Me.btnStarting.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnStarting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnStarting.ForeColor = System.Drawing.Color.Yellow
-        Me.btnStarting.Location = New System.Drawing.Point(393, 558)
+        Me.btnStarting.Location = New System.Drawing.Point(393, 501)
         Me.btnStarting.Name = "btnStarting"
         Me.btnStarting.Size = New System.Drawing.Size(390, 51)
         Me.btnStarting.TabIndex = 3418
         Me.btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်"
         Me.btnStarting.UseVisualStyleBackColor = False
-        '
-        'Panel3
-        '
-        Me.Panel3.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Panel3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Sale_Logo
-        Me.Panel3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Panel3.Location = New System.Drawing.Point(504, 61)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(159, 117)
-        Me.Panel3.TabIndex = 3414
         '
         'Button3
         '
@@ -395,7 +374,7 @@ Partial Class UCShop
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(507, 478)
+        Me.Button3.Location = New System.Drawing.Point(507, 421)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(153, 68)
         Me.Button3.TabIndex = 3412
@@ -411,14 +390,12 @@ Partial Class UCShop
         Me.Controls.Add(Me.txtOpAmtB)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.lblShopName)
-        Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.btnChat2)
         Me.Controls.Add(Me.lblRegPhNo)
         Me.Controls.Add(Me.lblNotiPlus)
-        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.lblExpAmt)
         Me.Controls.Add(Me.CboUName)
         Me.Controls.Add(Me.cboCashAccount)
@@ -459,13 +436,11 @@ Partial Class UCShop
     Friend WithEvents CboUName As ComboBox
     Friend WithEvents lblExpAmt As Label
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
-    Friend WithEvents Label1 As Label
     Friend WithEvents lblRegPhNo As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents btnChat2 As Button
     Friend WithEvents Button3 As Button
     Friend WithEvents Panel2 As Panel
-    Friend WithEvents Panel3 As Panel
     Friend WithEvents lblShopName As Label
     Friend WithEvents txtOpAmtB As TextBox
     Friend WithEvents Label3 As Label

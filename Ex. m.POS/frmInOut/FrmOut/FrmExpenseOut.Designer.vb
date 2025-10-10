@@ -42,12 +42,12 @@ Partial Class FrmExpenseOut
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.lblCounter = New System.Windows.Forms.Label()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.lblCounter = New System.Windows.Forms.Label()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
@@ -145,7 +145,7 @@ Partial Class FrmExpenseOut
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(16, 250)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
         Me.MenuStrip1.TabIndex = 3539
         Me.MenuStrip1.Text = "ကက"
         '
@@ -250,32 +250,6 @@ Partial Class FrmExpenseOut
         Me.DgvRow.Size = New System.Drawing.Size(382, 220)
         Me.DgvRow.TabIndex = 3536
         '
-        'lblCounter
-        '
-        Me.lblCounter.AutoSize = True
-        Me.lblCounter.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblCounter.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblCounter.Location = New System.Drawing.Point(5, 25)
-        Me.lblCounter.Name = "lblCounter"
-        Me.lblCounter.Size = New System.Drawing.Size(98, 26)
-        Me.lblCounter.TabIndex = 3501
-        Me.lblCounter.Text = "Cash Account"
-        '
-        'GroupBox1
-        '
-        Me.GroupBox1.Controls.Add(Me.txtCashAccount)
-        Me.GroupBox1.Controls.Add(Me.cboCashBank)
-        Me.GroupBox1.Controls.Add(Me.Label3)
-        Me.GroupBox1.Controls.Add(Me.lblCounter)
-        Me.GroupBox1.Controls.Add(Me.Label1)
-        Me.GroupBox1.Controls.Add(Me.txtOBalance)
-        Me.GroupBox1.Location = New System.Drawing.Point(6, 8)
-        Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(380, 145)
-        Me.GroupBox1.TabIndex = 3537
-        Me.GroupBox1.TabStop = False
-        Me.GroupBox1.Text = "Your Account"
-        '
         'DataGridViewTextBoxColumn6
         '
         Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
@@ -306,19 +280,45 @@ Partial Class FrmExpenseOut
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
         '
+        'lblCounter
+        '
+        Me.lblCounter.AutoSize = True
+        Me.lblCounter.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblCounter.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.lblCounter.Location = New System.Drawing.Point(5, 25)
+        Me.lblCounter.Name = "lblCounter"
+        Me.lblCounter.Size = New System.Drawing.Size(98, 26)
+        Me.lblCounter.TabIndex = 3501
+        Me.lblCounter.Text = "Cash Account"
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.txtCashAccount)
+        Me.GroupBox1.Controls.Add(Me.cboCashBank)
+        Me.GroupBox1.Controls.Add(Me.Label3)
+        Me.GroupBox1.Controls.Add(Me.lblCounter)
+        Me.GroupBox1.Controls.Add(Me.Label1)
+        Me.GroupBox1.Controls.Add(Me.txtOBalance)
+        Me.GroupBox1.Location = New System.Drawing.Point(6, 8)
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.Size = New System.Drawing.Size(380, 145)
+        Me.GroupBox1.TabIndex = 3537
+        Me.GroupBox1.TabStop = False
+        Me.GroupBox1.Text = "Your Account"
+        '
         'FrmExpenseOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(391, 539)
+        Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.cboAbout)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.txtAmount)
-        Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.txtRemark)
         Me.Controls.Add(Me.DgvRow)
         Me.Controls.Add(Me.GroupBox1)

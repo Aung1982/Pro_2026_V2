@@ -258,4 +258,6 @@ Public Class FrmSupplierPaidByVr
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmSelectVrSetup.ShowDialog()
     End Sub
+
+
 End Class

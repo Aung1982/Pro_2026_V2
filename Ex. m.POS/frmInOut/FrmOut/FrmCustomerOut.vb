@@ -408,7 +408,7 @@ Public Class FrmCustomerOut
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvRow.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 500)
+                        MenuStrip1.Location = New Point(e.X, e.Y + 370)
                         MenuStrip1.Show()
                     End If
                 End If

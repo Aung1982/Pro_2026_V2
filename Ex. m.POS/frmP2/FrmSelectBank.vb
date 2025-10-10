@@ -1,11 +1,7 @@
 ﻿Public Class FrmSelectBank
     Public SaleDone As Boolean
-    Dim img_Printer As Image = System.Drawing.Image.FromFile(Application.StartupPath & "\xData\xAppImg\Other\printer.png")
 
     Private Sub FrmSelectBank_Load(sender As Object, e As EventArgs) Handles Me.Load
-        PicrEDate.BackgroundImage = img_Printer
-
-
         cboBankName.DataSource = CashAccount_Table 'Get_BankCADataTable(1, LoginCashAccount, False)
         cboBankName.DisplayMember = "Account"
 
