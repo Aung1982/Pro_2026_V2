@@ -25,10 +25,10 @@ Public Class UCGenrealLedger
         cboDate.Visible = True
 
         If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = ""
-            DgvRow.Columns(2).DefaultCellStyle.Format = ""
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
 
-            DgvDetails.Columns(2).DefaultCellStyle.Format = ""
+            DgvDetails.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
@@ -118,8 +118,6 @@ Public Class UCGenrealLedger
             dt_.Rows.Clear()
             Dim st = "All"
             If (cboStore.Text <> "") Then st = cboStore.Text
-            'Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
-            'Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
 
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_SP_dt/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
             'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
@@ -371,8 +369,8 @@ Public Class UCGenrealLedger
         '    End Select
 
         Try
-            Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
-            Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
+            Dim stDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getLedger_DetailClick/" & cboDate.Text & "/" & cName & "/" & RegKey & "/" & LoginStore & "/" & stDate & "/" & edDate & "/" & DgvRow.CurrentRow.Cells(0).Value.ToString)
             With DgvDetails
                 .DataSource = Nothing

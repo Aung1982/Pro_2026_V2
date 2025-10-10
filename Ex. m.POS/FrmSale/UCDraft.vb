@@ -85,11 +85,11 @@ Public Class UCDraft
     End Sub
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
-            Dgv_Draft.Columns(5).DefaultCellStyle.Format = ""
+            Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N2"
 
-            Dgv_All.Columns(5).DefaultCellStyle.Format = ""
-            Dgv_All.Columns(6).DefaultCellStyle.Format = ""
-            Dgv_All.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_All.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_All.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_All.Columns(7).DefaultCellStyle.Format = "N2"
         Else
             Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N0"
 
@@ -123,8 +123,8 @@ Public Class UCDraft
         lblName.Text = ""
 
         If x_VrInPoint = True Then
-            Dgv_All.Columns(5).DefaultCellStyle.Format = ""
-            Dgv_Draft.Columns(7).DefaultCellStyle.Format = ""
+            Dgv_All.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Draft.Columns(7).DefaultCellStyle.Format = "N2"
         Else
             Dgv_All.Columns(5).DefaultCellStyle.Format = "N0"
             Dgv_Draft.Columns(7).DefaultCellStyle.Format = "N0"

@@ -16,7 +16,7 @@ Public Class frmServices
         DesignDGV(DgvEdit)
 
         If x_VrInPoint = True Then
-            DgvEdit.Columns(3).DefaultCellStyle.Format = ""
+            DgvEdit.Columns(3).DefaultCellStyle.Format = "N2"
         Else
             DgvEdit.Columns(3).DefaultCellStyle.Format = "N0"
         End If

@@ -56,16 +56,16 @@ Public Class UCStockBalance
         BcodeSet()
         DgvEdit = False
         If x_VrInPoint = True Then
-            Dgv_1.Columns(4).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(5).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(6).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(7).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(8).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(9).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(10).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(11).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(12).DefaultCellStyle.Format = ""
-            Dgv_1.Columns(13).DefaultCellStyle.Format = ""
+            Dgv_1.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(10).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(11).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(12).DefaultCellStyle.Format = "N2"
+            Dgv_1.Columns(13).DefaultCellStyle.Format = "N2"
         Else
             Dgv_1.Columns(4).DefaultCellStyle.Format = "N0"
             Dgv_1.Columns(5).DefaultCellStyle.Format = "N0"
@@ -575,7 +575,7 @@ Public Class UCStockBalance
     Public Sub SearchStkAdj()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/SearchStkAdj/" & RegKey & "/" & LoginStore & "/" & cboDoType.Text & "/" & CboBlcSerch.Text)
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/SearchStkAdj/" & RegKey & "/" & LoginStore & "/" & cboDoType.Text & "/" & CboSerch.Text)
             With Dgv_StkAdj
                 .DataSource = Nothing
                 'If ds.Tables("E").Rows().Count > 0 Then
@@ -648,7 +648,7 @@ Public Class UCStockBalance
                 If currentRowIndex < Dgv_StkAdj.Rows.Count - 1 Then
                     Dgv_StkAdj.CurrentCell = Dgv_StkAdj.Rows(currentRowIndex).Cells(currentColumnIndex)
                 End If
-                ' Dgv_StkAdj.CurrentRow.Cells(6).Value = ChangeNumber(Dgv_StkAdj.CurrentRow.Cells(6).Value.ToString)
+
             Else
                 Dgv_StkAdj.CurrentRow.Cells(6).Value = 0
             End If

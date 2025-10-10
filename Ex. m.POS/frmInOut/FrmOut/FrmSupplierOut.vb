@@ -134,8 +134,8 @@ Public Class FrmSupplierOut
         txtClrs()
 
         If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = ""
-            DgvRow.Columns(2).DefaultCellStyle.Format = ""
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
@@ -247,7 +247,7 @@ Public Class FrmSupplierOut
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            Dim LDate As String = ConvertandSplit(LoginDate)
+            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim st As String = ConvertandSplit(GetDoType())
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             With DgvRow
@@ -490,8 +490,8 @@ Public Class FrmSupplierOut
     End Sub
     Private Sub FindByVr()
 
-        Dim dte1 As String = txtSDate.Text
-        Dim dte2 As String = txtEDate.Text
+        Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
         'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
         'qy = qy & " and S.Store = N'" & LoginStore & "'"
@@ -500,11 +500,8 @@ Public Class FrmSupplierOut
 
         'FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
 
-        'FrmCustomerInPaidByVr.sdte = dte1
 
-        'FrmCustomerInPaidByVr.edte = dte2
         FrmSupplierOutPaidByVr.sdte = dte2
-
         FrmSupplierOutPaidByVr.edte = dte1
 
         FrmSupplierOutPaidByVr.CID = SAID

@@ -130,9 +130,9 @@ Public Class UCSale
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
 
-            SDgv.Columns(6).DefaultCellStyle.Format = ""
-            SDgv.Columns(7).DefaultCellStyle.Format = ""
-            SDgv.Columns(8).DefaultCellStyle.Format = ""
+            SDgv.Columns(6).DefaultCellStyle.Format = "N2"
+            SDgv.Columns(7).DefaultCellStyle.Format = "N2"
+            SDgv.Columns(8).DefaultCellStyle.Format = "N2"
         Else
             SDgv.Columns(6).DefaultCellStyle.Format = "N0"
             SDgv.Columns(7).DefaultCellStyle.Format = "N0"

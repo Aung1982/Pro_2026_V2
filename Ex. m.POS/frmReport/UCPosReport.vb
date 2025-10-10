@@ -288,45 +288,45 @@ Public Class UCPosReport
     End Sub
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
-            Dgv_Sale.Columns(8).DefaultCellStyle.Format = ""
-            Dgv_Sale.Columns(9).DefaultCellStyle.Format = ""
+            Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N2"
 
             For i As Integer = 10 To 36
-                Dgv_Stock.Columns(i).DefaultCellStyle.Format = ""
+                Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N2"
             Next
 
-            Dgv_Deli.Columns(8).DefaultCellStyle.Format = ""
-            Dgv_Deli.Columns(9).DefaultCellStyle.Format = ""
-            Dgv_Deli.Columns(10).DefaultCellStyle.Format = ""
-            Dgv_Deli.Columns(11).DefaultCellStyle.Format = ""
+            Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N2"
+            Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N2"
 
-            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = ""
-            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = ""
-            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = ""
-            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = ""
+            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N2"
+            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N2"
 
             For i As Integer = 8 To 12
-                Dgv_Purchase.Columns(i).DefaultCellStyle.Format = ""
+                Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N2"
             Next
 
-            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = ""
+            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N2"
 
-            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = ""
-            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = ""
-            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = ""
-            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_Refund.Columns(7).DefaultCellStyle.Format = ""
-            Dgv_Refund.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_Return.Columns(7).DefaultCellStyle.Format = ""
-            Dgv_Return.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_Return.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Return.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = ""
-            Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = ""
-            Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = ""
+            Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N2"
 
         Else
             Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N0"
@@ -1055,8 +1055,8 @@ Public Class UCPosReport
     'End Sub
     Private Sub PurchaseRpt()
         Try
-            Dim dt1 As String = ConvertandSplit(txtSDate.Value.ToString("yyyy-MM-dd"))
-            Dim dt2 As String = ConvertandSplit(txtEDate.Value.ToString("yyyy-MM-dd"))
+            Dim dt1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            Dim dt2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
             Dim Store As String = "All"
 
@@ -1291,8 +1291,6 @@ Public Class UCPosReport
             'End If
 
             'Dim dt As DataTable = sp_ReportSaleByItem_dt(d1, d2, para, vlue, Sq)
-            d1 = ConvertandSplit(d1)
-            d2 = ConvertandSplit(d2)
 
             Dim Store As String = "All"
 
@@ -1356,8 +1354,6 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
             'End If
-            d1 = ConvertandSplit(d1)
-            d2 = ConvertandSplit(d2)
 
             Dim Store As String = "All"
 
@@ -1414,8 +1410,6 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    st = cboStore.Text
             'End If
-            d1 = ConvertandSplit(d1)
-            d2 = ConvertandSplit(d2)
 
             Dim Store As String = "All"
 
@@ -1497,8 +1491,6 @@ Public Class UCPosReport
             ''Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
             'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByVoucher")
-            d1 = ConvertandSplit(d1)
-            d2 = ConvertandSplit(d2)
 
             Dim Store As String = "All"
 
@@ -1582,8 +1574,7 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
             'End If
-            d1 = ConvertandSplit(d1)
-            d2 = ConvertandSplit(d2)
+
 
             Dim Store As String = "All"
 
@@ -1685,8 +1676,6 @@ Public Class UCPosReport
             ''    Sq = cboStore.Text
             ''End If
 
-            d1 = ConvertandSplit(d1)
-            d2 = ConvertandSplit(d2)
 
             Dim Store As String = "All"
             If para = "" Then para = "All"
@@ -1796,8 +1785,6 @@ Public Class UCPosReport
             '    Sq = cboStore.Text
             'End If
 
-            d1 = ConvertandSplit(d1)
-            d2 = ConvertandSplit(d2)
             Dim DelidoType As String = "All"
             Dim DeliSearch As String = "All"
             Dim Store As String = "All"

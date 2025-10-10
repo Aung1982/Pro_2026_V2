@@ -150,20 +150,20 @@ Public Class UCReportAccount
     End Sub
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
-            Dgv_CF.Columns(1).DefaultCellStyle.Format = ""
-            Dgv_CF.Columns(2).DefaultCellStyle.Format = ""
-            Dgv_CF.Columns(3).DefaultCellStyle.Format = ""
-            Dgv_CF.Columns(4).DefaultCellStyle.Format = ""
+            Dgv_CF.Columns(1).DefaultCellStyle.Format = "N2"
+            Dgv_CF.Columns(2).DefaultCellStyle.Format = "N2"
+            Dgv_CF.Columns(3).DefaultCellStyle.Format = "N2"
+            Dgv_CF.Columns(4).DefaultCellStyle.Format = "N2"
 
-            Dgv_BS.Columns(1).DefaultCellStyle.Format = ""
-            Dgv_BS.Columns(3).DefaultCellStyle.Format = ""
+            Dgv_BS.Columns(1).DefaultCellStyle.Format = "N2"
+            Dgv_BS.Columns(3).DefaultCellStyle.Format = "N2"
 
-            Dgv_PL.Columns(1).DefaultCellStyle.Format = ""
+            Dgv_PL.Columns(1).DefaultCellStyle.Format = "N2"
 
-            Dgv_Tri.Columns(1).DefaultCellStyle.Format = ""
-            Dgv_Tri.Columns(2).DefaultCellStyle.Format = ""
+            Dgv_Tri.Columns(1).DefaultCellStyle.Format = "N2"
+            Dgv_Tri.Columns(2).DefaultCellStyle.Format = "N2"
 
-            DgvDetails.Columns(3).DefaultCellStyle.Format = ""
+            DgvDetails.Columns(3).DefaultCellStyle.Format = "N2"
         Else
             Dgv_CF.Columns(1).DefaultCellStyle.Format = "N0"
             Dgv_CF.Columns(2).DefaultCellStyle.Format = "N0"

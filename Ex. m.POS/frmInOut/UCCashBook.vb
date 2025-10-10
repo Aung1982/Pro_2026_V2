@@ -46,15 +46,15 @@ Public Class UCCashBook
         DataSetFrom_(LoginStore)
 
         If x_VrInPoint = True Then
-            DgvCB.Columns(1).DefaultCellStyle.Format = ""
-            DgvCB.Columns(2).DefaultCellStyle.Format = ""
-            DgvCB.Columns(3).DefaultCellStyle.Format = ""
-            DgvCB.Columns(5).DefaultCellStyle.Format = ""
-            DgvCB.Columns(6).DefaultCellStyle.Format = ""
-            DgvCB.Columns(7).DefaultCellStyle.Format = ""
+            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(3).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(5).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
 
-            DgvCB.Columns(1).DefaultCellStyle.Format = ""
-            DgvCB.Columns(2).DefaultCellStyle.Format = ""
+            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
@@ -214,7 +214,7 @@ Public Class UCCashBook
         dt_left.Rows.Clear()
         DgvRow.DataSource = Nothing
         Me.Cursor = Cursors.WaitCursor
-        Dim stMonth As String = txtSDate.Text
+        Dim stMonth As String = txtSDate.Value.ToString("yyyy-MM-dd")
         'Dim st As String = ""
         'If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
         ''အစဉ်လိုက် မဖြစ်သေး
@@ -228,7 +228,7 @@ Public Class UCCashBook
         'Dim dt As DataTable = ds.Tables("E")
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
-        stMonth = ConvertandSplit(stMonth)
+
         Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/Prv_rcd_Search/" & RegKey & "/" & st & "/" & stMonth)
         If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
@@ -345,11 +345,11 @@ Public Class UCCashBook
 
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
-        Dim dtime As Date = txtSDate.Value.Date
-        Dim serDate As String = dtime.ToString("yyyy-MM-dd")
-        serDate = ConvertandSplit(serDate)
+        Dim dtime As Date = txtSDate.Value.ToString("yyyy-MM-dd")
+        'Dim serDate As String = dtime.ToString("yyyy-MM-dd")
+        'serDate = ConvertandSplit(serDate)
         Dim title As String = ConvertandSplit(DgvCB.CurrentRow.Cells(4).Value.ToString)
-        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/DetailClick/" & RegKey & "/" & st & "/" & serDate & "/" & cName & "/" & title)
+        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/DetailClick/" & RegKey & "/" & st & "/" & dtime & "/" & cName & "/" & title)
 
         Try
             DgvRow.Columns(2).Visible = True

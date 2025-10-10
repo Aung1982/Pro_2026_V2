@@ -1,6 +1,4 @@
 ﻿
-Imports System.Data.SQLite
-
 Public Class FrmCustomerInPaidByVr
 
     Public sdte As String
@@ -309,7 +307,6 @@ Public Class FrmCustomerInPaidByVr
     '    End Try
     'End Sub
 
-
     Public Sub PaidByVouchercusp(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer, ByVal findtype As String, ByVal meText As String, ByVal isDeli As Boolean)
         Try
             'Dim CashType As String = ""
@@ -321,11 +318,10 @@ Public Class FrmCustomerInPaidByVr
                 DGVVr.Columns(11).Visible = True
             End If
 
-            Dim stde As String = ConvertandSplit(sdt)
-            Dim etde As String = ConvertandSplit(edt)
+            'Dim stde As String = ConvertandSplit(sdt)
+            'Dim etde As String = ConvertandSplit(edt)
             Dim dt As DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/PaidByVouchercusp/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & stde & "/" & etde & "/" & findtype & "/" & findString_Deli)
-
+            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/PaidByVouchercusp/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & sdt & "/" & edt & "/" & findtype & "/" & findString_Deli)
 
             'Dim A0 As String = "(Select Top(1) D.DName from TblDProfile As D where D.AID = S.DliAID and rKey = '" & RegKey & "') As DName,"
             'Dim A1 As String = "(Select Top(1) D.IDate from TblSale As D where D.VNo = S.VNo and D.CID = S.CID) As IDate,"

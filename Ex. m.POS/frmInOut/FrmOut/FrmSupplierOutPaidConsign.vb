@@ -280,8 +280,8 @@ Public Class FrmSupplierOutPaidConsign
     End Sub
 
     Public Sub FindConsign()
-        Dim dte1 As String = txtSDate.Text
-        Dim dte2 As String = txtEDate.Text
+        Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
         If SAID = 0 Then
             MsgBox("Select supplier!")
@@ -304,8 +304,7 @@ Public Class FrmSupplierOutPaidConsign
             'Dim qy As String = "Select " & b_ & " From TblPurchase Where rKey = '" & RegKey & "' and SID = '" & SAID & "' and isConsig = '1' and isFOC = '0'" & sb
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
-            dte1 = ConvertandSplit(dte1)
-            dte2 = ConvertandSplit(dte2)
+
             Dim dt As DataTable
             dt = Api_DtTable("http://150.95.89.109:8090/api/UCOthOut/FindConsign/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
 

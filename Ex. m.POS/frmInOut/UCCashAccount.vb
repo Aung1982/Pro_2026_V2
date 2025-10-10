@@ -89,10 +89,10 @@ Public Class UCCashAccount
         cboCashAccount.DisplayMember = "CashAccount"
 
         If x_VrInPoint = True Then
-            Dgv_CA.Columns(3).DefaultCellStyle.Format = ""
-            Dgv_CA.Columns(4).DefaultCellStyle.Format = ""
-            Dgv_CA.Columns(5).DefaultCellStyle.Format = ""
-            Dgv_CA.Columns(6).DefaultCellStyle.Format = ""
+            Dgv_CA.Columns(3).DefaultCellStyle.Format = "N2"
+            Dgv_CA.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv_CA.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_CA.Columns(6).DefaultCellStyle.Format = "N2"
         Else
             Dgv_CA.Columns(3).DefaultCellStyle.Format = "N0"
             Dgv_CA.Columns(4).DefaultCellStyle.Format = "N0"

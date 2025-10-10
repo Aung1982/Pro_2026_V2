@@ -169,7 +169,7 @@ Public Class FrmFixedAssets
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            'LoginDate = ConvertandSplit(LoginDate)
+
             Dim LDate = LoginDate.ToString("yyyy-MM-dd")
             Dim dt As DataTable
             dt = Api_DtTable("http://150.95.89.109:8090/api/UCFix/loadToday/" & RegKey & "/" & LoginCashAccount & "/" & LDate)

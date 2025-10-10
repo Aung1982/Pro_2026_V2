@@ -84,7 +84,7 @@ Public Class FrmCEditByVr
 
                     End If
 
-                    FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtEDate.Text, FrmCustomerIn.txtSDate.Text, FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
+                    FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtEDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
 
                 End If
                 MsgBox(responseDictnew("message").ToString)

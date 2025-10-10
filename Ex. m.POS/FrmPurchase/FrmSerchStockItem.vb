@@ -159,12 +159,12 @@ Public Class FrmSerchStockItem
         _toolTip.ToolTipIcon = ToolTipIcon.Info
 
         If x_VrInPoint = True Then
-            DGVStock.Columns(10).DefaultCellStyle.Format = ""
-            DGVStock.Columns(11).DefaultCellStyle.Format = ""
-            DGVStock.Columns(12).DefaultCellStyle.Format = ""
-            DGVStock.Columns(13).DefaultCellStyle.Format = ""
+            DGVStock.Columns(10).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(11).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(12).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(13).DefaultCellStyle.Format = "N2"
             For i = 14 + 1 To 23 + 1
-                DGVStock.Columns(i).DefaultCellStyle.Format = ""
+                DGVStock.Columns(i).DefaultCellStyle.Format = "N2"
             Next
         Else
             DGVStock.Columns(10).DefaultCellStyle.Format = "N0"

@@ -86,8 +86,8 @@ Public Class FrmCustomerOut
         btnSave.Visible = True
 
         If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = ""
-            DgvRow.Columns(2).DefaultCellStyle.Format = ""
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
@@ -201,7 +201,7 @@ Public Class FrmCustomerOut
             '    Dim ds As New DataSet
             '    da = New SqlDataAdapter(Sq_, conn)
             '    da.Fill(ds, "E")
-            Dim LDate As String = ConvertandSplit(LoginDate)
+            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim st As String = ConvertandSplit(GetDoType())
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             With DgvRow

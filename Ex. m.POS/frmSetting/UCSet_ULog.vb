@@ -28,8 +28,8 @@ Public Class UCSet_ULog
         CboAction.DisplayMember = "Action"
 
         If x_VrInPoint = True Then
-            Dgv_Topup.Columns(2).DefaultCellStyle.Format = ""
-            Dgv_Topup.Columns(3).DefaultCellStyle.Format = ""
+            Dgv_Topup.Columns(2).DefaultCellStyle.Format = "N2"
+            Dgv_Topup.Columns(3).DefaultCellStyle.Format = "N2"
         Else
             Dgv_Topup.Columns(2).DefaultCellStyle.Format = "N0"
             Dgv_Topup.Columns(3).DefaultCellStyle.Format = "N0"

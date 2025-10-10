@@ -553,17 +553,17 @@ Public Class UC_SVr
     'End Function
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
-            DgvVr.Columns(5).DefaultCellStyle.Format = ""
+            DgvVr.Columns(5).DefaultCellStyle.Format = "N2"
 
-            DetailsDgv.Columns(5).DefaultCellStyle.Format = ""
-            DetailsDgv.Columns(6).DefaultCellStyle.Format = ""
-            DetailsDgv.Columns(7).DefaultCellStyle.Format = ""
-            DetailsDgv.Columns(8).DefaultCellStyle.Format = ""
+            DetailsDgv.Columns(5).DefaultCellStyle.Format = "N2"
+            DetailsDgv.Columns(6).DefaultCellStyle.Format = "N2"
+            DetailsDgv.Columns(7).DefaultCellStyle.Format = "N2"
+            DetailsDgv.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_Refund.Columns(3).DefaultCellStyle.Format = ""
-            Dgv_Refund.Columns(4).DefaultCellStyle.Format = ""
+            Dgv_Refund.Columns(3).DefaultCellStyle.Format = "N2"
+            Dgv_Refund.Columns(4).DefaultCellStyle.Format = "N2"
 
-            DGVDeliPick.Columns(2).DefaultCellStyle.Format = ""
+            DGVDeliPick.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvVr.Columns(5).DefaultCellStyle.Format = "N0"
 

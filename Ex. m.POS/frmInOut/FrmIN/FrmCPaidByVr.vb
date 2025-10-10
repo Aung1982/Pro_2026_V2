@@ -93,7 +93,7 @@ Public Class FrmCPaidByVr
                     If FrmCustomerIn.Text = "Deli COD ရငွေ" Then
                         isdli = True
                     End If
-                    FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtEDate.Text, FrmCustomerIn.txtSDate.Text, FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
+                    FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtEDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
 
                 End If
                 MsgBox(responseDictnew("message").ToString)

@@ -97,11 +97,11 @@ Public Class UC_P2
     End Sub
     Private Sub DgvMoneyColumn()
         If x_VrInPoint = True Then
-            Dgv.Columns(4).DefaultCellStyle.Format = ""
-            Dgv.Columns(5).DefaultCellStyle.Format = ""
-            Dgv.Columns(8).DefaultCellStyle.Format = ""
-            Dgv.Columns(9).DefaultCellStyle.Format = ""
-            Dgv.Columns(10).DefaultCellStyle.Format = ""
+            Dgv.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(10).DefaultCellStyle.Format = "N2"
         Else
             Dgv.Columns(4).DefaultCellStyle.Format = "N0"
             Dgv.Columns(5).DefaultCellStyle.Format = "N0"

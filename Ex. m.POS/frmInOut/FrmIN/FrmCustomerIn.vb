@@ -1,6 +1,4 @@
-﻿
-Imports System.Data.SqlClient
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerIn
     Public CAID As Integer
@@ -70,6 +68,7 @@ Public Class FrmCustomerIn
         '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
         '    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
         ') BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = '" & CAID & "';"
+
         Dim MeText As String = ConvertandSplit(Me.Text)
         Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/cboName_TextChanged/" & RegKey & "/" & CAID & "/" & MeText)
         'End If
@@ -136,8 +135,8 @@ Public Class FrmCustomerIn
         LoadAbt()
 
         If x_VrInPoint = True Then
-            DgvRow.Columns(1).DefaultCellStyle.Format = ""
-            DgvRow.Columns(2).DefaultCellStyle.Format = ""
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
@@ -242,7 +241,7 @@ Public Class FrmCustomerIn
 
             'Dim Sq_ As String = "Select bankName,InAmt,InAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
             '    "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
-            Dim LDate As String = ConvertandSplit(LoginDate)
+            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim st As String = ConvertandSplit(GetDoType())
             Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             'Dim da As SqlDataAdapter
@@ -487,8 +486,8 @@ Public Class FrmCustomerIn
 
     End Sub
     Private Sub FindByVr()
-        Dim dte1 As String = txtSDate.Text
-        Dim dte2 As String = txtEDate.Text
+        Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim dte2 As String = txtEDate.Text.ToString("yyyy-MM-dd")
 
         'If txtSCName.Text <> "" Then
         'Dim qy As String = " Where S.rKey = '" & RegKey & "'"

@@ -225,8 +225,8 @@ Public Class UCCreditAll
         '    Case "Supplier"
         '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditSupplierLedger")
         'End Select
-        Dim stDate As String = ConvertandSplit(txtSDate.Value.ToString)
-        Dim edDate As String = ConvertandSplit(txtEDate.Value.ToString)
+        Dim stDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
         dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/Find_CustDeli_ByOne/" & pAID & "/" & stDate & "/" & edDate & "/" & RegKey & "/" & cboRptType.Text)
 
         Try
