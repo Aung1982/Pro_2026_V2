@@ -338,16 +338,19 @@ Public Class FrmDeshboard
                 FrmLiveChatClient.LoadRegXml()
                 FrmLiveChatClient.load_user()
             End If
-            Timer2.Start()
-            Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
-            If m_ct > 0 Then
-                lblChatPlus.Text = m_ct
-            Else
-                lblChatPlus.Text = ""
+            Dim isChat As Integer = is_chat_client(RegPhNo) 'Chat ဘူးတဲ့ record ရှိမှ timer run မယ်
+            If isChat > 0 Then
+                Timer2.Start()
+                Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
+                If m_ct > 0 Then
+                    lblChatPlus.Text = m_ct
+                Else
+                    lblChatPlus.Text = ""
+                End If
             End If
         End If
 
-        Me.Cursor = Cursors.Arrow
+            Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles BtnSetting.Click

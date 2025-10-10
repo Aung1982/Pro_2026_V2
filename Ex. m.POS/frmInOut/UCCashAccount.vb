@@ -1,6 +1,5 @@
 ﻿Imports Newtonsoft.Json.Linq
 
-
 Public Class UCCashAccount
     Public Shared U As UCCashAccount
     Public Shared Dgv_CA As DataGridView
@@ -310,7 +309,6 @@ Public Class UCCashAccount
         'da.Fill(ds, "E")
         Dim dt As New DataTable
         dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadCashBank/" & RegKey & "/" & id)
-
         With DGVCBName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

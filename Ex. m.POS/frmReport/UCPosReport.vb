@@ -2458,18 +2458,18 @@ Public Class UCPosReport
                     .Columns(7).DataPropertyName = "FrmStore"
                     .Columns(8).DataPropertyName = "ToStore"
                     .Columns(9).DataPropertyName = "Remark"
-                    Dim R As DataRow = dt.NewRow
-                    Dim r2 As Double = dt.Compute("SUM(Qty)", "")
-                    R("Catg") = "Total Qty"
-                    R("Qty") = r2
-                    dt.Rows.Add(R)
+                    'Dim R As DataRow = dt.NewRow
+                    'Dim r2 As Double = dt.Compute("SUM(Qty)", "")
+                    'R("Catg") = "Total Qty"
+                    'R("Qty") = r2
+                    'dt.Rows.Add(R)
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     lblBalanceC.Visible = False
                     lblCury.Visible = False
-                    lblTotal.Text = Tp(CStr(r2))
+                    'lblTotal.Text = Tp(CStr(r2))
                 End If
             End With
             Me.Cursor = Cursors.Arrow

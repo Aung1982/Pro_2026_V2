@@ -322,6 +322,14 @@ Module SqLite_Function
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
             dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_LogTitle/" & RegKey)
+            If dt.Rows.Count = 0 Then
+                Dim dt_temp As DataTable = New DataTable()
+                dt_temp.Columns.AddRange(New DataColumn() {
+                  New DataColumn("Action", GetType(String))
+                   })
+                dt = dt_temp
+            End If
+
             Dim R As DataRow = dt.NewRow
             R("Action") = ""
             dt.Rows.InsertAt(R, 0)
@@ -341,7 +349,14 @@ Module SqLite_Function
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
             dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_ExpenseTitle/" & RegKey)
-
+            If dt.Rows.Count = 0 Then
+                Dim dt_temp As DataTable = New DataTable()
+                dt_temp.Columns.AddRange(New DataColumn() {
+                  New DataColumn("Abt", GetType(String)),
+                  New DataColumn("Type", GetType(String))
+                   })
+                dt = dt_temp
+            End If
             Dim R As DataRow = dt.NewRow
             R("Abt") = ""
             dt.Rows.InsertAt(R, 0)
@@ -363,6 +378,14 @@ Module SqLite_Function
             'dt = ds.Tables("E")
 
             dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CashFlowTitle/" & RegKey)
+            If dt.Rows.Count = 0 Then
+                Dim dt_temp As DataTable = New DataTable()
+                dt_temp.Columns.AddRange(New DataColumn() {
+                  New DataColumn("Description", GetType(String)),
+                  New DataColumn("Type", GetType(String))
+                   })
+                dt = dt_temp
+            End If
             Dim R As DataRow = dt.NewRow
             R("Description") = ""
             dt.Rows.InsertAt(R, 0)
@@ -786,8 +809,6 @@ Module SqLite_Function
     End Sub
     Public Sub Get_DeliMen()
         Try
-
-
             'TblDMenProfile (IDNo,MName,PhNo,rKey,Town,DAID)
             'Dim qry As String = "Select  AID,IDNo,MName,PhNo,Town,DAID from TblDMenProfile  Where rKey = '" &
             '    RegKey & "' Order By AID DESC"

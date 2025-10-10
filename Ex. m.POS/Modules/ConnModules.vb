@@ -27,7 +27,21 @@ Module ConnModules
             Return Nothing
         End Try
     End Function
-
+    Public Function is_chat_client(ByVal rec As String) As Integer
+        Try
+            Dim rtn As Integer = 0
+            Dim dt As DataTable = New DataTable()
+            Dim api_ As String = "http://150.95.91.28:8010/api/RptData/" + "is_chat_client/" + rec
+            dt = Api_DtTable(api_)
+            If dt.Rows.Count > 0 Then
+                rtn = ChangeNumber(dt.Rows(0)(0).ToString())
+            End If
+            Return rtn
+        Catch ex As Exception
+            MsgBox(ex.Message)
+            Return Nothing
+        End Try
+    End Function
     Public Function ReadConn(ByVal v1 As String) As String
         Dim fileLoc As String = Application.StartupPath & "\" & v1
         Dim fs As FileStream = Nothing

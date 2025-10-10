@@ -1941,6 +1941,7 @@ Public Class UCSale
             map("SubCatg") = row("SubCatg").ToString()
             map("CrStd") = row("CrStd").ToString()
             map("BrdnName") = row("BrdnName").ToString()
+            map("dQty") = row("dQty").ToString()
             orderListnew.Add(map)
         Next
 

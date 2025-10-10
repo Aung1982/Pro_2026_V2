@@ -116,7 +116,7 @@ Partial Class UCReportAccount
         '
         Me.Button1.BackColor = System.Drawing.Color.LightGray
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.Location = New System.Drawing.Point(3, 76)
+        Me.Button1.Location = New System.Drawing.Point(3, 78)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(95, 32)
         Me.Button1.TabIndex = 0
@@ -126,7 +126,7 @@ Partial Class UCReportAccount
         'Button2
         '
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.Location = New System.Drawing.Point(98, 76)
+        Me.Button2.Location = New System.Drawing.Point(98, 78)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(95, 32)
         Me.Button2.TabIndex = 1
@@ -136,7 +136,7 @@ Partial Class UCReportAccount
         'Button3
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.Location = New System.Drawing.Point(193, 76)
+        Me.Button3.Location = New System.Drawing.Point(193, 78)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(95, 32)
         Me.Button3.TabIndex = 2
@@ -146,7 +146,7 @@ Partial Class UCReportAccount
         'Button4
         '
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.Location = New System.Drawing.Point(288, 76)
+        Me.Button4.Location = New System.Drawing.Point(288, 78)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(95, 32)
         Me.Button4.TabIndex = 3
@@ -258,7 +258,7 @@ Partial Class UCReportAccount
         Me.pnlTriPs.Controls.Add(Me.cboYear)
         Me.pnlTriPs.Controls.Add(Me.CboSearch)
         Me.pnlTriPs.Controls.Add(Me.cboStore)
-        Me.pnlTriPs.Location = New System.Drawing.Point(415, 60)
+        Me.pnlTriPs.Location = New System.Drawing.Point(415, 62)
         Me.pnlTriPs.Name = "pnlTriPs"
         Me.pnlTriPs.Size = New System.Drawing.Size(675, 48)
         Me.pnlTriPs.TabIndex = 3534
@@ -352,11 +352,11 @@ Partial Class UCReportAccount
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(19, 19)
+        Me.Label1.Location = New System.Drawing.Point(763, 33)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(44, 21)
+        Me.Label1.Size = New System.Drawing.Size(13, 21)
         Me.Label1.TabIndex = 3537
-        Me.Label1.Text = "Details"
+        Me.Label1.Text = "."
         '
         'DgvDetails
         '
@@ -425,7 +425,6 @@ Partial Class UCReportAccount
         'DataGridViewTextBoxColumn6
         '
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle7.Format = ""
         Me.DataGridViewTextBoxColumn6.DefaultCellStyle = DataGridViewCellStyle7
         Me.DataGridViewTextBoxColumn6.HeaderText = "Amount"
         Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
@@ -743,7 +742,7 @@ Partial Class UCReportAccount
         Me.pnlCF.Controls.Add(Me.Label3)
         Me.pnlCF.Controls.Add(Me.cboMonth_CF)
         Me.pnlCF.Controls.Add(Me.cboYear_CF)
-        Me.pnlCF.Location = New System.Drawing.Point(665, 59)
+        Me.pnlCF.Location = New System.Drawing.Point(665, 61)
         Me.pnlCF.Name = "pnlCF"
         Me.pnlCF.Size = New System.Drawing.Size(424, 49)
         Me.pnlCF.TabIndex = 3551
@@ -799,7 +798,7 @@ Partial Class UCReportAccount
         Me.lblCf.AutoSize = True
         Me.lblCf.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCf.ForeColor = System.Drawing.SystemColors.GrayText
-        Me.lblCf.Location = New System.Drawing.Point(418, 36)
+        Me.lblCf.Location = New System.Drawing.Point(418, 38)
         Me.lblCf.Name = "lblCf"
         Me.lblCf.Size = New System.Drawing.Size(286, 21)
         Me.lblCf.TabIndex = 3552
