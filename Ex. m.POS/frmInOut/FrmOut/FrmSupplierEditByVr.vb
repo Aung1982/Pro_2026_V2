@@ -107,7 +107,7 @@ Public Class FrmSupplierEditByVr
 
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboBankName.DataSource = CashAccount_Table
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"

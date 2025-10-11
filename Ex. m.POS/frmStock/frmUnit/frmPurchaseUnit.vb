@@ -106,8 +106,8 @@ Public Class frmPurchaseUnit
             'da = New SqlDataAdapter(Rnt, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            'dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/loadDGVPurchaseUnit/" & RegKey)
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/loadDGVPurchaseUnit/" & RegKey)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

@@ -50,7 +50,7 @@ Public Class FrmSaYanForFixed
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmSayanForFixed_loadToday/" & RegKey & "/" & FrmFixedAssets.OAID)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSayanForFixed_loadToday/" & RegKey & "/" & FrmFixedAssets.OAID)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

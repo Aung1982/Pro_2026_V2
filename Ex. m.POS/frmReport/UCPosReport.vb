@@ -282,7 +282,7 @@ Public Class UCPosReport
             'End If
             'End If
         Catch ex As Exception
-            If conn.State = ConnectionState.Open Then conn.Close()
+            'If conn.State = ConnectionState.Open Then conn.Close()
             MsgBox(ex.Message)
         End Try
     End Sub
@@ -496,7 +496,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ImeiClickPurchase/" & bar_ & "/" & S_ & "/" & RegKey & "/" & vno)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClickPurchase/" & bar_ & "/" & S_ & "/" & RegKey & "/" & vno)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j = 0 To dt.Rows.Count - 1
                     If dt.Rows(j).Item("IMEI").ToString <> "" Then
@@ -557,7 +557,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ExpClick/" & bar_ & "/" & S_ & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ExpClick/" & bar_ & "/" & S_ & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
 
                 For j = 0 To dt.Rows.Count - 1
@@ -588,7 +588,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ImeiClick/" & bar_ & "/" & S_ & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClick/" & bar_ & "/" & S_ & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
 
                 For j = 0 To dt.Rows.Count - 1
@@ -927,7 +927,7 @@ Public Class UCPosReport
                 val = chkDt.ToString("yyyy-MM-dd")
 
             End If
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportExpired_dt/" & val & "/" & Sq & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportExpired_dt/" & val & "/" & Sq & "/" & RegKey)
             'Dim dt As DataTable = sp_ReportExpired_dt(val, Sq)
             '            Dim dt As DataTable
             '            Dim qry As String = "SELECT ROW_NUMBER() OVER (ORDER BY S.SName ASC) AS Row,S.SName,ROUND(S.Qty, 5) AS Qty,ROUND(S.Price * ROUND(S.Qty, 5), 2) AS Amt,
@@ -1067,7 +1067,7 @@ Public Class UCPosReport
             Dim dotype As String = "All"
             If cboDoType.Text <> "" Then dotype = cboDoType.Text
 
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportPurchase/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
             With Dgv_Purchase
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -1298,7 +1298,7 @@ Public Class UCPosReport
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
 
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByItem_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
             With Dgv_Sale
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1358,7 +1358,7 @@ Public Class UCPosReport
             Dim Store As String = "All"
 
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByItem_FocDisTax_dt/" & d1 & "/" & d2 & "/" & para & "/" & Store & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_FocDisTax_dt/" & d1 & "/" & d2 & "/" & para & "/" & Store & "/" & RegKey)
 
 
             'Dim dt As DataTable = sp_ReportSaleByItem_FocDisTax_dt(d1, d2, Sq, para)
@@ -1414,7 +1414,7 @@ Public Class UCPosReport
             Dim Store As String = "All"
 
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleBsetSelling_dt/" & d1 & "/" & d2 & "/" & pPrice & "/" & Store & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleBsetSelling_dt/" & d1 & "/" & d2 & "/" & pPrice & "/" & Store & "/" & RegKey)
 
             'Dim dt As DataTable = sp_ReportSaleBsetSelling_dt(d1, d2, pPrice, st)
             'sp_ReportSaleBsetSelling
@@ -1498,7 +1498,7 @@ Public Class UCPosReport
             If vlue = "" Then vlue = "All"
 
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByVoucher_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByVoucher_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
 
             With Dgv_Sale2
                 .DataSource = Nothing
@@ -1583,13 +1583,13 @@ Public Class UCPosReport
             If vlue = "GroupStaff" Then
                 Dgv_Sale2.Columns(5).HeaderText = "ရောင်းရငွေ"
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, "", "", Sq, "sp_ReportSaleByDateStaff")
-                dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByDateStaff_dt/" & d1 & "/" & d2 & "/" & Store & "/" & RegKey)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDateStaff_dt/" & d1 & "/" & d2 & "/" & Store & "/" & RegKey)
             Else
                 If para = "" Then para = "All"
                 If vlue = "" Then vlue = "All"
                 Dgv_Sale2.Columns(5).HeaderText = "ကျသင့်ငွေ"
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByDate")
-                dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByDate_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDate_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
 
             End If
             '        CREATE PROCEDURE [dbo].[sp_ReportSaleByDateStaff]
@@ -1681,7 +1681,7 @@ Public Class UCPosReport
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSaleByTotal_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByTotal_dt/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
             'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByTotal")
             With Dgv_Sale4
                 .DataSource = Nothing
@@ -1791,7 +1791,7 @@ Public Class UCPosReport
             If cboDeliSearch.Text <> "" Then DeliSearch = cboDeliSearch.Text
             If CboDeliDoType.Text <> "" Then DelidoType = CboDeliDoType.Text
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportSell_ByDelivery/" & d1 & "/" & d2 & "/" & DelidoType & "/" & DeliSearch & "/" & Store & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSell_ByDelivery/" & d1 & "/" & d2 & "/" & DelidoType & "/" & DeliSearch & "/" & Store & "/" & RegKey)
 
             'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleDeliReport")
             With Dgv_Deli
@@ -2005,7 +2005,7 @@ Public Class UCPosReport
     '        Dim Store As String = "All"
 
     '        If cboStore.Text <> "" Then Store = cboStore.Text
-    '        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportPurchase/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+    '        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
 
     '        '        Dim dt As DataTable
     '        '        Dim imei_1 As String = ",'' as IMEI"
@@ -2176,7 +2176,7 @@ Public Class UCPosReport
                 dotype = cboDoType.Text
             End If
 
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/RptPro/ReportStock_dt/" & v_ & "/" & Sq & "/" & dotype & "/" & Type & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportStock_dt/" & v_ & "/" & Sq & "/" & dotype & "/" & Type & "/" & RegKey)
             With Dgv_Stock
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -2427,7 +2427,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/getTranser/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getTranser/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
             With Dgv_Tranfer
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -2505,7 +2505,7 @@ Public Class UCPosReport
         End If
 
 
-        dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/GetDmgOrUsaged/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/GetDmgOrUsaged/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
         With Dgv_DmgUsed
             .DataSource = Nothing
             If dt.Rows().Count > 0 Then
@@ -2582,7 +2582,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/getRefund/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getRefund/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
             With Dgv_Refund
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -2663,7 +2663,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/RptPro/getRefund/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Std_Currency)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getRefund/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Std_Currency)
             With Dgv_Return
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

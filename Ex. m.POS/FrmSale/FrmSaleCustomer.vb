@@ -480,7 +480,7 @@ Public Class FrmSaleCustomer
         '        da = New SqlDataAdapter(c2, conn)
         '        da.Fill(ds, "E")
         Dim dt As DataTable
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/LoadCustomer_SaleCustomer/" & UC_Sale.U.CustID & "/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_SaleCustomer/" & UC_Sale.U.CustID & "/" & RegKey)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             txtSCName.Text = dt.Rows(0).Item("CName").ToString
             txtAddress.Text = dt.Rows(0).Item("Address").ToString

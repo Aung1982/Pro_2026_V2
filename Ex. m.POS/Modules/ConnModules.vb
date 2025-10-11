@@ -7,9 +7,9 @@ Imports System.Windows.Input
 Imports Seagull.BarTender.Print
 
 Module ConnModules
-    Public conn As New SqlConnection()
-    Public connDeclare As String = ""
-    Public LoginConn As New SqlConnection() 'connDeclare)
+    'Public conn As New SqlConnection()
+    'Public connDeclare As String = ""
+    'Public LoginConn As New SqlConnection() 'connDeclare)
     Public Color1 As Color = Color.FromArgb(102, 102, 102) 'Color.White
     Public Color2 As Color = Color.FromArgb(102, 102, 102) '(191, 219, 255)
     Public Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
@@ -306,21 +306,21 @@ Module ConnModules
     End Function
 
 
-    Public Function GetString_to_ID(ByVal v1 As String) As Integer
-        Try
-            Dim ds As New DataSet
-            Dim da As SqlDataAdapter
-            da = New SqlDataAdapter(v1, conn)
-            da.Fill(ds, "E")
-            If ds.Tables("E").Rows.Count > 0 Then
-                Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
-            Else
-                Return 0
-            End If
-        Catch ex As Exception
-            Return 0
-        End Try
-    End Function
+    'Public Function GetString_to_ID(ByVal v1 As String) As Integer
+    '    Try
+    '        Dim ds As New DataSet
+    '        Dim da As SqlDataAdapter
+    '        da = New SqlDataAdapter(v1, conn)
+    '        da.Fill(ds, "E")
+    '        If ds.Tables("E").Rows.Count > 0 Then
+    '            Return ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+    '        Else
+    '            Return 0
+    '        End If
+    '    Catch ex As Exception
+    '        Return 0
+    '    End Try
+    'End Function
 
     Public Function GetLocalMachineId() As String
         Dim objMOS As New ManagementObjectSearcher("Select * From Win32_Processor")
@@ -333,7 +333,7 @@ Module ConnModules
 
     Public Function ChkLoginUserStd() As String
         'Dim LoginSql As String = "Select Top(1) Mac From  TblAccount Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "'"
-        Dim Std As String = GetDataFromApi("http://150.95.89.109:8090/api/Global/ChkLoginUserStd/" & RegAcNo & "/" & RegKey)
+        Dim Std As String = GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & RegAcNo & "/" & RegKey)
         'Dim Std As String = GetID_to_StringChkInternet(LoginSql)
         If GetLocalMachineId() = Std Then
             Return ""
@@ -703,20 +703,20 @@ Module ConnModules
     '        Return False
     '    End Try
     'End Function
-    Public Function CreateTBL(ByVal v1 As String) As Boolean
-        Dim cmd As SqlCommand
-        Try
-            cmd = New SqlCommand(v1, conn)
-            If conn.State = ConnectionState.Closed Then conn.Open()
-            cmd.ExecuteNonQuery()
-            If conn.State = ConnectionState.Open Then conn.Close()
-            Return True
-        Catch ex As Exception
-            MsgBox("update Er. " & ex.Message)
-            If conn.State = ConnectionState.Open Then conn.Close()
-            Return False
-        End Try
-    End Function
+    'Public Function CreateTBL(ByVal v1 As String) As Boolean
+    '    Dim cmd As SqlCommand
+    '    Try
+    '        cmd = New SqlCommand(v1, conn)
+    '        If conn.State = ConnectionState.Closed Then conn.Open()
+    '        cmd.ExecuteNonQuery()
+    '        If conn.State = ConnectionState.Open Then conn.Close()
+    '        Return True
+    '    Catch ex As Exception
+    '        MsgBox("update Er. " & ex.Message)
+    '        If conn.State = ConnectionState.Open Then conn.Close()
+    '        Return False
+    '    End Try
+    'End Function
     'Public Function CheckPRtnInQty(ByVal d_ As DataTable) As String
     '    Dim notEnoughItems As String = ""
     '    Try

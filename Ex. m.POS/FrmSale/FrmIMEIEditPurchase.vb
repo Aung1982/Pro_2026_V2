@@ -8,7 +8,7 @@ Public Class FrmIMEIEditPurchase
                 If txtImei.Text <> "" Then
                     Dim im As String = UnUsedRemove(txtImei.Text)
                     'Dim haveIMEI As String = GetID_to_String("Select Top(1)  VNo From TblPurchaseIMEI Where rKey = '" & RegKey & "' and IMEI = N'" & txtImei.Text & "' and isReturn ='0'")
-                    Dim haveIMEI As String = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseIMEIKeyDown/" & RegKey & "/" & txtImei.Text)
+                    Dim haveIMEI As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseIMEIKeyDown/" & RegKey & "/" & txtImei.Text)
                     If haveIMEI <> "" Then
                         haveIMEI = " Vou. No. " & haveIMEI
                         MsgBox("စာရင်းသွင်းပြီးသာ IMEI ဖြစ်ပါသည်။" & haveIMEI)

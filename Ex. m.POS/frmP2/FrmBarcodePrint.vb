@@ -473,23 +473,22 @@ Public Class FrmBarcodePrint
     Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
-                'SELECT TOP (200) AID, Barcode, StockName, Catg, Qty, SPrice1, SPrice2, Reorder, Store, rKey, SPrice3, SPrice4, DSP1, DSP2, DSP3, DSP4, UName, FSPrice1, FSPrice2, FSPrice3, FSPrice4, CrStd, D1, D2, D3, D4, PkSale1, PkSale2, PkSale3, PkSale4, 
-                '     From TblStock
-                Dim sql As String = "SELECT StockName,SPrice1,Qty FROM TblStock WHERE Barcode = N'" & txtBarcode.Text & "' and rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
-                Dim da As SqlDataAdapter
-                Dim ds As New DataSet
-                da = New SqlDataAdapter(sql, conn)
-                da.Fill(ds, "E")
-                If ds.Tables("E").Rows().Count > 0 Then
-                    txtName.Text = ds.Tables("E").Rows(0).Item("StockName").ToString
-                    txtQty.Text = ds.Tables("E").Rows(0).Item("Qty").ToString
-                    txtPrice.Text = ds.Tables("E").Rows(0).Item("SPrice1").ToString
-                Else
-                    txtName.Text = ""
-                    txtQty.Text = ""
-                    txtPrice.Text = ""
-                    txtBarcode.Text = ""
-                End If
+
+                'Dim sql As String = "SELECT StockName,SPrice1,Qty FROM TblStock WHERE Barcode = N'" & txtBarcode.Text & "' and rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
+                'Dim da As SqlDataAdapter
+                'Dim ds As New DataSet
+                'da = New SqlDataAdapter(sql, conn)
+                'da.Fill(ds, "E")
+                'If ds.Tables("E").Rows().Count > 0 Then
+                '    txtName.Text = ds.Tables("E").Rows(0).Item("StockName").ToString
+                '    txtQty.Text = ds.Tables("E").Rows(0).Item("Qty").ToString
+                '    txtPrice.Text = ds.Tables("E").Rows(0).Item("SPrice1").ToString
+                'Else
+                '    txtName.Text = ""
+                '    txtQty.Text = ""
+                '    txtPrice.Text = ""
+                '    txtBarcode.Text = ""
+                'End If
         End Select
     End Sub
     Private Sub ADD_DGV()

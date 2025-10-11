@@ -146,7 +146,7 @@ Public Class FrmSupplierOutPaidByVr
                     .txtSDt.Text = DGVVr.CurrentRow.Cells(1).Value
                     .CAID.Text = CAID_
                     'Dim Name_ As String = GetID_to_String("Select Top(1) SName from TblSProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
-                    Dim Name_ As String = GetDataFromApi("http://150.95.89.109:8090/api/Cash/SupplierEditByVr_Name/" & RegKey & "/" & CAID_)
+                    Dim Name_ As String = GetDataFromApi("http://" & ApiUrl & "/api/Cash/SupplierEditByVr_Name/" & RegKey & "/" & CAID_)
                     If Name_ <> "" Then
                         .txtCName.Text = Name_
                     Else
@@ -302,7 +302,7 @@ Public Class FrmSupplierOutPaidByVr
             Dim etde As String = ConvertandSplit(edt)
 
             'Dim dt As DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/PaidByVouchersupplier/" & RegKey & "/" & LoginStore & "/" & ID & "/" & stde & "/" & etde & "/" & findtype & "/" & Currency)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchersupplier/" & RegKey & "/" & LoginStore & "/" & ID & "/" & stde & "/" & etde & "/" & findtype & "/" & Currency)
 
             'Dim A1 As String = "(Select Top(1) D.IDate from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As IDate,"
             'Dim A2 As String = "(Select Top(1) D.Store from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As Store,"

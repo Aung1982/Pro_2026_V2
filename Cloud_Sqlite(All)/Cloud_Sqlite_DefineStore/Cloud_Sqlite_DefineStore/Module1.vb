@@ -1,5 +1,4 @@
 ﻿Imports System.IO
-Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports Newtonsoft.Json
 Imports System.Net
@@ -14,12 +13,11 @@ Module Module1
     Public RegKey As String
     Public SrvAddress As String
     Public SrvIPAddress As String
-    Public SrvPassword As String
+    'Public SrvPassword As String
     Public DbName As String
     Public RegPhNo As String
     Public RegPhNo2 As String
     Public RegAcNo As String
-    'Public conn As New SqlConnection()
     Public PosDb As String = Application.StartupPath & "\ExPosOffile.db3"
     Public SqLiteconnString As String = "Data Source={0};Version=3;"
     Public con_off As New SQLiteConnection(SqLiteconnString)
@@ -73,7 +71,7 @@ Module Module1
                     If .Item("Title") = "RegKey" Then RegKey = DeCer(.Item("Valx"))
                     If .Item("Title") = "DbName" Then DbName = DeCer(.Item("Valx"))
                     If .Item("Title") = "SrvAddress" Then SrvAddress = DeCer(.Item("Valx"))
-                    If .Item("Title") = "SrvPassword" Then SrvPassword = DeCer(.Item("Valx"))
+                    'If .Item("Title") = "SrvPassword" Then SrvPassword = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo" Then RegPhNo = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo2" Then RegPhNo2 = DeCer(.Item("Valx"))
                 End With

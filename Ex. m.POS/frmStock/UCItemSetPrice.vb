@@ -159,7 +159,7 @@ Public Class UCItemSetPrice
     Public Sub ReportSellByDate(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/ReportSellByDateSetPrice/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateSetPrice/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Dgv_Row.Rows.Clear()
                 For i As Integer = 0 To dt.Rows().Count - 1

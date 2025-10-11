@@ -237,7 +237,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         RegKey = ""
         DbName = ""
         SrvAddress = ""
-        SrvPassword = ""
+        'SrvPassword = ""
         RegPhNo = ""
         RegPhNo2 = ""
         'sf_version = "2.0.1.0"
@@ -290,11 +290,10 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 Dim SaveUPwd As String = "0"
                 Dim uName As String = ""
                 Dim Pwd As String = ""
-
+                '"Insert Into TblConfig (Title,Valx) values ('SrvPassword','" & EnCer(SrvPassword) & "');" &
                 Dim q_ As String = "Insert Into TblConfig (Title,Valx) values ('RegKey','" & EnCer(RegKey) & "');" &
                      "Insert Into TblConfig (Title,Valx) values ('DbName','" & EnCer(DbName) & "');" &
                   "Insert Into TblConfig (Title,Valx) values ('SrvAddress','" & EnCer(SrvAddress) & "');" &
-                      "Insert Into TblConfig (Title,Valx) values ('SrvPassword','" & EnCer(SrvPassword) & "');" &
                        "Insert Into TblConfig (Title,Valx) values ('RegPhNo','" & EnCer(RegPhNo) & "');" &
                         "Insert Into TblConfig (Title,Valx) values ('RegPhNo2','" & EnCer(RegPhNo2) & "');" &
                          "Insert Into TblConfig (Title,Valx) values ('sf_version','" & sf_version & "');" &
@@ -414,7 +413,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "RegKey" Then RegKey = DeCer(.Item("Valx"))
                     If .Item("Title") = "DbName" Then DbName = DeCer(.Item("Valx"))
                     If .Item("Title") = "SrvAddress" Then SrvAddress = DeCer(.Item("Valx"))
-                    If .Item("Title") = "SrvPassword" Then SrvPassword = DeCer(.Item("Valx"))
+                    'If .Item("Title") = "SrvPassword" Then SrvPassword = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo" Then RegPhNo = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo2" Then RegPhNo2 = DeCer(.Item("Valx"))
                     'If .Item("Title") = "SrvCloud" Then SrvCloud = .Item("Valx")
@@ -423,10 +422,10 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         End If
     End Sub
     Public Function SaveReg() As Boolean
+        '    "Update TblConfig Set  Valx = '" & EnCer(SrvPassword) & "' where Title = 'SrvPassword';" &
         Dim q_ As String = "Update TblConfig Set  Valx = '" & EnCer(RegKey) & "' where Title = 'RegKey';" &
                "Update TblConfig Set  Valx = '" & EnCer(DbName) & "' where Title = 'DbName';" &
             "Update TblConfig Set  Valx = '" & EnCer(SrvAddress) & "' where Title = 'SrvAddress';" &
-                "Update TblConfig Set  Valx = '" & EnCer(SrvPassword) & "' where Title = 'SrvPassword';" &
                  "Update TblConfig Set  Valx = '" & EnCer(RegPhNo) & "' where Title = 'RegPhNo';" &
                   "Update TblConfig Set  Valx = '" & EnCer(RegPhNo2) & "' where Title = 'RegPhNo2';" &
                     "Update TblConfig Set  Valx = 'c' where Title = 'SrvCloud';"

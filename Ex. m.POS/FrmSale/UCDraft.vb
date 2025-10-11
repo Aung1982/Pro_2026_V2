@@ -26,7 +26,7 @@ Public Class UCDraft
             'dt = ds.Tables("E")
             Dim type As String = val.Replace("+", "§")
             type = type.Replace("/", "^")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/CallDraft/" & type & "/" & LoginStore & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraft/" & type & "/" & LoginStore & "/" & RegKey)
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
 
@@ -363,7 +363,7 @@ Public Class UCDraft
             'da = New SqlDataAdapter("SELECT * FROM TblSSaveDraft As S " & nSq & " Order by VrNo", conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/LoadAllDraft/" & nSq & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadAllDraft/" & nSq & "/" & RegKey)
             Dim total As Double = 0
             If dt.Rows().Count > 0 Then
                 Dgv_All.Rows.Clear()
@@ -445,7 +445,7 @@ Public Class UCDraft
             Dim type As String = val.Replace("+", "§")
             type = type.Replace("/", "^")
 
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/CallDraftByItem/" & type & "/" & LoginStore & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraftByItem/" & type & "/" & LoginStore & "/" & RegKey)
             With Dgv_Item
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then

@@ -15,9 +15,8 @@ Module Global_Function
     Public RegKey As String '= "AA"
     Public SrvAddress As String
     Public SrvIPAddress As String
-    Public SrvPassword As String
-    'Public SrvCloud As String
-    'Public SrvSerData As String
+    'Public SrvPassword As String
+
     Public DbName As String
     Public RegPhNo As String
     Public RegPhNo2 As String
@@ -225,6 +224,7 @@ Module Global_Function
     Public CashAccount_Table As DataTable
     Public Oth_AccountNo_List As String = ""
     Public isAppInRealWorkflow As Boolean
+    Public ApiUrl As String = ""
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
         rtn = str.Trim
@@ -590,7 +590,7 @@ Module Global_Function
             'da = New SqlDataAdapter(Qry_Login, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Global/GetAppSetting/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/GetAppSetting/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Std_Currency = dt.Rows(0).Item("Currency").ToString
                 St_NumSalePrice = dt.Rows(0).Item("NumSale")
@@ -695,7 +695,7 @@ Module Global_Function
         Try
             Dim dt As DataTable
 
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Global/loadPermission/" & UName & "/" & Pwd)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & UName & "/" & Pwd)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 'If dt.Rows().Count > 0 Then
                 'If LoginAdmin = True Then

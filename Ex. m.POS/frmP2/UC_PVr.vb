@@ -17,7 +17,7 @@ Public Class UC_PVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value)
-            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/SRtn_RtnQty_Purchase/" & Vno)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/SRtn_RtnQty_Purchase/" & Vno)
             If SaleQty > RtnQty Then
                 'Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
@@ -359,7 +359,7 @@ Public Class UC_PVr
             Dim imei_ As String = ""
             Dim dt As DataTable
             Dim Vno As String = ConvertandSplit(lblVrNo.Text)
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/ImeiClick_Return/" & RegKey & "/" & bar_ & "/" & S_ & "/" & Vno)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & RegKey & "/" & bar_ & "/" & S_ & "/" & Vno)
             'Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "' and VNo = N'" & lblVrNo.Text & "' and isReturn = '0'"
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
@@ -596,7 +596,7 @@ Public Class UC_PVr
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", ConvertandSplit(VrNo))
         Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/FindVrNo/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte & "/" & Std_CurrencyParam)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/FindVrNo/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte & "/" & Std_CurrencyParam)
         With DgvVr
             .Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -756,7 +756,7 @@ Public Class UC_PVr
             Dim dt As DataTable
             Dim Vno As String = ConvertandSplit(v1)
             Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/GetRefund/" & Vno & "/" & RegKey & "/" & Std_CurrencyParam & "/" & is_ImeiUsed & "/" & is_PurchaseFocUsed)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/GetRefund/" & Vno & "/" & RegKey & "/" & Std_CurrencyParam & "/" & is_ImeiUsed & "/" & is_PurchaseFocUsed)
             With Dgv_Refund
                 .EditMode = DataGridViewEditMode.EditProgrammatically
                 .DataSource = Nothing
@@ -957,7 +957,7 @@ Public Class UC_PVr
                         Dim K_Bcode As String = .Cells(8).Value
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-                                Dim g As String = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim g As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
                                 If g <> "" Then
                                     MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
                                     Exit Sub
@@ -973,7 +973,7 @@ Public Class UC_PVr
 
             Dim ReFundAmt As Double = DefAmt
             If isCrdPurchase = 1 And b_SAID <> 0 Then ' API ရေးရန်
-                Dim CashAmt() As Double = GetData3valFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseMMkEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
+                Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseMMkEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
                 Dim OutAmt As Double = CashAmt(0)
                 Dim OutAmt_b As Double = CashAmt(1)
                 Dim Blc_AID As Integer = CInt(CashAmt(2))
@@ -1097,7 +1097,7 @@ Public Class UC_PVr
             '                    'New
             '                    Dim dt As DataTable
             '                    Dim Vno As String = ConvertandSplit(lblVrNo.Text)
-            '                    dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/ImeiClick_Return/" & RegKey & "/" & K_Bcode & "/" & LoginStore & "/" & Vno)
+            '                    dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & RegKey & "/" & K_Bcode & "/" & LoginStore & "/" & Vno)
             '                    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             '                        dt_IMEI.Rows.Add(K_Bcode, VrNo, .Cells(23).Value.ToString, RegKey)
             '                    End If
@@ -1209,7 +1209,7 @@ Public Class UC_PVr
 
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-                                Dim g As String = GetDataFromApi("http://150.95.89.109:8090/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim g As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
                                 If g <> "" Then
                                     MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
                                     Exit Sub
@@ -1227,7 +1227,7 @@ Public Class UC_PVr
             Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
             If isCrdPurchase = 1 And b_SAID <> 0 Then
                 If ExSq <> "" Then
-                    Dim CashAmt() As Double = GetData3valFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseCurrencyEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
+                    Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseCurrencyEditing3val/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
                     Dim OutAmt As Double = CashAmt(0)
                     Dim Blc_AID As Integer = CInt(CashAmt(2))
                     'အဝယ် currency bank ဖြင့် ဝယ်မရ
@@ -1353,7 +1353,7 @@ Public Class UC_PVr
             '                    'New
             '                    Dim dt As DataTable
             '                    Dim Vno As String = ConvertandSplit(lblVrNo.Text)
-            '                    dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/ImeiClick_Return/" & RegKey & "/" & K_Bcode & "/" & LoginStore & "/" & Vno)
+            '                    dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & RegKey & "/" & K_Bcode & "/" & LoginStore & "/" & Vno)
             '                    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             '                        dt_IMEI.Rows.Add(K_Bcode, VrNo, .Cells(23).Value.ToString, RegKey)
             '                    End If

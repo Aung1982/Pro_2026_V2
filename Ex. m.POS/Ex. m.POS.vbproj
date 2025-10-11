@@ -1218,7 +1218,6 @@
     <Compile Include="Modules\Mdu_Print.vb" />
     <Compile Include="Modules\ModOTP.vb" />
     <Compile Include="Modules\Mod_Chk_Internet.vb" />
-    <Compile Include="Modules\Mod_Public.vb" />
     <Compile Include="Modules\Mod_WebApi.vb" />
     <Compile Include="Modules\NetSpeed\NetworkBandwidth.vb" />
     <Compile Include="Modules\Sq_Lite\Mud_OfflineToOnline.vb" />

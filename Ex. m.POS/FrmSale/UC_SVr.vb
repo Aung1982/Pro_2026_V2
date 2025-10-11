@@ -34,7 +34,7 @@ Public Class UC_SVr
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
             Dim Vno As String = ConvertandSplit(v1)
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/ReportSellByDate/" & Vno & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/ReportSellByDate/" & Vno & "/" & RegKey)
             Prt_Vr_DGV_2.Rows.Clear()
             Dgv_All.Rows.Clear()
             Dim total As Double = 0
@@ -156,7 +156,7 @@ Public Class UC_SVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & Vno)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & Vno)
             If SaleQty > RtnQty Then
                 Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
@@ -490,7 +490,7 @@ Public Class UC_SVr
             'da.Fill(ds, "E")
             Dim dt As DataTable
             v1 = ConvertandSplit(v1)
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/SalePriceChange/" & v1 & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/SalePriceChange/" & v1 & "/" & RegKey)
 
             If dt.Rows().Count > 0 Then
                 ChPrice_CAmt = dt.Rows(0).Item("csh_Amt")
@@ -842,7 +842,7 @@ Public Class UC_SVr
 
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/FindVrNo/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/FindVrNo/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte)
         With DgvVr
             .Rows.Clear()
             '.DataSource = Nothing
@@ -937,7 +937,7 @@ Public Class UC_SVr
             'da.Fill(ds, "E")
             Dim dt As DataTable
 
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/GetRefund/" & v1 & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetRefund/" & v1 & "/" & RegKey)
             With Dgv_Refund
                 .EditMode = DataGridViewEditMode.EditProgrammatically
                 .DataSource = Nothing
@@ -1024,7 +1024,7 @@ Public Class UC_SVr
                         Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value
                         b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
 
-                        Dim CashAmt() As Double = GetData3valFromApi("http://150.95.89.109:8090/api/Purchase/PurchaseRefund3val/" & b_Date & "/" & VrNo & "/" & CID_ & "/" & RegKey)
+                        Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseRefund3val/" & b_Date & "/" & VrNo & "/" & CID_ & "/" & RegKey)
 
                         Dim InAmt As Double = CashAmt(0)
                         Dim InAmt_b As Double = CashAmt(1)
@@ -1444,7 +1444,7 @@ Public Class UC_SVr
             'da.Fill(ds, "E")
             Dim dt As DataTable
 
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/GetDeliPick/" & v1 & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetDeliPick/" & v1 & "/" & RegKey)
             With DGVDeliPick
                 '.EditMode = DataGridViewEditMode.EditProgrammatically
                 .Rows.Clear()
@@ -1641,7 +1641,7 @@ Public Class UC_SVr
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString())
 
-            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & Vno)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & Vno)
 
             If RtnQty > 0 Then
                 MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောင်ချာ ဖြစ်ပါသည်။ Deli pick သုံးမရပါ။")
@@ -1746,7 +1746,7 @@ Public Class UC_SVr
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
             'ISNULL((Select Sum(ISNULL(RQty,0)) as OQty From TblSale As J " & v1 & " and j.StockName = S.StockName and refund = '1' Group By J.StockName),0))
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = GetDataFromApi("http://150.95.89.109:8090/api/Sale/SRtn_RtnQty/" & Vno)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & Vno)
             If RtnQty > 0 Then
                 MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောင်ချာ ဖြစ်ပါသည်။ Remove Deli သုံးမရပါ။")
                 Exit Sub

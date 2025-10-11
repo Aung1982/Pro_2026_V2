@@ -59,7 +59,7 @@ Public Class UCShop
                 If Remain_d <= 0 Then
                     MsgBox("လုပ်ငန်းစတင်လည်ပါတ်ရန် သတ်မှတ်ချိန်ပြည့်သွားပါသဖြင့် , Auto သတ်မှတ်ပါမည်။")
                     'Dim Success As Integer = sp_setAppStarting_String()
-                    Dim Success As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Shop/sp_setAppStarting_String/" & RegKey)
+                    Dim Success As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Shop/sp_setAppStarting_String/" & RegKey)
                     If Success = 1 Then
                         MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
                         btnStarting.Visible = False
@@ -155,7 +155,7 @@ Public Class UCShop
     End Sub
     Private Function Prv_ClosingAmt() As DataTable
         If Intr_Condi = True Then
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getLoginAllCashAccountAmount/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getLoginAllCashAccountAmount/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Return dt
             Else
@@ -320,7 +320,7 @@ Public Class UCShop
         Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
         Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
         Dim dt As DataTable
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Shop/OnlineCLoginNotOpening/" & RegKey & "/" & cboStore.Text)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening/" & RegKey & "/" & cboStore.Text)
 
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             Dim Adjday_ As Integer = dt.Rows(0).Item("AdjDay")
@@ -330,7 +330,7 @@ Public Class UCShop
             SrvDate = dt.Rows(0).Item("FormattedDateTime").ToString
         Else
             Dim Get_() As String
-            Get_ = GetData2valFromApi("http://150.95.89.109:8090/api/Shop/OnlineCLoginNotOpening2val/" & RegKey & "/" & cboStore.Text)
+            Get_ = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening2val/" & RegKey & "/" & cboStore.Text)
             'Get_ = GetString_to_2Val("Select Top(1) FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" &
             '                         RegKey & "' and Store = N'" & cboStore.Text & "'")
 
@@ -341,7 +341,7 @@ Public Class UCShop
             SrvDate = Get_(0)
             If SrvDate <> "" Then
                 SrvDate = ConvertandSplit(SrvDate)
-                Dim std As Boolean = PostMethodToAPISimple("http://150.95.89.109:8090/api/Shop/Update_OnlineCLogin/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
+                Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Shop/Update_OnlineCLogin/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
                 'Dim upd_ As String = "Update TblStore Set StoreDate = '" + SrvDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + cboStore.Text + "';"
                 If std = False Then
                     MsgBox("Error Login")

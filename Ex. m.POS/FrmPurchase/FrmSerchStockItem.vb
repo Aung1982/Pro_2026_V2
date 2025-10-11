@@ -143,7 +143,7 @@ Public Class FrmSerchStockItem
         DGVStock.Columns(35).HeaderText = "Unit 3 လက်ကား ၂ (" & Std_Currency & ")"
         DGVStock.Columns(36).HeaderText = "Unit 4 လက်ကား ၂ (" & Std_Currency & ")"
 
-        DGVStock.Columns(38).HeaderText = "ဝယ်ဈေးနှုန်း (" & Std_Currency & ")"
+        'DGVStock.Columns(38).HeaderText = "ဝယ်ဈေးနှုန်း (" & Std_Currency & ")"
         'If Intr_Condi = True Then
         '    'GetStockUpdateApi()
         '    'LinkLabel1.Visible = True
@@ -361,7 +361,7 @@ Public Class FrmSerchStockItem
             'da.Fill(ds, "A")
             'dt = ds.Tables("A")
 
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Purchase/Load_to_SqLite/" & RegKey & "/" & v1 & "/" & TxtName.Text & "/" & LoginStore)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Load_to_SqLite/" & RegKey & "/" & v1 & "/" & TxtName.Text & "/" & LoginStore)
             If dt.Rows().Count > 0 Then
                 BackgroundWorker1.RunWorkerAsync()
             End If

@@ -397,20 +397,20 @@ Public Class UCSet_Printer
     End Sub
 
     Private Sub btnWeb_Click(sender As Object, e As EventArgs) Handles btnWeb.Click
-        Dim d2 As Integer = MessageBox.Show("Backup database?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-        If d2 = 6 Then
-            SaveFileDialog1.CreatePrompt = True
-            SaveFileDialog1.FileName = Today.Day & "-" & Today.Month & "-" & Today.Year & "Offline_POS_OS"
-            SaveFileDialog1.Filter = "DatabaseBackUp (*.bak)|*.bak"
-            If SaveFileDialog1.ShowDialog() = Windows.Forms.DialogResult.OK Then
-                Dim sqlcmd As New SqlCommand("BACKUP DATABASE ExcellentOfflinePOS_OS TO DISK = '" & SaveFileDialog1.FileName & "'", conn) 'C:\PathtoBackup\testing.bak
-                conn.Open()
-                sqlcmd.ExecuteNonQuery()
-                conn.Close()
-                'CreateTBL("INSERT INTO TblLog (Action,Date,DTime,Remark) values (N'Database BACKUP','" & ShopDate & "','" & Now.TimeOfDay().ToString() & "',N'" & LoginUser & "');")
-                MsgBox("Backup Complete!")
-            End If
-        End If
+        'Dim d2 As Integer = MessageBox.Show("Backup database?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+        'If d2 = 6 Then
+        '    SaveFileDialog1.CreatePrompt = True
+        '    SaveFileDialog1.FileName = Today.Day & "-" & Today.Month & "-" & Today.Year & "Offline_POS_OS"
+        '    SaveFileDialog1.Filter = "DatabaseBackUp (*.bak)|*.bak"
+        '    If SaveFileDialog1.ShowDialog() = Windows.Forms.DialogResult.OK Then
+        '        Dim sqlcmd As New SqlCommand("BACKUP DATABASE ExcellentOfflinePOS_OS TO DISK = '" & SaveFileDialog1.FileName & "'", conn) 'C:\PathtoBackup\testing.bak
+        '        conn.Open()
+        '        sqlcmd.ExecuteNonQuery()
+        '        conn.Close()
+
+        '        MsgBox("Backup Complete!")
+        '    End If
+        'End If
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
@@ -422,23 +422,12 @@ Public Class UCSet_Printer
 
                     Dim jsonObjectnew As New JObject()
                     jsonObjectnew("LoginUser") = LoginUser
-
                     jsonObjectnew("RegKey") = RegKey
-
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/ReSetDb", jsonToSendnew)
-
                     If responseDictnew.ContainsKey("message") Then
-
-
                         MsgBox(responseDictnew("message").ToString)
-
                     End If
-                    'If DbReSet(RegKey) = True Then
-                    '    MsgBox("Reset database complete")
-                    'Else
-                    '    MsgBox("Fails!")
-                    'End If
                 End If
             Else
                 MsgBox("Wrong owner password!")
@@ -471,36 +460,36 @@ Public Class UCSet_Printer
     '    Return CreateTBL(Sq_)
     'End Function
 
-    Private Sub chkOffUpd_Click(sender As Object, e As EventArgs) Handles chkOffUpd.Click
-        Dim SConnString As String = ReadConn("ExConn.dll")
-        LoginConn.ConnectionString = SConnString
-        Dim da As SqlDataAdapter
-        Dim ds As New DataSet
-        Dim url As String = ""
-        Dim vDetails As String = ""
-        Dim Sq_ As String = "Select Top(1) IDate,url,vDetails,Version,Server From TblVersion where Server = 'Offline' order by aid desc"
-        'CName,CPh,CTown,OTP
-        da = New SqlDataAdapter(Sq_, LoginConn)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows().Count > 0 Then
-            sf_versionNew = ds.Tables("E").Rows(0).Item("Version").ToString
-            url = ds.Tables("E").Rows(0).Item("url").ToString
-            vDetails = ds.Tables("E").Rows(0).Item("vDetails").ToString
-        End If
+    'Private Sub chkOffUpd_Click(sender As Object, e As EventArgs) Handles chkOffUpd.Click
+    '    Dim SConnString As String = ReadConn("ExConn.dll")
+    '    LoginConn.ConnectionString = SConnString
+    '    Dim da As SqlDataAdapter
+    '    Dim ds As New DataSet
+    '    Dim url As String = ""
+    '    Dim vDetails As String = ""
+    '    Dim Sq_ As String = "Select Top(1) IDate,url,vDetails,Version,Server From TblVersion where Server = 'Offline' order by aid desc"
+    '    'CName,CPh,CTown,OTP
+    '    da = New SqlDataAdapter(Sq_, LoginConn)
+    '    da.Fill(ds, "E")
+    '    If ds.Tables("E").Rows().Count > 0 Then
+    '        sf_versionNew = ds.Tables("E").Rows(0).Item("Version").ToString
+    '        url = ds.Tables("E").Rows(0).Item("url").ToString
+    '        vDetails = ds.Tables("E").Rows(0).Item("vDetails").ToString
+    '    End If
 
-        If sf_version <> sf_versionNew Then
-            Dim result As DialogResult = MessageBox.Show("Excellent mPOS version. " & sf_versionNew & " Update လုပ်မည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
-            Select Case result
-                Case DialogResult.OK
-                    Dim Dtl() As String = vDetails.Split("£")
-                    '"ftp://150.95.88.225:21/Ex.m.POS(1-2-2022).zip£Ex.m.POS(1-2-2022).zip£Administrator£uGefx&dk;qmAm2021£1.0.0.3"
-                    '   "ftp://150.95.88.201:21/Ex.m.POS(31-1-2022).zip£Ex.m.POS(31-1-2022).zip£1.0.0.3£ExcellentUpd£tdwfZJvefhjrefrm@2021"
-                    Dim l_app As String = url & "£" & Dtl(0) & "£" & sf_versionNew & "£" & Dtl(1) & "£" & Dtl(2)
-                    If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
-                    End
-            End Select
-        End If
-    End Sub
+    '    If sf_version <> sf_versionNew Then
+    '        Dim result As DialogResult = MessageBox.Show("Excellent mPOS version. " & sf_versionNew & " Update လုပ်မည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+    '        Select Case result
+    '            Case DialogResult.OK
+    '                Dim Dtl() As String = vDetails.Split("£")
+    '                '"ftp://150.95.88.225:21/Ex.m.POS(1-2-2022).zip£Ex.m.POS(1-2-2022).zip£Administrator£uGefx&dk;qmAm2021£1.0.0.3"
+    '                '   "ftp://150.95.88.201:21/Ex.m.POS(31-1-2022).zip£Ex.m.POS(31-1-2022).zip£1.0.0.3£ExcellentUpd£tdwfZJvefhjrefrm@2021"
+    '                Dim l_app As String = url & "£" & Dtl(0) & "£" & sf_versionNew & "£" & Dtl(1) & "£" & Dtl(2)
+    '                If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
+    '                End
+    '        End Select
+    '    End If
+    'End Sub
     Private Sub PicSlip_Click(sender As Object, e As EventArgs) Handles PicSlip.Click
         Slipimg_vrStd = False
         Try

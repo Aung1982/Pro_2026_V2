@@ -16,7 +16,7 @@ Public Class FrmSaleUnitFormula
             'da = New SqlDataAdapter(Sq, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Stock/LoadDgv_Sale_UnitFormula/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/LoadDgv_Sale_UnitFormula/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

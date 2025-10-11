@@ -271,7 +271,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt_s = ds.Tables("E")
-            dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_Customer/" & RegKey)
+            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Customer/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblCProfile", "TblCProfile", dt_s)
         Catch ex As Exception
 
@@ -287,7 +287,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt_s = ds.Tables("E")
-            dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_OtherName/" & RegKey)
+            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_OtherName/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblOProfile", "TblOProfile", dt_s)
         Catch ex As Exception
 
@@ -305,7 +305,7 @@ Module SqLite_Function
                 'da = New SqlDataAdapter(qry, conn)
                 'da.Fill(ds, "E")
                 'dt_s = ds.Tables("E")
-                dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_Township/")
+                dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Township/")
                 FillCopy_SqLite_Dt("Delete From tbltownship", "tbltownship", dt_s)
             End If
         Catch ex As Exception
@@ -321,7 +321,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_LogTitle/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_LogTitle/" & RegKey)
             If dt.Rows.Count = 0 Then
                 Dim dt_temp As DataTable = New DataTable()
                 dt_temp.Columns.AddRange(New DataColumn() {
@@ -348,7 +348,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_ExpenseTitle/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_ExpenseTitle/" & RegKey)
             If dt.Rows.Count = 0 Then
                 Dim dt_temp As DataTable = New DataTable()
                 dt_temp.Columns.AddRange(New DataColumn() {
@@ -377,7 +377,7 @@ Module SqLite_Function
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
 
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CashFlowTitle/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CashFlowTitle/" & RegKey)
             If dt.Rows.Count = 0 Then
                 Dim dt_temp As DataTable = New DataTable()
                 dt_temp.Columns.AddRange(New DataColumn() {
@@ -448,7 +448,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_SupplierCloudToOff/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_SupplierCloudToOff/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblSProfile", "TblSProfile", dt)
         Catch ex As Exception
 
@@ -464,7 +464,7 @@ Module SqLite_Function
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CA_Account/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CA_Account/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblCA_Account", "TblCA_Account", dt)
     End Sub
     '        'CashAccount From TblCashAccount
@@ -476,7 +476,7 @@ Module SqLite_Function
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CashAccount/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CashAccount/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblCashAccount", "TblCashAccount", dt)
     End Sub
     Public Sub Get_StaffName()
@@ -491,7 +491,7 @@ Module SqLite_Function
         ''Dim R As DataRow = dt.NewRow
         ''R("Staff") = ""
         ''dt.Rows.InsertAt(R, 0)
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_StaffName/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_StaffName/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblStaff", "TblStaff", dt)
     End Sub
     Public Function Get_BankCADataTable(ByVal isBank As Integer, ByVal CashAccount As String, ByVal isIncludeCash As Boolean) As DataTable
@@ -545,7 +545,7 @@ Module SqLite_Function
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select  SName From TblSProfile Order By SName", con_off)
-                da.Fill(ds, "A")
+            da.Fill(ds, "A")
             dt = ds.Tables("A")
             Dim R As DataRow = ds.Tables("A").NewRow
             R("SName") = ""
@@ -667,7 +667,7 @@ Module SqLite_Function
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudCatg/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudCatg/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblCatg", "TblCatg", dt)
     End Sub
     Public Sub Get_CloudSubCatg()
@@ -679,7 +679,7 @@ Module SqLite_Function
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudSubCatg/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudSubCatg/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblSubCatg", "TblSubCatg", dt)
     End Sub
     Public Sub Get_CloudBrdnName()
@@ -691,7 +691,7 @@ Module SqLite_Function
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudBrdnName/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudBrdnName/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblBrdnName", "TblBrdnName", dt)
     End Sub
     Public Sub Get_CloudPUnit()
@@ -703,7 +703,7 @@ Module SqLite_Function
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudPUnit/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudPUnit/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblUnit", "TblUnit", dt)
     End Sub
     'New ################
@@ -715,7 +715,7 @@ Module SqLite_Function
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
         'dt = ds.Tables("E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblLogin/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblLogin/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblLogin", "TblLogin", dt)
 
     End Sub
@@ -728,7 +728,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblAccount/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblAccount/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblAccount", "TblAccount", dt)
         Catch Ex As Exception
 
@@ -743,7 +743,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblStore/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblStore/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblStore", "TblStore", dt)
         Catch Ex As Exception
 
@@ -760,7 +760,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblAppSett/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblAppSett/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblAppSett", "TblAppSett", dt)
         Catch Ex As Exception
 
@@ -775,7 +775,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblServices/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblServices/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
         Catch Ex As Exception
 
@@ -789,7 +789,7 @@ Module SqLite_Function
     '    'da = New SqlDataAdapter(qry, conn)
     '    'da.Fill(ds, "E")
     '    'dt = ds.Tables("E")
-    '    dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblCurrency/" & RegKey)
+    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblCurrency/" & RegKey)
     '    FillCopy_SqLite_Dt("Delete From TblCurrency", "TblCurrency", dt)
     'End Sub
     Public Sub Get_CloudTblSaleUnit()
@@ -801,7 +801,7 @@ Module SqLite_Function
             'da = New SqlDataAdapter(qry, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_CloudTblSaleUnit/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblSaleUnit/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblSaleUnit", "TblSaleUnit", dt)
         Catch Ex As Exception
 
@@ -820,7 +820,7 @@ Module SqLite_Function
             'da.Fill(ds, "E")
             'dt_s = ds.Tables("E")
 
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_DeliMen/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_DeliMen/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblDMenProfile", "TblDMenProfile", dt)
         Catch ex As Exception
 
@@ -837,7 +837,7 @@ Module SqLite_Function
         'da.Fill(ds, "E")
         'dt_s = ds.Tables("E")
 
-        dt_s = Api_DtTable("http://150.95.89.109:8090/api/Splesh/Get_Deli/" & RegKey)
+        dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Deli/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblDProfile", "TblDProfile", dt_s)
     End Sub
 End Module

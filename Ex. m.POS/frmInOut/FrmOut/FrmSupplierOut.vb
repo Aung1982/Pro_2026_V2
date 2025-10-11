@@ -45,7 +45,7 @@ Public Class FrmSupplierOut
         '       SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
         '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
         'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
-        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmSupplierOut_cboName_TextChanged/" & RegKey & "/" & SAID)
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSupplierOut_cboName_TextChanged/" & RegKey & "/" & SAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             '    da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
@@ -109,7 +109,7 @@ Public Class FrmSupplierOut
 
         txtCashAccount.Text = LoginCashAccount
         loadMe()
-        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
@@ -249,7 +249,7 @@ Public Class FrmSupplierOut
             'da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim st As String = ConvertandSplit(GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

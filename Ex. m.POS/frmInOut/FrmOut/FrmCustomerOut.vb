@@ -25,7 +25,7 @@ Public Class FrmCustomerOut
         '    Dim da As SqlDataAdapter
         '    da = New SqlDataAdapter(c2, conn)
         '    da.Fill(ds, "E")
-        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCustomerOut_cboName_TextChanged/" & RegKey & "/" & CAID)
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_cboName_TextChanged/" & RegKey & "/" & CAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
@@ -63,7 +63,7 @@ Public Class FrmCustomerOut
         txtCashAccount.Text = LoginCashAccount
 
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
         'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
@@ -203,7 +203,7 @@ Public Class FrmCustomerOut
             '    da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim st As String = ConvertandSplit(GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

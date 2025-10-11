@@ -18,7 +18,7 @@ Public Class FrmCPwd
             '            Dim sq As String = "SELECT  ISNULL(SUM(B.InAmt) - SUM(B.OutAmt), 0) AS Closing_C, ISNULL(SUM(B.InAmt_b) - SUM(B.OutAmt_b), 0) AS Closing_B
             'FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELECT CashAccount  FROM TblCashAccount  WHERE Store = N'" & St_ & "'   AND rKey = '" & RegKey & "');"
             '            Dim g() As Double = GetString_to_Double2Val(sq)
-            Dim g() As String = GetData2valFromApi("http://150.95.89.109:8090/api/Shop/GetClosingCA/" & RegKey & "/" & St_)
+            Dim g() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/GetClosingCA/" & RegKey & "/" & St_)
             opAmt_c = Double.Parse(g(0))
             opAmt_b = Double.Parse(g(1))
         Catch ex As Exception
@@ -54,7 +54,7 @@ Public Class FrmCPwd
                     If responseDict("std") = 0 Then
                         Log_Std = True
                     End If
-                    'Log_Std = PostMethodToAPISimple("http://150.95.89.109:8090/api/Global/PostLog/" & St_ & LoginUser & "/" & RegKey & "/" & CashAc_ & "/" & CashAmt & "/" & BankAmt & "/" & LoginDate)
+                    'Log_Std = PostMethodToAPISimple("http://" & ApiUrl & "/api/Global/PostLog/" & St_ & LoginUser & "/" & RegKey & "/" & CashAc_ & "/" & CashAmt & "/" & BankAmt & "/" & LoginDate)
                 End If
 
                 If Log_Std = True Then

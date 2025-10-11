@@ -1,5 +1,4 @@
 ﻿Imports System.ComponentModel
-Imports System.Data.SqlClient
 Imports System.IO
 Imports System.IO.Compression
 Imports System.Net
@@ -11,11 +10,11 @@ Public Class Form1
     Public sf_SrvPcPwd As String
     Public New_fileName As String
     Private Item_row_limit As Integer = 0
-
+    Public ApiUrl As String = ""
     Public Sub SqLite_IniCopy(ByVal tp As String)
         SrvIPAddress = SrvAddress.Replace("-", ".")
         wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-        wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
+        'wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
         wDbName = KeyHide(DbName).Replace("/", "£")
 
         'Dim SrvC As String = "DATA SOURCE=" & SrvAddress & ",1433;Initial Catalog = " & DbName & ";User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=True;"
@@ -26,7 +25,7 @@ Public Class Form1
         Try
             'Dim qySql As String = " and Store = N'" & tp & "'"
             'rCount = GetString_to_IDConn("Select Count(AID) From TblStock Where rKey = '" & RegKey & "'" + qySql, SConn)
-            rCount = GetDataFromApi("http://150.95.89.109:8090/api/Global/RCount/" & RegKey & "/" & tp)
+            rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & RegKey & "/" & tp)
             iniLoad = True
         Catch ex As Exception
             iniLoad = False
@@ -36,20 +35,20 @@ Public Class Form1
             Try
                 'Dim qySql As String = " and Store = N'" & tp & "'"
                 'rCount = GetString_to_IDConn("Select Count(AID) From TblStock Where rKey = '" & RegKey & "'" + qySql, SConn)
-                rCount = GetDataFromApi("http://150.95.89.109:8090/api/Global/RCount/" & RegKey & "/" & tp)
+                rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & RegKey & "/" & tp)
             Catch ex As Exception
             End Try
         End If
 
         If rCount > Item_row_limit Then
-            If DownCsvToPc(SrvAddress, DbName, SrvPassword, RegKey, tp) = "" Then
+            If DownCsvToPc(SrvAddress, DbName, RegKey, tp) = "" Then '   If DownCsvToPc(SrvAddress, DbName, SrvPassword, RegKey, tp) = "" Then
                 isWork = CsvToDataTable("StockFromMyStore_" & RegKey & ".txt")
             End If
         End If
         If isWork = False Then
             Dim RtnStr As String = FillCopy_SqLite_Stock("TblStock", RegKey, tp)
             If RtnStr <> "" Then
-                If DownCsvToPc(SrvAddress, DbName, SrvPassword, RegKey, tp) = "" Then
+                If DownCsvToPc(SrvAddress, DbName, RegKey, tp) = "" Then
                     isWork = CsvToDataTable("StockFromMyStore_" & RegKey & ".txt")
                 End If
                 If isWork = False Then
@@ -79,7 +78,7 @@ Public Class Form1
         End If
         Try
             'Dim dt As DataTable = sp_GetStockForAppStart_dt(rkey, st, conn_)
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Global/sp_GetStockForAppStart_dt/" & RegKey & "/" & qySql)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Global/sp_GetStockForAppStart_dt/" & RegKey & "/" & qySql)
             Dim DelSq As String = "Delete From " & TblName '& qylite
             If CreateTBL_Off(DelSq) = True Then
                 If dt.Rows.Count > 0 Then
@@ -136,10 +135,12 @@ Public Class Form1
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.WindowState = FormWindowState.Minimized
         GetConfig()
-        If RegKey = "" Or DbName = "" Or SrvAddress = "" Or SrvPassword = "" Then
+        If RegKey = "" Or DbName = "" Or SrvAddress = "" Then
+            MsgBox("Invalid register for Stock Download!")
             End
         End If
         SrvIPAddress = SrvAddress.Replace("-", ".")
+        ApiUrl = SrvAddress.Trim & ":7070"
         Dim g_ = ChkOwner()
         Dim App_D() As String = g_.Split("£")
         Dim Store As String = App_D(0)
@@ -153,10 +154,10 @@ Public Class Form1
         Return AA ' "Main Store£2026@ProTesting£4500"
     End Function
 
-    Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal pwd As String, ByVal rKey As String, ByVal store As String) As String
+    Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal rKey As String, ByVal store As String) As String
         Try
             Dim pth As String = "D:^Share" ' Cloud ထဲ က share folder တွေကို D:/ ထဲ တစ်ပုံစံတည်း ထားရန်
-            Dim Qry_ As String = "http://" & SrvIPAddress & ":8090/api/RptData/DownCsvToPc_API/" & srv & "/" & pwd & "/" &
+            Dim Qry_ As String = "http://" & ApiUrl & "/api/Global/DownCsvToPc_API/" & srv & "/" &
                 db & "/" & store & "/" & RegKey & "/" & pth
             Dim dt As DataTable
             dt = Api_DtTable(Qry_)

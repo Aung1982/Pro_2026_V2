@@ -187,7 +187,7 @@ Public Class UCCashAccount
         Dim dt As New DataTable
         'da = New SqlDataAdapter(Rnt, conn)
         'da.Fill(ds, "E")
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadCashAcName/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashAcName/" & RegKey)
         With DGV_CAName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -308,7 +308,7 @@ Public Class UCCashAccount
         'da = New SqlDataAdapter(Rnt, conn)
         'da.Fill(ds, "E")
         Dim dt As New DataTable
-        dt = Api_DtTable("http://150.95.89.109:8090/api/Cash/LoadCashBank/" & RegKey & "/" & id)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashBank/" & RegKey & "/" & id)
         With DGVCBName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -431,7 +431,7 @@ Public Class UCCashAccount
             MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
             Exit Sub
         Else
-            Dim ARW As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Splesh/ARW_Return/" & RegKey)
+            Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & RegKey)
             If ARW = 0 Then isAppInRealWorkflow = True
             If isAppInRealWorkflow = False Then
                 FrmAddCAccount.ShowDialog()
@@ -441,7 +441,7 @@ Public Class UCCashAccount
 
     Private Sub cboCashAccount_TextChanged(sender As Object, e As EventArgs) Handles cboCashAccount.TextChanged
         If cboCashAccount.Text <> "" Then
-            CashAccount_Table = Api_DtTable("http://150.95.89.109:8090/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
             cboCashBank.DataSource = CashAccount_Table
             cboCashBank.DisplayMember = "Account"
         End If
@@ -528,7 +528,7 @@ Public Class UCCashAccount
         Try
             'Dim dt As DataTable = sp_ReportCashAccountHistory_dt(stDate, edDate, cboCashAccount.Text, cboCashBank.Text, isC)
 
-            Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/sp_ReportCashAccountHistory_dt/" & stDate & "/" & edDate & "/" & cboCashAccount.Text & "/" & cboCashBank.Text & "/" & isC & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/sp_ReportCashAccountHistory_dt/" & stDate & "/" & edDate & "/" & cboCashAccount.Text & "/" & cboCashBank.Text & "/" & isC & "/" & RegKey)
 
             'Dim dt As DataTable
             'Dim da As SqlDataAdapter

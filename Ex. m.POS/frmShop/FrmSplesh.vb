@@ -35,7 +35,8 @@ Public Class FrmSplesh
             MsgBox("need to register!")
             End
         End If
-        conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
+        ApiUrl = SrvAddress.Trim & ":7070"
+        'conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
         BandwidthUpdateTimer.Stop()
         FrmLogin.Show()
         Me.Hide()
@@ -81,7 +82,6 @@ Public Class FrmSplesh
             End With
         Else
             BackgroundWorker1.ReportProgress(45)
-            SrvPassword = ""
             Upd_PhNoGet(RegKey)
             If sf_version <> sf_versionNew Then
                 Upd_BCode_Format()
@@ -112,7 +112,8 @@ Public Class FrmSplesh
                     End Select
                 End If
             End If
-            conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433;  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
+            ApiUrl = SrvAddress.Trim & ":7070"
+            'conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433;  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
             BackgroundWorker1.ReportProgress(50)
             Dload_Sqlite()
             RegStd = True
@@ -135,6 +136,7 @@ Public Class FrmSplesh
     End Sub
     Private Sub Upd_PhNoGet(ByVal rKey As String)
         Try
+            'Dim SrvPassword As String = ""
             SrvIPAddress = SrvAddress.Replace("-", ".")
             Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getLoginCtrlData/" & RegKey
             Dim dt As DataTable = Api_DtTable(Qry_Login)
@@ -170,14 +172,14 @@ Public Class FrmSplesh
                             Banner_Img = .Rows(i).Item("CName").ToString()
                             sf_SrvPwd = .Rows(i).Item("gData").ToString() 'ftp pwd
                             Banner_Link = .Rows(i).Item("d1").ToString()
-                            SrvPassword = .Rows(i).Item("d2").ToString() 'Database password
+                            'SrvPassword = .Rows(i).Item("d2").ToString() 'Database password
                         End If
 
                     Next
                 End With
             End If
-            Dim q_ As String = "Update TblConfig Set Valx = '" & EnCer(SrvPassword) & "' Where Title = 'SrvPassword';"
-            CreateTBL_Off(q_)
+            'Dim q_ As String = "Update TblConfig Set Valx = '" & EnCer(SrvPassword) & "' Where Title = 'SrvPassword';"
+            'CreateTBL_Off(q_)
         Catch ex As Exception
 
         End Try
@@ -196,7 +198,7 @@ Public Class FrmSplesh
     End Sub
     Public Sub Dload_Sqlite()
         wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-        wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
+        'wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
         wDbName = KeyHide(DbName).Replace("/", "£")
         SrvIPAddress = SrvAddress.Replace("-", ".")
 
@@ -247,7 +249,7 @@ Public Class FrmSplesh
         isAppInRealWorkflow = False
 
         'Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
-        Dim ARW As Integer = GetDataFromApi("http://150.95.89.109:8090/api/Splesh/ARW_Return/" & RegKey)
+        Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & RegKey)
         If ARW = 0 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(100)
 
@@ -265,7 +267,7 @@ Public Class FrmSplesh
         End Try
         Try
             'Dim g_3Val() As String = GetString_to_LogIn3Val("Select Top(1) InfoImgPro,pwd,ISNULL(linkPro,'') As linkPro from TblServer Where server = '" & SrvAddress.Trim & "'")
-            Dim g_3Val() As String = GetData3stringFromApi("http://150.95.89.109:8090/api/Splesh/GetInfoBanner/" & SrvAddress.Trim)
+            Dim g_3Val() As String = GetData3stringFromApi("http://" & ApiUrl & "/api/Splesh/GetInfoBanner/" & SrvAddress.Trim)
             Banner_Img = g_3Val(0)
             Dim pwd As String = g_3Val(1)
             Banner_Link = g_3Val(2)
@@ -330,7 +332,7 @@ Public Class FrmSplesh
                 CreateConfig()
                 GetConfig_Reg()
                 GetConfig()
-                If DbName = "" Or SrvAddress = "" Or SrvPassword = "" Then
+                If DbName = "" Or SrvAddress = "" Then
                     FrmSFType.ShowDialog()
                     'Else
                     '    If SrvCloud = "f" Then
@@ -356,7 +358,7 @@ Public Class FrmSplesh
                 RegKey = AppData(0).Trim
                 DbName = AppData(1).Trim
                 SrvAddress = AppData(2).Trim
-                SrvPassword = AppData(3).Trim
+                'SrvPassword = AppData(3).Trim
                 RegPhNo = AppData(4).Trim
                 RegPhNo2 = AppData(5).Trim
 
@@ -365,19 +367,19 @@ Public Class FrmSplesh
                 wDbName = KeyHide(wDbName).Replace("/", "£")
                 SrvIPAddress = SrvAddress.Replace("-", ".")
 
-                If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Or SrvPassword = "" Then
+                If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Then
                     MsgBox("Invalid User!")
                     Exit Sub
                 Else
                     LoadNetConn()
-                    SrvPassword = ""
+                    'SrvPassword = ""
                     Upd_PhNoGet(RegKey)
-                    If SrvPassword = "" Then
+                    If sf_SrvPwd = "" Then
                         MsgBox("Cloud Server နှင့် ချိတ်ဆက်မရပါ၊ Internet ကို စစ်ဆေးပါ။")
                         End
                     End If
-
-                    conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
+                    ApiUrl = SrvAddress.Trim & ":7070"
+                    'conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
                     SrvLogin = True
                     Dload_Sqlite()
                     RegAcNo = "Ex HO Acc"

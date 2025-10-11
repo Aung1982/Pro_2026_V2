@@ -284,7 +284,7 @@ Public Class FrmSsOption
                     '                gPPrice = GetString_to_Double("SELECT CASE  WHEN SUM(Qty) = 0 THEN 0  ELSE SUM(Price * Qty) / SUM(Qty)  END AS AvgPricen  FROM (" &
                     '"SELECT TOP 50 Qty,Price  FROM TblPurchase WHERE rKey = '" & RegKey & "' AND Store = N'" & .Item("Store").ToString & "' AND Price > 0 AND Barcode = N'" &
                     '.Item("BCode").ToString & "' ORDER BY AID DESC) AS Sub")
-                    gPPrice = GetDataFromApi("http://150.95.89.109:8090/api/Sale/GetP_Price_For_Conversion/" & .Item("BCode").ToString & "/" & .Item("Store").ToString & "/" & RegKey)
+                    gPPrice = GetDataFromApi("http://" & ApiUrl & "/api/Sale/GetP_Price_For_Conversion/" & .Item("BCode").ToString & "/" & .Item("Store").ToString & "/" & RegKey)
                 End If
 
                 'If Intr_Condi = True  Then

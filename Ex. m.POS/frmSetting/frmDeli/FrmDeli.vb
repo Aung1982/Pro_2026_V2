@@ -59,7 +59,7 @@ Public Class FrmDeli
                 'da = New SqlDataAdapter("Select Top(1) AID,DAID,IDNo,MName,PhNo,Town From TblDMenProfile As S Where AID = N'" &
                 '                        DgvMen.CurrentRow.Cells(5).Value & "'", conn)
                 Dim dt As DataTable
-                dt = Api_DtTable("http://150.95.89.109:8090/api/Setting/Edit_DMen/" & DgvMen.CurrentRow.Cells(5).Value)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_DMen/" & DgvMen.CurrentRow.Cells(5).Value)
                 'da.Fill(ds, "E")
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Text = dt.Rows(0).Item("MName").ToString
@@ -144,7 +144,7 @@ Public Class FrmDeli
                 'da.Fill(ds, "E")
 
                 Dim dt As DataTable
-                dt = Api_DtTable("http://150.95.89.109:8090/api/Setting/Edit_Profile_Deli/" & DgvDeli.CurrentRow.Cells(6).Value)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DgvDeli.CurrentRow.Cells(6).Value)
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Text = dt.Rows(0).Item("DName").ToString
                     .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -326,60 +326,58 @@ Public Class FrmDeli
     End Sub
     Public Sub LoadDeli()
         Try
-            Dim Sq As String = "Select ROW_NUMBER() OVER(ORDER BY DName ASC) AS Row,AID,DName,PhNo,Address,OAmt,Town From TblDProfile where rKey = '" &
-                RegKey & "'  Order by DName"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq, conn)
-            da.Fill(ds, "E")
-            With DgvDeli
-                .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 7
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "DName"
-                    .Columns(2).DataPropertyName = "PhNo"
-                    .Columns(3).DataPropertyName = "Address"
-                    .Columns(4).DataPropertyName = "Town"
-                    .Columns(5).DataPropertyName = "OAmt"
-                    .Columns(6).DataPropertyName = "AID"
-                    .DataSource = ds.Tables("E")
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
+            'Dim Sq As String = "Select ROW_NUMBER() OVER(ORDER BY DName ASC) AS Row,AID,DName,PhNo,Address,OAmt,Town From TblDProfile where rKey = '" &
+            '    RegKey & "'  Order by DName"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq, conn)
+            'da.Fill(ds, "E")
+            'With DgvDeli
+            '    .DataSource = Nothing
+            '    If ds.Tables("E").Rows().Count > 0 Then
+            '        .AutoGenerateColumns = False
+            '        .ColumnCount = 7
+            '        .Columns(0).DataPropertyName = "Row"
+            '        .Columns(1).DataPropertyName = "DName"
+            '        .Columns(2).DataPropertyName = "PhNo"
+            '        .Columns(3).DataPropertyName = "Address"
+            '        .Columns(4).DataPropertyName = "Town"
+            '        .Columns(5).DataPropertyName = "OAmt"
+            '        .Columns(6).DataPropertyName = "AID"
+            '        .DataSource = ds.Tables("E")
+            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            '    End If
+            'End With
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
     Public Sub LoadDeliMen(ByVal DAID As Integer)
         Try
-            'CREATE TABLE TblDMenProfile (AID int IDENTITY,DAID int,IDNo  nvarchar(200),MName nvarchar(200),PhNo nvarchar(200),
-            'Address nvarchar(MAX),Town nvarchar(200),rKey nvarchar(50))
-            Dim Sq As String = "Select ROW_NUMBER() OVER(ORDER BY MName ASC) AS Row,AID,DAID,IDNo,MName,PhNo,Town From TblDMenProfile Where DAID = '" &
-                DAID & "' and rKey = '" & RegKey & "' Order by MName"
-            Dim da As SqlDataAdapter
-            Dim ds As New DataSet
-            da = New SqlDataAdapter(Sq, conn)
-            da.Fill(ds, "E")
-            With DgvMen
-                .DataSource = Nothing
-                If ds.Tables("E").Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 7
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "IDNo"
-                    .Columns(2).DataPropertyName = "MName"
-                    .Columns(3).DataPropertyName = "PhNo"
-                    .Columns(4).DataPropertyName = "Town"
-                    .Columns(5).DataPropertyName = "AID"
-                    .Columns(6).DataPropertyName = "DAID"
-                    .DataSource = ds.Tables("E")
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
+            'Dim Sq As String = "Select ROW_NUMBER() OVER(ORDER BY MName ASC) AS Row,AID,DAID,IDNo,MName,PhNo,Town From TblDMenProfile Where DAID = '" &
+            '    DAID & "' and rKey = '" & RegKey & "' Order by MName"
+            'Dim da As SqlDataAdapter
+            'Dim ds As New DataSet
+            'da = New SqlDataAdapter(Sq, conn)
+            'da.Fill(ds, "E")
+            'With DgvMen
+            '    .DataSource = Nothing
+            '    If ds.Tables("E").Rows().Count > 0 Then
+            '        .AutoGenerateColumns = False
+            '        .ColumnCount = 7
+            '        .Columns(0).DataPropertyName = "Row"
+            '        .Columns(1).DataPropertyName = "IDNo"
+            '        .Columns(2).DataPropertyName = "MName"
+            '        .Columns(3).DataPropertyName = "PhNo"
+            '        .Columns(4).DataPropertyName = "Town"
+            '        .Columns(5).DataPropertyName = "AID"
+            '        .Columns(6).DataPropertyName = "DAID"
+            '        .DataSource = ds.Tables("E")
+            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            '    End If
+            'End With
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try

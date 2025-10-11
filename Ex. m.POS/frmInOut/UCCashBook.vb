@@ -185,11 +185,11 @@ Public Class UCCashBook
         DgvRow.DataSource = Nothing
 
         'Dim dt As DataTable = getCashBook_SP_dt(st) 'empty ဆို ရင် အားလုံး
-        'Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & st)
+        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & st)
         'If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
         Dim store As String = "Nothing"
         If cboStore.Text <> "" Then store = cboStore.Text
-        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & store)
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & store)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             'If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
@@ -229,7 +229,7 @@ Public Class UCCashBook
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
 
-        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/Prv_rcd_Search/" & RegKey & "/" & st & "/" & stMonth)
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/Prv_rcd_Search/" & RegKey & "/" & st & "/" & stMonth)
         If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)
@@ -349,7 +349,7 @@ Public Class UCCashBook
         'Dim serDate As String = dtime.ToString("yyyy-MM-dd")
         'serDate = ConvertandSplit(serDate)
         Dim title As String = ConvertandSplit(DgvCB.CurrentRow.Cells(4).Value.ToString)
-        Dim dt As DataTable = Api_DtTable("http://150.95.89.109:8090/api/Cash/DetailClick/" & RegKey & "/" & st & "/" & dtime & "/" & cName & "/" & title)
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/DetailClick/" & RegKey & "/" & st & "/" & dtime & "/" & cName & "/" & title)
 
         Try
             DgvRow.Columns(2).Visible = True

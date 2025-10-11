@@ -141,7 +141,7 @@ Public Class FrmLogin
             Try
 
                 Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://150.95.89.109:8090/api/Splesh/getLogin_79_2/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/getLogin_79_2/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark)
                 If dt.Rows.Count > 0 Then
                     Dim LoginAA As String = txtUName.Text.Substring(0, 2)
                     Store_AccLogin = dt.Rows(0).Item("PrttStore").ToString

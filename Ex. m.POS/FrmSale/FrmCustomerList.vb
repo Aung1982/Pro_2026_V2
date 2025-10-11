@@ -143,7 +143,7 @@ Public Class FrmCustomerList
                 '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
                 'da.Fill(ds, "E")
                 Dim dt As DataTable
-                dt = Api_DtTable("http://150.95.89.109:8090/api/Sale/Edit_Profile_Customer/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Customer/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     CName_ = dt.Rows(0).Item("CName").ToString
