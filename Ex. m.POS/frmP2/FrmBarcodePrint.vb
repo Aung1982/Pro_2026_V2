@@ -469,28 +469,44 @@ Public Class FrmBarcodePrint
         'IniFileConfig.Save(Application.StartupPath & "\Config.ini")
         MsgBox("Update Complete")
     End Sub
-
     Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
-
-                'Dim sql As String = "SELECT StockName,SPrice1,Qty FROM TblStock WHERE Barcode = N'" & txtBarcode.Text & "' and rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
-                'Dim da As SqlDataAdapter
-                'Dim ds As New DataSet
-                'da = New SqlDataAdapter(sql, conn)
-                'da.Fill(ds, "E")
-                'If ds.Tables("E").Rows().Count > 0 Then
-                '    txtName.Text = ds.Tables("E").Rows(0).Item("StockName").ToString
-                '    txtQty.Text = ds.Tables("E").Rows(0).Item("Qty").ToString
-                '    txtPrice.Text = ds.Tables("E").Rows(0).Item("SPrice1").ToString
-                'Else
-                '    txtName.Text = ""
-                '    txtQty.Text = ""
-                '    txtPrice.Text = ""
-                '    txtBarcode.Text = ""
-                'End If
+                Dim dt As DataTable
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/BarcodePrint_KeyDown/" & txtBarcode.Text & "/" & RegKey & "/" & LoginStore)
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    txtName.Text = dt.Rows(0).Item("StockName").ToString
+                    txtQty.Text = dt.Rows(0).Item("Qty").ToString
+                    txtPrice.Text = dt.Rows(0).Item("SPrice1").ToString
+                Else
+                    txtName.Text = ""
+                    txtQty.Text = ""
+                    txtPrice.Text = ""
+                    txtBarcode.Text = ""
+                End If
         End Select
     End Sub
+    'Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
+    '    Select Case e.KeyData
+    '        Case Keys.Enter
+
+    '            'Dim sql As String = "SELECT StockName,SPrice1,Qty FROM TblStock WHERE Barcode = N'" & txtBarcode.Text & "' and rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
+    '            'Dim da As SqlDataAdapter
+    '            'Dim ds As New DataSet
+    '            'da = New SqlDataAdapter(sql, conn)
+    '            'da.Fill(ds, "E")
+    '            'If ds.Tables("E").Rows().Count > 0 Then
+    '            '    txtName.Text = ds.Tables("E").Rows(0).Item("StockName").ToString
+    '            '    txtQty.Text = ds.Tables("E").Rows(0).Item("Qty").ToString
+    '            '    txtPrice.Text = ds.Tables("E").Rows(0).Item("SPrice1").ToString
+    '            'Else
+    '            '    txtName.Text = ""
+    '            '    txtQty.Text = ""
+    '            '    txtPrice.Text = ""
+    '            '    txtBarcode.Text = ""
+    '            'End If
+    '    End Select
+    'End Sub
     Private Sub ADD_DGV()
         Dim j As Integer = dgvHeader.RowCount - 1
         dgvHeader.Rows.Add()
@@ -499,7 +515,6 @@ Public Class FrmBarcodePrint
         dgvHeader.Rows(j).Cells(2).Value = txtPrice.Text
         dgvHeader.Rows(j).Cells(3).Value = txtName.Text
     End Sub
-
     Private Sub ADD_DGV_Qty(ByVal Qt As Integer, ByVal BCode As String, ByVal Prc As String, ByVal BName As String)
         Dim j As Integer = DataGridView1.RowCount - 1
         For i As Integer = 1 To Qt '- 1
@@ -511,7 +526,6 @@ Public Class FrmBarcodePrint
             j += 1
         Next
     End Sub
-
     Private Sub txtPrice_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPrice.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
@@ -527,8 +541,6 @@ Public Class FrmBarcodePrint
                 End If
         End Select
     End Sub
-
-
     Private Sub ToPrintBoucharXP(ByVal rowc As Integer)
         Dim J_Price As Integer = 0
         If chkPrice.Checked = False Then J_Price = 10

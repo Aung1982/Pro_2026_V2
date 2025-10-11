@@ -4,6 +4,8 @@ Public Class UCCashAccount
     Public Shared U As UCCashAccount
     Public Shared Dgv_CA As DataGridView
     Public Shared DGVCBName As DataGridView
+    Public Shared DGVCAName As DataGridView
+
     Dim AddCtrlStd As Boolean
     Public Shared CA_AID As Integer
     Public Sub New()
@@ -48,6 +50,7 @@ Public Class UCCashAccount
         DesignDGV(DGV_CAName)
         DesignDGV(DGV_CBName)
 
+        DGVCAName = Me.DGV_CAName
         Dgv_CA = Me.DgvCA
         DGVCBName = Me.DGV_CBName
         Dgv_CA.Location = New Point(1, 105)
@@ -70,8 +73,8 @@ Public Class UCCashAccount
         MenuStrip2.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele_Acc))
         MenuStrip2.Hide()
 
-        DesignDGV(DGV_CAName)
-        DesignDGV(DGV_CBName)
+        'DesignDGV(DGV_CAName)
+        'DesignDGV(DGV_CBName)
         'LoadCashAcName()
         CA_AID = 0
         txtCA_Name.Text = ""
@@ -188,7 +191,7 @@ Public Class UCCashAccount
         'da = New SqlDataAdapter(Rnt, conn)
         'da.Fill(ds, "E")
         dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashAcName/" & RegKey)
-        With DGV_CAName
+        With DGVCAName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
 
@@ -218,9 +221,7 @@ Public Class UCCashAccount
 
                 jsonObjectnew("AID_") = AID_.ToString
                 jsonObjectnew("CashAccount") = CashAccount
-
                 jsonObjectnew("RegKey") = RegKey
-
 
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CashAccount", jsonToSendnew)

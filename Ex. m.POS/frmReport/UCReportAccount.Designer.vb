@@ -816,7 +816,6 @@ Partial Class UCReportAccount
         Me.Controls.Add(Me.lblSearch)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.DgvDetails)
-        Me.Controls.Add(Me.pnlTriPs)
         Me.Controls.Add(Me.DgvTri)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Button3)
@@ -824,6 +823,7 @@ Partial Class UCReportAccount
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.DgvBS)
         Me.Controls.Add(Me.pnlCF)
+        Me.Controls.Add(Me.pnlTriPs)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCReportAccount"

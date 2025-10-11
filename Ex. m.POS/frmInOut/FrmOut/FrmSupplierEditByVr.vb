@@ -35,7 +35,7 @@ Public Class FrmSupplierEditByVr
             jsonObjectnew("pAmt") = pAmt.ToString
             jsonObjectnew("OrgPAmt") = OrgPAmt.ToString
             jsonObjectnew("txtCName") = txtCName.Text
-            jsonObjectnew("MeText") = FrmSupplierIn.Text
+            jsonObjectnew("MeText") = "အဝယ် ဘောက်ချာလိုက်ပေးငွေ ပြင်ဆင်ခြင်း" ' FrmSupplierIn.Text
 
             jsonObjectnew("txtSDt") = txtSDt.Text
             jsonObjectnew("VNo") = VNo
