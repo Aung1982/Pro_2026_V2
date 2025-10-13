@@ -1214,7 +1214,6 @@
     <Compile Include="Modules\Encryption.vb" />
     <Compile Include="Modules\Global_Function.vb" />
     <Compile Include="Modules\MduColor.vb" />
-    <Compile Include="Modules\Mdu_DtaDownloading.vb" />
     <Compile Include="Modules\Mdu_Print.vb" />
     <Compile Include="Modules\ModOTP.vb" />
     <Compile Include="Modules\Mod_Chk_Internet.vb" />

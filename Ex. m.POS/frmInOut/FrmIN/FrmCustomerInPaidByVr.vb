@@ -1,4 +1,6 @@
 ﻿
+Imports System.Data.SQLite
+
 Public Class FrmCustomerInPaidByVr
 
     Public sdte As String
@@ -104,15 +106,15 @@ Public Class FrmCustomerInPaidByVr
         Dim Rtn() As String
         ReDim Rtn(1)
         Try
-            'Dim ds As New DataSet
-            'ds = New DataSet()
-
-            'Dim sLite As String = "Select Top(100) AID,CName,PhNo,Address From TblCProfile Where AID = '" & aid & "'"
-            'Dim da As SqlDataAdapter
-            '    da = New SqlDataAdapter(sLite, conn)
-            'da.Fill(ds, "A")
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim sLite As String = "Select PhNo,Address From TblCProfile Where AID = '" & aid & "' LIMIT 1"
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(sLite, con_off)
+            da.Fill(ds, "A")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/Find_CustData/" & aid)
+            dt = ds.Tables("A")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/Find_CustData/" & aid)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Rtn(0) = dt.Rows(0).Item("PhNo").ToString
                 Rtn(1) = dt.Rows(0).Item("Address").ToString

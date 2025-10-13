@@ -41,9 +41,9 @@ Partial Class FrmSupplierOutSelect
         Me.Label3.ForeColor = System.Drawing.Color.DarkGray
         Me.Label3.Location = New System.Drawing.Point(85, 11)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(93, 26)
+        Me.Label3.Size = New System.Drawing.Size(99, 26)
         Me.Label3.TabIndex = 3275
-        Me.Label3.Text = "Supplier ဆီမှ"
+        Me.Label3.Text = "Supplier ဆီသို့"
         '
         'Button7
         '

@@ -490,8 +490,8 @@ Public Class FrmSupplierOut
     End Sub
     Private Sub FindByVr()
 
-        Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
-        Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
+        'Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        'Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
         'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
         'qy = qy & " and S.Store = N'" & LoginStore & "'"
@@ -501,8 +501,8 @@ Public Class FrmSupplierOut
         'FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
 
 
-        FrmSupplierOutPaidByVr.sdte = dte2
-        FrmSupplierOutPaidByVr.edte = dte1
+        FrmSupplierOutPaidByVr.sdte = txtSDate.Value.ToString("yyyy-MM-dd") ' dte2
+        FrmSupplierOutPaidByVr.edte = txtEDate.Value.ToString("yyyy-MM-dd") 'dte1
 
         FrmSupplierOutPaidByVr.CID = SAID
         FrmSupplierOutPaidByVr.findString = "Supplierout"
