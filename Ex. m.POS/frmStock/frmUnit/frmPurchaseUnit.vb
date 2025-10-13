@@ -107,7 +107,7 @@ Public Class frmPurchaseUnit
             'da.Fill(ds, "E")
             Dim dt As DataTable
             'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & RegKey)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & DbName & "/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

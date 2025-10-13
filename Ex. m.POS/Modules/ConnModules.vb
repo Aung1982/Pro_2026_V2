@@ -333,7 +333,7 @@ Module ConnModules
 
     Public Function ChkLoginUserStd() As String
         'Dim LoginSql As String = "Select Top(1) Mac From  TblAccount Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "'"
-        Dim Std As String = GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & RegAcNo & "/" & RegKey)
+        Dim Std As String = GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
         'Dim Std As String = GetID_to_StringChkInternet(LoginSql)
         If GetLocalMachineId() = Std Then
             Return ""

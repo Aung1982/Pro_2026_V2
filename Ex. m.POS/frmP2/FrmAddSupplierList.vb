@@ -148,7 +148,7 @@ Public Class FrmAddSupplierList
                 '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
                 'da.Fill(ds, "E")
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Supplier/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Supplier/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     frmSupplierSub.ChkConsig.Enabled = False

@@ -590,7 +590,7 @@ Module Global_Function
             'da = New SqlDataAdapter(Qry_Login, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/GetAppSetting/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/GetAppSetting/" & DbName & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Std_Currency = dt.Rows(0).Item("Currency").ToString
                 St_NumSalePrice = dt.Rows(0).Item("NumSale")
@@ -695,7 +695,7 @@ Module Global_Function
         Try
             Dim dt As DataTable
 
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & UName & "/" & Pwd)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & DbName & "/" & UName & "/" & Pwd)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 'If dt.Rows().Count > 0 Then
                 'If LoginAdmin = True Then

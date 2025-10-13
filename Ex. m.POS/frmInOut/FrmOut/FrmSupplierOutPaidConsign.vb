@@ -35,7 +35,7 @@ Public Class FrmSupplierOutPaidConsign
         '    da.Fill(ds, "E")
 
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & RegKey & "/" & SAID)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
@@ -84,7 +84,7 @@ Public Class FrmSupplierOutPaidConsign
         SAID = 0
         CName = ""
         txtCashAccount.Text = LoginCashAccount
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
@@ -306,7 +306,7 @@ Public Class FrmSupplierOutPaidConsign
             'da.Fill(ds, "E")
 
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/FindConsign/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/FindConsign/" & DbName & "/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
 
 
             With DgvConsign

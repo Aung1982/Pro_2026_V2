@@ -216,7 +216,7 @@ Public Class UCItemRegister
             '@StockName NVARCHAR(MAX)
 
             'Dim rtn As String = sp_DeleteConversionItem_dt(Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString, RegAcNo, isConvert, Dgv_Row.CurrentRow.Cells(3).Value.ToString)
-            Dim rtn As String = GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
+            Dim rtn As String = GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & DbName & "/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
             'Dim rtn As String = GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
             'MsgBox(rtn)
             'Dim Del_Srv As String = ""
@@ -1056,7 +1056,7 @@ Public Class UCItemRegister
     Public Sub ReportSellByDateItemRegister(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateItemRegister/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateItemRegister/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Dgv_Row.Rows.Clear()

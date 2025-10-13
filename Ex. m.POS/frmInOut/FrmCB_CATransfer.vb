@@ -28,7 +28,7 @@ Public Class FrmCB_CATransfer
         txtOCAccount.Text = LoginCashAccount
 
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboOAccount.DataSource = CashAccount_Table
         cboOAccount.DisplayMember = "Account"
 
@@ -188,7 +188,7 @@ Public Class FrmCB_CATransfer
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCB_CATransfer_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCB_CATransfer_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

@@ -18,7 +18,7 @@ Public Class FrmCPwd
             '            Dim sq As String = "SELECT  ISNULL(SUM(B.InAmt) - SUM(B.OutAmt), 0) AS Closing_C, ISNULL(SUM(B.InAmt_b) - SUM(B.OutAmt_b), 0) AS Closing_B
             'FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELECT CashAccount  FROM TblCashAccount  WHERE Store = N'" & St_ & "'   AND rKey = '" & RegKey & "');"
             '            Dim g() As Double = GetString_to_Double2Val(sq)
-            Dim g() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/GetClosingCA/" & RegKey & "/" & St_)
+            Dim g() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/GetClosingCA/" & DbName & "/" & RegKey & "/" & St_)
             opAmt_c = Double.Parse(g(0))
             opAmt_b = Double.Parse(g(1))
         Catch ex As Exception

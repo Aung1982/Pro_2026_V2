@@ -718,7 +718,7 @@ Public Class UCSale
                 'Dim da As SqlDataAdapter
                 'da = New SqlDataAdapter(MyNewQry, conn)
                 'da.Fill(ds, "A")
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/BarCode_KeyDown/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed)
             End If
             dt_TSUPrice.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1088,7 +1088,7 @@ Public Class UCSale
             '       da.Fill(dsExp, "A")
             '       'End If
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select_ForPack/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select_ForPack/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 With FrmSalePacking
@@ -1153,7 +1153,7 @@ Public Class UCSale
         '       " From TblPurchasePrice AS S LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.Store = D.Store  AND S.rKey = D.rKey " &
         '" Where S.SName = N'" & txtBcodeEnt.Text & "' and S.Store = N'" & LoginStore & "' and S.rKey = '" & RegKey & "' and S.ExpDate IS NOT NULL group by S.expDate,S.SName"
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             'Dim da As SqlDataAdapter
             'da = New SqlDataAdapter(MyNew, conn)
@@ -1226,7 +1226,7 @@ Public Class UCSale
             'da.Fill(dsExp, "A")
             'If dsExp.Tables("A").Rows.Count > 0 Then
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Imei_Select/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Imei_Select/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For k As Integer = 0 To dt.Rows.Count - 1
                     CloudList.Add(dt.Rows(k).Item("ExpDate").ToString)
@@ -2174,7 +2174,7 @@ Public Class UCSale
         'If ds.Tables("E").Rows().Count > 0 Then
         '    With ds.Tables("E").Rows(0)
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/TrnStr_ChPrice/" & bCode & "/" & fStore & "/" & RegKey)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/TrnStr_ChPrice/" & DbName & "/" & bCode & "/" & fStore & "/" & RegKey)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             With dt.Rows(0)
                 rtn = rtn & ",SPrice1 = '" & .Item("SPrice1") & "',SPrice2 = '" & .Item("SPrice2") & "',SPrice3 = '" & .Item("SPrice3") & "',Su2Price1 = '" & .Item("Su2Price1")
@@ -2198,7 +2198,7 @@ Public Class UCSale
         '        With ds.Tables("E").Rows(j)
 
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallSaveDraft/" & val)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallSaveDraft/" & DbName & "/" & val)
 
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For j As Integer = 0 To dt.Rows().Count - 1
@@ -2251,7 +2251,7 @@ Public Class UCSale
         Try
             If i_Std = 1 Then
                 'Dim a As String = "Select Top(1) StartNum,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblStore  Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
-                Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Sale/GetVrNo/" & RegKey & "/" & LoginStore)
+                Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Sale/GetVrNo/" & DbName & "/" & RegKey & "/" & LoginStore)
                 'Dim get2() As String = GetString_to_2Val(a)
                 StVr = ChangeNumber(get2(0)) + 1
                 LoginDate = get2(1)

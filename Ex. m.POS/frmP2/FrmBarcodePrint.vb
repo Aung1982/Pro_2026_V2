@@ -473,7 +473,7 @@ Public Class FrmBarcodePrint
         Select Case e.KeyData
             Case Keys.Enter
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/BarcodePrint_KeyDown/" & txtBarcode.Text & "/" & RegKey & "/" & LoginStore)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/BarcodePrint_KeyDown/" & DbName & "/" & txtBarcode.Text & "/" & RegKey & "/" & LoginStore)
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     txtName.Text = dt.Rows(0).Item("StockName").ToString
                     txtQty.Text = dt.Rows(0).Item("Qty").ToString

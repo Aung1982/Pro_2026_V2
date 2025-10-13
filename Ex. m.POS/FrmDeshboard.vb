@@ -261,7 +261,7 @@ Public Class FrmDeshboard
         If Intr_Condi = True Then
             If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
             If LoginStore = "" Then LoginStore = "Nothing"
-            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
 
             GetAppSetting()
         Else
@@ -276,7 +276,7 @@ Public Class FrmDeshboard
         'End If
         If Std_Currency <> "" Then
             'Dim c() As String = GetString_to_Double2Val("Select Top(1) Amt,AID From TblCurrency Order by AID DESC")
-            Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/")
+            Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName)
             Currency_Rate = c(0) ' GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
             Currency_AID = c(1) 'GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
         End If
@@ -627,6 +627,7 @@ Public Class FrmDeshboard
                     SetAppSetting_Off()
                     Me.Cursor = Cursors.Arrow
                     End
+                    MsgBox(responseDictnew("message").ToString)
                 End If
 
                 'If CreateTBL(Sq) = True Then

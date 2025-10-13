@@ -130,7 +130,7 @@ Public Class frmServices
             'da = New SqlDataAdapter(Rnt, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service/" & DbName & "/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

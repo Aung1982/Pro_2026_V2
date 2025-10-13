@@ -44,7 +44,7 @@ Public Class FrmFixedAssets
         'cboCashBank.DataSource = bTable
         'cboCashBank.DisplayMember = "Account"
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 
@@ -172,7 +172,7 @@ Public Class FrmFixedAssets
 
             Dim LDate = LoginDate.ToString("yyyy-MM-dd")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/UCFix/loadToday/" & RegKey & "/" & LoginCashAccount & "/" & LDate)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/UCFix/loadToday/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LDate)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -406,7 +406,7 @@ Public Class FrmFixedAssets
         'Dim Q As String = "(Select Sum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
         'Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
         'Dim Amt As Double = GetString_to_Double(qry)
-        Dim Amt As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & RegKey & "/" & OAID)
+        Dim Amt As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
         If Amt > 0 Then
             txtAmtIn.Text = Tp(Amt)
             Label6.Text = "စုစုပေါင်းရရန်ကျန်"

@@ -70,7 +70,7 @@ Public Class FrmCustomerIn
         ') BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = '" & CAID & "';"
 
         Dim MeText As String = ConvertandSplit(Me.Text)
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/cboName_TextChanged/" & RegKey & "/" & CAID & "/" & MeText)
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/cboName_TextChanged/" & DbName & "/" & RegKey & "/" & CAID & "/" & MeText)
         'End If
         '    Dim ds As New DataSet
         'Dim da As SqlDataAdapter
@@ -118,7 +118,7 @@ Public Class FrmCustomerIn
         'Amt FLOAT	
         'Get_BankCADataTable(1, LoginCashAccount, True)
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 
@@ -243,7 +243,7 @@ Public Class FrmCustomerIn
             '    "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim st As String = ConvertandSplit(GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)

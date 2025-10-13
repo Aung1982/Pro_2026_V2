@@ -28,7 +28,7 @@ Public Class FrmExpenseOut
         txtCashAccount.Text = LoginCashAccount
 
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
         'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
@@ -177,7 +177,7 @@ Public Class FrmExpenseOut
             'da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim st As String = ConvertandSplit(GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

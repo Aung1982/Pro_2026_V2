@@ -24,7 +24,7 @@
             'da = New SqlDataAdapter(sq, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraft/" & RegKey & "/" & LoginStore)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraft/" & DbName & "/" & RegKey & "/" & LoginStore)
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
 
@@ -245,7 +245,7 @@
             Dim d2 As Integer = MessageBox.Show("You want to delete Draft?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim Vno As String = ConvertandSplit(DGV_AllList.CurrentRow.Cells(1).Value.ToString)
-                Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & RegKey & "/" & Vno)
+                Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
                 'If CreateTBL("DELETE From TblPSaveDraft Where VrNo = N'" & DGV_AllList.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'") = True Then
                 If std = True Then
                     DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
@@ -345,7 +345,7 @@
             Label2.Text = "အမည်"
             Dim dt As DataTable
             Dim no As String = ConvertandSplit(Vno)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadAllDraft/" & rkey & "/" & no)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadAllDraft/" & DbName & "/" & rkey & "/" & no)
 
             Dim total As Double = 0
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -418,7 +418,7 @@
             'da = New SqlDataAdapter(Sq, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraftByItem/" & RegKey & "/" & LoginStore)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraftByItem/" & DbName & "/" & RegKey & "/" & LoginStore)
             With Dgv_Item
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

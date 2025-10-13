@@ -469,39 +469,8 @@ Module Mod_WebApi
         Return responseText
     End Function
 
-    'Return DataSet'
-    Public Function GetDataSetFromApi(ByVal mPosCode As String) As DataSet
 
-        Dim ds As New DataSet()
 
-        Try
-            ' Create a web request
-            Dim request As WebRequest = WebRequest.Create(mPosCode)
-            request.Method = "GET"
-            request.Timeout = 30000 ' 30 seconds timeout
-
-            ' Get response from server
-            Using response As WebResponse = request.GetResponse()
-                Using dataStream As Stream = response.GetResponseStream()
-                    Using reader As New StreamReader(dataStream)
-                        Dim json As String = reader.ReadToEnd()
-
-                        ' Convert JSON to DataSet
-                        ds = JsonConvert.DeserializeObject(Of DataSet)(json)
-                    End Using
-                End Using
-            End Using
-
-        Catch ex As WebException
-            ' Handle network errors
-            Throw New Exception("API request failed: " & ex.Message)
-        Catch ex As Exception
-            ' Handle other errors
-            Throw New Exception("General Error: " & ex.Message)
-        End Try
-
-        Return ds
-    End Function
     Public Function GetData2valFromApi(ByVal url As String) As String()
         Dim responseText As String = String.Empty
         Dim result() As String = {"0", "0"} ' default return
@@ -559,7 +528,7 @@ Module Mod_WebApi
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
 
                 ' ✅ Post JSON to API
-                Dim response As HttpResponseMessage = client.PostAsync(subUrl, content).Result
+                Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
 
                 Dim responseString As String = response.Content.ReadAsStringAsync().Result
 

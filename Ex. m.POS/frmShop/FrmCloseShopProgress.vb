@@ -6,7 +6,7 @@
         If is_ImeiUsed Then imei = 1
         Dim exp As Integer = 0
         If is_ExpiredUsed Then exp = 1
-        e.Result = GetDataFromApi("http://" & ApiUrl & "/api/Shop/UpdCurrentStock_dt/" & LoginStore & "/" & bcode & "/" & RegKey & "/" & imei & "/" & exp)
+        e.Result = GetDataFromApi("http://" & ApiUrl & "/api/Shop/UpdCurrentStock_dt/" & DbName & "/" & LoginStore & "/" & bcode & "/" & RegKey & "/" & imei & "/" & exp)
     End Sub
 
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged

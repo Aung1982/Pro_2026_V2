@@ -26,7 +26,7 @@ Public Class FrmDeliSale
             'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address," & Q1 & ",Town,Division From TblCProfile AS S Where AID = '" & UCSale.CustID & "'", conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_Deli_Sale/" & UCSale.CustID & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_Deli_Sale/" & DbName & "/" & UCSale.CustID & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 txtSCName.Text = dt.Rows(0).Item("CName").ToString
                 txtAddress.Text = dt.Rows(0).Item("Address").ToString

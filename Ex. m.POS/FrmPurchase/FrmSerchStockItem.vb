@@ -361,7 +361,7 @@ Public Class FrmSerchStockItem
             'da.Fill(ds, "A")
             'dt = ds.Tables("A")
 
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Load_to_SqLite/" & RegKey & "/" & v1 & "/" & TxtName.Text & "/" & LoginStore)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Load_to_SqLite/" & DbName & "/" & RegKey & "/" & v1 & "/" & TxtName.Text & "/" & LoginStore)
             If dt.Rows().Count > 0 Then
                 BackgroundWorker1.RunWorkerAsync()
             End If

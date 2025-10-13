@@ -106,7 +106,7 @@ Public Class FrmStore
             'da = New SqlDataAdapter(Rnt, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Store/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Store/" & DbName & "/" & RegKey)
 
             With DgvEdit
                 .DataSource = Nothing

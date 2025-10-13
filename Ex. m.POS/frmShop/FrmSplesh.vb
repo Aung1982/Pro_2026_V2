@@ -249,7 +249,7 @@ Public Class FrmSplesh
         isAppInRealWorkflow = False
 
         'Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
-        Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & RegKey)
+        Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         If ARW = 0 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(100)
 
@@ -267,7 +267,7 @@ Public Class FrmSplesh
         End Try
         Try
             'Dim g_3Val() As String = GetString_to_LogIn3Val("Select Top(1) InfoImgPro,pwd,ISNULL(linkPro,'') As linkPro from TblServer Where server = '" & SrvAddress.Trim & "'")
-            Dim g_3Val() As String = GetData3stringFromApi("http://" & ApiUrl & "/api/Splesh/GetInfoBanner/" & SrvAddress.Trim)
+            Dim g_3Val() As String = GetData3stringFromApi("http://" & ApiUrl & "/api/Splesh/GetInfoBanner/" & DbName & "/" & SrvAddress.Trim)
             Banner_Img = g_3Val(0)
             Dim pwd As String = g_3Val(1)
             Banner_Link = g_3Val(2)
@@ -508,10 +508,10 @@ Public Class FrmSplesh
             If responseDictnew("std") = 0 Then
 
                 FrmNewUsing.ShowDialog()
-            Else
+
             End If
 
-            'MsgBox("Initial data insert error! 2")
+            MsgBox(responseDictnew("message").ToString)
         End If
 
         'Dim M_ As String = "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett WHERE  rKey= '" & RegKey &

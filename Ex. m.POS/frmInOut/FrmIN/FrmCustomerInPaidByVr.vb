@@ -54,7 +54,7 @@ Public Class FrmCustomerInPaidByVr
             '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
             Dim Vno As String = ConvertandSplit(DGVVr.CurrentRow.Cells(2).Value.ToString)
             'Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & Vno & "/" & CAID_)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & Vno & "/" & CAID_)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_)
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
                 Exit Sub
@@ -145,7 +145,7 @@ Public Class FrmCustomerInPaidByVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
             Dim Vno As String = ConvertandSplit(DGVVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & Vno & "/" & CAID_)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_)
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
                 Exit Sub
@@ -168,7 +168,7 @@ Public Class FrmCustomerInPaidByVr
                     .DAID.Text = DGVVr.CurrentRow.Cells(12).Value.ToString
                     .DmAID.Text = DGVVr.CurrentRow.Cells(13).Value.ToString
                     .txtDName.Text = Deli
-                    Dim Name_ As String = GetDataFromApi("http://" & ApiUrl & "/api/Cash/EditByVr_Name/" & RegKey & "/" & CAID_)
+                    Dim Name_ As String = GetDataFromApi("http://" & ApiUrl & "/api/Cash/EditByVr_Name/" & DbName & "/" & RegKey & "/" & CAID_)
                     'Dim Name_ As String = GetID_to_String("Select Top(1) CName from TblCProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
                     If Name_ <> "" Then
                         .txtCName.Text = Name_
@@ -323,7 +323,7 @@ Public Class FrmCustomerInPaidByVr
             'Dim stde As String = ConvertandSplit(sdt)
             'Dim etde As String = ConvertandSplit(edt)
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchercusp/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & sdt & "/" & edt & "/" & findtype & "/" & findString_Deli)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchercusp/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & sdt & "/" & edt & "/" & findtype & "/" & findString_Deli)
 
             'Dim A0 As String = "(Select Top(1) D.DName from TblDProfile As D where D.AID = S.DliAID and rKey = '" & RegKey & "') As DName,"
             'Dim A1 As String = "(Select Top(1) D.IDate from TblSale As D where D.VNo = S.VNo and D.CID = S.CID) As IDate,"

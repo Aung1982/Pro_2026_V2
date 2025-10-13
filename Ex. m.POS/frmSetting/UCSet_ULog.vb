@@ -99,7 +99,7 @@ Public Class UCSet_ULog
             If CboAction.Text <> "" Then oaction = CboAction.Text
 
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadLog/" & oaction & "/" & SDate & "/" & EDate & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadLog/" & DbName & "/" & oaction & "/" & SDate & "/" & EDate & "/" & RegKey)
 
             With Dgv_Log
                 .DataSource = Nothing
@@ -152,7 +152,7 @@ Public Class UCSet_ULog
 
 
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadServerFee/" & SDate & "/" & EDate & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadServerFee/" & DbName & "/" & SDate & "/" & EDate & "/" & RegKey)
             With Dgv_Topup
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -175,7 +175,7 @@ Public Class UCSet_ULog
                     dt.Rows.Add(R)
 
                     'Dim Topup As Double = GetString_to_Double("Select (Sum(InAmt) - Sum(OutAmt)) As Blc from TblTopup Where rKey = '" & RegKey & "' Group By rKey")
-                    Dim Topup As Double = GetDataFromApi("http://" & ApiUrl & "/api/Setting/Topup_Amount/" & RegKey)
+                    Dim Topup As Double = GetDataFromApi("http://" & ApiUrl & "/api/Setting/Topup_Amount/" & DbName & "/" & RegKey)
 
 
                     Dim R1 As DataRow = dt.NewRow

@@ -257,7 +257,7 @@ Public Class UCStockBalance
         strBlcSerch = If(String.IsNullOrWhiteSpace(strBlcSerch), "NULL", strBlcSerch)
         strBlcStore = If(String.IsNullOrWhiteSpace(strBlcStore), "NULL", strBlcStore)
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockBalance/" & RegKey & "/" & LoginStore & "/" & strBlcType & "/" & dts & "/" & dte & "/" & strBlcSerch & "/" & strBlcStore)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockBalance/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & strBlcType & "/" & dts & "/" & dte & "/" & strBlcSerch & "/" & strBlcStore)
 
         Try
 
@@ -575,7 +575,7 @@ Public Class UCStockBalance
     Public Sub SearchStkAdj()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdj/" & RegKey & "/" & LoginStore & "/" & cboDoType.Text & "/" & CboSerch.Text)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdj/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & cboDoType.Text & "/" & CboSerch.Text)
             With Dgv_StkAdj
                 .DataSource = Nothing
                 'If ds.Tables("E").Rows().Count > 0 Then

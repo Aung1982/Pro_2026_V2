@@ -118,6 +118,7 @@ Public Class FrmSupplierPaidByVr
                     FrmSupplierOutPaidByVr.PaidByVoucher(dte1, dte2, caid_, "")
 
                 End If
+                MsgBox(responseDictnew("message").ToString)
                 Me.Close()
 
                 '     M_ = M_ & "INSERT INTO TblBalance (VNo," & cb & ",DisAmt,SAID,Abt,Remark,Store,rKey,sTime,bankName,CashAccount,Type) values (" &
@@ -222,7 +223,7 @@ Public Class FrmSupplierPaidByVr
     End Sub
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboBankName.DataSource = CashAccount_Table
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"

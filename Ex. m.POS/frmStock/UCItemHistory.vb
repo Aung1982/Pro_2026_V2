@@ -422,7 +422,7 @@ Public Class UCItemHistory
             Dim dte As String = txtEDate.Text.Replace("/", "^")
 
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/RptConv/" & RegKey & "/" & dts & "/" & dte & "/" & store)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/RptConv/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & store)
             BuildTreeGrid(dt)
 
             Dgv_Conv.DefaultCellStyle.WrapMode = DataGridViewTriState.True
@@ -838,7 +838,7 @@ Public Class UCItemHistory
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/IMEI_History/" & RegKey & "/" & st_ & "/" & bc_)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/IMEI_History/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
             Dgv_IMEI.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -889,7 +889,7 @@ Public Class UCItemHistory
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockHistory/" & RegKey & "/" & st_ & "/" & bc_)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockHistory/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Qy, conn)
@@ -922,7 +922,7 @@ Public Class UCItemHistory
 
                     'Dim rQty As Double = GetString_to_Double(stQy)
 
-                    Dim rQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Stock/StockHistoryGetQty/" & RegKey & "/" & st_ & "/" & bc_)
+                    Dim rQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Stock/StockHistoryGetQty/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
                     Dgv_history.Rows.Add()
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(2).Value = "ဆိုင်လက်ကျန်"
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Value = rQty
@@ -1155,7 +1155,7 @@ Public Class UCItemHistory
             Dim dts As String = txtSDate.Text.Replace("/", "^")
             Dim dte As String = txtEDate.Text.Replace("/", "^")
             Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdjHistory/" & RegKey & "/" & dts & "/" & dte & "/" & cboDoType.Text & "/" & CboSerch.Text)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdjHistory/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & cboDoType.Text & "/" & CboSerch.Text)
 
 
             With Dgv_RptStkAdj

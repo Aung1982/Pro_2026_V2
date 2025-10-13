@@ -35,7 +35,7 @@ Public Class FrmOtherOut
         'cboCashBank.DataSource = bTable
         'cboCashBank.DisplayMember = "Account"
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 
@@ -163,7 +163,7 @@ Public Class FrmOtherOut
             '    da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd") '
             Dim st As String = ConvertandSplit(GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -386,7 +386,7 @@ Public Class FrmOtherOut
         'Dim Q As String = "(Select Sum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
         'Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
         'Dim Amt As Double = GetString_to_Double(qry)
-        Dim Amt As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & RegKey & "/" & OAID)
+        Dim Amt As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
         If Amt > 0 Then
             txtAmtIn.Text = Tp(Amt)
             Label6.Text = "စုစုပေါင်းရရန်ကျန်"

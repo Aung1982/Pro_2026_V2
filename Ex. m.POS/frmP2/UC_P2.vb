@@ -113,7 +113,7 @@ Public Class UC_P2
     Public Sub LoadIni()
 
         If isAppInRealWorkflow = False Then
-            Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & RegKey)
+            Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
             If ARW = 0 Then isAppInRealWorkflow = True
         End If
 
@@ -317,7 +317,7 @@ Public Class UC_P2
             'u2Qty
             'Dim SecondUnit As Double = GetString_to_Double("Select Top(1) u2Qty From TblSaleUnit Where rKey = '" & RegKey & "' and sUName = N'" & suName & "'")
             'Unit သည် တစ်ခုဝင် တစ်ခုထွက် ဖြစ်ရမည်
-            Dim SecondUnit As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ImeiClick/" & RegKey & "/" & suName)
+            Dim SecondUnit As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ImeiClick/" & DbName & "/" & RegKey & "/" & suName)
             If SecondUnit > 0 Then
                 MsgBox("IMEI အသုံးပြုရာတွင် အရောင်း Unit ကို  ၁ ခု ဝင် ၁ ထွက် Unit ကို အသုံးပြုရမည်")
             Else
@@ -771,7 +771,7 @@ Public Class UC_P2
     Private Function Chk_MMKCur() As Boolean
         'Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
         'Dim ChkAID As Integer = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
-        Dim ChkAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & txtBCode.Text & "/" & LoginStore)
+        Dim ChkAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & DbName & "/" & txtBCode.Text & "/" & LoginStore)
 
         If ChkAID > 0 Then
             Return False
@@ -797,7 +797,7 @@ Public Class UC_P2
         End If
         Dim SID_ As Integer = ChangeNumber(CustID)
         'Dim VrAID As Integer = GetString_to_ID("Select Top(1) AVrID  From  TblPurchase Where rKey = '" & RegKey & "' Order By AID DESC")
-        Dim VrAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/VrAID/" & RegKey)
+        Dim VrAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/VrAID/" & DbName & "/" & RegKey)
         Dim VID As String = "p." & CaNo & "." & VrAID + 1 & Now.Year & Now.Day & Now.Minute & Now.Second
         'Dim M_ As String = ""
         'For i As Integer = 0 To dt_Src.Rows.Count - 1
@@ -920,7 +920,7 @@ Public Class UC_P2
         'da.Fill(ds, "E")
         Dim dt As DataTable
         Dim Vno As String = ConvertandSplit(val)
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallSaveDraft/" & RegKey & "/" & Vno)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For j As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(j)
@@ -937,7 +937,7 @@ Public Class UC_P2
                              .Item("BrdnName").ToString, .Item("IMEI_List").ToString, .Item("isIMEI"), .Item("isFOC")})
                 End With
             Next
-            Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & RegKey & "/" & val)
+            Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & val)
             'If CreateTBL("Delete From TblPSaveDraft Where rKey = '" & RegKey & "' and VrNo = '" & val & "'") = False Then
             If std = False Then
                 MsgBox("Delete Draft Error!")
@@ -950,7 +950,7 @@ Public Class UC_P2
                 CustID = d_cid
                 'ConsigID = GetString_to_ID("SELECT isConsign FROM TblPSaveDraft As S Where S.rKey = '" & RegKey & "' and VrNo = '" & val & "' and SID = '" & d_cid & "'")
                 Dim Vrno As String = ConvertandSplit(val)
-                ConsigID = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ReturnCallSaveDraftInt/" & RegKey & "/" & Vrno & "/" & d_cid)
+                ConsigID = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ReturnCallSaveDraftInt/" & DbName & "/" & RegKey & "/" & Vrno & "/" & d_cid)
                 lbl_CustomerName.Text = GetID_to_String_off("Select SName From TblSProfile Where AID = '" & CustID & "' LIMIT 1")
                 Btn_New.BackgroundImage = My.Resources.added_customer ' img_Sale_CAdd
             Else
@@ -1249,7 +1249,7 @@ Public Class UC_P2
                     If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
 
                     'txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                    txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency)), 2).ToString()
+                    txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency)), 2).ToString()
 
                     'Else
                     '    txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
@@ -1492,7 +1492,7 @@ Public Class UC_P2
         Try
             'Dim a As String = "Select Top(1) AVrID,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblPurchase  Where rKey = '" & RegKey & "' Order By AID DESC"
             'Dim get2() As String = GetString_to_2Val(a)
-            Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Purchase/GetVrNo/" & RegKey)
+            Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Purchase/GetVrNo/" & DbName & "/" & RegKey)
             StVr = ChangeNumber(get2(0)) + 1
             LoginDate = get2(1)
         Catch ex As Exception

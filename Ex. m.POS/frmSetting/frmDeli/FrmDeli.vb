@@ -59,7 +59,7 @@ Public Class FrmDeli
                 'da = New SqlDataAdapter("Select Top(1) AID,DAID,IDNo,MName,PhNo,Town From TblDMenProfile As S Where AID = N'" &
                 '                        DgvMen.CurrentRow.Cells(5).Value & "'", conn)
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_DMen/" & DgvMen.CurrentRow.Cells(5).Value)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_DMen/" & DbName & "/" & DgvMen.CurrentRow.Cells(5).Value)
                 'da.Fill(ds, "E")
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Text = dt.Rows(0).Item("MName").ToString
@@ -144,7 +144,7 @@ Public Class FrmDeli
                 'da.Fill(ds, "E")
 
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DgvDeli.CurrentRow.Cells(6).Value)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value)
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Text = dt.Rows(0).Item("DName").ToString
                     .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -333,7 +333,7 @@ Public Class FrmDeli
             'da = New SqlDataAdapter(Sq, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeli/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeli/" & DbName & "/" & RegKey)
             With DgvDeli
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -364,7 +364,7 @@ Public Class FrmDeli
             'da = New SqlDataAdapter(Sq, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeliMen/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeliMen/" & DbName & "/" & RegKey)
             With DgvMen
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

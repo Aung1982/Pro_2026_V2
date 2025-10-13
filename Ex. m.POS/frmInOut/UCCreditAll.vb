@@ -143,7 +143,7 @@ Public Class UCCreditAll
             '    da.Fill(ds, "E")
             '    dt = ds.Tables("E")
 
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/FindByDueDate/" & RegKey & "/" & pAID)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/FindByDueDate/" & DbName & "/" & DbName & "/" & RegKey & "/" & pAID)
 
 
             With DGV_DueDate
@@ -227,7 +227,7 @@ Public Class UCCreditAll
         'End Select
         Dim stDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CustDeli_ByOne/" & pAID & "/" & stDate & "/" & edDate & "/" & RegKey & "/" & cboRptType.Text)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CustDeli_ByOne/" & DbName & "/" & pAID & "/" & stDate & "/" & edDate & "/" & RegKey & "/" & cboRptType.Text)
 
         Try
             Select Case cboRptType.Text
@@ -420,7 +420,7 @@ Public Class UCCreditAll
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllCust/" & isAllFilter & "/" & cboSearchType.Text & "/" & SrType & "/" & cboRptType.Text & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllCust/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text & "/" & SrType & "/" & cboRptType.Text & "/" & RegKey)
             With DGV_Cust
                 .Visible = True
                 Dgv_ByOne.Visible = False
@@ -494,7 +494,7 @@ Public Class UCCreditAll
             Dim FindBySelect As String = "All"
             If txtFindBySelect.Text <> "" Then FindBySelect = txtFindBySelect.Text
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllSup/" & isAllFilter & "/" & cboSearchType.Text & "/" & FindBySelect & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllSup/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text & "/" & FindBySelect & "/" & RegKey)
             '            '            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,(S.Town + ', ' + S.Division) as TwnDivi,
             '            '    ISNULL(P.PAmt, 0) + S.OAmt - ISNULL(B.BAmt, 0) AS Blc,ISNULL(P.FAmt, 0) + S.FAmt - ISNULL(B.BAmtC, 0) AS Blc2 FROM TblSProfile AS S
             '            'LEFT JOIN (SELECT SID, SUM(Price * Qty) AS PAmt, SUM(FPrice * Qty) AS FAmt  FROM TblPurchase  GROUP BY SID) AS P ON P.SID = S.AID

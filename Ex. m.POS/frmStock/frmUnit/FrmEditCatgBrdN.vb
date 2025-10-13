@@ -72,7 +72,7 @@ Public Class FrmEditCatgBrdN
             'da.Fill(ds, "E")
 
             'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & v1)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & v1)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1)
             With DgvEdit
                 .Rows.Clear()
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

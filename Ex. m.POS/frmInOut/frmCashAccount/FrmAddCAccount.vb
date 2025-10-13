@@ -134,7 +134,7 @@ Public Class FrmAddCAccount
             '            da = New SqlDataAdapter(Optmz, conn)
             '            da.Fill(ds, "A")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_BankAmount/" & RegKey & "/" & ca)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_BankAmount/" & DbName & "/" & RegKey & "/" & ca)
 
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -183,7 +183,7 @@ Public Class FrmAddCAccount
             'da.Fill(ds, "A")
             'If ds.Tables("A").Rows().Count > 0 Then
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CashAmount/" & RegKey & "/" & ca)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CashAmount/" & DbName & "/" & RegKey & "/" & ca)
 
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
