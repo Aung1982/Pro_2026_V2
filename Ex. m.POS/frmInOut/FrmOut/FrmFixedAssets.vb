@@ -263,7 +263,7 @@ Public Class FrmFixedAssets
         'End If
 
         Dim PerMonth As Integer = ChangeNumber(txtFixedMonth.Text)
-        If Amt <= 0 Then
+        If PerMonth <= 0 Then
             MsgBox("ငွေ Amount မှားနေသည်။")
             Exit Sub
         End If
@@ -409,10 +409,10 @@ Public Class FrmFixedAssets
         Dim Amt As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
         If Amt > 0 Then
             txtAmtIn.Text = Tp(Amt)
-            Label6.Text = "စုစုပေါင်းရရန်ကျန်"
+            Label9.Text = "စုစုပေါင်းရရန်ကျန်"
         Else
             txtAmtIn.Text = Tp((-1) * Amt)
-            Label6.Text = "စုစုပေါင်းပေးရန်ကျန်"
+            Label9.Text = "စုစုပေါင်းပေးရန်ကျန်"
         End If
     End Sub
 End Class

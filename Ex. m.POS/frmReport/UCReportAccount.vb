@@ -369,7 +369,7 @@ Public Class UCReportAccount
                         Dim EdMMonth As String = ConvertandSplit(edMth_m.ToString("yyyy-MM-dd"))
                         Dim st As String = "Nothing"
                         If cboStore.Text <> "" Then st = cboStore.Text
-                        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/PictureBox4_Click/" & DbName & "/" & cboStore.Text & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
+                        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/PictureBox4_Click/" & DbName & "/" & st & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
                         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                             For i As Integer = 0 To dt.Rows().Count - 1
                                 With dt.Rows(i)
