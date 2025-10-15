@@ -49,7 +49,6 @@ Public Class frmSupplierSub
             jsonObjectnew("PAmt") = PAmt.ToString
             jsonObjectnew("YAmt") = YAmt.ToString
             jsonObjectnew("cboDivision") = cboDivision.Text
-            jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Add_SupplierSub", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
@@ -57,16 +56,20 @@ Public Class frmSupplierSub
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If aid_ = 0 Then
                         Get_SupplierCloudToOff()
+                        SendNoti("Supplier", "")
                         'Dim cAID As Integer = GetString_to_ID_off("Select  AID from TblSProfile Where SName = '" & txtName.Text & "' LIMIT 1")
                         'If cAID = 0 Then
                         '    sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblSProfile (SName,PhNo,Address,Town,Division,isConsign) values ('" &
                         '    txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & cboTown.Text & "','" &
                         '     cboDivision.Text & "','" & isConsig & "');"
                         'End If
+                    Else
+                        If sqLiteUpdate <> "" Then
+                            CreateTBL_Off(sqLiteUpdate)
+                            SendNoti("", sqLiteUpdate)
+                        End If
                     End If
-                    If sqLiteUpdate <> "" Then
-                        CreateTBL_Off(sqLiteUpdate)
-                    End If
+
                 End If
                 MsgBox(responseDictnew("message").ToString)
                 Me.Close()

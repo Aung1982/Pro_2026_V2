@@ -74,13 +74,14 @@ Public Class FrmUpdateCatgBrdName
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("Std") = Std
-        jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
+
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/doStore_UpdateCatgBdrName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 If Sq_Lite <> "" Then
                     CreateTBL_Off(Sq_Lite)
+                    SendNoti("", Sq_Lite)
                 End If
                 txtName.Text = ""
                 FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)
@@ -90,8 +91,6 @@ Public Class FrmUpdateCatgBrdName
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-
-
 
         'If AID.Text = "" Then
         '    TblName = TblName & "IF NOT EXISTS (SELECT Top(1) Catg FROM TblCatg"

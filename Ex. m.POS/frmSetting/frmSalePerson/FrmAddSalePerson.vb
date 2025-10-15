@@ -19,25 +19,27 @@ Public Class FrmAddSalePerson
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("txtOrgName") = txtOrgName.Text
-            jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/SalePerson_Add", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If AID.Text = "" Then
                         Get_StaffName()
+                        SendNoti("StaffName", "")
                         'Dim cAID As Integer = GetString_to_ID_off("Select  AID From TblDProfile Where DName = '" & txtName.Text & "' LIMT 1")
                         'If cAID = 0 Then
                         '    sqLiteUpdate = sqLiteUpdate & " INSERT INTO TblDProfile (DName,PhNo,Address,OAmt,Town) ('" &
                         '       txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & bAmt & "','" & txtTown.Text & "');"
                         'End If
+                    Else
+                        If sqLiteUpdate <> "" Then
+                            CreateTBL_Off(sqLiteUpdate)
+                            SendNoti("", sqLiteUpdate)
+                        End If
                     End If
 
-                    If sqLiteUpdate <> "" Then
-                        CreateTBL_Off(sqLiteUpdate)
-                    End If
+
                 End If
                 MsgBox(responseDictnew("message").ToString)
                 FrmSalePerson.loadDGV()

@@ -23,18 +23,51 @@ Module Mod_Noti
         AddHandler connNoti.Reconnected, AddressOf OnReconnected
 
         ' 💡 Receive messages from server
-        connNoti.On(Of String, String, String)("ReceiveMessage",
-            Sub(RegKey_, LoginAc, message)
+        connNoti.On(Of String, String, String, String)("ReceiveMessage",
+            Sub(RegKey_, LoginAc, message, title)
                 ' Thread-safe UI update or global function call
                 If RegKey = RegKey_ AndAlso LoginAc <> RegAcNo Then
+                    RcvMsgAction(title, message)
                     'If message <> "" Then CreateTBL_OffNonRtn(message)
                     'MsgBox("📩 Message from " & LoginAc & "-> " & message)
-                    Show_Alert("📩 Message from " & LoginAc, message)
+                    'Show_Alert("📩 Message from " & LoginAc, message)
                 End If
             End Sub)
-
         Await StartConn()
     End Function
+    Public Sub RcvMsgAction(ByVal Title As String, ByVal msg As String)
+        Select Case Title
+            Case ""
+                If msg <> "" Then CreateTBL_OffNonRtn(msg) 'Android တွင် သတိထားရန်  String[] queries = qry.split(";");
+            '    For (String query : queries) {
+            '    db.execSQL(query);
+            '} 
+            Case "Customer"
+                Get_Customer()
+            Case "Supplier"
+                Get_SupplierCloudToOff()
+            Case "Deli"
+                Get_Deli()
+            Case "DeliMen"
+                Get_DeliMen()
+            Case "Other"
+                Get_OtherName()
+            Case "StaffName"
+                Get_StaffName()
+            Case "Store"
+                If msg <> "" Then
+                    CreateTBL_OffNonRtn(msg)
+                    AllStoreLoad()
+                End If
+        End Select
+    End Sub
+    Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)
+        If connNoti.State = HubConnectionState.Connected Then
+            Await connNoti.InvokeCoreAsync("SendMessage", New Object() {RegKey, RegAcNo, msg, title})
+        Else
+            MsgBox("Not connected!")
+        End If
+    End Sub
     'If connNoti.State = HubConnectionState.Connected Then
     '            Await connNoti.InvokeCoreAsync("SendMessage", New Object() {rKey, RegNo, txtSend.Text})
     '        Else
@@ -49,11 +82,30 @@ Module Mod_Noti
             If con_off.State = ConnectionState.Open Then con_off.Close()
             Return True
         Catch ex As Exception
-            'MsgBox("SqLite Er. " & ex.Message)
+            MsgBox("SqLite Er. " & ex.Message)
             If con_off.State = ConnectionState.Open Then con_off.Close()
             Return False
         End Try
+
+        'Try
+        '    If con_off.State = ConnectionState.Closed Then con_off.Open()
+        '    Dim queries() As String = v1.Split("«"c)
+        '    For Each query As String In queries
+        '        Dim sql As String = query.Trim()
+        '        If sql <> "" Then
+        '            Using cmd As New SQLiteCommand(sql, con_off)
+        '                cmd.ExecuteNonQuery()
+        '            End Using
+        '        End If
+        '    Next
+        '    Return True
+        'Catch ex As Exception
+        '    Return False
+        'Finally
+        '    If con_off.State = ConnectionState.Open Then con_off.Close()
+        'End Try
     End Function
+
     Private Async Function StartConn() As Task
         Try
             Await connNoti.StartAsync()

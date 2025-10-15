@@ -51,26 +51,25 @@ Public Class FrmAddCustomer
             jsonObjectnew("cboDivision") = cboDivision.Text
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
-            jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
-
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Save_Customer", jsonToSendnew)
-
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If AID.Text = "" Then
                         Get_Customer()
+                        SendNoti("Customer", "")
                         'Dim cAID As Integer = GetString_to_ID_off("Select AID from TblCProfile Where CName = '" & txtName.Text & "' LIMIT 1")
                         'If cAID = 0 Then
                         '    sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblCProfile (CName,PhNo,Address,OAmt,limitAmt,Town) values ('" &
                         '    txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & SvAmt & "','" &
                         '    ChangeNumber(txtLAmt.Text) & "','" & cboTown.Text & "');"
                         'End If
-                    End If
-                    If sqLiteUpdate <> "" Then
-                        CreateTBL_Off(sqLiteUpdate)
+                    Else
+                        If sqLiteUpdate <> "" Then
+                            CreateTBL_Off(sqLiteUpdate)
+                            SendNoti("", sqLiteUpdate)
+                        End If
                     End If
                 End If
                 MsgBox(responseDictnew("message").ToString)

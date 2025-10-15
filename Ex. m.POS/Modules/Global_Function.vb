@@ -222,7 +222,7 @@ Module Global_Function
     Public x_RptPrinter As String = ""
     Public isStockAdjFinish As Boolean
     Public CashAccount_Table As DataTable
-    Public Oth_AccountNo_List As String = ""
+    'Public Oth_AccountNo_List As String = ""
     Public isAppInRealWorkflow As Boolean
     Public ApiUrl As String = ""
     Public Function UnUsedRemove(ByVal str As String)

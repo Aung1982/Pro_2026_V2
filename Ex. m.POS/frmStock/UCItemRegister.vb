@@ -729,7 +729,7 @@ Public Class UCItemRegister
         jsonObject("cboSUnit") = cboSUnit.Text
         jsonObject("cboSubCatg") = cboSubCatg.Text
         jsonObject("cboBrdName") = cboBrdName.Text
-        jsonObject("Oth_AccountNo_List") = Oth_AccountNo_List
+
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdItem", jsonToSend)
@@ -737,7 +737,6 @@ Public Class UCItemRegister
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
                 Dim ExcuteSLite As String = responseDict("sliite").ToString
-
                 Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
                     ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "');"
@@ -759,6 +758,7 @@ Public Class UCItemRegister
 
                 If ExcuteSLite <> "" Then
                     CreateTBL_Off(ExcuteSLite)
+                    SendNoti("", ExcuteSLite)
                 End If
 
                 If ExcuteSLite <> "" Then
@@ -907,11 +907,9 @@ Public Class UCItemRegister
         jsonObject("cboSUnit") = cboSUnit.Text
         jsonObject("cboSubCatg") = cboSubCatg.Text
         jsonObject("cboBrdName") = cboBrdName.Text
-        jsonObject("Oth_AccountNo_List") = Oth_AccountNo_List
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/SaveItem", jsonToSend)
-
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
                 Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where Barcode = '" & txtBarcode.Text &
@@ -948,6 +946,7 @@ Public Class UCItemRegister
 
                 If ExcuteSLite <> "" Then
                     CreateTBL_Off(ExcuteSLite)
+                    SendNoti("", ExcuteSLite)
                 End If
                 Add_Dgv()
                 If ExcuteSLite <> "" Then

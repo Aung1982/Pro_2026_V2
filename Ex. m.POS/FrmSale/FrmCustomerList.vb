@@ -188,14 +188,13 @@ Public Class FrmCustomerList
 
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
-
                 jsonObjectnew("RegKey") = RegKey
-
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                     End If
                     MsgBox(responseDictnew("message").ToString)
 

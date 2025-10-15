@@ -45,7 +45,6 @@ Public Class FrmAddDeliMen
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("txtTown") = txtTown.Text
-            jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Deli_Add", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
@@ -53,15 +52,17 @@ Public Class FrmAddDeliMen
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If AID.Text = "" Then
                         Get_DeliMen()
+                        SendNoti("DeliMen", "")
                         'Dim cAID As Integer = GetString_to_ID_off("Select  AID From TblDMenProfile Where MName = '" & txtName.Text & "' LIMT 1")
                         'If cAID = 0 Then
                         '    sqLiteUpdate = sqLiteUpdate & "INSERT INTO TblDMenProfile (IDNo,MName,PhNo,Town,DAID) Values ('" &
                         '       txtIDNo.Text & "','" & txtName.Text & "','" & txtPhNo.Text & "','" & txtTown.Text & "','" & DAID.Text & "');"
                         'End If
-                    End If
-
-                    If sqLiteUpdate <> "" Then
-                        CreateTBL_Off(sqLiteUpdate)
+                    Else
+                        If sqLiteUpdate <> "" Then
+                            CreateTBL_Off(sqLiteUpdate)
+                            SendNoti("", sqLiteUpdate)
+                        End If
                     End If
                 End If
                 MsgBox(responseDictnew("message").ToString)

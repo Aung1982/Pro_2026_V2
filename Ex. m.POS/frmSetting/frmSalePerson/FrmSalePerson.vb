@@ -60,12 +60,12 @@ Public Class FrmSalePerson
                 jsonObjectnew("RegKey") = RegKey
                 jsonObjectnew("Staff") = DgvEdit.CurrentRow.Cells(0).Value.ToString
                 jsonObjectnew("AID") = DgvEdit.CurrentRow.Cells(1).Value.ToString
-                jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Staff", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblStaff Where Staff = '" & DgvEdit.CurrentRow.Cells(0).Value & "';")
+                        SendNoti("", "Delete from TblStaff Where Staff = '" & DgvEdit.CurrentRow.Cells(0).Value & "';")
                         DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)

@@ -92,42 +92,38 @@ Public Class FrmDeli
                 jsonObjectnew("RegKey") = RegKey
                 jsonObjectnew("title") = DgvMen.CurrentRow.Cells(2).Value
                 jsonObjectnew("AID") = DgvMen.CurrentRow.Cells(5).Value
-                jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_DMen", jsonToSendnew)
-
                 If responseDictnew.ContainsKey("message") Then
-
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';")
+                        SendNoti("", "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';")
                         DgvMen.Rows.Remove(DgvMen.CurrentRow)
-
                     End If
                     MsgBox(responseDictnew("message").ToString)
-
                 End If
-                'Dim log_ As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Delivery Men',N'" &
-                '   RegAcNo & "','" & RegKey & "',N'အမည်၊ " & DgvMen.CurrentRow.Cells(2).Value & "');"
-
-                'log_ = log_ & SqLiteUpdateStock("Customer©" & "Delete from TblDMenProfile Where AID = '" &
-                '                                DgvMen.CurrentRow.Cells(5).Value & "';", "TblStockUpd")
-
-                ''Dim Del As String = "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';"
-                'Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
-
-                'If CreateTBL("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "' and rKey = '" & RegKey & "';" & log_) Then
-                '    CreateTBL_Off("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';")
-                '    DgvMen.Rows.Remove(DgvMen.CurrentRow)
-                '    MsgBox("Complete!")
-                'End If
-
             End If
-
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
 
     End Sub
+    'Dim log_ As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Delivery Men',N'" &
+    '   RegAcNo & "','" & RegKey & "',N'အမည်၊ " & DgvMen.CurrentRow.Cells(2).Value & "');"
+
+    'log_ = log_ & SqLiteUpdateStock("Customer©" & "Delete from TblDMenProfile Where AID = '" &
+    '                                DgvMen.CurrentRow.Cells(5).Value & "';", "TblStockUpd")
+
+    ''Dim Del As String = "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';"
+    'Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
+
+    'If CreateTBL("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "' and rKey = '" & RegKey & "';" & log_) Then
+    '    CreateTBL_Off("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';")
+    '    DgvMen.Rows.Remove(DgvMen.CurrentRow)
+    '    MsgBox("Complete!")
+    'End If
+
+
     Private Sub Edit_Profile()
         MenuStrip1.Hide()
         If Intr_Condi = False Then

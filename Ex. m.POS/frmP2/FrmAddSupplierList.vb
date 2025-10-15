@@ -190,17 +190,15 @@ Public Class FrmAddSupplierList
         Try
             Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
-
                 jsonObjectnew("RegKey") = RegKey
-
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Del_Profile_Supplier", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                         DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)
@@ -210,7 +208,6 @@ Public Class FrmAddSupplierList
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-
 
     '    Dim Q1 As String = "(((Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.OAmt) "
     '    Q1 = Q1 & " - (Select Sum(OutAmt + DisAmt) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
@@ -229,8 +226,6 @@ Public Class FrmAddSupplierList
     '    Else
     '        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") || (" & Amt_(1) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
     '    End If
-
-
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub

@@ -186,36 +186,34 @@ Public Class FrmOtherUserList
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
                 jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("Oth_AccountNo_List") = Oth_AccountNo_List
+
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                     End If
                     MsgBox(responseDictnew("message").ToString)
-
-
                 End If
-                '    Dim Q As String = "(Select Sum((InAmt  + InAmt_b) - (OutAmt + OutAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
-                '    Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-                '    Dim Amt As Double = GetString_to_Double(qry)
-                '    If Amt = 0 Then
-                '        If CreateTBL("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-                '            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
-                '            CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                '            MsgBox("Complete!")
-                '        End If
-                '    Else
-                '        MsgBox("ငွေလက်ကျန် (" & Amt & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-                '    End If
             End If
-
         Catch ex As Exception
 
         End Try
-
     End Sub
+    '    Dim Q As String = "(Select Sum((InAmt  + InAmt_b) - (OutAmt + OutAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
+    '    Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
+    '    Dim Amt As Double = GetString_to_Double(qry)
+    '    If Amt = 0 Then
+    '        If CreateTBL("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
+    '            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
+    '            CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+    '            MsgBox("Complete!")
+    '        End If
+    '    Else
+    '        MsgBox("ငွေလက်ကျန် (" & Amt & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+    '    End If
+
 
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()

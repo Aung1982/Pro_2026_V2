@@ -313,7 +313,6 @@ Public Class FrmConversionItem
         jsonObject("LoginDate") = LoginDate
         jsonObject("PurchasePrice") = txtPurchasePrice.Text
         jsonObject("cStd") = cStd
-        jsonObject("Oth_AccountNo_List") = Oth_AccountNo_List
         Dim orderList As New List(Of Dictionary(Of String, String))()
         For Each row As DataGridViewRow In DGVStock.Rows
             If Not row.IsNewRow Then
@@ -360,6 +359,7 @@ Public Class FrmConversionItem
                 End If
                 If ExcuteSLite <> "" Then
                     CreateTBL_Off(ExcuteSLite)
+                    SendNoti("", ExcuteSLite)
                 End If
 
                 LoadCatg()
