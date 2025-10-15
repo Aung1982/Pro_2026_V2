@@ -148,7 +148,7 @@ Public Class FrmAddSupplierList
                 '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
                 'da.Fill(ds, "E")
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Supplier/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Edit_Profile_Supplier/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString)
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     frmSupplierSub.ChkConsig.Enabled = False
@@ -197,10 +197,11 @@ Public Class FrmAddSupplierList
                 jsonObjectnew("RegKey") = RegKey
 
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile", jsonToSendnew)
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Del_Profile_Supplier", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
@@ -265,7 +266,6 @@ Public Class FrmAddSupplierList
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-
         frmSupplierSub.ChkConsig.Enabled = True
         frmSupplierSub.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")

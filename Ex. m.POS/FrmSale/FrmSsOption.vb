@@ -155,7 +155,6 @@ Public Class FrmSsOption
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         Me.Close()
         FrmAddServices.ShowDialog()
-
     End Sub
 
     Private Sub btnDiscount_Click(sender As Object, e As EventArgs) Handles btnDiscount.Click
@@ -200,10 +199,31 @@ Public Class FrmSsOption
     End Sub
 
     Private Sub FrmSsOption_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
+        Dim def As Integer = 0 '-44
+        If is_Delivery Then
+            '394, 744
+            Me.Height = 744
+            btnDeli.Visible = True
+        Else
+            Me.Height = 700
+            btnDeli.Visible = False
+            def = 44
+        End If
+        btnCrdSale.Location = New Point(1, 220 - def)
+        btnDraft.Location = New Point(1, 264 - def)
+        btnOrder.Location = New Point(1, 308 - def)
+        btnDiscount.Location = New Point(1, 352 - def)
+        btnBank.Location = New Point(1, 396 - def)
+        btnFind.Location = New Point(1, 440 - def)
+        btnTras.Location = New Point(1, 484 - def)
+        btnUsed.Location = New Point(1, 528 - def)
+        btnDmg.Location = New Point(1, 572 - def)
+        btnConv.Location = New Point(1, 616 - def)
+        btnPrint.Location = New Point(1, 660 - def)
+        btnClose.Location = New Point(1, 704 - def)
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnDmg.Click
         With FrmSale_Tran_Usg_Dmg
             .Text = "အပျက်စာရင်းသွင်းရန် "
             .cboToStore.Visible = False
@@ -234,7 +254,7 @@ Public Class FrmSsOption
         UC_Sale.Action_Sale(Keys.F3)
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnOrder.Click
         Me.Close()
         UC_Sale.Action_Sale(Keys.F9)
     End Sub
@@ -244,7 +264,7 @@ Public Class FrmSsOption
         UC_Sale.Action_Sale(Keys.F10)
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnConv.Click
         If UC_Sale.dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
@@ -334,17 +354,17 @@ Public Class FrmSsOption
         '            "','" & RegKey & "','" & Odr & "',N'" & .Item("SubCatg") & "',N'" & .Item("BrdnName") & "');"
     End Sub
 
-    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
+    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles btnDeli.Click
         'If ps_Sale = 0 Then
         '    MsgBox("Not Allowed!")
         '    Me.Close()
         '    Exit Sub
         'End If
         Me.Close()
-        UC_Sale.Action_Sale(Keys.F6)
+        If is_Delivery Then UC_Sale.Action_Sale(Keys.F6)
     End Sub
 
-    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnFind.Click
         Me.Close()
         UC_Sale.Action_Sale(Keys.F3 And Keys.Control)
 

@@ -178,7 +178,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         '        Select Case TOP(200) AID, Store, CashAccount, rKey
         'From TblCashAccount
         If Chk_Db_Off("SELECT Staff FROM TblStaff Limit 1") = False Then
-            If CreateTBL_Off("CREATE TABLE TblStaff (AID INTEGER, Staff TEXT,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
+            If CreateTBL_Off("CREATE TABLE TblStaff (AID INTEGER,Staff TEXT,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
                 MsgBox("Erorr")
                 End
             End If
@@ -244,6 +244,10 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         sf_additionalfile = ""
         'SrvCloud = ""
 
+        bC_LblPWidth = 405
+        bC_NumRwBcode = 3
+        bT_bWidth = 126
+        bT_MxBc = 9
         bC_bWidth = 126
         bC_bHeight = 75
         bC_tMrgn = 15
@@ -252,6 +256,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         bC_vMrgn = 10
         x_ComPort = 8
         x_BuadRate = 9600
+
 
         x_cPort = "COM8"
         x_PrinterName = ""

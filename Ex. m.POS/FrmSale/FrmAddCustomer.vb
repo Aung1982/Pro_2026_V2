@@ -25,7 +25,7 @@ Public Class FrmAddCustomer
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         cboTown.Text = UnUsedRemove(cboTown.Text)
         cboDivision.Text = UnUsedRemove(cboDivision.Text)
-        Dim aid_ As Integer = ChangeNumber(AID.Text)
+        'Dim aid_ As Integer = ChangeNumber(AID.Text)
 
         If txtName.Text <> "" Then
             Dim PAmt As Double = ChangeNumber(txtPayAmt.Text)
@@ -39,11 +39,10 @@ Public Class FrmAddCustomer
             Dim sqLiteUpdate As String = ""
             Dim M_ As String = ""
             Dim jsonObjectnew As New JObject()
-            jsonObjectnew("AID") = aid_ 'AID.Text
+            jsonObjectnew("AID") = AID.Text
             jsonObjectnew("txtName") = txtName.Text
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("txtPhNo") = txtPhNo.Text
-
             jsonObjectnew("txtAddress") = txtAddress.Text
             jsonObjectnew("SvAmt") = SvAmt.ToString
             jsonObjectnew("txtRemark") = txtRemark.Text
@@ -61,13 +60,14 @@ Public Class FrmAddCustomer
 
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
-                    If aid_ = 0 Then
-                        Dim cAID As Integer = GetString_to_ID_off("Select AID from TblCProfile Where CName = '" & txtName.Text & "' LIMIT 1")
-                        If cAID = 0 Then
-                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblCProfile (CName,PhNo,Address,OAmt,limitAmt,Town) values ('" &
-                            txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & SvAmt & "','" &
-                            ChangeNumber(txtLAmt.Text) & "','" & cboTown.Text & "');"
-                        End If
+                    If AID.Text = "" Then
+                        Get_Customer()
+                        'Dim cAID As Integer = GetString_to_ID_off("Select AID from TblCProfile Where CName = '" & txtName.Text & "' LIMIT 1")
+                        'If cAID = 0 Then
+                        '    sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblCProfile (CName,PhNo,Address,OAmt,limitAmt,Town) values ('" &
+                        '    txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & SvAmt & "','" &
+                        '    ChangeNumber(txtLAmt.Text) & "','" & cboTown.Text & "');"
+                        'End If
                     End If
                     If sqLiteUpdate <> "" Then
                         CreateTBL_Off(sqLiteUpdate)

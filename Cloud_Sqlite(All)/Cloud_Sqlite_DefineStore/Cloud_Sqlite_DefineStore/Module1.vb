@@ -8,7 +8,7 @@ Imports System
 Module Module1
     Public wSrvAddress As String
     Public wSrvPassword As String
-    Public wDbName As String
+    'Public wDbName As String
 
     Public RegKey As String
     Public SrvAddress As String

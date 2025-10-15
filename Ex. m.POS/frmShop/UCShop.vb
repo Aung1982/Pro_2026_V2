@@ -372,6 +372,10 @@ Public Class UCShop
             '@@@@@@@@@@@@@@@@@
         End With
     End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        FrmSendNoti.ShowDialog()
+    End Sub
     'Private Sub SetSrtName()
     '    Dim Ins_1 As String = ""
     '    Dim ds As New DataSet

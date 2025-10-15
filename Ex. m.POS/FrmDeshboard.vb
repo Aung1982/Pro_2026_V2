@@ -239,7 +239,7 @@ Public Class FrmDeshboard
 
         End Try
     End Function
-    Private Sub FrmDeshboard_Load(sender As Object, e As EventArgs) Handles Me.Load
+    Private Async Sub FrmDeshboard_LoadAsync(sender As Object, e As EventArgs) Handles Me.Load
         If IsConnectedToInternet() = True Then
             btnConnection.BackgroundImage = My.Resources.connect ' img_cont
         Else
@@ -350,7 +350,9 @@ Public Class FrmDeshboard
             End If
         End If
 
-            Me.Cursor = Cursors.Arrow
+        Await InitSignalR()
+
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles BtnSetting.Click
@@ -673,13 +675,13 @@ Public Class FrmDeshboard
         Catch ex As Exception
         End Try
 
-        If dwn_ = False Then
-            chk_Down = True
-            'btnDownload.BackgroundImage = My.Resources.down_empty
-            If dwn_DefineStore = 2 Then
-                If System.IO.File.Exists(Application.StartupPath & "\DbBackground.exe") Then Process.Start(Application.StartupPath & "\DbBackground.exe", RegAcNo)
-            End If
-        End If
+        'If dwn_ = False Then
+        '    chk_Down = True
+        '    'btnDownload.BackgroundImage = My.Resources.down_empty
+        '    If dwn_DefineStore = 2 Then
+        '        If System.IO.File.Exists(Application.StartupPath & "\DbBackground.exe") Then Process.Start(Application.StartupPath & "\DbBackground.exe", RegAcNo)
+        '    End If
+        'End If
     End Sub
 
     Private Sub btnBonus_Click(sender As Object, e As EventArgs) Handles btnBonus.Click

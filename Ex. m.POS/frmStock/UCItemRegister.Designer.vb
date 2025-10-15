@@ -65,17 +65,17 @@ Partial Class UCItemRegister
         Me.Column6 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.lblSaveUpdate = New System.Windows.Forms.LinkLabel()
         Me.txtAID = New System.Windows.Forms.Label()
         Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
         Me.txtReorder = New System.Windows.Forms.TextBox()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
-        Me.lblCancel = New System.Windows.Forms.LinkLabel()
         Me.chkSaleCury = New System.Windows.Forms.CheckBox()
         Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
         Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
         Me.chkConsig = New System.Windows.Forms.CheckBox()
         Me.LinkLabel4 = New System.Windows.Forms.LinkLabel()
+        Me.lblSaveUpdate = New System.Windows.Forms.LinkLabel()
+        Me.lblCancel = New System.Windows.Forms.LinkLabel()
         CType(Me.DgvColumn, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -278,6 +278,7 @@ Partial Class UCItemRegister
         Me.cboSUnit.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboSUnit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboSUnit.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
+        Me.cboSUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboSUnit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cboSUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSUnit.Location = New System.Drawing.Point(845, 131)
@@ -449,17 +450,6 @@ Partial Class UCItemRegister
         Me.Column9.Name = "Column9"
         Me.Column9.Visible = False
         '
-        'lblSaveUpdate
-        '
-        Me.lblSaveUpdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblSaveUpdate.AutoSize = True
-        Me.lblSaveUpdate.Location = New System.Drawing.Point(1050, 58)
-        Me.lblSaveUpdate.Name = "lblSaveUpdate"
-        Me.lblSaveUpdate.Size = New System.Drawing.Size(34, 21)
-        Me.lblSaveUpdate.TabIndex = 3487
-        Me.lblSaveUpdate.TabStop = True
-        Me.lblSaveUpdate.Text = "Save"
-        '
         'txtAID
         '
         Me.txtAID.AutoSize = True
@@ -505,17 +495,6 @@ Partial Class UCItemRegister
         Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3490
         Me.MenuStrip1.Text = "ကက"
-        '
-        'lblCancel
-        '
-        Me.lblCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblCancel.AutoSize = True
-        Me.lblCancel.Location = New System.Drawing.Point(996, 58)
-        Me.lblCancel.Name = "lblCancel"
-        Me.lblCancel.Size = New System.Drawing.Size(44, 21)
-        Me.lblCancel.TabIndex = 3491
-        Me.lblCancel.TabStop = True
-        Me.lblCancel.Text = "Cancel"
         '
         'chkSaleCury
         '
@@ -571,6 +550,28 @@ Partial Class UCItemRegister
         Me.LinkLabel4.TabStop = True
         Me.LinkLabel4.Text = "Edit Catg / Sub Catg / Brand Name"
         '
+        'lblSaveUpdate
+        '
+        Me.lblSaveUpdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblSaveUpdate.AutoSize = True
+        Me.lblSaveUpdate.Location = New System.Drawing.Point(1050, 58)
+        Me.lblSaveUpdate.Name = "lblSaveUpdate"
+        Me.lblSaveUpdate.Size = New System.Drawing.Size(34, 21)
+        Me.lblSaveUpdate.TabIndex = 3487
+        Me.lblSaveUpdate.TabStop = True
+        Me.lblSaveUpdate.Text = "Save"
+        '
+        'lblCancel
+        '
+        Me.lblCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblCancel.AutoSize = True
+        Me.lblCancel.Location = New System.Drawing.Point(996, 58)
+        Me.lblCancel.Name = "lblCancel"
+        Me.lblCancel.Size = New System.Drawing.Size(44, 21)
+        Me.lblCancel.TabIndex = 3491
+        Me.lblCancel.TabStop = True
+        Me.lblCancel.Text = "Cancel"
+        '
         'UCItemRegister
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -619,12 +620,10 @@ Partial Class UCItemRegister
     Friend WithEvents cboStore As ComboBox
     Friend WithEvents txtStName As TextBox
     Friend WithEvents DgvRow As DataGridView
-    Friend WithEvents lblSaveUpdate As LinkLabel
     Friend WithEvents txtAID As Label
     Friend WithEvents LinkLabel2 As LinkLabel
     Friend WithEvents txtReorder As TextBox
     Friend WithEvents MenuStrip1 As MenuStrip
-    Friend WithEvents lblCancel As LinkLabel
     Friend WithEvents chkSaleCury As CheckBox
     Friend WithEvents LinkLabel1 As LinkLabel
     Friend WithEvents LinkLabel3 As LinkLabel
@@ -655,4 +654,6 @@ Partial Class UCItemRegister
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents LinkLabel4 As LinkLabel
+    Friend WithEvents lblSaveUpdate As LinkLabel
+    Friend WithEvents lblCancel As LinkLabel
 End Class

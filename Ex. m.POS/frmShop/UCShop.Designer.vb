@@ -48,6 +48,7 @@ Partial Class UCShop
         Me.Label3 = New System.Windows.Forms.Label()
         Me.btnStarting = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'lblNotiPlus
@@ -381,11 +382,27 @@ Partial Class UCShop
         Me.Button3.Text = "OK"
         Me.Button3.UseVisualStyleBackColor = True
         '
+        'Button1
+        '
+        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.White
+        Me.Button1.Location = New System.Drawing.Point(29, 169)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(139, 43)
+        Me.Button1.TabIndex = 3419
+        Me.Button1.Text = "Noti Test"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
         'UCShop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.btnStarting)
         Me.Controls.Add(Me.txtOpAmtB)
         Me.Controls.Add(Me.Label3)
@@ -445,4 +462,5 @@ Partial Class UCShop
     Friend WithEvents txtOpAmtB As TextBox
     Friend WithEvents Label3 As Label
     Friend WithEvents btnStarting As Button
+    Friend WithEvents Button1 As Button
 End Class

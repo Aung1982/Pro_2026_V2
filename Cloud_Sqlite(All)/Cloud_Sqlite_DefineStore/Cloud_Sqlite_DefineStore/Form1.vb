@@ -15,7 +15,7 @@ Public Class Form1
         SrvIPAddress = SrvAddress.Replace("-", ".")
         wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
         'wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
-        wDbName = KeyHide(DbName).Replace("/", "£")
+        'wDbName = KeyHide(DbName).Replace("/", "£")
 
         'Dim SrvC As String = "DATA SOURCE=" & SrvAddress & ",1433;Initial Catalog = " & DbName & ";User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=True;"
         'Dim SConn As New SqlConnection(SrvC)
@@ -25,7 +25,7 @@ Public Class Form1
         Try
             'Dim qySql As String = " and Store = N'" & tp & "'"
             'rCount = GetString_to_IDConn("Select Count(AID) From TblStock Where rKey = '" & RegKey & "'" + qySql, SConn)
-            rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & RegKey & "/" & tp)
+            rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & DbName & "/" & RegKey & "/" & tp)
             iniLoad = True
         Catch ex As Exception
             iniLoad = False
@@ -35,7 +35,7 @@ Public Class Form1
             Try
                 'Dim qySql As String = " and Store = N'" & tp & "'"
                 'rCount = GetString_to_IDConn("Select Count(AID) From TblStock Where rKey = '" & RegKey & "'" + qySql, SConn)
-                rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & RegKey & "/" & tp)
+                rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & DbName & "/" & RegKey & "/" & tp)
             Catch ex As Exception
             End Try
         End If
@@ -78,7 +78,7 @@ Public Class Form1
         End If
         Try
             'Dim dt As DataTable = sp_GetStockForAppStart_dt(rkey, st, conn_)
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Global/sp_GetStockForAppStart_dt/" & RegKey & "/" & qySql)
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Global/sp_GetStockForAppStart_dt/" & DbName & "/" & RegKey & "/" & qySql)
             Dim DelSq As String = "Delete From " & TblName '& qylite
             If CreateTBL_Off(DelSq) = True Then
                 If dt.Rows.Count > 0 Then
@@ -151,13 +151,13 @@ Public Class Form1
     End Sub
     Private Function ChkOwner() As String
         Dim AA As String = Command()
-        Return AA ' "Main Store£2026@ProTesting£4500"
+        Return AA '"Main Store£2026@ProTesting£4500"
     End Function
 
     Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal rKey As String, ByVal store As String) As String
         Try
             Dim pth As String = "D:^Share" ' Cloud ထဲ က share folder တွေကို D:/ ထဲ တစ်ပုံစံတည်း ထားရန်
-            Dim Qry_ As String = "http://" & ApiUrl & "/api/Global/DownCsvToPc_API/" & srv & "/" &
+            Dim Qry_ As String = "http://" & ApiUrl & "/api/Global/DownCsvToPc_API/" & DbName & "/" & srv & "/" &
                 db & "/" & store & "/" & RegKey & "/" & pth
             Dim dt As DataTable
             dt = Api_DtTable(Qry_)

@@ -50,14 +50,14 @@ Public Class FrmAddDeliMen
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Deli_Add", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
-
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If AID.Text = "" Then
-                        Dim cAID As Integer = GetString_to_ID_off("Select  AID From TblDMenProfile Where MName = '" & txtName.Text & "' LIMT 1")
-                        If cAID = 0 Then
-                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO TblDMenProfile (IDNo,MName,PhNo,Town,DAID) Values ('" &
-                               txtIDNo.Text & "','" & txtName.Text & "','" & txtPhNo.Text & "','" & txtTown.Text & "','" & DAID.Text & "');"
-                        End If
+                        Get_DeliMen()
+                        'Dim cAID As Integer = GetString_to_ID_off("Select  AID From TblDMenProfile Where MName = '" & txtName.Text & "' LIMT 1")
+                        'If cAID = 0 Then
+                        '    sqLiteUpdate = sqLiteUpdate & "INSERT INTO TblDMenProfile (IDNo,MName,PhNo,Town,DAID) Values ('" &
+                        '       txtIDNo.Text & "','" & txtName.Text & "','" & txtPhNo.Text & "','" & txtTown.Text & "','" & DAID.Text & "');"
+                        'End If
                     End If
 
                     If sqLiteUpdate <> "" Then
@@ -75,6 +75,9 @@ Public Class FrmAddDeliMen
         End If
     End Sub
 
+    Private Sub FrmAddDeliMen_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        DAID.Text = ""
+    End Sub
 
     '  Dim M_ As String = ""
     '  If AID.Text = "" Then
@@ -149,7 +152,5 @@ Public Class FrmAddDeliMen
     '  End If
 
 
-    Private Sub FrmAddDeliMen_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
-        DAID.Text = ""
-    End Sub
+
 End Class

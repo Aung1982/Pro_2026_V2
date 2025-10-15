@@ -597,6 +597,7 @@ Public Class UCItemRegister
             cboSUnit.Focus()
             Exit Sub
         End If
+
         If ChangeNumber(txtAID.Text) > 0 Then
             UpdItem()
         Else
@@ -948,7 +949,7 @@ Public Class UCItemRegister
                 If ExcuteSLite <> "" Then
                     CreateTBL_Off(ExcuteSLite)
                 End If
-
+                Add_Dgv()
                 If ExcuteSLite <> "" Then
                     LoadCatg()
                     LoadUnit()
@@ -957,7 +958,7 @@ Public Class UCItemRegister
                     LoadSubCatg()
                     LoadBrdName()
                 End If
-                Add_Dgv()
+
                 txtAID.Text = ""
                 txtBarcode.Text = ""
                 txtStName.Text = ""
@@ -1114,11 +1115,20 @@ Public Class UCItemRegister
         End Select
     End Sub
 
-    Private Sub lblCancel_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblCancel.LinkClicked
-
-    End Sub
-
     Private Sub LinkLabel4_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel4.LinkClicked
         FrmEditCatgBrdN.ShowDialog()
+    End Sub
+
+    Private Sub lblCancel_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblCancel.LinkClicked
+        lblSaveUpdate.Text = "Save"
+        lblCancel.Visible = False
+        txtAID.Text = ""
+        txtBarcode.Text = ""
+        txtStName.Text = ""
+        txtReorder.Text = "0"
+        chkConsig.Enabled = True
+        chkConsig.Checked = False
+        chkSaleCury.Checked = False
+        txtBarcode.Focus()
     End Sub
 End Class

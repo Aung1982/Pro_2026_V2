@@ -56,16 +56,16 @@ Public Class frmSupplierSub
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
                     If aid_ = 0 Then
-                        Dim cAID As Integer = GetString_to_ID_off("Select  AID from TblSProfile Where SName = '" & txtName.Text & "' LIMIT 1")
-                        If cAID = 0 Then
-                            sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblSProfile (SName,PhNo,Address,Town,Division,isConsign) values ('" &
-                            txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & cboTown.Text & "','" &
-                             cboDivision.Text & "','" & isConsig & "');"
-                        End If
+                        Get_SupplierCloudToOff()
+                        'Dim cAID As Integer = GetString_to_ID_off("Select  AID from TblSProfile Where SName = '" & txtName.Text & "' LIMIT 1")
+                        'If cAID = 0 Then
+                        '    sqLiteUpdate = sqLiteUpdate & "INSERT INTO  TblSProfile (SName,PhNo,Address,Town,Division,isConsign) values ('" &
+                        '    txtName.Text & "','" & txtPhNo.Text & "','" & txtAddress.Text & "','" & cboTown.Text & "','" &
+                        '     cboDivision.Text & "','" & isConsig & "');"
+                        'End If
                     End If
                     If sqLiteUpdate <> "" Then
                         CreateTBL_Off(sqLiteUpdate)
-
                     End If
                 End If
                 MsgBox(responseDictnew("message").ToString)

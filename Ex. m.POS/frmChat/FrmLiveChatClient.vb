@@ -548,8 +548,6 @@ Public Class FrmLiveChatClient
             Join_and_Load()
         End If
     End Sub
-
-
 End Class
 Public Class UserConnection
     Public Property UserName As String

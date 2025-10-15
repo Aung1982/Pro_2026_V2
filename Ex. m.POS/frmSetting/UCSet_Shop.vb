@@ -6,6 +6,15 @@ Public Class UCSet_Shop
     Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc As Boolean
     Dim St_NumSP, St_Gp As Integer
     Dim cury_ As String
+
+    Private Sub UCSet_Shop_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmSalePerson.ShowDialog()
+    End Sub
+
     Public Sub New()
         InitializeComponent()
         U = Me

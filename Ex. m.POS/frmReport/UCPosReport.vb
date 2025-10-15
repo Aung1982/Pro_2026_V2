@@ -428,7 +428,8 @@ Public Class UCPosReport
         cboDate.SelectedIndex = 0
         SaleRptType()
         cboStore.SelectedIndex = 1
-
+        AddComboRptType()
+        cboRptType.SelectedIndex = 0
         Dgv_Stock.Columns(37).Visible = is_ImeiUsed
         Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
         CtrlAdd()
@@ -855,7 +856,18 @@ Public Class UCPosReport
         Dgv_DmgUsed.Visible = False
         Dgv_Tranfer.Visible = False
     End Sub
-
+    Public Sub AddComboRptType()
+        cboRptType.Items.Clear()
+        cboRptType.Items.Add("အရောင်းစာရင်း")
+        cboRptType.Items.Add("အဝယ်စာရင်း")
+        cboRptType.Items.Add("လက်ကျန်စာရင်း")
+        If is_ExpiredUsed Then cboRptType.Items.Add("Expired Stock")
+        cboRptType.Items.Add("Refund စာရင်း")
+        cboRptType.Items.Add("Return စာရင်း")
+        cboRptType.Items.Add("အပြောင်းအရွှေ့စာရင်း")
+        cboRptType.Items.Add("ပျက်စီးစာရင်း")
+        cboRptType.Items.Add("ဆိုင်သုံးစာရင်း")
+    End Sub
     Public Sub AddCombo()
         cboDoType.Items.Clear()
         cboDoType.Items.Add("")

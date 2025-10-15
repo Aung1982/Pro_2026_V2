@@ -59,6 +59,46 @@ Public Class FrmBarcodePrint
         Else
             txtBtLoc.Text = ""
         End If
+        If bC_bWidth = 0 Or bC_bHeight = 0 Or bC_LblPWidth = 0 Or bC_NumRwBcode = 0 Then
+            reSetBcode()
+        End If
+        txtPWidth.Text = bC_LblPWidth
+        txtNumBcode.Text = bC_NumRwBcode
+        txtBWidth.Text = bC_bWidth
+        txtBHeight.Text = bC_bHeight
+        txtPTopMgrn.Text = bC_tMrgn
+        txtPLMgrn.Text = bC_lMrgn
+        txtHSpc.Text = bC_hMrgn
+        txtVSpc.Text = bC_vMrgn
+    End Sub
+    Private Sub reSetBcode()
+        bC_LblPWidth = 405
+        bC_NumRwBcode = 3
+        bT_bWidth = 126
+        bT_MxBc = 9
+        bC_bWidth = 126
+        bC_bHeight = 75
+        bC_tMrgn = 15
+        bC_lMrgn = 8
+        bC_hMrgn = 13
+        bC_vMrgn = 10
+        x_ComPort = 8
+        x_BuadRate = 9600
+
+        Dim q_ As String = "Update TblConfig Set  Valx = '" & bC_NumRwBcode & "' where Title = 'bC_NumRwBcode';" &
+                   "Update TblConfig Set  Valx = '" & bC_LblPWidth & "' where Title = 'bC_LblPWidth';" &
+                       "Update TblConfig Set  Valx = '" & bC_bWidth & "' where Title = 'bC_bWidth';" &
+                           "Update TblConfig Set  Valx = '" & bC_bHeight & "' where Title = 'bC_bHeight';" &
+                               "Update TblConfig Set  Valx = '" & bC_tMrgn & "' where Title = 'bC_tMrgn';" &
+                                   "Update TblConfig Set  Valx = '" & bC_lMrgn & "' where Title = 'bC_lMrgn';" &
+                                         "Update TblConfig Set  Valx = '" & bC_hMrgn & "' where Title = 'bC_hMrgn';" &
+                                           "Update TblConfig Set  Valx = '" & bC_vMrgn & "' where Title = 'bC_vMrgn';" &
+                                               "Update TblConfig Set  Valx = '" & bT_bWidth & "' where Title = 'bT_bWidth';" &
+                                                       "Update TblConfig Set  Valx = '" & bT_MxBc & "' where Title = 'bT_MxBc';" &
+              "Update TblConfig Set  Valx = '" & x_ComPort & "' where Title = 'x_ComPort';" &
+                  "Update TblConfig Set  Valx = '" & x_BuadRate & "' where Title = 'x_BuadRate';"
+        CreateTBL_Off(q_)
+
 
     End Sub
     Private Sub DeleteRItem()
@@ -946,7 +986,5 @@ Public Class FrmBarcodePrint
         End If
     End Sub
 
-    Private Sub GroupBox8_Enter(sender As Object, e As EventArgs) Handles GroupBox8.Enter
 
-    End Sub
 End Class

@@ -306,6 +306,12 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FrmAlert.Designer.vb">
+      <DependentUpon>FrmAlert.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAlert.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmDeshboard.designer.vb">
       <DependentUpon>FrmDeshboard.vb</DependentUpon>
     </Compile>
@@ -834,6 +840,12 @@
     <Compile Include="FrmSelectSalePerson.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSendNoti.Designer.vb">
+      <DependentUpon>FrmSendNoti.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSendNoti.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\FrmAccSetStore.Designer.vb">
       <DependentUpon>FrmAccSetStore.vb</DependentUpon>
     </Compile>
@@ -874,6 +886,18 @@
       <DependentUpon>FrmNewUserAcc.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\FrmNewUserAcc.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmSalePerson\FrmAddSalePerson.Designer.vb">
+      <DependentUpon>FrmAddSalePerson.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmSalePerson\FrmAddSalePerson.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmSalePerson\FrmSalePerson.Designer.vb">
+      <DependentUpon>FrmSalePerson.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmSalePerson\FrmSalePerson.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\frmSaleUnitFormula\FrmAddSubUnit.Designer.vb">
@@ -1217,6 +1241,7 @@
     <Compile Include="Modules\Mdu_Print.vb" />
     <Compile Include="Modules\ModOTP.vb" />
     <Compile Include="Modules\Mod_Chk_Internet.vb" />
+    <Compile Include="Modules\Mod_Noti.vb" />
     <Compile Include="Modules\Mod_WebApi.vb" />
     <Compile Include="Modules\NetSpeed\NetworkBandwidth.vb" />
     <Compile Include="Modules\Sq_Lite\Mud_OfflineToOnline.vb" />
@@ -1241,6 +1266,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="FrmAlert.resx">
+      <DependentUpon>FrmAlert.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmDeshboard.resx">
       <DependentUpon>FrmDeshboard.vb</DependentUpon>
       <SubType>Designer</SubType>
@@ -1515,6 +1543,9 @@
     <EmbeddedResource Include="FrmSelectSalePerson.resx">
       <DependentUpon>FrmSelectSalePerson.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSendNoti.resx">
+      <DependentUpon>FrmSendNoti.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmAccSetStore.resx">
       <DependentUpon>FrmAccSetStore.vb</DependentUpon>
     </EmbeddedResource>
@@ -1535,6 +1566,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmNewUserAcc.resx">
       <DependentUpon>FrmNewUserAcc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmSalePerson\FrmAddSalePerson.resx">
+      <DependentUpon>FrmAddSalePerson.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmSalePerson\FrmSalePerson.resx">
+      <DependentUpon>FrmSalePerson.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmSaleUnitFormula\FrmAddSubUnit.resx">
       <DependentUpon>FrmAddSubUnit.vb</DependentUpon>

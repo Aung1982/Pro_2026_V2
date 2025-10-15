@@ -23,7 +23,7 @@ Module ConnModules
             End If
             Return rtn
         Catch ex As Exception
-            MsgBox(ex.Message)
+            'MsgBox(ex.Message)
             Return Nothing
         End Try
     End Function

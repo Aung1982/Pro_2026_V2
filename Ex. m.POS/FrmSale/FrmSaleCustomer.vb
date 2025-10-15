@@ -143,32 +143,35 @@ Public Class FrmSaleCustomer
 
             Dim fruitGroups = UCSale.dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
             For Each grp In fruitGroups
-                dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
-                Dim map As New Dictionary(Of String, String)()
-                map("BCode") = grp.First().Field(Of String)("BCode").ToString
-                map("pQty") = Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5).ToString
-                map("LoginStore") = LoginStore
-                map("RegKey") = RegKey
-
-                orderListnew.Add(map)
+                If grp.First().Field(Of String)("BCode").ToString <> "" Then
+                    dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
+                    Dim map As New Dictionary(Of String, String)()
+                    map("BCode") = grp.First().Field(Of String)("BCode").ToString
+                    map("pQty") = Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5).ToString
+                    map("LoginStore") = LoginStore
+                    map("RegKey") = RegKey
+                    orderListnew.Add(map)
+                End If
             Next
-            jsonObjectnew("RegKey") = RegKey
-            jsonObjectnew("address") = JArray.FromObject(orderListnew)
-            Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveDraft_CheckQty", jsonToSendnew)
-            Dim Str As String = ""
-            If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
-            If Str <> "" Then
-                If is_StockQtyNoSale = False Then
-                    MsgBox("အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
-                    Exit Sub
-                Else
-                    Dim result As DialogResult = MessageBox.Show("stock လက်ကျန်မရှိပဲ အနုတ် (-)ဖြင့်ရောင်းလျင် စာရင်းချုပ်နှင့် အရှုံးအမြတ် မမှန်နိုင်ပါ။ ရောင်းမည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                    Select Case result
-                        Case DialogResult.Yes
-                        Case DialogResult.No
-                            Exit Sub
-                    End Select
+            If orderListnew.Count > 0 Then
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("address") = JArray.FromObject(orderListnew)
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveDraft_CheckQty", jsonToSendnew)
+                Dim Str As String = ""
+                If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
+                If Str <> "" Then
+                    If is_StockQtyNoSale = False Then
+                        MsgBox("အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
+                        Exit Sub
+                    Else
+                        Dim result As DialogResult = MessageBox.Show("stock လက်ကျန်မရှိပဲ အနုတ် (-)ဖြင့်ရောင်းလျင် စာရင်းချုပ်နှင့် အရှုံးအမြတ် မမှန်နိုင်ပါ။ ရောင်းမည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                        Select Case result
+                            Case DialogResult.Yes
+                            Case DialogResult.No
+                                Exit Sub
+                        End Select
+                    End If
                 End If
             End If
         End If
@@ -243,7 +246,6 @@ Public Class FrmSaleCustomer
         V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
         V_lbl(7) = ""
         V_lbl(8) = ""
-
         V_lbl(9) = town_
         V_lbl(10) = dividion_
 

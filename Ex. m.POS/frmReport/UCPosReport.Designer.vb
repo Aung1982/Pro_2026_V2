@@ -338,7 +338,6 @@ Partial Class UCPosReport
         Me.Column50 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column54 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DgvTranfer = New System.Windows.Forms.DataGridView()
-        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.DataGridViewTextBoxColumn106 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn115 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column39 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -349,6 +348,7 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn122 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column41 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn123 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.pnlDate.SuspendLayout()
         CType(Me.DGVSaleByTotal, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVDeli, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -812,7 +812,7 @@ Partial Class UCPosReport
         Me.DGVSaleByVou.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVSaleByVou.EnableHeadersVisualStyles = False
         Me.DGVSaleByVou.GridColor = System.Drawing.Color.White
-        Me.DGVSaleByVou.Location = New System.Drawing.Point(43, 62)
+        Me.DGVSaleByVou.Location = New System.Drawing.Point(43, 128)
         Me.DGVSaleByVou.Name = "DGVSaleByVou"
         DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle23.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -825,7 +825,7 @@ Partial Class UCPosReport
         Me.DGVSaleByVou.RowHeadersVisible = False
         Me.DGVSaleByVou.RowHeadersWidth = 51
         Me.DGVSaleByVou.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVSaleByVou.Size = New System.Drawing.Size(416, 193)
+        Me.DGVSaleByVou.Size = New System.Drawing.Size(416, 127)
         Me.DGVSaleByVou.TabIndex = 3508
         '
         'DataGridViewTextBoxColumn69
@@ -2584,18 +2584,6 @@ Partial Class UCPosReport
         Me.DgvTranfer.Size = New System.Drawing.Size(470, 234)
         Me.DgvTranfer.TabIndex = 3531
         '
-        'MenuStrip1
-        '
-        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip1.Location = New System.Drawing.Point(543, 304)
-        Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip1.TabIndex = 3532
-        Me.MenuStrip1.Text = "ကက"
-        '
         'DataGridViewTextBoxColumn106
         '
         Me.DataGridViewTextBoxColumn106.HeaderText = "စဉ်"
@@ -2663,6 +2651,18 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn123.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn123.Name = "DataGridViewTextBoxColumn123"
         Me.DataGridViewTextBoxColumn123.Width = 180
+        '
+        'MenuStrip1
+        '
+        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
+        Me.MenuStrip1.Location = New System.Drawing.Point(543, 304)
+        Me.MenuStrip1.Name = "MenuStrip1"
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip1.TabIndex = 3532
+        Me.MenuStrip1.Text = "ကက"
         '
         'UCPosReport
         '

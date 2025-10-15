@@ -1204,6 +1204,9 @@ Public Class UC_P2
 
                     If .Item("CrStd") = 0 Then
                         With FrmPurchaseInSalePriceShow.DgvRow
+                            If .Rows.Count = 0 Then
+                                FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
+                            End If
                             .Columns(1).HeaderText = "လက်လီ Ks"
                             .Columns(2).HeaderText = "လက်ကား Ks"
                             .Columns(3).HeaderText = "လက်ကား Ks"
@@ -1211,20 +1214,33 @@ Public Class UC_P2
                             .Rows(0).Cells(2).Value = ds.Tables("A").Rows(0).Item("SPrice2")
                             .Rows(0).Cells(3).Value = ds.Tables("A").Rows(0).Item("SPrice3")
 
+                            If .Rows.Count = 1 Then
+                                FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
+                            End If
+
                             .Rows(1).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su2Price1")
                             .Rows(1).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su2Price2")
                             .Rows(1).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su2Price3")
 
+                            If .Rows.Count = 2 Then
+                                FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
+                            End If
                             .Rows(2).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su3Price1")
                             .Rows(2).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su3Price2")
                             .Rows(2).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su3Price3")
 
+                            If .Rows.Count = 3 Then
+                                FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
+                            End If
                             .Rows(3).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su4Price1")
                             .Rows(3).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su4Price2")
                             .Rows(3).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su4Price3")
                         End With
                     Else
                         With FrmPurchaseInSalePriceShow.DgvRow
+                            If .Rows.Count = 0 Then
+                                FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
+                            End If
                             .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
                             .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
                             .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency

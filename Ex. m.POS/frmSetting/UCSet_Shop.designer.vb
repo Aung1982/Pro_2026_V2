@@ -36,13 +36,6 @@ Partial Class UCSet_Shop
         Me.chkTax = New System.Windows.Forms.CheckBox()
         Me.txtTaxPer = New System.Windows.Forms.TextBox()
         Me.Label22 = New System.Windows.Forms.Label()
-        Me.btnChkDeli = New System.Windows.Forms.PictureBox()
-        Me.btnDeli = New System.Windows.Forms.PictureBox()
-        Me.PictureBox6 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox7 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.btnServices = New System.Windows.Forms.PictureBox()
-        Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.chkExpDate = New System.Windows.Forms.CheckBox()
         Me.chkIMEI = New System.Windows.Forms.CheckBox()
         Me.ChkConsign = New System.Windows.Forms.CheckBox()
@@ -51,6 +44,15 @@ Partial Class UCSet_Shop
         Me.ChkFOCPurchase = New System.Windows.Forms.CheckBox()
         Me.cboGPCalculate = New System.Windows.Forms.ComboBox()
         Me.Label5 = New System.Windows.Forms.Label()
+        Me.btnChkDeli = New System.Windows.Forms.PictureBox()
+        Me.btnDeli = New System.Windows.Forms.PictureBox()
+        Me.PictureBox6 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox7 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.btnServices = New System.Windows.Forms.PictureBox()
+        Me.btnStore = New System.Windows.Forms.PictureBox()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.btnChkDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox6, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -58,6 +60,7 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label4
@@ -241,88 +244,6 @@ Partial Class UCSet_Shop
         Me.Label22.TabIndex = 3507
         Me.Label22.Text = "%"
         '
-        'btnChkDeli
-        '
-        Me.btnChkDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnChkDeli.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
-        Me.btnChkDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnChkDeli.Location = New System.Drawing.Point(572, 468)
-        Me.btnChkDeli.Name = "btnChkDeli"
-        Me.btnChkDeli.Size = New System.Drawing.Size(36, 36)
-        Me.btnChkDeli.TabIndex = 3484
-        Me.btnChkDeli.TabStop = False
-        '
-        'btnDeli
-        '
-        Me.btnDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnDeli.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
-        Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnDeli.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnDeli.Location = New System.Drawing.Point(758, 468)
-        Me.btnDeli.Name = "btnDeli"
-        Me.btnDeli.Size = New System.Drawing.Size(36, 36)
-        Me.btnDeli.TabIndex = 3482
-        Me.btnDeli.TabStop = False
-        '
-        'PictureBox6
-        '
-        Me.PictureBox6.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox6.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.printer
-        Me.PictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox6.Location = New System.Drawing.Point(571, 233)
-        Me.PictureBox6.Name = "PictureBox6"
-        Me.PictureBox6.Size = New System.Drawing.Size(36, 36)
-        Me.PictureBox6.TabIndex = 3409
-        Me.PictureBox6.TabStop = False
-        '
-        'PictureBox7
-        '
-        Me.PictureBox7.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox7.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Dollar
-        Me.PictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox7.Location = New System.Drawing.Point(571, 191)
-        Me.PictureBox7.Name = "PictureBox7"
-        Me.PictureBox7.Size = New System.Drawing.Size(36, 36)
-        Me.PictureBox7.TabIndex = 3407
-        Me.PictureBox7.TabStop = False
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(208, 3)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(37, 37)
-        Me.PictureBox2.TabIndex = 3391
-        Me.PictureBox2.TabStop = False
-        Me.PictureBox2.Visible = False
-        '
-        'btnServices
-        '
-        Me.btnServices.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnServices.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
-        Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnServices.Location = New System.Drawing.Point(207, 244)
-        Me.btnServices.Name = "btnServices"
-        Me.btnServices.Size = New System.Drawing.Size(30, 30)
-        Me.btnServices.TabIndex = 3356
-        Me.btnServices.TabStop = False
-        '
-        'btnStore
-        '
-        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
-        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnStore.Location = New System.Drawing.Point(207, 197)
-        Me.btnStore.Name = "btnStore"
-        Me.btnStore.Size = New System.Drawing.Size(30, 30)
-        Me.btnStore.TabIndex = 3348
-        Me.btnStore.TabStop = False
-        '
         'chkExpDate
         '
         Me.chkExpDate.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -439,11 +360,119 @@ Partial Class UCSet_Shop
         Me.Label5.TabIndex = 3515
         Me.Label5.Text = "အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ"
         '
+        'btnChkDeli
+        '
+        Me.btnChkDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnChkDeli.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.btnChkDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnChkDeli.Location = New System.Drawing.Point(572, 468)
+        Me.btnChkDeli.Name = "btnChkDeli"
+        Me.btnChkDeli.Size = New System.Drawing.Size(36, 36)
+        Me.btnChkDeli.TabIndex = 3484
+        Me.btnChkDeli.TabStop = False
+        '
+        'btnDeli
+        '
+        Me.btnDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnDeli.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnDeli.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDeli.Location = New System.Drawing.Point(758, 468)
+        Me.btnDeli.Name = "btnDeli"
+        Me.btnDeli.Size = New System.Drawing.Size(36, 36)
+        Me.btnDeli.TabIndex = 3482
+        Me.btnDeli.TabStop = False
+        '
+        'PictureBox6
+        '
+        Me.PictureBox6.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox6.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.printer
+        Me.PictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox6.Location = New System.Drawing.Point(571, 233)
+        Me.PictureBox6.Name = "PictureBox6"
+        Me.PictureBox6.Size = New System.Drawing.Size(36, 36)
+        Me.PictureBox6.TabIndex = 3409
+        Me.PictureBox6.TabStop = False
+        '
+        'PictureBox7
+        '
+        Me.PictureBox7.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox7.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Dollar
+        Me.PictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox7.Location = New System.Drawing.Point(571, 191)
+        Me.PictureBox7.Name = "PictureBox7"
+        Me.PictureBox7.Size = New System.Drawing.Size(36, 36)
+        Me.PictureBox7.TabIndex = 3407
+        Me.PictureBox7.TabStop = False
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(208, 3)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(37, 37)
+        Me.PictureBox2.TabIndex = 3391
+        Me.PictureBox2.TabStop = False
+        Me.PictureBox2.Visible = False
+        '
+        'btnServices
+        '
+        Me.btnServices.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnServices.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnServices.Location = New System.Drawing.Point(207, 244)
+        Me.btnServices.Name = "btnServices"
+        Me.btnServices.Size = New System.Drawing.Size(30, 30)
+        Me.btnServices.TabIndex = 3356
+        Me.btnServices.TabStop = False
+        '
+        'btnStore
+        '
+        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStore.Location = New System.Drawing.Point(207, 197)
+        Me.btnStore.Name = "btnStore"
+        Me.btnStore.Size = New System.Drawing.Size(30, 30)
+        Me.btnStore.TabIndex = 3348
+        Me.btnStore.TabStop = False
+        '
+        'Label6
+        '
+        Me.Label6.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label6.Location = New System.Drawing.Point(243, 153)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(111, 26)
+        Me.Label6.TabIndex = 3518
+        Me.Label6.Text = "အရောင်းဝန်ထမ်း"
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(207, 149)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3517
+        Me.PictureBox1.TabStop = False
+        '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Label6)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.cboGPCalculate)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.ChkFOCPurchase)
@@ -484,6 +513,7 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -517,4 +547,6 @@ Partial Class UCSet_Shop
     Friend WithEvents ChkFOCPurchase As CheckBox
     Friend WithEvents cboGPCalculate As ComboBox
     Friend WithEvents Label5 As Label
+    Friend WithEvents Label6 As Label
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

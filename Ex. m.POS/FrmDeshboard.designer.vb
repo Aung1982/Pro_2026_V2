@@ -48,6 +48,7 @@ Partial Class FrmDeshboard
         Me.lblChatPlus = New System.Windows.Forms.Label()
         Me.btnChat = New System.Windows.Forms.Button()
         Me.Timer2 = New System.Windows.Forms.Timer(Me.components)
+        Me.lblStatus = New System.Windows.Forms.Label()
         Me.pnlTypeSection.SuspendLayout()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -106,7 +107,7 @@ Partial Class FrmDeshboard
         Me.lblConnection.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblConnection.BackColor = System.Drawing.Color.White
         Me.lblConnection.ForeColor = System.Drawing.Color.Red
-        Me.lblConnection.Location = New System.Drawing.Point(8, 603)
+        Me.lblConnection.Location = New System.Drawing.Point(8, 639)
         Me.lblConnection.Name = "lblConnection"
         Me.lblConnection.Size = New System.Drawing.Size(139, 21)
         Me.lblConnection.TabIndex = 3199
@@ -242,7 +243,7 @@ Partial Class FrmDeshboard
         '
         Me.lblSfVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblSfVr.ForeColor = System.Drawing.Color.Black
-        Me.lblSfVr.Location = New System.Drawing.Point(6, 596)
+        Me.lblSfVr.Location = New System.Drawing.Point(4, 639)
         Me.lblSfVr.Name = "lblSfVr"
         Me.lblSfVr.Size = New System.Drawing.Size(159, 22)
         Me.lblSfVr.TabIndex = 3204
@@ -370,12 +371,24 @@ Partial Class FrmDeshboard
         '
         Me.Timer2.Interval = 60000
         '
+        'lblStatus
+        '
+        Me.lblStatus.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblStatus.ForeColor = System.Drawing.Color.Black
+        Me.lblStatus.Location = New System.Drawing.Point(4, 596)
+        Me.lblStatus.Name = "lblStatus"
+        Me.lblStatus.Size = New System.Drawing.Size(159, 22)
+        Me.lblStatus.TabIndex = 3416
+        Me.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.lblStatus.Visible = False
+        '
         'FrmDeshboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1264, 729)
+        Me.Controls.Add(Me.lblStatus)
         Me.Controls.Add(Me.lblChatPlus)
         Me.Controls.Add(Me.btnChat)
         Me.Controls.Add(Me.btnConnection)
@@ -435,4 +448,5 @@ Partial Class FrmDeshboard
     Friend WithEvents lblChatPlus As Label
     Friend WithEvents btnChat As Button
     Friend WithEvents Timer2 As Timer
+    Friend WithEvents lblStatus As Label
 End Class

@@ -33,10 +33,9 @@ Partial Class FrmAddStore
         Me.txtStore.BackColor = System.Drawing.Color.White
         Me.txtStore.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtStore.Location = New System.Drawing.Point(2, 4)
-        Me.txtStore.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtStore.Location = New System.Drawing.Point(2, 3)
         Me.txtStore.Name = "txtStore"
-        Me.txtStore.Size = New System.Drawing.Size(274, 33)
+        Me.txtStore.Size = New System.Drawing.Size(206, 33)
         Me.txtStore.TabIndex = 1
         '
         'Button3
@@ -48,43 +47,39 @@ Partial Class FrmAddStore
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.White
         Me.Button3.Location = New System.Drawing.Point(2, 38)
-        Me.Button3.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(274, 43)
+        Me.Button3.Size = New System.Drawing.Size(206, 35)
         Me.Button3.TabIndex = 2
         Me.Button3.Text = "OK"
         Me.Button3.UseVisualStyleBackColor = False
         '
         'txtOName
         '
-        Me.txtOName.Location = New System.Drawing.Point(356, 146)
-        Me.txtOName.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtOName.Location = New System.Drawing.Point(267, 119)
         Me.txtOName.Name = "txtOName"
-        Me.txtOName.Size = New System.Drawing.Size(39, 22)
+        Me.txtOName.Size = New System.Drawing.Size(30, 20)
         Me.txtOName.TabIndex = 3353
         Me.txtOName.Visible = False
         '
         'AID
         '
-        Me.AID.Location = New System.Drawing.Point(289, 148)
-        Me.AID.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.AID.Location = New System.Drawing.Point(217, 120)
         Me.AID.Name = "AID"
-        Me.AID.Size = New System.Drawing.Size(39, 22)
+        Me.AID.Size = New System.Drawing.Size(30, 20)
         Me.AID.TabIndex = 3352
         Me.AID.Visible = False
         '
         'FrmAddStore
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(277, 79)
+        Me.ClientSize = New System.Drawing.Size(208, 73)
         Me.Controls.Add(Me.txtOName)
         Me.Controls.Add(Me.AID)
         Me.Controls.Add(Me.txtStore)
         Me.Controls.Add(Me.Button3)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmAddStore"

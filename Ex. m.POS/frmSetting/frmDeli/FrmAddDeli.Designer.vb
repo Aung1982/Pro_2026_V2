@@ -143,9 +143,9 @@ Partial Class FrmAddDeli
         Me.txtOrgName.BackColor = System.Drawing.Color.White
         Me.txtOrgName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtOrgName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtOrgName.Location = New System.Drawing.Point(60, 224)
+        Me.txtOrgName.Location = New System.Drawing.Point(66, 224)
         Me.txtOrgName.Name = "txtOrgName"
-        Me.txtOrgName.Size = New System.Drawing.Size(24, 33)
+        Me.txtOrgName.Size = New System.Drawing.Size(18, 33)
         Me.txtOrgName.TabIndex = 56
         Me.txtOrgName.Visible = False
         '
@@ -154,7 +154,7 @@ Partial Class FrmAddDeli
         Me.AID.BackColor = System.Drawing.Color.White
         Me.AID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.AID.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.AID.Location = New System.Drawing.Point(18, 222)
+        Me.AID.Location = New System.Drawing.Point(20, 197)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(13, 33)
         Me.AID.TabIndex = 57
