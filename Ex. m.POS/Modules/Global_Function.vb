@@ -481,7 +481,7 @@ Module Global_Function
     'Public c_IOOutOth As Integer = 0
     'Public c_IOOutFix As Integer = 0
 
-    Public SrvLogin As Boolean
+    'Public SrvLogin As Boolean
 #End Region
     Public Function convertPicBoxImageToByte(ByVal PB As PictureBox) As Byte()
         Dim ms As MemoryStream = New MemoryStream()

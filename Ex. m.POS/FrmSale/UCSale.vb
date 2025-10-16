@@ -696,6 +696,8 @@ Public Class UCSale
             Dim dt As DataTable
             If Intr_Condi = False Then
                 'ဒီ Internet မရတဲ့ အခြေအနေကို နောက်မှ လုပ်မယ်
+                ' "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate)
+                'TblStockIMEI (Barcode,Store,IMEI,rKey)
             Else
                 'Dim strQuery As String = " Where S.Barcode = N'" & txtBarCode.Text & "' and S.Store = N'" & LoginStore & "'"
                 'Dim exp As String = "0 as exp,"
@@ -2613,16 +2615,14 @@ Public Class UCSale
                 End If
 
                 If SaleType = 1 Then
-                    If SrvLogin = False Then
-                        Dim ChkInt As String = ChkLoginUserStd()
-                        If ChkInt <> "" Then
-                            If ChkInt = "Internet connection မရပါ။" Then
-                                MsgBox(ChkInt)
-                                Exit Sub
-                            Else
-                                MsgBox(ChkInt)
-                                End
-                            End If
+                    Dim ChkInt As String = ChkLoginUserStd()
+                    If ChkInt <> "" Then
+                        If ChkInt = "Internet connection မရပါ။" Then
+                            MsgBox(ChkInt)
+                            Exit Sub
+                        Else
+                            MsgBox(ChkInt)
+                            End
                         End If
                     End If
                 End If

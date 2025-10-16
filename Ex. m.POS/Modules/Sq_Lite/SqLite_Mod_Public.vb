@@ -169,12 +169,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        If Chk_Db_Off("SELECT CashAccount FROM TblCashAccount Limit 1") = False Then 'နောက်ပိုင်း ပြန်စစ်ရန်
-            If CreateTBL_Off("CREATE TABLE TblCashAccount (AID INTEGER,Store TEXT,CashAccount TEXT)") = False Then
-                MsgBox("Erorr")
-                End
-            End If
-        End If
+
         '        Select Case TOP(200) AID, Store, CashAccount, rKey
         'From TblCashAccount
         If Chk_Db_Off("SELECT Staff FROM TblStaff Limit 1") = False Then
@@ -230,8 +225,49 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'TblCashAccount CashAccount,Store,Cash,Bank
+        If Chk_Db_Off("SELECT CashAccount FROM TblCashAccount Limit 1") = False Then 'နောက်ပိုင်း ပြန်စစ်ရန်
+            If CreateTBL_Off("CREATE TABLE TblCashAccount (AID INTEGER,Store TEXT,CashAccount TEXT)") = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
 
+        If Chk_Db_Off("SELECT  Cash FROM TblCashAccount Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblCashAccount ADD Cash FLOAT; ALTER TABLE TblCashAccount ADD Bank FLOAT;"
+            'Dim CrSql_ As String = "CREATE TABLE TblCashAccount (AID INTEGER,CashAccount TEXT,Store TEXT,Cash FLOAT  DEFAULT 0,Bank FLOAT DEFAULT 0)"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+        ' " TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate)
 
+        If Chk_Db_Off("SELECT  AID FROM TblPurchasePrice Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblPurchasePrice (AID INTEGER,SName TEXT,Qty FLOAT DEFAULT 0,Price FLOAT DEFAULT 0,Store TEXT,ExpDate TEXT)"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        'TblStockIMEI (Barcode,Store,IMEI,rKey)
+        If Chk_Db_Off("SELECT  AID FROM TblStockIMEI Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblStockIMEI (AID INTEGER,Barcode TEXT,Store TEXT,IMEI TEXT)"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT  PrttStore FROM TblAccount Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAccount ADD PrttStore TEXT;"
+            'Dim CrSql_ As String = "CREATE TABLE TblCashAccount (AID INTEGER,CashAccount TEXT,Store TEXT,Cash FLOAT  DEFAULT 0,Bank FLOAT DEFAULT 0)"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
     End Sub
     Private Sub SetIni()
         RegKey = ""

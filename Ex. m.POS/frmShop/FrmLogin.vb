@@ -64,7 +64,6 @@ Public Class FrmLogin
         da = New SQLiteDataAdapter(ESql, con_off)
         da.Fill(ds, "E")
         If ds.Tables("E").Rows.Count > 0 Then
-
             RegAcNo = txtUName.Text
             RegPhNo = ds.Tables("E").Rows(0).Item("RegPhNo1").ToString
             RegPhNo2 = ds.Tables("E").Rows(0).Item("RegPhNo2").ToString

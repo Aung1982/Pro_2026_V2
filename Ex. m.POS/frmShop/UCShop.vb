@@ -157,14 +157,16 @@ Public Class UCShop
         If Intr_Condi = True Then
             Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getLoginAllCashAccountAmount/" & DbName & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                FillCopy_SqLite_Dt("Delete From TblCashAccount", "TblCashAccount", dt)
                 Return dt
+                '    'TblCashAccount CashAccount,Store,Cash,Bank
             Else
                 Return Nothing
             End If
         Else
             Dim da1 As SQLiteDataAdapter
             Dim ds1 As New DataSet
-            da1 = New SQLiteDataAdapter("", con_off)
+            da1 = New SQLiteDataAdapter("SELECT CashAccount,Store,Cash,Bank FROM TblCashAccount", con_off)
             da1.Fill(ds1, "F")
             If ds1.Tables("F").Rows().Count > 0 Then
                 Return ds1.Tables("F")
@@ -192,7 +194,7 @@ Public Class UCShop
             OnlineCLoginNotOpening()
             'OnlineCLogin()
         Else
-            'OfflineCLogin()
+            OfflineCLogin()
         End If
         'If LoginAdmin = True Then
         '    FrmDeshboard.BtnExit.Text = "Exit"
@@ -333,11 +335,9 @@ Public Class UCShop
             Get_ = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
             'Get_ = GetString_to_2Val("Select Top(1) FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" &
             '                         RegKey & "' and Store = N'" & cboStore.Text & "'")
-
             Dim Adjday_ As Integer = CInt(Get_(1))
             Dim curDay As Integer = Today.Day
             If (Adjday_ = curDay) Then isStockAdjFinish = True
-
             SrvDate = Get_(0)
             If SrvDate <> "" Then
                 SrvDate = ConvertandSplit(SrvDate)
@@ -373,7 +373,7 @@ Public Class UCShop
         End With
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) 
         FrmSendNoti.ShowDialog()
     End Sub
     'Private Sub SetSrtName()
@@ -398,61 +398,43 @@ Public Class UCShop
     '        End If
     '    End If
     'End Sub
-    'Private Sub OfflineCLogin()
-    '    'Dim OAmt As Double = ChangeNumber(txtOpAmt.Text)
-    '    Dim St_Sql As String = "Select StoreStd,StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
-    '    Dim ds As New DataSet
-    '    Dim da As SQLiteDataAdapter
-    '    da = New SQLiteDataAdapter(St_Sql, con_off)
-    '    da.Fill(ds, "E")
-    '    If ds.Tables("E").Rows.Count > 0 Then
-    '        If ds.Tables("E").Rows(0).Item("StoreStd") = 0 Then
-    '            With FrmCashierPwd
-    '                .St_ = cboStore.Text
-    '                .CashAc_ = cbo_CashAc.Text
-    '                .Usr_ = CboUName.Text
-    '                '.Ctr_Amt = OAmt
-    '                .ShowDialog()
-    '                txtSDate.Text = LoginDate
-    '                If .loginStd = True Then
-    '                    ' CtAmtSet() CashAccount အတွက် စဉ်စားရန်
-    '                End If
-    '            End With
-    '        Else
-    '            With FrmCPwd
-    '                txtSDate.Text = LoginDate
-    '                LoginDate = ds.Tables("E").Rows(0).Item("StoreDate")
-    '                LoginStVrNo = ds.Tables("E").Rows(0).Item("StartVrNo").ToString
-    '                .St_ = cboStore.Text
-    '                .CashAc_ = cbo_CashAc.Text
-    '                .Usr_ = CboUName.Text
-    '                '.Ctr_Amt = OAmt
-    '                .ShowDialog()
-    '                pnlLogInSuccess.BackgroundImage = img_LoginFinish
-    '                pnlLogInSuccess.Visible = True
-    '                txtSDate.Text = LoginDate
-    '                If .loginStd = True Then
-    '                    'CtAmtSet() CashAccount အတွက် စဉ်စားရန်
-    '                End If
-    '            End With
-    '        End If
-    '    Else
-    '        MsgBox("Empty store!")
-    '    End If
-    'End Sub
+    Private Sub OfflineCLogin()
+        'Dim OAmt As Double = ChangeNumber(txtOpAmt.Text)
+        Dim St_Sql As String = "Select StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
+        Dim ds As New DataSet
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter(St_Sql, con_off)
+        da.Fill(ds, "E")
+        If ds.Tables("E").Rows.Count > 0 Then
+            With FrmCPwd
+                LoginDate = Today.ToString("yyyy-MM-dd")
+                txtSDate.Text = LoginDate
+                LoginStVrNo = ds.Tables("E").Rows(0).Item("StartVrNo").ToString
+                .St_ = cboStore.Text
+                .CashAc_ = cbo_CashAc.Text
+                .Usr_ = CboUName.Text
+                .ShowDialog()
+                If .loginStd = True Then
+                    'CtAmtSet() CashAccount အတွက် စဉ်စားရန်
+                    pnlLogInSuccess.BackgroundImage = My.Resources.succcess
+                    pnlLogInSuccess.Visible = True
+                    txtSDate.Text = LoginDate
+                End If
+            End With
+        Else
+            MsgBox("Empty store!")
+        End If
+    End Sub
 
     Private Sub btnChat_Click(sender As Object, e As EventArgs)
-
-        If SrvLogin = False Then
-            If Intr_Condi = False Then
-                MsgBox(lan_InvOffUsed)
-                Exit Sub
-            End If
-            If ChkLoginUserStd() <> "" Then
+        If Intr_Condi = False Then
+            MsgBox(lan_InvOffUsed)
+            Exit Sub
+        End If
+        If ChkLoginUserStd() <> "" Then
                 MsgBox(RegAcNo & lan_UsedOthCom)
                 Exit Sub
             End If
-        End If
 
         If LoginStore = "" Then
             MessageBox.Show(lan_PressLogin, "Must Do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -470,7 +452,6 @@ Public Class UCShop
     Public Sub Relogin()
         Ctr_Closing = Prv_ClosingAmt()
     End Sub
-
 
     Private Sub btnStarting_Click(sender As Object, e As EventArgs) Handles btnStarting.Click
         With FrmStartAppUsing
@@ -496,8 +477,13 @@ Public Class UCShop
                     'Cash FLOAT,
                     'Bank FLOAT
                     If .Item("CashAccount").ToString = cbo_CashAc.Text Then
-                        txtOpAmt.Text = Tp(.Item("Cash"))
-                        txtOpAmtB.Text = Tp(.Item("Bank"))
+                        If Intr_Condi = True Then
+                            txtOpAmt.Text = Tp(.Item("Cash"))
+                            txtOpAmtB.Text = Tp(.Item("Bank"))
+                        Else
+                            txtOpAmt.Text = "Offline"
+                            txtOpAmtB.Text = "Offline"
+                        End If
                     End If
                 End With
             Next
@@ -507,17 +493,15 @@ Public Class UCShop
 
 
     Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles btnChat2.Click
-        If SrvLogin = False Then
-            If Intr_Condi = False Then
-                MsgBox(lan_InvOffUsed)
-                Exit Sub
-            End If
-            Dim ChkInt As String = ChkLoginUserStd()
+        If Intr_Condi = False Then
+            MsgBox(lan_InvOffUsed)
+            Exit Sub
+        End If
+        Dim ChkInt As String = ChkLoginUserStd()
             If ChkInt <> "" Then
                 MsgBox(ChkInt)
                 End
             End If
-        End If
         If LoginStore = "" Then
             MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -531,21 +515,19 @@ Public Class UCShop
         End If
         'StartOrShowProcess("Live Chat - Client")
     End Sub
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs)
-        Dim d2 As Integer = MessageBox.Show(lan_CloudToLocal, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-        If d2 = 6 Then
-            If SrvLogin = False Then
-                If Intr_Condi = False Then
-                    MsgBox(lan_InvOffUsed)
-                    Exit Sub
-                End If
-            End If
-            If LoginStore = "" Then
-                MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
-            End If
-        End If
-    End Sub
+    'Private Sub Button1_Click_1(sender As Object, e As EventArgs)
+    '    Dim d2 As Integer = MessageBox.Show(lan_CloudToLocal, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '    If d2 = 6 Then
+    '        If Intr_Condi = False Then
+    '            MsgBox(lan_InvOffUsed)
+    '            Exit Sub
+    '        End If
+    '        If LoginStore = "" Then
+    '            MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+    '            Exit Sub
+    '        End If
+    '    End If
+    'End Sub
 
 
     Private Sub cboStore_DropDownClosed(sender As Object, e As EventArgs) Handles cboStore.DropDownClosed

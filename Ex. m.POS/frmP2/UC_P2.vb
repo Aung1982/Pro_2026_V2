@@ -1617,7 +1617,7 @@ Public Class UC_P2
             '                expDta_Lite = ",'" & .Item("ExpDate").ToString & "'"
             '            End Try
             '        End If
-
+            ' "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate)
             '        Dim s_paid_c As Double = 0
             '        If isCreditPurchase = 1 And i = 0 Then s_paid_c = CashAmt + BankAmt
             '        If SelectedCurrency = "" Then
@@ -1814,19 +1814,17 @@ Public Class UC_P2
                     CustName = ""
                     lbl_CustomerName.Text = ""
 
-                    If SrvLogin = False Then
-                        Dim ChkInt As String = ChkLoginUserStd()
-                        If ChkInt <> "" Then
-                            If ChkInt = "Internet connection မရပါ။" Then
-                                MsgBox(ChkInt)
-                                Exit Sub
-                            Else
-                                MsgBox(ChkInt)
-                                End
-                            End If
+                    Dim ChkInt As String = ChkLoginUserStd()
+                    If ChkInt <> "" Then
+                        If ChkInt = "Internet connection မရပါ။" Then
+                            MsgBox(ChkInt)
+                            Exit Sub
+                        Else
+                            MsgBox(ChkInt)
+                            End
                         End If
                     End If
-                End If
+                    End If
 
                 MsgBox(responseDictnew("message").ToString())
             End If
@@ -1834,22 +1832,22 @@ Public Class UC_P2
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Private Function SaveIMEI(ByVal imei As String, ByVal bcode As String, ByVal vNo As String) As String
-        Dim rtn As String = ""
-        Dim Imei_() As String = imei.Split("£")
-        If Imei_.Count > 0 Then
-            For i As Integer = 0 To Imei_.Count - 2
-                If Imei_(i).ToString <> "" Then
-                    rtn = rtn & "Insert Into TblPurchaseIMEI (Barcode,Store,IMEI,rKey,VNo) values (N'" & bcode &
-                        "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "',N'" & vNo & "');"
+    'Private Function SaveIMEI(ByVal imei As String, ByVal bcode As String, ByVal vNo As String) As String
+    '    Dim rtn As String = ""
+    '    Dim Imei_() As String = imei.Split("£")
+    '    If Imei_.Count > 0 Then
+    '        For i As Integer = 0 To Imei_.Count - 2
+    '            If Imei_(i).ToString <> "" Then
+    '                rtn = rtn & "Insert Into TblPurchaseIMEI (Barcode,Store,IMEI,rKey,VNo) values (N'" & bcode &
+    '                    "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "',N'" & vNo & "');"
 
-                    rtn = rtn & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & bcode &
-                     "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "');"
-                End If
-            Next
-        End If
-        Return rtn
-    End Function
+    '                rtn = rtn & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & bcode &
+    '                 "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "');"
+    '            End If
+    '        Next
+    '    End If
+    '    Return rtn
+    'End Function
 
     Private Sub AddToVrDGV()
         Prt_Vr_DGV_2.Rows.Clear()

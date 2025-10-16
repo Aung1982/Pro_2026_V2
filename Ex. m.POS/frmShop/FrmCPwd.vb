@@ -10,22 +10,22 @@ Public Class FrmCPwd
 
     Private opAmt_c As Double
     Private opAmt_b As Double
-    Private Sub GetClosingCA()
-        opAmt_c = 0
-        opAmt_b = 0
-        Me.Cursor = Cursors.WaitCursor
-        Try
-            '            Dim sq As String = "SELECT  ISNULL(SUM(B.InAmt) - SUM(B.OutAmt), 0) AS Closing_C, ISNULL(SUM(B.InAmt_b) - SUM(B.OutAmt_b), 0) AS Closing_B
-            'FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELECT CashAccount  FROM TblCashAccount  WHERE Store = N'" & St_ & "'   AND rKey = '" & RegKey & "');"
-            '            Dim g() As Double = GetString_to_Double2Val(sq)
-            Dim g() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/GetClosingCA/" & DbName & "/" & RegKey & "/" & St_)
-            opAmt_c = Double.Parse(g(0))
-            opAmt_b = Double.Parse(g(1))
-        Catch ex As Exception
+    'Private Sub GetClosingCA()
+    '    opAmt_c = 0
+    '    opAmt_b = 0
+    '    Me.Cursor = Cursors.WaitCursor
+    '    Try
+    '        '            Dim sq As String = "SELECT  ISNULL(SUM(B.InAmt) - SUM(B.OutAmt), 0) AS Closing_C, ISNULL(SUM(B.InAmt_b) - SUM(B.OutAmt_b), 0) AS Closing_B
+    '        'FROM TblBalance AS B WHERE B.rKey = '" & RegKey & "' AND B.CashAccount IN (SELECT CashAccount  FROM TblCashAccount  WHERE Store = N'" & St_ & "'   AND rKey = '" & RegKey & "');"
+    '        '            Dim g() As Double = GetString_to_Double2Val(sq)
+    '        Dim g() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/GetClosingCA/" & DbName & "/" & RegKey & "/" & St_)
+    '        opAmt_c = Double.Parse(g(0))
+    '        opAmt_b = Double.Parse(g(1))
+    '    Catch ex As Exception
 
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
     Private Sub txtQty_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPwd.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
@@ -55,6 +55,9 @@ Public Class FrmCPwd
                         Log_Std = True
                     End If
                     'Log_Std = PostMethodToAPISimple("http://" & ApiUrl & "/api/Global/PostLog/" & St_ & LoginUser & "/" & RegKey & "/" & CashAc_ & "/" & CashAmt & "/" & BankAmt & "/" & LoginDate)
+                Else
+                    'Offline login
+                    Log_Std = True
                 End If
 
                 If Log_Std = True Then
@@ -66,7 +69,6 @@ Public Class FrmCPwd
                         If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
                             Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore & "£" & sf_SrvPwd & "£" & Item_row_limit)
                             FrmDeshboard.dwn_DefineStore = 1
-                            'FrmDeshboard.chkDownTimer.Start()
                         Else
                             MsgBox("File မစုံပါ။ Excellent နှင့်ဆက်သွယ်ပါ။")
                             End

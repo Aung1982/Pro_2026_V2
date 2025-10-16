@@ -809,7 +809,7 @@ Public Class UCReportAccount
 
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ProfitLoss/" & DbName & "/" & cboStore.Text & "/" & RegKey & "/" & St_Mth & "/" & Ed_Mth & "/" & stMonth)
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ProfitLoss/" & DbName & "/" & st & "/" & RegKey & "/" & St_Mth & "/" & Ed_Mth & "/" & stMonth)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)

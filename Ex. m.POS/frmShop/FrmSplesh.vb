@@ -202,59 +202,55 @@ Public Class FrmSplesh
         wDbName = KeyHide(DbName).Replace("/", "£")
         SrvIPAddress = SrvAddress.Replace("-", ".")
 
-        Get_CloudTblLogin()
-        BackgroundWorker1.ReportProgress(58)
-        Get_CloudTblAccount()
-        BackgroundWorker1.ReportProgress(60)
-        Get_CloudTblStore()
-        BackgroundWorker1.ReportProgress(62)
-        Get_CloudTblAppSett()
-        BackgroundWorker1.ReportProgress(63)
-        Get_CloudTblServices()
-        BackgroundWorker1.ReportProgress(65)
-        'If st_Delivery = 1 Then
-        Get_DeliMen()
-        'If st_Delivery = 1 Then
-        Get_Deli()
-
-        'Get_CloudTblCurrency()
-        BackgroundWorker1.ReportProgress(68)
-        Get_CloudTblSaleUnit()
-        BackgroundWorker1.ReportProgress(70)
-        Get_CA_Account()
-        BackgroundWorker1.ReportProgress(73)
-        Get_CashAccount()
-        BackgroundWorker1.ReportProgress(75)
-        Get_StaffName()
-        BackgroundWorker1.ReportProgress(78)
-        Get_CloudCatg()
-        BackgroundWorker1.ReportProgress(80)
-        Get_CloudSubCatg()
-        BackgroundWorker1.ReportProgress(83)
-        Get_CloudBrdnName()
-        BackgroundWorker1.ReportProgress(85)
-        Get_CloudPUnit()
-        BackgroundWorker1.ReportProgress(88)
-        Get_Customer()
-        BackgroundWorker1.ReportProgress(90)
-        Get_SupplierCloudToOff()
-        BackgroundWorker1.ReportProgress(93)
-        'GetInfoBanner()
-        BackgroundWorker1.ReportProgress(95)
-        Get_ExpenseTitle()
-        BackgroundWorker1.ReportProgress(98)
-        Get_OtherName()
+        'Get_CloudTblLogin()
+        'BackgroundWorker1.ReportProgress(58)
+        'Get_CloudTblAccount()
+        'BackgroundWorker1.ReportProgress(60)
+        'Get_CloudTblStore()
+        'BackgroundWorker1.ReportProgress(62)
+        'Get_CloudTblAppSett()
+        'BackgroundWorker1.ReportProgress(63)
+        'Get_CloudTblServices()
+        'BackgroundWorker1.ReportProgress(65)
+        'Get_DeliMen()
+        'Get_Deli()
+        'BackgroundWorker1.ReportProgress(68)
+        'Get_CloudTblSaleUnit()
+        'BackgroundWorker1.ReportProgress(70)
+        'Get_CA_Account()
+        'BackgroundWorker1.ReportProgress(73)
+        'Get_CashAccount()
+        'BackgroundWorker1.ReportProgress(75)
+        'Get_StaffName()
+        'BackgroundWorker1.ReportProgress(78)
+        'Get_CloudCatg()
+        'BackgroundWorker1.ReportProgress(80)
+        'Get_CloudSubCatg()
+        'BackgroundWorker1.ReportProgress(83)
+        'Get_CloudBrdnName()
+        'BackgroundWorker1.ReportProgress(85)
+        'Get_CloudPUnit()
+        'BackgroundWorker1.ReportProgress(88)
+        'Get_Customer()
+        'BackgroundWorker1.ReportProgress(90)
+        'Get_SupplierCloudToOff()
+        'BackgroundWorker1.ReportProgress(93)
+        ''GetInfoBanner()
+        'BackgroundWorker1.ReportProgress(95)
+        'Get_ExpenseTitle()
+        'BackgroundWorker1.ReportProgress(98)
+        'Get_OtherName()
+        Get_SpleshData()
 
         BackgroundWorker1.ReportProgress(99)
         isAppInRealWorkflow = False
-
         'Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
         Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         If ARW = 0 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(100)
 
-        Get_CashFlowTitle() ' အသစ်ထည့်ထား
-        Get_Township() 'အသစ်ထည့်ထား
+        'Get_CashFlowTitle() ' အသစ်ထည့်ထား
+        Get_Township() ' Register စလုပ်တဲ့ တစ်ကြိမ်သာလုပ်ရန် Pc ပြင်ထားပြီး
     End Sub
     Private Sub GetInfoBanner()
         Dim Path_ As String = Application.StartupPath & "\InfoBanner"
@@ -322,73 +318,72 @@ Public Class FrmSplesh
             System.Threading.Thread.CurrentThread.CurrentCulture = New System.Globalization.CultureInfo("")
             System.Threading.Thread.CurrentThread.CurrentUICulture = New System.Globalization.CultureInfo("")
             lblStatus.Text = "initializing....."
-            SrvLogin = False
             Dim r As String = RegKey
             create_sqlite_database()
             Chk_SqliteDb()
 
-            Dim Get_AppData = ChkOwner()
-            If Get_AppData = "" Then
-                CreateConfig()
-                GetConfig_Reg()
-                GetConfig()
-                If DbName = "" Or SrvAddress = "" Then
-                    FrmSFType.ShowDialog()
-                    'Else
-                    '    If SrvCloud = "f" Then
-                    '        Me.Hide()
-                    '        LoadOffReg()
-                    '        Exit Sub
-                    '    End If
-                End If
+            'Dim Get_AppData = ChkOwner()
+            'If Get_AppData = "" Then
+            CreateConfig()
+            GetConfig_Reg()
+            GetConfig()
+            If DbName = "" Or SrvAddress = "" Then
+                FrmSFType.ShowDialog()
+                'Else
+                '    If SrvCloud = "f" Then
+                '        Me.Hide()
+                '        LoadOffReg()
+                '        Exit Sub
+                '    End If
             End If
+            'End If
             'End Offline
             ' SqliteConnSetup()
             sf_version = lblsf_version.Text
-            If Get_AppData = "" Then
-                RegStd = False
-                BackgroundWorker1.RunWorkerAsync()
-            Else
-                If IsConnectedToInternet() = False Then
-                    MsgBox("Internet မရပါ၊")
-                    End
-                End If
-                Intr_Condi = True
-                Dim AppData() As String = Get_AppData.Split("£")
-                RegKey = AppData(0).Trim
-                DbName = AppData(1).Trim
-                SrvAddress = AppData(2).Trim
-                'SrvPassword = AppData(3).Trim
-                RegPhNo = AppData(4).Trim
-                RegPhNo2 = AppData(5).Trim
+            RegStd = False
+            BackgroundWorker1.RunWorkerAsync()
 
-                wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-                wSrvPassword = KeyHide(wSrvPassword).Replace("/", "£")
-                wDbName = KeyHide(wDbName).Replace("/", "£")
-                SrvIPAddress = SrvAddress.Replace("-", ".")
+            'If Get_AppData = "" Then
+            '    RegStd = False
+            '    BackgroundWorker1.RunWorkerAsync()
+            'Else
+            '    If IsConnectedToInternet() = False Then
+            '        MsgBox("Internet မရပါ၊")
+            '        End
+            '    End If
+            '    Intr_Condi = True
+            '    Dim AppData() As String = Get_AppData.Split("£")
+            '    RegKey = AppData(0).Trim
+            '    DbName = AppData(1).Trim
+            '    SrvAddress = AppData(2).Trim
+            '    'SrvPassword = AppData(3).Trim
+            '    RegPhNo = AppData(4).Trim
+            '    RegPhNo2 = AppData(5).Trim
 
-                If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Then
-                    MsgBox("Invalid User!")
-                    Exit Sub
-                Else
-                    LoadNetConn()
-                    'SrvPassword = ""
-                    Upd_PhNoGet(RegKey)
-                    If sf_SrvPwd = "" Then
-                        MsgBox("Cloud Server နှင့် ချိတ်ဆက်မရပါ၊ Internet ကို စစ်ဆေးပါ။")
-                        End
-                    End If
-                    ApiUrl = SrvAddress.Trim & ":7070"
-                    'conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
-                    SrvLogin = True
-                    Dload_Sqlite()
-                    RegAcNo = "Ex HO Acc"
-                    FrmDeshboard.Show()
-                    Me.Visible = False
-                    Me.Hide()
-                    FrmDeshboard.BringToFront()
-                End If
-            End If
+            '    wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
+            '    wSrvPassword = KeyHide(wSrvPassword).Replace("/", "£")
+            '    wDbName = KeyHide(wDbName).Replace("/", "£")
+            '    SrvIPAddress = SrvAddress.Replace("-", ".")
+
+            '    If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Then
+            '        MsgBox("Invalid User!")
+            '        Exit Sub
+            '    Else
+            '        LoadNetConn()
+            '        Upd_PhNoGet(RegKey)
+            '        If sf_SrvPwd = "" Then
+            '            MsgBox("Cloud Server နှင့် ချိတ်ဆက်မရပါ၊ Internet ကို စစ်ဆေးပါ။")
+            '            End
+            '        End If
+            '        ApiUrl = SrvAddress.Trim & ":7070"
+            '        Dload_Sqlite()
+            '        RegAcNo = "Ex HO Acc"
+            '        FrmDeshboard.Show()
+            '        Me.Visible = False
+            '        Me.Hide()
+            '        FrmDeshboard.BringToFront()
+            '    End If
+            'End If
 
         Catch Ex As Exception
             MsgBox("Er:" & Ex.Message)

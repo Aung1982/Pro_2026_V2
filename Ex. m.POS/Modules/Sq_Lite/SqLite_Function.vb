@@ -840,4 +840,62 @@ Module SqLite_Function
         dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Deli/" & DbName & "/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblDProfile", "TblDProfile", dt_s)
     End Sub
+    Public Sub Get_SpleshData()
+        Try
+
+            Dim dt_s As DataTable
+            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_SpleshData/" & DbName & "/" & RegKey)
+            If dt_s.Rows.Count > 0 Then
+                Dim dl As String = "Delete From  TblLogin;" +
+                "Delete From   TblAccount;" +
+                "Delete From   TblStore;" +
+              "Delete From     TblAppSett;" +
+               "Delete From    TblServices;" +
+                 "Delete From  TblDMenProfile;" +
+                "Delete From   TblDProfile;" +
+                "Delete From   TblSaleUnit;" +
+                 "Delete From  TblCA_Account;" +
+              "Delete From     TblCashAccount;" +
+              "Delete From     TblStaff;" +
+              "Delete From     TblCatg;" +
+               "Delete From    TblSubCatg;" +
+                "Delete From   TblBrdnName;" +
+              "Delete From     TblUnit;" +
+              "Delete From     TblCProfile;" +
+              "Delete From     TblSProfile;" +
+              "Delete From     TblTitle;" +
+               "Delete From    TblOProfile;" +
+               "Delete From    TblCfTitle;" +
+                "Delete From   TblStockIMEI;" +
+               "Delete From    TblPurchasePrice;"
+                If CreateTBL_Off(dl) Then
+                    Dim exSlite As String = ""
+                    If dt_s.Rows().Count > 0 Then
+                        For j As Integer = 0 To dt_s.Rows().Count - 1
+                            With dt_s.Rows(j)
+                                '                        sTable NVARCHAR(50),
+                                'sColumns NVARCHAR(MAX),
+                                'sData NVARCHAR(MAX),
+                                Dim cl As String = .Item("sColumns").ToString()
+                                Dim dat As String = .Item("sData").ToString().Replace("¢", "'")
+                                exSlite = exSlite & cl & dat & ";"
+                            End With
+                            If (j > 0 And j Mod 100) = 0 Then
+                                If CreateTBL_Off(exSlite) Then
+                                    exSlite = ""
+                                End If
+                            End If
+                        Next
+                    End If
+                    If exSlite <> "" Then
+                        CreateTBL_Off(exSlite)
+                    End If
+                End If
+            End If
+
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+    End Sub
+
 End Module
