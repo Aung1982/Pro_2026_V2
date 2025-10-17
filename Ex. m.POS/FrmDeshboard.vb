@@ -570,7 +570,7 @@ Public Class FrmDeshboard
     End Sub
 
     Public Sub Close_ShopFunction()
-        Me.Cursor = Cursors.WaitCursor
+        'Me.Cursor = Cursors.WaitCursor
         Try
             If IsConnectedToInternet() = False And Intr_Condi = True Then
                 Intr_Condi = False
@@ -588,38 +588,22 @@ Public Class FrmDeshboard
                 'Dim ShpOpStd As Integer = GetString_to_ID("Select Top(1) StoreStd From TblStore Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'")
                 '################################
                 'If ShpOpStd = 1 Then
-                If isStockAdjFinish = False Then
-                    FrmCloseShopProgress.ShowDialog() 'UpdCurrentStock() 'Store လိုက် update လုပ်ရန် ပြန်စစ်ရန်
-                End If
-                '    Ct_msg = Ct_msg & " (" & LoginStore & ") ဆိုင်ပိတ်ပြီး ဖြစ်ပါသည်။"
-                'Else
-                '    MsgBox("(" & LoginStore & ") ဆိုင်ပိတ်ပြီးထားပြီး ဖြစ်ပါသည်။ ဆိုင်ပိတ်ရန်မလိုပါ")
-                'End If
-                '###############################
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("LoginCashAccount") = LoginCashAccount
-                jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("LoginUser") = LoginUser
-                jsonObjectnew("RegAcNo") = RegAcNo
+                FrmCloseShopProgress.DoUpdStock = isStockAdjFinish
+                FrmCloseShopProgress.ShowDialog()
 
-                jsonObjectnew("LoginStore") = LoginStore
-
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Logout/Close_ShopFunction", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    SetAppSetting_Off()
-                    Me.Cursor = Cursors.Arrow
-                    End
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-
-                'If CreateTBL(Sq) = True Then
+                'Dim jsonObjectnew As New JObject()
+                'jsonObjectnew("LoginCashAccount") = LoginCashAccount
+                'jsonObjectnew("RegKey") = RegKey
+                'jsonObjectnew("LoginUser") = LoginUser
+                'jsonObjectnew("RegAcNo") = RegAcNo
+                'jsonObjectnew("LoginStore") = LoginStore
+                'Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                'Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Logout/Close_ShopFunction", jsonToSendnew)
+                'If responseDictnew.ContainsKey("message") Then
                 '    SetAppSetting_Off()
-                '    'If Ct_msg <> "" Then
-                '    '    MsgBox(Ct_msg)
-                '    'End If
                 '    Me.Cursor = Cursors.Arrow
                 '    End
+                '    MsgBox(responseDictnew("message").ToString)
                 'End If
             Else
                 Dim d2 As Integer = MessageBox.Show("Excellent POS မှထွက်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
@@ -632,7 +616,7 @@ Public Class FrmDeshboard
         Catch ex As Exception
 
         End Try
-        Me.Cursor = Cursors.Arrow
+        'Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub FrmDeshboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed

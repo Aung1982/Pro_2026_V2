@@ -432,7 +432,6 @@ Module Mod_WebApi
         Return result
     End Function
     Public Function GetDataFromApi(ByVal mPosCode As String) As String
-
         Dim responseText As String = String.Empty
 
         Try
@@ -546,6 +545,42 @@ Module Mod_WebApi
         End Try
 
         Return result
+    End Function
+    Public Function PostJsonToGetDt(subUrl As String, jsonString As String) As DataTable
+        Dim dt As New DataTable()
+
+        Try
+            Using client As New HttpClient()
+                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+                Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
+                Dim responseString As String = response.Content.ReadAsStringAsync().Result.Trim()
+
+                If response.IsSuccessStatusCode Then
+
+                    ' ✅ Step 1: Decode escaped quotes if necessary
+                    If responseString.StartsWith("""[") AndAlso responseString.EndsWith("]""") Then
+                        ' Remove outer quotes and unescape JSON
+                        responseString = responseString.Trim(""""c)
+                        responseString = responseString.Replace("\\", "\").Replace("\""", """")
+                    End If
+
+                    ' ✅ Step 2: Deserialize to DataTable
+                    dt = JsonConvert.DeserializeObject(Of DataTable)(responseString)
+
+                Else
+                    MsgBox("API Error " & CInt(response.StatusCode) & " - " & response.ReasonPhrase & vbCrLf & responseString)
+                End If
+            End Using
+
+        Catch ex As Exception
+            MsgBox("Error in PostJsonToApi: " & ex.Message)
+        End Try
+
+        Return dt
     End Function
     Public Function PostMethodToAPISimple(apiUrl As String) As Boolean
         Using client As New HttpClient()

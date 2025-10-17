@@ -279,8 +279,6 @@ Public Class FrmSsOption
                 End If
             End With
         Next
-
-
         FrmConversionItem.DGVStock.Rows.Clear()
         Dim SAmt As Double = 0
         Dim PAmt As Double = 0
@@ -296,8 +294,6 @@ Public Class FrmSsOption
                 FrmConversionItem.DGVStock.Rows(i).Cells(6).Value = .Item("DpyPrice")
                 'Find Purchase Price
                 'Dim Get_PPrice() As String
-
-
                 Dim gPPrice As String = "0"
                 If .Item("BCode").ToString <> "" Then
 

@@ -1,8 +1,6 @@
-﻿Imports System.Data.SqlClient
-Imports System.Data.SQLite
-Imports System.Security.Cryptography
+﻿Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
-Imports Spire.Pdf.HtmlConverter
+
 
 Public Class UCItemRegister
     Public Shared U As UCItemRegister
