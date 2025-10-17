@@ -27,7 +27,6 @@ Public Class FrmCB_CATransfer
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtOCAccount.Text = LoginCashAccount
 
-        'CashAccount_Table = sp_getCashAccountCashBankAmount()
         CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboOAccount.DataSource = CashAccount_Table
         cboOAccount.DisplayMember = "Account"
@@ -143,42 +142,42 @@ Public Class FrmCB_CATransfer
                 txtToAccount.SelectedIndex = 0
                 txtOBalance.Text = ""
                 txtTranAmount.Text = ""
-                MsgBox("Transfer complete!")
+                'MsgBox("Transfer complete!")
                 loadToday()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-
-
-
-
-
-
-        '       Dim abt1 As String = "To: CA. " & txtToCAccount.Text & ", CASH/BANK: " & txtToAccount.Text & "."
-        '       Dim abt2 As String = "From: CA. " & txtOCAccount.Text & ", CASH/BANK: " & cboOAccount.Text '& " -> to: CA. " & txtToCAccount.Text & ", " & txtToAccount.Text & "."
-
-        '       Dim qy_ As String = "OutAmt"
-        '       Dim qy_in As String = "InAmt"
-        '       If cboOAccount.Text <> "CASH" Then
-        '           qy_ = "OutAmt_b"
-        '           qy_in = "InAmt_b"
-        '       End If
-        '       'TIn
-        '       Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
-        '"N'လုပ်ငန်းငွေလွှဲ','" & TranAmt & "',N'" & abt1 & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboOAccount.Text & "',N'" & txtOCAccount.Text & "','TrOut');"
-        '       'TOt
-        '       sq = sq & "INSERT INTO TblBalance (VNo," & qy_in & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
-        '"N'လုပ်ငန်းငွေလက်ခံ','" & TranAmt & "',N'" & abt2 & "','" & RegKey & "',N'" & LoginStore & "',N'" & txtToCAccount.Text & "',N'" & txtToAccount.Text & "','TrIn');"
-        '       If CreateTBL(sq) = True Then
-        '           cboOAccount.SelectedIndex = 0
-        '           txtToCAccount.SelectedIndex = 0
-        '           txtToAccount.SelectedIndex = 0
-        '           txtOBalance.Text = ""
-        '           txtTranAmount.Text = ""
-        '           MsgBox("Transfer complete!")
-        '           loadToday()
-        '       End If
     End Sub
+
+
+
+
+
+    '       Dim abt1 As String = "To: CA. " & txtToCAccount.Text & ", CASH/BANK: " & txtToAccount.Text & "."
+    '       Dim abt2 As String = "From: CA. " & txtOCAccount.Text & ", CASH/BANK: " & cboOAccount.Text '& " -> to: CA. " & txtToCAccount.Text & ", " & txtToAccount.Text & "."
+
+    '       Dim qy_ As String = "OutAmt"
+    '       Dim qy_in As String = "InAmt"
+    '       If cboOAccount.Text <> "CASH" Then
+    '           qy_ = "OutAmt_b"
+    '           qy_in = "InAmt_b"
+    '       End If
+    '       'TIn
+    '       Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
+    '"N'လုပ်ငန်းငွေလွှဲ','" & TranAmt & "',N'" & abt1 & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboOAccount.Text & "',N'" & txtOCAccount.Text & "','TrOut');"
+    '       'TOt
+    '       sq = sq & "INSERT INTO TblBalance (VNo," & qy_in & ",Abt,rKey,Store,bankName,CashAccount,Type) values (" &
+    '"N'လုပ်ငန်းငွေလက်ခံ','" & TranAmt & "',N'" & abt2 & "','" & RegKey & "',N'" & LoginStore & "',N'" & txtToCAccount.Text & "',N'" & txtToAccount.Text & "','TrIn');"
+    '       If CreateTBL(sq) = True Then
+    '           cboOAccount.SelectedIndex = 0
+    '           txtToCAccount.SelectedIndex = 0
+    '           txtToAccount.SelectedIndex = 0
+    '           txtOBalance.Text = ""
+    '           txtTranAmount.Text = ""
+    '           MsgBox("Transfer complete!")
+    '           loadToday()
+    '       End If
+
     Private Sub loadToday()
         Try
             'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &

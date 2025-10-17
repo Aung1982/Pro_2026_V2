@@ -74,22 +74,6 @@ Public Class frmPurchaseUnit
                         End If
                         MsgBox(responseDictnew("message").ToString)
                     End If
-
-
-                    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where UName = N'" & Name_ & "' and rKey = '" & RegKey & "'")
-                    'If Chk_AID > 0 Then
-                    '    MsgBox("Already Used, Can't Delete!")
-                    '    Exit Sub
-                    'Else
-                    '    AID_SqLite = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & Name_ & "' LIMIT 1")
-                    'End If
-
-                    'If CreateTBL("Delete From TblUnit where AID = '" & AID_ & "';") = True Then
-
-                    '    If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblUnit where AID = '" & AID_SqLite & "'")
-                    '    DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
-                    '    MsgBox("Delete Complete!")
-                    'End If
                 Else
                     MsgBox("Invalid Delete!")
                 End If
@@ -98,6 +82,22 @@ Public Class frmPurchaseUnit
 
         End Try
     End Sub
+
+    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where UName = N'" & Name_ & "' and rKey = '" & RegKey & "'")
+    'If Chk_AID > 0 Then
+    '    MsgBox("Already Used, Can't Delete!")
+    '    Exit Sub
+    'Else
+    '    AID_SqLite = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & Name_ & "' LIMIT 1")
+    'End If
+
+    'If CreateTBL("Delete From TblUnit where AID = '" & AID_ & "';") = True Then
+
+    '    If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblUnit where AID = '" & AID_SqLite & "'")
+    '    DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
+    '    MsgBox("Delete Complete!")
+    'End If
+
     Public Sub loadDGV()
         Try
             'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,UName,AID From TblUnit Where rKey = '" & RegKey & "'"

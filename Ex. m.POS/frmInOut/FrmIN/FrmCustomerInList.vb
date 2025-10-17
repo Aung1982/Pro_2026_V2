@@ -108,10 +108,9 @@ Public Class FrmCustomerInList
                     DGV_AllList.Rows(0).Selected = True
                 End If
             Case Keys.Enter
-                Dim sq As String = "Select Top(1) AID From TblCProfile Where CName = '" & txtSCName.Text & "' LIMIT 1"
-                If isDeli Then sq = "Select Top(1) AID From TblDProfile Where DName = '" & txtSCName.Text & "' LIMIT 1"
+                Dim sq As String = "Select   AID From TblCProfile Where CName = '" & txtSCName.Text & "' LIMIT 1"
+                If isDeli Then sq = "Select   AID From TblDProfile Where DName = '" & txtSCName.Text & "' LIMIT 1"
                 Dim cAID As String = GetID_to_String_off(sq)
-
                 If cAID <> "" Then
                     FrmCustomerIn.CName = txtSCName.Text
                     FrmCustomerIn.CAID = cAID

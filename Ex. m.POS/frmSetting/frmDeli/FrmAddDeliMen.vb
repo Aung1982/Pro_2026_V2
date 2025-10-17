@@ -46,7 +46,7 @@ Public Class FrmAddDeliMen
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("txtTown") = txtTown.Text
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Deli_Add", jsonToSendnew)
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/DeliMen_Add", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString

@@ -360,7 +360,7 @@ Public Class FrmDeli
             'da = New SqlDataAdapter(Sq, conn)
             'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeliMen/" & DbName & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeliMen/" & DbName & "/" & RegKey & "/" & DAID)
             With DgvMen
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

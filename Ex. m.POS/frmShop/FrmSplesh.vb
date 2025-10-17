@@ -198,59 +198,23 @@ Public Class FrmSplesh
     End Sub
     Public Sub Dload_Sqlite()
         wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-        'wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
         wDbName = KeyHide(DbName).Replace("/", "£")
         SrvIPAddress = SrvAddress.Replace("-", ".")
 
-        'Get_CloudTblLogin()
-        'BackgroundWorker1.ReportProgress(58)
-        'Get_CloudTblAccount()
-        'BackgroundWorker1.ReportProgress(60)
-        'Get_CloudTblStore()
-        'BackgroundWorker1.ReportProgress(62)
-        'Get_CloudTblAppSett()
-        'BackgroundWorker1.ReportProgress(63)
-        'Get_CloudTblServices()
-        'BackgroundWorker1.ReportProgress(65)
-        'Get_DeliMen()
-        'Get_Deli()
-        'BackgroundWorker1.ReportProgress(68)
-        'Get_CloudTblSaleUnit()
-        'BackgroundWorker1.ReportProgress(70)
-        'Get_CA_Account()
-        'BackgroundWorker1.ReportProgress(73)
-        'Get_CashAccount()
-        'BackgroundWorker1.ReportProgress(75)
-        'Get_StaffName()
-        'BackgroundWorker1.ReportProgress(78)
-        'Get_CloudCatg()
-        'BackgroundWorker1.ReportProgress(80)
-        'Get_CloudSubCatg()
-        'BackgroundWorker1.ReportProgress(83)
-        'Get_CloudBrdnName()
-        'BackgroundWorker1.ReportProgress(85)
-        'Get_CloudPUnit()
-        'BackgroundWorker1.ReportProgress(88)
-        'Get_Customer()
-        'BackgroundWorker1.ReportProgress(90)
-        'Get_SupplierCloudToOff()
-        'BackgroundWorker1.ReportProgress(93)
-        ''GetInfoBanner()
-        'BackgroundWorker1.ReportProgress(95)
-        'Get_ExpenseTitle()
-        'BackgroundWorker1.ReportProgress(98)
-        'Get_OtherName()
+        BackgroundWorker1.ReportProgress(58)
         Get_SpleshData()
+        BackgroundWorker1.ReportProgress(75)
 
-        BackgroundWorker1.ReportProgress(99)
         isAppInRealWorkflow = False
-        'Dim ARW As Integer = GetString_to_ID("SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "'")
         Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         If ARW = 0 Then isAppInRealWorkflow = True
-        BackgroundWorker1.ReportProgress(100)
+        BackgroundWorker1.ReportProgress(85)
 
-        'Get_CashFlowTitle() ' အသစ်ထည့်ထား
         Get_Township() ' Register စလုပ်တဲ့ တစ်ကြိမ်သာလုပ်ရန် Pc ပြင်ထားပြီး
+        BackgroundWorker1.ReportProgress(90)
+        Set_ExpenseTitle()
+        Set_CashFlowTitle()
+        BackgroundWorker1.ReportProgress(100)
     End Sub
     Private Sub GetInfoBanner()
         Dim Path_ As String = Application.StartupPath & "\InfoBanner"
@@ -413,86 +377,6 @@ Public Class FrmSplesh
         webReq.Dispose()
         Return output
     End Function
-    'Private Sub NewReg(ByVal rPh As String)
-    '    Dim CtrlCon() = connDeclare.Split(";")
-    '    Dim SrvIP() = CtrlCon(0).Split("=")
-    '    Dim StIP_Port() = SrvIP(1).Split(",")
-    '    Dim CtrlIP As String = StIP_Port(0).Trim
-    '    Dim CtrlPort As String = StIP_Port(1).Trim
-    '    Dim CtrlIP_ As String = CtrlIP.Replace("-", ".")
-    '    Dim SrvDb() = CtrlCon(1).Split("=")
-    '    Dim CtrlDB As String = SrvDb(1)
-    '    Dim SrvPwd() = CtrlCon(3).Split("=")
-    '    Dim CtrlPwd As String = SrvPwd(1)
-
-    '    CtrlSrvIPAddress = CtrlIP.Trim.Replace(" - ", ".")
-    '    wCtrlSrvAddress = KeyHide(CtrlIP.Trim).Replace("/", "£")
-    '    wCtrlSrvPassword = KeyHide(CtrlPwd.Trim).Replace("/", "£")
-    '    wCtrlDbName = KeyHide(CtrlDB.Trim).Replace("/", "£")
-
-    '    Dim Qry_Login As String = "http://" & CtrlSrvIPAddress.Trim & ":8070/api/Control/NewRegister/" & wCtrlSrvAddress & "/" & wCtrlSrvPassword & "/" & wCtrlDbName & "/" & rPh
-    '    Dim dt As DataTable = Api_DtTable(Qry_Login)
-    '    If dt.Rows.Count > 0 Then
-    '        If dt.Rows(0).Item("Registed") = 0 Then
-    '            If CreateTBL_LogIn("Update TblRegistration Set Registed = '1',OTP = '' Where RegPhNo = '" & rPh & "';") = False Then
-    '                MsgBox("မှတ်ပုံတင်ခြင်း မအောင်မြင်ပါ။ ပြန်လည်မှတ်ပုံတင်ပါ။")
-    '                Exit Sub
-    '            End If
-    '        End If
-    '        Try
-    '        Catch ex As Exception
-    '            MsgBox("Web api not working!")
-    '        End Try
-
-    '        RegKey = dt.Rows(0).Item("RegKey").ToString()
-    '        DbName = dt.Rows(0).Item("DBName").ToString()
-    '        SrvAddress = dt.Rows(0).Item("SrvAddress").ToString()
-    '        SrvPassword = dt.Rows(0).Item("SrvPwd").ToString()
-    '        RegPhNo = rPh
-    '        RegPhNo2 = dt.Rows(0).Item("RegPhNo2").ToString()
-    '        'Rate_perday = dt.Rows(0).Item("PerRate")
-    '        'wFree_Qty = dt.Rows(0).Item("FreeQty")
-    '        'wFree_Day = dt.Rows(0).Item("FreeDay")
-    '        'wOne_Amt = dt.Rows(0).Item("wPerDay")
-
-    '        wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-    '        wSrvPassword = KeyHide(wSrvPassword).Replace("/", "£")
-    '        wDbName = KeyHide(wDbName).Replace("/", "£")
-    '        SrvIPAddress = SrvAddress.Replace("-", ".")
-
-    '        GrantAccess(Application.StartupPath & "\RegConfig.ini")
-    '        Dim IniFileConfig As New IniFile
-    '        IniFileConfig.Load(Application.StartupPath & "\RegConfig.ini")
-    '        IniFileConfig.SetKeyValue("CONFIG", "RegKey", EnCer(RegKey))
-    '        IniFileConfig.SetKeyValue("CONFIG", "DbName", EnCer(DbName))
-    '        IniFileConfig.SetKeyValue("CONFIG", "SrvAddress", EnCer(SrvAddress))
-    '        IniFileConfig.SetKeyValue("CONFIG", "SrvPassword", EnCer(SrvPassword))
-    '        IniFileConfig.SetKeyValue("CONFIG", "RegPhNo", EnCer(RegPhNo))
-    '        IniFileConfig.SetKeyValue("CONFIG", "RegPhNo2", EnCer(RegPhNo2))
-    '        'IniFileConfig.SetKeyValue("CONFIG", "PerRate", EnCer(Rate_perday))
-    '        IniFileConfig.SetKeyValue("CONFIG", "SrvCloud", "c")
-    '        IniFileConfig.Save(Application.StartupPath & "\RegConfig.ini")
-
-    '        BkReg()
-    '        'Check Folder Permission
-    '        Dim IniFileC As New IniFile
-    '        IniFileC.Load(Application.StartupPath & "\RegConfig.ini")
-    '        Dim tmp_Srv As String = IniFileC.GetSection("CONFIG").GetKey("SrvAddress").Value
-    '        If tmp_Srv = "" Then
-    '            MsgBox("မှတ်ပုံတင်ခြင်း မအောင်မြင်ပါ၊ Installation folder full permission မဖြစ်ပါ။ ပြန်လည်မှတ်ပုံတင်ပါ။")
-    '            End
-    '        End If
-    '        'End Check
-    '        conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433;  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
-    '        NewUsr()
-    '        If dt.Rows(0).Item("Registed") = 1 Then
-    '            MsgBox("New pc registed!")
-    '        End If
-    '    Else
-    '        MsgBox("Register လုပ်မထားပါ, Company နှင့်ဆက်သွယ်ပါ။ (or) Check your internet connection(2)")
-    '        End
-    '    End If
-    'End Sub
 
     Public Sub NewUsr()
         Dim jsonObjectnew As New JObject()

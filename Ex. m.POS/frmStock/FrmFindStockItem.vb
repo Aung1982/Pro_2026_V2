@@ -1,6 +1,8 @@
 ﻿Imports System.Data.SQLite
 
 Public Class FrmFindStockItem
+    Public Shared UC_ItemRegister As UCItemRegister
+    Public Shared UC_ItemSetPrice As UCItemSetPrice
     Public SearchFrom As String
     Private Sub BcodeSet()
         Dim ds As New DataSet
@@ -9,7 +11,7 @@ Public Class FrmFindStockItem
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & "  Group By Barcode", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Barcode") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -21,7 +23,7 @@ Public Class FrmFindStockItem
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select Catg From TblStock Where Store = '" & LoginStore & "' Group by Catg", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Catg") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -35,7 +37,7 @@ Public Class FrmFindStockItem
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select StockName From TblStock " & qyLite & " Group By StockName", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("StockName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -85,13 +87,13 @@ Public Class FrmFindStockItem
                     Me.Cursor = Cursors.WaitCursor
 
                     If SearchFrom = "1" Then
-                        UCItemRegister.U.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
+                        UC_ItemRegister.U.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
                     ElseIf SearchFrom = "2" Then
-                        UCItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
+                        UC_ItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
                     End If
                     Me.Cursor = Cursors.Arrow
                     Me.Close()
-                    End If
+                End If
 
         End Select
 

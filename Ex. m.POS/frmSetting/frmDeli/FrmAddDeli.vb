@@ -29,7 +29,6 @@ Public Class FrmAddDeli
 
         Dim sqLiteUpdate As String = ""
         If txtName.Text <> "" Then
-
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("AID") = AID.Text
             jsonObjectnew("txtName") = txtName.Text
@@ -37,7 +36,6 @@ Public Class FrmAddDeli
             jsonObjectnew("txtPhNo") = txtPhNo.Text
             jsonObjectnew("txtAddress") = txtAddress.Text
             jsonObjectnew("bAmt") = bAmt.ToString
-
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("txtTown") = txtTown.Text
@@ -46,7 +44,6 @@ Public Class FrmAddDeli
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
-
                     If AID.Text = "" Then
                         Get_Deli()
                         SendNoti("Deli", "")
@@ -61,8 +58,7 @@ Public Class FrmAddDeli
                             SendNoti("", sqLiteUpdate)
                         End If
                     End If
-
-
+                    FrmDeli.LoadDeli()
                 End If
                 MsgBox(responseDictnew("message").ToString)
                 txtName.Enabled = True
@@ -137,7 +133,5 @@ Public Class FrmAddDeli
     '    FrmDeli.LoadDeli()
     '    MsgBox("Complete!")
     'End If
-
-
 
 End Class

@@ -1600,45 +1600,45 @@ Public Class UCSale
                 txtClrs_2()
             End If
         End If
-
-        'For i As Integer = 0 To dt_Src.Rows.Count - 1
-        '    With dt_Src.Rows(i)
-        '        off_m = off_m & "INSERT INTO TblSSaveDraft (IDate,VrNo,StockName,dQty,BCode,Catg,Discount,Price,Store,SaleType,UName,Services,CID,CrStd,Total,DpyPrice,CName,"
-        '        off_m = off_m & "duPriceName,uFormula,pQty,oPrice,sUName,sQty,SaveSuName,SaveSuQtyFList,SaveSuQty,ExpDate,ChkCgPrice,rKey,OdType,SubCatg,BrdnName,isConsign,TaxRate,isFOC) values ('"
-        '        off_m = off_m & LoginDate & "',N'" & VID & "',N'" & .Item("StockName").ToString & "',N'" & .Item("dQty") & "',N'" & .Item("BCode").ToString & "',N'"
-        '        off_m = off_m & .Item("Catg") & "','" & .Item("Discount") & "','" & .Item("DpyPrice") & "',N'" & .Item("Store").ToString & "',N'" & .Item("SaleType").ToString & "',N'"
-        '        off_m = off_m & .Item("pUName").ToString & "',N'" & .Item("Services").ToString & "','" & CID_ & "','" & .Item("CrStd") & "','"
-        '        off_m = off_m & .Item("Total") & "','" & .Item("DpyPrice") & "',N'" & CName & "',N'" & .Item("duPriceName") & "',N'" & .Item("uFormula") & "','" & .Item("pQty") & "','" & .Item("oPrice") & "',N'"
-        '        off_m = off_m & .Item("sUName") & "','" & .Item("sQty") & "',N'" & .Item("SaveSuName") & "',N'" & .Item("SaveSuQtyFList") &
-        '            "',N'" & .Item("SaveSuQty") & "','" & .Item("ExpDate") & "','" & .Item("ChkCgPrice") & "','" & RegKey & "','" & Odr & "',N'" &
-        '            .Item("SubCatg") & "',N'" & .Item("BrdnName") & "',N'" & .Item("isConsign") & "','" & .Item("TaxRate") & "','" & .Item("isFOC") & "');"
-
-        '        If Odr = 1 Then
-        '            Dim Upd As String = "UPDATE TblStock SET Qty= Qty - '" & .Item("Qty") & "' WHERE Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" &
-        '    .Item("Store").ToString & "' and rKey = '" & RegKey & "';"
-        '            'UpdSqlite = UpdStock(.Item("StockName").ToString, .Item("Store").ToString, .Item("Qty"))
-        '            'StUpdSqLiteOth = StUpdSqLiteOth &
-        '            off_m = off_m & Upd
-        '            'Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
-        '        End If
-
-        '    End With
-        'Next
-        ''If Intr_Condi = True And SrvCloud = "c" And StUpdSqLiteOth <> "" And Odr = 1 Then off_m = off_m &
-        ''    SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-        'If off_m <> "" Then
-        '    If CreateTBL(off_m) = True Then
-        '        'If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
-        '        MsgBox("Save Draft Complete!")
-        '        SDgv.Rows.Clear()
-        '        dt_Src.Rows.Clear()
-        '        CustID = 0
-        '        CustName = ""
-        '        lbl_CustomerName.Text = ""
-        '        txtClrs_2()
-        '    End If
-        'End If
     End Sub
+    'For i As Integer = 0 To dt_Src.Rows.Count - 1
+    '    With dt_Src.Rows(i)
+    '        off_m = off_m & "INSERT INTO TblSSaveDraft (IDate,VrNo,StockName,dQty,BCode,Catg,Discount,Price,Store,SaleType,UName,Services,CID,CrStd,Total,DpyPrice,CName,"
+    '        off_m = off_m & "duPriceName,uFormula,pQty,oPrice,sUName,sQty,SaveSuName,SaveSuQtyFList,SaveSuQty,ExpDate,ChkCgPrice,rKey,OdType,SubCatg,BrdnName,isConsign,TaxRate,isFOC) values ('"
+    '        off_m = off_m & LoginDate & "',N'" & VID & "',N'" & .Item("StockName").ToString & "',N'" & .Item("dQty") & "',N'" & .Item("BCode").ToString & "',N'"
+    '        off_m = off_m & .Item("Catg") & "','" & .Item("Discount") & "','" & .Item("DpyPrice") & "',N'" & .Item("Store").ToString & "',N'" & .Item("SaleType").ToString & "',N'"
+    '        off_m = off_m & .Item("pUName").ToString & "',N'" & .Item("Services").ToString & "','" & CID_ & "','" & .Item("CrStd") & "','"
+    '        off_m = off_m & .Item("Total") & "','" & .Item("DpyPrice") & "',N'" & CName & "',N'" & .Item("duPriceName") & "',N'" & .Item("uFormula") & "','" & .Item("pQty") & "','" & .Item("oPrice") & "',N'"
+    '        off_m = off_m & .Item("sUName") & "','" & .Item("sQty") & "',N'" & .Item("SaveSuName") & "',N'" & .Item("SaveSuQtyFList") &
+    '            "',N'" & .Item("SaveSuQty") & "','" & .Item("ExpDate") & "','" & .Item("ChkCgPrice") & "','" & RegKey & "','" & Odr & "',N'" &
+    '            .Item("SubCatg") & "',N'" & .Item("BrdnName") & "',N'" & .Item("isConsign") & "','" & .Item("TaxRate") & "','" & .Item("isFOC") & "');"
+
+    '        If Odr = 1 Then
+    '            Dim Upd As String = "UPDATE TblStock SET Qty= Qty - '" & .Item("Qty") & "' WHERE Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" &
+    '    .Item("Store").ToString & "' and rKey = '" & RegKey & "';"
+    '            'UpdSqlite = UpdStock(.Item("StockName").ToString, .Item("Store").ToString, .Item("Qty"))
+    '            'StUpdSqLiteOth = StUpdSqLiteOth &
+    '            off_m = off_m & Upd
+    '            'Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
+    '        End If
+
+    '    End With
+    'Next
+    ''If Intr_Condi = True And SrvCloud = "c" And StUpdSqLiteOth <> "" And Odr = 1 Then off_m = off_m &
+    ''    SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+    'If off_m <> "" Then
+    '    If CreateTBL(off_m) = True Then
+    '        'If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
+    '        MsgBox("Save Draft Complete!")
+    '        SDgv.Rows.Clear()
+    '        dt_Src.Rows.Clear()
+    '        CustID = 0
+    '        CustName = ""
+    '        lbl_CustomerName.Text = ""
+    '        txtClrs_2()
+    '    End If
+    'End If
+
 
     'Private Function UpdStock(ByVal BCode As String, ByVal St As String, ByVal Qty As Double) As Array
     '    Dim RtnLst() As String
@@ -1755,7 +1755,6 @@ Public Class UCSale
         jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("Rmk") = Rmk
-
         jsonObjectnew("is_Consigment") = is_Consigment
         jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
@@ -1858,8 +1857,6 @@ Public Class UCSale
     '            txtBarCode.Focus()
     '        End If
     '    End If
-
-
     Public Sub StoreTransfer(ByVal FrmStore As String, ByVal ToStore As String, ByVal Rmk As String, ByVal P_Std As Boolean, ByVal prt As Boolean)
         ''===================================
         'Dim dt_Exp As New DataTable()
@@ -2331,8 +2328,6 @@ Public Class UCSale
             Dim Offline_Sale As String = ""
             Dim Offline_Sale2 As String = ""
             Dim Sqlite_Qry As String = ""
-
-
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
             Dim jsonObjectnew As New JObject()
             For Each row As DataRow In dt_Src.Rows

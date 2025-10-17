@@ -99,7 +99,7 @@ Partial Class FrmDeshboard
         Me.lblNet.ForeColor = System.Drawing.Color.White
         Me.lblNet.Location = New System.Drawing.Point(2, 3)
         Me.lblNet.Name = "lblNet"
-        Me.lblNet.Size = New System.Drawing.Size(0, 21)
+        Me.lblNet.Size = New System.Drawing.Size(0, 26)
         Me.lblNet.TabIndex = 3198
         '
         'lblConnection
@@ -258,7 +258,7 @@ Partial Class FrmDeshboard
         Me.lblDfStore.ForeColor = System.Drawing.SystemColors.Control
         Me.lblDfStore.Location = New System.Drawing.Point(5, 7)
         Me.lblDfStore.Name = "lblDfStore"
-        Me.lblDfStore.Size = New System.Drawing.Size(0, 21)
+        Me.lblDfStore.Size = New System.Drawing.Size(0, 26)
         Me.lblDfStore.TabIndex = 3205
         '
         'btnItemReg
@@ -311,7 +311,7 @@ Partial Class FrmDeshboard
         Me.lblSalerName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSalerName.Location = New System.Drawing.Point(36, 4)
         Me.lblSalerName.Name = "lblSalerName"
-        Me.lblSalerName.Size = New System.Drawing.Size(111, 52)
+        Me.lblSalerName.Size = New System.Drawing.Size(141, 66)
         Me.lblSalerName.TabIndex = 3407
         Me.lblSalerName.Text = "အရောင်းဝန်ထမ်း" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ရွေးချယ်ရန်"
         '
@@ -349,7 +349,7 @@ Partial Class FrmDeshboard
         Me.lblChatPlus.ForeColor = System.Drawing.Color.White
         Me.lblChatPlus.Location = New System.Drawing.Point(140, 0)
         Me.lblChatPlus.Name = "lblChatPlus"
-        Me.lblChatPlus.Size = New System.Drawing.Size(0, 16)
+        Me.lblChatPlus.Size = New System.Drawing.Size(0, 21)
         Me.lblChatPlus.TabIndex = 3415
         '
         'btnChat
@@ -380,11 +380,10 @@ Partial Class FrmDeshboard
         Me.lblStatus.Size = New System.Drawing.Size(159, 22)
         Me.lblStatus.TabIndex = 3416
         Me.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        Me.lblStatus.Visible = False
         '
         'FrmDeshboard
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1264, 729)

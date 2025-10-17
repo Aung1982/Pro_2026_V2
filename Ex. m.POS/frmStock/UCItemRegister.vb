@@ -899,7 +899,7 @@ Public Class UCItemRegister
         jsonObject("RegAcNo") = RegAcNo
         jsonObject("cStd") = cStd
         jsonObject("isConsig") = isConsig
-        jsonObject("txtStName") = MMWords(txtStName.Text)
+        jsonObject("txtStName") = txtStName.Text
         jsonObject("STName") = txtStName.Text
         jsonObject("cboCatg") = cboCatg.Text
         jsonObject("txtReorder") = txtReorder.Text
@@ -907,6 +907,7 @@ Public Class UCItemRegister
         jsonObject("cboSUnit") = cboSUnit.Text
         jsonObject("cboSubCatg") = cboSubCatg.Text
         jsonObject("cboBrdName") = cboBrdName.Text
+        jsonObject("shortName") = MMWords(txtStName.Text)
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/SaveItem", jsonToSend)

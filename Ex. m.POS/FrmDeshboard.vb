@@ -2,7 +2,7 @@
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmDeshboard
-    Dim UC_ItemRegister As UCItemRegister = New UCItemRegister
+
     Dim UC_ItemOut As UCItemOut = New UCItemOut
     Dim UC_Purchase As UC_P2 = New UC_P2
     Dim UC_PurchaseOut As UC_POut2 = New UC_POut2
@@ -18,7 +18,7 @@ Public Class FrmDeshboard
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     Dim UC_Bonus As UCBonus = New UCBonus
     Dim UC_CashBook As UCCashBook = New UCCashBook
-
+    Dim UC_ItemRegister As UCItemRegister = New UCItemRegister
     Public dwn_DefineStore As Integer
     Public chkDownTimer_2 As Timer
     Dim chk_Down As Boolean

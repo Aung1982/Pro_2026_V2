@@ -278,7 +278,7 @@ Public Class UC_PVr
         MenuStrip1.Hide()
         DgvVr.DataSource = Nothing
 
-        cboCustomer.DataSource = Get_SuppliterDataTable() ' ds.Tables("E")
+        cboCustomer.DataSource = Get_SuppliterDataTable()
         cboCustomer.DisplayMember = "SName"
 
         If x_VrInPoint = True Then
