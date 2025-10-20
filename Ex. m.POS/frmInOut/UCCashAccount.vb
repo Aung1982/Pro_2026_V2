@@ -331,7 +331,7 @@ Public Class UCCashAccount
     Private Sub Edit_Acc()
         MenuStrip2.Hide()
         Try
-            Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(3).Value
+            Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
             If AID_ > 0 Then
                 With FrmAddAccount
                     .txtCAName.Text = txtCA_Name.Text
@@ -546,7 +546,7 @@ Public Class UCCashAccount
                     .Columns(1).DataPropertyName = "IDate"
                     .Columns(2).DataPropertyName = "sTime"
                     .Columns(3).DataPropertyName = "inA"
-                    .Columns(4).DataPropertyName = "OutA"
+                    .Columns(4).DataPropertyName = "outA"
                     .Columns(5).DataPropertyName = "InAmtC"
                     .Columns(6).DataPropertyName = "OutAmtC"
                     .Columns(7).DataPropertyName = "VNo"
@@ -554,12 +554,12 @@ Public Class UCCashAccount
                     .Columns(9).DataPropertyName = "Remark"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(inA)", "")
-                    Dim r2 As Double = dt.Compute("SUM(OutA)", "")
+                    Dim r2 As Double = dt.Compute("SUM(outA)", "")
                     Dim r3 As Double = dt.Compute("SUM(InAmtC)", "")
                     Dim r4 As Double = dt.Compute("SUM(OutAmtC)", "")
                     R("sTime") = "Total"
                     R("inA") = r1
-                    R("OutA") = r2
+                    R("outA") = r2
                     R("InAmtC") = r3
                     R("OutAmtC") = r4
 

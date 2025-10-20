@@ -52,7 +52,7 @@ Public Class UCStockBalance
             pNlDate.Visible = False
             'CboSerch.Enabled = False
         End If
-
+        cboStore.Text = LoginStore
         BcodeSet()
         DgvEdit = False
         If x_VrInPoint = True Then
@@ -258,7 +258,7 @@ Public Class UCStockBalance
         strBlcStore = If(String.IsNullOrWhiteSpace(strBlcStore), "NULL", strBlcStore)
         Dim dt As DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockBalance/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & strBlcType & "/" & dts & "/" & dte & "/" & strBlcSerch & "/" & strBlcStore)
-
+        Dgv_1.DataSource = Nothing
         Try
 
             With Dgv_1
@@ -328,9 +328,9 @@ Public Class UCStockBalance
                     .DataSource = dt
                     '.DataSource = ds.Tables("E")
 
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    '.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    '.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                 End If
             End With
             'MsgBox(Sq_)

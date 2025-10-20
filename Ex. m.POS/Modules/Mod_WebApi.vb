@@ -468,8 +468,6 @@ Module Mod_WebApi
         Return responseText
     End Function
 
-
-
     Public Function GetData2valFromApi(ByVal url As String) As String()
         Dim responseText As String = String.Empty
         Dim result() As String = {"0", "0"} ' default return
@@ -514,24 +512,15 @@ Module Mod_WebApi
 
     Public Function PostJsonToApi(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()
-
         Try
             Using client As New HttpClient()
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
-
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
-
-                ' ✅ Properly encode JSON string
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
-
-                ' ✅ Post JSON to API
                 Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
-
                 Dim responseString As String = response.Content.ReadAsStringAsync().Result
-
-                ' ✅ Check response
                 If response.IsSuccessStatusCode Then
                     Dim jsonObject As JObject = JObject.Parse(responseString)
                     result = JsonToDictionary(jsonObject)
@@ -558,7 +547,6 @@ Module Mod_WebApi
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
                 Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
                 Dim responseString As String = response.Content.ReadAsStringAsync().Result.Trim()
-
                 If response.IsSuccessStatusCode Then
 
                     ' ✅ Step 1: Decode escaped quotes if necessary

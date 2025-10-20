@@ -57,7 +57,7 @@ Public Class UCItemRegister
     End Sub
     Public Sub LoadIni()
         Dgv_Row = Me.DgvRow
-
+        Panel3.Visible = False
         LoadCatg()
         LoadUnit()
         LoadSaleUnit()
@@ -94,7 +94,7 @@ Public Class UCItemRegister
             DgvRow.Columns.Insert(0, newCol)
             DgvRow.Columns(0).Width = 50
         End If
-
+        cboStore.Text = LoginStore
         AddHandler DgvRow.CellMouseClick, AddressOf DataGridView1_MouseClick
         DgvColumn.Columns(10).HeaderText = Std_Currency
         If Currency_Rate > 0 Then
@@ -1119,14 +1119,87 @@ Public Class UCItemRegister
 
     Private Sub lblCancel_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblCancel.LinkClicked
         lblSaveUpdate.Text = "Save"
+        txtBarcode.Enabled = True
         lblCancel.Visible = False
         txtAID.Text = ""
         txtBarcode.Text = ""
         txtStName.Text = ""
         txtReorder.Text = "0"
+        cboSubCatg.Text = ""
+        cboBrdName.Text = ""
+        cboPUnit.Text = ""
+        cboSUnit.SelectedIndex = 0
         chkConsig.Enabled = True
         chkConsig.Checked = False
         chkSaleCury.Checked = False
         txtBarcode.Focus()
+    End Sub
+
+    Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
+        Select Case e.KeyData
+            Case Keys.Down
+                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
+                    DataGridView2.Focus()
+                    DataGridView2.Rows(0).Selected = True
+                End If
+            Case Keys.Enter
+                Panel3.Visible = False
+        End Select
+    End Sub
+    Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarcode.TextChanged
+        If txtBarcode.Text <> "" Then
+            Panel3.Visible = True
+            Find_List("UPPER(Barcode) like UPPER('" & txtBarcode.Text & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+        Else
+            Panel3.Visible = False
+        End If
+    End Sub
+    Private Sub Find_List(ByVal v1 As String)
+        Try
+            DataGridView2.Rows.Clear()
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select * From TblStock Where " & v1 & " LIMIT 100", con_off)
+            da.Fill(ds, "A")
+            If ds.Tables("A").Rows().Count > 0 Then
+                For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
+                    DataGridView2.Rows.Add()
+                    With ds.Tables("A").Rows(j)
+                        DataGridView2.Rows(j).Cells(0).Value = .Item("Barcode").ToString
+                        DataGridView2.Rows(j).Cells(1).Value = .Item("StockName").ToString
+                        DataGridView2.Rows(j).Height = 25
+                        'j += 1
+                    End With
+                Next
+            Else
+                Panel3.Visible = False
+            End If
+        Catch ex As Exception
+            MsgBox("Error : " & ex.Message)
+        End Try
+    End Sub
+    Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DataGridView2.CellDoubleClick
+        'Try
+        '    txtBarcode.Text = DataGridView2.CurrentRow.Cells(0).Value
+        '    txtBarcode.Focus()
+        'Catch ex As Exception
+        'End Try
+        Panel3.Visible = False
+    End Sub
+    Private Sub DataGridView2_KeyDown(sender As Object, e As KeyEventArgs) Handles DataGridView2.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                'Try
+                '    txtBarcode.Text = DataGridView2.CurrentRow.Cells(0).Value
+                '    txtBarcode.Focus()
+                'Catch ex As Exception
+                'End Try
+                Panel3.Visible = False
+            Case Keys.Up
+                If Panel3.Visible = True And DataGridView2.RowCount > 1 And DataGridView2.CurrentRow.Index = 0 Then
+                    txtBarcode.Focus()
+                End If
+        End Select
     End Sub
 End Class

@@ -24,6 +24,7 @@
 
     Private Sub FrmReportExpiredDate_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(SaleDgv)
+        Load_DGV()
     End Sub
     Private Sub Load_DGV()
         'ဒီကစရေးရန်

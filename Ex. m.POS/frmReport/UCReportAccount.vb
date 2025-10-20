@@ -22,6 +22,7 @@ Public Class UCReportAccount
         isMonthly = False
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
+        cboStore.Text = LoginStore
         btn_color()
         AddTiral()
 

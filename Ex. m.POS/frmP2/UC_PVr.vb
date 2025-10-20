@@ -274,7 +274,7 @@ Public Class UC_PVr
         'MenuStrip1.Items.Add("ဘောင်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Items.Add("အဝယ်ပြန်ပို့ရန်", Nothing, New EventHandler(AddressOf SRtn)) 'IMEI များ အဝယ် ပြန်ပို့ အတွက် ကျန်
         MenuStrip1.Items.Add("CASH / BANK ပြင်ရန်", Nothing, New EventHandler(AddressOf ChangeCashBank))
-        MenuStrip1.Items.Add("အရောင်းဝန်ထမ်းပြင်ရန်", Nothing, New EventHandler(AddressOf ChangeCashier))
+        MenuStrip1.Items.Add("ဝန်ထမ်းအမည်ပြောင်းထည့်ရန်", Nothing, New EventHandler(AddressOf ChangeCashier))
         MenuStrip1.Hide()
         DgvVr.DataSource = Nothing
 

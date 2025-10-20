@@ -156,7 +156,7 @@ Public Class FrmAddSupplierList
                     .txtName.Text = dt.Rows(0).Item("SName").ToString
                     .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
                     .txtAddress.Text = dt.Rows(0).Item("Address").ToString
-                    .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("SName").ToString
                     .cboTown.Text = dt.Rows(0).Item("Town").ToString
                     .cboDivision.Text = dt.Rows(0).Item("Division").ToString
                     If dt.Rows(0).Item("isConsign") = 0 Then

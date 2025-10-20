@@ -427,7 +427,9 @@ Public Class UCPosReport
         cboDate.Visible = True
         cboDate.SelectedIndex = 0
         SaleRptType()
-        cboStore.SelectedIndex = 1
+
+        cboStore.Text = LoginStore
+
         AddComboRptType()
         cboRptType.SelectedIndex = 0
         Dgv_Stock.Columns(37).Visible = is_ImeiUsed
@@ -1670,12 +1672,12 @@ Public Class UCPosReport
 
     Public Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            '            Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
+            'Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
             '    ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
             '    ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
             '    '' AS SaleQty,'' AS StockQty FROM TblSale AS S OUTER APPLY (SELECT TOP 1 D1.sUName  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
             '    ORDER BY D1.AID DESC) su OUTER APPLY (SELECT TOP 1 D1.StockName, D1.Catg   FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
-            '    ORDER BY D1.AID DESC) sname LEFT JOIN TblStock st ON st.Barcode = S.Barcode AND st.Store = S.Store " + dt_f + v1 + "   AND S.Qty <> 0  GROUP BY S.Barcode,
+            '    ORDER BY D1.AID DESC) sname LEFT JOIN TblStock st ON st.Barcode = S.Barcode AND st.Store = S.Store Where IDate Between '" & d1 & "' and '" & d2 & "'   AND S.Qty <> 0  GROUP BY S.Barcode,
             'S.Store, su.sUName, st.Qty, sname.StockName, sname.Catg ORDER BY S.Barcode ASC;"
             'Dim dt As DataTable
             'Dim da As SqlDataAdapter
@@ -1683,10 +1685,10 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(Optz, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            ''Dim Sq As String = ""
-            ''If cboStore.Text <> "" Then
-            ''    Sq = cboStore.Text
-            ''End If
+            'Dim Sq As String = ""
+            'If cboStore.Text <> "" Then
+            '    Sq = cboStore.Text
+            'End If
 
 
             Dim Store As String = "All"
