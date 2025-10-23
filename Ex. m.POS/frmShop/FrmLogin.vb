@@ -1,12 +1,9 @@
 ﻿
 Imports System.Data.SQLite
-Imports System.Net.NetworkInformation
-Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
 Public Class FrmLogin
     Private myProcess As Process
-    'Private client As SignalRClient
-    'Private myProcess_B As Process
+
     Private Sub KillPrvExe()
         Try
             Dim listProc() As System.Diagnostics.Process
@@ -134,9 +131,6 @@ Public Class FrmLogin
                 Exit Sub
             End If
 
-            'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd
-            'Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin_79_2/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark
-            'Dim dt As DataTable = Api_DtTable(url_)
             Try
 
                 Dim dt As System.Data.DataTable
@@ -225,8 +219,7 @@ Public Class FrmLogin
     '    UpdSql = UpdSql & "Delete From TblStockUpd Where AcNo = '" & txtUName.Text & "' and rKey = '" & RegKey & "';" 'Update လုပ်တဲ့အခါဖျက်ရန်
     '    UpdSql = UpdSql & "WITH CTE AS ( SELECT *,ROW_NUMBER() OVER (PARTITION BY sUName ORDER BY sUName) AS RN FROM TblSaleUnit where rKey = '" & RegKey & "') DELETE FROM CTE WHERE RN<>1 and rKey = '" & RegKey & "';"
 
-    '    Dim Qry_Acc As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getAccount/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-    '    Dim dt_Acc As DataTable = Api_DtTable(Qry_Acc)
+
     '    Dim k As Integer = 0
     '    For i As Integer = 0 To dt_Acc.Rows.Count - 1
     '        Dim LoginAdm As String = dt_Acc.Rows(i).Item("UserName").ToString.Substring(0, 2)

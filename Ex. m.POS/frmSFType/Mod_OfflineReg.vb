@@ -27,4 +27,42 @@ Module Mod_OfflineReg
         Next i
         PWDFMB = t
     End Function
+    Public Function RegisterCheck() As Boolean
+        Dim dt As DataTable
+        dt = Api_DtTable("http://" & ApiUrl & "/api/OffReg/RegCheckOff")
+        If dt.Rows().Count > 0 Then
+            Dim MK As String = GenerateKey()
+            For i As Integer = 0 To dt.Rows().Count - 1
+                Dim DBSer As String = DeCer(dt.Rows(i).Item("SerialKey").ToString())
+                If DBSer = RegKey Then
+                    Dim Str As String = DeCer(dt.Rows(i).Item("ProcessorID").ToString())
+                    If MK = Str Then
+                        'Db_Updating()
+                        'dbCheck()
+                        Return True
+                        Exit Function
+                    Else
+                        If dt.Rows().Count - 1 = i Then
+                            MsgBox("Database ထဲတွင်ကိုက်ညီမှုရှိသော Serial no. မေတြ႕ပါ (၁) Request Key: " & MK)
+                            Return False
+                        End If
+                    End If
+                    If dt.Rows().Count - 1 = i Then
+                        MsgBox("Database ထဲတွင်ကိုက်ညီမှုရှိသော Serial no. မေတြ႕ပါ (2) Request Key: " & MK)
+                        Return False
+                    End If
+                End If
+                If dt.Rows().Count - 1 = i Then
+                    MsgBox("Database ထဲတွင်ကိုက်ညီမှုရှိသော Serial no. မေတြ႕ပါ (3) Request Key: " & MK)
+                    Return False
+                End If
+            Next
+        Else
+            MsgBox("Database ထည်တွင် Data မရှိပါ။")
+            Return False
+        End If
+
+
+    End Function
+
 End Module

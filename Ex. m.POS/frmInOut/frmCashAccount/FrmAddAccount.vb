@@ -48,32 +48,32 @@ Public Class FrmAddAccount
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-
-
-
-
-
-        'If AID.Text = "" Then
-        '    'TOP (200) AID, CA_AID, Account, isBank, rKey            From TblCA_Account
-        '    M_ = M_ & "IF NOT EXISTS (SELECT Top(1) Account FROM TblCA_Account" &
-        '    " WHERE Account = N'" & txtAccount.Text & "' AND CA_AID = '" & CA_AID & "' AND rKey= '" & RegKey & "' AND isBank = '" & isBank & "') BEGIN " &
-        '        "INSERT INTO TblCA_Account (CA_AID,Account,isBank,rKey) values ('" & CA_AID & "',N'" & txtAccount.Text & "','" & isBank & "','" & RegKey & "') End;"
-        'Else
-        '    Dim c_ As Integer = GetString_to_ID("Select AID From TblCA_Account Where  Account = N'" & txtAccount.Text & "' and CA_AID = '" & CA_AID & "' and rKey = '" & RegKey & "'")
-        '    If c_ > 0 Then
-        '        MsgBox("နာမည်တူရှိနေသည် ပြင်မရပါ")
-        '        Exit Sub
-        '    End If
-        '    M_ = "Update TblCA_Account Set Account = N'" & txtAccount.Text & "',CA_AID = N'" & CA_AID & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
-        'End If
-        'If CreateTBL(M_) = True Then
-        '    txtAccount.Text = ""
-        '    txtOName.Text = ""
-        '    FrmCashAccount.LoadCashBank(CA_AID)
-        '    MsgBox("Complete!")
-        '    Me.Close()
-        'End If
     End Sub
+
+
+
+
+    'If AID.Text = "" Then
+    '    'TOP (200) AID, CA_AID, Account, isBank, rKey            From TblCA_Account
+    '    M_ = M_ & "IF NOT EXISTS (SELECT Top(1) Account FROM TblCA_Account" &
+    '    " WHERE Account = N'" & txtAccount.Text & "' AND CA_AID = '" & CA_AID & "' AND rKey= '" & RegKey & "' AND isBank = '" & isBank & "') BEGIN " &
+    '        "INSERT INTO TblCA_Account (CA_AID,Account,isBank,rKey) values ('" & CA_AID & "',N'" & txtAccount.Text & "','" & isBank & "','" & RegKey & "') End;"
+    'Else
+    '    Dim c_ As Integer = GetString_to_ID("Select AID From TblCA_Account Where  Account = N'" & txtAccount.Text & "' and CA_AID = '" & CA_AID & "' and rKey = '" & RegKey & "'")
+    '    If c_ > 0 Then
+    '        MsgBox("နာမည်တူရှိနေသည် ပြင်မရပါ")
+    '        Exit Sub
+    '    End If
+    '    M_ = "Update TblCA_Account Set Account = N'" & txtAccount.Text & "',CA_AID = N'" & CA_AID & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
+    'End If
+    'If CreateTBL(M_) = True Then
+    '    txtAccount.Text = ""
+    '    txtOName.Text = ""
+    '    FrmCashAccount.LoadCashBank(CA_AID)
+    '    MsgBox("Complete!")
+    '    Me.Close()
+    'End If
+
     Private Sub txtAccount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAccount.KeyDown
         Select Case e.KeyData
             Case Keys.Enter

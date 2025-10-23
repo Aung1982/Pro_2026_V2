@@ -12,7 +12,9 @@ Public Class FrmCloseShopProgress
             If is_ExpiredUsed Then exp = 1
             rtn = GetDataFromApi("http://" & ApiUrl & "/api/Shop/UpdCurrentStock_dt/" & DbName & "/" & LoginStore & "/" & bcode & "/" & RegKey & "/" & imei & "/" & exp)
         End If
-
+        If rtn <> "" Then
+            MsgBox(rtn)
+        End If
         Try
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
@@ -21,13 +23,18 @@ Public Class FrmCloseShopProgress
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("LoginStore") = LoginStore
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            'Dim Ct_msg As String "(" + LoginCashAccount + ") မှထွက်ပြီးဖြစ်ပါသည်။";
             Dim dt_s As DataTable
             dt_s = PostJsonToGetDt("Logout/Close_ShopFunction", jsonToSendnew)
             If dt_s.Rows.Count > 0 Then
                 SetToLocalDb(dt_s)
-                e.Result = "true"
             End If
+            If DbName = "ExcellentOfflinePOS_PRO" Then
+                Dim offClose As String = GetDataFromApi("http://" & ApiUrl & "/api/OffReg/DailyJob")
+                If offClose <> "ok" Then
+                    MsgBox("error: Daily insert!")
+                End If
+            End If
+            e.Result = "true"
         Catch ex As Exception
             e.Result = "false"
         End Try

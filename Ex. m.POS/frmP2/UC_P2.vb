@@ -1,6 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Data.SQLite
-Imports System.Security.Cryptography
+﻿Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
 
 Public Class UC_P2
@@ -1825,7 +1823,7 @@ Public Class UC_P2
                         End If
                     End If
                     End If
-
+                Btn_New.BackgroundImage = My.Resources.add_customer
                 MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
@@ -1851,7 +1849,7 @@ Public Class UC_P2
 
     Private Sub AddToVrDGV()
         Prt_Vr_DGV_2.Rows.Clear()
-        For j = 0 To Dgv.RowCount - 2
+        For j = 0 To Dgv.RowCount - 1
             With Dgv.Rows(j)
                 Prt_Vr_DGV_2.Rows.Add()
                 Prt_Vr_DGV_2.Rows(j).Cells(0).Value = .Cells(0).Value

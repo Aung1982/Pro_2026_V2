@@ -882,6 +882,12 @@
     <Compile Include="frmSetting\frmDeli\FrmDeli.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmSetting\FrmJobAgient.Designer.vb">
+      <DependentUpon>FrmJobAgient.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\FrmJobAgient.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\FrmNewUserAcc.Designer.vb">
       <DependentUpon>FrmNewUserAcc.vb</DependentUpon>
     </Compile>
@@ -959,6 +965,12 @@
     </Compile>
     <Compile Include="frmSetting\UCSet_Printer.vb">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSFType\FrmRegOffline.Designer.vb">
+      <DependentUpon>FrmRegOffline.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSFType\FrmRegOffline.vb">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSFType\FrmSFType.Designer.vb">
       <DependentUpon>FrmSFType.vb</DependentUpon>
@@ -1564,6 +1576,9 @@
     <EmbeddedResource Include="frmSetting\frmDeli\FrmDeli.resx">
       <DependentUpon>FrmDeli.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\FrmJobAgient.resx">
+      <DependentUpon>FrmJobAgient.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmNewUserAcc.resx">
       <DependentUpon>FrmNewUserAcc.vb</DependentUpon>
     </EmbeddedResource>
@@ -1602,6 +1617,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Printer.resx">
       <DependentUpon>UCSet_Printer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSFType\FrmRegOffline.resx">
+      <DependentUpon>FrmRegOffline.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSFType\FrmSFType.resx">
       <DependentUpon>FrmSFType.vb</DependentUpon>

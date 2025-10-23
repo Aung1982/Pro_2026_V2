@@ -1,5 +1,4 @@
-﻿
-Imports System.IO
+﻿Imports System.IO
 Imports System.Net
 Imports System.Net.NetworkInformation
 Imports Newtonsoft.Json.Linq
@@ -9,7 +8,7 @@ Public Class FrmSplesh
     Dim Adapters As NetworkInterface() = NetworkInterface.GetAllNetworkInterfaces()
     Dim NetworkBW As New NetworkBandwidth
     Private CurrentNetworkInterface As NetworkInterface
-
+    Dim isOfflineUser As Boolean
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         If Intr_Condi = True Then
             If RegStd = True Then
@@ -39,81 +38,80 @@ Public Class FrmSplesh
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         LoadNetConn()
         BackgroundWorker1.ReportProgress(10)
-        If IsConnectedToInternet() = False Then
-            Dim result As DialogResult = MessageBox.Show("Internet မရပါ Offline database ဖြင့်အသုံးပြုမည် (Yes), ထွက်မည် (No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Error)
-            Select Case result
-                Case DialogResult.Yes
-                    Intr_Condi = False
-                    BackgroundWorker1.ReportProgress(100)
-                    Exit Sub
-                Case DialogResult.No
-                    End
-            End Select
+        If isOfflineUser = False Then
+            If IsConnectedToInternet() = False Then
+                Dim result As DialogResult = MessageBox.Show("Internet မရပါ Offline database ဖြင့်အသုံးပြုမည် (Yes), ထွက်မည် (No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Error)
+                Select Case result
+                    Case DialogResult.Yes
+                        Intr_Condi = False
+                        BackgroundWorker1.ReportProgress(100)
+                        Exit Sub
+                    Case DialogResult.No
+                        End
+                End Select
+            End If
         End If
 
         Intr_Condi = True
         BackgroundWorker1.ReportProgress(35)
-        If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Or RegPhNo2 = "" Then 'Or SrvPassword = "" 
-            Dim r_ph As String = ""
-            With FrmOTP
-                BackgroundWorker1.ReportProgress(40)
-                FrmRegOTP.ShowDialog()
-                .type_Otp = "new"
-                r_ph = FrmRegOTP.txtRegPhNo.Text
-                .lblRegPhNo.Text = r_ph
-                .ShowDialog()
-                BackgroundWorker1.ReportProgress(45)
-                If .VerifyStd = False Then
-                    RegStd = False
-                    MsgBox("Fill new register!")
-                    Exit Sub
-                Else
-                    RegStd = True
-                    'NewReg(r_ph)
-                End If
-                BackgroundWorker1.ReportProgress(100)
-                MsgBox("မှတ်ပုံတင်ပြီးဖြစ်ပါသည်။ Software ပြန်ဖွင့်ပေးပါ။")
-                End
-            End With
-        Else
-            BackgroundWorker1.ReportProgress(45)
-            Upd_PhNoGet(RegKey)
-            If sf_version <> sf_versionNew Then
-                Upd_BCode_Format()
-                Dim result As DialogResult = MessageBox.Show("Excellent mPOS version. " & sf_versionNew & " Update လုပ်မည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
-                Select Case result
-                    Case DialogResult.OK
-                        'CreateTBL_Off("Delete From TblOffSale2")
-                        Dim q_ As String = "Update TblConfig Set Valx = '" & sf_versionNew & "' Where Title = 'sf_version';"
-                        CreateTBL_Off(q_)
-
-                        'Dim UpdSrvData As String = GetID_to_String_Login("Select Top(1) loginUser + '£' + pwd From TblServer Where server = '" & SrvAddress.Trim & "' Order By AID DESC")
-                        '    Dim App_D() As String = UpdSrvData.Split("£")
-                        '    sf_SrvUName = App_D(0)
-                        '    sf_SrvPwd = App_D(1)
-                        Dim l_app As String = "ftp://" & SrvAddress.Trim & ":21" & sf_url & "£" & sf_details & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd
-                        If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
-                        End
-                End Select
+        If isOfflineUser = False Then
+            If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Or RegPhNo2 = "" Then 'Or SrvPassword = "" 
+                Dim r_ph As String = ""
+                With FrmOTP
+                    BackgroundWorker1.ReportProgress(40)
+                    FrmRegOTP.ShowDialog()
+                    .type_Otp = "new"
+                    r_ph = FrmRegOTP.txtRegPhNo.Text
+                    .lblRegPhNo.Text = r_ph
+                    .ShowDialog()
+                    BackgroundWorker1.ReportProgress(45)
+                    If .VerifyStd = False Then
+                        RegStd = False
+                        MsgBox("Fill new register!")
+                        Exit Sub
+                    Else
+                        RegStd = True
+                        'NewReg(r_ph)
+                    End If
+                    BackgroundWorker1.ReportProgress(100)
+                    MsgBox("မှတ်ပုံတင်ပြီးဖြစ်ပါသည်။ Software ပြန်ဖွင့်ပေးပါ။")
+                    End
+                End With
             Else
-                If sf_additionalfile <> sf_additionalfileNew Then
-                    Dim result As DialogResult = MessageBox.Show("Excellent POS Pro သီးခြားလိုအပ်သော file များ Download ချမည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                BackgroundWorker1.ReportProgress(45)
+                Upd_PhNoGet(RegKey)
+                If sf_version <> sf_versionNew Then
+                    Upd_BCode_Format()
+                    Dim result As DialogResult = MessageBox.Show("Excellent mPOS version. " & sf_versionNew & " Update လုပ်မည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
                     Select Case result
                         Case DialogResult.OK
-                            CreateTBL_Off("Update TblConfig Set Valx = '" & sf_additionalfileNew & "' Where Valx ='sf_additionalfile';")
-                            Dim l_app As String = "ftp://" & SrvAddress.Trim & ":21" & sf_additionalfileNew & "£" & sf_additionalfileNew & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd
+                            Dim q_ As String = "Update TblConfig Set Valx = '" & sf_versionNew & "' Where Title = 'sf_version';"
+                            CreateTBL_Off(q_)
+                            Dim l_app As String = "ftp://" & SrvAddress.Trim & ":21" & sf_url & "£" & sf_details & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd
                             If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
                             End
                     End Select
+                Else
+                    If sf_additionalfile <> sf_additionalfileNew Then
+                        Dim result As DialogResult = MessageBox.Show("Excellent POS Pro သီးခြားလိုအပ်သော file များ Download ချမည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                        Select Case result
+                            Case DialogResult.OK
+                                CreateTBL_Off("Update TblConfig Set Valx = '" & sf_additionalfileNew & "' Where Valx ='sf_additionalfile';")
+                                Dim l_app As String = "ftp://" & SrvAddress.Trim & ":21" & sf_additionalfileNew & "£" & sf_additionalfileNew & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd
+                                If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
+                                End
+                        End Select
+                    End If
                 End If
+                ApiUrl = SrvAddress.Trim & ":7070"
             End If
-            ApiUrl = SrvAddress.Trim & ":7070"
-            'conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433;  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
-            BackgroundWorker1.ReportProgress(50)
-            Dload_Sqlite()
-            RegStd = True
-            BackgroundWorker1.ReportProgress(100)
+        Else
+            ApiUrl = GetID_to_String_off("Select Top(1) Valx From TblConfig Where Title = 'ApiLink'")
         End If
+        RegStd = True
+        BackgroundWorker1.ReportProgress(50)
+        Dload_Sqlite()
+        BackgroundWorker1.ReportProgress(100)
     End Sub
 
     Private Sub Upd_BCode_Format()
@@ -131,8 +129,6 @@ Public Class FrmSplesh
     End Sub
     Private Sub Upd_PhNoGet(ByVal rKey As String)
         Try
-            'Dim SrvPassword As String = ""
-            SrvIPAddress = SrvAddress.Replace("-", ".")
             Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getLoginCtrlData/" & RegKey
             Dim dt As DataTable = Api_DtTable(Qry_Login)
             If dt.Rows.Count > 0 Then
@@ -192,10 +188,6 @@ Public Class FrmSplesh
         End Select
     End Sub
     Public Sub Dload_Sqlite()
-        wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-        wDbName = KeyHide(DbName).Replace("/", "£")
-        SrvIPAddress = SrvAddress.Replace("-", ".")
-
         BackgroundWorker1.ReportProgress(58)
         Get_SpleshData()
         BackgroundWorker1.ReportProgress(75)
@@ -209,6 +201,14 @@ Public Class FrmSplesh
         BackgroundWorker1.ReportProgress(90)
         Set_ExpenseTitle()
         Set_CashFlowTitle()
+        BackgroundWorker1.ReportProgress(95)
+        If DbName = "ExcellentOfflinePOS_PRO" Then ' and  Today.Day = 1
+            Dim offClose As String = GetDataFromApi("http://" & ApiUrl & "/api/OffReg/MonthlyJob")
+            If offClose <> "ok" Then
+                MsgBox("error: Monthly insert!")
+            End If
+        End If
+
         BackgroundWorker1.ReportProgress(100)
     End Sub
     Private Sub GetInfoBanner()
@@ -274,19 +274,19 @@ Public Class FrmSplesh
 
     Private Sub FrmSplesh_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Try
+            isOfflineUser = False
             System.Threading.Thread.CurrentThread.CurrentCulture = New System.Globalization.CultureInfo("")
             System.Threading.Thread.CurrentThread.CurrentUICulture = New System.Globalization.CultureInfo("")
             lblStatus.Text = "initializing....."
             Dim r As String = RegKey
             create_sqlite_database()
             Chk_SqliteDb()
-
             'Dim Get_AppData = ChkOwner()
             'If Get_AppData = "" Then
             CreateConfig()
             GetConfig_Reg()
             GetConfig()
-            If DbName = "" Or SrvAddress = "" Then
+            If DbName = "" Then
                 FrmSFType.ShowDialog()
                 'Else
                 '    If SrvCloud = "f" Then
@@ -294,66 +294,67 @@ Public Class FrmSplesh
                 '        LoadOffReg()
                 '        Exit Sub
                 '    End If
+            Else
+                If DbName = "ExcellentOfflinePOS_PRO" Then isOfflineUser = True
             End If
+            'ဒီနေရာက စစစ်ရန်
+
             'End If
             'End Offline
             ' SqliteConnSetup()
             sf_version = lblsf_version.Text
             RegStd = False
             BackgroundWorker1.RunWorkerAsync()
-
-            'If Get_AppData = "" Then
-            '    RegStd = False
-            '    BackgroundWorker1.RunWorkerAsync()
-            'Else
-            '    If IsConnectedToInternet() = False Then
-            '        MsgBox("Internet မရပါ၊")
-            '        End
-            '    End If
-            '    Intr_Condi = True
-            '    Dim AppData() As String = Get_AppData.Split("£")
-            '    RegKey = AppData(0).Trim
-            '    DbName = AppData(1).Trim
-            '    SrvAddress = AppData(2).Trim
-            '    'SrvPassword = AppData(3).Trim
-            '    RegPhNo = AppData(4).Trim
-            '    RegPhNo2 = AppData(5).Trim
-
-            '    wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-            '    wSrvPassword = KeyHide(wSrvPassword).Replace("/", "£")
-            '    wDbName = KeyHide(wDbName).Replace("/", "£")
-            '    SrvIPAddress = SrvAddress.Replace("-", ".")
-
-            '    If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Then
-            '        MsgBox("Invalid User!")
-            '        Exit Sub
-            '    Else
-            '        LoadNetConn()
-            '        Upd_PhNoGet(RegKey)
-            '        If sf_SrvPwd = "" Then
-            '            MsgBox("Cloud Server နှင့် ချိတ်ဆက်မရပါ၊ Internet ကို စစ်ဆေးပါ။")
-            '            End
-            '        End If
-            '        ApiUrl = SrvAddress.Trim & ":7070"
-            '        Dload_Sqlite()
-            '        RegAcNo = "Ex HO Acc"
-            '        FrmDeshboard.Show()
-            '        Me.Visible = False
-            '        Me.Hide()
-            '        FrmDeshboard.BringToFront()
-            '    End If
-            'End If
-
         Catch Ex As Exception
             MsgBox("Er:" & Ex.Message)
         End Try
     End Sub
+    'If Get_AppData = "" Then
+    '    RegStd = False
+    '    BackgroundWorker1.RunWorkerAsync()
+    'Else
+    '    If IsConnectedToInternet() = False Then
+    '        MsgBox("Internet မရပါ၊")
+    '        End
+    '    End If
+    '    Intr_Condi = True
+    '    Dim AppData() As String = Get_AppData.Split("£")
+    '    RegKey = AppData(0).Trim
+    '    DbName = AppData(1).Trim
+    '    SrvAddress = AppData(2).Trim
+    '    'SrvPassword = AppData(3).Trim
+    '    RegPhNo = AppData(4).Trim
+    '    RegPhNo2 = AppData(5).Trim
+
+    '    wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
+    '    wSrvPassword = KeyHide(wSrvPassword).Replace("/", "£")
+    '    wDbName = KeyHide(wDbName).Replace("/", "£")
+    '    SrvIPAddress = SrvAddress.Replace("-", ".")
+
+    '    If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Then
+    '        MsgBox("Invalid User!")
+    '        Exit Sub
+    '    Else
+    '        LoadNetConn()
+    '        Upd_PhNoGet(RegKey)
+    '        If sf_SrvPwd = "" Then
+    '            MsgBox("Cloud Server နှင့် ချိတ်ဆက်မရပါ၊ Internet ကို စစ်ဆေးပါ။")
+    '            End
+    '        End If
+    '        ApiUrl = SrvAddress.Trim & ":7070"
+    '        Dload_Sqlite()
+    '        RegAcNo = "Ex HO Acc"
+    '        FrmDeshboard.Show()
+    '        Me.Visible = False
+    '        Me.Hide()
+    '        FrmDeshboard.BringToFront()
+    '    End If
+    'End If
+
     Private Sub LoadNetConn()
         LoadNicComboBox()
-
         GetInter_Div()
         BandwidthUpdateTimer.Start()
-
     End Sub
 
     Private Function GetIP() As String
@@ -375,14 +376,12 @@ Public Class FrmSplesh
 
     Public Sub NewUsr()
         Dim jsonObjectnew As New JObject()
-        jsonObjectnew("rkey") = RegKey
+        jsonObjectnew("rkey") = RegKey 'Offline Key is default: "OffRegNo"
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/NewUsr", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-
                 FrmNewUsing.ShowDialog()
-
             End If
 
             MsgBox(responseDictnew("message").ToString)

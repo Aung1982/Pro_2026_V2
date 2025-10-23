@@ -44,7 +44,12 @@ Public Class UCSet_Printer
         LoadImgA5(Application.StartupPath & "\xData\A5Logo.jpg")
         LoadImgSlip(Application.StartupPath & "\xData\SlipLogo.jpg")
 
-        grpDatabase.Visible = False
+        If DbName = "ExcellentOfflinePOS_PRO" Then
+            grpDatabase.Visible = True
+        Else
+            grpDatabase.Visible = False
+        End If
+
         chkOffUpd.Visible = False
     End Sub
     Private Sub LoadImgSlip(ByVal loc_ As String)
@@ -382,7 +387,6 @@ Public Class UCSet_Printer
                             sqlcmd.ExecuteNonQuery()
                             SqlConnection.ClearAllPools()
                             conn_Bk.Close()
-                            'CreateTBL("INSERT INTO TblLog (Action,Date,DTime,Remark) values (N'Database RESTORE','" & ShopDate & "','" & Now.TimeOfDay().ToString() & "',N'" & LoginUser & "');")
                             MsgBox("Restore Complete!")
                         End If
                     End If
@@ -551,5 +555,9 @@ Public Class UCSet_Printer
 
     Private Sub PictureBox1_Click_1(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmSelectVrSetup.ShowDialog()
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        FrmJobAgient.ShowDialog()
     End Sub
 End Class

@@ -14,16 +14,15 @@ Public Class FrmOwnerPwd
             Case Keys.Enter
                 If txtPwd.Text <> "" Then
                     Dim dt As DataTable
-                    Dim url_ As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getLogin_79/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & RegPhNo & "/" & txtPwd.Text
-                        dt = Api_DtTable(url_)
+                    dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & DbName & "/Admin/" & txtPwd.Text)
                     If dt.Rows.Count > 0 Then
-                        OwnerPwd = True
-                        Me.Close()
-                    Else
-                        MsgBox("Owner password is worng!")
-                        OwnerPwd = False
+                            OwnerPwd = True
+                            Me.Close()
+                        Else
+                            MsgBox("Owner password is worng!")
+                            OwnerPwd = False
+                        End If
                     End If
-                End If
         End Select
     End Sub
 End Class

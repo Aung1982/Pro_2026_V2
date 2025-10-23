@@ -1,6 +1,5 @@
-﻿
-Imports System.Data.SQLite
-Imports System.Windows.Input
+﻿Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Module SqLite_Function
     Public SqLiteconnString As String = "Data Source={0};Version=3;"
@@ -125,6 +124,25 @@ Module SqLite_Function
         Try
             cmd = New SQLiteCommand(v1, con_off)
             If con_off.State = ConnectionState.Closed Then con_off.Open()
+            cmd.ExecuteNonQuery()
+            If con_off.State = ConnectionState.Open Then con_off.Close()
+            Return True
+        Catch ex As Exception
+            MsgBox("SqLite Er. " & ex.Message)
+            If con_off.State = ConnectionState.Open Then con_off.Close()
+            Return False
+        End Try
+    End Function
+    Public Function SaveOfflineSale(json As String, ByVal tbl As String) As Boolean
+        Try
+            '"INSERT INTO TblOffSale (IDate,SvData,SvData2,VrNo) va
+            Dim jobj As JObject = JObject.Parse(json)
+            Dim vno As String = jobj("P_Vrlist")(3)("Label").ToString() ' => Voucher No: "10/20/2025.0.174956.M.1"
+            If con_off.State = ConnectionState.Closed Then con_off.Open()
+            Dim cmd As New SQLiteCommand("INSERT INTO " & tbl & " (IDate,VrNo,SvData) VALUES (@IDate,@VrNo,@SvData)", con_off)
+            cmd.Parameters.AddWithValue("@IDate", Today.Date)
+            cmd.Parameters.AddWithValue("@VrNo", vno)
+            cmd.Parameters.AddWithValue("@SvData", jobj.ToString())  ' JObject -> string
             cmd.ExecuteNonQuery()
             If con_off.State = ConnectionState.Open Then con_off.Close()
             Return True
@@ -295,7 +313,6 @@ Module SqLite_Function
         Try
             'Dim qry As String = "Select DISTINCT Action From TblLog Where  rKey = '" + RegKey + "' and Action <>''"
             Dim dt As DataTable
-
             dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_LogTitle/" & DbName & "/" & RegKey)
             If dt.Rows.Count = 0 Then
                 Dim dt_temp As DataTable = New DataTable()
@@ -398,7 +415,7 @@ Module SqLite_Function
     '    End Try
     'End Sub
     'Public Sub ReLoad_SaleUnit()
-    '    Dim Qry_SUnit As String = "http://" & SrvIPAddress & ":8090/api/RptPro/getSaleUnit/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
+
     '    FillCopy_SqLite_JsonAsp("TblSaleUnit", Qry_SUnit)
     'End Sub
     Public Sub FillCopy_SqLite_Dt(ByVal sLiteQry As String, ByVal tname As String, ByVal dt As DataTable)

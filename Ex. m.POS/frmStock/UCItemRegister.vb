@@ -1,7 +1,6 @@
 ﻿Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
 
-
 Public Class UCItemRegister
     Public Shared U As UCItemRegister
     Public Shared UC_ItemOut As UCItemOut

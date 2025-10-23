@@ -219,7 +219,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
         If Chk_Db_Off("SELECT  St_GpCalculationType FROM TblAppSett Limit 1") = False Then
-            Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD St_GpCalculationType INTEGER"
+            Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD St_GpCalculationType INTEGER DEFAULT 0"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End
@@ -268,17 +268,22 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+
+        If Chk_Db_Off("SELECT  VrNo FROM TblErrLog Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblErrLog ADD VrNo TEXT;"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
     End Sub
     Private Sub SetIni()
         RegKey = ""
         DbName = ""
         SrvAddress = ""
-        'SrvPassword = ""
         RegPhNo = ""
         RegPhNo2 = ""
-        'sf_version = "2.0.1.0"
         sf_additionalfile = ""
-        'SrvCloud = ""
 
         bC_LblPWidth = 405
         bC_NumRwBcode = 3
@@ -384,7 +389,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                                    "Insert Into TblConfig (Title,Valx) values ('SaleChkPrice','1');" &
                                     "Insert Into TblConfig (Title,Valx) values ('ShpName','" & x_ShpName & "');" &
                                        "Insert Into TblConfig (Title,Valx) values ('NotiCount','" & ChatCount & "');" &
-                                       "Insert Into TblConfig (Title,Valx) values ('SrvCloud','');"
+                                          "Insert Into TblConfig (Title,Valx) values ('ApiLink','');"
                 '    ChatCount = IniFileConfig.GetSection("CONFIG").GetKey("NotiCount").Value
                 'x_VrIn3inRemark,x_A5LineHide,x_A5SignHide,x_3inSlipinNo,
                 If CreateTBL_Off(q_) Then
@@ -437,11 +442,13 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         "Update TblConfig Set Valx = '" & x_A5LineHide & "' Where Title ='x_A5LineHide';" &
         "Update TblConfig Set Valx = '" & x_A5SignHide & "' Where Title ='x_A5SignHide';" &
         "Update TblConfig Set Valx = '" & x_3inSlipinNo & "' Where Title ='x_3inSlipinNo';" &
-              "Update TblConfig Set Valx = '" & x_ShpName & "' Where Title ='ShpName';"
+              "Update TblConfig Set Valx = '" & x_ShpName & "' Where Title ='ShpName';" &
+                 "Update TblConfig Set Valx = '" & ApiUrl & "' Where Title ='ApiLink';"
 
         Return CreateTBL_Off(q_)
 
     End Function
+
     Public Sub GetConfig_Reg()
         Dim ds As New DataSet
         ds = New DataSet()
@@ -457,9 +464,11 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     'If .Item("Title") = "SrvPassword" Then SrvPassword = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo" Then RegPhNo = DeCer(.Item("Valx"))
                     If .Item("Title") = "RegPhNo2" Then RegPhNo2 = DeCer(.Item("Valx"))
-                    'If .Item("Title") = "SrvCloud" Then SrvCloud = .Item("Valx")
                 End With
             Next
+        End If
+        If DbName = "ExcellentOfflinePOS_PRO" Then 
+            ApiUrl = GetID_to_String_off("Select Top(1) Valx From TblConfig Where Title = 'ApiLink'")
         End If
     End Sub
     Public Function SaveReg() As Boolean
@@ -468,8 +477,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                "Update TblConfig Set  Valx = '" & EnCer(DbName) & "' where Title = 'DbName';" &
             "Update TblConfig Set  Valx = '" & EnCer(SrvAddress) & "' where Title = 'SrvAddress';" &
                  "Update TblConfig Set  Valx = '" & EnCer(RegPhNo) & "' where Title = 'RegPhNo';" &
-                  "Update TblConfig Set  Valx = '" & EnCer(RegPhNo2) & "' where Title = 'RegPhNo2';" &
-                    "Update TblConfig Set  Valx = 'c' where Title = 'SrvCloud';"
+                  "Update TblConfig Set  Valx = '" & EnCer(RegPhNo2) & "' where Title = 'RegPhNo2';"
         Return CreateTBL_Off(q_)
     End Function
     Public Sub GetConfig()
@@ -527,9 +535,12 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "sf_additionalfile" Then sf_additionalfile = .Item("Valx")
                     If .Item("Title") = "ShpName" Then x_ShpName = .Item("Valx")
                     If .Item("Title") = "x_A5LeftMergin" Then x_A5LeftMergin = .Item("Valx")
+                   
                     'x_VrIn3inRemark,x_A5LineHide,x_A5SignHide,x_3inSlipinNo,
                 End With
             Next
         End If
     End Sub
+
+
 End Module

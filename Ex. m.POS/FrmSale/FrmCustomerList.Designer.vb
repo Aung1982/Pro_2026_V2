@@ -115,7 +115,6 @@ Partial Class FrmCustomerList
         'DataGridViewTextBoxColumn39
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = ""
         Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn39.HeaderText = "AID"
         Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
@@ -141,7 +140,7 @@ Partial Class FrmCustomerList
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(45, 166)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
         Me.MenuStrip1.TabIndex = 3428
         Me.MenuStrip1.Text = "ကက"
         '
@@ -216,8 +215,8 @@ Partial Class FrmCustomerList
         Me.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.diaglog_background1
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(729, 739)
-        Me.Controls.Add(Me.DGV_AllList)
         Me.Controls.Add(Me.MenuStrip1)
+        Me.Controls.Add(Me.DGV_AllList)
         Me.Controls.Add(Me.txtSCName)
         Me.Controls.Add(Me.lblSubTotal)
         Me.Controls.Add(Me.cboSearchType)

@@ -109,7 +109,7 @@
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("အရောင်းစာရင်းသွင်းရန်", Nothing, New EventHandler(AddressOf SetToSale))
+        MenuStrip1.Items.Add("အဝယ်စာရင်းသွင်းရန်", Nothing, New EventHandler(AddressOf SetToSale))
         MenuStrip1.Items.Add("အသေးစိတ် ကြည့်ရန်", Nothing, New EventHandler(AddressOf ViewDetails))
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()

@@ -1,68 +1,35 @@
 ﻿
 Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Module Mud_OfflineToOnline
 
     Public Sub OfflineSaleOnline() 'ByVal TbAID As Integer)
         Try
-            Dim dt_Consign As New DataTable()
-            dt_Consign.Columns.Add("Barcode", GetType(String))
-            dt_Consign.Columns.Add("Qty", GetType(Double))
-            dt_Consign.Columns.Add("Store", GetType(String))
-            dt_Consign.Columns.Add("rKey", GetType(String))
-
-            Dim dt_Exp As New DataTable()
-            dt_Exp.Columns.Add("Barcode", GetType(String))
-            dt_Exp.Columns.Add("Qty", GetType(Double))
-            dt_Exp.Columns.Add("Store", GetType(String))
-            dt_Exp.Columns.Add("rKey", GetType(String))
-            dt_Exp.Columns.Add("ExpDate", GetType(String))
-            '=========================================
-
-            Dim u_qy As String = ""
-            Dim u_qyLite As String = ""
-            Dim Exq As String = ""
             Dim ds As New DataSet
             Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select AID,SvData,SvData2,VrNo From TblOffSale order by AID ASC", con_off)
+            da = New SQLiteDataAdapter("Select AID,SvData,VrNo From TblOffSale order by AID ASC", con_off) ''  Where VrNo IS NOT NULL
             da.Fill(ds, "E")
             If ds.Tables("E").Rows.Count > 0 Then
                 For k As Integer = 0 To ds.Tables("E").Rows.Count - 1
-                    Exq = Exq & ds.Tables("E").Rows(k).Item("SvData").ToString
-                    If ds.Tables("E").Rows(k).Item("SvData2").ToString <> "" Then
-                        Dim Exq_2Qury() As String = ds.Tables("E").Rows(k).Item("SvData2").ToString.Split("£")
-                        For i As Integer = 0 To Exq_2Qury.Length - 1
-                            If Exq_2Qury(i) <> "" Then
-                                Dim Gt_() As String = Exq_2Qury(i).Split("§")
-                                Exq = Exq & Gt_(0)
-
-                                If is_ExpiredUsed = True Then
-                                    u_qy = u_qy & " and SName = N'" & Gt_(2) & "' and Store = N'" & Gt_(3) & "'"
-                                    u_qyLite = u_qyLite & " Where SName = '" & Gt_(2) & "' and Store = '" & Gt_(3) & "'"
-                                End If
-                            End If
-                        Next
+                    If ds.Tables("E").Rows(k).Item("VrNo").ToString <> "" And ds.Tables("E").Rows(k).Item("SvData").ToString <> "" Then
+                        Dim jsonStr As String = ds.Tables("E").Rows(k).Item("SvData").ToString
+                        Dim CompleteStd As Boolean = False
+                        'Dim jobj As JObject = JObject.Parse(jsonStr)
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveSale", jsonStr)
+                        If responseDictnew.ContainsKey("message") Then
+                            CompleteStd = responseDictnew("std")
+                        End If
+                        If CompleteStd = False Then
+                            SaveOfflineSale(jsonStr, "TblErrLog")
+                        End If
+                        CreateTBL_Off("Delete From TblOffSale Where AID = '" & ds.Tables("E").Rows(k).Item("AID").ToString & "'")
                     End If
-
-                    'If Exq <> "" Then
-                    '    If DoSaleProcedure(Exq, ds.Tables("E").Rows(k).Item("VrNo").ToString, False, dt_Consign, dt_Exp, 0) = True Then
-                    '        Exq = ""
-                    '        If CreateTBL_Off("Delete From TblOffSale Where AID = '" & ds.Tables("E").Rows(k).Item("AID").ToString & "'") = False Then
-                    '            MsgBox("Error.")
-                    '        End If
-                    '        If is_ExpiredUsed = True And u_qy <> "" Then
-                    '            'ReIni_SqLite_PPrice(u_qyLite, RegKey, conn, u_qy)
-                    '        End If
-                    '    Else
-                    '        Dim SqLiteSave As String = "INSERT INTO TblErrLog (IDate,SvData,SvData2) values ('" & Today.Date & "',""" & Exq & """,'Sale')"
-                    '        CreateTBL_Off(SqLiteSave)
-                    '    End If
-                    'End If
 
                 Next
             End If
         Catch ex As Exception
-            MsgBox("Error Offfline Sale to Online Sale. " & ex.Message)
+            '   MsgBox("Error Offfline Sale to Online Sale. " & ex.Message)
         End Try
     End Sub
 

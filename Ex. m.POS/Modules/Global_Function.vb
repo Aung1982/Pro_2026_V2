@@ -12,28 +12,17 @@ Module Global_Function
     Public LogActionTitle_Table As DataTable = Nothing
 
     Public Std_Currency As String = ""
+
     Public RegKey As String '= "AA"
     Public SrvAddress As String
-    Public SrvIPAddress As String
-    'Public SrvPassword As String
-
     Public DbName As String
     Public RegPhNo As String
     Public RegPhNo2 As String
     Public RegAcNo As String
     Public RegMail As String
-    'Public LoginAdmin As Boolean
-    'SrvAddress & "/" & SrvPassword & "/" & DbName
-    Public wSrvAddress As String
-    Public wSrvPassword As String
-    Public wDbName As String
+
     Public Banner_Img As String
     Public Banner_Link As String
-    Public CtrlSrvIPAddress As String
-    Public wCtrlSrvAddress As String
-    Public wCtrlSrvPassword As String
-    Public wCtrlDbName As String
-
     Public Currency_Rate As Double
     Public Currency_AID As Integer
     Public PurchaseRtnOR_Sale As Boolean
@@ -41,17 +30,10 @@ Module Global_Function
     Public LoginUser As String
     Public LoginLevel As String
     Public LoginStore As String
-    'Public LoginCounter As String
     Public LoginCashAccount As String
     Public LoginDate As Date
-    'Public LoginExpDate As Date
     Public LoginStVrNo As String
-    'Public Rate_perday As Double ' = 200
     Public LoginBalance As Double = 0
-
-    'Public wFree_Qty As Integer
-    'Public wFree_Day As Integer
-    ' Public wOne_Amt As Double
     Public Ln_PhNo As String = ""
     'Permission
 
@@ -119,8 +101,6 @@ Module Global_Function
 
     Public is_SalePPrice As Boolean
     Public is_StockQtyNoSale As Boolean
-    'Public St_BankCash As Integer
-    'Public St_VrInCust As Integer
 
     Public Ho_Information As String = ""
     Public Ho_BankAcc As String = ""

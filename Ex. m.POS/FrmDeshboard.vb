@@ -125,14 +125,20 @@ Public Class FrmDeshboard
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         btnSale.BackColor = Sl_MainLeft
-
         UC_SaleOut.InClr()
         UCFormPanel(UC_Sale, Panel_Main)
         UCFormPanel(UC_SaleOut, Panel_Out)
-
         UC_SaleOut.LoadIni()
         UC_Sale.LoadSaleSetting()
-
+        If Intr_Condi Then
+            Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
+            If Chk > 0 Then
+                If BackgroundWorker1.IsBusy = False Then BackgroundWorker1.RunWorkerAsync()
+            End If
+        End If
+    End Sub
+    Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
+        OfflineSaleOnline()
     End Sub
     Public Sub SetClr()
         btnHome.BackColor = N_Clr
@@ -444,6 +450,10 @@ Public Class FrmDeshboard
         UCFormPanel(UC_ReportOut, Panel_Out)
         UC_ReportOut.InClr()
         UC_ReportOut.LoadIni()
+        Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
+        If Chk > 0 Then
+            If BackgroundWorker1.IsBusy = False Then BackgroundWorker1.RunWorkerAsync()
+        End If
     End Sub
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnInOut.Click
 
@@ -570,7 +580,10 @@ Public Class FrmDeshboard
     End Sub
 
     Public Sub Close_ShopFunction()
+
+        'Offline  အတွက် - နေ့စဉ် လစဉ် save ရမဲ့ အပိုင်းကျန် 
         'Me.Cursor = Cursors.WaitCursor
+
         Try
             If IsConnectedToInternet() = False And Intr_Condi = True Then
                 Intr_Condi = False

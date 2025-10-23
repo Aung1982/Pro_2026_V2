@@ -862,8 +862,6 @@ Public Class UC_PVr
                             End If
                         End With
                     Next
-
-
                     jsonObjectnew("RegKey") = RegKey
                     jsonObjectnew("address") = JArray.FromObject(orderListnew)
 
@@ -871,11 +869,6 @@ Public Class UC_PVr
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/PVr_CheckPRtnInQty", jsonToSendnew)
                     Dim Str As String = ""
                     If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
-
-
-
-
-
                     'If dt.Rows.Count > 0 Then Str = CheckPRtnInQty(dt)
                     If Str <> "" Then
                         MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)

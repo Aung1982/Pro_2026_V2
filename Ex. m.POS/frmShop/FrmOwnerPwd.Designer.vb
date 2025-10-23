@@ -55,7 +55,7 @@ Partial Class FrmOwnerPwd
         Me.lblPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPhNo.Location = New System.Drawing.Point(89, 5)
         Me.lblPhNo.Name = "lblPhNo"
-        Me.lblPhNo.Size = New System.Drawing.Size(81, 26)
+        Me.lblPhNo.Size = New System.Drawing.Size(73, 26)
         Me.lblPhNo.TabIndex = 3197
         Me.lblPhNo.Text = "Password"
         '
@@ -76,7 +76,7 @@ Partial Class FrmOwnerPwd
         Me.Name = "FrmOwnerPwd"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ပိုင်ရှင် password ထည့်ပါ"
+        Me.Text = "ပိုင်ရှင် password ထည့်ပါ (Admin)"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

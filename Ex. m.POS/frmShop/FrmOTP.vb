@@ -237,22 +237,14 @@ Public Class FrmOTP
                         RegKey = dt.Rows(0).Item("RegKey").ToString()
                         DbName = UnHideKey(dt.Rows(0).Item("DBName").ToString())
                         SrvAddress = UnHideKey(dt.Rows(0).Item("SrvAddress").ToString())
-                        'SrvPassword = UnHideKey(dt.Rows(0).Item("SrvPwd").ToString())
-                        'regPhNo = regPhNo
                         RegPhNo2 = dt.Rows(0).Item("RegPhNo2").ToString()
-
-                        wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-                        'wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
-                        wDbName = KeyHide(DbName).Replace("/", "£")
-                        SrvIPAddress = SrvAddress.Replace("-", ".")
                         RegPhNo = regPNo_
-                        If SrvIPAddress <> "" And SrvAddress <> "" And DbName <> "" And regPNo_ <> "" Then
+                        If SrvAddress <> "" And DbName <> "" And regPNo_ <> "" Then
                             If SaveReg() = False Then
                                 MsgBox("မှတ်ပုံတင်ခြင်း မအောင်မြင်ပါ၊ Installation folder full permission မဖြစ်ပါ။ ပြန်လည်မှတ်ပုံတင်ပါ။")
                                 End
                             Else
                                 ApiUrl = SrvAddress.Trim & ":7070"
-                                'conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433;  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
                                 FrmSplesh.NewUsr()
                                 If dt.Rows(0).Item("Registed") = 1 Then
                                     MsgBox("New pc registed!")

@@ -49,6 +49,7 @@ Partial Class FrmDeshboard
         Me.btnChat = New System.Windows.Forms.Button()
         Me.Timer2 = New System.Windows.Forms.Timer(Me.components)
         Me.lblStatus = New System.Windows.Forms.Label()
+        Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.pnlTypeSection.SuspendLayout()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -381,6 +382,10 @@ Partial Class FrmDeshboard
         Me.lblStatus.TabIndex = 3416
         Me.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
+        'BackgroundWorker1
+        '
+        Me.BackgroundWorker1.WorkerReportsProgress = True
+        '
         'FrmDeshboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -448,4 +453,5 @@ Partial Class FrmDeshboard
     Friend WithEvents btnChat As Button
     Friend WithEvents Timer2 As Timer
     Friend WithEvents lblStatus As Label
+    Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
 End Class

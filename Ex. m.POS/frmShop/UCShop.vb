@@ -71,6 +71,8 @@ Public Class UCShop
             Else
                 btnStarting.Visible = False
             End If
+        Else
+            btnStarting.Visible = False
         End If
 
         LnUShop_Std_off = "အသုံးပြုသူ ဝင်ရောက်ထားခြင်းမရှိပါ"
@@ -150,7 +152,6 @@ Public Class UCShop
     End Sub
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         FrmDeshboard.lblNet.Text = ""
-
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Function Prv_ClosingAmt() As DataTable
@@ -368,6 +369,11 @@ Public Class UCShop
                 Button3.Visible = False
                 pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
                 pnlLogInSuccess.Visible = True
+
+                Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
+                If Chk > 0 Then
+                    If BackgroundWorker1.IsBusy = False Then BackgroundWorker1.RunWorkerAsync()
+                End If
             End If
             '@@@@@@@@@@@@@@@@@
         End With
@@ -419,6 +425,8 @@ Public Class UCShop
                     pnlLogInSuccess.BackgroundImage = My.Resources.succcess
                     pnlLogInSuccess.Visible = True
                     txtSDate.Text = LoginDate
+                    Button3.Visible = False
+                    btnStarting.Visible = False
                 End If
             End With
         Else
