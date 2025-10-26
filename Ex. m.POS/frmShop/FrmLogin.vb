@@ -197,6 +197,8 @@ Public Class FrmLogin
                     Else
                         MsgBox("Wrong User Name or Password!")
                     End If
+                Else
+                    MsgBox("Wrong User Name or Password!")
                 End If
 
             Catch ex As Exception

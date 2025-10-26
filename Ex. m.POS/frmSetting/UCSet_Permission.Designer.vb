@@ -26,39 +26,6 @@ Partial Class UCSet_Permission
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DgvAcc = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column6 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column7 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column8 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column9 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column10 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column11 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column12 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column13 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column14 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column15 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column16 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column17 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column18 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column19 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column20 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column21 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column22 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column23 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column24 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column25 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column26 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column27 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column28 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column29 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.grpSale = New System.Windows.Forms.GroupBox()
         Me.ChkSale_EditSale = New System.Windows.Forms.CheckBox()
         Me.ChkSale_rePrint = New System.Windows.Forms.CheckBox()
@@ -116,6 +83,11 @@ Partial Class UCSet_Permission
         Me.txtPwd = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column29 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DgvAcc, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpSale.SuspendLayout()
         Me.grpPurchase.SuspendLayout()
@@ -132,6 +104,8 @@ Partial Class UCSet_Permission
         Me.DgvAcc.AllowUserToDeleteRows = False
         Me.DgvAcc.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.DgvAcc.BackgroundColor = System.Drawing.Color.White
+        Me.DgvAcc.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.DgvAcc.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None
         Me.DgvAcc.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
@@ -143,7 +117,7 @@ Partial Class UCSet_Permission
         Me.DgvAcc.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DgvAcc.ColumnHeadersHeight = 50
         Me.DgvAcc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvAcc.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.Column2, Me.Column1, Me.DataGridViewTextBoxColumn10, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.Column7, Me.Column8, Me.Column9, Me.Column10, Me.Column11, Me.Column12, Me.Column13, Me.Column14, Me.Column15, Me.Column16, Me.Column17, Me.Column18, Me.Column19, Me.Column20, Me.Column21, Me.Column22, Me.Column23, Me.Column24, Me.Column25, Me.Column26, Me.Column27, Me.Column28, Me.Column29})
+        Me.DgvAcc.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn10, Me.Column29})
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -155,7 +129,7 @@ Partial Class UCSet_Permission
         Me.DgvAcc.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvAcc.EnableHeadersVisualStyles = False
         Me.DgvAcc.GridColor = System.Drawing.Color.White
-        Me.DgvAcc.Location = New System.Drawing.Point(728, 398)
+        Me.DgvAcc.Location = New System.Drawing.Point(728, 392)
         Me.DgvAcc.Name = "DgvAcc"
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -167,210 +141,8 @@ Partial Class UCSet_Permission
         Me.DgvAcc.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
         Me.DgvAcc.RowHeadersVisible = False
         Me.DgvAcc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvAcc.Size = New System.Drawing.Size(361, 214)
+        Me.DgvAcc.Size = New System.Drawing.Size(361, 176)
         Me.DgvAcc.TabIndex = 3344
-        '
-        'DataGridViewTextBoxColumn1
-        '
-        Me.DataGridViewTextBoxColumn1.HeaderText = "စဉ်"
-        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
-        Me.DataGridViewTextBoxColumn1.Visible = False
-        Me.DataGridViewTextBoxColumn1.Width = 50
-        '
-        'DataGridViewTextBoxColumn2
-        '
-        Me.DataGridViewTextBoxColumn2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn2.HeaderText = "Account"
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        '
-        'DataGridViewTextBoxColumn3
-        '
-        Me.DataGridViewTextBoxColumn3.HeaderText = "Password"
-        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Visible = False
-        Me.DataGridViewTextBoxColumn3.Width = 200
-        '
-        'Column2
-        '
-        Me.Column2.HeaderText = "PC / Android"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Visible = False
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "Login Status"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Column1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Column1.Visible = False
-        '
-        'DataGridViewTextBoxColumn10
-        '
-        Me.DataGridViewTextBoxColumn10.HeaderText = "AID"
-        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
-        Me.DataGridViewTextBoxColumn10.Visible = False
-        Me.DataGridViewTextBoxColumn10.Width = 70
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "S1"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Visible = False
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "S2"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "S3"
-        Me.Column5.Name = "Column5"
-        Me.Column5.Visible = False
-        '
-        'Column6
-        '
-        Me.Column6.HeaderText = "S4"
-        Me.Column6.Name = "Column6"
-        Me.Column6.Visible = False
-        '
-        'Column7
-        '
-        Me.Column7.HeaderText = "P1"
-        Me.Column7.Name = "Column7"
-        Me.Column7.Visible = False
-        '
-        'Column8
-        '
-        Me.Column8.HeaderText = "P2"
-        Me.Column8.Name = "Column8"
-        Me.Column8.Visible = False
-        '
-        'Column9
-        '
-        Me.Column9.HeaderText = "P3"
-        Me.Column9.Name = "Column9"
-        Me.Column9.Visible = False
-        '
-        'Column10
-        '
-        Me.Column10.HeaderText = "P4"
-        Me.Column10.Name = "Column10"
-        Me.Column10.Visible = False
-        '
-        'Column11
-        '
-        Me.Column11.HeaderText = "R1"
-        Me.Column11.Name = "Column11"
-        Me.Column11.Visible = False
-        '
-        'Column12
-        '
-        Me.Column12.HeaderText = "R2"
-        Me.Column12.Name = "Column12"
-        Me.Column12.Visible = False
-        '
-        'Column13
-        '
-        Me.Column13.HeaderText = "R3"
-        Me.Column13.Name = "Column13"
-        Me.Column13.Visible = False
-        '
-        'Column14
-        '
-        Me.Column14.HeaderText = "R4"
-        Me.Column14.Name = "Column14"
-        Me.Column14.Visible = False
-        '
-        'Column15
-        '
-        Me.Column15.HeaderText = "R5"
-        Me.Column15.Name = "Column15"
-        Me.Column15.Visible = False
-        '
-        'Column16
-        '
-        Me.Column16.HeaderText = "IO1"
-        Me.Column16.Name = "Column16"
-        Me.Column16.Visible = False
-        '
-        'Column17
-        '
-        Me.Column17.HeaderText = "IO2"
-        Me.Column17.Name = "Column17"
-        Me.Column17.Visible = False
-        '
-        'Column18
-        '
-        Me.Column18.HeaderText = "IO3"
-        Me.Column18.Name = "Column18"
-        Me.Column18.Visible = False
-        '
-        'Column19
-        '
-        Me.Column19.HeaderText = "IO4"
-        Me.Column19.Name = "Column19"
-        Me.Column19.Visible = False
-        '
-        'Column20
-        '
-        Me.Column20.HeaderText = "B1"
-        Me.Column20.Name = "Column20"
-        Me.Column20.Visible = False
-        '
-        'Column21
-        '
-        Me.Column21.HeaderText = "B2"
-        Me.Column21.Name = "Column21"
-        Me.Column21.Visible = False
-        '
-        'Column22
-        '
-        Me.Column22.HeaderText = "B3"
-        Me.Column22.Name = "Column22"
-        Me.Column22.Visible = False
-        '
-        'Column23
-        '
-        Me.Column23.HeaderText = "B4"
-        Me.Column23.Name = "Column23"
-        Me.Column23.Visible = False
-        '
-        'Column24
-        '
-        Me.Column24.HeaderText = "B5"
-        Me.Column24.Name = "Column24"
-        Me.Column24.Visible = False
-        '
-        'Column25
-        '
-        Me.Column25.HeaderText = "sETTING"
-        Me.Column25.Name = "Column25"
-        Me.Column25.Visible = False
-        '
-        'Column26
-        '
-        Me.Column26.HeaderText = "ps_rePrint"
-        Me.Column26.Name = "Column26"
-        Me.Column26.Visible = False
-        '
-        'Column27
-        '
-        Me.Column27.HeaderText = "S5"
-        Me.Column27.Name = "Column27"
-        Me.Column27.Visible = False
-        '
-        'Column28
-        '
-        Me.Column28.HeaderText = "chkCSIO"
-        Me.Column28.Name = "Column28"
-        Me.Column28.Visible = False
-        '
-        'Column29
-        '
-        Me.Column29.HeaderText = "ခွင့်ပြုထားသော ဆိုင်/ဆိုင်ခွဲ"
-        Me.Column29.Name = "Column29"
         '
         'grpSale
         '
@@ -1090,11 +862,54 @@ Partial Class UCSet_Permission
         Me.Label4.TabIndex = 3451
         Me.Label4.Text = "User Account"
         '
+        'Button1
+        '
+        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.White
+        Me.Button1.Location = New System.Drawing.Point(944, 573)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(145, 35)
+        Me.Button1.TabIndex = 3456
+        Me.Button1.Text = "New Account"
+        Me.Button1.UseVisualStyleBackColor = False
+        '
+        'DataGridViewTextBoxColumn2
+        '
+        Me.DataGridViewTextBoxColumn2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn2.HeaderText = "Account"
+        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
+        '
+        'DataGridViewTextBoxColumn3
+        '
+        Me.DataGridViewTextBoxColumn3.HeaderText = "Password"
+        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
+        Me.DataGridViewTextBoxColumn3.Width = 60
+        '
+        'DataGridViewTextBoxColumn10
+        '
+        Me.DataGridViewTextBoxColumn10.HeaderText = "AID"
+        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
+        Me.DataGridViewTextBoxColumn10.Visible = False
+        Me.DataGridViewTextBoxColumn10.Width = 70
+        '
+        'Column29
+        '
+        Me.Column29.HeaderText = "ခွင့်ပြုထားသော ဆိုင်/ဆိုင်ခွဲ"
+        Me.Column29.Name = "Column29"
+        Me.Column29.Width = 170
+        '
         'UCSet_Permission
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.MenuStrip1)
+        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.txtCName)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.txtPwd)
@@ -1104,7 +919,6 @@ Partial Class UCSet_Permission
         Me.Controls.Add(Me.grpSetting)
         Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.AID)
-        Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.chkSetting)
         Me.Controls.Add(Me.chkBalance)
         Me.Controls.Add(Me.grpBalance)
@@ -1197,37 +1011,9 @@ Partial Class UCSet_Permission
     Friend WithEvents txtPwd As TextBox
     Friend WithEvents Label3 As Label
     Friend WithEvents Label4 As Label
-    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
+    Friend WithEvents Button1 As Button
     Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
-    Friend WithEvents Column2 As DataGridViewTextBoxColumn
-    Friend WithEvents Column1 As DataGridViewCheckBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
-    Friend WithEvents Column3 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column4 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column5 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column6 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column7 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column8 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column9 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column10 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column11 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column12 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column13 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column14 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column15 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column16 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column17 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column18 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column19 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column20 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column21 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column22 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column23 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column24 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column25 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column26 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column27 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column28 As DataGridViewCheckBoxColumn
     Friend WithEvents Column29 As DataGridViewTextBoxColumn
 End Class

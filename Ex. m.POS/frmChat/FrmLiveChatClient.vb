@@ -12,11 +12,7 @@ Public Class FrmLiveChatClient
     Dim ur_shop As String = ""
     Public u_chat_to As String = ""
     Private api_srv As String = "http://150.95.91.28:8010/api/RptData/"
-    'Private join_chat As Boolean
     Private _toolTip As New ToolTip()
-    'Private G_rrow As Integer = 0
-    'Private api_srv As String = "http://localhost:61554/api/RptData/"
-    'Private myExits As New List(Of String)()
     Private msg_body As String
     Private msg_time As String
     Private Sub ToolTpLoad()

@@ -1,6 +1,8 @@
 ﻿
 Imports System.IO
 Imports System.Net.Http
+Imports Newtonsoft.Json.Linq
+Imports System.Security.Cryptography
 
 Public Class FrmRegOffline
 
@@ -24,13 +26,12 @@ Public Class FrmRegOffline
     End Sub
 
     Private Sub OfflineNewRegister(ByVal ad As String, ByVal pw As String)
-
         Dim q_ As String = "Update TblConfig Set Valx = '" & EnCer("ExcellentOfflinePOS_PRO") & "' Where Title = 'DbName';" &
          "Update TblConfig Set Valx = '" & EnCer(ad) & "' Where Title = 'SrvAddress';" &
            "Update TblConfig Set Valx = '" & EnCer(pw) & "' Where Title = 'SrvPassword';"
         CreateTBL_Off(q_)
         '   "Update TblConfig Set Valx = '" & EnCer(pw) & "' Where Title = 'SrvPassword';" 
-        Dim api_ As String = GetID_to_String_off("Select Top(1) AID From TblConfig Where Title = 'ApiLink'")
+        Dim api_ As String = GetID_to_String_off("Select  Title From TblConfig Where Title = 'ApiLink' LIMIT 1")
         Dim s_ As String = ""
         If api_ = "" Then
             s_ = "Insert Into TblConfig (Valx,Title) Values ('" & txtApiUrl.Text & "','ApiLink');"
@@ -62,6 +63,8 @@ Public Class FrmRegOffline
         '        Dim result As DialogResult = MessageBox.Show("Database အသစ်ဆောက်မည် (Yes), ထွက်မည် (No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Error)
         '        Select Case result
         '            Case DialogResult.Yes
+        'http://192.168.0.3:7070/api/Splesh/CheckPwd
+        ApiUrl = txtApiUrl.Text
         Dim isOK As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/GetOffDbName")
         If isOK = False Then
             DoDatabase()
@@ -190,23 +193,30 @@ Public Class FrmRegOffline
     '    End Try
     'End Function
     Private Sub DoDatabase()
-        If Not System.IO.Directory.Exists(cboDrive.Text & "ExcellentDatabase\") Then
-            System.IO.Directory.CreateDirectory(cboDrive.Text & "ExcellentDatabase\")
-            If Not System.IO.Directory.Exists(cboDrive.Text & "ExcellentDatabase\") Then
-                MsgBox(cboDrive.Text & " တွင် ExcellentDatabase folder တည်ဆောက်ပါ။")
-                Exit Sub
-            End If
-        End If
+
+        'If Not System.IO.Directory.Exists(cboDrive.Text & "ExcellentDatabase\") Then 'api ရေးရန်
+        '    System.IO.Directory.CreateDirectory(cboDrive.Text & "ExcellentDatabase\")
+        '    If Not System.IO.Directory.Exists(cboDrive.Text & "ExcellentDatabase\") Then
+        '        MsgBox(cboDrive.Text & " တွင် ExcellentDatabase folder တည်ဆောက်ပါ။")
+        '        Exit Sub
+        '    End If
+        'End If
+        'Dim orderListnew As New List(Of Dictionary(Of String, String))()
+
         Dim isOK As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/GetOffDbName")
         If isOK = False Then
             '//New
-            Dim responseDictnew As Dictionary(Of String, Object) = PostToApi("OffReg/CreateNewDb")
+            'Dim orderListnew As New List(Of Dictionary(Of String, String))()
+            Dim jsonObjectnew As New JObject()
+            jsonObjectnew("Drive") = cboDrive.Text
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostToApiNoDb("OffReg/CreateNewDb", jsonToSendnew) ' PostToApi("OffReg/CreateNewDb")
             Dim gIp As String = ""
             Dim gPwd As String = ""
-            If responseDictnew.ContainsKey("IpAdd") Then
+            If responseDictnew.ContainsKey("std") Then
                 If responseDictnew("std") Then
-                    gIp = responseDictnew("IpAdd")
-                    gPwd = responseDictnew("Pwd")
+                    gIp = responseDictnew("ipAdd")
+                    gPwd = responseDictnew("pwd")
                     'New Ins
                     Dim isTblCreate As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/CreateTable")
                     If isTblCreate Then
@@ -218,7 +228,7 @@ Public Class FrmRegOffline
                     End If
                     'End Ins
                 Else
-                    MsgBox("Database create error!")
+                    MsgBox(responseDictnew("error"))
                 End If
             End If
             '//End
@@ -230,13 +240,15 @@ Public Class FrmRegOffline
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        Me.Cursor = Cursors.WaitCursor
         If txtApiUrl.Text = "" Then
             MsgBox("Fill api address!")
             Exit Sub
         End If
-        Dim apiResult As String = GetCheckPwd(txtApiUrl.Text)
+        Dim apiResult As String = GetCheckPwd("http://" & txtApiUrl.Text & "/api/Splesh/CheckPwd")
         MsgBox(apiResult)
         '"http://150.95.89.109:7070/api/Splesh/CheckPwd"
+        Me.Cursor = Cursors.Arrow
     End Sub
     Public Shared Function GetCheckPwd(ByVal url As String) As String
         Dim result As String = ""

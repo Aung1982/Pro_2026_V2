@@ -213,7 +213,6 @@ Public Class UC_PVr
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/ChangeCashier", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     DgvVr.CurrentRow.Cells(9).Value = CName
                 End If

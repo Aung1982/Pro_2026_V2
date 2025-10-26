@@ -13,6 +13,7 @@ Module Global_Function
 
     Public Std_Currency As String = ""
 
+    Public OffSerialNo As String '= "AA"
     Public RegKey As String '= "AA"
     Public SrvAddress As String
     Public DbName As String
@@ -681,53 +682,100 @@ Module Global_Function
                 'If LoginAdmin = True Then
                 '    FreeAccLogin()
                 'Else
-                p_Sale = dt.Rows(0).Item("p_Sale")
-                ps_Sale = dt.Rows(0).Item("ps_Sale")
-                ps_Draft = dt.Rows(0).Item("ps_Draft")
-                ps_Transfer = dt.Rows(0).Item("ps_Transfer")
-                p_Purchase = dt.Rows(0).Item("p_Purchase")
-                pp_Purchase = dt.Rows(0).Item("pp_Purchase")
-                pp_Draft = dt.Rows(0).Item("pp_Draft")
-                pp_Supplier = dt.Rows(0).Item("pp_Supplier")
-                p_Return = dt.Rows(0).Item("p_Return")
-                pr_Sale = dt.Rows(0).Item("pr_Sale")
-                pr_Purchase = dt.Rows(0).Item("pr_Purchase")
-                pr_Edit = dt.Rows(0).Item("pr_Edit")
-                pr_Record = dt.Rows(0).Item("pr_Record")
-                p_InOut = dt.Rows(0).Item("p_InOut")
-                pio_In = dt.Rows(0).Item("pio_In")
-                pio_Out = dt.Rows(0).Item("pio_Out")
-                pio_Fix = dt.Rows(0).Item("pio_Fix")
-                p_Balance = dt.Rows(0).Item("p_Balance")
-                pb_SP = dt.Rows(0).Item("pb_SP")
-                pb_CS = dt.Rows(0).Item("pb_CS")
-                pb_IO = dt.Rows(0).Item("pb_IO")
-                pb_PL = dt.Rows(0).Item("pb_PL")
-                p_Setting = dt.Rows(0).Item("p_Setting")
-                ps_rePrint = dt.Rows(0).Item("ps_rePrint")
-                ps_edSale = dt.Rows(0).Item("ps_EdSale")
-                pb_SP_S = dt.Rows(0).Item("pb_SP_S")
-                pb_SP_P = dt.Rows(0).Item("pb_SP_P")
-                pb_SP_St = dt.Rows(0).Item("pb_SP_St")
-                pb_CS_C = dt.Rows(0).Item("pb_CS_C")
-                pb_CS_S = dt.Rows(0).Item("pb_CS_S")
-                pb_IO_In = dt.Rows(0).Item("pb_IO_In")
-                pb_IO_Out = dt.Rows(0).Item("pb_IO_Out")
-                pb_PL_PL = dt.Rows(0).Item("pb_PL_PL")
-                pb_PL_BL = dt.Rows(0).Item("pb_PL_BL")
-                p_Set_Info = dt.Rows(0).Item("p_Set_Info")
-                p_Set_Ac = dt.Rows(0).Item("p_Set_Ac")
-                p_Set_Add = dt.Rows(0).Item("p_Set_Add")
-                p_Set_Ptr = dt.Rows(0).Item("p_Set_Ptr")
-                p_Set_Log = dt.Rows(0).Item("p_Set_Log")
-                p_Set_Paid = dt.Rows(0).Item("p_Set_Paid")
-                p_Set_Per = dt.Rows(0).Item("p_Set_Per")
-                p_SC_IO = dt.Rows(0).Item("p_SC_IO")
-                pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
+                If UName = "Admin" Then
+                    p_Sale = 1
+                    ps_Sale = 1
+                    ps_Draft = 1
+                    ps_Transfer = 1
+                    p_Purchase = 1
+                    pp_Purchase = 1
+                    pp_Draft = 1
+                    pp_Supplier = 1
+                    p_Return = 1
+                    pr_Sale = 1
+                    pr_Purchase = 1
+                    pr_Edit = 1
+                    pr_Record = 1
+                    p_InOut = 1
+                    pio_In = 1
+                    pio_Out = 1
+                    pio_Fix = 1
+                    p_Balance = 1
+                    pb_SP = 1
+                    pb_CS = 1
+                    pb_IO = 1
+                    pb_PL = 1
+                    p_Setting = 1
+                    ps_rePrint = 1
+                    ps_edSale = 1
+                    pb_SP_S = 1
+                    pb_SP_P = 1
+                    pb_SP_St = 1
+                    pb_CS_C = 1
+                    pb_CS_S = 1
+                    pb_IO_In = 1
+                    pb_IO_Out = 1
+                    pb_PL_PL = 1
+                    pb_PL_BL = 1
+                    p_Set_Info = 1
+                    p_Set_Ac = 1
+                    p_Set_Add = 1
+                    p_Set_Ptr = 1
+                    p_Set_Log = 1
+                    p_Set_Paid = 1
+                    p_Set_Per = 1
+                    p_SC_IO = 1
+                    pb_SP_S_Prt = 1
+                Else
+                    p_Sale = dt.Rows(0).Item("p_Sale")
+                    ps_Sale = dt.Rows(0).Item("ps_Sale")
+                    ps_Draft = dt.Rows(0).Item("ps_Draft")
+                    ps_Transfer = dt.Rows(0).Item("ps_Transfer")
+                    p_Purchase = dt.Rows(0).Item("p_Purchase")
+                    pp_Purchase = dt.Rows(0).Item("pp_Purchase")
+                    pp_Draft = dt.Rows(0).Item("pp_Draft")
+                    pp_Supplier = dt.Rows(0).Item("pp_Supplier")
+                    p_Return = dt.Rows(0).Item("p_Return")
+                    pr_Sale = dt.Rows(0).Item("pr_Sale")
+                    pr_Purchase = dt.Rows(0).Item("pr_Purchase")
+                    pr_Edit = dt.Rows(0).Item("pr_Edit")
+                    pr_Record = dt.Rows(0).Item("pr_Record")
+                    p_InOut = dt.Rows(0).Item("p_InOut")
+                    pio_In = dt.Rows(0).Item("pio_In")
+                    pio_Out = dt.Rows(0).Item("pio_Out")
+                    pio_Fix = dt.Rows(0).Item("pio_Fix")
+                    p_Balance = dt.Rows(0).Item("p_Balance")
+                    pb_SP = dt.Rows(0).Item("pb_SP")
+                    pb_CS = dt.Rows(0).Item("pb_CS")
+                    pb_IO = dt.Rows(0).Item("pb_IO")
+                    pb_PL = dt.Rows(0).Item("pb_PL")
+                    p_Setting = dt.Rows(0).Item("p_Setting")
+                    ps_rePrint = dt.Rows(0).Item("ps_rePrint")
+                    ps_edSale = dt.Rows(0).Item("ps_EdSale")
+                    pb_SP_S = dt.Rows(0).Item("pb_SP_S")
+                    pb_SP_P = dt.Rows(0).Item("pb_SP_P")
+                    pb_SP_St = dt.Rows(0).Item("pb_SP_St")
+                    pb_CS_C = dt.Rows(0).Item("pb_CS_C")
+                    pb_CS_S = dt.Rows(0).Item("pb_CS_S")
+                    pb_IO_In = dt.Rows(0).Item("pb_IO_In")
+                    pb_IO_Out = dt.Rows(0).Item("pb_IO_Out")
+                    pb_PL_PL = dt.Rows(0).Item("pb_PL_PL")
+                    pb_PL_BL = dt.Rows(0).Item("pb_PL_BL")
+                    p_Set_Info = dt.Rows(0).Item("p_Set_Info")
+                    p_Set_Ac = dt.Rows(0).Item("p_Set_Ac")
+                    p_Set_Add = dt.Rows(0).Item("p_Set_Add")
+                    p_Set_Ptr = dt.Rows(0).Item("p_Set_Ptr")
+                    p_Set_Log = dt.Rows(0).Item("p_Set_Log")
+                    p_Set_Paid = dt.Rows(0).Item("p_Set_Paid")
+                    p_Set_Per = dt.Rows(0).Item("p_Set_Per")
+                    p_SC_IO = dt.Rows(0).Item("p_SC_IO")
+                    pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
+                End If
+
                 'End If
                 Return dt.Rows(0).Item("AID")
-            Else
-                Return 0
+                Else
+                    Return 0
             End If
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)

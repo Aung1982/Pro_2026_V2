@@ -95,24 +95,16 @@ Public Class FrmAccSetStore
                 sq = sq & DgvCust.Rows(i).Cells(1).Value.ToString()
                 If i <> DgvCust.Rows.Count - 2 Then sq = sq & "£"
             Next
-
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("sq") = sq
             jsonObjectnew("txtAcc") = txtAcc.Text
-
-
-
-
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Update_AccSetStore", jsonToSendnew)
-
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     Me.Close()
                 End If
                 MsgBox(responseDictnew("message").ToString)
-
             End If
 
             'Dim m_ As String = "Update TblAccount Set PrttStore = N'" & sq & "'  Where  AID = '" & txtAcc.Text & "';" 'rKey = '" & RegKey & "' and

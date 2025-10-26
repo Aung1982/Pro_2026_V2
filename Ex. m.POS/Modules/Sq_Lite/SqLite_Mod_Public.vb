@@ -467,8 +467,8 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End With
             Next
         End If
-        If DbName = "ExcellentOfflinePOS_PRO" Then 
-            ApiUrl = GetID_to_String_off("Select Top(1) Valx From TblConfig Where Title = 'ApiLink'")
+        If DbName = "ExcellentOfflinePOS_PRO" Then
+            ApiUrl = GetID_to_String_off("Select Valx From TblConfig Where Title = 'ApiLink' LIMIT 1")
         End If
     End Sub
     Public Function SaveReg() As Boolean
@@ -535,7 +535,12 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "sf_additionalfile" Then sf_additionalfile = .Item("Valx")
                     If .Item("Title") = "ShpName" Then x_ShpName = .Item("Valx")
                     If .Item("Title") = "x_A5LeftMergin" Then x_A5LeftMergin = .Item("Valx")
-                   
+
+                    If .Item("Title") = "ApiLink" Then
+                        If DbName = "ExcellentOfflinePOS_PRO" Then
+                            ApiUrl = .Item("Valx")
+                        End If
+                    End If
                     'x_VrIn3inRemark,x_A5LineHide,x_A5SignHide,x_3inSlipinNo,
                 End With
             Next

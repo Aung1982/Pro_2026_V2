@@ -30,11 +30,12 @@ Partial Class FrmRegOffline
         Me.cboDrive = New System.Windows.Forms.ComboBox()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.txtApiUrl = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Label5 = New System.Windows.Forms.Label()
         Me.GroupBox2.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -111,6 +112,7 @@ Partial Class FrmRegOffline
         '
         'GroupBox2
         '
+        Me.GroupBox2.Controls.Add(Me.Label5)
         Me.GroupBox2.Controls.Add(Me.Button1)
         Me.GroupBox2.Controls.Add(Me.txtApiUrl)
         Me.GroupBox2.Controls.Add(Me.Label3)
@@ -126,14 +128,29 @@ Partial Class FrmRegOffline
         Me.GroupBox2.TabIndex = 69
         Me.GroupBox2.TabStop = False
         '
+        'Button1
+        '
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.White
+        Me.Button1.Location = New System.Drawing.Point(13, 99)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(79, 35)
+        Me.Button1.TabIndex = 70
+        Me.Button1.Text = "Test Api"
+        Me.Button1.UseVisualStyleBackColor = False
+        '
         'txtApiUrl
         '
         Me.txtApiUrl.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtApiUrl.Location = New System.Drawing.Point(126, 56)
         Me.txtApiUrl.Name = "txtApiUrl"
-        Me.txtApiUrl.Size = New System.Drawing.Size(356, 33)
+        Me.txtApiUrl.Size = New System.Drawing.Size(190, 33)
         Me.txtApiUrl.TabIndex = 3327
-        Me.txtApiUrl.Text = "http://192.168.0.3:7070/api/Splesh/CheckPwd"
+        Me.txtApiUrl.Text = "192.168.0.3:7070"
         '
         'Label3
         '
@@ -160,20 +177,15 @@ Partial Class FrmRegOffline
         '
         Me.BackgroundWorker1.WorkerReportsProgress = True
         '
-        'Button1
+        'Label5
         '
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(13, 99)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(79, 35)
-        Me.Button1.TabIndex = 70
-        Me.Button1.Text = "Test Api"
-        Me.Button1.UseVisualStyleBackColor = False
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Location = New System.Drawing.Point(334, 65)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(94, 22)
+        Me.Label5.TabIndex = 3328
+        Me.Label5.Text = "192.168.0.3:7070"
         '
         'FrmRegOffline
         '
@@ -211,4 +223,5 @@ Partial Class FrmRegOffline
     Friend WithEvents Label4 As Label
     Friend WithEvents txtApiUrl As TextBox
     Friend WithEvents Button1 As Button
+    Friend WithEvents Label5 As Label
 End Class

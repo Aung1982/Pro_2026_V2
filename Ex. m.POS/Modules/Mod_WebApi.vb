@@ -344,10 +344,9 @@ Module Mod_WebApi
                 client.Timeout = TimeSpan.FromSeconds(10)
                 ' 🔹 Send GET request
                 Dim response As HttpResponseMessage = client.GetAsync(apiUrl).Result
-                ' 🔹 If success
+                ' 🔹 Success check
                 If response.IsSuccessStatusCode Then
                     Dim result As String = response.Content.ReadAsStringAsync().Result.Trim()
-
                     ' 🔹 "true" or "false" string ပြန်လာမယ် => Boolean ပြောင်း
                     If result.ToLower() = "true" Then
                         Return True
@@ -355,12 +354,13 @@ Module Mod_WebApi
                         Return False
                     End If
                 Else
+                    'MsgBox("API Error: " & response.StatusCode & " - " & response.ReasonPhrase)
                     Return False
                 End If
             End Using
 
         Catch ex As Exception
-            ' Error ဖြစ်ရင် False ပြန်
+            MsgBox("Error: " & ex.Message)
             Return False
         End Try
     End Function
@@ -558,11 +558,35 @@ Module Mod_WebApi
         Return result
     End Function
     '######
+    Public Function PostToApiNoDb(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
+        Dim result As New Dictionary(Of String, Object)()
+        Try
+            Using client As New HttpClient()
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+                Dim response As HttpResponseMessage = client.PostAsync(subUrl, content).Result
+                Dim responseString As String = response.Content.ReadAsStringAsync().Result
+                If response.IsSuccessStatusCode Then
+                    Dim jsonObject As JObject = JObject.Parse(responseString)
+                    result = JsonToDictionary(jsonObject)
+                Else
+                    MsgBox("API Error " & CInt(response.StatusCode) & " - " & response.ReasonPhrase & vbCrLf & responseString)
+                End If
+            End Using
+        Catch ex As Exception
+            MsgBox("Error in PostJsonToApi: " & ex.Message)
+        End Try
+        Return result
+    End Function
     Public Function PostToApi(subUrl As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()
         Try
             Using client As New HttpClient()
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/") 'http://localhost:5244/
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
                 '---- Body မပါဘဲ Post လုပ်ချင်ရင် null သုံးရင်ရတယ် ----

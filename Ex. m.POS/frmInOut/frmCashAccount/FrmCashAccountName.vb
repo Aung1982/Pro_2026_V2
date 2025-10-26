@@ -22,14 +22,10 @@ Public Class FrmCashAccountName
 
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         Dim jsonObjectnew As New JObject()
-
         jsonObjectnew("AID_") = AID.Text
         jsonObjectnew("txtCashAcName") = txtCashAcName.Text
         jsonObjectnew("cboStore") = cboStore.Text
-
         jsonObjectnew("RegKey") = RegKey
-
-
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Save_CashAccountName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then

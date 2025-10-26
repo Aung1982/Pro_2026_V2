@@ -106,7 +106,7 @@ Public Class FrmSplesh
                 ApiUrl = SrvAddress.Trim & ":7070"
             End If
         Else
-            ApiUrl = GetID_to_String_off("Select Top(1) Valx From TblConfig Where Title = 'ApiLink'")
+            ApiUrl = GetID_to_String_off("Select  Valx From TblConfig Where Title = 'ApiLink' LIMIT 1")
         End If
         RegStd = True
         BackgroundWorker1.ReportProgress(50)
@@ -202,11 +202,15 @@ Public Class FrmSplesh
         Set_ExpenseTitle()
         Set_CashFlowTitle()
         BackgroundWorker1.ReportProgress(95)
+
         If DbName = "ExcellentOfflinePOS_PRO" Then ' and  Today.Day = 1
+            'http://localhost:5244/
+            '"http://localhost:5244/api/OffReg/MonthlyJob"
             Dim offClose As String = GetDataFromApi("http://" & ApiUrl & "/api/OffReg/MonthlyJob")
             If offClose <> "ok" Then
                 MsgBox("error: Monthly insert!")
             End If
+
         End If
 
         BackgroundWorker1.ReportProgress(100)
@@ -288,14 +292,29 @@ Public Class FrmSplesh
             GetConfig()
             If DbName = "" Then
                 FrmSFType.ShowDialog()
-                'Else
-                '    If SrvCloud = "f" Then
-                '        Me.Hide()
-                '        LoadOffReg()
-                '        Exit Sub
-                '    End If
             Else
-                If DbName = "ExcellentOfflinePOS_PRO" Then isOfflineUser = True
+                If DbName = "ExcellentOfflinePOS_PRO" Then
+                    OffSerialNo = ""
+                    If ApiUrl = "" Then
+                        FrmSFType.ShowDialog()
+                        Exit Sub
+                    End If
+                    OffSerialNo = GetID_to_String_off("Select Valx From TblConfig Where Title = 'SerialNo' LIMIT 1")
+                    If OffSerialNo = "" Then
+                        MsgBox("local serial no. is not valid!")
+                    End If
+                    Dim isTblCreate As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/isServerAndDbOk")
+                    If isTblCreate Then
+                        If RegisterCheck() = False Then
+                            MsgBox("Register လုပ်ရန်လိုအပ်သည်။")
+                            FrmSFType.ShowDialog()
+                        Else
+                            isOfflineUser = True
+                        End If
+                    Else
+                        FrmSFType.ShowDialog()
+                    End If
+                End If
             End If
             'ဒီနေရာက စစစ်ရန်
 
