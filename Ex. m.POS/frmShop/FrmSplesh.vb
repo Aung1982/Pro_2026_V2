@@ -129,7 +129,7 @@ Public Class FrmSplesh
     End Sub
     Private Sub Upd_PhNoGet(ByVal rKey As String)
         Try
-            Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getLoginCtrlData/" & RegKey
+            Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getLoginCtrlData_Pro2026/" & RegKey 'Android မှာ ပြင်ရန်
             Dim dt As DataTable = Api_DtTable(Qry_Login)
             If dt.Rows.Count > 0 Then
                 With dt
@@ -145,8 +145,18 @@ Public Class FrmSplesh
                             Ho_BankAcc = .Rows(1).Item("gData").ToString()
                             Ln_PhNo = .Rows(1).Item("d1").ToString()
                         End If
+                        If i = 2 Then
+                            If .Rows(0).Item("CName").ToString() = "l_TermCondi" Then
+                                TermCondiLink = .Rows(i).Item("gData").ToString()
+                            End If
+                        End If
+                        If (i = 3) Then
+                            Banner_Img = .Rows(i).Item("CName").ToString()
+                            sf_SrvPwd = .Rows(i).Item("gData").ToString() 'ftp pwd
+                            Banner_Link = .Rows(i).Item("d1").ToString()
+                        End If
 
-                        If i = 37 Then
+                        If i = 4 Then
                             sf_versionNew = .Rows(i).Item("CName").ToString()
                             Dim vr As String = .Rows(i).Item("gData").ToString()
                             Dim App_D() As String = vr.Split("£")
@@ -155,17 +165,6 @@ Public Class FrmSplesh
                             Item_row_limit = ChangeNumber(.Rows(i).Item("d5").ToString)
                             sf_additionalfileNew = "" ' .Rows(38).Item("d3").ToString
                         End If
-
-                        'If i > 2 Then
-                        '    Db_Youtbue(.Rows(i).Item("CName").ToString(), .Rows(i).Item("gData").ToString())
-                        'End If
-                        If (i = 36) Then
-                            Banner_Img = .Rows(i).Item("CName").ToString()
-                            sf_SrvPwd = .Rows(i).Item("gData").ToString() 'ftp pwd
-                            Banner_Link = .Rows(i).Item("d1").ToString()
-                            'SrvPassword = .Rows(i).Item("d2").ToString() 'Database password
-                        End If
-
                     Next
                 End With
             End If
@@ -191,6 +190,8 @@ Public Class FrmSplesh
         BackgroundWorker1.ReportProgress(58)
         Get_SpleshData()
         BackgroundWorker1.ReportProgress(75)
+        'GetInfoBanner()
+        BackgroundWorker1.ReportProgress(78)
 
         isAppInRealWorkflow = False
         Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
@@ -210,7 +211,6 @@ Public Class FrmSplesh
             If offClose <> "ok" Then
                 MsgBox("error: Monthly insert!")
             End If
-
         End If
 
         BackgroundWorker1.ReportProgress(100)
@@ -229,7 +229,7 @@ Public Class FrmSplesh
             Dim g_3Val() As String = GetData3stringFromApi("http://" & ApiUrl & "/api/Splesh/GetInfoBanner/" & DbName & "/" & SrvAddress.Trim)
             Banner_Img = g_3Val(0)
             Dim pwd As String = g_3Val(1)
-            Banner_Link = g_3Val(2)
+            'Banner_img_android = g_3Val(2) ဒါက Android အတွက်
             Dim host As String = "ftp://" & SrvAddress.Trim & ":21/" & Banner_Img
             If Not File.Exists(Path_ & "\" & Banner_Img) Then
                 'Download
@@ -239,7 +239,7 @@ Public Class FrmSplesh
                 ftpwebrequest.Timeout = "100000"
                 Dim ftpwebres As FtpWebResponse = CType(ftpwebrequest.GetResponse(), FtpWebResponse)
                 Dim ftpstream As Stream = ftpwebres.GetResponseStream()
-                BackgroundWorker1.ReportProgress(50)
+                'BackgroundWorker1.ReportProgress(50)
 
                 Dim ftpfilestream As FileStream = File.Create(Path_ & "\" & Banner_Img)
                 Dim buff(1024) As Byte

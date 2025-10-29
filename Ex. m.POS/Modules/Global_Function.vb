@@ -106,6 +106,7 @@ Module Global_Function
     Public Ho_Information As String = ""
     Public Ho_BankAcc As String = ""
     Public Item_row_limit As Integer = 0
+    Public TermCondiLink As String = ""
 
     Public sf_versionNew As String = ""
     Public sf_SrvUName As String = ""
@@ -143,7 +144,7 @@ Module Global_Function
     'Public l_SetUsrRcd As String = ""
     'Public l_SetVr As String = ""
     Public l_Browser As String = ""
-    Public l_TermCondi As String = ""
+    'Public l_TermCondi As String = ""
     'Public l_Reprint As String = ""
 
     'Public Dt_Package As DataTable = Nothing
@@ -675,13 +676,8 @@ Module Global_Function
     Public Function loadPermission(ByVal UName As String, ByVal Pwd As String) As Integer
         Try
             Dim dt As DataTable
-
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & DbName & "/" & UName & "/" & Pwd)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & DbName & "/" & UName & "/" & Pwd & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                'If dt.Rows().Count > 0 Then
-                'If LoginAdmin = True Then
-                '    FreeAccLogin()
-                'Else
                 If UName = "Admin" Then
                     p_Sale = 1
                     ps_Sale = 1
