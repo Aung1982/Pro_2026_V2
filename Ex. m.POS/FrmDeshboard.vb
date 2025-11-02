@@ -88,7 +88,7 @@ Public Class FrmDeshboard
         UC_Purchase.LoadIni()
         UC_PurchaseOut.InClr()
         UC_PurchaseOut.IniLoad()
-        UC_PurchaseOut.btnPurchase.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        UC_PurchaseOut.btnPurchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         'UC_PurchaseOut.lblPurchase.ForeColor = Sl_Clr
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnSale.Click
@@ -143,7 +143,7 @@ Public Class FrmDeshboard
     Public Sub SetClr()
         btnHome.BackColor = N_Clr
         btnBalance.BackColor = N_Clr
-        btnInOut.BackColor = N_Clr
+        btnAccounting.BackColor = N_Clr
         BtnSetting.BackColor = N_Clr
         btnSale.BackColor = N_Clr
         btnPurchase.BackColor = N_Clr
@@ -371,22 +371,8 @@ Public Class FrmDeshboard
             Exit Sub
         End If
 
-        If p_Setting = 0 Then
-                MsgBox("Not Allowed!")
-                Exit Sub
-            End If
 
-            'If IsConnectedToInternet() = False Then
-            '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            '    Select Case result
-            '        Case DialogResult.Yes
-            '            Intr_Condi = False
-            '            UC_ShopClose.Close_ShopFunction()
-            '        Case DialogResult.No
-            '            Exit Sub
-            '    End Select
-            'End If
-            Dim ChkInt As String = ChkLoginUserStd()
+        Dim ChkInt As String = ChkLoginUserStd()
         If ChkInt <> "" Then
             If ChkInt = "Internet connection မရပါ။" Then
                 MsgBox(ChkInt)
@@ -401,10 +387,7 @@ Public Class FrmDeshboard
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         BtnSetting.BackColor = Sl_MainLeft
-        If p_Set_Info = 1 Then
-            UCFormPanel(UC_SetAdding, Panel_Main)
-        End If
-        'UCFormPanel(UC_SetAdding, Panel_Main)
+        UCFormPanel(UC_SetAdding, Panel_Main)
         UCFormPanel(UC_SettingOut, Panel_Out)
         UC_SetAdding.LoadIni()
         UC_SettingOut.InClr()
@@ -427,15 +410,15 @@ Public Class FrmDeshboard
         '    End Select
         'End If
         Dim ChkInt As String = ChkLoginUserStd()
-            If ChkInt <> "" Then
-                If ChkInt = "Internet connection မရပါ။" Then
-                    MsgBox(ChkInt)
-                    Exit Sub
-                Else
-                    MsgBox(ChkInt)
-                    End
-                End If
+        If ChkInt <> "" Then
+            If ChkInt = "Internet connection မရပါ။" Then
+                MsgBox(ChkInt)
+                Exit Sub
+            Else
+                MsgBox(ChkInt)
+                End
             End If
+        End If
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -455,7 +438,7 @@ Public Class FrmDeshboard
             If BackgroundWorker1.IsBusy = False Then BackgroundWorker1.RunWorkerAsync()
         End If
     End Sub
-    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnInOut.Click
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnAccounting.Click
 
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -466,40 +449,28 @@ Public Class FrmDeshboard
             Exit Sub
         End If
 
-        'If IsConnectedToInternet() = False Then
-        '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-        '    Select Case result
-        '        Case DialogResult.Yes
-        '            Intr_Condi = False
-        '            UC_ShopClose.Close_ShopFunction()
-        '        Case DialogResult.No
-        '            Exit Sub
-        '    End Select
-        'End If
+
         Dim ChkInt As String = ChkLoginUserStd()
-            If ChkInt <> "" Then
-                If ChkInt = "Internet connection မရပါ။" Then
-                    MsgBox(ChkInt)
-                    Exit Sub
-                Else
-                    MsgBox(ChkInt)
-                    End
-                End If
+        If ChkInt <> "" Then
+            If ChkInt = "Internet connection မရပါ။" Then
+                MsgBox(ChkInt)
+                Exit Sub
+            Else
+                MsgBox(ChkInt)
+                End
             End If
+        End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
 
         SetClr()
-        If pio_In = 1 Then
-            btnInOut.BackColor = Sl_MainLeft
+        btnAccounting.BackColor = Sl_MainLeft
             UCFormPanel(UC_CashBook, Panel_Main)
-            UC_CashBook.LoadIni()
-        End If
-
+        UC_CashBook.LoadIni()
         UCFormPanel(UC_AccountingOut, Panel_Out)
         UC_AccountingOut.InClr()
-        UC_AccountingOut.imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        UC_AccountingOut.imgCashBook.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         'UC_AccountingOut.LoadIni()
     End Sub
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles btnHome.Click
@@ -563,7 +534,7 @@ Public Class FrmDeshboard
         UCFormPanel(UC_ItemOut, Panel_Out)
         UC_ItemRegister.LoadIni()
         UC_ItemOut.InClr()
-        UC_ItemOut.imgItem.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        UC_ItemOut.imgItem.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
 
     End Sub
 

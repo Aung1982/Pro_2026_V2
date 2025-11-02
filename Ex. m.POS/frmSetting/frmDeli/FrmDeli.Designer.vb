@@ -73,7 +73,7 @@ Partial Class FrmDeli
         'btnDeli
         '
         Me.btnDeli.BackColor = System.Drawing.Color.White
-        Me.btnDeli.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Plus
+        Me.btnDeli.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
         Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDeli.FlatAppearance.BorderColor = System.Drawing.Color.White
         Me.btnDeli.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -208,7 +208,6 @@ Partial Class FrmDeli
         'Column6
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = ""
         Me.Column6.DefaultCellStyle = DataGridViewCellStyle5
         Me.Column6.HeaderText = "ဏာရင်းဖွင့်"
         Me.Column6.Name = "Column6"
@@ -310,7 +309,7 @@ Partial Class FrmDeli
         'btnMen
         '
         Me.btnMen.BackColor = System.Drawing.Color.White
-        Me.btnMen.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Plus
+        Me.btnMen.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
         Me.btnMen.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnMen.FlatAppearance.BorderColor = System.Drawing.Color.White
         Me.btnMen.FlatStyle = System.Windows.Forms.FlatStyle.Flat

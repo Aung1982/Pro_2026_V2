@@ -124,7 +124,7 @@ Partial Class FrmLiveChatClient
         'Button4
         '
         Me.Button4.BackColor = System.Drawing.SystemColors.Control
-        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

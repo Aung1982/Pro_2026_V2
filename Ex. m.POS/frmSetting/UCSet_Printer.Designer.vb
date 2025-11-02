@@ -76,7 +76,7 @@ Partial Class UCSet_Printer
         '
         Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -244,7 +244,7 @@ Partial Class UCSet_Printer
         'PictureBox2
         '
         Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.h2
         Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox2.Location = New System.Drawing.Point(1055, 0)
@@ -442,7 +442,7 @@ Partial Class UCSet_Printer
         'btnStore
         '
         Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
         Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnStore.Location = New System.Drawing.Point(266, 293)
@@ -466,7 +466,7 @@ Partial Class UCSet_Printer
         'PictureBox1
         '
         Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox1.Location = New System.Drawing.Point(266, 331)

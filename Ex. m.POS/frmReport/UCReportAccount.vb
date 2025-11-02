@@ -1,8 +1,4 @@
-﻿Imports System.Data.Entity.Core.Common.EntitySql
-
-Imports System.Reflection
-
-Public Class UCReportAccount
+﻿Public Class UCReportAccount
     Public Shared U As UCReportAccount
     Public Shared AddCtrlStd As Boolean
     Public Shared Dgv_Tri As DataGridView
@@ -270,8 +266,8 @@ Public Class UCReportAccount
                         End If
                     End If
 
-                    End If
                 End If
+            End If
         Catch ex As Exception
 
         End Try
@@ -696,6 +692,11 @@ Public Class UCReportAccount
     'End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
+        If P_Rpt_Tri = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         AddTiral()
         btn_color()
         Button1.BackColor = Color.LightGray
@@ -712,6 +713,11 @@ Public Class UCReportAccount
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        If P_Rpt_PL = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         AddPL()
         btn_color()
         Button2.BackColor = Color.LightGray
@@ -854,6 +860,10 @@ Public Class UCReportAccount
 
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        If P_Rpt_Balance = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         btn_color()
         Button3.BackColor = Color.LightGray
         Dgv_PL.Visible = False
@@ -1121,6 +1131,11 @@ Public Class UCReportAccount
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        If P_Rpt_CF = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         btn_color()
         Button4.BackColor = Color.LightGray
         Dgv_PL.Visible = False

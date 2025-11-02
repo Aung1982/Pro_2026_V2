@@ -44,7 +44,7 @@ Partial Class FrmSelectSalePerson
         '
         'PictureBox4
         '
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox4.Location = New System.Drawing.Point(286, 12)

@@ -119,7 +119,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         End If
 
         If Chk_Db_Off("SELECT AID FROM TblLogin LIMIT 1") = False Then
-            If CreateTBL_Off("CREATE TABLE TblLogin " + "(AID INTEGER,UserName TEXT,PWD TEXT,ps_EdSale INTEGER  DEFAULT 0,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
+            If CreateTBL_Off("CREATE TABLE TblLogin " + "(AID INTEGER,UserName TEXT,PWD TEXT,s_EdPrice INTEGER  DEFAULT 0,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
                 MsgBox("Erorr")
                 End
             End If
@@ -276,6 +276,15 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+
+        If Chk_Db_Off("SELECT  s_EdPrice FROM TblLogin Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblLogin ADD s_EdPrice INTEGER  DEFAULT 0;"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
     End Sub
     Private Sub SetIni()
         RegKey = ""

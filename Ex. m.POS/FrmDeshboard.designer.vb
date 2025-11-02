@@ -32,7 +32,7 @@ Partial Class FrmDeshboard
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         Me.BtnExit = New System.Windows.Forms.Button()
         Me.BtnSetting = New System.Windows.Forms.Button()
-        Me.btnInOut = New System.Windows.Forms.Button()
+        Me.btnAccounting = New System.Windows.Forms.Button()
         Me.btnBalance = New System.Windows.Forms.Button()
         Me.btnPurchase = New System.Windows.Forms.Button()
         Me.btnSale = New System.Windows.Forms.Button()
@@ -155,22 +155,22 @@ Partial Class FrmDeshboard
         Me.BtnSetting.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.BtnSetting.UseVisualStyleBackColor = False
         '
-        'btnInOut
+        'btnAccounting
         '
-        Me.btnInOut.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnInOut.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnInOut.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnInOut.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnInOut.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.btnInOut.ForeColor = System.Drawing.Color.White
-        Me.btnInOut.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnInOut.Location = New System.Drawing.Point(4, 356)
-        Me.btnInOut.Name = "btnInOut"
-        Me.btnInOut.Size = New System.Drawing.Size(161, 60)
-        Me.btnInOut.TabIndex = 3182
-        Me.btnInOut.Text = "ငွေစာရင်း"
-        Me.btnInOut.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.btnInOut.UseVisualStyleBackColor = False
+        Me.btnAccounting.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnAccounting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnAccounting.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnAccounting.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnAccounting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.btnAccounting.ForeColor = System.Drawing.Color.White
+        Me.btnAccounting.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.btnAccounting.Location = New System.Drawing.Point(4, 356)
+        Me.btnAccounting.Name = "btnAccounting"
+        Me.btnAccounting.Size = New System.Drawing.Size(161, 60)
+        Me.btnAccounting.TabIndex = 3182
+        Me.btnAccounting.Text = "ငွေစာရင်း"
+        Me.btnAccounting.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.btnAccounting.UseVisualStyleBackColor = False
         '
         'btnBalance
         '
@@ -318,7 +318,7 @@ Partial Class FrmDeshboard
         '
         'PictureBox3
         '
-        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.staff2
+        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.staff2
         Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox3.Location = New System.Drawing.Point(4, 4)
@@ -330,7 +330,7 @@ Partial Class FrmDeshboard
         'btnConnection
         '
         Me.btnConnection.BackColor = System.Drawing.Color.Transparent
-        Me.btnConnection.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.connect
+        Me.btnConnection.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.connect
         Me.btnConnection.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnConnection.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnConnection.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -356,7 +356,7 @@ Partial Class FrmDeshboard
         'btnChat
         '
         Me.btnChat.BackColor = System.Drawing.Color.White
-        Me.btnChat.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.chat1
+        Me.btnChat.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.chat1
         Me.btnChat.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnChat.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnChat.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -405,7 +405,7 @@ Partial Class FrmDeshboard
         Me.Controls.Add(Me.Panel_Out)
         Me.Controls.Add(Me.BtnExit)
         Me.Controls.Add(Me.BtnSetting)
-        Me.Controls.Add(Me.btnInOut)
+        Me.Controls.Add(Me.btnAccounting)
         Me.Controls.Add(Me.btnBalance)
         Me.Controls.Add(Me.btnHalder)
         Me.Controls.Add(Me.btnPurchase)
@@ -430,7 +430,7 @@ Partial Class FrmDeshboard
 
     Friend WithEvents BtnExit As Button
     Friend WithEvents BtnSetting As Button
-    Friend WithEvents btnInOut As Button
+    Friend WithEvents btnAccounting As Button
     Friend WithEvents btnBalance As Button
     Friend WithEvents btnHalder As Button
     Friend WithEvents btnPurchase As Button

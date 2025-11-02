@@ -31,11 +31,10 @@ Public Class UCStockBalance
         'IniClr()
         ToolTpLoad()
         cboType.SelectedIndex = 0
-        If pr_Edit = 1 Then
-            CboSerch.DataSource = Nothing
-            cboDoType.SelectedIndex = 0
-
-            cboStore.Visible = False
+        'If pr_Edit = 1 Then
+        CboSerch.DataSource = Nothing
+        cboDoType.SelectedIndex = 0
+        cboStore.Visible = False
             cboStore.SelectedIndex = 0
             'cboStore.Enabled = True
             PnlAdj.Visible = False
@@ -46,13 +45,11 @@ Public Class UCStockBalance
             btnDoStkAdj.Visible = False
             Dgv_1.Visible = True
             Dgv_StkAdj.Visible = False
-        Else
-            'cboStore.Enabled = False
-            PnlAdj.Visible = True
-            pNlDate.Visible = False
-            'CboSerch.Enabled = False
-        End If
-        cboStore.Text = LoginStore
+            'Else
+            '    PnlAdj.Visible = True
+            '    pNlDate.Visible = False
+            'End If
+            cboStore.Text = LoginStore
         BcodeSet()
         DgvEdit = False
         If x_VrInPoint = True Then
@@ -107,14 +104,15 @@ Public Class UCStockBalance
         DesignDGV(DataGridView2)
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
+
         With dgv
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .DefaultCellStyle.Font = Ft10
+            .ColumnHeadersDefaultCellStyle.Font = Ft10
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(153, 153, 153)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(153, 153, 153)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(153, 153, 153)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
             .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke

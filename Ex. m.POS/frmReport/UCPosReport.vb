@@ -152,6 +152,101 @@ Public Class UCPosReport
         MenuStrip1.Hide()
 
     End Sub
+    Private Sub dgv_fmt()
+        If is_TaxInclude Then
+            Dgv_Sale4.Columns(6).Visible = True
+            Dgv_Sale2.Columns(6).Visible = True
+        Else
+            Dgv_Sale4.Columns(6).Visible = False
+            Dgv_Sale2.Columns(6).Visible = False
+        End If
+        If is_SaleFocUsed Then
+            Dgv_Sale4.Columns(8).Visible = True
+            Dgv_Sale2.Columns(6).Visible = True
+        Else
+            Dgv_Sale4.Columns(8).Visible = False
+            Dgv_Sale2.Columns(6).Visible = False
+        End If
+        If x_VrInPoint = True Then
+            Dgv_Purchase.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_Purchase.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv_Purchase.Columns(10).DefaultCellStyle.Format = "N2"
+            Dgv_Purchase.Columns(11).DefaultCellStyle.Format = "N2"
+            Dgv_Purchase.Columns(12).DefaultCellStyle.Format = "N2"
+
+            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N2"
+
+            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N2"
+            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N2"
+            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N2"
+
+            Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N2"
+
+            Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N2"
+            Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N2"
+
+            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N2"
+
+            For i As Integer = 10 To 36
+                Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N2"
+            Next
+
+            Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N2"
+
+            Dgv_Return.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Return.Columns(8).DefaultCellStyle.Format = "N2"
+
+            Dgv_DmgUsed.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N2"
+        Else
+            Dgv_Purchase.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv_Purchase.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv_Purchase.Columns(10).DefaultCellStyle.Format = "N0"
+            Dgv_Purchase.Columns(11).DefaultCellStyle.Format = "N0"
+            Dgv_Purchase.Columns(12).DefaultCellStyle.Format = "N0"
+
+            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N0"
+            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N0"
+            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N0"
+
+            Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N0"
+
+            Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N0"
+            Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N0"
+
+            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N0"
+
+            For i As Integer = 10 To 36
+                Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N0"
+            Next
+
+            Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Return.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Return.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_DmgUsed.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
     Private Sub Dele_Dmg_Usage()
         MenuStrip1.Hide()
         Try
@@ -286,90 +381,90 @@ Public Class UCPosReport
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub DgvMoney()
-        If x_VrInPoint = True Then
-            Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N2"
-            Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N2"
+    'Private Sub DgvMoney()
+    '    If x_VrInPoint = True Then
+    '        Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N2"
 
-            For i As Integer = 10 To 36
-                Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N2"
-            Next
+    '        For i As Integer = 10 To 36
+    '            Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N2"
+    '        Next
 
-            Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N2"
-            Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N2"
-            Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N2"
-            Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N2"
+    '        Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N2"
+    '        Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N2"
+    '        Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N2"
+    '        Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N2"
 
-            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N2"
-            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N2"
-            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N2"
 
-            For i As Integer = 8 To 12
-                Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N2"
-            Next
+    '        For i As Integer = 8 To 12
+    '            Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N2"
+    '        Next
 
-            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N2"
+    '        DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N2"
 
-            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N2"
-            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N2"
-            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N2"
+    '        Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N2"
+    '        Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N2"
+    '        Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_Return.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_Return.Columns(8).DefaultCellStyle.Format = "N2"
+    '        Dgv_Return.Columns(7).DefaultCellStyle.Format = "N2"
+    '        Dgv_Return.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N2"
+    '        Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N2"
+    '        Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N2"
 
-            Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N2"
-            Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N2"
+    '        Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N2"
+    '        Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N2"
 
-        Else
-            Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N0"
-            Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N0"
+    '    Else
+    '        Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N0"
 
-            For i As Integer = 10 To 36
-                Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N0"
-            Next
+    '        For i As Integer = 10 To 36
+    '            Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N0"
+    '        Next
 
-            Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N0"
-            Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N0"
-            Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N0"
-            Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N0"
+    '        Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N0"
+    '        Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N0"
+    '        Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N0"
+    '        Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N0"
 
-            Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N0"
-            Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N0"
-            Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N0"
-            Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N0"
 
-            For i As Integer = 8 To 12
-                Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N0"
-            Next
+    '        For i As Integer = 8 To 12
+    '            Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N0"
+    '        Next
 
-            DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N0"
+    '        DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N0"
 
-            Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N0"
-            Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N0"
-            Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N0"
+    '        Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N0"
 
-            Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
+    '        Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N0"
+    '        Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
 
-            Dgv_Return.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_Return.Columns(8).DefaultCellStyle.Format = "N0"
+    '        Dgv_Return.Columns(7).DefaultCellStyle.Format = "N0"
+    '        Dgv_Return.Columns(8).DefaultCellStyle.Format = "N0"
 
-            Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N0"
+    '        Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N0"
+    '        Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N0"
 
-            Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N0"
-        End If
-    End Sub
+    '        Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N0"
+    '        Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N0"
+    '    End If
+    'End Sub
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
@@ -435,7 +530,8 @@ Public Class UCPosReport
         Dgv_Stock.Columns(37).Visible = is_ImeiUsed
         Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
         CtrlAdd()
-        DgvMoney()
+        'DgvMoney()
+        dgv_fmt()
     End Sub
 
     Public Sub CtrlAdd()
@@ -900,12 +996,28 @@ Public Class UCPosReport
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Select Case cboRptType.Text
             Case "အရောင်းစာရင်း"
+                If P_Rpt_Sale = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
                 SaleRpt()
             Case "အဝယ်စာရင်း"
+                If P_Rpt_Purchase = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
                 PurchaseRpt()
             Case "လက်ကျန်စာရင်း"
+                If P_Rpt_Remain = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
                 ReportStock()
             Case "Expired Stock"
+                If P_Rpt_ExpStk = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
                 ReportExpired()
             Case Else
                 getReportOther()
@@ -1196,6 +1308,11 @@ Public Class UCPosReport
         If cboSearch.Text <> "" Then v_ = cboSearch.Text
         Select Case cboDoType.Text
             Case "Delivery"
+                If P_Rpt_Deli = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
+
                 IniVisivle()
                 Dgv_Deli.Visible = True
                 ReportSell_ByDelivery(Sdt, Edt)
@@ -2382,23 +2499,48 @@ Public Class UCPosReport
         'End If
         Select Case cboRptType.Text
             Case "Refund စာရင်း"
+                If P_Rpt_Refund = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
+
                 IniVisivle()
                 Dgv_Refund.Visible = True
                 getRefund(Sdt, Edt)
             Case "Return စာရင်း"
+                If P_Rpt_Return = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
+
                 IniVisivle()
                 Dgv_Return.Visible = True
                 getReturn(Sdt, Edt)
 
             Case "အပြောင်းအရွှေ့စာရင်း"
+                If P_Rpt_Tran = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
+
                 IniVisivle()
                 Dgv_Tranfer.Visible = True
                 getTranser(Sdt, Edt)
             Case "ပျက်စီးစာရင်း"
+                If P_Rpt_Dmg = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
+
                 IniVisivle()
                 Dgv_DmgUsed.Visible = True
                 GetDmgOrUsaged(Sdt, Edt, 2)
             Case "ဆိုင်သုံးစာရင်း"
+                If P_Rpt_Used = 0 Then
+                    MsgBox("Not Allowed!")
+                    Exit Sub
+                End If
+
                 IniVisivle()
                 Dgv_DmgUsed.Visible = True
                 GetDmgOrUsaged(Sdt, Edt, 1)

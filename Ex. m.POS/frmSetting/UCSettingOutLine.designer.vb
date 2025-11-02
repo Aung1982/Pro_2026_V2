@@ -91,7 +91,7 @@ Partial Class UCSettingOutLine
         'imgShop
         '
         Me.imgShop.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgShop.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgShop.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgShop.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgShop.Location = New System.Drawing.Point(869, 43)
         Me.imgShop.Name = "imgShop"
@@ -102,7 +102,7 @@ Partial Class UCSettingOutLine
         'imgPermission
         '
         Me.imgPermission.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgPermission.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgPermission.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgPermission.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgPermission.Location = New System.Drawing.Point(971, 43)
         Me.imgPermission.Name = "imgPermission"
@@ -113,7 +113,7 @@ Partial Class UCSettingOutLine
         'imgRcd
         '
         Me.imgRcd.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgRcd.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgRcd.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgRcd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgRcd.Location = New System.Drawing.Point(1075, 43)
         Me.imgRcd.Name = "imgRcd"
@@ -124,7 +124,7 @@ Partial Class UCSettingOutLine
         'imgPtr
         '
         Me.imgPtr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgPtr.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgPtr.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgPtr.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgPtr.Location = New System.Drawing.Point(1178, 43)
         Me.imgPtr.Name = "imgPtr"

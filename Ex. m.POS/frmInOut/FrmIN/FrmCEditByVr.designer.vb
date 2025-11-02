@@ -173,7 +173,7 @@ Partial Class FrmCEditByVr
         'uiBtnAdd
         '
         Me.uiBtnAdd.BackColor = System.Drawing.Color.White
-        Me.uiBtnAdd.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.uiBtnAdd.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.uiBtnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.uiBtnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.uiBtnAdd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

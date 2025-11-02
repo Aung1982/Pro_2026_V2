@@ -32,7 +32,7 @@ Namespace My
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
         Protected Overrides Sub OnCreateMainForm()
-            Me.MainForm = Global.Ex.m.POS.FrmSplesh
+            Me.MainForm = Global.Ex.m.POS_PRO.FrmSplesh
         End Sub
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _

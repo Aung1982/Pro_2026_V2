@@ -294,7 +294,7 @@ Partial Class FrmPurchaseSupplier
         'PicrEDate
         '
         Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrEDate.Image = Global.Ex.m.POS.My.Resources.Resources.printer
+        Me.PicrEDate.Image = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
         Me.PicrEDate.Location = New System.Drawing.Point(66, 578)
         Me.PicrEDate.Name = "PicrEDate"
         Me.PicrEDate.Size = New System.Drawing.Size(32, 32)
@@ -304,7 +304,7 @@ Partial Class FrmPurchaseSupplier
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -426,7 +426,7 @@ Partial Class FrmPurchaseSupplier
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.diaglog_background1
+        Me.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.diaglog_background1
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(359, 636)
         Me.Controls.Add(Me.txtFOC)

@@ -1,4 +1,6 @@
-﻿Public Class FrmPurchaseEdit
+﻿Imports Newtonsoft.Json.Linq
+
+Public Class FrmPurchaseEdit
     Dim UCPVr As UC_PVr = New UC_PVr
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Dim pOrgQty As Double = ChangeNumber(txtPOrgQty.Text)
@@ -22,16 +24,35 @@
         If is_StockQtyNoSale = False Then
             If Intr_Condi = True Then
                 If txtBarcode.Text <> "" Then
-                    Dim BStr As String = txtBarcode.Text
-                    Dim QStr As String = (defQty).ToString
-                    Dim pQtyStr As String = (defQty).ToString
-                    Dim SStr As String = txtStore.Text
-                    Dim pAidStr As String = txtpAID.Text
-                    Dim Str As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseEdit/" & DbName & "/" & BStr & "/" & QStr & "/" & SStr & "/" & RegKey & "/" & pAidStr & "/" & pQtyStr)
-                    If Str <> "" Then
-                        MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
-                        Exit Sub
+                    '######################
+                    'string BStr, string QStr,string SStr,string RegKey,string pAidStr,string pQtyStr
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("BStr") = txtBarcode.Text
+                    jsonObjectnew("QStr") = (defQty).ToString
+                    jsonObjectnew("SStr") = txtStore.Text
+                    jsonObjectnew("RegKey") = RegKey
+                    jsonObjectnew("pAidStr") = txtpAID.Text
+                    jsonObjectnew("pQtyStr") = (defQty).ToString
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/PurchaseEdit", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        Dim Str As String = responseDictnew("message").ToString()
+                        If Str <> "" Then
+                            MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
+                            Exit Sub
+                        End If
                     End If
+                    '#################
+                    'Dim BStr As String = txtBarcode.Text
+                    'Dim QStr As String = (defQty).ToString
+                    'Dim pQtyStr As String = (defQty).ToString
+                    'Dim SStr As String = txtStore.Text
+                    'Dim pAidStr As String = txtpAID.Text
+                    'Dim Str As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseEdit/" & DbName & "/" & BStr & "/" & QStr & "/" & SStr & "/" & RegKey & "/" & pAidStr & "/" & pQtyStr)
+                    'If Str <> "" Then
+                    '    MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
+                    '    Exit Sub
+                    'End If
                 End If
             End If
         End If

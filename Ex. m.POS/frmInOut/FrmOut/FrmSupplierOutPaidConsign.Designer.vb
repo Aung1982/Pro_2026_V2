@@ -249,7 +249,7 @@ Partial Class FrmSupplierOutPaidConsign
         '
         'PicrEDate
         '
-        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicrEDate.Location = New System.Drawing.Point(158, 20)
         Me.PicrEDate.Name = "PicrEDate"
@@ -366,7 +366,7 @@ Partial Class FrmSupplierOutPaidConsign
         '
         'PictureBox1
         '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Location = New System.Drawing.Point(5, 21)
         Me.PictureBox1.Name = "PictureBox1"
@@ -377,7 +377,7 @@ Partial Class FrmSupplierOutPaidConsign
         'PictureBox3
         '
         Me.PictureBox3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox3.Location = New System.Drawing.Point(353, 19)
@@ -407,7 +407,7 @@ Partial Class FrmSupplierOutPaidConsign
         'btnSave
         '
         Me.btnSave.BackColor = System.Drawing.Color.White
-        Me.btnSave.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -447,7 +447,7 @@ Partial Class FrmSupplierOutPaidConsign
         '
         'btnStore
         '
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.plus
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
         Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnStore.Location = New System.Drawing.Point(368, 21)

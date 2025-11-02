@@ -176,6 +176,10 @@ Public Class FrmSsOption
     End Sub
 
     Private Sub btnTras_Click_1(sender As Object, e As EventArgs) Handles btnTras.Click
+        If P_s_Tran = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         With FrmSale_Tran_Usg_Dmg
             .Text = "ပြောင်းရွှေ့ရန်"
             .cboToStore.Visible = True
@@ -188,6 +192,10 @@ Public Class FrmSsOption
     End Sub
 
     Private Sub btnUsed_Click(sender As Object, e As EventArgs) Handles btnUsed.Click
+        If P_s_Used = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         With FrmSale_Tran_Usg_Dmg
             .Text = "အသုံးစာရင်းသွင်းရန်"
             .cboToStore.Visible = False
@@ -224,6 +232,11 @@ Public Class FrmSsOption
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnDmg.Click
+        If P_s_Dmg = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         With FrmSale_Tran_Usg_Dmg
             .Text = "အပျက်စာရင်းသွင်းရန် "
             .cboToStore.Visible = False

@@ -144,7 +144,7 @@ Public Class UCSale
         CtrlAdd()
         DgvMoney()
         If Intr_Condi = True Then
-            If ps_Sale = 0 Then
+            If P_s_Sale = 0 Then
                 txtBarCode.Enabled = False
                 MsgBox("Not Allowed!")
             Else
@@ -3631,7 +3631,7 @@ AA:         Dim qy As String = " AID > '0'"
 
     Private Sub chkEditItem_CheckedChanged(sender As Object, e As EventArgs) Handles chkEditItem.CheckedChanged
         If chk_EditItem.Checked Then
-            If ps_edSale = 1 Then
+            If P_s_EdPrice = 1 Then
                 tx_Price.Enabled = True
             Else
                 tx_Price.Enabled = False

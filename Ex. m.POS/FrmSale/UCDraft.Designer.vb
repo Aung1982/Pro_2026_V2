@@ -337,7 +337,6 @@ Partial Class UCDraft
         'DataGridViewTextBoxColumn5
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn5.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn5.HeaderText = "ဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
@@ -348,7 +347,6 @@ Partial Class UCDraft
         'Column4
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = ""
         Me.Column4.DefaultCellStyle = DataGridViewCellStyle3
         Me.Column4.HeaderText = "လျှော့ငွေ"
         Me.Column4.MinimumWidth = 6
@@ -359,7 +357,6 @@ Partial Class UCDraft
         'Column11
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = ""
         Me.Column11.DefaultCellStyle = DataGridViewCellStyle4
         Me.Column11.HeaderText = "ကျသင့်ငွေ"
         Me.Column11.MinimumWidth = 8
@@ -397,6 +394,7 @@ Partial Class UCDraft
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVStock.BackgroundColor = System.Drawing.Color.White
+        Me.DGVStock.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVStock.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
@@ -467,7 +465,6 @@ Partial Class UCDraft
         'DataGridViewTextBoxColumn25
         '
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle8.Format = ""
         Me.DataGridViewTextBoxColumn25.DefaultCellStyle = DataGridViewCellStyle8
         Me.DataGridViewTextBoxColumn25.HeaderText = "အရေ အတွက်"
         Me.DataGridViewTextBoxColumn25.MinimumWidth = 8
@@ -559,7 +556,6 @@ Partial Class UCDraft
         'DataGridViewTextBoxColumn6
         '
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle12.Format = ""
         Me.DataGridViewTextBoxColumn6.DefaultCellStyle = DataGridViewCellStyle12
         Me.DataGridViewTextBoxColumn6.HeaderText = "အရေအတွက်ပေါင်း"
         Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
@@ -570,7 +566,6 @@ Partial Class UCDraft
         'DataGridViewTextBoxColumn7
         '
         DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle13.Format = ""
         Me.DataGridViewTextBoxColumn7.DefaultCellStyle = DataGridViewCellStyle13
         Me.DataGridViewTextBoxColumn7.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn7.MinimumWidth = 6

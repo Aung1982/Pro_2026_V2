@@ -14,10 +14,10 @@
         U = Me
     End Sub
     Public Sub InClr()
-        imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        imgFix.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        btnCredit.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        imgCashBook.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        imgFix.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        btnCredit.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        btnCA.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
     End Sub
 
     Private Function ChkData_Sale() As Boolean
@@ -59,31 +59,50 @@
 
 
     Private Sub lblCashBook_Click(sender As Object, e As EventArgs) Handles lblCashBook.Click
-        'If ChkData_Sale() = False Then Exit Sub
+        If P_Acc_CB = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         InClr()
         FrmDeshboard.UCFormPanel(UC_CashBook, FrmDeshboard.Panel_Main)
         UC_CashBook.LoadIni()
-        imgCashBook.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgCashBook.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub lblFix_Click(sender As Object, e As EventArgs) Handles lblFix.Click
+        If P_Acc_Lgr = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         InClr()
         FrmDeshboard.UCFormPanel(UC_GenrealLedger, FrmDeshboard.Panel_Main)
         UC_GenrealLedger.LoadIni()
-        imgFix.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgFix.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub lblCredit_Click(sender As Object, e As EventArgs) Handles lblCredit.Click
+        If P_Acc_Credit = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         InClr()
         FrmDeshboard.UCFormPanel(UC_CreditAll, FrmDeshboard.Panel_Main)
         UC_CreditAll.LoadIni()
-        btnCredit.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        btnCredit.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub lblCA_Click(sender As Object, e As EventArgs) Handles lblCA.Click
+        If P_Acc_CA = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         InClr()
         FrmDeshboard.UCFormPanel(UC_CashAccount, FrmDeshboard.Panel_Main)
         UC_CashAccount.LoadIni()
-        btnCA.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        btnCA.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 End Class

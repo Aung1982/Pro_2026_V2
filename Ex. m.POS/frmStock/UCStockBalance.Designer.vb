@@ -92,7 +92,7 @@ Partial Class UCStockBalance
         'btnDoStkAdj
         '
         Me.btnDoStkAdj.BackColor = System.Drawing.Color.White
-        Me.btnDoStkAdj.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.btnDoStkAdj.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.btnDoStkAdj.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDoStkAdj.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnDoStkAdj.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -112,6 +112,7 @@ Partial Class UCStockBalance
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DataGridView2.BackgroundColor = System.Drawing.Color.White
+        Me.DataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DataGridView2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
@@ -269,6 +270,7 @@ Partial Class UCStockBalance
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DataGridView1.BackgroundColor = System.Drawing.Color.White
+        Me.DataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
@@ -444,7 +446,7 @@ Partial Class UCStockBalance
         '
         'PicrEDate
         '
-        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicrEDate.Location = New System.Drawing.Point(148, 7)
         Me.PicrEDate.Name = "PicrEDate"
@@ -454,7 +456,7 @@ Partial Class UCStockBalance
         '
         'PicrSDate
         '
-        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicrSDate.Location = New System.Drawing.Point(2, 7)
         Me.PicrSDate.Name = "PicrSDate"
@@ -513,7 +515,7 @@ Partial Class UCStockBalance
         'Button4
         '
         Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

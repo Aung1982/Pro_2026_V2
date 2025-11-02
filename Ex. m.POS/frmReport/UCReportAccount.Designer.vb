@@ -169,7 +169,7 @@ Partial Class UCReportAccount
         DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.Black
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvTri.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
-        Me.DgvTri.ColumnHeadersHeight = 30
+        Me.DgvTri.ColumnHeadersHeight = 50
         Me.DgvTri.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvTri.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.Column8})
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -313,7 +313,7 @@ Partial Class UCReportAccount
         '
         'PictureBox4
         '
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox4.Location = New System.Drawing.Point(627, 2)
@@ -374,7 +374,7 @@ Partial Class UCReportAccount
         DataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.Black
         DataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvDetails.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle6
-        Me.DgvDetails.ColumnHeadersHeight = 30
+        Me.DgvDetails.ColumnHeadersHeight = 50
         Me.DgvDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvDetails.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column2, Me.DataGridViewTextBoxColumn5, Me.Column1, Me.DataGridViewTextBoxColumn6})
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -445,7 +445,7 @@ Partial Class UCReportAccount
         DataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.Black
         DataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvPL.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle10
-        Me.DgvPL.ColumnHeadersHeight = 30
+        Me.DgvPL.ColumnHeadersHeight = 50
         Me.DgvPL.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvPL.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8, Me.DataGridViewTextBoxColumn10})
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -612,7 +612,7 @@ Partial Class UCReportAccount
         DataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.Black
         DataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvCF.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle19
-        Me.DgvCF.ColumnHeadersHeight = 30
+        Me.DgvCF.ColumnHeadersHeight = 50
         Me.DgvCF.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DgvCF.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn13, Me.DataGridViewTextBoxColumn14, Me.Column6, Me.Column7, Me.Column9, Me.DataGridViewTextBoxColumn15, Me.Column10})
         DataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -749,7 +749,7 @@ Partial Class UCReportAccount
         '
         'PictureBox1
         '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox1.Location = New System.Drawing.Point(375, 3)
@@ -811,12 +811,9 @@ Partial Class UCReportAccount
         Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.lblCf)
         Me.Controls.Add(Me.MenuStrip1)
-        Me.Controls.Add(Me.DgvCF)
-        Me.Controls.Add(Me.DgvPL)
         Me.Controls.Add(Me.lblSearch)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.DgvDetails)
-        Me.Controls.Add(Me.DgvTri)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Button2)
@@ -824,6 +821,9 @@ Partial Class UCReportAccount
         Me.Controls.Add(Me.DgvBS)
         Me.Controls.Add(Me.pnlCF)
         Me.Controls.Add(Me.pnlTriPs)
+        Me.Controls.Add(Me.DgvCF)
+        Me.Controls.Add(Me.DgvPL)
+        Me.Controls.Add(Me.DgvTri)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCReportAccount"

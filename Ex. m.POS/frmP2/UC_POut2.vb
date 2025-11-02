@@ -20,9 +20,9 @@ Public Class UC_POut2
         img_Vr = Me.imgVr
     End Sub
     Public Sub InClr()
-        btn_Purchase.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        btn_Draft.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        img_Vr.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        btn_Draft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        img_Vr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
     End Sub
     Public Sub IniLoad()
         If Std_Currency = "" Then
@@ -38,18 +38,14 @@ Public Class UC_POut2
                 PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
             End If
         End If
-        btn_Purchase.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         btnOption.Visible = True
     End Sub
 
     Private Sub btnDraft_Click(sender As Object, e As EventArgs) Handles lblDraft.Click
-        If pp_Draft = 0 Then
-            MsgBox("Not Allowed!")
-            Exit Sub
-        End If
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
-        btn_Draft.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        btn_Draft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         FrmDeshboard.UCFormPanel(UC_Draft, FrmDeshboard.Panel_Main)
         UC_Draft.LoadIni()
         UC_Draft.Dgv_Draft.Visible = True
@@ -63,7 +59,7 @@ Public Class UC_POut2
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
         'IniLoad()
-        btn_Purchase.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         'lblPurchase.ForeColor = Sl_Clr
         FrmDeshboard.UCFormPanel(UC_Pr2, FrmDeshboard.Panel_Main)
         UC_Pr2.LoadIni()
@@ -128,7 +124,7 @@ Public Class UC_POut2
         End If
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
-        img_Vr.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        img_Vr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         FrmDeshboard.UCFormPanel(UCPVr, FrmDeshboard.Panel_Main)
         UCPVr.LoadIni()
         btnOption.Visible = False

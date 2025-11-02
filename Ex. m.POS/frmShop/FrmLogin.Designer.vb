@@ -38,7 +38,7 @@ Partial Class FrmLogin
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         resources.ApplyResources(Me.Button1, "Button1")
         Me.Button1.ForeColor = System.Drawing.Color.White
         Me.Button1.Name = "Button1"
@@ -110,7 +110,7 @@ Partial Class FrmLogin
         resources.ApplyResources(Me, "$this")
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.WindowFrame
-        Me.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.Newsignin
+        Me.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Newsignin
         Me.Controls.Add(Me.chkPwdSav)
         Me.Controls.Add(Me.lblFocus)
         Me.Controls.Add(Me.Panel1)

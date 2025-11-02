@@ -103,7 +103,7 @@ Partial Class UCSaleOut
         'imgVr
         '
         Me.imgVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgVr.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgVr.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgVr.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgVr.Location = New System.Drawing.Point(1185, 43)
         Me.imgVr.Name = "imgVr"
@@ -114,7 +114,7 @@ Partial Class UCSaleOut
         'imgDraft
         '
         Me.imgDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgDraft.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgDraft.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgDraft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgDraft.Location = New System.Drawing.Point(1080, 43)
         Me.imgDraft.Name = "imgDraft"
@@ -125,7 +125,7 @@ Partial Class UCSaleOut
         'imgSale
         '
         Me.imgSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgSale.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgSale.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgSale.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgSale.Location = New System.Drawing.Point(975, 43)
         Me.imgSale.Name = "imgSale"
@@ -135,7 +135,7 @@ Partial Class UCSaleOut
         '
         'btnOption
         '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOption.Location = New System.Drawing.Point(141, 9)
@@ -146,7 +146,7 @@ Partial Class UCSaleOut
         '
         'PicExLogo
         '
-        Me.PicExLogo.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.US
+        Me.PicExLogo.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.US
         Me.PicExLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicExLogo.Location = New System.Drawing.Point(5, 11)
         Me.PicExLogo.Name = "PicExLogo"

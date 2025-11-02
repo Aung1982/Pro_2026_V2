@@ -7,18 +7,18 @@
         U = Me
     End Sub
     Public Sub InClr()
-        imgAccount.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        imgPOS.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        imgAccount.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        imgPOS.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
     End Sub
     Public Sub LoadIni()
-        imgAccount.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgAccount.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub lblSale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         InClr()
         FrmDeshboard.UCFormPanel(UC_ReportAccount, FrmDeshboard.Panel_Main)
         UC_ReportAccount.LoadIni()
-        imgAccount.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgAccount.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
@@ -27,7 +27,7 @@
         UCRptPS.DGVSaleByItem.Visible = True
         UCRptPS.LoadIni()
         'UCRptPS.AddCombo()
-        imgPOS.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgPOS.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click

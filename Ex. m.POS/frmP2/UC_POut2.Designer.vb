@@ -130,7 +130,7 @@ Partial Class UC_POut2
         'imgVr
         '
         Me.imgVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgVr.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgVr.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgVr.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgVr.Location = New System.Drawing.Point(1185, 43)
         Me.imgVr.Name = "imgVr"
@@ -141,7 +141,7 @@ Partial Class UC_POut2
         'btnDraft
         '
         Me.btnDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnDraft.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.btnDraft.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.btnDraft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDraft.Location = New System.Drawing.Point(1091, 43)
         Me.btnDraft.Name = "btnDraft"
@@ -152,7 +152,7 @@ Partial Class UC_POut2
         'btnPurchase
         '
         Me.btnPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnPurchase.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.btnPurchase.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.btnPurchase.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnPurchase.Location = New System.Drawing.Point(995, 43)
         Me.btnPurchase.Name = "btnPurchase"
@@ -162,7 +162,7 @@ Partial Class UC_POut2
         '
         'btnOption
         '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOption.Location = New System.Drawing.Point(141, 9)
@@ -173,7 +173,7 @@ Partial Class UC_POut2
         '
         'PicExLogo
         '
-        Me.PicExLogo.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.US
+        Me.PicExLogo.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.US
         Me.PicExLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicExLogo.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PicExLogo.Location = New System.Drawing.Point(5, 9)

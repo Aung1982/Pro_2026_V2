@@ -92,7 +92,7 @@ Partial Class FrmOTP
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.OTP_Send
+        Me.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.OTP_Send
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(784, 521)
         Me.Controls.Add(Me.lblDisplay)

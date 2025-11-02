@@ -25,9 +25,9 @@ Public Class UCSaleOut
     End Sub
 
     Public Sub InClr()
-        imgSale.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        imgDraft.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
-        imgVr.BackgroundImage = Ex.m.POS.My.Resources.sale_select_empty
+        imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        imgDraft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        imgVr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
     End Sub
     Public Sub LoadIni()
         If Std_Currency = "" Then
@@ -45,7 +45,7 @@ Public Class UCSaleOut
         'cboToStore.DataSource = Store_TableForTransfer
         'cboToStore.DisplayMember = "Store"
 
-        imgSale.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         'lblSale.ForeColor = Sl_Clr
 
         'If St_BankCash = 1 Then
@@ -58,7 +58,7 @@ Public Class UCSaleOut
     End Sub
     Private Sub btnsale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         If Intr_Condi = True Then
-            If ps_Sale = 0 Then
+            If P_s_Sale = 0 Then
                 MsgBox("Not Allowed!")
                 Exit Sub
             End If
@@ -68,7 +68,7 @@ Public Class UCSaleOut
         Sl_Type = "Sale"
         FrmDeshboard.UCFormPanel(UC_Sale, FrmDeshboard.Panel_Main)
         UC_Sale.LoadSaleSetting()
-        imgSale.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
 
     End Sub
 
@@ -110,7 +110,7 @@ Public Class UCSaleOut
         Sl_Type = "Draft"
         FrmDeshboard.UCFormPanel(UC_SaleDraft, FrmDeshboard.Panel_Main)
         UC_SaleDraft.LoadIni()
-        imgDraft.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgDraft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         btnOption.Visible = True
         '##############
 
@@ -131,7 +131,7 @@ Public Class UCSaleOut
         InClr()
         FrmDeshboard.UCFormPanel(UC_Reprint, FrmDeshboard.Panel_Main)
         UC_Reprint.LoadIni()
-        imgVr.BackgroundImage = Ex.m.POS.My.Resources.sale_select2
+        imgVr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click

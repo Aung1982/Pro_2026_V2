@@ -55,6 +55,15 @@ Public Class UCItemRegister
         Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
     End Sub
     Public Sub LoadIni()
+        If P_stk_Stock = 0 Then
+            MsgBox("Not Allowed!")
+            txtBarcode.Enabled = False
+            lblSaveUpdate.Enabled = False
+        Else
+            txtBarcode.Enabled = True
+            lblSaveUpdate.Enabled = True
+        End If
+
         Dgv_Row = Me.DgvRow
         Panel3.Visible = False
         LoadCatg()

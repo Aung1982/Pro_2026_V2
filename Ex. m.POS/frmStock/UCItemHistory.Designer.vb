@@ -97,6 +97,7 @@ Partial Class UCItemHistory
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DgvHistory.BackgroundColor = System.Drawing.Color.White
+        Me.DgvHistory.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvHistory.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
@@ -158,7 +159,6 @@ Partial Class UCItemHistory
         'DataGridViewTextBoxColumn15
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn15.HeaderText = "အဝင် အရေအတွက်"
         Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
@@ -169,7 +169,6 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle3.Format = ""
         Me.DataGridViewTextBoxColumn16.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn16.HeaderText = "အထွက် အရေအတွက်"
         Me.DataGridViewTextBoxColumn16.MinimumWidth = 6
@@ -266,6 +265,7 @@ Partial Class UCItemHistory
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DataGridView2.BackgroundColor = System.Drawing.Color.White
+        Me.DataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DataGridView2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
@@ -365,7 +365,6 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle8.Format = ""
         Me.DataGridViewTextBoxColumn30.DefaultCellStyle = DataGridViewCellStyle8
         Me.DataGridViewTextBoxColumn30.HeaderText = "ပြင်သည့် အရေအတွက်"
         Me.DataGridViewTextBoxColumn30.MinimumWidth = 6
@@ -387,6 +386,7 @@ Partial Class UCItemHistory
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DataGridView3.BackgroundColor = System.Drawing.Color.White
+        Me.DataGridView3.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DataGridView3.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
@@ -454,7 +454,6 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle12.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle12.Format = ""
         Me.DataGridViewTextBoxColumn18.DefaultCellStyle = DataGridViewCellStyle12
         Me.DataGridViewTextBoxColumn18.HeaderText = "အရေအတွက်"
         Me.DataGridViewTextBoxColumn18.MinimumWidth = 6
@@ -471,7 +470,7 @@ Partial Class UCItemHistory
         'PicrEDate
         '
         Me.PicrEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicrEDate.Location = New System.Drawing.Point(899, 46)
         Me.PicrEDate.Name = "PicrEDate"
@@ -482,7 +481,7 @@ Partial Class UCItemHistory
         'PicrSDate
         '
         Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
+        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicrSDate.Location = New System.Drawing.Point(753, 46)
         Me.PicrSDate.Name = "PicrSDate"
@@ -494,7 +493,7 @@ Partial Class UCItemHistory
         '
         Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -513,6 +512,7 @@ Partial Class UCItemHistory
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DgvIMEI.BackgroundColor = System.Drawing.Color.White
+        Me.DgvIMEI.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvIMEI.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
@@ -587,7 +587,6 @@ Partial Class UCItemHistory
         '
         DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle16.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle16.Format = ""
         Me.DataGridViewTextBoxColumn22.DefaultCellStyle = DataGridViewCellStyle16
         Me.DataGridViewTextBoxColumn22.HeaderText = "လက်ကျန်"
         Me.DataGridViewTextBoxColumn22.MinimumWidth = 6

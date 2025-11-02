@@ -91,7 +91,7 @@ Partial Class UCItemOut
         'imgSalePrice
         '
         Me.imgSalePrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgSalePrice.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgSalePrice.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgSalePrice.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgSalePrice.Location = New System.Drawing.Point(863, 42)
         Me.imgSalePrice.Name = "imgSalePrice"
@@ -102,7 +102,7 @@ Partial Class UCItemOut
         'imgSB
         '
         Me.imgSB.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgSB.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgSB.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgSB.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgSB.Location = New System.Drawing.Point(971, 42)
         Me.imgSB.Name = "imgSB"
@@ -113,7 +113,7 @@ Partial Class UCItemOut
         'imgItem
         '
         Me.imgItem.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgItem.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select_empty
+        Me.imgItem.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select_empty
         Me.imgItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgItem.Location = New System.Drawing.Point(1181, 42)
         Me.imgItem.Name = "imgItem"
@@ -124,7 +124,7 @@ Partial Class UCItemOut
         'imgSH
         '
         Me.imgSH.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgSH.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgSH.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgSH.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgSH.Location = New System.Drawing.Point(1076, 42)
         Me.imgSH.Name = "imgSH"

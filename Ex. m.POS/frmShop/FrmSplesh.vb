@@ -146,11 +146,14 @@ Public Class FrmSplesh
                             Ln_PhNo = .Rows(1).Item("d1").ToString()
                         End If
                         If i = 2 Then
-                            If .Rows(0).Item("CName").ToString() = "l_TermCondi" Then
+                            If .Rows(i).Item("CName").ToString() = "l_TermCondi" Then
                                 TermCondiLink = .Rows(i).Item("gData").ToString()
                             End If
                         End If
                         If (i = 3) Then
+                            '   SELECT Top(1) ti.imgPro_26_pc,ti.pwd,ti.link,ti.Pro26ApkUpdateName,ti.imgPro_26_and,ti.Pro26ApkVersion,ti.Pro26ApkManualUpdLink
+                            ' For Android CName,gData,d1,d2,d3,d4,d5
+                            'Android Image - Auto / manual update ဒီနေရာမှာ ယူရန်
                             Banner_Img = .Rows(i).Item("CName").ToString()
                             sf_SrvPwd = .Rows(i).Item("gData").ToString() 'ftp pwd
                             Banner_Link = .Rows(i).Item("d1").ToString()
@@ -190,7 +193,7 @@ Public Class FrmSplesh
         BackgroundWorker1.ReportProgress(58)
         Get_SpleshData()
         BackgroundWorker1.ReportProgress(75)
-        'GetInfoBanner()
+        GetInfoBanner()
         BackgroundWorker1.ReportProgress(78)
 
         isAppInRealWorkflow = False
@@ -226,15 +229,15 @@ Public Class FrmSplesh
         End Try
         Try
             'Dim g_3Val() As String = GetString_to_LogIn3Val("Select Top(1) InfoImgPro,pwd,ISNULL(linkPro,'') As linkPro from TblServer Where server = '" & SrvAddress.Trim & "'")
-            Dim g_3Val() As String = GetData3stringFromApi("http://" & ApiUrl & "/api/Splesh/GetInfoBanner/" & DbName & "/" & SrvAddress.Trim)
-            Banner_Img = g_3Val(0)
-            Dim pwd As String = g_3Val(1)
+            'Dim g_3Val() As String = GetData3stringFromApi("http://" & ApiUrl & "/api/Splesh/GetInfoBanner/" & DbName & "/" & SrvAddress.Trim)
+            'Banner_Img = g_3Val(0)
+            'Dim pwd As String = g_3Val(1)
             'Banner_img_android = g_3Val(2) ဒါက Android အတွက်
             Dim host As String = "ftp://" & SrvAddress.Trim & ":21/" & Banner_Img
             If Not File.Exists(Path_ & "\" & Banner_Img) Then
                 'Download
                 Dim ftpwebrequest As FtpWebRequest = DirectCast(WebRequest.Create(host), FtpWebRequest)
-                ftpwebrequest.Credentials = New NetworkCredential("Administrator", pwd)
+                ftpwebrequest.Credentials = New NetworkCredential("Administrator", sf_SrvPwd)
                 ftpwebrequest.Method = WebRequestMethods.Ftp.DownloadFile
                 ftpwebrequest.Timeout = "100000"
                 Dim ftpwebres As FtpWebResponse = CType(ftpwebrequest.GetResponse(), FtpWebResponse)

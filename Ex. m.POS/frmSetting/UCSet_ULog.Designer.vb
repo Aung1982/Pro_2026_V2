@@ -46,9 +46,6 @@ Partial Class UCSet_ULog
         Me.Button4 = New System.Windows.Forms.Button()
         Me.cboSearchType = New System.Windows.Forms.ComboBox()
         Me.DgvTopup = New System.Windows.Forms.DataGridView()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.PicrSDate = New System.Windows.Forms.PictureBox()
-        Me.CboAction = New System.Windows.Forms.ComboBox()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn16 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.dUseAmt = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -57,6 +54,9 @@ Partial Class UCSet_ULog
         Me.DataGridViewTextBoxColumn19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn21 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn22 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PicrSDate = New System.Windows.Forms.PictureBox()
+        Me.CboAction = New System.Windows.Forms.ComboBox()
         CType(Me.DgvLog, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvTopup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -73,6 +73,7 @@ Partial Class UCSet_ULog
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DgvLog.BackgroundColor = System.Drawing.Color.White
+        Me.DgvLog.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvLog.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
@@ -180,7 +181,7 @@ Partial Class UCSet_ULog
         '
         Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -215,6 +216,7 @@ Partial Class UCSet_ULog
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DgvTopup.BackgroundColor = System.Drawing.Color.White
+        Me.DgvTopup.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvTopup.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
@@ -253,43 +255,6 @@ Partial Class UCSet_ULog
         Me.DgvTopup.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DgvTopup.Size = New System.Drawing.Size(469, 474)
         Me.DgvTopup.TabIndex = 3403
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Location = New System.Drawing.Point(862, 96)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox2.TabIndex = 3491
-        Me.PictureBox2.TabStop = False
-        '
-        'PicrSDate
-        '
-        Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.calender
-        Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrSDate.Location = New System.Drawing.Point(1009, 96)
-        Me.PicrSDate.Name = "PicrSDate"
-        Me.PicrSDate.Size = New System.Drawing.Size(32, 32)
-        Me.PicrSDate.TabIndex = 3490
-        Me.PicrSDate.TabStop = False
-        '
-        'CboAction
-        '
-        Me.CboAction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.CboAction.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.CboAction.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.CboAction.BackColor = System.Drawing.Color.White
-        Me.CboAction.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.CboAction.ForeColor = System.Drawing.Color.Black
-        Me.CboAction.FormattingEnabled = True
-        Me.CboAction.Items.AddRange(New Object() {"Topup", "မှတ်တမ်း"})
-        Me.CboAction.Location = New System.Drawing.Point(575, 96)
-        Me.CboAction.Name = "CboAction"
-        Me.CboAction.Size = New System.Drawing.Size(173, 34)
-        Me.CboAction.TabIndex = 3493
         '
         'DataGridViewTextBoxColumn15
         '
@@ -352,6 +317,43 @@ Partial Class UCSet_ULog
         Me.DataGridViewTextBoxColumn22.Name = "DataGridViewTextBoxColumn22"
         Me.DataGridViewTextBoxColumn22.Visible = False
         Me.DataGridViewTextBoxColumn22.Width = 125
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Location = New System.Drawing.Point(862, 96)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox2.TabIndex = 3491
+        Me.PictureBox2.TabStop = False
+        '
+        'PicrSDate
+        '
+        Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
+        Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PicrSDate.Location = New System.Drawing.Point(1009, 96)
+        Me.PicrSDate.Name = "PicrSDate"
+        Me.PicrSDate.Size = New System.Drawing.Size(32, 32)
+        Me.PicrSDate.TabIndex = 3490
+        Me.PicrSDate.TabStop = False
+        '
+        'CboAction
+        '
+        Me.CboAction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.CboAction.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.CboAction.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.CboAction.BackColor = System.Drawing.Color.White
+        Me.CboAction.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.CboAction.ForeColor = System.Drawing.Color.Black
+        Me.CboAction.FormattingEnabled = True
+        Me.CboAction.Items.AddRange(New Object() {"Topup", "မှတ်တမ်း"})
+        Me.CboAction.Location = New System.Drawing.Point(575, 96)
+        Me.CboAction.Name = "CboAction"
+        Me.CboAction.Size = New System.Drawing.Size(173, 34)
+        Me.CboAction.TabIndex = 3493
         '
         'UCSet_ULog
         '

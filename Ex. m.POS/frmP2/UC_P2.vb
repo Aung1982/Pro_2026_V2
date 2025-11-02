@@ -109,7 +109,6 @@ Public Class UC_P2
         End If
     End Sub
     Public Sub LoadIni()
-
         If isAppInRealWorkflow = False Then
             Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
             If ARW = 0 Then isAppInRealWorkflow = True
@@ -121,14 +120,12 @@ Public Class UC_P2
         _Catg = ""
         _SubCatg = ""
         _BrdName = ""
-        If pp_Purchase = 0 Then
+        If P_p_Purchase = 0 Then
             txtBCode.Enabled = False
             MsgBox("Not Allowed!")
+
         Else
             txtBCode.Enabled = True
-            'If Intr_Condi = True Then
-            '    GetStockUpdateApi()
-            'End If
         End If
         BCodeEnter = False
         Panel3.Visible = False

@@ -8,8 +8,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{C70E89DC-80C9-4DB8-BB03-4CCE86E91CE7}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <StartupObject>Ex.m.POS.My.MyApplication</StartupObject>
-    <RootNamespace>Ex.m.POS</RootNamespace>
+    <StartupObject>Ex.m.POS_PRO.My.MyApplication</StartupObject>
+    <RootNamespace>Ex.m.POS_PRO</RootNamespace>
     <AssemblyName>Ex.m.POS_PRO</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>

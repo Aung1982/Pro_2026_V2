@@ -63,7 +63,7 @@ Partial Class UCReportOut
         'imgPOS
         '
         Me.imgPOS.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgPOS.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgPOS.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgPOS.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgPOS.Location = New System.Drawing.Point(1173, 43)
         Me.imgPOS.Name = "imgPOS"
@@ -74,7 +74,7 @@ Partial Class UCReportOut
         'imgAccount
         '
         Me.imgAccount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgAccount.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgAccount.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgAccount.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgAccount.Location = New System.Drawing.Point(1070, 43)
         Me.imgAccount.Name = "imgAccount"
@@ -84,7 +84,7 @@ Partial Class UCReportOut
         '
         'btnOption
         '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOption.Location = New System.Drawing.Point(193, 10)

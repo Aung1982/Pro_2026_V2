@@ -55,9 +55,7 @@ Public Class UCSet_Shop
         End If
         chkDueDate.Checked = is_SaleDueDate
         ChkFOC.Checked = is_SaleFocUsed
-
         ChkFOCPurchase.Checked = is_PurchaseFocUsed
-
         txtTaxPer.Enabled = is_TaxInclude
         'New ############
 
@@ -90,6 +88,11 @@ Public Class UCSet_Shop
     End Sub
 
     Private Sub UpdAddingData()
+        If P_Sett_Info = 0 Then
+            MsgBox("Not Allowed, can't update data!")
+            Exit Sub
+        End If
+
         Dim StrCry As String = ""
         If cboCurrency.Text <> "" Then StrCry = "Select Currency(" & cboCurrency.Text & "),"
         Dim lg As String = ""

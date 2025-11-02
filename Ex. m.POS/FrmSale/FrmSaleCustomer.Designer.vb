@@ -342,7 +342,7 @@ Partial Class FrmSaleCustomer
         'Button2
         '
         Me.Button2.BackColor = System.Drawing.Color.White
-        Me.Button2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -356,7 +356,7 @@ Partial Class FrmSaleCustomer
         '
         'PicPrinter
         '
-        Me.PicPrinter.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.printer
+        Me.PicPrinter.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
         Me.PicPrinter.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicPrinter.Location = New System.Drawing.Point(182, 495)
         Me.PicPrinter.Name = "PicPrinter"
@@ -500,7 +500,7 @@ Partial Class FrmSaleCustomer
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.diaglog_background1
+        Me.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.diaglog_background1
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(371, 551)
         Me.Controls.Add(Me.txtFOC)

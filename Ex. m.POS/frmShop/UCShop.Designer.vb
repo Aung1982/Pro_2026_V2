@@ -308,7 +308,7 @@ Partial Class UCShop
         'Panel2
         '
         Me.Panel2.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Panel2.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.succcess
+        Me.Panel2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.succcess
         Me.Panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Panel2.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Panel2.Location = New System.Drawing.Point(507, 399)
@@ -369,7 +369,7 @@ Partial Class UCShop
         'Button3
         '
         Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Button3.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_credit_sale
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

@@ -12,6 +12,11 @@ Public Class UC_PVr
     Public Shared AddCtrlStd As Boolean
     Private Sub SRtn()
         MenuStrip1.Hide()
+        If P_p_Return = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
@@ -35,6 +40,10 @@ Public Class UC_PVr
     End Sub
     Private Sub ChangeCashBank()
         MenuStrip1.Hide()
+        If P_p_EdCB = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
             Dim dateFormat As String = "dd/MM/yyyy"
@@ -147,6 +156,11 @@ Public Class UC_PVr
     End Function
     Private Sub ChangeCashier()
         MenuStrip1.Hide()
+        If P_p_EdStaff = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
             Dim dateFormat As String = "dd/MM/yyyy"
@@ -205,7 +219,6 @@ Public Class UC_PVr
             '    Return "Error!"
             'End If
             Dim jsonObjectnew As New JObject()
-
             jsonObjectnew("Vno") = v1
             jsonObjectnew("CName") = CName
             jsonObjectnew("RegAcNo") = RegAcNo
@@ -217,7 +230,6 @@ Public Class UC_PVr
                     DgvVr.CurrentRow.Cells(9).Value = CName
                 End If
                 Return responseDictnew("message").ToString()
-
             End If
         Catch ex As Exception
             Return ("Error: " & ex.Message)
@@ -773,7 +785,7 @@ Public Class UC_PVr
                     .Columns(7).DataPropertyName = "VNo"
                     .Columns(8).DataPropertyName = "Barcode"
                     .Columns(9).DataPropertyName = "Store"
-                    .Columns(10).DataPropertyName = "SAID"
+                    .Columns(10).DataPropertyName = "SID"
                     .Columns(11).DataPropertyName = "SName"
                     .Columns(12).DataPropertyName = "AID"
                     .Columns(13).DataPropertyName = "isCreditPurchase"

@@ -457,7 +457,6 @@ Module Mod_WebApi
     End Function
     Public Function GetDataFromApi(ByVal mPosCode As String) As String
         Dim responseText As String = String.Empty
-
         Try
             ' Create a web request
             Dim request As WebRequest = WebRequest.Create(mPosCode)
@@ -538,6 +537,7 @@ Module Mod_WebApi
         Dim result As New Dictionary(Of String, Object)()
         Try
             Using client As New HttpClient()
+                'http://localhost:5244/swagger/index.html
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
@@ -557,6 +557,9 @@ Module Mod_WebApi
         End Try
         Return result
     End Function
+
+
+
     '######
     Public Function PostToApiNoDb(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()
@@ -612,6 +615,7 @@ Module Mod_WebApi
 
         Try
             Using client As New HttpClient()
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")

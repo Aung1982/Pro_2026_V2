@@ -81,7 +81,7 @@ Partial Class UCAccountOut
         'imgFix
         '
         Me.imgFix.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgFix.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgFix.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgFix.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgFix.Location = New System.Drawing.Point(979, 43)
         Me.imgFix.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
@@ -93,7 +93,7 @@ Partial Class UCAccountOut
         'imgCashBook
         '
         Me.imgCashBook.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgCashBook.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.imgCashBook.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgCashBook.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.imgCashBook.Location = New System.Drawing.Point(870, 43)
         Me.imgCashBook.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
@@ -104,7 +104,7 @@ Partial Class UCAccountOut
         '
         'btnOption
         '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOption.Enabled = False
@@ -132,7 +132,7 @@ Partial Class UCAccountOut
         'btnCredit
         '
         Me.btnCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnCredit.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.btnCredit.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.btnCredit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnCredit.Location = New System.Drawing.Point(1082, 43)
         Me.btnCredit.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
@@ -158,7 +158,7 @@ Partial Class UCAccountOut
         'btnCA
         '
         Me.btnCA.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnCA.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.sale_select2
+        Me.btnCA.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.btnCA.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnCA.Location = New System.Drawing.Point(1185, 43)
         Me.btnCA.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)

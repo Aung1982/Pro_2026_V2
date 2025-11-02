@@ -474,7 +474,7 @@ Partial Class UCPosReport
         'Button4
         '
         Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.enter_img
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -493,6 +493,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVSaleByTotal.BackgroundColor = System.Drawing.Color.White
+        Me.DGVSaleByTotal.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVSaleByTotal.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -529,7 +530,7 @@ Partial Class UCPosReport
         Me.DGVSaleByTotal.RowHeadersVisible = False
         Me.DGVSaleByTotal.RowHeadersWidth = 51
         Me.DGVSaleByTotal.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVSaleByTotal.Size = New System.Drawing.Size(472, 218)
+        Me.DGVSaleByTotal.Size = New System.Drawing.Size(789, 218)
         Me.DGVSaleByTotal.TabIndex = 3507
         '
         'DataGridViewTextBoxColumn52
@@ -623,6 +624,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVDeli.BackgroundColor = System.Drawing.Color.White
+        Me.DGVDeli.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVDeli.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -646,7 +648,7 @@ Partial Class UCPosReport
         Me.DGVDeli.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVDeli.EnableHeadersVisualStyles = False
         Me.DGVDeli.GridColor = System.Drawing.Color.White
-        Me.DGVDeli.Location = New System.Drawing.Point(534, 121)
+        Me.DGVDeli.Location = New System.Drawing.Point(534, 36)
         Me.DGVDeli.Name = "DGVDeli"
         DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle16.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -659,7 +661,7 @@ Partial Class UCPosReport
         Me.DGVDeli.RowHeadersVisible = False
         Me.DGVDeli.RowHeadersWidth = 62
         Me.DGVDeli.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVDeli.Size = New System.Drawing.Size(482, 139)
+        Me.DGVDeli.Size = New System.Drawing.Size(482, 224)
         Me.DGVDeli.TabIndex = 3510
         Me.DGVDeli.Visible = False
         '
@@ -789,6 +791,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVSaleByVou.BackgroundColor = System.Drawing.Color.White
+        Me.DGVSaleByVou.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVSaleByVou.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle17.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -904,6 +907,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVSaleByItem.BackgroundColor = System.Drawing.Color.White
+        Me.DGVSaleByItem.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVSaleByItem.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle24.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -927,7 +931,7 @@ Partial Class UCPosReport
         Me.DGVSaleByItem.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVSaleByItem.EnableHeadersVisualStyles = False
         Me.DGVSaleByItem.GridColor = System.Drawing.Color.White
-        Me.DGVSaleByItem.Location = New System.Drawing.Point(-416, 339)
+        Me.DGVSaleByItem.Location = New System.Drawing.Point(-416, 124)
         Me.DGVSaleByItem.Name = "DGVSaleByItem"
         DataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -940,7 +944,7 @@ Partial Class UCPosReport
         Me.DGVSaleByItem.RowHeadersVisible = False
         Me.DGVSaleByItem.RowHeadersWidth = 51
         Me.DGVSaleByItem.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVSaleByItem.Size = New System.Drawing.Size(1062, 234)
+        Me.DGVSaleByItem.Size = New System.Drawing.Size(1062, 449)
         Me.DGVSaleByItem.TabIndex = 3502
         '
         'DataGridViewTextBoxColumn1
@@ -1099,7 +1103,7 @@ Partial Class UCPosReport
         Me.DGVSaleBSelling.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVSaleBSelling.EnableHeadersVisualStyles = False
         Me.DGVSaleBSelling.GridColor = System.Drawing.Color.White
-        Me.DGVSaleBSelling.Location = New System.Drawing.Point(227, 190)
+        Me.DGVSaleBSelling.Location = New System.Drawing.Point(227, 57)
         Me.DGVSaleBSelling.Name = "DGVSaleBSelling"
         DataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle33.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1112,7 +1116,7 @@ Partial Class UCPosReport
         Me.DGVSaleBSelling.RowHeadersVisible = False
         Me.DGVSaleBSelling.RowHeadersWidth = 51
         Me.DGVSaleBSelling.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVSaleBSelling.Size = New System.Drawing.Size(205, 235)
+        Me.DGVSaleBSelling.Size = New System.Drawing.Size(205, 368)
         Me.DGVSaleBSelling.TabIndex = 3503
         '
         'DataGridViewTextBoxColumn15
@@ -1232,6 +1236,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVSaleTaxDisTax.BackgroundColor = System.Drawing.Color.White
+        Me.DGVSaleTaxDisTax.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVSaleTaxDisTax.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle34.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle34.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -1268,7 +1273,7 @@ Partial Class UCPosReport
         Me.DGVSaleTaxDisTax.RowHeadersVisible = False
         Me.DGVSaleTaxDisTax.RowHeadersWidth = 51
         Me.DGVSaleTaxDisTax.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVSaleTaxDisTax.Size = New System.Drawing.Size(826, 115)
+        Me.DGVSaleTaxDisTax.Size = New System.Drawing.Size(1066, 115)
         Me.DGVSaleTaxDisTax.TabIndex = 3518
         '
         'DataGridViewTextBoxColumn9
@@ -1374,6 +1379,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVPurchase.BackgroundColor = System.Drawing.Color.White
+        Me.DGVPurchase.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVPurchase.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle39.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle39.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -1563,6 +1569,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DgvExpired.BackgroundColor = System.Drawing.Color.White
+        Me.DgvExpired.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvExpired.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle49.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle49.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -1586,7 +1593,7 @@ Partial Class UCPosReport
         Me.DgvExpired.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvExpired.EnableHeadersVisualStyles = False
         Me.DgvExpired.GridColor = System.Drawing.Color.White
-        Me.DgvExpired.Location = New System.Drawing.Point(62, 218)
+        Me.DgvExpired.Location = New System.Drawing.Point(62, 261)
         Me.DgvExpired.Name = "DgvExpired"
         DataGridViewCellStyle52.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle52.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1599,7 +1606,7 @@ Partial Class UCPosReport
         Me.DgvExpired.RowHeadersVisible = False
         Me.DgvExpired.RowHeadersWidth = 51
         Me.DgvExpired.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvExpired.Size = New System.Drawing.Size(943, 204)
+        Me.DgvExpired.Size = New System.Drawing.Size(943, 161)
         Me.DgvExpired.TabIndex = 3523
         '
         'DataGridViewTextBoxColumn46
@@ -1715,6 +1722,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVStock.BackgroundColor = System.Drawing.Color.White
+        Me.DGVStock.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVStock.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle53.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle53.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
@@ -1738,7 +1746,7 @@ Partial Class UCPosReport
         Me.DGVStock.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
-        Me.DGVStock.Location = New System.Drawing.Point(3, 323)
+        Me.DGVStock.Location = New System.Drawing.Point(3, 44)
         Me.DGVStock.Name = "DGVStock"
         DataGridViewCellStyle85.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle85.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1751,7 +1759,7 @@ Partial Class UCPosReport
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 51
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(758, 165)
+        Me.DGVStock.Size = New System.Drawing.Size(758, 444)
         Me.DGVStock.TabIndex = 3525
         '
         'DataGridViewTextBoxColumn26
@@ -2132,6 +2140,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVRefund.BackgroundColor = System.Drawing.Color.White
+        Me.DGVRefund.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVRefund.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle86.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle86.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -2155,7 +2164,7 @@ Partial Class UCPosReport
         Me.DGVRefund.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVRefund.EnableHeadersVisualStyles = False
         Me.DGVRefund.GridColor = System.Drawing.Color.White
-        Me.DGVRefund.Location = New System.Drawing.Point(15, 246)
+        Me.DGVRefund.Location = New System.Drawing.Point(15, 173)
         Me.DGVRefund.Name = "DGVRefund"
         DataGridViewCellStyle91.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle91.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -2168,7 +2177,7 @@ Partial Class UCPosReport
         Me.DGVRefund.RowHeadersVisible = False
         Me.DGVRefund.RowHeadersWidth = 51
         Me.DGVRefund.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVRefund.Size = New System.Drawing.Size(470, 177)
+        Me.DGVRefund.Size = New System.Drawing.Size(470, 250)
         Me.DGVRefund.TabIndex = 3528
         '
         'DataGridViewTextBoxColumn43
@@ -2262,6 +2271,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DGVReturn.BackgroundColor = System.Drawing.Color.White
+        Me.DGVReturn.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGVReturn.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle92.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle92.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -2285,7 +2295,7 @@ Partial Class UCPosReport
         Me.DGVReturn.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVReturn.EnableHeadersVisualStyles = False
         Me.DGVReturn.GridColor = System.Drawing.Color.White
-        Me.DGVReturn.Location = New System.Drawing.Point(311, 189)
+        Me.DGVReturn.Location = New System.Drawing.Point(311, 129)
         Me.DGVReturn.Name = "DGVReturn"
         DataGridViewCellStyle97.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle97.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -2298,7 +2308,7 @@ Partial Class UCPosReport
         Me.DGVReturn.RowHeadersVisible = False
         Me.DGVReturn.RowHeadersWidth = 51
         Me.DGVReturn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVReturn.Size = New System.Drawing.Size(723, 234)
+        Me.DGVReturn.Size = New System.Drawing.Size(723, 294)
         Me.DGVReturn.TabIndex = 3529
         '
         'DataGridViewTextBoxColumn89
@@ -2398,6 +2408,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DgvDmgUsed.BackgroundColor = System.Drawing.Color.White
+        Me.DgvDmgUsed.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvDmgUsed.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle98.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle98.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -2421,7 +2432,7 @@ Partial Class UCPosReport
         Me.DgvDmgUsed.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvDmgUsed.EnableHeadersVisualStyles = False
         Me.DgvDmgUsed.GridColor = System.Drawing.Color.White
-        Me.DgvDmgUsed.Location = New System.Drawing.Point(323, 127)
+        Me.DgvDmgUsed.Location = New System.Drawing.Point(323, 22)
         Me.DgvDmgUsed.Name = "DgvDmgUsed"
         DataGridViewCellStyle103.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle103.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -2434,7 +2445,7 @@ Partial Class UCPosReport
         Me.DgvDmgUsed.RowHeadersVisible = False
         Me.DgvDmgUsed.RowHeadersWidth = 51
         Me.DgvDmgUsed.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDmgUsed.Size = New System.Drawing.Size(470, 234)
+        Me.DgvDmgUsed.Size = New System.Drawing.Size(470, 339)
         Me.DgvDmgUsed.TabIndex = 3530
         '
         'DataGridViewTextBoxColumn104
@@ -2545,6 +2556,7 @@ Partial Class UCPosReport
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.DgvTranfer.BackgroundColor = System.Drawing.Color.White
+        Me.DgvTranfer.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvTranfer.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle104.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle104.BackColor = System.Drawing.Color.FromArgb(CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer), CType(CType(64, Byte), Integer))
@@ -2568,7 +2580,7 @@ Partial Class UCPosReport
         Me.DgvTranfer.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvTranfer.EnableHeadersVisualStyles = False
         Me.DgvTranfer.GridColor = System.Drawing.Color.White
-        Me.DgvTranfer.Location = New System.Drawing.Point(311, 189)
+        Me.DgvTranfer.Location = New System.Drawing.Point(311, 249)
         Me.DgvTranfer.Name = "DgvTranfer"
         DataGridViewCellStyle107.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle107.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -2581,7 +2593,7 @@ Partial Class UCPosReport
         Me.DgvTranfer.RowHeadersVisible = False
         Me.DgvTranfer.RowHeadersWidth = 51
         Me.DgvTranfer.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvTranfer.Size = New System.Drawing.Size(470, 234)
+        Me.DgvTranfer.Size = New System.Drawing.Size(470, 174)
         Me.DgvTranfer.TabIndex = 3531
         '
         'DataGridViewTextBoxColumn106

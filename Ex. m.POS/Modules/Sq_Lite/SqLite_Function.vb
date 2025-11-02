@@ -634,14 +634,14 @@ Module SqLite_Function
         Try
             Dim da As SQLiteDataAdapter
             Dim ds As New DataSet
-            Dim Sq_ As String = "Select AID,ps_EdSale  from TblLogin Where UserName = '" & UName & "'  and PWD = '" & Pwd & "'"
+            Dim Sq_ As String = "Select AID,s_EdPrice  from TblLogin Where UserName = '" & UName & "'  and PWD = '" & Pwd & "'"
             da = New SQLiteDataAdapter(Sq_, con_off)
             da.Fill(ds, "E")
             If ds.Tables("E").Rows().Count > 0 Then
-                ps_edSale = ChangeNumber(ds.Tables("E").Rows(0).Item("ps_EdSale").ToString)  'dt.Rows(0).Item("ps_EdSale")
+                P_s_EdPrice = ChangeNumber(ds.Tables("E").Rows(0).Item("s_EdPrice").ToString)
                 Return ds.Tables("E").Rows(0).Item("AID")
             Else
-                ps_edSale = 0
+                P_s_EdPrice = 0
                 Return 0
             End If
         Catch ex As Exception

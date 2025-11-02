@@ -137,10 +137,12 @@ Public Class UC_SVr
 
     Private Sub Dele()
         MenuStrip1.Hide()
-        'If ps_rePrint = 0 Then
-        '    MsgBox("Not Allowed!")
-        '    Exit Sub
-        'End If
+
+        If P_s_RePrint = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         Dgv_All.Visible = True
         Dgv_Refund.Visible = False
         Button3.Visible = False
@@ -151,6 +153,11 @@ Public Class UC_SVr
     End Sub
     Private Sub SRtn()
         MenuStrip1.Hide()
+        If P_s_Refund = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblSale Where VNo = N'" &
@@ -177,6 +184,10 @@ Public Class UC_SVr
     End Sub
     Private Sub ChangeCashBank()
         MenuStrip1.Hide()
+        If P_s_EdCB = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
             'Dim dateString As String = "19/11/2024" ' Date string in "dd/MM/yyyy" format
@@ -294,6 +305,11 @@ Public Class UC_SVr
     End Function
     Private Sub ChangeCashier()
         MenuStrip1.Hide()
+        If P_s_EdStaff = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
 
@@ -1636,6 +1652,11 @@ Public Class UC_SVr
     End Sub
     Private Sub DeliPick()
         MenuStrip1.Hide()
+        If P_s_pikDeli = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
         Try
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
@@ -1737,10 +1758,10 @@ Public Class UC_SVr
     End Sub
     Private Sub RemoveDeli()
         MenuStrip1.Hide()
-        'If ps_reFund = 0 Then ' Control ပြောင်းရန်
-        '    MsgBox("Not Allowed!")
-        '    Exit Sub
-        'End If
+        If P_s_RemDeli = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         Try
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")

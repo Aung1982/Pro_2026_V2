@@ -1,6 +1,4 @@
-﻿
-Imports System.Data.SQLite
-
+﻿Imports System.Data.SQLite
 
 Public Class UCCreditAll
     Public Shared U As UCCreditAll
@@ -41,6 +39,70 @@ Public Class UCCreditAll
             Dgv_Sup.Columns(8).HeaderText = "စာရင်းဖွင့် (" & Std_Currency & ")"
             Dgv_Sup.Columns(6).HeaderText = "ပေးရန်ကျန် (" & Std_Currency & ")"
         End If
+        AddTitle()
+
+        If x_VrInPoint = True Then
+            DGV_DueDate.Columns(5).DefaultCellStyle.Format = "N2"
+            DGV_DueDate.Columns(6).DefaultCellStyle.Format = "N2"
+            DGV_DueDate.Columns(7).DefaultCellStyle.Format = "N2"
+            DGV_DueDate.Columns(8).DefaultCellStyle.Format = "N2"
+
+            Dgv_Sup.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N2"
+
+            Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_ByOne.Columns(8).DefaultCellStyle.Format = "N2"
+
+            DGV_Cust.Columns(5).DefaultCellStyle.Format = "N2"
+            DGV_Cust.Columns(6).DefaultCellStyle.Format = "N2"
+            DGV_Cust.Columns(7).DefaultCellStyle.Format = "N2"
+
+            DGV_Oth.Columns(5).DefaultCellStyle.Format = "N2"
+            DGV_Oth.Columns(6).DefaultCellStyle.Format = "N2"
+
+            Dgv_ByOneSup.Columns(6).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(7).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N2"
+        Else
+            DGV_DueDate.Columns(5).DefaultCellStyle.Format = "N0"
+            DGV_DueDate.Columns(6).DefaultCellStyle.Format = "N0"
+            DGV_DueDate.Columns(7).DefaultCellStyle.Format = "N0"
+            DGV_DueDate.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_Sup.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N0"
+
+            Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_ByOne.Columns(8).DefaultCellStyle.Format = "N0"
+
+            DGV_Cust.Columns(5).DefaultCellStyle.Format = "N0"
+            DGV_Cust.Columns(6).DefaultCellStyle.Format = "N0"
+            DGV_Cust.Columns(7).DefaultCellStyle.Format = "N0"
+
+            DGV_Oth.Columns(5).DefaultCellStyle.Format = "N0"
+            DGV_Oth.Columns(6).DefaultCellStyle.Format = "N0"
+
+            Dgv_ByOneSup.Columns(6).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(7).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N0"
+        End If
+    End Sub
+    Private Sub AddTitle()
+        cboRptType.Items.Clear()
+        cboRptType.Items.Add("Customer")
+        cboRptType.Items.Add("Supplier")
+        If is_Delivery Then cboRptType.Items.Add("Delivery")
+        cboRptType.Items.Add("Other")
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -200,7 +262,7 @@ Public Class UCCreditAll
     End Sub
     Private Sub FindByAll()
         Select Case cboRptType.Text
-            Case "Customer", "Deli", "Other"
+            Case "Customer", "Delivery", "Other"
                 LoadDgvAllCust()
             Case "Supplier"
                 LoadDgvAllSup()
@@ -231,7 +293,7 @@ Public Class UCCreditAll
 
         Try
             Select Case cboRptType.Text
-                Case "Customer", "Deli"
+                Case "Customer", "Delivery"
                     With Dgv_ByOne
                         .Visible = True
                         DGV_Cust.Visible = False
@@ -458,7 +520,7 @@ Public Class UCCreditAll
                             .Columns(5).Visible = True
                             .Columns(6).Visible = True
                             .Columns(9).Visible = True
-                        Case "Deli", "Other"
+                        Case "Delivery", "Other"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
                             .Columns(6).Visible = False
@@ -638,7 +700,7 @@ Public Class UCCreditAll
                         Case "မြို့အမည်"
                             Find_List_Sup_All(txtFindBySelect.Text, "Town")
                     End Select
-                Case "Deli"
+                Case "Delivery"
                     'ဒီနေရာက စရန်
                     Select Case cboSearchType.Text
                         Case "အမည်"
@@ -755,7 +817,7 @@ Public Class UCCreditAll
                 DGV_Oth.Visible = False
                 Dgv_ByOneSup.Visible = False
                 Normal()
-            Case "Deli", "Other"
+            Case "Delivery", "Other"
                 AddCombo()
                 DGV_Cust.Visible = True
                 Dgv_Sup.Visible = False

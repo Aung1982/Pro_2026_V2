@@ -674,7 +674,7 @@ Partial Class UC_P2
         '
         Me.BtnNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.BtnNew.BackColor = System.Drawing.Color.White
-        Me.BtnNew.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.added_customer
+        Me.BtnNew.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.added_customer
         Me.BtnNew.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.BtnNew.FlatAppearance.BorderColor = System.Drawing.Color.White
         Me.BtnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -689,7 +689,7 @@ Partial Class UC_P2
         'PictureBox1
         '
         Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS.My.Resources.Resources.h2
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.h2
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox1.Location = New System.Drawing.Point(192, 6)

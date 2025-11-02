@@ -38,38 +38,6 @@ Module Global_Function
     Public Ln_PhNo As String = ""
     'Permission
 
-    Public p_Sale As Integer = 0
-    Public ps_Sale As Integer = 0
-    Public ps_Draft As Integer = 0
-    Public ps_Transfer As Integer = 0
-    Public ps_rePrint As Integer = 0
-    Public ps_edSale As Integer = 0
-    Public pb_SP_S_Prt As Integer = 0
-    Public p_Purchase As Integer = 0
-    Public pp_Purchase As Integer = 0
-    Public pp_Draft As Integer = 0
-    Public pp_Supplier As Integer = 0
-
-    Public p_Return As Integer = 0
-    Public pr_Sale As Integer = 0
-    Public pr_Purchase As Integer = 0
-    Public pr_Edit As Integer = 0
-    Public pr_Record As Integer = 0
-
-    Public p_InOut As Integer = 0
-    Public pio_In As Integer = 0
-    Public pio_Out As Integer = 0
-    Public pio_Fix As Integer = 0
-
-    Public p_Balance As Integer = 0
-    Public pb_SP As Integer = 0
-    Public pb_CS As Integer = 0
-    Public pb_IO As Integer = 0
-    Public pb_PL As Integer = 0
-    Public p_SC_IO As Integer = 0
-    Public p_Setting As Integer = 0
-    'Permission End
-    'Print Xml 
     Public x_cPort As String
     Public x_ComPort As Integer
     Public x_BuadRate As Integer
@@ -117,38 +85,8 @@ Module Global_Function
     Public sf_additionalfile As String = ""
     Public sf_additionalfileNew As String = ""
 
-    'Public l_Shop As String = ""
-    'Public l_CloseShop As String = ""
-    'Public l_Sell As String = ""
-    'Public l_SellDraft As String = ""
-    'Public l_SellTransf As String = ""
-    'Public l_Purchase As String = ""
-    'Public l_PurDraft As String = ""
-    'Public l_PurSup As String = ""
-    'Public l_RtnEdit As String = ""
-    'Public l_RtnS As String = ""
-    'Public l_Rtnp As String = ""
-    'Public l_RtnRcd As String = ""
-    'Public l_IOIn As String = ""
-    'Public l_IOOut As String = ""
-    'Public l_IOFix As String = ""
-    'Public l_RptSP As String = ""
-    'Public l_RptCS As String = ""
-    'Public l_RptIO As String = ""
-    'Public l_RptProfit As String = ""
-    'Public l_SetInfo As String = ""
-    'Public l_SetAdd As String = ""
-    'Public l_SetUser As String = ""
-    'Public l_SetPerm As String = ""
-    'Public l_SetTopup As String = ""
-    'Public l_SetUsrRcd As String = ""
-    'Public l_SetVr As String = ""
     Public l_Browser As String = ""
-    'Public l_TermCondi As String = ""
-    'Public l_Reprint As String = ""
 
-    'Public Dt_Package As DataTable = Nothing
-    'Barcode 
     Public bC_NumRwBcode As Integer
     Public bC_LblPWidth As Double
     Public bC_bWidth As Double
@@ -160,28 +98,8 @@ Module Global_Function
     Public bT_bWidth As Double
     Public bT_MxBc As Integer
 
-    Public pb_SP_S As Integer = 0
-    Public pb_SP_P As Integer = 0
-    Public pb_SP_St As Integer = 0
-    Public pb_CS_C As Integer = 0
-    Public pb_CS_S As Integer = 0
-    Public pb_IO_In As Integer = 0
-    Public pb_IO_Out As Integer = 0
-    Public pb_PL_PL As Integer = 0
-    Public pb_PL_BL As Integer = 0
-
-    Public p_Set_Info As Integer = 0
-    Public p_Set_Ac As Integer = 0
-    Public p_Set_Add As Integer = 0
-    Public p_Set_Ptr As Integer = 0
-    Public p_Set_Log As Integer = 0
-    Public p_Set_Paid As Integer = 0
-    Public p_Set_Per As Integer = 0
     Public SqlCopyRun As Boolean = False
-    'Public Oth_AccountNo() As String
-    'Public Ctr_Section_AID As Integer = 0
     Public Selected_SalePerson As String
-
     Public is_Delivery As Boolean
 
     Public is_SaleInDis As Boolean
@@ -204,9 +122,16 @@ Module Global_Function
     Public x_RptPrinter As String = ""
     Public isStockAdjFinish As Boolean
     Public CashAccount_Table As DataTable
-    'Public Oth_AccountNo_List As String = ""
     Public isAppInRealWorkflow As Boolean
     Public ApiUrl As String = ""
+
+    Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli As Integer
+    Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
+    Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
+    Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
+    Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
+    Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF, P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return, P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
+
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
         rtn = str.Trim
@@ -621,57 +546,6 @@ Module Global_Function
             Return 0
         End If
     End Function
-    Public Sub FreeAccLogin()
-        p_Sale = 0
-        ps_Sale = 0
-        ps_Draft = 0
-        ps_Transfer = 0
-        ps_rePrint = 0
-        ps_edSale = 0
-        'p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,
-        p_Purchase = 0
-        pp_Purchase = 0
-        pp_Draft = 0
-        pp_Supplier = 0
-        'p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,
-        p_Return = 1
-        pr_Sale = 1
-        pr_Purchase = 1
-        pr_Edit = 1
-        pr_Record = 1
-        'p_InOut,pio_In,pio_Out,pio_Fix,
-        p_InOut = 1
-        pio_In = 1
-        pio_Out = 1
-        pio_Fix = 1
-        'p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,
-        p_Balance = 1
-        pb_SP = 1
-        pb_CS = 1
-        pb_IO = 1
-        pb_PL = 1
-        'p_Setting
-        p_Setting = 1
-
-        pb_SP_S = 1
-        pb_SP_P = 1
-        pb_SP_St = 1
-        pb_CS_C = 1
-        pb_CS_S = 1
-        pb_IO_In = 1
-        pb_IO_Out = 1
-        pb_PL_PL = 1
-        pb_PL_BL = 1
-        p_Set_Info = 1
-        p_Set_Ac = 1
-        p_Set_Add = 1
-        p_Set_Ptr = 1
-        p_Set_Log = 1
-        p_Set_Paid = 1
-        p_Set_Per = 1
-        p_SC_IO = 1
-        pb_SP_S_Prt = 1
-    End Sub
 
     Public Function loadPermission(ByVal UName As String, ByVal Pwd As String) As Integer
         Try
@@ -679,99 +553,126 @@ Module Global_Function
             dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & DbName & "/" & UName & "/" & Pwd & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 If UName = "Admin" Then
-                    p_Sale = 1
-                    ps_Sale = 1
-                    ps_Draft = 1
-                    ps_Transfer = 1
-                    p_Purchase = 1
-                    pp_Purchase = 1
-                    pp_Draft = 1
-                    pp_Supplier = 1
-                    p_Return = 1
-                    pr_Sale = 1
-                    pr_Purchase = 1
-                    pr_Edit = 1
-                    pr_Record = 1
-                    p_InOut = 1
-                    pio_In = 1
-                    pio_Out = 1
-                    pio_Fix = 1
-                    p_Balance = 1
-                    pb_SP = 1
-                    pb_CS = 1
-                    pb_IO = 1
-                    pb_PL = 1
-                    p_Setting = 1
-                    ps_rePrint = 1
-                    ps_edSale = 1
-                    pb_SP_S = 1
-                    pb_SP_P = 1
-                    pb_SP_St = 1
-                    pb_CS_C = 1
-                    pb_CS_S = 1
-                    pb_IO_In = 1
-                    pb_IO_Out = 1
-                    pb_PL_PL = 1
-                    pb_PL_BL = 1
-                    p_Set_Info = 1
-                    p_Set_Ac = 1
-                    p_Set_Add = 1
-                    p_Set_Ptr = 1
-                    p_Set_Log = 1
-                    p_Set_Paid = 1
-                    p_Set_Per = 1
-                    p_SC_IO = 1
-                    pb_SP_S_Prt = 1
+                    P_s_Sale = 1
+                    P_s_EdPrice = 1
+                    P_s_Tran = 1
+                    P_s_Used = 1
+                    P_s_Dmg = 1
+                    P_s_RePrint = 1
+                    P_s_Refund = 1
+                    P_s_EdCB = 1
+                    P_s_EdStaff = 1
+                    P_s_pikDeli = 1
+                    P_s_RemDeli = 1
+
+                    'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
+                    P_p_Purchase = 1
+                    P_p_Return = 1
+                    P_p_EdCB = 1
+                    P_p_EdStaff = 1
+
+                    'Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
+                    P_stk_Stock = 1
+                    P_stk_Price = 1
+                    P_stk_Lgr = 1
+                    P_stk_History = 1
+
+                    'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
+                    P_Acc_CB = 1
+                    P_Acc_Lgr = 1
+                    P_Acc_Credit = 1
+                    P_Acc_CA = 1
+
+                    'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
+                    P_Sett_Info = 1
+                    P_Sett_Permit = 1
+                    P_Sett_Log = 1
+                    P_Sett_Ptr = 1
+
+                    'Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF,
+                    P_Rpt_Tri = 1
+                    P_Rpt_PL = 1
+                    P_Rpt_Balance = 1
+                    P_Rpt_CF = 1
+
+                    'P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return,
+                    P_Rpt_Sale = 1
+                    P_Rpt_Purchase = 1
+                    P_Rpt_Remain = 1
+                    P_Rpt_Refund = 1
+                    P_Rpt_Return = 1
+
+                    'P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
+                    P_Rpt_Tran = 1
+                    P_Rpt_Used = 1
+                    P_Rpt_Dmg = 1
+                    P_Rpt_ExpStk = 1
+                    P_Rpt_Deli = 1
                 Else
-                    p_Sale = dt.Rows(0).Item("p_Sale")
-                    ps_Sale = dt.Rows(0).Item("ps_Sale")
-                    ps_Draft = dt.Rows(0).Item("ps_Draft")
-                    ps_Transfer = dt.Rows(0).Item("ps_Transfer")
-                    p_Purchase = dt.Rows(0).Item("p_Purchase")
-                    pp_Purchase = dt.Rows(0).Item("pp_Purchase")
-                    pp_Draft = dt.Rows(0).Item("pp_Draft")
-                    pp_Supplier = dt.Rows(0).Item("pp_Supplier")
-                    p_Return = dt.Rows(0).Item("p_Return")
-                    pr_Sale = dt.Rows(0).Item("pr_Sale")
-                    pr_Purchase = dt.Rows(0).Item("pr_Purchase")
-                    pr_Edit = dt.Rows(0).Item("pr_Edit")
-                    pr_Record = dt.Rows(0).Item("pr_Record")
-                    p_InOut = dt.Rows(0).Item("p_InOut")
-                    pio_In = dt.Rows(0).Item("pio_In")
-                    pio_Out = dt.Rows(0).Item("pio_Out")
-                    pio_Fix = dt.Rows(0).Item("pio_Fix")
-                    p_Balance = dt.Rows(0).Item("p_Balance")
-                    pb_SP = dt.Rows(0).Item("pb_SP")
-                    pb_CS = dt.Rows(0).Item("pb_CS")
-                    pb_IO = dt.Rows(0).Item("pb_IO")
-                    pb_PL = dt.Rows(0).Item("pb_PL")
-                    p_Setting = dt.Rows(0).Item("p_Setting")
-                    ps_rePrint = dt.Rows(0).Item("ps_rePrint")
-                    ps_edSale = dt.Rows(0).Item("ps_EdSale")
-                    pb_SP_S = dt.Rows(0).Item("pb_SP_S")
-                    pb_SP_P = dt.Rows(0).Item("pb_SP_P")
-                    pb_SP_St = dt.Rows(0).Item("pb_SP_St")
-                    pb_CS_C = dt.Rows(0).Item("pb_CS_C")
-                    pb_CS_S = dt.Rows(0).Item("pb_CS_S")
-                    pb_IO_In = dt.Rows(0).Item("pb_IO_In")
-                    pb_IO_Out = dt.Rows(0).Item("pb_IO_Out")
-                    pb_PL_PL = dt.Rows(0).Item("pb_PL_PL")
-                    pb_PL_BL = dt.Rows(0).Item("pb_PL_BL")
-                    p_Set_Info = dt.Rows(0).Item("p_Set_Info")
-                    p_Set_Ac = dt.Rows(0).Item("p_Set_Ac")
-                    p_Set_Add = dt.Rows(0).Item("p_Set_Add")
-                    p_Set_Ptr = dt.Rows(0).Item("p_Set_Ptr")
-                    p_Set_Log = dt.Rows(0).Item("p_Set_Log")
-                    p_Set_Paid = dt.Rows(0).Item("p_Set_Paid")
-                    p_Set_Per = dt.Rows(0).Item("p_Set_Per")
-                    p_SC_IO = dt.Rows(0).Item("p_SC_IO")
-                    pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
+                    'Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli As Integer
+                    P_s_Sale = dt.Rows(0).Item("s_Sale")
+                    P_s_EdPrice = dt.Rows(0).Item("s_EdPrice")
+                    P_s_Tran = dt.Rows(0).Item("s_Tran")
+                    P_s_Used = dt.Rows(0).Item("s_Used")
+                    P_s_Dmg = dt.Rows(0).Item("s_Dmg")
+                    P_s_RePrint = dt.Rows(0).Item("s_RePrint")
+                    P_s_Refund = dt.Rows(0).Item("s_Refund")
+                    P_s_EdCB = dt.Rows(0).Item("s_EdCB")
+                    P_s_EdStaff = dt.Rows(0).Item("s_EdStaff")
+                    P_s_pikDeli = dt.Rows(0).Item("s_pikDeli")
+                    P_s_RemDeli = dt.Rows(0).Item("s_RemDeli")
+
+                    'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
+                    P_p_Purchase = dt.Rows(0).Item("p_Purchase")
+                    P_p_Return = dt.Rows(0).Item("p_Return")
+                    P_p_EdCB = dt.Rows(0).Item("p_EdCB")
+                    P_p_EdStaff = dt.Rows(0).Item("p_EdStaff")
+
+                    'Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
+                    P_stk_Stock = dt.Rows(0).Item("stk_Stock")
+                    P_stk_Price = dt.Rows(0).Item("stk_Price")
+                    P_stk_Lgr = dt.Rows(0).Item("stk_Lgr")
+                    P_stk_History = dt.Rows(0).Item("stk_History")
+
+                    'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
+                    P_Acc_CB = dt.Rows(0).Item("Acc_CB")
+                    P_Acc_Lgr = dt.Rows(0).Item("Acc_Lgr")
+                    P_Acc_Credit = dt.Rows(0).Item("Acc_Credit")
+                    P_Acc_CA = dt.Rows(0).Item("Acc_CA")
+
+                    'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
+                    P_Sett_Info = dt.Rows(0).Item("Sett_Info")
+                    P_Sett_Permit = dt.Rows(0).Item("Sett_Permit")
+                    P_Sett_Log = dt.Rows(0).Item("Sett_Log")
+                    P_Sett_Ptr = dt.Rows(0).Item("Sett_Ptr")
+
+                    'Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF,
+                    P_Rpt_Tri = dt.Rows(0).Item("Rpt_Tri")
+                    P_Rpt_PL = dt.Rows(0).Item("Rpt_PL")
+                    P_Rpt_Balance = dt.Rows(0).Item("Rpt_Balance")
+                    P_Rpt_CF = dt.Rows(0).Item("Rpt_CF")
+
+                    'P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return,
+                    P_Rpt_Sale = dt.Rows(0).Item("Rpt_Sale")
+                    P_Rpt_Purchase = dt.Rows(0).Item("Rpt_Purchase")
+                    P_Rpt_Remain = dt.Rows(0).Item("Rpt_Remain")
+                    P_Rpt_Refund = dt.Rows(0).Item("Rpt_Refund")
+                    P_Rpt_Return = dt.Rows(0).Item("Rpt_Return")
+
+                    'P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
+                    P_Rpt_Tran = dt.Rows(0).Item("Rpt_Tran")
+                    P_Rpt_Used = dt.Rows(0).Item("Rpt_Used")
+                    P_Rpt_Dmg = dt.Rows(0).Item("Rpt_Dmg")
+                    P_Rpt_ExpStk = dt.Rows(0).Item("Rpt_ExpStk")
+                    P_Rpt_Deli = dt.Rows(0).Item("Rpt_Deli")
+                    'p_SC_IO = dt.Rows(0).Item("p_SC_IO")
+                    'pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
                 End If
 
                 'End If
                 Return dt.Rows(0).Item("AID")
-                Else
-                    Return 0
+            Else
+                Return 0
             End If
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)

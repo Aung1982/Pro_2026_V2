@@ -22,6 +22,16 @@ Public Class UCCashBook
         cboStore.Text = LoginStore
     End Sub
     Public Sub LoadIni()
+        If P_Acc_CB = 0 Then
+            MsgBox("Not Allowed!")
+            Button15.Enabled = False
+            Button3.Enabled = False
+            Button4.Enabled = False
+        Else
+            Button15.Enabled = True
+            Button3.Enabled = True
+            Button4.Enabled = True
+        End If
 
         'isUpdate = False
         If dt_left.Columns.Count = 0 Then
