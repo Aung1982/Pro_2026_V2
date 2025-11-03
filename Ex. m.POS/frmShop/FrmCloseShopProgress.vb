@@ -67,7 +67,7 @@ Public Class FrmCloseShopProgress
     End Sub
     Private Sub BackgroundWorker1_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles BackgroundWorker1.ProgressChanged
         ProgressBar1.Value = e.ProgressPercentage
-        lblProgrssStd.Text = "Processing....." & ProgressBar1.Value.ToString() & "%"
+        lblProgrssStd.Text = "Closing App.  Processing....." & ProgressBar1.Value.ToString() & "%"
     End Sub
 
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted

@@ -310,6 +310,8 @@
                                 End With
                             Next
                             LoadToDgv()
+                            Rpt_Print_Label = "Tiral Balance (" & CboSearch.Text & ")"
+                            Rpt_Print_Dgv = Dgv_Tri
                         End If
                     Else
                         'If CboSearch.SelectedIndex < 0 Then
@@ -378,6 +380,8 @@
                                 End With
                             Next
                             LoadToDgv()
+                            Rpt_Print_Label = "Tiral Balance (" & StMMonth & " to " & EdMMonth & ")"
+                            Rpt_Print_Dgv = Dgv_Tri
                         End If
                     End If
                 Case Dgv_PL.Visible
@@ -398,6 +402,8 @@
                 AssignToRow(dt_.Rows(i).Item("Title"), dt_.Rows(i).Item("Plus"), dt_.Rows(i).Item("Minus"), dt_.Rows(i).Item("Action"), clr)
             Next
         End If
+
+
     End Sub
     Public Sub AddRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
         dt_.Rows.Add(New Object() {Acc, plus, minus, act, f1})
@@ -831,6 +837,8 @@
                     End Select
                 End With
             Next
+            Rpt_Print_Label = "Profit / Loss (" & St_Mth & " to " & Ed_Mth & ")"
+            Rpt_Print_Dgv = Dgv_PL
         End If
     End Sub
     Public Sub AssignToPL(ByVal Acc As String, ByVal amt As String, ByVal act As String, ByVal f1 As Integer)
@@ -904,6 +912,8 @@
                     End With
                 Next
                 LoadAll_BS()
+                Rpt_Print_Label = "Balance Sheet"
+                Rpt_Print_Dgv = Dgv_BS
             End If
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -1177,7 +1187,9 @@
                         AssignToCF(.Item("YM"), Tp(.Item("Opening")), Tp(.Item("Inflow")), Tp(.Item("Outflow")), Tp(.Item("Closing")), .Item("MthPos"), .Item("YrPos"))
                     End With
                 Next
-                LoadAll_BS()
+                '  LoadAll_BS() မလိုဘူးထင်လို့ ပိတ်ထား
+                Rpt_Print_Label = "Cash Flow"
+                Rpt_Print_Dgv = Dgv_CF
             End If
         Catch ex As Exception
             MsgBox(ex.Message)

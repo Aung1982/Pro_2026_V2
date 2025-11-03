@@ -50,8 +50,10 @@ Partial Class FrmDeshboard
         Me.Timer2 = New System.Windows.Forms.Timer(Me.components)
         Me.lblStatus = New System.Windows.Forms.Label()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
+        Me.DgvRptPrint = New System.Windows.Forms.DataGridView()
         Me.pnlTypeSection.SuspendLayout()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.DgvRptPrint, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'btnHalder
@@ -386,12 +388,28 @@ Partial Class FrmDeshboard
         '
         Me.BackgroundWorker1.WorkerReportsProgress = True
         '
+        'DgvRptPrint
+        '
+        Me.DgvRptPrint.AllowUserToAddRows = False
+        Me.DgvRptPrint.AllowUserToDeleteRows = False
+        Me.DgvRptPrint.AllowUserToResizeColumns = False
+        Me.DgvRptPrint.AllowUserToResizeRows = False
+        Me.DgvRptPrint.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.DgvRptPrint.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
+        Me.DgvRptPrint.Location = New System.Drawing.Point(9, 614)
+        Me.DgvRptPrint.Name = "DgvRptPrint"
+        Me.DgvRptPrint.RowHeadersVisible = False
+        Me.DgvRptPrint.Size = New System.Drawing.Size(72, 22)
+        Me.DgvRptPrint.TabIndex = 1
+        Me.DgvRptPrint.Visible = False
+        '
         'FrmDeshboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1264, 729)
+        Me.Controls.Add(Me.DgvRptPrint)
         Me.Controls.Add(Me.lblStatus)
         Me.Controls.Add(Me.lblChatPlus)
         Me.Controls.Add(Me.btnChat)
@@ -423,6 +441,7 @@ Partial Class FrmDeshboard
         Me.pnlTypeSection.ResumeLayout(False)
         Me.pnlTypeSection.PerformLayout()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.DgvRptPrint, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -454,4 +473,5 @@ Partial Class FrmDeshboard
     Friend WithEvents Timer2 As Timer
     Friend WithEvents lblStatus As Label
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
+    Friend WithEvents DgvRptPrint As DataGridView
 End Class

@@ -10,20 +10,21 @@
         InitializeComponent()
         U = Me
     End Sub
+
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'Dim q_ As String = "CASE WHEN Max(SelectedCurrency) != '' THEN Max(SelectedCurrency) ELSE 'Ks' END AS Cry"
+    'Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(SID) As S_AID,Max(SName) as CName,"
+    'Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo," &
+    '    "Sum(Qty * (BPrice - ((BDisPer * BDisPer) / 100))) as total," & q_ & ","
+    'sq = sq & "Sum(Qty) As Qt FROM TblPSaveDraft As S Where rKey = '" & RegKey & "' and Station = N'" & LoginStore &
+    '    "' group by VrNo"
+    'da = New SqlDataAdapter(sq, conn)
+    'da.Fill(ds, "E")
+    'dt = ds.Tables("E")
     Public Sub CallDraft()
         Try
             Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim q_ As String = "CASE WHEN Max(SelectedCurrency) != '' THEN Max(SelectedCurrency) ELSE 'Ks' END AS Cry"
-            'Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(SID) As S_AID,Max(SName) as CName,"
-            'Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo," &
-            '    "Sum(Qty * (BPrice - ((BDisPer * BDisPer) / 100))) as total," & q_ & ","
-            'sq = sq & "Sum(Qty) As Qt FROM TblPSaveDraft As S Where rKey = '" & RegKey & "' and Station = N'" & LoginStore &
-            '    "' group by VrNo"
-            'da = New SqlDataAdapter(sq, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
             dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraft/" & DbName & "/" & RegKey & "/" & LoginStore)
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
@@ -47,6 +48,8 @@
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                 End If
             End With
+            Rpt_Print_Label = cboSearchType.Text
+            Rpt_Print_Dgv = Dgv_Draft
         Catch ex As Exception
         End Try
     End Sub
@@ -114,7 +117,6 @@
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
         Dgv_All.Rows.Clear()
-        FrmPDraftOption.Do_Dgv = "All"
         Label1.Text = ""
         lblAmount.Text = ""
         Label2.Text = ""
@@ -227,8 +229,6 @@
         Else
             MsgBox("Not aviliable!")
         End If
-
-
     End Sub
     Private Sub ViewDetails()
         MenuStrip1.Hide()
@@ -382,8 +382,9 @@
                 lblAmount.Text = Tp(total)
                 lblName.Text = dt.Rows(0).Item("SName").ToString
                 Label1.Text = dt.Rows(0).Item("Cry").ToString
-
             End If
+            Rpt_Print_Label = cboSearchType.Text
+            Rpt_Print_Dgv = Dgv_All
         Catch ex As Exception
         End Try
     End Sub
@@ -394,17 +395,15 @@
                 DGV_AllList.Visible = True
                 Dgv_Item.Visible = False
                 CallDraft()
-                FrmPDraftOption.Do_Dgv = "All"
+                'FrmPDraftOption.Do_Dgv = "All"
 
             Case "ခဏသိမ်း ကုန်ပစ္စည်းစာရင်း"
                 Dgv_Draft.Visible = False
                 DGV_AllList.Visible = False
                 Dgv_Item.Visible = True
                 CallDraftByItem()
-                FrmPDraftOption.Do_Dgv = "Details"
+                'FrmPDraftOption.Do_Dgv = "Details"
         End Select
-
-
     End Sub
     Public Sub CallDraftByItem()
         Try
@@ -435,6 +434,8 @@
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                 End If
             End With
+            Rpt_Print_Label = cboSearchType.Text
+            Rpt_Print_Dgv = Dgv_Item
         Catch ex As Exception
         End Try
     End Sub

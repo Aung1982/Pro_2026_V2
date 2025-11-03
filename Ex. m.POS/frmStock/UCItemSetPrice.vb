@@ -1,4 +1,5 @@
-﻿Imports Newtonsoft.Json.Linq
+﻿Imports System.Management
+Imports Newtonsoft.Json.Linq
 
 Public Class UCItemSetPrice
     Public Shared U As UCItemSetPrice
@@ -225,6 +226,8 @@ Public Class UCItemSetPrice
                         .Height = 38
                     End With
                 Next
+                Rpt_Print_Label = "Sale Price"
+                Rpt_Print_Dgv = Dgv_Row
             End If
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow

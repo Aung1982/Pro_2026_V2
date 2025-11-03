@@ -7,7 +7,7 @@ Public Class UCSaleOut
     Dim UC_Reprint As UC_SVr = New UC_SVr
     Private _toolTip As New ToolTip()
     Public Shared Sl_Type As String
-    Public Shared Do_Dgv As String
+    'Public Shared Do_Dgv As String
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -130,15 +130,16 @@ Public Class UCSaleOut
         If ChkData_Sale() = False Then Exit Sub
         InClr()
         FrmDeshboard.UCFormPanel(UC_Reprint, FrmDeshboard.Panel_Main)
+        Sl_Type = "Voucher"
         UC_Reprint.LoadIni()
         imgVr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-        If Sl_Type = "Draft" Then
-            FrmDraftOption.ShowDialog()
-        Else
+        If Sl_Type = "Sale" Then
             FrmSsOption.ShowDialog()
+        Else
+            FrmRptOption.ShowDialog()
         End If
     End Sub
 

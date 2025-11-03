@@ -1,5 +1,4 @@
 ﻿Imports System.IO
-Imports Newtonsoft.Json.Linq
 
 Public Class FrmDeshboard
 
@@ -50,43 +49,32 @@ Public Class FrmDeshboard
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
         End If
-
-
         If Intr_Condi = False Then
-                MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
+            MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
+            Exit Sub
+        End If
+
+        Dim ChkInt As String = ChkLoginUserStd()
+        If ChkInt <> "" Then
+            If ChkInt = "Internet connection မရပါ။" Then
+                MsgBox(ChkInt)
                 Exit Sub
+            Else
+                MsgBox(ChkInt)
+                End
             End If
-            'If IsConnectedToInternet() = False Then
-            '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            '    Select Case result
-            '        Case DialogResult.Yes
-            '            Intr_Condi = False
-            '            UC_ShopClose.Close_ShopFunction()
-            '        Case DialogResult.No
-            '            Exit Sub
-            '    End Select
-            'End If
-            Dim ChkInt As String = ChkLoginUserStd()
-            If ChkInt <> "" Then
-                If ChkInt = "Internet connection မရပါ။" Then
-                    MsgBox(ChkInt)
-                    Exit Sub
-                Else
-                    MsgBox(ChkInt)
-                    End
-                End If
-            End If
+        End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         btnPurchase.BackColor = Sl_MainLeft
-        'btnPurchase.Image = img_SPurchase
         UCFormPanel(UC_Purchase, Panel_Main)
         UCFormPanel(UC_PurchaseOut, Panel_Out)
         UC_PurchaseOut.OthClick(True)
         UC_Purchase.LoadIni()
         UC_PurchaseOut.InClr()
+        UC_PurchaseOut.Sl_Type = "Purchase"
         UC_PurchaseOut.IniLoad()
         UC_PurchaseOut.btnPurchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         'UC_PurchaseOut.lblPurchase.ForeColor = Sl_Clr
@@ -128,6 +116,7 @@ Public Class FrmDeshboard
         UC_SaleOut.InClr()
         UCFormPanel(UC_Sale, Panel_Main)
         UCFormPanel(UC_SaleOut, Panel_Out)
+        UC_SaleOut.Sl_Type = "Sale"
         UC_SaleOut.LoadIni()
         UC_Sale.LoadSaleSetting()
         If Intr_Condi Then
@@ -244,6 +233,18 @@ Public Class FrmDeshboard
 
         End Try
     End Function
+    'Private Sub SetDefaultValue()
+    '    Rpt_Print_Dgv = DgvRptPrint
+    '    Dim dt As New DataTable()
+    '    dt.Columns.Add("chkSelect", GetType(Boolean))
+    '    dt.Columns.Add("ColName", GetType(String))
+    '    ' Default Checked Row ထည့်ခြင်း
+    '    Dim dr As DataRow = dt.NewRow()
+    '    dr("chkSelect") = True
+    '    dr("ColName") = "ItemName"
+    '    dt.Rows.Add(dr)
+    '    Rpt_Print_Dgv.DataSource = dt
+    'End Sub
     Private Async Sub FrmDeshboard_LoadAsync(sender As Object, e As EventArgs) Handles Me.Load
         If IsConnectedToInternet() = True Then
             btnConnection.BackgroundImage = My.Resources.connect ' img_cont
@@ -273,7 +274,8 @@ Public Class FrmDeshboard
             GetAppSetting_Off()
         End If
         AllStoreLoad()
-
+        'SetDefaultValue()
+        'Rpt_Print_Dgv = DgvRptPrint
         'PicLogo.BackgroundImage = img_Cloud
         'AddDtRow()
         'If Intr_Condi = True Then
@@ -466,7 +468,7 @@ Public Class FrmDeshboard
 
         SetClr()
         btnAccounting.BackColor = Sl_MainLeft
-            UCFormPanel(UC_CashBook, Panel_Main)
+        UCFormPanel(UC_CashBook, Panel_Main)
         UC_CashBook.LoadIni()
         UCFormPanel(UC_AccountingOut, Panel_Out)
         UC_AccountingOut.InClr()
@@ -516,15 +518,16 @@ Public Class FrmDeshboard
         '    End Select
         'End If
         Dim ChkInt As String = ChkLoginUserStd()
-            If ChkInt <> "" Then
-                If ChkInt = "Internet connection မရပါ။" Then
-                    MsgBox(ChkInt)
-                    Exit Sub
-                Else
-                    MsgBox(ChkInt)
-                    End
-                End If
+        If ChkInt <> "" Then
+            If ChkInt = "Internet connection မရပါ။" Then
+                MsgBox(ChkInt)
+                Exit Sub
+            Else
+                MsgBox(ChkInt)
+                End
             End If
+        End If
+
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -670,9 +673,9 @@ Public Class FrmDeshboard
             Exit Sub
         End If
         If ChkLoginUserStd() <> "" Then
-                MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
-                Exit Sub
-            End If
+            MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
+            Exit Sub
+        End If
         If LoginStore = "" Then
             MessageBox.Show("အချက်များဖြည့်ပြီး Login ကိုနိပ်ပါ", "Must Do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub

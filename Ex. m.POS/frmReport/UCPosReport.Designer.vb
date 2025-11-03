@@ -648,7 +648,7 @@ Partial Class UCPosReport
         Me.DGVDeli.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVDeli.EnableHeadersVisualStyles = False
         Me.DGVDeli.GridColor = System.Drawing.Color.White
-        Me.DGVDeli.Location = New System.Drawing.Point(534, 36)
+        Me.DGVDeli.Location = New System.Drawing.Point(534, 160)
         Me.DGVDeli.Name = "DGVDeli"
         DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle16.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -661,7 +661,7 @@ Partial Class UCPosReport
         Me.DGVDeli.RowHeadersVisible = False
         Me.DGVDeli.RowHeadersWidth = 62
         Me.DGVDeli.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVDeli.Size = New System.Drawing.Size(482, 224)
+        Me.DGVDeli.Size = New System.Drawing.Size(482, 100)
         Me.DGVDeli.TabIndex = 3510
         Me.DGVDeli.Visible = False
         '
@@ -1103,7 +1103,7 @@ Partial Class UCPosReport
         Me.DGVSaleBSelling.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVSaleBSelling.EnableHeadersVisualStyles = False
         Me.DGVSaleBSelling.GridColor = System.Drawing.Color.White
-        Me.DGVSaleBSelling.Location = New System.Drawing.Point(227, 57)
+        Me.DGVSaleBSelling.Location = New System.Drawing.Point(227, 173)
         Me.DGVSaleBSelling.Name = "DGVSaleBSelling"
         DataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle33.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1116,7 +1116,7 @@ Partial Class UCPosReport
         Me.DGVSaleBSelling.RowHeadersVisible = False
         Me.DGVSaleBSelling.RowHeadersWidth = 51
         Me.DGVSaleBSelling.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVSaleBSelling.Size = New System.Drawing.Size(205, 368)
+        Me.DGVSaleBSelling.Size = New System.Drawing.Size(205, 252)
         Me.DGVSaleBSelling.TabIndex = 3503
         '
         'DataGridViewTextBoxColumn15
@@ -1403,7 +1403,7 @@ Partial Class UCPosReport
         Me.DGVPurchase.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVPurchase.EnableHeadersVisualStyles = False
         Me.DGVPurchase.GridColor = System.Drawing.Color.White
-        Me.DGVPurchase.Location = New System.Drawing.Point(10, 200)
+        Me.DGVPurchase.Location = New System.Drawing.Point(-11, 200)
         Me.DGVPurchase.Name = "DGVPurchase"
         DataGridViewCellStyle48.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle48.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1416,7 +1416,7 @@ Partial Class UCPosReport
         Me.DGVPurchase.RowHeadersVisible = False
         Me.DGVPurchase.RowHeadersWidth = 51
         Me.DGVPurchase.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVPurchase.Size = New System.Drawing.Size(669, 287)
+        Me.DGVPurchase.Size = New System.Drawing.Size(690, 287)
         Me.DGVPurchase.TabIndex = 3520
         '
         'ID
@@ -1438,7 +1438,7 @@ Partial Class UCPosReport
         Me.Column3.HeaderText = "ဘောက်ချာ"
         Me.Column3.MinimumWidth = 6
         Me.Column3.Name = "Column3"
-        Me.Column3.Width = 150
+        Me.Column3.Width = 165
         '
         'Column8
         '
@@ -1716,7 +1716,6 @@ Partial Class UCPosReport
         '
         'DGVStock
         '
-        Me.DGVStock.AllowUserToAddRows = False
         Me.DGVStock.AllowUserToDeleteRows = False
         Me.DGVStock.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
@@ -1743,10 +1742,9 @@ Partial Class UCPosReport
         DataGridViewCellStyle84.SelectionForeColor = System.Drawing.Color.Black
         DataGridViewCellStyle84.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
         Me.DGVStock.DefaultCellStyle = DataGridViewCellStyle84
-        Me.DGVStock.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
-        Me.DGVStock.Location = New System.Drawing.Point(3, 44)
+        Me.DGVStock.Location = New System.Drawing.Point(3, 107)
         Me.DGVStock.Name = "DGVStock"
         DataGridViewCellStyle85.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle85.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1759,7 +1757,7 @@ Partial Class UCPosReport
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 51
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(758, 444)
+        Me.DGVStock.Size = New System.Drawing.Size(758, 393)
         Me.DGVStock.TabIndex = 3525
         '
         'DataGridViewTextBoxColumn26
@@ -2295,7 +2293,7 @@ Partial Class UCPosReport
         Me.DGVReturn.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVReturn.EnableHeadersVisualStyles = False
         Me.DGVReturn.GridColor = System.Drawing.Color.White
-        Me.DGVReturn.Location = New System.Drawing.Point(311, 129)
+        Me.DGVReturn.Location = New System.Drawing.Point(311, 173)
         Me.DGVReturn.Name = "DGVReturn"
         DataGridViewCellStyle97.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle97.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -2308,7 +2306,7 @@ Partial Class UCPosReport
         Me.DGVReturn.RowHeadersVisible = False
         Me.DGVReturn.RowHeadersWidth = 51
         Me.DGVReturn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVReturn.Size = New System.Drawing.Size(723, 294)
+        Me.DGVReturn.Size = New System.Drawing.Size(723, 250)
         Me.DGVReturn.TabIndex = 3529
         '
         'DataGridViewTextBoxColumn89
@@ -2432,7 +2430,7 @@ Partial Class UCPosReport
         Me.DgvDmgUsed.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvDmgUsed.EnableHeadersVisualStyles = False
         Me.DgvDmgUsed.GridColor = System.Drawing.Color.White
-        Me.DgvDmgUsed.Location = New System.Drawing.Point(323, 22)
+        Me.DgvDmgUsed.Location = New System.Drawing.Point(323, 224)
         Me.DgvDmgUsed.Name = "DgvDmgUsed"
         DataGridViewCellStyle103.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle103.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -2445,7 +2443,7 @@ Partial Class UCPosReport
         Me.DgvDmgUsed.RowHeadersVisible = False
         Me.DgvDmgUsed.RowHeadersWidth = 51
         Me.DgvDmgUsed.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDmgUsed.Size = New System.Drawing.Size(470, 339)
+        Me.DgvDmgUsed.Size = New System.Drawing.Size(470, 200)
         Me.DgvDmgUsed.TabIndex = 3530
         '
         'DataGridViewTextBoxColumn104
@@ -2814,25 +2812,6 @@ Partial Class UCPosReport
     Friend WithEvents cboDeliSearch As ComboBox
     Friend WithEvents CboDeliDoType As ComboBox
     Friend WithEvents DGVPurchase As DataGridView
-    Friend WithEvents ID As DataGridViewTextBoxColumn
-    Friend WithEvents Column2 As DataGridViewTextBoxColumn
-    Friend WithEvents Column3 As DataGridViewTextBoxColumn
-    Friend WithEvents Column8 As DataGridViewTextBoxColumn
-    Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
-    Friend WithEvents EmployeeName As DataGridViewTextBoxColumn
-    Friend WithEvents Dept As DataGridViewTextBoxColumn
-    Friend WithEvents Column4 As DataGridViewTextBoxColumn
-    Friend WithEvents Column25 As DataGridViewTextBoxColumn
-    Friend WithEvents Column26 As DataGridViewTextBoxColumn
-    Friend WithEvents Column9 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn24 As DataGridViewTextBoxColumn
-    Friend WithEvents Column5 As DataGridViewTextBoxColumn
-    Friend WithEvents Position As DataGridViewTextBoxColumn
-    Friend WithEvents Column6 As DataGridViewTextBoxColumn
-    Friend WithEvents Column28 As DataGridViewTextBoxColumn
-    Friend WithEvents Column46 As DataGridViewTextBoxColumn
-    Friend WithEvents Column27 As DataGridViewButtonColumn
-    Friend WithEvents Column7 As DataGridViewTextBoxColumn
     Friend WithEvents DgvExpired As DataGridView
     Friend WithEvents PnlExpired As Panel
     Friend WithEvents chkAllExpStock As CheckBox
@@ -2957,4 +2936,23 @@ Partial Class UCPosReport
     Friend WithEvents DataGridViewTextBoxColumn122 As DataGridViewTextBoxColumn
     Friend WithEvents Column41 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn123 As DataGridViewTextBoxColumn
+    Friend WithEvents ID As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewTextBoxColumn
+    Friend WithEvents Column8 As DataGridViewTextBoxColumn
+    Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
+    Friend WithEvents EmployeeName As DataGridViewTextBoxColumn
+    Friend WithEvents Dept As DataGridViewTextBoxColumn
+    Friend WithEvents Column4 As DataGridViewTextBoxColumn
+    Friend WithEvents Column25 As DataGridViewTextBoxColumn
+    Friend WithEvents Column26 As DataGridViewTextBoxColumn
+    Friend WithEvents Column9 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn24 As DataGridViewTextBoxColumn
+    Friend WithEvents Column5 As DataGridViewTextBoxColumn
+    Friend WithEvents Position As DataGridViewTextBoxColumn
+    Friend WithEvents Column6 As DataGridViewTextBoxColumn
+    Friend WithEvents Column28 As DataGridViewTextBoxColumn
+    Friend WithEvents Column46 As DataGridViewTextBoxColumn
+    Friend WithEvents Column27 As DataGridViewButtonColumn
+    Friend WithEvents Column7 As DataGridViewTextBoxColumn
 End Class

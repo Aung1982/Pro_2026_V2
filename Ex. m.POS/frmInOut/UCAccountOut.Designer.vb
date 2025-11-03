@@ -108,7 +108,7 @@ Partial Class UCAccountOut
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOption.Enabled = False
-        Me.btnOption.Location = New System.Drawing.Point(106, 12)
+        Me.btnOption.Location = New System.Drawing.Point(141, 9)
         Me.btnOption.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
         Me.btnOption.Name = "btnOption"
         Me.btnOption.Size = New System.Drawing.Size(45, 45)

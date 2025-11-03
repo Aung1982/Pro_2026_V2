@@ -1100,7 +1100,8 @@ Public Class UCItemRegister
                     End With
                 Next
             End If
-
+            Rpt_Print_Label = "Item Register"
+            Rpt_Print_Dgv = Dgv_Row
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)

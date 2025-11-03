@@ -138,7 +138,7 @@ Partial Class UCReportAccount
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.Location = New System.Drawing.Point(193, 78)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(95, 32)
+        Me.Button3.Size = New System.Drawing.Size(97, 32)
         Me.Button3.TabIndex = 2
         Me.Button3.Text = "Balance Sheet" & Global.Microsoft.VisualBasic.ChrW(9)
         Me.Button3.UseVisualStyleBackColor = True
@@ -146,7 +146,7 @@ Partial Class UCReportAccount
         'Button4
         '
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.Location = New System.Drawing.Point(288, 78)
+        Me.Button4.Location = New System.Drawing.Point(293, 78)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(95, 32)
         Me.Button4.TabIndex = 3

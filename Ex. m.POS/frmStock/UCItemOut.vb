@@ -80,4 +80,8 @@
         FrmDeshboard.UCFormPanel(UC_StockBalance, FrmDeshboard.Panel_Main)
         UC_StockBalance.LoadIni()
     End Sub
+
+    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+        FrmRptOption.ShowDialog()
+    End Sub
 End Class

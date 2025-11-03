@@ -11,19 +11,19 @@ Public Class UCDraft
         InitializeComponent()
         U = Me
     End Sub
+
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(CID) As S_AID,Max(CName) as CName,Max(OdType) as OdType,"
+    'Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo,Sum(sQty * (Price - ((Discount * Price) / 100))) as total,"
+    'sq = sq & "Sum(sQty) As Qt FROM TblSSaveDraft As S Where rKey = '" & RegKey & "' and Store = N'" & LoginStore &
+    '    "' and OdType = '" & val & "' group by VrNo"
+    'da = New SqlDataAdapter(sq, conn)
+    'da.Fill(ds, "E")
+    'dt = ds.Tables("E")
     Public Sub CallDraft(ByVal val As String)
         Try
             Dim dt As DataTable
-
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(CID) As S_AID,Max(CName) as CName,Max(OdType) as OdType,"
-            'Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo,Sum(sQty * (Price - ((Discount * Price) / 100))) as total,"
-            'sq = sq & "Sum(sQty) As Qt FROM TblSSaveDraft As S Where rKey = '" & RegKey & "' and Store = N'" & LoginStore &
-            '    "' and OdType = '" & val & "' group by VrNo"
-            'da = New SqlDataAdapter(sq, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
             Dim type As String = val.Replace("+", "§")
             type = type.Replace("/", "^")
             dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraft/" & DbName & "/" & type & "/" & LoginStore & "/" & RegKey)
@@ -47,6 +47,9 @@ Public Class UCDraft
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+
+                    Rpt_Print_Label = cboSearchType.Text
+                    Rpt_Print_Dgv = Dgv_Draft
                 End If
             End With
         Catch ex As Exception
@@ -116,7 +119,6 @@ Public Class UCDraft
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
         Dgv_All.Rows.Clear()
-        UCSaleOut.U.Do_Dgv = "All"
         Label1.Text = ""
         lblAmount.Text = ""
         Label2.Text = ""
@@ -268,10 +270,7 @@ Public Class UCDraft
                     MsgBox(responseDictnew("message").ToString)
                     'Dim Sqlite_Qry As String = responseDictnew("sqlite").ToString
                     'If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
-
                 End If
-
-
             End If
         Catch ex As Exception
         End Try
@@ -317,8 +316,6 @@ Public Class UCDraft
     'Else
     '    Exit Sub
     'End If
-
-
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)
         DesignDGV(DGVStock)
@@ -365,34 +362,34 @@ Public Class UCDraft
             'dt = ds.Tables("E")
             dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadAllDraft/" & DbName & "/" & nSq & "/" & RegKey)
             Dim total As Double = 0
+            Dgv_All.Rows.Clear()
             If dt.Rows().Count > 0 Then
-                Dgv_All.Rows.Clear()
-                If dt.Rows().Count > 0 Then
-                    For j = 0 To dt.Rows.Count - 1
-                        'BCode,StockName,Qty,
-                        Dgv_All.Rows.Add()
-                        Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
-                        Dgv_All.Rows(j).Cells(0).Value = j + 1
-                        Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("BCode").ToString
-                        Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
-                        Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("dQty").ToString
-                        Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("dQty").ToString & " x " & dt.Rows(j).Item("DpyPrice").ToString
-                        Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("DpyPrice").ToString
+                For j = 0 To dt.Rows.Count - 1
+                    'BCode,StockName,Qty,
+                    Dgv_All.Rows.Add()
+                    Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
+                    Dgv_All.Rows(j).Cells(0).Value = j + 1
+                    Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("BCode").ToString
+                    Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
+                    Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("dQty").ToString
+                    Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("dQty").ToString & " x " & dt.Rows(j).Item("DpyPrice").ToString
+                    Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("DpyPrice").ToString
 
-                        Dim DRate As Double = ((dt.Rows(j).Item("DpyPrice") * ChangeNumber(dt.Rows(j).Item("Discount").ToString)) / 100) 'Item("Discount")
-                        Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("sQty")
-                        Dgv_All.Rows(j).Cells(7).Value = CStr(dt.Rows(j).Item("Total") - (DRate * dt.Rows(j).Item("sQty"))) & " ks"
-                        Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("CName").ToString
-                        Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("ExpDate").ToString '
-                        Dgv_All.Rows(j).Height = 40
-                        total += dt.Rows(j).Item("Total")
-                    Next
-                    Dgv_All.Columns(1).Visible = False
-                    Dgv_All.Columns(2).Width = 280
-                    lblAmount.Text = Tp(total)
-                    lblName.Text = dt.Rows(0).Item("CName").ToString
-                End If
+                    Dim DRate As Double = ((dt.Rows(j).Item("DpyPrice") * ChangeNumber(dt.Rows(j).Item("Discount").ToString)) / 100) 'Item("Discount")
+                    Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("sQty")
+                    Dgv_All.Rows(j).Cells(7).Value = CStr(dt.Rows(j).Item("Total") - (DRate * dt.Rows(j).Item("sQty"))) & " ks"
+                    Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("CName").ToString
+                    Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("ExpDate").ToString '
+                    Dgv_All.Rows(j).Height = 40
+                    total += dt.Rows(j).Item("Total")
+                Next
+                Dgv_All.Columns(1).Visible = False
+                Dgv_All.Columns(2).Width = 280
+                lblAmount.Text = Tp(total)
+                lblName.Text = dt.Rows(0).Item("CName").ToString
 
+                Rpt_Print_Label = nSq 'cboSearchType.Text
+                Rpt_Print_Dgv = Dgv_All
             End If
         Catch ex As Exception
         End Try
@@ -427,21 +424,20 @@ Public Class UCDraft
                 Dgv_Item.Visible = True
                 CallDraftByItem("0")
         End Select
-        UCSaleOut.U.Do_Dgv = cboSearchType.Text
-
     End Sub
+
+    'Dim S_SName As String = "StockName,Catg,UName,"
+    'Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.BCode ASC) AS Row,"
+    'Sq = Sq + "sQty,BCode FROM TblSSaveDraft As S Where rKey = '" + RegKey + "' and Store = N'" + LoginStore +
+    '"' and OdType = '" + val + "'"
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'da = New SqlDataAdapter(Sq, conn)
+    'da.Fill(ds, "E")
+    'dt = ds.Tables("E")
     Public Sub CallDraftByItem(ByVal val As String)
         Try
             Dim dt As DataTable
-            'Dim S_SName As String = "StockName,Catg,UName,"
-            'Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.BCode ASC) AS Row,"
-            'Sq = Sq + "sQty,BCode FROM TblSSaveDraft As S Where rKey = '" + RegKey + "' and Store = N'" + LoginStore +
-            '"' and OdType = '" + val + "'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
             Dim type As String = val.Replace("+", "§")
             type = type.Replace("/", "^")
 
@@ -460,23 +456,15 @@ Public Class UCDraft
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+
+                    Rpt_Print_Label = val 'cboSearchType.Text
+                    Rpt_Print_Dgv = Dgv_Item
                 End If
             End With
         Catch ex As Exception
         End Try
     End Sub
-    'Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-    '    If x_Tooltip = "1" Then
-    '        x_Tooltip = "0"
-    '        Button1.BackgroundImage = FrmDeshboard.t_off
-    '        FrmDeshboard.ToolTpRemove()
-    '    Else
-    '        FrmDeshboard.ToolTpLoad()
-    '        x_Tooltip = "1"
-    '        Button1.BackgroundImage = FrmDeshboard.t_on
-    '    End If
-    '    SetToolTip()
-    'End Sub
+
 End Class
 
 

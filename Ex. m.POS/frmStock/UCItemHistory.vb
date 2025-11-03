@@ -1,8 +1,4 @@
-﻿Imports System.Data.Common
-Imports System.Data.SqlClient
-Imports System.Data.SQLite
-Imports System.Reflection.Emit
-Imports System.Runtime.InteropServices
+﻿Imports System.Data.SQLite
 
 Public Class UCItemHistory
     Public Shared U As UCItemHistory
@@ -418,8 +414,10 @@ Public Class UCItemHistory
             'TblConversionCreate (IDate,ITime,CBarcode,CStore,Barcode,Store,Qty,Price,cQty,rKey
 
             Dim store As String = If(String.IsNullOrWhiteSpace(cboStore.Text), "NULL", cboStore.Text)
-            Dim dts As String = txtSDate.Text.Replace("/", "^")
-            Dim dte As String = txtEDate.Text.Replace("/", "^")
+            'Dim dts As String = txtSDate.Text.Replace("/", "^")
+            'Dim dte As String = txtEDate.Text.Replace("/", "^")
+            Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
             Dim dt As System.Data.DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/RptConv/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & store)
@@ -429,6 +427,8 @@ Public Class UCItemHistory
             Dgv_Conv.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             '    End If
             'End With
+            Rpt_Print_Label = cboType.Text
+            Rpt_Print_Dgv = Dgv_Conv
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
@@ -854,6 +854,8 @@ Public Class UCItemHistory
                         '    OutQty += .Item("OutQty")
                     End With
                 Next
+                Rpt_Print_Label = "IMEI History"
+                Rpt_Print_Dgv = Dgv_IMEI
 
                 'Dgv_IMEI.Rows.Add()
                 'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(2).Value = "Total"
@@ -932,6 +934,8 @@ Public Class UCItemHistory
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
+                    Rpt_Print_Label = cboType.Text
+                    Rpt_Print_Dgv = Dgv_history
                 End If
             End With
             'MsgBox(Sq_)
@@ -1152,12 +1156,13 @@ Public Class UCItemHistory
     Public Sub SearchStkAdj()
         Try
 
-            Dim dts As String = txtSDate.Text.Replace("/", "^")
-            Dim dte As String = txtEDate.Text.Replace("/", "^")
+            Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
+
+            'Dim dts As String = txtSDate.Text.ToString("yyyy-MM-dd")
+            'Dim dte As String = txtEDate.Text.Replace("/", "^")
             Dim dt As System.Data.DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdjHistory/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & cboDoType.Text & "/" & CboSerch.Text)
-
-
             With Dgv_RptStkAdj
                 .DataSource = Nothing
                 'If ds.Tables("E").Rows().Count > 0 Then
@@ -1183,6 +1188,8 @@ Public Class UCItemHistory
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
+                    Rpt_Print_Label = cboType.Text
+                    Rpt_Print_Dgv = Dgv_history
                 End If
             End With
             'MsgBox(Sq_)

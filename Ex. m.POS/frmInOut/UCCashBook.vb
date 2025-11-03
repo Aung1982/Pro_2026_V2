@@ -1,8 +1,4 @@
-﻿Imports System.Data.Entity.Migrations
-Imports System.Data.SqlClient
-Imports Spire.Xls.Core.Spreadsheet
-
-Public Class UCCashBook
+﻿Public Class UCCashBook
     Public Shared U As UCCashBook
     'Public isLoadType As Integer
     Public Shared dt_left As DataTable = New DataTable()
@@ -158,6 +154,8 @@ Public Class UCCashBook
             Next
             AssignToRow("စုစုပေါင်း", Tp(in_c), Tp(in_b), Tp(in_t),
                               "စုစုပေါင်း", Tp(out_c), Tp(out_b), Tp(out_t), Ft11b, Ft11b, "", "")
+
+
         End If
     End Sub
     Public Sub AssignToRow(ByVal t1 As String, ByVal cash1 As String, ByVal bank1 As String, ByVal total1 As String,
@@ -213,6 +211,8 @@ Public Class UCCashBook
             Next
         End If
         LoadAll()
+        Rpt_Print_Label = "Cash Book (Today)"
+        Rpt_Print_Dgv = DgvCB
         'Catch ex As Exception
 
         'End Try
@@ -252,6 +252,8 @@ Public Class UCCashBook
             Next
         End If
         LoadAll()
+        Rpt_Print_Label = "Cash Book (" & stMonth & ")"
+        Rpt_Print_Dgv = DgvCB
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click

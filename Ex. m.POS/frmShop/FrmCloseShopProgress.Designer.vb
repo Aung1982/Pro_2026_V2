@@ -38,8 +38,9 @@ Partial Class FrmCloseShopProgress
         Me.lblProgrssStd.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblProgrssStd.Location = New System.Drawing.Point(9, 25)
         Me.lblProgrssStd.Name = "lblProgrssStd"
-        Me.lblProgrssStd.Size = New System.Drawing.Size(0, 16)
+        Me.lblProgrssStd.Size = New System.Drawing.Size(201, 16)
         Me.lblProgrssStd.TabIndex = 5
+        Me.lblProgrssStd.Text = "Closing App.  Processing....."
         '
         'ProgressBar1
         '

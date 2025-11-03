@@ -132,6 +132,8 @@ Module Global_Function
     Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
     Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF, P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return, P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
 
+    Public Rpt_Print_Label As String = ""
+    Public Rpt_Print_Dgv As DataGridView
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
         rtn = str.Trim
@@ -513,6 +515,7 @@ Module Global_Function
                 is_TaxInclude = wr(dt.Rows(0).Item("St_TaxInclude"))
                 is_SaleDueDate = wr(dt.Rows(0).Item("St_SaleDueDate"))
                 is_SaleFocUsed = wr(dt.Rows(0).Item("St_SaleFocUsed"))
+                is_PurchaseFocUsed = wr(dt.Rows(0).Item("St_PurchaseFocUsed"))
                 get_TaxPer = dt.Rows(0).Item("get_TaxPer") 'TblAppSett
                 St_AppRegDate = Date.ParseExact(dt.Rows(0).Item("IDate").ToString(), "dd/MM/yyyy", Globalization.CultureInfo.InvariantCulture)
                 'St_AppRegDate = dt.Rows(0).Item("IDate").ToString()

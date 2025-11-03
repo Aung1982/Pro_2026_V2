@@ -245,8 +245,10 @@ Public Class UCStockBalance
     '      End Try
     '  End Sub
     Public Sub StockBalance()
-        Dim dts As String = txtSDate.Text.Replace("/", "^")
-        Dim dte As String = txtEDate.Text.Replace("/", "^")
+        'Dim dts As String = txtSDate.Text.Replace("/", "^")
+        'Dim dte As String = txtEDate.Text.Replace("/", "^")
+        Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
         Dim strBlcType As String = cboBlcType.Text
         Dim strBlcSerch As String = CboBlcSerch.Text
@@ -279,64 +281,67 @@ Public Class UCStockBalance
                     .Columns(12).DataPropertyName = "ConvOut" 'Conv
                     .Columns(13).DataPropertyName = "Closing"
                     .Columns(14).DataPropertyName = "UName"
-
-                    'Dim R As DataRow = ds.Tables("E").NewRow
-                    'Dim r1 As Double = ds.Tables("E").Compute("SUM(Opening)", "")
-                    'Dim r2 As Double = ds.Tables("E").Compute("SUM(SPrice1)", "")
-                    'Dim r3 As Double = ds.Tables("E").Compute("SUM(SPrice2)", "")
-                    'Dim r4 As Double = ds.Tables("E").Compute("SUM(SPrice3)", "")
-                    'Dim r5 As Double = ds.Tables("E").Compute("SUM(SPrice4)", "")
-
-                    'R("Store") = "Total"
-                    'R("Qt") = r1
-                    'R("SPrice1") = r2
-                    'R("SPrice2") = r3
-                    'R("SPrice3") = r4
-                    'R("SPrice4") = r5
-
-                    'Dim r12 As Double = ds.Tables("E").Compute("SUM(FSPrice1)", "")
-                    'Dim r13 As Double = ds.Tables("E").Compute("SUM(FSPrice2)", "")
-                    'Dim r14 As Double = ds.Tables("E").Compute("SUM(FSPrice3)", "")
-                    'Dim r15 As Double = ds.Tables("E").Compute("SUM(FSPrice4)", "")
-                    'R("FSPrice1") = r12
-                    'R("FSPrice2") = r13
-                    'R("FSPrice3") = r14
-                    'R("FSPrice4") = r15
-                    '' End If
-
-                    'Dim ar12 As Double = ds.Tables("E").Compute("SUM(PkSale1)", "")
-                    'Dim ar13 As Double = ds.Tables("E").Compute("SUM(PkSale2)", "")
-                    'Dim ar14 As Double = ds.Tables("E").Compute("SUM(PkSale3)", "")
-                    'Dim ar15 As Double = ds.Tables("E").Compute("SUM(PkSale4)", "")
-                    'R("PkSale1") = ar12
-                    'R("PkSale2") = ar13
-                    'R("PkSale3") = ar14
-                    'R("PkSale4") = ar15
-
-                    'Dim br12 As Double = ds.Tables("E").Compute("SUM(FPkSale1)", "")
-                    'Dim br13 As Double = ds.Tables("E").Compute("SUM(FPkSale2)", "")
-                    'Dim br14 As Double = ds.Tables("E").Compute("SUM(FPkSale3)", "")
-                    'Dim br15 As Double = ds.Tables("E").Compute("SUM(FPkSale4)", "")
-                    'R("FPkSale1") = br12
-                    'R("FPkSale2") = br13
-                    'R("FPkSale3") = br14
-                    'R("FPkSale4") = br15
-
-                    'ds.Tables("E").Rows.Add(R)
                     .DataSource = dt
-                    '.DataSource = ds.Tables("E")
-
-                    '.DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    '.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                 End If
             End With
-            'MsgBox(Sq_)
+
+            Rpt_Print_Label = cboType.Text
+            Rpt_Print_Dgv = Dgv_1
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
+    'Dim R As DataRow = ds.Tables("E").NewRow
+    'Dim r1 As Double = ds.Tables("E").Compute("SUM(Opening)", "")
+    'Dim r2 As Double = ds.Tables("E").Compute("SUM(SPrice1)", "")
+    'Dim r3 As Double = ds.Tables("E").Compute("SUM(SPrice2)", "")
+    'Dim r4 As Double = ds.Tables("E").Compute("SUM(SPrice3)", "")
+    'Dim r5 As Double = ds.Tables("E").Compute("SUM(SPrice4)", "")
+
+    'R("Store") = "Total"
+    'R("Qt") = r1
+    'R("SPrice1") = r2
+    'R("SPrice2") = r3
+    'R("SPrice3") = r4
+    'R("SPrice4") = r5
+
+    'Dim r12 As Double = ds.Tables("E").Compute("SUM(FSPrice1)", "")
+    'Dim r13 As Double = ds.Tables("E").Compute("SUM(FSPrice2)", "")
+    'Dim r14 As Double = ds.Tables("E").Compute("SUM(FSPrice3)", "")
+    'Dim r15 As Double = ds.Tables("E").Compute("SUM(FSPrice4)", "")
+    'R("FSPrice1") = r12
+    'R("FSPrice2") = r13
+    'R("FSPrice3") = r14
+    'R("FSPrice4") = r15
+    '' End If
+
+    'Dim ar12 As Double = ds.Tables("E").Compute("SUM(PkSale1)", "")
+    'Dim ar13 As Double = ds.Tables("E").Compute("SUM(PkSale2)", "")
+    'Dim ar14 As Double = ds.Tables("E").Compute("SUM(PkSale3)", "")
+    'Dim ar15 As Double = ds.Tables("E").Compute("SUM(PkSale4)", "")
+    'R("PkSale1") = ar12
+    'R("PkSale2") = ar13
+    'R("PkSale3") = ar14
+    'R("PkSale4") = ar15
+
+    'Dim br12 As Double = ds.Tables("E").Compute("SUM(FPkSale1)", "")
+    'Dim br13 As Double = ds.Tables("E").Compute("SUM(FPkSale2)", "")
+    'Dim br14 As Double = ds.Tables("E").Compute("SUM(FPkSale3)", "")
+    'Dim br15 As Double = ds.Tables("E").Compute("SUM(FPkSale4)", "")
+    'R("FPkSale1") = br12
+    'R("FPkSale2") = br13
+    'R("FPkSale3") = br14
+    'R("FPkSale4") = br15
+
+    'ds.Tables("E").Rows.Add(R)
+
+    '.DataSource = ds.Tables("E")
+
+    '.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+
     Private Sub CboSerch_KeyDown(sender As Object, e As KeyEventArgs) Handles CboSerch.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
@@ -610,7 +615,9 @@ Public Class UCStockBalance
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+
+                    Rpt_Print_Label = cboType.Text
+                    Rpt_Print_Dgv = Dgv_StkAdj
                 End If
             End With
             'MsgBox(Sq_)

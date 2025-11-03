@@ -1,9 +1,4 @@
-﻿
-Imports System.Data.Entity.Migrations
-Imports System.Data.SQLite
-Imports System.Security.Cryptography
-
-Public Class UCSet_ULog
+﻿Public Class UCSet_ULog
     Public Shared U As UCSet_ULog
     Public Shared Dgv_Log As DataGridView
     Public Shared Dgv_Topup As DataGridView
@@ -86,18 +81,20 @@ Public Class UCSet_ULog
         End Select
     End Sub
 
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Action,Date,DTime,Remark,Usr from TblLog " & v1 & " Order By AID DESC"
+    'da = New SqlDataAdapter(Sq_, conn)
+    'da.Fill(ds, "E")
+
+    'Dim SDate As String = ConvertandSplit(txtSDate.Text)
+    'Dim EDate As String = ConvertandSplit(txtEDate.Text)
     Public Sub LoadLog()
         Try
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Action,Date,DTime,Remark,Usr from TblLog " & v1 & " Order By AID DESC"
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
             Dim oaction As String = "All"
-            Dim SDate As String = ConvertandSplit(txtSDate.Text)
-            Dim EDate As String = ConvertandSplit(txtEDate.Text)
+            Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
             If CboAction.Text <> "" Then oaction = CboAction.Text
-
             Dim dt As DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadLog/" & DbName & "/" & oaction & "/" & SDate & "/" & EDate & "/" & RegKey)
 
@@ -116,13 +113,15 @@ Public Class UCSet_ULog
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+
+                    Rpt_Print_Label = CboAction.Text
+                    Rpt_Print_Dgv = Dgv_Log
                 End If
             End With
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-
 
     Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
         Select Case cboSearchType.Text
@@ -138,18 +137,20 @@ Public Class UCSet_ULog
                 Dgv_Topup.Visible = False
         End Select
     End Sub
+
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID DESC) AS Row,IDate,InAmt,OutAmt,AccNo,Remark,Abt,rKey from TblTopup" &
+    '    " Where rKey = '" & RegKey & "'" & sq & " and OutAmt > 0 Order By AID DESC"
+    'da = New SqlDataAdapter(Sq_, conn)
+    'da.Fill(ds, "E")
+    'Dim SDate As String = ConvertandSplit(txtSDate.Text)
+    'Dim EDate As String = ConvertandSplit(txtEDate.Text)
+
     Public Sub LoadServerFee()
         Try
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID DESC) AS Row,IDate,InAmt,OutAmt,AccNo,Remark,Abt,rKey from TblTopup" &
-            '    " Where rKey = '" & RegKey & "'" & sq & " and OutAmt > 0 Order By AID DESC"
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-
-            Dim SDate As String = ConvertandSplit(txtSDate.Text)
-            Dim EDate As String = ConvertandSplit(txtEDate.Text)
-
+            Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
             Dim dt As DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadServerFee/" & DbName & "/" & SDate & "/" & EDate & "/" & RegKey)
@@ -165,7 +166,6 @@ Public Class UCSet_ULog
                     .Columns(4).DataPropertyName = "AccNo"
                     .Columns(5).DataPropertyName = "Abt"
                     .Columns(6).DataPropertyName = "Remark"
-
                     Dim R As DataRow = dt.NewRow
                     Dim r0 As Double = dt.Compute("SUM(InAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt)", "")
@@ -176,8 +176,6 @@ Public Class UCSet_ULog
 
                     'Dim Topup As Double = GetString_to_Double("Select (Sum(InAmt) - Sum(OutAmt)) As Blc from TblTopup Where rKey = '" & RegKey & "' Group By rKey")
                     Dim Topup As Double = GetDataFromApi("http://" & ApiUrl & "/api/Setting/Topup_Amount/" & DbName & "/" & RegKey)
-
-
                     Dim R1 As DataRow = dt.NewRow
                     R1("AccNo") = "Total"
                     R1("InAmt") = Topup
@@ -189,6 +187,8 @@ Public Class UCSet_ULog
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
                     'lblTotal.Text = Tp(r0 - r2)
+                    Rpt_Print_Label = CboAction.Text
+                    Rpt_Print_Dgv = Dgv_Topup
                 End If
             End With
         Catch ex As Exception

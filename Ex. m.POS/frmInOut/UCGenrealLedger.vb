@@ -1,8 +1,4 @@
-﻿Imports System.Data.Entity.Core.Common.CommandTrees.ExpressionBuilder
-Imports System.Data.Entity.Migrations
-Imports System.Data.SqlClient
-
-Public Class UCGenrealLedger
+﻿Public Class UCGenrealLedger
     Public Shared U As UCGenrealLedger
     Public Shared dt_ As DataTable = New DataTable()
     Public Sub New()
@@ -133,6 +129,8 @@ Public Class UCGenrealLedger
                 Next
             End If
             LoadToDgv()
+            Rpt_Print_Label = "Ledger (" & stDate & " to " & edDate & ")"
+            Rpt_Print_Dgv = DgvRow
         Catch ex As Exception
 
         End Try
@@ -152,13 +150,7 @@ Public Class UCGenrealLedger
 
 
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
-
         DataSetFrom_()
-        'pnlLoading.Visible = True
-        'dt_.Rows.Clear()
-        'DgvDetails.DataSource = Nothing
-        'DgvRow.Rows.Clear()
-        'BackgroundWorker1.RunWorkerAsync()
     End Sub
     Private Sub DgvRow_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvRow.CellContentClick
         Try

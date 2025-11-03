@@ -30,10 +30,12 @@ Partial Class UCItemOut
         Me.imgSB = New System.Windows.Forms.PictureBox()
         Me.imgItem = New System.Windows.Forms.PictureBox()
         Me.imgSH = New System.Windows.Forms.PictureBox()
+        Me.btnOption = New System.Windows.Forms.PictureBox()
         CType(Me.imgSalePrice, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgSB, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgItem, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgSH, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'lblItem
@@ -132,11 +134,25 @@ Partial Class UCItemOut
         Me.imgSH.TabIndex = 3314
         Me.imgSH.TabStop = False
         '
+        'btnOption
+        '
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOption.Enabled = False
+        Me.btnOption.Location = New System.Drawing.Point(141, 9)
+        Me.btnOption.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
+        Me.btnOption.Name = "btnOption"
+        Me.btnOption.Size = New System.Drawing.Size(45, 45)
+        Me.btnOption.TabIndex = 3332
+        Me.btnOption.TabStop = False
+        '
         'UCItemOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Controls.Add(Me.btnOption)
         Me.Controls.Add(Me.imgSalePrice)
         Me.Controls.Add(Me.lblSalePrice)
         Me.Controls.Add(Me.imgSB)
@@ -153,6 +169,7 @@ Partial Class UCItemOut
         CType(Me.imgSB, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgItem, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgSH, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -166,4 +183,5 @@ Partial Class UCItemOut
     Friend WithEvents lblSB As Label
     Friend WithEvents imgSalePrice As PictureBox
     Friend WithEvents lblSalePrice As Label
+    Friend WithEvents btnOption As PictureBox
 End Class

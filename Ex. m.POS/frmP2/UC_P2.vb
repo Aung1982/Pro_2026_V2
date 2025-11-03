@@ -1509,7 +1509,7 @@ Public Class UC_P2
         Catch ex As Exception
 
         End Try
-        Dim pre As String = "p." & LoginDate & "."
+        Dim pre As String = "p." & LoginDate.ToString("yyyy-MM-dd")
         If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
             pre = "Opening - "
         End If
@@ -1884,13 +1884,8 @@ Public Class UC_P2
                 Else
                     Total_ += .Item("Qty") * .Item("BPrice")
                     Dis_ += .Item("BDisPer")
-                    Qty_ += .Item("Qty")
                 End If
-                'If i < Dgv.Rows.Count - 1 Then Dgv.Rows(j).Cells(0).Value = j + 1
-                'Total_ += Dgv.Rows(i).Cells(3).Value * Dgv.Rows(i).Cells(4).Value
-                'Dis_ += Dgv.Rows(i).Cells(9).Value
-                'Qty_ += Dgv.Rows(i).Cells(3).Value
-                'If i < Dgv.Rows.Count - 1 Then Dgv.Rows(i).Cells(0).Value = i + 1
+                Qty_ += .Item("Qty")
             End With
         Next
         lbl_Total.Text = Tp(Total_ - Dis_)

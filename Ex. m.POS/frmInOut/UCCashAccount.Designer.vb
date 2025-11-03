@@ -541,8 +541,8 @@ Partial Class UCCashAccount
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.cboCashAccount)
-        Me.Controls.Add(Me.pnlCashAccount)
         Me.Controls.Add(Me.DgvCA)
+        Me.Controls.Add(Me.pnlCashAccount)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCCashAccount"

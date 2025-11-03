@@ -111,10 +111,10 @@ Public Class UC_POut2
         lblExRate.Text = CStr(Currency_Rate) & " Ks"
     End Sub
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-        If Sl_Type = "Draft" Then
-            FrmPDraftOption.ShowDialog()
-        Else
+        If Sl_Type = "Purchase" Then
             FrmPurchaseOption.ShowDialog()
+        Else
+            FrmRptOption.ShowDialog()
         End If
     End Sub
     Private Sub lblReprint_Click(sender As Object, e As EventArgs) Handles lblReprint.Click
@@ -126,6 +126,7 @@ Public Class UC_POut2
         InClr()
         img_Vr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         FrmDeshboard.UCFormPanel(UCPVr, FrmDeshboard.Panel_Main)
+        Sl_Type = "Voucher"
         UCPVr.LoadIni()
         btnOption.Visible = False
     End Sub

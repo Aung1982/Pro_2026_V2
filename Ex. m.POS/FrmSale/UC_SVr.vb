@@ -821,47 +821,39 @@ Public Class UC_SVr
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         FindVrNo()
     End Sub
+
+    '      Dim ad_ As String = ""
+    '      If Store <> "" Then ad_ = ad_ & " and S.Store = N'" & Store & "'"
+    '      If VrNo <> "" Then ad_ = ad_ & " and S.VNo = N'" & VrNo & "'"
+    '      If cboCustomer.Text <> "" Then ad_ = ad_ & " and S.CID = (Select Top(1) AID From TblCProfile Where CName = N'" & cboCustomer.Text & "' and rKey = '" & RegKey & "')"
+    '      Dim DName As String = "(SELECT TOP 1 p.DName  FROM TblDProfile AS p  WHERE p.AID = MAX(S.DliAID) AND p.rKey = '" & RegKey & "') as DeliName,"
+
+    '      Dim wq As String = "SELECT  ISNULL(ROUND(SUM(CASE WHEN S.isFOC = 0  THEN (S.Qty * ((S.Price + S.Tax) - S.Discount)) ELSE 0 END), 2), 0) AS Total,
+    '  CONVERT(VARCHAR,MIN(S.IDate),103)  AS IDate, CASE WHEN MAX(B.InAmt_b) > 0  THEN MAX(B.bankName)  ELSE 'CASH'  END AS bankName,MAX(C.CName) AS CName," & DName &
+    '  "MAX(S.Staff) AS Staff,MAX(S.DliAID) AS DliAID,MAX(S.isPick) AS isPick, ROW_NUMBER() OVER (ORDER BY MAX(S.AID) ASC) AS Row,
+    '  S.VNo,ROUND(SUM(S.Qty),2) AS Qty FROM TblSale AS S LEFT JOIN TblBalance AS B ON B.VNo = S.VNo AND B.rKey = '" & RegKey & "' LEFT JOIN TblCProfile AS C 
+    '  ON C.AID = (SELECT TOP 1 CID FROM TblSale AS J WHERE J.VNo = S.VNo AND J.rKey = '" & RegKey & "') AND C.rKey = '" & RegKey & "' WHERE S.IDate BETWEEN '" & dt1 & "' AND '" & dt2 & "'
+    'AND S.rKey = '" & RegKey & "'" & ad_ & "  AND S.Qty <> 0 GROUP BY S.VNo ORDER BY MAX(S.AID) ASC;"
+
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'da = New SqlDataAdapter(wq, conn)
+    'da.Fill(ds, "E")
+    'dt = ds.Tables("E")
     Private Sub FindVrNo()
-        Dim dt1 As String = txtSDate.Text
-        Dim dt2 As String = txtEDate.Text
+        'Dim dt1 As String = txtSDate.Text
+        'Dim dt2 As String = txtEDate.Text
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
-        If dt1 = "Start Date" Then
-            MsgBox("Select Start Date!")
-            Exit Sub
-        End If
-        If dt2 = "End Date" Then
-            MsgBox("Select End Date!")
-            Exit Sub
-        End If
         Dim dt As DataTable
-        '      Dim ad_ As String = ""
-        '      If Store <> "" Then ad_ = ad_ & " and S.Store = N'" & Store & "'"
-        '      If VrNo <> "" Then ad_ = ad_ & " and S.VNo = N'" & VrNo & "'"
-        '      If cboCustomer.Text <> "" Then ad_ = ad_ & " and S.CID = (Select Top(1) AID From TblCProfile Where CName = N'" & cboCustomer.Text & "' and rKey = '" & RegKey & "')"
-        '      Dim DName As String = "(SELECT TOP 1 p.DName  FROM TblDProfile AS p  WHERE p.AID = MAX(S.DliAID) AND p.rKey = '" & RegKey & "') as DeliName,"
-
-        '      Dim wq As String = "SELECT  ISNULL(ROUND(SUM(CASE WHEN S.isFOC = 0  THEN (S.Qty * ((S.Price + S.Tax) - S.Discount)) ELSE 0 END), 2), 0) AS Total,
-        '  CONVERT(VARCHAR,MIN(S.IDate),103)  AS IDate, CASE WHEN MAX(B.InAmt_b) > 0  THEN MAX(B.bankName)  ELSE 'CASH'  END AS bankName,MAX(C.CName) AS CName," & DName &
-        '  "MAX(S.Staff) AS Staff,MAX(S.DliAID) AS DliAID,MAX(S.isPick) AS isPick, ROW_NUMBER() OVER (ORDER BY MAX(S.AID) ASC) AS Row,
-        '  S.VNo,ROUND(SUM(S.Qty),2) AS Qty FROM TblSale AS S LEFT JOIN TblBalance AS B ON B.VNo = S.VNo AND B.rKey = '" & RegKey & "' LEFT JOIN TblCProfile AS C 
-        '  ON C.AID = (SELECT TOP 1 CID FROM TblSale AS J WHERE J.VNo = S.VNo AND J.rKey = '" & RegKey & "') AND C.rKey = '" & RegKey & "' WHERE S.IDate BETWEEN '" & dt1 & "' AND '" & dt2 & "'
-        'AND S.rKey = '" & RegKey & "'" & ad_ & "  AND S.Qty <> 0 GROUP BY S.VNo ORDER BY MAX(S.AID) ASC;"
-
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'da = New SqlDataAdapter(wq, conn)
-        'da.Fill(ds, "E")
-        'dt = ds.Tables("E")
-        Dim dts As String = dt1.Replace("/", "^")
-        Dim dte As String = dt2.Replace("/", "^")
+        Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd") ' dt1.Replace("/", "^")
+        Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd") ' dt2.Replace("/", "^")
 
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
         dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/FindVrNo/" & DbName & "/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte)
         With DgvVr
             .Rows.Clear()
-            '.DataSource = Nothing
             If dt.Rows().Count > 0 Then
                 For j = 0 To dt.Rows.Count - 1
                     .Rows.Add()
@@ -884,6 +876,9 @@ Public Class UC_SVr
                 Next
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+
+                Rpt_Print_Label = "အရောင်းဘောက်ချာ Find Data"
+                Rpt_Print_Dgv = DgvVr
             End If
         End With
         empty()
@@ -991,6 +986,9 @@ Public Class UC_SVr
                     lblAmount.Text = Tp((r2 + r1) - fo)
                     lblName.Text = Dgv_Refund.Rows(0).Cells(14).Value.ToString
                     lblVrNo.Text = Dgv_Refund.Rows(0).Cells(6).Value.ToString
+
+                    Rpt_Print_Label = v1
+                    Rpt_Print_Dgv = Dgv_Refund
 
                     .Columns(17).Visible = False
                     Return True
@@ -1517,6 +1515,10 @@ Public Class UC_SVr
                             End If
                         Next
                         txtDeliRemark.Enabled = True
+
+                        Rpt_Print_Label = v1
+                        Rpt_Print_Dgv = DGVDeliPick
+
                         'cboDeliCashType.Enabled = True
                         If DGVDeliPick.Rows(0).Cells(13).Value.ToString <> "" Then
                             'TblDProfile (DName
@@ -1683,51 +1685,52 @@ Public Class UC_SVr
             MsgBox(ex)
         End Try
     End Sub
+
+    'Dim ExSq As String = ""
+
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'Dim Sq_ As String = "Select IDate,VNo,CID,IDate,AID  from TblSale As S " & v1 & " and DliAID = '" & DAID & "' and isReturn <> 1"
+    'da = New SqlDataAdapter(Sq_, conn)
+    'da.Fill(ds, "E")
+    'If ds.Tables("E").Rows().Count > 0 Then
+    '    For j = 0 To ds.Tables("E").Rows.Count - 1
+
+    '        Dim AID As Integer = ds.Tables("E").Rows(j).Item("AID").ToString 'isCrdSale
+    '        ExSq = ExSq & "Update TblSale Set   DliAID = '0',DMenAID = '0',dliRmk = N'',isPick = '0',pDate = '" &
+    '                    Today.Date & "',pTime = '',DliCashType=N'',isCrdSale ='1' Where AID = '" & AID & "' and rKey = '" & RegKey & "';"
+    '    Next
+    'End If
+    'Dim VNo As String = ds.Tables("E").Rows(0).Item("VNo").ToString
+    'Dim CID As String = ds.Tables("E").Rows(0).Item("CID").ToString
+    'Dim b_Date As String = ds.Tables("E").Rows(0).Item("IDate").ToString
+
+    'If ExSq <> "" Then
+    '    'IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CuryRate, rKey, Store, Type, sTime, bankName, CashAccount, DliAID, DMenAID, DliCashType, CrdSaleAmt,
+    '    '     CrdPurchaseAmt, isCrdSale, isCrdPurchase, dueDay, InAmt_b, OutAmt_b
+    '    ExSq = ExSq & "Update TblBalance set DliAID='0',DMenAID='0',DliCashType=N'' Where IDate = '" & b_Date &
+    '                "' and VNo = N'" & VNo & "' and CAID = '" & CID & "' and rKey = '" & RegKey & "';"
+
+    '    ExSq = ExSq & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'Remove Deli',N'" &
+    '    RegAcNo & "','" & RegKey & "',N'ဘောင်ချာနံပါတ်၊ " & VNo & ", Customer ID ၊ " & CID & ", Deli ID: " & DAID & "');"
+
+    '    If CreateTBL(ExSq) Then
+    '        Try
+    '            DgvVr.Rows.Remove(DgvVr.CurrentRow)
+    '        Catch ex As Exception
+    '            DgvVr.Rows.Clear()
+    '        End Try
+    '        'DGVDeliPick.DataSource = Nothing
+    '        MsgBox("Complete!")
+    '        btnOk.Visible = False
+    '        Button3.Visible = False
+    '    Else
+    '        MsgBox("Error!")
+    '    End If
+    'End If
+    '##############
     Private Sub GetRemoveDeli(ByVal v1 As String, ByVal DAID As String)
         Try
-            'Dim ExSq As String = ""
-
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim Sq_ As String = "Select IDate,VNo,CID,IDate,AID  from TblSale As S " & v1 & " and DliAID = '" & DAID & "' and isReturn <> 1"
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-            'If ds.Tables("E").Rows().Count > 0 Then
-            '    For j = 0 To ds.Tables("E").Rows.Count - 1
-
-            '        Dim AID As Integer = ds.Tables("E").Rows(j).Item("AID").ToString 'isCrdSale
-            '        ExSq = ExSq & "Update TblSale Set   DliAID = '0',DMenAID = '0',dliRmk = N'',isPick = '0',pDate = '" &
-            '                    Today.Date & "',pTime = '',DliCashType=N'',isCrdSale ='1' Where AID = '" & AID & "' and rKey = '" & RegKey & "';"
-            '    Next
-            'End If
-            'Dim VNo As String = ds.Tables("E").Rows(0).Item("VNo").ToString
-            'Dim CID As String = ds.Tables("E").Rows(0).Item("CID").ToString
-            'Dim b_Date As String = ds.Tables("E").Rows(0).Item("IDate").ToString
-
-            'If ExSq <> "" Then
-            '    'IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CuryRate, rKey, Store, Type, sTime, bankName, CashAccount, DliAID, DMenAID, DliCashType, CrdSaleAmt,
-            '    '     CrdPurchaseAmt, isCrdSale, isCrdPurchase, dueDay, InAmt_b, OutAmt_b
-            '    ExSq = ExSq & "Update TblBalance set DliAID='0',DMenAID='0',DliCashType=N'' Where IDate = '" & b_Date &
-            '                "' and VNo = N'" & VNo & "' and CAID = '" & CID & "' and rKey = '" & RegKey & "';"
-
-            '    ExSq = ExSq & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'Remove Deli',N'" &
-            '    RegAcNo & "','" & RegKey & "',N'ဘောင်ချာနံပါတ်၊ " & VNo & ", Customer ID ၊ " & CID & ", Deli ID: " & DAID & "');"
-
-            '    If CreateTBL(ExSq) Then
-            '        Try
-            '            DgvVr.Rows.Remove(DgvVr.CurrentRow)
-            '        Catch ex As Exception
-            '            DgvVr.Rows.Clear()
-            '        End Try
-            '        'DGVDeliPick.DataSource = Nothing
-            '        MsgBox("Complete!")
-            '        btnOk.Visible = False
-            '        Button3.Visible = False
-            '    Else
-            '        MsgBox("Error!")
-            '    End If
-            'End If
-            '##############
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("DAID") = DAID
             jsonObjectnew("VNo") = v1

@@ -1,6 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Data.SQLite
-Imports System.Security.Cryptography
+﻿Imports System.Data.SQLite
 Imports Newtonsoft.Json.Linq
 
 Public Class UCPosReport
@@ -153,20 +151,20 @@ Public Class UCPosReport
 
     End Sub
     Private Sub dgv_fmt()
-        If is_TaxInclude Then
-            Dgv_Sale4.Columns(6).Visible = True
-            Dgv_Sale2.Columns(6).Visible = True
-        Else
-            Dgv_Sale4.Columns(6).Visible = False
-            Dgv_Sale2.Columns(6).Visible = False
-        End If
-        If is_SaleFocUsed Then
-            Dgv_Sale4.Columns(8).Visible = True
-            Dgv_Sale2.Columns(6).Visible = True
-        Else
-            Dgv_Sale4.Columns(8).Visible = False
-            Dgv_Sale2.Columns(6).Visible = False
-        End If
+        'If is_TaxInclude Then
+        '    Dgv_Sale4.Columns(6).Visible = True
+        '    Dgv_Sale2.Columns(6).Visible = True
+        'Else
+        '    Dgv_Sale4.Columns(6).Visible = False
+        '    Dgv_Sale2.Columns(6).Visible = False
+        'End If
+        'If is_SaleFocUsed Then
+        '    Dgv_Sale4.Columns(8).Visible = True
+        '    Dgv_Sale2.Columns(6).Visible = True
+        'Else
+        '    Dgv_Sale4.Columns(8).Visible = False
+        '    Dgv_Sale2.Columns(6).Visible = False
+        'End If
         If x_VrInPoint = True Then
             Dgv_Purchase.Columns(8).DefaultCellStyle.Format = "N2"
             Dgv_Purchase.Columns(9).DefaultCellStyle.Format = "N2"
@@ -1095,6 +1093,9 @@ Public Class UCPosReport
                     'Label2.Visible = True
                 End If
             End With
+            Rpt_Print_Label = "Expired ပစ္စည်းစာရင်း"
+            Rpt_Print_Dgv = Dgv_Expired
+
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
@@ -1183,16 +1184,12 @@ Public Class UCPosReport
         Try
             Dim dt1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim dt2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
-
             Dim Store As String = "All"
-
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim v_ As String = "All"
             If cboSearch.Text <> "" Then v_ = cboSearch.Text
-
             Dim dotype As String = "All"
             If cboDoType.Text <> "" Then dotype = cboDoType.Text
-
             Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & DbName & "/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
             With Dgv_Purchase
                 .DataSource = Nothing
@@ -1234,22 +1231,35 @@ Public Class UCPosReport
                     Dim r1 As Double = dt.Compute("SUM(Qty)", "")
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim dis As Double = dt.Compute("SUM(DisTotal)", "")
-                    R("Catg") = "Total"
-                    R("Qty") = r1
-                    R("Total") = r2
-                    R("DisTotal") = dis
 
+                    Dim fo As Double = dt.Compute("SUM(FOC)", "")
+                    Dim fo_f As Double = dt.Compute("SUM(FOC_f)", "")
+                    R("Store") = "#FOC ks " & fo
+                    R("SName") = "#FOC $ " & fo_f
+
+                    R("Catg") = "Total (-FOC)"
+                    R("Qty") = r1
+                    R("Total") = r2 - fo
+                    R("DisTotal") = dis
                     Dim r3 As Double = dt.Compute("SUM(FTotal)", "")
-                    R("FTotal") = r3
+                    R("FTotal") = r3 - fo_f
+
                     dt.Rows.Add(R)
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    lblTotal.Text = Tp(CStr(r2))
-                    lblBalanceC.Text = Tp(CStr(r3))
+                    lblTotal.Text = Tp(CStr(r2 - fo))
+                    lblBalanceC.Text = Tp(CStr(r3 - fo_f))
                 End If
             End With
+            Rpt_Print_Label = "အဝယ်စာရင်း"
+            Rpt_Print_Dgv = Dgv_Purchase
+            'Rpt_Print_Dgv.Columns.Clear()
+            'For Each col As DataGridViewColumn In Dgv_Purchase.Columns
+            '    Rpt_Print_Dgv.Columns.Add(DirectCast(col.Clone(), DataGridViewColumn))
+            'Next
+
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
@@ -1414,17 +1424,7 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-
-
-            'Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
-
-            'Dim dt As DataTable = sp_ReportSaleByItem_dt(d1, d2, para, vlue, Sq)
-
             Dim Store As String = "All"
-
             If cboStore.Text <> "" Then Store = cboStore.Text
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
@@ -1468,30 +1468,26 @@ Public Class UCPosReport
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     lblBalanceC.Visible = False
                     lblCury.Visible = False
-                    lblTotal.Text = Tp(CStr(r2))
-
+                    lblTotal.Text = Tp(CStr(r2 - fo))
                 End If
             End With
+            Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSType.Text & ")"
+            Rpt_Print_Dgv = Dgv_Sale
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-
     Public Sub ReportSell_ByItem_FocTax_Dis(ByVal para As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dim Sq As String = ""
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
             'End If
-
             Dim Store As String = "All"
-
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_FocDisTax_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & Store & "/" & RegKey)
-
-
             'Dim dt As DataTable = sp_ReportSaleByItem_FocDisTax_dt(d1, d2, Sq, para)
             With DGV_SaleTaxDisTax
                 .DataSource = Nothing
@@ -1519,16 +1515,17 @@ Public Class UCPosReport
                     lblBalanceC.Visible = False
                     lblCury.Visible = False
                     lblTotal.Text = Tp(CStr(r2))
-
                 End If
             End With
+            Rpt_Print_Label = "အရောင်းစာရင်း (" & cboDoType.Text & ")"
+            Rpt_Print_Dgv = DGV_SaleTaxDisTax
+
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-
     Public Sub ReportSell_BSelItm(ByVal d1 As String, ByVal d2 As String, ByVal Ord As String, ByVal pPrice As Integer)
         Try
             ' "FIFO","Last Price""Average"
@@ -1592,13 +1589,14 @@ Public Class UCPosReport
                     'lblTotal.Text = CStr(r2)
                 End If
             End With
+            Rpt_Print_Label = "အရောင်းစာရင်း (" & cboDoType.Text & ")"
+            Rpt_Print_Dgv = Dgv_SaleBSelling
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-
     Public Sub ReportSell_ByVoucher(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
             '            Dim n_ As String = "SELECT    ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,ISNULL(J.CName, '') AS CName,
@@ -1679,6 +1677,8 @@ Public Class UCPosReport
                     End Select
                 End If
             End With
+            Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSType.Text & ")"
+            Rpt_Print_Dgv = Dgv_Sale2
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
@@ -1705,8 +1705,6 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
             'End If
-
-
             Dim Store As String = "All"
 
             If cboStore.Text <> "" Then Store = cboStore.Text
@@ -1780,13 +1778,14 @@ Public Class UCPosReport
                     End Select
                 End If
             End With
+            Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSType.Text & ")"
+            Rpt_Print_Dgv = Dgv_Sale2
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-
     Public Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
             'Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
@@ -1879,13 +1878,14 @@ Public Class UCPosReport
                     'Label2.Visible = False
                 End If
             End With
+            Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSType.Text & ")"
+            Rpt_Print_Dgv = Dgv_Sale4
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-
     Public Sub ReportSell_ByDelivery(ByVal d1 As String, ByVal d2 As String)
         Try
 
@@ -1993,13 +1993,15 @@ Public Class UCPosReport
                     lblTotal.Text = Tp(CStr(netTotal))
                 End If
             End With
-
+            Rpt_Print_Label = "အရောင်းစာရင်း (Delivery)"
+            Rpt_Print_Dgv = Dgv_Deli
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
+
     Private Sub CboDeliDoType_DropDownClosed(sender As Object, e As EventArgs) Handles CboDeliDoType.DropDownClosed
         Select Case CboDeliDoType.Text
             Case "Deli Name"
@@ -2409,6 +2411,8 @@ Public Class UCPosReport
                     End If
                 End If
             End With
+            Rpt_Print_Label = "လက်ကျန်ပစ္စည်းစာရင်း"
+            Rpt_Print_Dgv = Dgv_Stock
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
@@ -2493,10 +2497,6 @@ Public Class UCPosReport
                 Edt = txtEDate.Value.ToString("yyyy-MM-dd")
         End Select
 
-        'If cboSType.Text = "" Then
-        '    MsgBox("အချက်အလက်ပြည့်စုံစွာထည့်ပါ")
-        '    Exit Sub
-        'End If
         Select Case cboRptType.Text
             Case "Refund စာရင်း"
                 If P_Rpt_Refund = 0 Then
@@ -2615,6 +2615,8 @@ Public Class UCPosReport
                     'lblTotal.Text = Tp(CStr(r2))
                 End If
             End With
+            Rpt_Print_Label = cboRptType.Text
+            Rpt_Print_Dgv = Dgv_Tranfer
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
@@ -2636,74 +2638,74 @@ Public Class UCPosReport
         '            (Qty * FifoPrice) As Total,FifoPrice,Remark,U_Std,pQty,AID,ISNULL(ExpDate,'') As ExpDate From TblUsgDmg Where U_Std = " & t & " and rKey = '" & RegKey & "'" & Sq & getOtherFilter() &
         '            " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
         'Try 'FifoPrice,PPriceLP,PPrice
-        Dim dt As DataTable
-        '    Dim da As SqlDataAdapter
-        '    Dim ds As New DataSet
-        '    da = New SqlDataAdapter(Sq_, conn)
-        '    da.Fill(ds, "E")
-        '    dt = ds.Tables("E")
-        Dim St As String = "All"
-        Dim Search As String = "All"
-        Dim DoType As String = "All"
-        Dim RptType As String = "All"
+        Try
+            Dim dt As DataTable
+            '    Dim da As SqlDataAdapter
+            '    Dim ds As New DataSet
+            '    da = New SqlDataAdapter(Sq_, conn)
+            '    da.Fill(ds, "E")
+            '    dt = ds.Tables("E")
+            Dim St As String = "All"
+            Dim Search As String = "All"
+            Dim DoType As String = "All"
+            Dim RptType As String = "All"
 
-        If cboStore.Text <> "" Then
-            St = cboStore.Text
-        End If
-        If cboSearch.Text <> "" Then
-            Search = cboSearch.Text
-        End If
-        If cboDoType.Text <> "" Then
-            DoType = cboDoType.Text
-        End If
-        If cboRptType.Text <> "" Then
-            RptType = cboRptType.Text
-        End If
-
-
-        dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/GetDmgOrUsaged/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
-        With Dgv_DmgUsed
-            .DataSource = Nothing
-            If dt.Rows().Count > 0 Then
-                .AutoGenerateColumns = False
-                .ColumnCount = 14
-                .Columns(0).DataPropertyName = "Row"
-                .Columns(1).DataPropertyName = "IDate"
-                .Columns(2).DataPropertyName = "Barcode"
-                .Columns(3).DataPropertyName = "StockName"
-                .Columns(4).DataPropertyName = "Catg"
-                .Columns(5).DataPropertyName = "dQty"
-                .Columns(6).DataPropertyName = "FifoPrice"
-                .Columns(7).DataPropertyName = "Total"
-                .Columns(8).DataPropertyName = "Store"
-                .Columns(9).DataPropertyName = "Remark"
-                .Columns(10).DataPropertyName = "U_Std"
-                .Columns(11).DataPropertyName = "pQty"
-                .Columns(12).DataPropertyName = "AID"
-                .Columns(13).DataPropertyName = "ExpDate"
-                Dim R As DataRow = dt.NewRow
-                Dim r2 As Double = dt.Compute("SUM(Total)", "")
-                R("Catg") = "Total"
-                R("Total") = r2
-                dt.Rows.Add(R)
-                .DataSource = dt
-                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                lblBalanceC.Visible = False
-                lblCury.Visible = False
-                lblTotal.Text = Tp(CStr(r2))
+            If cboStore.Text <> "" Then
+                St = cboStore.Text
             End If
-        End With
+            If cboSearch.Text <> "" Then
+                Search = cboSearch.Text
+            End If
+            If cboDoType.Text <> "" Then
+                DoType = cboDoType.Text
+            End If
+            If cboRptType.Text <> "" Then
+                RptType = cboRptType.Text
+            End If
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/GetDmgOrUsaged/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
+            With Dgv_DmgUsed
+                .DataSource = Nothing
+                If dt.Rows().Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 14
+                    .Columns(0).DataPropertyName = "Row"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "Barcode"
+                    .Columns(3).DataPropertyName = "StockName"
+                    .Columns(4).DataPropertyName = "Catg"
+                    .Columns(5).DataPropertyName = "dQty"
+                    .Columns(6).DataPropertyName = "FifoPrice"
+                    .Columns(7).DataPropertyName = "Total"
+                    .Columns(8).DataPropertyName = "Store"
+                    .Columns(9).DataPropertyName = "Remark"
+                    .Columns(10).DataPropertyName = "U_Std"
+                    .Columns(11).DataPropertyName = "pQty"
+                    .Columns(12).DataPropertyName = "AID"
+                    .Columns(13).DataPropertyName = "ExpDate"
+                    Dim R As DataRow = dt.NewRow
+                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
+                    R("Catg") = "Total"
+                    R("Total") = r2
+                    dt.Rows.Add(R)
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    lblBalanceC.Visible = False
+                    lblCury.Visible = False
+                    lblTotal.Text = Tp(CStr(r2))
+                End If
+            End With
+            Rpt_Print_Label = cboRptType.Text
+            Rpt_Print_Dgv = Dgv_DmgUsed
+            Me.Cursor = Cursors.Arrow
+        Catch Ex As Exception
+            MsgBox("Error: " & Ex.Message)
         Me.Cursor = Cursors.Arrow
-        'Catch ex As Exception
-        '    MsgBox("Error: " & ex.Message)
-        '    Me.Cursor = Cursors.Arrow
-        'End Try
+        End Try
         cboDate.SelectedIndex = 0
 
     End Sub
-
     Private Sub getRefund(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
         Dim St As String = "All"
@@ -2726,11 +2728,8 @@ Public Class UCPosReport
         ' If cboStore.Text <> "" Then
         '     Sq = Sq & " and Store = N'" & cboStore.Text & "'"
         ' End If
-
         ' Dim Sq_ As String = "Select VNo,Catg,Barcode,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,RQty,(RQty * (Price - Discount + Tax)) as Total,Remark" &
         '",Price from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order by AID"
-
-
         Try
             Dim dt As DataTable
             'Dim da As SqlDataAdapter
@@ -2771,6 +2770,8 @@ Public Class UCPosReport
                     lblTotal.Text = Tp(CStr(r2))
                 End If
             End With
+            Rpt_Print_Label = cboRptType.Text
+            Rpt_Print_Dgv = Dgv_Refund
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
@@ -2810,8 +2811,6 @@ Public Class UCPosReport
 
         'Dim Sq_ As String = "Select Catg,UName,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,RQty,rRemark" & c & b & d
         'Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
-
-
         Try
             Dim dt As DataTable
             'Dim da As SqlDataAdapter
@@ -2853,6 +2852,8 @@ Public Class UCPosReport
                     lblTotal.Text = Tp(CStr(r2))
                 End If
             End With
+            Rpt_Print_Label = cboRptType.Text
+            Rpt_Print_Dgv = Dgv_Return
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)

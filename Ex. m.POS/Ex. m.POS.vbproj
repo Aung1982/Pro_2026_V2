@@ -528,6 +528,12 @@
     <Compile Include="frmReport\frmCF_Inflow.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmReport\frmRptPrintRowSetting.Designer.vb">
+      <DependentUpon>frmRptPrintRowSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\frmRptPrintRowSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\UCPosReport.Designer.vb">
       <DependentUpon>UCPosReport.vb</DependentUpon>
     </Compile>
@@ -634,12 +640,6 @@
       <DependentUpon>FrmChangeStaffGetName.vb</DependentUpon>
     </Compile>
     <Compile Include="frmP2\FrmChangeStaffGetName.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmP2\FrmPDraftOption.Designer.vb">
-      <DependentUpon>FrmPDraftOption.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmP2\FrmPDraftOption.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmP2\FrmPQtyBySQty.Designer.vb">
@@ -766,12 +766,6 @@
       <DependentUpon>FrmCustomerList.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmCustomerList.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmSale\FrmDraftOption.Designer.vb">
-      <DependentUpon>FrmDraftOption.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\FrmDraftOption.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmSaleDiscount.Designer.vb">
@@ -1390,6 +1384,9 @@
     <EmbeddedResource Include="frmReport\frmCF_Inflow.resx">
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\frmRptPrintRowSetting.resx">
+      <DependentUpon>frmRptPrintRowSetting.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmReport\UCPosReport.resx">
       <DependentUpon>UCPosReport.vb</DependentUpon>
     </EmbeddedResource>
@@ -1443,9 +1440,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmChangeStaffGetName.resx">
       <DependentUpon>FrmChangeStaffGetName.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmP2\FrmPDraftOption.resx">
-      <DependentUpon>FrmPDraftOption.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmPQtyBySQty.resx">
       <DependentUpon>FrmPQtyBySQty.vb</DependentUpon>
@@ -1512,9 +1506,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmCustomerList.resx">
       <DependentUpon>FrmCustomerList.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\FrmDraftOption.resx">
-      <DependentUpon>FrmDraftOption.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSaleDiscount.resx">
       <DependentUpon>FrmSaleDiscount.vb</DependentUpon>
