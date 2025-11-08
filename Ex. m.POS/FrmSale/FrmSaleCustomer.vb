@@ -217,6 +217,17 @@ Public Class FrmSaleCustomer
         Lbl_P(8) = Vr_Footer_Crd_TotalRem '= "စုစုပေါင်းကျန်ငွေ" & Fr_Ft
         Lbl_P(9) = ""
 
+        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+        VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tp(UCSale.Sale_SubTotal_ + UCSale.Sale_Foc_), False))
+        If Tp(D_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(D_Amt), False))
+        If Tp(UCSale.Sale_Foc_) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(UCSale.Sale_Foc_), False))
+        If Tp(UCSale.Sale_Tax_) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Tax, Tp(UCSale.Sale_Tax_), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(TotalAmt), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Cash, Tp(PayAmt_), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_NowRem, Tp(RemainAmt), False))
+        If Tp(Prv_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Rem, Tp(Prv_Amt), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_TotalRem, Tp(TotalRemain), False))
+
         Dim PrvShow As String = ""
         If chkPrvAmt.Checked = True And Prv_Amt > 0 Then
             PrvShow = Tpc(Prv_Amt)
@@ -242,7 +253,7 @@ Public Class FrmSaleCustomer
         V_lbl(2) = txtPhNo.Text 'Ph No.
         V_lbl(3) = "" ' UCSale.U.GetVrNo ' txtVNo.Text
         V_lbl(4) = LoginDate & ": " & TimeOfDay()
-        V_lbl(5) = LoginUser ' UCSaleSetting.tx_Cashier.Text
+        V_lbl(5) = Selected_SalePerson ' LoginUser ' UCSaleSetting.tx_Cashier.Text
         V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
         V_lbl(7) = ""
         V_lbl(8) = ""

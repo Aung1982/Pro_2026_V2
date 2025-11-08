@@ -736,6 +736,7 @@ Public Class UCPosReport
         SaleRptType()
         pnlDeli.Visible = False
         cboSearch.Visible = True
+        cboSearch.DataSource = Nothing
         If cboRptType.Text = "အရောင်းစာရင်း" Then
             cboSType.Visible = True
         Else
@@ -1582,7 +1583,7 @@ Public Class UCPosReport
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
                     'lblTotalQty.Text = CStr(r1)
                     'lblTotalQty.Visible = False
                     'Label2.Visible = False

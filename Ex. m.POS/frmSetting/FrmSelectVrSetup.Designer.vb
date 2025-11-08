@@ -33,20 +33,20 @@ Partial Class FrmSelectVrSetup
         Me.Label14 = New System.Windows.Forms.Label()
         Me.chkPrinterMiddle = New System.Windows.Forms.CheckBox()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.Label9 = New System.Windows.Forms.Label()
         Me.chkPrinterLeft = New System.Windows.Forms.CheckBox()
+        Me.txtLMergin = New System.Windows.Forms.TextBox()
+        Me.chkA45Sign = New System.Windows.Forms.CheckBox()
+        Me.chkA45Line = New System.Windows.Forms.CheckBox()
         Me.ChkPrintPrv = New System.Windows.Forms.CheckBox()
         Me.ChkVrMyanmar = New System.Windows.Forms.CheckBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtCopy = New System.Windows.Forms.TextBox()
-        Me.ChkVrInRemark = New System.Windows.Forms.CheckBox()
         Me.chkDisInVr = New System.Windows.Forms.CheckBox()
-        Me.ChkVrInChange = New System.Windows.Forms.CheckBox()
-        Me.chkA45Sign = New System.Windows.Forms.CheckBox()
-        Me.chkA45Line = New System.Windows.Forms.CheckBox()
         Me.chkSlip3InNo = New System.Windows.Forms.CheckBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.txtLMergin = New System.Windows.Forms.TextBox()
         Me.ChkVrInPoint = New System.Windows.Forms.CheckBox()
+        Me.ChkVrInChange = New System.Windows.Forms.CheckBox()
+        Me.ChkVrInUnitPrice = New System.Windows.Forms.CheckBox()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         Me.SuspendLayout()
@@ -59,7 +59,7 @@ Partial Class FrmSelectVrSetup
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(255, 612)
+        Me.Button4.Location = New System.Drawing.Point(261, 625)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(99, 35)
         Me.Button4.TabIndex = 46
@@ -173,6 +173,18 @@ Partial Class FrmSelectVrSetup
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "For Vr. A5"
         '
+        'Label9
+        '
+        Me.Label9.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label9.Location = New System.Drawing.Point(215, 62)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(83, 26)
+        Me.Label9.TabIndex = 3499
+        Me.Label9.Text = "Left mergin"
+        '
         'chkPrinterLeft
         '
         Me.chkPrinterLeft.AutoSize = True
@@ -185,89 +197,15 @@ Partial Class FrmSelectVrSetup
         Me.chkPrinterLeft.Text = "ဘေးဆွဲ (eg. Epson)"
         Me.chkPrinterLeft.UseVisualStyleBackColor = True
         '
-        'ChkPrintPrv
+        'txtLMergin
         '
-        Me.ChkPrintPrv.AutoSize = True
-        Me.ChkPrintPrv.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkPrintPrv.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkPrintPrv.Location = New System.Drawing.Point(12, 565)
-        Me.ChkPrintPrv.Name = "ChkPrintPrv"
-        Me.ChkPrintPrv.Size = New System.Drawing.Size(116, 30)
-        Me.ChkPrintPrv.TabIndex = 50
-        Me.ChkPrintPrv.Text = "Print Preview"
-        Me.ChkPrintPrv.UseVisualStyleBackColor = True
-        '
-        'ChkVrMyanmar
-        '
-        Me.ChkVrMyanmar.AutoSize = True
-        Me.ChkVrMyanmar.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkVrMyanmar.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrMyanmar.Location = New System.Drawing.Point(12, 341)
-        Me.ChkVrMyanmar.Name = "ChkVrMyanmar"
-        Me.ChkVrMyanmar.Size = New System.Drawing.Size(219, 30)
-        Me.ChkVrMyanmar.TabIndex = 51
-        Me.ChkVrMyanmar.Text = "ဘောက်ချာတွင် မြန်မာလိုပေါ်ရန်"
-        Me.ChkVrMyanmar.UseVisualStyleBackColor = True
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(222, 565)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(79, 26)
-        Me.Label1.TabIndex = 52
-        Me.Label1.Text = "Print Copy"
-        '
-        'txtCopy
-        '
-        Me.txtCopy.BackColor = System.Drawing.Color.White
-        Me.txtCopy.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtCopy.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCopy.Location = New System.Drawing.Point(311, 562)
-        Me.txtCopy.Name = "txtCopy"
-        Me.txtCopy.Size = New System.Drawing.Size(43, 33)
-        Me.txtCopy.TabIndex = 53
-        Me.txtCopy.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'ChkVrInRemark
-        '
-        Me.ChkVrInRemark.AutoSize = True
-        Me.ChkVrInRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.ChkVrInRemark.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrInRemark.Location = New System.Drawing.Point(12, 490)
-        Me.ChkVrInRemark.Name = "ChkVrInRemark"
-        Me.ChkVrInRemark.Size = New System.Drawing.Size(292, 30)
-        Me.ChkVrInRemark.TabIndex = 3496
-        Me.ChkVrInRemark.Text = "3in ဘောက်ချာတွင် deli မှတ်ချက်ဖေါ်ပြမည်။"
-        Me.ChkVrInRemark.UseVisualStyleBackColor = True
-        '
-        'chkDisInVr
-        '
-        Me.chkDisInVr.AutoSize = True
-        Me.chkDisInVr.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.chkDisInVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkDisInVr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDisInVr.Location = New System.Drawing.Point(12, 416)
-        Me.chkDisInVr.Name = "chkDisInVr"
-        Me.chkDisInVr.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.chkDisInVr.Size = New System.Drawing.Size(215, 30)
-        Me.chkDisInVr.TabIndex = 3495
-        Me.chkDisInVr.Text = "A4,A5 တွင် လျော့ငွေ ထည့်မည်။"
-        Me.chkDisInVr.UseVisualStyleBackColor = True
-        '
-        'ChkVrInChange
-        '
-        Me.ChkVrInChange.AutoSize = True
-        Me.ChkVrInChange.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkVrInChange.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrInChange.Location = New System.Drawing.Point(12, 453)
-        Me.ChkVrInChange.Name = "ChkVrInChange"
-        Me.ChkVrInChange.Size = New System.Drawing.Size(203, 30)
-        Me.ChkVrInChange.TabIndex = 3493
-        Me.ChkVrInChange.Text = "ပေးငွေနှင့် အမ်းငွေဖေါ်ပြမည်။"
-        Me.ChkVrInChange.UseVisualStyleBackColor = True
+        Me.txtLMergin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtLMergin.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtLMergin.ForeColor = System.Drawing.Color.Black
+        Me.txtLMergin.Location = New System.Drawing.Point(304, 55)
+        Me.txtLMergin.Name = "txtLMergin"
+        Me.txtLMergin.Size = New System.Drawing.Size(43, 33)
+        Me.txtLMergin.TabIndex = 3498
         '
         'chkA45Sign
         '
@@ -293,63 +231,125 @@ Partial Class FrmSelectVrSetup
         Me.chkA45Line.Text = "မျဉ်းကြောင်းမထည့်ပါ"
         Me.chkA45Line.UseVisualStyleBackColor = True
         '
+        'ChkPrintPrv
+        '
+        Me.ChkPrintPrv.AutoSize = True
+        Me.ChkPrintPrv.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkPrintPrv.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.ChkPrintPrv.Location = New System.Drawing.Point(12, 569)
+        Me.ChkPrintPrv.Name = "ChkPrintPrv"
+        Me.ChkPrintPrv.Size = New System.Drawing.Size(116, 30)
+        Me.ChkPrintPrv.TabIndex = 50
+        Me.ChkPrintPrv.Text = "Print Preview"
+        Me.ChkPrintPrv.UseVisualStyleBackColor = True
+        '
+        'ChkVrMyanmar
+        '
+        Me.ChkVrMyanmar.AutoSize = True
+        Me.ChkVrMyanmar.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkVrMyanmar.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.ChkVrMyanmar.Location = New System.Drawing.Point(12, 341)
+        Me.ChkVrMyanmar.Name = "ChkVrMyanmar"
+        Me.ChkVrMyanmar.Size = New System.Drawing.Size(219, 30)
+        Me.ChkVrMyanmar.TabIndex = 51
+        Me.ChkVrMyanmar.Text = "ဘောက်ချာတွင် မြန်မာလိုပေါ်ရန်"
+        Me.ChkVrMyanmar.UseVisualStyleBackColor = True
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(222, 589)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(79, 26)
+        Me.Label1.TabIndex = 52
+        Me.Label1.Text = "Print Copy"
+        '
+        'txtCopy
+        '
+        Me.txtCopy.BackColor = System.Drawing.Color.White
+        Me.txtCopy.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtCopy.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCopy.Location = New System.Drawing.Point(311, 586)
+        Me.txtCopy.Name = "txtCopy"
+        Me.txtCopy.Size = New System.Drawing.Size(43, 33)
+        Me.txtCopy.TabIndex = 53
+        Me.txtCopy.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'chkDisInVr
+        '
+        Me.chkDisInVr.AutoSize = True
+        Me.chkDisInVr.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.chkDisInVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkDisInVr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.chkDisInVr.Location = New System.Drawing.Point(12, 417)
+        Me.chkDisInVr.Name = "chkDisInVr"
+        Me.chkDisInVr.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.chkDisInVr.Size = New System.Drawing.Size(215, 30)
+        Me.chkDisInVr.TabIndex = 3495
+        Me.chkDisInVr.Text = "A4,A5 တွင် လျော့ငွေ ထည့်မည်။"
+        Me.chkDisInVr.UseVisualStyleBackColor = True
+        '
         'chkSlip3InNo
         '
         Me.chkSlip3InNo.AutoSize = True
         Me.chkSlip3InNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSlip3InNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkSlip3InNo.Location = New System.Drawing.Point(12, 528)
+        Me.chkSlip3InNo.Location = New System.Drawing.Point(12, 493)
         Me.chkSlip3InNo.Name = "chkSlip3InNo"
         Me.chkSlip3InNo.Size = New System.Drawing.Size(227, 30)
         Me.chkSlip3InNo.TabIndex = 3497
         Me.chkSlip3InNo.Text = "3in Slip တွင် နံပါတ်စဉ်ထည့်မည်။"
         Me.chkSlip3InNo.UseVisualStyleBackColor = True
         '
-        'Label9
-        '
-        Me.Label9.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(215, 62)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(83, 26)
-        Me.Label9.TabIndex = 3499
-        Me.Label9.Text = "Left mergin"
-        '
-        'txtLMergin
-        '
-        Me.txtLMergin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtLMergin.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtLMergin.ForeColor = System.Drawing.Color.Black
-        Me.txtLMergin.Location = New System.Drawing.Point(304, 55)
-        Me.txtLMergin.Name = "txtLMergin"
-        Me.txtLMergin.Size = New System.Drawing.Size(43, 33)
-        Me.txtLMergin.TabIndex = 3498
-        '
         'ChkVrInPoint
         '
         Me.ChkVrInPoint.AutoSize = True
         Me.ChkVrInPoint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkVrInPoint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrInPoint.Location = New System.Drawing.Point(12, 378)
+        Me.ChkVrInPoint.Location = New System.Drawing.Point(12, 379)
         Me.ChkVrInPoint.Name = "ChkVrInPoint"
         Me.ChkVrInPoint.Size = New System.Drawing.Size(247, 30)
         Me.ChkVrInPoint.TabIndex = 3498
         Me.ChkVrInPoint.Text = "ငွေများကို ဒသမနှစ်လုံးထိ ဖေါ်ပြမည်။"
         Me.ChkVrInPoint.UseVisualStyleBackColor = True
         '
+        'ChkVrInChange
+        '
+        Me.ChkVrInChange.AutoSize = True
+        Me.ChkVrInChange.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkVrInChange.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.ChkVrInChange.Location = New System.Drawing.Point(12, 531)
+        Me.ChkVrInChange.Name = "ChkVrInChange"
+        Me.ChkVrInChange.Size = New System.Drawing.Size(297, 30)
+        Me.ChkVrInChange.TabIndex = 3499
+        Me.ChkVrInChange.Text = "ဘောက်ချာတွင် ပေးငွေနှင့် အမ်းငွေဖေါ်ပြမည်။"
+        Me.ChkVrInChange.UseVisualStyleBackColor = True
+        '
+        'ChkVrInUnitPrice
+        '
+        Me.ChkVrInUnitPrice.AutoSize = True
+        Me.ChkVrInUnitPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkVrInUnitPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.ChkVrInUnitPrice.Location = New System.Drawing.Point(12, 455)
+        Me.ChkVrInUnitPrice.Name = "ChkVrInUnitPrice"
+        Me.ChkVrInUnitPrice.Size = New System.Drawing.Size(289, 30)
+        Me.ChkVrInUnitPrice.TabIndex = 3500
+        Me.ChkVrInUnitPrice.Text = "ဘောက်ချာတွင် ဈေး (ကိုက် ဈေး) ဖြုတ်မည်။"
+        Me.ChkVrInUnitPrice.UseVisualStyleBackColor = True
+        '
         'FrmSelectVrSetup
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(367, 650)
+        Me.ClientSize = New System.Drawing.Size(367, 663)
+        Me.Controls.Add(Me.ChkVrInUnitPrice)
+        Me.Controls.Add(Me.ChkVrInChange)
         Me.Controls.Add(Me.ChkVrInPoint)
         Me.Controls.Add(Me.chkSlip3InNo)
-        Me.Controls.Add(Me.ChkVrInRemark)
         Me.Controls.Add(Me.chkDisInVr)
-        Me.Controls.Add(Me.ChkVrInChange)
         Me.Controls.Add(Me.txtCopy)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.ChkVrMyanmar)
@@ -391,13 +391,13 @@ Partial Class FrmSelectVrSetup
     Friend WithEvents txtCopy As TextBox
     Friend WithEvents CboPVrStyle As ComboBox
     Friend WithEvents Label3 As Label
-    Friend WithEvents ChkVrInRemark As CheckBox
     Friend WithEvents chkDisInVr As CheckBox
-    Friend WithEvents ChkVrInChange As CheckBox
     Friend WithEvents chkA45Sign As CheckBox
     Friend WithEvents chkA45Line As CheckBox
     Friend WithEvents Label9 As Label
     Friend WithEvents txtLMergin As TextBox
     Friend WithEvents chkSlip3InNo As CheckBox
     Friend WithEvents ChkVrInPoint As CheckBox
+    Friend WithEvents ChkVrInChange As CheckBox
+    Friend WithEvents ChkVrInUnitPrice As CheckBox
 End Class

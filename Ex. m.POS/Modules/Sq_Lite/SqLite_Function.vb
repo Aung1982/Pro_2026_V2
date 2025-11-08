@@ -72,11 +72,12 @@ Module SqLite_Function
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R_ As DataRow = ds.Tables("A").NewRow
         R_("Store") = ""
         ds.Tables("A").Rows.InsertAt(R_, 0)
         Store_TableForTransfer = ds.Tables("A")
+        'Store_TableForTransfer.Rows.Remove()
     End Sub
     Public Sub AllStoreLoad()
         If Store_AccLogin = "" Then

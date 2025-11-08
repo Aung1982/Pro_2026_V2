@@ -307,7 +307,6 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         x_ComPort = 8
         x_BuadRate = 9600
 
-
         x_cPort = "COM8"
         x_PrinterName = ""
         x_A5Middle = 1
@@ -331,6 +330,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         x_VrPrtCopy = 1
         x_SlipAllign = "R"
         ChatCount = 0
+        'x_VrInDeliRmk = 1
     End Sub
     Public Sub CreateConfig()
         If Chk_Db_Off("SELECT  AID FROM TblConfig Limit 1") = False Then
@@ -398,7 +398,11 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                                    "Insert Into TblConfig (Title,Valx) values ('SaleChkPrice','1');" &
                                     "Insert Into TblConfig (Title,Valx) values ('ShpName','" & x_ShpName & "');" &
                                        "Insert Into TblConfig (Title,Valx) values ('NotiCount','" & ChatCount & "');" &
-                                          "Insert Into TblConfig (Title,Valx) values ('ApiLink','');"
+                                          "Insert Into TblConfig (Title,Valx) values ('ApiLink','');" &
+                                             "Insert Into TblConfig (Title,Valx) values ('x_VrInDeliRmk','0');" &
+                                              "Insert Into TblConfig (Title,Valx) values ('x_VrInUnitPrice','0');" &
+                                               "Insert Into TblConfig (Title,Valx) values ('x_VrInDis','0');"
+                'x_VrInUnitPrice,x_VrInDis,
                 '    ChatCount = IniFileConfig.GetSection("CONFIG").GetKey("NotiCount").Value
                 'x_VrIn3inRemark,x_A5LineHide,x_A5SignHide,x_3inSlipinNo,
                 If CreateTBL_Off(q_) Then
@@ -412,7 +416,6 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         '"sf_additionalfile", sf_additionalfileNew)
     End Sub
     Public Function ConfigUpdate() As Boolean
-
         Dim q_ As String = "Update TblConfig Set  Valx = '" & bC_NumRwBcode & "' where Title = 'bC_NumRwBcode';" &
                    "Update TblConfig Set  Valx = '" & bC_LblPWidth & "' where Title = 'bC_LblPWidth';" &
                        "Update TblConfig Set  Valx = '" & bC_bWidth & "' where Title = 'bC_bWidth';" &
@@ -422,7 +425,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                                          "Update TblConfig Set  Valx = '" & bC_hMrgn & "' where Title = 'bC_hMrgn';" &
                                            "Update TblConfig Set  Valx = '" & bC_vMrgn & "' where Title = 'bC_vMrgn';" &
                                                "Update TblConfig Set  Valx = '" & bT_bWidth & "' where Title = 'bT_bWidth';" &
-                                                       "Update TblConfig Set  Valx = '" & bT_MxBc & "' where Title = 'bT_MxBc';" &
+                                                    "Update TblConfig Set  Valx = '" & bT_MxBc & "' where Title = 'bT_MxBc';" &
                                         "Update TblConfig Set  Valx = '" & x_VrInPoint & "' where Title = 'x_VrInPoint';" &
                  "Update TblConfig Set  Valx = '" & x_CrPrintStyle & "' where Title = 'x_CrPrintStyle';" &
                             "Update TblConfig Set  Valx = '" & x_cPort & "' where Title = 'x_cPort';" &
@@ -454,6 +457,26 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
               "Update TblConfig Set Valx = '" & x_ShpName & "' Where Title ='ShpName';" &
                  "Update TblConfig Set Valx = '" & ApiUrl & "' Where Title ='ApiLink';"
 
+        Dim g_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInUnitPrice' LIMIT 1")
+        If g_ <> "" Then
+            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrInUnitPrice & "' Where Title ='x_VrInUnitPrice';"
+        Else
+            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInUnitPrice','" & x_VrInUnitPrice & "');"
+        End If
+        'x_VrInUnitPrice,x_VrInDis,
+        Dim b_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInUnitPrice' LIMIT 1")
+        If b_ <> "" Then
+            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrInUnitPrice & "' Where Title ='x_VrInUnitPrice';"
+        Else
+            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInUnitPrice','" & x_VrInUnitPrice & "');"
+        End If
+        'x_VrInDis
+        Dim c_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInDis' LIMIT 1")
+        If c_ <> "" Then
+            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrInDis & "' Where Title ='x_VrInDis';"
+        Else
+            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInDis','" & x_VrInDis & "');"
+        End If
         Return CreateTBL_Off(q_)
 
     End Function
@@ -545,6 +568,9 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "ShpName" Then x_ShpName = .Item("Valx")
                     If .Item("Title") = "x_A5LeftMergin" Then x_A5LeftMergin = .Item("Valx")
 
+                    If .Item("Title") = "x_VrInUnitPrice" Then x_VrInUnitPrice = .Item("Valx")
+                    If .Item("Title") = "x_VrInDis" Then x_VrInDis = .Item("Valx")
+                    'x_VrInUnitPrice,x_VrInDis,
                     If .Item("Title") = "ApiLink" Then
                         If DbName = "ExcellentOfflinePOS_PRO" Then
                             ApiUrl = .Item("Valx")

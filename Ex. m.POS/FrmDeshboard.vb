@@ -267,26 +267,18 @@ Public Class FrmDeshboard
         If Intr_Condi = True Then
             If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
             If LoginStore = "" Then LoginStore = "Nothing"
-            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
-
             GetAppSetting()
         Else
             GetAppSetting_Off()
         End If
         AllStoreLoad()
-        'SetDefaultValue()
-        'Rpt_Print_Dgv = DgvRptPrint
-        'PicLogo.BackgroundImage = img_Cloud
-        'AddDtRow()
-        'If Intr_Condi = True Then
-        '    loadNitification()
+        Currency_Rate = 0
+        Currency_AID = 0
+        'If Std_Currency <> "" Then
+        '    Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
+        '    Currency_Rate = c(0) ' GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
+        '    Currency_AID = c(1) 'GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
         'End If
-        If Std_Currency <> "" Then
-            'Dim c() As String = GetString_to_Double2Val("Select Top(1) Amt,AID From TblCurrency Order by AID DESC")
-            Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName)
-            Currency_Rate = c(0) ' GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
-            Currency_AID = c(1) 'GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
-        End If
         Timer1.Start()
 
         If Intr_Condi = False Then
@@ -296,7 +288,6 @@ Public Class FrmDeshboard
             btnHalder.Text = "Excellent POS"
             btnHalder.ForeColor = Color.White
         End If
-
 
         UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
@@ -322,6 +313,15 @@ Public Class FrmDeshboard
             fs = New System.IO.FileStream(Application.StartupPath & "\xData\A5Logo.jpg", IO.FileMode.Open, IO.FileAccess.Read)
             A5img_vr = System.Drawing.Image.FromStream(fs)
             A5img_vrStd = True
+            fs.Close()
+        End If
+
+        Slipimg_vrStd = False
+        If File.Exists(Application.StartupPath & "\xData\SlipLogo.jpg") Then
+            Dim fs As System.IO.FileStream
+            fs = New System.IO.FileStream(Application.StartupPath & "\xData\SlipLogo.jpg", IO.FileMode.Open, IO.FileAccess.Read)
+            Slipimg_vr = System.Drawing.Image.FromStream(fs)
+            Slipimg_vrStd = True
             fs.Close()
         End If
 

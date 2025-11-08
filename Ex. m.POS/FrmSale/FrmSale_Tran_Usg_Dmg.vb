@@ -5,8 +5,16 @@
         cboToStore.DisplayMember = "Store"
 
         txtRemark.Text = ""
-    End Sub
 
+        Dim str As String = LoginStore & " - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or" & vbCrLf
+        str = str & cboToStore.Text & " ရောင်းဈေး အတိုင်းထားမည် (Uncheck)။"
+        ChkTrnPrice.Text = str
+    End Sub
+    Private Sub cboToStore_DropDownClosed(sender As Object, e As EventArgs) Handles cboToStore.DropDownClosed
+        Dim str As String = LoginStore & " - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or" & vbCrLf
+        str = str & cboToStore.Text & " ရောင်းဈေး အတိုင်းထားမည် (Uncheck)။"
+        ChkTrnPrice.Text = str
+    End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         Dim rmk As String = ""
@@ -35,5 +43,6 @@
                 UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, ChkTrnPrice.Checked, False)
         End Select
     End Sub
+
 
 End Class

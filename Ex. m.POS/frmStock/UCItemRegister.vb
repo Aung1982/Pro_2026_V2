@@ -1109,10 +1109,13 @@ Public Class UCItemRegister
     End Sub
     Private Sub LinkLabel1_LinkClicked_1(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
         frmPurchaseUnit.ShowDialog()
+        LoadUnit()
     End Sub
 
     Private Sub LinkLabel3_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel3.LinkClicked
         FrmSaleUnitFormula.ShowDialog()
+        LoadSaleUnit()
+
     End Sub
 
     Private Sub txtReorder_KeyDown(sender As Object, e As KeyEventArgs) Handles txtReorder.KeyDown, chkSaleCury.KeyDown
@@ -1124,6 +1127,9 @@ Public Class UCItemRegister
 
     Private Sub LinkLabel4_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel4.LinkClicked
         FrmEditCatgBrdN.ShowDialog()
+        LoadCatg()
+        LoadSubCatg()
+        LoadBrdName()
     End Sub
 
     Private Sub lblCancel_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblCancel.LinkClicked

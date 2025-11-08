@@ -1398,6 +1398,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
+        Me.Cursor = Cursors.WaitCursor
         '############
         If Intr_Condi = True Then
             Dim dt As New DataTable()
@@ -1430,12 +1431,14 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 If Str <> "" Then
                     If is_StockQtyNoSale = False Then
                         MsgBox("အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
+                        Me.Cursor = Cursors.Arrow
                         Exit Sub
                     Else
                         Dim result As DialogResult = MessageBox.Show("stock လက်ကျန်မရှိပဲ အနုတ် (-)ဖြင့်ရောင်းလျင် စာရင်းချုပ်နှင့် အရှုံးအမြတ် မမှန်နိုင်ပါ။ ရောင်းမည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                         Select Case result
                             Case DialogResult.Yes
                             Case DialogResult.No
+                                Me.Cursor = Cursors.Arrow
                                 Exit Sub
                         End Select
                     End If
@@ -1476,11 +1479,19 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Lbl_P(6) = Vr_Footer_Change 'Change
         Lbl_P(7) = ""
         Lbl_P(8) = ""
-        'If x_VrInChange = True Then
-        '    Lbl_P(9) = Vr_Footer_Change
-        'Else
         Lbl_P(9) = ""
-        'End If
+
+        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+        VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tp(Sale_SubTotal_ + UCSale.Sale_Foc_), False))
+        If Sale_Dis_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(Sale_Dis_), False))
+        If Sale_Foc_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(Sale_Foc_), False))
+        If Sale_Tax_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Tax, Tp(Sale_Tax_), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(Sale_NetTotal_), False))
+        If x_VrInChange = True Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Ca_Cash, Cash, False))
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Change, vChange, False))
+        End If
+
         Dim Lbl_Dta() As String
         ReDim Lbl_Dta(9)
         Lbl_Dta(0) = Tp(Sale_SubTotal_ + UCSale.Sale_Foc_)
@@ -1490,9 +1501,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Lbl_Dta(4) = Tp(Sale_NetTotal_)
         Lbl_Dta(5) = Cash
         Lbl_Dta(6) = vChange
-        Lbl_Dta(7) = ""
-        Lbl_Dta(8) = ""
-        Lbl_Dta(9) = ""
+        Lbl_Dta(7) = "0"
+        Lbl_Dta(8) = "0"
+        Lbl_Dta(9) = "0"
 
         Dim V_lbl() As String
         ReDim V_lbl(11)
@@ -1501,9 +1512,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         V_lbl(2) = CPh
         V_lbl(3) = ""
         V_lbl(4) = LoginDate & ": " & TimeOfDay()
-        V_lbl(5) = LoginUser
+        V_lbl(5) = Selected_SalePerson 'LoginUser
         V_lbl(6) = ""
-        V_lbl(7) = "0"
+        V_lbl(7) = ""
         V_lbl(8) = ""
         V_lbl(9) = CTown
         V_lbl(10) = CDivision
@@ -1608,7 +1619,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Dim jsonToSendnew1 As String = jsonObject.ToString()
         Dim responseDictnew1 As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveDraft", jsonToSendnew1)
         If responseDictnew1.ContainsKey("message") Then
-
             If responseDictnew1("std") = 0 Then
                 SDgv.Rows.Clear()
                 dt_Src.Rows.Clear()
@@ -1617,6 +1627,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 lbl_CustomerName.Text = ""
                 txtClrs_2()
             End If
+            MsgBox(responseDictnew1("message").ToString)
         End If
     End Sub
     'For i As Integer = 0 To dt_Src.Rows.Count - 1
@@ -2313,7 +2324,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             Dim SaleType As Integer = 1
             If Intr_Condi = False Then SaleType = 2
             P_Vr(3) = GetVrNo(SaleType)
-            Me.Cursor = Cursors.WaitCursor
+
             Dim T_Per As Double = 0
             Dim Di As Double = ChangeNumber(P_Dta(1))
             Dim SrvStd As Boolean = False
@@ -2443,7 +2454,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
                 If Prt = True Then
                     AddToVrDGV()
-                    Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
+                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
                 End If
                 Me.Cursor = Cursors.Arrow
                 MsgBox("Sale Complete!")
@@ -2457,22 +2468,20 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 DoDisEnter = False
                 txtClrs_2()
                 tx_Price.Text = "0"
+                tx_Total.Text = "0"
                 txtoPrice.Text = "0"
                 txtQty.Text = "0"
                 txtGTotal.Text = "0"
                 txtItDiscount.Text = "0"
-                'chkQty.Enabled = True
                 txtQty.Enabled = True
                 txtClrs_sUnit()
-
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-
+                Btn_New.BackgroundImage = My.Resources.add_customer
                 If SrvStd = True Then
                     LoadSrvName()
                 End If
-
                 If SaleType = 1 Then
                     Dim ChkInt As String = ChkLoginUserStd()
                     If ChkInt <> "" Then

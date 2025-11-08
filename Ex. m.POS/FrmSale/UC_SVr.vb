@@ -88,7 +88,7 @@ Public Class UC_SVr
                 ReDim Lbl_P(9)
                 Lbl_P(0) = dt.Rows(0).Item("L_SubTotal").ToString
                 Lbl_P(1) = dt.Rows(0).Item("L_Discount").ToString
-                Lbl_P(2) = dt.Rows(0).Item("L_FOC").ToString '"" L_PrvAmt
+                Lbl_P(2) = dt.Rows(0).Item("L_FOC").ToString
                 Lbl_P(3) = dt.Rows(0).Item("L_Tax").ToString
                 Lbl_P(4) = dt.Rows(0).Item("L_Total").ToString
                 Lbl_P(5) = dt.Rows(0).Item("L_Cash").ToString
@@ -97,38 +97,49 @@ Public Class UC_SVr
                 Lbl_P(8) = dt.Rows(0).Item("L_TotalRemain").ToString
                 Lbl_P(9) = ""
 
+                VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+                VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_SubTotal").ToString, dt.Rows(0).Item("D_SubTotal").ToString, False))
+                If dt.Rows(0).Item("D_Discount").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Discount").ToString, dt.Rows(0).Item("D_Discount").ToString, False))
+                If dt.Rows(0).Item("D_FOC").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_FOC").ToString, dt.Rows(0).Item("D_FOC").ToString, False))
+                If dt.Rows(0).Item("D_Tax").ToString <> "" Then   VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
+                VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Total").ToString, dt.Rows(0).Item("D_Total").ToString, True))
+                VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Cash").ToString, dt.Rows(0).Item("D_Cash").ToString, False))
+                VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Change").ToString, dt.Rows(0).Item("D_Change").ToString, False))
+                If dt.Rows(0).Item("D_PrvAmt").ToString <> "0" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_PrvAmt").ToString, dt.Rows(0).Item("D_PrvAmt").ToString, False))
+                If dt.Rows(0).Item("D_TotalRemain").ToString <> "0" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_TotalRemain").ToString, dt.Rows(0).Item("D_TotalRemain").ToString, False))
+
                 ReDim Lbl_Dta(9)
-                Lbl_Dta(0) = dt.Rows(0).Item("D_SubTotal").ToString
-                Lbl_Dta(1) = dt.Rows(0).Item("D_Discount").ToString
-                Lbl_Dta(2) = dt.Rows(0).Item("D_FOC").ToString '"" PrvAmt
-                Lbl_Dta(3) = dt.Rows(0).Item("D_Tax").ToString
-                Lbl_Dta(4) = dt.Rows(0).Item("D_Total").ToString
-                Lbl_Dta(5) = dt.Rows(0).Item("D_Cash").ToString
-                Lbl_Dta(6) = dt.Rows(0).Item("D_Change").ToString
-                Lbl_Dta(7) = dt.Rows(0).Item("D_PrvAmt").ToString
-                Lbl_Dta(8) = dt.Rows(0).Item("D_TotalRemain").ToString
-                Lbl_Dta(9) = ""
-                'L_SubTotal, L_Discount, L_FOC, L_Tax, L_Total, L_Cash, L_Change, L_PrvAmt, L_TotalRemain, D_SubTotal, D_Discount, D_FOC, D_Tax, D_Total, D_Cash, D_Change,
-                '             D_PrvAmt, D_TotalRemain
-                ReDim V_lbl(8)
+                    Lbl_Dta(0) = dt.Rows(0).Item("D_SubTotal").ToString
+                    Lbl_Dta(1) = dt.Rows(0).Item("D_Discount").ToString
+                    Lbl_Dta(2) = dt.Rows(0).Item("D_FOC").ToString '"" PrvAmt
+                    Lbl_Dta(3) = dt.Rows(0).Item("D_Tax").ToString
+                    Lbl_Dta(4) = dt.Rows(0).Item("D_Total").ToString
+                    Lbl_Dta(5) = dt.Rows(0).Item("D_Cash").ToString
+                    Lbl_Dta(6) = dt.Rows(0).Item("D_Change").ToString
+                    Lbl_Dta(7) = dt.Rows(0).Item("D_PrvAmt").ToString
+                    Lbl_Dta(8) = dt.Rows(0).Item("D_TotalRemain").ToString
+                    Lbl_Dta(9) = ""
+                    'L_SubTotal, L_Discount, L_FOC, L_Tax, L_Total, L_Cash, L_Change, L_PrvAmt, L_TotalRemain, D_SubTotal, D_Discount, D_FOC, D_Tax, D_Total, D_Cash, D_Change,
+                    '             D_PrvAmt, D_TotalRemain
+                    ReDim V_lbl(8)
 
-                V_lbl(0) = dt.Rows(0).Item("CName").ToString
-                V_lbl(1) = dt.Rows(0).Item("CAddress").ToString
-                V_lbl(2) = dt.Rows(0).Item("CPh").ToString
-                V_lbl(3) = dt.Rows(0).Item("VrNo").ToString
-                V_lbl(4) = dt.Rows(0).Item("DTime").ToString
-                V_lbl(5) = dt.Rows(0).Item("Cashier").ToString
-                V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
-                V_lbl(7) = "0"
-                V_lbl(8) = ""
+                    V_lbl(0) = dt.Rows(0).Item("CName").ToString
+                    V_lbl(1) = dt.Rows(0).Item("CAddress").ToString
+                    V_lbl(2) = dt.Rows(0).Item("CPh").ToString
+                    V_lbl(3) = dt.Rows(0).Item("VrNo").ToString
+                    V_lbl(4) = dt.Rows(0).Item("DTime").ToString
+                    V_lbl(5) = dt.Rows(0).Item("Cashier").ToString
+                    V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
+                    V_lbl(7) = "0"
+                    V_lbl(8) = ""
 
-                lblName.Text = dt.Rows(0).Item("CName").ToString
-                lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
-                btnOk.Visible = True
-                btnOk.Text = "Reprint"
-                'Global_Print(Lbl_P, Lbl_Dta, V_lbl, 1, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0))
-            Else
-                MsgBox("အရောင်း ဘောင်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
+                    lblName.Text = dt.Rows(0).Item("CName").ToString
+                    lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
+                    btnOk.Visible = True
+                    btnOk.Text = "Reprint"
+                    'Global_Print(Lbl_P, Lbl_Dta, V_lbl, 1, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0))
+                Else
+                    MsgBox("အရောင်း ဘောင်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
             End If
 
         Catch ex As Exception
@@ -155,6 +166,13 @@ Public Class UC_SVr
         MenuStrip1.Hide()
         If P_s_Refund = 0 Then
             MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+        Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
+        Dim dateFormat As String = "dd/MM/yyyy"
+        Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
+        If convertedDate <> Today.Date Then
+            MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
             Exit Sub
         End If
 
@@ -190,13 +208,13 @@ Public Class UC_SVr
         End If
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-            'Dim dateString As String = "19/11/2024" ' Date string in "dd/MM/yyyy" format
             Dim dateFormat As String = "dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
             If convertedDate <> Today.Date Then
                 MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
                 Exit Sub
             End If
+
             Dim getStd As String = DgvVr.CurrentRow.Cells(6).Value.ToString
 
             Dim ChangeStd As String = "BANK ဖြင့် ပေးငွေသို့ ပြောင်းမည်?"
@@ -653,11 +671,11 @@ Public Class UC_SVr
         MenuStrip2.Hide()
         AddHandler btnOk.Click, AddressOf Button2_Click
 
-        If Std_Currency <> "" Then
-            DgvVr.Columns(6).Visible = True
-        Else
-            DgvVr.Columns(6).Visible = False
-        End If
+        'If Std_Currency <> "" Then
+        'DgvVr.Columns(6).Visible = True
+        'Else
+        '    DgvVr.Columns(6).Visible = False
+        'End If
 
         If is_ImeiUsed = True Then '17
             Dgv_Refund.Columns(17).Visible = True
@@ -895,7 +913,7 @@ Public Class UC_SVr
         If btnOk.Visible = True Then
             Select Case RePrint
                 Case 1
-                    Global_Print(Lbl_P, Lbl_Dta, V_lbl, 1, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0))
+                    Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0))
                     Prt_Vr_DGV_2.Rows.Clear()
                     Dgv_All.Rows.Clear()
                     RePrint = 0
@@ -1663,9 +1681,7 @@ Public Class UC_SVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString())
-
             Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno)
-
             If RtnQty > 0 Then
                 MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောင်ချာ ဖြစ်ပါသည်။ Deli pick သုံးမရပါ။")
                 Exit Sub

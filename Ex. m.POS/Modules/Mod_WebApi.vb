@@ -558,8 +558,6 @@ Module Mod_WebApi
         Return result
     End Function
 
-
-
     '######
     Public Function PostToApiNoDb(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()

@@ -464,9 +464,12 @@ Public Class FrmSupplierOutPaidConsign
         Lbl_P(8) = ""
         Lbl_P(9) = ""
 
-        'Dim RAmt As Double = ChangeNumber(txtRAmt.Text)
-        'Dim tAmt As Double = ChangeNumber(txtTotal.Text)
-        'Dim pAmt As Double = ChangeNumber(txtPaidAmt.Text)
+        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+        VouFooterList.Add(Tuple.Create("ယခင်ကျန်ငွေ", Tpc(rAmt), False))
+        VouFooterList.Add(Tuple.Create("Type", cboCashBank.Text, False))
+        VouFooterList.Add(Tuple.Create("ပေးငွေ " & s_, Tpc(Amt), True))
+        VouFooterList.Add(Tuple.Create("ယခုကျန်ငွေ", Tpc(NowRem), False))
+
         Dim Lbl_Dta() As String
         ReDim Lbl_Dta(9)
         Lbl_Dta(0) = Tpc(rAmt)
@@ -493,7 +496,7 @@ Public Class FrmSupplierOutPaidConsign
         V_lbl(8) = ""
         V_lbl(9) = ""
         V_lbl(10) = ""
-        Global_Print(Lbl_P, Lbl_Dta, V_lbl, x_VrPrtCopy, True, x_PrinterName, x_CrPrintVrSize, "")
+        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "")
     End Sub
 
     Private Function Find_SupData() As Array

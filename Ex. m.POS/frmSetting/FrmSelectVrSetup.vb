@@ -18,7 +18,6 @@
             chkPrinterLeft.Checked = True
         End If
 
-        'x_A5LineHide,x_A5SignHide,x_3inSlipinNo
         If x_A5LineHide = 1 Then
             chkA45Line.Checked = True
         Else
@@ -34,16 +33,16 @@
         Else
             chkSlip3InNo.Checked = False
         End If
-        'is_VrInDis
+
         If x_VrInDis = 1 Then
             chkDisInVr.Checked = True
         Else
             chkDisInVr.Checked = False
         End If
-        If x_VrInDeliRmk = 1 Then
-            ChkVrInRemark.Checked = True
+        If x_VrInUnitPrice = 1 Then
+            ChkVrInUnitPrice.Checked = True
         Else
-            ChkVrInRemark.Checked = False
+            ChkVrInUnitPrice.Checked = False
         End If
         txtLMergin.Text = x_A5LeftMergin
     End Sub
@@ -90,17 +89,14 @@
         Else
             x_A5Middle = False
         End If
-        If ChkVrInRemark.Checked Then
-            x_VrInDeliRmk = 1
+        If ChkVrInUnitPrice.Checked Then
+            x_VrInUnitPrice = 1
         Else
-            x_VrInDeliRmk = 0
+            x_VrInUnitPrice = 0
         End If
         x_A5LeftMergin = ChangeNumber(txtLMergin.Text)
-        '### End
-        ConfigUpdate() '
-
+        ConfigUpdate()
         VrLanCheck()
-
         MsgBox("Update Complete")
         Me.Close()
     End Sub

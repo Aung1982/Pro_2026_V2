@@ -54,9 +54,7 @@ Public Class FrmCPwd
                     If responseDict("std") = 0 Then
                         Log_Std = True
                     End If
-                    'Log_Std = PostMethodToAPISimple("http://" & ApiUrl & "/api/Global/PostLog/" & St_ & LoginUser & "/" & RegKey & "/" & CashAc_ & "/" & CashAmt & "/" & BankAmt & "/" & LoginDate)
                 Else
-                    'Offline login
                     Log_Std = True
                 End If
 
@@ -65,6 +63,13 @@ Public Class FrmCPwd
                     LoginUser = Usr_
                     LoginCashAccount = CashAc_
                     loginStd = True
+
+                    For i As Integer = Store_TableForTransfer.Rows.Count - 1 To 0 Step -1
+                        If Store_TableForTransfer.Rows(i)("Store").ToString() = LoginStore Then
+                            Store_TableForTransfer.Rows.RemoveAt(i)
+                        End If
+                    Next
+                    'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
                     If SqlCopyRun = False And Intr_Condi = True Then
                         If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
                             Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore & "£" & sf_SrvPwd & "£" & Item_row_limit)

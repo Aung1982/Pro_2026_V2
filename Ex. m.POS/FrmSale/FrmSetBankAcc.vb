@@ -7,6 +7,15 @@
         txtCash.Text = "0"
         txtBankAmt.Text = txtTotal.Text
 
+        Try
+            If CashAccount_Table.Rows.Count = 0 Then
+                CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            End If
+        Catch ex As Exception
+            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        End Try
+
+
         cboBankAcc.DataSource = CashAccount_Table
         cboBankAcc.DisplayMember = "Account"
 

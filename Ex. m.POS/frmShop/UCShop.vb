@@ -2,7 +2,6 @@
 Imports System.Data.SQLite
 Imports System.ComponentModel
 
-
 Public Class UCShop
     Public Shared U As UCShop
     Dim UC_ShopOut As UCShopOut = New UCShopOut
@@ -114,21 +113,6 @@ Public Class UCShop
             pnlLogInSuccess.Enabled = False
         End If
     End Sub
-    'Private Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
-    '    Try
-    '        Dim rtn As Integer = 0
-    '        Dim dt As DataTable = New DataTable()
-    '        Dim api_ As String = api_srv + "load_msg_for_client/" + sdr + "/" + rec
-    '        dt = Api_DtTable(api_)
-    '        If dt.Rows.Count > 0 Then
-    '            rtn = ChangeNumber(dt.Rows(0)(0).ToString())
-    '        End If
-    '        Return rtn
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '        Return Nothing
-    '    End Try
-    'End Function
     Public Sub New()
         InitializeComponent()
         U = Me
@@ -323,38 +307,85 @@ Public Class UCShop
         Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
         Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening/" & DbName & "/" & RegKey & "/" & cboStore.Text)
-
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening/" & DbName & "/" & RegKey & "/" & cboStore.Text)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_ShopData/" & DbName & "/" & RegKey & "/" & cboStore.Text & "/" & cbo_CashAc.Text)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            Dim Adjday_ As Integer = dt.Rows(0).Item("AdjDay")
-            Dim curDay As Integer = Today.Day
-            If (Adjday_ = curDay) Then isStockAdjFinish = True
-            LoginStVrNo = ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
-            SrvDate = dt.Rows(0).Item("FormattedDateTime").ToString
-        Else
-            Dim Get_() As String
-            Get_ = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
-            'Get_ = GetString_to_2Val("Select Top(1) FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime,AdjDay From TblStore where rKey = '" &
-            '                         RegKey & "' and Store = N'" & cboStore.Text & "'")
-            Dim Adjday_ As Integer = CInt(Get_(1))
-            Dim curDay As Integer = Today.Day
-            If (Adjday_ = curDay) Then isStockAdjFinish = True
-            SrvDate = Get_(0)
-            If SrvDate <> "" Then
-                SrvDate = ConvertandSplit(SrvDate)
-                Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Shop/Update_OnlineCLogin/" & DbName & "/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
-                'Dim upd_ As String = "Update TblStore Set StoreDate = '" + SrvDate + "',StartNum = '0' Where  rKey = '" + RegKey + "' and Store = N'" + cboStore.Text + "';"
-                If std = False Then
-                    MsgBox("Error Login")
-                    Exit Sub
-                Else
-                    LoginStVrNo = 1
+            '(gKey,Columns1,Columns2,Columns3,Columns4)
+            Dim OnlineCLoginNotOpening As String = ""
+            Dim rows() As DataRow = dt.Select("gKey = 'OnlineCLoginNotOpening'")
+            If rows.Length > 0 Then
+                OnlineCLoginNotOpening = rows(0)("gKey").ToString()
+                Dim Adjday_ As Integer = ChangeNumber(rows(0)("Columns4").ToString()) 'dt.Rows(0).Item("AdjDay")
+                Dim curDay As Integer = Today.Day
+                If (Adjday_ = curDay) Then isStockAdjFinish = True
+                LoginStVrNo = ChangeNumber(rows(0)("Columns2").ToString) + 1 ' ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
+                SrvDate = rows(0)("Columns3").ToString() 'dt.Rows(0).Item("FormattedDateTime").ToString
+                'အခြား data များ ယူရန်
+                '#Currency
+                Dim rowC() As DataRow = dt.Select("gKey = 'TblCurrency'")
+                If rowC.Length > 0 Then
+                    'If Std_Currency <> "" Then
+                    Currency_Rate = ChangeNumber(rows(0)("Columns1").ToString)
+                    Currency_AID = ChangeNumber(rows(0)("Columns2").ToString)
+                    'End If
                 End If
+                '#CASH_ACCOUNT
+                '--- မူလ DataTable (dt) ထဲကနေ filter လုပ်မယ် ---
+                Dim filteredRows() As DataRow = dt.Select("gKey = 'CASH_ACCOUNT'")
+                '--- အသစ်အနေနဲ့ DataTable ပြန်ယူမယ် ---
+                'AID,Account,Amt
+                CashAccount_Table = Nothing
+                If filteredRows.Length > 0 Then
+                    Dim tmpDt As New DataTable
+                    tmpDt.Columns.AddRange(New DataColumn() {
+                          New DataColumn("AID", GetType(Integer)),
+                          New DataColumn("Account", GetType(String)),
+                          New DataColumn("Amt", GetType(Double))
+                           })
+
+                    For Each k As DataRow In filteredRows
+                        Dim z As DataRow = tmpDt.NewRow
+                        z("AID") = k("AID")
+                        z("Account") = k("Columns1").ToString()
+                        z("Amt") = ChangeNumber(k("Columns2").ToString())
+                        tmpDt.Rows.InsertAt(z, 0)
+                    Next
+                    tmpDt.DefaultView.Sort = "AID ASC"
+                    CashAccount_Table = tmpDt.DefaultView.ToTable()
+                    'CashAccount_Table = tmpDt.Select("Order By AID")
+                End If
+                'End
             Else
-                MsgBox("Invalid  store!")
+                    MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
                 Exit Sub
             End If
+        Else
+            MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
+            Exit Sub
         End If
+
+        'Dim Get_() As String
+        'Get_ = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
+
+        'Dim Adjday_ As Integer = CInt(Get_(1))
+        'Dim curDay As Integer = Today.Day
+        'If (Adjday_ = curDay) Then isStockAdjFinish = True
+        'SrvDate = Get_(0)
+        'If SrvDate <> "" Then
+        '    SrvDate = ConvertandSplit(SrvDate)
+        '    Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Shop/Update_OnlineCLogin/" & DbName & "/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
+
+        '    If std = False Then
+        '        MsgBox("Error Login")
+        '        Exit Sub
+        '    Else
+        '        LoginStVrNo = 1
+        '    End If
+        'Else
+        '    MsgBox("Invalid server date!")
+        '    Exit Sub
+        'End If
+
         With FrmCPwd
             txtSDate.Text = SrvDate
             LoginDate = SrvDate
@@ -378,6 +409,66 @@ Public Class UCShop
             '@@@@@@@@@@@@@@@@@
         End With
     End Sub
+    'Private Sub OnlineCLoginNotOpening() 'မဖျက်ရ လိုအပ်နိုင်
+    '    isStockAdjFinish = False
+    '    Dim SrvDate As String = ""
+    '    Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
+    '    Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
+    '    Dim dt As DataTable
+    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening/" & DbName & "/" & RegKey & "/" & cboStore.Text)
+
+    '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+    '        Dim Adjday_ As Integer = dt.Rows(0).Item("AdjDay")
+    '        Dim curDay As Integer = Today.Day
+    '        If (Adjday_ = curDay) Then isStockAdjFinish = True
+    '        LoginStVrNo = ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
+    '        SrvDate = dt.Rows(0).Item("FormattedDateTime").ToString
+    '    Else
+    '        Dim Get_() As String
+    '        Get_ = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
+
+    '        Dim Adjday_ As Integer = CInt(Get_(1))
+    '        Dim curDay As Integer = Today.Day
+    '        If (Adjday_ = curDay) Then isStockAdjFinish = True
+    '        SrvDate = Get_(0)
+    '        If SrvDate <> "" Then
+    '            SrvDate = ConvertandSplit(SrvDate)
+    '            Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Shop/Update_OnlineCLogin/" & DbName & "/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
+
+    '            If std = False Then
+    '                MsgBox("Error Login")
+    '                Exit Sub
+    '            Else
+    '                LoginStVrNo = 1
+    '            End If
+    '        Else
+    '            MsgBox("Invalid server date!")
+    '            Exit Sub
+    '        End If
+    '    End If
+    '    With FrmCPwd
+    '        txtSDate.Text = SrvDate
+    '        LoginDate = SrvDate
+    '        .St_ = cboStore.Text
+    '        .CashAc_ = cbo_CashAc.Text
+    '        .Usr_ = CboUName.Text
+    '        .CashAmt = CAmt
+    '        .BankAmt = BAmt
+    '        .ShowDialog()
+    '        txtSDate.Text = SrvDate
+    '        If .loginStd = True Then
+    '            Button3.Visible = False
+    '            pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
+    '            pnlLogInSuccess.Visible = True
+
+    '            Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
+    '            If Chk > 0 Then
+    '                If BackgroundWorker1.IsBusy = False Then BackgroundWorker1.RunWorkerAsync()
+    '            End If
+    '        End If
+    '        '@@@@@@@@@@@@@@@@@
+    '    End With
+    'End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) 
         FrmSendNoti.ShowDialog()
@@ -453,13 +544,12 @@ Public Class UCShop
     End Sub
 
     Private Sub UCShop_Load(sender As Object, e As EventArgs) Handles Me.Load
-
         Ctr_Closing = Prv_ClosingAmt()
         lblRegPhNo.Text = Ln_PhNo
     End Sub
-    Public Sub Relogin()
-        Ctr_Closing = Prv_ClosingAmt()
-    End Sub
+    'Public Sub Relogin()
+    '    Ctr_Closing = Prv_ClosingAmt()
+    'End Sub
 
     Private Sub btnStarting_Click(sender As Object, e As EventArgs) Handles btnStarting.Click
         With FrmStartAppUsing

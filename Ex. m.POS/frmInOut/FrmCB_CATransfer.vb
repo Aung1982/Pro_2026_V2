@@ -31,12 +31,7 @@ Public Class FrmCB_CATransfer
         cboOAccount.DataSource = CashAccount_Table
         cboOAccount.DisplayMember = "Account"
 
-        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
-        'Dim R As DataRow = bTable.NewRow
-        'R("Account") = ""
-        'bTable.Rows.InsertAt(R, 0)
-        'cboOAccount.DataSource = bTable
-        'cboOAccount.DisplayMember = "Account"
+
 
         Dim cTable As DataTable = Get_CashAccountDataTable("")
         Dim R2 As DataRow = cTable.NewRow

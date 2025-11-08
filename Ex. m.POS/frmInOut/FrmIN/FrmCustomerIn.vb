@@ -114,10 +114,7 @@ Public Class FrmCustomerIn
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtCashAccount.Text = LoginCashAccount
         loadMe()
-        'Account NVARCHAR(50),
-        'Amt FLOAT	
-        'Get_BankCADataTable(1, LoginCashAccount, True)
-        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+
         CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"

@@ -49,23 +49,21 @@ Public Class FrmPurchaseOption
         End If
 
         Dim Total_ As Double = 0
-        'Dim Discount_ As Double = 0
         For i As Integer = 0 To UC_P2.Dgv.Rows.Count - 1
             Total_ += UC_P2.Dgv.Rows(i).Cells(5).Value
-            'Discount_ += UC_P2.Dgv.Rows(i).Cells(6).Value
         Next
+        UC_P2.U.toCash()
+        'With FrmPurchaseSupplier
+        '    .txtRemKs.Text = "0"
+        '    .txtRemC.Text = "0"
+        '    .txtRemain.Text = "0"
+        '    .txtTotalRemain.Text = "0"
 
-        With FrmPurchaseSupplier
-            .txtRemKs.Text = "0"
-            .txtRemC.Text = "0"
-            .txtRemain.Text = "0"
-            .txtTotalRemain.Text = "0"
-
-            .txtTotal.Text = Total_
-            .txtCurStd.Text = UC_P2.SelectedCurrency
-            .txtCash.Text = "0"
-            .ShowDialog()
-        End With
+        '    .txtTotal.Text = Total_
+        '    .txtCurStd.Text = UC_P2.SelectedCurrency
+        '    .txtCash.Text = "0"
+        '    .ShowDialog()
+        'End With
     End Sub
 
     Private Sub btnBank_Click(sender As Object, e As EventArgs) Handles btnBank.Click

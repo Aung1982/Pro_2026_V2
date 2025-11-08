@@ -75,6 +75,7 @@
         Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
         isDiscountKDownAmt = Discount_
         Dim DisRate As Double = 0
+        UCSale.DoDisEnter = True
         DisRate = (100 * Discount_) / UCSale.Sale_SubTotal_
         For i As Integer = 0 To UCSale.dt_Src.Rows.Count - 1
             With UCSale.dt_Src.Rows(i)
@@ -137,7 +138,7 @@
                 End If
                 Me.Close()
             Case Keys.Enter
-                DisKeyDown()
+                DisPKeyDown()
                 Me.Close()
         End Select
     End Sub
@@ -154,7 +155,7 @@
         'Dim SubTotal_ As Double = ChangeNumber(lblSubTotal.Text)
         Dim DisRate As Double = ChangeNumber(txtDisP.Text)
         isDisKDownAmt = DisRate
-        'UCSale.DoDisEnter = True
+        UCSale.DoDisEnter = True
         For i As Integer = 0 To UCSale.dt_Src.Rows.Count - 1
             With UCSale.dt_Src.Rows(i)
                 If .Item("isFOC") = 0 Then .Item("Discount") = DisRate

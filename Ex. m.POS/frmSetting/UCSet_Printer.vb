@@ -163,14 +163,23 @@ Public Class UCSet_Printer
         ReDim Lbl_P(9)
         Lbl_P(0) = Vr_Footer_SubTotal ' "စုစုပေါင်း"
         Lbl_P(1) = Vr_Footer_Dis ' "လျော့ငွေ"
-        Lbl_P(2) = "အခွန်"
-        Lbl_P(3) = "ဝန်ဆောင်ခ"
+        Lbl_P(2) = "လျော့ငွေ"
+        Lbl_P(3) = "အခွန်"
         Lbl_P(4) = Vr_Footer_Total ' "သင့်ငွေ"
         Lbl_P(5) = Vr_Footer_Crd_Cash ' "စရံ / ပေးချေငွေ"
         Lbl_P(6) = Vr_Footer_Crd_Rem ' "ကျန်ငွေ"
         Lbl_P(7) = "ယခင်ကျန်ငွေ"
         Lbl_P(8) = "စုစုပေါင်းကျန်ငွေ"
         Lbl_P(9) = Vr_Footer_Change
+
+        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+        VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tp2(50000), False))
+        VouFooterList.Add(Tuple.Create("လျော့ငွေ", Tp2(5000), False))
+        VouFooterList.Add(Tuple.Create("FOC", Tp2(5000), False))
+        VouFooterList.Add(Tuple.Create("အခွန်", Tp2(5000), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp2(60000), True))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Cash, Tp2(60000), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Rem, Tp2(0), False))
 
         Dim Lbl_Dta() As String
         ReDim Lbl_Dta(9)
@@ -194,28 +203,28 @@ Public Class UCSet_Printer
         V_lbl(4) = Today.Date & ": " & TimeOfDay()
         V_lbl(5) = "Zin Zin"
         V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
-        V_lbl(7) = "0"
+        V_lbl(7) = ""
         V_lbl(8) = ""
-
-        V_lbl(9) = "1R/1234"
-        V_lbl(10) = "No.1"
+        V_lbl(9) = "Mandalay"
+        V_lbl(10) = "Pyin Oo Lwin"
         'Dim i As Integer = 0
         CreateDGV_2(8)
-        'For i As Integer = 0 To 15
-        '    Prt_Vr_DGV_2.Rows.Add()
-        '    Prt_Vr_DGV_2.Rows(i).Cells(0).Value = i + 1 ' "1"
-        '    Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "Description Description Description Description DescriptionDescription Description Description Description"
-        '    Prt_Vr_DGV_2.Rows(i).Cells(2).Value = "၄ ကိုက် ၂ ပေ ၆ လက်မ"
-        '    Prt_Vr_DGV_2.Rows(i).Cells(3).Value = Tp2(12500)
-        '    Prt_Vr_DGV_2.Rows(i).Cells(4).Value = Tp2(50000)
-        '    Prt_Vr_DGV_2.Rows(i).Cells(5).Value = Tp2(1000)
-        '    Prt_Vr_DGV_2.Rows(i).Cells(6).Value = "ကိုက် ဈေး"
-        'Next
-        For i As Integer = 0 To 15
+
+        Prt_Vr_DGV_2.Rows.Add()
+        Prt_Vr_DGV_2.Rows(0).Cells(0).Value = 1 ' "1"
+        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "ယိုးတယား ပန်းပွင့်ရိုက် ယိုးတယား ပန်းပွင့်ရိုက် ယိုးတယား ပန်းပွင့်ရိုက်"
+        Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "၄ ကိုက် ၂ ပေ ၆ လက်မ"
+        Prt_Vr_DGV_2.Rows(0).Cells(3).Value = Tp2(12500)
+        Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tp2(50000)
+        Prt_Vr_DGV_2.Rows(0).Cells(5).Value = Tp2(1000)
+        Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "ကိုက် ဈေး"
+        Prt_Vr_DGV_2.Rows(0).Cells(7).Value = ""
+
+        For i As Integer = 1 To 17
             Prt_Vr_DGV_2.Rows.Add()
             Prt_Vr_DGV_2.Rows(i).Cells(0).Value = i + 1 ' "1"
-            Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "95 ROM"
-            Prt_Vr_DGV_2.Rows(i).Cells(2).Value = "၄.၅၆ လီတာ"
+            Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "ယိုးတယား ပန်းပွင့်ရိုက်"
+            Prt_Vr_DGV_2.Rows(i).Cells(2).Value = "၄ ကိုက် ၂ ပေ ၆ လက်မ"
             Prt_Vr_DGV_2.Rows(i).Cells(3).Value = Tp2(12500)
             Prt_Vr_DGV_2.Rows(i).Cells(4).Value = Tp2(50000)
             Prt_Vr_DGV_2.Rows(i).Cells(5).Value = Tp2(1000)
@@ -223,7 +232,7 @@ Public Class UCSet_Printer
             Prt_Vr_DGV_2.Rows(i).Cells(7).Value = ""
         Next
         'x_CrPrintStyle = CboPVrStyle.Text
-        Global_Print(Lbl_P, Lbl_Dta, V_lbl, 1, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung")
+        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung")
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click

@@ -81,6 +81,13 @@ Public Class FrmSupplierPaidByVr
                         Lbl_P(9) = ""
 
                         Dim RAmt As Double = ChangeNumber(txtRAmt.Text)
+
+                        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+                        VouFooterList.Add(Tuple.Create(lblTotal.Text, Tpc(tAmt), False))
+                        VouFooterList.Add(Tuple.Create(lblPaidAmt.Text, Tpc(pAmt), False))
+                        VouFooterList.Add(Tuple.Create(lblRAmt.Text, Tpc(RAmt), False))
+                        VouFooterList.Add(Tuple.Create(lblCash.Text, Tpc(Amt), True))
+
                         'Dim tAmt As Double = ChangeNumber(txtTotal.Text)
                         'Dim pAmt As Double = ChangeNumber(txtPaidAmt.Text)
                         Dim Lbl_Dta() As String
@@ -109,7 +116,7 @@ Public Class FrmSupplierPaidByVr
                         V_lbl(8) = ""
                         V_lbl(9) = ""
                         V_lbl(10) = ""
-                        Global_Print(Lbl_P, Lbl_Dta, V_lbl, x_VrPrtCopy, True, x_PrinterName, x_CrPrintVrSize, "")
+                        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "")
                     End If
 
                     Dim dte1 As String = FrmSupplierOut.txtSDate.Text

@@ -152,6 +152,12 @@ Public Class FrmCPaidByVr
             Dim RAmt As Double = ChangeNumber(txtRAmt.Text)
             Dim Amt As Double = ChangeNumber(txtCash.Text)
 
+            VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+            VouFooterList.Add(Tuple.Create("သင့်ငွေ", Tpc(tAmt), False))
+            VouFooterList.Add(Tuple.Create("ပေးပြီးငွေ", Tpc(pAmt), False))
+            VouFooterList.Add(Tuple.Create("ကျန်ငွေ", Tpc(RAmt), False))
+            VouFooterList.Add(Tuple.Create("ရငွေ", Tpc(Amt), True))
+
             Dim Lbl_Dta() As String
             ReDim Lbl_Dta(9)
             Lbl_Dta(0) = Tpc(tAmt)
@@ -178,7 +184,7 @@ Public Class FrmCPaidByVr
             V_lbl(8) = ""
             V_lbl(9) = ""
             V_lbl(10) = ""
-            Global_Print(Lbl_P, Lbl_Dta, V_lbl, x_VrPrtCopy, True, x_PrinterName, x_CrPrintVrSize, "")
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "")
         End If
     End Sub
     Private Sub AddToVrDGV()

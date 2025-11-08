@@ -16,6 +16,14 @@ Public Class UC_PVr
             MsgBox("Not Allowed!")
             Exit Sub
         End If
+        Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
+        Dim dateFormat As String = "dd/MM/yyyy"
+        Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
+
+        If convertedDate <> Today.Date Then
+            MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
+            Exit Sub
+        End If
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
@@ -885,7 +893,7 @@ Public Class UC_PVr
                     jsonObjectnew("address") = JArray.FromObject(orderListnew)
 
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/PVr_CheckPRtnInQty", jsonToSendnew)
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/PVr_CheckPRtnInQty", jsonToSendnew)
                     Dim Str As String = ""
                     If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
                     'If dt.Rows.Count > 0 Then Str = CheckPRtnInQty(dt)

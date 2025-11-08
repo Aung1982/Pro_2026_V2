@@ -204,6 +204,13 @@ Public Class FrmPurchaseSupplier
         Lbl_P(8) = lbl_TotalRem.Text & " "
         Lbl_P(9) = ""
 
+        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+        VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tpc(S_Total), False))
+        If Tp(D_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(D_Amt), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(TotalAmt), True))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Ca_Cash, Tp(PayAmt_), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Rem, Tp(RemainAmt), False))
+
         Dim Lbl_Dta() As String
         ReDim Lbl_Dta(9)
         Lbl_Dta(0) = Tpc(S_Total)
@@ -216,14 +223,17 @@ Public Class FrmPurchaseSupplier
         If chkPrvAmt.Checked = True Then
             If Prv_AmtF > 0 Then
                 Lbl_Dta(7) = Tpc(Prv_Amt) & " Ks, " & Tpc(Prv_AmtF) & " " & txtCurStd.Text
+                VouFooterList.Add(Tuple.Create("ယခင်ကျန်ငွေ" & " ", Tpc(Prv_Amt) & " Ks, " & Tpc(Prv_AmtF) & " " & txtCurStd.Text, False))
             Else
                 Lbl_Dta(7) = Tpc(Prv_Amt) & " Ks"
+                VouFooterList.Add(Tuple.Create("ယခင်ကျန်ငွေ" & " ", Tpc(Prv_Amt) & " Ks", False))
             End If
         Else
-            Lbl_Dta(7) = ""
+            Lbl_Dta(7) = "0"
         End If
+        VouFooterList.Add(Tuple.Create(lbl_TotalRem.Text & " ", Tp(TotalRemain), False))
         Lbl_Dta(8) = Tpc(TotalRemain)
-        Lbl_Dta(9) = ""
+        Lbl_Dta(9) = "0"
 
         Dim V_lbl() As String
         ReDim V_lbl(11)
@@ -232,9 +242,9 @@ Public Class FrmPurchaseSupplier
         V_lbl(2) = txtPhNo.Text
         V_lbl(3) = ""
         V_lbl(4) = LoginDate & ": " & TimeOfDay()
-        V_lbl(5) = LoginUser
-        V_lbl(6) = ""
-        V_lbl(7) = "0"
+        V_lbl(5) = Selected_SalePerson 'LoginUser
+        V_lbl(6) = "Purchase"
+        V_lbl(7) = ""
         V_lbl(8) = ""
         V_lbl(9) = town_
         V_lbl(10) = dividion_

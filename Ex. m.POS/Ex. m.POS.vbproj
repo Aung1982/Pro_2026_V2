@@ -1242,6 +1242,12 @@
     <Compile Include="Modules\ConnModules.vb" />
     <Compile Include="Modules\DataGridPrinter .vb" />
     <Compile Include="Modules\Encryption.vb" />
+    <Compile Include="Modules\FrmVoucherPrint.Designer.vb">
+      <DependentUpon>FrmVoucherPrint.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\FrmVoucherPrint.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Modules\Global_Function.vb" />
     <Compile Include="Modules\MduColor.vb" />
     <Compile Include="Modules\Mdu_Print.vb" />
@@ -1749,6 +1755,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmStock\UCStockBalance.resx">
       <DependentUpon>UCStockBalance.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\FrmVoucherPrint.resx">
+      <DependentUpon>FrmVoucherPrint.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>

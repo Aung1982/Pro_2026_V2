@@ -176,7 +176,7 @@ Partial Class UCSet_Printer
         Me.GroupBox3.Size = New System.Drawing.Size(780, 172)
         Me.GroupBox3.TabIndex = 3303
         Me.GroupBox3.TabStop = False
-        Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.6 in x 1.4 in)"
+        Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.6 in x 1.75 in)"
         '
         'PicA4
         '
@@ -201,7 +201,7 @@ Partial Class UCSet_Printer
         Me.GroupBox4.Size = New System.Drawing.Size(550, 165)
         Me.GroupBox4.TabIndex = 3304
         Me.GroupBox4.TabStop = False
-        Me.GroupBox4.Text = "for A5 voucher in Logo (Max Size 5.35 in x 1.3 in)"
+        Me.GroupBox4.Text = "for A5 voucher in Logo (Max Size 5.35 in x 1.5 in)"
         '
         'PicA5
         '

@@ -2,12 +2,22 @@
     Public SaleDone As Boolean
 
     Private Sub FrmSelectBank_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Try
+            If CashAccount_Table.Rows.Count = 0 Then
+                CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            End If
+        Catch ex As Exception
+            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        End Try
+
         cboBankName.DataSource = CashAccount_Table 'Get_BankCADataTable(1, LoginCashAccount, False)
         cboBankName.DisplayMember = "Account"
 
         SaleDone = False
     End Sub
-
+    Private Sub txtCash_TextChanged(sender As Object, e As EventArgs) Handles txtCash.TextChanged
+        txtBankAmt.Text = ChangeNumber(txtTotal.Text) - ChangeNumber(txtCash.Text)
+    End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
 
         Dim CAmt As Double = ChangeNumber(txtCash.Text)
