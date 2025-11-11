@@ -185,7 +185,7 @@ Public Class FrmPurchaseSupplier
         Dim PCur As Boolean = FrmPurchaseOption.ChkPurByCury.Checked
         Dim S_Total As Double = ChangeNumber(txtSubTotal.Text)
 
-        Dim T_Amt As Double = 0 'ChangeNumber(txtTax.Text)
+        Dim foc_ As Double = ChangeNumber(txtFOC.Text)
         Dim Srv_Amt As Double = 0 'ChangeNumber(txtServices.Text)
         Dim Prv_Amt As Double = ChangeNumber(txtRemKs.Text)
         Dim Prv_AmtF As Double = ChangeNumber(txtRemC.Text)
@@ -195,7 +195,7 @@ Public Class FrmPurchaseSupplier
         ReDim Lbl_P(9)
         Lbl_P(0) = Vr_Footer_SubTotal
         Lbl_P(1) = Vr_Footer_Dis
-        Lbl_P(2) = ""
+        Lbl_P(2) = Vr_Footer_FOC
         Lbl_P(3) = ""
         Lbl_P(4) = Vr_Footer_Total
         Lbl_P(5) = Vr_Footer_Ca_Cash
@@ -207,6 +207,7 @@ Public Class FrmPurchaseSupplier
         VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
         VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tpc(S_Total), False))
         If Tp(D_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(D_Amt), False))
+        If foc_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(foc_), False))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(TotalAmt), True))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Ca_Cash, Tp(PayAmt_), False))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Rem, Tp(RemainAmt), False))
@@ -215,7 +216,7 @@ Public Class FrmPurchaseSupplier
         ReDim Lbl_Dta(9)
         Lbl_Dta(0) = Tpc(S_Total)
         Lbl_Dta(1) = Tpc(D_Amt)
-        Lbl_Dta(2) = Tpc(T_Amt)
+        Lbl_Dta(2) = Tpc(foc_)
         Lbl_Dta(3) = Tpc(Srv_Amt)
         Lbl_Dta(4) = Tpc(TotalAmt)
         Lbl_Dta(5) = Tpc(PayAmt_)

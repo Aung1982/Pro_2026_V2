@@ -66,13 +66,8 @@ Public Class FrmEditCatgBrdN
     End Sub
     Public Sub Load_data(ByVal v1 As String)
         Try
-            'Dim da As SqlDataAdapter
             Dim dt As DataTable
-            'da = New SqlDataAdapter(v1, conn)
-            'da.Fill(ds, "E")
-
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & v1)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1 & "/" & RegKey)
             With DgvEdit
                 .Rows.Clear()
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

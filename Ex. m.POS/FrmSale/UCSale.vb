@@ -90,19 +90,19 @@ Public Class UCSale
         Select Case St_NumSalePrice
             Case 1
                 Cbo_SType.Items.Add("လက်လီ")
-                Cbo_SType.Items.Add("လက်ဆောင်")
+                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
             Case 2
                 Cbo_SType.Items.Add("လက်လီ")
                 Cbo_SType.Items.Add("လက်ကား ၁")
-                Cbo_SType.Items.Add("လက်ဆောင်")
+                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
             Case 3
                 Cbo_SType.Items.Add("လက်လီ")
                 Cbo_SType.Items.Add("လက်ကား ၁")
                 Cbo_SType.Items.Add("လက်ကား ၂")
-                Cbo_SType.Items.Add("လက်ဆောင်")
+                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
             Case Else
                 Cbo_SType.Items.Add("လက်လီ")
-                Cbo_SType.Items.Add("လက်ဆောင်")
+                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
         End Select
     End Sub
     Private Sub ToolTpLoad()
@@ -158,6 +158,9 @@ Public Class UCSale
 
         'If St_SaleInDis = 0 Then
         txtItDiscount.Visible = is_SaleInDis
+        If txtItDiscount.Visible = False Then
+            txtItDiscount.Enabled = False
+        End If
         SDgv.Columns(7).Visible = is_SaleInDis
         Dgv_Upper.Columns(7).Visible = is_SaleInDis
         'Else
@@ -741,7 +744,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 da.Fill(ds, "A")
                 dt = ds.Tables("A")
             Else
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed)
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed & "/" & RegKey)
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                'dt = Api_DtTable("http://localhost:5244/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed)
             End If
             dt_TSUPrice.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -960,7 +965,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 Case tx_Price.Enabled
                     tx_Price.Focus()
                     tx_Price.SelectAll()
-                Case txtItDiscount.Enabled
+                Case txtItDiscount.Enabled 'And txtItDiscount.Visible
                     txtItDiscount.Focus()
                     txtItDiscount.SelectAll()
                 Case Else
@@ -2222,7 +2227,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         '        With ds.Tables("E").Rows(j)
 
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallSaveDraft/" & DbName & "/" & val)
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallSaveDraft/" & DbName & "/" & val & "/" & RegKey)
 
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For j As Integer = 0 To dt.Rows().Count - 1
@@ -3126,8 +3131,10 @@ AA:         Dim qy As String = " AID > '0'"
         Dim ckQty_ As Integer = GetString_to_ID_off("Select Valx From TblConfig Where Title = 'SaleChkQty' LIMIT 1")
         If ckQty_ > 0 Then
             chk_EditItem.Checked = True
+            tx_Price.Enabled = True
         Else
             chk_EditItem.Checked = False
+            tx_Price.Enabled = False
         End If
     End Sub
     Private Sub btnFresh_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles btnFresh.LinkClicked

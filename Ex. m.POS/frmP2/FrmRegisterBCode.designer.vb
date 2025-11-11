@@ -26,20 +26,18 @@ Partial Class FrmRegisterBCode
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmRegisterBCode))
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DGVSell = New System.Windows.Forms.DataGridView()
-        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewComboBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewComboBoxColumn()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.ChkPurByCury = New System.Windows.Forms.CheckBox()
+        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DGVSell, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -66,7 +64,7 @@ Partial Class FrmRegisterBCode
         Me.DGVSell.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.DGVSell.ColumnHeadersHeight = 50
         Me.DGVSell.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DGVSell.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ID, Me.Column5, Me.EmployeeID, Me.EmployeeName, Me.Column1, Me.Column2})
+        Me.DGVSell.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ID, Me.Column5, Me.EmployeeID, Me.EmployeeName})
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -94,47 +92,6 @@ Partial Class FrmRegisterBCode
         Me.DGVSell.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DGVSell.Size = New System.Drawing.Size(1220, 657)
         Me.DGVSell.TabIndex = 3250
-        '
-        'ID
-        '
-        Me.ID.HeaderText = "စဉ်"
-        Me.ID.MinimumWidth = 6
-        Me.ID.Name = "ID"
-        Me.ID.Width = 60
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "Barcode"
-        Me.Column5.MinimumWidth = 6
-        Me.Column5.Name = "Column5"
-        Me.Column5.Width = 200
-        '
-        'EmployeeID
-        '
-        Me.EmployeeID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.EmployeeID.HeaderText = "အမျိုးအမည်"
-        Me.EmployeeID.MinimumWidth = 6
-        Me.EmployeeID.Name = "EmployeeID"
-        '
-        'EmployeeName
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = ""
-        Me.EmployeeName.DefaultCellStyle = DataGridViewCellStyle3
-        Me.EmployeeName.HeaderText = "အမျိုးအစား"
-        Me.EmployeeName.MinimumWidth = 6
-        Me.EmployeeName.Name = "EmployeeName"
-        Me.EmployeeName.Width = 120
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "Purchase Unit"
-        Me.Column1.Name = "Column1"
-        '
-        'Column2
-        '
-        Me.Column2.HeaderText = "Sale Unit"
-        Me.Column2.Name = "Column2"
         '
         'Button1
         '
@@ -200,6 +157,36 @@ Partial Class FrmRegisterBCode
         Me.ChkPurByCury.Text = "Currency ဖြင့်အရောင်းစာရင်း သတ်မှတ်မည်"
         Me.ChkPurByCury.UseVisualStyleBackColor = True
         '
+        'ID
+        '
+        Me.ID.HeaderText = "စဉ်"
+        Me.ID.MinimumWidth = 6
+        Me.ID.Name = "ID"
+        Me.ID.Width = 60
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "Barcode"
+        Me.Column5.MinimumWidth = 6
+        Me.Column5.Name = "Column5"
+        Me.Column5.Width = 200
+        '
+        'EmployeeID
+        '
+        Me.EmployeeID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.EmployeeID.HeaderText = "အမျိုးအမည်"
+        Me.EmployeeID.MinimumWidth = 6
+        Me.EmployeeID.Name = "EmployeeID"
+        '
+        'EmployeeName
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.EmployeeName.DefaultCellStyle = DataGridViewCellStyle3
+        Me.EmployeeName.HeaderText = "အမျိုးအစား"
+        Me.EmployeeName.MinimumWidth = 6
+        Me.EmployeeName.Name = "EmployeeName"
+        Me.EmployeeName.Width = 120
+        '
         'FrmRegisterBCode
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
@@ -233,11 +220,9 @@ Partial Class FrmRegisterBCode
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents DataGridView2 As DataGridView
     Friend WithEvents Button2 As Button
+    Friend WithEvents ChkPurByCury As CheckBox
     Friend WithEvents ID As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
     Friend WithEvents EmployeeName As DataGridViewTextBoxColumn
-    Friend WithEvents Column1 As DataGridViewComboBoxColumn
-    Friend WithEvents Column2 As DataGridViewComboBoxColumn
-    Friend WithEvents ChkPurByCury As CheckBox
 End Class

@@ -22,7 +22,7 @@ Public Class FrmCEditByVr
         Dim D_AID As Integer = ChangeNumber(DAID.Text)
         Dim Dm_AID As Integer = ChangeNumber(DmAID.Text)
         Dim Str As String = "ပြင်ရန် " & "Deli COD ရငွေ"
-        If Me.Text = "ပြင်ရန် " & "အကြွေးရငွေ (ဘောင်ချာဖြင့်)" Then Str = "ပြင်ရန် " & "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
+        If Me.Text = "ပြင်ရန် " & "အကြွေးရငွေ (ဘောက်ချာဖြင့်)" Then Str = "ပြင်ရန် " & "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
         Dim Deli As String = txtDName.Text
 
         If Str = "ပြင်ရန် " & "Deli COD ရငွေ" Then
@@ -50,7 +50,7 @@ Public Class FrmCEditByVr
             'End If
 
             Dim VNo As String = txtVr.Text
-            'Dim Abt As String = "ဘောင်ချာလိုက် ပေးငွေပြင်ခြင်း"
+            'Dim Abt As String = "ဘောက်ချာလိုက် ပေးငွေပြင်ခြင်း"
             'Dim M_ As String = ""
 
 
@@ -111,7 +111,7 @@ Public Class FrmCEditByVr
             'M_ = M_ & "(SELECT TOP(1) AID FROM TblSale  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text
             'M_ = M_ & "' and CID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
 
-            'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & "ဘောင်ချာလိုက်ပေးငွေ ပြင်ခြင်း" & "',N'" & RegAcNo & "','" &
+            'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & "ဘောက်ချာလိုက်ပေးငွေ ပြင်ခြင်း" & "',N'" & RegAcNo & "','" &
             '    RegKey & "',N'ဝယ်သူအမည် ၊ " & txtCName.Text & "');"
             'If CreateTBL(M_) = True Then
             '    'Dim qy As String = " Where S.rKey = '" & RegKey & "' and S.Store = N'" & LoginStore & "'"

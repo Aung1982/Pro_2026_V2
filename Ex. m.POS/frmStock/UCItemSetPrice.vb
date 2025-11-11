@@ -51,7 +51,52 @@ Public Class UCItemSetPrice
     Public Sub LoadIni()
         Dgv_Row = Me.DgvRow
         AddHandler Dgv_Row.CellContentClick, AddressOf DataGridView1_CellContentClick
+        Visi_Std()
     End Sub
+    Public Sub Visi_Std()
+        With DgvRow
+            .Columns(7).Visible = True
+            .Columns(8).Visible = True
+
+            .Columns(13).Visible = True
+            .Columns(14).Visible = True
+            .Columns(15).Visible = True
+            .Columns(16).Visible = True
+
+            .Columns(17).Visible = True
+            .Columns(18).Visible = True
+            .Columns(19).Visible = True
+            .Columns(20).Visible = True
+        End With
+        With DgvRow
+            Select Case St_NumSalePrice
+                Case 2
+                    .Columns(8).Visible = False
+
+                    .Columns(17).Visible = False
+                    .Columns(18).Visible = False
+                    .Columns(19).Visible = False
+                    .Columns(20).Visible = False
+                Case 1
+                    .Columns(7).Visible = False
+                    .Columns(8).Visible = False
+
+                    .Columns(13).Visible = False
+                    .Columns(14).Visible = False
+                    .Columns(15).Visible = False
+                    .Columns(16).Visible = False
+
+                    .Columns(17).Visible = False
+                    .Columns(18).Visible = False
+                    .Columns(19).Visible = False
+                    .Columns(20).Visible = False
+                    'For i = 14 + 1 To 23 + 1
+                    '    .Columns(i).Visible = False
+                    'Next
+            End Select
+        End With
+    End Sub
+
     Private Sub LinkLabel2_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel2.LinkClicked
         FrmFindStockItem.SearchFrom = "2"
         FrmFindStockItem.ShowDialog()

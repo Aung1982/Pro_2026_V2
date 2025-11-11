@@ -147,7 +147,7 @@ Partial Class FrmSupplierOutPaidConsign
         'DataGridViewTextBoxColumn17
         '
         Me.DataGridViewTextBoxColumn17.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn17.HeaderText = "ဘောင်ချာ"
+        Me.DataGridViewTextBoxColumn17.HeaderText = "ဘောက်ချာ"
         Me.DataGridViewTextBoxColumn17.Name = "DataGridViewTextBoxColumn17"
         Me.DataGridViewTextBoxColumn17.Visible = False
         '

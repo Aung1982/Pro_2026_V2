@@ -19,6 +19,7 @@ Public Class FrmSetExRate
                     If responseDictnew("std") = 0 Then
                         Currency_Rate = responseDictnew("crate")
                         Currency_AID = responseDictnew("cAid")
+                        SendNoti("Currency", "")
                     End If
                     MsgBox(responseDictnew("message"))
                 End If

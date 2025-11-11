@@ -43,12 +43,9 @@ Partial Class FrmConversionItem
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.cboStore = New System.Windows.Forms.ComboBox()
-        Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtStName = New System.Windows.Forms.TextBox()
         Me.txtQty = New System.Windows.Forms.TextBox()
-        Me.cboBarcode = New System.Windows.Forms.ComboBox()
         Me.cboUnit = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
@@ -63,6 +60,7 @@ Partial Class FrmConversionItem
         Me.lblSaveUpdate = New System.Windows.Forms.LinkLabel()
         Me.cboCatg = New System.Windows.Forms.ComboBox()
         Me.Label9 = New System.Windows.Forms.Label()
+        Me.cboBarcode = New System.Windows.Forms.TextBox()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -144,7 +142,6 @@ Partial Class FrmConversionItem
         'DataGridViewTextBoxColumn25
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn25.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn25.HeaderText = "အရေအတွက်"
         Me.DataGridViewTextBoxColumn25.MinimumWidth = 8
@@ -159,7 +156,6 @@ Partial Class FrmConversionItem
         'DataGridViewTextBoxColumn23
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = ""
         Me.DataGridViewTextBoxColumn23.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn23.HeaderText = "ရောင်းဈေး"
         Me.DataGridViewTextBoxColumn23.MinimumWidth = 8
@@ -169,7 +165,6 @@ Partial Class FrmConversionItem
         'Column2
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = ""
         Me.Column2.DefaultCellStyle = DataGridViewCellStyle4
         Me.Column2.HeaderText = "ဝယ်ဈေး"
         Me.Column2.Name = "Column2"
@@ -177,7 +172,6 @@ Partial Class FrmConversionItem
         'Column4
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = ""
         Me.Column4.DefaultCellStyle = DataGridViewCellStyle5
         Me.Column4.HeaderText = "သင့်ငွေ"
         Me.Column4.Name = "Column4"
@@ -201,41 +195,17 @@ Partial Class FrmConversionItem
         Me.Column7.Name = "Column7"
         Me.Column7.Visible = False
         '
-        'cboStore
-        '
-        Me.cboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.cboStore.ForeColor = System.Drawing.Color.Black
-        Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(1, 51)
-        Me.cboStore.Name = "cboStore"
-        Me.cboStore.Size = New System.Drawing.Size(123, 34)
-        Me.cboStore.TabIndex = 1
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label2.Location = New System.Drawing.Point(5, 27)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(65, 22)
-        Me.Label2.TabIndex = 3503
-        Me.Label2.Text = "ဆိုင်/ဆိုင်ခွဲ"
-        Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
         'Label1
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label1.Location = New System.Drawing.Point(131, 27)
+        Me.Label1.Location = New System.Drawing.Point(3, 27)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(56, 22)
+        Me.Label1.Size = New System.Drawing.Size(93, 22)
         Me.Label1.TabIndex = 3504
-        Me.Label1.Text = "Barcode"
+        Me.Label1.Text = "Barcode (New)"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'txtStName
@@ -243,9 +213,9 @@ Partial Class FrmConversionItem
         Me.txtStName.BackColor = System.Drawing.Color.White
         Me.txtStName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtStName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtStName.Location = New System.Drawing.Point(253, 52)
+        Me.txtStName.Location = New System.Drawing.Point(127, 52)
         Me.txtStName.Name = "txtStName"
-        Me.txtStName.Size = New System.Drawing.Size(151, 33)
+        Me.txtStName.Size = New System.Drawing.Size(273, 33)
         Me.txtStName.TabIndex = 3
         '
         'txtQty
@@ -257,19 +227,6 @@ Partial Class FrmConversionItem
         Me.txtQty.Name = "txtQty"
         Me.txtQty.Size = New System.Drawing.Size(47, 33)
         Me.txtQty.TabIndex = 5
-        '
-        'cboBarcode
-        '
-        Me.cboBarcode.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cboBarcode.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboBarcode.BackColor = System.Drawing.Color.White
-        Me.cboBarcode.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.cboBarcode.ForeColor = System.Drawing.Color.Black
-        Me.cboBarcode.FormattingEnabled = True
-        Me.cboBarcode.Location = New System.Drawing.Point(127, 51)
-        Me.cboBarcode.Name = "cboBarcode"
-        Me.cboBarcode.Size = New System.Drawing.Size(123, 34)
-        Me.cboBarcode.TabIndex = 2
         '
         'cboUnit
         '
@@ -290,7 +247,7 @@ Partial Class FrmConversionItem
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label3.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label3.Location = New System.Drawing.Point(256, 27)
+        Me.Label3.Location = New System.Drawing.Point(130, 27)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(43, 22)
         Me.Label3.TabIndex = 3508
@@ -446,12 +403,23 @@ Partial Class FrmConversionItem
         Me.Label9.Text = "အမျိုးအစား"
         Me.Label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
+        'cboBarcode
+        '
+        Me.cboBarcode.BackColor = System.Drawing.Color.White
+        Me.cboBarcode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.cboBarcode.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboBarcode.Location = New System.Drawing.Point(2, 52)
+        Me.cboBarcode.Name = "cboBarcode"
+        Me.cboBarcode.Size = New System.Drawing.Size(121, 33)
+        Me.cboBarcode.TabIndex = 3521
+        '
         'FrmConversionItem
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1008, 729)
+        Me.Controls.Add(Me.cboBarcode)
         Me.Controls.Add(Me.Label9)
         Me.Controls.Add(Me.cboCatg)
         Me.Controls.Add(Me.lblCancel)
@@ -469,9 +437,6 @@ Partial Class FrmConversionItem
         Me.Controls.Add(Me.txtQty)
         Me.Controls.Add(Me.txtStName)
         Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.cboBarcode)
-        Me.Controls.Add(Me.cboStore)
         Me.Controls.Add(Me.DGVStock)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -490,12 +455,9 @@ Partial Class FrmConversionItem
     End Sub
 
     Friend WithEvents DGVStock As DataGridView
-    Friend WithEvents cboStore As ComboBox
-    Friend WithEvents Label2 As Label
     Friend WithEvents Label1 As Label
     Friend WithEvents txtStName As TextBox
     Friend WithEvents txtQty As TextBox
-    Friend WithEvents cboBarcode As ComboBox
     Friend WithEvents cboUnit As ComboBox
     Friend WithEvents Label3 As Label
     Friend WithEvents Label4 As Label
@@ -522,4 +484,5 @@ Partial Class FrmConversionItem
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
+    Friend WithEvents cboBarcode As TextBox
 End Class

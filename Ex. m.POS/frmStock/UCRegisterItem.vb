@@ -1,27 +1,33 @@
 ﻿Imports System.Data.SQLite
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
-Public Class UCItemRegister
-    Public Shared U As UCItemRegister
-    Public Shared UC_ItemOut As UCItemOut
-    Public Shared Dgv_Row As DataGridView
+Public Class UCRegisterItem
+    Public U As UCRegisterItem
+    'Public Shared UC_ItemOut As UCItemOut
+    Public Dgv_Row As DataGridView
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
+    'Public Sub New()
+    '    InitializeComponent()
+    '    U = Me
+    'End Sub
     Private Sub DgvDesign(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft10
             .ColumnHeadersDefaultCellStyle.Font = Ft10
-
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
             .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke
-
             .DefaultCellStyle.BackColor = Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.FromArgb(212, 228, 243)
@@ -505,7 +511,7 @@ Public Class UCItemRegister
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select SubCatg From TblSubCatg", con_off) 'Group By Catg
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
 
         Dim R As DataRow = ds.Tables("A").NewRow
         R("SubCatg") = ""
@@ -518,7 +524,7 @@ Public Class UCItemRegister
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select BrdnName From TblBrdnName", con_off) 'Group By Catg
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("BrdnName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -1217,4 +1223,9 @@ Public Class UCItemRegister
                 End If
         End Select
     End Sub
+
+    Private Sub LinkLabel5_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel5.LinkClicked
+        FrmRegisterBCode.ShowDialog()
+    End Sub
 End Class
+

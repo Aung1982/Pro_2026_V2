@@ -50,9 +50,6 @@ Public Class FrmAddAccount
         End If
     End Sub
 
-
-
-
     'If AID.Text = "" Then
     '    'TOP (200) AID, CA_AID, Account, isBank, rKey            From TblCA_Account
     '    M_ = M_ & "IF NOT EXISTS (SELECT Top(1) Account FROM TblCA_Account" &

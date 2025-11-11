@@ -1560,7 +1560,7 @@ A:      Dim strNew As String = ""
         Dim fy = y
         If x_CrPrintStyle = "Normal" Then
             For Each f In VouFooterList
-                Dim fnt As Font = If(f.Item3, Ft12b, Ft11b)
+                Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
                 If f.Item2 <> "0" Then
                     e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy + 2)
                     e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (565) - (GetSize(e, f.Item2, fnt)) + Xx, fy + 2)
@@ -1799,7 +1799,7 @@ A:      Dim strNew As String = ""
         Dim fy = y
         If x_CrPrintStyle = "Normal" Then
             For Each f In VouFooterList
-                Dim fnt As Font = If(f.Item3, Ft13b, Ft11b)
+                Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
                 If f.Item2 <> "0" Then
                     e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 518, fy + 5)
                     e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (803 - Xx) - (GetSize(e, f.Item2, fnt)), fy + 5)

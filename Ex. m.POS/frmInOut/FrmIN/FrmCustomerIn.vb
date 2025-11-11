@@ -12,7 +12,7 @@ Public Class FrmCustomerIn
                 lblgpName.Text = "Deli"
                 lblVr.Visible = True
                 btnSave.Visible = False
-            Case "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
+            Case "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
                 lblgpName.Text = "Customer"
                 lblVr.Visible = True
                 btnSave.Visible = False
@@ -403,7 +403,7 @@ Public Class FrmCustomerIn
         Select Case Me.Text
             Case "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
                 rtn = "CInByAmt"
-            Case "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
+            Case "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
                 rtn = "CInByVou"
             Case "စရံရငွေ"
                 rtn = "CInSaYan"

@@ -61,7 +61,7 @@ Public Class FrmSupplierEditByVr
 
 
 
-            'Dim Abt As String = "ဘောင်ချာလိုက် ပေးငွေပြင်ခြင်း"
+            'Dim Abt As String = "ဘောက်ချာလိုက် ပေးငွေပြင်ခြင်း"
             'Dim M_ As String = ""
             'Select Case pAmt - OrgPAmt
             '    Case 0
@@ -83,7 +83,7 @@ Public Class FrmSupplierEditByVr
             'M_ = M_ & "(SELECT TOP(1) AID FROM TblPurchase  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text
             'M_ = M_ & "' and SID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
 
-            'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & "ဘောင်ချာလိုက် ကုန်သွင်းသူ ပေးငွေ ပြင်ခြင်း" & "',N'" & RegAcNo & "','" & RegKey &
+            'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & "ဘောက်ချာလိုက် ကုန်သွင်းသူ ပေးငွေ ပြင်ခြင်း" & "',N'" & RegAcNo & "','" & RegKey &
             '        "',N'ကုန်သွင်းသူအမည် ၊ " & txtCName.Text & "');"
 
             'If CreateTBL(M_) = True Then

@@ -40,7 +40,9 @@ Partial Class FrmPurchaseOption
         Me.ChkConsig = New System.Windows.Forms.CheckBox()
         Me.ChkPurByCury = New System.Windows.Forms.CheckBox()
         Me.chkOpening = New System.Windows.Forms.CheckBox()
+        Me.DataGridView2 = New System.Windows.Forms.DataGridView()
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'btnClose
@@ -289,11 +291,23 @@ Partial Class FrmPurchaseOption
         Me.chkOpening.Text = "စာရင်းဖွင့်"
         Me.chkOpening.UseVisualStyleBackColor = True
         '
+        'DataGridView2
+        '
+        Me.DataGridView2.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.DataGridView2.Location = New System.Drawing.Point(181, 430)
+        Me.DataGridView2.Name = "DataGridView2"
+        Me.DataGridView2.RowHeadersWidth = 51
+        Me.DataGridView2.Size = New System.Drawing.Size(10, 24)
+        Me.DataGridView2.TabIndex = 3350
+        Me.DataGridView2.Visible = False
+        '
         'FrmPurchaseOption
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(213, 522)
+        Me.Controls.Add(Me.DataGridView2)
         Me.Controls.Add(Me.chkOpening)
         Me.Controls.Add(Me.ChkPurByCury)
         Me.Controls.Add(Me.ChkConsig)
@@ -319,6 +333,7 @@ Partial Class FrmPurchaseOption
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "FrmSaleOption"
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -339,4 +354,5 @@ Partial Class FrmPurchaseOption
     Friend WithEvents ChkConsig As CheckBox
     Friend WithEvents ChkPurByCury As CheckBox
     Friend WithEvents chkOpening As CheckBox
+    Friend WithEvents DataGridView2 As DataGridView
 End Class

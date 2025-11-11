@@ -59,6 +59,11 @@ Module Mod_Noti
                     CreateTBL_OffNonRtn(msg)
                     AllStoreLoad()
                 End If
+            Case "Currency"
+                Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
+                Currency_Rate = c(0)
+                Currency_AID = c(1)
+                UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         End Select
     End Sub
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)

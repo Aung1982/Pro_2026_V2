@@ -41,7 +41,7 @@ Partial Class FrmCustomerInSelect
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(242, 39)
         Me.Button6.TabIndex = 3262
-        Me.Button6.Text = "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
+        Me.Button6.Text = "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
         Me.Button6.UseVisualStyleBackColor = True
         '
         'Button5

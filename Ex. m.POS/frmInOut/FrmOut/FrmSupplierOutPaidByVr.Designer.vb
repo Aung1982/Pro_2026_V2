@@ -122,7 +122,7 @@ Partial Class FrmSupplierOutPaidByVr
         'DataGridViewTextBoxColumn71
         '
         Me.DataGridViewTextBoxColumn71.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn71.HeaderText = "ဘောင်ချာ"
+        Me.DataGridViewTextBoxColumn71.HeaderText = "ဘောက်ချာ"
         Me.DataGridViewTextBoxColumn71.MinimumWidth = 8
         Me.DataGridViewTextBoxColumn71.Name = "DataGridViewTextBoxColumn71"
         '

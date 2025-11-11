@@ -36,8 +36,8 @@ Public Class FrmCustomerInPaidByVr
         MenuStrip2.Font = Ft11
         MenuStrip2.ForeColor = Color.White
         MenuStrip2.Items.Clear()
-        MenuStrip2.Items.Add("ဘောင်ချာလိုက်ငွေချေရန်", Nothing, New EventHandler(AddressOf PaidByVr))
-        MenuStrip2.Items.Add("ဘောင်ချာလိုက် ပေးငွေစာရင်းပြင်ရန်", Nothing, New EventHandler(AddressOf EditByVr))
+        MenuStrip2.Items.Add("ဘောက်ချာလိုက်ငွေချေရန်", Nothing, New EventHandler(AddressOf PaidByVr))
+        MenuStrip2.Items.Add("ဘောက်ချာလိုက် ပေးငွေစာရင်းပြင်ရန်", Nothing, New EventHandler(AddressOf EditByVr))
         MenuStrip2.Hide()
         AddHandler DGVVr.MouseClick, AddressOf DataGridView2_MouseClick
         DgvDesign2(DGVVr)
@@ -54,7 +54,7 @@ Public Class FrmCustomerInPaidByVr
             '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
             Dim Vno As String = ConvertandSplit(DGVVr.CurrentRow.Cells(2).Value.ToString)
             'Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & Vno & "/" & CAID_)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_ & "/" & RegKey)
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
                 Exit Sub
@@ -114,7 +114,6 @@ Public Class FrmCustomerInPaidByVr
             da.Fill(ds, "A")
             Dim dt As DataTable
             dt = ds.Tables("A")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/Find_CustData/" & aid)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Rtn(0) = dt.Rows(0).Item("PhNo").ToString
                 Rtn(1) = dt.Rows(0).Item("Address").ToString
@@ -145,7 +144,7 @@ Public Class FrmCustomerInPaidByVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
             Dim Vno As String = ConvertandSplit(DGVVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_ & "/" & RegKey)
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
                 Exit Sub

@@ -669,7 +669,7 @@ Public Class UC_P2
                 PrvImei = PurchasedIMEI
             End If
             dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
-                    _Catg, 0, _PUnit, BPrice, 0, 0, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
+                    _Catg, 0, _PUnit, BPrice, 0, BDis, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
                     u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
                     CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
             'PurchasedIMEI = ""
@@ -761,10 +761,7 @@ Public Class UC_P2
         End If
     End Sub
     Private Function Chk_MMKCur() As Boolean
-        'Dim strQuery As String = " Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "'"
-        'Dim ChkAID As Integer = GetString_to_ID("Select Top(1) CrStd as CrStd  From TblStock Where " & strQuery)
-        Dim ChkAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & DbName & "/" & txtBCode.Text & "/" & LoginStore)
-
+        Dim ChkAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & RegKey)
         If ChkAID > 0 Then
             Return False
         Else
@@ -993,7 +990,7 @@ Public Class UC_P2
                 Dgv.Rows(j).Cells(6).Value = .Item("sUName")
                 Dgv.Rows(j).Cells(7).Value = .Item("ExpDate")
                 Dgv.Rows(j).Cells(8).Value = .Item("SPrice1")
-                Dgv.Rows(j).Cells(9).Value = .Item("BDisPer")
+                Dgv.Rows(j).Cells(9).Value = .Item("BDis")
                 Dgv.Rows(j).Cells(10).Value = .Item("Total")
                 Dgv.Rows(j).Cells(11).Value = .Item("UName")
                 Dgv.Rows(j).Cells(12).Value = "..."
@@ -1257,7 +1254,7 @@ Public Class UC_P2
                     If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
 
                     'txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                    txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency)), 2).ToString()
+                    txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency & "/" & RegKey)), 2).ToString()
 
                     'Else
                     '    txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
@@ -1319,6 +1316,8 @@ Public Class UC_P2
                 txtClrs()
                 BCodeEnter = False
                 txtBCode.Text = ""
+                txtTotalDgv.Text = ""
+                txtDiscountDgv.Text = ""
                 chkFoc.Checked = False
                 txtBCode.Focus()
             End If
@@ -1432,12 +1431,12 @@ Public Class UC_P2
         'New Adding 
         Dim S_Total As Double = ChangeNumber(FrmPurchaseDiscount.lblSubTotal.Text)
         Dim D_Amt As Double = ChangeNumber(FrmPurchaseDiscount.txtDiscount.Text)
-
+        Dim foc_ As Double = ChangeNumber(FrmPurchaseSupplier.txtFOC.Text)
         Dim Lbl_P() As String
         ReDim Lbl_P(9)
         Lbl_P(0) = Vr_Footer_SubTotal
         Lbl_P(1) = Vr_Footer_Dis
-        Lbl_P(2) = ""
+        Lbl_P(2) = Vr_Footer_FOC
         Lbl_P(3) = ""
         Lbl_P(4) = Vr_Footer_Total
         Lbl_P(5) = Vr_Footer_Ca_Cash
@@ -1447,8 +1446,9 @@ Public Class UC_P2
         Lbl_P(9) = ""
 
         VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
-        VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tp(UCSale.Sale_SubTotal_ + UCSale.Sale_Foc_), False))
+        VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tp(S_Total + foc_), False))
         If Tp(D_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(D_Amt), False))
+        If foc_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(foc_), False))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(PayAmt), True))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Ca_Cash, Tp(PayAmt), False))
 
@@ -1456,7 +1456,7 @@ Public Class UC_P2
         ReDim Lbl_Dta(9)
         Lbl_Dta(0) = Tpc(S_Total)
         Lbl_Dta(1) = Tpc(D_Amt)
-        Lbl_Dta(2) = Tpc(0)
+        Lbl_Dta(2) = Tpc(foc_)
         Lbl_Dta(3) = Tpc(0)
         Lbl_Dta(4) = Tpc(PayAmt)
         Lbl_Dta(5) = Tpc(PayAmt) '"Cash_Show
@@ -1557,9 +1557,10 @@ Public Class UC_P2
                     End With
                 Next
             End If
+
             Dim g() As String = GetVrNo()
             P_Vr(3) = g(0)
-            Dim VrAID As Integer = ChangeNumber(g(0))
+            Dim VrAID As Integer = ChangeNumber(g(1))
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
             Dim jsonObjectnew As New JObject()
             For Each row As DataRow In dt_Src.Rows
@@ -1896,7 +1897,7 @@ Public Class UC_P2
                     Foc_ += .Item("Qty") * .Item("BPrice")
                 Else
                     Total_ += .Item("Qty") * .Item("BPrice")
-                    Dis_ += .Item("BDisPer")
+                    Dis_ += .Item("Qty") * .Item("BDis")
                 End If
                 Qty_ += .Item("Qty")
             End With

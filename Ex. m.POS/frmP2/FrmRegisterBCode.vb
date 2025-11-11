@@ -2,11 +2,15 @@
 Imports Spire.Xls
 Imports System.Data.SqlClient
 Imports System.Data.SQLite
+Imports System.Runtime.CompilerServices
+Imports System.Security.Cryptography.X509Certificates
 Imports System.Web.Services.Description
 
 Public Class FrmRegisterBCode
     Private PUDtSet As DataTable
     Private SUDtSet As DataTable
+    Private SubCDtSet As DataTable
+    Private BrdNDtSet As DataTable
     Private Sub DgvIni()
         With DGVSell
             .BorderStyle = BorderStyle.None
@@ -31,6 +35,8 @@ Public Class FrmRegisterBCode
         DgvIni()
         LoadSaleUnit()
         LoadUnit()
+        LoadSubCatg()
+        LoadBrdnName()
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -49,12 +55,12 @@ Public Class FrmRegisterBCode
     Private Sub AddDGV()
         Try
             DGVSell.Rows.Clear()
-            Try
-                If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
-                If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
-            Catch ex As Exception
+            'Try
+            '    If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
+            '    If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
+            'Catch ex As Exception
 
-            End Try
+            'End Try
             For i As Integer = 0 To DataGridView2.RowCount - 2
                 If DataGridView2.Rows(i).Cells(0).Value.ToString <> "" And DataGridView2.Rows(i).Cells(1).Value.ToString <> "" And DataGridView2.Rows(i).Cells(2).Value.ToString <> "" Then
                     With DataGridView2.Rows(i)
@@ -69,7 +75,7 @@ Public Class FrmRegisterBCode
             Next
             Dim cbColumn As New DataGridViewComboBoxColumn
             cbColumn.Name = "Purchase Unit"
-            cbColumn.Width = 200
+            cbColumn.Width = 150
             For g As Integer = 0 To PUDtSet.Rows.Count - 1
                 cbColumn.Items.Add(PUDtSet.Rows(g).Item(0).ToString)
             Next
@@ -77,12 +83,30 @@ Public Class FrmRegisterBCode
 
             Dim ScbColumn As New DataGridViewComboBoxColumn
             ScbColumn.Name = "Sale Unit"
-            ScbColumn.Width = 300
+            ScbColumn.Width = 250
             For g As Integer = 0 To SUDtSet.Rows.Count - 1
                 ScbColumn.Items.Add(SUDtSet.Rows(g).Item(0).ToString)
             Next
             DGVSell.Columns.Add(ScbColumn)
+            'Sub Catg
+            Dim subCatgColumn As New DataGridViewComboBoxColumn
+            subCatgColumn.Name = "အမျိုးအစားခွဲ"
+            subCatgColumn.Width = 120
+            For g As Integer = 0 To SubCDtSet.Rows.Count - 1
+                subCatgColumn.Items.Add(SubCDtSet.Rows(g).Item(0).ToString)
+            Next
+            DGVSell.Columns.Add(subCatgColumn)
+            'End
 
+            'BrdnName
+            Dim BrndColumn As New DataGridViewComboBoxColumn
+            BrndColumn.Name = "Brand Name"
+            BrndColumn.Width = 120
+            For g As Integer = 0 To BrdNDtSet.Rows.Count - 1
+                BrndColumn.Items.Add(BrdNDtSet.Rows(g).Item(0).ToString)
+            Next
+            DGVSell.Columns.Add(BrndColumn)
+            'End
             DGVSell.EditMode = DataGridViewEditMode.EditOnEnter
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -110,7 +134,29 @@ Public Class FrmRegisterBCode
         ds.Tables("A").Rows.InsertAt(R, 0)
         SUDtSet = ds.Tables("A")
     End Sub
-
+    '
+    Private Sub LoadBrdnName()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select BrdnName From TblBrdnName", con_off)
+        da.Fill(ds, "A")
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("BrdnName") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        BrdNDtSet = ds.Tables("A")
+    End Sub
+    Private Sub LoadSubCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select SubCatg From TblSubCatg", con_off)
+        da.Fill(ds, "A")
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("SubCatg") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        SubCDtSet = ds.Tables("A")
+    End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         For i As Integer = 0 To DGVSell.RowCount - 1
             Dim U1 As String = ""
@@ -119,7 +165,6 @@ Public Class FrmRegisterBCode
                 U1 = DGVSell.Rows(i).Cells(4).Value.ToString
                 U2 = DGVSell.Rows(i).Cells(5).Value.ToString
             Catch ex As Exception
-
             End Try
             If U1 = "" Or U2 = "" Then
                 MsgBox("Fill Unit Line no. " & i + 1)
@@ -131,47 +176,61 @@ Public Class FrmRegisterBCode
     Private Sub Save()
         Try
             Me.Cursor = Cursors.WaitCursor
-
             Dim Cur As Integer = 0
             If ChkPurByCury.Checked = True Then Cur = 1
             Dim M_ As String = ""
             Dim SqLite_Sq As String = ""
-
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
-            For Each row As DataRow In DGVSell.Rows
+            For i As Integer = 0 To DGVSell.Rows.Count - 1
+                'Next
+                'For Each row As DataRow In DGVSell.Rows
                 Dim map As New Dictionary(Of String, String)()
-
-                Dim SName As String = row(2).Value.ToString
+                Dim SName As String = DGVSell.Rows(i).Cells(2).Value.ToString
                 SName = SName.Replace(vbCrLf, " ")
                 SName = SName.Replace("'", "")
                 SName = SName.Replace("""", "")
-
-                Dim SCatg As String = row(3).Value.ToString
+                Dim SCatg As String = DGVSell.Rows(i).Cells(3).Value.ToString
                 SCatg = SCatg.Replace(vbCrLf, " ")
                 SCatg = SCatg.Replace("'", "")
                 SCatg = SCatg.Replace("""", "")
 
-                Dim bCode As String = row(1).Value.ToString
+                Dim UName As String = DGVSell.Rows(i).Cells(4).Value.ToString
+                Dim sUName As String = DGVSell.Rows(i).Cells(5).Value.ToString
+
+                Dim SubCatg As String = DGVSell.Rows(i).Cells(6).Value.ToString
+                Dim BrdnName As String = DGVSell.Rows(i).Cells(7).Value.ToString
+
+                Dim bCode As String = DGVSell.Rows(i).Cells(1).Value.ToString
                 bCode = bCode.Replace(vbCrLf, " ")
                 bCode = bCode.Replace("'", "")
                 bCode = bCode.Replace("""", "")
                 map("SName") = SName
                 map("SCatg") = SCatg
                 map("bCode") = bCode
-                map("UName") = row(4).Value.ToString
-                map("sUName") = row(5).Value.ToString
-
+                map("UName") = UName
+                map("sUName") = sUName
+                map("SubCatg") = SubCatg
+                map("BrdnName") = BrdnName
 
                 orderListnew.Add(map)
-                Dim StQry_Syn As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,"
-                StQry_Syn = StQry_Syn & "D1,D2,D3,Price,FPrice,sUName,"
-                StQry_Syn = StQry_Syn & "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3,"
-                StQry_Syn = StQry_Syn & "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,SrtSName) values ('"
-                StQry_Syn = StQry_Syn & bCode & "','" & SName & "','" & SCatg & "','0','0"
-                StQry_Syn = StQry_Syn & "','" & LoginStore & "','" & row(4).Value.ToString & "','" & Cur & "','0','0','0','0','0','" & row(5).Value.ToString & "','0"
-                StQry_Syn = StQry_Syn & "','0','0','0','0','0','0"
-                StQry_Syn = StQry_Syn & "','0','0','0','0','0"
-                StQry_Syn = StQry_Syn & "','0','0','0','0','0','0','0','0','0','0','0','0','" & MMWords(SName) & "');"
+
+                'Dim StQry_Syn As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,"
+                'StQry_Syn = StQry_Syn & "D1,D2,D3,Price,FPrice,sUName,"
+                'StQry_Syn = StQry_Syn & "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3,"
+                'StQry_Syn = StQry_Syn & "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,SrtSName," &
+                '"SubCatg,BrdnName,isConsign) values ('"
+                'StQry_Syn = StQry_Syn & bCode & "','" & SName & "','" & SCatg & "','0','0"
+                'StQry_Syn = StQry_Syn & "','" & LoginStore & "','" & UName & "','" & Cur & "','0','0','0','0','0','" & sUName & "','0"
+                'StQry_Syn = StQry_Syn & "','0','0','0','0','0','0"
+                'StQry_Syn = StQry_Syn & "','0','0','0','0','0"
+                'StQry_Syn = StQry_Syn & "','0','0','0','0','0','0','0','0','0','0','0','0','" & MMWords(SName) & "','" & SubCatg & "','" & BrdnName & "','0');"
+                Dim StQry_Syn As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3," &
+                "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3," &
+               "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1," &
+               "FSu4Price2,FSu4Price3,SubCatg,BrdnName,SrtSName,isConsign) values ('" & bCode + "','" + SName +
+                "','" + SCatg + "','0','0','" + LoginStore + "','" + UName + "','" + Cur + "','" &
+                 sUName + "','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'," +
+               "'0','0','0','0','0','0','" + SubCatg + "','" + BrdnName + "','" + MMWords(SName) + "','0');"
                 If GetID_to_String_off("Select Barcode From TblStock  WHERE UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')") = "" Then
                     SqLite_Sq = SqLite_Sq & StQry_Syn
                 End If
@@ -181,25 +240,27 @@ Public Class FrmRegisterBCode
                     CreateTBL_Off("INSERT INTO TblCatg (Catg) values ('" & SCatg & "');")
                 End If
             Next
+
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("Cur") = Cur
             jsonObjectnew("LoginStore") = LoginStore
-
-
+            jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/RegisterBCode", jsonToSendnew)
-
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
-
-                    If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
+                    If SqLite_Sq <> "" Then
+                        CreateTBL_Off(SqLite_Sq)
+                        SendNoti("", SqLite_Sq)
+                    End If
                     DGVSell.Rows.Clear()
                     Me.Cursor = Cursors.Arrow
                     Me.Close()
                 End If
                 MsgBox(responseDictnew("message"))
+            Else
+                MsgBox("Internet connection is slow!")
             End If
 
             'For i As Integer = 0 To DGVSell.RowCount - 1

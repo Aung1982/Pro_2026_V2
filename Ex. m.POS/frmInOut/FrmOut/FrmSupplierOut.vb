@@ -8,7 +8,7 @@ Public Class FrmSupplierOut
         lblVr.Visible = False
         btnSave.Visible = True
         lblgpName.Text = "Supplier"
-        If Me.Text = "Consigment ပေးငွေ" Or Me.Text = "အကြွေးဆပ် (ဘောင်ချာဖြင့်)" Then
+        If Me.Text = "Consigment ပေးငွေ" Or Me.Text = "အကြွေးဆပ် (ဘောက်ချာဖြင့်)" Then
             lblVr.Visible = True
             btnSave.Visible = False
         End If
@@ -23,7 +23,7 @@ Public Class FrmSupplierOut
         End If
         '        အကြွေးဆပ်
         '        စရံပေး ငွေ
-        'အကြွေးဆပ် ဘောင်ချာလိုက်
+        'အကြွေးဆပ် ဘောက်ချာလိုက်
     End Sub
     Private Sub cboName_TextChanged()
         'Dim ds As New DataSet
@@ -413,7 +413,7 @@ Public Class FrmSupplierOut
         Select Case Me.Text
             Case "အကြွေးဆပ် (ငွေပမာဏဖြင့်)"
                 rtn = "SOutByAmt"
-            Case "အကြွေးဆပ် (ဘောင်ချာဖြင့်)"
+            Case "အကြွေးဆပ် (ဘောက်ချာဖြင့်)"
                 rtn = "SOutByVou"
             Case "စရံပေး"
                 rtn = "SOutSaYanPay"

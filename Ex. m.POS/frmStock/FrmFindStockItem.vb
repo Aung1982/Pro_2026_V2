@@ -1,8 +1,8 @@
 ﻿Imports System.Data.SQLite
 
 Public Class FrmFindStockItem
-    Public Shared UC_ItemRegister As UCItemRegister
-    Public Shared UC_ItemSetPrice As UCItemSetPrice
+    Dim UC_ItemRegister As UCRegisterItem
+    Dim UC_ItemSetPrice As UCItemSetPrice
     Public SearchFrom As String
     Private Sub BcodeSet()
         Dim ds As New DataSet

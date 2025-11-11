@@ -527,6 +527,17 @@ Public Class UCPosReport
         cboRptType.SelectedIndex = 0
         Dgv_Stock.Columns(37).Visible = is_ImeiUsed
         Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
+        If is_ExpiredUsed Then
+            Dgv_Sale.Columns(10).HeaderText = "Expired Date"
+        End If
+        If is_ImeiUsed Then
+            Dgv_Sale.Columns(10).HeaderText = "IMEI"
+        End If
+        If is_ExpiredUsed = False And is_ImeiUsed = False Then
+            Dgv_Sale.Columns(10).Visible = False
+        Else
+            Dgv_Sale.Columns(10).Visible = True
+        End If
         CtrlAdd()
         'DgvMoney()
         dgv_fmt()

@@ -35,8 +35,8 @@ Public Class FrmSupplierOutPaidByVr
         MenuStrip2.Font = Ft11
         MenuStrip2.ForeColor = Color.White
         MenuStrip2.Items.Clear()
-        MenuStrip2.Items.Add("ဘောင်ချာလိုက်ငွေချေရန်", Nothing, New EventHandler(AddressOf PaidByVr))
-        MenuStrip2.Items.Add("ဘောင်ချာလိုက် ပေးငွေစာရင်းပြင်ရန်", Nothing, New EventHandler(AddressOf EditByVr))
+        MenuStrip2.Items.Add("ဘောက်ချာလိုက်ငွေချေရန်", Nothing, New EventHandler(AddressOf PaidByVr))
+        MenuStrip2.Items.Add("ဘောက်ချာလိုက် ပေးငွေစာရင်းပြင်ရန်", Nothing, New EventHandler(AddressOf EditByVr))
         MenuStrip2.Hide()
         AddHandler DGVVr.MouseClick, AddressOf DataGridView2_MouseClick
         DgvDesign2(DGVVr)

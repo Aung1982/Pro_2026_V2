@@ -36,7 +36,7 @@ Partial Class FrmSelectSalePerson
         Me.cboStaff.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStaff.ForeColor = System.Drawing.Color.Black
         Me.cboStaff.FormattingEnabled = True
-        Me.cboStaff.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
+        Me.cboStaff.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
         Me.cboStaff.Location = New System.Drawing.Point(8, 21)
         Me.cboStaff.Name = "cboStaff"
         Me.cboStaff.Size = New System.Drawing.Size(272, 34)

@@ -17,7 +17,7 @@ Public Class FrmDeshboard
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     Dim UC_Bonus As UCBonus = New UCBonus
     Dim UC_CashBook As UCCashBook = New UCCashBook
-    Dim UC_ItemRegister As UCItemRegister = New UCItemRegister
+    Dim UC_ItemRegister As UCRegisterItem = New UCRegisterItem
     Public dwn_DefineStore As Integer
     Public chkDownTimer_2 As Timer
     Dim chk_Down As Boolean
@@ -187,9 +187,9 @@ Public Class FrmDeshboard
 
             If Intr_Condi = True Then
                 'For Cutter
-                Select Case is_ExpiredUsed
-                    Case True
-                        If UCSale.dt_Src.Rows.Count > 0 Then
+                'Select Case is_ExpiredUsed
+                'Case True
+                If UCSale.dt_Src.Rows.Count > 0 Then
                             Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ခဏသိမ်းမည် Press(Yes), မသိမ်းပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
                             Select Case result
                                 Case DialogResult.Cancel
@@ -219,9 +219,9 @@ Public Class FrmDeshboard
                             'UCSale.SDgv.DataSource = Nothing
                             Return True
                         End If
-                    Case Else
-                        Return True
-                End Select
+                '    Case Else
+                '        Return True
+                'End Select
                 'For Expire
 
             Else
@@ -258,7 +258,6 @@ Public Class FrmDeshboard
 
         SetClr()
         GetConfig()
-        VrLanCheck()
         ReadXmlPSetUp("PageSetup")
         GetPrinters(FrmSelectVrSetup.cboPrinterName)
         CreateDGV_2(8)
@@ -271,6 +270,7 @@ Public Class FrmDeshboard
         Else
             GetAppSetting_Off()
         End If
+        VrLanCheck()
         AllStoreLoad()
         Currency_Rate = 0
         Currency_AID = 0
@@ -401,16 +401,7 @@ Public Class FrmDeshboard
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
-        'If IsConnectedToInternet() = False Then
-        '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-        '    Select Case result
-        '        Case DialogResult.Yes
-        '            Intr_Condi = False
-        '            UC_ShopClose.Close_ShopFunction()
-        '        Case DialogResult.No
-        '            Exit Sub
-        '    End Select
-        'End If
+
         Dim ChkInt As String = ChkLoginUserStd()
         If ChkInt <> "" Then
             If ChkInt = "Internet connection မရပါ။" Then
@@ -606,9 +597,7 @@ Public Class FrmDeshboard
         'Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Sub FrmDeshboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
-        Close_ShopFunction()
-    End Sub
+
     Private Sub CkDownToLocal()
         Dim dwn_ As Boolean = True
         Try
@@ -683,5 +672,11 @@ Public Class FrmDeshboard
         End If
         FrmLiveChatClient.ShowDialog()
     End Sub
-
+    Private Sub FrmDeshboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        Close_ShopFunction()
+    End Sub
+    Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        If ChkData_Purchase() = False Then Exit Sub 'ဒီ အချိန် မှာ SAVE DARFT လုပ်ချင်
+        If ChkData_Sale() = False Then Exit Sub
+    End Sub
 End Class

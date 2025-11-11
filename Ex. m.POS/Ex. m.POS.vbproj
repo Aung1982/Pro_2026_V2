@@ -1219,16 +1219,16 @@
     <Compile Include="frmStock\UCItemOut.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmStock\UCItemRegister.Designer.vb">
-      <DependentUpon>UCItemRegister.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmStock\UCItemRegister.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="frmStock\UCItemSetPrice.Designer.vb">
       <DependentUpon>UCItemSetPrice.vb</DependentUpon>
     </Compile>
     <Compile Include="frmStock\UCItemSetPrice.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmStock\UCRegisterItem.Designer.vb">
+      <DependentUpon>UCRegisterItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmStock\UCRegisterItem.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmStock\UCStockBalance.Designer.vb">
@@ -1747,11 +1747,11 @@
     <EmbeddedResource Include="frmStock\UCItemOut.resx">
       <DependentUpon>UCItemOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmStock\UCItemRegister.resx">
-      <DependentUpon>UCItemRegister.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmStock\UCItemSetPrice.resx">
       <DependentUpon>UCItemSetPrice.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStock\UCRegisterItem.resx">
+      <DependentUpon>UCRegisterItem.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmStock\UCStockBalance.resx">
       <DependentUpon>UCStockBalance.vb</DependentUpon>

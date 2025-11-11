@@ -800,20 +800,20 @@ Public Class UCStockBalance
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         '
-        Dim Sq As String = " Where rKey = '" & RegKey & "'"
-            Dim Sc_ As String = " and Store = N'" & LoginStore & "'"
-        If CboBlcSerch.Text <> "" Then
-            Select Case cboBlcType.Text
-                Case "Barcode"
-                    Sq = Sq & " and Barcode = N'" & CboBlcSerch.Text & "'" & Sc_
-                Case "အမျိုးအစား"
-                    Sq = Sq & " and Catg = N'" & CboBlcSerch.Text & "'" & Sc_
-                'Case "နေရာ"
-                '    Sq = Sq & " and  Store = N'" & CboSerch.Text & "'"
-                Case "အမည်"
-                    Sq = Sq & " and  StockName = N'" & CboBlcSerch.Text & "'" & Sc_
-            End Select
-        End If
+        'Dim Sq As String = " Where rKey = '" & RegKey & "'"
+        'Dim Sc_ As String = " and Store = N'" & cboStore.Text & "'"
+        'If CboBlcSerch.Text <> "" Then
+        '    Select Case cboBlcType.Text
+        '        Case "Barcode"
+        '            Sq = Sq & " and Barcode = N'" & CboBlcSerch.Text & "'" & Sc_
+        '        Case "အမျိုးအစား"
+        '            Sq = Sq & " and Catg = N'" & CboBlcSerch.Text & "'" & Sc_
+        '        'Case "နေရာ"
+        '        '    Sq = Sq & " and  Store = N'" & CboSerch.Text & "'"
+        '        Case "အမည်"
+        '            Sq = Sq & " and  StockName = N'" & CboBlcSerch.Text & "'" & Sc_
+        '    End Select
+        'End If
         Me.Cursor = Cursors.WaitCursor
         'If Action = "other" Then
         'StockBalance(Sq)

@@ -107,7 +107,7 @@ Public Class FrmCPaidByVr
             '   "(SELECT TOP(1) AID FROM TblSale  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text &
             '    "' and CID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
 
-            '   M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဖေါက်သည်မှ ဘောင်ချာလိုက်ငွေချေခြင်း',N'" & RegAcNo & "','" & RegKey &
+            '   M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဖေါက်သည်မှ ဘောက်ချာလိုက်ငွေချေခြင်း',N'" & RegAcNo & "','" & RegKey &
             '           "',N'ဝယ်သူအမည် ၊ " & txtCName.Text & ", မှတ်ချက်၊ " & txtRemark.Text & "');"
 
             '   If CreateTBL(M_) = True Then

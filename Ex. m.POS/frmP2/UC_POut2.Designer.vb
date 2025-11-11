@@ -125,7 +125,7 @@ Partial Class UC_POut2
         Me.lblReprint.Name = "lblReprint"
         Me.lblReprint.Size = New System.Drawing.Size(70, 26)
         Me.lblReprint.TabIndex = 3323
-        Me.lblReprint.Text = "ဘောင်ချာ"
+        Me.lblReprint.Text = "ဘောက်ချာ"
         '
         'imgVr
         '

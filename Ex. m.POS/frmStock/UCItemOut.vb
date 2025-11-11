@@ -1,7 +1,7 @@
 ﻿Public Class UCItemOut
     Public Shared U As UCItemOut
 
-    Dim UC_Edit As UCItemRegister = New UCItemRegister
+    Dim UC_Edit As UCRegisterItem = New UCRegisterItem
     Dim UC_SalePrice As UCItemSetPrice = New UCItemSetPrice
     Dim UC_History As UCItemHistory = New UCItemHistory
     Dim UC_StockBalance As UCStockBalance = New UCStockBalance
@@ -12,10 +12,8 @@
         U = Me
     End Sub
     Public Sub InClr()
-
         imgSH.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
         imgItem.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-
         imgSalePrice.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
         imgSB.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
     End Sub
@@ -30,7 +28,6 @@
         '    imgItem.BackgroundImage = img_Sale
         'End If
     End Sub
-
 
     Private Sub lblCust_Click(sender As Object, e As EventArgs) Handles lblItem.Click
         If P_stk_Stock = 0 Then

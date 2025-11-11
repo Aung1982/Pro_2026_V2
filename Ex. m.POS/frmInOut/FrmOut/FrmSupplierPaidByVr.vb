@@ -139,7 +139,7 @@ Public Class FrmSupplierPaidByVr
                 '     "(SELECT TOP(1) AID FROM TblPurchase  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text &
                 '      "' and SID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
 
-                '     M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ကုန်သွင်းသူသို့ ဘောင်ချာလိုက်ငွေချေခြင်း',N'" & RegAcNo & "','" & RegKey &
+                '     M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ကုန်သွင်းသူသို့ ဘောက်ချာလိုက်ငွေချေခြင်း',N'" & RegAcNo & "','" & RegKey &
                 '             "',N'ကုန်သွင်းသူအမည် ၊ " & txtCName.Text & ", မှတ်ချက်၊ " & txtRemark.Text & "');"
 
                 '     If CreateTBL(M_) = True Then

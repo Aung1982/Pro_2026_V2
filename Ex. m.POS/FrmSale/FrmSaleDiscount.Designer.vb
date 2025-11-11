@@ -54,7 +54,7 @@ Partial Class FrmSaleDiscount
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(399, 21)
         Me.Label2.TabIndex = 3260
-        Me.Label2.Text = "ဘောင်ချာလိုက် Discount ချလျင် (Discount or %) ကို Enter ခေါက်ရန်လိုအပ်သည်။"
+        Me.Label2.Text = "ဘောက်ချာလိုက် Discount ချလျင် (Discount or %) ကို Enter ခေါက်ရန်လိုအပ်သည်။"
         Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'lblSubTotal

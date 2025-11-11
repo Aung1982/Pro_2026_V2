@@ -10,6 +10,7 @@ Public Class UC_PVr
     Dim Lbl_Dta() As String
     Dim Lbl_P() As String
     Public Shared AddCtrlStd As Boolean
+    Dim rtnType As String
     Private Sub SRtn()
         MenuStrip1.Hide()
         If P_p_Return = 0 Then
@@ -30,7 +31,7 @@ Public Class UC_PVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/SRtn_RtnQty_Purchase/" & DbName & "/" & Vno)
+            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/SRtn_RtnQty_Purchase/" & DbName & "/" & Vno & "/" & RegKey)
             If SaleQty > RtnQty Then
                 'Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
@@ -39,7 +40,7 @@ Public Class UC_PVr
                 GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
                 Button3.Visible = True
             Else
-                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောင်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
+                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
             End If
 
         Catch ex As Exception
@@ -83,63 +84,14 @@ Public Class UC_PVr
     End Sub
     Public Function BankCashChange(ByVal v1 As String, ByVal toChange As String) As String
         Try
-            'Dim M_ As String = ""
-            'Dim CAmt As Double = 0
-            'Dim BAmt As Double = 0
             Dim BName As String = ""
-            'Dim AID_ As Integer = 0
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim Sq_ As String = "Select Top(1) OutAmt,OutAmt_b,AID,VNo,bankName from TblBalance As S " & v1
-            'Dim VNo As String = ""
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-
-            'If ds.Tables("E").Rows().Count > 0 Then
-            '    CAmt = ds.Tables("E").Rows(0).Item("OutAmt")
-            '    BAmt = ds.Tables("E").Rows(0).Item("OutAmt_b")
-            '    BName = ds.Tables("E").Rows(0).Item("bankName").ToString
-            '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-            '    AID_ = ds.Tables("E").Rows(0).Item("AID")
-            'End If
-            'If CAmt = 0 And BAmt = 0 Then
-            '    Return "ငွေ Amount များ သုည ဖြစ်နေသည်။ ပြောင်းမရပါ။"
-            'Else
-            If toChange = "CASH" Then
-                'M_ = "Update TblBalance Set OutAmt = OutAmt + '" & BAmt &
-                '    "',OutAmt_b = '0',bankName = '' Where AID = '" &
-                '   AID_ & "' and rKey = '" & RegKey & "';"
-            Else
+            If toChange <> "CASH" Then
                 With FrmRefundCashBank
                     .ShowDialog()
                     BName = .cboBankName.Text
                 End With
-                'M_ = "Update TblBalance Set OutAmt_b = OutAmt_b + '" & CAmt &
-                '   "',OutAmt = '0',bankName = N'" & BName & "' Where AID = '" &
-                '  AID_ & "' and rKey = '" & RegKey & "';"
             End If
-
-            '    M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'CASH / BANK ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-            '        "',N'Vou. " & VNo & ", Cash Amount၊ " & CAmt & ", Bank Amount၊ " & BAmt & "," & toChange & " သို့ပြောင်းခြင်း');"
-
-            '    If M_ <> "" Then
-            '        If CreateTBL(M_) = True Then
-            '            If toChange = "CASH" Then
-            '                DgvVr.CurrentRow.Cells(8).Value = "CASH"
-            '            Else
-            '                DgvVr.CurrentRow.Cells(8).Value = BName
-            '            End If
-
-            '            Return "Change Complete!"
-            '        Else
-            '            Return "Error!"
-            '        End If
-            '    Else
-            '        Return "Error!"
-            '    End If
-            'End If
             Dim jsonObjectnew As New JObject()
-
             jsonObjectnew("Vno") = v1
             jsonObjectnew("toChange") = toChange
             jsonObjectnew("BName") = BName
@@ -148,7 +100,6 @@ Public Class UC_PVr
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/BankCashChange", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     If toChange = "CASH" Then
                         DgvVr.CurrentRow.Cells(8).Value = "CASH"
@@ -162,13 +113,93 @@ Public Class UC_PVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
+    'Public Function BankCashChange(ByVal v1 As String, ByVal toChange As String) As String
+    '    Try
+    '        'Dim M_ As String = ""
+    '        'Dim CAmt As Double = 0
+    '        'Dim BAmt As Double = 0
+    '        Dim BName As String = ""
+    '        'Dim AID_ As Integer = 0
+    '        'Dim da As SqlDataAdapter
+    '        'Dim ds As New DataSet
+    '        'Dim Sq_ As String = "Select Top(1) OutAmt,OutAmt_b,AID,VNo,bankName from TblBalance As S " & v1
+    '        'Dim VNo As String = ""
+    '        'da = New SqlDataAdapter(Sq_, conn)
+    '        'da.Fill(ds, "E")
+
+    '        'If ds.Tables("E").Rows().Count > 0 Then
+    '        '    CAmt = ds.Tables("E").Rows(0).Item("OutAmt")
+    '        '    BAmt = ds.Tables("E").Rows(0).Item("OutAmt_b")
+    '        '    BName = ds.Tables("E").Rows(0).Item("bankName").ToString
+    '        '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
+    '        '    AID_ = ds.Tables("E").Rows(0).Item("AID")
+    '        'End If
+    '        'If CAmt = 0 And BAmt = 0 Then
+    '        '    Return "ငွေ Amount များ သုည ဖြစ်နေသည်။ ပြောင်းမရပါ။"
+    '        'Else
+    '        If toChange = "CASH" Then
+    '            'M_ = "Update TblBalance Set OutAmt = OutAmt + '" & BAmt &
+    '            '    "',OutAmt_b = '0',bankName = '' Where AID = '" &
+    '            '   AID_ & "' and rKey = '" & RegKey & "';"
+    '        Else
+    '            With FrmRefundCashBank
+    '                .ShowDialog()
+    '                BName = .cboBankName.Text
+    '            End With
+    '            'M_ = "Update TblBalance Set OutAmt_b = OutAmt_b + '" & CAmt &
+    '            '   "',OutAmt = '0',bankName = N'" & BName & "' Where AID = '" &
+    '            '  AID_ & "' and rKey = '" & RegKey & "';"
+    '        End If
+
+    '        '    M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'CASH / BANK ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
+    '        '        "',N'Vou. " & VNo & ", Cash Amount၊ " & CAmt & ", Bank Amount၊ " & BAmt & "," & toChange & " သို့ပြောင်းခြင်း');"
+
+    '        '    If M_ <> "" Then
+    '        '        If CreateTBL(M_) = True Then
+    '        '            If toChange = "CASH" Then
+    '        '                DgvVr.CurrentRow.Cells(8).Value = "CASH"
+    '        '            Else
+    '        '                DgvVr.CurrentRow.Cells(8).Value = BName
+    '        '            End If
+
+    '        '            Return "Change Complete!"
+    '        '        Else
+    '        '            Return "Error!"
+    '        '        End If
+    '        '    Else
+    '        '        Return "Error!"
+    '        '    End If
+    '        'End If
+    '        Dim jsonObjectnew As New JObject()
+
+    '        jsonObjectnew("Vno") = v1
+    '        jsonObjectnew("toChange") = toChange
+    '        jsonObjectnew("BName") = BName
+    '        jsonObjectnew("RegAcNo") = RegAcNo
+    '        jsonObjectnew("RegKey") = RegKey
+    '        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/BankCashChange", jsonToSendnew)
+    '        If responseDictnew.ContainsKey("message") Then
+
+    '            If responseDictnew("std") = 0 Then
+    '                If toChange = "CASH" Then
+    '                    DgvVr.CurrentRow.Cells(8).Value = "CASH"
+    '                Else
+    '                    DgvVr.CurrentRow.Cells(8).Value = BName
+    '                End If
+    '            End If
+    '            Return responseDictnew("message").ToString()
+    '        End If
+    '    Catch ex As Exception
+    '        Return ("Error: " & ex.Message)
+    '    End Try
+    'End Function
     Private Sub ChangeCashier()
         MenuStrip1.Hide()
         If P_p_EdStaff = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
             Dim dateFormat As String = "dd/MM/yyyy"
@@ -191,41 +222,11 @@ Public Class UC_PVr
     End Sub
     Public Function CashierChange(ByVal v1 As String) As String
         Try
-            'Dim M_ As String = ""
             Dim CName As String = ""
-            'Dim AID_ As Integer = 0
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim Sq_ As String = "Select Top(1) Staff,AID,VNo from TblPurchase As S " & v1 & " and isReturn = 0"
-            'Dim VNo As String = ""
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-
-            'If ds.Tables("E").Rows().Count > 0 Then
-            '    CName = ds.Tables("E").Rows(0).Item("Staff").ToString
-            '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-            '    AID_ = ds.Tables("E").Rows(0).Item("AID")
-            'End If
-
             With FrmChangeStaffGetName
                 .ShowDialog()
                 CName = .cboBankName.Text
             End With
-            'M_ = "Update TblPurchase Set Staff = N'" & CName & "' Where VNo = N'" &
-            '          VNo & "' and rKey = '" & RegKey & "';"
-            'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဝန်ထမ်းအမည်ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-            '        "',N'Vou. " & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း'
-
-            'If M_ <> "" Then
-            '    If CreateTBL(M_) = True Then
-            '        DgvVr.CurrentRow.Cells(9).Value = CName
-            '        Return "Change Complete!"
-            '    Else
-            '        Return "Error!"
-            '    End If
-            'Else
-            '    Return "Error!"
-            'End If
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("Vno") = v1
             jsonObjectnew("CName") = CName
@@ -243,6 +244,60 @@ Public Class UC_PVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
+    'Public Function CashierChange(ByVal v1 As String) As String
+    '    Try
+    '        'Dim M_ As String = ""
+    '        Dim CName As String = ""
+    '        'Dim AID_ As Integer = 0
+    '        'Dim da As SqlDataAdapter
+    '        'Dim ds As New DataSet
+    '        'Dim Sq_ As String = "Select Top(1) Staff,AID,VNo from TblPurchase As S " & v1 & " and isReturn = 0"
+    '        'Dim VNo As String = ""
+    '        'da = New SqlDataAdapter(Sq_, conn)
+    '        'da.Fill(ds, "E")
+
+    '        'If ds.Tables("E").Rows().Count > 0 Then
+    '        '    CName = ds.Tables("E").Rows(0).Item("Staff").ToString
+    '        '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
+    '        '    AID_ = ds.Tables("E").Rows(0).Item("AID")
+    '        'End If
+
+    '        With FrmChangeStaffGetName
+    '            .ShowDialog()
+    '            CName = .cboBankName.Text
+    '        End With
+    '        'M_ = "Update TblPurchase Set Staff = N'" & CName & "' Where VNo = N'" &
+    '        '          VNo & "' and rKey = '" & RegKey & "';"
+    '        'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဝန်ထမ်းအမည်ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
+    '        '        "',N'Vou. " & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း'
+
+    '        'If M_ <> "" Then
+    '        '    If CreateTBL(M_) = True Then
+    '        '        DgvVr.CurrentRow.Cells(9).Value = CName
+    '        '        Return "Change Complete!"
+    '        '    Else
+    '        '        Return "Error!"
+    '        '    End If
+    '        'Else
+    '        '    Return "Error!"
+    '        'End If
+    '        Dim jsonObjectnew As New JObject()
+    '        jsonObjectnew("Vno") = v1
+    '        jsonObjectnew("CName") = CName
+    '        jsonObjectnew("RegAcNo") = RegAcNo
+    '        jsonObjectnew("RegKey") = RegKey
+    '        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/ChangeCashier", jsonToSendnew)
+    '        If responseDictnew.ContainsKey("message") Then
+    '            If responseDictnew("std") = 0 Then
+    '                DgvVr.CurrentRow.Cells(9).Value = CName
+    '            End If
+    '            Return responseDictnew("message").ToString()
+    '        End If
+    '    Catch ex As Exception
+    '        Return ("Error: " & ex.Message)
+    '    End Try
+    'End Function
     Private Sub ChangeSalePrice()
         MenuStrip1.Hide()
         Try
@@ -263,6 +318,7 @@ Public Class UC_PVr
                     ed_SRate = ChangeNumber(.txtPrice.Text)
                 End With
                 With Dgv_Refund.CurrentRow
+                    rtnType = "ဝယ်ဈေးပြင်ခြင်း"
                     .Cells(4).Value = ed_SRate
                     .Cells(15).Value = "1"
                     btnOk.Visible = True
@@ -274,9 +330,9 @@ Public Class UC_PVr
         End Try
 
     End Sub
-
     Public Sub LoadIni()
         CtrlAdd()
+        rtnType = ""
         Button3.Visible = False
         Button2.Visible = False
         btnOk.Visible = False
@@ -290,7 +346,7 @@ Public Class UC_PVr
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
-        'MenuStrip1.Items.Add("ဘောင်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf Dele))
+        'MenuStrip1.Items.Add("ဘောက်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Items.Add("အဝယ်ပြန်ပို့ရန်", Nothing, New EventHandler(AddressOf SRtn)) 'IMEI များ အဝယ် ပြန်ပို့ အတွက် ကျန်
         MenuStrip1.Items.Add("CASH / BANK ပြင်ရန်", Nothing, New EventHandler(AddressOf ChangeCashBank))
         MenuStrip1.Items.Add("ဝန်ထမ်းအမည်ပြောင်းထည့်ရန်", Nothing, New EventHandler(AddressOf ChangeCashier))
@@ -420,6 +476,7 @@ Public Class UC_PVr
                 Dim pQty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(16).Value.ToString) 'Purchase Qty
                 If pQty > 0 Then 'Qty > 0 And
                     With FrmPurchaseEditExpire
+                        rtnType = "Expired Date ပြင်ခြင်း"
                         .txtStockQty.Text = Dgv_Refund.CurrentRow.Cells(20).Value
                         .txtOrgExpDate.Text = Dgv_Refund.CurrentRow.Cells(18).Value.ToString
                         .txtPrice.Text = Dgv_Refund.CurrentRow.Cells(4).Value
@@ -445,6 +502,7 @@ Public Class UC_PVr
                 Dim Qty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(2).Value.ToString) ' ChangeNumber(Dgv_Refund.CurrentRow.Cells(16).Value.ToString) -
                 If Qty > 0 Then
                     With FrmPurchaseEdit
+                        rtnType = "အဝယ်အရေအတွက်ပြင်ခြင်း"
                         .txtQty.Text = Dgv_Refund.CurrentRow.Cells(2).Value
                         .txtPOrgQty.Text = Dgv_Refund.CurrentRow.Cells(2).Value
                         .txtPOQty.Text = Dgv_Refund.CurrentRow.Cells(16).Value
@@ -469,6 +527,7 @@ Public Class UC_PVr
                 Dim d2 As Integer = MessageBox.Show("အဝယ် ဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     With Dgv_Refund.CurrentRow
+                        rtnType = "အဝယ်ဖျက်ခြင်း"
                         .Cells(2).Value = 0
                         .Cells(15).Value = "1"
                         .Cells(23).Value = "All"
@@ -724,6 +783,7 @@ Public Class UC_PVr
                     .Cells(23).Value = "All"
                 End With
             Next
+            rtnType = " အဝယ်ဘောက်ချာတစ်စောင် လုံးဖျက်ခြင်း"
             Edit_Purchaseing(.txtRmk.Text)
         End With
         'End If
@@ -859,16 +919,10 @@ Public Class UC_PVr
                     Dim pQtyStr As String = ""
                     Dim SStr As String = ""
                     Dim pAidStr As String = ""
-                    'Dim dt As New DataTable()
-                    'dt.Columns.Add("Barcode", GetType(String))
-                    'dt.Columns.Add("Qty", GetType(Double))
-                    'dt.Columns.Add("Store", GetType(String))
-                    'dt.Columns.Add("rKey", GetType(String))
-                    'dt.Columns.Add("iPAid", GetType(Integer))
-                    'dt.Columns.Add("iPQty", GetType(Double))
+
                     Dim orderListnew As New List(Of Dictionary(Of String, String))()
                     Dim jsonObjectnew As New JObject()
-                    For i As Integer = 0 To Dgv_Refund.Rows.Count - 3
+                    For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
                         With Dgv_Refund.Rows(i)
                             If .Cells(15).Value = "1" Then ' အရေအတွက်ဆိုရင် 1, ရောင်းဈေး 2, Qty + Price 3
                                 Dim K_BCode As String = .Cells(8).Value
@@ -882,7 +936,6 @@ Public Class UC_PVr
                                     map("K_Store") = K_Store
                                     map("RegKey") = RegKey
                                     map("AID") = AID.ToString
-
                                     orderListnew.Add(map)
                                     'dt.Rows.Add(K_BCode, Math.Round(DefQty, 5), K_Store, RegKey, AID, Math.Round(DefQty, 5))
                                 End If
@@ -914,6 +967,7 @@ Public Class UC_PVr
                 Else
                     Edit_Currency_Purchaseing(rmk)
                 End If
+                rtnType = ""
             Else
                 MsgBox("Offline mode ဖြင့် သုံးမရပါ")
             End If
@@ -958,7 +1012,6 @@ Public Class UC_PVr
                     End With
                 Next
             End If
-
             Dim CashBank As String = ""
             With FrmRefundCashBank
                 .ShowDialog()
@@ -1048,7 +1101,6 @@ Public Class UC_PVr
             jsonObjectnew("Rmk") = rmk
             jsonObjectnew("CashBank") = CashBank
             jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
-
             jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("Store") = Store
@@ -1062,6 +1114,7 @@ Public Class UC_PVr
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
             jsonObjectnew("isCrdPurchase") = isCrdPurchase.ToString
             jsonObjectnew("RegAcNo") = RegAcNo
+            jsonObjectnew("LogType") = rtnType
 
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -1148,7 +1201,7 @@ Public Class UC_PVr
     'End If
 
     'ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
-    '    "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+    '    "',N'ဘောက်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
 
     'If ExSq <> "" Then
     '    Dim sale_Exp As Integer = 0
@@ -1272,12 +1325,8 @@ Public Class UC_PVr
                     End If
                 End If
             End If
-
             'API စ ရေးရန်း
             '---End calculating
-
-
-
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
             For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
                 With Dgv_Refund.Rows(i)
@@ -1313,21 +1362,18 @@ Public Class UC_PVr
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
             jsonObjectnew("isCrdPurchase") = isCrdPurchase.ToString
             jsonObjectnew("RegAcNo") = RegAcNo
-
+            jsonObjectnew("LogType") = rtnType
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Edit_Currency_Purchaseing", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     Try
                         DgvVr.Rows.Remove(DgvVr.CurrentRow)
                     Catch ex As Exception
                         DgvVr.Rows.Clear()
                     End Try
-
                     Dgv_Refund.DataSource = Nothing
-
                     btnOk.Visible = False
                     Button3.Visible = False
                 End If
@@ -1394,7 +1440,7 @@ Public Class UC_PVr
             '    End If
             'End If
             'ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
-            '    "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+            '    "',N'ဘောက်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
             ''#######
 
             ''#########
@@ -1611,7 +1657,7 @@ Public Class UC_PVr
     '        End If
 
     '        ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
-    '            "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+    '            "',N'ဘောက်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
     '        '#######
 
     '        '#########
@@ -1777,7 +1823,7 @@ Public Class UC_PVr
     '        End If
 
     '        ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
-    '            "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+    '            "',N'ဘောက်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
     '        If ExSq <> "" Then
     '            If CreateTBL(ExSq) = True Then
     '                Try
@@ -1959,7 +2005,7 @@ Public Class UC_PVr
     '            End If
     '        End If
     '        ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
-    '            "',N'ဘောင်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
+    '            "',N'ဘောက်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
     '        '#######
 
     '        '#########

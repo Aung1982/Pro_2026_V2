@@ -705,7 +705,7 @@ Partial Class UCPosReport
         'DataGridViewTextBoxColumn73
         '
         Me.DataGridViewTextBoxColumn73.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn73.HeaderText = "ဘောင်ချာ"
+        Me.DataGridViewTextBoxColumn73.HeaderText = "ဘောက်ချာ"
         Me.DataGridViewTextBoxColumn73.MinimumWidth = 8
         Me.DataGridViewTextBoxColumn73.Name = "DataGridViewTextBoxColumn73"
         '

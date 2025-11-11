@@ -3,15 +3,15 @@ Imports Newtonsoft.Json.Linq
 
 Public Class FrmConversionItem
     Dim UC_Sale As UCSale = New UCSale
-    Private Sub LoadStore()
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-        da.Fill(ds, "A")
-        cboStore.DataSource = ds.Tables("A")
-        cboStore.DisplayMember = "Store"
-    End Sub
+    'Private Sub LoadStore()
+    '    Dim ds As New DataSet
+    '    ds = New DataSet()
+    '    Dim da As SQLiteDataAdapter
+    '    da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
+    '    da.Fill(ds, "A")
+    '    cboStore.DataSource = ds.Tables("A")
+    '    cboStore.DisplayMember = "Store"
+    'End Sub
     Private Sub LoadUnit()
         Dim ds As New DataSet
         ds = New DataSet()
@@ -24,18 +24,18 @@ Public Class FrmConversionItem
         cboUnit.DataSource = ds.Tables("A")
         cboUnit.DisplayMember = "UName"
     End Sub
-    Private Sub LoadBarcode()
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select Barcode From TblStock Where isConversion = '1'", con_off)
-        da.Fill(ds, "A")
-        Dim R As DataRow = ds.Tables("A").NewRow
-        R("Barcode") = ""
-        ds.Tables("A").Rows.InsertAt(R, 0)
-        cboBarcode.DataSource = ds.Tables("A")
-        cboBarcode.DisplayMember = "Barcode"
-    End Sub
+    'Private Sub LoadBarcode()
+    '    Dim ds As New DataSet
+    '    ds = New DataSet()
+    '    Dim da As SQLiteDataAdapter
+    '    da = New SQLiteDataAdapter("Select Barcode From TblStock Where isConversion = '1'", con_off)
+    '    da.Fill(ds, "A")
+    '    Dim R As DataRow = ds.Tables("A").NewRow
+    '    R("Barcode") = ""
+    '    ds.Tables("A").Rows.InsertAt(R, 0)
+    '    cboBarcode.DataSource = ds.Tables("A")
+    '    cboBarcode.DisplayMember = "Barcode"
+    'End Sub
     Private Sub LoadCatg()
         Dim ds As New DataSet
         ds = New DataSet()
@@ -70,11 +70,18 @@ Public Class FrmConversionItem
     End Sub
     Private Sub FrmConversionItem_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         DgvDesign2(DGVStock)
-        LoadStore()
+        'LoadStore()
         LoadUnit()
-        'LoadBarcode()
         LoadCatg()
-        'isConversion
+        If x_VrInPoint = True Then
+            DGVStock.Columns(6).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(7).DefaultCellStyle.Format = "N2"
+            DGVStock.Columns(8).DefaultCellStyle.Format = "N2"
+        Else
+            DGVStock.Columns(6).DefaultCellStyle.Format = "N0"
+            DGVStock.Columns(7).DefaultCellStyle.Format = "N0"
+            DGVStock.Columns(8).DefaultCellStyle.Format = "N0"
+        End If
     End Sub
 
     'Private Sub cboBarcode_DropDownClosed(sender As Object, e As EventArgs) Handles cboBarcode.DropDownClosed
@@ -88,19 +95,15 @@ Public Class FrmConversionItem
     'End Sub
 
     Private Sub lblSaveUpdate_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblSaveUpdate.LinkClicked
-        If cboStore.Text = "" Then
-            MsgBox("Select Store!")
-            Exit Sub
-        End If
         cboBarcode.Text = UnUsedRemove(cboBarcode.Text)
         txtStName.Text = UnUsedRemove(txtStName.Text)
         cboCatg.Text = UnUsedRemove(cboCatg.Text)
 
-        If cboStore.Text = "" Then
-            MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ")
-            cboStore.Focus()
-            Exit Sub
-        End If
+        'If cboStore.Text = "" Then
+        '    MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ")
+        '    cboStore.Focus()
+        '    Exit Sub
+        'End If
         If cboBarcode.Text = "" Then
             MsgBox("Barcode ထည့်ပါ။")
             cboBarcode.Focus()
@@ -118,8 +121,6 @@ Public Class FrmConversionItem
             cboCatg.Focus()
             Exit Sub
         End If
-
-
         If cboUnit.Text = "" Then
             MsgBox("အရောင်း unit ထည့်ပါ။")
             cboUnit.Focus()
@@ -298,18 +299,23 @@ Public Class FrmConversionItem
     '        Me.Close()
     '    End If
     Private Sub SaveItem()
+        Dim sUnit As String = GetID_to_String_off("Select sUName From TblSaleUnit Where pUName = '" & cboUnit.Text & "' LIMIT 1")
+        If sUnit = "" Then
+            MsgBox("Invalid sale unit!")
+            Exit Sub
+        End If
         Dim cStd As Integer = 0
         Dim jsonObject As New JObject()
         jsonObject("rkey") = RegKey
         jsonObject("RegAcNo") = RegAcNo
         jsonObject("isStockQtyNoSale") = is_StockQtyNoSale
         jsonObject("Barcode") = cboBarcode.Text
-        jsonObject("Store") = cboStore.Text
+        jsonObject("Store") = LoginStore ' cboStore.Text
         jsonObject("qty") = txtQty.Text
         jsonObject("Amt") = txtAmt.Text
         jsonObject("STName") = txtStName.Text
         jsonObject("Catg") = cboCatg.Text
-        jsonObject("Unit") = cboUnit.Text
+        jsonObject("Unit") = sUnit ' cboUnit.Text
         jsonObject("LoginDate") = LoginDate
         jsonObject("PurchasePrice") = txtPurchasePrice.Text
         jsonObject("cStd") = cStd
@@ -327,23 +333,22 @@ Public Class FrmConversionItem
                 orderList.Add(map)
             End If
         Next
-
         jsonObject("address") = JArray.FromObject(orderList)
-
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveItem", jsonToSend)
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
                 Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where Barcode = '" & cboBarcode.Text &
-                                        "' and Store = '" & cboStore.Text & "' LIMIT 1")
+                                        "' and Store = '" & LoginStore & "' LIMIT 1")
                 Dim ExcuteSLite As String = ""
+
                 If OffChk = 0 Then
                     Dim Executelite = responseDict("executelite").ToString()
                     ExcuteSLite = responseDict("executelite").ToString() & responseDict("sliite").ToString()
                 Else
                     ExcuteSLite = ExcuteSLite & "Update TblStock set StockName = '" & txtStName.Text & "',Catg = '" & cboCatg.Text &
                     "',UName = '" & cboUnit.Text & "',sUName = '" & cboUnit.Text & "',SubCatg = '" & cboCatg.Text & "',BrdnName = '',SrtSName = '" &
-                    MMWords(txtStName.Text) & "',Reorder = '0',CrStd = '" & cStd & "' Where Barcode = '" & cboBarcode.Text & "' and Store = '" & cboStore.Text & "'"
+                    MMWords(txtStName.Text) & "',Reorder = '0',CrStd = '" & cStd & "' Where Barcode = '" & cboBarcode.Text & "' and Store = '" & LoginStore & "'"
                 End If
                 Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
@@ -361,10 +366,9 @@ Public Class FrmConversionItem
                     CreateTBL_Off(ExcuteSLite)
                     SendNoti("", ExcuteSLite)
                 End If
-
                 LoadCatg()
                 LoadUnit()
-                LoadStore()
+                'LoadStore()
                 txtStName.Text = ""
                 UC_Sale.SDgv.Rows.Clear()
                 UC_Sale.dt_Src.Rows.Clear()
@@ -378,10 +382,13 @@ Public Class FrmConversionItem
         Else
             MsgBox("No message received.")
         End If
-
         'Catch Ex As Exception
         'MsgBox("Error: " & Ex.Message)
         'End Try
+    End Sub
+
+    Private Sub FrmConversionItem_Disposed(sender As Object, e As EventArgs) Handles Me.Disposed
+
     End Sub
 
     '    Public Function GetPPrice_Exp(ByVal SName As String, ByVal Qty As Double, ByVal Sro As String, ByVal expDt As String) As Array

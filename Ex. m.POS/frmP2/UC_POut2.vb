@@ -81,7 +81,6 @@ Public Class UC_POut2
                 Case DialogResult.Yes
                     Dim CName As String = ""
                     If UC_P2.lbl_CustomerName.Text = "" Then
-
                         Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                         If d2 = 6 Then
                             With FrmPurchaseDraftPName

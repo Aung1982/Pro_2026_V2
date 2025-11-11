@@ -213,7 +213,7 @@ Partial Class UC_PVr
         '
         'DataGridViewTextBoxColumn3
         '
-        Me.DataGridViewTextBoxColumn3.HeaderText = "ဘောင်ချာ"
+        Me.DataGridViewTextBoxColumn3.HeaderText = "ဘောက်ချာ"
         Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
         Me.DataGridViewTextBoxColumn3.Visible = False
         Me.DataGridViewTextBoxColumn3.Width = 90
@@ -415,7 +415,7 @@ Partial Class UC_PVr
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(221, 35)
         Me.Button3.TabIndex = 3516
-        Me.Button3.Text = "ဘောင်ချာတစ်စောင်လုံးဖျက်ရန်"
+        Me.Button3.Text = "ဘောက်ချာတစ်စောင်လုံးဖျက်ရန်"
         Me.Button3.UseVisualStyleBackColor = False
         Me.Button3.Visible = False
         '
@@ -508,7 +508,7 @@ Partial Class UC_PVr
         Me.cboStation.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboStation.ForeColor = System.Drawing.Color.Black
         Me.cboStation.FormattingEnabled = True
-        Me.cboStation.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
+        Me.cboStation.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
         Me.cboStation.Location = New System.Drawing.Point(5, 102)
         Me.cboStation.Name = "cboStation"
         Me.cboStation.Size = New System.Drawing.Size(180, 34)
@@ -632,7 +632,7 @@ Partial Class UC_PVr
         Me.DataGridViewTextBoxColumn9.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopLeft
         Me.DataGridViewTextBoxColumn9.DefaultCellStyle = DataGridViewCellStyle8
-        Me.DataGridViewTextBoxColumn9.HeaderText = "ဘောင်ချာ"
+        Me.DataGridViewTextBoxColumn9.HeaderText = "ဘောက်ချာ"
         Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
         '
@@ -717,7 +717,7 @@ Partial Class UC_PVr
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(61, 22)
         Me.Label1.TabIndex = 3503
-        Me.Label1.Text = "ဘောင်ချာ"
+        Me.Label1.Text = "ဘောက်ချာ"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Label2
@@ -741,7 +741,7 @@ Partial Class UC_PVr
         Me.cboCustomer.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboCustomer.ForeColor = System.Drawing.Color.Black
         Me.cboCustomer.FormattingEnabled = True
-        Me.cboCustomer.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
+        Me.cboCustomer.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
         Me.cboCustomer.Location = New System.Drawing.Point(454, 102)
         Me.cboCustomer.Name = "cboCustomer"
         Me.cboCustomer.Size = New System.Drawing.Size(196, 34)

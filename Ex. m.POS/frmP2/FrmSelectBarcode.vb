@@ -1,5 +1,4 @@
 ﻿Imports Spire.Xls
-Imports System.Data.SqlClient
 Imports System.Data.SQLite
 
 Public Class FrmSelectBarcode
@@ -52,7 +51,6 @@ Public Class FrmSelectBarcode
         End Try
         Return Rtn
     End Function
-
     Private Sub AddDGV()
         Dim Qury As String = ""
         Dim PCur As Boolean = FrmPurchaseOption.ChkPurByCury.Checked
@@ -187,8 +185,8 @@ Public Class FrmSelectBarcode
                         ds = New DataSet()
                         Dim da As SQLiteDataAdapter
                         Dim strQuery As String = " UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
-                            da = New SQLiteDataAdapter("Select CrStd From TblStock Where " & strQuery & " LIMIT 1", con_off)
-                            da.Fill(ds, "A")
+                        da = New SQLiteDataAdapter("Select CrStd From TblStock Where " & strQuery & " LIMIT 1", con_off)
+                        da.Fill(ds, "A")
                         If ds.Tables("A").Rows().Count > 0 Then
                             With ds.Tables("A").Rows(0)
                                 If .Item("CrStd") <> CrStd Then
@@ -211,17 +209,22 @@ Public Class FrmSelectBarcode
                                 St_Dt = ""
                             End Try
                         End If
+                        Dim _SubCatg As String = GetID_to_String_off("Select SubCatg From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
+                        Dim _BrdName As String = GetID_to_String_off("Select BrdnName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
 
-
-
+                        Dim PrvImei As String = ""
+                        'If is_ImeiUsed = True Then
+                        '    PrvImei = PurchasedIMEI
+                        'End If
                         UC_P2.dt_Src.Rows.Add(New Object() {UC_P2.dt_Src.Rows.Count + 1, bCode, SName,
                     SCatg, Rdr, pUnit, BPrice, 0, 0, s1, s2, s3, s4, s5, s6,
                     s7, s8, s9, s10, s11, s12, Qty, "", LoginStore,
-                    CrStd, (BPrice - BDis) * Qty, SUnit, St_Dt})
+                    CrStd, (BPrice - BDis) * Qty, SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, 0, 0})
 
-                        ' UC_P2.dt_Src.Rows.Add(New Object() {UC_P2.dt_Src.Rows.Count + 1, bCode, SName,
-                        'SCatg, Rdr, SUnit, BPrice, BDisPer, BDis, 0, s1, 0, s2, 0, s3, 0, s4, Qty, "", LoginStore,
-                        ' s1_f, s2_f, s3_f, s4_f, pSize, CrStd, (BPrice - BDis) * Qty, pkUName})
+                        '      dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
+                        '_Catg, 0, _PUnit, BPrice, 0, 0, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
+                        'u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
+                        'CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
                     End If
                 End With
                 'Else

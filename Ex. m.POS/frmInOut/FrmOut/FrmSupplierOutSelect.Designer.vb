@@ -86,7 +86,7 @@ Partial Class FrmSupplierOutSelect
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(242, 39)
         Me.Button6.TabIndex = 3270
-        Me.Button6.Text = "အကြွေးဆပ် (ဘောင်ချာဖြင့်)"
+        Me.Button6.Text = "အကြွေးဆပ် (ဘောက်ချာဖြင့်)"
         Me.Button6.UseVisualStyleBackColor = True
         '
         'Button5
