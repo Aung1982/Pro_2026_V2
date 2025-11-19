@@ -28,14 +28,16 @@ Public Class FrmFixedAssets
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtCashAccount.Text = LoginCashAccount
+        chkOpening.Visible = True
+        chkOpening.Checked = False
 
-        If isAppInRealWorkflow = False Then
-            chkOpening.Visible = True
-            chkOpening.Checked = True
-        Else
-            chkOpening.Visible = False
-            chkOpening.Checked = False
-        End If
+        'If isAppInRealWorkflow = False Then
+        'chkOpening.Visible = True
+        '    chkOpening.Checked = True
+        'Else
+        '    chkOpening.Visible = False
+        '    chkOpening.Checked = False
+        'End If
 
         'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
         'Dim R As DataRow = bTable.NewRow
@@ -74,11 +76,14 @@ Public Class FrmFixedAssets
                 Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
                 Dim op As Integer = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
-                'If isAppInRealWorkflow = False Then
-                If op = 1 And isAppInRealWorkflow = True Then
+                If op = 1 Then
                     MsgBox("Opening fixed assets များကို ဖျက်မရပါ")
                     Exit Sub
                 End If
+                'If op = 1 And isAppInRealWorkflow = True Then
+                '    MsgBox("Opening fixed assets များကို ဖျက်မရပါ")
+                '    Exit Sub
+                'End If
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
@@ -97,36 +102,37 @@ Public Class FrmFixedAssets
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
-                'Dim dAmt As Double = cash
-                'Dim cb As String = "CASH"
-                'If bank > 0 Then
-                '    cb = "BANK"
-                '    dAmt = bank
-                'End If
-
-                'Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-                'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
-                'Dim S_AID As String = DgvRow.CurrentRow.Cells(4).Value.ToString
-                'If S_AID <> "" Then
-                '    Dim g() As String = S_AID.Split("#")
-                '    If g.Count > 0 Then
-                '        For i As Integer = 0 To g.Count - 2
-                '            If g(i).ToString <> "" Then
-                '                d = d & "Update TblBalance Set isSYFixedUsed = '0' Where AID = '" & g(i) & "' and rKey = '" & RegKey & "';"
-                '            End If
-                '        Next
-                '    End If
-                'End If
-                ''log ထပ်ထည့်ရန်
-                'If CreateTBL(d) Then
-                '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
-                '    MsgBox("Delete complete!")
-                'End If
             End If
         Catch ex As Exception
 
         End Try
     End Sub
+    'Dim dAmt As Double = cash
+    'Dim cb As String = "CASH"
+    'If bank > 0 Then
+    '    cb = "BANK"
+    '    dAmt = bank
+    'End If
+
+    'Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
+    'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
+    'Dim S_AID As String = DgvRow.CurrentRow.Cells(4).Value.ToString
+    'If S_AID <> "" Then
+    '    Dim g() As String = S_AID.Split("#")
+    '    If g.Count > 0 Then
+    '        For i As Integer = 0 To g.Count - 2
+    '            If g(i).ToString <> "" Then
+    '                d = d & "Update TblBalance Set isSYFixedUsed = '0' Where AID = '" & g(i) & "' and rKey = '" & RegKey & "';"
+    '            End If
+    '        Next
+    '    End If
+    'End If
+    ''log ထပ်ထည့်ရန်
+    'If CreateTBL(d) Then
+    '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
+    '    MsgBox("Delete complete!")
+    'End If
+
     'Private Sub Edit()
     '    MenuStrip1.Hide()
     '    Try
@@ -225,9 +231,13 @@ Public Class FrmFixedAssets
     End Sub
     Private Sub DoAction()
         Dim isNotOpening As Boolean = True
-        If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+        If chkOpening.Checked = True Then
             isNotOpening = False
         End If
+
+        'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+        '    isNotOpening = False
+        'End If
 
         If txtCashAccount.Text = "" Then
             MsgBox("invalid your cash account!")

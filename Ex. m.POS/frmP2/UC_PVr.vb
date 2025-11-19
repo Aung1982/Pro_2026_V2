@@ -1,7 +1,8 @@
 ﻿Imports System.Data.SqlClient
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 Public Class UC_PVr
-    Public Shared U As UC_PVr
+    Public U As UC_PVr
     Public Shared Dgv_All As DataGridView
     Public Shared Dgv_Refund As DataGridView
     Public Shared btnOk As Button
@@ -11,6 +12,14 @@ Public Class UC_PVr
     Dim Lbl_P() As String
     Public Shared AddCtrlStd As Boolean
     Dim rtnType As String
+    Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
+        InitializeComponent()
+        U = Me
+    End Sub
     Private Sub SRtn()
         MenuStrip1.Hide()
         If P_p_Return = 0 Then
@@ -28,11 +37,13 @@ Public Class UC_PVr
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
+            Dim RQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(10).Value.ToString)
+
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/SRtn_RtnQty_Purchase/" & DbName & "/" & Vno & "/" & RegKey)
-            If SaleQty > RtnQty Then
+            'Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/SRtn_RtnQty_Purchase/" & DbName & "/" & Vno & "/" & RegKey)
+            If SaleQty > RQty Then
                 'Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
                 'Dim Sq As String = " Where rKey = '" & RegKey & "'"
@@ -608,9 +619,6 @@ Public Class UC_PVr
         End Try
     End Sub
     Private Sub UCSReprint_Load(sender As Object, e As EventArgs) Handles Me.Load
-        PictureBox3.BackgroundImage = My.Resources.calender ' img_calender
-        PictureBox2.BackgroundImage = My.Resources.calender ' img_calender
-        PictureBox4.BackgroundImage = My.Resources.enter_img ' img_Enter
 
         cboStation.DataSource = Store_Table
         cboStation.DisplayMember = "Store"
@@ -663,6 +671,7 @@ Public Class UC_PVr
     'da = New SqlDataAdapter(pmz, conn)
     'da.Fill(ds, "E")
     'dt = ds.Tables("E")
+
     Private Sub FindVrNo()
         'Dim dt1 As String = txtSDate.Text
         'Dim dt2 As String = txtEDate.Text
@@ -691,6 +700,7 @@ Public Class UC_PVr
                     .Rows(j).Cells(7).Value = dt.Rows(j).Item("CSign").ToString
                     .Rows(j).Cells(8).Value = dt.Rows(j).Item("bankName").ToString
                     .Rows(j).Cells(9).Value = dt.Rows(j).Item("Staff").ToString
+                    .Rows(j).Cells(10).Value = dt.Rows(j).Item("RQty").ToString
                 Next
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -873,6 +883,8 @@ Public Class UC_PVr
                     .Columns(23).DataPropertyName = "del_IMEI"
                     .Columns(24).DataPropertyName = "Org_IMEI"
                     .Columns(25).DataPropertyName = "isFOC"
+
+
                     'IMEI 21
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim r1 As Double = dt.Compute("SUM(FOC)", "")
@@ -949,7 +961,7 @@ Public Class UC_PVr
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/PVr_CheckPRtnInQty", jsonToSendnew)
                     Dim Str As String = ""
                     If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
-                    'If dt.Rows.Count > 0 Then Str = CheckPRtnInQty(dt)
+                    'If dt.Rows.Count > 0 Then Str = CheckPRtnInQty(dt)မ
                     If Str <> "" Then
                         MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
                         Exit Sub

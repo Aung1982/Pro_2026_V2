@@ -122,7 +122,7 @@ Module Global_Function
     Public x_RptPrinter As String = ""
     Public isStockAdjFinish As Boolean
     Public CashAccount_Table As DataTable
-    Public isAppInRealWorkflow As Boolean
+    'Public isAppInRealWorkflow As Boolean
     Public ApiUrl As String = ""
 
     Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli As Integer

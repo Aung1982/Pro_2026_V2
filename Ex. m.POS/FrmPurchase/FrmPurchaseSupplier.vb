@@ -1,6 +1,4 @@
 ﻿
-
-
 Public Class FrmPurchaseSupplier
     Private _toolTip As New ToolTip()
     Dim UC_Purchase As UC_P2 = New UC_P2
@@ -26,32 +24,36 @@ Public Class FrmPurchaseSupplier
         'Dim qry As String = "Select Top(1) Remark,AID,SName,PhNo,Address,OAmt,FAmt,Town,Division," & Q1 &
         '    " from TblSProfile As S   Where AID = '" & UC_Purchase.U.CustID & "' and rKey = '" & RegKey & "'"
 
-
         'Dim ds As New DataSet
         'Dim da As SqlDataAdapter
         'da = New SqlDataAdapter(qry, conn)
         'da.Fill(ds, "E")
-        Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadCustomer/" & DbName & "/" & RegKey & "/" & UC_Purchase.U.CustID)
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            txtSCName.Text = dt.Rows(0).Item("SName").ToString
-            txtRemKs.Text = dt.Rows(0).Item("Amt").ToString
-            If txtCurStd.Text <> "" Then
-                txtRemC.Text = dt.Rows(0).Item("FrAmt").ToString
-            End If
-            txtAddress.Text = dt.Rows(0).Item("Address").ToString
-            txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+        Try
 
-            town_ = dt.Rows(0).Item("Town").ToString
-            dividion_ = dt.Rows(0).Item("Division").ToString
-        Else
-            town_ = ""
-            dividion_ = ""
-            txtRemKs.Text = "0"
-            txtRemC.Text = "0"
-            txtAddress.Text = ""
-            txtPhNo.Text = ""
-        End If
+            Dim dt As DataTable
+        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadCustomer/" & DbName & "/" & RegKey & "/" & UC_Purchase.U.CustID)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                txtSCName.Text = dt.Rows(0).Item("SName").ToString
+                txtRemKs.Text = dt.Rows(0).Item("Amt").ToString
+                If txtCurStd.Text <> "" Then
+                    txtRemC.Text = dt.Rows(0).Item("FrAmt").ToString
+                End If
+                txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+
+                town_ = dt.Rows(0).Item("Town").ToString
+                dividion_ = dt.Rows(0).Item("Division").ToString
+            Else
+                town_ = ""
+                dividion_ = ""
+                txtRemKs.Text = "0"
+                txtRemC.Text = "0"
+                txtAddress.Text = ""
+                txtPhNo.Text = ""
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
 
     Private Sub FrmPurchaseSupplier_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -92,7 +94,7 @@ Public Class FrmPurchaseSupplier
         Else
             txtCash.Enabled = True
         End If
-
+        txtSCName.Visible = True
     End Sub
     Private Sub FrmPurchaseCash_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         txtCurStd.Text = ""

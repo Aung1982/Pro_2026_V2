@@ -1,4 +1,6 @@
-﻿Public Class UC_PDraft
+﻿Imports System.Threading
+
+Public Class UC_PDraft
     Public Shared U As UC_PDraft
     Dim UC_Purchase As UC_P2 = New UC_P2
     Public Shared Dgv_Draft As DataGridView
@@ -7,10 +9,13 @@
     Public Shared AddCtrlStd As Boolean
 
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
-
     'Dim da As SqlDataAdapter
     'Dim ds As New DataSet
     'Dim q_ As String = "CASE WHEN Max(SelectedCurrency) != '' THEN Max(SelectedCurrency) ELSE 'Ks' END AS Cry"

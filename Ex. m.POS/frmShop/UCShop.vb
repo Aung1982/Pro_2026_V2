@@ -1,6 +1,7 @@
 ﻿Imports System.IO
 Imports System.Data.SQLite
 Imports System.ComponentModel
+Imports System.Threading
 
 Public Class UCShop
     Public Shared U As UCShop
@@ -48,31 +49,33 @@ Public Class UCShop
     Public Sub loadIni()
         'LoadLanEng()
         'LoadLanMM()
-        If Intr_Condi Then
-            If isAppInRealWorkflow = False Then
-                btnStarting.Visible = True
-                Dim currentDate As Date = DateTime.Now
-                Dim daysDiff As Integer = DateDiff(DateInterval.Day, St_AppRegDate, currentDate)
-                Dim Remain_d As Integer = (30 - daysDiff)
-                btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်, လက်ကျန် ရက် (" & Remain_d & " ရက်)"
-                If Remain_d <= 0 Then
-                    MsgBox("လုပ်ငန်းစတင်လည်ပါတ်ရန် သတ်မှတ်ချိန်ပြည့်သွားပါသဖြင့် , Auto သတ်မှတ်ပါမည်။")
-                    'Dim Success As Integer = sp_setAppStarting_String()
-                    Dim Success As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Shop/sp_setAppStarting_String/" & DbName & "/" & RegKey)
-                    If Success = 1 Then
-                        MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
-                        btnStarting.Visible = False
-                        isAppInRealWorkflow = True
-                    Else
-                        MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
-                    End If
-                End If
-            Else
-                btnStarting.Visible = False
-            End If
-        Else
-            btnStarting.Visible = False
-        End If
+        btnStarting.Visible = False
+
+        'If Intr_Condi Then
+        '    If isAppInRealWorkflow = False Then
+        '        btnStarting.Visible = True
+        '        Dim currentDate As Date = DateTime.Now
+        '        Dim daysDiff As Integer = DateDiff(DateInterval.Day, St_AppRegDate, currentDate)
+        '        Dim Remain_d As Integer = (30 - daysDiff)
+        '        btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်, လက်ကျန် ရက် (" & Remain_d & " ရက်)"
+        '        If Remain_d <= 0 Then
+        '            MsgBox("လုပ်ငန်းစတင်လည်ပါတ်ရန် သတ်မှတ်ချိန်ပြည့်သွားပါသဖြင့် , Auto သတ်မှတ်ပါမည်။")
+
+        '            Dim Success As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Shop/sp_setAppStarting_String/" & DbName & "/" & RegKey)
+        '            If Success = 1 Then
+        '                MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
+        '                btnStarting.Visible = False
+        '                isAppInRealWorkflow = True
+        '            Else
+        '                MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
+        '            End If
+        '        End If
+        '    Else
+        '        btnStarting.Visible = False
+        '    End If
+        'Else
+        '    btnStarting.Visible = False
+        'End If
 
         LnUShop_Std_off = "အသုံးပြုသူ ဝင်ရောက်ထားခြင်းမရှိပါ"
         LnUShop_Std_on = "အသုံးပြုသူ ဝင်ရောက်ပြီးဖြစ်ပါသည်။"
@@ -114,6 +117,10 @@ Public Class UCShop
         End If
     End Sub
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -356,7 +363,7 @@ Public Class UCShop
                 End If
                 'End
             Else
-                    MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
+                MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
                 Exit Sub
             End If
         Else
@@ -470,7 +477,7 @@ Public Class UCShop
     '    End With
     'End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) 
+    Private Sub Button1_Click(sender As Object, e As EventArgs)
         FrmSendNoti.ShowDialog()
     End Sub
     'Private Sub SetSrtName()
@@ -531,9 +538,9 @@ Public Class UCShop
             Exit Sub
         End If
         If ChkLoginUserStd() <> "" Then
-                MsgBox(RegAcNo & lan_UsedOthCom)
-                Exit Sub
-            End If
+            MsgBox(RegAcNo & lan_UsedOthCom)
+            Exit Sub
+        End If
 
         If LoginStore = "" Then
             MessageBox.Show(lan_PressLogin, "Must Do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -552,17 +559,17 @@ Public Class UCShop
     'End Sub
 
     Private Sub btnStarting_Click(sender As Object, e As EventArgs) Handles btnStarting.Click
-        With FrmStartAppUsing
-            .ShowDialog()
-            If .Success = 1 Then
-                MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
-                btnStarting.Visible = False
-                isAppInRealWorkflow = True
-            Else
-                MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
-            End If
-        End With
-        '  MsgBox("ရေးရန်ကျန်")
+        'With FrmStartAppUsing
+        '    .ShowDialog()
+        '    If .Success = 1 Then
+        '        MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
+        '        btnStarting.Visible = False
+        '        isAppInRealWorkflow = True
+        '    Else
+        '        MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
+        '    End If
+        'End With
+
     End Sub
 
     Private Sub cboCounter_TextChanged(sender As Object, e As EventArgs) 'Handles cboCounter.TextChanged
@@ -596,10 +603,10 @@ Public Class UCShop
             Exit Sub
         End If
         Dim ChkInt As String = ChkLoginUserStd()
-            If ChkInt <> "" Then
-                MsgBox(ChkInt)
-                End
-            End If
+        If ChkInt <> "" Then
+            MsgBox(ChkInt)
+            End
+        End If
         If LoginStore = "" Then
             MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub

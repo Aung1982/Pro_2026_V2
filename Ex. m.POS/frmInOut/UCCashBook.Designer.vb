@@ -72,11 +72,11 @@ Partial Class UCCashBook
         '
         Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(184, 3)
+        Me.Label1.Location = New System.Drawing.Point(118, 2)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(45, 26)
+        Me.Label1.Size = New System.Drawing.Size(36, 21)
         Me.Label1.TabIndex = 3170
         Me.Label1.Text = "Debit"
         '
@@ -84,7 +84,7 @@ Partial Class UCCashBook
         '
         Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(505, 3)
         Me.Label2.Name = "Label2"
@@ -117,6 +117,7 @@ Partial Class UCCashBook
         Me.lblStore.Name = "lblStore"
         Me.lblStore.Size = New System.Drawing.Size(0, 26)
         Me.lblStore.TabIndex = 3533
+        Me.lblStore.Visible = False
         '
         'lblInfo
         '
@@ -160,7 +161,7 @@ Partial Class UCCashBook
         Me.DgvCB.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvCB.EnableHeadersVisualStyles = False
         Me.DgvCB.GridColor = System.Drawing.Color.White
-        Me.DgvCB.Location = New System.Drawing.Point(3, 29)
+        Me.DgvCB.Location = New System.Drawing.Point(2, 29)
         Me.DgvCB.Name = "DgvCB"
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))

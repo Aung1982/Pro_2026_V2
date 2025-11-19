@@ -117,7 +117,6 @@ Partial Class FrmAddSupplierList
         'DataGridViewTextBoxColumn39
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = ""
         Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn39.HeaderText = "AID"
         Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
@@ -162,7 +161,7 @@ Partial Class FrmAddSupplierList
         Me.lblSubTotal.AutoSize = True
         Me.lblSubTotal.BackColor = System.Drawing.Color.White
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.Black
+        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.lblSubTotal.Location = New System.Drawing.Point(279, 27)
         Me.lblSubTotal.Name = "lblSubTotal"
         Me.lblSubTotal.Size = New System.Drawing.Size(167, 26)

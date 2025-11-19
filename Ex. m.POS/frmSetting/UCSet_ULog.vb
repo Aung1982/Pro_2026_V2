@@ -1,10 +1,16 @@
-﻿Public Class UCSet_ULog
-    Public Shared U As UCSet_ULog
-    Public Shared Dgv_Log As DataGridView
-    Public Shared Dgv_Topup As DataGridView
+﻿Imports System.Threading
+
+Public Class UCSet_ULog
+    Dim U As UCSet_ULog
+    Dim Dgv_Log As DataGridView
+    Dim Dgv_Topup As DataGridView
     'Public Shared DoSle As String
 
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -112,7 +118,7 @@
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
 
                     Rpt_Print_Label = CboAction.Text
                     Rpt_Print_Dgv = Dgv_Log
@@ -185,7 +191,7 @@
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     'lblTotal.Text = Tp(r0 - r2)
                     Rpt_Print_Label = CboAction.Text
                     Rpt_Print_Dgv = Dgv_Topup

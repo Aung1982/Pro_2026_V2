@@ -196,9 +196,9 @@ Public Class FrmSplesh
         GetInfoBanner()
         BackgroundWorker1.ReportProgress(78)
 
-        isAppInRealWorkflow = False
-        Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
-        If ARW = 0 Then isAppInRealWorkflow = True
+        'isAppInRealWorkflow = False
+        'Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
+        'If ARW = 0 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(85)
 
         Get_Township() ' Register စလုပ်တဲ့ တစ်ကြိမ်သာလုပ်ရန် Pc ပြင်ထားပြီး
@@ -326,6 +326,17 @@ Public Class FrmSplesh
             ' SqliteConnSetup()
             sf_version = lblsf_version.Text
             RegStd = False
+
+            Try
+                Dim str As String = GetID_to_String_off("Select Title From TblConfig Where Title = 'x_A5LeftMergin' LIMIT 1")
+                If str = "" Then
+                    Dim d As String = "Insert Into TblConfig (Title,Valx) values ('x_A5LeftMergin','0');"
+                    CreateTBL_Off(d)
+                End If
+            Catch ex As Exception
+
+            End Try
+
             BackgroundWorker1.RunWorkerAsync()
         Catch Ex As Exception
             MsgBox("Er:" & Ex.Message)

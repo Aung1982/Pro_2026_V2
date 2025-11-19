@@ -364,7 +364,7 @@ Partial Class UCDraft
         '
         'Column1
         '
-        Me.Column1.HeaderText = "ဝယ်သူအမည်"
+        Me.Column1.HeaderText = "Customer"
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
         '
@@ -575,7 +575,7 @@ Partial Class UCDraft
         'DataGridViewTextBoxColumn10
         '
         Me.DataGridViewTextBoxColumn10.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn10.HeaderText = "ဝယ်သူအမည်"
+        Me.DataGridViewTextBoxColumn10.HeaderText = "Customer"
         Me.DataGridViewTextBoxColumn10.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
         '

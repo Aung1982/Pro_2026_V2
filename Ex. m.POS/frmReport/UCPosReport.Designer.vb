@@ -25,11 +25,6 @@ Partial Class UCPosReport
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -129,6 +124,11 @@ Partial Class UCPosReport
         Dim DataGridViewCellStyle106 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle107 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle105 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.cboRptType = New System.Windows.Forms.ComboBox()
         Me.cboStore = New System.Windows.Forms.ComboBox()
         Me.pnlDate = New System.Windows.Forms.Panel()
@@ -140,17 +140,6 @@ Partial Class UCPosReport
         Me.cboDoType = New System.Windows.Forms.ComboBox()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.DGVSaleByTotal = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn52 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn55 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn56 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn57 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn58 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn61 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column47 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn62 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column53 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn65 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn64 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DGVDeli = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn48 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn54 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -349,6 +338,17 @@ Partial Class UCPosReport
         Me.Column41 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn123 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
+        Me.DataGridViewTextBoxColumn52 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn55 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn56 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn57 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn58 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn61 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column47 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn62 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column53 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn65 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn64 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlDate.SuspendLayout()
         CType(Me.DGVSaleByTotal, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVDeli, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -517,7 +517,7 @@ Partial Class UCPosReport
         Me.DGVSaleByTotal.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVSaleByTotal.EnableHeadersVisualStyles = False
         Me.DGVSaleByTotal.GridColor = System.Drawing.Color.White
-        Me.DGVSaleByTotal.Location = New System.Drawing.Point(300, 355)
+        Me.DGVSaleByTotal.Location = New System.Drawing.Point(300, 230)
         Me.DGVSaleByTotal.Name = "DGVSaleByTotal"
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -532,89 +532,6 @@ Partial Class UCPosReport
         Me.DGVSaleByTotal.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DGVSaleByTotal.Size = New System.Drawing.Size(789, 218)
         Me.DGVSaleByTotal.TabIndex = 3507
-        '
-        'DataGridViewTextBoxColumn52
-        '
-        Me.DataGridViewTextBoxColumn52.HeaderText = "စဉ်"
-        Me.DataGridViewTextBoxColumn52.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn52.Name = "DataGridViewTextBoxColumn52"
-        Me.DataGridViewTextBoxColumn52.Width = 50
-        '
-        'DataGridViewTextBoxColumn55
-        '
-        Me.DataGridViewTextBoxColumn55.HeaderText = "Barcode"
-        Me.DataGridViewTextBoxColumn55.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn55.Name = "DataGridViewTextBoxColumn55"
-        Me.DataGridViewTextBoxColumn55.Width = 125
-        '
-        'DataGridViewTextBoxColumn56
-        '
-        Me.DataGridViewTextBoxColumn56.HeaderText = "အမည်"
-        Me.DataGridViewTextBoxColumn56.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn56.Name = "DataGridViewTextBoxColumn56"
-        Me.DataGridViewTextBoxColumn56.Width = 180
-        '
-        'DataGridViewTextBoxColumn57
-        '
-        Me.DataGridViewTextBoxColumn57.HeaderText = "အမျိုးအစား"
-        Me.DataGridViewTextBoxColumn57.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn57.Name = "DataGridViewTextBoxColumn57"
-        Me.DataGridViewTextBoxColumn57.Width = 120
-        '
-        'DataGridViewTextBoxColumn58
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        Me.DataGridViewTextBoxColumn58.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn58.HeaderText = "Sale Qty"
-        Me.DataGridViewTextBoxColumn58.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn58.Name = "DataGridViewTextBoxColumn58"
-        Me.DataGridViewTextBoxColumn58.Width = 120
-        '
-        'DataGridViewTextBoxColumn61
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn61.DefaultCellStyle = DataGridViewCellStyle3
-        Me.DataGridViewTextBoxColumn61.HeaderText = "Discount Total"
-        Me.DataGridViewTextBoxColumn61.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn61.Name = "DataGridViewTextBoxColumn61"
-        Me.DataGridViewTextBoxColumn61.Width = 150
-        '
-        'Column47
-        '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column47.DefaultCellStyle = DataGridViewCellStyle4
-        Me.Column47.HeaderText = "Tax Total"
-        Me.Column47.Name = "Column47"
-        '
-        'DataGridViewTextBoxColumn62
-        '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn62.DefaultCellStyle = DataGridViewCellStyle5
-        Me.DataGridViewTextBoxColumn62.HeaderText = "စုစုပေါင်း"
-        Me.DataGridViewTextBoxColumn62.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn62.Name = "DataGridViewTextBoxColumn62"
-        Me.DataGridViewTextBoxColumn62.Width = 120
-        '
-        'Column53
-        '
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column53.DefaultCellStyle = DataGridViewCellStyle6
-        Me.Column53.HeaderText = "FOC"
-        Me.Column53.Name = "Column53"
-        Me.Column53.Width = 120
-        '
-        'DataGridViewTextBoxColumn65
-        '
-        Me.DataGridViewTextBoxColumn65.HeaderText = "လက်ကျန်"
-        Me.DataGridViewTextBoxColumn65.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn65.Name = "DataGridViewTextBoxColumn65"
-        Me.DataGridViewTextBoxColumn65.Width = 120
-        '
-        'DataGridViewTextBoxColumn64
-        '
-        Me.DataGridViewTextBoxColumn64.HeaderText = "ဆိုင် /ဆိုင်ခွဲ"
-        Me.DataGridViewTextBoxColumn64.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn64.Name = "DataGridViewTextBoxColumn64"
         '
         'DGVDeli
         '
@@ -699,7 +616,7 @@ Partial Class UCPosReport
         '
         'DataGridViewTextBoxColumn72
         '
-        Me.DataGridViewTextBoxColumn72.HeaderText = "ဝယ်သူအမည်"
+        Me.DataGridViewTextBoxColumn72.HeaderText = "Customer"
         Me.DataGridViewTextBoxColumn72.Name = "DataGridViewTextBoxColumn72"
         '
         'DataGridViewTextBoxColumn73
@@ -722,7 +639,7 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn76.DefaultCellStyle = DataGridViewCellStyle11
-        Me.DataGridViewTextBoxColumn76.HeaderText = "Discount"
+        Me.DataGridViewTextBoxColumn76.HeaderText = "လျော့ငွေ"
         Me.DataGridViewTextBoxColumn76.MinimumWidth = 8
         Me.DataGridViewTextBoxColumn76.Name = "DataGridViewTextBoxColumn76"
         Me.DataGridViewTextBoxColumn76.Visible = False
@@ -815,7 +732,7 @@ Partial Class UCPosReport
         Me.DGVSaleByVou.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVSaleByVou.EnableHeadersVisualStyles = False
         Me.DGVSaleByVou.GridColor = System.Drawing.Color.White
-        Me.DGVSaleByVou.Location = New System.Drawing.Point(43, 128)
+        Me.DGVSaleByVou.Location = New System.Drawing.Point(34, 96)
         Me.DGVSaleByVou.Name = "DGVSaleByVou"
         DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle23.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -856,7 +773,7 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn78.DefaultCellStyle = DataGridViewCellStyle18
-        Me.DataGridViewTextBoxColumn78.HeaderText = "Discount"
+        Me.DataGridViewTextBoxColumn78.HeaderText = "လျော့ငွေ"
         Me.DataGridViewTextBoxColumn78.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn78.Name = "DataGridViewTextBoxColumn78"
         '
@@ -864,7 +781,7 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn75.DefaultCellStyle = DataGridViewCellStyle19
-        Me.DataGridViewTextBoxColumn75.HeaderText = "Tax"
+        Me.DataGridViewTextBoxColumn75.HeaderText = "အခွန်"
         Me.DataGridViewTextBoxColumn75.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn75.Name = "DataGridViewTextBoxColumn75"
         '
@@ -888,13 +805,13 @@ Partial Class UCPosReport
         '
         'DataGridViewTextBoxColumn81
         '
-        Me.DataGridViewTextBoxColumn81.HeaderText = "ဆိုင်"
+        Me.DataGridViewTextBoxColumn81.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn81.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn81.Name = "DataGridViewTextBoxColumn81"
         '
         'DataGridViewTextBoxColumn83
         '
-        Me.DataGridViewTextBoxColumn83.HeaderText = "ဖေါက်သည်"
+        Me.DataGridViewTextBoxColumn83.HeaderText = "Customer"
         Me.DataGridViewTextBoxColumn83.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn83.Name = "DataGridViewTextBoxColumn83"
         Me.DataGridViewTextBoxColumn83.Width = 120
@@ -966,28 +883,27 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn3.HeaderText = "ဘောက်ချာ"
         Me.DataGridViewTextBoxColumn3.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Width = 120
+        Me.DataGridViewTextBoxColumn3.Width = 160
         '
         'DataGridViewTextBoxColumn4
         '
         Me.DataGridViewTextBoxColumn4.HeaderText = "Barcode"
         Me.DataGridViewTextBoxColumn4.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
-        Me.DataGridViewTextBoxColumn4.Width = 125
         '
         'DataGridViewTextBoxColumn5
         '
         Me.DataGridViewTextBoxColumn5.HeaderText = "အမည်"
         Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
-        Me.DataGridViewTextBoxColumn5.Width = 150
+        Me.DataGridViewTextBoxColumn5.Width = 200
         '
         'DataGridViewTextBoxColumn6
         '
         Me.DataGridViewTextBoxColumn6.HeaderText = "အမျိုးအစား"
         Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        Me.DataGridViewTextBoxColumn6.Width = 120
+        Me.DataGridViewTextBoxColumn6.Width = 140
         '
         'DataGridViewTextBoxColumn7
         '
@@ -1012,7 +928,6 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn10.HeaderText = "ရောင်းဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn10.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
-        Me.DataGridViewTextBoxColumn10.Width = 80
         '
         'DataGridViewTextBoxColumn11
         '
@@ -1021,53 +936,49 @@ Partial Class UCPosReport
         Me.DataGridViewTextBoxColumn11.HeaderText = "ကျသင့်ငွေ"
         Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
-        Me.DataGridViewTextBoxColumn11.Width = 125
+        Me.DataGridViewTextBoxColumn11.Width = 110
         '
         'Column43
         '
         Me.Column43.HeaderText = "Expired Date"
         Me.Column43.MinimumWidth = 6
         Me.Column43.Name = "Column43"
-        Me.Column43.Width = 125
         '
         'DataGridViewTextBoxColumn12
         '
         Me.DataGridViewTextBoxColumn12.HeaderText = "Sale Type"
         Me.DataGridViewTextBoxColumn12.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
-        Me.DataGridViewTextBoxColumn12.Width = 125
         '
         'DataGridViewTextBoxColumn13
         '
-        Me.DataGridViewTextBoxColumn13.HeaderText = "ဆိုင်"
+        Me.DataGridViewTextBoxColumn13.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn13.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn13.Name = "DataGridViewTextBoxColumn13"
-        Me.DataGridViewTextBoxColumn13.Width = 80
+        Me.DataGridViewTextBoxColumn13.Width = 110
         '
         'DataGridViewTextBoxColumn14
         '
-        Me.DataGridViewTextBoxColumn14.HeaderText = "ဖေါက်သည်"
+        Me.DataGridViewTextBoxColumn14.HeaderText = "Customer"
         Me.DataGridViewTextBoxColumn14.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn14.Name = "DataGridViewTextBoxColumn14"
-        Me.DataGridViewTextBoxColumn14.Width = 80
+        Me.DataGridViewTextBoxColumn14.Width = 120
         '
         'Column30
         '
-        Me.Column30.HeaderText = "ကောင်တာ"
+        Me.Column30.HeaderText = "Cash Account"
         Me.Column30.MinimumWidth = 6
         Me.Column30.Name = "Column30"
-        Me.Column30.Width = 125
         '
         'Column31
         '
-        Me.Column31.HeaderText = "အသုံးပြုသူအမည်"
+        Me.Column31.HeaderText = "အသုံးပြုသူ"
         Me.Column31.MinimumWidth = 6
         Me.Column31.Name = "Column31"
-        Me.Column31.Width = 125
         '
         'Column48
         '
-        Me.Column48.HeaderText = "အရောင်းဝန်ထမ်း"
+        Me.Column48.HeaderText = "ဝန်ထမ်း"
         Me.Column48.MinimumWidth = 6
         Me.Column48.Name = "Column48"
         Me.Column48.Width = 80
@@ -1403,7 +1314,7 @@ Partial Class UCPosReport
         Me.DGVPurchase.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVPurchase.EnableHeadersVisualStyles = False
         Me.DGVPurchase.GridColor = System.Drawing.Color.White
-        Me.DGVPurchase.Location = New System.Drawing.Point(-11, 200)
+        Me.DGVPurchase.Location = New System.Drawing.Point(-9, 40)
         Me.DGVPurchase.Name = "DGVPurchase"
         DataGridViewCellStyle48.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle48.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1499,7 +1410,7 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle43.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.Column9.DefaultCellStyle = DataGridViewCellStyle43
-        Me.Column9.HeaderText = "Discount"
+        Me.Column9.HeaderText = "လျော့ငွေ"
         Me.Column9.Name = "Column9"
         Me.Column9.Width = 80
         '
@@ -1527,7 +1438,7 @@ Partial Class UCPosReport
         '
         'Column6
         '
-        Me.Column6.HeaderText = "ကုန်သွင်းသူ"
+        Me.Column6.HeaderText = "Supplier"
         Me.Column6.MinimumWidth = 6
         Me.Column6.Name = "Column6"
         '
@@ -1744,7 +1655,7 @@ Partial Class UCPosReport
         Me.DGVStock.DefaultCellStyle = DataGridViewCellStyle84
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
-        Me.DGVStock.Location = New System.Drawing.Point(3, 107)
+        Me.DGVStock.Location = New System.Drawing.Point(3, 135)
         Me.DGVStock.Name = "DGVStock"
         DataGridViewCellStyle85.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle85.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1790,7 +1701,7 @@ Partial Class UCPosReport
         '
         'DataGridViewTextBoxColumn31
         '
-        Me.DataGridViewTextBoxColumn31.HeaderText = "နေရာ"
+        Me.DataGridViewTextBoxColumn31.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn31.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn31.Name = "DataGridViewTextBoxColumn31"
         Me.DataGridViewTextBoxColumn31.Width = 90
@@ -2364,7 +2275,7 @@ Partial Class UCPosReport
         '
         DataGridViewCellStyle94.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn100.DefaultCellStyle = DataGridViewCellStyle94
-        Me.DataGridViewTextBoxColumn100.HeaderText = "ရောင်းဈေးနှုန်း"
+        Me.DataGridViewTextBoxColumn100.HeaderText = "ဝယ်ဈေးနှုန်း"
         Me.DataGridViewTextBoxColumn100.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn100.Name = "DataGridViewTextBoxColumn100"
         Me.DataGridViewTextBoxColumn100.Width = 120
@@ -2674,6 +2585,90 @@ Partial Class UCPosReport
         Me.MenuStrip1.TabIndex = 3532
         Me.MenuStrip1.Text = "ကက"
         '
+        'DataGridViewTextBoxColumn52
+        '
+        Me.DataGridViewTextBoxColumn52.HeaderText = "စဉ်"
+        Me.DataGridViewTextBoxColumn52.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn52.Name = "DataGridViewTextBoxColumn52"
+        Me.DataGridViewTextBoxColumn52.Width = 50
+        '
+        'DataGridViewTextBoxColumn55
+        '
+        Me.DataGridViewTextBoxColumn55.HeaderText = "Barcode"
+        Me.DataGridViewTextBoxColumn55.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn55.Name = "DataGridViewTextBoxColumn55"
+        Me.DataGridViewTextBoxColumn55.Width = 125
+        '
+        'DataGridViewTextBoxColumn56
+        '
+        Me.DataGridViewTextBoxColumn56.HeaderText = "အမည်"
+        Me.DataGridViewTextBoxColumn56.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn56.Name = "DataGridViewTextBoxColumn56"
+        Me.DataGridViewTextBoxColumn56.Width = 180
+        '
+        'DataGridViewTextBoxColumn57
+        '
+        Me.DataGridViewTextBoxColumn57.HeaderText = "အမျိုးအစား"
+        Me.DataGridViewTextBoxColumn57.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn57.Name = "DataGridViewTextBoxColumn57"
+        Me.DataGridViewTextBoxColumn57.Width = 120
+        '
+        'DataGridViewTextBoxColumn58
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        Me.DataGridViewTextBoxColumn58.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn58.HeaderText = "Sale Qty"
+        Me.DataGridViewTextBoxColumn58.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn58.Name = "DataGridViewTextBoxColumn58"
+        Me.DataGridViewTextBoxColumn58.Width = 120
+        '
+        'DataGridViewTextBoxColumn61
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn61.DefaultCellStyle = DataGridViewCellStyle3
+        Me.DataGridViewTextBoxColumn61.HeaderText = "စုစုပေါင်း လျော့ငွေ"
+        Me.DataGridViewTextBoxColumn61.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn61.Name = "DataGridViewTextBoxColumn61"
+        Me.DataGridViewTextBoxColumn61.Width = 140
+        '
+        'Column47
+        '
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column47.DefaultCellStyle = DataGridViewCellStyle4
+        Me.Column47.HeaderText = "စုစုပေါင်း အခွန်"
+        Me.Column47.Name = "Column47"
+        Me.Column47.Width = 130
+        '
+        'DataGridViewTextBoxColumn62
+        '
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn62.DefaultCellStyle = DataGridViewCellStyle5
+        Me.DataGridViewTextBoxColumn62.HeaderText = "စုစုပေါင်း"
+        Me.DataGridViewTextBoxColumn62.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn62.Name = "DataGridViewTextBoxColumn62"
+        Me.DataGridViewTextBoxColumn62.Width = 120
+        '
+        'Column53
+        '
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column53.DefaultCellStyle = DataGridViewCellStyle6
+        Me.Column53.HeaderText = "FOC"
+        Me.Column53.Name = "Column53"
+        Me.Column53.Width = 120
+        '
+        'DataGridViewTextBoxColumn65
+        '
+        Me.DataGridViewTextBoxColumn65.HeaderText = "လက်ကျန်"
+        Me.DataGridViewTextBoxColumn65.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn65.Name = "DataGridViewTextBoxColumn65"
+        Me.DataGridViewTextBoxColumn65.Width = 120
+        '
+        'DataGridViewTextBoxColumn64
+        '
+        Me.DataGridViewTextBoxColumn64.HeaderText = "ဆိုင် /ဆိုင်ခွဲ"
+        Me.DataGridViewTextBoxColumn64.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn64.Name = "DataGridViewTextBoxColumn64"
+        '
         'UCPosReport
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -2688,7 +2683,6 @@ Partial Class UCPosReport
         Me.Controls.Add(Me.DGVStock)
         Me.Controls.Add(Me.DgvExpired)
         Me.Controls.Add(Me.DGVPurchase)
-        Me.Controls.Add(Me.pnlDeli)
         Me.Controls.Add(Me.lblCury)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.lblTotal)
@@ -2709,6 +2703,7 @@ Partial Class UCPosReport
         Me.Controls.Add(Me.PnlExpired)
         Me.Controls.Add(Me.chkStockSUnit)
         Me.Controls.Add(Me.chkStock)
+        Me.Controls.Add(Me.pnlDeli)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCPosReport"
@@ -2747,33 +2742,7 @@ Partial Class UCPosReport
     Friend WithEvents Button4 As Button
     Friend WithEvents DGVSaleByTotal As DataGridView
     Friend WithEvents DGVDeli As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn48 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn54 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn63 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn67 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn68 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn72 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn73 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn74 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn76 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn77 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn80 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn82 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn84 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn85 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn86 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewCheckBoxColumn1 As DataGridViewCheckBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn87 As DataGridViewTextBoxColumn
     Friend WithEvents DGVSaleByVou As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn69 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn70 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn71 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn78 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn75 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn79 As DataGridViewTextBoxColumn
-    Friend WithEvents Column49 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn81 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn83 As DataGridViewTextBoxColumn
     Friend WithEvents DGVSaleByItem As DataGridView
     Friend WithEvents DGVSaleBSelling As DataGridView
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
@@ -2797,17 +2766,6 @@ Partial Class UCPosReport
     Friend WithEvents DataGridViewTextBoxColumn25 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn29 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn32 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn52 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn55 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn56 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn57 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn58 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn61 As DataGridViewTextBoxColumn
-    Friend WithEvents Column47 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn62 As DataGridViewTextBoxColumn
-    Friend WithEvents Column53 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn65 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn64 As DataGridViewTextBoxColumn
     Friend WithEvents pnlDeli As Panel
     Friend WithEvents cboDeliSearch As ComboBox
     Friend WithEvents CboDeliDoType As ComboBox
@@ -2826,6 +2784,77 @@ Partial Class UCPosReport
     Friend WithEvents DataGridViewTextBoxColumn60 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn66 As DataGridViewTextBoxColumn
     Friend WithEvents DGVStock As DataGridView
+    Friend WithEvents chkStockSUnit As CheckBox
+    Friend WithEvents chkStock As CheckBox
+    Friend WithEvents DGVRefund As DataGridView
+    Friend WithEvents DataGridViewTextBoxColumn43 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn44 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn45 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn47 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn49 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn50 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn88 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn90 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn91 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn94 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn95 As DataGridViewTextBoxColumn
+    Friend WithEvents DGVReturn As DataGridView
+    Friend WithEvents DgvDmgUsed As DataGridView
+    Friend WithEvents DgvTranfer As DataGridView
+    Friend WithEvents MenuStrip1 As MenuStrip
+    Friend WithEvents DataGridViewTextBoxColumn104 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn105 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn107 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn108 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn109 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn110 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn111 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn112 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn113 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn114 As DataGridViewTextBoxColumn
+    Friend WithEvents Column42 As DataGridViewTextBoxColumn
+    Friend WithEvents Column45 As DataGridViewTextBoxColumn
+    Friend WithEvents Column50 As DataGridViewTextBoxColumn
+    Friend WithEvents Column54 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn106 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn115 As DataGridViewTextBoxColumn
+    Friend WithEvents Column39 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn116 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn117 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn118 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn119 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn122 As DataGridViewTextBoxColumn
+    Friend WithEvents Column41 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn123 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn89 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn92 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn93 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn96 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn97 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn98 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn99 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn100 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn101 As DataGridViewTextBoxColumn
+    Friend WithEvents Column32 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn102 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn103 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
+    Friend WithEvents Column43 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn12 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn13 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn14 As DataGridViewTextBoxColumn
+    Friend WithEvents Column30 As DataGridViewTextBoxColumn
+    Friend WithEvents Column31 As DataGridViewTextBoxColumn
+    Friend WithEvents Column48 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn26 As DataGridViewTextBoxColumn
     Friend WithEvents Column24 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn28 As DataGridViewTextBoxColumn
@@ -2865,77 +2894,32 @@ Partial Class UCPosReport
     Friend WithEvents Column38 As DataGridViewTextBoxColumn
     Friend WithEvents Column51 As DataGridViewButtonColumn
     Friend WithEvents Column52 As DataGridViewButtonColumn
-    Friend WithEvents chkStockSUnit As CheckBox
-    Friend WithEvents chkStock As CheckBox
-    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
-    Friend WithEvents Column43 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn12 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn13 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn14 As DataGridViewTextBoxColumn
-    Friend WithEvents Column30 As DataGridViewTextBoxColumn
-    Friend WithEvents Column31 As DataGridViewTextBoxColumn
-    Friend WithEvents Column48 As DataGridViewTextBoxColumn
-    Friend WithEvents DGVRefund As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn43 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn44 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn45 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn47 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn49 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn50 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn88 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn90 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn91 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn94 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn95 As DataGridViewTextBoxColumn
-    Friend WithEvents DGVReturn As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn89 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn92 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn93 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn96 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn97 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn98 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn99 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn100 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn101 As DataGridViewTextBoxColumn
-    Friend WithEvents Column32 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn102 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn103 As DataGridViewTextBoxColumn
-    Friend WithEvents DgvDmgUsed As DataGridView
-    Friend WithEvents DgvTranfer As DataGridView
-    Friend WithEvents MenuStrip1 As MenuStrip
-    Friend WithEvents DataGridViewTextBoxColumn104 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn105 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn107 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn108 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn109 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn110 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn111 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn112 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn113 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn114 As DataGridViewTextBoxColumn
-    Friend WithEvents Column42 As DataGridViewTextBoxColumn
-    Friend WithEvents Column45 As DataGridViewTextBoxColumn
-    Friend WithEvents Column50 As DataGridViewTextBoxColumn
-    Friend WithEvents Column54 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn106 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn115 As DataGridViewTextBoxColumn
-    Friend WithEvents Column39 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn116 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn117 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn118 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn119 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn122 As DataGridViewTextBoxColumn
-    Friend WithEvents Column41 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn123 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn69 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn70 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn71 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn78 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn75 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn79 As DataGridViewTextBoxColumn
+    Friend WithEvents Column49 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn81 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn83 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn48 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn54 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn63 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn67 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn68 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn72 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn73 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn74 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn76 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn77 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn80 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn82 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn84 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn85 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn86 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewCheckBoxColumn1 As DataGridViewCheckBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn87 As DataGridViewTextBoxColumn
     Friend WithEvents ID As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
@@ -2955,4 +2939,15 @@ Partial Class UCPosReport
     Friend WithEvents Column46 As DataGridViewTextBoxColumn
     Friend WithEvents Column27 As DataGridViewButtonColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn52 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn55 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn56 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn57 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn58 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn61 As DataGridViewTextBoxColumn
+    Friend WithEvents Column47 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn62 As DataGridViewTextBoxColumn
+    Friend WithEvents Column53 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn65 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn64 As DataGridViewTextBoxColumn
 End Class

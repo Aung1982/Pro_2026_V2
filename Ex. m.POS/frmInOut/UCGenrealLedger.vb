@@ -1,7 +1,13 @@
-﻿Public Class UCGenrealLedger
+﻿Imports System.Threading
+
+Public Class UCGenrealLedger
     Public Shared U As UCGenrealLedger
     Public Shared dt_ As DataTable = New DataTable()
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

@@ -1,5 +1,6 @@
 ﻿Imports System.Drawing.Printing
 Imports System.IO
+Imports System.Threading
 Public Class UCSaleOut
     Public Shared U As UCSaleOut
     Dim UC_Sale As UCSale = New UCSale
@@ -9,6 +10,10 @@ Public Class UCSaleOut
     Public Shared Sl_Type As String
     'Public Shared Do_Dgv As String
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

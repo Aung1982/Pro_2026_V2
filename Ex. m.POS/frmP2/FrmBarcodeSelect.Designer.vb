@@ -28,12 +28,12 @@ Partial Class FrmBarcodeSelect
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmBarcodeSelect))
         Me.DGPurchase = New System.Windows.Forms.DataGridView()
+        Me.btnPrint = New System.Windows.Forms.Button()
         Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.btnPrint = New System.Windows.Forms.Button()
         CType(Me.DGPurchase, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -80,6 +80,19 @@ Partial Class FrmBarcodeSelect
         Me.DGPurchase.Size = New System.Drawing.Size(673, 677)
         Me.DGPurchase.TabIndex = 3191
         '
+        'btnPrint
+        '
+        Me.btnPrint.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnPrint.ForeColor = System.Drawing.Color.White
+        Me.btnPrint.Location = New System.Drawing.Point(497, 682)
+        Me.btnPrint.Name = "btnPrint"
+        Me.btnPrint.Size = New System.Drawing.Size(178, 42)
+        Me.btnPrint.TabIndex = 3192
+        Me.btnPrint.Text = "GO - BARCODE SETTING"
+        Me.btnPrint.UseVisualStyleBackColor = False
+        '
         'DataGridViewTextBoxColumn1
         '
         Me.DataGridViewTextBoxColumn1.HeaderText = "Select"
@@ -96,7 +109,7 @@ Partial Class FrmBarcodeSelect
         '
         'Column5
         '
-        Me.Column5.HeaderText = "ပစ္စည်းအမည်"
+        Me.Column5.HeaderText = "အမည်"
         Me.Column5.Name = "Column5"
         Me.Column5.Width = 200
         '
@@ -108,23 +121,9 @@ Partial Class FrmBarcodeSelect
         'Column3
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = ""
         Me.Column3.DefaultCellStyle = DataGridViewCellStyle2
         Me.Column3.HeaderText = "ရောင်းဈေး"
         Me.Column3.Name = "Column3"
-        '
-        'btnPrint
-        '
-        Me.btnPrint.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnPrint.ForeColor = System.Drawing.Color.White
-        Me.btnPrint.Location = New System.Drawing.Point(497, 682)
-        Me.btnPrint.Name = "btnPrint"
-        Me.btnPrint.Size = New System.Drawing.Size(178, 42)
-        Me.btnPrint.TabIndex = 3192
-        Me.btnPrint.Text = "GO - BARCODE SETTING"
-        Me.btnPrint.UseVisualStyleBackColor = False
         '
         'FrmBarcodeSelect
         '
@@ -149,10 +148,10 @@ Partial Class FrmBarcodeSelect
     End Sub
 
     Friend WithEvents DGPurchase As DataGridView
+    Friend WithEvents btnPrint As Button
     Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewCheckBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
-    Friend WithEvents btnPrint As Button
 End Class

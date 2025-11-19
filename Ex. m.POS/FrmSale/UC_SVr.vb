@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SQLite
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UC_SVr
@@ -17,6 +18,14 @@ Public Class UC_SVr
     Dim ChPrice_AID As Integer
     Dim ChPrice_VNo_StName As String
     Dim rtnType As String
+    Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
+        InitializeComponent()
+        U = Me
+    End Sub
     Public Sub ReportSellByDate(ByVal v1 As String)
         Try
             Dim dt As DataTable
@@ -101,59 +110,53 @@ Public Class UC_SVr
                 VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_SubTotal").ToString, dt.Rows(0).Item("D_SubTotal").ToString, False))
                 If dt.Rows(0).Item("D_Discount").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Discount").ToString, dt.Rows(0).Item("D_Discount").ToString, False))
                 If dt.Rows(0).Item("D_FOC").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_FOC").ToString, dt.Rows(0).Item("D_FOC").ToString, False))
-                If dt.Rows(0).Item("D_Tax").ToString <> "" Then   VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
+                If dt.Rows(0).Item("D_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
                 VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Total").ToString, dt.Rows(0).Item("D_Total").ToString, True))
                 VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Cash").ToString, dt.Rows(0).Item("D_Cash").ToString, False))
                 VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Change").ToString, dt.Rows(0).Item("D_Change").ToString, False))
                 If dt.Rows(0).Item("D_PrvAmt").ToString <> "0" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_PrvAmt").ToString, dt.Rows(0).Item("D_PrvAmt").ToString, False))
                 If dt.Rows(0).Item("D_TotalRemain").ToString <> "0" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_TotalRemain").ToString, dt.Rows(0).Item("D_TotalRemain").ToString, False))
-
                 ReDim Lbl_Dta(9)
-                    Lbl_Dta(0) = dt.Rows(0).Item("D_SubTotal").ToString
-                    Lbl_Dta(1) = dt.Rows(0).Item("D_Discount").ToString
-                    Lbl_Dta(2) = dt.Rows(0).Item("D_FOC").ToString '"" PrvAmt
-                    Lbl_Dta(3) = dt.Rows(0).Item("D_Tax").ToString
-                    Lbl_Dta(4) = dt.Rows(0).Item("D_Total").ToString
-                    Lbl_Dta(5) = dt.Rows(0).Item("D_Cash").ToString
-                    Lbl_Dta(6) = dt.Rows(0).Item("D_Change").ToString
-                    Lbl_Dta(7) = dt.Rows(0).Item("D_PrvAmt").ToString
-                    Lbl_Dta(8) = dt.Rows(0).Item("D_TotalRemain").ToString
-                    Lbl_Dta(9) = ""
-                    'L_SubTotal, L_Discount, L_FOC, L_Tax, L_Total, L_Cash, L_Change, L_PrvAmt, L_TotalRemain, D_SubTotal, D_Discount, D_FOC, D_Tax, D_Total, D_Cash, D_Change,
-                    '             D_PrvAmt, D_TotalRemain
-                    ReDim V_lbl(8)
+                Lbl_Dta(0) = dt.Rows(0).Item("D_SubTotal").ToString
+                Lbl_Dta(1) = dt.Rows(0).Item("D_Discount").ToString
+                Lbl_Dta(2) = dt.Rows(0).Item("D_FOC").ToString '"" PrvAmt
+                Lbl_Dta(3) = dt.Rows(0).Item("D_Tax").ToString
+                Lbl_Dta(4) = dt.Rows(0).Item("D_Total").ToString
+                Lbl_Dta(5) = dt.Rows(0).Item("D_Cash").ToString
+                Lbl_Dta(6) = dt.Rows(0).Item("D_Change").ToString
+                Lbl_Dta(7) = dt.Rows(0).Item("D_PrvAmt").ToString
+                Lbl_Dta(8) = dt.Rows(0).Item("D_TotalRemain").ToString
+                Lbl_Dta(9) = ""
+                'L_SubTotal, L_Discount, L_FOC, L_Tax, L_Total, L_Cash, L_Change, L_PrvAmt, L_TotalRemain, D_SubTotal, D_Discount, D_FOC, D_Tax, D_Total, D_Cash, D_Change,
+                '             D_PrvAmt, D_TotalRemain
+                ReDim V_lbl(8)
 
-                    V_lbl(0) = dt.Rows(0).Item("CName").ToString
-                    V_lbl(1) = dt.Rows(0).Item("CAddress").ToString
-                    V_lbl(2) = dt.Rows(0).Item("CPh").ToString
-                    V_lbl(3) = dt.Rows(0).Item("VrNo").ToString
-                    V_lbl(4) = dt.Rows(0).Item("DTime").ToString
-                    V_lbl(5) = dt.Rows(0).Item("Cashier").ToString
-                    V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
-                    V_lbl(7) = "0"
-                    V_lbl(8) = ""
-
-                    lblName.Text = dt.Rows(0).Item("CName").ToString
-                    lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
-                    btnOk.Visible = True
-                    btnOk.Text = "Reprint"
-                    'Global_Print(Lbl_P, Lbl_Dta, V_lbl, 1, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0))
-                Else
-                    MsgBox("အရောင်း ဘောက်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
+                V_lbl(0) = dt.Rows(0).Item("CName").ToString
+                V_lbl(1) = dt.Rows(0).Item("CAddress").ToString
+                V_lbl(2) = dt.Rows(0).Item("CPh").ToString
+                V_lbl(3) = dt.Rows(0).Item("VrNo").ToString
+                V_lbl(4) = dt.Rows(0).Item("DTime").ToString
+                V_lbl(5) = dt.Rows(0).Item("Cashier").ToString
+                V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
+                V_lbl(7) = "0"
+                V_lbl(8) = ""
+                lblName.Text = dt.Rows(0).Item("CName").ToString
+                lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
+                btnOk.Visible = True
+                btnOk.Text = "Reprint"
+                'Global_Print(Lbl_P, Lbl_Dta, V_lbl, 1, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0))
+            Else
+                MsgBox("အရောင်း ဘောက်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
             End If
-
         Catch ex As Exception
         End Try
     End Sub
-
     Private Sub Dele()
         MenuStrip1.Hide()
-
         If P_s_RePrint = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-
         Dgv_All.Visible = True
         Dgv_Refund.Visible = False
         Button3.Visible = False
@@ -178,10 +181,8 @@ Public Class UC_SVr
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
-            'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblSale Where VNo = N'" &
-            '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
             Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
+            Dim RtnQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(11).Value.ToString) '  .Rows(j).Cells(11).Value = dt.Rows(j).Item("RQty").ToString GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
             If SaleQty > RtnQty Then
                 Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
@@ -666,7 +667,7 @@ Public Class UC_SVr
         MenuStrip2.Font = Ft11
         MenuStrip2.ForeColor = Color.White
         MenuStrip2.Items.Clear()
-        'MenuStrip2.Items.Add("အရေအတွက်လျော့", Nothing, New EventHandler(AddressOf EditQty))
+        MenuStrip2.Items.Add("အရေအတွက်လျော့", Nothing, New EventHandler(AddressOf EditQty))
         MenuStrip2.Items.Add("အရောင်းဖျက်ရန်", Nothing, New EventHandler(AddressOf DelQty))
         'MenuStrip2.Items.Add("ရောင်ဈေးပြင်ရန် (ဘောက်ပြန်ထုတ်ရာတွင်ပြင်သွားမည်မဟုတ်)", Nothing, New EventHandler(AddressOf ChangeSalePrice))
         MenuStrip2.Hide()
@@ -703,16 +704,105 @@ Public Class UC_SVr
     Private Sub EditQty()
         MenuStrip2.Hide()
         Try
-            Dim d2 As Integer = MessageBox.Show("အရောင်း အရေအတွက်ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            Dim d2 As Integer = MessageBox.Show("အရောင်း အရေအတွက်လျော့မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim Qty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(26).Value.ToString) ' - ChangeNumber(Dgv.CurrentRow.Cells(13).Value.ToString)
-                If Qty > 0 Then
-                    With FrmSaleEdit
-                        .txtQty.Text = Dgv_Refund.CurrentRow.Cells(6).Value
-                        .OrgQty.Text = Qty
-                        .txtPrice.Text = Tp(Dgv_Refund.CurrentRow.Cells(8).Value)
+                Dim avlRQty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(22).Value.ToString)
+                Dim avlRpQty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(23).Value.ToString)
+
+                Dim Su_Qty_Str As String = Dgv_Refund.CurrentRow.Cells(26).Value.ToString 'SaveSuQty
+                Dim Su_List_Str As String = Dgv_Refund.CurrentRow.Cells(27).Value.ToString 'SaveSuName
+                Dim SaveSuQtyFList As String = Dgv_Refund.CurrentRow.Cells(29).Value.ToString 'SaveSuQtyFList
+
+                If avlRQty > 0 Then
+                    Dim u1 As Double = 0
+                    Dim u2 As Double = 0
+                    Dim u3 As Double = 0
+                    Dim u4 As Double = 0
+                    Dim PerPrice As String = Dgv_Refund.CurrentRow.Cells(28).Value.ToString 'duPriceName
+                    With FrmRefundQty
+                        Dim Su_Qty() As String = Su_Qty_Str.Split("¢") ' rows(0).Item("SaveSuQty").ToString.Split("¢")
+                        Dim Su_List() As String = Su_List_Str.Split("¢") ' rows(0).Item("SaveSuName").ToString.Split("¢")
+                        .lbl1Unit.Text = Su_List(0)
+                        .lbl2Unit.Text = Su_List(1)
+                        .lbl3Unit.Text = Su_List(2)
+                        .lbl4Unit.Text = Su_List(3)
+
+                        .txt1Unit.Text = Su_Qty(0)
+                        .txt2Unit.Text = Su_Qty(1)
+                        .txt3Unit.Text = Su_Qty(2)
+                        .txt4Unit.Text = Su_Qty(3)
+
+                        If Su_List(0) <> "" Then
+                            .lbl1Unit.Enabled = True
+                            .txt1Unit.Enabled = True
+                        Else
+                            .lbl1Unit.Enabled = False
+                            .txt1Unit.Enabled = False
+                        End If
+                        If Su_List(1) <> "" Then
+                            .lbl2Unit.Enabled = True
+                            .txt2Unit.Enabled = True
+                        Else
+                            .lbl2Unit.Enabled = False
+                            .txt2Unit.Enabled = False
+                        End If
+                        If Su_List(2) <> "" Then
+                            .lbl3Unit.Enabled = True
+                            .txt3Unit.Enabled = True
+                        Else
+                            .lbl3Unit.Enabled = False
+                            .txt3Unit.Enabled = False
+                        End If
+                        If Su_List(3) <> "" Then
+                            .lbl4Unit.Enabled = True
+                            .txt4Unit.Enabled = True
+                        Else
+                            .lbl4Unit.Enabled = False
+                            .txt4Unit.Enabled = False
+                        End If
+
+                        .lblPerPrice.Text = PerPrice
+
                         RePrint = 2
                         .ShowDialog()
+                        '.OrgQty.Text = Qty
+                        '.txtPrice.Text = Tp(Dgv_Refund.CurrentRow.Cells(8).Value)
+                        u1 = ChangeNumber(.txt1Unit.Text)
+                        u2 = ChangeNumber(.txt2Unit.Text)
+                        u3 = ChangeNumber(.txt3Unit.Text)
+                        u4 = ChangeNumber(.txt4Unit.Text)
+                        Dim gP As String = PerPrice.Replace(" ဈေး", "")
+                        Dim Su_Flist() As String = SaveSuQtyFList.Split("¢")
+                        Dim SuQtyOne_ As Double = 0
+                        For r As Integer = 0 To Su_List.Length - 1
+                            If Su_List(r) = gP Then
+                                SuQtyOne_ = r + 1 'Su_Flist(r)
+                                Exit For
+                            End If
+                        Next
+
+                        Dim t_sQty As Double = Cal_SaleTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3), SuQtyOne_, u1, u2, u3, u4)
+                        Dim pQty As Double = Cal_PurchaseTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3), u1, u2, u3, u4) 'CalQty_Uint(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3))
+
+                        If t_sQty <= 0 Then
+                            'RmRow()
+                            MsgBox("အရေအတွက်ပြင်မရပါ / ဖျက်ပါ")
+                            'txtBarCode.Focus()
+                            Exit Sub
+                        End If
+                        If avlRQty < t_sQty Then
+                            MsgBox("ပြင်နိုင်သောအရေအတွက်ထက်ကျော်လွန်နေပါသည် ပြင်မရပါ။")
+                            'txtBarCode.Focus()
+                            Exit Sub
+                        End If
+                        Dgv_Refund.CurrentRow.Cells(24).Value = avlRQty - t_sQty
+                        Dgv_Refund.CurrentRow.Cells(25).Value = avlRpQty - pQty
+                        Dgv_Refund.CurrentRow.Cells(30).Value = u1 & "¢" & u2 & "¢" & u3 & "¢" & u4 ' to update SaveSuQty
+                        Dgv_Refund.CurrentRow.Cells(15).Value = "1"
+                        btnOk.Visible = True
+                        'Dim Get_Lst() As String = RtnSUnitLintl(gRow(0).Item("SaveSuName").ToString, Suq, gRow(0).Item("pUName").ToString)
+                        'Dim dQty As String = Get_Lst(0)
+                        'End If
                     End With
                 Else
                     MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အရေအတွက် ပြင်မရပါ!")
@@ -722,17 +812,57 @@ Public Class UC_SVr
 
         End Try
     End Sub
+    Public Function Cal_PurchaseTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double, ByVal s1Q As Double, ByVal s2Q As Double, ByVal s3Q As Double, ByVal s4Q As Double) As Double ', ByVal Su_Qty As Double
+        Dim u1TotalQ As Double = 0
+        'အားလုံးကို unit 1 Qty ပြောင်းပြီး (အဝယ် ၁ မှာရှိတဲ့ unit 1 ပမာဏနှင့်မြောက်)
+        If q1 > 0 And s1Q > 0 Then u1TotalQ += s1Q
+        If q2 > 0 And s2Q > 0 Then u1TotalQ += (s2Q / q2)
+        If q3 > 0 And s3Q > 0 Then u1TotalQ += (s3Q / (q2 * q3))
+        If q4 > 0 And s4Q > 0 Then u1TotalQ += (s4Q / (q2 * q3 * q4))
+        Dim Rtn As Double = u1TotalQ / q1
+        Return Rtn
+    End Function
+    '           Dim t_sQty As Double = Cal_SaleTotal(Su_Qty(0), Su_Qty(1), Su_Qty(2), Su_Qty(3), rows(0).Item("SuQtyOne"))
+    Public Function Cal_SaleTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double, ByVal Su_Qty As Double, ByVal u1Q As Double, ByVal u2Q As Double, ByVal u3Q As Double, ByVal u4Q As Double) As Double
+        Dim Rtn As Double = 0 'u1Q * (SuPrice / q1)
+        Select Case Su_Qty
+            Case 1
+                If q1 > 0 And u1Q > 0 Then Rtn += u1Q
+                If q2 > 0 And u2Q > 0 Then Rtn += (u2Q / q2)
+                If q3 > 0 And u3Q > 0 Then Rtn += u3Q / (q2 * q3)
+                If q4 > 0 And u4Q > 0 Then Rtn += u4Q / (q2 * q3 * q4)
+            Case 2
+                If q1 > 0 And u1Q > 0 Then Rtn += u1Q * q2
+                If q2 > 0 And u2Q > 0 Then Rtn += u2Q
+                If q3 > 0 And u3Q > 0 Then Rtn += (u3Q / q3)
+                If q4 > 0 And u4Q > 0 Then Rtn += u4Q / (q3 * q4)
+            Case 3
+                If q1 > 0 And u1Q > 0 Then Rtn += (u1Q * q2) * q3
+                If q2 > 0 And u2Q > 0 Then Rtn += u2Q * q3
+                If q3 > 0 And u3Q > 0 Then Rtn += u3Q
+                If q4 > 0 And u4Q > 0 Then Rtn += (u4Q / q4)
+            Case 4
+                If q1 > 0 And u1Q > 0 Then Rtn += ((u1Q * q2) * q3) * q4
+                If q2 > 0 And u2Q > 0 Then Rtn += (u2Q * q3) * q4
+                If q3 > 0 And u3Q > 0 Then Rtn += u3Q * q4
+                If q4 > 0 And u4Q > 0 Then Rtn += u4Q
+        End Select
+        Return Rtn
+    End Function
+
     Private Sub DelQty()
         MenuStrip2.Hide()
         Try
-            Dim Qty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(13).Value.ToString) '- ChangeNumber(Dgv.CurrentRow.Cells(13).Value.ToString)
-            If Qty > 0 Then
+            Dim avlRQty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(22).Value.ToString)
+            If avlRQty > 0 Then
                 Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     With Dgv_Refund.CurrentRow
                         rtnType = "အရောင်းစာရင်းဖျက်ခြင်း"
-                        '.Cells(13).Value = 0
                         .Cells(15).Value = "1"
+                        .Cells(24).Value = .Cells(22).Value
+                        .Cells(25).Value = .Cells(23).Value
+                        .Cells(30).Value = "0¢0¢0¢0"  ' to update SaveSuQty
                         RePrint = 2
                         btnOk.Visible = True
                     End With
@@ -865,6 +995,10 @@ Public Class UC_SVr
         'Dim dt2 As String = txtEDate.Text
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
+        If Store = "" Then
+            MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ။")
+            Exit Sub
+        End If
         Dim dt As DataTable
         Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd") ' dt1.Replace("/", "^")
         Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd") ' dt2.Replace("/", "^")
@@ -885,7 +1019,6 @@ Public Class UC_SVr
                     .Rows(j).Cells(5).Value = dt.Rows(j).Item("Total")
                     .Rows(j).Cells(6).Value = dt.Rows(j).Item("bankName").ToString
                     .Rows(j).Cells(7).Value = dt.Rows(j).Item("Staff").ToString
-
                     .Rows(j).Cells(8).Value = dt.Rows(j).Item("DeliName").ToString
                     If dt.Rows(j).Item("isPick").ToString = "0" Then
                         .Rows(j).Cells(9).Value = False
@@ -893,6 +1026,8 @@ Public Class UC_SVr
                         .Rows(j).Cells(9).Value = True
                     End If
                     .Rows(j).Cells(10).Value = dt.Rows(j).Item("DliAID").ToString
+                    .Rows(j).Cells(11).Value = dt.Rows(j).Item("RQty").ToString
+                    'RQty
                 Next
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -966,15 +1101,15 @@ Public Class UC_SVr
             '    "Qty,pQty,CID,PPrice,'' as edit,isCrdSale,IMEI,isConsign,Discount,Tax,(Qty * Tax) as TaxTotal,isFOC from TblSale As S " & v1 & " and isReturn = 0"
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            Dim dt As DataTable
 
+            Dim dt As DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetRefund/" & DbName & "/" & v1 & "/" & RegKey)
             With Dgv_Refund
                 .EditMode = DataGridViewEditMode.EditProgrammatically
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 22
+                    .ColumnCount = 31
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "StockName"
                     .Columns(2).DataPropertyName = "dQty"
@@ -997,6 +1132,26 @@ Public Class UC_SVr
                     .Columns(19).DataPropertyName = "Discount"
                     .Columns(20).DataPropertyName = "Tax"
                     .Columns(21).DataPropertyName = "isFOC"
+                    '.Columns(22).DataPropertyName = "Now Ed Qty"
+                    '22 is Ed Qty
+                    .Columns(22).DataPropertyName = "avlRQty" 'Return  လုပ်လို့ရတဲ့ qTy
+                    .Columns(23).DataPropertyName = "avlRpQty" 'Return  လုပ်လို့ရတဲ့ qTy
+
+                    '.Columns(24).DataPropertyName = "ReduceQty"
+                    '.Columns(25).DataPropertyName = "ReducepQty"
+                    'Dim Su_Qty_Str As String = Dgv_Refund.CurrentRow.Cells(26).Value.ToString 'SaveSuQty
+                    'Dim Su_List_Str As String = Dgv_Refund.CurrentRow.Cells(27).Value.ToString 'SaveSuName
+                    'Dim SaveSuQtyFList As String = Dgv_Refund.CurrentRow.Cells(29).Value.ToString 'SaveSuQtyFList
+                    'Dim PerPrice As String = Dgv_Refund.CurrentRow.Cells(28).Value.ToString 'duPriceName
+                    'Dgv_Refund.CurrentRow.Cells(30).Value = u1 & "¢" & u2 & "¢" & u3 & "¢" & u4 ' to update SaveSuQty
+                    'SaveSuQty,SaveSuName,duPriceName,SaveSuQtyFList
+
+                    .Columns(26).DataPropertyName = "SaveSuQty"
+                    .Columns(27).DataPropertyName = "SaveSuName"
+                    .Columns(28).DataPropertyName = "duPriceName"
+                    .Columns(29).DataPropertyName = "SaveSuQtyFList"
+                    '  .Columns(30).DataPropertyName = "UpdSaveSuQty" 
+
                     Dim r1 As Double = dt.Compute("SUM(TaxTotal)", "")
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim fo As Double = dt.Compute("SUM(FOC)", "")
@@ -1009,7 +1164,6 @@ Public Class UC_SVr
 
                     Rpt_Print_Label = v1
                     Rpt_Print_Dgv = Dgv_Refund
-
                     .Columns(17).Visible = False
                     Return True
                 Else
@@ -1032,9 +1186,10 @@ Public Class UC_SVr
             If Intr_Condi = True Then
                 Dim DefAmt As Double = 0
                 Dim ExSq As String = ""
-                Dim VrNo As String = ""
+                'Dim VrNo As String = ""
                 Dim Store As String = ""
                 Dim CashBank As String = ""
+                Dim b_VNo As String = lblVrNo.Text ' Dgv_Refund.Rows(0).Cells(2).Value.ToString
                 With FrmRefundCashBank
                     .ShowDialog()
                     CashBank = .cboBankName.Text
@@ -1048,15 +1203,14 @@ Public Class UC_SVr
                     End With
                 Next
                 Dim ReFundAmt As Double = DefAmt
-                Dim b_VNo As String = ""
+
                 Dim isCreditSale As Double = Dgv_Refund.Rows(0).Cells(16).Value
                 Dim CID_ As Integer = Dgv_Refund.Rows(0).Cells(11).Value
                 If isCreditSale = 1 And CID_ <> 0 Then
                     If ExSq <> "" Then
                         Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value
-                        b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
-
-                        Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseRefund3val/" & DbName & "/" & b_Date & "/" & VrNo & "/" & CID_ & "/" & RegKey)
+                        'b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
+                        Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseRefund3val/" & DbName & "/" & b_Date & "/" & b_VNo & "/" & CID_ & "/" & RegKey)
 
                         Dim InAmt As Double = CashAmt(0)
                         Dim InAmt_b As Double = CashAmt(1)
@@ -1114,21 +1268,25 @@ Public Class UC_SVr
                             map("AID") = .Cells(10).Value.ToString()
                             map("isConsign") = .Cells(18).Value.ToString()
                             map("IMEI") = .Cells(17).Value.ToString()
+                            'Double ReduceRQty = Convert.ToDouble(chk.GetProperty("ReduceRQty").GetString()); // ဒါနဲ့ စစ်ရင် ရပြ
+                            'Double ReduceRpQty = Convert.ToDouble(chk.GetProperty("ReduceRpQty").GetString());
+                            map("ReduceRQty") = .Cells(24).Value.ToString()
+                            map("ReduceRpQty") = .Cells(25).Value.ToString()
+                            map("UpdSaveSuQty") = .Cells(30).Value.ToString()
+                            'ဒီနေရာကျန်
                             orderListnew.Add(map)
                         End If
                     End With
                 Next
                 Dim jsonObjectnew As New JObject()
-
                 jsonObjectnew("Rmk") = rmk
-
                 jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
                 jsonObjectnew("CashBank") = CashBank
                 jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
                 jsonObjectnew("RegKey") = RegKey
                 jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
                 jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
-                jsonObjectnew("VrNo") = VrNo
+                jsonObjectnew("VrNo") = b_VNo
                 jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
                 jsonObjectnew("LoginStore") = LoginStore
                 jsonObjectnew("LoginCashAccount") = LoginCashAccount
@@ -1448,6 +1606,9 @@ Public Class UC_SVr
             For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
                 With Dgv_Refund.Rows(i)
                     .Cells(15).Value = "1"
+                    .Cells(24).Value = .Cells(22).Value
+                    .Cells(25).Value = .Cells(23).Value
+                    .Cells(30).Value = "0¢0¢0¢0"  ' to update SaveSuQty
                 End With
             Next
             rtnType = "အရောင်းဘောက်ချာ တစ်စောင်လုံးဖျက်ခြင်း"
@@ -1821,5 +1982,7 @@ Public Class UC_SVr
             cboDeliMen.DataSource = Nothing
         End If
     End Sub
+
+
 End Class
 

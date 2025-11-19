@@ -612,6 +612,12 @@
     <Compile Include="FrmSale\FrmIMEIEditPurchase.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmRefundQty.Designer.vb">
+      <DependentUpon>FrmRefundQty.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmRefundQty.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\FrmSaleVrChangeTax.Designer.vb">
       <DependentUpon>FrmSaleVrChangeTax.vb</DependentUpon>
     </Compile>
@@ -1431,6 +1437,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmIMEIEditPurchase.resx">
       <DependentUpon>FrmIMEIEditPurchase.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmRefundQty.resx">
+      <DependentUpon>FrmRefundQty.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSaleVrChangeTax.resx">
       <DependentUpon>FrmSaleVrChangeTax.vb</DependentUpon>

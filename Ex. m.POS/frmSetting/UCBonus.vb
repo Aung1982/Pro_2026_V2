@@ -1,8 +1,9 @@
 ﻿Imports System.IO
 Imports System.Net
+Imports System.Threading
 
 Public Class UCBonus
-    Public Shared U As UCBonus
+    Dim U As UCBonus
     Dim gUrl() As String
     Dim gTitle() As String
     Dim gimg() As String
@@ -11,6 +12,10 @@ Public Class UCBonus
         LoadPreData()
     End Sub
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

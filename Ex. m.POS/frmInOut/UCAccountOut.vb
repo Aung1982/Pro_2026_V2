@@ -1,4 +1,6 @@
-﻿Public Class UCAccountOut
+﻿Imports System.Threading
+
+Public Class UCAccountOut
     Public Shared U As UCAccountOut
 
     Dim UC_Sale As UCSale = New UCSale
@@ -10,6 +12,10 @@
     Public Shared Sl_Type As String
     Public Shared Do_Dgv As String
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

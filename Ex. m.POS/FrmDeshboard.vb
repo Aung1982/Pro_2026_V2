@@ -519,7 +519,6 @@ Public Class FrmDeshboard
             End If
         End If
 
-
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
         SetClr()

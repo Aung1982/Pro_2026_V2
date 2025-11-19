@@ -67,7 +67,7 @@ Public Class FrmStore
                     jsonObjectnew("AID") = AID_.ToString
                     jsonObjectnew("Name_") = Name_
                     jsonObjectnew("RegKey") = RegKey
-
+                    jsonObjectnew("RegAcNo") = RegAcNo
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Store", jsonToSendnew)
 

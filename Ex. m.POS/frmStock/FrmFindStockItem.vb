@@ -52,7 +52,7 @@ Public Class FrmFindStockItem
             Case "အမျိုးအစား"
                 CatgSet()
 
-            Case "နေရာ"
+            Case "ဆိုင် / ဆိုင်ခွဲ"
                 Dim dt As DataTable
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -79,7 +79,7 @@ Public Class FrmFindStockItem
                             Sq = Sq & " and Barcode = N'" & CboSerch.Text & "'" & Sc_
                         Case "အမျိုးအစား"
                             Sq = Sq & " and Catg = N'" & CboSerch.Text & "'" & Sc_
-                        Case "နေရာ"
+                        Case "ဆိုင် / ဆိုင်ခွဲ"
                             Sq = Sq & " and Store = N'" & CboSerch.Text & "'"
                         Case "အမည်"
                             Sq = Sq & " and StockName = N'" & CboSerch.Text & "'" & Sc_

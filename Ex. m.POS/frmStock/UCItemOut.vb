@@ -1,13 +1,19 @@
-﻿Public Class UCItemOut
+﻿Imports System.Threading
+
+Public Class UCItemOut
     Public Shared U As UCItemOut
 
     Dim UC_Edit As UCRegisterItem = New UCRegisterItem
     Dim UC_SalePrice As UCItemSetPrice = New UCItemSetPrice
     Dim UC_History As UCItemHistory = New UCItemHistory
     Dim UC_StockBalance As UCStockBalance = New UCStockBalance
-    Public Shared Do_Dgv As String
+    Dim Do_Dgv As String
 
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

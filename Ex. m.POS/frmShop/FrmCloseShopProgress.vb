@@ -3,8 +3,8 @@
 Public Class FrmCloseShopProgress
     Public DoUpdStock As Boolean
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
-        Dim rtn As String = ""
-        If DoUpdStock Then
+        Dim rtn As String = "true"
+        If DoUpdStock = False Then
             Dim bcode As String = "All"
             Dim imei As Integer = 0
             If is_ImeiUsed Then imei = 1
@@ -12,7 +12,7 @@ Public Class FrmCloseShopProgress
             If is_ExpiredUsed Then exp = 1
             rtn = GetDataFromApi("http://" & ApiUrl & "/api/Shop/UpdCurrentStock_dt/" & DbName & "/" & LoginStore & "/" & bcode & "/" & RegKey & "/" & imei & "/" & exp)
         End If
-        If rtn <> "" Then
+        If rtn <> "true" Then
             MsgBox(rtn)
         End If
         Try

@@ -559,7 +559,7 @@ Partial Class UCCreditAll
         '
         'Column10
         '
-        Me.Column10.HeaderText = "ပစ္စည်းအမည်"
+        Me.Column10.HeaderText = "အမည်"
         Me.Column10.Name = "Column10"
         Me.Column10.Width = 180
         '
@@ -598,7 +598,7 @@ Partial Class UCCreditAll
         '
         'Column1
         '
-        Me.Column1.HeaderText = "ဆိုင်"
+        Me.Column1.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
         Me.Column1.Width = 80
@@ -812,7 +812,7 @@ Partial Class UCCreditAll
         '
         'DataGridViewTextBoxColumn20
         '
-        Me.DataGridViewTextBoxColumn20.HeaderText = "ဆိုင်"
+        Me.DataGridViewTextBoxColumn20.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn20.Name = "DataGridViewTextBoxColumn20"
         Me.DataGridViewTextBoxColumn20.Visible = False
         Me.DataGridViewTextBoxColumn20.Width = 80
@@ -942,7 +942,7 @@ Partial Class UCCreditAll
         '
         'DataGridViewTextBoxColumn39
         '
-        Me.DataGridViewTextBoxColumn39.HeaderText = "ဆိုင်"
+        Me.DataGridViewTextBoxColumn39.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn39.Name = "DataGridViewTextBoxColumn39"
         Me.DataGridViewTextBoxColumn39.Visible = False
         Me.DataGridViewTextBoxColumn39.Width = 80
@@ -1018,7 +1018,7 @@ Partial Class UCCreditAll
         '
         'Column25
         '
-        Me.Column25.HeaderText = "ဝယ်သူအမည်"
+        Me.Column25.HeaderText = "Customer"
         Me.Column25.Name = "Column25"
         Me.Column25.Width = 150
         '
@@ -1034,7 +1034,7 @@ Partial Class UCCreditAll
         '
         DataGridViewCellStyle38.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn78.DefaultCellStyle = DataGridViewCellStyle38
-        Me.DataGridViewTextBoxColumn78.HeaderText = "Discount"
+        Me.DataGridViewTextBoxColumn78.HeaderText = "လျော့ငွေ"
         Me.DataGridViewTextBoxColumn78.MinimumWidth = 8
         Me.DataGridViewTextBoxColumn78.Name = "DataGridViewTextBoxColumn78"
         Me.DataGridViewTextBoxColumn78.Visible = False
@@ -1065,7 +1065,7 @@ Partial Class UCCreditAll
         '
         'DataGridViewTextBoxColumn81
         '
-        Me.DataGridViewTextBoxColumn81.HeaderText = "ဆိုင်/ဆိုင်ခွဲ"
+        Me.DataGridViewTextBoxColumn81.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn81.MinimumWidth = 8
         Me.DataGridViewTextBoxColumn81.Name = "DataGridViewTextBoxColumn81"
         Me.DataGridViewTextBoxColumn81.Visible = False
@@ -1164,6 +1164,27 @@ Partial Class UCCreditAll
     Friend WithEvents DGVOth As DataGridView
     Friend WithEvents DgvByOneSup As DataGridView
     Friend WithEvents DGVDueDate As DataGridView
+    Friend WithEvents DataGridViewTextBoxColumn21 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn22 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn23 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn24 As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column6 As DataGridViewTextBoxColumn
+    Friend WithEvents Column8 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn25 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn26 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn27 As DataGridViewTextBoxColumn
+    Friend WithEvents Column15 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
     Friend WithEvents ID As DataGridViewTextBoxColumn
     Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
     Friend WithEvents EmployeeName As DataGridViewTextBoxColumn
@@ -1212,25 +1233,4 @@ Partial Class UCCreditAll
     Friend WithEvents DataGridViewTextBoxColumn41 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn42 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn43 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn21 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn22 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn23 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn24 As DataGridViewTextBoxColumn
-    Friend WithEvents Column2 As DataGridViewTextBoxColumn
-    Friend WithEvents Column6 As DataGridViewTextBoxColumn
-    Friend WithEvents Column8 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn25 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn26 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn27 As DataGridViewTextBoxColumn
-    Friend WithEvents Column15 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
-    Friend WithEvents Column3 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
 End Class

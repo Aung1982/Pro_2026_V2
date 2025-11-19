@@ -1,10 +1,14 @@
 ﻿Imports System.Data.SqlClient
-Imports System.Management
 Imports System.IO
 Imports Newtonsoft.Json.Linq
+Imports System.Threading
 Public Class UCSet_Printer
-    Public Shared U As UCSet_Printer
+    Dim U As UCSet_Printer
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -239,6 +243,7 @@ Public Class UCSet_Printer
         Dim str As String = GetID_to_String_off("Select Title From TblConfig Where Title = 'x_A5LeftMergin' LIMIT 1")
         If str = "" Then
             Dim d As String = "Insert Into TblConfig (Title,Valx) values ('x_A5LeftMergin','0');"
+            CreateTBL_Off(d)
         End If
         'x_A5LeftMergin = ChangeNumber(txtLMergin.Text)
         Select Case True

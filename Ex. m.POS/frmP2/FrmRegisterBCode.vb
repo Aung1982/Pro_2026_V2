@@ -55,12 +55,15 @@ Public Class FrmRegisterBCode
     Private Sub AddDGV()
         Try
             DGVSell.Rows.Clear()
-            'Try
-            '    If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
-            '    If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
-            'Catch ex As Exception
+            Try
+                For i As Integer = 4 To DGVSell.Columns.Count - 1
+                    DGVSell.Columns.RemoveAt(4)
+                Next
+                'If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
+                'If DGVSell.Columns.Count >= 4 Then DGVSell.Columns.RemoveAt(4)
+            Catch ex As Exception
 
-            'End Try
+            End Try
             For i As Integer = 0 To DataGridView2.RowCount - 2
                 If DataGridView2.Rows(i).Cells(0).Value.ToString <> "" And DataGridView2.Rows(i).Cells(1).Value.ToString <> "" And DataGridView2.Rows(i).Cells(2).Value.ToString <> "" Then
                     With DataGridView2.Rows(i)
@@ -227,10 +230,10 @@ Public Class FrmRegisterBCode
                 Dim StQry_Syn As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3," &
                 "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3," &
                "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1," &
-               "FSu4Price2,FSu4Price3,SubCatg,BrdnName,SrtSName,isConsign) values ('" & bCode + "','" + SName +
-                "','" + SCatg + "','0','0','" + LoginStore + "','" + UName + "','" + Cur + "','" &
-                 sUName + "','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'," +
-               "'0','0','0','0','0','0','" + SubCatg + "','" + BrdnName + "','" + MMWords(SName) + "','0');"
+               "FSu4Price2,FSu4Price3,SubCatg,BrdnName,SrtSName,isConsign) values ('" & bCode & "','" & SName &
+                "','" & SCatg & "','0','0','" & LoginStore & "','" & UName & "','" & Cur & "','" &
+                 sUName & "','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'," &
+               "'0','0','0','0','0','0','" & SubCatg & "','" & BrdnName & "','" & MMWords(SName) & "','0');"
                 If GetID_to_String_off("Select Barcode From TblStock  WHERE UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')") = "" Then
                     SqLite_Sq = SqLite_Sq & StQry_Syn
                 End If

@@ -1,8 +1,14 @@
-﻿Public Class UCReportOut
-    Public Shared U As UCReportOut
+﻿Imports System.Threading
+
+Public Class UCReportOut
+    Dim U As UCReportOut
     Dim UC_ReportAccount As UCReportAccount = New UCReportAccount
     Dim UCRptPS As UCPosReport = New UCPosReport
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

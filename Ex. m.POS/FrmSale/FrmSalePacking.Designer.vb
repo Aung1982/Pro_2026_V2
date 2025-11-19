@@ -35,9 +35,9 @@ Partial Class FrmSalePacking
         Me.txt2Unit = New System.Windows.Forms.TextBox()
         Me.lbl1Unit = New System.Windows.Forms.Label()
         Me.txt1Unit = New System.Windows.Forms.TextBox()
-        Me.Button1 = New System.Windows.Forms.Button()
         Me.txtPrQty = New System.Windows.Forms.TextBox()
         Me.txtSlQty = New System.Windows.Forms.TextBox()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Label1
@@ -181,6 +181,29 @@ Partial Class FrmSalePacking
         Me.txt1Unit.TabIndex = 1
         Me.txt1Unit.Text = "0"
         '
+        'txtPrQty
+        '
+        Me.txtPrQty.Enabled = False
+        Me.txtPrQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPrQty.Location = New System.Drawing.Point(292, 25)
+        Me.txtPrQty.Name = "txtPrQty"
+        Me.txtPrQty.Size = New System.Drawing.Size(145, 33)
+        Me.txtPrQty.TabIndex = 8
+        Me.txtPrQty.Text = "0"
+        Me.txtPrQty.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.txtPrQty.Visible = False
+        '
+        'txtSlQty
+        '
+        Me.txtSlQty.Enabled = False
+        Me.txtSlQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSlQty.Location = New System.Drawing.Point(292, 84)
+        Me.txtSlQty.Multiline = True
+        Me.txtSlQty.Name = "txtSlQty"
+        Me.txtSlQty.Size = New System.Drawing.Size(145, 135)
+        Me.txtSlQty.TabIndex = 3416
+        Me.txtSlQty.Text = "0"
+        '
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.White
@@ -195,29 +218,6 @@ Partial Class FrmSalePacking
         Me.Button1.TabIndex = 7
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
-        '
-        'txtPrQty
-        '
-        Me.txtPrQty.Enabled = False
-        Me.txtPrQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPrQty.Location = New System.Drawing.Point(735, 284)
-        Me.txtPrQty.Name = "txtPrQty"
-        Me.txtPrQty.Size = New System.Drawing.Size(145, 33)
-        Me.txtPrQty.TabIndex = 8
-        Me.txtPrQty.Text = "0"
-        Me.txtPrQty.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.txtPrQty.Visible = False
-        '
-        'txtSlQty
-        '
-        Me.txtSlQty.Enabled = False
-        Me.txtSlQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSlQty.Location = New System.Drawing.Point(735, 343)
-        Me.txtSlQty.Multiline = True
-        Me.txtSlQty.Name = "txtSlQty"
-        Me.txtSlQty.Size = New System.Drawing.Size(145, 135)
-        Me.txtSlQty.TabIndex = 3416
-        Me.txtSlQty.Text = "0"
         '
         'FrmSalePacking
         '

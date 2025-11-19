@@ -2,18 +2,25 @@
 Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.Management
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCStockBalance
-    Public Shared U As UCStockBalance
+    Dim U As UCStockBalance
     Private _toolTip As New ToolTip()
-    Public Shared Dgv_1 As DataGridView
-    Public Shared Dgv_StkAdj As DataGridView
-    Public Shared Action As String
+    Dim Dgv_1 As DataGridView
+    Dim Dgv_StkAdj As DataGridView
+    Dim Action As String
     Dim DgvEdit As Boolean
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
+        'InitializeComponent()
+        'U = Me
     End Sub
     Private Sub ToolTpLoad()
         Dim Info1 As String = "ENTER (Search). အရေအတွက်ညှိရန်အတွက် ပြင်သည့် အရေအတွက် တွင် Enter နိပ်ရမည်။"
@@ -35,21 +42,21 @@ Public Class UCStockBalance
         CboSerch.DataSource = Nothing
         cboDoType.SelectedIndex = 0
         cboStore.Visible = False
-            cboStore.SelectedIndex = 0
-            'cboStore.Enabled = True
-            PnlAdj.Visible = False
-            pNlDate.Visible = True
-            'CboSerch.Enabled = True
-            'New
-            Action = "other"
-            btnDoStkAdj.Visible = False
-            Dgv_1.Visible = True
-            Dgv_StkAdj.Visible = False
-            'Else
-            '    PnlAdj.Visible = True
-            '    pNlDate.Visible = False
-            'End If
-            cboStore.Text = LoginStore
+        cboStore.SelectedIndex = 0
+        'cboStore.Enabled = True
+        PnlAdj.Visible = False
+        pNlDate.Visible = True
+        'CboSerch.Enabled = True
+        'New
+        Action = "other"
+        btnDoStkAdj.Visible = False
+        Dgv_1.Visible = True
+        Dgv_StkAdj.Visible = False
+        'Else
+        '    PnlAdj.Visible = True
+        '    pNlDate.Visible = False
+        'End If
+        cboStore.Text = LoginStore
         BcodeSet()
         DgvEdit = False
         If x_VrInPoint = True Then
@@ -264,7 +271,7 @@ Public Class UCStockBalance
             With Dgv_1
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 15
+                    .ColumnCount = 20
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "Barcode"
                     .Columns(2).DataPropertyName = "StockName"
@@ -273,14 +280,19 @@ Public Class UCStockBalance
                     .Columns(5).DataPropertyName = "Pur"
                     .Columns(6).DataPropertyName = "ConvIn"
                     .Columns(7).DataPropertyName = "TranIn"
+                    .Columns(8).DataPropertyName = "Refund"
+                    .Columns(9).DataPropertyName = "AdjIn"
 
-                    .Columns(8).DataPropertyName = "Sale"
-                    .Columns(9).DataPropertyName = "TranOut" ' TrnOut
-                    .Columns(10).DataPropertyName = "Dmg" ' Damage
-                    .Columns(11).DataPropertyName = "Usg" 'Usage
-                    .Columns(12).DataPropertyName = "ConvOut" 'Conv
-                    .Columns(13).DataPropertyName = "Closing"
-                    .Columns(14).DataPropertyName = "UName"
+                    .Columns(10).DataPropertyName = "Sale"
+                    .Columns(11).DataPropertyName = "TranOut" ' TrnOut
+                    .Columns(12).DataPropertyName = "Dmg" ' Damage
+                    .Columns(13).DataPropertyName = "Usg" 'Usage
+                    .Columns(14).DataPropertyName = "ConvOut" 'Conv
+                    .Columns(15).DataPropertyName = "Rtn"
+                    .Columns(16).DataPropertyName = "Ord"
+                    .Columns(17).DataPropertyName = "AdjOut"
+                    .Columns(18).DataPropertyName = "Closing"
+                    .Columns(19).DataPropertyName = "UName"
                     .DataSource = dt
                 End If
             End With
@@ -354,7 +366,7 @@ Public Class UCStockBalance
                             Sq = Sq & " and Barcode = N'" & CboSerch.Text & "'" & Sc_
                         Case "အမျိုးအစား"
                             Sq = Sq & " and Catg = N'" & CboSerch.Text & "'" & Sc_
-                        Case "နေရာ"
+                        Case "ဆိုင် / ဆိုင်ခွဲ"
                             Sq = Sq & " and  Store = N'" & CboSerch.Text & "'"
                         Case "အမည်"
                             Sq = Sq & " and  StockName = N'" & CboSerch.Text & "'" & Sc_
@@ -415,7 +427,7 @@ Public Class UCStockBalance
 
                 CboBlcSerch.DataSource = ds.Tables("A")
                 CboBlcSerch.DisplayMember = "Catg"
-            Case "နေရာ"
+            Case "ဆိုင် / ဆိုင်ခွဲ"
                 Dim ds As New DataSet
                 ds = New DataSet()
                 Dim da As SQLiteDataAdapter
@@ -462,7 +474,6 @@ Public Class UCStockBalance
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 CboBlcSerch.DataSource = ds.Tables("A")
                 CboBlcSerch.DisplayMember = "Catg"
-            'Case "နေရာ"
 
             Case "အမည်"
                 Dim qy As String = " Where Store = N'" & LoginStore & "'"

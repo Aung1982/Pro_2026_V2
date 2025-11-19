@@ -1,4 +1,5 @@
-﻿Imports Newtonsoft.Json.Linq
+﻿Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCDraft
     Public Shared U As UCDraft
@@ -8,6 +9,10 @@ Public Class UCDraft
     Public Shared Dgv_Item As DataGridView
     Public Shared AddCtrlStd As Boolean
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -251,9 +256,6 @@ Public Class UCDraft
                 Dim rtn As String = ""
                 Dim Val As String = Dgv_Draft.CurrentRow.Cells(8).Value.ToString
 
-                'Dim Sqlite_Qry As String = ""
-                'Dim StUpdSqLiteOth As String = ""
-                'Dim off_m As String = ""
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("rkey") = RegKey
                 jsonObjectnew("Val") = Val

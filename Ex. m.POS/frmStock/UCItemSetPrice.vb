@@ -1,11 +1,15 @@
-﻿Imports System.Management
+﻿Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCItemSetPrice
     Public Shared U As UCItemSetPrice
-    Public Shared UC_ItemOut As UCItemOut
-    Public Shared Dgv_Row As DataGridView
+    Dim UC_ItemOut As UCItemOut
+    Dim Dgv_Row As DataGridView
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

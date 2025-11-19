@@ -114,6 +114,7 @@ Public Class FrmSaleUnitFormula
                     jsonObjectnew("Name_") = SName_
                     jsonObjectnew("RegKey") = RegKey
                     jsonObjectnew("AID_") = DgvEdit.CurrentRow.Cells(11).Value.ToString
+                    jsonObjectnew("RegAcNo") = RegAcNo
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/Dele_SaleUnitFormula", jsonToSendnew)
                     If responseDictnew.ContainsKey("message") Then
@@ -124,29 +125,29 @@ Public Class FrmSaleUnitFormula
                         End If
                         MsgBox(responseDictnew("message").ToString)
                     End If
-
-                    'Dim AID_SqLite As Integer = 0
-                    'Dim SName_ As String = DgvEdit.CurrentRow.Cells(2).Value.ToString
-                    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where sUName = N'" & SName_ & "' and rKey = '" & RegKey & "'")
-                    'If Chk_AID > 0 Then
-                    '    MsgBox("Already Used, Can't Delete!")
-                    '    Exit Sub
-                    'Else
-                    '    AID_SqLite = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & SName_ & "' LIMIT 1")
-                    'End If
-                    'If CreateTBL("Delete From TblSaleUnit where AID = '" & DgvEdit.CurrentRow.Cells(11).Value.ToString & "'") = True Then
-                    '    If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & AID_SqLite & "'")
-                    '    DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
-                    '    MsgBox("Delete Complete!")
-                    'Else
-                    '    MsgBox("Delete Fails!")
-                    'End If
                 End If
             End If
         Catch ex As Exception
 
         End Try
     End Sub
+    'Dim AID_SqLite As Integer = 0
+    'Dim SName_ As String = DgvEdit.CurrentRow.Cells(2).Value.ToString
+    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where sUName = N'" & SName_ & "' and rKey = '" & RegKey & "'")
+    'If Chk_AID > 0 Then
+    '    MsgBox("Already Used, Can't Delete!")
+    '    Exit Sub
+    'Else
+    '    AID_SqLite = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & SName_ & "' LIMIT 1")
+    'End If
+    'If CreateTBL("Delete From TblSaleUnit where AID = '" & DgvEdit.CurrentRow.Cells(11).Value.ToString & "'") = True Then
+    '    If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & AID_SqLite & "'")
+    '    DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
+    '    MsgBox("Delete Complete!")
+    'Else
+    '    MsgBox("Delete Fails!")
+    'End If
+
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
@@ -220,7 +221,7 @@ Public Class FrmSaleUnitFormula
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
 
-        DgvEdit.DefaultCellStyle.Font = Ft9b
+        DgvEdit.DefaultCellStyle.Font = Ft11b
         DgvEdit.ColumnHeadersDefaultCellStyle.Font = Ft11
         LoadDgv()
         LoadUnit()

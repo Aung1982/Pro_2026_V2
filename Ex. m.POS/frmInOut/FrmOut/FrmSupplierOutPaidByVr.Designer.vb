@@ -128,7 +128,7 @@ Partial Class FrmSupplierOutPaidByVr
         '
         'Column25
         '
-        Me.Column25.HeaderText = "ဝယ်သူအမည်"
+        Me.Column25.HeaderText = "Supplier"
         Me.Column25.Name = "Column25"
         Me.Column25.Visible = False
         Me.Column25.Width = 150

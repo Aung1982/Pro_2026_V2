@@ -1,4 +1,5 @@
-﻿Imports Newtonsoft.Json.Linq
+﻿Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCCashAccount
     Public Shared U As UCCashAccount
@@ -9,6 +10,10 @@ Public Class UCCashAccount
     Dim AddCtrlStd As Boolean
     Public Shared CA_AID As Integer
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -428,16 +433,16 @@ Public Class UCCashAccount
     End Sub
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
-        If isAppInRealWorkflow = True Then
-            MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
-            Exit Sub
-        Else
-            Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
-            If ARW = 0 Then isAppInRealWorkflow = True
-            If isAppInRealWorkflow = False Then
-                FrmAddCAccount.ShowDialog()
-            End If
-        End If
+        'If isAppInRealWorkflow = True Then
+        '    MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
+        '    Exit Sub
+        'Else
+        '    Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
+        '    If ARW = 0 Then isAppInRealWorkflow = True
+        '    If isAppInRealWorkflow = False Then
+        FrmAddCAccount.ShowDialog()
+        '    End If
+        'End If
     End Sub
 
     Private Sub cboCashAccount_TextChanged(sender As Object, e As EventArgs) Handles cboCashAccount.TextChanged

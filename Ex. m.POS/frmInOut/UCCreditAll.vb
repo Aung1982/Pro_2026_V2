@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SQLite
+Imports System.Threading
 
 Public Class UCCreditAll
     Public Shared U As UCCreditAll
@@ -11,6 +12,10 @@ Public Class UCCreditAll
     Dim isAllFilter As Boolean
     Dim pAID As Integer
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -519,7 +524,7 @@ Public Class UCCreditAll
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     Select Case cboRptType.Text
                         Case "Customer"
                             .Columns(4).Visible = True
@@ -629,7 +634,7 @@ Public Class UCCreditAll
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
 
                     'If DoSle_Std = "CustomerAll" Then
                     '    lblYaAmtKs.Text = Tp(CStr(r0))

@@ -341,7 +341,7 @@ Partial Class FrmSerchStockItem
         '
         'DataGridViewTextBoxColumn4
         '
-        Me.DataGridViewTextBoxColumn4.HeaderText = "နေရာ"
+        Me.DataGridViewTextBoxColumn4.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
         Me.DataGridViewTextBoxColumn4.Width = 90
         '

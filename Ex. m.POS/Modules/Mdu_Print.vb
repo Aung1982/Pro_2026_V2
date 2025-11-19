@@ -1367,12 +1367,20 @@ A:      Dim strNew As String = ""
         Dim pageWidth As Integer = 580
         Dim pageHeight As Integer = 785
         '---------------- HEADER ----------------
-        Dim Xx As Integer = 96
-        Dim Hildr As Integer = 96
+
+        Dim Xx As Integer = 96 + x_A5LeftMergin
+        Dim Hildr As Integer = 96 + (x_A5LeftMergin)
         If x_A5Middle = 0 Then
-            Hildr = -55
-            Xx = -20
+            Hildr = -55 + (x_A5LeftMergin)
+            Xx = -20 + x_A5LeftMergin
         End If
+
+        'Dim Xx As Integer = 96
+        'Dim Hildr As Integer = 96
+        'If x_A5Middle = 0 Then
+        '    Hildr = -55
+        '    Xx = -20
+        'End If
         If A5img_vrStd = True Then
             Dim iWith As Integer = A5img_vr.Width '760
             Dim iHeight As Integer = A5img_vr.Height ' 143

@@ -34,10 +34,14 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub btnCrdSale_Click(sender As Object, e As EventArgs) Handles btnCrdSale.Click
-        If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+        If chkOpening.Checked = True Then
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
             Exit Sub
         End If
+        'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+        '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+        '    Exit Sub
+        'End If
         Me.Close()
         If UC_P2.dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
@@ -49,24 +53,18 @@ Public Class FrmPurchaseOption
             Total_ += UC_P2.Dgv.Rows(i).Cells(5).Value
         Next
         UC_P2.U.toCash()
-        'With FrmPurchaseSupplier
-        '    .txtRemKs.Text = "0"
-        '    .txtRemC.Text = "0"
-        '    .txtRemain.Text = "0"
-        '    .txtTotalRemain.Text = "0"
 
-        '    .txtTotal.Text = Total_
-        '    .txtCurStd.Text = UC_P2.SelectedCurrency
-        '    .txtCash.Text = "0"
-        '    .ShowDialog()
-        'End With
     End Sub
 
     Private Sub btnBank_Click(sender As Object, e As EventArgs) Handles btnBank.Click
-        If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+        If chkOpening.Checked = True Then
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Bank ဖြင့် သွင်းမရပါ။")
             Exit Sub
         End If
+        'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+        '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Bank ဖြင့် သွင်းမရပါ။")
+        '    Exit Sub
+        'End If
         Me.Close()
         UCP2.CashByBank(True)
     End Sub
@@ -165,15 +163,19 @@ Public Class FrmPurchaseOption
 
 
     Private Sub FrmPurchaseOption_Load(sender As Object, e As EventArgs) Handles Me.Load
-        If isAppInRealWorkflow = False Then
-            chkOpening.Visible = True
-            btnClose.Width = 113
-            chkOpening.Checked = True
-        Else
-            chkOpening.Visible = False
-            btnClose.Width = 210
-            chkOpening.Checked = False
-        End If
+        chkOpening.Visible = True
+        btnClose.Width = 113
+        chkOpening.Checked = False
+
+        'If isAppInRealWorkflow = False Then
+        '    chkOpening.Visible = True
+        '    btnClose.Width = 113
+        '    chkOpening.Checked = True
+        'Else
+        '    chkOpening.Visible = False
+        '    btnClose.Width = 210
+        '    chkOpening.Checked = False
+        'End If
 
         If is_Consigment = True And Std_Currency <> "" Then
             ChkConsig.Visible = True

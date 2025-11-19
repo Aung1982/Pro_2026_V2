@@ -27,65 +27,69 @@ Public Class FrmCPwd
     '    Me.Cursor = Cursors.Arrow
     'End Sub
     Private Sub txtQty_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPwd.KeyDown
-        Select Case e.KeyData
-            Case Keys.Enter
-                Dim AID As Integer = 0
-                If Intr_Condi = True Then
-                    AID = loadPermission(Usr_, txtPwd.Text)
-                Else
-                    AID = loadPermission_off(Usr_, txtPwd.Text)
-                End If
-                If AID = 0 Then
-                    MsgBox("အသုံးပြုသူနှင့် လျှိုဝှက်နံပါတ်မှားနေသည် (သို့) အသုံးပြုသူသည် အခြားစက်တွင်အသုံးပြုနေသည်။")
-                    Exit Sub
-                End If
-                Dim Log_Std As Boolean = True
-                If Intr_Condi = True Then
-                    Dim jsonObject As New JObject()
-                    jsonObject("LoginDate") = LoginDate
-                    jsonObject("CashAc_") = CashAc_
-                    jsonObject("CashAmt") = CashAmt.ToString
-                    jsonObject("BankAmt") = BankAmt.ToString
-                    jsonObject("LoginUser") = LoginUser
-                    jsonObject("rKey") = RegKey
-                    jsonObject("Store") = St_
-                    Dim jsonToSend As String = jsonObject.ToString()
-                    Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Shop/LoginCPwd", jsonToSend)
-                    If responseDict("std") = 0 Then
+        Try
+            Select Case e.KeyData
+                Case Keys.Enter
+                    Dim AID As Integer = 0
+                    If Intr_Condi = True Then
+                        AID = loadPermission(Usr_, txtPwd.Text)
+                    Else
+                        AID = loadPermission_off(Usr_, txtPwd.Text)
+                    End If
+                    If AID = 0 Then
+                        MsgBox("အသုံးပြုသူနှင့် လျှိုဝှက်နံပါတ်မှားနေသည် (သို့) အသုံးပြုသူသည် အခြားစက်တွင်အသုံးပြုနေသည်။")
+                        Exit Sub
+                    End If
+                    Dim Log_Std As Boolean = True
+                    If Intr_Condi = True Then
+                        Dim jsonObject As New JObject()
+                        jsonObject("LoginDate") = LoginDate
+                        jsonObject("CashAc_") = CashAc_
+                        jsonObject("CashAmt") = CashAmt.ToString
+                        jsonObject("BankAmt") = BankAmt.ToString
+                        jsonObject("RegAcNo") = RegAcNo
+                        jsonObject("rKey") = RegKey
+                        jsonObject("Store") = St_
+                        Dim jsonToSend As String = jsonObject.ToString()
+                        Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Shop/LoginCPwd", jsonToSend)
+                        If responseDict("std") = 0 Then
+                            Log_Std = True
+                        End If
+                    Else
                         Log_Std = True
                     End If
-                Else
-                    Log_Std = True
-                End If
 
-                If Log_Std = True Then
-                    LoginStore = St_
-                    LoginUser = Usr_
-                    LoginCashAccount = CashAc_
-                    loginStd = True
+                    If Log_Std = True Then
+                        LoginStore = St_
+                        LoginUser = Usr_
+                        LoginCashAccount = CashAc_
+                        loginStd = True
 
-                    For i As Integer = Store_TableForTransfer.Rows.Count - 1 To 0 Step -1
-                        If Store_TableForTransfer.Rows(i)("Store").ToString() = LoginStore Then
-                            Store_TableForTransfer.Rows.RemoveAt(i)
+                        For i As Integer = Store_TableForTransfer.Rows.Count - 1 To 0 Step -1
+                            If Store_TableForTransfer.Rows(i)("Store").ToString() = LoginStore Then
+                                Store_TableForTransfer.Rows.RemoveAt(i)
+                            End If
+                        Next
+                        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+                        If SqlCopyRun = False And Intr_Condi = True Then
+                            If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
+                                Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore & "£" & sf_SrvPwd & "£" & Item_row_limit)
+                                FrmDeshboard.dwn_DefineStore = 1
+                            Else
+                                MsgBox("File မစုံပါ။ Excellent နှင့်ဆက်သွယ်ပါ။")
+                                End
+                            End If
+                            SqlCopyRun = True
                         End If
-                    Next
-                    'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
-                    If SqlCopyRun = False And Intr_Condi = True Then
-                        If System.IO.File.Exists(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe") Then
-                            Process.Start(Application.StartupPath & "\Cloud_Sqlite_DefineStore.exe", LoginStore & "£" & sf_SrvPwd & "£" & Item_row_limit)
-                            FrmDeshboard.dwn_DefineStore = 1
-                        Else
-                            MsgBox("File မစုံပါ။ Excellent နှင့်ဆက်သွယ်ပါ။")
-                            End
-                        End If
-                        SqlCopyRun = True
+                    Else
+                        MsgBox("Login Fail")
+                        loginStd = False
                     End If
-                Else
-                    MsgBox("Login Fail")
-                    loginStd = False
-                End If
-                Me.Close()
-        End Select
+                    Me.Close()
+            End Select
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
 
     Private Sub FrmCPwd_Load(sender As Object, e As EventArgs) Handles Me.Load

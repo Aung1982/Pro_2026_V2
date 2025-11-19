@@ -1,6 +1,7 @@
 ﻿
 Imports System.Data.SQLite
 Imports System.IO.Ports
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCSale
@@ -42,6 +43,10 @@ Public Class UCSale
     Public Shared Sale_Foc_ As Double = 0
 
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -285,11 +290,11 @@ Public Class UCSale
 
         'If is_Delivery = 1 Then
         Dim bTable As DataTable = Get_DeliOff()
-            Dim R As DataRow = bTable.NewRow
-            R("DName") = ""
-            bTable.Rows.InsertAt(R, 0)
-            FrmDeliSale.cboDeli.DataSource = bTable
-            FrmDeliSale.cboDeli.DisplayMember = "DName"
+        Dim R As DataRow = bTable.NewRow
+        R("DName") = ""
+        bTable.Rows.InsertAt(R, 0)
+        FrmDeliSale.cboDeli.DataSource = bTable
+        FrmDeliSale.cboDeli.DisplayMember = "DName"
         'End If
 
     End Sub
@@ -563,7 +568,7 @@ Public Class UCSale
                                 lbl_CustomerName.Text = CustName
                                 Btn_New.BackgroundImage = My.Resources.added_customer ' img_Sale_CAdd
                             Else
-                                MsgBox("ဝယ်သူအမည် ရွေးချယ်ပါ။")
+                                MsgBox("Select Customer!")
                                 Exit Sub
                             End If
                         End If
@@ -934,6 +939,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                     lblUShow.Text = .cboSuPrice.Text
                 End With
             End If
+
             If sU2Qty = 0 And txtQty.Enabled = False Then
                 txtQty.Text = "1"
                 lblUnit1.Text = "1"
@@ -961,6 +967,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                     Exit Sub
                 End If
             End If
+
             Select Case True
                 Case tx_Price.Enabled
                     tx_Price.Focus()
@@ -1188,34 +1195,36 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             cboExpDate.Enabled = True
             tmpDt_ExpDt.Rows.Clear()
             cboExpDate.DataSource = Nothing
-            tmpDt_ExpDt.Columns.AddRange(New DataColumn() {
+            If tmpDt_ExpDt.Columns.Count = 0 Then
+                tmpDt_ExpDt.Columns.AddRange(New DataColumn() {
                       New DataColumn("ExpDate", GetType(String)),
                       New DataColumn("Qty", GetType(Double)),
                       New DataColumn("uSaleUnit", GetType(String)),
                        New DataColumn("sUName", GetType(String))
                        })
+            End If
             'Empty Dt Add
             Dim R1 As DataRow = tmpDt_ExpDt.NewRow
-            tmpDt_ExpDt.Rows.InsertAt(R1, 0)
-            'End
-            For k As Integer = 0 To dt.Rows.Count - 1
-                Dim R As DataRow = tmpDt_ExpDt.NewRow
-                R("ExpDate") = dt.Rows(k).Item("ExpDate")
-                R("Qty") = dt.Rows(k).Item("Qty")
-                Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
-                R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
-                R("sUName") = dt.Rows(k).Item("sUName").ToString
-                tmpDt_ExpDt.Rows.InsertAt(R, 0)
-            Next
+                tmpDt_ExpDt.Rows.InsertAt(R1, 0)
+                'End
+                For k As Integer = 0 To dt.Rows.Count - 1
+                    Dim R As DataRow = tmpDt_ExpDt.NewRow
+                    R("ExpDate") = dt.Rows(k).Item("ExpDate")
+                    R("Qty") = dt.Rows(k).Item("Qty")
+                    Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
+                    R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
+                    R("sUName") = dt.Rows(k).Item("sUName").ToString
+                    tmpDt_ExpDt.Rows.InsertAt(R, 0)
+                Next
 
-            If tmpDt_ExpDt.Rows.Count > 0 Then
-                cboExpDate.DataSource = tmpDt_ExpDt
-                cboExpDate.DisplayMember = "ExpDate"
-                cboExpDate.SelectedIndex = 0
-                cboExpDate.DroppedDown = True
-            End If
-        Else
-            cboExpDate.Enabled = False
+                If tmpDt_ExpDt.Rows.Count > 0 Then
+                    cboExpDate.DataSource = tmpDt_ExpDt
+                    cboExpDate.DisplayMember = "ExpDate"
+                    cboExpDate.SelectedIndex = 0
+                    cboExpDate.DroppedDown = True
+                End If
+            Else
+                cboExpDate.Enabled = False
         End If
         '    End If
     End Sub
@@ -1997,6 +2006,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         jsonObjectnew("VNo") = VNo
         jsonObjectnew("LoginUser") = LoginUser
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
+        jsonObjectnew("RegAcNo") = RegAcNo
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/StoreTransfer", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -3109,7 +3119,7 @@ AA:         Dim qy As String = " AID > '0'"
                     End With
 
                 Else
-                    MsgBox("ဝယ်သူအမည် ရွေးချယ်ပါ။")
+                    MsgBox("Select Customer!")
                     Exit Sub
                 End If
 
@@ -3311,7 +3321,6 @@ AA:         Dim qy As String = " AID > '0'"
                             Exit For
                         End If
                     Next
-
                     Dim dpy_Sprice As Double = ChangeNumber(gRow(0).Item("DpyPrice").ToString)
                     Dim t_sQty As Double = Cal_SaleTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3), SuQtyOne_)
                     Dim pQty As Double = Cal_PurchaseTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3)) 'CalQty_Uint(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3))
@@ -3490,40 +3499,46 @@ AA:         Dim qy As String = " AID > '0'"
             End If
         End If
     End Sub
+
+
+    'If IsDate(tx_ExpDate.Text) = True Then
+    '    Dim ExpQty As Double = 0
+    '    Dim expSq As String = ""
+    '    Dim expClm As String = ""
+    '    Try
+    '        Dim dtd() As String = tx_ExpDate.Text.Split("/")
+    '        Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
+    '        expClm = xmlDate_0.ToString("dd/MM/yyyy")
+    '    Catch ex As Exception
+    '        expClm = tx_ExpDate.Text
+    '    End Try
+    '    expSq = " and ExpDate = '" & expClm & "'"
+    '    ExpQty = ChangeNumber(tx_ExpQty.Text)
+    '    Dim rows As DataRow() = dt_Src.Select(" BCode = '" & BCode & "' and Store = '" & LoginStore & "' and DpyPrice = '" & DpyPrice & "' and  CrStd = '" & CStd & "' and Services = '0'" & expSq)
+    '    If rows.Count > 0 Then
+    '        If tx_ExpDate.Text <> "" Then
+    '            Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & BCode & "' and Store = '" & LoginStore & "' and DpyPrice = '" &
+    '                                                                DpyPrice & "' and  CrStd = '" & CStd & "' and Services = '0'" & expSq))
+    '            If ExpQty < (pQty + saleQty) Then
+    '                MsgBox("Expire လက်ကျန်ထက် အရောင်းအရေအတွက်များနေပါသည်။")
+    '                Exit Sub
+    '            End If
+    '        End If
+    '    End If
+    'End If
     Private Sub SaveToDt(ByVal StName As String, ByVal dQty As String, ByVal BCode As String, ByVal StCatg As String, ByVal Dis As Double, ByVal DpyPrice As Double, ByVal uFormula As String, ByVal SType As String, ByVal SrvStd As String,
-                         ByVal CStd As Integer, ByVal pUnit As String, ByVal sUnit As String, ByVal pQty As Double, ByVal sQty As Double,
-                         ByVal SaveSuName As String, ByVal SaveSuQtyFList As String, ByVal SaveSuQty As String, ByVal Tax_Rate As Double, ByVal isFOC As Integer)
+                 ByVal CStd As Integer, ByVal pUnit As String, ByVal sUnit As String, ByVal pQty As Double, ByVal sQty As Double,
+                 ByVal SaveSuName As String, ByVal SaveSuQtyFList As String, ByVal SaveSuQty As String, ByVal Tax_Rate As Double, ByVal isFOC As Integer)
         If LoginStore = "" Then
             MsgBox("Select Store!")
             Exit Sub
         End If
-
-        'If IsDate(tx_ExpDate.Text) = True Then
-        '    Dim ExpQty As Double = 0
-        '    Dim expSq As String = ""
-        '    Dim expClm As String = ""
-        '    Try
-        '        Dim dtd() As String = tx_ExpDate.Text.Split("/")
-        '        Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-        '        expClm = xmlDate_0.ToString("dd/MM/yyyy")
-        '    Catch ex As Exception
-        '        expClm = tx_ExpDate.Text
-        '    End Try
-        '    expSq = " and ExpDate = '" & expClm & "'"
-        '    ExpQty = ChangeNumber(tx_ExpQty.Text)
-        '    Dim rows As DataRow() = dt_Src.Select(" BCode = '" & BCode & "' and Store = '" & LoginStore & "' and DpyPrice = '" & DpyPrice & "' and  CrStd = '" & CStd & "' and Services = '0'" & expSq)
-        '    If rows.Count > 0 Then
-        '        If tx_ExpDate.Text <> "" Then
-        '            Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & BCode & "' and Store = '" & LoginStore & "' and DpyPrice = '" &
-        '                                                                DpyPrice & "' and  CrStd = '" & CStd & "' and Services = '0'" & expSq))
-        '            If ExpQty < (pQty + saleQty) Then
-        '                MsgBox("Expire လက်ကျန်ထက် အရောင်းအရေအတွက်များနေပါသည်။")
-        '                Exit Sub
-        '            End If
-        '        End If
-        '    End If
-        'End If
-
+        If is_StockQtyNoSale = False Then
+            If StkQty < pQty Then
+                MsgBox("အရေအတွက် မလုံလောက်ပါ - လက်ကျန် (" & StkQty & " " & pUnit & ")")
+                Exit Sub
+            End If
+        End If
         Dim exp_Imei As String = ""
         If is_ImeiUsed = True Then
             exp_Imei = cboExpDate.Text
@@ -3536,6 +3551,15 @@ AA:         Dim qy As String = " AID > '0'"
             If cboExpDate.Items.Count > 0 And exp_Imei = "" Then
                 MsgBox("Select Expired Date!")
                 Exit Sub
+            Else
+                'IsDateMulti(tx_ExpDate.Text)
+                If cboExpDate.Items.Count > 0 Then
+                    exp_Imei = ToDate_YYYY_MM_DD(tx_ExpDate.Text)
+                    If exp_Imei = "" Then
+                        MsgBox("Expired Date is wrong!")
+                        Exit Sub
+                    End If
+                End If
             End If
         End If
         dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, StName, dQty, BCode, StCatg, Dis, DpyPrice, sQty * DpyPrice, lblUShow.Text & " ဈေး", uFormula, LoginStore, SType, SrvStd, CStd,
@@ -3543,8 +3567,34 @@ AA:         Dim qy As String = " AID > '0'"
         AddingToDgv()
         Exit Sub
     End Sub
+    Public Function ToDate_YYYY_MM_DD(value As String) As String
+        Dim dt As DateTime
+        If DateTime.TryParse(value, dt) Then
+            Return dt.ToString("yyyy-MM-dd")
+        End If
+        Return ""
+    End Function
 
-    Private Function Cal_PurchaseTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double) As Double ', ByVal Su_Qty As Double
+    Public Function IsDateMulti(value As String) As Boolean
+        Dim dt As DateTime
+        Dim formats() As String = {
+        "dd/MM/yyyy",
+        "MM/dd/yyyy",
+        "yyyy-MM-dd",
+        "dd-MM-yyyy",
+        "yyyy/MM/dd"
+    }
+
+        Return DateTime.TryParseExact(
+        value,
+        formats,
+        System.Globalization.CultureInfo.InvariantCulture,
+        System.Globalization.DateTimeStyles.None,
+        dt
+    )
+    End Function
+
+    Public Function Cal_PurchaseTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double) As Double ', ByVal Su_Qty As Double
         Dim s1Q As Double = ChangeNumber(lblUnit1.Text)
         Dim s2Q As Double = ChangeNumber(lblUnit2.Text)
         Dim s3Q As Double = ChangeNumber(lblUnit3.Text)
@@ -3559,7 +3609,8 @@ AA:         Dim qy As String = " AID > '0'"
         Dim Rtn As Double = u1TotalQ / q1
         Return Rtn
     End Function
-    Private Function Cal_SaleTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double, ByVal Su_Qty As Double) As Double
+    '           Dim t_sQty As Double = Cal_SaleTotal(Su_Qty(0), Su_Qty(1), Su_Qty(2), Su_Qty(3), rows(0).Item("SuQtyOne"))
+    Public Function Cal_SaleTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double, ByVal Su_Qty As Double) As Double
         Dim u1Q As Double = ChangeNumber(lblUnit1.Text)
         Dim u2Q As Double = ChangeNumber(lblUnit2.Text)
         Dim u3Q As Double = ChangeNumber(lblUnit3.Text)

@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SQLite
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UC_P2
@@ -22,6 +23,10 @@ Public Class UC_P2
     Public PurchasedIMEI As String
     Public Shared AddCtrlStd As Boolean
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -109,10 +114,10 @@ Public Class UC_P2
         End If
     End Sub
     Public Sub LoadIni()
-        If isAppInRealWorkflow = False Then
-            Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
-            If ARW = 0 Then isAppInRealWorkflow = True
-        End If
+        'If isAppInRealWorkflow = False Then
+        '    Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
+        '    If ARW = 0 Then isAppInRealWorkflow = True
+        'End If
 
         isImei_ = 0
         _PUnit = ""
@@ -1106,10 +1111,14 @@ Public Class UC_P2
                 End If
                 'FrmSelectBank
             Case Keys.F7
-                If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+                If FrmPurchaseOption.chkOpening.Checked = True Then
                     MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
                     Exit Sub
                 End If
+                'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+                '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+                '    Exit Sub
+                'End If
                 toCash()
             Case Keys.F3
                 Try
@@ -1480,9 +1489,12 @@ Public Class UC_P2
         V_lbl(10) = ""
         'End
         Dim isPurchacing As Boolean = True
-        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+        If FrmPurchaseOption.chkOpening.Checked = True Then
             isPurchacing = False
         End If
+        'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+        '    isPurchacing = False
+        'End If
         SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, 0, isPurchacing)
     End Sub
 
@@ -1513,9 +1525,13 @@ Public Class UC_P2
 
         End Try
         Dim pre As String = "p." & LoginDate.ToString("yyyy-MM-dd")
-        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+        If FrmPurchaseOption.chkOpening.Checked = True Then
             pre = "Opening - "
         End If
+
+        'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+        '    pre = "Opening - "
+        'End If
 
         rtn(0) = pre & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
         rtn(1) = StVr
@@ -1617,6 +1633,7 @@ Public Class UC_P2
             jsonObjectnew("Currency_Rate") = Currency_Rate
             jsonObjectnew("Machinetype") = "Pc"
             jsonObjectnew("isAppInRealWorkflow") = isAppInRW ' isAppInRealWorkflow
+            jsonObjectnew("RegAcNo") = RegAcNo
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
             Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
@@ -2067,10 +2084,15 @@ Public Class UC_P2
         ' MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
     End Function
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
-        If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+        If FrmPurchaseOption.chkOpening.Checked = True Then
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
             Exit Sub
         End If
+
+        'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
+        '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+        '    Exit Sub
+        'End If
         Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
         CustID = 0
         ConsigID = 0

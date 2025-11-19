@@ -169,14 +169,14 @@ Partial Class FrmRegisterBCode
         Me.Column5.HeaderText = "Barcode"
         Me.Column5.MinimumWidth = 6
         Me.Column5.Name = "Column5"
-        Me.Column5.Width = 200
+        Me.Column5.Width = 120
         '
         'EmployeeID
         '
-        Me.EmployeeID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.EmployeeID.HeaderText = "အမျိုးအမည်"
+        Me.EmployeeID.HeaderText = "အမည်"
         Me.EmployeeID.MinimumWidth = 6
         Me.EmployeeID.Name = "EmployeeID"
+        Me.EmployeeID.Width = 150
         '
         'EmployeeName
         '

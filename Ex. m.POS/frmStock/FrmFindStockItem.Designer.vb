@@ -61,7 +61,7 @@ Partial Class FrmFindStockItem
         Me.CboSerch.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.CboSerch.ForeColor = System.Drawing.Color.Black
         Me.CboSerch.FormattingEnabled = True
-        Me.CboSerch.Items.AddRange(New Object() {"Barcode", "အမျိုးအစား", "နေရာ"})
+        Me.CboSerch.Items.AddRange(New Object() {"Barcode", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
         Me.CboSerch.Location = New System.Drawing.Point(111, 52)
         Me.CboSerch.Name = "CboSerch"
         Me.CboSerch.Size = New System.Drawing.Size(205, 34)
@@ -74,7 +74,7 @@ Partial Class FrmFindStockItem
         Me.cboDoType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboDoType.ForeColor = System.Drawing.Color.Black
         Me.cboDoType.FormattingEnabled = True
-        Me.cboDoType.Items.AddRange(New Object() {"Barcode", "အမည်", "အမျိုးအစား", "နေရာ"})
+        Me.cboDoType.Items.AddRange(New Object() {"Barcode", "အမည်", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
         Me.cboDoType.Location = New System.Drawing.Point(111, 12)
         Me.cboDoType.Name = "cboDoType"
         Me.cboDoType.Size = New System.Drawing.Size(205, 34)

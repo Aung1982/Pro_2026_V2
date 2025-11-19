@@ -132,7 +132,7 @@ Partial Class FrmCustomerInPaidByVr
         '
         'Column25
         '
-        Me.Column25.HeaderText = "ဝယ်သူအမည်"
+        Me.Column25.HeaderText = "Customer"
         Me.Column25.Name = "Column25"
         Me.Column25.Visible = False
         Me.Column25.Width = 150
@@ -150,7 +150,7 @@ Partial Class FrmCustomerInPaidByVr
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn78.DefaultCellStyle = DataGridViewCellStyle3
-        Me.DataGridViewTextBoxColumn78.HeaderText = "Discount"
+        Me.DataGridViewTextBoxColumn78.HeaderText = "လျော့ငွေ"
         Me.DataGridViewTextBoxColumn78.MinimumWidth = 8
         Me.DataGridViewTextBoxColumn78.Name = "DataGridViewTextBoxColumn78"
         Me.DataGridViewTextBoxColumn78.Visible = False

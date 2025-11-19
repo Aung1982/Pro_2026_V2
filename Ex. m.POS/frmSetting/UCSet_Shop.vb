@@ -1,7 +1,8 @@
 ﻿Imports System.Data.SqlClient
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 Public Class UCSet_Shop
-    Public Shared U As UCSet_Shop
+    Dim U As UCSet_Shop
 
     Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc As Boolean
     Dim St_NumSP, St_Gp As Integer
@@ -16,6 +17,10 @@ Public Class UCSet_Shop
     End Sub
 
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -249,7 +254,7 @@ Public Class UCSet_Shop
         jsonObjectnew("tx") = tx
         jsonObjectnew("is_PurchaseFoc") = rv(is_PurchaseFoc)
         jsonObjectnew("St_Gp") = St_Gp
-        jsonObjectnew("LoginUser") = LoginUser
+        jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("lg") = lg
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/UpdAddingData", jsonToSendnew)

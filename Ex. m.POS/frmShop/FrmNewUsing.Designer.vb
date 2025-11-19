@@ -42,7 +42,9 @@ Partial Class FrmNewUsing
         '
         'Button4
         '
-        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button4.BackColor = System.Drawing.Color.White
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
@@ -81,7 +83,7 @@ Partial Class FrmNewUsing
         Me.Label4.ForeColor = System.Drawing.Color.Blue
         Me.Label4.Location = New System.Drawing.Point(131, 125)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(90, 26)
+        Me.Label4.Size = New System.Drawing.Size(80, 26)
         Me.Label4.TabIndex = 47
         Me.Label4.Text = "Main Store"
         '
@@ -92,9 +94,9 @@ Partial Class FrmNewUsing
         Me.Label3.ForeColor = System.Drawing.Color.Blue
         Me.Label3.Location = New System.Drawing.Point(131, 92)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(97, 26)
+        Me.Label3.Size = New System.Drawing.Size(98, 26)
         Me.Label3.TabIndex = 46
-        Me.Label3.Text = "ကောင်တာ ၁"
+        Me.Label3.Text = "Main Account"
         '
         'Label2
         '
@@ -103,7 +105,7 @@ Partial Class FrmNewUsing
         Me.Label2.ForeColor = System.Drawing.Color.Blue
         Me.Label2.Location = New System.Drawing.Point(131, 57)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(20, 26)
+        Me.Label2.Size = New System.Drawing.Size(19, 26)
         Me.Label2.TabIndex = 45
         Me.Label2.Text = "1"
         '
@@ -113,9 +115,9 @@ Partial Class FrmNewUsing
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.Location = New System.Drawing.Point(6, 23)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(100, 26)
+        Me.Label10.Size = New System.Drawing.Size(88, 26)
         Me.Label10.TabIndex = 32
-        Me.Label10.Text = "Cashier Name"
+        Me.Label10.Text = "Login Name"
         '
         'Label6
         '
@@ -124,7 +126,7 @@ Partial Class FrmNewUsing
         Me.Label6.ForeColor = System.Drawing.Color.Blue
         Me.Label6.Location = New System.Drawing.Point(131, 23)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(57, 26)
+        Me.Label6.Size = New System.Drawing.Size(52, 26)
         Me.Label6.TabIndex = 44
         Me.Label6.Text = "Admin"
         '
@@ -134,7 +136,7 @@ Partial Class FrmNewUsing
         Me.Label20.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label20.Location = New System.Drawing.Point(111, 59)
         Me.Label20.Name = "Label20"
-        Me.Label20.Size = New System.Drawing.Size(14, 22)
+        Me.Label20.Size = New System.Drawing.Size(13, 22)
         Me.Label20.TabIndex = 39
         Me.Label20.Text = ":"
         '
@@ -144,7 +146,7 @@ Partial Class FrmNewUsing
         Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label19.Location = New System.Drawing.Point(111, 94)
         Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(14, 22)
+        Me.Label19.Size = New System.Drawing.Size(13, 22)
         Me.Label19.TabIndex = 40
         Me.Label19.Text = ":"
         '
@@ -164,7 +166,7 @@ Partial Class FrmNewUsing
         Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.Location = New System.Drawing.Point(111, 25)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(14, 22)
+        Me.Label18.Size = New System.Drawing.Size(13, 22)
         Me.Label18.TabIndex = 38
         Me.Label18.Text = ":"
         '
@@ -174,9 +176,9 @@ Partial Class FrmNewUsing
         Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.Location = New System.Drawing.Point(6, 92)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(62, 26)
+        Me.Label15.Size = New System.Drawing.Size(98, 26)
         Me.Label15.TabIndex = 35
-        Me.Label15.Text = "Counter"
+        Me.Label15.Text = "Cash Account"
         '
         'Label17
         '
@@ -184,7 +186,7 @@ Partial Class FrmNewUsing
         Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label17.Location = New System.Drawing.Point(111, 127)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(14, 22)
+        Me.Label17.Size = New System.Drawing.Size(13, 22)
         Me.Label17.TabIndex = 41
         Me.Label17.Text = ":"
         '

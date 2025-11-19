@@ -3,7 +3,7 @@ Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCRegisterItem
-    Public U As UCRegisterItem
+    Public Shared U As UCRegisterItem
     'Public Shared UC_ItemOut As UCItemOut
     Public Dgv_Row As DataGridView
     Public Sub New()

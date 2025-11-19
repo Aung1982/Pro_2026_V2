@@ -1,13 +1,21 @@
 ﻿Imports System.Data.SQLite
+Imports System.Threading
 
 Public Class UCItemHistory
-    Public Shared U As UCItemHistory
-    Public Shared Dgv_history As DataGridView
-    Public Shared Dgv_RptStkAdj, Dgv_Conv, Dgv_IMEI As DataGridView
-    Public Shared Sr_Type As String
+    Dim U As UCItemHistory
+    Dim Dgv_history As DataGridView
+    Dim Dgv_RptStkAdj, Dgv_Conv, Dgv_IMEI As DataGridView
+    Dim Sr_Type As String
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
+
+        'InitializeComponent()
+        'U = Me
     End Sub
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
@@ -290,7 +298,7 @@ Public Class UCItemHistory
                 ds = New DataSet()
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter("Select StockName From TblStock  " & qyLite & " Group By StockName", con_off)
-                    da.Fill(ds, "A")
+                da.Fill(ds, "A")
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("StockName") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
@@ -301,13 +309,13 @@ Public Class UCItemHistory
                 ds = New DataSet()
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off)
-                    da.Fill(ds, "A")
+                da.Fill(ds, "A")
                 Dim R As DataRow = ds.Tables("A").NewRow
                 R("Catg") = ""
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 CboSerch.DataSource = ds.Tables("A")
                 CboSerch.DisplayMember = "Catg"
-            Case "နေရာ မှ", "နေရာ သို့", "နေရာ"
+            Case "ဆိုင် / ဆိုင်ခွဲ မှ", "ဆိုင် / ဆိုင်ခွဲ သို့", "ဆိုင် / ဆိုင်ခွဲ"
                 CboSerch.DataSource = Store_Table
                 CboSerch.DisplayMember = "Store"
                 CboSerch.Text = LoginStore
@@ -320,7 +328,7 @@ Public Class UCItemHistory
         cboDoType.Items.Add("Barcode")
         cboDoType.Items.Add("အမည်")
         cboDoType.Items.Add("အမျိုးအစား")
-        cboDoType.Items.Add("နေရာ")
+        cboDoType.Items.Add("ဆိုင် / ဆိုင်ခွဲ")
     End Sub
     'Public Sub AddComboTran()
     '    cboDoType.Items.Clear()
@@ -337,7 +345,7 @@ Public Class UCItemHistory
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Store") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -362,7 +370,7 @@ Public Class UCItemHistory
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select Barcode From TblStock " & qyLite & " Group By Barcode", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("Barcode") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -921,7 +929,6 @@ Public Class UCItemHistory
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Style.Font = Ft11b
                     'Dim stQy As String = "Select Qty From TblStock WHERE  (Barcode = N'" &
                     '                                         bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
-
                     'Dim rQty As Double = GetString_to_Double(stQy)
 
                     Dim rQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Stock/StockHistoryGetQty/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)

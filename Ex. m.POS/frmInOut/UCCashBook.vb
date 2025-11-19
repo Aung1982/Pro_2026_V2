@@ -1,10 +1,15 @@
-﻿Public Class UCCashBook
+﻿Imports System.Threading
+
+Public Class UCCashBook
     Public Shared U As UCCashBook
     'Public isLoadType As Integer
     Public Shared dt_left As DataTable = New DataTable()
     Public Shared dt_right As DataTable = New DataTable()
-    'Public isUpdate As Boolean
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -305,7 +310,7 @@
     '                .DataSource = dt
     '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
     '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+    '                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
     '            End If
     '        End With
 
@@ -378,7 +383,7 @@
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                 End If
             End With
 

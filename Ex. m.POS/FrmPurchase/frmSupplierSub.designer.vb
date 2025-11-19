@@ -335,7 +335,7 @@ Partial Class frmSupplierSub
         Me.Name = "frmSupplierSub"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ကုန်သွင်းသူ"
+        Me.Text = "Supplier"
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         Me.ResumeLayout(False)

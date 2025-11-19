@@ -100,7 +100,7 @@ Public Class FrmSaleCustomer
         Select Case e.KeyData
             Case Keys.Enter
                 If UC_Sale.U.CustID = 0 Then
-                    MsgBox("Select ဖေါက်သည်။")
+                    MsgBox("Select Customer")
                     Exit Sub
                 End If
                 SaveToPurchase()
@@ -475,37 +475,43 @@ Public Class FrmSaleCustomer
         End If
     End Sub
 
-    Private Sub LoadCust() 'sender As Object, e As EventArgs)
-        '        Dim Cust As String = "SELECT TOP (1)  S.limitAmt,S.AID,S.CName,S.PhNo,S.Address,S.OAmt,S.Town,S.Division,S.AID,S.OAmt + ISNULL(SUM_Sale.TotalSale, 0) - ISNULL(SUM_Balance.TotalBalance, 0) AS Amt
-        'FROM TblCProfile AS S LEFT JOIN (SELECT  D.CID,SUM(((D.Price + D.Tax) - D.Discount) * D.Qty  - ((D.Price + D.Tax) - D.Discount) * D.RQty) AS TotalSale
-        '    FROM TblSale AS D  WHERE D.rKey = '" & RegKey & "' and D.isFOC = 0 GROUP BY D.CID) AS SUM_Sale   ON SUM_Sale.CID = S.AID LEFT JOIN (SELECT  D1.CAID,
-        'SUM((D1.InAmt + D1.DisAmt + D1.InAmt_b) - (D1.OutAmt + D1.OutAmt_b)) AS TotalBalance  FROM TblBalance AS D1 WHERE D1.rKey = '" & RegKey & "'
-        '      AND D1.DliCashType != 'COD' GROUP BY D1.CAID) AS SUM_Balance  ON SUM_Balance.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = N'" & UC_Sale.U.CustID & "';"
+    'sender As Object, e As EventArgs)
+    '        Dim Cust As String = "SELECT TOP (1)  S.limitAmt,S.AID,S.CName,S.PhNo,S.Address,S.OAmt,S.Town,S.Division,S.AID,S.OAmt + ISNULL(SUM_Sale.TotalSale, 0) - ISNULL(SUM_Balance.TotalBalance, 0) AS Amt
+    'FROM TblCProfile AS S LEFT JOIN (SELECT  D.CID,SUM(((D.Price + D.Tax) - D.Discount) * D.Qty  - ((D.Price + D.Tax) - D.Discount) * D.RQty) AS TotalSale
+    '    FROM TblSale AS D  WHERE D.rKey = '" & RegKey & "' and D.isFOC = 0 GROUP BY D.CID) AS SUM_Sale   ON SUM_Sale.CID = S.AID LEFT JOIN (SELECT  D1.CAID,
+    'SUM((D1.InAmt + D1.DisAmt + D1.InAmt_b) - (D1.OutAmt + D1.OutAmt_b)) AS TotalBalance  FROM TblBalance AS D1 WHERE D1.rKey = '" & RegKey & "'
+    '      AND D1.DliCashType != 'COD' GROUP BY D1.CAID) AS SUM_Balance  ON SUM_Balance.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = N'" & UC_Sale.U.CustID & "';"
 
-        '        Dim c2 As String = "SELECT  TOP (1)  S.limitAmt,S.AID,S.CName,S.PhNo,S.Address,S.OAmt,S.Town,S.Division,S.AID,(ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0) 
-        '+ ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)   -
-        '((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
-        '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-        '    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "'    GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = '" & UC_Sale.U.CustID & "';"
+    '        Dim c2 As String = "SELECT  TOP (1)  S.limitAmt,S.AID,S.CName,S.PhNo,S.Address,S.OAmt,S.Town,S.Division,S.AID,(ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0) 
+    '+ ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)   -
+    '((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
+    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
+    '    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "'    GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = '" & UC_Sale.U.CustID & "';"
 
-        '        Dim ds As New DataSet
-        '        Dim da As SqlDataAdapter
-        '        da = New SqlDataAdapter(c2, conn)
-        '        da.Fill(ds, "E")
-        Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_SaleCustomer/" & DbName & "/" & UC_Sale.U.CustID & "/" & RegKey)
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            txtSCName.Text = dt.Rows(0).Item("CName").ToString
-            txtAddress.Text = dt.Rows(0).Item("Address").ToString
-            txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
-            txtPrvReamin.Text = Tp(dt.Rows(0).Item("Amt").ToString)
-            txtLimit.Text = dt.Rows(0).Item("limitAmt").ToString
-            town_ = dt.Rows(0).Item("Town").ToString
-            dividion_ = dt.Rows(0).Item("Division").ToString
-        Else
-            MsgBox("Invalid Customer!")
-            Me.Close()
-        End If
+    '        Dim ds As New DataSet
+    '        Dim da As SqlDataAdapter
+    '        da = New SqlDataAdapter(c2, conn)
+    '        da.Fill(ds, "E")
+    Private Sub LoadCust()
+        Try
+            Dim dt As DataTable
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_SaleCustomer/" & DbName & "/" & UC_Sale.U.CustID & "/" & RegKey)
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                txtSCName.Text = dt.Rows(0).Item("CName").ToString
+                txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                txtPrvReamin.Text = Tp(dt.Rows(0).Item("Amt").ToString)
+                txtLimit.Text = dt.Rows(0).Item("limitAmt").ToString
+                town_ = dt.Rows(0).Item("Town").ToString
+                dividion_ = dt.Rows(0).Item("Division").ToString
+            Else
+                MsgBox("Invalid Customer!")
+                Me.Close()
+            End If
+
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
 
 
@@ -515,15 +521,10 @@ Public Class FrmSaleCustomer
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         If UC_Sale.U.CustID = 0 Then
-            MsgBox("Select ဖေါက်သည်။")
+            MsgBox("Select Customer။")
             Exit Sub
         End If
         SaveToPurchase()
     End Sub
 
-    Private Sub PicPrinter_Click(sender As Object, e As EventArgs) Handles PicPrinter.Click
-
-    End Sub
-
-    'End
 End Class

@@ -1,24 +1,29 @@
 ﻿Imports System.Data.SQLite
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCPosReport
-    Public Shared U As UCPosReport
-    Public Shared Dgv_Sale As DataGridView
-    Public Shared DGV_SaleTaxDisTax As DataGridView
-    Public Shared Dgv_SaleBSelling As DataGridView
-    Public Shared Dgv_Purchase As DataGridView
-    Public Shared Dgv_Stock As DataGridView
-    Public Shared Dgv_Refund As DataGridView
-    Public Shared Dgv_Return As DataGridView
-    Public Shared Dgv_Sale4 As DataGridView
-    Public Shared Dgv_Sale2 As DataGridView
-    Public Shared Dgv_Expired As DataGridView
-    Public Shared Dgv_Deli As DataGridView
-    Public Shared Dgv_DmgUsed As DataGridView
-    Public Shared Dgv_Tranfer As DataGridView
+    Dim U As UCPosReport
+    Dim Dgv_Sale As DataGridView
+    Dim DGV_SaleTaxDisTax As DataGridView
+    Dim Dgv_SaleBSelling As DataGridView
+    Dim Dgv_Purchase As DataGridView
+    Dim Dgv_Stock As DataGridView
+    Dim Dgv_Refund As DataGridView
+    Dim Dgv_Return As DataGridView
+    Dim Dgv_Sale4 As DataGridView
+    Dim Dgv_Sale2 As DataGridView
+    Dim Dgv_Expired As DataGridView
+    Dim Dgv_Deli As DataGridView
+    Dim Dgv_DmgUsed As DataGridView
+    Dim Dgv_Tranfer As DataGridView
 
     Public Shared AddCtrlStd As Boolean
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -272,6 +277,48 @@ Public Class UCPosReport
         End Try
 
     End Sub
+
+    '        ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where Barcode = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
+    'Ex_Sqlite = "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
+    '        'StUpdSqLiteOth = StUpdSqLiteOth & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
+    '        If K_exp <> "" Then
+    '            If is_ExpiredUsed = True Then
+    '                Try
+    '                    Dim spd As String = K_exp.ToString("yyyy-MM-dd")
+    '                    ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate) values (N'" & K_Bcode & "','" &
+    '                   DefQty & "','" & K_PPrice & "',N'" & K_Store & "','" & RegKey & "','" & spd & "');"
+    '                Catch ex As Exception
+
+    '                End Try
+    '            ElseIf is_ImeiUsed = True Then
+    '                ExSq = ExSq & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & K_Bcode & "',N'" & K_Store & "',N'" & K_exp & "','" & RegKey & "');"
+    '            End If
+    'Dim cmd As New SqlCommand("sp_ReportDeleteUsgDmg", conn)
+    'cmd.CommandType = CommandType.StoredProcedure
+    'cmd.Parameters.AddWithValue("@AID", AID)
+    'cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
+    'cmd.Parameters.AddWithValue("@Store", K_Store)
+    'cmd.Parameters.AddWithValue("@rKey", RegKey)
+    'cmd.Parameters.AddWithValue("@DefQty", DefQty)
+    'cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
+    'cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
+    'cmd.Parameters.AddWithValue("@Usr", LoginUser)
+    'cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
+    'cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
+    'cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
+    'cmd.Parameters.AddWithValue("@Imei", K_exp)
+    'cmd.Parameters.AddWithValue("@StockName", sName)
+    '' OUTPUT parameter
+    'Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 500)
+    'outMsg.Direction = ParameterDirection.Output
+    'cmd.Parameters.Add(outMsg)
+    'If conn.State = ConnectionState.Closed Then conn.Open()
+    'cmd.ExecuteNonQuery()
+    'If conn.State = ConnectionState.Open Then conn.Close()
+    '' String return ကို ထုတ်ယူ
+    'Dim resultMessage As String = outMsg.Value.ToString()
+    'MsgBox(resultMessage)
+    'Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
     Public Sub Delete_(ByVal Del_Section As String)
         Try
 
@@ -291,47 +338,6 @@ Public Class UCPosReport
                 If DefQty <> 0 Then
                     '    ExSq = ExSq & "Delete From TblUsgDmg  WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
                     If K_Bcode <> "" Then
-                        '        ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where Barcode = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
-                        'Ex_Sqlite = "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
-                        '        'StUpdSqLiteOth = StUpdSqLiteOth & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
-                        '        If K_exp <> "" Then
-                        '            If is_ExpiredUsed = True Then
-                        '                Try
-                        '                    Dim spd As String = K_exp.ToString("yyyy-MM-dd")
-                        '                    ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate) values (N'" & K_Bcode & "','" &
-                        '                   DefQty & "','" & K_PPrice & "',N'" & K_Store & "','" & RegKey & "','" & spd & "');"
-                        '                Catch ex As Exception
-
-                        '                End Try
-                        '            ElseIf is_ImeiUsed = True Then
-                        '                ExSq = ExSq & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & K_Bcode & "',N'" & K_Store & "',N'" & K_exp & "','" & RegKey & "');"
-                        '            End If
-                        'Dim cmd As New SqlCommand("sp_ReportDeleteUsgDmg", conn)
-                        'cmd.CommandType = CommandType.StoredProcedure
-                        'cmd.Parameters.AddWithValue("@AID", AID)
-                        'cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
-                        'cmd.Parameters.AddWithValue("@Store", K_Store)
-                        'cmd.Parameters.AddWithValue("@rKey", RegKey)
-                        'cmd.Parameters.AddWithValue("@DefQty", DefQty)
-                        'cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
-                        'cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
-                        'cmd.Parameters.AddWithValue("@Usr", LoginUser)
-                        'cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
-                        'cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
-                        'cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
-                        'cmd.Parameters.AddWithValue("@Imei", K_exp)
-                        'cmd.Parameters.AddWithValue("@StockName", sName)
-                        '' OUTPUT parameter
-                        'Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 500)
-                        'outMsg.Direction = ParameterDirection.Output
-                        'cmd.Parameters.Add(outMsg)
-                        'If conn.State = ConnectionState.Closed Then conn.Open()
-                        'cmd.ExecuteNonQuery()
-                        'If conn.State = ConnectionState.Open Then conn.Close()
-                        '' String return ကို ထုတ်ယူ
-                        'Dim resultMessage As String = outMsg.Value.ToString()
-                        'MsgBox(resultMessage)
-                        'Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
                         Dim jsonObjectnew As New JObject()
                         jsonObjectnew("AID") = AID.ToString
                         jsonObjectnew("K_Bcode") = K_Bcode.ToString
@@ -348,37 +354,37 @@ Public Class UCPosReport
                         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
 
                         jsonObjectnew("sName") = sName.ToString
-
-
                         Dim jsonToSendnew As String = jsonObjectnew.ToString()
                         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("RptPro/sp_ReportDeleteUsgDmg", jsonToSendnew)
                         If responseDictnew.ContainsKey("message") Then MsgBox(responseDictnew("message").ToString)
                         Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
-                        End If
                     End If
+                End If
+                'End If
                 'End If
             End With
-            'Next
-            'If ExSq <> "" Then
-            'ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" + Del_Section + " ဖျက်ခြင်း',N'" & LoginUser & "','" & RegKey & "',N'" & sName & ", Qty(" & DefQty & ")');"
-            'If Intr_Condi = True Then
-            '    ExSq = ExSq & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-            'End If
-            'If ExSq <> "" Then
-            'If CreateTBL(ExSq) = True Then
-            '    'If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
-            '    Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
-            '    MsgBox(Del_Section + " ဖျက်ပြီးပါပြီ။")
-            'Else
-            '    MsgBox("Error")
-            'End If
-            'End If
-            'End If
         Catch ex As Exception
             'If conn.State = ConnectionState.Open Then conn.Close()
             MsgBox(ex.Message)
         End Try
     End Sub
+    'Next
+    'If ExSq <> "" Then
+    'ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" + Del_Section + " ဖျက်ခြင်း',N'" & LoginUser & "','" & RegKey & "',N'" & sName & ", Qty(" & DefQty & ")');"
+    'If Intr_Condi = True Then
+    '    ExSq = ExSq & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+    'End If
+    'If ExSq <> "" Then
+    'If CreateTBL(ExSq) = True Then
+    '    'If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
+    '    Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
+    '    MsgBox(Del_Section + " ဖျက်ပြီးပါပြီ။")
+    'Else
+    '    MsgBox("Error")
+    'End If
+    'End If
+    'End If
+
     'Private Sub DgvMoney()
     '    If x_VrInPoint = True Then
     '        Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N2"
@@ -505,7 +511,7 @@ Public Class UCPosReport
         cboSearch.DataSource = Nothing
         cboRptType.SelectedIndex = 0
 
-        cboSType.SelectedIndex = 0
+
         pnlDeli.Visible = False
         IniVisivle()
         Dgv_Sale.Visible = True
@@ -520,6 +526,7 @@ Public Class UCPosReport
         cboDate.Visible = True
         cboDate.SelectedIndex = 0
         SaleRptType()
+        cboSType.SelectedIndex = 0
 
         cboStore.Text = LoginStore
 
@@ -856,6 +863,18 @@ Public Class UCPosReport
                 ds.Tables("E").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("E")
                 cboSearch.DisplayMember = "CName"
+            Case "Supplier Name"
+                'SaleRptType_Vr()
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select SName From TblSProfile", con_off)
+                da.Fill(ds, "E")
+                Dim R As DataRow = ds.Tables("E").NewRow
+                R("SName") = ""
+                ds.Tables("E").Rows.InsertAt(R, 0)
+                cboSearch.DataSource = ds.Tables("E")
+                cboSearch.DisplayMember = "SName"
             Case "အရောင်းဝန်ထမ်း တစ်ဦးချင်း"
                 Dim qry As String = "Select Staff From TblStaff"
                 Dim ds As New DataSet
@@ -1098,7 +1117,7 @@ Public Class UCPosReport
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     'lblTotalQty.Text = Tp(CStr(r1))
                     lblTotal.Text = Tp(CStr(r2))
                     'lblTotalQty.Visible = True
@@ -1443,6 +1462,7 @@ Public Class UCPosReport
 
             Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
             With Dgv_Sale
+                .Visible = True
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
@@ -1503,6 +1523,7 @@ Public Class UCPosReport
             'Dim dt As DataTable = sp_ReportSaleByItem_FocDisTax_dt(d1, d2, Sq, para)
             With DGV_SaleTaxDisTax
                 .DataSource = Nothing
+                .Visible = True
                 If dt.Rows().Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 8
@@ -1594,7 +1615,7 @@ Public Class UCPosReport
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     'lblTotalQty.Text = CStr(r1)
                     'lblTotalQty.Visible = False
                     'Label2.Visible = False
@@ -1623,21 +1644,18 @@ Public Class UCPosReport
             Dgv_Sale2.Columns(3).Visible = False
             Dgv_Sale2.Columns(4).Visible = False
             Dgv_Sale2.Columns(5).Visible = False
-            Dgv_Sale2.Columns(6).Visible = False
+            Dgv_Sale2.Columns(6).Visible = True
             'Dim Sq As String = ""
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
             'End If
             ''Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
             ''Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
-
             'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByVoucher")
 
             Dim Store As String = "All"
-
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
-
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByVoucher_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
 
@@ -1661,12 +1679,12 @@ Public Class UCPosReport
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
                     Dim r4 As Double = dt.Compute("SUM(FOC)", "")
-                    R("VNo") = "Total"
+                    R("VNo") = "Total (-FOC)"
                     R("TaxTotal") = r1
-                    R("Total") = r2
+                    R("Total") = r2 - r4
                     R("DisTotal") = r3
                     R("FOC") = r4
-
+                    R("Store") = "#FOC " & Tp(r4)
                     dt.Rows.Add(R)
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
@@ -1685,7 +1703,7 @@ Public Class UCPosReport
                             lblTotal.Text = Tp(r1)
                         Case Else
                             Dgv_Sale2.Columns(5).Visible = True
-                            lblTotal.Text = Tp(r2)
+                            lblTotal.Text = Tp(r2 - r4)
                     End Select
                 End If
             End With
@@ -1712,7 +1730,7 @@ Public Class UCPosReport
             Dgv_Sale2.Columns(3).Visible = False
             Dgv_Sale2.Columns(4).Visible = False
             Dgv_Sale2.Columns(5).Visible = False
-            Dgv_Sale2.Columns(6).Visible = False
+            Dgv_Sale2.Columns(6).Visible = True
             'Dim Sq As String = ""
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
@@ -1762,9 +1780,9 @@ Public Class UCPosReport
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
                     Dim r4 As Double = dt.Compute("SUM(FOC)", "")
-                    'R("IDate") = "Total"
+                    R("Store") = "Total (- FOC)"
                     R("TaxTotal") = r1
-                    R("Total") = r2
+                    R("Total") = r2 - r4
                     R("DisTotal") = r3
                     R("FOC") = r4
 
@@ -1785,8 +1803,9 @@ Public Class UCPosReport
                             Dgv_Sale2.Columns(4).Visible = True
                             lblTotal.Text = Tp(r1)
                         Case Else
+                            Dgv_Sale2.Columns(6).Visible = True
                             Dgv_Sale2.Columns(5).Visible = True
-                            lblTotal.Text = Tp(r2)
+                            lblTotal.Text = Tp(r2 - r4)
                     End Select
                 End If
             End With
@@ -1798,27 +1817,27 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
+
+    'Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
+    '    ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
+    '    ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
+    '    '' AS SaleQty,'' AS StockQty FROM TblSale AS S OUTER APPLY (SELECT TOP 1 D1.sUName  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
+    '    ORDER BY D1.AID DESC) su OUTER APPLY (SELECT TOP 1 D1.StockName, D1.Catg   FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
+    '    ORDER BY D1.AID DESC) sname LEFT JOIN TblStock st ON st.Barcode = S.Barcode AND st.Store = S.Store Where IDate Between '" & d1 & "' and '" & d2 & "'   AND S.Qty <> 0  GROUP BY S.Barcode,
+    'S.Store, su.sUName, st.Qty, sname.StockName, sname.Catg ORDER BY S.Barcode ASC;"
+    'Dim dt As DataTable
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'da = New SqlDataAdapter(Optz, conn)
+    'da.Fill(ds, "E")
+    'dt = ds.Tables("E")
+    'Dim Sq As String = ""
+    'If cboStore.Text <> "" Then
+    '    Sq = cboStore.Text
+    'End If
+
     Public Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            'Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
-            '    ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
-            '    ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
-            '    '' AS SaleQty,'' AS StockQty FROM TblSale AS S OUTER APPLY (SELECT TOP 1 D1.sUName  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
-            '    ORDER BY D1.AID DESC) su OUTER APPLY (SELECT TOP 1 D1.StockName, D1.Catg   FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
-            '    ORDER BY D1.AID DESC) sname LEFT JOIN TblStock st ON st.Barcode = S.Barcode AND st.Store = S.Store Where IDate Between '" & d1 & "' and '" & d2 & "'   AND S.Qty <> 0  GROUP BY S.Barcode,
-            'S.Store, su.sUName, st.Qty, sname.StockName, sname.Catg ORDER BY S.Barcode ASC;"
-            'Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Optz, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            'Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
-
-
             Dim Store As String = "All"
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
@@ -1855,8 +1874,8 @@ Public Class UCPosReport
                     Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
                     Dim r4 As Double = dt.Compute("SUM(TaxTotal)", "")
                     Dim r5 As Double = dt.Compute("SUM(FOC)", "")
-                    R("Cg") = "Total"
-                    R("Total") = r2
+                    R("Cg") = "Total (- FOC)"
+                    R("Total") = r2 - r5
                     R("DisTotal") = r3
                     R("TaxTotal") = r4
                     R("FOC") = r5
@@ -1864,13 +1883,13 @@ Public Class UCPosReport
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
-                    lblTotal.Text = Tp(CStr(r2))
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                    lblTotal.Text = Tp(r2 - r5)
 
                     Dgv_Sale2.Columns(5).Visible = False
                     Dgv_Sale2.Columns(6).Visible = False
                     Dgv_Sale2.Columns(7).Visible = False
-                    Dgv_Sale2.Columns(8).Visible = False
+                    Dgv_Sale2.Columns(8).Visible = True
                     Select Case cboDoType.Text
                         Case "FOC"
                             Dgv_Sale2.Columns(8).Visible = True
@@ -2408,7 +2427,7 @@ Public Class UCPosReport
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft9b
+                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     'lblTotalQty.Text = Tp(CStr(r1))
                     lblTotal.Text = Tp(CStr(r2))
                     'lblTotalQty.Visible = True
@@ -2816,6 +2835,8 @@ Public Class UCPosReport
         End If
         If Std_Currency <> "" Then
             Curr = Std_Currency
+        Else
+            Curr = "none"
         End If
         'Dim c As String = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'KS' END cy"
         'Dim b As String = ",CASE WHEN FPrice > 0 THEN (RQty * FPrice)  ELSE (RQty * Price) END Total"
@@ -2830,7 +2851,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getRefund/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Std_Currency)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getReturn/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Curr)
             With Dgv_Return
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

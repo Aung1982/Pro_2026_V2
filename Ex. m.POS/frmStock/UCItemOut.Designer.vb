@@ -139,7 +139,6 @@ Partial Class UCItemOut
         Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Enabled = False
         Me.btnOption.Location = New System.Drawing.Point(141, 9)
         Me.btnOption.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
         Me.btnOption.Name = "btnOption"

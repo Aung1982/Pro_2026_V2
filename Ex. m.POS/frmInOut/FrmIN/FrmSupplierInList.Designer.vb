@@ -115,7 +115,6 @@ Partial Class FrmSupplierInList
         'DataGridViewTextBoxColumn39
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = ""
         Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn39.HeaderText = "AID"
         Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
@@ -160,12 +159,12 @@ Partial Class FrmSupplierInList
         Me.lblSubTotal.AutoSize = True
         Me.lblSubTotal.BackColor = System.Drawing.Color.White
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.Black
+        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.lblSubTotal.Location = New System.Drawing.Point(281, 28)
         Me.lblSubTotal.Name = "lblSubTotal"
         Me.lblSubTotal.Size = New System.Drawing.Size(151, 26)
         Me.lblSubTotal.TabIndex = 3423
-        Me.lblSubTotal.Text = "ကုန်သွင်းသူ ရွေးချယ်ရန်"
+        Me.lblSubTotal.Text = "Supplier ရွေးချယ်ရန်"
         '
         'cboSearchType
         '

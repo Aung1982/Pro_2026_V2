@@ -215,21 +215,21 @@ Partial Class UCCashAccount
         '
         'DataGridViewTextBoxColumn15
         '
-        Me.DataGridViewTextBoxColumn15.HeaderText = "No."
+        Me.DataGridViewTextBoxColumn15.HeaderText = "စဉ်"
         Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Width = 40
+        Me.DataGridViewTextBoxColumn15.Width = 50
         '
         'DataGridViewTextBoxColumn16
         '
-        Me.DataGridViewTextBoxColumn16.HeaderText = "Date"
+        Me.DataGridViewTextBoxColumn16.HeaderText = "ရက်စွဲ"
         Me.DataGridViewTextBoxColumn16.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn16.Name = "DataGridViewTextBoxColumn16"
         Me.DataGridViewTextBoxColumn16.Width = 150
         '
         'Column8
         '
-        Me.Column8.HeaderText = "Time"
+        Me.Column8.HeaderText = "အချိန်"
         Me.Column8.Name = "Column8"
         Me.Column8.Width = 70
         '
@@ -237,7 +237,7 @@ Partial Class UCCashAccount
         '
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.dUseAmt.DefaultCellStyle = DataGridViewCellStyle3
-        Me.dUseAmt.HeaderText = "ဝင်းငွေ"
+        Me.dUseAmt.HeaderText = "ဝင်ငွေ"
         Me.dUseAmt.MinimumWidth = 6
         Me.dUseAmt.Name = "dUseAmt"
         '
@@ -253,7 +253,7 @@ Partial Class UCCashAccount
         '
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.Column6.DefaultCellStyle = DataGridViewCellStyle5
-        Me.Column6.HeaderText = "ဝင်းငွေ (c)"
+        Me.Column6.HeaderText = "ဝင်ငွေ (c)"
         Me.Column6.Name = "Column6"
         '
         'Column7
@@ -539,10 +539,10 @@ Partial Class UCCashAccount
         Me.Controls.Add(Me.CboType)
         Me.Controls.Add(Me.cboCashBank)
         Me.Controls.Add(Me.Button4)
-        Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.cboCashAccount)
         Me.Controls.Add(Me.DgvCA)
         Me.Controls.Add(Me.pnlCashAccount)
+        Me.Controls.Add(Me.pnlDate)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCCashAccount"

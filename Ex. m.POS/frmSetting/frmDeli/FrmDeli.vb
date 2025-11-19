@@ -167,14 +167,14 @@ Public Class FrmDeli
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("title") = DgvDeli.CurrentRow.Cells(1).Value
-                jsonObjectnew("AID") = DgvDeli.CurrentRow.Cells(6).Value
+                jsonObjectnew("title") = DgvDeli.CurrentRow.Cells(1).Value.ToString
+                jsonObjectnew("AID") = DgvDeli.CurrentRow.Cells(6).Value.ToString
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Profile", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
-                        CreateTBL_Off("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';" &
-                                      "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';")
+                        CreateTBL_Off("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value.ToString() & "';" &
+                                      "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value.ToString() & "';")
                         DgvDeli.Rows.Remove(DgvDeli.CurrentRow)
                         DgvMen.DataSource = Nothing
                     End If

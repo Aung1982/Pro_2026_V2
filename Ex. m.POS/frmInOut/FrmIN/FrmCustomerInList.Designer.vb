@@ -111,7 +111,6 @@ Partial Class FrmCustomerInList
         'DataGridViewTextBoxColumn39
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = ""
         Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn39.HeaderText = "AID"
         Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
@@ -139,7 +138,7 @@ Partial Class FrmCustomerInList
         Me.lblTile.AutoSize = True
         Me.lblTile.BackColor = System.Drawing.Color.White
         Me.lblTile.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTile.ForeColor = System.Drawing.Color.Black
+        Me.lblTile.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.lblTile.Location = New System.Drawing.Point(287, 31)
         Me.lblTile.Name = "lblTile"
         Me.lblTile.Size = New System.Drawing.Size(157, 26)

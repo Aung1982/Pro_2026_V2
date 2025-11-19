@@ -198,12 +198,12 @@ Partial Class FrmConversionItem
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label1.Location = New System.Drawing.Point(3, 27)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(93, 22)
+        Me.Label1.Size = New System.Drawing.Size(86, 21)
         Me.Label1.TabIndex = 3504
         Me.Label1.Text = "Barcode (New)"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -244,12 +244,12 @@ Partial Class FrmConversionItem
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label3.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label3.Location = New System.Drawing.Point(130, 27)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(43, 22)
+        Me.Label3.Size = New System.Drawing.Size(40, 21)
         Me.Label3.TabIndex = 3508
         Me.Label3.Text = "အမည်"
         Me.Label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -257,12 +257,12 @@ Partial Class FrmConversionItem
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label4.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label4.Location = New System.Drawing.Point(568, 27)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(29, 22)
+        Me.Label4.Size = New System.Drawing.Size(27, 21)
         Me.Label4.TabIndex = 3509
         Me.Label4.Text = "Qty"
         Me.Label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -270,12 +270,12 @@ Partial Class FrmConversionItem
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label5.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label5.Location = New System.Drawing.Point(615, 27)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(32, 22)
+        Me.Label5.Size = New System.Drawing.Size(31, 21)
         Me.Label5.TabIndex = 3510
         Me.Label5.Text = "Unit"
         Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -295,12 +295,12 @@ Partial Class FrmConversionItem
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label6.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label6.Location = New System.Drawing.Point(721, 27)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(66, 22)
+        Me.Label6.Size = New System.Drawing.Size(59, 21)
         Me.Label6.TabIndex = 3512
         Me.Label6.Text = "ရောင်းဈေး"
         Me.Label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -308,12 +308,12 @@ Partial Class FrmConversionItem
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label7.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label7.Location = New System.Drawing.Point(818, 27)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(54, 22)
+        Me.Label7.Size = New System.Drawing.Size(49, 21)
         Me.Label7.TabIndex = 3514
         Me.Label7.Text = "ဝယ်ဈေး"
         Me.Label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -333,12 +333,12 @@ Partial Class FrmConversionItem
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label8.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label8.Location = New System.Drawing.Point(914, 27)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(80, 22)
+        Me.Label8.Size = New System.Drawing.Size(74, 21)
         Me.Label8.TabIndex = 3516
         Me.Label8.Text = "Sale Amount"
         Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -393,12 +393,12 @@ Partial Class FrmConversionItem
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label9.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label9.Location = New System.Drawing.Point(410, 27)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(69, 22)
+        Me.Label9.Size = New System.Drawing.Size(62, 21)
         Me.Label9.TabIndex = 3520
         Me.Label9.Text = "အမျိုးအစား"
         Me.Label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter

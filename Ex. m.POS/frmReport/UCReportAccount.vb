@@ -1,16 +1,22 @@
-﻿Public Class UCReportAccount
-    Public Shared U As UCReportAccount
-    Public Shared AddCtrlStd As Boolean
-    Public Shared Dgv_Tri As DataGridView
-    Public Shared Dgv_PL As DataGridView
-    Public Shared Dgv_BS As DataGridView
-    Public Shared Dgv_CF As DataGridView
-    Public Shared dt_ As DataTable = New DataTable()
+﻿Imports System.Threading
 
-    Public Shared dt_left As DataTable = New DataTable()
-    Public Shared dt_right As DataTable = New DataTable()
+Public Class UCReportAccount
+    Dim U As UCReportAccount
+    Dim AddCtrlStd As Boolean
+    Dim Dgv_Tri As DataGridView
+    Dim Dgv_PL As DataGridView
+    Dim Dgv_BS As DataGridView
+    Dim Dgv_CF As DataGridView
+    Dim dt_ As DataTable = New DataTable()
+
+    Dim dt_left As DataTable = New DataTable()
+    Dim dt_right As DataTable = New DataTable()
     Private isMonthly As Boolean
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

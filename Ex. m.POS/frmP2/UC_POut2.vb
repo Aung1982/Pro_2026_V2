@@ -1,4 +1,5 @@
 ﻿Imports System.IO
+Imports System.Threading
 Public Class UC_POut2
     Dim UC_Draft As UC_PDraft = New UC_PDraft
     Dim UC_Pr2 As UC_P2 = New UC_P2
@@ -8,6 +9,10 @@ Public Class UC_POut2
     Public Shared Sl_Type As String
     Public Shared btn_Purchase, btn_Draft, img_Vr As PictureBox
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub

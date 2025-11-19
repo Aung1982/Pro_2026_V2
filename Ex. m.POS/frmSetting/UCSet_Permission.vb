@@ -1,11 +1,16 @@
-﻿Imports Newtonsoft.Json.Linq
+﻿Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCSet_Permission
     Public Shared U As UCSet_Permission
-    Public Shared Dgv_Acc As DataGridView
-    Public Shared Dgv_Permission As DataGridView
+    Dim Dgv_Acc As DataGridView
+    Dim Dgv_Permission As DataGridView
 
     Public Sub New()
+        If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
+            'Throw New Exception("UCRegisterItem must be created on STA thread")
+            Exit Sub
+        End If
         InitializeComponent()
         U = Me
     End Sub
@@ -301,7 +306,7 @@ Public Class UCSet_Permission
                     Dim jsonObjectnew As New JObject()
                     jsonObjectnew("RegAcNo") = RegAcNo
                     jsonObjectnew("RegKey") = RegKey
-                    jsonObjectnew("AID") = Dgv_Acc.CurrentRow.Cells(2).Value
+                    jsonObjectnew("AID") = Dgv_Permission.CurrentRow.Cells(3).Value.ToString
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/DeleteLogInAcc", jsonToSendnew)
                     If responseDictnew.ContainsKey("message") Then

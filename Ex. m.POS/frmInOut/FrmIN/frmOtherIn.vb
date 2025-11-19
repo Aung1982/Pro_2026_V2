@@ -141,8 +141,6 @@ Public Class frmOtherIn
                     jsonObjectnew("RegAcNo") = RegAcNo
                     jsonObjectnew("RegKey") = RegKey
 
-
-
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerIn", jsonToSendnew)
                     If responseDictnew.ContainsKey("message") Then

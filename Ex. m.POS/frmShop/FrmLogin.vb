@@ -181,7 +181,7 @@ Public Class FrmLogin
 
                     jsonObjectnew("AID") = dt.Rows(0).Item("AID").ToString()
                     jsonObjectnew("txtUName") = txtUName.Text
-
+                    jsonObjectnew("RegAcNo") = RegAcNo
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
                     If responseDictnew.ContainsKey("std") Then

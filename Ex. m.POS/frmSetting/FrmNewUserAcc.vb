@@ -21,7 +21,7 @@ Public Class FrmNewUserAcc
                 txtName.Text = ""
                 txtPwd.Text = ""
                 AID.Text = ""
-                UC_UsrAcc.U.loadAccount() 'Offline User အတွက်သာလိုအပ်သည်
+                UC_UsrAcc.loadAccount() 'Offline User အတွက်သာလိုအပ်သည်
                 If AID.Text <> "" Then
                     Me.Close()
                 End If

@@ -138,7 +138,7 @@ Partial Class UCItemSetPrice
         'DataGridViewTextBoxColumn15
         '
         Me.DataGridViewTextBoxColumn15.Frozen = True
-        Me.DataGridViewTextBoxColumn15.HeaderText = "ဆိုင်/ဆိုင်ခွဲ"
+        Me.DataGridViewTextBoxColumn15.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
         Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
         Me.DataGridViewTextBoxColumn15.Width = 120
@@ -155,7 +155,7 @@ Partial Class UCItemSetPrice
         '
         Me.DataGridViewTextBoxColumn8.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
         Me.DataGridViewTextBoxColumn8.Frozen = True
-        Me.DataGridViewTextBoxColumn8.HeaderText = "အမျိုးအမည်"
+        Me.DataGridViewTextBoxColumn8.HeaderText = "အမည်"
         Me.DataGridViewTextBoxColumn8.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
         Me.DataGridViewTextBoxColumn8.Width = 160

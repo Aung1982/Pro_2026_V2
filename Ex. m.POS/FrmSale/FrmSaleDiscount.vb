@@ -63,7 +63,7 @@
                 If UCSale.CustID <> 0 Then
                     UC_Sale.CustSale()
                 Else
-                    MsgBox("ဝယ်သူအမည် ရွေးချယ်ပါ။")
+                    MsgBox("Select Customer!")
                 End If
                 Me.Close()
             Case Keys.Enter
@@ -134,7 +134,7 @@
                 If UCSale.CustID <> 0 Then
                     UC_Sale.CustSale()
                 Else
-                    MsgBox("ဝယ်သူအမည် ရွေးချယ်ပါ။")
+                    MsgBox("Select Customer!")
                 End If
                 Me.Close()
             Case Keys.Enter

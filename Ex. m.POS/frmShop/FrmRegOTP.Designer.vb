@@ -41,7 +41,7 @@ Partial Class FrmRegOTP
         Me.Label4.ForeColor = System.Drawing.Color.Blue
         Me.Label4.Location = New System.Drawing.Point(258, 52)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(87, 22)
+        Me.Label4.Size = New System.Drawing.Size(76, 22)
         Me.Label4.TabIndex = 3215
         Me.Label4.Text = "09961238123"
         '
@@ -58,7 +58,9 @@ Partial Class FrmRegOTP
         '
         'btnOtpSend
         '
-        Me.btnOtpSend.BackColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.btnOtpSend.BackColor = System.Drawing.Color.White
+        Me.btnOtpSend.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.btnOtpSend.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOtpSend.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnOtpSend.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnOtpSend.ForeColor = System.Drawing.Color.White
