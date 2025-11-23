@@ -1,6 +1,7 @@
 ﻿Imports System.Data.Entity.Migrations
 Imports System.Data.SqlClient
 Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmSupplierOutPaidByVr
 
@@ -106,9 +107,9 @@ Public Class FrmSupplierOutPaidByVr
             Dim ds As New DataSet
             ds = New DataSet()
             Dim sLite As String = "Select  AID,CName,PhNo,Address From TblCProfile Where  AID = '" & aid & "'"
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(sLite, con_off)
-                da.Fill(ds, "A")
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(sLite, con_off)
+            da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 Rtn(0) = ds.Tables("A").Rows(0).Item("PhNo").ToString
                 Rtn(1) = ds.Tables("A").Rows(0).Item("Address").ToString
@@ -146,7 +147,20 @@ Public Class FrmSupplierOutPaidByVr
                     .txtSDt.Text = DGVVr.CurrentRow.Cells(1).Value
                     .CAID.Text = CAID_
                     'Dim Name_ As String = GetID_to_String("Select Top(1) SName from TblSProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
-                    Dim Name_ As String = GetDataFromApi("http://" & ApiUrl & "/api/Cash/SupplierEditByVr_Name/" & DbName & "/" & RegKey & "/" & CAID_)
+                    Dim Name_ As String = "" ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/SupplierEditByVr_Name/" & DbName & "/" & RegKey & "/" & CAID_)
+
+                    Dim jsonObject As New JObject()
+                    jsonObject("RegKey") = RegKey
+                    jsonObject("CAID_") = CAID_.ToString
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim api As ApiResult = PostJsonToApi_DT("Cash/SupplierEditByVr_Name_2", jsonToSend)
+                    If api.Success Then
+                        Name_ = api.val_1
+                    Else
+                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        Exit Sub
+                    End If
+
                     If Name_ <> "" Then
                         .txtCName.Text = Name_
                     Else
@@ -284,10 +298,8 @@ Public Class FrmSupplierOutPaidByVr
     Public Sub PaidByVoucher(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer, ByVal findtype As String)
         Try
             Me.Cursor = Cursors.WaitCursor
-            Dim dt As DataTable
+            'Dim dt As DataTable
 
-            'Dim CSign As String = "'' as CSign,"
-            'Dim Price_ As String = "S.Price"
             Dim Currency As String = ""
             If Std_Currency <> "" Then
                 'CSign = "CASE WHEN MAX(S.FPrice) > 0 THEN N'" & Std_Currency & "' ELSE 'Ks' END as CSign,"
@@ -298,11 +310,33 @@ Public Class FrmSupplierOutPaidByVr
                 Currency = "Nothing"
                 DGVVr.Columns(8).Visible = False
             End If
-            Dim stde As String = ConvertandSplit(sdt)
-            Dim etde As String = ConvertandSplit(edt)
 
-            'Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchersupplier/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & ID & "/" & stde & "/" & etde & "/" & findtype & "/" & Currency)
+            Dim dt_s As DateTime = DateTime.Parse(sdt)
+            Dim stde As String = dt_s.ToString("yyyy-MM-dd")
+
+            Dim dt_e As DateTime = DateTime.Parse(edt)
+            Dim etde As String = dt_e.ToString("yyyy-MM-dd")
+
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchersupplier/" & DbName & "/" & RegKey & "/" & LoginStore.Replace("/", "^") & "/" & ID & "/" & stde & "/" & etde & "/" & findtype.Replace("/", "^") & "/" & Currency)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Currency") = Currency
+            jsonObject("LoginStore") = LoginStore
+            jsonObject("CID") = ID.ToString
+            jsonObject("sdt") = stde
+            jsonObject("edt") = etde
+            jsonObject("findString") = findtype
+
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchersupplier_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             'Dim A1 As String = "(Select Top(1) D.IDate from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As IDate,"
             'Dim A2 As String = "(Select Top(1) D.Store from TblPurchase As D where D.VNo = S.VNo and D.SID = S.SID) As Store,"

@@ -142,7 +142,7 @@ Partial Class UC_PDraft
         Me.DGV_AllList.RowHeadersWidth = 51
         Me.DGV_AllList.RowTemplate.Height = 28
         Me.DGV_AllList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGV_AllList.Size = New System.Drawing.Size(564, 508)
+        Me.DGV_AllList.Size = New System.Drawing.Size(564, 514)
         Me.DGV_AllList.TabIndex = 3275
         '
         'DataGridViewTextBoxColumn1
@@ -285,7 +285,7 @@ Partial Class UC_PDraft
         Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.Panel3.Location = New System.Drawing.Point(565, 3)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(1, 510)
+        Me.Panel3.Size = New System.Drawing.Size(1, 516)
         Me.Panel3.TabIndex = 3413
         '
         'Button1
@@ -327,9 +327,9 @@ Partial Class UC_PDraft
         Me.cboSearchType.ForeColor = System.Drawing.Color.Black
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"ခဏသိမ်း / Preorder", "အော်ဒါကောက်", "ခဏသိမ်း ကုန်ပစ္စည်းစာရင်း", "အော်ဒါ ကုန်ပစ္စည်းစာရင်း"})
-        Me.cboSearchType.Location = New System.Drawing.Point(3, 64)
+        Me.cboSearchType.Location = New System.Drawing.Point(2, 58)
         Me.cboSearchType.Name = "cboSearchType"
-        Me.cboSearchType.Size = New System.Drawing.Size(287, 34)
+        Me.cboSearchType.Size = New System.Drawing.Size(214, 34)
         Me.cboSearchType.TabIndex = 3481
         '
         'Label3
@@ -361,9 +361,9 @@ Partial Class UC_PDraft
         Me.pnlOverAll.Controls.Add(Me.Panel3)
         Me.pnlOverAll.Controls.Add(Me.DGVStock)
         Me.pnlOverAll.Controls.Add(Me.DGV_AllList)
-        Me.pnlOverAll.Location = New System.Drawing.Point(0, 101)
+        Me.pnlOverAll.Location = New System.Drawing.Point(0, 96)
         Me.pnlOverAll.Name = "pnlOverAll"
-        Me.pnlOverAll.Size = New System.Drawing.Size(1092, 510)
+        Me.pnlOverAll.Size = New System.Drawing.Size(1092, 516)
         Me.pnlOverAll.TabIndex = 3483
         '
         'MenuStrip1
@@ -422,7 +422,7 @@ Partial Class UC_PDraft
         Me.DetailsDgv.RowHeadersWidth = 51
         Me.DetailsDgv.RowTemplate.Height = 28
         Me.DetailsDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DetailsDgv.Size = New System.Drawing.Size(519, 375)
+        Me.DetailsDgv.Size = New System.Drawing.Size(519, 381)
         Me.DetailsDgv.TabIndex = 3396
         '
         'ID
@@ -555,7 +555,7 @@ Partial Class UC_PDraft
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 62
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(564, 510)
+        Me.DGVStock.Size = New System.Drawing.Size(564, 516)
         Me.DGVStock.TabIndex = 3473
         '
         'DataGridViewTextBoxColumn17

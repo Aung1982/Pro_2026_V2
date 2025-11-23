@@ -114,9 +114,10 @@ Partial Class UCReportAccount
         '
         'Button1
         '
+        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button1.BackColor = System.Drawing.Color.LightGray
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.Location = New System.Drawing.Point(3, 78)
+        Me.Button1.Location = New System.Drawing.Point(26, 64)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(95, 32)
         Me.Button1.TabIndex = 0
@@ -125,8 +126,9 @@ Partial Class UCReportAccount
         '
         'Button2
         '
+        Me.Button2.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.Location = New System.Drawing.Point(98, 78)
+        Me.Button2.Location = New System.Drawing.Point(121, 64)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(95, 32)
         Me.Button2.TabIndex = 1
@@ -135,8 +137,9 @@ Partial Class UCReportAccount
         '
         'Button3
         '
+        Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.Location = New System.Drawing.Point(193, 78)
+        Me.Button3.Location = New System.Drawing.Point(216, 64)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(97, 32)
         Me.Button3.TabIndex = 2
@@ -145,8 +148,9 @@ Partial Class UCReportAccount
         '
         'Button4
         '
+        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.Location = New System.Drawing.Point(293, 78)
+        Me.Button4.Location = New System.Drawing.Point(316, 64)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(95, 32)
         Me.Button4.TabIndex = 3
@@ -183,7 +187,7 @@ Partial Class UCReportAccount
         Me.DgvTri.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvTri.EnableHeadersVisualStyles = False
         Me.DgvTri.GridColor = System.Drawing.Color.White
-        Me.DgvTri.Location = New System.Drawing.Point(23, 114)
+        Me.DgvTri.Location = New System.Drawing.Point(23, 98)
         Me.DgvTri.Name = "DgvTri"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -196,7 +200,7 @@ Partial Class UCReportAccount
         Me.DgvTri.RowHeadersVisible = False
         Me.DgvTri.RowHeadersWidth = 51
         Me.DgvTri.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvTri.Size = New System.Drawing.Size(628, 495)
+        Me.DgvTri.Size = New System.Drawing.Size(628, 515)
         Me.DgvTri.TabIndex = 3532
         '
         'DataGridViewTextBoxColumn1
@@ -249,7 +253,7 @@ Partial Class UCReportAccount
         '
         'pnlTriPs
         '
-        Me.pnlTriPs.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlTriPs.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.pnlTriPs.Controls.Add(Me.cboYearTo)
         Me.pnlTriPs.Controls.Add(Me.Label2)
         Me.pnlTriPs.Controls.Add(Me.cboMonth)
@@ -258,7 +262,7 @@ Partial Class UCReportAccount
         Me.pnlTriPs.Controls.Add(Me.cboYear)
         Me.pnlTriPs.Controls.Add(Me.CboSearch)
         Me.pnlTriPs.Controls.Add(Me.cboStore)
-        Me.pnlTriPs.Location = New System.Drawing.Point(415, 62)
+        Me.pnlTriPs.Location = New System.Drawing.Point(415, 49)
         Me.pnlTriPs.Name = "pnlTriPs"
         Me.pnlTriPs.Size = New System.Drawing.Size(675, 48)
         Me.pnlTriPs.TabIndex = 3534
@@ -352,7 +356,7 @@ Partial Class UCReportAccount
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(763, 33)
+        Me.Label1.Location = New System.Drawing.Point(758, 19)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(13, 21)
         Me.Label1.TabIndex = 3537
@@ -388,7 +392,7 @@ Partial Class UCReportAccount
         Me.DgvDetails.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvDetails.EnableHeadersVisualStyles = False
         Me.DgvDetails.GridColor = System.Drawing.Color.White
-        Me.DgvDetails.Location = New System.Drawing.Point(671, 114)
+        Me.DgvDetails.Location = New System.Drawing.Point(671, 98)
         Me.DgvDetails.Name = "DgvDetails"
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -401,7 +405,7 @@ Partial Class UCReportAccount
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(418, 491)
+        Me.DgvDetails.Size = New System.Drawing.Size(418, 511)
         Me.DgvDetails.TabIndex = 3536
         '
         'Column2
@@ -459,7 +463,7 @@ Partial Class UCReportAccount
         Me.DgvPL.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvPL.EnableHeadersVisualStyles = False
         Me.DgvPL.GridColor = System.Drawing.Color.White
-        Me.DgvPL.Location = New System.Drawing.Point(24, 114)
+        Me.DgvPL.Location = New System.Drawing.Point(24, 98)
         Me.DgvPL.Name = "DgvPL"
         DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -472,7 +476,7 @@ Partial Class UCReportAccount
         Me.DgvPL.RowHeadersVisible = False
         Me.DgvPL.RowHeadersWidth = 51
         Me.DgvPL.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvPL.Size = New System.Drawing.Size(628, 495)
+        Me.DgvPL.Size = New System.Drawing.Size(628, 515)
         Me.DgvPL.TabIndex = 3538
         '
         'DataGridViewTextBoxColumn7
@@ -528,7 +532,7 @@ Partial Class UCReportAccount
         Me.DgvBS.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvBS.EnableHeadersVisualStyles = False
         Me.DgvBS.GridColor = System.Drawing.Color.White
-        Me.DgvBS.Location = New System.Drawing.Point(60, 119)
+        Me.DgvBS.Location = New System.Drawing.Point(60, 98)
         Me.DgvBS.Name = "DgvBS"
         DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle18.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -541,7 +545,7 @@ Partial Class UCReportAccount
         Me.DgvBS.RowHeadersVisible = False
         Me.DgvBS.RowHeadersWidth = 51
         Me.DgvBS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvBS.Size = New System.Drawing.Size(963, 490)
+        Me.DgvBS.Size = New System.Drawing.Size(963, 510)
         Me.DgvBS.TabIndex = 3539
         Me.DgvBS.Visible = False
         '
@@ -626,7 +630,7 @@ Partial Class UCReportAccount
         Me.DgvCF.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvCF.EnableHeadersVisualStyles = False
         Me.DgvCF.GridColor = System.Drawing.Color.White
-        Me.DgvCF.Location = New System.Drawing.Point(166, 114)
+        Me.DgvCF.Location = New System.Drawing.Point(166, 98)
         Me.DgvCF.Name = "DgvCF"
         DataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -639,7 +643,7 @@ Partial Class UCReportAccount
         Me.DgvCF.RowHeadersVisible = False
         Me.DgvCF.RowHeadersWidth = 51
         Me.DgvCF.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvCF.Size = New System.Drawing.Size(802, 495)
+        Me.DgvCF.Size = New System.Drawing.Size(802, 515)
         Me.DgvCF.TabIndex = 3542
         '
         'DataGridViewTextBoxColumn13
@@ -736,13 +740,14 @@ Partial Class UCReportAccount
         '
         'pnlCF
         '
+        Me.pnlCF.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.pnlCF.Controls.Add(Me.PictureBox1)
         Me.pnlCF.Controls.Add(Me.cboMonthTo_CF)
         Me.pnlCF.Controls.Add(Me.cboYearTo_CF)
         Me.pnlCF.Controls.Add(Me.Label3)
         Me.pnlCF.Controls.Add(Me.cboMonth_CF)
         Me.pnlCF.Controls.Add(Me.cboYear_CF)
-        Me.pnlCF.Location = New System.Drawing.Point(665, 61)
+        Me.pnlCF.Location = New System.Drawing.Point(665, 48)
         Me.pnlCF.Name = "pnlCF"
         Me.pnlCF.Size = New System.Drawing.Size(424, 49)
         Me.pnlCF.TabIndex = 3551
@@ -798,7 +803,7 @@ Partial Class UCReportAccount
         Me.lblCf.AutoSize = True
         Me.lblCf.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCf.ForeColor = System.Drawing.SystemColors.GrayText
-        Me.lblCf.Location = New System.Drawing.Point(418, 38)
+        Me.lblCf.Location = New System.Drawing.Point(413, 24)
         Me.lblCf.Name = "lblCf"
         Me.lblCf.Size = New System.Drawing.Size(286, 21)
         Me.lblCf.TabIndex = 3552

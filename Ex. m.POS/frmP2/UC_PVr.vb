@@ -41,7 +41,7 @@ Public Class UC_PVr
 
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
-            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value)
+            Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value)
             'Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/SRtn_RtnQty_Purchase/" & DbName & "/" & Vno & "/" & RegKey)
             If SaleQty > RQty Then
                 'Dgv_All.Visible = False
@@ -443,16 +443,25 @@ Public Class UC_PVr
     Public Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String, ByVal pQty As String)
         Try
             Dim imei_ As String = ""
-            Dim dt As DataTable
-            Dim Vno As String = ConvertandSplit(lblVrNo.Text)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & DbName & "/" & RegKey & "/" & bar_ & "/" & S_ & "/" & Vno)
+            'Dim dt As DataTable
+            'Dim Vno As String = lblVrNo.Text.Replace("/", "^")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & DbName & "/" & RegKey & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & Vno)
             'Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "' and VNo = N'" & lblVrNo.Text & "' and isReturn = '0'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(qy, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            'If dt.Rows().Count > 0 Then
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VNo") = lblVrNo.Text
+            jsonObject("bar_") = bar_
+            jsonObject("S_") = S_
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/ImeiClick_Return_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j = 0 To dt.Rows.Count - 1
                     If dt.Rows(j).Item("IMEI").ToString <> "" Then
@@ -673,18 +682,35 @@ Public Class UC_PVr
     'dt = ds.Tables("E")
 
     Private Sub FindVrNo()
-        'Dim dt1 As String = txtSDate.Text
-        'Dim dt2 As String = txtEDate.Text
+
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
-        Dim dt As DataTable
+        'Dim dt As DataTable
         Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd") ' dt1.Replace("/", "^")
         Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd") 'dt2.Replace("/", "^")
-
-        Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", ConvertandSplit(VrNo))
+        Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/FindVrNo/" & DbName & "/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte & "/" & Std_CurrencyParam)
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/FindVrNo/" & DbName & "/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte & "/" & Std_CurrencyParam)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("Store") = Store
+        jsonObject("VrNo") = vrNoParam
+        jsonObject("cboCustomer") = customerParam
+        jsonObject("dts") = dts
+        jsonObject("dte") = dte
+        jsonObject("Std_Currency") = Std_CurrencyParam
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Purchase/FindVrNo_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
         With DgvVr
             .Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -846,10 +872,27 @@ Public Class UC_PVr
     'da.Fill(ds, "E")
     Public Function GetRefund(ByVal v1 As String) As Boolean
         Try
-            Dim dt As DataTable
-            Dim Vno As String = ConvertandSplit(v1)
+            'Dim dt As DataTable
+
             Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/GetRefund/" & DbName & "/" & Vno & "/" & RegKey & "/" & Std_CurrencyParam & "/" & is_ImeiUsed & "/" & is_PurchaseFocUsed)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/GetRefund/" & DbName & "/" & Vno & "/" & RegKey & "/" & Std_CurrencyParam & "/" & is_ImeiUsed & "/" & is_PurchaseFocUsed)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = v1
+            jsonObject("Std_Currency") = Std_CurrencyParam
+            jsonObject("is_ImeiUsed") = is_ImeiUsed
+            jsonObject("is_PurchaseFocUsed") = is_PurchaseFocUsed
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/GetRefund_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Return False
+            End If
+
             With Dgv_Refund
                 .EditMode = DataGridViewEditMode.EditProgrammatically
                 .DataSource = Nothing
@@ -1006,7 +1049,7 @@ Public Class UC_PVr
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
-            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value
+            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
             'Dim PPriceUpd_Off As String = ""
 
@@ -1042,7 +1085,22 @@ Public Class UC_PVr
                         Dim K_Bcode As String = .Cells(8).Value
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-                                Dim g As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & DbName & "/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim g As String = "" ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & DbName & "/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+
+                                Dim jsonObject As New JObject()
+                                jsonObject("RegKey") = RegKey
+                                jsonObject("K_Bcode") = K_Bcode
+                                jsonObject("VrNo") = VrNo
+                                jsonObject("cell23") = .Cells(23).Value.ToString
+                                Dim jsonToSend As String = jsonObject.ToString()
+                                Dim api As ApiResult = PostJsonToApi_DT("Purchase/sp_Purchase_Return_IMEI_PreCheck_2", jsonToSend)
+                                If api.Success Then
+                                    g = api.val_1
+                                Else
+                                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                                    Exit Sub
+                                End If
+
                                 If g <> "" Then
                                     MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
                                     Exit Sub
@@ -1058,10 +1116,28 @@ Public Class UC_PVr
 
             Dim ReFundAmt As Double = DefAmt
             If isCrdPurchase = 1 And b_SAID <> 0 Then ' API ရေးရန်
-                Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseMMkEditing3val/" & DbName & "/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
-                Dim OutAmt As Double = CashAmt(0)
-                Dim OutAmt_b As Double = CashAmt(1)
-                Dim Blc_AID As Integer = CInt(CashAmt(2))
+                'Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseMMkEditing3val/" & DbName & "/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
+
+                Dim OutAmt As Double = 0 'CashAmt(0)
+                Dim OutAmt_b As Double = 0 ' CashAmt(1)
+                Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("IDate") = IDate
+                jsonObject("VrNo") = VrNo
+                jsonObject("b_SAID") = b_SAID.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseMMkEditing3val_2", jsonToSend)
+                If api.Success Then
+                    OutAmt = ChangeNumber(api.val_1)
+                    OutAmt_b = ChangeNumber(api.val_2)
+                    Blc_AID = CInt(ChangeNumber(api.val_3))
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 Dim isPaidedBank As Integer = 0
                 If OutAmt_b > 0 Then isPaidedBank = 1
                 Dim Blc_Upd As Double = 0
@@ -1262,7 +1338,7 @@ Public Class UC_PVr
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
-            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value
+            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
             '---Pre Calculating
             If is_ImeiUsed Then
@@ -1293,7 +1369,21 @@ Public Class UC_PVr
 
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-                                Dim g As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & DbName & "/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim g As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & DbName & "/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim jsonObject As New JObject()
+                                jsonObject("RegKey") = RegKey
+                                jsonObject("K_Bcode") = K_Bcode
+                                jsonObject("VrNo") = VrNo
+                                jsonObject("cell23") = .Cells(23).Value.ToString
+                                Dim jsonToSend As String = jsonObject.ToString()
+                                Dim api As ApiResult = PostJsonToApi_DT("Purchase/sp_Purchase_Return_IMEI_PreCheck_2", jsonToSend)
+                                If api.Success Then
+                                    g = api.val_1
+                                Else
+                                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                                    Exit Sub
+                                End If
+
                                 If g <> "" Then
                                     MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
                                     Exit Sub
@@ -1311,9 +1401,25 @@ Public Class UC_PVr
             Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
             If isCrdPurchase = 1 And b_SAID <> 0 Then
                 If ExSq <> "" Then
-                    Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseCurrencyEditing3val/" & DbName & "/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
-                    Dim OutAmt As Double = CashAmt(0)
-                    Dim Blc_AID As Integer = CInt(CashAmt(2))
+                    'Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseCurrencyEditing3val/" & DbName & "/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
+                    Dim OutAmt As Double = 0 'CashAmt(0)
+                    Dim Blc_AID As Integer = 0 ' CInt(CashAmt(2))
+
+                    Dim jsonObject As New JObject()
+                    jsonObject("RegKey") = RegKey
+                    jsonObject("IDate") = IDate
+                    jsonObject("VrNo") = VrNo
+                    jsonObject("b_SAID") = b_SAID.ToString
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseCurrencyEditing3val_2", jsonToSend)
+                    If api.Success Then
+                        OutAmt = ChangeNumber(api.val_1)
+                        'OutAmt_b = ChangeNumber(api.val_2)
+                        Blc_AID = CInt(ChangeNumber(api.val_3))
+                    Else
+                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        Exit Sub
+                    End If
                     'အဝယ် currency bank ဖြင့် ဝယ်မရ
                     Dim Blc_Upd As Double = 0
                     Dim StrMsg As String = ""

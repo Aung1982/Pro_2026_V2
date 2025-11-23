@@ -34,8 +34,6 @@ Public Class FrmSupplierIn
         'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
         Dim dt As DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
-
-
         'da = New SqlDataAdapter(qy, conn)
         'da.Fill(ds, "E")
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -81,8 +79,21 @@ Public Class FrmSupplierIn
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtCashAccount.Text = LoginCashAccount
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
-        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            'Exit Sub
+        End If
+
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
         'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
@@ -210,8 +221,8 @@ Public Class FrmSupplierIn
     Private Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            Dim st As String = ConvertandSplit(GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
+            Dim st As String = (GetDoType())
+            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st.Replace("/", "^"))
             'Dim Sq_ As String = "Select bankName,InAmt,InAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
             '    "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
             'Dim da As SqlDataAdapter

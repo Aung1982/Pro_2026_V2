@@ -26,6 +26,7 @@ Partial Class UCSet_ULog
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -33,16 +34,18 @@ Partial Class UCSet_ULog
         Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DgvLog = New System.Windows.Forms.DataGridView()
+        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Position = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Dept = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtEDate = New System.Windows.Forms.DateTimePicker()
         Me.txtSDate = New System.Windows.Forms.DateTimePicker()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.cboSearchType = New System.Windows.Forms.ComboBox()
         Me.DgvTopup = New System.Windows.Forms.DataGridView()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.PicrSDate = New System.Windows.Forms.PictureBox()
-        Me.CboAction = New System.Windows.Forms.ComboBox()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn16 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.dUseAmt = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -51,12 +54,9 @@ Partial Class UCSet_ULog
         Me.DataGridViewTextBoxColumn19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn21 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn22 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Position = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Dept = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PicrSDate = New System.Windows.Forms.PictureBox()
+        Me.CboAction = New System.Windows.Forms.ComboBox()
         CType(Me.DgvLog, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvTopup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -97,7 +97,7 @@ Partial Class UCSet_ULog
         Me.DgvLog.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvLog.EnableHeadersVisualStyles = False
         Me.DgvLog.GridColor = System.Drawing.Color.White
-        Me.DgvLog.Location = New System.Drawing.Point(109, 206)
+        Me.DgvLog.Location = New System.Drawing.Point(0, 98)
         Me.DgvLog.Name = "DgvLog"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -113,12 +113,56 @@ Partial Class UCSet_ULog
         Me.DgvLog.Size = New System.Drawing.Size(983, 403)
         Me.DgvLog.TabIndex = 3345
         '
+        'ID
+        '
+        Me.ID.HeaderText = "စဉ်"
+        Me.ID.MinimumWidth = 6
+        Me.ID.Name = "ID"
+        Me.ID.Width = 50
+        '
+        'EmployeeID
+        '
+        Me.EmployeeID.HeaderText = "ရက်စွဲ"
+        Me.EmployeeID.MinimumWidth = 6
+        Me.EmployeeID.Name = "EmployeeID"
+        Me.EmployeeID.Width = 150
+        '
+        'EmployeeName
+        '
+        Me.EmployeeName.HeaderText = "အချိန်"
+        Me.EmployeeName.MinimumWidth = 6
+        Me.EmployeeName.Name = "EmployeeName"
+        Me.EmployeeName.Width = 120
+        '
+        'Position
+        '
+        Me.Position.HeaderText = "Action"
+        Me.Position.MinimumWidth = 6
+        Me.Position.Name = "Position"
+        Me.Position.Width = 200
+        '
+        'Dept
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        Me.Dept.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Dept.HeaderText = "အသုံးပြုသူ"
+        Me.Dept.MinimumWidth = 6
+        Me.Dept.Name = "Dept"
+        Me.Dept.Width = 150
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "မှတ်ချက်"
+        Me.Column4.MinimumWidth = 6
+        Me.Column4.Name = "Column4"
+        Me.Column4.Width = 428
+        '
         'txtEDate
         '
         Me.txtEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(898, 96)
+        Me.txtEDate.Location = New System.Drawing.Point(896, 60)
         Me.txtEDate.Name = "txtEDate"
         Me.txtEDate.Size = New System.Drawing.Size(110, 33)
         Me.txtEDate.TabIndex = 3350
@@ -128,7 +172,7 @@ Partial Class UCSet_ULog
         Me.txtSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(750, 96)
+        Me.txtSDate.Location = New System.Drawing.Point(748, 60)
         Me.txtSDate.Name = "txtSDate"
         Me.txtSDate.Size = New System.Drawing.Size(110, 33)
         Me.txtSDate.TabIndex = 3349
@@ -142,7 +186,7 @@ Partial Class UCSet_ULog
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(1047, 82)
+        Me.Button4.Location = New System.Drawing.Point(1042, 48)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(45, 45)
         Me.Button4.TabIndex = 3346
@@ -157,7 +201,7 @@ Partial Class UCSet_ULog
         Me.cboSearchType.ForeColor = System.Drawing.Color.Black
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"Server Fee", "မှတ်တမ်း"})
-        Me.cboSearchType.Location = New System.Drawing.Point(474, 96)
+        Me.cboSearchType.Location = New System.Drawing.Point(472, 59)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(97, 34)
         Me.cboSearchType.TabIndex = 3402
@@ -211,43 +255,6 @@ Partial Class UCSet_ULog
         Me.DgvTopup.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DgvTopup.Size = New System.Drawing.Size(469, 474)
         Me.DgvTopup.TabIndex = 3403
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Location = New System.Drawing.Point(862, 96)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox2.TabIndex = 3491
-        Me.PictureBox2.TabStop = False
-        '
-        'PicrSDate
-        '
-        Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
-        Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrSDate.Location = New System.Drawing.Point(1009, 96)
-        Me.PicrSDate.Name = "PicrSDate"
-        Me.PicrSDate.Size = New System.Drawing.Size(32, 32)
-        Me.PicrSDate.TabIndex = 3490
-        Me.PicrSDate.TabStop = False
-        '
-        'CboAction
-        '
-        Me.CboAction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.CboAction.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.CboAction.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.CboAction.BackColor = System.Drawing.Color.White
-        Me.CboAction.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.CboAction.ForeColor = System.Drawing.Color.Black
-        Me.CboAction.FormattingEnabled = True
-        Me.CboAction.Items.AddRange(New Object() {"Topup", "မှတ်တမ်း"})
-        Me.CboAction.Location = New System.Drawing.Point(575, 96)
-        Me.CboAction.Name = "CboAction"
-        Me.CboAction.Size = New System.Drawing.Size(173, 34)
-        Me.CboAction.TabIndex = 3493
         '
         'DataGridViewTextBoxColumn15
         '
@@ -311,49 +318,42 @@ Partial Class UCSet_ULog
         Me.DataGridViewTextBoxColumn22.Visible = False
         Me.DataGridViewTextBoxColumn22.Width = 125
         '
-        'ID
+        'PictureBox2
         '
-        Me.ID.HeaderText = "စဉ်"
-        Me.ID.MinimumWidth = 6
-        Me.ID.Name = "ID"
-        Me.ID.Width = 50
+        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Location = New System.Drawing.Point(860, 61)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox2.TabIndex = 3491
+        Me.PictureBox2.TabStop = False
         '
-        'EmployeeID
+        'PicrSDate
         '
-        Me.EmployeeID.HeaderText = "ရက်စွဲ"
-        Me.EmployeeID.MinimumWidth = 6
-        Me.EmployeeID.Name = "EmployeeID"
-        Me.EmployeeID.Width = 150
+        Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
+        Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PicrSDate.Location = New System.Drawing.Point(1007, 61)
+        Me.PicrSDate.Name = "PicrSDate"
+        Me.PicrSDate.Size = New System.Drawing.Size(32, 32)
+        Me.PicrSDate.TabIndex = 3490
+        Me.PicrSDate.TabStop = False
         '
-        'EmployeeName
+        'CboAction
         '
-        Me.EmployeeName.HeaderText = "အချိန်"
-        Me.EmployeeName.MinimumWidth = 6
-        Me.EmployeeName.Name = "EmployeeName"
-        Me.EmployeeName.Width = 120
-        '
-        'Position
-        '
-        Me.Position.HeaderText = "Action"
-        Me.Position.MinimumWidth = 6
-        Me.Position.Name = "Position"
-        Me.Position.Width = 200
-        '
-        'Dept
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        Me.Dept.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Dept.HeaderText = "အသုံးပြုသူ"
-        Me.Dept.MinimumWidth = 6
-        Me.Dept.Name = "Dept"
-        Me.Dept.Width = 150
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "မှတ်ချက်"
-        Me.Column4.MinimumWidth = 6
-        Me.Column4.Name = "Column4"
-        Me.Column4.Width = 428
+        Me.CboAction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.CboAction.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.CboAction.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.CboAction.BackColor = System.Drawing.Color.White
+        Me.CboAction.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.CboAction.ForeColor = System.Drawing.Color.Black
+        Me.CboAction.FormattingEnabled = True
+        Me.CboAction.Items.AddRange(New Object() {"Topup", "မှတ်တမ်း"})
+        Me.CboAction.Location = New System.Drawing.Point(573, 59)
+        Me.CboAction.Name = "CboAction"
+        Me.CboAction.Size = New System.Drawing.Size(173, 34)
+        Me.CboAction.TabIndex = 3493
         '
         'UCSet_ULog
         '

@@ -124,18 +124,27 @@ Public Class FrmAddCAccount
             '            Dim ds As New DataSet
             '            ds = New DataSet()
             '            Dim da As SqlDataAdapter
-
-
             '            Dim Optmz As String = "SELECT S.Account,D.InAmt_b AS bAmt,D.AID AS AID,ISNULL(convert(varchar,IDate,103),'') AS IDate
             'FROM TblCA_Account AS S OUTER APPLY (SELECT TOP (1) InAmt_b,AID,IDate  FROM TblBalance AS D   WHERE D.rKey = S.rKey 
             '      AND D.bankName = S.Account AND D.Abt = N'Cash Account Opening' AND D.CashAccount = N'" & ca & "'  ORDER BY D.AID DESC) D
             'WHERE S.rKey = '" & RegKey & "' AND S.isBank = 1  AND S.CA_AID = (SELECT TOP(1) AID FROM TblCashAccount    WHERE rKey = '" & RegKey & "' AND CashAccount = N'" & ca & "');"
-
             '            da = New SqlDataAdapter(Optmz, conn)
             '            da.Fill(ds, "A")
-            Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_BankAmount/" & DbName & "/" & RegKey & "/" & ca)
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_BankAmount/" & DbName & "/" & RegKey & "/" & ca.Replace("/", "^"))
 
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("ca") = ca
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_BankAmount_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -182,9 +191,21 @@ Public Class FrmAddCAccount
             'da = New SqlDataAdapter(sq, conn)
             'da.Fill(ds, "A")
             'If ds.Tables("A").Rows().Count > 0 Then
-            Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CashAmount/" & DbName & "/" & RegKey & "/" & ca)
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CashAmount/" & DbName & "/" & RegKey & "/" & ca.Replace("/", "^"))
 
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("ca") = ca
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_CashAmount_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 txtCash.Text = Tp(dt.Rows(0).Item("amt"))

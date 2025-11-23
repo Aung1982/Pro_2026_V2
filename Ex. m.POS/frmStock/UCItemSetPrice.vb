@@ -208,8 +208,25 @@ Public Class UCItemSetPrice
     'End Sub
     Public Sub ReportSellByDate(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
-            Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateSetPrice/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
+
+            'Dim dt As System.Data.DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateSetPrice/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginStore") = LoginStore
+            jsonObject("cboDoType") = cboDoType
+            jsonObject("CboBlcSerch") = CboSerch
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/ReportSellByDateSetPrice_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Dgv_Row.Rows.Clear()
                 For i As Integer = 0 To dt.Rows().Count - 1

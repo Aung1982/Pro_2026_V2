@@ -289,32 +289,35 @@ Partial Class UCCreditAll
         '
         'cboRptType
         '
+        Me.cboRptType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboRptType.BackColor = System.Drawing.Color.White
         Me.cboRptType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboRptType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboRptType.ForeColor = System.Drawing.Color.Black
         Me.cboRptType.FormattingEnabled = True
         Me.cboRptType.Items.AddRange(New Object() {"Customer", "Supplier", "Delivery", "Other"})
-        Me.cboRptType.Location = New System.Drawing.Point(3, 21)
+        Me.cboRptType.Location = New System.Drawing.Point(97, 61)
         Me.cboRptType.Name = "cboRptType"
         Me.cboRptType.Size = New System.Drawing.Size(183, 34)
         Me.cboRptType.TabIndex = 3493
         '
         'cboAllorByOne
         '
+        Me.cboAllorByOne.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboAllorByOne.BackColor = System.Drawing.Color.White
         Me.cboAllorByOne.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboAllorByOne.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAllorByOne.ForeColor = System.Drawing.Color.Black
         Me.cboAllorByOne.FormattingEnabled = True
         Me.cboAllorByOne.Items.AddRange(New Object() {"တစ်ဦးချင်း", "အားလုံး"})
-        Me.cboAllorByOne.Location = New System.Drawing.Point(192, 21)
+        Me.cboAllorByOne.Location = New System.Drawing.Point(283, 61)
         Me.cboAllorByOne.Name = "cboAllorByOne"
         Me.cboAllorByOne.Size = New System.Drawing.Size(121, 34)
         Me.cboAllorByOne.TabIndex = 3494
         '
         'cboSearchType
         '
+        Me.cboSearchType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboSearchType.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboSearchType.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboSearchType.BackColor = System.Drawing.Color.White
@@ -323,16 +326,17 @@ Partial Class UCCreditAll
         Me.cboSearchType.ForeColor = System.Drawing.Color.Black
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"", "အမည်", "ဖုန်းနံပါတ်", "လိပ်စာ", "မြို့အမည်"})
-        Me.cboSearchType.Location = New System.Drawing.Point(319, 21)
+        Me.cboSearchType.Location = New System.Drawing.Point(407, 61)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(109, 34)
         Me.cboSearchType.TabIndex = 3496
         '
         'txtFindBySelect
         '
+        Me.txtFindBySelect.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtFindBySelect.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtFindBySelect.ForeColor = System.Drawing.Color.Black
-        Me.txtFindBySelect.Location = New System.Drawing.Point(434, 21)
+        Me.txtFindBySelect.Location = New System.Drawing.Point(519, 62)
         Me.txtFindBySelect.Name = "txtFindBySelect"
         Me.txtFindBySelect.Size = New System.Drawing.Size(216, 33)
         Me.txtFindBySelect.TabIndex = 3497
@@ -342,7 +346,7 @@ Partial Class UCCreditAll
         Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox4.Location = New System.Drawing.Point(847, 21)
+        Me.PictureBox4.Location = New System.Drawing.Point(853, 63)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(32, 32)
         Me.PictureBox4.TabIndex = 3501
@@ -353,7 +357,7 @@ Partial Class UCCreditAll
         Me.PictureBox3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox3.Location = New System.Drawing.Point(999, 21)
+        Me.PictureBox3.Location = New System.Drawing.Point(1005, 63)
         Me.PictureBox3.Name = "PictureBox3"
         Me.PictureBox3.Size = New System.Drawing.Size(32, 32)
         Me.PictureBox3.TabIndex = 3500
@@ -364,7 +368,7 @@ Partial Class UCCreditAll
         Me.txtEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(883, 21)
+        Me.txtEDate.Location = New System.Drawing.Point(889, 62)
         Me.txtEDate.Name = "txtEDate"
         Me.txtEDate.Size = New System.Drawing.Size(115, 33)
         Me.txtEDate.TabIndex = 3499
@@ -374,7 +378,7 @@ Partial Class UCCreditAll
         Me.txtSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(732, 21)
+        Me.txtSDate.Location = New System.Drawing.Point(738, 62)
         Me.txtSDate.Name = "txtSDate"
         Me.txtSDate.Size = New System.Drawing.Size(115, 33)
         Me.txtSDate.TabIndex = 3498
@@ -388,7 +392,7 @@ Partial Class UCCreditAll
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(1037, 8)
+        Me.Button4.Location = New System.Drawing.Point(1043, 50)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(45, 45)
         Me.Button4.TabIndex = 3502
@@ -398,7 +402,7 @@ Partial Class UCCreditAll
         '
         Me.pnlAllSC.Controls.Add(Me.DataGridView1)
         Me.pnlAllSC.Controls.Add(Me.Label1)
-        Me.pnlAllSC.Location = New System.Drawing.Point(434, 60)
+        Me.pnlAllSC.Location = New System.Drawing.Point(434, 95)
         Me.pnlAllSC.Name = "pnlAllSC"
         Me.pnlAllSC.Size = New System.Drawing.Size(216, 428)
         Me.pnlAllSC.TabIndex = 3503
@@ -979,7 +983,7 @@ Partial Class UCCreditAll
         Me.DGVDueDate.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVDueDate.EnableHeadersVisualStyles = False
         Me.DGVDueDate.GridColor = System.Drawing.Color.White
-        Me.DGVDueDate.Location = New System.Drawing.Point(63, 106)
+        Me.DGVDueDate.Location = New System.Drawing.Point(63, 98)
         Me.DGVDueDate.Name = "DGVDueDate"
         DataGridViewCellStyle43.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle43.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))

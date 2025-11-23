@@ -284,8 +284,6 @@ Module Mod_WebApi
             Return Dt
         End Try
     End Function
-
-
     'Public Function UpdWebShop(ByVal SName As String, ByVal shop_category As String, ByVal ph As String, ByVal address As String, ByVal ty_id As Integer, ByVal twnsp_id As Integer, ByVal dv_id As Integer, ByVal sh_id As String, ByVal byt() As Byte) As Integer
     '    Dim params = New Dictionary(Of String, String)
     '    params.Add("name", SName)
@@ -324,20 +322,7 @@ Module Mod_WebApi
     '    End Try
     '    Return status
     'End Function
-    Public Function Api_DtTable(ByVal url As String) As DataTable
-        Try
-            ServicePointManager.Expect100Continue = True
-            ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
-            Dim tClient As WebClient = New WebClient
-            'tClient.DownloadDataAsync()
-            Dim Str = tClient.DownloadData(url)
-            Dim get_ As String = Encoding.UTF8.GetString(Str)
-            Dim dt As DataTable = CType(JsonConvert.DeserializeObject(get_, (GetType(DataTable))), DataTable)
-            Return dt
-        Catch ex As Exception
-            Return Nothing
-        End Try
-    End Function
+
     Public Function Api_TrueFalse(ByVal apiUrl As String) As Boolean
         Try
             Using client As New HttpClient()
@@ -533,6 +518,134 @@ Module Mod_WebApi
         Return result
     End Function
 
+    Public Function Api_DtTable(ByVal url As String) As DataTable
+        Try
+            ServicePointManager.Expect100Continue = True
+            ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
+            Dim tClient As WebClient = New WebClient
+            'tClient.DownloadDataAsync()
+            Dim Str = tClient.DownloadData(url)
+            Dim get_ As String = Encoding.UTF8.GetString(Str)
+            Dim dt As DataTable = CType(JsonConvert.DeserializeObject(get_, (GetType(DataTable))), DataTable)
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+
+
+    'Public Function PostJsonToApi_DT(subUrl As String, jsonString As String) As DataTable ' Dictionary(Of String, Object)
+    '    Dim dt As New DataTable()
+    '    Try
+    '        Using client As New HttpClient()
+    '            'client.BaseAddress = New Uri("http://localhost:5244/api/")
+    '            client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+    '            client.DefaultRequestHeaders.Accept.Clear()
+    '            client.DefaultRequestHeaders.Add("Accept", "application/json")
+    '            Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+    '            Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
+    '            Dim responseString As String = response.Content.ReadAsStringAsync().Result
+    '            If response.IsSuccessStatusCode Then
+    '                Dim clean As String = JsonConvert.DeserializeObject(Of String)(responseString)
+    '                dt = JsonConvert.DeserializeObject(Of DataTable)(clean)
+    '            Else
+    '                MsgBox("API Error " & CInt(response.StatusCode) & " - " & response.ReasonPhrase & vbCrLf & responseString)
+    '            End If
+    '        End Using
+    '    Catch ex As Exception
+    '        MsgBox("Error in PostJsonToApi: " & ex.Message)
+    '    End Try
+    '    Return dt
+    'End Function
+    Public Function PostJsonToApi_DT(subUrl As String, jsonString As String) As ApiResult
+        Dim result As New ApiResult()
+        result.Table = New DataTable()
+        result.Message = ""
+        result.Success = False
+        result.val_1 = ""
+        result.val_2 = ""
+        result.ErrorCode = 0
+        result.val_3 = ""
+        Try
+            Using client As New HttpClient()
+                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+                Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
+                Dim responseString As String = response.Content.ReadAsStringAsync().Result
+                If response.IsSuccessStatusCode Then
+                    ' DataTable JSON received
+                    Dim clean As String = JsonConvert.DeserializeObject(Of String)(responseString)
+                    result.Table = JsonConvert.DeserializeObject(Of DataTable)(clean)
+
+                    'Dim val = result.Table.Rows(0)(0)
+                    result.Message = "Success"
+                    result.Success = True
+                    result.ErrorCode = 0
+                    If result.Table.Rows.Count > 0 Then
+                        result.val_1 = result.Table.Rows(0)(0).ToString
+
+                        If result.Table.Columns.Count > 1 Then
+                            result.val_2 = result.Table.Rows(0)(1).ToString
+                        End If
+
+                        If result.Table.Columns.Count > 2 Then
+                            result.val_3 = result.Table.Rows(0)(2).ToString
+                        End If
+                    End If
+
+                Else
+                    result.Success = False
+                    result.Message = "API Error " & CInt(response.StatusCode)
+                    result.ErrorCode = CInt(response.StatusCode)
+                End If
+            End Using
+
+        Catch ex As Exception
+            result.Success = False
+            result.Message = "Exception: " & ex.Message
+            result.ErrorCode = -1
+        End Try
+
+        Return result
+    End Function
+
+
+    'Public Function PostJsonToApi_DT(subUrl As String, jsonString As String) As ApiResult
+    '    Dim result As New ApiResult()
+    '    result.Table = New DataTable()
+    '    result.Message = ""
+    '    result.Success = False
+
+    '    Try
+    '        Using client As New HttpClient()
+    '            client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+    '            client.DefaultRequestHeaders.Accept.Clear()
+    '            client.DefaultRequestHeaders.Add("Accept", "application/json")
+
+    '            Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+    '            Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
+    '            Dim responseString As String = response.Content.ReadAsStringAsync().Result
+
+    '            If response.IsSuccessStatusCode Then
+    '                Dim clean As String = JsonConvert.DeserializeObject(Of String)(responseString)
+    '                result.Table = JsonConvert.DeserializeObject(Of DataTable)(clean)
+    '                result.Success = True
+    '            Else
+    '                result.Message = "API Error " & CInt(response.StatusCode) & " - " & response.ReasonPhrase & vbCrLf & responseString
+    '                result.Success = False
+    '            End If
+    '        End Using
+    '    Catch ex As Exception
+    '        result.Message = "Error in PostJsonToApi_DT: " & ex.Message
+    '        result.Success = False
+    '    End Try
+
+    '    Return result
+    'End Function
+
     Public Function PostJsonToApi(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()
         Try
@@ -553,11 +666,10 @@ Module Mod_WebApi
                 End If
             End Using
         Catch ex As Exception
-            MsgBox("Error in PostJsonToApi: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
         Return result
     End Function
-
     '######
     Public Function PostToApiNoDb(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()
@@ -606,7 +718,6 @@ Module Mod_WebApi
         End Try
         Return result
     End Function
-
     '######
     Public Function PostJsonToGetDt(subUrl As String, jsonString As String) As DataTable
         Dim dt As New DataTable()
@@ -673,3 +784,14 @@ Module Mod_WebApi
         Return dict
     End Function
 End Module
+Public Class ApiResult
+    Public Property Table As DataTable       'Return DataTable
+    Public Property Message As String        'Return Message
+    Public Property Success As Boolean       'Return Boolean
+    Public Property val_1 As String         'Return Double
+    Public Property val_2 As String         'Return Integer
+    Public Property ErrorCode As Integer     'Return Error Code (optional)
+    Public Property Extra As Object          'Return Any Object
+    Public Property val_3 As String
+End Class
+

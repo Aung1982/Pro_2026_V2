@@ -30,6 +30,8 @@ Partial Class UCItemHistory
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -37,8 +39,6 @@ Partial Class UCItemHistory
         Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DgvHistory = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -54,6 +54,16 @@ Partial Class UCItemHistory
         Me.txtEDate = New System.Windows.Forms.DateTimePicker()
         Me.txtSDate = New System.Windows.Forms.DateTimePicker()
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn30 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridView3 = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -65,16 +75,6 @@ Partial Class UCItemHistory
         Me.PicrSDate = New System.Windows.Forms.PictureBox()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.DgvIMEI = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn30 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -121,7 +121,7 @@ Partial Class UCItemHistory
         Me.DgvHistory.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvHistory.EnableHeadersVisualStyles = False
         Me.DgvHistory.GridColor = System.Drawing.Color.White
-        Me.DgvHistory.Location = New System.Drawing.Point(2, 82)
+        Me.DgvHistory.Location = New System.Drawing.Point(2, 98)
         Me.DgvHistory.Name = "DgvHistory"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -185,26 +185,28 @@ Partial Class UCItemHistory
         '
         'cboType
         '
+        Me.cboType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboType.BackColor = System.Drawing.Color.White
         Me.cboType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboType.ForeColor = System.Drawing.Color.Black
         Me.cboType.FormattingEnabled = True
         Me.cboType.Items.AddRange(New Object() {"အရေအတွက်ညှိခြင်း", "ပစ္စည်းရာဇဝင်ကြည့်ရန်", "Conversion Record"})
-        Me.cboType.Location = New System.Drawing.Point(3, 44)
+        Me.cboType.Location = New System.Drawing.Point(9, 60)
         Me.cboType.Name = "cboType"
         Me.cboType.Size = New System.Drawing.Size(221, 34)
         Me.cboType.TabIndex = 3403
         '
         'cboStore
         '
+        Me.cboStore.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboStore.BackColor = System.Drawing.Color.White
         Me.cboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
         Me.cboStore.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
-        Me.cboStore.Location = New System.Drawing.Point(230, 44)
+        Me.cboStore.Location = New System.Drawing.Point(234, 60)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(150, 34)
         Me.cboStore.TabIndex = 3491
@@ -219,7 +221,7 @@ Partial Class UCItemHistory
         Me.CboSerch.ForeColor = System.Drawing.Color.Black
         Me.CboSerch.FormattingEnabled = True
         Me.CboSerch.Items.AddRange(New Object() {"Barcode", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
-        Me.CboSerch.Location = New System.Drawing.Point(538, 44)
+        Me.CboSerch.Location = New System.Drawing.Point(542, 60)
         Me.CboSerch.Name = "CboSerch"
         Me.CboSerch.Size = New System.Drawing.Size(212, 34)
         Me.CboSerch.TabIndex = 3490
@@ -233,7 +235,7 @@ Partial Class UCItemHistory
         Me.cboDoType.ForeColor = System.Drawing.Color.Black
         Me.cboDoType.FormattingEnabled = True
         Me.cboDoType.Items.AddRange(New Object() {"Barcode", "အမည်", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
-        Me.cboDoType.Location = New System.Drawing.Point(384, 44)
+        Me.cboDoType.Location = New System.Drawing.Point(388, 60)
         Me.cboDoType.Name = "cboDoType"
         Me.cboDoType.Size = New System.Drawing.Size(150, 34)
         Me.cboDoType.TabIndex = 3489
@@ -243,7 +245,7 @@ Partial Class UCItemHistory
         Me.txtEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(932, 46)
+        Me.txtEDate.Location = New System.Drawing.Point(932, 61)
         Me.txtEDate.Name = "txtEDate"
         Me.txtEDate.Size = New System.Drawing.Size(106, 33)
         Me.txtEDate.TabIndex = 3494
@@ -253,7 +255,7 @@ Partial Class UCItemHistory
         Me.txtSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(786, 46)
+        Me.txtSDate.Location = New System.Drawing.Point(790, 61)
         Me.txtSDate.Name = "txtSDate"
         Me.txtSDate.Size = New System.Drawing.Size(106, 33)
         Me.txtSDate.TabIndex = 3493
@@ -305,6 +307,79 @@ Partial Class UCItemHistory
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DataGridView2.Size = New System.Drawing.Size(1049, 327)
         Me.DataGridView2.TabIndex = 3497
+        '
+        'DataGridViewTextBoxColumn1
+        '
+        Me.DataGridViewTextBoxColumn1.HeaderText = "စဉ်"
+        Me.DataGridViewTextBoxColumn1.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
+        Me.DataGridViewTextBoxColumn1.Width = 50
+        '
+        'Column13
+        '
+        Me.Column13.HeaderText = "ရက်စွဲ"
+        Me.Column13.Name = "Column13"
+        Me.Column13.Width = 120
+        '
+        'Column14
+        '
+        Me.Column14.HeaderText = "အချိန်"
+        Me.Column14.Name = "Column14"
+        Me.Column14.Width = 80
+        '
+        'DataGridViewTextBoxColumn2
+        '
+        Me.DataGridViewTextBoxColumn2.HeaderText = "Barcode"
+        Me.DataGridViewTextBoxColumn2.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
+        Me.DataGridViewTextBoxColumn2.Width = 120
+        '
+        'DataGridViewTextBoxColumn3
+        '
+        Me.DataGridViewTextBoxColumn3.HeaderText = "အမည်"
+        Me.DataGridViewTextBoxColumn3.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
+        Me.DataGridViewTextBoxColumn3.Width = 150
+        '
+        'DataGridViewTextBoxColumn4
+        '
+        Me.DataGridViewTextBoxColumn4.HeaderText = "အမျိုးအစား"
+        Me.DataGridViewTextBoxColumn4.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
+        Me.DataGridViewTextBoxColumn4.Width = 120
+        '
+        'DataGridViewTextBoxColumn5
+        '
+        Me.DataGridViewTextBoxColumn5.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
+        Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
+        Me.DataGridViewTextBoxColumn5.Width = 90
+        '
+        'DataGridViewTextBoxColumn6
+        '
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        Me.DataGridViewTextBoxColumn6.DefaultCellStyle = DataGridViewCellStyle7
+        Me.DataGridViewTextBoxColumn6.HeaderText = "ဆိုင်ရှိ အရေအတွက်"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        Me.DataGridViewTextBoxColumn6.Width = 130
+        '
+        'DataGridViewTextBoxColumn30
+        '
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black
+        Me.DataGridViewTextBoxColumn30.DefaultCellStyle = DataGridViewCellStyle8
+        Me.DataGridViewTextBoxColumn30.HeaderText = "ပြင်သည့် အရေအတွက်"
+        Me.DataGridViewTextBoxColumn30.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn30.Name = "DataGridViewTextBoxColumn30"
+        Me.DataGridViewTextBoxColumn30.Width = 140
+        '
+        'DataGridViewTextBoxColumn7
+        '
+        Me.DataGridViewTextBoxColumn7.HeaderText = "Unit"
+        Me.DataGridViewTextBoxColumn7.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
+        Me.DataGridViewTextBoxColumn7.Width = 60
         '
         'DataGridView3
         '
@@ -400,7 +475,7 @@ Partial Class UCItemHistory
         Me.PicrEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrEDate.Location = New System.Drawing.Point(899, 46)
+        Me.PicrEDate.Location = New System.Drawing.Point(899, 62)
         Me.PicrEDate.Name = "PicrEDate"
         Me.PicrEDate.Size = New System.Drawing.Size(32, 32)
         Me.PicrEDate.TabIndex = 3496
@@ -411,7 +486,7 @@ Partial Class UCItemHistory
         Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PicrSDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrSDate.Location = New System.Drawing.Point(753, 46)
+        Me.PicrSDate.Location = New System.Drawing.Point(757, 62)
         Me.PicrSDate.Name = "PicrSDate"
         Me.PicrSDate.Size = New System.Drawing.Size(32, 32)
         Me.PicrSDate.TabIndex = 3495
@@ -426,7 +501,7 @@ Partial Class UCItemHistory
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(1044, 38)
+        Me.Button4.Location = New System.Drawing.Point(1044, 49)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(45, 45)
         Me.Button4.TabIndex = 3492
@@ -479,79 +554,6 @@ Partial Class UCItemHistory
         Me.DgvIMEI.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DgvIMEI.Size = New System.Drawing.Size(1003, 260)
         Me.DgvIMEI.TabIndex = 3501
-        '
-        'DataGridViewTextBoxColumn1
-        '
-        Me.DataGridViewTextBoxColumn1.HeaderText = "စဉ်"
-        Me.DataGridViewTextBoxColumn1.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
-        Me.DataGridViewTextBoxColumn1.Width = 50
-        '
-        'Column13
-        '
-        Me.Column13.HeaderText = "ရက်စွဲ"
-        Me.Column13.Name = "Column13"
-        Me.Column13.Width = 120
-        '
-        'Column14
-        '
-        Me.Column14.HeaderText = "အချိန်"
-        Me.Column14.Name = "Column14"
-        Me.Column14.Width = 80
-        '
-        'DataGridViewTextBoxColumn2
-        '
-        Me.DataGridViewTextBoxColumn2.HeaderText = "Barcode"
-        Me.DataGridViewTextBoxColumn2.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        Me.DataGridViewTextBoxColumn2.Width = 120
-        '
-        'DataGridViewTextBoxColumn3
-        '
-        Me.DataGridViewTextBoxColumn3.HeaderText = "အမည်"
-        Me.DataGridViewTextBoxColumn3.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Width = 150
-        '
-        'DataGridViewTextBoxColumn4
-        '
-        Me.DataGridViewTextBoxColumn4.HeaderText = "အမျိုးအစား"
-        Me.DataGridViewTextBoxColumn4.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
-        Me.DataGridViewTextBoxColumn4.Width = 120
-        '
-        'DataGridViewTextBoxColumn5
-        '
-        Me.DataGridViewTextBoxColumn5.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
-        Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
-        Me.DataGridViewTextBoxColumn5.Width = 90
-        '
-        'DataGridViewTextBoxColumn6
-        '
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        Me.DataGridViewTextBoxColumn6.DefaultCellStyle = DataGridViewCellStyle7
-        Me.DataGridViewTextBoxColumn6.HeaderText = "ဆိုင်ရှိ အရေအတွက်"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        Me.DataGridViewTextBoxColumn6.Width = 130
-        '
-        'DataGridViewTextBoxColumn30
-        '
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black
-        Me.DataGridViewTextBoxColumn30.DefaultCellStyle = DataGridViewCellStyle8
-        Me.DataGridViewTextBoxColumn30.HeaderText = "ပြင်သည့် အရေအတွက်"
-        Me.DataGridViewTextBoxColumn30.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn30.Name = "DataGridViewTextBoxColumn30"
-        Me.DataGridViewTextBoxColumn30.Width = 140
-        '
-        'DataGridViewTextBoxColumn7
-        '
-        Me.DataGridViewTextBoxColumn7.HeaderText = "Unit"
-        Me.DataGridViewTextBoxColumn7.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
-        Me.DataGridViewTextBoxColumn7.Width = 60
         '
         'DataGridViewTextBoxColumn12
         '

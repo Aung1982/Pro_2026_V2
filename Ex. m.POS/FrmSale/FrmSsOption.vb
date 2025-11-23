@@ -1,4 +1,5 @@
 ﻿Imports System.Drawing.Printing
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmSsOption
     Public Shared SetBank As Boolean
@@ -313,7 +314,18 @@ Public Class FrmSsOption
                     '                gPPrice = GetString_to_Double("SELECT CASE  WHEN SUM(Qty) = 0 THEN 0  ELSE SUM(Price * Qty) / SUM(Qty)  END AS AvgPricen  FROM (" &
                     '"SELECT TOP 50 Qty,Price  FROM TblPurchase WHERE rKey = '" & RegKey & "' AND Store = N'" & .Item("Store").ToString & "' AND Price > 0 AND Barcode = N'" &
                     '.Item("BCode").ToString & "' ORDER BY AID DESC) AS Sub")
-                    gPPrice = GetDataFromApi("http://" & ApiUrl & "/api/Sale/GetP_Price_For_Conversion/" & DbName & "/" & .Item("BCode").ToString & "/" & .Item("Store").ToString & "/" & RegKey)
+                    gPPrice = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Sale/GetP_Price_For_Conversion/" & DbName & "/" & .Item("BCode").ToString & "/" & .Item("Store").ToString & "/" & RegKey)
+
+                    Dim jsonObject As New JObject()
+                    jsonObject("rKey") = RegKey
+                    jsonObject("BCode") = .Item("BCode").ToString
+                    jsonObject("Store") = .Item("Store").ToString
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    'Dim dt As DataTable
+                    Dim api As ApiResult = PostJsonToApi_DT("Sale/GetP_Price_For_Conversion_2", jsonToSend)
+                    If api.Success Then
+                        gPPrice = ChangeNumber(api.val_1)
+                    End If
                 End If
 
                 'If Intr_Condi = True  Then

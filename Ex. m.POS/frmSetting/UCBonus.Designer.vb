@@ -33,7 +33,7 @@ Partial Class UCBonus
         Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button1.Enabled = False
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.Location = New System.Drawing.Point(289, 92)
+        Me.Button1.Location = New System.Drawing.Point(289, 106)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(480, 35)
         Me.Button1.TabIndex = 3301
@@ -45,16 +45,16 @@ Partial Class UCBonus
         Me.Panel2.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel2.Location = New System.Drawing.Point(19, 134)
+        Me.Panel2.Location = New System.Drawing.Point(19, 147)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(1055, 443)
+        Me.Panel2.Size = New System.Drawing.Size(1055, 453)
         Me.Panel2.TabIndex = 3300
         '
         'lblShopName
         '
         Me.lblShopName.AutoSize = True
         Me.lblShopName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblShopName.Location = New System.Drawing.Point(3, 36)
+        Me.lblShopName.Location = New System.Drawing.Point(3, 54)
         Me.lblShopName.Name = "lblShopName"
         Me.lblShopName.Size = New System.Drawing.Size(73, 33)
         Me.lblShopName.TabIndex = 3299
@@ -65,7 +65,7 @@ Partial Class UCBonus
         Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Panel1.Location = New System.Drawing.Point(2, 86)
+        Me.Panel1.Location = New System.Drawing.Point(2, 98)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(1089, 1)
         Me.Panel1.TabIndex = 3298

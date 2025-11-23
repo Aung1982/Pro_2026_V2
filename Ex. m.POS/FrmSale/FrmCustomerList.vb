@@ -142,8 +142,22 @@ Public Class FrmCustomerList
                 '                        " From TblCProfile As S Where CName = N'" &
                 '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
                 'da.Fill(ds, "E")
+                'Dim dt As DataTable
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Customer/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & RegKey)
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("Cname") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Customer/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString & "/" & RegKey)
+                Dim api As ApiResult = PostJsonToApi_DT("Sale/Edit_Profile_Customer_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     CName_ = dt.Rows(0).Item("CName").ToString

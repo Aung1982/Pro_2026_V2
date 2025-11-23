@@ -84,7 +84,7 @@ Partial Class UCGenrealLedger
         Me.DgvRow.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRow.EnableHeadersVisualStyles = False
         Me.DgvRow.GridColor = System.Drawing.Color.White
-        Me.DgvRow.Location = New System.Drawing.Point(3, 100)
+        Me.DgvRow.Location = New System.Drawing.Point(3, 98)
         Me.DgvRow.Name = "DgvRow"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -97,7 +97,7 @@ Partial Class UCGenrealLedger
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvRow.Size = New System.Drawing.Size(703, 509)
+        Me.DgvRow.Size = New System.Drawing.Size(703, 511)
         Me.DgvRow.TabIndex = 3530
         '
         'DataGridViewTextBoxColumn6
@@ -137,7 +137,7 @@ Partial Class UCGenrealLedger
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(663, 54)
+        Me.PictureBox4.Location = New System.Drawing.Point(663, 52)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(43, 43)
         Me.PictureBox4.TabIndex = 3533
@@ -193,7 +193,7 @@ Partial Class UCGenrealLedger
         Me.DgvDetails.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvDetails.EnableHeadersVisualStyles = False
         Me.DgvDetails.GridColor = System.Drawing.Color.White
-        Me.DgvDetails.Location = New System.Drawing.Point(712, 100)
+        Me.DgvDetails.Location = New System.Drawing.Point(712, 98)
         Me.DgvDetails.Name = "DgvDetails"
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -206,7 +206,7 @@ Partial Class UCGenrealLedger
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(377, 509)
+        Me.DgvDetails.Size = New System.Drawing.Size(377, 511)
         Me.DgvDetails.TabIndex = 3534
         '
         'DataGridViewTextBoxColumn1
@@ -233,7 +233,7 @@ Partial Class UCGenrealLedger
         Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(713, 76)
+        Me.Label1.Location = New System.Drawing.Point(713, 74)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(44, 21)
         Me.Label1.TabIndex = 3535
@@ -244,7 +244,7 @@ Partial Class UCGenrealLedger
         Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(552, 76)
+        Me.Label2.Location = New System.Drawing.Point(552, 74)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(90, 21)
         Me.Label2.TabIndex = 3537
@@ -258,7 +258,7 @@ Partial Class UCGenrealLedger
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(233, 58)
+        Me.cboStore.Location = New System.Drawing.Point(233, 61)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(112, 34)
         Me.cboStore.TabIndex = 3538

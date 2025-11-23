@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SQLite
 Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCItemHistory
     Dim U As UCItemHistory
@@ -191,25 +192,25 @@ Public Class UCItemHistory
         Dgv_RptStkAdj.Visible = False
         'Dgv_Rpt.Visible = True
 
-        Dgv_RptStkAdj.Location = New Point(1, 82)
-        Dgv_RptStkAdj.Width = 1091
-        Dgv_RptStkAdj.Height = 530
+        Dgv_RptStkAdj.Location = New Point(1, 98)
+        Dgv_RptStkAdj.Width = 1092
+        Dgv_RptStkAdj.Height = 511
 
-        Dgv_history.Location = New Point(1, 82)
-        Dgv_history.Width = 1091
-        Dgv_history.Height = 530
+        Dgv_history.Location = New Point(1, 98)
+        Dgv_history.Width = 1092
+        Dgv_history.Height = 511
 
         'Dgv_Rpt.Location = New Point(1, 82)
         'Dgv_Rpt.Width = 1091
         'Dgv_Rpt.Height = 530
 
-        Dgv_Conv.Location = New Point(1, 82)
-        Dgv_Conv.Width = 1091
-        Dgv_Conv.Height = 530
+        Dgv_Conv.Location = New Point(1, 98)
+        Dgv_Conv.Width = 1092
+        Dgv_Conv.Height = 511
 
-        Dgv_IMEI.Location = New Point(1, 82)
-        Dgv_IMEI.Width = 1091
-        Dgv_IMEI.Height = 530
+        Dgv_IMEI.Location = New Point(1, 98)
+        Dgv_IMEI.Width = 1092
+        Dgv_IMEI.Height = 511
     End Sub
     Private Sub cboType_DropDownClosed(sender As Object, e As EventArgs) Handles cboType.DropDownClosed
         txtSDate.Visible = True
@@ -422,15 +423,28 @@ Public Class UCItemHistory
             'TblConversionCreate (IDate,ITime,CBarcode,CStore,Barcode,Store,Qty,Price,cQty,rKey
 
             Dim store As String = If(String.IsNullOrWhiteSpace(cboStore.Text), "NULL", cboStore.Text)
-            'Dim dts As String = txtSDate.Text.Replace("/", "^")
-            'Dim dte As String = txtEDate.Text.Replace("/", "^")
             Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
-            Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/RptConv/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & store)
-            BuildTreeGrid(dt)
+            'Dim dt As System.Data.DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/RptConv/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & store)
 
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("StartDate") = dts
+            jsonObject("EndDate") = dte
+            jsonObject("Store") = store
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/RptConv_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
+            BuildTreeGrid(dt)
             Dgv_Conv.DefaultCellStyle.WrapMode = DataGridViewTriState.True
             Dgv_Conv.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             '    End If
@@ -845,8 +859,23 @@ Public Class UCItemHistory
         Try
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
-            Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/IMEI_History/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
+            'Dim dt As System.Data.DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/IMEI_History/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Store") = st_
+            jsonObject("Barcode") = bc_
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/IMEI_History_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             Dgv_IMEI.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -898,12 +927,23 @@ Public Class UCItemHistory
             Dim OutQty As Double = 0
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
-            Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockHistory/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Qy, conn)
-            'da.Fill(ds, "E")
+            'Dim dt As System.Data.DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockHistory/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Store") = st_
+            jsonObject("Barcode") = bc_
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/StockHistory_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_history
                 .Rows.Clear()
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -931,7 +971,21 @@ Public Class UCItemHistory
                     '                                         bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
                     'Dim rQty As Double = GetString_to_Double(stQy)
 
-                    Dim rQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Stock/StockHistoryGetQty/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
+                    Dim rQty As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Stock/StockHistoryGetQty/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
+
+                    Dim jsonObj As New JObject()
+                    jsonObj("RegKey") = RegKey
+                    jsonObj("Store") = st_
+                    jsonObj("Barcode") = bc_
+                    Dim jsonSend As String = jsonObj.ToString()
+                    Dim ai As ApiResult = PostJsonToApi_DT("Stock/StockHistoryGetQty_2", jsonSend)
+                    If ai.Success Then
+                        rQty = ChangeNumber(api.val_1)
+                    Else
+                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        'Exit Sub
+                    End If
+
                     Dgv_history.Rows.Add()
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(2).Value = "ဆိုင်လက်ကျန်"
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Value = rQty
@@ -1166,10 +1220,25 @@ Public Class UCItemHistory
             Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
-            'Dim dts As String = txtSDate.Text.ToString("yyyy-MM-dd")
-            'Dim dte As String = txtEDate.Text.Replace("/", "^")
-            Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdjHistory/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & cboDoType.Text & "/" & CboSerch.Text)
+            'Dim dt As System.Data.DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdjHistory/" & DbName & "/" & RegKey & "/" & dts & "/" & dte & "/" & cboDoType.Text.Replace("/", "^") & "/" & CboSerch.Text.Replace("/", "^"))
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("dts") = dts
+            jsonObject("dte") = dte
+            jsonObject("cboDoType") = cboDoType.Text
+            jsonObject("CboBlcSerch") = CboSerch.Text
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/SearchStkAdjHistory_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_RptStkAdj
                 .DataSource = Nothing
                 'If ds.Tables("E").Rows().Count > 0 Then

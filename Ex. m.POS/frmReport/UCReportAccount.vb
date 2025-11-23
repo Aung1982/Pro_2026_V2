@@ -1,4 +1,5 @@
 ﻿Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCReportAccount
     Dim U As UCReportAccount
@@ -282,6 +283,7 @@ Public Class UCReportAccount
         Me.Cursor = Cursors.WaitCursor
         Try
             isMonthly = False
+            DgvDetails.DataSource = Nothing
             Dgv_BS.Rows.Clear()
             Dgv_Tri.Rows.Clear()
             DgvTri.Rows.Clear()
@@ -296,10 +298,28 @@ Public Class UCReportAccount
                         Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
                         Dim curDate As String = Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
                         Dim st = "All"
-                        If (cboStore.Text <> "") Then st = cboStore.Text
-                        Dim stDate As String = ConvertandSplit(stMonth)
-                        Dim edDate As String = ConvertandSplit(curDate)
-                        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getLedger_SP_dt/" & DbName & "/" & CboSearch.Text & "/" & st & "/" & RegKey & "/" & 0 & "/" & stDate & "/" & edDate)
+                        If (cboStore.Text <> "") Then st = cboStore.Text.Replace("/", "^")
+                        Dim stDate As String = stMonth.Replace("/", "-")
+                        Dim edDate As String = curDate.Replace("/", "-")
+                        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getLedger_SP_dt/" & DbName & "/" & CboSearch.Text & "/" & st & "/" & RegKey & "/" & 0 & "/" & stDate & "/" & edDate)
+
+                        Dim jsonObject As New JObject()
+                        jsonObject("RegKey") = RegKey
+                        jsonObject("cboDate") = CboSearch.Text
+                        jsonObject("cboStore") = st
+                        jsonObject("isLedger") = 0
+                        jsonObject("txtSDate") = stDate
+                        jsonObject("txtEDate") = edDate
+                        Dim jsonToSend As String = jsonObject.ToString()
+                        Dim dt As DataTable
+                        Dim api As ApiResult = PostJsonToApi_DT("Cash/getLedger_SP_dt_2", jsonToSend)
+                        If api.Success Then
+                            dt = api.Table
+                        Else
+                            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                            Exit Sub
+                        End If
+
                         'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stMonth, curDate, 0)
                         If dt.Rows().Count > 0 Then
                             For i As Integer = 0 To dt.Rows().Count - 1
@@ -370,11 +390,28 @@ Public Class UCReportAccount
                         'Dim dt As DataTable = ds.Tables("E")
                         'If dt.Rows().Count > 0 Then
 
-                        Dim StMMonth As String = ConvertandSplit(stMth_m.ToString("yyyy-MM-dd"))
-                        Dim EdMMonth As String = ConvertandSplit(edMth_m.ToString("yyyy-MM-dd"))
+                        Dim StMMonth As String = stMth_m.ToString("yyyy-MM-dd")
+                        Dim EdMMonth As String = edMth_m.ToString("yyyy-MM-dd")
                         Dim st As String = "Nothing"
                         If cboStore.Text <> "" Then st = cboStore.Text
-                        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/PictureBox4_Click/" & DbName & "/" & st & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
+                        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/PictureBox4_Click/" & DbName & "/" & st & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
+
+                        Dim jsonObject As New JObject()
+                        jsonObject("RegKey") = RegKey
+                        jsonObject("cboStore") = st
+                        jsonObject("stMth_m") = StMMonth
+                        jsonObject("edMth_m") = EdMMonth
+                        jsonObject("stMonth") = stMonth
+                        Dim jsonToSend As String = jsonObject.ToString()
+                        Dim dt As DataTable
+                        Dim api As ApiResult = PostJsonToApi_DT("RptPro/PictureBox4_Click_2", jsonToSend)
+                        If api.Success Then
+                            dt = api.Table
+                        Else
+                            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                            Exit Sub
+                        End If
+
                         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                             For i As Integer = 0 To dt.Rows().Count - 1
                                 With dt.Rows(i)
@@ -644,13 +681,30 @@ Public Class UCReportAccount
         '    End Select
         Try
             Me.Cursor = Cursors.WaitCursor
-            Dim dt As DataTable
+            'Dim dt As DataTable
             Dim Sto As String = "Nothing"
             If (cboStore.Text <> "") Then Sto = cboStore.Text
-            Dim StMMonth As String = ConvertandSplit(stMonth.ToString("yyyy-MM-dd"))
+            Dim StMMonth As String = stMonth.ToString("yyyy-MM-dd")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/DetailClick/" & DbName & "/" & Sto & "/" & cName.Replace("/", "^") & "/" & RegKey & "/" &
+            '                 StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString.Replace("/", "^"))
 
-            curDate = ConvertandSplit(curDate)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/DetailClick/" & DbName & "/" & Sto & "/" & cName & "/" & RegKey & "/" & StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboStore") = Sto
+            jsonObject("cName") = cName
+            jsonObject("stMonth") = StMMonth
+            jsonObject("curDate") = curDate
+            jsonObject("title") = Dgv_Tri.CurrentRow.Cells(0).Value.ToString
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/DetailClick_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DgvDetails
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -823,12 +877,28 @@ Public Class UCReportAccount
         'da.Fill(ds, "E")
         'Dim dt As DataTable = ds.Tables("E")
 
-        Dim St_Mth As String = ConvertandSplit(stMth_m.ToString("yyyy-MM-dd"))
-        Dim Ed_Mth As String = ConvertandSplit(edMth_m.ToString("yyyy-MM-dd"))
-
+        Dim St_Mth As String = stMth_m.ToString("yyyy-MM-dd")
+        Dim Ed_Mth As String = edMth_m.ToString("yyyy-MM-dd")
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ProfitLoss/" & DbName & "/" & st & "/" & RegKey & "/" & St_Mth & "/" & Ed_Mth & "/" & stMonth)
+        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ProfitLoss/" & DbName & "/" & st & "/" & RegKey & "/" & St_Mth & "/" & Ed_Mth & "/" & stMonth)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("cboStore") = st
+        jsonObject("stMth_m") = St_Mth
+        jsonObject("edMth_m") = Ed_Mth
+        jsonObject("stMonth") = stMonth
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("RptPro/ProfitLoss_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)
@@ -901,8 +971,8 @@ Public Class UCReportAccount
     End Sub
     Private Sub BalanceSheet()
         Me.Cursor = Cursors.WaitCursor
-        Try
-            dt_right.Rows.Clear()
+        'Try
+        dt_right.Rows.Clear()
             dt_left.Rows.Clear()
             Dgv_BS.Rows.Clear()
             'Dim dt As DataTable = sp_BalanceSheetGet_dt()
@@ -921,9 +991,9 @@ Public Class UCReportAccount
                 Rpt_Print_Label = "Balance Sheet"
                 Rpt_Print_Dgv = Dgv_BS
             End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
+        'Catch ex As Exception
+        '    MsgBox(ex.Message)
+        'End Try
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadAll_BS()
@@ -1111,20 +1181,32 @@ Public Class UCReportAccount
         '        Dim Sq_ As String = "Select " & r & "CONVERT(VARCHAR,IDate, 103) as IDate,'' as VNo,ISNULL(SUM(" & p_ & " * Qty),0) as Amt  from TblSale Where  rKey = '" &
         '            RegKey & "' and isFOC = 0 AND isReturn = 0" & dt & st & " Group By IDate"
         '        ShowDetails(Sq_)
-
-
         'End Select
-
-
         Try
             Me.Cursor = Cursors.WaitCursor
-            Dim dt As DataTable
+            'Dim dt As DataTable
             Dim Sto As String = "Nothing"
             If (cboStore.Text <> "") Then Sto = cboStore.Text
+            Dim ST_month As String = stMonth.ToString("yyyy-MM-dd")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/DetailClick_PL/" & DbName & "/" & Sto & "/" & cName.Replace("/", "^") & "/" & RegKey & "/" & ST_month & "/" & curDate)
 
-            Dim ST_month As String = ConvertandSplit(stMonth.ToString("yyyy-MM-dd"))
-            curDate = ConvertandSplit(curDate)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/DetailClick_PL/" & DbName & "/" & Sto & "/" & cName & "/" & RegKey & "/" & ST_month & "/" & curDate)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboStore") = Sto
+            jsonObject("cboGpType") = cboGpType.Text
+            jsonObject("cName") = cName
+            jsonObject("stMonth") = ST_month
+            jsonObject("curDate") = curDate
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/DetailClick_PL_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DgvDetails
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1185,8 +1267,24 @@ Public Class UCReportAccount
             dt_right.Rows.Clear()
             dt_left.Rows.Clear()
             Dgv_BS.Rows.Clear()
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/Cal_CashFlow/" & DbName & "/" & RegKey & "/" & y_ & "/" & m & "/" & To_y & "/" & To_m)
-            'Dim dt As DataTable = sp_getCashFlow_dt(y_, m, To_y, To_m) 'sp_getCashFlow
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/Cal_CashFlow/" & DbName & "/" & RegKey & "/" & y_ & "/" & m & "/" & To_y & "/" & To_m)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("yr") = y_
+            jsonObject("mth") = m
+            jsonObject("toYr") = To_y
+            jsonObject("toMth") = To_m
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/Cal_CashFlow_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)

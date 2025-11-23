@@ -38,7 +38,6 @@ Partial Class UCSet_Printer
         Me.OpenFileDialog2 = New System.Windows.Forms.OpenFileDialog()
         Me.cboWeb = New System.Windows.Forms.ComboBox()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.grpDatabase = New System.Windows.Forms.GroupBox()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
@@ -64,7 +63,6 @@ Partial Class UCSet_Printer
         CType(Me.PicA4, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox4.SuspendLayout()
         CType(Me.PicA5, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpDatabase.SuspendLayout()
         Me.GroupBox5.SuspendLayout()
         CType(Me.PicSlip, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -171,7 +169,7 @@ Partial Class UCSet_Printer
         '
         Me.GroupBox3.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.GroupBox3.Controls.Add(Me.PicA4)
-        Me.GroupBox3.Location = New System.Drawing.Point(300, 108)
+        Me.GroupBox3.Location = New System.Drawing.Point(300, 92)
         Me.GroupBox3.Name = "GroupBox3"
         Me.GroupBox3.Size = New System.Drawing.Size(780, 172)
         Me.GroupBox3.TabIndex = 3303
@@ -196,7 +194,7 @@ Partial Class UCSet_Printer
         '
         Me.GroupBox4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.GroupBox4.Controls.Add(Me.PicA5)
-        Me.GroupBox4.Location = New System.Drawing.Point(300, 307)
+        Me.GroupBox4.Location = New System.Drawing.Point(300, 291)
         Me.GroupBox4.Name = "GroupBox4"
         Me.GroupBox4.Size = New System.Drawing.Size(550, 165)
         Me.GroupBox4.TabIndex = 3304
@@ -224,7 +222,7 @@ Partial Class UCSet_Printer
         Me.cboWeb.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboWeb.FormattingEnabled = True
         Me.cboWeb.Items.AddRange(New Object() {"default", "Firefox", "Chrome"})
-        Me.cboWeb.Location = New System.Drawing.Point(98, 100)
+        Me.cboWeb.Location = New System.Drawing.Point(98, 98)
         Me.cboWeb.Name = "cboWeb"
         Me.cboWeb.Size = New System.Drawing.Size(185, 34)
         Me.cboWeb.TabIndex = 3306
@@ -235,23 +233,11 @@ Partial Class UCSet_Printer
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(9, 103)
+        Me.Label2.Location = New System.Drawing.Point(9, 102)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(79, 26)
         Me.Label2.TabIndex = 3307
         Me.Label2.Text = "IE Browser"
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.h2
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(1055, 0)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(37, 37)
-        Me.PictureBox2.TabIndex = 3392
-        Me.PictureBox2.TabStop = False
         '
         'grpDatabase
         '
@@ -346,7 +332,7 @@ Partial Class UCSet_Printer
         Me.GroupBox5.Controls.Add(Me.radSlipL)
         Me.GroupBox5.Controls.Add(Me.Label5)
         Me.GroupBox5.Controls.Add(Me.PicSlip)
-        Me.GroupBox5.Location = New System.Drawing.Point(866, 308)
+        Me.GroupBox5.Location = New System.Drawing.Point(866, 292)
         Me.GroupBox5.Name = "GroupBox5"
         Me.GroupBox5.Size = New System.Drawing.Size(210, 164)
         Me.GroupBox5.TabIndex = 3396
@@ -487,7 +473,6 @@ Partial Class UCSet_Printer
         Me.Controls.Add(Me.GroupBox5)
         Me.Controls.Add(Me.chkOffUpd)
         Me.Controls.Add(Me.grpDatabase)
-        Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.cboWeb)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.GroupBox4)
@@ -504,7 +489,6 @@ Partial Class UCSet_Printer
         CType(Me.PicA4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox4.ResumeLayout(False)
         CType(Me.PicA5, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.grpDatabase.ResumeLayout(False)
         Me.GroupBox5.ResumeLayout(False)
         Me.GroupBox5.PerformLayout()
@@ -529,7 +513,6 @@ Partial Class UCSet_Printer
     Friend WithEvents OpenFileDialog2 As OpenFileDialog
     Friend WithEvents cboWeb As ComboBox
     Friend WithEvents Label2 As Label
-    Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents grpDatabase As GroupBox
     Friend WithEvents Button1 As Button
     Friend WithEvents btnWeb As Button

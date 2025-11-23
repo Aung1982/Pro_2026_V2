@@ -1,5 +1,4 @@
-﻿
-Imports System.Data.SQLite
+﻿Imports System.Data.SQLite
 Imports System.IO.Ports
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
@@ -194,15 +193,15 @@ Public Class UCSale
         Dim StNameClmW As Integer = SDgv.Columns(2).Width - 1
 
         txtStName.Width = StNameClmW
-        txtQty.Location = New Point(txtStName.Location.X + StNameClmW + 1, 131)
-        cboExpDate.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 131)
+        txtQty.Location = New Point(txtStName.Location.X + StNameClmW + 1, 147)
+        cboExpDate.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 147)
         If is_ExpiredUsed = True Or is_ImeiUsed = True Then
-            cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, 131)
+            cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, 147)
         Else
-            cboSlaeType.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 131)
+            cboSlaeType.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 147)
         End If
-        tx_Price.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, 131)
-        txtItDiscount.Location = New Point(tx_Price.Location.X + tx_Price.Width + 1, 131)
+        tx_Price.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, 147)
+        txtItDiscount.Location = New Point(tx_Price.Location.X + tx_Price.Width + 1, 147)
 
         'DoOther = False
         DgvEdit = False
@@ -749,9 +748,24 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 da.Fill(ds, "A")
                 dt = ds.Tables("A")
             Else
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed & "/" & RegKey)
-                'client.BaseAddress = New Uri("http://localhost:5244/api/")
-                'dt = Api_DtTable("http://localhost:5244/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed)
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed & "/" & RegKey)
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("BCode") = txtBarCode.Text
+                jsonObject("LoginStore") = LoginStore
+                jsonObject("is_ExpiredUsed") = is_ExpiredUsed
+                jsonObject("is_ImeiUsed") = is_ImeiUsed
+                Dim jsonToSend As String = jsonObject.ToString()
+                'Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Sale/BarCode_KeyDown_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
             End If
             dt_TSUPrice.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1112,7 +1126,22 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 da.Fill(dsExp, "A")
                 dt = dsExp.Tables("A")
             Else
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select_ForPack/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select_ForPack/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
+                jsonObject("LoginStore") = LoginStore
+                Dim jsonToSend As String = jsonObject.ToString()
+                'Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Sale/Exp_Select_ForPackt_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 With FrmSalePacking
@@ -1188,7 +1217,21 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             da.Fill(dsExp, "A")
             dt = dsExp.Tables("A")
         Else
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
+            'Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/Exp_Select_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
         End If
 
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1201,30 +1244,30 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                       New DataColumn("Qty", GetType(Double)),
                       New DataColumn("uSaleUnit", GetType(String)),
                        New DataColumn("sUName", GetType(String))
-                       })
+})
             End If
             'Empty Dt Add
             Dim R1 As DataRow = tmpDt_ExpDt.NewRow
-                tmpDt_ExpDt.Rows.InsertAt(R1, 0)
-                'End
-                For k As Integer = 0 To dt.Rows.Count - 1
-                    Dim R As DataRow = tmpDt_ExpDt.NewRow
-                    R("ExpDate") = dt.Rows(k).Item("ExpDate")
-                    R("Qty") = dt.Rows(k).Item("Qty")
-                    Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
-                    R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
-                    R("sUName") = dt.Rows(k).Item("sUName").ToString
-                    tmpDt_ExpDt.Rows.InsertAt(R, 0)
-                Next
+            tmpDt_ExpDt.Rows.InsertAt(R1, 0)
+            'End
+            For k As Integer = 0 To dt.Rows.Count - 1
+                Dim R As DataRow = tmpDt_ExpDt.NewRow
+                R("ExpDate") = dt.Rows(k).Item("ExpDate")
+                R("Qty") = dt.Rows(k).Item("Qty")
+                Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
+                R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
+                R("sUName") = dt.Rows(k).Item("sUName").ToString
+                tmpDt_ExpDt.Rows.InsertAt(R, 0)
+            Next
 
-                If tmpDt_ExpDt.Rows.Count > 0 Then
-                    cboExpDate.DataSource = tmpDt_ExpDt
-                    cboExpDate.DisplayMember = "ExpDate"
-                    cboExpDate.SelectedIndex = 0
-                    cboExpDate.DroppedDown = True
-                End If
-            Else
-                cboExpDate.Enabled = False
+            If tmpDt_ExpDt.Rows.Count > 0 Then
+                cboExpDate.DataSource = tmpDt_ExpDt
+                cboExpDate.DisplayMember = "ExpDate"
+                cboExpDate.SelectedIndex = 0
+                cboExpDate.DroppedDown = True
+            End If
+        Else
+            cboExpDate.Enabled = False
         End If
         '    End If
     End Sub
@@ -1253,7 +1296,20 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 da.Fill(dsExp, "A")
                 dt = dsExp.Tables("A")
             Else
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Imei_Select/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Imei_Select/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
+                jsonObject("LoginStore") = LoginStore
+                Dim jsonToSend As String = jsonObject.ToString()
+                'Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Sale/Imei_Select_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
             End If
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1795,7 +1851,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
 
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
-        jsonObjectnew("LoginDate") = LoginDate.ToString("MM/dd/yyyy")
+        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("Rmk") = Rmk
         jsonObjectnew("is_Consigment") = is_Consigment
@@ -2236,8 +2292,21 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         '    For j As Integer = 0 To ds.Tables("E").Rows().Count - 1
         '        With ds.Tables("E").Rows(j)
 
+        'Dim dt As DataTable
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallSaveDraft/" & DbName & "/" & val & "/" & RegKey)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("VrNo") = val
+        Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallSaveDraft/" & DbName & "/" & val & "/" & RegKey)
+        Dim api As ApiResult = PostJsonToApi_DT("Sale/CallSaveDraft_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
 
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For j As Integer = 0 To dt.Rows().Count - 1
@@ -2290,9 +2359,22 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Try
             If i_Std = 1 Then
                 'Dim a As String = "Select Top(1) StartNum,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblStore  Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
-                Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Sale/GetVrNo/" & DbName & "/" & RegKey & "/" & LoginStore)
-                StVr = ChangeNumber(get2(0)) + 1
-                LoginDate = get2(1)
+                'Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Sale/GetVrNo/" & DbName & "/" & RegKey & "/" & LoginStore)
+
+                Dim g1 As Integer = 0
+                Dim g2 As String = Today.ToString("yyyy-MM-dd")
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("LoginStore") = LoginStore
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim api As ApiResult = PostJsonToApi_DT("Sale/GetVrNo_2", jsonToSend)
+                If api.Success Then
+                    g1 = ChangeNumber(api.val_1)
+                    g2 = api.val_2
+                End If
+
+                StVr = g1 + 1 ' ChangeNumber(get2(0)) + 1
+                LoginDate = g2 ' get2(1)
             Else
                 StVr = GetString_to_ID_off("Select StartNum From  TblStore  Where  Store = '" & LoginStore & "' LIMIT 1") + 1
                 Pre_ = "off."
@@ -2484,6 +2566,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 txtClrs_2()
                 tx_Price.Text = "0"
                 tx_Total.Text = "0"
+                lbl_Qty.Text = "0"
                 txtoPrice.Text = "0"
                 txtQty.Text = "0"
                 txtGTotal.Text = "0"
@@ -3392,7 +3475,7 @@ AA:         Dim qy As String = " AID > '0'"
                 End If
             End With
         Next
-
+        lbl_Qty.Text = Tp(Sale_tQty)
         Sale_NetTotal_ = (Sale_SubTotal_ + Sale_Tax_) - (Sale_Dis_)
         tx_Total.Text = Tp(Sale_NetTotal_)
         SendDisplay(Sale_NetTotal_, Sale_tQty)
@@ -3533,7 +3616,8 @@ AA:         Dim qy As String = " AID > '0'"
             MsgBox("Select Store!")
             Exit Sub
         End If
-        If is_StockQtyNoSale = False Then
+
+        If is_StockQtyNoSale = False And StCatg <> "Services" Then
             If StkQty < pQty Then
                 MsgBox("အရေအတွက် မလုံလောက်ပါ - လက်ကျန် (" & StkQty & " " & pUnit & ")")
                 Exit Sub

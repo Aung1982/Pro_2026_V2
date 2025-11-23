@@ -4,6 +4,7 @@ Imports System.IO
 Imports System.Drawing.Printing
 Imports Seagull.BarTender.Print
 Imports System.Runtime.InteropServices
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmBarcodePrint
     Private JfyPtr As Double = 0
@@ -512,8 +513,24 @@ Public Class FrmBarcodePrint
     Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
+
+                'Dim dt As DataTable
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/BarcodePrint_KeyDown/" & DbName & "/" & txtBarcode.Text.Replace("/", "^") & "/" & RegKey & "/" & LoginStore.Replace("/", "^"))
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("txtBarcode") = txtBarcode.Text
+                jsonObject("LoginStore") = LoginStore
+                Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/BarcodePrint_KeyDown/" & DbName & "/" & txtBarcode.Text & "/" & RegKey & "/" & LoginStore)
+                Dim api As ApiResult = PostJsonToApi_DT("Purchase/BarcodePrint_KeyDown_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     txtName.Text = dt.Rows(0).Item("StockName").ToString
                     txtQty.Text = dt.Rows(0).Item("Qty").ToString

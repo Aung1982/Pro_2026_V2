@@ -84,8 +84,19 @@ Public Class FrmSupplierOutPaidConsign
         SAID = 0
         CName = ""
         txtCashAccount.Text = LoginCashAccount
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
-        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            'Exit Sub
+        End If
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
         'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
@@ -305,8 +316,24 @@ Public Class FrmSupplierOutPaidConsign
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
 
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/FindConsign/" & DbName & "/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("SAID") = SAID.ToString
+            jsonObject("dte1") = dte1
+            jsonObject("dte2") = dte2
+            jsonObject("iscon") = cons
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/FindConsign/" & DbName & "/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
+            Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/FindConsign_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
 
             With DgvConsign

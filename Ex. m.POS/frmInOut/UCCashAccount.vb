@@ -58,9 +58,9 @@ Public Class UCCashAccount
         DGVCAName = Me.DGV_CAName
         Dgv_CA = Me.DgvCA
         DGVCBName = Me.DGV_CBName
-        Dgv_CA.Location = New Point(1, 105)
-        Dgv_CA.Width = 1091
-        Dgv_CA.Height = 503
+        Dgv_CA.Location = New Point(1, 98)
+        Dgv_CA.Width = 1092
+        Dgv_CA.Height = 511
     End Sub
     Public Sub LoadIni()
         CA_AID = 0
@@ -199,7 +199,6 @@ Public Class UCCashAccount
         With DGVCAName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-
                 .AutoGenerateColumns = False
                 .ColumnCount = 4
                 .Columns(0).DataPropertyName = "Row"
@@ -447,7 +446,19 @@ Public Class UCCashAccount
 
     Private Sub cboCashAccount_TextChanged(sender As Object, e As EventArgs) Handles cboCashAccount.TextChanged
         If cboCashAccount.Text <> "" Then
-            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginCashAccount") = LoginCashAccount
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+            If api.Success Then
+                CashAccount_Table = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                'Exit Sub
+            End If
             cboCashBank.DataSource = CashAccount_Table
             cboCashBank.DisplayMember = "Account"
         End If
@@ -533,15 +544,26 @@ Public Class UCCashAccount
         'New
         Try
             'Dim dt As DataTable = sp_ReportCashAccountHistory_dt(stDate, edDate, cboCashAccount.Text, cboCashBank.Text, isC)
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/sp_ReportCashAccountHistory_dt/" & DbName &
+            '                                  "/" & stDate & "/" & edDate & "/" & cboCashAccount.Text.Replace("/", "^") & "/" & cboCashBank.Text.Replace("/", "^") & "/" & isC & "/" & RegKey)
 
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/sp_ReportCashAccountHistory_dt/" & DbName & "/" & stDate & "/" & edDate & "/" & cboCashAccount.Text & "/" & cboCashBank.Text & "/" & isC & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("sDt") = stDate
+            jsonObject("eDt") = edDate
+            jsonObject("CA") = cboCashAccount.Text
+            jsonObject("BN") = cboCashBank.Text
+            jsonObject("isCash") = isC
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/sp_ReportCashAccountHistory_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
-            'Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(sq, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
             With Dgv_CA
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then

@@ -28,13 +28,27 @@ Public Class UCDraft
     'dt = ds.Tables("E")
     Public Sub CallDraft(ByVal val As String)
         Try
+            'Dim dt As DataTable
+            'Dim type As String = val.Replace("+", "§")
+            'type = type.Replace("/", "^")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraft/" & DbName & "/" & type & "/" & LoginStore.Replace("/", "^") & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("type") = val
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim type As String = val.Replace("+", "§")
-            type = type.Replace("/", "^")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraft/" & DbName & "/" & type & "/" & LoginStore & "/" & RegKey)
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/CallDraft_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
-
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 9
@@ -356,13 +370,25 @@ Public Class UCDraft
         Try
             Label1.Text = "Ks"
             Label2.Text = "အမည်"
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter("SELECT * FROM TblSSaveDraft As S " & nSq & " Order by VrNo", conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadAllDraft/" & DbName & "/" & nSq & "/" & RegKey)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadAllDraft/" & DbName & "/" & nSq & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = nSq
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/LoadAllDraft_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
             Dim total As Double = 0
             Dgv_All.Rows.Clear()
             If dt.Rows().Count > 0 Then
@@ -439,11 +465,25 @@ Public Class UCDraft
     'dt = ds.Tables("E")
     Public Sub CallDraftByItem(ByVal val As String)
         Try
-            Dim dt As DataTable
-            Dim type As String = val.Replace("+", "§")
-            type = type.Replace("/", "^")
+            'Dim dt As DataTable
+            'Dim type As String = val.Replace("+", "§")
+            'type = type.Replace("/", "^")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraftByItem/" & DbName & "/" & type & "/" & LoginStore & "/" & RegKey)
 
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraftByItem/" & DbName & "/" & type & "/" & LoginStore & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("type") = val
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/CallDraftByItem_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Item
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then

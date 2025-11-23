@@ -1,4 +1,5 @@
 ﻿Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCSet_ULog
     Dim U As UCSet_ULog
@@ -43,14 +44,14 @@ Public Class UCSet_ULog
 
         Dgv_Log = Me.DgvLog
 
-        Dgv_Log.Location = New Point(1, 135)
+        Dgv_Log.Location = New Point(1, 98)
         Dgv_Log.Width = 1091
-        Dgv_Log.Height = 474
+        Dgv_Log.Height = 511
 
         Dgv_Topup = Me.DgvTopup
-        Dgv_Topup.Location = New Point(1, 135)
+        Dgv_Topup.Location = New Point(1, 98)
         Dgv_Topup.Width = 1091
-        Dgv_Topup.Height = 474
+        Dgv_Topup.Height = 511
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -101,8 +102,23 @@ Public Class UCSet_ULog
             Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
             If CboAction.Text <> "" Then oaction = CboAction.Text
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadLog/" & DbName & "/" & oaction & "/" & SDate & "/" & EDate & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("CboAction") = oaction
+            jsonObject("txtSDate") = SDate
+            jsonObject("txtEDate") = EDate
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadLog/" & DbName & "/" & oaction & "/" & SDate & "/" & EDate & "/" & RegKey)
+            Dim api As ApiResult = PostJsonToApi_DT("Setting/LoadLog_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             With Dgv_Log
                 .DataSource = Nothing
@@ -157,9 +173,23 @@ Public Class UCSet_ULog
         Try
             Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadServerFee/" & DbName & "/" & SDate & "/" & EDate & "/" & RegKey)
 
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("txtSDate") = SDate
+            jsonObject("txtEDate") = EDate
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadServerFee/" & DbName & "/" & SDate & "/" & EDate & "/" & RegKey)
+            Dim api As ApiResult = PostJsonToApi_DT("Setting/LoadServerFee_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Topup
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

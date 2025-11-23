@@ -29,6 +29,10 @@ Partial Class UCSet_Permission
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DgvAcc = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column29 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.grpSale = New System.Windows.Forms.GroupBox()
         Me.ChkSale_rmDeli = New System.Windows.Forms.CheckBox()
         Me.ChkSale_pDeli = New System.Windows.Forms.CheckBox()
@@ -57,6 +61,7 @@ Partial Class UCSet_Permission
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.PnlPermission = New System.Windows.Forms.Panel()
+        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.grpReport = New System.Windows.Forms.GroupBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -84,23 +89,17 @@ Partial Class UCSet_Permission
         Me.chkStock_StLgr = New System.Windows.Forms.CheckBox()
         Me.chkStock_SPrice = New System.Windows.Forms.CheckBox()
         Me.chkStock_Stock = New System.Windows.Forms.CheckBox()
-        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
-        Me.DgvPermission = New System.Windows.Forms.DataGridView()
         Me.txtCName = New System.Windows.Forms.TextBox()
         Me.Button4 = New System.Windows.Forms.Button()
-        Me.PnlAccount = New System.Windows.Forms.Panel()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.btnPermission = New System.Windows.Forms.Button()
-        Me.btnAccount = New System.Windows.Forms.Button()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.DgvPermission = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column29 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.PnlAccount = New System.Windows.Forms.Panel()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.btnPermission = New System.Windows.Forms.Button()
+        Me.btnAccount = New System.Windows.Forms.Button()
         CType(Me.DgvAcc, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpSale.SuspendLayout()
         Me.grpPurchase.SuspendLayout()
@@ -111,7 +110,6 @@ Partial Class UCSet_Permission
         Me.grpStock.SuspendLayout()
         CType(Me.DgvPermission, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PnlAccount.SuspendLayout()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DgvAcc
@@ -144,7 +142,7 @@ Partial Class UCSet_Permission
         Me.DgvAcc.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvAcc.EnableHeadersVisualStyles = False
         Me.DgvAcc.GridColor = System.Drawing.Color.LightGray
-        Me.DgvAcc.Location = New System.Drawing.Point(107, 7)
+        Me.DgvAcc.Location = New System.Drawing.Point(3, 0)
         Me.DgvAcc.Name = "DgvAcc"
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -156,8 +154,33 @@ Partial Class UCSet_Permission
         Me.DgvAcc.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
         Me.DgvAcc.RowHeadersVisible = False
         Me.DgvAcc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvAcc.Size = New System.Drawing.Size(903, 445)
+        Me.DgvAcc.Size = New System.Drawing.Size(1086, 472)
         Me.DgvAcc.TabIndex = 3344
+        '
+        'DataGridViewTextBoxColumn2
+        '
+        Me.DataGridViewTextBoxColumn2.HeaderText = "Account"
+        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
+        Me.DataGridViewTextBoxColumn2.Width = 200
+        '
+        'DataGridViewTextBoxColumn3
+        '
+        Me.DataGridViewTextBoxColumn3.HeaderText = "Password"
+        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
+        Me.DataGridViewTextBoxColumn3.Width = 120
+        '
+        'DataGridViewTextBoxColumn10
+        '
+        Me.DataGridViewTextBoxColumn10.HeaderText = "AID"
+        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
+        Me.DataGridViewTextBoxColumn10.Visible = False
+        Me.DataGridViewTextBoxColumn10.Width = 70
+        '
+        'Column29
+        '
+        Me.Column29.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.Column29.HeaderText = "ခွင့်ပြုထားသော ဆိုင်/ဆိုင်ခွဲ"
+        Me.Column29.Name = "Column29"
         '
         'grpSale
         '
@@ -175,7 +198,7 @@ Partial Class UCSet_Permission
         Me.grpSale.Controls.Add(Me.ChkSale_Sale)
         Me.grpSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.grpSale.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.grpSale.Location = New System.Drawing.Point(6, 12)
+        Me.grpSale.Location = New System.Drawing.Point(9, 12)
         Me.grpSale.Name = "grpSale"
         Me.grpSale.Size = New System.Drawing.Size(426, 229)
         Me.grpSale.TabIndex = 3345
@@ -323,7 +346,7 @@ Partial Class UCSet_Permission
         Me.grpPurchase.Controls.Add(Me.chkPur_Purchase)
         Me.grpPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.grpPurchase.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.grpPurchase.Location = New System.Drawing.Point(438, 12)
+        Me.grpPurchase.Location = New System.Drawing.Point(441, 12)
         Me.grpPurchase.Name = "grpPurchase"
         Me.grpPurchase.Size = New System.Drawing.Size(168, 229)
         Me.grpPurchase.TabIndex = 3347
@@ -410,7 +433,7 @@ Partial Class UCSet_Permission
         Me.grpSetting.Controls.Add(Me.chkSet_Info)
         Me.grpSetting.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.grpSetting.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.grpSetting.Location = New System.Drawing.Point(908, 12)
+        Me.grpSetting.Location = New System.Drawing.Point(911, 12)
         Me.grpSetting.Name = "grpSetting"
         Me.grpSetting.Size = New System.Drawing.Size(172, 229)
         Me.grpSetting.TabIndex = 3393
@@ -471,7 +494,7 @@ Partial Class UCSet_Permission
         Me.txtPwd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPwd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPwd.ForeColor = System.Drawing.Color.Black
-        Me.txtPwd.Location = New System.Drawing.Point(926, 271)
+        Me.txtPwd.Location = New System.Drawing.Point(929, 271)
         Me.txtPwd.Name = "txtPwd"
         Me.txtPwd.Size = New System.Drawing.Size(96, 33)
         Me.txtPwd.TabIndex = 3453
@@ -482,7 +505,7 @@ Partial Class UCSet_Permission
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(847, 274)
+        Me.Label3.Location = New System.Drawing.Point(850, 274)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(73, 26)
         Me.Label3.TabIndex = 3452
@@ -494,7 +517,7 @@ Partial Class UCSet_Permission
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(616, 274)
+        Me.Label4.Location = New System.Drawing.Point(619, 274)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(72, 26)
         Me.Label4.TabIndex = 3451
@@ -515,10 +538,22 @@ Partial Class UCSet_Permission
         Me.PnlPermission.Controls.Add(Me.Label4)
         Me.PnlPermission.Controls.Add(Me.grpSetting)
         Me.PnlPermission.Controls.Add(Me.DgvPermission)
-        Me.PnlPermission.Location = New System.Drawing.Point(3, 95)
+        Me.PnlPermission.Location = New System.Drawing.Point(0, 98)
         Me.PnlPermission.Name = "PnlPermission"
-        Me.PnlPermission.Size = New System.Drawing.Size(1086, 517)
+        Me.PnlPermission.Size = New System.Drawing.Size(1092, 514)
         Me.PnlPermission.TabIndex = 3457
+        '
+        'MenuStrip2
+        '
+        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
+        Me.MenuStrip2.Location = New System.Drawing.Point(741, 420)
+        Me.MenuStrip2.Name = "MenuStrip2"
+        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip2.TabIndex = 3458
+        Me.MenuStrip2.Text = "ကက"
         '
         'grpReport
         '
@@ -541,7 +576,7 @@ Partial Class UCSet_Permission
         Me.grpReport.Controls.Add(Me.chkRpt_Ac_Tri)
         Me.grpReport.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.grpReport.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.grpReport.Location = New System.Drawing.Point(6, 252)
+        Me.grpReport.Location = New System.Drawing.Point(9, 252)
         Me.grpReport.Name = "grpReport"
         Me.grpReport.Size = New System.Drawing.Size(600, 260)
         Me.grpReport.TabIndex = 3467
@@ -745,7 +780,7 @@ Partial Class UCSet_Permission
         Me.grpAccount.Controls.Add(Me.chkAc_CB)
         Me.grpAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.grpAccount.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.grpAccount.Location = New System.Drawing.Point(761, 12)
+        Me.grpAccount.Location = New System.Drawing.Point(764, 12)
         Me.grpAccount.Name = "grpAccount"
         Me.grpAccount.Size = New System.Drawing.Size(139, 229)
         Me.grpAccount.TabIndex = 3461
@@ -809,7 +844,7 @@ Partial Class UCSet_Permission
         Me.grpStock.Controls.Add(Me.chkStock_Stock)
         Me.grpStock.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.grpStock.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.grpStock.Location = New System.Drawing.Point(614, 12)
+        Me.grpStock.Location = New System.Drawing.Point(617, 12)
         Me.grpStock.Name = "grpStock"
         Me.grpStock.Size = New System.Drawing.Size(139, 229)
         Me.grpStock.TabIndex = 3459
@@ -864,17 +899,31 @@ Partial Class UCSet_Permission
         Me.chkStock_Stock.Text = "ကုန်ပစ္စည်း"
         Me.chkStock_Stock.UseVisualStyleBackColor = True
         '
-        'MenuStrip2
+        'txtCName
         '
-        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip2.Location = New System.Drawing.Point(741, 420)
-        Me.MenuStrip2.Name = "MenuStrip2"
-        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip2.TabIndex = 3458
-        Me.MenuStrip2.Text = "ကက"
+        Me.txtCName.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.txtCName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtCName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCName.ForeColor = System.Drawing.Color.Black
+        Me.txtCName.Location = New System.Drawing.Point(697, 271)
+        Me.txtCName.Name = "txtCName"
+        Me.txtCName.Size = New System.Drawing.Size(135, 33)
+        Me.txtCName.TabIndex = 3456
+        '
+        'Button4
+        '
+        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Button4.BackColor = System.Drawing.Color.White
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.White
+        Me.Button4.Location = New System.Drawing.Point(1034, 259)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(45, 45)
+        Me.Button4.TabIndex = 3454
+        Me.Button4.UseVisualStyleBackColor = False
         '
         'DgvPermission
         '
@@ -905,7 +954,7 @@ Partial Class UCSet_Permission
         Me.DgvPermission.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvPermission.EnableHeadersVisualStyles = False
         Me.DgvPermission.GridColor = System.Drawing.Color.White
-        Me.DgvPermission.Location = New System.Drawing.Point(614, 310)
+        Me.DgvPermission.Location = New System.Drawing.Point(617, 310)
         Me.DgvPermission.Name = "DgvPermission"
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -919,101 +968,6 @@ Partial Class UCSet_Permission
         Me.DgvPermission.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DgvPermission.Size = New System.Drawing.Size(466, 200)
         Me.DgvPermission.TabIndex = 3457
-        '
-        'txtCName
-        '
-        Me.txtCName.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.txtCName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtCName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCName.ForeColor = System.Drawing.Color.Black
-        Me.txtCName.Location = New System.Drawing.Point(694, 271)
-        Me.txtCName.Name = "txtCName"
-        Me.txtCName.Size = New System.Drawing.Size(135, 33)
-        Me.txtCName.TabIndex = 3456
-        '
-        'Button4
-        '
-        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(1031, 259)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(45, 45)
-        Me.Button4.TabIndex = 3454
-        Me.Button4.UseVisualStyleBackColor = False
-        '
-        'PnlAccount
-        '
-        Me.PnlAccount.Controls.Add(Me.MenuStrip1)
-        Me.PnlAccount.Controls.Add(Me.DgvAcc)
-        Me.PnlAccount.Controls.Add(Me.Button1)
-        Me.PnlAccount.Location = New System.Drawing.Point(15, 89)
-        Me.PnlAccount.Name = "PnlAccount"
-        Me.PnlAccount.Size = New System.Drawing.Size(1068, 503)
-        Me.PnlAccount.TabIndex = 3460
-        '
-        'Button1
-        '
-        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(865, 458)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(145, 35)
-        Me.Button1.TabIndex = 3456
-        Me.Button1.Text = "New Account"
-        Me.Button1.UseVisualStyleBackColor = False
-        '
-        'btnPermission
-        '
-        Me.btnPermission.BackColor = System.Drawing.Color.White
-        Me.btnPermission.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.btnPermission.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnPermission.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnPermission.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnPermission.ForeColor = System.Drawing.Color.White
-        Me.btnPermission.Location = New System.Drawing.Point(160, 47)
-        Me.btnPermission.Name = "btnPermission"
-        Me.btnPermission.Size = New System.Drawing.Size(145, 35)
-        Me.btnPermission.TabIndex = 3459
-        Me.btnPermission.Text = "Permission"
-        Me.btnPermission.UseVisualStyleBackColor = False
-        '
-        'btnAccount
-        '
-        Me.btnAccount.BackColor = System.Drawing.Color.White
-        Me.btnAccount.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.btnAccount.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnAccount.ForeColor = System.Drawing.Color.White
-        Me.btnAccount.Location = New System.Drawing.Point(9, 47)
-        Me.btnAccount.Name = "btnAccount"
-        Me.btnAccount.Size = New System.Drawing.Size(145, 35)
-        Me.btnAccount.TabIndex = 3458
-        Me.btnAccount.Text = "Account"
-        Me.btnAccount.UseVisualStyleBackColor = False
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.h2
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(988, 3)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(37, 37)
-        Me.PictureBox2.TabIndex = 3392
-        Me.PictureBox2.TabStop = False
-        Me.PictureBox2.Visible = False
         '
         'DataGridViewTextBoxColumn1
         '
@@ -1040,30 +994,61 @@ Partial Class UCSet_Permission
         Me.DataGridViewTextBoxColumn6.Visible = False
         Me.DataGridViewTextBoxColumn6.Width = 70
         '
-        'DataGridViewTextBoxColumn2
+        'PnlAccount
         '
-        Me.DataGridViewTextBoxColumn2.HeaderText = "Account"
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        Me.DataGridViewTextBoxColumn2.Width = 200
+        Me.PnlAccount.Controls.Add(Me.MenuStrip1)
+        Me.PnlAccount.Controls.Add(Me.DgvAcc)
+        Me.PnlAccount.Controls.Add(Me.Button1)
+        Me.PnlAccount.Location = New System.Drawing.Point(0, 98)
+        Me.PnlAccount.Name = "PnlAccount"
+        Me.PnlAccount.Size = New System.Drawing.Size(1092, 514)
+        Me.PnlAccount.TabIndex = 3460
         '
-        'DataGridViewTextBoxColumn3
+        'Button1
         '
-        Me.DataGridViewTextBoxColumn3.HeaderText = "Password"
-        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Width = 120
+        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.White
+        Me.Button1.Location = New System.Drawing.Point(945, 476)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(145, 35)
+        Me.Button1.TabIndex = 3456
+        Me.Button1.Text = "New Account"
+        Me.Button1.UseVisualStyleBackColor = False
         '
-        'DataGridViewTextBoxColumn10
+        'btnPermission
         '
-        Me.DataGridViewTextBoxColumn10.HeaderText = "AID"
-        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
-        Me.DataGridViewTextBoxColumn10.Visible = False
-        Me.DataGridViewTextBoxColumn10.Width = 70
+        Me.btnPermission.BackColor = System.Drawing.Color.White
+        Me.btnPermission.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.btnPermission.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnPermission.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnPermission.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnPermission.ForeColor = System.Drawing.Color.White
+        Me.btnPermission.Location = New System.Drawing.Point(153, 60)
+        Me.btnPermission.Name = "btnPermission"
+        Me.btnPermission.Size = New System.Drawing.Size(145, 35)
+        Me.btnPermission.TabIndex = 3459
+        Me.btnPermission.Text = "Permission"
+        Me.btnPermission.UseVisualStyleBackColor = False
         '
-        'Column29
+        'btnAccount
         '
-        Me.Column29.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.Column29.HeaderText = "ခွင့်ပြုထားသော ဆိုင်/ဆိုင်ခွဲ"
-        Me.Column29.Name = "Column29"
+        Me.btnAccount.BackColor = System.Drawing.Color.White
+        Me.btnAccount.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.btnAccount.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnAccount.ForeColor = System.Drawing.Color.White
+        Me.btnAccount.Location = New System.Drawing.Point(2, 60)
+        Me.btnAccount.Name = "btnAccount"
+        Me.btnAccount.Size = New System.Drawing.Size(145, 35)
+        Me.btnAccount.TabIndex = 3458
+        Me.btnAccount.Text = "Account"
+        Me.btnAccount.UseVisualStyleBackColor = False
         '
         'UCSet_Permission
         '
@@ -1072,7 +1057,6 @@ Partial Class UCSet_Permission
         Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.btnPermission)
         Me.Controls.Add(Me.btnAccount)
-        Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.AID)
         Me.Controls.Add(Me.PnlPermission)
         Me.Controls.Add(Me.PnlAccount)
@@ -1098,7 +1082,6 @@ Partial Class UCSet_Permission
         CType(Me.DgvPermission, System.ComponentModel.ISupportInitialize).EndInit()
         Me.PnlAccount.ResumeLayout(False)
         Me.PnlAccount.PerformLayout()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1111,7 +1094,6 @@ Partial Class UCSet_Permission
     Friend WithEvents chkPur_Purchase As CheckBox
     Friend WithEvents MenuStrip1 As MenuStrip
     Friend WithEvents AID As Label
-    Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents ChkSale_rePrint As CheckBox
     Friend WithEvents ChkSale_EditSale As CheckBox
     Friend WithEvents grpSetting As GroupBox

@@ -1,5 +1,6 @@
 ﻿Imports System.ComponentModel
 Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmSerchStockItem
     Dim Cls As UCSale = New UCSale
@@ -42,7 +43,7 @@ Public Class FrmSerchStockItem
                         DGVStock.Columns(7).Visible = False
                     End If
                     .AutoGenerateColumns = False
-                    .ColumnCount = 37
+                    .ColumnCount = 39
                     .Columns(0).DataPropertyName = "AID"
                     .Columns(1).DataPropertyName = "Barcode"
                     .Columns(2).DataPropertyName = "StockName"
@@ -88,8 +89,8 @@ Public Class FrmSerchStockItem
                     .Columns(35).DataPropertyName = "FSu3Price3"
                     .Columns(36).DataPropertyName = "FSu4Price3"
 
-                    '.Columns(37).DataPropertyName = "Price"
-                    '.Columns(38).DataPropertyName = "FPrice"
+                    .Columns(37).DataPropertyName = "Price"
+                    .Columns(38).DataPropertyName = "FPrice"
 
                     'DGVStock.Columns(37).Visible = is_SalePPrice
                     'If Std_Currency <> "" Then
@@ -97,7 +98,17 @@ Public Class FrmSerchStockItem
                     'Else
                     '    DGVStock.Columns(38).Visible = is_SalePPrice
                     'End If
-
+                    If is_SalePPrice = 1 Then
+                        DGVStock.Columns(37).Visible = True
+                        If Std_Currency <> "" Then
+                            DGVStock.Columns(38).Visible = True
+                        Else
+                            DGVStock.Columns(38).Visible = False
+                        End If
+                    Else
+                        DGVStock.Columns(37).Visible = False
+                        DGVStock.Columns(38).Visible = False
+                    End If
 
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(Qty)", "")
@@ -318,7 +329,7 @@ Public Class FrmSerchStockItem
         End With
     End Sub
 
-    Private Sub Load_to_SqLite(ByVal v1 As String)
+    Private Sub Load_to_SqLite(ByVal v1 As Integer)
         Me.Cursor = Cursors.WaitCursor
         If BackgroundWorker1.IsBusy = False Then
             Dim CtoL As Boolean = True
@@ -356,12 +367,23 @@ Public Class FrmSerchStockItem
             'QQ = QQ + "(Select Top(1) D.Price from TblPurchase As D where D.Barcode = S.Barcode and D.Store = S.Store and rKey = '" + RegKey + "' Order By AID DESC) As Price"
             'Dim str As String = "Select " + QQ + " From TblStock As S " + v1
             ''####
-            'Dim da As SqlDataAdapter
-            'da = New SqlDataAdapter(str, conn)
-            'da.Fill(ds, "A")
-            'dt = ds.Tables("A")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Load_to_SqLite/" & DbName & "/" & RegKey & "/" & v1.Replace("/", "^") & "/" & TxtName.Text.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
 
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Load_to_SqLite/" & DbName & "/" & RegKey & "/" & v1 & "/" & TxtName.Text & "/" & LoginStore)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("iscon") = v1
+            jsonObject("TxtName") = TxtName.Text
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/Load_to_SqLite_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If dt.Rows().Count > 0 Then
                 BackgroundWorker1.RunWorkerAsync()
             End If

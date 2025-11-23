@@ -147,8 +147,22 @@ Public Class FrmAddSupplierList
                 'da = New SqlDataAdapter("Select Top(1) AID,SName,PhNo,Address,Town,limitAmt,Remark,OAmt,FAmt,isConsign,Division From TblSProfile As S Where CName = N'" &
                 '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
                 'da.Fill(ds, "E")
+                'Dim dt As DataTable
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Edit_Profile_Supplier/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & RegKey)
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("CName") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Edit_Profile_Supplier/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString & "/" & RegKey)
+                Dim api As ApiResult = PostJsonToApi_DT("Purchase/Edit_Profile_Supplier_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     frmSupplierSub.ChkConsig.Enabled = False

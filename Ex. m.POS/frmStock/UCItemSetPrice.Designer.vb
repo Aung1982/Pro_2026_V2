@@ -42,7 +42,6 @@ Partial Class UCItemSetPrice
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -66,6 +65,7 @@ Partial Class UCItemSetPrice
         Me.Column19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -101,7 +101,7 @@ Partial Class UCItemSetPrice
         Me.DgvRow.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter
         Me.DgvRow.EnableHeadersVisualStyles = False
         Me.DgvRow.GridColor = System.Drawing.Color.White
-        Me.DgvRow.Location = New System.Drawing.Point(2, 82)
+        Me.DgvRow.Location = New System.Drawing.Point(2, 98)
         Me.DgvRow.Name = "DgvRow"
         DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -114,18 +114,8 @@ Partial Class UCItemSetPrice
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvRow.Size = New System.Drawing.Size(1088, 527)
+        Me.DgvRow.Size = New System.Drawing.Size(1088, 511)
         Me.DgvRow.TabIndex = 3487
-        '
-        'LinkLabel2
-        '
-        Me.LinkLabel2.AutoSize = True
-        Me.LinkLabel2.Location = New System.Drawing.Point(3, 58)
-        Me.LinkLabel2.Name = "LinkLabel2"
-        Me.LinkLabel2.Size = New System.Drawing.Size(33, 21)
-        Me.LinkLabel2.TabIndex = 3490
-        Me.LinkLabel2.TabStop = True
-        Me.LinkLabel2.Text = "Find"
         '
         'DataGridViewTextBoxColumn6
         '
@@ -332,6 +322,16 @@ Partial Class UCItemSetPrice
         Me.Column1.HeaderText = "AID"
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
+        '
+        'LinkLabel2
+        '
+        Me.LinkLabel2.AutoSize = True
+        Me.LinkLabel2.Location = New System.Drawing.Point(3, 75)
+        Me.LinkLabel2.Name = "LinkLabel2"
+        Me.LinkLabel2.Size = New System.Drawing.Size(33, 21)
+        Me.LinkLabel2.TabIndex = 3490
+        Me.LinkLabel2.TabStop = True
+        Me.LinkLabel2.Text = "Find"
         '
         'UCItemSetPrice
         '

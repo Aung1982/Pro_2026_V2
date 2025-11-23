@@ -218,8 +218,8 @@ Public Class UC_P2
         Dim StNameClmW As Integer = Dgv.Columns(2).Width - 3
 
         cboItemName.Width = StNameClmW
-        txtQty.Location = New Point(cboItemName.Location.X + StNameClmW + 1, 131)
-        btnQtyDetails.Location = New Point(txtQty.Location.X + txtQty.Width + 0, 131)
+        txtQty.Location = New Point(cboItemName.Location.X + StNameClmW + 1, 147)
+        btnQtyDetails.Location = New Point(txtQty.Location.X + txtQty.Width + 0, 147)
         'txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 131)
 
         If is_PurchaseFocUsed Then
@@ -227,27 +227,27 @@ Public Class UC_P2
             DgvColumn.Columns(4).HeaderText = "(FOC)ဝယ်ဈေးနှုန်း"
             chkFoc.Visible = True
             txtPPrice.Width = 80
-            chkFoc.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 140)
-            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1 + 17, 131)
+            chkFoc.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 156)
+            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1 + 17, 147)
         Else
             DgvColumn.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
             chkFoc.Visible = False
             txtPPrice.Width = 98
-            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 131)
+            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 147)
         End If
 
         If is_ExpiredUsed = True Then
-            txtExpDay.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 131)
-            txtExpMonth.Location = New Point(txtExpDay.Location.X + txtExpDay.Width + 1, 131)
-            txtExpYear.Location = New Point(txtExpMonth.Location.X + txtExpMonth.Width + 1, 131)
+            txtExpDay.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 147)
+            txtExpMonth.Location = New Point(txtExpDay.Location.X + txtExpDay.Width + 1, 147)
+            txtExpYear.Location = New Point(txtExpMonth.Location.X + txtExpMonth.Width + 1, 147)
 
-            txtDiscountDgv.Location = New Point(txtExpYear.Location.X + txtExpYear.Width + 1, 131)
-            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 131)
-            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 131)
+            txtDiscountDgv.Location = New Point(txtExpYear.Location.X + txtExpYear.Width + 1, 147)
+            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 147)
+            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 147)
         Else
-            txtDiscountDgv.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 131)
-            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 131)
-            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 131)
+            txtDiscountDgv.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 147)
+            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 147)
+            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 147)
 
             'If IS_IMEI = True Then
             '    DgvColumn.Columns(9).Visible = True
@@ -317,7 +317,19 @@ Public Class UC_P2
             'u2Qty
             'Dim SecondUnit As Double = GetString_to_Double("Select Top(1) u2Qty From TblSaleUnit Where rKey = '" & RegKey & "' and sUName = N'" & suName & "'")
             'Unit သည် တစ်ခုဝင် တစ်ခုထွက် ဖြစ်ရမည်
-            Dim SecondUnit As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ImeiClick/" & DbName & "/" & RegKey & "/" & suName)
+            Dim SecondUnit As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ImeiClick/" & DbName & "/" & RegKey & "/" & suName)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("suName") = suName
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/ImeiClick_2", jsonToSend)
+            If api.Success Then
+                SecondUnit = ChangeNumber(api.val_1)
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If SecondUnit > 0 Then
                 MsgBox("IMEI အသုံးပြုရာတွင် အရောင်း Unit ကို  ၁ ခု ဝင် ၁ ထွက် Unit ကို အသုံးပြုရမည်")
             Else
@@ -766,7 +778,21 @@ Public Class UC_P2
         End If
     End Sub
     Private Function Chk_MMKCur() As Boolean
-        Dim ChkAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & RegKey)
+        Dim ChkAID As Integer = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & RegKey)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("txtBCode") = txtBCode.Text
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Purchase/Chk_MMKCur_2", jsonToSend)
+        If api.Success Then
+            ChkAID = ChangeNumber(api.val_1)
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Return False
+        End If
+
         If ChkAID > 0 Then
             Return False
         Else
@@ -912,9 +938,23 @@ Public Class UC_P2
         'Dim ds As New DataSet
         'da = New SqlDataAdapter("SELECT * FROM TblPSaveDraft As S Where S.rKey = '" & RegKey & "' and VrNo = '" & val & "'", conn)
         'da.Fill(ds, "E")
+        'Dim dt As DataTable
+        'Dim Vno As String = val.Replace("/", "^")
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("VrNo") = val
+        Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim Vno As String = ConvertandSplit(val)
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
+        Dim api As ApiResult = PostJsonToApi_DT("Purchase/CallSaveDraft_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For j As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(j)
@@ -931,8 +971,23 @@ Public Class UC_P2
                              .Item("BrdnName").ToString, .Item("IMEI_List").ToString, .Item("isIMEI"), .Item("isFOC")})
                 End With
             Next
-            Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & val)
+            Dim std As Boolean = False
+            'PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & val)
             'If CreateTBL("Delete From TblPSaveDraft Where rKey = '" & RegKey & "' and VrNo = '" & val & "'") = False Then
+
+            Dim jsonObj As New JObject()
+            jsonObj("RegKey") = RegKey
+            jsonObj("vrNo") = val
+            Dim jsonSend As String = jsonObj.ToString()
+            Dim api_2 As ApiResult = PostJsonToApi_DT("Purchase/DeleteCallSaveDraft_2", jsonSend)
+            std = api_2.Success
+            If api_2.Success = False Then
+                'std = api_2.Table
+                'Else
+                MsgBox("Error: " & api_2.Message & " (Code: " & api_2.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If std = False Then
                 MsgBox("Delete Draft Error!")
                 d_cid = 0
@@ -943,8 +998,21 @@ Public Class UC_P2
             If d_cid > 0 Then
                 CustID = d_cid
                 'ConsigID = GetString_to_ID("SELECT isConsign FROM TblPSaveDraft As S Where S.rKey = '" & RegKey & "' and VrNo = '" & val & "' and SID = '" & d_cid & "'")
-                Dim Vrno As String = ConvertandSplit(val)
-                ConsigID = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ReturnCallSaveDraftInt/" & DbName & "/" & RegKey & "/" & Vrno & "/" & d_cid)
+                'Dim Vrno As String = (val)
+                'ConsigID = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ReturnCallSaveDraftInt/" & DbName & "/" & RegKey & "/" & Vrno & "/" & d_cid)
+                Dim jsonO As New JObject()
+                jsonO("RegKey") = RegKey
+                jsonO("vrNo") = val
+                jsonO("d_cid") = d_cid.ToString
+                Dim jSend As String = jsonO.ToString()
+                Dim ap As ApiResult = PostJsonToApi_DT("Purchase/ReturnCallSaveDraftInt_2", jSend)
+                If ap.Success Then
+                    ConsigID = CInt(ChangeNumber(ap.val_1))
+                Else
+                    MsgBox("Error: " & ap.Message & " (Code: " & ap.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 lbl_CustomerName.Text = GetID_to_String_off("Select SName From TblSProfile Where AID = '" & CustID & "' LIMIT 1")
                 Btn_New.BackgroundImage = My.Resources.added_customer ' img_Sale_CAdd
             Else
@@ -1263,8 +1331,22 @@ Public Class UC_P2
                     If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
 
                     'txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                    txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency & "/" & RegKey)), 2).ToString()
+                    'txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency & "/" & RegKey)), 2).ToString()
 
+                    Dim jsonObject As New JObject()
+                    jsonObject("RegKey") = RegKey
+                    jsonObject("txtBCode") = txtBCode.Text
+                    jsonObject("LoginStore") = LoginStore
+                    jsonObject("SelectedCurrency") = SCurrency
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/CurrencyPrice_2", jsonToSend)
+                    If api.Success Then
+                        txtPPrice.Text = Math.Round(ChangeNumber(api.val_1), 2)
+                    Else
+                        txtPPrice.Text = "0"
+                        'MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        'Return False
+                    End If
                     'Else
                     '    txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
                     'End If
@@ -1898,7 +1980,7 @@ Public Class UC_P2
         Next
     End Sub
     Private Sub txtClrs_1()
-        lbl_Qty.Text = ""
+        lbl_Qty.Text = "0"
         lbl_Total.Text = "0"
         UC_POut2.lbl_SubTotal.Text = "0"
     End Sub
@@ -1938,7 +2020,7 @@ Public Class UC_P2
             txtExpDay.Font = Ft14I
         Else
             txtExpDay.ForeColor = Color.Black
-            txtExpDay.Font = Ft14
+            txtExpDay.Font = Ft14b
         End If
     End Sub
     Private Sub txtExpMonth_TextChanged(sender As Object, e As EventArgs) Handles txtExpMonth.TextChanged

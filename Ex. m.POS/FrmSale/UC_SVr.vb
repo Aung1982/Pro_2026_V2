@@ -18,6 +18,7 @@ Public Class UC_SVr
     Dim ChPrice_AID As Integer
     Dim ChPrice_VNo_StName As String
     Dim rtnType As String
+    Public Shared AddCtrlStd As Boolean
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -26,24 +27,37 @@ Public Class UC_SVr
         InitializeComponent()
         U = Me
     End Sub
+
+    'Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END) as foc"
+    'Dim sq As String = "Select  ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Description,Qty,Discount,Price,Amount,VrNo," &
+    '    "DTime,CName,CAddress,CPh,Cashier,rKey,rpType,uFormula,duPriceName,sQty,sUName," & a_ &
+    ' ",L_SubTotal,L_Discount,L_FOC,L_Tax,L_Total,L_Cash,L_Change,L_PrvAmt,L_TotalRemain,D_SubTotal,D_Discount," &
+    ' "D_FOC, D_Tax,D_Total,D_Cash,D_Change,D_PrvAmt,D_TotalRemain From TblRePrint  where rKey = N'" + RegKey + "' and VrNo= N'" + v1 + "' Order By AID"
+
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'da = New SqlDataAdapter(sq, conn)
+    'da.Fill(ds, "E")
+    'dt = ds.Tables("E")
     Public Sub ReportSellByDate(ByVal v1 As String)
         Try
-            Dim dt As DataTable
-
+            'Dim dt As DataTable
             Dgv_All.Columns(8).Visible = False
-            'Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END) as foc"
-            'Dim sq As String = "Select  ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Description,Qty,Discount,Price,Amount,VrNo," &
-            '    "DTime,CName,CAddress,CPh,Cashier,rKey,rpType,uFormula,duPriceName,sQty,sUName," & a_ &
-            ' ",L_SubTotal,L_Discount,L_FOC,L_Tax,L_Total,L_Cash,L_Change,L_PrvAmt,L_TotalRemain,D_SubTotal,D_Discount," &
-            ' "D_FOC, D_Tax,D_Total,D_Cash,D_Change,D_PrvAmt,D_TotalRemain From TblRePrint  where rKey = N'" + RegKey + "' and VrNo= N'" + v1 + "' Order By AID"
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/ReportSellByDate/" & DbName & "/" & Vno & "/" & RegKey)
 
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(sq, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            Dim Vno As String = ConvertandSplit(v1)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/ReportSellByDate/" & DbName & "/" & Vno & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = v1
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/ReportSellByDate_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             Prt_Vr_DGV_2.Rows.Clear()
             Dgv_All.Rows.Clear()
             Dim total As Double = 0
@@ -181,7 +195,7 @@ Public Class UC_SVr
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
-            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
             Dim RtnQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(11).Value.ToString) '  .Rows(j).Cells(11).Value = dt.Rows(j).Item("RQty").ToString GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
             If SaleQty > RtnQty Then
                 Dgv_All.Visible = False
@@ -523,9 +537,21 @@ Public Class UC_SVr
             'Dim VNo As String = ""
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/SalePriceChange/" & DbName & "/" & v1 & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Vno") = v1
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            v1 = ConvertandSplit(v1)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/SalePriceChange/" & DbName & "/" & v1 & "/" & RegKey)
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/SalePriceChange_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Return False
+            End If
 
             If dt.Rows().Count > 0 Then
                 ChPrice_CAmt = dt.Rows(0).Item("csh_Amt")
@@ -613,7 +639,35 @@ Public Class UC_SVr
             DGVDeliPick.Columns(2).DefaultCellStyle.Format = "N0"
         End If
     End Sub
+    Public Sub CtrlAdd()
+        AddCtrlStd = True
+        AddHandler Dgv_Refund.MouseClick, AddressOf Dgv_MouseClick
+        AddHandler btnOk.Click, AddressOf Button2_Click
+    End Sub
+    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+        If AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
+    Public Sub CtrlRemove()
+        AddCtrlStd = False
+        RemoveHandler Dgv_Refund.MouseClick, AddressOf Dgv_MouseClick
+        RemoveHandler btnOk.Click, AddressOf Button2_Click
+        btnOk.Controls.Clear()
+    End Sub
+    Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
+        If AddCtrlStd = False Then
+            CtrlAdd()
+        End If
+    End Sub
+    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+        If Me.Visible = False AndAlso AddCtrlStd = True Then
+            CtrlRemove()
+        End If
+    End Sub
     Public Sub LoadIni()
+        CtrlAdd()
+
         rtnType = ""
         Button3.Visible = False
         Button2.Visible = False
@@ -662,7 +716,7 @@ Public Class UC_SVr
             DgvVr.Columns(8).Visible = False
             DgvVr.Columns(9).Visible = False
         End If
-        AddHandler Dgv_Refund.MouseClick, AddressOf Dgv_MouseClick
+        'AddHandler Dgv_Refund.MouseClick, AddressOf Dgv_MouseClick
 
         MenuStrip2.Font = Ft11
         MenuStrip2.ForeColor = Color.White
@@ -671,7 +725,7 @@ Public Class UC_SVr
         MenuStrip2.Items.Add("အရောင်းဖျက်ရန်", Nothing, New EventHandler(AddressOf DelQty))
         'MenuStrip2.Items.Add("ရောင်ဈေးပြင်ရန် (ဘောက်ပြန်ထုတ်ရာတွင်ပြင်သွားမည်မဟုတ်)", Nothing, New EventHandler(AddressOf ChangeSalePrice))
         MenuStrip2.Hide()
-        AddHandler btnOk.Click, AddressOf Button2_Click
+        'AddHandler btnOk.Click, AddressOf Button2_Click
 
         'If Std_Currency <> "" Then
         'DgvVr.Columns(6).Visible = True
@@ -904,7 +958,7 @@ Public Class UC_SVr
 
         End Try
     End Sub
-    Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.MouseLeave
+    Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.Click
         MenuStrip2.Hide()
     End Sub
     Private Sub MenuStrip2_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip2.Paint
@@ -999,13 +1053,31 @@ Public Class UC_SVr
             MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ။")
             Exit Sub
         End If
-        Dim dt As DataTable
+        'Dim dt As DataTable
         Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd") ' dt1.Replace("/", "^")
         Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd") ' dt2.Replace("/", "^")
 
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/FindVrNo/" & DbName & "/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte)
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/FindVrNo/" & DbName & "/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("Store") = Store
+        jsonObject("VrNo") = vrNoParam
+        jsonObject("cboCustomer") = customerParam
+        jsonObject("dts") = dts
+        jsonObject("dte") = dte
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Sale/FindVrNo_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
         With DgvVr
             .Rows.Clear()
             If dt.Rows().Count > 0 Then
@@ -1102,8 +1174,23 @@ Public Class UC_SVr
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
 
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetRefund/" & DbName & "/" & v1 & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = v1
+
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetRefund/" & DbName & "/" & v1 & "/" & RegKey)
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/GetRefund_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Return False
+            End If
+
             With Dgv_Refund
                 .EditMode = DataGridViewEditMode.EditProgrammatically
                 .DataSource = Nothing
@@ -1208,13 +1295,29 @@ Public Class UC_SVr
                 Dim CID_ As Integer = Dgv_Refund.Rows(0).Cells(11).Value
                 If isCreditSale = 1 And CID_ <> 0 Then
                     If ExSq <> "" Then
-                        Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value
+                        Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value.ToString("yyyy-MM-dd")
                         'b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
-                        Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseRefund3val/" & DbName & "/" & b_Date & "/" & b_VNo & "/" & CID_ & "/" & RegKey)
+                        'Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseRefund3val/" & DbName & "/" & b_Date & "/" & b_VNo & "/" & CID_ & "/" & RegKey)
 
-                        Dim InAmt As Double = CashAmt(0)
-                        Dim InAmt_b As Double = CashAmt(1)
-                        Dim Blc_AID As Integer = CInt(CashAmt(2))
+                        Dim InAmt As Double = 0 ' CashAmt(0)
+                        Dim InAmt_b As Double = 0 ' CashAmt(1)
+                        Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
+
+                        Dim jsonObject As New JObject()
+                        jsonObject("RegKey") = RegKey
+                        jsonObject("IDate") = b_Date
+                        jsonObject("VrNo") = b_VNo
+                        jsonObject("b_SAID") = CID_.ToString()
+                        Dim jsonToSend As String = jsonObject.ToString()
+                        Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseRefund3val_2", jsonToSend)
+                        If api.Success Then
+                            InAmt = ChangeNumber(api.val_1)
+                            InAmt_b = ChangeNumber(api.val_2)
+                            Blc_AID = CInt(ChangeNumber(api.val_3))
+                        Else
+                            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                            Exit Sub
+                        End If
 
                         Dim Blc_Upd As Double = 0
                         Dim B_Upd As String = ""
@@ -1628,9 +1731,23 @@ Public Class UC_SVr
             '    "IDate  from TblSale As S " & v1 & " and isReturn <> 1"
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            Dim dt As DataTable
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetDeliPick/" & DbName & "/" & v1 & "/" & RegKey)
 
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetDeliPick/" & DbName & "/" & v1 & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = v1
+
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/GetDeliPick_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Return False
+            End If
+
             With DGVDeliPick
                 '.EditMode = DataGridViewEditMode.EditProgrammatically
                 .Rows.Clear()
@@ -1644,7 +1761,7 @@ Public Class UC_SVr
                         .Rows(j).Cells(3).Value = dt.Rows(j).Item("CID").ToString
                         .Rows(j).Cells(4).Value = dt.Rows(j).Item("AID").ToString
                         .Rows(j).Cells(5).Value = dt.Rows(j).Item("DliCashType").ToString
-                        .Rows(j).Cells(6).Value = dt.Rows(j).Item("isReturn").ToString
+                        .Rows(j).Cells(6).Value = dt.Rows(j).Item("AID").ToString
                         .Rows(j).Cells(7).Value = dt.Rows(j).Item("CName").ToString
                         .Rows(j).Cells(8).Value = dt.Rows(j).Item("VNo").ToString
                         .Rows(j).Cells(9).Value = dt.Rows(j).Item("DliAID").ToString
@@ -1834,8 +1951,21 @@ Public Class UC_SVr
         Try
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
-            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString())
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
+            Dim Vno As String = DgvVr.CurrentRow.Cells(2).Value.ToString()
+            Dim RtnQty As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = Vno
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/SRtn_RtnQty_2", jsonToSend)
+            If api.Success Then
+                RtnQty = ChangeNumber(api.val_1)
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If RtnQty > 0 Then
                 MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောက်ချာ ဖြစ်ပါသည်။ Deli pick သုံးမရပါ။")
                 Exit Sub
@@ -1939,8 +2069,21 @@ Public Class UC_SVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = '1' Group By VNo")
             'ISNULL((Select Sum(ISNULL(RQty,0)) as OQty From TblSale As J " & v1 & " and j.StockName = S.StockName and refund = '1' Group By J.StockName),0))
-            Dim Vno As String = ConvertandSplit(DgvVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
+            Dim Vno As String = DgvVr.CurrentRow.Cells(2).Value.ToString
+
+            Dim RtnQty As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = Vno
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/SRtn_RtnQty_2", jsonToSend)
+            If api.Success Then
+                RtnQty = ChangeNumber(api.val_1)
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If RtnQty > 0 Then
                 MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောက်ချာ ဖြစ်ပါသည်။ Remove Deli သုံးမရပါ။")
                 Exit Sub
@@ -1983,6 +2126,8 @@ Public Class UC_SVr
         End If
     End Sub
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs)
 
+    End Sub
 End Class
 

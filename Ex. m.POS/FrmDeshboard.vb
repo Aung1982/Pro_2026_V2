@@ -252,9 +252,7 @@ Public Class FrmDeshboard
             btnConnection.BackgroundImage = My.Resources.connect_no ' img_Nocont
         End If
 
-        lblConnection.Visible = False
         Me.Cursor = Cursors.WaitCursor
-        lblSfVr.Text = "version " & sf_version
 
         SetClr()
         GetConfig()
@@ -262,7 +260,7 @@ Public Class FrmDeshboard
         GetPrinters(FrmSelectVrSetup.cboPrinterName)
         CreateDGV_2(8)
         CreateDGV(8)
-        lblNet.Text = ""
+
         If Intr_Condi = True Then
             If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
             If LoginStore = "" Then LoginStore = "Nothing"
@@ -282,11 +280,13 @@ Public Class FrmDeshboard
         Timer1.Start()
 
         If Intr_Condi = False Then
-            btnHalder.Text = "Excellent POS (OFFLINE)"
-            btnHalder.ForeColor = Color.Gray
+            Me.Text = "EXCELLENT POS - PROFESSIONAL VERSION (OFFLINE)"
+            'btnHalder.Text = "Excellent POS (OFFLINE)"
+            'btnHalder.ForeColor = Color.Gray
         Else
-            btnHalder.Text = "Excellent POS"
-            btnHalder.ForeColor = Color.White
+            'btnHalder.Text = "Excellent POS"
+            'btnHalder.ForeColor = Color.White
+            Me.Text = "EXCELLENT POS - PROFESSIONAL VERSION (" & sf_version & ")"
         End If
 
         UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
@@ -330,8 +330,7 @@ Public Class FrmDeshboard
 
         PictureBox3.BackgroundImage = My.Resources.staff
         Selected_SalePerson = ""
-        lblSalerName.Text = "အရောင်းဝန်ထမ်း
-ရွေးချယ်ရန်"
+        lblSalerName.Text = "ဝန်ထမ်းရွေးချယ်ရန်"
 
         dwn_DefineStore = 0
         chk_Down = False
@@ -535,8 +534,7 @@ Public Class FrmDeshboard
         FrmSelectSalePerson.ShowDialog()
         If Selected_SalePerson = "" Then
             PictureBox3.BackgroundImage = My.Resources.staff
-            lblSalerName.Text = "အရောင်းဝန်ထမ်း
-ရွေးချယ်ရန်"
+            lblSalerName.Text = "ဝန်ထမ်းရွေးချယ်ရန်"
         Else
             lblSalerName.Text = Selected_SalePerson
             PictureBox3.BackgroundImage = My.Resources.staff2
@@ -678,4 +676,6 @@ Public Class FrmDeshboard
         If ChkData_Purchase() = False Then Exit Sub 'ဒီ အချိန် မှာ SAVE DARFT လုပ်ချင်
         If ChkData_Sale() = False Then Exit Sub
     End Sub
+
+
 End Class

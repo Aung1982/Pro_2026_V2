@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SqlClient
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmEditCatgBrdN
     Private Sub DesignDGV(ByVal dgv As DataGridView)
@@ -66,8 +67,22 @@ Public Class FrmEditCatgBrdN
     End Sub
     Public Sub Load_data(ByVal v1 As String)
         Try
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1 & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cbotype") = v1
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1 & "/" & RegKey)
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/Load_data_EditCatgBrdN_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DgvEdit
                 .Rows.Clear()
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

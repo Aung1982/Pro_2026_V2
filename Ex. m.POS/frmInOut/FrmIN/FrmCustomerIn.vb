@@ -69,13 +69,23 @@ Public Class FrmCustomerIn
     '    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
     ') BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = '" & CAID & "';"
     Private Sub cboName_TextChanged()
-        Dim MeText As String = ConvertandSplit(Me.Text)
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/cboName_TextChanged/" & DbName & "/" & RegKey & "/" & CAID & "/" & MeText)
-        'End If
-        '    Dim ds As New DataSet
-        'Dim da As SqlDataAdapter
-        'da = New SqlDataAdapter(c2, conn)
-        'da.Fill(ds, "E")
+        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/cboName_TextChanged/" & DbName & "/" & RegKey & "/" & CAID & "/" & Me.Text.Replace("/", "^"))
+        'New
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("CAID") = CAID.ToString()
+        jsonObject("MeText") = Me.Text
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable '= PostJsonToApi_DT("Cash/cboName_TextChanged_2", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/cboName_TextChanged_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
+        'New End
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
@@ -115,7 +125,20 @@ Public Class FrmCustomerIn
         txtCashAccount.Text = LoginCashAccount
         loadMe()
 
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            'Exit Sub
+        End If
+
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 
@@ -238,13 +261,27 @@ Public Class FrmCustomerIn
 
             'Dim Sq_ As String = "Select bankName,InAmt,InAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
             '    "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
-            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            Dim st As String = ConvertandSplit(GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount & "/" & st)
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
+
+            'Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" &
+            '                                  LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+            'New
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+            jsonObject("LoginCashAccount") = LoginCashAccount
+            jsonObject("type") = GetDoType()
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable '= PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
+            'New End
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -484,7 +521,7 @@ Public Class FrmCustomerIn
     End Sub
     Private Sub FindByVr()
         Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
-        Dim dte2 As String = txtEDate.Text.ToString("yyyy-MM-dd")
+        Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
         'If txtSCName.Text <> "" Then
         'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
@@ -500,7 +537,6 @@ Public Class FrmCustomerIn
         'FrmCustomerInPaidByVr.PaidByVoucher(qy & " and S.IDate BETWEEN '" & dte2 & "' AND '" & dte1 & "'" & sq_l, isdli)
         'FrmCustomerInPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte2 & "' AND '" & dte1 & "'" & sq_l
         FrmCustomerInPaidByVr.sdte = dte2
-
         FrmCustomerInPaidByVr.edte = dte1
 
         FrmCustomerInPaidByVr.CID = CAID

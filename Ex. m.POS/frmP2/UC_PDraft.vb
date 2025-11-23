@@ -1,4 +1,5 @@
 ﻿Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UC_PDraft
     Public Shared U As UC_PDraft
@@ -29,11 +30,24 @@ Public Class UC_PDraft
     'dt = ds.Tables("E")
     Public Sub CallDraft()
         Try
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraft/" & DbName & "/" & RegKey & "/" & LoginStore.Replace("/", "^"))
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraft/" & DbName & "/" & RegKey & "/" & LoginStore)
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/CallDraft_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             Dgv_Draft.DataSource = Nothing
             With Dgv_Draft
-
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 9
@@ -249,7 +263,7 @@ Public Class UC_PDraft
         Try
             Dim d2 As Integer = MessageBox.Show("You want to delete Draft?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim Vno As String = ConvertandSplit(DGV_AllList.CurrentRow.Cells(1).Value.ToString)
+                Dim Vno As String = (DGV_AllList.CurrentRow.Cells(1).Value.ToString)
                 Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
                 'If CreateTBL("DELETE From TblPSaveDraft Where VrNo = N'" & DGV_AllList.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'") = True Then
                 If std = True Then
@@ -348,9 +362,22 @@ Public Class UC_PDraft
     Public Sub LoadAllDraft(ByVal rkey As String, ByVal Vno As String)
         Try
             Label2.Text = "အမည်"
+            'Dim dt As DataTable
+            'Dim no As String = Vno.Replace("/", "^")
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadAllDraft/" & DbName & "/" & rkey & "/" & no)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Vno") = Vno
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim no As String = ConvertandSplit(Vno)
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadAllDraft/" & DbName & "/" & rkey & "/" & no)
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/LoadAllDraft_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             Dim total As Double = 0
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -412,7 +439,7 @@ Public Class UC_PDraft
     End Sub
     Public Sub CallDraftByItem()
         Try
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim S_SName As String = "StockName,Catg,UName,"
             'Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,"
             'Sq = Sq + "Qty,Barcode,(Qty * BPrice) As Total FROM TblPSaveDraft As S Where rKey = '" +
@@ -422,7 +449,21 @@ Public Class UC_PDraft
             'da = New SqlDataAdapter(Sq, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraftByItem/" & DbName & "/" & RegKey & "/" & LoginStore)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallDraftByItem/" & DbName & "/" & RegKey & "/" & LoginStore.Replace("/", "^"))
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/CallDraftByItem_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Item
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

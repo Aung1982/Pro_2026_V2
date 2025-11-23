@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SQLite
 Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCCreditAll
     Public Shared U As UCCreditAll
@@ -137,29 +138,29 @@ Public Class UCCreditAll
         DesignDGV(DgvByOneSup)
         DesignDGV(DGVDueDate)
 
-        DGVDueDate.Location = New Point(1, 65)
-        DGVDueDate.Width = 1091
-        DGVDueDate.Height = 547
+        DGVDueDate.Location = New Point(1, 98)
+        DGVDueDate.Width = 1092
+        DGVDueDate.Height = 511
 
-        DgvByOneSup.Location = New Point(1, 65)
-        DgvByOneSup.Width = 1091
-        DgvByOneSup.Height = 547
+        DgvByOneSup.Location = New Point(1, 98)
+        DgvByOneSup.Width = 1092
+        DgvByOneSup.Height = 511
 
-        DGVOth.Location = New Point(1, 65)
-        DGVOth.Width = 1091
-        DGVOth.Height = 547
+        DGVOth.Location = New Point(1, 98)
+        DGVOth.Width = 1092
+        DGVOth.Height = 511
 
-        DGVSup.Location = New Point(1, 65)
-        DGVSup.Width = 1091
-        DGVSup.Height = 547
+        DGVSup.Location = New Point(1, 98)
+        DGVSup.Width = 1092
+        DGVSup.Height = 511
 
-        DgvByOne.Location = New Point(1, 65)
-        DgvByOne.Width = 1091
-        DgvByOne.Height = 547
+        DgvByOne.Location = New Point(1, 98)
+        DgvByOne.Width = 1092
+        DgvByOne.Height = 511
 
-        DGVCust.Location = New Point(1, 65)
-        DGVCust.Width = 1091
-        DGVCust.Height = 547
+        DGVCust.Location = New Point(1, 98)
+        DGVCust.Width = 1092
+        DGVCust.Height = 511
 
         DGV_DueDate = Me.DGVDueDate
         Dgv_Sup = Me.DGVSup
@@ -211,7 +212,8 @@ Public Class UCCreditAll
     Private Sub FindByDueDate()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/FindByDueDate/" & DbName & "/" & DbName & "/" & RegKey & "/" & pAID)
+            '        [HttpGet("[action]/{db}/{RegKey}/{pAID}")]
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/FindByDueDate/" & DbName & "/" & RegKey & "/" & pAID)
             With DGV_DueDate
                 .Visible = True
                 .DataSource = Nothing
@@ -282,7 +284,7 @@ Public Class UCCreditAll
         Find_CustDeli_ByOne()
     End Sub
     Private Sub Find_CustDeli_ByOne()
-        Dim dt As DataTable
+        'Dim dt As DataTable
         'Select Case cboRptType.Text
         '    Case "Customer"
         '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditCustomerLedger")
@@ -295,7 +297,24 @@ Public Class UCCreditAll
         'End Select
         Dim stDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CustDeli_ByOne/" & DbName & "/" & pAID & "/" & stDate & "/" & edDate & "/" & RegKey & "/" & cboRptType.Text)
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CustDeli_ByOne/" & DbName & "/" & pAID & "/" & stDate & "/" & edDate & "/" & RegKey & "/" & cboRptType.Text.Replace("/", "^"))
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("pAID") = pAID
+        jsonObject("cboRptType") = cboRptType.Text
+        jsonObject("txtSDate") = stDate
+        jsonObject("txtEDate") = edDate
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_CustDeli_ByOne_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
         Try
             Select Case cboRptType.Text
                 Case "Customer", "Delivery"
@@ -488,12 +507,30 @@ Public Class UCCreditAll
         Try
             Dim SrType As String = "All"
             If txtFindBySelect.Text <> "" Then SrType = txtFindBySelect.Text
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllCust/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text & "/" & SrType & "/" & cboRptType.Text & "/" & RegKey)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllCust/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text.Replace("/", "^") & "/" &
+            'SrType & "/" & cboRptType.Text.Replace("/", "^") & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("isAllFilter") = isAllFilter
+            jsonObject("cboSearchType") = cboSearchType.Text
+            jsonObject("txtFindBySelect") = SrType
+            jsonObject("cboRptType") = cboRptType.Text
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadDgvAllCust_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DGV_Cust
                 .Visible = True
                 Dgv_ByOne.Visible = False
@@ -592,8 +629,26 @@ Public Class UCCreditAll
         Try
             Dim FindBySelect As String = "All"
             If txtFindBySelect.Text <> "" Then FindBySelect = txtFindBySelect.Text
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllSup/" & DbName & "/" & isAllFilter &
+            '                 "/" & cboSearchType.Text.Replace("/", "^") & "/" & FindBySelect & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("isAllFilter") = isAllFilter
+            jsonObject("cboSearchType") = cboSearchType.Text
+            jsonObject("txtFindBySelect") = FindBySelect
+
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllSup/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text & "/" & FindBySelect & "/" & RegKey)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadDgvAllSup_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Sup
                 .Visible = True
                 Dgv_ByOne.Visible = False

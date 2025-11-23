@@ -154,8 +154,24 @@ Public Class FrmOtherUserList
                 '                        DGV_AllList.CurrentRow.Cells(0).Value & "' and isFixed = '" & isFixed & "'", conn)
                 'da.Fill(ds, "E")
 
+                'Dim dt As DataTable
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/Edit_Profile/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & isFixed)
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("CName") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
+                jsonObject("isFixed") = isFixed.ToString
+
+                Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/Edit_Profile/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString & "/" & isFixed)
+                Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Profile_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .txtName.Enabled = False
                     CName_ = dt.Rows(0).Item("CName").ToString

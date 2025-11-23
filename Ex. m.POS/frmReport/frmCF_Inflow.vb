@@ -147,9 +147,23 @@ Public Class frmCF_Inflow
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/loadToday_InFlow/" & DbName & "/" & RegKey & "/" & Me.Text & "/" & InsMonth & "/" & InsYear)
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/loadToday_InFlow/" & DbName & "/" & RegKey & "/" & Me.Text.Replace("/", "^") & "/" & InsMonth & "/" & InsYear)
 
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("MeText") = Me.Text
+            jsonObject("InsMonth") = InsMonth.ToString
+            jsonObject("InsYear") = InsYear.ToString
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/loadToday_InFlow_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             With DgvRow
                 .DataSource = Nothing

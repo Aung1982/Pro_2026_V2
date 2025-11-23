@@ -24,8 +24,8 @@ Partial Class FrmSerchStockItem
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle33 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle34 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle35 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle36 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -56,6 +56,8 @@ Partial Class FrmSerchStockItem
         Dim DataGridViewCellStyle30 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle31 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle32 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle33 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle34 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSerchStockItem))
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.lblAll = New System.Windows.Forms.LinkLabel()
@@ -112,6 +114,8 @@ Partial Class FrmSerchStockItem
         Me.Column36 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column37 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column38 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -125,7 +129,7 @@ Partial Class FrmSerchStockItem
         Me.lblAll.LinkColor = System.Drawing.Color.Red
         Me.lblAll.Location = New System.Drawing.Point(1037, 27)
         Me.lblAll.Name = "lblAll"
-        Me.lblAll.Size = New System.Drawing.Size(147, 21)
+        Me.lblAll.Size = New System.Drawing.Size(181, 26)
         Me.lblAll.TabIndex = 3419
         Me.lblAll.TabStop = True
         Me.lblAll.Text = "Redownload all stock data"
@@ -137,7 +141,7 @@ Partial Class FrmSerchStockItem
         Me.lblF1.ForeColor = System.Drawing.Color.Blue
         Me.lblF1.Location = New System.Drawing.Point(961, 1)
         Me.lblF1.Name = "lblF1"
-        Me.lblF1.Size = New System.Drawing.Size(223, 21)
+        Me.lblF1.Size = New System.Drawing.Size(278, 26)
         Me.lblF1.TabIndex = 3418
         Me.lblF1.Text = "Cloud တွင်တိုက်ရိုက်ရှာရန်အတွက် (F1) နိပ်ပါ"
         '
@@ -149,7 +153,7 @@ Partial Class FrmSerchStockItem
         Me.TxtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TxtName.Location = New System.Drawing.Point(433, 16)
         Me.TxtName.Name = "TxtName"
-        Me.TxtName.Size = New System.Drawing.Size(234, 33)
+        Me.TxtName.Size = New System.Drawing.Size(234, 40)
         Me.TxtName.TabIndex = 3417
         '
         'Rad3
@@ -159,7 +163,7 @@ Partial Class FrmSerchStockItem
         Me.Rad3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.Rad3.Location = New System.Drawing.Point(334, 17)
         Me.Rad3.Name = "Rad3"
-        Me.Rad3.Size = New System.Drawing.Size(96, 30)
+        Me.Rad3.Size = New System.Drawing.Size(122, 37)
         Me.Rad3.TabIndex = 3416
         Me.Rad3.Text = "အမျိုးအစား"
         Me.Rad3.UseVisualStyleBackColor = True
@@ -171,7 +175,7 @@ Partial Class FrmSerchStockItem
         Me.Rad2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.Rad2.Location = New System.Drawing.Point(245, 17)
         Me.Rad2.Name = "Rad2"
-        Me.Rad2.Size = New System.Drawing.Size(82, 30)
+        Me.Rad2.Size = New System.Drawing.Size(103, 37)
         Me.Rad2.TabIndex = 3415
         Me.Rad2.Text = "Barcode"
         Me.Rad2.UseVisualStyleBackColor = True
@@ -184,7 +188,7 @@ Partial Class FrmSerchStockItem
         Me.Rad1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.Rad1.Location = New System.Drawing.Point(5, 17)
         Me.Rad1.Name = "Rad1"
-        Me.Rad1.Size = New System.Drawing.Size(68, 30)
+        Me.Rad1.Size = New System.Drawing.Size(86, 37)
         Me.Rad1.TabIndex = 3414
         Me.Rad1.TabStop = True
         Me.Rad1.Text = "အမည်"
@@ -197,7 +201,7 @@ Partial Class FrmSerchStockItem
         Me.Rad1_S.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.Rad1_S.Location = New System.Drawing.Point(80, 17)
         Me.Rad1_S.Name = "Rad1_S"
-        Me.Rad1_S.Size = New System.Drawing.Size(157, 30)
+        Me.Rad1_S.Size = New System.Drawing.Size(198, 37)
         Me.Rad1_S.TabIndex = 3420
         Me.Rad1_S.Text = "အမည်(အတိုကောက်)"
         Me.Rad1_S.UseVisualStyleBackColor = True
@@ -209,7 +213,7 @@ Partial Class FrmSerchStockItem
         Me.chkStock.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.chkStock.Location = New System.Drawing.Point(676, 4)
         Me.chkStock.Name = "chkStock"
-        Me.chkStock.Size = New System.Drawing.Size(134, 56)
+        Me.chkStock.Size = New System.Drawing.Size(169, 70)
         Me.chkStock.TabIndex = 3411
         Me.chkStock.Text = "အချက်အလက်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "အားလုံးကြည့်မည်"
         Me.chkStock.UseVisualStyleBackColor = True
@@ -217,24 +221,28 @@ Partial Class FrmSerchStockItem
         'Column1
         '
         Me.Column1.HeaderText = "Barcode"
+        Me.Column1.MinimumWidth = 6
         Me.Column1.Name = "Column1"
         Me.Column1.Width = 180
         '
         'EmployeeID
         '
         Me.EmployeeID.HeaderText = "အမည်"
+        Me.EmployeeID.MinimumWidth = 6
         Me.EmployeeID.Name = "EmployeeID"
         Me.EmployeeID.Width = 200
         '
         'EmployeeName
         '
         Me.EmployeeName.HeaderText = "အမျိုးအစား"
+        Me.EmployeeName.MinimumWidth = 6
         Me.EmployeeName.Name = "EmployeeName"
         Me.EmployeeName.Width = 120
         '
         'Position
         '
         Me.Position.HeaderText = "ဆိုင်"
+        Me.Position.MinimumWidth = 6
         Me.Position.Name = "Position"
         Me.Position.Width = 90
         '
@@ -243,17 +251,21 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         Me.Dept.DefaultCellStyle = DataGridViewCellStyle1
         Me.Dept.HeaderText = "အရေအတွက်"
+        Me.Dept.MinimumWidth = 6
         Me.Dept.Name = "Dept"
+        Me.Dept.Width = 125
         '
         'Column4
         '
         Me.Column4.HeaderText = "Unit"
+        Me.Column4.MinimumWidth = 6
         Me.Column4.Name = "Column4"
         Me.Column4.Width = 85
         '
         'ID
         '
         Me.ID.HeaderText = "စဉ်"
+        Me.ID.MinimumWidth = 6
         Me.ID.Name = "ID"
         Me.ID.Visible = False
         Me.ID.Width = 50
@@ -276,29 +288,30 @@ Partial Class FrmSerchStockItem
         Me.DGVStock.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.DGVStock.ColumnHeadersHeight = 50
         Me.DGVStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DGVStock.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn17, Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.DataGridViewTextBoxColumn5, Me.DataGridViewTextBoxColumn6, Me.Column40, Me.DataGridViewTextBoxColumn28, Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8, Me.DataGridViewTextBoxColumn9, Me.DataGridViewTextBoxColumn10, Me.DataGridViewTextBoxColumn11, Me.DataGridViewTextBoxColumn12, Me.DataGridViewTextBoxColumn13, Me.DataGridViewTextBoxColumn14, Me.DataGridViewTextBoxColumn15, Me.DataGridViewTextBoxColumn16, Me.DataGridViewTextBoxColumn18, Me.DataGridViewTextBoxColumn19, Me.DataGridViewTextBoxColumn20, Me.Column29, Me.Column33, Me.Column34, Me.DataGridViewTextBoxColumn21, Me.DataGridViewTextBoxColumn27, Me.DataGridViewTextBoxColumn35, Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.DataGridViewTextBoxColumn39, Me.DataGridViewTextBoxColumn40, Me.Column35, Me.Column36, Me.Column37, Me.Column38})
-        DataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle33.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
-        DataGridViewCellStyle33.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle33.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle33.SelectionBackColor = System.Drawing.Color.White
-        DataGridViewCellStyle33.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle33.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.DGVStock.DefaultCellStyle = DataGridViewCellStyle33
+        Me.DGVStock.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn17, Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.DataGridViewTextBoxColumn5, Me.DataGridViewTextBoxColumn6, Me.Column40, Me.DataGridViewTextBoxColumn28, Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8, Me.DataGridViewTextBoxColumn9, Me.DataGridViewTextBoxColumn10, Me.DataGridViewTextBoxColumn11, Me.DataGridViewTextBoxColumn12, Me.DataGridViewTextBoxColumn13, Me.DataGridViewTextBoxColumn14, Me.DataGridViewTextBoxColumn15, Me.DataGridViewTextBoxColumn16, Me.DataGridViewTextBoxColumn18, Me.DataGridViewTextBoxColumn19, Me.DataGridViewTextBoxColumn20, Me.Column29, Me.Column33, Me.Column34, Me.DataGridViewTextBoxColumn21, Me.DataGridViewTextBoxColumn27, Me.DataGridViewTextBoxColumn35, Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.DataGridViewTextBoxColumn39, Me.DataGridViewTextBoxColumn40, Me.Column35, Me.Column36, Me.Column37, Me.Column38, Me.Column2, Me.Column3})
+        DataGridViewCellStyle35.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle35.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
+        DataGridViewCellStyle35.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle35.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle35.SelectionBackColor = System.Drawing.Color.White
+        DataGridViewCellStyle35.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle35.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DGVStock.DefaultCellStyle = DataGridViewCellStyle35
         Me.DGVStock.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
         Me.DGVStock.Location = New System.Drawing.Point(1, 66)
         Me.DGVStock.Name = "DGVStock"
-        DataGridViewCellStyle34.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle34.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle34.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle34.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle34.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle34.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle34.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DGVStock.RowHeadersDefaultCellStyle = DataGridViewCellStyle34
+        DataGridViewCellStyle36.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle36.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle36.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle36.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle36.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle36.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle36.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DGVStock.RowHeadersDefaultCellStyle = DataGridViewCellStyle36
         Me.DGVStock.RowHeadersVisible = False
+        Me.DGVStock.RowHeadersWidth = 51
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DGVStock.Size = New System.Drawing.Size(1183, 634)
         Me.DGVStock.TabIndex = 3413
@@ -310,7 +323,7 @@ Partial Class FrmSerchStockItem
         Me.chkStockSUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.chkStockSUnit.Location = New System.Drawing.Point(818, 4)
         Me.chkStockSUnit.Name = "chkStockSUnit"
-        Me.chkStockSUnit.Size = New System.Drawing.Size(137, 56)
+        Me.chkStockSUnit.Size = New System.Drawing.Size(169, 70)
         Me.chkStockSUnit.TabIndex = 3412
         Me.chkStockSUnit.Text = "အရောင်း unit ဖြင့်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ကြည့်မည်"
         Me.chkStockSUnit.UseVisualStyleBackColor = True
@@ -318,30 +331,35 @@ Partial Class FrmSerchStockItem
         'DataGridViewTextBoxColumn17
         '
         Me.DataGridViewTextBoxColumn17.HeaderText = "စဉ်"
+        Me.DataGridViewTextBoxColumn17.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn17.Name = "DataGridViewTextBoxColumn17"
         Me.DataGridViewTextBoxColumn17.Width = 50
         '
         'DataGridViewTextBoxColumn1
         '
         Me.DataGridViewTextBoxColumn1.HeaderText = "Barcode"
+        Me.DataGridViewTextBoxColumn1.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
         Me.DataGridViewTextBoxColumn1.Width = 120
         '
         'DataGridViewTextBoxColumn2
         '
         Me.DataGridViewTextBoxColumn2.HeaderText = "အမည်"
+        Me.DataGridViewTextBoxColumn2.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
         Me.DataGridViewTextBoxColumn2.Width = 150
         '
         'DataGridViewTextBoxColumn3
         '
         Me.DataGridViewTextBoxColumn3.HeaderText = "အမျိုးအစား"
+        Me.DataGridViewTextBoxColumn3.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
         Me.DataGridViewTextBoxColumn3.Width = 120
         '
         'DataGridViewTextBoxColumn4
         '
         Me.DataGridViewTextBoxColumn4.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
+        Me.DataGridViewTextBoxColumn4.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
         Me.DataGridViewTextBoxColumn4.Width = 90
         '
@@ -350,18 +368,21 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn5.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridViewTextBoxColumn5.HeaderText = "အရေ အတွက်"
+        Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
         Me.DataGridViewTextBoxColumn5.Width = 70
         '
         'DataGridViewTextBoxColumn6
         '
         Me.DataGridViewTextBoxColumn6.HeaderText = "Unit"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
         Me.DataGridViewTextBoxColumn6.Width = 60
         '
         'Column40
         '
         Me.Column40.HeaderText = "အရေအတွက်"
+        Me.Column40.MinimumWidth = 6
         Me.Column40.Name = "Column40"
         Me.Column40.Width = 180
         '
@@ -370,6 +391,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn28.DefaultCellStyle = DataGridViewCellStyle4
         Me.DataGridViewTextBoxColumn28.HeaderText = "Reorder"
+        Me.DataGridViewTextBoxColumn28.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn28.Name = "DataGridViewTextBoxColumn28"
         Me.DataGridViewTextBoxColumn28.Width = 60
         '
@@ -378,13 +400,16 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn7.DefaultCellStyle = DataGridViewCellStyle5
         Me.DataGridViewTextBoxColumn7.HeaderText = "အရောင်း unit"
+        Me.DataGridViewTextBoxColumn7.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
+        Me.DataGridViewTextBoxColumn7.Width = 125
         '
         'DataGridViewTextBoxColumn8
         '
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn8.DefaultCellStyle = DataGridViewCellStyle6
         Me.DataGridViewTextBoxColumn8.HeaderText = "Unit 1 လက်လီ"
+        Me.DataGridViewTextBoxColumn8.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
         Me.DataGridViewTextBoxColumn8.Width = 80
         '
@@ -393,6 +418,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn9.DefaultCellStyle = DataGridViewCellStyle7
         Me.DataGridViewTextBoxColumn9.HeaderText = "Unit 2 လက်လီ"
+        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
         Me.DataGridViewTextBoxColumn9.Width = 80
         '
@@ -401,6 +427,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn10.DefaultCellStyle = DataGridViewCellStyle8
         Me.DataGridViewTextBoxColumn10.HeaderText = "Unit 3 လက်လီ"
+        Me.DataGridViewTextBoxColumn10.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
         Me.DataGridViewTextBoxColumn10.Width = 80
         '
@@ -409,6 +436,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle9
         Me.DataGridViewTextBoxColumn11.HeaderText = "Unit 4  လက်လီ"
+        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
         Me.DataGridViewTextBoxColumn11.Width = 80
         '
@@ -417,6 +445,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn12.DefaultCellStyle = DataGridViewCellStyle10
         Me.DataGridViewTextBoxColumn12.HeaderText = "Dis % လက်လီ"
+        Me.DataGridViewTextBoxColumn12.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
         Me.DataGridViewTextBoxColumn12.Width = 80
         '
@@ -425,6 +454,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn13.DefaultCellStyle = DataGridViewCellStyle11
         Me.DataGridViewTextBoxColumn13.HeaderText = "Dis % လက်ကား ၁"
+        Me.DataGridViewTextBoxColumn13.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn13.Name = "DataGridViewTextBoxColumn13"
         Me.DataGridViewTextBoxColumn13.Width = 80
         '
@@ -433,6 +463,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn14.DefaultCellStyle = DataGridViewCellStyle12
         Me.DataGridViewTextBoxColumn14.HeaderText = "Dis % လက်ကား ၂"
+        Me.DataGridViewTextBoxColumn14.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn14.Name = "DataGridViewTextBoxColumn14"
         Me.DataGridViewTextBoxColumn14.Width = 80
         '
@@ -441,56 +472,72 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle13
         Me.DataGridViewTextBoxColumn15.HeaderText = "Unit 1 လက်ကား ၁"
+        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Width = 125
         '
         'DataGridViewTextBoxColumn16
         '
         DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn16.DefaultCellStyle = DataGridViewCellStyle14
         Me.DataGridViewTextBoxColumn16.HeaderText = "Unit 2 လက်ကား ၁"
+        Me.DataGridViewTextBoxColumn16.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn16.Name = "DataGridViewTextBoxColumn16"
+        Me.DataGridViewTextBoxColumn16.Width = 125
         '
         'DataGridViewTextBoxColumn18
         '
         DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn18.DefaultCellStyle = DataGridViewCellStyle15
         Me.DataGridViewTextBoxColumn18.HeaderText = "Unit 3 လက်ကား ၁"
+        Me.DataGridViewTextBoxColumn18.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn18.Name = "DataGridViewTextBoxColumn18"
+        Me.DataGridViewTextBoxColumn18.Width = 125
         '
         'DataGridViewTextBoxColumn19
         '
         DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn19.DefaultCellStyle = DataGridViewCellStyle16
         Me.DataGridViewTextBoxColumn19.HeaderText = "Unit 4 လက်ကား ၁"
+        Me.DataGridViewTextBoxColumn19.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn19.Name = "DataGridViewTextBoxColumn19"
+        Me.DataGridViewTextBoxColumn19.Width = 125
         '
         'DataGridViewTextBoxColumn20
         '
         DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.DataGridViewTextBoxColumn20.DefaultCellStyle = DataGridViewCellStyle17
         Me.DataGridViewTextBoxColumn20.HeaderText = "Unit 1 လက်ကား ၂"
+        Me.DataGridViewTextBoxColumn20.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn20.Name = "DataGridViewTextBoxColumn20"
+        Me.DataGridViewTextBoxColumn20.Width = 125
         '
         'Column29
         '
         DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.Column29.DefaultCellStyle = DataGridViewCellStyle18
         Me.Column29.HeaderText = "Unit 2 လက်ကား ၂"
+        Me.Column29.MinimumWidth = 6
         Me.Column29.Name = "Column29"
+        Me.Column29.Width = 125
         '
         'Column33
         '
         DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.Column33.DefaultCellStyle = DataGridViewCellStyle19
         Me.Column33.HeaderText = "Unit 3 လက်ကား ၂"
+        Me.Column33.MinimumWidth = 6
         Me.Column33.Name = "Column33"
+        Me.Column33.Width = 125
         '
         'Column34
         '
         DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.Column34.DefaultCellStyle = DataGridViewCellStyle20
         Me.Column34.HeaderText = "Unit 4 လက်ကား ၂"
+        Me.Column34.MinimumWidth = 6
         Me.Column34.Name = "Column34"
+        Me.Column34.Width = 125
         '
         'DataGridViewTextBoxColumn21
         '
@@ -498,6 +545,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle21.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn21.DefaultCellStyle = DataGridViewCellStyle21
         Me.DataGridViewTextBoxColumn21.HeaderText = "Unit 1 လက်လီ (C)"
+        Me.DataGridViewTextBoxColumn21.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn21.Name = "DataGridViewTextBoxColumn21"
         Me.DataGridViewTextBoxColumn21.Width = 80
         '
@@ -507,6 +555,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle22.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn27.DefaultCellStyle = DataGridViewCellStyle22
         Me.DataGridViewTextBoxColumn27.HeaderText = "Unit 2 လက်လီ (C)"
+        Me.DataGridViewTextBoxColumn27.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn27.Name = "DataGridViewTextBoxColumn27"
         Me.DataGridViewTextBoxColumn27.Width = 80
         '
@@ -516,6 +565,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle23.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn35.DefaultCellStyle = DataGridViewCellStyle23
         Me.DataGridViewTextBoxColumn35.HeaderText = "Unit 3 လက်လီ (C)"
+        Me.DataGridViewTextBoxColumn35.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn35.Name = "DataGridViewTextBoxColumn35"
         Me.DataGridViewTextBoxColumn35.Width = 80
         '
@@ -525,6 +575,7 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle24.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn36.DefaultCellStyle = DataGridViewCellStyle24
         Me.DataGridViewTextBoxColumn36.HeaderText = "Unit 4 လက်လီ (C)"
+        Me.DataGridViewTextBoxColumn36.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn36.Name = "DataGridViewTextBoxColumn36"
         Me.DataGridViewTextBoxColumn36.Width = 80
         '
@@ -534,7 +585,9 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn37.DefaultCellStyle = DataGridViewCellStyle25
         Me.DataGridViewTextBoxColumn37.HeaderText = "Unit 1 လက်ကား ၁ (c)"
+        Me.DataGridViewTextBoxColumn37.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn37.Name = "DataGridViewTextBoxColumn37"
+        Me.DataGridViewTextBoxColumn37.Width = 125
         '
         'DataGridViewTextBoxColumn38
         '
@@ -542,7 +595,9 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle26.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn38.DefaultCellStyle = DataGridViewCellStyle26
         Me.DataGridViewTextBoxColumn38.HeaderText = "Unit 2 လက်ကား ၁ (c)"
+        Me.DataGridViewTextBoxColumn38.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn38.Name = "DataGridViewTextBoxColumn38"
+        Me.DataGridViewTextBoxColumn38.Width = 125
         '
         'DataGridViewTextBoxColumn39
         '
@@ -550,7 +605,9 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle27.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn39.DefaultCellStyle = DataGridViewCellStyle27
         Me.DataGridViewTextBoxColumn39.HeaderText = "Unit 3 လက်ကား ၁ (c)"
+        Me.DataGridViewTextBoxColumn39.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn39.Name = "DataGridViewTextBoxColumn39"
+        Me.DataGridViewTextBoxColumn39.Width = 125
         '
         'DataGridViewTextBoxColumn40
         '
@@ -558,7 +615,9 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle28.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.DataGridViewTextBoxColumn40.DefaultCellStyle = DataGridViewCellStyle28
         Me.DataGridViewTextBoxColumn40.HeaderText = "Unit 4 လက်ကား ၁ (c)"
+        Me.DataGridViewTextBoxColumn40.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn40.Name = "DataGridViewTextBoxColumn40"
+        Me.DataGridViewTextBoxColumn40.Width = 125
         '
         'Column35
         '
@@ -566,7 +625,9 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.Column35.DefaultCellStyle = DataGridViewCellStyle29
         Me.Column35.HeaderText = "Unit 1 လက်ကား ၂ (c)"
+        Me.Column35.MinimumWidth = 6
         Me.Column35.Name = "Column35"
+        Me.Column35.Width = 125
         '
         'Column36
         '
@@ -574,7 +635,9 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle30.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.Column36.DefaultCellStyle = DataGridViewCellStyle30
         Me.Column36.HeaderText = "Unit 2 လက်ကား ၂ (c)"
+        Me.Column36.MinimumWidth = 6
         Me.Column36.Name = "Column36"
+        Me.Column36.Width = 125
         '
         'Column37
         '
@@ -582,7 +645,9 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle31.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.Column37.DefaultCellStyle = DataGridViewCellStyle31
         Me.Column37.HeaderText = "Unit 3 လက်ကား ၂ (c)"
+        Me.Column37.MinimumWidth = 6
         Me.Column37.Name = "Column37"
+        Me.Column37.Width = 125
         '
         'Column38
         '
@@ -590,11 +655,31 @@ Partial Class FrmSerchStockItem
         DataGridViewCellStyle32.BackColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.Column38.DefaultCellStyle = DataGridViewCellStyle32
         Me.Column38.HeaderText = "Unit 4 လက်ကား ၂ (c)"
+        Me.Column38.MinimumWidth = 6
         Me.Column38.Name = "Column38"
+        Me.Column38.Width = 125
+        '
+        'Column2
+        '
+        DataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle33
+        Me.Column2.HeaderText = "ဝယ်ဈေး"
+        Me.Column2.MinimumWidth = 6
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 80
+        '
+        'Column3
+        '
+        DataGridViewCellStyle34.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column3.DefaultCellStyle = DataGridViewCellStyle34
+        Me.Column3.HeaderText = "ဝယ်ဈေး(C)"
+        Me.Column3.MinimumWidth = 6
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 80
         '
         'FrmSerchStockItem
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1184, 701)
@@ -679,4 +764,6 @@ Partial Class FrmSerchStockItem
     Friend WithEvents Column36 As DataGridViewTextBoxColumn
     Friend WithEvents Column37 As DataGridViewTextBoxColumn
     Friend WithEvents Column38 As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewTextBoxColumn
 End Class

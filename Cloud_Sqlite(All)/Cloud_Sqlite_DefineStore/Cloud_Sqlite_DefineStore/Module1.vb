@@ -4,6 +4,7 @@ Imports Newtonsoft.Json
 Imports System.Net
 Imports System.Text
 Imports System
+Imports System.Net.Http
 
 Module Module1
     Public wSrvAddress As String
@@ -78,19 +79,73 @@ Module Module1
             Next
         End If
     End Sub
-    Public Function Api_DtTable(ByVal url As String) As DataTable
+    'Public Function Api_DtTable(ByVal url As String) As DataTable
+    '    Try
+    '        ServicePointManager.Expect100Continue = True
+    '        ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
+    '        Dim tClient As WebClient = New WebClient
+    '        'tClient.DownloadDataAsync()
+    '        Dim Str = tClient.DownloadData(url)
+    '        Dim get_ As String = Encoding.UTF8.GetString(Str)
+    '        Dim dt As DataTable = CType(JsonConvert.DeserializeObject(get_, (GetType(DataTable))), DataTable)
+    '        Return dt
+    '    Catch ex As Exception
+    '        Return Nothing
+    '    End Try
+    'End Function
+    Public Function PostJsonToApi_DT(subUrl As String, jsonString As String) As ApiResult
+        Dim result As New ApiResult()
+        result.Table = New DataTable()
+        result.Message = ""
+        result.Success = False
+        result.val_1 = ""
+        result.val_2 = ""
+        result.ErrorCode = 0
+        result.val_3 = ""
         Try
-            ServicePointManager.Expect100Continue = True
-            ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
-            Dim tClient As WebClient = New WebClient
-            'tClient.DownloadDataAsync()
-            Dim Str = tClient.DownloadData(url)
-            Dim get_ As String = Encoding.UTF8.GetString(Str)
-            Dim dt As DataTable = CType(JsonConvert.DeserializeObject(get_, (GetType(DataTable))), DataTable)
-            Return dt
+            Using client As New HttpClient()
+                client.BaseAddress = New Uri("http://" & Form1.ApiUrl & "/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+                Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName, content).Result
+                Dim responseString As String = response.Content.ReadAsStringAsync().Result
+                If response.IsSuccessStatusCode Then
+                    ' DataTable JSON received
+                    Dim clean As String = JsonConvert.DeserializeObject(Of String)(responseString)
+                    result.Table = JsonConvert.DeserializeObject(Of DataTable)(clean)
+
+                    'Dim val = result.Table.Rows(0)(0)
+                    result.Message = "Success"
+                    result.Success = True
+                    result.ErrorCode = 0
+                    If result.Table.Rows.Count > 0 Then
+                        result.val_1 = result.Table.Rows(0)(0).ToString
+
+                        If result.Table.Columns.Count > 1 Then
+                            result.val_2 = result.Table.Rows(0)(1).ToString
+                        End If
+
+                        If result.Table.Columns.Count > 2 Then
+                            result.val_3 = result.Table.Rows(0)(2).ToString
+                        End If
+                    End If
+
+                Else
+                    result.Success = False
+                    result.Message = "API Error " & CInt(response.StatusCode)
+                    result.ErrorCode = CInt(response.StatusCode)
+                End If
+            End Using
+
         Catch ex As Exception
-            Return Nothing
+            result.Success = False
+            result.Message = "Exception: " & ex.Message
+            result.ErrorCode = -1
         End Try
+
+        Return result
     End Function
     Public Function CreateTBL_Off(ByVal v1 As String) As Boolean
         Dim cmd As SQLiteCommand
@@ -246,43 +301,43 @@ Module Module1
         Next i
         Return t
     End Function
-    Public Function GetDataFromApi(ByVal mPosCode As String) As String
+    'Public Function GetDataFromApi(ByVal mPosCode As String) As String
 
-        Dim responseText As String = String.Empty
+    '    Dim responseText As String = String.Empty
 
-        Try
-            ' Create a web request
-            Dim request As WebRequest = WebRequest.Create(mPosCode)
-            request.Method = "GET"
-            request.Timeout = 30000 ' 30 seconds timeout
+    '    Try
+    '        ' Create a web request
+    '        Dim request As WebRequest = WebRequest.Create(mPosCode)
+    '        request.Method = "GET"
+    '        request.Timeout = 30000 ' 30 seconds timeout
 
-            ' Get response from server
-            Using response As WebResponse = request.GetResponse()
-                Using dataStream As Stream = response.GetResponseStream()
-                    Using reader As New StreamReader(dataStream)
-                        responseText = reader.ReadToEnd()
-                    End Using
-                End Using
-            End Using
+    '        ' Get response from server
+    '        Using response As WebResponse = request.GetResponse()
+    '            Using dataStream As Stream = response.GetResponseStream()
+    '                Using reader As New StreamReader(dataStream)
+    '                    responseText = reader.ReadToEnd()
+    '                End Using
+    '            End Using
+    '        End Using
 
-        Catch ex As WebException
-            ' Handle network errors
-            Using stream = ex.Response?.GetResponseStream()
-                If stream IsNot Nothing Then
-                    Using reader As New StreamReader(stream)
-                        responseText = "API Error: " & reader.ReadToEnd()
-                    End Using
-                Else
-                    responseText = "Request Error: " & ex.Message
-                End If
-            End Using
-        Catch ex As Exception
-            ' Handle other errors
-            responseText = "General Error: " & ex.Message
-        End Try
+    '    Catch ex As WebException
+    '        ' Handle network errors
+    '        Using stream = ex.Response?.GetResponseStream()
+    '            If stream IsNot Nothing Then
+    '                Using reader As New StreamReader(stream)
+    '                    responseText = "API Error: " & reader.ReadToEnd()
+    '                End Using
+    '            Else
+    '                responseText = "Request Error: " & ex.Message
+    '            End If
+    '        End Using
+    '    Catch ex As Exception
+    '        ' Handle other errors
+    '        responseText = "General Error: " & ex.Message
+    '    End Try
 
-        Return responseText
-    End Function
+    '    Return responseText
+    'End Function
     'Public Function GetString_to_IDConn(ByVal v1 As String, ByVal con As SqlConnection) As Integer
     '    Dim ds As New DataSet
     '    Dim da As SqlDataAdapter
@@ -361,4 +416,18 @@ Module Module1
             ChangeNumber = "0"
         End Try
     End Function
+
+
+
 End Module
+Public Class ApiResult
+    Public Property Table As DataTable       'Return DataTable
+    Public Property Message As String        'Return Message
+    Public Property Success As Boolean       'Return Boolean
+    Public Property val_1 As String         'Return Double
+    Public Property val_2 As String         'Return Integer
+    Public Property ErrorCode As Integer     'Return Error Code (optional)
+    Public Property Extra As Object          'Return Any Object
+    Public Property val_3 As String
+End Class
+

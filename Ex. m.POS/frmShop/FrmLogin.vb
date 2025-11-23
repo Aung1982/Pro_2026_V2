@@ -109,6 +109,7 @@ Public Class FrmLogin
     '    End If
     'End Sub
     Private Sub LoginDo()
+        Me.Cursor = Cursors.WaitCursor
         lblFocus.Focus()
         If txtUName.Text = "" Or txtUName.Text = "Enter Account No. . . ." Then
             MsgBox("Fill User Name!")
@@ -133,8 +134,24 @@ Public Class FrmLogin
 
             Try
 
-                Dim dt As System.Data.DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/getLogin_79_2/" & DbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark)
+                'Dim dt As System.Data.DataTable
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/getLogin_79_2/" & DbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark)
+
+                Dim jsonObject As New JObject()
+                jsonObject("rkey") = RegKey
+                jsonObject("uname") = uname
+                jsonObject("pwd") = pwd
+                jsonObject("IsDeliRmk") = x_VrIn3inRemark
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 If dt.Rows.Count > 0 Then
                     Dim LoginAA As String = txtUName.Text.Substring(0, 2)
                     Store_AccLogin = dt.Rows(0).Item("PrttStore").ToString
@@ -205,6 +222,7 @@ Public Class FrmLogin
                 MsgBox("Wrong User Name or Password (or) Wrong Register No, Now is: " & uname)
             End Try
         End If
+        Me.Cursor = Cursors.Arrow
     End Sub
     '    Dim UpdSql As String = "Update TblAccount Set LogInStd_79 = '1'" & UpdMac & ",RegPhNo1 = '" & RegPhNo & "',RegPhNo2 = '" & RegPhNo2 & "' Where AID = '" & dt.Rows(0).Item("AID").ToString() & "' and rKey = '" & RegKey & "';"
     '    UpdSql = UpdSql & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Acc Login',N'" & txtUName.Text & "','" & RegKey & "');"

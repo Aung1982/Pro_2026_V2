@@ -154,7 +154,7 @@ Partial Class UCRegisterItem
         'LinkLabel5
         '
         Me.LinkLabel5.AutoSize = True
-        Me.LinkLabel5.Location = New System.Drawing.Point(461, 58)
+        Me.LinkLabel5.Location = New System.Drawing.Point(372, 75)
         Me.LinkLabel5.Name = "LinkLabel5"
         Me.LinkLabel5.Size = New System.Drawing.Size(99, 21)
         Me.LinkLabel5.TabIndex = 3521
@@ -166,9 +166,9 @@ Partial Class UCRegisterItem
         Me.Panel3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel3.Controls.Add(Me.DataGridView2)
-        Me.Panel3.Location = New System.Drawing.Point(170, 165)
+        Me.Panel3.Location = New System.Drawing.Point(170, 181)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(290, 435)
+        Me.Panel3.Size = New System.Drawing.Size(290, 428)
         Me.Panel3.TabIndex = 3520
         '
         'DataGridView2
@@ -205,7 +205,7 @@ Partial Class UCRegisterItem
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(290, 435)
+        Me.DataGridView2.Size = New System.Drawing.Size(290, 428)
         Me.DataGridView2.TabIndex = 4
         '
         'DataGridViewTextBoxColumn16
@@ -227,7 +227,7 @@ Partial Class UCRegisterItem
         'LinkLabel4
         '
         Me.LinkLabel4.AutoSize = True
-        Me.LinkLabel4.Location = New System.Drawing.Point(241, 58)
+        Me.LinkLabel4.Location = New System.Drawing.Point(181, 75)
         Me.LinkLabel4.Name = "LinkLabel4"
         Me.LinkLabel4.Size = New System.Drawing.Size(186, 21)
         Me.LinkLabel4.TabIndex = 3519
@@ -240,7 +240,7 @@ Partial Class UCRegisterItem
         Me.chkConsig.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.chkConsig.Font = New System.Drawing.Font("Pyidaungsu", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkConsig.Location = New System.Drawing.Point(19, 140)
+        Me.chkConsig.Location = New System.Drawing.Point(19, 156)
         Me.chkConsig.Name = "chkConsig"
         Me.chkConsig.Size = New System.Drawing.Size(15, 14)
         Me.chkConsig.TabIndex = 3518
@@ -249,7 +249,7 @@ Partial Class UCRegisterItem
         'LinkLabel3
         '
         Me.LinkLabel3.AutoSize = True
-        Me.LinkLabel3.Location = New System.Drawing.Point(149, 58)
+        Me.LinkLabel3.Location = New System.Drawing.Point(125, 75)
         Me.LinkLabel3.Name = "LinkLabel3"
         Me.LinkLabel3.Size = New System.Drawing.Size(56, 21)
         Me.LinkLabel3.TabIndex = 3517
@@ -259,7 +259,7 @@ Partial Class UCRegisterItem
         'LinkLabel1
         '
         Me.LinkLabel1.AutoSize = True
-        Me.LinkLabel1.Location = New System.Drawing.Point(57, 58)
+        Me.LinkLabel1.Location = New System.Drawing.Point(43, 75)
         Me.LinkLabel1.Name = "LinkLabel1"
         Me.LinkLabel1.Size = New System.Drawing.Size(82, 21)
         Me.LinkLabel1.TabIndex = 3516
@@ -270,7 +270,7 @@ Partial Class UCRegisterItem
         '
         Me.lblCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblCancel.AutoSize = True
-        Me.lblCancel.Location = New System.Drawing.Point(996, 58)
+        Me.lblCancel.Location = New System.Drawing.Point(996, 75)
         Me.lblCancel.Name = "lblCancel"
         Me.lblCancel.Size = New System.Drawing.Size(44, 21)
         Me.lblCancel.TabIndex = 3515
@@ -293,7 +293,7 @@ Partial Class UCRegisterItem
         'LinkLabel2
         '
         Me.LinkLabel2.AutoSize = True
-        Me.LinkLabel2.Location = New System.Drawing.Point(6, 58)
+        Me.LinkLabel2.Location = New System.Drawing.Point(6, 75)
         Me.LinkLabel2.Name = "LinkLabel2"
         Me.LinkLabel2.Size = New System.Drawing.Size(33, 21)
         Me.LinkLabel2.TabIndex = 3513
@@ -313,7 +313,7 @@ Partial Class UCRegisterItem
         '
         Me.lblSaveUpdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblSaveUpdate.AutoSize = True
-        Me.lblSaveUpdate.Location = New System.Drawing.Point(1050, 58)
+        Me.lblSaveUpdate.Location = New System.Drawing.Point(1050, 75)
         Me.lblSaveUpdate.Name = "lblSaveUpdate"
         Me.lblSaveUpdate.Size = New System.Drawing.Size(34, 21)
         Me.lblSaveUpdate.TabIndex = 3511
@@ -326,7 +326,7 @@ Partial Class UCRegisterItem
         Me.chkSaleCury.AutoSize = True
         Me.chkSaleCury.Font = New System.Drawing.Font("Pyidaungsu", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSaleCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkSaleCury.Location = New System.Drawing.Point(1054, 141)
+        Me.chkSaleCury.Location = New System.Drawing.Point(1054, 157)
         Me.chkSaleCury.Name = "chkSaleCury"
         Me.chkSaleCury.Size = New System.Drawing.Size(15, 14)
         Me.chkSaleCury.TabIndex = 3507
@@ -338,7 +338,7 @@ Partial Class UCRegisterItem
         Me.txtReorder.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.txtReorder.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtReorder.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.txtReorder.Location = New System.Drawing.Point(995, 131)
+        Me.txtReorder.Location = New System.Drawing.Point(995, 147)
         Me.txtReorder.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtReorder.Name = "txtReorder"
         Me.txtReorder.Size = New System.Drawing.Size(49, 33)
@@ -386,7 +386,7 @@ Partial Class UCRegisterItem
         Me.DgvRow.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRow.EnableHeadersVisualStyles = False
         Me.DgvRow.GridColor = System.Drawing.Color.White
-        Me.DgvRow.Location = New System.Drawing.Point(2, 167)
+        Me.DgvRow.Location = New System.Drawing.Point(2, 183)
         Me.DgvRow.Name = "DgvRow"
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -399,7 +399,7 @@ Partial Class UCRegisterItem
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvRow.Size = New System.Drawing.Size(1088, 442)
+        Me.DgvRow.Size = New System.Drawing.Size(1088, 433)
         Me.DgvRow.TabIndex = 3510
         '
         'DataGridViewTextBoxColumn6
@@ -430,7 +430,7 @@ Partial Class UCRegisterItem
         Me.txtStName.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.txtStName.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtStName.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.txtStName.Location = New System.Drawing.Point(283, 131)
+        Me.txtStName.Location = New System.Drawing.Point(283, 147)
         Me.txtStName.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtStName.Name = "txtStName"
         Me.txtStName.Size = New System.Drawing.Size(81, 33)
@@ -443,7 +443,7 @@ Partial Class UCRegisterItem
         Me.cboStore.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.cboStore.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboStore.Location = New System.Drawing.Point(52, 131)
+        Me.cboStore.Location = New System.Drawing.Point(52, 147)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(119, 34)
         Me.cboStore.TabIndex = 3498
@@ -457,7 +457,7 @@ Partial Class UCRegisterItem
         Me.cboSUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboSUnit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cboSUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboSUnit.Location = New System.Drawing.Point(845, 131)
+        Me.cboSUnit.Location = New System.Drawing.Point(845, 147)
         Me.cboSUnit.Name = "cboSUnit"
         Me.cboSUnit.Size = New System.Drawing.Size(149, 34)
         Me.cboSUnit.TabIndex = 3505
@@ -470,7 +470,7 @@ Partial Class UCRegisterItem
         Me.cboPUnit.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.cboPUnit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cboPUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboPUnit.Location = New System.Drawing.Point(745, 131)
+        Me.cboPUnit.Location = New System.Drawing.Point(745, 147)
         Me.cboPUnit.Name = "cboPUnit"
         Me.cboPUnit.Size = New System.Drawing.Size(100, 34)
         Me.cboPUnit.TabIndex = 3504
@@ -483,7 +483,7 @@ Partial Class UCRegisterItem
         Me.cboBrdName.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.cboBrdName.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cboBrdName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboBrdName.Location = New System.Drawing.Point(625, 131)
+        Me.cboBrdName.Location = New System.Drawing.Point(625, 147)
         Me.cboBrdName.Name = "cboBrdName"
         Me.cboBrdName.Size = New System.Drawing.Size(119, 34)
         Me.cboBrdName.TabIndex = 3503
@@ -493,7 +493,7 @@ Partial Class UCRegisterItem
         Me.txtBarcode.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.txtBarcode.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtBarcode.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.txtBarcode.Location = New System.Drawing.Point(172, 131)
+        Me.txtBarcode.Location = New System.Drawing.Point(172, 147)
         Me.txtBarcode.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtBarcode.Name = "txtBarcode"
         Me.txtBarcode.Size = New System.Drawing.Size(109, 33)
@@ -505,7 +505,7 @@ Partial Class UCRegisterItem
         Me.lblEmpty.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lblEmpty.Enabled = False
         Me.lblEmpty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.lblEmpty.Location = New System.Drawing.Point(3, 131)
+        Me.lblEmpty.Location = New System.Drawing.Point(3, 147)
         Me.lblEmpty.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.lblEmpty.Name = "lblEmpty"
         Me.lblEmpty.Size = New System.Drawing.Size(49, 33)
@@ -519,7 +519,7 @@ Partial Class UCRegisterItem
         Me.cboSubCatg.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.cboSubCatg.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cboSubCatg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboSubCatg.Location = New System.Drawing.Point(504, 131)
+        Me.cboSubCatg.Location = New System.Drawing.Point(504, 147)
         Me.cboSubCatg.Name = "cboSubCatg"
         Me.cboSubCatg.Size = New System.Drawing.Size(120, 34)
         Me.cboSubCatg.TabIndex = 3502
@@ -532,7 +532,7 @@ Partial Class UCRegisterItem
         Me.cboCatg.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
         Me.cboCatg.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cboCatg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboCatg.Location = New System.Drawing.Point(364, 131)
+        Me.cboCatg.Location = New System.Drawing.Point(364, 147)
         Me.cboCatg.Name = "cboCatg"
         Me.cboCatg.Size = New System.Drawing.Size(140, 34)
         Me.cboCatg.TabIndex = 3501
@@ -568,7 +568,7 @@ Partial Class UCRegisterItem
         Me.DgvColumn.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvColumn.EnableHeadersVisualStyles = False
         Me.DgvColumn.GridColor = System.Drawing.Color.White
-        Me.DgvColumn.Location = New System.Drawing.Point(2, 82)
+        Me.DgvColumn.Location = New System.Drawing.Point(2, 98)
         Me.DgvColumn.Name = "DgvColumn"
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))

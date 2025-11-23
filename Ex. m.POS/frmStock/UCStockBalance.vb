@@ -91,13 +91,13 @@ Public Class UCStockBalance
         da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
         da.Fill(ds, "A")
 
-        DataGridView1.Location = New Point(1, 134)
-        DataGridView1.Width = 1091
-        DataGridView1.Height = 478
+        DataGridView1.Location = New Point(1, 98)
+        DataGridView1.Width = 1092
+        DataGridView1.Height = 511
 
-        DataGridView2.Location = New Point(1, 134)
-        DataGridView2.Width = 1091
-        DataGridView2.Height = 478
+        DataGridView2.Location = New Point(1, 98)
+        DataGridView2.Width = 1092
+        DataGridView2.Height = 511
 
         cboStore.DataSource = ds.Tables("A")
         cboStore.DisplayMember = "Store"
@@ -263,11 +263,30 @@ Public Class UCStockBalance
         strBlcType = If(String.IsNullOrWhiteSpace(strBlcType), "NULL", strBlcType)
         strBlcSerch = If(String.IsNullOrWhiteSpace(strBlcSerch), "NULL", strBlcSerch)
         strBlcStore = If(String.IsNullOrWhiteSpace(strBlcStore), "NULL", strBlcStore)
+
+        'Dim dt As DataTable
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockBalance/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & strBlcType & "/" & dts & "/" & dte & "/" & strBlcSerch & "/" & strBlcStore)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginStore") = LoginStore
+        jsonObject("cboBlcType") = strBlcType
+        jsonObject("CboBlcSerch") = strBlcSerch
+        jsonObject("cboBlcStore") = strBlcStore
+        jsonObject("dts") = dts
+        jsonObject("dte") = dte
+        Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockBalance/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & strBlcType & "/" & dts & "/" & dte & "/" & strBlcSerch & "/" & strBlcStore)
+        Dim api As ApiResult = PostJsonToApi_DT("Stock/StockBalance_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
         Dgv_1.DataSource = Nothing
         Try
-
             With Dgv_1
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
@@ -588,8 +607,24 @@ Public Class UCStockBalance
     'End Sub
     Public Sub SearchStkAdj()
         Try
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdj/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & cboDoType.Text & "/" & CboSerch.Text)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginStore") = LoginStore
+            jsonObject("cboDoType") = cboDoType.Text
+            jsonObject("CboBlcSerch") = CboSerch.Text
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/SearchStkAdj/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & cboDoType.Text & "/" & CboSerch.Text)
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/SearchStkAdj_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_StkAdj
                 .DataSource = Nothing
                 'If ds.Tables("E").Rows().Count > 0 Then

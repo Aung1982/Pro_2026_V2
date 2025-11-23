@@ -10,7 +10,22 @@ Public Class FrmCloseShopProgress
             If is_ImeiUsed Then imei = 1
             Dim exp As Integer = 0
             If is_ExpiredUsed Then exp = 1
-            rtn = GetDataFromApi("http://" & ApiUrl & "/api/Shop/UpdCurrentStock_dt/" & DbName & "/" & LoginStore & "/" & bcode & "/" & RegKey & "/" & imei & "/" & exp)
+            'rtn = GetDataFromApi("http://" & ApiUrl & "/api/Shop/UpdCurrentStock_dt/" & DbName & "/" & LoginStore & "/" & bcode & "/" & RegKey & "/" & imei & "/" & exp)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Store") = LoginStore
+            jsonObject("bCode") = bcode
+            jsonObject("isIMEIUsed") = imei
+            jsonObject("is_ExpiredUsed") = exp
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Shop/UpdCurrentStock_dt_2", jsonToSend)
+            If api.Success Then
+                rtn = api.val_1
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                'Exit Sub
+            End If
         End If
         If rtn <> "true" Then
             MsgBox(rtn)

@@ -121,9 +121,7 @@ Public Class FrmSupplierPaidByVr
 
                     Dim dte1 As String = FrmSupplierOut.txtSDate.Text
                     Dim dte2 As String = FrmSupplierOut.txtEDate.Text
-
                     FrmSupplierOutPaidByVr.PaidByVoucher(dte1, dte2, caid_, "")
-
                 End If
                 MsgBox(responseDictnew("message").ToString)
                 Me.Close()
@@ -229,8 +227,20 @@ Public Class FrmSupplierPaidByVr
         'Next
     End Sub
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'CashAccount_Table = sp_getCashAccountCashBankAmount()
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+
+        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            'Exit Sub
+        End If
         cboBankName.DataSource = CashAccount_Table
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"

@@ -31,8 +31,6 @@ Partial Class UC_SVr
         Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -47,6 +45,8 @@ Partial Class UC_SVr
         Dim DataGridViewCellStyle25 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -54,7 +54,6 @@ Partial Class UC_SVr
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.lblAmount = New System.Windows.Forms.Label()
-        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.lblVrNo = New System.Windows.Forms.Label()
         Me.DetailsDgv = New System.Windows.Forms.DataGridView()
@@ -72,27 +71,10 @@ Partial Class UC_SVr
         Me.txtSDate = New System.Windows.Forms.DateTimePicker()
         Me.txtEDate = New System.Windows.Forms.DateTimePicker()
         Me.cboStation = New System.Windows.Forms.ComboBox()
-        Me.lblChatPlus = New System.Windows.Forms.Label()
-        Me.btnChat = New System.Windows.Forms.Button()
         Me.lblInfo = New System.Windows.Forms.Label()
         Me.lblTotalRemain = New System.Windows.Forms.Label()
         Me.DgvVr = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column25 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column26 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column27 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column33 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Label3 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
         Me.cboCustomer = New System.Windows.Forms.ComboBox()
         Me.DgvRefund = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -157,6 +139,19 @@ Partial Class UC_SVr
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
+        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
+        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column25 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column26 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
+        Me.Column27 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column33 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DetailsDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvRefund, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -172,16 +167,16 @@ Partial Class UC_SVr
         Me.Panel3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Panel3.Location = New System.Drawing.Point(566, 148)
+        Me.Panel3.Location = New System.Drawing.Point(563, 98)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(1, 468)
+        Me.Panel3.Size = New System.Drawing.Size(1, 515)
         Me.Panel3.TabIndex = 3519
         '
         'Panel1
         '
         Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Panel1.Location = New System.Drawing.Point(564, 148)
+        Me.Panel1.Location = New System.Drawing.Point(564, 98)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(525, 1)
         Me.Panel1.TabIndex = 3512
@@ -190,7 +185,7 @@ Partial Class UC_SVr
         '
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Panel2.Location = New System.Drawing.Point(568, 299)
+        Me.Panel2.Location = New System.Drawing.Point(568, 262)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(520, 1)
         Me.Panel2.TabIndex = 3511
@@ -200,7 +195,7 @@ Partial Class UC_SVr
         Me.lblName.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblName.AutoSize = True
         Me.lblName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblName.Location = New System.Drawing.Point(626, 202)
+        Me.lblName.Location = New System.Drawing.Point(626, 163)
         Me.lblName.Name = "lblName"
         Me.lblName.Size = New System.Drawing.Size(80, 26)
         Me.lblName.TabIndex = 3510
@@ -212,7 +207,7 @@ Partial Class UC_SVr
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(570, 202)
+        Me.Label5.Location = New System.Drawing.Point(570, 163)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(50, 26)
         Me.Label5.TabIndex = 3509
@@ -224,7 +219,7 @@ Partial Class UC_SVr
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(900, 169)
+        Me.Label6.Location = New System.Drawing.Point(900, 124)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(25, 26)
         Me.Label6.TabIndex = 3508
@@ -234,25 +229,12 @@ Partial Class UC_SVr
         '
         Me.lblAmount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblAmount.Font = New System.Drawing.Font("Pyidaungsu", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblAmount.Location = New System.Drawing.Point(714, 151)
+        Me.lblAmount.Location = New System.Drawing.Point(714, 102)
         Me.lblAmount.Name = "lblAmount"
         Me.lblAmount.Size = New System.Drawing.Size(179, 55)
         Me.lblAmount.TabIndex = 3507
         Me.lblAmount.Text = "70000"
         Me.lblAmount.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        '
-        'MenuStrip2
-        '
-        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        Me.MenuStrip2.ImageScalingSize = New System.Drawing.Size(20, 20)
-        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip2.Location = New System.Drawing.Point(611, 280)
-        Me.MenuStrip2.Name = "MenuStrip2"
-        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip2.TabIndex = 3517
-        Me.MenuStrip2.Text = "ကက"
         '
         'Label8
         '
@@ -260,18 +242,18 @@ Partial Class UC_SVr
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(832, 202)
+        Me.Label8.Location = New System.Drawing.Point(832, 163)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(51, 26)
+        Me.Label8.Size = New System.Drawing.Size(40, 26)
         Me.Label8.TabIndex = 3513
-        Me.Label8.Text = "Vr No."
+        Me.Label8.Text = "Vou."
         '
         'lblVrNo
         '
         Me.lblVrNo.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblVrNo.AutoSize = True
         Me.lblVrNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblVrNo.Location = New System.Drawing.Point(888, 202)
+        Me.lblVrNo.Location = New System.Drawing.Point(874, 163)
         Me.lblVrNo.Name = "lblVrNo"
         Me.lblVrNo.Size = New System.Drawing.Size(136, 26)
         Me.lblVrNo.TabIndex = 3514
@@ -306,7 +288,7 @@ Partial Class UC_SVr
         Me.DetailsDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DetailsDgv.EnableHeadersVisualStyles = False
         Me.DetailsDgv.GridColor = System.Drawing.Color.White
-        Me.DetailsDgv.Location = New System.Drawing.Point(570, 299)
+        Me.DetailsDgv.Location = New System.Drawing.Point(570, 270)
         Me.DetailsDgv.Name = "DetailsDgv"
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -320,7 +302,7 @@ Partial Class UC_SVr
         Me.DetailsDgv.RowHeadersWidth = 51
         Me.DetailsDgv.RowTemplate.Height = 28
         Me.DetailsDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DetailsDgv.Size = New System.Drawing.Size(519, 275)
+        Me.DetailsDgv.Size = New System.Drawing.Size(519, 301)
         Me.DetailsDgv.TabIndex = 3506
         '
         'ID
@@ -413,73 +395,48 @@ Partial Class UC_SVr
         '
         'txtVrNo
         '
+        Me.txtVrNo.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtVrNo.BackColor = System.Drawing.Color.White
         Me.txtVrNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtVrNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtVrNo.Location = New System.Drawing.Point(191, 111)
+        Me.txtVrNo.Location = New System.Drawing.Point(298, 60)
         Me.txtVrNo.Name = "txtVrNo"
-        Me.txtVrNo.Size = New System.Drawing.Size(257, 33)
+        Me.txtVrNo.Size = New System.Drawing.Size(209, 33)
         Me.txtVrNo.TabIndex = 3489
         '
         'txtSDate
         '
+        Me.txtSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(690, 111)
+        Me.txtSDate.Location = New System.Drawing.Point(745, 60)
         Me.txtSDate.Name = "txtSDate"
         Me.txtSDate.Size = New System.Drawing.Size(130, 33)
         Me.txtSDate.TabIndex = 3499
         '
         'txtEDate
         '
+        Me.txtEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(869, 111)
+        Me.txtEDate.Location = New System.Drawing.Point(912, 60)
         Me.txtEDate.Name = "txtEDate"
         Me.txtEDate.Size = New System.Drawing.Size(130, 33)
         Me.txtEDate.TabIndex = 3496
         '
         'cboStation
         '
+        Me.cboStation.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboStation.BackColor = System.Drawing.Color.White
         Me.cboStation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboStation.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboStation.ForeColor = System.Drawing.Color.Black
         Me.cboStation.FormattingEnabled = True
         Me.cboStation.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
-        Me.cboStation.Location = New System.Drawing.Point(5, 110)
+        Me.cboStation.Location = New System.Drawing.Point(72, 59)
         Me.cboStation.Name = "cboStation"
         Me.cboStation.Size = New System.Drawing.Size(180, 34)
         Me.cboStation.TabIndex = 3488
-        '
-        'lblChatPlus
-        '
-        Me.lblChatPlus.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblChatPlus.AutoSize = True
-        Me.lblChatPlus.BackColor = System.Drawing.Color.Red
-        Me.lblChatPlus.Font = New System.Drawing.Font("Pyidaungsu", 6.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblChatPlus.ForeColor = System.Drawing.Color.White
-        Me.lblChatPlus.Location = New System.Drawing.Point(1076, 13)
-        Me.lblChatPlus.Name = "lblChatPlus"
-        Me.lblChatPlus.Size = New System.Drawing.Size(0, 16)
-        Me.lblChatPlus.TabIndex = 3495
-        Me.lblChatPlus.Visible = False
-        '
-        'btnChat
-        '
-        Me.btnChat.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnChat.BackColor = System.Drawing.Color.White
-        Me.btnChat.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnChat.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnChat.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnChat.ForeColor = System.Drawing.Color.White
-        Me.btnChat.Location = New System.Drawing.Point(1044, 19)
-        Me.btnChat.Name = "btnChat"
-        Me.btnChat.Size = New System.Drawing.Size(40, 40)
-        Me.btnChat.TabIndex = 3494
-        Me.btnChat.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.btnChat.UseVisualStyleBackColor = False
-        Me.btnChat.Visible = False
         '
         'lblInfo
         '
@@ -533,7 +490,7 @@ Partial Class UC_SVr
         Me.DgvVr.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvVr.EnableHeadersVisualStyles = False
         Me.DgvVr.GridColor = System.Drawing.Color.White
-        Me.DgvVr.Location = New System.Drawing.Point(2, 148)
+        Me.DgvVr.Location = New System.Drawing.Point(0, 98)
         Me.DgvVr.Name = "DgvVr"
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -547,146 +504,26 @@ Partial Class UC_SVr
         Me.DgvVr.RowHeadersWidth = 51
         Me.DgvVr.RowTemplate.Height = 28
         Me.DgvVr.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvVr.Size = New System.Drawing.Size(564, 464)
+        Me.DgvVr.Size = New System.Drawing.Size(564, 518)
         Me.DgvVr.TabIndex = 3501
-        '
-        'DataGridViewTextBoxColumn5
-        '
-        Me.DataGridViewTextBoxColumn5.HeaderText = "စဉ်"
-        Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
-        Me.DataGridViewTextBoxColumn5.Width = 50
-        '
-        'DataGridViewTextBoxColumn8
-        '
-        Me.DataGridViewTextBoxColumn8.HeaderText = "ရက်စွဲ"
-        Me.DataGridViewTextBoxColumn8.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
-        Me.DataGridViewTextBoxColumn8.Width = 85
-        '
-        'DataGridViewTextBoxColumn9
-        '
-        Me.DataGridViewTextBoxColumn9.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopLeft
-        Me.DataGridViewTextBoxColumn9.DefaultCellStyle = DataGridViewCellStyle8
-        Me.DataGridViewTextBoxColumn9.HeaderText = "ဘောက်ချာ"
-        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "Customer"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Width = 110
-        '
-        'DataGridViewTextBoxColumn10
-        '
-        Me.DataGridViewTextBoxColumn10.HeaderText = "အရေအတွက်"
-        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
-        Me.DataGridViewTextBoxColumn10.Width = 95
-        '
-        'DataGridViewTextBoxColumn11
-        '
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle9
-        Me.DataGridViewTextBoxColumn11.HeaderText = "သင့်ငွေ"
-        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
-        Me.DataGridViewTextBoxColumn11.Width = 90
-        '
-        'Column13
-        '
-        Me.Column13.HeaderText = "CASH / BANK"
-        Me.Column13.Name = "Column13"
-        Me.Column13.Width = 95
-        '
-        'Column14
-        '
-        Me.Column14.HeaderText = "ဝန်ထမ်း"
-        Me.Column14.Name = "Column14"
-        Me.Column14.Width = 95
-        '
-        'Column25
-        '
-        Me.Column25.HeaderText = "Deli"
-        Me.Column25.Name = "Column25"
-        Me.Column25.Width = 80
-        '
-        'Column26
-        '
-        Me.Column26.HeaderText = "Pick"
-        Me.Column26.Name = "Column26"
-        Me.Column26.Width = 40
-        '
-        'Column27
-        '
-        Me.Column27.HeaderText = "DliAID"
-        Me.Column27.Name = "Column27"
-        Me.Column27.Visible = False
-        '
-        'Column33
-        '
-        Me.Column33.HeaderText = "RQty"
-        Me.Column33.Name = "Column33"
-        Me.Column33.Visible = False
-        '
-        'Button1
-        '
-        Me.Button1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(994, 19)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(40, 40)
-        Me.Button1.TabIndex = 3505
-        Me.Button1.TextAlign = System.Drawing.ContentAlignment.BottomCenter
-        Me.Button1.UseVisualStyleBackColor = False
-        Me.Button1.Visible = False
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label3.Location = New System.Drawing.Point(457, 82)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(72, 26)
-        Me.Label3.TabIndex = 3504
-        Me.Label3.Text = "Customer"
-        Me.Label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Label1
         '
+        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label1.Location = New System.Drawing.Point(193, 82)
+        Me.Label1.Location = New System.Drawing.Point(254, 64)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(77, 26)
+        Me.Label1.Size = New System.Drawing.Size(40, 26)
         Me.Label1.TabIndex = 3503
-        Me.Label1.Text = "ဘောက်ချာ"
+        Me.Label1.Text = "Vou."
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label2.Location = New System.Drawing.Point(8, 82)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(76, 26)
-        Me.Label2.TabIndex = 3502
-        Me.Label2.Text = "ဆိုင်/ဆိုင်ခွဲ"
-        Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'cboCustomer
         '
+        Me.cboCustomer.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboCustomer.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboCustomer.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboCustomer.BackColor = System.Drawing.Color.White
@@ -694,7 +531,7 @@ Partial Class UC_SVr
         Me.cboCustomer.ForeColor = System.Drawing.Color.Black
         Me.cboCustomer.FormattingEnabled = True
         Me.cboCustomer.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
-        Me.cboCustomer.Location = New System.Drawing.Point(454, 110)
+        Me.cboCustomer.Location = New System.Drawing.Point(510, 59)
         Me.cboCustomer.Name = "cboCustomer"
         Me.cboCustomer.Size = New System.Drawing.Size(196, 34)
         Me.cboCustomer.TabIndex = 3490
@@ -731,7 +568,7 @@ Partial Class UC_SVr
         Me.DgvRefund.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRefund.EnableHeadersVisualStyles = False
         Me.DgvRefund.GridColor = System.Drawing.Color.White
-        Me.DgvRefund.Location = New System.Drawing.Point(568, 309)
+        Me.DgvRefund.Location = New System.Drawing.Point(570, 270)
         Me.DgvRefund.Name = "DgvRefund"
         DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle20.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -743,7 +580,7 @@ Partial Class UC_SVr
         Me.DgvRefund.RowHeadersDefaultCellStyle = DataGridViewCellStyle20
         Me.DgvRefund.RowHeadersVisible = False
         Me.DgvRefund.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvRefund.Size = New System.Drawing.Size(519, 265)
+        Me.DgvRefund.Size = New System.Drawing.Size(519, 301)
         Me.DgvRefund.TabIndex = 3518
         '
         'DataGridViewTextBoxColumn2
@@ -963,7 +800,7 @@ Partial Class UC_SVr
         Me.PnlDeli.Controls.Add(Me.cboDeliCashType)
         Me.PnlDeli.Controls.Add(Me.cboDeliMen)
         Me.PnlDeli.Controls.Add(Me.cboDeli)
-        Me.PnlDeli.Location = New System.Drawing.Point(569, 230)
+        Me.PnlDeli.Location = New System.Drawing.Point(569, 191)
         Me.PnlDeli.Name = "PnlDeli"
         Me.PnlDeli.Size = New System.Drawing.Size(521, 67)
         Me.PnlDeli.TabIndex = 3520
@@ -1098,7 +935,7 @@ Partial Class UC_SVr
         Me.DGVDeliPick.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVDeliPick.EnableHeadersVisualStyles = False
         Me.DGVDeliPick.GridColor = System.Drawing.Color.White
-        Me.DGVDeliPick.Location = New System.Drawing.Point(568, 299)
+        Me.DGVDeliPick.Location = New System.Drawing.Point(568, 270)
         Me.DGVDeliPick.Name = "DGVDeliPick"
         DataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -1110,7 +947,7 @@ Partial Class UC_SVr
         Me.DGVDeliPick.RowHeadersDefaultCellStyle = DataGridViewCellStyle25
         Me.DGVDeliPick.RowHeadersVisible = False
         Me.DGVDeliPick.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGVDeliPick.Size = New System.Drawing.Size(519, 275)
+        Me.DGVDeliPick.Size = New System.Drawing.Size(519, 301)
         Me.DGVDeliPick.TabIndex = 3521
         '
         'DataGridViewTextBoxColumn19
@@ -1254,10 +1091,11 @@ Partial Class UC_SVr
         '
         'PictureBox4
         '
+        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(1025, 101)
+        Me.PictureBox4.Location = New System.Drawing.Point(1046, 50)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(43, 43)
         Me.PictureBox4.TabIndex = 3500
@@ -1265,9 +1103,10 @@ Partial Class UC_SVr
         '
         'PictureBox2
         '
+        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Location = New System.Drawing.Point(836, 112)
+        Me.PictureBox2.Location = New System.Drawing.Point(879, 61)
         Me.PictureBox2.Name = "PictureBox2"
         Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
         Me.PictureBox2.TabIndex = 3498
@@ -1275,13 +1114,107 @@ Partial Class UC_SVr
         '
         'PictureBox3
         '
+        Me.PictureBox3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox3.Location = New System.Drawing.Point(657, 112)
+        Me.PictureBox3.Location = New System.Drawing.Point(712, 61)
         Me.PictureBox3.Name = "PictureBox3"
         Me.PictureBox3.Size = New System.Drawing.Size(32, 32)
         Me.PictureBox3.TabIndex = 3497
         Me.PictureBox3.TabStop = False
+        '
+        'MenuStrip2
+        '
+        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        Me.MenuStrip2.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
+        Me.MenuStrip2.Location = New System.Drawing.Point(644, 296)
+        Me.MenuStrip2.Name = "MenuStrip2"
+        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip2.TabIndex = 3522
+        Me.MenuStrip2.Text = "ကက"
+        '
+        'DataGridViewTextBoxColumn5
+        '
+        Me.DataGridViewTextBoxColumn5.HeaderText = "စဉ်"
+        Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
+        Me.DataGridViewTextBoxColumn5.Width = 50
+        '
+        'DataGridViewTextBoxColumn8
+        '
+        Me.DataGridViewTextBoxColumn8.HeaderText = "ရက်စွဲ"
+        Me.DataGridViewTextBoxColumn8.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
+        Me.DataGridViewTextBoxColumn8.Width = 85
+        '
+        'DataGridViewTextBoxColumn9
+        '
+        Me.DataGridViewTextBoxColumn9.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopLeft
+        Me.DataGridViewTextBoxColumn9.DefaultCellStyle = DataGridViewCellStyle8
+        Me.DataGridViewTextBoxColumn9.HeaderText = "ဘောက်ချာ"
+        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Customer"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 110
+        '
+        'DataGridViewTextBoxColumn10
+        '
+        Me.DataGridViewTextBoxColumn10.HeaderText = "အရေအတွက်"
+        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
+        Me.DataGridViewTextBoxColumn10.Width = 95
+        '
+        'DataGridViewTextBoxColumn11
+        '
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle9
+        Me.DataGridViewTextBoxColumn11.HeaderText = "သင့်ငွေ"
+        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
+        Me.DataGridViewTextBoxColumn11.Width = 90
+        '
+        'Column13
+        '
+        Me.Column13.HeaderText = "CASH / BANK"
+        Me.Column13.Name = "Column13"
+        Me.Column13.Width = 95
+        '
+        'Column14
+        '
+        Me.Column14.HeaderText = "ဝန်ထမ်း"
+        Me.Column14.Name = "Column14"
+        Me.Column14.Width = 95
+        '
+        'Column25
+        '
+        Me.Column25.HeaderText = "Deli"
+        Me.Column25.Name = "Column25"
+        Me.Column25.Width = 80
+        '
+        'Column26
+        '
+        Me.Column26.HeaderText = "Pick"
+        Me.Column26.Name = "Column26"
+        Me.Column26.Width = 40
+        '
+        'Column27
+        '
+        Me.Column27.HeaderText = "DliAID"
+        Me.Column27.Name = "Column27"
+        Me.Column27.Visible = False
+        '
+        'Column33
+        '
+        Me.Column33.HeaderText = "RQty"
+        Me.Column33.Name = "Column33"
+        Me.Column33.Visible = False
         '
         'UC_SVr
         '
@@ -1309,15 +1242,10 @@ Partial Class UC_SVr
         Me.Controls.Add(Me.PictureBox3)
         Me.Controls.Add(Me.txtEDate)
         Me.Controls.Add(Me.cboStation)
-        Me.Controls.Add(Me.lblChatPlus)
-        Me.Controls.Add(Me.btnChat)
         Me.Controls.Add(Me.lblInfo)
         Me.Controls.Add(Me.lblTotalRemain)
         Me.Controls.Add(Me.DgvVr)
-        Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.cboCustomer)
         Me.Controls.Add(Me.DgvRefund)
         Me.Controls.Add(Me.DetailsDgv)
@@ -1346,7 +1274,6 @@ Partial Class UC_SVr
     Friend WithEvents Label5 As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents lblAmount As Label
-    Friend WithEvents MenuStrip2 As MenuStrip
     Friend WithEvents Button3 As Button
     Friend WithEvents Button2 As Button
     Friend WithEvents Label8 As Label
@@ -1360,15 +1287,10 @@ Partial Class UC_SVr
     Friend WithEvents PictureBox3 As PictureBox
     Friend WithEvents txtEDate As DateTimePicker
     Friend WithEvents cboStation As ComboBox
-    Friend WithEvents lblChatPlus As Label
-    Friend WithEvents btnChat As Button
     Friend WithEvents lblInfo As Label
     Friend WithEvents lblTotalRemain As Label
     Friend WithEvents DgvVr As DataGridView
-    Friend WithEvents Button1 As Button
-    Friend WithEvents Label3 As Label
     Friend WithEvents Label1 As Label
-    Friend WithEvents Label2 As Label
     Friend WithEvents cboCustomer As ComboBox
     Friend WithEvents DgvRefund As DataGridView
     Friend WithEvents PnlDeli As Panel
@@ -1406,18 +1328,6 @@ Partial Class UC_SVr
     Friend WithEvents Column4 As DataGridViewTextBoxColumn
     Friend WithEvents Column11 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
-    Friend WithEvents Column3 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
-    Friend WithEvents Column13 As DataGridViewTextBoxColumn
-    Friend WithEvents Column14 As DataGridViewTextBoxColumn
-    Friend WithEvents Column25 As DataGridViewTextBoxColumn
-    Friend WithEvents Column26 As DataGridViewCheckBoxColumn
-    Friend WithEvents Column27 As DataGridViewTextBoxColumn
-    Friend WithEvents Column33 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
     Friend WithEvents Dept As DataGridViewTextBoxColumn
@@ -1449,4 +1359,17 @@ Partial Class UC_SVr
     Friend WithEvents Column38 As DataGridViewTextBoxColumn
     Friend WithEvents Column39 As DataGridViewTextBoxColumn
     Friend WithEvents Column40 As DataGridViewTextBoxColumn
+    Friend WithEvents MenuStrip2 As MenuStrip
+    Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
+    Friend WithEvents Column13 As DataGridViewTextBoxColumn
+    Friend WithEvents Column14 As DataGridViewTextBoxColumn
+    Friend WithEvents Column25 As DataGridViewTextBoxColumn
+    Friend WithEvents Column26 As DataGridViewCheckBoxColumn
+    Friend WithEvents Column27 As DataGridViewTextBoxColumn
+    Friend WithEvents Column33 As DataGridViewTextBoxColumn
 End Class

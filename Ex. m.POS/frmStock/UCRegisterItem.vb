@@ -139,12 +139,12 @@ Public Class UCRegisterItem
         End If
         Dim StNameClmW As Integer = DgvColumn.Columns(3).Width + (Scro - 1)
         txtStName.Width = StNameClmW
-        cboCatg.Location = New Point(txtStName.Location.X + StNameClmW + 0, 131)
-        cboSubCatg.Location = New Point(cboCatg.Location.X + cboCatg.Width + 0, 131)
-        cboBrdName.Location = New Point(cboSubCatg.Location.X + cboSubCatg.Width + 0, 131)
-        cboPUnit.Location = New Point(cboBrdName.Location.X + cboBrdName.Width + 1, 131)
-        cboSUnit.Location = New Point(cboPUnit.Location.X + cboPUnit.Width + 1, 131)
-        txtReorder.Location = New Point(cboSUnit.Location.X + cboSUnit.Width + 1, 131)
+        cboCatg.Location = New Point(txtStName.Location.X + StNameClmW + 0, 147)
+        cboSubCatg.Location = New Point(cboCatg.Location.X + cboCatg.Width + 0, 147)
+        cboBrdName.Location = New Point(cboSubCatg.Location.X + cboSubCatg.Width + 0, 147)
+        cboPUnit.Location = New Point(cboBrdName.Location.X + cboBrdName.Width + 1, 147)
+        cboSUnit.Location = New Point(cboPUnit.Location.X + cboPUnit.Width + 1, 147)
+        txtReorder.Location = New Point(cboSUnit.Location.X + cboSUnit.Width + 1, 147)
     End Sub
     Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
         Try
@@ -208,6 +208,34 @@ Public Class UCRegisterItem
 
     '    End Try
     'End Sub
+
+    '           ALTER PROCEDURE [dbo].[sp_DeleteConversionItem]
+    '   @Barcode NVARCHAR(500),
+    '   @Store NVARCHAR(100),
+    '   @rKey NVARCHAR(50),
+    '   @Usr NVARCHAR(50),
+    '@isConvert INT,
+    '@StockName NVARCHAR(MAX)
+
+    'Dim rtn As String = sp_DeleteConversionItem_dt(Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString, RegAcNo, isConvert, Dgv_Row.CurrentRow.Cells(3).Value.ToString)
+    'Dim rtn As String = GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & DbName & "/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
+    'Dim rtn As String = GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
+    'MsgBox(rtn)
+    'Dim Del_Srv As String = ""
+    ''Dim StUpdSqLiteOth As String = ""
+    ''Dim ExcuteSLite As String = ""
+    'If isConvert = 1 And Qty_ > 0 Then
+    '    Dim UpdSqlite As String = DelConvertItem(Qty_, Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString) ' ဖျက်ပြီးသွားတဲ့ item တွေ အတွက် create new ကျန်
+    '    Del_Srv = Del_Srv & UpdSqlite
+    '    'StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
+    '    'ExcuteSLite = ExcuteSLite & UpdSqlite(1)
+    'End If
+
+    'Dim Qy As String = "Barcode = N'" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "'"
+    'Del_Srv = Del_Srv & "Delete From TblStock Where " & Qy & " and Store = N'" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "';"
+
+    'Del_Srv = Del_Srv & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Stock',N'" &
+    'RegAcNo & "','" & RegKey & "',N'Stock Name: " & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "');"
     Private Sub DeleteStock() 'DEL()
         MenuStrip1.Hide()
         Try
@@ -219,33 +247,26 @@ Public Class UCRegisterItem
                     Exit Sub
                 End If
             End If
-            '           ALTER PROCEDURE [dbo].[sp_DeleteConversionItem]
-            '   @Barcode NVARCHAR(500),
-            '   @Store NVARCHAR(100),
-            '   @rKey NVARCHAR(50),
-            '   @Usr NVARCHAR(50),
-            '@isConvert INT,
-            '@StockName NVARCHAR(MAX)
+            Dim rtn As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & DbName & "/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString &
+            '"/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
 
-            'Dim rtn As String = sp_DeleteConversionItem_dt(Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString, RegAcNo, isConvert, Dgv_Row.CurrentRow.Cells(3).Value.ToString)
-            Dim rtn As String = GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & DbName & "/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
-            'Dim rtn As String = GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
-            'MsgBox(rtn)
-            'Dim Del_Srv As String = ""
-            ''Dim StUpdSqLiteOth As String = ""
-            ''Dim ExcuteSLite As String = ""
-            'If isConvert = 1 And Qty_ > 0 Then
-            '    Dim UpdSqlite As String = DelConvertItem(Qty_, Dgv_Row.CurrentRow.Cells(2).Value.ToString, Dgv_Row.CurrentRow.Cells(1).Value.ToString) ' ဖျက်ပြီးသွားတဲ့ item တွေ အတွက် create new ကျန်
-            '    Del_Srv = Del_Srv & UpdSqlite
-            '    'StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
-            '    'ExcuteSLite = ExcuteSLite & UpdSqlite(1)
-            'End If
+            Dim jsonObject As New JObject()
+            jsonObject("Rkey") = RegKey
+            jsonObject("bcode") = Dgv_Row.CurrentRow.Cells(2).Value.ToString
+            jsonObject("store") = Dgv_Row.CurrentRow.Cells(1).Value.ToString
+            jsonObject("user") = RegAcNo
+            jsonObject("isconver") = isConvert
+            jsonObject("stkname") = Dgv_Row.CurrentRow.Cells(3).Value.ToString
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
+            If api.Success Then
+                rtn = api.val_1
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
-            'Dim Qy As String = "Barcode = N'" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "'"
-            'Del_Srv = Del_Srv & "Delete From TblStock Where " & Qy & " and Store = N'" & Dgv_Row.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "';"
-
-            'Del_Srv = Del_Srv & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Stock',N'" &
-            'RegAcNo & "','" & RegKey & "',N'Stock Name: " & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "');"
             If rtn = "Success" Then
                 MsgBox("Delete Complete!")
                 Dgv_Row.Rows.Remove(Dgv_Row.CurrentRow)
@@ -990,11 +1011,11 @@ Public Class UCRegisterItem
         If is_Consigment Then
             Dgv_Row.Rows.Insert(j, New String() {chkConsig.Checked, cboStore.Text, txtBarcode.Text, txtStName.Text, cboCatg.Text,
                               cboSubCatg.Text, cboBrdName.Text, cboPUnit.Text, cboSUnit.Text,
-                            txtReorder.Text, 0, chkSaleCury.Checked})
+                            txtReorder.Text, 0, chkSaleCury.Checked, False, 0})
         Else
             Dgv_Row.Rows.Insert(j, New String() {j + 1, cboStore.Text, txtBarcode.Text, cboCatg.Text,
                   cboSubCatg.Text, cboBrdName.Text, cboPUnit.Text, cboSUnit.Text,
-                txtReorder.Text, 0, chkSaleCury.Checked})
+                txtReorder.Text, 0, chkSaleCury.Checked, False, 0})
         End If
         Dgv_Row.Rows(j).Height = 38
 
@@ -1068,8 +1089,24 @@ Public Class UCRegisterItem
     'End Sub
     Public Sub ReportSellByDateItemRegister(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
-            Dim dt As System.Data.DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateItemRegister/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & cboDoType & "/" & CboSerch)
+
+            'Dim dt As System.Data.DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateItemRegister/" & DbName & "/" & RegKey & "/" & store_ & "/" & cboDoType & "/" & CboSerch)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginStore") = LoginStore
+            jsonObject("cboDoType") = cboDoType
+            jsonObject("CboBlcSerch") = CboSerch
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/ReportSellByDateItemRegister_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 Dgv_Row.Rows.Clear()

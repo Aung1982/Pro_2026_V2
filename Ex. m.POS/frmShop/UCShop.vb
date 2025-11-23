@@ -2,6 +2,7 @@
 Imports System.Data.SQLite
 Imports System.ComponentModel
 Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCShop
     Public Shared U As UCShop
@@ -142,7 +143,7 @@ Public Class UCShop
         OfflineSaleOnline()
     End Sub
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
-        FrmDeshboard.lblNet.Text = ""
+        'FrmDeshboard.lblNet.Text = ""
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Function Prv_ClosingAmt() As DataTable
@@ -313,9 +314,23 @@ Public Class UCShop
         Dim SrvDate As String = ""
         Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
         Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
+        'Dim dt As DataTable
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_ShopData/" & DbName & "/" & RegKey & "/" & cboStore.Text & "/" & cbo_CashAc.Text)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("Store") = cboStore.Text
+        jsonObject("CashAccount") = cbo_CashAc.Text
+        Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening/" & DbName & "/" & RegKey & "/" & cboStore.Text)
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_ShopData/" & DbName & "/" & RegKey & "/" & cboStore.Text & "/" & cbo_CashAc.Text)
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_ShopData_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             '(gKey,Columns1,Columns2,Columns3,Columns4)
             Dim OnlineCLoginNotOpening As String = ""

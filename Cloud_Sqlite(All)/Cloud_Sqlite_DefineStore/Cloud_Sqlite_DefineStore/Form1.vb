@@ -2,9 +2,11 @@
 Imports System.IO
 Imports System.IO.Compression
 Imports System.Net
+Imports System.Security.Cryptography
 Imports System.Text
 Imports System.Text.RegularExpressions
 Imports Microsoft.VisualBasic.FileIO
+Imports Newtonsoft.Json.Linq
 
 Public Class Form1
     Public sf_SrvPcPwd As String
@@ -14,18 +16,25 @@ Public Class Form1
     Public Sub SqLite_IniCopy(ByVal tp As String)
         SrvIPAddress = SrvAddress.Replace("-", ".")
         wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-        'wSrvPassword = KeyHide(SrvPassword).Replace("/", "£")
-        'wDbName = KeyHide(DbName).Replace("/", "£")
 
-        'Dim SrvC As String = "DATA SOURCE=" & SrvAddress & ",1433;Initial Catalog = " & DbName & ";User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=True;"
-        'Dim SConn As New SqlConnection(SrvC)
         Dim isWork As Boolean = False
         Dim rCount As Integer = 0
         Dim iniLoad As Boolean = False
         Try
-            'Dim qySql As String = " and Store = N'" & tp & "'"
-            'rCount = GetString_to_IDConn("Select Count(AID) From TblStock Where rKey = '" & RegKey & "'" + qySql, SConn)
-            rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & DbName & "/" & RegKey & "/" & tp)
+            'rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & DbName & "/" & RegKey & "/" & tp)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Store") = tp
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend)
+            If api.Success Then
+                rCount = ChangeNumber(api.val_1)
+                'Else
+                '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                '    Exit Sub
+            End If
+
             iniLoad = True
         Catch ex As Exception
             iniLoad = False
@@ -33,9 +42,21 @@ Public Class Form1
 
         If iniLoad = False Then
             Try
-                'Dim qySql As String = " and Store = N'" & tp & "'"
-                'rCount = GetString_to_IDConn("Select Count(AID) From TblStock Where rKey = '" & RegKey & "'" + qySql, SConn)
-                rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & DbName & "/" & RegKey & "/" & tp)
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("Store") = tp
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend)
+                If api.Success Then
+                    rCount = ChangeNumber(api.val_1)
+                    'Else
+                    '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    '    Exit Sub
+                End If
+
+                'rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & DbName & "/" & RegKey & "/" & tp)
             Catch ex As Exception
             End Try
         End If
@@ -77,40 +98,53 @@ Public Class Form1
             qySql = st
         End If
         Try
-            'Dim dt As DataTable = sp_GetStockForAppStart_dt(rkey, st, conn_)
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Global/sp_GetStockForAppStart_dt/" & DbName & "/" & RegKey & "/" & qySql)
-            Dim DelSq As String = "Delete From " & TblName '& qylite
-            If CreateTBL_Off(DelSq) = True Then
-                If dt.Rows.Count > 0 Then
-                    Dim ClmName As String = ""
-                    Dim Clm_Count As Integer = dt.Columns.Count - 1
-                    For i As Integer = 0 To Clm_Count
-                        ClmName = ClmName & dt.Columns(i).ColumnName
-                        If i <> Clm_Count Then
-                            ClmName = ClmName & ","
-                        End If
-                    Next
-                    ClmName = ClmName & ",SrtSName"
-                    Dim Ins_1 As String = "Insert Into " & TblName & " (" & ClmName & ") values "
-                    For k As Integer = 0 To dt.Rows.Count - 1
-                        Dim Add_Dta As String = "("
-                        For j As Integer = 0 To Clm_Count
-                            With dt
-                                If j = Clm_Count Then
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "','" & MMWords(.Rows(k).Item("StockName")) & "'"
-                                Else
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
-                                End If
-                            End With
+
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Global/sp_GetStockForAppStart_dt/" & DbName & "/" & RegKey & "/" & qySql)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Store") = qySql
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Global/sp_GetStockForAppStart_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+                'Else
+                '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                '    Exit Sub
+                Dim DelSq As String = "Delete From " & TblName '& qylite
+                If CreateTBL_Off(DelSq) = True Then
+                    If dt.Rows.Count > 0 Then
+                        Dim ClmName As String = ""
+                        Dim Clm_Count As Integer = dt.Columns.Count - 1
+                        For i As Integer = 0 To Clm_Count
+                            ClmName = ClmName & dt.Columns(i).ColumnName
+                            If i <> Clm_Count Then
+                                ClmName = ClmName & ","
+                            End If
                         Next
-                        If k = dt.Rows.Count - 1 Then
-                            Add_Dta = Add_Dta & ");"
-                        Else
-                            Add_Dta = Add_Dta & "),"
-                        End If
-                        Ins_1 = Ins_1 & Add_Dta
-                    Next
-                    CreateTBL_Off(Ins_1)
+                        ClmName = ClmName & ",SrtSName"
+                        Dim Ins_1 As String = "Insert Into " & TblName & " (" & ClmName & ") values "
+                        For k As Integer = 0 To dt.Rows.Count - 1
+                            Dim Add_Dta As String = "("
+                            For j As Integer = 0 To Clm_Count
+                                With dt
+                                    If j = Clm_Count Then
+                                        Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "','" & MMWords(.Rows(k).Item("StockName")) & "'"
+                                    Else
+                                        Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
+                                    End If
+                                End With
+                            Next
+                            If k = dt.Rows.Count - 1 Then
+                                Add_Dta = Add_Dta & ");"
+                            Else
+                                Add_Dta = Add_Dta & "),"
+                            End If
+                            Ins_1 = Ins_1 & Add_Dta
+                        Next
+                        CreateTBL_Off(Ins_1)
+                    End If
                 End If
             End If
             Return ""
@@ -157,10 +191,27 @@ Public Class Form1
     Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal rKey As String, ByVal store As String) As String
         Try
             Dim pth As String = "D:^Share" ' Cloud ထဲ က share folder တွေကို D:/ ထဲ တစ်ပုံစံတည်း ထားရန်
-            Dim Qry_ As String = "http://" & ApiUrl & "/api/Global/DownCsvToPc_API/" & DbName & "/" & srv & "/" &
-                db & "/" & store & "/" & RegKey & "/" & pth
+            'Dim Qry_ As String = "http://" & ApiUrl & "/api/Global/DownCsvToPc_API/" & DbName & "/" & srv & "/" &
+            '    db & "/" & store & "/" & RegKey & "/" & pth
+            'Dim dt As DataTable
+            'dt = Api_DtTable(Qry_)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("SrvName") = srv
+            jsonObject("DbName") = db
+            jsonObject("Store") = store
+            jsonObject("Path") = pth
+            Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            dt = Api_DtTable(Qry_)
+            Dim api As ApiResult = PostJsonToApi_DT("Global/DownCsvToPc_API_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+                'Else
+                '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                '    Exit Sub
+            End If
+
             If dt.Rows().Count > 0 Then
                 Dim g As String = dt.Rows(0).Item("AID")
                 If g = "" Then

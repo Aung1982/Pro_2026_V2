@@ -1,7 +1,22 @@
-﻿Public Class FrmSetBankAcc
+﻿Imports Newtonsoft.Json.Linq
+
+Public Class FrmSetBankAcc
     Public SaleDone As Boolean
 
-
+    Private Sub CB()
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            'Exit Sub
+        End If
+    End Sub
     Private Sub FrmSetBank_Load(sender As Object, e As EventArgs) Handles Me.Load
         SaleDone = False
         txtCash.Text = "0"
@@ -9,10 +24,14 @@
 
         Try
             If CashAccount_Table.Rows.Count = 0 Then
-                CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+                'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey &
+                '                                "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+                CB()
             End If
         Catch ex As Exception
-            CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
+            CB()
+            'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey &
+            '                                "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         End Try
 
 

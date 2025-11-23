@@ -29,8 +29,19 @@ Public Class FrmSaYanForFixedAst
         OName = ""
         OAID = 0
         txtCashAccount.Text = LoginCashAccount
-        CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount & "/" & LoginStore)
-        'CashAccount_Table = sp_getCashAccountCashBankAmount()
+        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            'Exit Sub
+        End If
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 
@@ -176,9 +187,23 @@ Public Class FrmSaYanForFixedAst
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
-            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd") '
+            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSayanforfixedast_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^"))
 
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSayanforfixedast_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginDate") = LDate
+            jsonObject("LoginCashAccount") = LoginCashAccount
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmSayanforfixedast_loadToday_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -387,7 +412,18 @@ Public Class FrmSaYanForFixedAst
         'Dim Q As String = "(SelectSum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
         'Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
         'Dim Amt As Double = GetString_to_Double(qry)
-        Dim Amt As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
+        Dim Amt As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("OAID") = OAID.ToString
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/CalculateB_2", jsonToSend)
+        If api.Success Then
+            Amt = ChangeNumber(api.val_1)
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
         If Amt > 0 Then
             txtAmtIn.Text = Tp(Amt)
             Label9.Text = "စုစုပေါင်းရရန်ကျန်"

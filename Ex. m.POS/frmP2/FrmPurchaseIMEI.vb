@@ -1,4 +1,6 @@
-﻿Public Class FrmPurchaseIMEI
+﻿Imports Newtonsoft.Json.Linq
+
+Public Class FrmPurchaseIMEI
     Public PurchasedIMEI As String
     Public isEditType As Integer
     Public PRtnIMEI As String
@@ -127,8 +129,20 @@
                 End If
                 'txtIMEI.Text = Un
                 Try
-                    'Dim haveIMEI As String = GetID_to_String("Select Top(1)  VNo From TblPurchaseIMEI Where rKey = '" & RegKey & "' and IMEI = N'" & txtIMEI.Text & "' and isReturn ='0'")
-                    Dim haveIMEI As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseIMEIKeyDown/" & DbName & "/" & RegKey & "/" & txtIMEI.Text)
+                    ' string Sq = "Select Top(1)  VNo From TblPurchaseIMEI Where rKey = '" + RegKey + "' and IMEI = N'" + txtIMEI + "' and isReturn = '0'";
+                    Dim haveIMEI As String = "" ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseIMEIKeyDown/" & DbName & "/" & RegKey & "/" & txtIMEI.Text)
+                    Dim jsonObject As New JObject()
+                    jsonObject("RegKey") = RegKey
+                    jsonObject("txtBarcode") = txtIMEI.Text
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseIMEIKeyDown_2", jsonToSend)
+                    If api.Success Then
+                        haveIMEI = api.val_1
+                    Else
+                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        Exit Sub
+                    End If
+
                     If haveIMEI <> "" Then
                         haveIMEI = " Vou. No. " & haveIMEI
                     End If

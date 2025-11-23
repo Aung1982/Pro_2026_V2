@@ -95,58 +95,58 @@ Public Class UCPosReport
         Dgv_Return = Me.DGVReturn
         Dgv_DmgUsed = Me.DgvDmgUsed
         Dgv_Tranfer = Me.DgvTranfer
-
-        Dgv_Tranfer.Location = New Point(1, 126)
+        '1088, 511
+        Dgv_Tranfer.Location = New Point(1, 98)
         Dgv_Tranfer.Width = 1092
-        Dgv_Tranfer.Height = 483
+        Dgv_Tranfer.Height = 511
 
-        Dgv_DmgUsed.Location = New Point(1, 126)
+        Dgv_DmgUsed.Location = New Point(1, 98)
         Dgv_DmgUsed.Width = 1092
-        Dgv_DmgUsed.Height = 483
+        Dgv_DmgUsed.Height = 511
 
-        Dgv_Return.Location = New Point(1, 126)
+        Dgv_Return.Location = New Point(1, 98)
         Dgv_Return.Width = 1092
-        Dgv_Return.Height = 483
+        Dgv_Return.Height = 511
 
-        Dgv_Refund.Location = New Point(1, 126)
+        Dgv_Refund.Location = New Point(1, 98)
         Dgv_Refund.Width = 1092
-        Dgv_Refund.Height = 483
+        Dgv_Refund.Height = 511
 
-        Dgv_Expired.Location = New Point(1, 126)
+        Dgv_Expired.Location = New Point(1, 98)
         Dgv_Expired.Width = 1092
-        Dgv_Expired.Height = 483
+        Dgv_Expired.Height = 511
 
-        DGV_SaleTaxDisTax.Location = New Point(1, 126)
+        DGV_SaleTaxDisTax.Location = New Point(1, 98)
         DGV_SaleTaxDisTax.Width = 1092
-        DGV_SaleTaxDisTax.Height = 483
+        DGV_SaleTaxDisTax.Height = 511
 
-        Dgv_Purchase.Location = New Point(1, 126)
+        Dgv_Purchase.Location = New Point(1, 98)
         Dgv_Purchase.Width = 1092
-        Dgv_Purchase.Height = 483
+        Dgv_Purchase.Height = 511
 
-        Dgv_Sale4.Location = New Point(1, 126)
+        Dgv_Sale4.Location = New Point(1, 98)
         Dgv_Sale4.Width = 1092
-        Dgv_Sale4.Height = 483
+        Dgv_Sale4.Height = 511
 
-        Dgv_Sale2.Location = New Point(1, 126)
+        Dgv_Sale2.Location = New Point(1, 98)
         Dgv_Sale2.Width = 1092
-        Dgv_Sale2.Height = 483
+        Dgv_Sale2.Height = 511
 
-        Dgv_Sale.Location = New Point(1, 126)
+        Dgv_Sale.Location = New Point(1, 98)
         Dgv_Sale.Width = 1092
-        Dgv_Sale.Height = 483
+        Dgv_Sale.Height = 511
 
-        Dgv_SaleBSelling.Location = New Point(1, 126)
+        Dgv_SaleBSelling.Location = New Point(1, 98)
         Dgv_SaleBSelling.Width = 1092
-        Dgv_SaleBSelling.Height = 483
+        Dgv_SaleBSelling.Height = 511
 
-        Dgv_Deli.Location = New Point(1, 126)
+        Dgv_Deli.Location = New Point(1, 98)
         Dgv_Deli.Width = 1092
-        Dgv_Deli.Height = 483
+        Dgv_Deli.Height = 511
 
-        Dgv_Stock.Location = New Point(1, 126)
+        Dgv_Stock.Location = New Point(1, 98)
         Dgv_Stock.Width = 1092
-        Dgv_Stock.Height = 483
+        Dgv_Stock.Height = 511
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -507,10 +507,9 @@ Public Class UCPosReport
     Public Sub LoadIni()
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
-
+        'Dgv_Sale.Location = New Point(1, 98)
         cboSearch.DataSource = Nothing
         cboRptType.SelectedIndex = 0
-
 
         pnlDeli.Visible = False
         IniVisivle()
@@ -603,7 +602,7 @@ Public Class UCPosReport
         Try
             Dim q_ As Integer = 0
             Dim imei_ As String = ""
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ &
             '    "' and VNo = N'" & vno & "' and isReturn = '1'"
             'Dim da As SqlDataAdapter
@@ -611,7 +610,23 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClickPurchase/" & DbName & "/" & bar_ & "/" & S_ & "/" & RegKey & "/" & vno)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClickPurchase/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey & "/" & vno.Replace("/", "^"))
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("bar_") = bar_
+            jsonObject("S_") = S_
+            jsonObject("vno") = vno
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ImeiClickPurchase_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j = 0 To dt.Rows.Count - 1
                     If dt.Rows(j).Item("IMEI").ToString <> "" Then
@@ -665,16 +680,28 @@ Public Class UCPosReport
         Try
             Dim q_ As Integer = 0
             Dim imei_ As String = ""
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim qy As String = "Select CONVERT(VARCHAR(10), ExpDate, 103) as ExpDate From TblPurchasePrice Where rKey = '" & RegKey & "' and SName = N'" & bar_ & "' and Store = N'" & S_ & "' and Qty > 0  and ExpDate IS NOT NULL"
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ExpClick/" & DbName & "/" & bar_ & "/" & S_ & "/" & RegKey)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ExpClick/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("bar_") = bar_
+            jsonObject("S_") = S_
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ExpClick_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-
                 For j = 0 To dt.Rows.Count - 1
                     If dt.Rows(j).Item("ExpDate").ToString <> "" Then
                         imei_ = imei_ & dt.Rows(j).Item("ExpDate").ToString & "£"
@@ -696,16 +723,30 @@ Public Class UCPosReport
         Try
             Dim q_ As Integer = 0
             Dim imei_ As String = ""
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim qy As String = "Select IMEI From TblStockIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "'"
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClick/" & DbName & "/" & bar_ & "/" & S_ & "/" & RegKey)
-            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClick/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey)
 
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("bar_") = bar_
+            jsonObject("S_") = S_
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ImeiClick_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j = 0 To dt.Rows.Count - 1
                     If dt.Rows(j).Item("IMEI").ToString <> "" Then
                         imei_ = imei_ & dt.Rows(j).Item("IMEI").ToString & "£"
@@ -1078,11 +1119,9 @@ Public Class UCPosReport
             Dim bDay As Integer = ChangeNumber(txtbfDay.Text)
             If bDay > 0 Then
                 Dim chkDt As Date = Today.AddDays(bDay)
-
                 val = chkDt.ToString("yyyy-MM-dd")
-
             End If
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportExpired_dt/" & DbName & "/" & val & "/" & Sq & "/" & RegKey)
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportExpired_dt/" & DbName & "/" & val & "/" & Sq.Replace("/", "^") & "/" & RegKey)
             'Dim dt As DataTable = sp_ReportExpired_dt(val, Sq)
             '            Dim dt As DataTable
             '            Dim qry As String = "SELECT ROW_NUMBER() OVER (ORDER BY S.SName ASC) AS Row,S.SName,ROUND(S.Qty, 5) AS Qty,ROUND(S.Price * ROUND(S.Qty, 5), 2) AS Amt,
@@ -1093,6 +1132,20 @@ Public Class UCPosReport
             '            da = New SqlDataAdapter(qry, conn)
             '            da.Fill(ds, "E")
             '            dt = ds.Tables("E")
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboSearch") = val
+            jsonObject("cboStore") = Sq
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportExpired_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
             With Dgv_Expired
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -1221,7 +1274,26 @@ Public Class UCPosReport
             If cboSearch.Text <> "" Then v_ = cboSearch.Text
             Dim dotype As String = "All"
             If cboDoType.Text <> "" Then dotype = cboDoType.Text
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & DbName & "/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & DbName & "/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboDate") = cboDate.Text
+            jsonObject("Store") = Store
+            jsonObject("cboSearch") = v_
+            jsonObject("cboDoType") = dotype
+            jsonObject("txtSDate") = dt1
+            jsonObject("txtEDate") = dt2
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportPurchase_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Purchase
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -1459,8 +1531,25 @@ Public Class UCPosReport
             If cboStore.Text <> "" Then Store = cboStore.Text
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
 
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            jsonObject("para") = para
+            jsonObject("vlue") = vlue
+            jsonObject("Store") = Store
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByItem_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Sale
                 .Visible = True
                 .DataSource = Nothing
@@ -1519,8 +1608,24 @@ Public Class UCPosReport
             'End If
             Dim Store As String = "All"
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_FocDisTax_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & Store & "/" & RegKey)
-            'Dim dt As DataTable = sp_ReportSaleByItem_FocDisTax_dt(d1, d2, Sq, para)
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_FocDisTax_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & Store & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            jsonObject("para") = para
+            jsonObject("Store") = Store
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByItem_FocDisTax_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DGV_SaleTaxDisTax
                 .DataSource = Nothing
                 .Visible = True
@@ -1571,19 +1676,27 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    st = cboStore.Text
             'End If
-
             Dim Store As String = "All"
-
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleBsetSelling_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & pPrice & "/" & Store & "/" & RegKey)
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleBsetSelling_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & pPrice & "/" & Store & "/" & RegKey)
 
-            'Dim dt As DataTable = sp_ReportSaleBsetSelling_dt(d1, d2, pPrice, st)
-            'sp_ReportSaleBsetSelling
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(sq, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            jsonObject("pPrice") = pPrice
+            jsonObject("Store") = Store
+
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleBsetSelling_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_SaleBSelling
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -1657,7 +1770,24 @@ Public Class UCPosReport
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByVoucher_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByVoucher_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            jsonObject("para") = para
+            jsonObject("vlue") = vlue
+            jsonObject("Store") = Store
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByVoucher_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             With Dgv_Sale2
                 .DataSource = Nothing
@@ -1742,14 +1872,45 @@ Public Class UCPosReport
             If vlue = "GroupStaff" Then
                 Dgv_Sale2.Columns(5).HeaderText = "ရောင်းရငွေ"
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, "", "", Sq, "sp_ReportSaleByDateStaff")
-                dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDateStaff_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & Store & "/" & RegKey)
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDateStaff_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & Store & "/" & RegKey)
+
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("d1") = d1
+                jsonObject("d2") = d2
+                jsonObject("Store") = Store
+                Dim jsonToSend As String = jsonObject.ToString()
+                'Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByDateStaff_dt_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
             Else
                 If para = "" Then para = "All"
                 If vlue = "" Then vlue = "All"
                 Dgv_Sale2.Columns(5).HeaderText = "ကျသင့်ငွေ"
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByDate")
-                dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDate_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
+                'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDate_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
 
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("d1") = d1
+                jsonObject("d2") = d2
+                jsonObject("para") = para
+                jsonObject("vlue") = vlue
+                jsonObject("Store") = Store
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByDate_dtt_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
             End If
             '        CREATE PROCEDURE [dbo].[sp_ReportSaleByDateStaff]
             '@SDate DATE,
@@ -1842,8 +2003,24 @@ Public Class UCPosReport
             If para = "" Then para = "All"
             If vlue = "" Then vlue = "All"
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByTotal_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
-            'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByTotal")
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByTotal_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            jsonObject("para") = para
+            jsonObject("vlue") = vlue
+            jsonObject("Store") = Store
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByTotal_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
             With Dgv_Sale4
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -1953,7 +2130,24 @@ Public Class UCPosReport
             If cboDeliSearch.Text <> "" Then DeliSearch = cboDeliSearch.Text
             If CboDeliDoType.Text <> "" Then DelidoType = CboDeliDoType.Text
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSell_ByDelivery/" & DbName & "/" & d1 & "/" & d2 & "/" & DelidoType & "/" & DeliSearch & "/" & Store & "/" & RegKey)
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSell_ByDelivery/" & DbName & "/" & d1 & "/" & d2 & "/" & DelidoType & "/" & DeliSearch & "/" & Store & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            jsonObject("CboDeliDoType") = DelidoType
+            jsonObject("cboDeliSearch") = DeliSearch
+            jsonObject("cboStore") = Store
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSell_ByDelivery_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
             'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleDeliReport")
             With Dgv_Deli
@@ -2339,8 +2533,23 @@ Public Class UCPosReport
             If cboDoType.Text <> "" Then
                 dotype = cboDoType.Text
             End If
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportStock_dt/" & DbName & "/" & v_ & "/" & Sq & "/" & dotype & "/" & Type & "/" & RegKey)
 
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportStock_dt/" & DbName & "/" & v_ & "/" & Sq & "/" & dotype & "/" & Type & "/" & RegKey)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboSearch") = v_
+            jsonObject("cboStore") = Sq
+            jsonObject("cboDoType") = dotype
+            jsonObject("Type") = Type
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportStock_dt_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
             With Dgv_Stock
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -2608,13 +2817,30 @@ Public Class UCPosReport
         End If
 
         Try 'FifoPrice,PPriceLP,PPrice
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getTranser/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getTranser/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboSearch") = Search
+            jsonObject("cboStore") = St
+            jsonObject("cboDoType") = DoType
+            jsonObject("cboRptType") = RptType
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/getTranser_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
             With Dgv_Tranfer
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -2670,7 +2896,7 @@ Public Class UCPosReport
         '            " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
         'Try 'FifoPrice,PPriceLP,PPrice
         Try
-            Dim dt As DataTable
+            'Dim dt As DataTable
             '    Dim da As SqlDataAdapter
             '    Dim ds As New DataSet
             '    da = New SqlDataAdapter(Sq_, conn)
@@ -2693,7 +2919,26 @@ Public Class UCPosReport
             If cboRptType.Text <> "" Then
                 RptType = cboRptType.Text
             End If
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/GetDmgOrUsaged/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/GetDmgOrUsaged/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboSearch") = Search
+            jsonObject("cboStore") = St
+            jsonObject("cboDoType") = DoType
+            jsonObject("cboRptType") = RptType
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/GetDmgOrUsaged_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_DmgUsed
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -2745,16 +2990,16 @@ Public Class UCPosReport
         Dim RptType As String = "All"
 
         If cboStore.Text <> "" Then
-            St = cboStore.Text
+            St = cboStore.Text.Replace("/", "^")
         End If
         If cboSearch.Text <> "" Then
-            Search = cboSearch.Text
+            Search = cboSearch.Text.Replace("/", "^")
         End If
         If cboDoType.Text <> "" Then
-            DoType = cboDoType.Text
+            DoType = cboDoType.Text.Replace("/", "^")
         End If
         If cboRptType.Text <> "" Then
-            RptType = cboRptType.Text
+            RptType = cboRptType.Text.Replace("/", "^")
         End If
         ' If cboStore.Text <> "" Then
         '     Sq = Sq & " and Store = N'" & cboStore.Text & "'"
@@ -2762,13 +3007,32 @@ Public Class UCPosReport
         ' Dim Sq_ As String = "Select VNo,Catg,Barcode,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,RQty,(RQty * (Price - Discount + Tax)) as Total,Remark" &
         '",Price from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order by AID"
         Try
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getRefund/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getRefund/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboSearch") = Search
+            jsonObject("cboStore") = St
+            jsonObject("cboDoType") = DoType
+            jsonObject("cboRptType") = RptType
+            jsonObject("d1") = d2
+            jsonObject("d2") = d1
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/getRefund_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Refund
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -2822,16 +3086,16 @@ Public Class UCPosReport
         Dim Curr As String = "All"
 
         If cboStore.Text <> "" Then
-            St = cboStore.Text
+            St = cboStore.Text.Replace("/", "^")
         End If
         If cboSearch.Text <> "" Then
-            Search = cboSearch.Text
+            Search = cboSearch.Text.Replace("/", "^")
         End If
         If cboDoType.Text <> "" Then
-            DoType = cboDoType.Text
+            DoType = cboDoType.Text.Replace("/", "^")
         End If
         If cboRptType.Text <> "" Then
-            RptType = cboRptType.Text
+            RptType = cboRptType.Text.Replace("/", "^")
         End If
         If Std_Currency <> "" Then
             Curr = Std_Currency
@@ -2845,13 +3109,31 @@ Public Class UCPosReport
         'Dim Sq_ As String = "Select Catg,UName,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,RQty,rRemark" & c & b & d
         'Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
         Try
-            Dim dt As DataTable
+            'Dim dt As DataTable
             'Dim da As SqlDataAdapter
             'Dim ds As New DataSet
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getReturn/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Curr)
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getReturn/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Curr)
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboSearch") = Search
+            jsonObject("cboStore") = St
+            jsonObject("cboDoType") = DoType
+            jsonObject("cboRptType") = RptType
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/getReturn_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With Dgv_Return
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

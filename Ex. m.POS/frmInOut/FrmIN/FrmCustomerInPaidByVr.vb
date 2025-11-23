@@ -1,5 +1,6 @@
 ﻿
 Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerInPaidByVr
 
@@ -52,9 +53,24 @@ Public Class FrmCustomerInPaidByVr
             Dim pQty As Double = ChangeNumber(DGVVr.CurrentRow.Cells(14).Value.ToString)
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
-            Dim Vno As String = ConvertandSplit(DGVVr.CurrentRow.Cells(2).Value.ToString)
-            'Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & Vno & "/" & CAID_)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_ & "/" & RegKey)
+            Dim Vno As String = (DGVVr.CurrentRow.Cells(2).Value.ToString)
+            Dim RtnQty As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_ & "/" & RegKey)
+            'New
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = Vno
+            jsonObject("CAID_") = CAID_.ToString
+            Dim jsonToSend As String = jsonObject.ToString()
+            'Dim dt As DataTable = PostJsonToApi_DT("Cash/Cash_RtnQty_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/Cash_RtnQty_2", jsonToSend)
+            If api.Success Then
+                RtnQty = ChangeNumber(api.val_1)
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
+            'New End
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
                 Exit Sub
@@ -143,7 +159,7 @@ Public Class FrmCustomerInPaidByVr
             Dim pQty As Double = ChangeNumber(DGVVr.CurrentRow.Cells(14).Value.ToString)
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
-            Dim Vno As String = ConvertandSplit(DGVVr.CurrentRow.Cells(2).Value.ToString)
+            Dim Vno As String = (DGVVr.CurrentRow.Cells(2).Value.ToString)
             Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_ & "/" & RegKey)
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
@@ -167,8 +183,21 @@ Public Class FrmCustomerInPaidByVr
                     .DAID.Text = DGVVr.CurrentRow.Cells(12).Value.ToString
                     .DmAID.Text = DGVVr.CurrentRow.Cells(13).Value.ToString
                     .txtDName.Text = Deli
-                    Dim Name_ As String = GetDataFromApi("http://" & ApiUrl & "/api/Cash/EditByVr_Name/" & DbName & "/" & RegKey & "/" & CAID_)
+
+                    Dim Name_ As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Cash/EditByVr_Name/" & DbName & "/" & RegKey & "/" & CAID_)
                     'Dim Name_ As String = GetID_to_String("Select Top(1) CName from TblCProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
+                    Dim jsonObject As New JObject()
+                    jsonObject("RegKey") = RegKey
+                    jsonObject("CAID_") = CAID_.ToString
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim api As ApiResult = PostJsonToApi_DT("Cash/EditByVr_Name_2", jsonToSend)
+                    If api.Success Then
+                        Name_ = api.val_1
+                    Else
+                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        Exit Sub
+                    End If
+
                     If Name_ <> "" Then
                         .txtCName.Text = Name_
                     Else
@@ -319,10 +348,29 @@ Public Class FrmCustomerInPaidByVr
                 DGVVr.Columns(11).Visible = True
             End If
 
-            'Dim stde As String = ConvertandSplit(sdt)
-            'Dim etde As String = ConvertandSplit(edt)
-            Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchercusp/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & sdt & "/" & edt & "/" & findtype & "/" & findString_Deli)
+            'Dim dt As DataTable
+            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchercusp/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText.Replace("/", "^") & "/" & sdt & "/" & edt & "/" & findtype.Replace("/", "^") & "/" & findString_Deli)
+
+            'New
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("sdt") = sdt
+            jsonObject("edt") = edt
+            jsonObject("LoginStore") = LoginStore
+            jsonObject("findString") = findtype
+            jsonObject("MeText") = meText
+            jsonObject("CID") = ID.ToString
+            jsonObject("isDeli") = findString_Deli
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable ' = PostJsonToApi_DT("Cash/PaidByVouchercusp_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchercusp_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+            'New End
 
             'Dim A0 As String = "(Select Top(1) D.DName from TblDProfile As D where D.AID = S.DliAID and rKey = '" & RegKey & "') As DName,"
             'Dim A1 As String = "(Select Top(1) D.IDate from TblSale As D where D.VNo = S.VNo and D.CID = S.CID) As IDate,"

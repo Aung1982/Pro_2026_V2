@@ -1,4 +1,5 @@
 ﻿Imports System.Threading
+Imports Newtonsoft.Json.Linq
 
 Public Class UCCashBook
     Public Shared U As UCCashBook
@@ -202,7 +203,22 @@ Public Class UCCashBook
         'If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
         Dim store As String = "Nothing"
         If cboStore.Text <> "" Then store = cboStore.Text
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getCashBook_SP_dt/" & DbName & "/" & RegKey & "/" & store)
+        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getCashBook_SP_dt/" & DbName & "/" & RegKey & "/" & store.Replace("/", "^"))
+
+        'New
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("Store") = store
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable '= PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        'New End
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             'If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
@@ -243,8 +259,22 @@ Public Class UCCashBook
         'Dim dt As DataTable = ds.Tables("E")
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
-
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/Prv_rcd_Search/" & DbName & "/" & RegKey & "/" & st & "/" & stMonth)
+        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/Prv_rcd_Search/" & DbName & "/" & RegKey & "/" & st.Replace("/", "^") & "/" & stMonth)
+        'New
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("Store") = st
+        jsonObject("stMonth") = stMonth
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable ' = PostJsonToApi_DT("Cash/Prv_rcd_Search_2", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/Prv_rcd_Search_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        'New End
         If dt.Rows().Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)
@@ -363,11 +393,25 @@ Public Class UCCashBook
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
         Dim dtime As Date = txtSDate.Value.ToString("yyyy-MM-dd")
-        'Dim serDate As String = dtime.ToString("yyyy-MM-dd")
-        'serDate = ConvertandSplit(serDate)
-        Dim title As String = ConvertandSplit(DgvCB.CurrentRow.Cells(4).Value.ToString)
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/DetailClick/" & DbName & "/" & RegKey & "/" & st & "/" & dtime & "/" & cName & "/" & title)
-
+        Dim title As String = DgvCB.CurrentRow.Cells(4).Value.ToString
+        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/DetailClick/" & DbName & "/" & RegKey & "/" & st.Replace("/", "^") & "/" & dtime & "/" & cName.Replace("/", "^") & "/" & title)
+        'New
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("Store") = st
+        jsonObject("serDate") = dtime
+        jsonObject("cName") = cName
+        jsonObject("title") = title
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable '= PostJsonToApi_DT("Cash/DetailClick_2", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/DetailClick_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        'New End
         Try
             DgvRow.Columns(2).Visible = True
             Me.Cursor = Cursors.WaitCursor
