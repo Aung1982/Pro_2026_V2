@@ -402,7 +402,7 @@ Partial Class UCCreditAll
         '
         Me.pnlAllSC.Controls.Add(Me.DataGridView1)
         Me.pnlAllSC.Controls.Add(Me.Label1)
-        Me.pnlAllSC.Location = New System.Drawing.Point(434, 95)
+        Me.pnlAllSC.Location = New System.Drawing.Point(518, 95)
         Me.pnlAllSC.Name = "pnlAllSC"
         Me.pnlAllSC.Size = New System.Drawing.Size(216, 428)
         Me.pnlAllSC.TabIndex = 3503

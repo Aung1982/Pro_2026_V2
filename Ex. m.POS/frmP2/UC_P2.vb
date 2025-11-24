@@ -118,6 +118,8 @@ Public Class UC_P2
         '    Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         '    If ARW = 0 Then isAppInRealWorkflow = True
         'End If
+        SelectedCurrency = ""
+        lblCurcy.Text = "Ks"
 
         isImei_ = 0
         _PUnit = ""
@@ -600,8 +602,12 @@ Public Class UC_P2
         txtBCode.Text = UnUsedRemove(txtBCode.Text)
         cboItemName.Text = UnUsedRemove(cboItemName.Text)
         Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & _PUnit & "' LIMIT 1")
-        Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblUnit Where Barcode = '" & txtBCode.Text.Trim &
-                                              "' and Station = '" & LoginStore & "' LIMIT 1")
+
+
+        Dim CrySaleItem As Integer = 0 ' GetString_to_ID_off("Select CrStd From TblStock Where Barcode = '" & txtBCode.Text.Trim &
+        '"' and Station = '" & LoginStore & "' LIMIT 1")
+        If SelectedCurrency <> "" Then CrySaleItem = 1
+
         If ChkPUnitExits = 0 Then
             MsgBox("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
             Return False
@@ -681,17 +687,23 @@ Public Class UC_P2
             rows(0).Item("Total") = (BPrice - BDis) * updQty '(rows(0).Item("Qty"))
             rows(0).Item("ExpDate") = St_Dt
         Else
-            Dim PrvImei As String = ""
-            If is_ImeiUsed = True Then
-                PrvImei = PurchasedIMEI
+            Dim result As String = Chk_MMKCur()
+            If result <> "" Then
+                MsgBox(result)
+                txtBCode.Focus()
+                Return False
             End If
-            dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
+            Dim PrvImei As String = ""
+                If is_ImeiUsed = True Then
+                    PrvImei = PurchasedIMEI
+                End If
+                dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
                     _Catg, 0, _PUnit, BPrice, 0, BDis, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
                     u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
                     CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
-            'PurchasedIMEI = ""
-        End If
-        AddingToDgv()
+                'PurchasedIMEI = ""
+            End If
+            AddingToDgv()
         Return True
     End Function
     Private Sub txtClrs()
@@ -714,10 +726,11 @@ Public Class UC_P2
             MsgBox("Fill Data Complete!")
             Exit Sub
         Else
-            If Chk_MMKCur() = False Then
-                Dim msg As String = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
-                msg = "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
-                MsgBox(msg)
+            Dim result As String = Chk_MMKCur()
+            If result <> "" Then
+                'Dim msg As String = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                'msg = "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                MsgBox(result)
                 cboItemName.Focus()
                 Exit Sub
             End If
@@ -777,7 +790,10 @@ Public Class UC_P2
             MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့် စာရင်းသွင်းမရပါ")
         End If
     End Sub
-    Private Function Chk_MMKCur() As Boolean
+    Private Function Chk_MMKCur() As String
+        If Std_Currency = "" Then
+            Return ""
+        End If
         Dim ChkAID As Integer = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & RegKey)
 
         Dim jsonObject As New JObject()
@@ -789,14 +805,17 @@ Public Class UC_P2
         If api.Success Then
             ChkAID = ChangeNumber(api.val_1)
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-            Return False
+            'MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Return "Connection Error: " & api.Message & " (Code: " & api.ErrorCode & ")"
         End If
-
-        If ChkAID > 0 Then
-            Return False
-        Else
-            Return True
+        If SelectedCurrency <> "" And ChkAID = 1 Then
+            Return ""
+        ElseIf SelectedCurrency = "" And ChkAID = 0 Then
+            Return ""
+        ElseIf SelectedCurrency <> "" And ChkAID = 0 Then
+            Return "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+        ElseIf SelectedCurrency = "" And ChkAID = 1 Then
+            Return "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
         End If
     End Function
     Public Sub SaveDraft(ByVal pName As String)
@@ -1394,10 +1413,11 @@ Public Class UC_P2
             MsgBox("Fill Data Complete!")
             Exit Sub
         Else
-            If Chk_MMKCur() = False Then
-                Dim msg As String = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
-                msg = "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
-                MsgBox(msg)
+            Dim result As String = Chk_MMKCur()
+            If result <> "" Then
+                'Dim msg As String = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                'msg = "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+                MsgBox(result)
                 txtBCode.Focus()
                 Exit Sub
             End If

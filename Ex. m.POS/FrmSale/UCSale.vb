@@ -417,7 +417,7 @@ Public Class UCSale
                     DataGridView2.Rows(0).Selected = True
                 End If
 
-            Case Keys.F3 And Keys.Control
+            Case Keys.F12 ' And Keys.Control
                 If Intr_Condi = True Then
                     With FrmSerchStockItem
                         .lblAll.Visible = True
@@ -429,13 +429,11 @@ Public Class UCSale
                         .lblF1.Visible = False
                     End With
                 End If
-
                 With FrmSerchStockItem
                     .StName = LoginStore
                     .ShowDialog()
                     txtBarCode.Text = .SelectBCode
                 End With
-
 
             Case Keys.F3
                 Action_Sale(Keys.F3)
@@ -472,8 +470,6 @@ Public Class UCSale
                 End If
             Case Keys.F4
                 FrmAddServices.ShowDialog()
-
-
         End Select
 
     End Sub
@@ -1134,7 +1130,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 jsonObject("LoginStore") = LoginStore
                 Dim jsonToSend As String = jsonObject.ToString()
                 'Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Sale/Exp_Select_ForPackt_2", jsonToSend)
+                Dim api As ApiResult = PostJsonToApi_DT("Sale/Exp_Select_ForPack_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else

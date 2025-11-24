@@ -102,6 +102,8 @@ Public Class UCCreditAll
             Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N0"
             Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N0"
         End If
+
+        pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
     End Sub
     Private Sub AddTitle()
         cboRptType.Items.Clear()
@@ -168,7 +170,7 @@ Public Class UCCreditAll
         DGV_Cust = Me.DGVCust
         DGV_Oth = Me.DGVOth
         Dgv_ByOneSup = Me.DgvByOneSup
-        pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
+        'pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
     End Sub
     Private Sub UIbyOneOrAll(ByVal v As Boolean)
         pnlAllSC.Visible = False

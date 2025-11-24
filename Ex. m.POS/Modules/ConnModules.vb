@@ -5,6 +5,7 @@ Imports System.Xml
 Imports System.Management
 Imports System.Windows.Input
 Imports Seagull.BarTender.Print
+Imports Newtonsoft.Json.Linq
 
 Module ConnModules
     'Public conn As New SqlConnection()
@@ -38,7 +39,7 @@ Module ConnModules
             End If
             Return rtn
         Catch ex As Exception
-            MsgBox(ex.Message)
+            'MsgBox(ex.Message)
             Return Nothing
         End Try
     End Function
@@ -333,8 +334,20 @@ Module ConnModules
 
     Public Function ChkLoginUserStd() As String
         'Dim LoginSql As String = "Select Top(1) Mac From  TblAccount Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "'"
-        Dim Std As String = GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
-        'Dim Std As String = GetID_to_StringChkInternet(LoginSql)
+        Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("RegAcNo") = RegAcNo
+        Dim jsonToSend As String = jsonObject.ToString()
+        'Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Global/ChkLoginUserStd_2", jsonToSend)
+        If api.Success Then
+            Std = api.val_1
+            'Else
+            '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+        End If
+
         If GetLocalMachineId() = Std Then
             Return ""
         Else

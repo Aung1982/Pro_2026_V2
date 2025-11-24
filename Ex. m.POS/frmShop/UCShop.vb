@@ -347,8 +347,8 @@ Public Class UCShop
                 Dim rowC() As DataRow = dt.Select("gKey = 'TblCurrency'")
                 If rowC.Length > 0 Then
                     'If Std_Currency <> "" Then
-                    Currency_Rate = ChangeNumber(rows(0)("Columns1").ToString)
-                    Currency_AID = ChangeNumber(rows(0)("Columns2").ToString)
+                    Currency_Rate = ChangeNumber(rowC(0)("Columns1").ToString)
+                    Currency_AID = ChangeNumber(rowC(0)("Columns2").ToString)
                     'End If
                 End If
                 '#CASH_ACCOUNT

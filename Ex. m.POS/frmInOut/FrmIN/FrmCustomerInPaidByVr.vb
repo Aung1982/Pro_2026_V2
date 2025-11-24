@@ -160,7 +160,21 @@ Public Class FrmCustomerInPaidByVr
             'Dim RtnQty As Double = GetString_to_Double("Select Sum(ISNULL(RQty,0)) as OQty From TblSale Where VNo = N'" &
             '                                           DGVVr.CurrentRow.Cells(2).Value & "'  and isReturn = '1' and CID = '" & CAID_ & "' Group By VNo")
             Dim Vno As String = (DGVVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_ & "/" & RegKey)
+            Dim RtnQty As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/Cash_RtnQty/" & DbName & "/" & Vno & "/" & CAID_ & "/" & RegKey)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = Vno
+            jsonObject("CAID_") = CAID_.ToString
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/Cash_RtnQty_2", jsonToSend)
+            If api.Success Then
+                RtnQty = ChangeNumber(api.val_1)
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             If pQty <= RtnQty Then
                 MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အကြွေးဆပ်မရပါ!")
                 Exit Sub
@@ -186,15 +200,15 @@ Public Class FrmCustomerInPaidByVr
 
                     Dim Name_ As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Cash/EditByVr_Name/" & DbName & "/" & RegKey & "/" & CAID_)
                     'Dim Name_ As String = GetID_to_String("Select Top(1) CName from TblCProfile Where rKey = '" & RegKey & "' and AID = N'" & CAID_ & "'")
-                    Dim jsonObject As New JObject()
-                    jsonObject("RegKey") = RegKey
-                    jsonObject("CAID_") = CAID_.ToString
-                    Dim jsonToSend As String = jsonObject.ToString()
-                    Dim api As ApiResult = PostJsonToApi_DT("Cash/EditByVr_Name_2", jsonToSend)
-                    If api.Success Then
-                        Name_ = api.val_1
+                    Dim jsonObj As New JObject()
+                    jsonObj("RegKey") = RegKey
+                    jsonObj("CAID_") = CAID_.ToString
+                    Dim jsonSend As String = jsonObj.ToString()
+                    Dim ai As ApiResult = PostJsonToApi_DT("Cash/EditByVr_Name_2", jsonSend)
+                    If ai.Success Then
+                        Name_ = ai.val_1
                     Else
-                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        MsgBox("Error: " & ai.Message & " (Code: " & ai.ErrorCode & ")")
                         Exit Sub
                     End If
 

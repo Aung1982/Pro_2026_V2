@@ -221,14 +221,24 @@ Public Class FrmSupplierIn
     Private Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            Dim st As String = (GetDoType())
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st.Replace("/", "^"))
-            'Dim Sq_ As String = "Select bankName,InAmt,InAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-            '    "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
+            'Dim st As String = GetDoType()
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st.Replace("/", "^"))
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+            jsonObject("LoginCashAccount") = LoginCashAccount
+            jsonObject("type") = GetDoType()
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable '= PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

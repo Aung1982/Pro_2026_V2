@@ -7,8 +7,19 @@ Public Class FrmIMEIEditPurchase
             Case Keys.Enter
                 If txtImei.Text <> "" Then
                     Dim im As String = UnUsedRemove(txtImei.Text)
-                    'Dim haveIMEI As String = GetID_to_String("Select Top(1)  VNo From TblPurchaseIMEI Where rKey = '" & RegKey & "' and IMEI = N'" & txtImei.Text & "' and isReturn ='0'")
-                    Dim haveIMEI As String = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseIMEIKeyDown/" & DbName & "/" & RegKey & "/" & txtImei.Text)
+                    Dim haveIMEI As String = "" ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseIMEIKeyDown/" & DbName & "/" & RegKey & "/" & txtIMEI.Text)
+                    Dim jsonObject As New JObject()
+                    jsonObject("RegKey") = RegKey
+                    jsonObject("txtBarcode") = txtImei.Text
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseIMEIKeyDown_2", jsonToSend)
+                    If api.Success Then
+                        haveIMEI = api.val_1
+                    Else
+                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        Exit Sub
+                    End If
+
                     If haveIMEI <> "" Then
                         haveIMEI = " Vou. No. " & haveIMEI
                         MsgBox("စာရင်းသွင်းပြီးသာ IMEI ဖြစ်ပါသည်။" & haveIMEI)

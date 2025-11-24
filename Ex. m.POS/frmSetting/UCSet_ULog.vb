@@ -98,7 +98,7 @@ Public Class UCSet_ULog
     'Dim EDate As String = ConvertandSplit(txtEDate.Text)
     Public Sub LoadLog()
         Try
-            Dim oaction As String = "All"
+            Dim oaction As String = ""
             Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
             If CboAction.Text <> "" Then oaction = CboAction.Text

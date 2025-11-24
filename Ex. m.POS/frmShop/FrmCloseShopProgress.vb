@@ -27,7 +27,7 @@ Public Class FrmCloseShopProgress
                 'Exit Sub
             End If
         End If
-        If rtn <> "true" Then
+        If rtn <> "True" Then
             MsgBox(rtn)
         End If
         Try

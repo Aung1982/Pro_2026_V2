@@ -1311,6 +1311,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\ForOtherOutSelect.resx">
       <DependentUpon>ForOtherOutSelect.vb</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmCustomerSelect.resx">
       <DependentUpon>FrmCustomerSelect.vb</DependentUpon>

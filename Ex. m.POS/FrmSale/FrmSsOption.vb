@@ -387,7 +387,7 @@ Public Class FrmSsOption
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles btnFind.Click
         Me.Close()
-        UC_Sale.Action_Sale(Keys.F3 And Keys.Control)
+        UC_Sale.Action_Sale(Keys.F12)
 
     End Sub
 End Class

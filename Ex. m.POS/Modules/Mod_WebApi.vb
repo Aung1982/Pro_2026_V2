@@ -187,36 +187,36 @@ Module Mod_WebApi
         Return DirectCast(imgCon.ConvertTo(inImg, GetType(Byte())), Byte())
     End Function
 
-    Public Function DelWebService(serviceUrl As String) As Dictionary(Of String, Object)
-        Dim request As HttpWebRequest
-        Dim writer As StreamWriter
-        Dim response As HttpWebResponse = Nothing
-        Dim reader As StreamReader
-        Dim result As String
-        Dim jsonResult As Dictionary(Of String, Object)
-        Try
-            'SERIALIZE JSON
+    'Public Function DelWebService(serviceUrl As String) As Dictionary(Of String, Object)
+    '    Dim request As HttpWebRequest
+    '    Dim writer As StreamWriter
+    '    Dim response As HttpWebResponse = Nothing
+    '    Dim reader As StreamReader
+    '    Dim result As String
+    '    Dim jsonResult As Dictionary(Of String, Object)
+    '    Try
+    '        'SERIALIZE JSON
 
-            'POST REQUEST
-            request = DirectCast(WebRequest.Create(serviceUrl), HttpWebRequest)
-            request.ContentType = "application/json"
-            request.Method = "POST"
-            writer = New StreamWriter(request.GetRequestStream())
-            writer.Flush()
-            writer.Close()
+    '        'POST REQUEST
+    '        request = DirectCast(WebRequest.Create(serviceUrl), HttpWebRequest)
+    '        request.ContentType = "application/json"
+    '        request.Method = "POST"
+    '        writer = New StreamWriter(request.GetRequestStream())
+    '        writer.Flush()
+    '        writer.Close()
 
-            'RESPONSE
-            response = DirectCast(request.GetResponse(), HttpWebResponse)
-            reader = New StreamReader(response.GetResponseStream())
-            result = reader.ReadToEnd()
-            jsonResult = JsonConvert.DeserializeObject(Of Dictionary(Of String, Object))(result)
-        Catch ex As Exception
-            jsonResult = New Dictionary(Of String, Object)
-            jsonResult.Add("Error", ex.Message)
-            MsgBox("Connection Error : " + ex.Message, MsgBoxStyle.DefaultButton1, "Error")
-        End Try
-        Return jsonResult
-    End Function
+    '        'RESPONSE
+    '        response = DirectCast(request.GetResponse(), HttpWebResponse)
+    '        reader = New StreamReader(response.GetResponseStream())
+    '        result = reader.ReadToEnd()
+    '        jsonResult = JsonConvert.DeserializeObject(Of Dictionary(Of String, Object))(result)
+    '    Catch ex As Exception
+    '        jsonResult = New Dictionary(Of String, Object)
+    '        jsonResult.Add("Error", ex.Message)
+    '        MsgBox("Connection Error : " + ex.Message, MsgBoxStyle.DefaultButton1, "Error")
+    '    End Try
+    '    Return jsonResult
+    'End Function
     'Public Function ChkWebReg() As Boolean
     '    Try
     '        Dim SName As String = ""
@@ -262,28 +262,28 @@ Module Mod_WebApi
     '    Return status
     'End Function
 
-    Public Function wDTable(ByVal json As String) As DataTable
-        Dim Dt As New DataTable
-        Dt = Nothing
-        Try
-            Dim jsonLinq = JObject.Parse(json)
-            Dim srcArray = jsonLinq.Descendants().Where(Function(d) (TypeOf d Is JArray)).First()
-            Dim trgArray = New JArray()
-            For Each row As JObject In srcArray.Children(Of JObject)()
-                Dim cleanRow = New JObject()
-                For Each column As JProperty In row.Properties()
-                    ' Only include JValue types
-                    If TypeOf column.Value Is JValue Then
-                        cleanRow.Add(column.Name, column.Value)
-                    End If
-                Next
-                trgArray.Add(cleanRow)
-            Next
-            Return JsonConvert.DeserializeObject(Of DataTable)(trgArray.ToString())
-        Catch ex As Exception
-            Return Dt
-        End Try
-    End Function
+    'Public Function wDTable(ByVal json As String) As DataTable
+    '    Dim Dt As New DataTable
+    '    Dt = Nothing
+    '    Try
+    '        Dim jsonLinq = JObject.Parse(json)
+    '        Dim srcArray = jsonLinq.Descendants().Where(Function(d) (TypeOf d Is JArray)).First()
+    '        Dim trgArray = New JArray()
+    '        For Each row As JObject In srcArray.Children(Of JObject)()
+    '            Dim cleanRow = New JObject()
+    '            For Each column As JProperty In row.Properties()
+    '                ' Only include JValue types
+    '                If TypeOf column.Value Is JValue Then
+    '                    cleanRow.Add(column.Name, column.Value)
+    '                End If
+    '            Next
+    '            trgArray.Add(cleanRow)
+    '        Next
+    '        Return JsonConvert.DeserializeObject(Of DataTable)(trgArray.ToString())
+    '    Catch ex As Exception
+    '        Return Dt
+    '    End Try
+    'End Function
     'Public Function UpdWebShop(ByVal SName As String, ByVal shop_category As String, ByVal ph As String, ByVal address As String, ByVal ty_id As Integer, ByVal twnsp_id As Integer, ByVal dv_id As Integer, ByVal sh_id As String, ByVal byt() As Byte) As Integer
     '    Dim params = New Dictionary(Of String, String)
     '    params.Add("name", SName)
@@ -410,36 +410,36 @@ Module Mod_WebApi
     '    End Using
     'End Function
 
-    Public Function GetData3stringFromApi(ByVal url As String) As String()
-        Dim responseText As String = String.Empty
-        Dim result() As String = {"0", "0", "0"} ' default return
-        Try
-            ' Create a web request
-            Dim request As WebRequest = WebRequest.Create(url)
-            request.Method = "GET"
-            request.Timeout = 30000 ' 30 seconds timeout
-            ' Get response from server
-            Using response As WebResponse = request.GetResponse()
-                Using dataStream As Stream = response.GetResponseStream()
-                    Using reader As New StreamReader(dataStream)
-                        responseText = reader.ReadToEnd()
-                    End Using
-                End Using
-            End Using
+    'Public Function GetData3stringFromApi(ByVal url As String) As String()
+    '    Dim responseText As String = String.Empty
+    '    Dim result() As String = {"0", "0", "0"} ' default return
+    '    Try
+    '        ' Create a web request
+    '        Dim request As WebRequest = WebRequest.Create(url)
+    '        request.Method = "GET"
+    '        request.Timeout = 30000 ' 30 seconds timeout
+    '        ' Get response from server
+    '        Using response As WebResponse = request.GetResponse()
+    '            Using dataStream As Stream = response.GetResponseStream()
+    '                Using reader As New StreamReader(dataStream)
+    '                    responseText = reader.ReadToEnd()
+    '                End Using
+    '            End Using
+    '        End Using
 
-            ' Deserialize JSON response into string array
-            result = JsonConvert.DeserializeObject(Of String())(responseText)
+    '        ' Deserialize JSON response into string array
+    '        result = JsonConvert.DeserializeObject(Of String())(responseText)
 
-        Catch ex As WebException
-            ' On network error, return default {"0","0","0"}
-            result = {"0", "0", "0"}
-        Catch ex As Exception
-            ' On other error, return default {"0","0","0"}
-            result = {"0", "0", "0"}
-        End Try
+    '    Catch ex As WebException
+    '        ' On network error, return default {"0","0","0"}
+    '        result = {"0", "0", "0"}
+    '    Catch ex As Exception
+    '        ' On other error, return default {"0","0","0"}
+    '        result = {"0", "0", "0"}
+    '    End Try
 
-        Return result
-    End Function
+    '    Return result
+    'End Function
     Public Function GetDataFromApi(ByVal mPosCode As String) As String
         Dim responseText As String = String.Empty
         Try
@@ -755,26 +755,26 @@ Module Mod_WebApi
 
         Return dt
     End Function
-    Public Function PostMethodToAPISimple(apiUrl As String) As Boolean
-        Using client As New HttpClient()
-            Try
-                ' Send POST request synchronously
-                Dim response As HttpResponseMessage = client.PostAsync(apiUrl, Nothing).Result
+    'Public Function PostMethodToAPISimple(apiUrl As String) As Boolean
+    '    Using client As New HttpClient()
+    '        Try
+    '            ' Send POST request synchronously
+    '            Dim response As HttpResponseMessage = client.PostAsync(apiUrl, Nothing).Result
 
-                ' Check if success
-                If response.IsSuccessStatusCode Then
-                    Dim result As String = response.Content.ReadAsStringAsync().Result
-                    Return Boolean.Parse(result)
-                Else
-                    Return False
-                End If
+    '            ' Check if success
+    '            If response.IsSuccessStatusCode Then
+    '                Dim result As String = response.Content.ReadAsStringAsync().Result
+    '                Return Boolean.Parse(result)
+    '            Else
+    '                Return False
+    '            End If
 
-            Catch ex As Exception
-                MessageBox.Show("API Call Error: " & ex.Message)
-                Return False
-            End Try
-        End Using
-    End Function
+    '        Catch ex As Exception
+    '            MessageBox.Show("API Call Error: " & ex.Message)
+    '            Return False
+    '        End Try
+    '    End Using
+    'End Function
     ' Convert JObject to Dictionary(Of String, Object)
     Public Function JsonToDictionary(json As JObject) As Dictionary(Of String, Object)
         Dim dict As New Dictionary(Of String, Object)()

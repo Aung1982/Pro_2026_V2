@@ -306,7 +306,7 @@ Partial Class UCSale
         Me.Panel3.Controls.Add(Me.DataGridView2)
         Me.Panel3.Location = New System.Drawing.Point(63, 190)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(537, 435)
+        Me.Panel3.Size = New System.Drawing.Size(537, 422)
         Me.Panel3.TabIndex = 3234
         '
         'btnFresh
@@ -315,12 +315,13 @@ Partial Class UCSale
         Me.btnFresh.AutoSize = True
         Me.btnFresh.BackColor = System.Drawing.Color.WhiteSmoke
         Me.btnFresh.Font = New System.Drawing.Font("Pyidaungsu", 8.25!)
-        Me.btnFresh.Location = New System.Drawing.Point(493, 414)
+        Me.btnFresh.Location = New System.Drawing.Point(493, 401)
         Me.btnFresh.Name = "btnFresh"
         Me.btnFresh.Size = New System.Drawing.Size(41, 19)
         Me.btnFresh.TabIndex = 3395
         Me.btnFresh.TabStop = True
         Me.btnFresh.Text = "refresh"
+        Me.btnFresh.Visible = False
         '
         'DataGridView2
         '
@@ -356,7 +357,7 @@ Partial Class UCSale
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(537, 435)
+        Me.DataGridView2.Size = New System.Drawing.Size(537, 422)
         Me.DataGridView2.TabIndex = 4
         '
         'DataGridViewTextBoxColumn7

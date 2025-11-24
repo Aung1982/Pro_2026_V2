@@ -264,8 +264,24 @@ Public Class UC_PDraft
             Dim d2 As Integer = MessageBox.Show("You want to delete Draft?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim Vno As String = (DGV_AllList.CurrentRow.Cells(1).Value.ToString)
-                Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
-                'If CreateTBL("DELETE From TblPSaveDraft Where VrNo = N'" & DGV_AllList.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'") = True Then
+                Dim std As Boolean ' = PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("vrNo") = Vno
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim api As ApiResult = PostJsonToApi_DT("Purchase/DeleteCallSaveDraft_2", jsonToSend)
+                If api.Success Then
+                    If api.val_1 = "0" Then
+                        std = True
+                    Else
+                        std = False
+                    End If
+                Else
+                    std = False
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
                 If std = True Then
                     DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
                     MsgBox("Delete Complete")

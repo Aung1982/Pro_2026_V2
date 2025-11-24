@@ -187,8 +187,24 @@ Public Class frmOtherIn
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            Dim st As String = GetDoType().Replace("/", "^")
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st)
+            'Dim st As String = GetDoType().Replace("/", "^")
+            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st)
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+            jsonObject("LoginCashAccount") = LoginCashAccount
+            jsonObject("type") = GetDoType()
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable '= PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

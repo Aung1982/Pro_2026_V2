@@ -498,6 +498,7 @@ Partial Class UCRegisterItem
         Me.txtBarcode.Name = "txtBarcode"
         Me.txtBarcode.Size = New System.Drawing.Size(109, 33)
         Me.txtBarcode.TabIndex = 3499
+        Me.txtBarcode.Text = " "
         '
         'lblEmpty
         '
