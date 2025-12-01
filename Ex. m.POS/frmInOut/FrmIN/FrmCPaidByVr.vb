@@ -64,9 +64,6 @@ Public Class FrmCPaidByVr
             'If bankName <> "CASH" Then
             '    cb = "InAmt_b"
             'End If
-
-
-
             Dim VNo As String = txtVr.Text
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("caid_") = caid_.ToString
@@ -84,6 +81,14 @@ Public Class FrmCPaidByVr
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
+
+            If Me.Text = "Deli COD ရငွေ" Then
+                jsonObjectnew("Type") = "CInCODYa"
+            Else
+                jsonObjectnew("Type") = "CInByVou"
+            End If
+
+            Me.Cursor = Cursors.WaitCursor
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/CPaidByVr_Add", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
@@ -94,44 +99,47 @@ Public Class FrmCPaidByVr
                         isdli = True
                     End If
                     FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtEDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
-
                 End If
+                Me.Cursor = Cursors.Arrow
                 MsgBox(responseDictnew("message").ToString)
+
                 Me.Close()
             End If
-            '   M_ = M_ & "INSERT INTO TblBalance (VNo," & cb & ",DisAmt,CAID,Abt,Remark,Store,rKey,sTime,bankName,CashAccount,Title,Type,DliAID,DMenAID,DliCashType) values (" &
-            '"N'" & VNo & "','" & Amt & "','0','" & caid_ & "',N'" & Abt & "',N'" & txtRemark.Text & "',N'" & LoginStore & "','" &
-            '           RegKey & "','" & STime & "',N'" & bankName & "',N'" & LoginCashAccount & "',N'" & Me.Text & "','CInByVou'" & InsDeli & ");"
-
-            '   M_ = M_ & "UPDATE TblSale SET VrPaid = VrPaid + '" & Amt & "' WHERE AID  IN " &
-            '   "(SELECT TOP(1) AID FROM TblSale  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text &
-            '    "' and CID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
-
-            '   M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဖေါက်သည်မှ ဘောက်ချာလိုက်ငွေချေခြင်း',N'" & RegAcNo & "','" & RegKey &
-            '           "',N'ဝယ်သူအမည် ၊ " & txtCName.Text & ", မှတ်ချက်၊ " & txtRemark.Text & "');"
-
-            '   If CreateTBL(M_) = True Then
-            '       Print()
-
-            '       'Dim qy As String = " Where S.rKey = '" & RegKey & "' and S.Store = N'" & LoginStore & "'"
-            '       Dim isdli As Boolean = False
-            '       'Dim sq_l As String = " and S.CID ='" & FrmCustomerIn.CAID & "'"
-            '       If FrmCustomerIn.Text = "Deli COD ရငွေ" Then
-            '           isdli = True
-            '           'sq_l = " and S.DliAID = '" & FrmCustomerIn.CAID & "'"
-            '       End If
-            '       'FrmCustomerInPaidByVr.PaidByVoucher(qy & " and S.IDate BETWEEN '" & FrmCustomerIn.txtEDate.Text & "' AND '" & FrmCustomerIn.txtSDate.Text & "'" & sq_l, isdli)
-            '       FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtSDate.Text, FrmCustomerIn.txtEDate.Text, FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
-
-            '       Me.Close()
-            '   Else
-            '       MsgBox("Fail!")
-            '       Me.Close()
-            '   End If
         Else
             MsgBox("Invalid Edit!")
         End If
+        Me.Cursor = Cursors.Arrow
     End Sub
+    '   M_ = M_ & "INSERT INTO TblBalance (VNo," & cb & ",DisAmt,CAID,Abt,Remark,Store,rKey,sTime,bankName,CashAccount,Title,Type,DliAID,DMenAID,DliCashType) values (" &
+    '"N'" & VNo & "','" & Amt & "','0','" & caid_ & "',N'" & Abt & "',N'" & txtRemark.Text & "',N'" & LoginStore & "','" &
+    '           RegKey & "','" & STime & "',N'" & bankName & "',N'" & LoginCashAccount & "',N'" & Me.Text & "','CInByVou'" & InsDeli & ");"
+
+    '   M_ = M_ & "UPDATE TblSale SET VrPaid = VrPaid + '" & Amt & "' WHERE AID  IN " &
+    '   "(SELECT TOP(1) AID FROM TblSale  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text &
+    '    "' and CID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
+
+    '   M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဖေါက်သည်မှ ဘောက်ချာလိုက်ငွေချေခြင်း',N'" & RegAcNo & "','" & RegKey &
+    '           "',N'ဝယ်သူအမည် ၊ " & txtCName.Text & ", မှတ်ချက်၊ " & txtRemark.Text & "');"
+
+    '   If CreateTBL(M_) = True Then
+    '       Print()
+
+    '       'Dim qy As String = " Where S.rKey = '" & RegKey & "' and S.Store = N'" & LoginStore & "'"
+    '       Dim isdli As Boolean = False
+    '       'Dim sq_l As String = " and S.CID ='" & FrmCustomerIn.CAID & "'"
+    '       If FrmCustomerIn.Text = "Deli COD ရငွေ" Then
+    '           isdli = True
+    '           'sq_l = " and S.DliAID = '" & FrmCustomerIn.CAID & "'"
+    '       End If
+    '       'FrmCustomerInPaidByVr.PaidByVoucher(qy & " and S.IDate BETWEEN '" & FrmCustomerIn.txtEDate.Text & "' AND '" & FrmCustomerIn.txtSDate.Text & "'" & sq_l, isdli)
+    '       FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtSDate.Text, FrmCustomerIn.txtEDate.Text, FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
+
+    '       Me.Close()
+    '   Else
+    '       MsgBox("Fail!")
+    '       Me.Close()
+    '   End If
+
     Private Sub Print()
         If chkPrint.Checked = True Then
             AddToVrDGV()

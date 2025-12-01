@@ -909,7 +909,8 @@ Public Class UCReportAccount
                             AssignToPL(.Item("Description"), Tp(.Item("Avg")), .Item("Type"), .Item("ft"))
                         Case 2
                             AssignToPL(.Item("Description"), Tp(.Item("Amt")), .Item("Type"), .Item("ft"))
-
+                        Case 3
+                            AssignToPL(.Item("Description"), Tp(.Item("lifo")), .Item("Type"), .Item("ft"))
                     End Select
                 End With
             Next

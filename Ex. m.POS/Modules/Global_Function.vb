@@ -31,7 +31,7 @@ Module Global_Function
 
     Public LoginUser As String
     Public LoginLevel As String
-    Public LoginStore As String
+    Public LoginStore As String = ""
     Public LoginCashAccount As String
     Public LoginDate As Date
     Public LoginStVrNo As String

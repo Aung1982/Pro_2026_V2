@@ -150,12 +150,13 @@ Partial Class UCReportAccount
         '
         Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.Location = New System.Drawing.Point(316, 64)
+        Me.Button4.Location = New System.Drawing.Point(216, 13)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(95, 32)
         Me.Button4.TabIndex = 3
         Me.Button4.Text = "Cash Flow" & Global.Microsoft.VisualBasic.ChrW(9) & Global.Microsoft.VisualBasic.ChrW(9)
         Me.Button4.UseVisualStyleBackColor = True
+        Me.Button4.Visible = False
         '
         'DgvTri
         '
@@ -814,6 +815,7 @@ Partial Class UCReportAccount
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.pnlTriPs)
         Me.Controls.Add(Me.lblCf)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.lblSearch)
@@ -825,7 +827,6 @@ Partial Class UCReportAccount
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.DgvBS)
         Me.Controls.Add(Me.pnlCF)
-        Me.Controls.Add(Me.pnlTriPs)
         Me.Controls.Add(Me.DgvCF)
         Me.Controls.Add(Me.DgvPL)
         Me.Controls.Add(Me.DgvTri)

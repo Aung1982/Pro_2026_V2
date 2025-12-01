@@ -647,6 +647,23 @@ Public Class UCSale
                 End With
             Case Keys.F11
 
+            Case Keys.F12
+                If Intr_Condi = True Then
+                    With FrmSerchStockItem
+                        .lblAll.Visible = True
+                        .lblF1.Visible = True
+                    End With
+                Else
+                    With FrmSerchStockItem
+                        .lblAll.Visible = False
+                        .lblF1.Visible = False
+                    End With
+                End If
+                With FrmSerchStockItem
+                    .StName = LoginStore
+                    .ShowDialog()
+                    txtBarCode.Text = .SelectBCode
+                End With
         End Select
     End Sub
     Public Sub DeliSale()
@@ -2404,7 +2421,10 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             End If
 
             Dim isFIFOUsed As Integer = 0
+            Dim isLifoUsed As Integer = 0
             If St_GpCalculationType = 2 Then isFIFOUsed = 1
+            If St_GpCalculationType = 3 Then isLifoUsed = 1
+
             Dim SaleTime As String = Now.TimeOfDay.ToString
             Dim pickSql As String = ""
             Dim pickData As String = ""
@@ -2490,6 +2510,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             jsonObjectnew("LoginDate") = LoginDate
             jsonObjectnew("Machinetype") = "Pc"
             jsonObjectnew("isFIFOUsed") = isFIFOUsed.ToString
+            jsonObjectnew("isLifoUsed") = isLifoUsed.ToString
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("DoDisEnter") = DoDisEnter
             jsonObjectnew("is_Consigment") = is_Consigment

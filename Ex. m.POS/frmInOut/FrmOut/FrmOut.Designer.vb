@@ -109,7 +109,7 @@ Partial Class FrmOut
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(242, 39)
         Me.Button5.TabIndex = 3252
-        Me.Button5.Text = "ပုံသေပိုင်ဝယ်"
+        Me.Button5.Text = "ပုံသေပိုင်"
         Me.Button5.UseVisualStyleBackColor = True
         '
         'Button7

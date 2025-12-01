@@ -19,4 +19,13 @@
         frmOtherIn.Text = Button1.Text
         frmOtherIn.ShowDialog()
     End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        FrmBankHire.Text = Button2.Text
+        FrmBankHire.ShowDialog()
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        FrmBankHireOpening.ShowDialog()
+    End Sub
 End Class

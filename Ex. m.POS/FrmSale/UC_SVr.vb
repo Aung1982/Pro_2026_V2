@@ -1399,9 +1399,14 @@ Public Class UC_SVr
                 jsonObjectnew("CID_") = CID_.ToString
                 jsonObjectnew("LogType") = rtnType
 
+                Dim isFIFO_Lifi As Integer = 0
+                If St_GpCalculationType = 2 Then isFIFO_Lifi = 1
+                If St_GpCalculationType = 3 Then isFIFO_Lifi = 2
+                jsonObjectnew("FifoLifo") = isFIFO_Lifi.ToString
+
                 jsonObjectnew("address") = JArray.FromObject(orderListnew)
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Edit_Refund_Purchaseing", jsonToSendnew)
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Edit_Refund_Sale", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         Try

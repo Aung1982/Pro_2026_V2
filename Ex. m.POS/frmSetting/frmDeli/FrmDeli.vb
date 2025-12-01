@@ -184,37 +184,37 @@ Public Class FrmDeli
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
-
-
-        'Dim Stq As String = "" ' " +  ISNULL(S.OAmt,0)"
-        'Dim Q1 As String = "((ISNULL((Select  Sum(((Price -  Discount) *  Qty) - (RQty * (Price  -  Discount))) As Amt from TblSale As D where D.DliAID = S.AID  " &
-        '    "and D.DliCashType = 'COD' and rKey = '" & RegKey & "' Group By D.DliAID),0)" & Stq & ") "
-        'Q1 = Q1 & " - ISNULL((Select Sum(InAmt - OutAmt) from TblBalance As D1 where D1.DliAID = S.AID  and D1.DliCashType = 'COD' and rKey = '" & RegKey & "' Group By D1.DliAID),0)) As Blc"
-
-        'Dim qry As String = "Select " + Q1 + " from TblDProfile As S Where rKey = '" & RegKey
-        'qry = qry & "' and AID = N'" & DgvDeli.CurrentRow.Cells(6).Value & "'"
-        'Dim Amt_ As Double = GetString_to_Double(qry)
-        'If Amt_ = 0 Then
-        '    Dim log_ As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Deli',N'" &
-        '   RegAcNo & "','" & RegKey & "',N'အမည်၊ " & DgvDeli.CurrentRow.Cells(1).Value & "');"
-        '    log_ = log_ & "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "' and rKey = '" & RegKey & "';"
-
-        '    Dim Del As String = "Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';" &
-        '        "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';"
-        '    Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
-
-        '    If CreateTBL("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "' and rKey = '" & RegKey & "';" & log_ & oth_) Then
-        '        CreateTBL_Off("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';" &
-        '                      "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';")
-        '        DgvDeli.Rows.Remove(DgvDeli.CurrentRow)
-        '        DgvMen.DataSource = Nothing
-        '        MsgBox("Complete!")
-        '    End If
-        'Else
-        '    MsgBox("ငွေလက်ကျန် (" & Amt_ & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-        'End If
-
     End Sub
+
+    'Dim Stq As String = "" ' " +  ISNULL(S.OAmt,0)"
+    'Dim Q1 As String = "((ISNULL((Select  Sum(((Price -  Discount) *  Qty) - (RQty * (Price  -  Discount))) As Amt from TblSale As D where D.DliAID = S.AID  " &
+    '    "and D.DliCashType = 'COD' and rKey = '" & RegKey & "' Group By D.DliAID),0)" & Stq & ") "
+    'Q1 = Q1 & " - ISNULL((Select Sum(InAmt - OutAmt) from TblBalance As D1 where D1.DliAID = S.AID  and D1.DliCashType = 'COD' and rKey = '" & RegKey & "' Group By D1.DliAID),0)) As Blc"
+
+    'Dim qry As String = "Select " + Q1 + " from TblDProfile As S Where rKey = '" & RegKey
+    'qry = qry & "' and AID = N'" & DgvDeli.CurrentRow.Cells(6).Value & "'"
+    'Dim Amt_ As Double = GetString_to_Double(qry)
+    'If Amt_ = 0 Then
+    '    Dim log_ As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Deli',N'" &
+    '   RegAcNo & "','" & RegKey & "',N'အမည်၊ " & DgvDeli.CurrentRow.Cells(1).Value & "');"
+    '    log_ = log_ & "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "' and rKey = '" & RegKey & "';"
+
+    '    Dim Del As String = "Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';" &
+    '        "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';"
+    '    Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
+
+    '    If CreateTBL("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "' and rKey = '" & RegKey & "';" & log_ & oth_) Then
+    '        CreateTBL_Off("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';" &
+    '                      "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';")
+    '        DgvDeli.Rows.Remove(DgvDeli.CurrentRow)
+    '        DgvMen.DataSource = Nothing
+    '        MsgBox("Complete!")
+    '    End If
+    'Else
+    '    MsgBox("ငွေလက်ကျန် (" & Amt_ & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+    'End If
+
+
 
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()

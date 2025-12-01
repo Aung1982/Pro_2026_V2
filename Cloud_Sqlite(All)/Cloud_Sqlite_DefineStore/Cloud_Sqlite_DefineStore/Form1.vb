@@ -27,7 +27,7 @@ Public Class Form1
             jsonObject("Store") = tp
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend, ApiUrl)
             If api.Success Then
                 rCount = ChangeNumber(api.val_1)
                 'Else
@@ -48,7 +48,7 @@ Public Class Form1
                 jsonObject("Store") = tp
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend)
+                Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend, ApiUrl)
                 If api.Success Then
                     rCount = ChangeNumber(api.val_1)
                     'Else
@@ -106,7 +106,7 @@ Public Class Form1
             jsonObject("Store") = qySql
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Global/sp_GetStockForAppStart_dt_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Global/sp_GetStockForAppStart_dt_2", jsonToSend, ApiUrl)
             If api.Success Then
                 dt = api.Table
                 'Else
@@ -185,7 +185,7 @@ Public Class Form1
     End Sub
     Private Function ChkOwner() As String
         Dim AA As String = Command()
-        Return AA '"Main Store£2026@ProTesting£4500"
+        Return AA ' "Main Store£2026@ProTesting£4600" '"Main Store£2026@ProTesting£4500"
     End Function
 
     Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal rKey As String, ByVal store As String) As String
@@ -204,7 +204,7 @@ Public Class Form1
             jsonObject("Path") = pth
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Global/DownCsvToPc_API_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Global/DownCsvToPc_API_2", jsonToSend, ApiUrl)
             If api.Success Then
                 dt = api.Table
                 'Else

@@ -112,7 +112,6 @@ Public Class FrmCustomerList
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
         'If Intr_Condi = True Then GetStockUpdateApi()
         LoadTextFiles()
-
         LoadCustomer("")
 
         MenuStrip1.Font = Ft11
@@ -180,6 +179,7 @@ Public Class FrmCustomerList
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
                     '.txt.Text = ds.Tables("E").Rows(0).Item("limitAmt")
+                    .isOpening = False
                     .ShowDialog()
                     LoadCustomer("") '" Where UPPER(CName) like UPPER('%" & CName_ & "%')  order by CName")
                     .txtName.Enabled = True
@@ -199,7 +199,6 @@ Public Class FrmCustomerList
         Try
             Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
                 jsonObjectnew("RegKey") = RegKey
@@ -211,34 +210,33 @@ Public Class FrmCustomerList
                         SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                     End If
                     MsgBox(responseDictnew("message").ToString)
-
-
                 End If
-                '                    MsgBox(responseDictnew("message").ToString)
-                '                    Dim QQ As String = "(((Select  Sum(((D.Price - Discount) * D.Qty) - (RQty * (Price  - Discount))) As Amt" &
-                '                    " from TblSale As D where D.CID = S.AID and rKey = '" + RegKey + "' Group By D.CID) + S.OAmt) "
-                '                    QQ = QQ + " - (Select Sum(InAmt  + DisAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" +
-                'RegKey + "' Group By D1.CAID)) As Balance"
-                '                    Dim qry As String = "Select " + QQ + " from TblCProfile As S Where rKey = '" & RegKey
-                '                    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-                '                    Dim Amt_() As Double = GetString_to_Double2Val(qry)
-                '                    If Amt_(0) = 0 And Amt_(1) = 0 Then
-                '                        If CreateTBL("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-                '                            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
-
-                '                            CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                '                            MsgBox("Complete!")
-                '                        End If
-                '                    Else
-                '                        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-                '                    End If
             End If
-
         Catch ex As Exception
 
         End Try
 
     End Sub
+
+    '                    MsgBox(responseDictnew("message").ToString)
+    '                    Dim QQ As String = "(((Select  Sum(((D.Price - Discount) * D.Qty) - (RQty * (Price  - Discount))) As Amt" &
+    '                    " from TblSale As D where D.CID = S.AID and rKey = '" + RegKey + "' Group By D.CID) + S.OAmt) "
+    '                    QQ = QQ + " - (Select Sum(InAmt  + DisAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" +
+    'RegKey + "' Group By D1.CAID)) As Balance"
+    '                    Dim qry As String = "Select " + QQ + " from TblCProfile As S Where rKey = '" & RegKey
+    '                    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
+
+    '                    Dim Amt_() As Double = GetString_to_Double2Val(qry)
+    '                    If Amt_(0) = 0 And Amt_(1) = 0 Then
+    '                        If CreateTBL("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
+    '                            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
+
+    '                            CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+    '                            MsgBox("Complete!")
+    '                        End If
+    '                    Else
+    '                        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
+    '                    End If
 
     'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
@@ -276,7 +274,17 @@ Public Class FrmCustomerList
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        FrmAddCustomer.ShowDialog()
+        With FrmAddCustomer
+            .isOpening = False
+            .txtPayAmt.Text = "0"
+            .txtYaAmt.Text = "0"
+            .Label16.Visible = False
+            .txtPayAmt.Visible = False
+            .Label7.Visible = False
+            .txtYaAmt.Visible = False
+            .ShowDialog()
+        End With
+
         Dim cAID As String = GetID_to_String_off("Select CName From TblCProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
     End Sub

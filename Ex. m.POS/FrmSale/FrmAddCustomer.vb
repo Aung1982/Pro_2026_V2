@@ -1,8 +1,7 @@
-﻿Imports Microsoft.Office.Interop.Excel
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmAddCustomer
-    'Private New_Old As Integer
+    Public isOpening As Boolean
     Public Sub txtClrs()
         txtAddress.Text = ""
         txtName.Text = ""
@@ -18,7 +17,6 @@ Public Class FrmAddCustomer
     End Sub
 
     Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button4.Click
-
         txtName.Text = UnUsedRemove(txtName.Text)
         txtPhNo.Text = UnUsedRemove(txtPhNo.Text)
         txtAddress.Text = UnUsedRemove(txtAddress.Text)
@@ -155,6 +153,27 @@ Public Class FrmAddCustomer
     Private Sub FrmAddCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtName.Enabled = True
 
+        If isOpening Then
+            Label1.Location = New Point(5, 380)
+            txtLAmt.Location = New Point(153, 377)
+
+            Button4.Location = New Point(283, 430)
+
+            GroupBox1.Height = 419 ' 342
+
+            Me.Height = 511
+        Else
+
+            Label1.Location = New Point(5, 311)
+            txtLAmt.Location = New Point(153, 305)
+
+            GroupBox1.Height = 342
+
+
+            Button4.Location = New Point(283, 354)
+
+            Me.Height = 432
+        End If
     End Sub
 
     Private Sub cboDivision_TextChanged(sender As Object, e As EventArgs) Handles cboDivision.TextChanged

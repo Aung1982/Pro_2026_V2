@@ -52,6 +52,7 @@ Partial Class UCSet_Shop
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.Button1 = New System.Windows.Forms.Button()
         CType(Me.btnChkDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox6, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -340,7 +341,7 @@ Partial Class UCSet_Shop
         Me.cboGPCalculate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboGPCalculate.ForeColor = System.Drawing.Color.Black
         Me.cboGPCalculate.FormattingEnabled = True
-        Me.cboGPCalculate.Items.AddRange(New Object() {"Last Price", "Average", "FIFO"})
+        Me.cboGPCalculate.Items.AddRange(New Object() {"Last Price", "Average", "FIFO", "LIFO"})
         Me.cboGPCalculate.Location = New System.Drawing.Point(779, 265)
         Me.cboGPCalculate.Name = "cboGPCalculate"
         Me.cboGPCalculate.Size = New System.Drawing.Size(168, 34)
@@ -451,11 +452,22 @@ Partial Class UCSet_Shop
         Me.PictureBox1.TabIndex = 3517
         Me.PictureBox1.TabStop = False
         '
+        'Button1
+        '
+        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Button1.Location = New System.Drawing.Point(949, 265)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(34, 34)
+        Me.Button1.TabIndex = 3519
+        Me.Button1.Text = "?"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Label6)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.cboGPCalculate)
@@ -531,4 +543,5 @@ Partial Class UCSet_Shop
     Friend WithEvents Label5 As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents Button1 As Button
 End Class

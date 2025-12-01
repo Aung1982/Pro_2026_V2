@@ -2,7 +2,7 @@
 Imports System.Data.SQLite
 Imports System.Security.Cryptography
 Imports Newtonsoft.Json.Linq
-
+'FrmOtherUserList.isFixed
 Public Class FrmOtherUserList
     Public isFixed As Integer
     Private Sub LoadCustomer(ByVal v1 As String)
@@ -41,7 +41,7 @@ Public Class FrmOtherUserList
                 End Select
                 LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  and isFixed = '" & isFixed & "' order by CName")
             Else
-                LoadCustomer("")
+                LoadCustomer(" Where  isFixed = '" & isFixed & "' order by CName")
             End If
         End If
     End Sub
@@ -63,6 +63,15 @@ Public Class FrmOtherUserList
 
                 FrmOtherOut.OName = txtSCName.Text
                 FrmOtherOut.OAID = cAID
+
+                FrmFixedOpening.OName = txtSCName.Text
+                FrmFixedOpening.OAID = cAID
+
+                FrmBankHire.OName = txtSCName.Text
+                FrmBankHire.OAID = cAID
+
+                FrmBankHireOpening.OName = txtSCName.Text
+                FrmBankHireOpening.OAID = cAID
                 Me.Close()
             End If
 
@@ -89,6 +98,15 @@ Public Class FrmOtherUserList
 
                         FrmOtherOut.OName = txtSCName.Text
                         FrmOtherOut.OAID = cAID
+
+                        FrmFixedOpening.OName = txtSCName.Text
+                        FrmFixedOpening.OAID = cAID
+
+                        FrmBankHire.OName = txtSCName.Text
+                        FrmBankHire.OAID = cAID
+
+                        FrmBankHireOpening.OName = txtSCName.Text
+                        FrmBankHireOpening.OAID = cAID
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -120,12 +138,21 @@ Public Class FrmOtherUserList
 
                     FrmOtherOut.OName = txtSCName.Text
                     FrmOtherOut.OAID = cAID
+
+                    FrmFixedOpening.OName = txtSCName.Text
+                    FrmFixedOpening.OAID = cAID
+
+                    FrmBankHire.OName = txtSCName.Text
+                    FrmBankHire.OAID = cAID
+
+                    FrmBankHireOpening.OName = txtSCName.Text
+                    FrmBankHireOpening.OAID = cAID
                     Me.Close()
                 End If
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadCustomer("")
+        LoadCustomer(" Where  isFixed = '" & isFixed & "' order by CName")
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -179,9 +206,19 @@ Public Class FrmOtherUserList
                     .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
                     .txtAddress.Text = dt.Rows(0).Item("Address").ToString
                     .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+
+                    Dim OpnAmt As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt").ToString)
+                    If OpnAmt > 0 Then
+                        .txtYaAmt.Text = 0
+                        .txtPayAmt.Text = Tp(OpnAmt)
+                    Else
+                        .txtYaAmt.Text = Tp((-1) * OpnAmt)
+                        .txtPayAmt.Text = 0
+                    End If
+                    ',PayAmt,YaAmt
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
-                    LoadCustomer("")
+                    LoadCustomer(" Where  isFixed = '" & isFixed & "' order by CName")
                     .txtName.Enabled = True
                     Exit Sub
                 End If
@@ -266,6 +303,7 @@ Public Class FrmOtherUserList
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        FrmOtherUserAdd.txtClrs()
         FrmOtherUserAdd.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select CName From TblOProfile Where isFixed = '" & isFixed & "' Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID

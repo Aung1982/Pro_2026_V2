@@ -29,8 +29,10 @@ Public Class FrmFixedAssets
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtCashAccount.Text = LoginCashAccount
-        chkOpening.Visible = True
-        chkOpening.Checked = False
+
+        ChkIsConsign.Checked = False
+        'chkOpening.Visible = True
+        'chkOpening.Checked = False
 
         'If isAppInRealWorkflow = False Then
         'chkOpening.Visible = True
@@ -82,6 +84,7 @@ Public Class FrmFixedAssets
 
         OName = ""
         OAID = 0
+        LoadAmount()
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -90,11 +93,11 @@ Public Class FrmFixedAssets
             If aid <> "" Then
                 Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-                Dim op As Integer = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
-                If op = 1 Then
-                    MsgBox("Opening fixed assets များကို ဖျက်မရပါ")
-                    Exit Sub
-                End If
+                'Dim op As Integer = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
+                'If op = 1 Then
+                '    MsgBox("Opening fixed assets များကို ဖျက်မရပါ")
+                '    Exit Sub
+                'End If
                 'If op = 1 And isAppInRealWorkflow = True Then
                 '    MsgBox("Opening fixed assets များကို ဖျက်မရပါ")
                 '    Exit Sub
@@ -104,11 +107,9 @@ Public Class FrmFixedAssets
                 jsonObjectnew("cash") = cash.ToString
                 jsonObjectnew("bank") = bank.ToString
                 jsonObjectnew("S_AID") = DgvRow.CurrentRow.Cells(4).Value.ToString
-
                 jsonObjectnew("MeText") = Me.Text
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
-
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_FixedAssets", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
@@ -209,7 +210,7 @@ Public Class FrmFixedAssets
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
+            'N'ပုံသေပိုင်ဝယ် (fixed assets)'
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -220,7 +221,7 @@ Public Class FrmFixedAssets
                     .Columns(2).DataPropertyName = "OutAmt_b"
                     .Columns(3).DataPropertyName = "AID"
                     .Columns(4).DataPropertyName = "SY_AID_Fixed"
-                    .Columns(5).DataPropertyName = "isOpening"
+                    '.Columns(5).DataPropertyName = "isOpening"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
@@ -236,18 +237,15 @@ Public Class FrmFixedAssets
             End With
 
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
     Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
+        LoadAmount()
+    End Sub
+    Private Sub LoadAmount()
         If cboCashBank.Text <> "" Then
-
-            '            Dim Opmz As String = "SELECT    CASE  WHEN ISNULL(Acc.isBank, 0) = 1 THEN Bal.InAmt_B - Bal.OutAmt_B    ELSE Bal.InAmt - Bal.OutAmt END AS blc
-            'FROM (SELECT SUM(InAmt_B) AS InAmt_B,SUM(OutAmt_B) AS OutAmt_B,SUM(InAmt)  AS InAmt,SUM(OutAmt)  AS OutAmt   FROM TblBalance  WHERE rKey = '" & RegKey & "' 
-            '      AND CashAccount = N'" & txtCashAccount.Text & "'   AND bankName = N'" & cboCashBank.Text & "') Bal CROSS APPLY (SELECT TOP (1) isBank FROM TblCA_Account
-            '    WHERE rKey = '" & RegKey & "' AND Account = N'" & cboCashBank.Text & "' AND CA_AID = (SELECT AID  FROM TblCashAccount  WHERE rKey = '" & RegKey & "' 
-            '              AND CashAccount = N'" & txtCashAccount.Text & "'  AND Store = N'" & LoginStore & "')) Acc;"
-            '            Dim getBalance As Double = GetString_to_Double(Opmz)
             Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
                                         Where r.Field(Of String)("Account") = cboCashBank.Text
                                         Select r.Field(Of Double)("Amt")).FirstOrDefault()
@@ -256,15 +254,14 @@ Public Class FrmFixedAssets
             txtOBalance.Text = "0"
         End If
     End Sub
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         DoAction()
     End Sub
     Private Sub DoAction()
-        Dim isNotOpening As Boolean = True
-        If chkOpening.Checked = True Then
-            isNotOpening = False
-        End If
+        'Dim isNotOpening As Boolean = True
+        'If chkOpening.Checked = True Then
+        '    isNotOpening = False
+        'End If
 
         'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
         '    isNotOpening = False
@@ -289,20 +286,27 @@ Public Class FrmFixedAssets
             MsgBox("Invalid amount")
             Exit Sub
         End If
+
         If Amt < TranAmt Then
             MsgBox("လက်ကျန်ငွေ မလုံလောက်ပါ။")
             Exit Sub
         End If
 
-        Dim abt As String = UnUsedRemove(cboAbout.Text)
-        Dim rmk As String = UnUsedRemove(txtRemark.Text)
-        'Dim qy_ As String = "OutAmt"
-        ''Dim qy_in As String = "InAmt"
-        'If cboCashBank.Text <> "CASH" Then
-        '    qy_ = "OutAmt_b"
-        '    'qy_in = "InAmt_b"
+        If ChkIsConsign.Checked Then
+            If OAID = 0 Then
+                MsgBox("အရစ်ကျ ပစ္စည်းဖြစ်လျင် အမည် ရွေးချယ်ရမည်။")
+                Exit Sub
+            End If
+        End If
+        'Dim DpAmt As Double = ChangeNumber(txtDPAmt.Text)
+
+        'If DpAmt > TranAmt Then
+        '    MsgBox("Down Payment က ကျသင့်ငွေထက်များနေပါသည်။")
+        '    Exit Sub
         'End If
 
+        Dim abt As String = UnUsedRemove(cboAbout.Text)
+        Dim rmk As String = UnUsedRemove(txtRemark.Text)
         Dim PerMonth As Integer = ChangeNumber(txtFixedMonth.Text)
         If PerMonth <= 0 Then
             MsgBox("ငွေ Amount မှားနေသည်။")
@@ -313,13 +317,13 @@ Public Class FrmFixedAssets
             Exit Sub
         End If
         'New
-        Dim Dt_e As Date = pikEDate.Value
+        Dim Dt_e As String = pikEDate.Value.ToString("yyyy-MM-dd")
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         Dim jsonObjectnew As New JObject()
 
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-        jsonObjectnew("Amt") = Amt.ToString
+        'jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("SY_AID") = FrmSaYanForFixed.SY_AID.ToString
         jsonObjectnew("TranAmt") = TranAmt.ToString
         jsonObjectnew("PerMonth") = PerMonth.ToString
@@ -330,45 +334,51 @@ Public Class FrmFixedAssets
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
-        jsonObjectnew("isAppInRealWorkflow") = isNotOpening 'isAppInRealWorkflow
+        'jsonObjectnew("isAppInRealWorkflow") = isNotOpening 'isAppInRealWorkflow
         jsonObjectnew("SY_Qry") = FrmSaYanForFixed.SY_Qry
 
+        jsonObjectnew("isCondsign") = ChkIsConsign.Checked
+        jsonObjectnew("Amt") = ChangeNumber(txtAmount.Text).ToString
+        jsonObjectnew("NetAmt") = (TranAmt).ToString '(TranAmt - DpAmt).ToString
+        jsonObjectnew("OAID") = (OAID).ToString
+        Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Frmfixedast_DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 cboCashBank.SelectedIndex = 0
                 txtClrs()
-
                 loadToday()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-        '        Dim EDate As Date = Dt_e.AddMonths(PerMonth)
-        '        EDate = EDate.AddDays(-1)
-        '        Dim NetAmt As Double = (TranAmt / PerMonth) ' / 30.41666
-        '        'Select Title,ISNULL(PerAmt,0) As InAmt,AID,Store,Remark From TbFixedAccess Where LstDate >='" & SDt & "' and IDate <= '" & SDt & "'" & StoStr
-        '        'Select Abt,PerAmt From TblBalance  Where LstDate >='" & SDt & "' and fixStDate <= '" & SDt & "'" & StoStr
-
-        '        Dim op_clm As String = ""
-        '        Dim op_dta As String = ""
-        '        If isAppInRealWorkflow = False Then
-        '            op_clm = ",isOpening"
-        '            op_dta = ",(SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
-        '        End If
-        '        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,PrdMonth,LstDate,PerAmt,SY_AID_Fixed,fixStDate" & op_clm & ") values (" &
-        '  "N'ပုံသေပိုင်ဝယ် (fixed assets)','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
-        '"',N'" & txtCashAccount.Text & "','OutFxAsst',N'" & rmk & "','" & PerMonth & "','" & EDate.Date & "','" & NetAmt & "','" & FrmSaYanForFixed.SY_AID & "','" & Dt_e & "'" & op_dta & ");"
-
-        '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
-        '        If CreateTBL(sq & FrmSaYanForFixed.SY_Qry) = True Then
-
-        '            cboCashBank.SelectedIndex = 0
-        '            txtClrs()
-        '            MsgBox("Save complete!")
-        '            loadToday()
-        '        End If
+        Me.Cursor = Cursors.Arrow
     End Sub
+    '        Dim EDate As Date = Dt_e.AddMonths(PerMonth)
+    '        EDate = EDate.AddDays(-1)
+    '        Dim NetAmt As Double = (TranAmt / PerMonth) ' / 30.41666
+    '        'Select Title,ISNULL(PerAmt,0) As InAmt,AID,Store,Remark From TbFixedAccess Where LstDate >='" & SDt & "' and IDate <= '" & SDt & "'" & StoStr
+    '        'Select Abt,PerAmt From TblBalance  Where LstDate >='" & SDt & "' and fixStDate <= '" & SDt & "'" & StoStr
+
+    '        Dim op_clm As String = ""
+    '        Dim op_dta As String = ""
+    '        If isAppInRealWorkflow = False Then
+    '            op_clm = ",isOpening"
+    '            op_dta = ",(SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
+    '        End If
+    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,PrdMonth,LstDate,PerAmt,SY_AID_Fixed,fixStDate" & op_clm & ") values (" &
+    '  "N'ပုံသေပိုင်ဝယ် (fixed assets)','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
+    '"',N'" & txtCashAccount.Text & "','OutFxAsst',N'" & rmk & "','" & PerMonth & "','" & EDate.Date & "','" & NetAmt & "','" & FrmSaYanForFixed.SY_AID & "','" & Dt_e & "'" & op_dta & ");"
+
+    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
+    '        If CreateTBL(sq & FrmSaYanForFixed.SY_Qry) = True Then
+
+    '            cboCashBank.SelectedIndex = 0
+    '            txtClrs()
+    '            MsgBox("Save complete!")
+    '            loadToday()
+    '        End If
+
     'Private Sub LoadAbt()
     '    Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'OutFxAsst'")
     '    Dim New_Dt As DataTable
@@ -387,6 +397,8 @@ Public Class FrmFixedAssets
         txtOBalance.Text = ""
         txtFixedMonth.Text = "1"
         cboCashBank.SelectedIndex = 0
+        ChkIsConsign.Checked = False
+        'txtDPAmt.Text = ""
     End Sub
     Private Sub txtAmount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAmount.KeyDown
         Select Case e.KeyData
@@ -437,6 +449,7 @@ Public Class FrmFixedAssets
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
+        FrmOtherUserList.isFixed = 1
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
         If OAID > 0 Then
@@ -468,6 +481,10 @@ Public Class FrmFixedAssets
             Label9.Text = "စုစုပေါင်းပေးရန်ကျန်"
         End If
     End Sub
+
+    'Private Sub ChkIsConsign_CheckedChanged(sender As Object, e As EventArgs) Handles ChkIsConsign.CheckedChanged
+    '    txtDPAmt.Enabled = ChkIsConsign.Checked
+    'End Sub
 End Class
 
 

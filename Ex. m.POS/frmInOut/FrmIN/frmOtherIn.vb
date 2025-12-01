@@ -76,6 +76,8 @@ Public Class frmOtherIn
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+
+        LoadAmount()
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -89,14 +91,9 @@ Public Class frmOtherIn
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
                 jsonObjectnew("bank") = bank.ToString
-
-
                 jsonObjectnew("MeText") = Me.Text
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
-
-
-
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
@@ -229,17 +226,15 @@ Public Class frmOtherIn
             End With
 
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
     Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
+        LoadAmount()
+    End Sub
+    Private Sub LoadAmount()
         If cboCashBank.Text <> "" Then
-            '            Dim Opmz As String = "SELECT    CASE  WHEN ISNULL(Acc.isBank, 0) = 1 THEN Bal.InAmt_B - Bal.OutAmt_B    ELSE Bal.InAmt - Bal.OutAmt END AS blc
-            'FROM (SELECT SUM(InAmt_B) AS InAmt_B,SUM(OutAmt_B) AS OutAmt_B,SUM(InAmt)  AS InAmt,SUM(OutAmt)  AS OutAmt   FROM TblBalance  WHERE rKey = '" & RegKey & "' 
-            '      AND CashAccount = N'" & txtCashAccount.Text & "'   AND bankName = N'" & cboCashBank.Text & "') Bal CROSS APPLY (SELECT TOP (1) isBank FROM TblCA_Account
-            '    WHERE rKey = '" & RegKey & "' AND Account = N'" & cboCashBank.Text & "' AND CA_AID = (SELECT AID  FROM TblCashAccount  WHERE rKey = '" & RegKey & "' 
-            '              AND CashAccount = N'" & txtCashAccount.Text & "'  AND Store = N'" & LoginStore & "')) Acc;"
-            '            Dim getBalance As Double = GetString_to_Double(Opmz)
             Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
                                         Where r.Field(Of String)("Account") = cboCashBank.Text
                                         Select r.Field(Of Double)("Amt")).FirstOrDefault()
@@ -248,7 +243,6 @@ Public Class frmOtherIn
             txtOBalance.Text = "0"
         End If
     End Sub
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         DoAction()
     End Sub
@@ -262,7 +256,7 @@ Public Class frmOtherIn
             Exit Sub
         End If
 
-        Dim Amt As Double = ChangeNumber(txtOBalance.Text)
+        'Dim Amt As Double = ChangeNumber(txtOBalance.Text)
         Dim TranAmt As String = ChangeNumber(txtAmount.Text)
         If TranAmt <= 0 Then
             MsgBox("Invalid amount")
@@ -280,22 +274,16 @@ Public Class frmOtherIn
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-
-        jsonObjectnew("Amt") = Amt.ToString
+        jsonObjectnew("Type") = GetDoType()
         jsonObjectnew("TranAmt") = TranAmt.ToString
-
         jsonObjectnew("OAID") = OAID.ToString
         jsonObjectnew("abt") = abt
-
         jsonObjectnew("rmk") = rmk
         jsonObjectnew("MeText") = Me.Text
-
-
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
-
         jsonObjectnew("RegAcNo") = RegAcNo
-
+        Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoActionOther", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -318,36 +306,36 @@ Public Class frmOtherIn
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-
-
-        '        Dim qy_ As String = "InAmt"
-        '        If cboCashBank.Text <> "CASH" Then
-        '            qy_ = "InAmt_b"
-        '        End If
-
-        '        Dim t As String = GetDoType()
-        '        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,OAID,Title) values (" &
-        ' "N'အခြားဝင်ငွေ','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
-        '"',N'" & txtCashAccount.Text & "',N'" & t & "',N'" & rmk & "','" & OAID & "',N'" & Me.Text & "');"
-        '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
-        '        If CreateTBL(sq) = True Then
-
-        '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
-        '            If Dr.Length = 0 Then
-        '                Dim R As DataRow = ExpenseTitle_Table.NewRow
-        '                R("Abt") = abt
-        '                R("Type") = t
-        '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-        '            End If
-        '            LoadAbt()
-        '            cboCashBank.SelectedIndex = 0
-        '            OAID = 0
-        '            OName = ""
-        '            txtClrs()
-        '            MsgBox("Save complete!")
-        '            loadToday()
-        '        End If
+        Me.Cursor = Cursors.Arrow
     End Sub
+    '        Dim qy_ As String = "InAmt"
+    '        If cboCashBank.Text <> "CASH" Then
+    '            qy_ = "InAmt_b"
+    '        End If
+
+    '        Dim t As String = GetDoType()
+    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,OAID,Title) values (" &
+    ' "N'အခြားဝင်ငွေ','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
+    '"',N'" & txtCashAccount.Text & "',N'" & t & "',N'" & rmk & "','" & OAID & "',N'" & Me.Text & "');"
+    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
+    '        If CreateTBL(sq) = True Then
+
+    '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
+    '            If Dr.Length = 0 Then
+    '                Dim R As DataRow = ExpenseTitle_Table.NewRow
+    '                R("Abt") = abt
+    '                R("Type") = t
+    '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
+    '            End If
+    '            LoadAbt()
+    '            cboCashBank.SelectedIndex = 0
+    '            OAID = 0
+    '            OName = ""
+    '            txtClrs()
+    '            MsgBox("Save complete!")
+    '            loadToday()
+    '        End If
+
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
@@ -417,6 +405,7 @@ Public Class frmOtherIn
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
+        FrmOtherUserList.isFixed = 0
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
         If OAID > 0 Then

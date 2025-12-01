@@ -169,14 +169,29 @@ Public Class UCCashBook
                            ByVal f1 As Font, ByVal f2 As Font, ByVal k1 As String, ByVal k2 As String)
         DgvCB.Rows.Add()
         Dim rw As Integer = DgvCB.Rows.Count - 1
-        DgvCB.Rows(rw).Cells(0).Value = t1
-        DgvCB.Rows(rw).Cells(1).Value = cash1
-        DgvCB.Rows(rw).Cells(2).Value = bank1
-        DgvCB.Rows(rw).Cells(3).Value = total1
-        DgvCB.Rows(rw).Cells(4).Value = t2
-        DgvCB.Rows(rw).Cells(5).Value = cash2
-        DgvCB.Rows(rw).Cells(6).Value = bank2
-        DgvCB.Rows(rw).Cells(7).Value = total2
+        If ChangeNumber(total1) <> 0 Then
+            DgvCB.Rows(rw).Cells(0).Value = t1
+            DgvCB.Rows(rw).Cells(1).Value = cash1
+            DgvCB.Rows(rw).Cells(2).Value = bank1
+            DgvCB.Rows(rw).Cells(3).Value = total1
+        Else
+            DgvCB.Rows(rw).Cells(0).Value = ""
+            DgvCB.Rows(rw).Cells(1).Value = ""
+            DgvCB.Rows(rw).Cells(2).Value = ""
+            DgvCB.Rows(rw).Cells(3).Value = ""
+        End If
+        If ChangeNumber(total2) <> 0 Then
+            DgvCB.Rows(rw).Cells(4).Value = t2
+            DgvCB.Rows(rw).Cells(5).Value = cash2
+            DgvCB.Rows(rw).Cells(6).Value = bank2
+            DgvCB.Rows(rw).Cells(7).Value = total2
+        Else
+            DgvCB.Rows(rw).Cells(4).Value = ""
+            DgvCB.Rows(rw).Cells(5).Value = ""
+            DgvCB.Rows(rw).Cells(6).Value = ""
+            DgvCB.Rows(rw).Cells(7).Value = ""
+        End If
+
         DgvCB.Rows(rw).Cells(0).Style.Font = f1
         DgvCB.Rows(rw).Cells(4).Style.Font = f2
         DgvCB.Rows(rw).Cells(8).Value = k1

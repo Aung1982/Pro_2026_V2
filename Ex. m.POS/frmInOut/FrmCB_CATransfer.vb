@@ -138,6 +138,7 @@ Public Class FrmCB_CATransfer
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
+        Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmCB_CATransfer_DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -152,6 +153,7 @@ Public Class FrmCB_CATransfer
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
+        Me.Cursor = Cursors.Arrow
     End Sub
 
 
@@ -232,6 +234,7 @@ Public Class FrmCB_CATransfer
             End With
 
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("message: " & ex.Message)
         End Try
     End Sub

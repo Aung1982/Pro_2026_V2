@@ -45,6 +45,7 @@ Public Class FrmSupplierEditByVr
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Me.Cursor = Cursors.WaitCursor
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SupplierEditByVr_Add", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
@@ -52,58 +53,59 @@ Public Class FrmSupplierEditByVr
                     Dim dte1 As String = FrmSupplierOut.txtSDate.Text
                     Dim dte2 As String = FrmSupplierOut.txtEDate.Text
                     FrmSupplierOutPaidByVr.PaidByVoucher(dte1, dte2, caid_, "")
-
+                    Me.Cursor = Cursors.Arrow
                     Me.Close()
                 End If
+                Me.Cursor = Cursors.Arrow
                 MsgBox(responseDictnew("message").ToString)
                 Me.Close()
             End If
-
-
-
-            'Dim Abt As String = "ဘောက်ချာလိုက် ပေးငွေပြင်ခြင်း"
-            'Dim M_ As String = ""
-            'Select Case pAmt - OrgPAmt
-            '    Case 0
-            '    Case > 0
-            '        M_ = M_ & "INSERT INTO TblBalance (VNo," & clm & ",SAID,Abt,Remark,Store,rKey,bankName," &
-            ' "Type,Title) values (N'" & VNo & "','" & pAmt - OrgPAmt & "','" & caid_ & "',N'" & Abt & "',N'',N'" &
-            ' LoginStore & "','" & RegKey & "',N'" & bankName & "','SOutByVou',N'" & FrmSupplierIn.Text & "');"
-
-            '    Case < 0
-            '        M_ = M_ & "INSERT INTO TblBalance (VNo," & clm2 & ",SAID,Abt,Remark,Store,rKey,bankName," &
-            '          "Type,Title) values (N'" & VNo & "','" & pAmt - OrgPAmt & "','0','0','" & caid_ & "',N'" & Abt & "',N'',N'" &
-            '          LoginStore & "','" & RegKey & "',N'" & bankName & "','SOutByVou',N'" & FrmSupplierIn.Text & "');"
-
-            'End Select
-            ''TblPurchase Top(200) AID, IDate, VNo, Barcode, StockName, Catg, Qty, Price, Store, SID, rKey, Remark, AVrID, UName, FPrice, CuryRate, ExpDate, rRemark, bankName, SubCatg, BrdnName, isReturn,
-            ''             isCreditPurchase, Staff, Counter, Cashier, Device, isConsig, ITime, RQty, RDate, VrPaid, Division, Town
-
-            'M_ = M_ & "UPDATE TblPurchase SET VrPaid =  '" & pAmt & "' WHERE AID  IN "
-            'M_ = M_ & "(SELECT TOP(1) AID FROM TblPurchase  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text
-            'M_ = M_ & "' and SID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
-
-            'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & "ဘောက်ချာလိုက် ကုန်သွင်းသူ ပေးငွေ ပြင်ခြင်း" & "',N'" & RegAcNo & "','" & RegKey &
-            '        "',N'ကုန်သွင်းသူအမည် ၊ " & txtCName.Text & "');"
-
-            'If CreateTBL(M_) = True Then
-
-            '    'Dim Sq As String = " Where S.rKey = '" & RegKey & "'"
-            '    'Sq = Sq & " and S.SID = '" & caid_ & "'"
-
-            '    Dim dte1 As String = FrmSupplierOut.txtSDate.Text
-            '    Dim dte2 As String = FrmSupplierOut.txtEDate.Text
-            '    FrmSupplierOutPaidByVr.PaidByVoucher(dte1, dte2, caid_, "")
-            '    'FrmSupplierOutPaidByVr.PaidByVoucher(Sq & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'")
-            '    Me.Close()
-            'Else
-            '    MsgBox("Fail!")
-            '    Me.Close()
-            'End If
         Else
             MsgBox("Invalid Edit!")
         End If
     End Sub
+
+
+    'Dim Abt As String = "ဘောက်ချာလိုက် ပေးငွေပြင်ခြင်း"
+    'Dim M_ As String = ""
+    'Select Case pAmt - OrgPAmt
+    '    Case 0
+    '    Case > 0
+    '        M_ = M_ & "INSERT INTO TblBalance (VNo," & clm & ",SAID,Abt,Remark,Store,rKey,bankName," &
+    ' "Type,Title) values (N'" & VNo & "','" & pAmt - OrgPAmt & "','" & caid_ & "',N'" & Abt & "',N'',N'" &
+    ' LoginStore & "','" & RegKey & "',N'" & bankName & "','SOutByVou',N'" & FrmSupplierIn.Text & "');"
+
+    '    Case < 0
+    '        M_ = M_ & "INSERT INTO TblBalance (VNo," & clm2 & ",SAID,Abt,Remark,Store,rKey,bankName," &
+    '          "Type,Title) values (N'" & VNo & "','" & pAmt - OrgPAmt & "','0','0','" & caid_ & "',N'" & Abt & "',N'',N'" &
+    '          LoginStore & "','" & RegKey & "',N'" & bankName & "','SOutByVou',N'" & FrmSupplierIn.Text & "');"
+
+    'End Select
+    ''TblPurchase Top(200) AID, IDate, VNo, Barcode, StockName, Catg, Qty, Price, Store, SID, rKey, Remark, AVrID, UName, FPrice, CuryRate, ExpDate, rRemark, bankName, SubCatg, BrdnName, isReturn,
+    ''             isCreditPurchase, Staff, Counter, Cashier, Device, isConsig, ITime, RQty, RDate, VrPaid, Division, Town
+
+    'M_ = M_ & "UPDATE TblPurchase SET VrPaid =  '" & pAmt & "' WHERE AID  IN "
+    'M_ = M_ & "(SELECT TOP(1) AID FROM TblPurchase  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text
+    'M_ = M_ & "' and SID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
+
+    'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & "ဘောက်ချာလိုက် ကုန်သွင်းသူ ပေးငွေ ပြင်ခြင်း" & "',N'" & RegAcNo & "','" & RegKey &
+    '        "',N'ကုန်သွင်းသူအမည် ၊ " & txtCName.Text & "');"
+
+    'If CreateTBL(M_) = True Then
+
+    '    'Dim Sq As String = " Where S.rKey = '" & RegKey & "'"
+    '    'Sq = Sq & " and S.SID = '" & caid_ & "'"
+
+    '    Dim dte1 As String = FrmSupplierOut.txtSDate.Text
+    '    Dim dte2 As String = FrmSupplierOut.txtEDate.Text
+    '    FrmSupplierOutPaidByVr.PaidByVoucher(dte1, dte2, caid_, "")
+    '    'FrmSupplierOutPaidByVr.PaidByVoucher(Sq & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'")
+    '    Me.Close()
+    'Else
+    '    MsgBox("Fail!")
+    '    Me.Close()
+    'End If
+
 
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
         'CashAccount_Table = sp_getCashAccountCashBankAmount()

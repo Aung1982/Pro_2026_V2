@@ -42,12 +42,6 @@ Partial Class FrmFixedAssets
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtOBalance = New System.Windows.Forms.TextBox()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.pikEDate = New System.Windows.Forms.DateTimePicker()
         Me.txtFixedMonth = New System.Windows.Forms.TextBox()
@@ -58,14 +52,21 @@ Partial Class FrmFixedAssets
         Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.txtNetAmt = New System.Windows.Forms.TextBox()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
         Me.txtOName = New System.Windows.Forms.TextBox()
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.txtAmtIn = New System.Windows.Forms.TextBox()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.Label10 = New System.Windows.Forms.Label()
-        Me.chkOpening = New System.Windows.Forms.CheckBox()
+        Me.ChkIsConsign = New System.Windows.Forms.CheckBox()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1.SuspendLayout()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox3.SuspendLayout()
@@ -82,7 +83,7 @@ Partial Class FrmFixedAssets
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(39, 82)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3559
         Me.MenuStrip1.Text = "ကက"
         '
@@ -273,48 +274,6 @@ Partial Class FrmFixedAssets
         Me.DgvRow.Size = New System.Drawing.Size(374, 156)
         Me.DgvRow.TabIndex = 3556
         '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "Account"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        '
-        'DataGridViewTextBoxColumn15
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
-        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Width = 90
-        '
-        'Column2
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Column2.HeaderText = "BANK"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 90
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "SY_AID_Fixed"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Visible = False
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "Column4"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
-        '
         'txtAmount
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
@@ -372,7 +331,7 @@ Partial Class FrmFixedAssets
         '
         Me.GroupBox3.Controls.Add(Me.MenuStrip1)
         Me.GroupBox3.Controls.Add(Me.DgvRow)
-        Me.GroupBox3.Location = New System.Drawing.Point(6, 498)
+        Me.GroupBox3.Location = New System.Drawing.Point(6, 499)
         Me.GroupBox3.Name = "GroupBox3"
         Me.GroupBox3.Size = New System.Drawing.Size(380, 181)
         Me.GroupBox3.TabIndex = 3565
@@ -426,21 +385,6 @@ Partial Class FrmFixedAssets
         Me.txtNetAmt.Size = New System.Drawing.Size(251, 33)
         Me.txtNetAmt.TabIndex = 3569
         Me.txtNetAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Button4
-        '
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(249, 459)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3558
-        Me.Button4.Text = "SAVE"
-        Me.Button4.UseVisualStyleBackColor = False
         '
         'GroupBox2
         '
@@ -513,25 +457,94 @@ Partial Class FrmFixedAssets
         Me.Label10.TabIndex = 3501
         Me.Label10.Text = "အမည်"
         '
-        'chkOpening
+        'ChkIsConsign
         '
-        Me.chkOpening.AutoSize = True
-        Me.chkOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkOpening.ForeColor = System.Drawing.Color.Black
-        Me.chkOpening.Location = New System.Drawing.Point(9, 462)
-        Me.chkOpening.Name = "chkOpening"
-        Me.chkOpening.Size = New System.Drawing.Size(143, 30)
-        Me.chkOpening.TabIndex = 3572
-        Me.chkOpening.Text = "စာရင်းဖွင့် ပုံသေပိုင်"
-        Me.chkOpening.UseVisualStyleBackColor = True
+        Me.ChkIsConsign.AutoSize = True
+        Me.ChkIsConsign.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkIsConsign.Location = New System.Drawing.Point(135, 459)
+        Me.ChkIsConsign.Name = "ChkIsConsign"
+        Me.ChkIsConsign.Size = New System.Drawing.Size(73, 26)
+        Me.ChkIsConsign.TabIndex = 3592
+        Me.ChkIsConsign.Text = "အရစ်ကျ"
+        Me.ChkIsConsign.UseVisualStyleBackColor = True
+        '
+        'Button4
+        '
+        Me.Button4.BackColor = System.Drawing.Color.White
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.White
+        Me.Button4.Location = New System.Drawing.Point(249, 461)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(134, 35)
+        Me.Button4.TabIndex = 3558
+        Me.Button4.Text = "SAVE"
+        Me.Button4.UseVisualStyleBackColor = False
+        '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label11.Location = New System.Drawing.Point(4, 680)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(311, 52)
+        Me.Label11.TabIndex = 3593
+        Me.Label11.Text = "Down Payment ပေးချေလိုလျင် - ပုံသေပိုင်အရစ်ကျ" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ပေးချေရန် နေရာမှ ပေးချေရမည်။"
+        '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "အကြောင်းအရာ"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
+        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
+        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Visible = False
+        Me.DataGridViewTextBoxColumn15.Width = 110
+        '
+        'Column2
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Column2.HeaderText = "ကျသင့်ငွေ"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 110
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "SY_AID_Fixed"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Visible = False
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "Column4"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Visible = False
         '
         'FrmFixedAssets
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 19.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(392, 682)
-        Me.Controls.Add(Me.chkOpening)
+        Me.ClientSize = New System.Drawing.Size(392, 733)
+        Me.Controls.Add(Me.Label11)
+        Me.Controls.Add(Me.ChkIsConsign)
         Me.Controls.Add(Me.GroupBox2)
         Me.Controls.Add(Me.Label8)
         Me.Controls.Add(Me.txtNetAmt)
@@ -604,7 +617,8 @@ Partial Class FrmFixedAssets
     Friend WithEvents txtAmtIn As TextBox
     Friend WithEvents Label9 As Label
     Friend WithEvents Label10 As Label
-    Friend WithEvents chkOpening As CheckBox
+    Friend WithEvents ChkIsConsign As CheckBox
+    Friend WithEvents Label11 As Label
     Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn

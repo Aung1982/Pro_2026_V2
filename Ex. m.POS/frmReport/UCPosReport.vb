@@ -1111,11 +1111,11 @@ Public Class UCPosReport
             '    '    End If
             'End If
 
-            Dim Sq As String = "All"
+            Dim Sq As String = ""
             If cboStore.Text <> "" Then
                 Sq = cboStore.Text
             End If
-            Dim val As String = "All"
+            Dim val As String = ""
             Dim bDay As Integer = ChangeNumber(txtbfDay.Text)
             If bDay > 0 Then
                 Dim chkDt As Date = Today.AddDays(bDay)
@@ -1527,11 +1527,8 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            Dim Store As String = "All"
+            Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
-            If para = "" Then para = "All"
-            If vlue = "" Then vlue = "All"
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
 
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey

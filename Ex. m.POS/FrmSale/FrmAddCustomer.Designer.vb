@@ -186,7 +186,7 @@ Partial Class FrmAddCustomer
         Me.GroupBox1.Controls.Add(Me.Label16)
         Me.GroupBox1.Location = New System.Drawing.Point(6, 6)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(376, 416)
+        Me.GroupBox1.Size = New System.Drawing.Size(376, 342)
         Me.GroupBox1.TabIndex = 50
         Me.GroupBox1.TabStop = False
         '
@@ -288,7 +288,7 @@ Partial Class FrmAddCustomer
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(283, 427)
+        Me.Button4.Location = New System.Drawing.Point(283, 354)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(99, 35)
         Me.Button4.TabIndex = 10
@@ -308,7 +308,7 @@ Partial Class FrmAddCustomer
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(390, 467)
+        Me.ClientSize = New System.Drawing.Size(390, 393)
         Me.Controls.Add(Me.txtOrgName)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.GroupBox1)

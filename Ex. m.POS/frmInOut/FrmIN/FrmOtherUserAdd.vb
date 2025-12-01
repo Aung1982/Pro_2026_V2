@@ -21,6 +21,16 @@ Public Class FrmOtherUserAdd
             Dim sqLiteUpdate As String = ""
             Dim M_ As String = ""
 
+            Dim OpnAmt As Double = 0
+            Dim YaAmt As Double = ChangeNumber(txtYaAmt.Text)
+            Dim PayAmt As Double = ChangeNumber(txtPayAmt.Text)
+
+            If YaAmt > 0 Then
+                OpnAmt = -1 * YaAmt
+            ElseIf PayAmt > 0 Then
+                OpnAmt = PayAmt
+            End If
+
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("AID") = AID.Text
             jsonObjectnew("txtName") = txtName.Text
@@ -30,6 +40,7 @@ Public Class FrmOtherUserAdd
             jsonObjectnew("isFixed") = FrmOtherUserList.isFixed.ToString
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
+            jsonObjectnew("OpnAmt") = OpnAmt.ToString
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Other_UserAdd", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then

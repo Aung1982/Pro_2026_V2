@@ -27,6 +27,8 @@ Partial Class FrmFixedForSelect
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button2 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Button6
@@ -55,7 +57,7 @@ Partial Class FrmFixedForSelect
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Blue
-        Me.Button3.Location = New System.Drawing.Point(7, 127)
+        Me.Button3.Location = New System.Drawing.Point(7, 209)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(242, 39)
         Me.Button3.TabIndex = 3254
@@ -68,18 +70,42 @@ Partial Class FrmFixedForSelect
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.DarkGray
-        Me.Label3.Location = New System.Drawing.Point(88, 7)
+        Me.Label3.Location = New System.Drawing.Point(101, 7)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(88, 26)
+        Me.Label3.Size = New System.Drawing.Size(63, 26)
         Me.Label3.TabIndex = 3270
-        Me.Label3.Text = "ပုံသေပိုင်ဝယ်"
+        Me.Label3.Text = "ပုံသေပိုင်"
+        '
+        'Button1
+        '
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.Black
+        Me.Button1.Location = New System.Drawing.Point(7, 126)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(242, 39)
+        Me.Button1.TabIndex = 3271
+        Me.Button1.Text = "စရင်းဖွင့် ပုံသေပိုင်"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
+        'Button2
+        '
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.Black
+        Me.Button2.Location = New System.Drawing.Point(7, 168)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(242, 39)
+        Me.Button2.TabIndex = 3272
+        Me.Button2.Text = "အရစ်ကျပုံသေပိုင်များ ပေးချေရန်"
+        Me.Button2.UseVisualStyleBackColor = True
         '
         'FrmFixedForSelect
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(257, 170)
+        Me.ClientSize = New System.Drawing.Size(257, 254)
+        Me.Controls.Add(Me.Button2)
+        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button5)
@@ -103,4 +129,6 @@ Partial Class FrmFixedForSelect
     Friend WithEvents Button5 As Button
     Friend WithEvents Button3 As Button
     Friend WithEvents Label3 As Label
+    Friend WithEvents Button1 As Button
+    Friend WithEvents Button2 As Button
 End Class

@@ -275,6 +275,12 @@ Public Class FrmAddSupplierList
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        frmSupplierSub.txtOAmt.Visible = False
+        frmSupplierSub.Label4.Visible = False
+
+        frmSupplierSub.txtOAmtF.Visible = False
+        frmSupplierSub.Label5.Visible = False
+
         frmSupplierSub.ChkConsig.Enabled = True
         frmSupplierSub.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")

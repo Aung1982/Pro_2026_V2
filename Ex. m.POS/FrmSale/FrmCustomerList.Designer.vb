@@ -162,9 +162,9 @@ Partial Class FrmCustomerList
         Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.lblSubTotal.Location = New System.Drawing.Point(299, 27)
         Me.lblSubTotal.Name = "lblSubTotal"
-        Me.lblSubTotal.Size = New System.Drawing.Size(139, 26)
+        Me.lblSubTotal.Size = New System.Drawing.Size(157, 26)
         Me.lblSubTotal.TabIndex = 3423
-        Me.lblSubTotal.Text = "ဝယ်သူအမည်ထည့်ရန်"
+        Me.lblSubTotal.Text = "ဝယ်သူအမည်ရွေးချယ်ရန်"
         '
         'cboSearchType
         '

@@ -16,6 +16,10 @@ Public Class UCSet_Shop
         FrmSalePerson.ShowDialog()
     End Sub
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံကို ဆိုင်စဖွင့်ချိန်တွင် တစ်ကြိမ်သာ သတ်မှတ်သင့်ပါသည်။ ဆိုင်ဖွင့်ပြီးနောက်ပိုင်း တွက်ချက်သည့်ပုံစံပြောင်းလျင် အကြမ်းအမြတ်မမှန်နိုင်ပါ။")
+    End Sub
+
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")

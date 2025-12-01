@@ -26,6 +26,10 @@ Partial Class FrmOtherUserAdd
         Me.Button4 = New System.Windows.Forms.Button()
         Me.txtOrgName = New System.Windows.Forms.TextBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.txtYaAmt = New System.Windows.Forms.TextBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtPayAmt = New System.Windows.Forms.TextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.txtName = New System.Windows.Forms.TextBox()
         Me.txtPhNo = New System.Windows.Forms.TextBox()
         Me.txtAddress = New System.Windows.Forms.TextBox()
@@ -44,16 +48,16 @@ Partial Class FrmOtherUserAdd
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(283, 182)
+        Me.Button4.Location = New System.Drawing.Point(283, 256)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(99, 35)
-        Me.Button4.TabIndex = 4
+        Me.Button4.TabIndex = 6
         Me.Button4.Text = "Ok"
         Me.Button4.UseVisualStyleBackColor = False
         '
         'txtOrgName
         '
-        Me.txtOrgName.Location = New System.Drawing.Point(51, 186)
+        Me.txtOrgName.Location = New System.Drawing.Point(52, 263)
         Me.txtOrgName.Name = "txtOrgName"
         Me.txtOrgName.Size = New System.Drawing.Size(30, 28)
         Me.txtOrgName.TabIndex = 55
@@ -61,6 +65,10 @@ Partial Class FrmOtherUserAdd
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.txtYaAmt)
+        Me.GroupBox1.Controls.Add(Me.Label2)
+        Me.GroupBox1.Controls.Add(Me.txtPayAmt)
+        Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Controls.Add(Me.txtName)
         Me.GroupBox1.Controls.Add(Me.txtPhNo)
         Me.GroupBox1.Controls.Add(Me.txtAddress)
@@ -69,9 +77,53 @@ Partial Class FrmOtherUserAdd
         Me.GroupBox1.Controls.Add(Me.Label15)
         Me.GroupBox1.Location = New System.Drawing.Point(6, 4)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(376, 172)
+        Me.GroupBox1.Size = New System.Drawing.Size(376, 246)
         Me.GroupBox1.TabIndex = 54
         Me.GroupBox1.TabStop = False
+        '
+        'txtYaAmt
+        '
+        Me.txtYaAmt.BackColor = System.Drawing.Color.White
+        Me.txtYaAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtYaAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtYaAmt.Location = New System.Drawing.Point(153, 170)
+        Me.txtYaAmt.Name = "txtYaAmt"
+        Me.txtYaAmt.Size = New System.Drawing.Size(215, 33)
+        Me.txtYaAmt.TabIndex = 4
+        Me.txtYaAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(5, 175)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(108, 26)
+        Me.Label2.TabIndex = 43
+        Me.Label2.Text = "စာရင်းဖွင့် ရရန်ရှိ"
+        '
+        'txtPayAmt
+        '
+        Me.txtPayAmt.BackColor = System.Drawing.Color.White
+        Me.txtPayAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtPayAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtPayAmt.Location = New System.Drawing.Point(153, 208)
+        Me.txtPayAmt.Name = "txtPayAmt"
+        Me.txtPayAmt.Size = New System.Drawing.Size(215, 33)
+        Me.txtPayAmt.TabIndex = 5
+        Me.txtPayAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(5, 213)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(121, 26)
+        Me.Label1.TabIndex = 41
+        Me.Label1.Text = "စာရင်းဖွင့် ပေးရန်ရှိ"
         '
         'txtName
         '
@@ -139,7 +191,7 @@ Partial Class FrmOtherUserAdd
         '
         'AID
         '
-        Me.AID.Location = New System.Drawing.Point(15, 182)
+        Me.AID.Location = New System.Drawing.Point(16, 259)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(30, 28)
         Me.AID.TabIndex = 53
@@ -150,7 +202,7 @@ Partial Class FrmOtherUserAdd
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(386, 219)
+        Me.ClientSize = New System.Drawing.Size(386, 295)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.txtOrgName)
         Me.Controls.Add(Me.GroupBox1)
@@ -181,4 +233,8 @@ Partial Class FrmOtherUserAdd
     Friend WithEvents Label14 As Label
     Friend WithEvents Label15 As Label
     Friend WithEvents AID As TextBox
+    Friend WithEvents txtYaAmt As TextBox
+    Friend WithEvents Label2 As Label
+    Friend WithEvents txtPayAmt As TextBox
+    Friend WithEvents Label1 As Label
 End Class

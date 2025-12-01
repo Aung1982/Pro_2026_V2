@@ -381,6 +381,7 @@ Public Class FrmCustomerInPaidByVr
             If api.Success Then
                 dt = api.Table
             Else
+                Me.Cursor = Cursors.Arrow
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If

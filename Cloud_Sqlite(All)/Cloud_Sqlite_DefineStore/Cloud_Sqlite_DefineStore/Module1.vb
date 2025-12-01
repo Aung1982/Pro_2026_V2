@@ -93,7 +93,7 @@ Module Module1
     '        Return Nothing
     '    End Try
     'End Function
-    Public Function PostJsonToApi_DT(subUrl As String, jsonString As String) As ApiResult
+    Public Function PostJsonToApi_DT(subUrl As String, jsonString As String, ApiUrl_ As String) As ApiResult
         Dim result As New ApiResult()
         result.Table = New DataTable()
         result.Message = ""
@@ -104,7 +104,7 @@ Module Module1
         result.val_3 = ""
         Try
             Using client As New HttpClient()
-                client.BaseAddress = New Uri("http://" & Form1.ApiUrl & "/api/")
+                client.BaseAddress = New Uri("http://" & ApiUrl_ & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.DefaultRequestHeaders.Add("Accept", "application/json")

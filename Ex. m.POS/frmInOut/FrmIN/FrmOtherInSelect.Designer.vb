@@ -28,13 +28,15 @@ Partial Class FrmOtherInSelect
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button4 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Button6
         '
         Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button6.ForeColor = System.Drawing.Color.Black
-        Me.Button6.Location = New System.Drawing.Point(7, 86)
+        Me.Button6.Location = New System.Drawing.Point(7, 133)
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(242, 39)
         Me.Button6.TabIndex = 3262
@@ -56,7 +58,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Blue
-        Me.Button3.Location = New System.Drawing.Point(7, 171)
+        Me.Button3.Location = New System.Drawing.Point(7, 220)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(242, 39)
         Me.Button3.TabIndex = 3260
@@ -67,7 +69,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.Black
-        Me.Button1.Location = New System.Drawing.Point(7, 128)
+        Me.Button1.Location = New System.Drawing.Point(7, 88)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(242, 39)
         Me.Button1.TabIndex = 3263
@@ -86,12 +88,36 @@ Partial Class FrmOtherInSelect
         Me.Label3.TabIndex = 3264
         Me.Label3.Text = "အခြားဆီမှ"
         '
+        'Button2
+        '
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.Black
+        Me.Button2.Location = New System.Drawing.Point(7, 132)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(242, 39)
+        Me.Button2.TabIndex = 3265
+        Me.Button2.Text = "ဘဏ်ချေးငွေရ"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
+        'Button4
+        '
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.Black
+        Me.Button4.Location = New System.Drawing.Point(7, 175)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(242, 39)
+        Me.Button4.TabIndex = 3266
+        Me.Button4.Text = "စာရင်းဖွင့် ဘဏ်ချေးငွေ"
+        Me.Button4.UseVisualStyleBackColor = True
+        '
         'FrmOtherInSelect
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(257, 218)
+        Me.ClientSize = New System.Drawing.Size(257, 266)
+        Me.Controls.Add(Me.Button4)
+        Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Button6)
@@ -117,4 +143,6 @@ Partial Class FrmOtherInSelect
     Friend WithEvents Button3 As Button
     Friend WithEvents Button1 As Button
     Friend WithEvents Label3 As Label
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button4 As Button
 End Class
