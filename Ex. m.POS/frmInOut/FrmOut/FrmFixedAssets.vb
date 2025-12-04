@@ -336,7 +336,6 @@ Public Class FrmFixedAssets
         jsonObjectnew("RegAcNo") = RegAcNo
         'jsonObjectnew("isAppInRealWorkflow") = isNotOpening 'isAppInRealWorkflow
         jsonObjectnew("SY_Qry") = FrmSaYanForFixed.SY_Qry
-
         jsonObjectnew("isCondsign") = ChkIsConsign.Checked
         jsonObjectnew("Amt") = ChangeNumber(txtAmount.Text).ToString
         jsonObjectnew("NetAmt") = (TranAmt).ToString '(TranAmt - DpAmt).ToString

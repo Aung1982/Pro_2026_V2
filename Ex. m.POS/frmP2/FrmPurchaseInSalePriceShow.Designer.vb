@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmPurchaseInSalePriceShow
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class FrmPurchaseInSalePriceShow
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -139,7 +139,7 @@ Partial Class FrmPurchaseInSalePriceShow
         Me.lblSaleUnit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblSaleUnit.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblSaleUnit.Location = New System.Drawing.Point(3, 210)
+        Me.lblSaleUnit.Location = New System.Drawing.Point(3, 211)
         Me.lblSaleUnit.Name = "lblSaleUnit"
         Me.lblSaleUnit.Size = New System.Drawing.Size(314, 33)
         Me.lblSaleUnit.TabIndex = 3490
@@ -150,7 +150,7 @@ Partial Class FrmPurchaseInSalePriceShow
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.Control
-        Me.ClientSize = New System.Drawing.Size(466, 244)
+        Me.ClientSize = New System.Drawing.Size(466, 248)
         Me.Controls.Add(Me.lblSaleUnit)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.DgvRow)
@@ -161,6 +161,7 @@ Partial Class FrmPurchaseInSalePriceShow
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmPurchaseInSalePriceShow"
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ရောင်းဈေး"
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).EndInit()

@@ -119,7 +119,7 @@ Public Class UC_P2
         '    If ARW = 0 Then isAppInRealWorkflow = True
         'End If
         SelectedCurrency = ""
-        lblCurcy.Text = "Ks"
+        'lblCurcy.Text = "Ks"
 
         isImei_ = 0
         _PUnit = ""
@@ -130,14 +130,13 @@ Public Class UC_P2
         If P_p_Purchase = 0 Then
             txtBCode.Enabled = False
             MsgBox("Not Allowed!")
-
         Else
             txtBCode.Enabled = True
         End If
         BCodeEnter = False
         Panel3.Visible = False
         CtrlAdd()
-        lbl_CurySign.Text = "Ks"
+
         UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
 
         If dt_Src.Columns.Count = 0 Then
@@ -165,7 +164,7 @@ Public Class UC_P2
          New DataColumn("Su4Price3", GetType(Double)),
          New DataColumn("Qty", GetType(Double)),
          New DataColumn("Remark", GetType(String)),
-         New DataColumn("Station", GetType(String)),
+         New DataColumn("Store", GetType(String)),
           New DataColumn("CrStd", GetType(Integer)),
          New DataColumn("Total", GetType(Double)),
          New DataColumn("sUName", GetType(String)),
@@ -274,6 +273,8 @@ Public Class UC_P2
         ConsigID = 0
         CustName = ""
         DgvMoneyColumn()
+
+        lblCurSign.Text = "Ks"
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -360,7 +361,6 @@ Public Class UC_P2
                             '//////////////////////
                             Find_SaleUnit(rows(0).Item("sUName"))
                             Dim CrStd As Integer = ChangeNumber(rows(0).Item("CrStd").ToString)
-
                             With FrmPurchaseInSalePriceShow.DgvRow
                                 If CrStd = 0 Then
                                     .Columns(1).HeaderText = "လက်လီ Ks"
@@ -372,7 +372,7 @@ Public Class UC_P2
                                     .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
                                 End If
                                 .Rows(0).Cells(1).Value = rows(0).Item("SPrice1")
-                                .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
+                        .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
                                 .Rows(0).Cells(3).Value = rows(0).Item("SPrice3")
 
                                 .Rows(1).Cells(1).Value = rows(0).Item("Su2Price1")
@@ -386,6 +386,9 @@ Public Class UC_P2
                                 .Rows(3).Cells(1).Value = rows(0).Item("Su4Price1")
                                 .Rows(3).Cells(2).Value = rows(0).Item("Su4Price2")
                                 .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
+                                'If FrmPurchaseInSalePriceShow.chkSaleCury.Checked Then ရောင်းဈေး သတ်မှတ်တဲ့ နေရာ - အဝယ်မဟုတ်
+                                '    .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
+                                'End If
 
                             End With
                             FrmPurchaseInSalePriceShow.ShowDialog()
@@ -602,11 +605,13 @@ Public Class UC_P2
         txtBCode.Text = UnUsedRemove(txtBCode.Text)
         cboItemName.Text = UnUsedRemove(cboItemName.Text)
         Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & _PUnit & "' LIMIT 1")
+        Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblStock Where Barcode = '" & txtBCode.Text.Trim &
+        "' and Store = '" & LoginStore & "' LIMIT 1")
+        'If SelectedCurrency <> "" Then CrySaleItem = 1 'ဒါသည် အဝယ်သာ ဖြစ် - အရောင်းက  CrStd ကို ယူရန်
 
-
-        Dim CrySaleItem As Integer = 0 ' GetString_to_ID_off("Select CrStd From TblStock Where Barcode = '" & txtBCode.Text.Trim &
-        '"' and Station = '" & LoginStore & "' LIMIT 1")
-        If SelectedCurrency <> "" Then CrySaleItem = 1
+        'Dim CrySaleItem As Integer = 0 ' GetString_to_ID_off("Select CrStd From TblStock Where Barcode = '" & txtBCode.Text.Trim &
+        ''"' and Store = '" & LoginStore & "' LIMIT 1")
+        'If SelectedCurrency <> "" Then CrySaleItem = 1 'ဒါသည် အဝယ်သာ ဖြစ် - အရောင်းက  CrStd ကို ယူရန်
 
         If ChkPUnitExits = 0 Then
             MsgBox("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
@@ -652,8 +657,8 @@ Public Class UC_P2
         End With
         Dim isFoc_ As Integer = 0
         If chkFoc.Checked Then isFoc_ = 1
-        Dim qy As String = " Barcode = '" & txtBCode.Text.Trim & "' and Station = '" & LoginStore & "' and isFOC = '" & isFoc_ & "'"
-        If is_ExpiredUsed = True Then qy = " Barcode = '" & txtBCode.Text.Trim & "' and Station = '" & LoginStore & "' and ExpDate = '" & St_Dt & "' and isFOC = '" & isFoc_ & "'"
+        Dim qy As String = " Barcode = '" & txtBCode.Text.Trim & "' and Store = '" & LoginStore & "' and isFOC = '" & isFoc_ & "'"
+        If is_ExpiredUsed = True Then qy = " Barcode = '" & txtBCode.Text.Trim & "' and Store = '" & LoginStore & "' and ExpDate = '" & St_Dt & "' and isFOC = '" & isFoc_ & "'"
         Dim rows As DataRow() = dt_Src.Select(qy)
         If rows.Count > 0 Then
             If rows(0).Item("CrStd") > 0 And SelectedCurrency = "" Then
@@ -682,7 +687,7 @@ Public Class UC_P2
             rows(0).Item("Su4Price2") = u4Spk2
             rows(0).Item("Su4Price3") = u4Spk3
             rows(0).Item("Remark") = ""
-            rows(0).Item("Station") = LoginStore
+            rows(0).Item("Store") = LoginStore
             rows(0).Item("sUName") = _SUnit
             rows(0).Item("Total") = (BPrice - BDis) * updQty '(rows(0).Item("Qty"))
             rows(0).Item("ExpDate") = St_Dt
@@ -697,12 +702,21 @@ Public Class UC_P2
                 If is_ImeiUsed = True Then
                     PrvImei = PurchasedIMEI
                 End If
-                dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
-                    _Catg, 0, _PUnit, BPrice, 0, BDis, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
-                    u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
-                    CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
-                'PurchasedIMEI = ""
-            End If
+            dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
+                _Catg, 0, _PUnit, BPrice, 0, BDis, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
+                u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
+                CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
+
+
+            '            New DataColumn("Su4Price3", GetType(Double)),
+            'New DataColumn("Qty", GetType(Double)),
+            'New DataColumn("Remark", GetType(String)),
+            'New DataColumn("Store", GetType(String)),
+            ' New DataColumn("CrStd", GetType(Integer)), CrySaleItem
+            'New DataColumn("Total", GetType(Double)),
+            'New DataColumn("sUName", GetType(String)),
+            'PurchasedIMEI = ""
+        End If
             AddingToDgv()
         Return True
     End Function
@@ -805,18 +819,42 @@ Public Class UC_P2
         If api.Success Then
             ChkAID = ChangeNumber(api.val_1)
         Else
-            'MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
             Return "Connection Error: " & api.Message & " (Code: " & api.ErrorCode & ")"
         End If
-        If SelectedCurrency <> "" And ChkAID = 1 Then
+        ' "Select Top(1) CrStd  From TblStock Where  Barcode = N'" + txtBCode + "' and Store = N'" + LoginStore + "' and rKey = '" + RegKey + "'"
+        'CrStd 1 သည် - ရောင်းဈေး $ ဖြင့် ရောင်းမည်ကို ဆိုလိုသည်
+        ' အဒီကသည် ks ဖြင့် ရောင်းဈေးသတ်မှတ်ထားရင် $ ဖြင့် ရောင်းဈေး မသတ်မှတ်ရ
+        '<> ------- $ ဖြင့် ရောင်းဈေးသတ်မှတ်ထားရင် KS ဖြင့် ရောင်းဈေး မသတ်မှတ်ရ
+
+        If SelectedCurrency = "" Then
+            FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ Ks"
+            FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား Ks"
+            FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား Ks"
             Return ""
-        ElseIf SelectedCurrency = "" And ChkAID = 0 Then
-            Return ""
-        ElseIf SelectedCurrency <> "" And ChkAID = 0 Then
-            Return "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
-        ElseIf SelectedCurrency = "" And ChkAID = 1 Then
-            Return "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+        Else
+            If ChkAID = 1 Then
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
+                Return ""
+            ElseIf ChkAID = 0 Then
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ Ks"
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား Ks"
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား Ks"
+                Return ""
+            End If
         End If
+        Return ""
+        '    If SelectedCurrency <> "" And ChkAID = 1 Then
+        '        Return ""
+        '    ElseIf SelectedCurrency = "" And ChkAID = 0 Then
+        '        Return ""
+        '    ElseIf SelectedCurrency <> "" And ChkAID = 0 Then
+        '        Return "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+        '    ElseIf SelectedCurrency = "" And ChkAID = 1 Then
+        '        Return "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
+        '    End If
+        'End If
     End Function
     Public Sub SaveDraft(ByVal pName As String)
         Panel3.Visible = False
@@ -842,12 +880,12 @@ Public Class UC_P2
         'For i As Integer = 0 To dt_Src.Rows.Count - 1
         '    With dt_Src.Rows(i)
         '        M_ = M_ & "INSERT INTO TblPSaveDraft (IDate,VrNo,Barcode,StockName,Catg,Reorder,UName,BPrice,BDisPer,BDis,Qty," &
-        '            "Remark,Station,SID,SelectedCurrency,rKey,CrStd,Total,sUName,SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2," &
+        '            "Remark,Store,SID,SelectedCurrency,rKey,CrStd,Total,sUName,SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2," &
         '            "Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,ExpDate,SName,IMEI_List,isConsign,SubCatg,BrdnName,isIMEI,isFOC) values ('" &
         '            LoginDate & "',N'" & VID & "',N'" & .Item("Barcode").ToString & "',N'" & .Item("StockName").ToString & "',N'" &
         '            .Item("Catg").ToString & "','" & .Item("Reorder") & "',N'" & .Item("UName").ToString & "','" & .Item("BPrice") &
         '         "','" & .Item("BDisPer") & "','" & .Item("BDis") & "','" & .Item("Qty") & "',N'" & .Item("Remark").ToString &
-        '        "',N'" & .Item("Station").ToString & "','" & SID_ & "','" & SelectedCurrency & "','" & RegKey & "','" &
+        '        "',N'" & .Item("Store").ToString & "','" & SID_ & "','" & SelectedCurrency & "','" & RegKey & "','" &
         '        .Item("CrStd") & "','" & .Item("Total") & "',N'" & .Item("sUName") & "','" & .Item("SPrice1") & "','" &
         '            .Item("SPrice2") & "','" & .Item("SPrice3") & "','" & .Item("Su2Price1") & "','" & .Item("Su2Price2") & "','" & .Item("Su2Price3") &
         '             "','" & .Item("Su3Price1") & "','" & .Item("Su3Price2") & "','" & .Item("Su3Price3") & "','" & .Item("Su4Price1") & "','" & .Item("Su4Price2") &
@@ -887,7 +925,7 @@ Public Class UC_P2
             map("BDis") = row("BDis").ToString()
             map("Qty") = row("Qty").ToString()
             map("Remark") = row("Remark").ToString()
-            map("Station") = row("Station").ToString()
+            map("Store") = row("Store").ToString()
             map("CrStd") = row("CrStd").ToString()
             map("Total") = row("Total").ToString()
             map("sUName") = row("sUName").ToString()
@@ -908,7 +946,6 @@ Public Class UC_P2
             map("SubCatg") = row("SubCatg").ToString()
             map("BrdnName") = row("BrdnName").ToString()
             map("isIMEI") = row("isIMEI").ToString()
-
             orderListnew.Add(map)
 
         Next
@@ -917,31 +954,31 @@ Public Class UC_P2
         jsonObjectnew("SID_") = SID_.ToString
         jsonObjectnew("VID") = VID
         jsonObjectnew("SelectedCurrency") = SelectedCurrency
-
         jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
         jsonObjectnew("pName") = pName
         jsonObjectnew("isConsign") = isConsign.ToString
-
-
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveDraft", jsonToSendnew)
-        Dim std As Boolean
-        std = responseDictnew("std")
-        If std = True Then
-            MsgBox("Save Complete!")
-            FrmPurchaseOption.ChkConsig.Checked = False
-            dt_Src.Rows.Clear()
-            Dgv.Rows.Clear()
-            txtClrs()
-            txtBCode.Text = ""
-            txtBCode.Focus()
-            lbl_Total.Text = "0"
-            CustID = 0
-            ConsigID = 0
-            CustName = ""
-            lbl_CustomerName.Text = ""
-        End If
+        Try
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveDraft", jsonToSendnew)
+            Dim std As Boolean = responseDictnew("std")
+            If std = True Then
+                MsgBox("Save Complete!")
+                FrmPurchaseOption.ChkConsig.Checked = False
+                dt_Src.Rows.Clear()
+                Dgv.Rows.Clear()
+                txtClrs()
+                txtBCode.Text = ""
+                txtBCode.Focus()
+                lbl_Total.Text = "0"
+                CustID = 0
+                ConsigID = 0
+                CustName = ""
+                lbl_CustomerName.Text = ""
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
     Public Sub CallSaveDraft(ByVal val As String, ByVal Cury_Std As String)
         If SelectedCurrency <> "" Then
@@ -1266,14 +1303,33 @@ Public Class UC_P2
         If txtBCode.Text <> "" Then
             BCodeEnter = True
             Panel3.Visible = False
-            Dim ds As New DataSet
-            ds = New DataSet()
-            Dim da As SQLiteDataAdapter
-            Dim strQuery As String = " UPPER(Barcode) = UPPER('" & txtBCode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
-            da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery & " LIMIT 1", con_off)
-            da.Fill(ds, "A")
-            If ds.Tables("A").Rows().Count > 0 Then
-                With ds.Tables("A").Rows(0)
+
+            Dim dt As DataTable
+            Dim SCurrency As String = ""
+            If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("txtBCode") = txtBCode.Text
+            jsonObject("LoginStore") = LoginStore
+            jsonObject("SelectedCurrency") = SCurrency
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Purchase/CurrencyPrice_2", jsonToSend)
+            If api.Success Then
+                'txtPPrice.Text = Math.Round(ChangeNumber(api.val_1), 2)
+                dt = api.Table
+            Else
+                MsgBox(api.Message)
+                Exit Sub
+                'txtPPrice.Text = "0"
+            End If
+            'Dim ds As New DataSet
+            'ds = New DataSet()
+            'Dim da As SQLiteDataAdapter
+            'Dim strQuery As String = " UPPER(Barcode) = UPPER('" & txtBCode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
+            'da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery & " LIMIT 1", con_off)
+            'da.Fill(ds, "A")
+            If dt.Rows().Count > 0 Then
+                With dt.Rows(0)
                     If .Item("CrStd") > 0 And SelectedCurrency = "" Then
                         MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
                         txtBCode.Text = ""
@@ -1295,31 +1351,31 @@ Public Class UC_P2
                             .Columns(1).HeaderText = "လက်လီ Ks"
                             .Columns(2).HeaderText = "လက်ကား Ks"
                             .Columns(3).HeaderText = "လက်ကား Ks"
-                            .Rows(0).Cells(1).Value = ds.Tables("A").Rows(0).Item("SPrice1")
-                            .Rows(0).Cells(2).Value = ds.Tables("A").Rows(0).Item("SPrice2")
-                            .Rows(0).Cells(3).Value = ds.Tables("A").Rows(0).Item("SPrice3")
+                            .Rows(0).Cells(1).Value = dt.Rows(0).Item("SPrice1")
+                            .Rows(0).Cells(2).Value = dt.Rows(0).Item("SPrice2")
+                            .Rows(0).Cells(3).Value = dt.Rows(0).Item("SPrice3")
 
                             If .Rows.Count = 1 Then
                                 FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
                             End If
 
-                            .Rows(1).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su2Price1")
-                            .Rows(1).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su2Price2")
-                            .Rows(1).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su2Price3")
+                            .Rows(1).Cells(1).Value = dt.Rows(0).Item("Su2Price1")
+                            .Rows(1).Cells(2).Value = dt.Rows(0).Item("Su2Price2")
+                            .Rows(1).Cells(3).Value = dt.Rows(0).Item("Su2Price3")
 
                             If .Rows.Count = 2 Then
                                 FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
                             End If
-                            .Rows(2).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su3Price1")
-                            .Rows(2).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su3Price2")
-                            .Rows(2).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su3Price3")
+                            .Rows(2).Cells(1).Value = dt.Rows(0).Item("Su3Price1")
+                            .Rows(2).Cells(2).Value = dt.Rows(0).Item("Su3Price2")
+                            .Rows(2).Cells(3).Value = dt.Rows(0).Item("Su3Price3")
 
                             If .Rows.Count = 3 Then
                                 FrmPurchaseInSalePriceShow.DgvRow.Rows.Add()
                             End If
-                            .Rows(3).Cells(1).Value = ds.Tables("A").Rows(0).Item("Su4Price1")
-                            .Rows(3).Cells(2).Value = ds.Tables("A").Rows(0).Item("Su4Price2")
-                            .Rows(3).Cells(3).Value = ds.Tables("A").Rows(0).Item("Su4Price3")
+                            .Rows(3).Cells(1).Value = dt.Rows(0).Item("Su4Price1")
+                            .Rows(3).Cells(2).Value = dt.Rows(0).Item("Su4Price2")
+                            .Rows(3).Cells(3).Value = dt.Rows(0).Item("Su4Price3")
                         End With
                     Else
                         With FrmPurchaseInSalePriceShow.DgvRow
@@ -1329,46 +1385,44 @@ Public Class UC_P2
                             .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
                             .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
                             .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
-                            .Rows(0).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSPrice1")
-                            .Rows(0).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSPrice2")
-                            .Rows(0).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSPrice3")
+                            .Rows(0).Cells(1).Value = dt.Rows(0).Item("FSPrice1")
+                            .Rows(0).Cells(2).Value = dt.Rows(0).Item("FSPrice2")
+                            .Rows(0).Cells(3).Value = dt.Rows(0).Item("FSPrice3")
 
-                            .Rows(1).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSu2Price1")
-                            .Rows(1).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSu2Price2")
-                            .Rows(1).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu2Price3")
+                            .Rows(1).Cells(1).Value = dt.Rows(0).Item("FSu2Price1")
+                            .Rows(1).Cells(2).Value = dt.Rows(0).Item("FSu2Price2")
+                            .Rows(1).Cells(3).Value = dt.Rows(0).Item("FSu2Price3")
 
-                            .Rows(2).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSu3Price1")
-                            .Rows(2).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSu3Price2")
-                            .Rows(2).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu3Price3")
+                            .Rows(2).Cells(1).Value = dt.Rows(0).Item("FSu3Price1")
+                            .Rows(2).Cells(2).Value = dt.Rows(0).Item("FSu3Price2")
+                            .Rows(2).Cells(3).Value = dt.Rows(0).Item("FSu3Price3")
 
-                            .Rows(3).Cells(1).Value = ds.Tables("A").Rows(0).Item("FSu4Price1")
-                            .Rows(3).Cells(2).Value = ds.Tables("A").Rows(0).Item("FSu4Price2")
-                            .Rows(3).Cells(3).Value = ds.Tables("A").Rows(0).Item("FSu4Price3")
+                            .Rows(3).Cells(1).Value = dt.Rows(0).Item("FSu4Price1")
+                            .Rows(3).Cells(2).Value = dt.Rows(0).Item("FSu4Price2")
+                            .Rows(3).Cells(3).Value = dt.Rows(0).Item("FSu4Price3")
                         End With
                     End If
-                    Dim SCurrency As String = "All"
-                    If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
+
+                    txtPPrice.Text = Math.Round(ChangeNumber(dt.Rows(0).Item("Price")), 2)
 
                     'txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
                     'txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency & "/" & RegKey)), 2).ToString()
 
-                    Dim jsonObject As New JObject()
-                    jsonObject("RegKey") = RegKey
-                    jsonObject("txtBCode") = txtBCode.Text
-                    jsonObject("LoginStore") = LoginStore
-                    jsonObject("SelectedCurrency") = SCurrency
-                    Dim jsonToSend As String = jsonObject.ToString()
-                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/CurrencyPrice_2", jsonToSend)
-                    If api.Success Then
-                        txtPPrice.Text = Math.Round(ChangeNumber(api.val_1), 2)
-                    Else
-                        txtPPrice.Text = "0"
-                        'MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                        'Return False
-                    End If
+                    'Dim SCurrency As String = ""
+                    'If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
+                    'Dim jsonObject As New JObject()
+                    'jsonObject("RegKey") = RegKey
+                    'jsonObject("txtBCode") = txtBCode.Text
+                    'jsonObject("LoginStore") = LoginStore
+                    'jsonObject("SelectedCurrency") = SCurrency
+                    'Dim jsonToSend As String = jsonObject.ToString()
+                    'Dim api As ApiResult = PostJsonToApi_DT("Purchase/CurrencyPrice_2", jsonToSend)
+                    'If api.Success Then
+                    '    txtPPrice.Text = Math.Round(ChangeNumber(api.val_1), 2)
                     'Else
-                    '    txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) Price From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
+                    '    txtPPrice.Text = "0"
                     'End If
+
                     ItSelected = True
                     _PUnit = .Item("UName")
                     _SUnit = .Item("sUName")
@@ -1703,7 +1757,7 @@ Public Class UC_P2
                 map("Su4Price1") = row("Su4Price1").ToString()
                 map("Su4Price2") = row("Su4Price2").ToString()
                 map("Su4Price3") = row("Su4Price3").ToString()
-                map("Station") = row("Station").ToString()
+                map("Store") = row("Store").ToString()
                 map("ExpDate") = row("ExpDate").ToString()
                 map("StockName") = row("StockName").ToString()
                 map("Catg") = row("Catg").ToString()
@@ -1830,7 +1884,7 @@ Public Class UC_P2
     '    '                .Item("Su3Price1") & "',Su3Price2 = '" & .Item("Su3Price2") & "',Su3Price3 = '" & .Item("Su3Price3") &
     '    '                "',Su4Price1 = '" & .Item("Su4Price1") & "',Su4Price2 = '" & .Item("Su4Price2") & "',Su4Price3 = '" &
     '    '                .Item("Su4Price3") & "'" & isImei & " Where Barcode = N'" & BCode & "' and rKey = '" & RegKey &
-    '    '                "' and Store = N'" & .Item("Station").ToString & "';"
+    '    '                "' and Store = N'" & .Item("Store").ToString & "';"
     '    '        Else
     '    '            M_ = M_ & "Update TblStock set Qty = Qty + '" & .Item("Qty") & "',FSPrice1 = '" &
     '    '                .Item("SPrice1") & "',FSPrice2 = '" & .Item("SPrice2") & "',FSPrice3 = '" & .Item("SPrice3") &
@@ -1838,7 +1892,7 @@ Public Class UC_P2
     '    '             .Item("Su2Price3") & "',FSu3Price1 = '" & .Item("Su3Price1") & "',FSu3Price2 = '" & .Item("Su3Price2") &
     '    '           "',FSu3Price3 = '" & .Item("Su3Price3") & "',FSu4Price1 = '" & .Item("Su4Price1") & "',FSu4Price2 = '" &
     '    '           .Item("Su4Price2") & "',FSu4Price3 = '" & .Item("Su4Price3") & "'" & isImei & " Where Barcode = N'" & BCode &
-    '    '           "' and rKey = '" & RegKey & "' and Store = N'" & .Item("Station").ToString & "';"
+    '    '           "' and rKey = '" & RegKey & "' and Store = N'" & .Item("Store").ToString & "';"
     '    '        End If
 
     '    '        Dim expClm As String = ""
@@ -1862,26 +1916,26 @@ Public Class UC_P2
     '    '            M_ = M_ & "INSERT INTO TblPurchase (VNo,Barcode,StockName,Catg,Qty,Price,Store,AVrID,UName,Remark,SID," &
     '    '                "bankName,rKey" & expClm & ",isCreditPurchase,Staff,SubCatg,BrdnName,Counter,Cashier,Device,isConsig,Town,Division,VrPaid,FifoQty,isFOC,Discount) values (N'" &
     '    '                  P_Vr(3) & "',N'" & BCode & "',N'" & .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" & .Item("Qty") & "','" &
-    '    '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Station").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
+    '    '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Store").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
     '    '                CustID & "',N'" & CashType & "','" & RegKey & "'" & expDta & ",'" & isCreditPurchase & "',N'" & Selected_SalePerson & "',N'" & .Item("SubCatg").ToString &
     '    '                "',N'" & .Item("BrdnName").ToString & "',N'" & LoginCashAccount & "',N'" & LoginUser & "','Pc','" & isConsign & "',N'" & P_Vr(9) & "',N'" & P_Vr(10) &
     '    '                "','" & s_paid_c & "','" & .Item("Qty") & "','" & .Item("isFOC") & "','" & .Item("BDis") & "');"
     '    '            If expClm <> "" Then
     '    '                M_ = M_ & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" & BCode & "','" &
-    '    '                .Item("Qty") & "','" & .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Station").ToString & "','" & RegKey &
+    '    '                .Item("Qty") & "','" & .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Store").ToString & "','" & RegKey &
     '    '                "'" & expDta & ");"
     '    '            End If
     '    '        Else
     '    '            M_ = M_ & "INSERT INTO TblPurchase (VNo,Barcode,StockName,Catg,Qty,FPrice,Store,AVrID,UName,Remark,SID," &
     '    '                "bankName,rKey" & expClm & ",isCreditPurchase,Staff,SubCatg,BrdnName,Counter,Cashier,Device,CuryRate,isConsig,Town,Division,VrPaid,FifoQty,isFOC,Discount) values (N'" &
     '    '                 P_Vr(3) & "',N'" & BCode & "',N'" & .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" & .Item("Qty") & "','" &
-    '    '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Station").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
+    '    '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Store").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
     '    '                CustID & "',N'" & CashType & "','" & RegKey & "'" & expDta & ",'" & isCreditPurchase & "',N'" & Selected_SalePerson & "',N'" & .Item("SubCatg").ToString &
     '    '                "',N'" & .Item("BrdnName").ToString & "',N'" & LoginCashAccount & "',N'" & LoginUser & "','Pc','" & Currency_Rate & "','" & isConsign & "',N'" & P_Vr(9) &
     '    '                "',N'" & P_Vr(10) & "','" & s_paid_c & "','" & .Item("Qty") & "','" & .Item("isFOC") & "','" & .Item("BDis") & "');"
     '    '            If expClm <> "" Then ' Consign နဲ့  expire မှာ TblPurchasePrice isConsign = 1 Or
     '    '                M_ = M_ & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" & BCode & "','" &
-    '    '                .Item("Qty") & "','" & (.Item("BPrice") - .Item("BDis")) * Currency_Rate & "',N'" & .Item("Station").ToString &
+    '    '                .Item("Qty") & "','" & (.Item("BPrice") - .Item("BDis")) * Currency_Rate & "',N'" & .Item("Store").ToString &
     '    '                "','" & RegKey & "'" & expDta & ");"
     '    '            End If
     '    '        End If

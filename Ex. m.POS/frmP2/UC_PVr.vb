@@ -1049,7 +1049,10 @@ Public Class UC_PVr
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
-            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
+            'Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
+            Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
+            Dim IDate As String = dt.ToString("yyyy-MM-dd")
+
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
             'Dim PPriceUpd_Off As String = ""
 
@@ -1338,7 +1341,9 @@ Public Class UC_PVr
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
-            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
+            'Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
+            Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
+            Dim IDate As String = dt.ToString("yyyy-MM-dd")
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
             '---Pre Calculating
             If is_ImeiUsed Then

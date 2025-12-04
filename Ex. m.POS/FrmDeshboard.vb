@@ -673,9 +673,44 @@ Public Class FrmDeshboard
         Close_ShopFunction()
     End Sub
     Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
-        If ChkData_Purchase() = False Then Exit Sub 'ဒီ အချိန် မှာ SAVE DARFT လုပ်ချင်
-        If ChkData_Sale() = False Then Exit Sub
+
+        Dim d2 As DialogResult = MessageBox.Show("Software မှ ထွက်မည်?",
+                                             "Warning",
+                                             MessageBoxButtons.YesNo,
+                                             MessageBoxIcon.Exclamation)
+
+        If d2 = DialogResult.Yes Then
+
+            ' Purchase check fail => Form မပိတ်
+            If ChkData_Purchase() = False Then
+                e.Cancel = True
+                Exit Sub
+            End If
+
+            ' Sale check fail => Form မပိတ်
+            If ChkData_Sale() = False Then
+                e.Cancel = True
+                Exit Sub
+            End If
+
+            ' ✔ Yes + All OK => form ပိတ်
+
+        Else
+            ' User No ⇒ Form မပိတ်
+            e.Cancel = True
+        End If
+
     End Sub
+
+    'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+    '    Dim d2 As Integer = MessageBox.Show("Software မှ ထွက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '    If d2 = 6 Then
+    '        If ChkData_Purchase() = False Then Exit Sub 'ဒီ အချိန် မှာ SAVE DARFT လုပ်ချင်
+    '        If ChkData_Sale() = False Then Exit Sub
+    '    Else
+    '        Exit Sub
+    '    End If
+    'End Sub
 
 
 End Class

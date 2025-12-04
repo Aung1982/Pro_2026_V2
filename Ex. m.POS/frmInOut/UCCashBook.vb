@@ -451,196 +451,196 @@ Public Class UCCashBook
 
         End Try
         Me.Cursor = Cursors.Arrow
-
-        '   If cboStore.Text <> "" Then
-        '       st = " AND Store = N'" & cboStore.Text & "'"
-        '       st_d = " AND d.Store = N'" & cboStore.Text & "'"
-        '   End If
-
-        '   Dim dt As Date = txtSDate.Value.Date
-        '   Dim serDate As String = dt.ToString("yyyy-MM-dd")
-        '   Select Case cName
-        '       Case "CAOpening"
-        '           Dim dtOpening As Date = dt.AddDays(-1)
-        '           Dim Sq As String = "Select CashAccount  as VNo,OpAmt as  Amt,OpAmt_b as Amt_b from TblCA_OpeningDaily Where  rKey = '" & RegKey &
-        '       "' and IDate = '" & dtOpening & "'" & st
-        '           GetCashSale(Sq, True)
-
-        '       Case "SLE"
-        '           Dim Sq_ As String = "Select   VNo,InAmt as Amt,InAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '     "' and Type ='SLE' and isCrdSale = '0' and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '       Case "CInByAmt"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type IN ('CInByAmt', 'CInByVou')
-        '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "CInSaYan"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInSaYan'
-        '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "CInCODYa"
-        '           Dim sq_ As String = "SELECT  j.DName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblDProfile AS j
-        '      ON j.AID = d.DliAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInCODYa'
-        '    AND d.DliAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "CInYaYanShiYa"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInYaYanShiYa'
-        '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SInSaYanBack"
-        '           Dim sq_ As String = "SELECT  j.SName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SInSaYanBack'
-        '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SInYaYanShiYa"
-        '           Dim sq_ As String = "SELECT  j.SName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SInYaYanShiYa'
-        '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "OthInKyoYa"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthInKyoYa'
-        '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "OthInBnk"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthInBnk'
-        '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "OthInGenYa"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthInGenYa'
-        '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "TrIn"
-        '           Dim Sq_ As String = "Select Title as VNo,InAmt as Amt,InAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '         "' and Type ='TrIn' and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '       Case "PRA"
-        '           Dim Sq_ As String = "Select Title as VNo,InAmt as Amt,InAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '                "' and Type = 'PRA' and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '                  'Credit ##########################################
-
-        '       Case "PUR"
-        '           Dim Sq_ As String = "Select  VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '       "' and Type = 'PUR' and isCrdPurchase = 0 and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '       Case "COutPayYanShiPay"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'COutPayYanShiPay'
-        '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "COutSaYanBack"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
-        '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'COutSaYanBack'
-        '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SOutByAmt"
-        '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type IN ('SOutByAmt', 'SOutByVou')
-        '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SOutSaYanPay"
-        '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutSaYanPay'
-        '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SOutSaYan" '"Supplier ဆီသို့ စရံပေး"
-        '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutSaYan'
-        '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SOutPayYanShiPay" '"Supplier ဆီသို့ ပေးရန်ရှိ (ပေး)"
-        '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutPayYanShiPay'
-        '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SOutConsg" '"Supplier ထံသို့ Consigment ပေးငွေ"
-        '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
-        '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutConsg'
-        '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "OthOutKyoAmt" '"အခြားဆီသို့ ကြိုငွေပေး"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthOutKyoAmt'
-        '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SOutBankAmt" '"အခြားဆီသို့ ဘဏ်ချေးငွေဆပ်"
-        '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
-        '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutBankAmt'
-        '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
-        '           GetCashSale(sq_, True)
-
-        '       Case "SRA" '"Sale Refund"
-        '           Dim Sq_ As String = "Select VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '"' and Type = 'SRA' and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '       Case "Expense§"
-        '           Dim qry As String = "Select Abt as VNo,SUM(OutAmt) as Amt, Sum(OutAmt_b) as Amt_b From TblBalance Where  rKey = '" + RegKey +
-        '       "' and Type = N'Expense§' and IDate = '" & serDate & "' and Title = N'" & DgvCB.CurrentRow.Cells(4).Value.ToString & "'  Group By Abt,rKey,Type"
-        '           GetCashSale(qry, True)
-
-        '       Case "VC§" ' "Variable Cost"
-        '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '         "' and Type = N'VC§' and IDate = '" & serDate & "'"
-        '           GetCashSale(Sq_, True)
-
-        '       Case "OutSyFixed" '"ပုံသေပိုင်အတွက် စရံပေး"
-        '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '   "' and Type = 'OutSyFixed'  and IDate = '" & serDate & "'"
-        '           GetCashSale(Sq_, True)
-
-        '       Case "OutFxAsst" '"ပုံသေပိုင်ဝယ်/ငှား(fixed assets)"
-        '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '   "' and Type = 'OutFxAsst' and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '       Case "PD§" '"ပိုင်ရှင်ယူငွေ"
-        '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '           "' and Type = N'PD§' and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '       Case "TrOut" '"လုပ်ငန်းတွင်းလွှဲငွေ (ထွက်)"
-        '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
-        '         "' and Type = 'TrOut' and IDate = '" & serDate & "'" & st
-        '           GetCashSale(Sq_, True)
-
-        '       Case "CAClosing"
-        '           If txtSDate.Value.Date = Today.Date Then
-        '               clickCloseAC()
-        '           Else
-        '               Dim Sq As String = "Select CashAccount  as VNo,OpAmt as  Amt,OpAmt_b as Amt_b from TblCA_OpeningDaily Where  rKey = '" & RegKey &
-        '           "' and IDate = '" & serDate & "'" & st
-        '               GetCashSale(Sq, True)
-        '           End If
-        '   End Select
     End Sub
+    '   If cboStore.Text <> "" Then
+    '       st = " AND Store = N'" & cboStore.Text & "'"
+    '       st_d = " AND d.Store = N'" & cboStore.Text & "'"
+    '   End If
+
+    '   Dim dt As Date = txtSDate.Value.Date
+    '   Dim serDate As String = dt.ToString("yyyy-MM-dd")
+    '   Select Case cName
+    '       Case "CAOpening"
+    '           Dim dtOpening As Date = dt.AddDays(-1)
+    '           Dim Sq As String = "Select CashAccount  as VNo,OpAmt as  Amt,OpAmt_b as Amt_b from TblCA_OpeningDaily Where  rKey = '" & RegKey &
+    '       "' and IDate = '" & dtOpening & "'" & st
+    '           GetCashSale(Sq, True)
+
+    '       Case "SLE"
+    '           Dim Sq_ As String = "Select   VNo,InAmt as Amt,InAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '     "' and Type ='SLE' and isCrdSale = '0' and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '       Case "CInByAmt"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type IN ('CInByAmt', 'CInByVou')
+    '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "CInSaYan"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInSaYan'
+    '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "CInCODYa"
+    '           Dim sq_ As String = "SELECT  j.DName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblDProfile AS j
+    '      ON j.AID = d.DliAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInCODYa'
+    '    AND d.DliAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "CInYaYanShiYa"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'CInYaYanShiYa'
+    '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SInSaYanBack"
+    '           Dim sq_ As String = "SELECT  j.SName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SInSaYanBack'
+    '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SInYaYanShiYa"
+    '           Dim sq_ As String = "SELECT  j.SName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SInYaYanShiYa'
+    '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "OthInKyoYa"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthInKyoYa'
+    '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "OthInBnk"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthInBnk'
+    '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "OthInGenYa"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.InAmt AS Amt,d.InAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthInGenYa'
+    '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "TrIn"
+    '           Dim Sq_ As String = "Select Title as VNo,InAmt as Amt,InAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '         "' and Type ='TrIn' and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '       Case "PRA"
+    '           Dim Sq_ As String = "Select Title as VNo,InAmt as Amt,InAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '                "' and Type = 'PRA' and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '                  'Credit ##########################################
+
+    '       Case "PUR"
+    '           Dim Sq_ As String = "Select  VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '       "' and Type = 'PUR' and isCrdPurchase = 0 and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '       Case "COutPayYanShiPay"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'COutPayYanShiPay'
+    '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "COutSaYanBack"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblCProfile AS j
+    '      ON j.AID = d.CAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'COutSaYanBack'
+    '    AND d.CAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SOutByAmt"
+    '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type IN ('SOutByAmt', 'SOutByVou')
+    '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SOutSaYanPay"
+    '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutSaYanPay'
+    '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SOutSaYan" '"Supplier ဆီသို့ စရံပေး"
+    '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutSaYan'
+    '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SOutPayYanShiPay" '"Supplier ဆီသို့ ပေးရန်ရှိ (ပေး)"
+    '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutPayYanShiPay'
+    '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SOutConsg" '"Supplier ထံသို့ Consigment ပေးငွေ"
+    '           Dim sq_ As String = "SELECT  j.SName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblSProfile AS j
+    '      ON j.AID = d.SAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutConsg'
+    '    AND d.SAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "OthOutKyoAmt" '"အခြားဆီသို့ ကြိုငွေပေး"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'OthOutKyoAmt'
+    '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SOutBankAmt" '"အခြားဆီသို့ ဘဏ်ချေးငွေဆပ်"
+    '           Dim sq_ As String = "SELECT  j.CName as VNo,d.OutAmt AS Amt,d.OutAmt_b AS Amt_b FROM TblBalance AS d INNER JOIN TblOProfile AS j
+    '      ON j.AID = d.OAID AND j.rKey = d.rKey WHERE d.rKey = '" & RegKey & "'  AND d.Type = 'SOutBankAmt'
+    '    AND d.OAID > 0  AND d.IDate = CONVERT(date, '" & serDate & "')" & st_d & ";"
+    '           GetCashSale(sq_, True)
+
+    '       Case "SRA" '"Sale Refund"
+    '           Dim Sq_ As String = "Select VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '"' and Type = 'SRA' and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '       Case "Expense§"
+    '           Dim qry As String = "Select Abt as VNo,SUM(OutAmt) as Amt, Sum(OutAmt_b) as Amt_b From TblBalance Where  rKey = '" + RegKey +
+    '       "' and Type = N'Expense§' and IDate = '" & serDate & "' and Title = N'" & DgvCB.CurrentRow.Cells(4).Value.ToString & "'  Group By Abt,rKey,Type"
+    '           GetCashSale(qry, True)
+
+    '       Case "VC§" ' "Variable Cost"
+    '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '         "' and Type = N'VC§' and IDate = '" & serDate & "'"
+    '           GetCashSale(Sq_, True)
+
+    '       Case "OutSyFixed" '"ပုံသေပိုင်အတွက် စရံပေး"
+    '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '   "' and Type = 'OutSyFixed'  and IDate = '" & serDate & "'"
+    '           GetCashSale(Sq_, True)
+
+    '       Case "OutFxAsst" '"ပုံသေပိုင်ဝယ်/ငှား(fixed assets)"
+    '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '   "' and Type = 'OutFxAsst' and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '       Case "PD§" '"ပိုင်ရှင်ယူငွေ"
+    '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '           "' and Type = N'PD§' and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '       Case "TrOut" '"လုပ်ငန်းတွင်းလွှဲငွေ (ထွက်)"
+    '           Dim Sq_ As String = "Select Title as VNo,OutAmt as Amt,OutAmt_b as Amt_b from TblBalance Where rKey = '" & RegKey &
+    '         "' and Type = 'TrOut' and IDate = '" & serDate & "'" & st
+    '           GetCashSale(Sq_, True)
+
+    '       Case "CAClosing"
+    '           If txtSDate.Value.Date = Today.Date Then
+    '               clickCloseAC()
+    '           Else
+    '               Dim Sq As String = "Select CashAccount  as VNo,OpAmt as  Amt,OpAmt_b as Amt_b from TblCA_OpeningDaily Where  rKey = '" & RegKey &
+    '           "' and IDate = '" & serDate & "'" & st
+    '               GetCashSale(Sq, True)
+    '           End If
+    '   End Select
+
     'Public Sub clickCloseAC()
     '    Try
     '        Me.Cursor = Cursors.WaitCursor

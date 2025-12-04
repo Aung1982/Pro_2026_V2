@@ -310,7 +310,7 @@ Partial Class UCReportAccount
         Me.cboGpType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboGpType.ForeColor = System.Drawing.Color.Black
         Me.cboGpType.FormattingEnabled = True
-        Me.cboGpType.Items.AddRange(New Object() {"Last Price", "Average", "FIFO"})
+        Me.cboGpType.Items.AddRange(New Object() {"Last Price", "Average", "FIFO", "LIFO"})
         Me.cboGpType.Location = New System.Drawing.Point(524, 10)
         Me.cboGpType.Name = "cboGpType"
         Me.cboGpType.Size = New System.Drawing.Size(98, 34)

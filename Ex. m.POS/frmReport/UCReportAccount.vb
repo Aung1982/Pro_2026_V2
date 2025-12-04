@@ -344,9 +344,23 @@ Public Class UCReportAccount
                         '    MsgBox("Select Month again!")
                         '    Exit Sub
                         'End If
+                        If CboSearch.Text = "" Then
+                            MsgBox("Select Month!")
+                            Exit Sub
+                        End If
 
                         If cboYear.Text = "" Then
-                            MsgBox("Select Year again!")
+                            MsgBox("Select Year!")
+                            Exit Sub
+                        End If
+
+                        If cboMonth.Text = "" Then
+                            MsgBox("Select Month!")
+                            Exit Sub
+                        End If
+
+                        If cboYearTo.Text = "" Then
+                            MsgBox("Select Year!")
                             Exit Sub
                         End If
                         Dim yr As Integer = ChangeNumber(cboYear.Text)

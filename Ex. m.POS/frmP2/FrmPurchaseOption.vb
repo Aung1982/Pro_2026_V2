@@ -70,6 +70,14 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+        If ChkPurByCury.Checked = True Then
+            ChkConsig.Checked = False
+            UC_P2.SelectedCurrency = Std_Currency
+            UCP2.lbl_CurySign.Text = Std_Currency
+        Else
+            UC_P2.SelectedCurrency = ""
+            UCP2.lbl_CurySign.Text = "Ks"
+        End If
         Me.Close()
     End Sub
 
