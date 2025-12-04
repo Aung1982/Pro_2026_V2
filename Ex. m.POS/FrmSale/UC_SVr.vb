@@ -1054,8 +1054,8 @@ Public Class UC_SVr
             Exit Sub
         End If
         'Dim dt As DataTable
-        Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd") ' dt1.Replace("/", "^")
-        Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd") ' dt2.Replace("/", "^")
+        Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
@@ -1295,7 +1295,9 @@ Public Class UC_SVr
                 Dim CID_ As Integer = Dgv_Refund.Rows(0).Cells(11).Value
                 If isCreditSale = 1 And CID_ <> 0 Then
                     If ExSq <> "" Then
-                        Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value.ToString("yyyy-MM-dd")
+                        'Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value.ToString("yyyy-MM-dd")
+                        Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(27).Value.ToString())
+                        Dim b_Date As String = dt.ToString("yyyy-MM-dd")
                         'b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
                         'Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseRefund3val/" & DbName & "/" & b_Date & "/" & b_VNo & "/" & CID_ & "/" & RegKey)
 

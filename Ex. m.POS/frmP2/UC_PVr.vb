@@ -686,8 +686,8 @@ Public Class UC_PVr
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
         'Dim dt As DataTable
-        Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd") ' dt1.Replace("/", "^")
-        Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd") 'dt2.Replace("/", "^")
+        Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
+        Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)

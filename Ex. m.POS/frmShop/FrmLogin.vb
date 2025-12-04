@@ -124,8 +124,8 @@ Public Class FrmLogin
             Exit Sub
         Else
             Dim GuidString As String = GetLocalMachineId()
-            Dim uname As String = txtUName.Text.Replace("/", "^")
-            Dim pwd As String = txtPwd.Text.Replace("/", "^")
+            Dim uname As String = txtUName.Text
+            Dim pwd As String = txtPwd.Text
             If pwd = "" Then
                 MsgBox("Invalid pwd!")
                 txtPwd.Focus()
@@ -133,10 +133,8 @@ Public Class FrmLogin
             End If
 
             Try
-
                 'Dim dt As System.Data.DataTable
                 'dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/getLogin_79_2/" & DbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark)
-
                 Dim jsonObject As New JObject()
                 jsonObject("rkey") = RegKey
                 jsonObject("uname") = uname

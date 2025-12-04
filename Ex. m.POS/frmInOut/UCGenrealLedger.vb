@@ -119,7 +119,7 @@ Public Class UCGenrealLedger
             cboDate.SelectedIndex = 0
             DgvRow.Rows.Clear()
             dt_.Rows.Clear()
-            Dim st = "All"
+            Dim st = ""
             If (cboStore.Text <> "") Then st = cboStore.Text
             'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getLedger_SP_dt/" & DbName & "/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
             'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး

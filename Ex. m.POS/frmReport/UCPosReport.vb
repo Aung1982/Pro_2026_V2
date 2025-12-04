@@ -1268,11 +1268,11 @@ Public Class UCPosReport
         Try
             Dim dt1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim dt2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
-            Dim Store As String = "All"
+            Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
-            Dim v_ As String = "All"
+            Dim v_ As String = ""
             If cboSearch.Text <> "" Then v_ = cboSearch.Text
-            Dim dotype As String = "All"
+            Dim dotype As String = ""
             If cboDoType.Text <> "" Then dotype = cboDoType.Text
             'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & DbName & "/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
 
@@ -1603,7 +1603,7 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
             'End If
-            Dim Store As String = "All"
+            Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
             'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_FocDisTax_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & Store & "/" & RegKey)
 
@@ -1673,7 +1673,7 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    st = cboStore.Text
             'End If
-            Dim Store As String = "All"
+            Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
             'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleBsetSelling_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & pPrice & "/" & Store & "/" & RegKey)
 
@@ -1763,9 +1763,9 @@ Public Class UCPosReport
             ''Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
             'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByVoucher")
 
-            Dim Store As String = "All"
-            If para = "" Then para = "All"
-            If vlue = "" Then vlue = "All"
+            Dim Store As String = ""
+            If para = "" Then para = ""
+            If vlue = "" Then vlue = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
             'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByVoucher_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
 
@@ -1862,7 +1862,7 @@ Public Class UCPosReport
             'If cboStore.Text <> "" Then
             '    Sq = cboStore.Text
             'End If
-            Dim Store As String = "All"
+            Dim Store As String = ""
 
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim dt As DataTable
@@ -1887,8 +1887,6 @@ Public Class UCPosReport
                 End If
 
             Else
-                If para = "" Then para = "All"
-                If vlue = "" Then vlue = "All"
                 Dgv_Sale2.Columns(5).HeaderText = "ကျသင့်ငွေ"
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByDate")
                 'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDate_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
@@ -1901,7 +1899,7 @@ Public Class UCPosReport
                 jsonObject("vlue") = vlue
                 jsonObject("Store") = Store
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByDate_dtt_2", jsonToSend)
+                Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByDate_dt_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -1996,9 +1994,7 @@ Public Class UCPosReport
 
     Public Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            Dim Store As String = "All"
-            If para = "" Then para = "All"
-            If vlue = "" Then vlue = "All"
+            Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
             'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByTotal_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
 
@@ -2121,9 +2117,9 @@ Public Class UCPosReport
             '    Sq = cboStore.Text
             'End If
 
-            Dim DelidoType As String = "All"
-            Dim DeliSearch As String = "All"
-            Dim Store As String = "All"
+            Dim DelidoType As String = ""
+            Dim DeliSearch As String = ""
+            Dim Store As String = ""
             If cboDeliSearch.Text <> "" Then DeliSearch = cboDeliSearch.Text
             If CboDeliDoType.Text <> "" Then DelidoType = CboDeliDoType.Text
             If cboStore.Text <> "" Then Store = cboStore.Text
@@ -2516,9 +2512,9 @@ Public Class UCPosReport
     Public Sub ReportStock()
         Try
             Dim p_ As String = ""
-            Dim v_ As String = "All"
+            Dim v_ As String = ""
             If cboSearch.Text <> "" Then v_ = cboSearch.Text
-            Dim Sq As String = "All"
+            Dim Sq As String = ""
             If cboStore.Text <> "" Then
                 Sq = cboStore.Text
             End If
@@ -2526,7 +2522,7 @@ Public Class UCPosReport
             If is_ImeiUsed = True Then Type = 1
             If is_ExpiredUsed = True Then Type = 2
 
-            Dim dotype As String = "All"
+            Dim dotype As String = ""
             If cboDoType.Text <> "" Then
                 dotype = cboDoType.Text
             End If
@@ -2795,10 +2791,10 @@ Public Class UCPosReport
         'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,VNo,Barcode,StockName,Catg,ROUND(Qty,5) + ' ' + UName as Qty,
         '        FrmStore,ToStore,Remark,(Qty * FifoPrice) as Total,FifoPrice From TblStockTranfer  Where rKey = '" & RegKey & "'" & Sq_Tran & getOtherFilter() &
         '        " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
-        Dim St As String = "All"
-        Dim Search As String = "All"
-        Dim DoType As String = "All"
-        Dim RptType As String = "All"
+        Dim St As String = ""
+        Dim Search As String = ""
+        Dim DoType As String = ""
+        Dim RptType As String = ""
 
         If cboStore.Text <> "" Then
             St = cboStore.Text
@@ -2899,10 +2895,10 @@ Public Class UCPosReport
             '    da = New SqlDataAdapter(Sq_, conn)
             '    da.Fill(ds, "E")
             '    dt = ds.Tables("E")
-            Dim St As String = "All"
-            Dim Search As String = "All"
-            Dim DoType As String = "All"
-            Dim RptType As String = "All"
+            Dim St As String = ""
+            Dim Search As String = ""
+            Dim DoType As String = ""
+            Dim RptType As String = ""
 
             If cboStore.Text <> "" Then
                 St = cboStore.Text
@@ -2981,22 +2977,22 @@ Public Class UCPosReport
     End Sub
     Private Sub getRefund(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
-        Dim St As String = "All"
-        Dim Search As String = "All"
-        Dim DoType As String = "All"
-        Dim RptType As String = "All"
+        Dim St As String = ""
+        Dim Search As String = ""
+        Dim DoType As String = ""
+        Dim RptType As String = ""
 
         If cboStore.Text <> "" Then
-            St = cboStore.Text.Replace("/", "^")
+            St = cboStore.Text
         End If
         If cboSearch.Text <> "" Then
-            Search = cboSearch.Text.Replace("/", "^")
+            Search = cboSearch.Text
         End If
         If cboDoType.Text <> "" Then
-            DoType = cboDoType.Text.Replace("/", "^")
+            DoType = cboDoType.Text
         End If
         If cboRptType.Text <> "" Then
-            RptType = cboRptType.Text.Replace("/", "^")
+            RptType = cboRptType.Text
         End If
         ' If cboStore.Text <> "" Then
         '     Sq = Sq & " and Store = N'" & cboStore.Text & "'"
@@ -3076,23 +3072,23 @@ Public Class UCPosReport
         'If cboStore.Text <> "" Then
         '    Sq = Sq & " and Store = N'" & cboStore.Text & "'"
         'End If
-        Dim St As String = "All"
-        Dim Search As String = "All"
-        Dim DoType As String = "All"
-        Dim RptType As String = "All"
-        Dim Curr As String = "All"
+        Dim St As String = ""
+        Dim Search As String = ""
+        Dim DoType As String = ""
+        Dim RptType As String = ""
+        Dim Curr As String = ""
 
         If cboStore.Text <> "" Then
-            St = cboStore.Text.Replace("/", "^")
+            St = cboStore.Text
         End If
         If cboSearch.Text <> "" Then
-            Search = cboSearch.Text.Replace("/", "^")
+            Search = cboSearch.Text
         End If
         If cboDoType.Text <> "" Then
-            DoType = cboDoType.Text.Replace("/", "^")
+            DoType = cboDoType.Text
         End If
         If cboRptType.Text <> "" Then
-            RptType = cboRptType.Text.Replace("/", "^")
+            RptType = cboRptType.Text
         End If
         If Std_Currency <> "" Then
             Curr = Std_Currency

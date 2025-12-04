@@ -252,8 +252,6 @@ Public Class UCStockBalance
     '      End Try
     '  End Sub
     Public Sub StockBalance()
-        'Dim dts As String = txtSDate.Text.Replace("/", "^")
-        'Dim dte As String = txtEDate.Text.Replace("/", "^")
         Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
 

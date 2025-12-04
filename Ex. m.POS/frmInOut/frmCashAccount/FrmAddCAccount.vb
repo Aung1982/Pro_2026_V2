@@ -118,21 +118,21 @@ Public Class FrmAddCAccount
 
     End Sub
 
+
+    '            Dim ds As New DataSet
+    '            ds = New DataSet()
+    '            Dim da As SqlDataAdapter
+    '            Dim Optmz As String = "SELECT S.Account,D.InAmt_b AS bAmt,D.AID AS AID,ISNULL(convert(varchar,IDate,103),'') AS IDate
+    'FROM TblCA_Account AS S OUTER APPLY (SELECT TOP (1) InAmt_b,AID,IDate  FROM TblBalance AS D   WHERE D.rKey = S.rKey 
+    '      AND D.bankName = S.Account AND D.Abt = N'Cash Account Opening' AND D.CashAccount = N'" & ca & "'  ORDER BY D.AID DESC) D
+    'WHERE S.rKey = '" & RegKey & "' AND S.isBank = 1  AND S.CA_AID = (SELECT TOP(1) AID FROM TblCashAccount    WHERE rKey = '" & RegKey & "' AND CashAccount = N'" & ca & "');"
+    '            da = New SqlDataAdapter(Optmz, conn)
+    '            da.Fill(ds, "A")
+    'Dim dt As DataTable
+    'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_BankAmount/" & DbName & "/" & RegKey & "/" & ca.Replace("/", "^"))
     Private Sub Find_BankAmount(ByVal ca As String)
         Try
             DgvRow.Rows.Clear()
-            '            Dim ds As New DataSet
-            '            ds = New DataSet()
-            '            Dim da As SqlDataAdapter
-            '            Dim Optmz As String = "SELECT S.Account,D.InAmt_b AS bAmt,D.AID AS AID,ISNULL(convert(varchar,IDate,103),'') AS IDate
-            'FROM TblCA_Account AS S OUTER APPLY (SELECT TOP (1) InAmt_b,AID,IDate  FROM TblBalance AS D   WHERE D.rKey = S.rKey 
-            '      AND D.bankName = S.Account AND D.Abt = N'Cash Account Opening' AND D.CashAccount = N'" & ca & "'  ORDER BY D.AID DESC) D
-            'WHERE S.rKey = '" & RegKey & "' AND S.isBank = 1  AND S.CA_AID = (SELECT TOP(1) AID FROM TblCashAccount    WHERE rKey = '" & RegKey & "' AND CashAccount = N'" & ca & "');"
-            '            da = New SqlDataAdapter(Optmz, conn)
-            '            da.Fill(ds, "A")
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_BankAmount/" & DbName & "/" & RegKey & "/" & ca.Replace("/", "^"))
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("ca") = ca

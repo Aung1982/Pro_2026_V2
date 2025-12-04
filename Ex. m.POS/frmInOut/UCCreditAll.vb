@@ -509,18 +509,18 @@ Public Class UCCreditAll
     '                    Dim Q As String = "(SELECT ISNULL(SUM(D1.OutAmt + D1.OutAmt_b),0)  - ISNULL(SUM(D1.InAmt + D1.InAmt_b),0) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Amt"
     '                    qy = "SELECT  CName AS SName,PhNo,Address,0 as OAmt,'' as Remark,0 as limitAmt,'' AS TwnDivi," & Q & " FROM    TblOProfile As S Where S.rKey = '" & RegKey & "'" & adding & ""
     '            End Select
+
+    'Dim dt As DataTable
+    'Dim da As SqlDataAdapter
+    'Dim ds As New DataSet
+    'da = New SqlDataAdapter(qy, conn)
+    'da.Fill(ds, "E")
+    'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllCust/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text.Replace("/", "^") & "/" &
+    'SrType & "/" & cboRptType.Text.Replace("/", "^") & "/" & RegKey)
     Public Sub LoadDgvAllCust() 'ByVal v1 As String, ByVal str As String)
         Try
-            Dim SrType As String = "All"
+            Dim SrType As String = ""
             If txtFindBySelect.Text <> "" Then SrType = txtFindBySelect.Text
-            'Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(qy, conn)
-            'da.Fill(ds, "E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllCust/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text.Replace("/", "^") & "/" &
-            'SrType & "/" & cboRptType.Text.Replace("/", "^") & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("isAllFilter") = isAllFilter
@@ -659,7 +659,7 @@ Public Class UCCreditAll
     '            dt = ds.Tables("E")
     Public Sub LoadDgvAllSup()
         Try
-            Dim FindBySelect As String = "All"
+            Dim FindBySelect As String = ""
             If txtFindBySelect.Text <> "" Then FindBySelect = txtFindBySelect.Text
             'Dim dt As DataTable
             'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllSup/" & DbName & "/" & isAllFilter &
