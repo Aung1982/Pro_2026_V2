@@ -201,8 +201,25 @@ Public Class FrmSupplierInList
                     End If
                     Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
                     Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
-                    .txtOAmt.Text = Tp(Amt_)
-                    .txtOAmtF.Text = Tp(Amt_f)
+                    '.txtOAmt.Text = Tp(Amt_)
+                    '.txtOAmtF.Text = Tp(Amt_f)
+                    If Amt_ > 0 Then
+                        .txtOYaAmt.Text = 0
+                        .txtOAmt.Text = Amt_
+                    Else
+                        .txtOYaAmt.Text = (-1) * Amt_
+                        .txtOAmt.Text = 0
+                    End If
+
+                    'Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
+                    If Amt_ > 0 Then
+                        .txtOYaAmtF.Text = 0
+                        .txtOAmtF.Text = Amt_
+                    Else
+                        .txtOYaAmtF.Text = (-1) * Amt_
+                        .txtOAmtF.Text = 0
+                    End If
+
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
 
@@ -233,7 +250,7 @@ Public Class FrmSupplierInList
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        SendNoti("", "Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
                         DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)
@@ -294,13 +311,11 @@ Public Class FrmSupplierInList
 
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        frmSupplierSub.txtOAmt.Visible = True
-        frmSupplierSub.Label4.Visible = True
+        frmSupplierSub.txtOYaAmt.Enabled = True
+        frmSupplierSub.txtOYaAmtF.Enabled = True
 
-        frmSupplierSub.txtOAmtF.Visible = True
-        frmSupplierSub.Label5.Visible = True
-
-        frmSupplierSub.ChkConsig.Enabled = True
+        frmSupplierSub.txtOAmt.Enabled = True
+        frmSupplierSub.txtOAmtF.Enabled = True
         frmSupplierSub.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID

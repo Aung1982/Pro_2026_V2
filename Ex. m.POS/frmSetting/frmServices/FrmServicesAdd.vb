@@ -43,7 +43,7 @@ Public Class FrmServicesAdd
                 M_Lite = responseDictnew("sqlite").ToString
 
                 If M_Lite <> "" Then
-                    CreateTBL_Off(M_Lite)
+                    CreateTBL_Off(M_Lite.Replace("«", ";"))
                     SendNoti("", M_Lite)
                 End If
                 txtName.Text = ""

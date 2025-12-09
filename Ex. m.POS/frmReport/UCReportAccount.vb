@@ -139,6 +139,7 @@ Public Class UCReportAccount
         DesignDGV(DgvPL)
         DesignDGV(DgvBS)
         DesignDGV(DgvCF)
+        DesignDGV(Details)
 
         Dgv_Tri = Me.DgvTri
         Dgv_PL = Me.DgvPL
@@ -152,6 +153,96 @@ Public Class UCReportAccount
         MenuStrip1.Items.Add("Outflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewOut))
         MenuStrip1.Hide()
     End Sub
+    Private Sub DgvBS_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvBS.CellContentClick
+        Try
+            Dim senderGrid = DirectCast(sender, DataGridView)
+            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+            e.RowIndex >= 0 Then
+                'Dim chk As String = Dgv_PL.CurrentRow.Cells(2).Value.ToString
+                Dim click_L As String = DgvBS.CurrentRow.Cells(4).Value
+                Dim click_R As String = DgvBS.CurrentRow.Cells(5).Value
+                If e.ColumnIndex = 0 Or e.ColumnIndex = 1 Then
+                    If click_L <> "" Then
+                        If isTitle(click_L) Then
+                            DetailClick_BS(click_L)
+                            Details.Columns(0).HeaderText = DgvBS.CurrentRow.Cells(0).Value.ToString
+                        Else
+                            MsgBox("ဒီ ခေါင်းစဉ်အား အသေးစိတ်ကြည့်မရပါ။")
+                        End If
+                    End If
+                    ElseIf e.ColumnIndex = 2 Or e.ColumnIndex = 3 Then
+                    If click_R <> "" Then
+                        If isTitle(click_R) Then
+                            DetailClick_BS(click_R)
+                            Details.Columns(0).HeaderText = DgvBS.CurrentRow.Cells(2).Value.ToString
+                        Else
+                            MsgBox("ဒီ ခေါင်းစဉ်အား အသေးစိတ်ကြည့်မရပါ။")
+                        End If
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+            MsgBox("error: " & ex.Message)
+        End Try
+    End Sub
+    Private Function isTitle(ByVal t As String) As Boolean
+        Select Case t
+            Case "AccReceive"
+                Return True
+            Case "CInYaYanShiYa"
+                Return True
+            Case "Capital"
+                Return True
+            Case "AccountsPayable"
+                Return True
+            Case "Prepaid_Received"
+                Return True
+            Case "Long_term_Loan"
+                Return True
+            Case "Hire_Purchase"
+                Return True
+
+        End Select
+        Return False
+    End Function
+    Private Sub DetailClick_BS(ByVal title As String)
+        DgvDetails.DataSource = Nothing
+
+        Try
+            Me.Cursor = Cursors.WaitCursor
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("title") = title
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/DetailClick_BS", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
+            With Details
+                .DataSource = Nothing
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 2
+                    .Columns(0).DataPropertyName = "Description"
+                    .Columns(1).DataPropertyName = "Amt_m"
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                End If
+            End With
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
             Dgv_CF.Columns(1).DefaultCellStyle.Format = "N2"
@@ -988,20 +1079,20 @@ Public Class UCReportAccount
         Me.Cursor = Cursors.WaitCursor
         'Try
         dt_right.Rows.Clear()
-            dt_left.Rows.Clear()
-            Dgv_BS.Rows.Clear()
-            'Dim dt As DataTable = sp_BalanceSheetGet_dt()
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/BalanceSheetGet_dt/" & DbName & "/" & RegKey)
-            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                For i As Integer = 0 To dt.Rows().Count - 1
-                    With dt.Rows(i)
-                        If .Item("isLeft") = 0 Then
-                            dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_p")), .Item("Type"), .Item("ft")})
-                        ElseIf .Item("isLeft") = 1 Then
-                            dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_m")), .Item("Type"), .Item("ft")})
-                        End If
-                    End With
-                Next
+        dt_left.Rows.Clear()
+        Dgv_BS.Rows.Clear()
+        'Dim dt As DataTable = sp_BalanceSheetGet_dt()
+        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/BalanceSheetGet_dt/" & DbName & "/" & RegKey)
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            For i As Integer = 0 To dt.Rows().Count - 1
+                With dt.Rows(i)
+                    If .Item("isLeft") = 0 Then
+                        dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_p")), .Item("Type"), .Item("ft")})
+                    ElseIf .Item("isLeft") = 1 Then
+                        dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_m")), .Item("Type"), .Item("ft")})
+                    End If
+                End With
+            Next
                 LoadAll_BS()
                 Rpt_Print_Label = "Balance Sheet"
                 Rpt_Print_Dgv = Dgv_BS

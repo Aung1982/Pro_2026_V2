@@ -545,7 +545,7 @@ Public Class UCCreditAll
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 12
+                    .ColumnCount = 14
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "SName"
                     .Columns(2).DataPropertyName = "PhNo"
@@ -554,20 +554,29 @@ Public Class UCCreditAll
                     .Columns(5).DataPropertyName = "limitAmt"
                     .Columns(6).DataPropertyName = "OAmt"
                     .Columns(7).DataPropertyName = "OAmt_Pay"
-                    .Columns(8).DataPropertyName = "Amt_Ya"
-                    .Columns(9).DataPropertyName = "Amt_Pay"
-                    .Columns(10).DataPropertyName = "AID"
-                    .Columns(11).DataPropertyName = "Remark"
+
+                    .Columns(8).DataPropertyName = "OAmt_2"
+                    .Columns(9).DataPropertyName = "OAmt_Pay_2"
+
+                    .Columns(10).DataPropertyName = "Amt_Ya"
+                    .Columns(11).DataPropertyName = "Amt_Pay"
+                    .Columns(12).DataPropertyName = "AID"
+                    .Columns(13).DataPropertyName = "Remark"
                     Dim R As DataRow = dt.NewRow
                     Dim r0 As Double = dt.Compute("SUM(Amt_Ya)", "")
                     Dim r1 As Double = dt.Compute("SUM(OAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OAmt_Pay)", "")
                     Dim r3 As Double = dt.Compute("SUM(Amt_Pay)", "")
+                    Dim r4 As Double = dt.Compute("SUM(OAmt_2)", "")
+                    Dim r5 As Double = dt.Compute("SUM(OAmt_Pay_2)", "")
+
                     R("Address") = "Total"
                     R("Amt_Ya") = r0
                     R("OAmt") = r1
                     R("OAmt_Pay") = r2
                     R("Amt_Pay") = r3
+                    R("OAmt_2") = r4
+                    R("OAmt_Pay_2") = r5
                     dt.Rows.Add(R)
                     .DataSource = dt ' ds.Tables("E")
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
@@ -583,10 +592,14 @@ Public Class UCCreditAll
 
                             .Columns(6).Visible = True
                             .Columns(7).Visible = True
-                            .Columns(8).Visible = True
-                            .Columns(9).Visible = True
 
+                            .Columns(8).Visible = False
+                            .Columns(9).Visible = False
+
+                            .Columns(10).Visible = True
                             .Columns(11).Visible = True
+
+                            .Columns(13).Visible = True
                         Case "Delivery"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
@@ -594,7 +607,10 @@ Public Class UCCreditAll
                             .Columns(6).Visible = False
                             .Columns(7).Visible = False
 
-                            .Columns(11).Visible = False
+                            .Columns(8).Visible = False
+                            .Columns(9).Visible = False
+
+                            .Columns(13).Visible = False
                         Case "Other"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
@@ -603,6 +619,9 @@ Public Class UCCreditAll
                             .Columns(7).Visible = True
                             .Columns(8).Visible = True
                             .Columns(9).Visible = True
+
+                            .Columns(10).Visible = True
+                            .Columns(11).Visible = True
 
                             .Columns(11).Visible = False
                     End Select

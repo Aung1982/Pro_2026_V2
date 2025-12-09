@@ -228,7 +228,7 @@ Public Class FrmRegisterBCode
                "FSu4Price2,FSu4Price3,SubCatg,BrdnName,SrtSName,isConsign) values ('" & bCode & "','" & SName &
                 "','" & SCatg & "','0','0','" & LoginStore & "','" & UName & "','" & Cur & "','" &
                  sUName & "','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'," &
-               "'0','0','0','0','0','0','" & SubCatg & "','" & BrdnName & "','" & MMWords(SName) & "','0');"
+               "'0','0','0','0','0','0','" & SubCatg & "','" & BrdnName & "','" & MMWords(SName) & "','0')«"
                 If GetID_to_String_off("Select Barcode From TblStock  WHERE UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')") = "" Then
                     SqLite_Sq = SqLite_Sq & StQry_Syn
                 End If
@@ -250,7 +250,7 @@ Public Class FrmRegisterBCode
                 If responseDictnew("std") = 0 Then
                     If SqLite_Sq <> "" Then
                         CreateTBL_Off(SqLite_Sq)
-                        SendNoti("", SqLite_Sq)
+                        SendNoti("", SqLite_Sq) 'ဒီနေရာပြန်စည်စားရန်
                     End If
                     'New 
 

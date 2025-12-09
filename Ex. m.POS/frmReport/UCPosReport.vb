@@ -533,17 +533,17 @@ Public Class UCPosReport
         cboRptType.SelectedIndex = 0
         Dgv_Stock.Columns(37).Visible = is_ImeiUsed
         Dgv_Stock.Columns(38).Visible = is_ExpiredUsed
-        If is_ExpiredUsed Then
-            Dgv_Sale.Columns(10).HeaderText = "Expired Date"
-        End If
-        If is_ImeiUsed Then
-            Dgv_Sale.Columns(10).HeaderText = "IMEI"
-        End If
-        If is_ExpiredUsed = False And is_ImeiUsed = False Then
-            Dgv_Sale.Columns(10).Visible = False
-        Else
-            Dgv_Sale.Columns(10).Visible = True
-        End If
+        'If is_ExpiredUsed Then
+        '    Dgv_Sale.Columns(10).HeaderText = "Expired Date"
+        'End If
+        'If is_ImeiUsed Then
+        '    Dgv_Sale.Columns(10).HeaderText = "IMEI"
+        'End If
+        'If is_ExpiredUsed = False And is_ImeiUsed = False Then
+        '    Dgv_Sale.Columns(10).Visible = False
+        'Else
+        '    Dgv_Sale.Columns(10).Visible = True
+        'End If
         CtrlAdd()
         'DgvMoney()
         dgv_fmt()
@@ -1564,14 +1564,15 @@ Public Class UCPosReport
                     .Columns(8).DataPropertyName = "Price"
                     .Columns(9).DataPropertyName = "Total"
                     .Columns(10).DataPropertyName = "ExpDate"
-                    .Columns(11).DataPropertyName = "SaleType"
+                    .Columns(11).DataPropertyName = "IMEI"
                     .Columns(12).DataPropertyName = "Store"
                     .Columns(13).DataPropertyName = "CName"
                     .Columns(14).DataPropertyName = "Counter"
                     .Columns(15).DataPropertyName = "Cashier"
                     .Columns(16).DataPropertyName = "Staff"
                     'Refund Amount တွေ ဖေါ်ပြပေးရန်လို
-                    .Columns(11).Visible = is_ExpiredUsed
+                    .Columns(10).Visible = is_ExpiredUsed
+                    .Columns(11).Visible = is_ImeiUsed
                     Dim R As DataRow = dt.NewRow
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim fo As Double = dt.Compute("SUM(FOC)", "")

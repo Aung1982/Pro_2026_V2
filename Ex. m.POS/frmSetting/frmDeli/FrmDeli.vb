@@ -92,7 +92,7 @@ Public Class FrmDeli
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value.ToString & "';")
-                        SendNoti("", "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value.ToString & "';")
+                        SendNoti("", "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value.ToString & "'«")
                         DgvMen.Rows.Remove(DgvMen.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)

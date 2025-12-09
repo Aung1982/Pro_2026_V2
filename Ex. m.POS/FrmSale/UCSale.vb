@@ -1431,9 +1431,12 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             With SDgv.Rows(j)
                 Prt_Vr_DGV_2.Rows.Add()
                 Prt_Vr_DGV_2.Rows(j).Cells(0).Value = j + 1
+                Dim imei_ As String = ""
+                '          New DataColumn("ExpDate", GetType(String)),
+                If (is_ImeiUsed = True And dt_Src.Rows(j).Item("ExpDate").ToString <> "") Then imei_ = " @(" & dt_Src.Rows(j).Item("ExpDate").ToString & ")"
                 Dim foc As String = ""
                 If dt_Src.Rows(j).Item("isFOC") = 1 Then foc = " #(FOC)"
-                Prt_Vr_DGV_2.Rows(j).Cells(1).Value = dt_Src.Rows(j).Item("StockName").ToString & foc
+                Prt_Vr_DGV_2.Rows(j).Cells(1).Value = dt_Src.Rows(j).Item("StockName").ToString & imei_ & foc
                 Prt_Vr_DGV_2.Rows(j).Cells(2).Value = dt_Src.Rows(j).Item("dQty")
                 Prt_Vr_DGV_2.Rows(j).Cells(3).Value = Tp(dt_Src.Rows(j).Item("DpyPrice"))
                 Dim DRate As Double = 0
@@ -2597,18 +2600,18 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 If SrvStd = True Then
                     LoadSrvName()
                 End If
-                If SaleType = 1 Then
-                    Dim ChkInt As String = ChkLoginUserStd()
-                    If ChkInt <> "" Then
-                        If ChkInt = "Internet connection မရပါ။" Then
-                            MsgBox(ChkInt)
-                            Exit Sub
-                        Else
-                            MsgBox(ChkInt)
-                            End
-                        End If
-                    End If
-                End If
+                'If SaleType = 1 Then
+                '    Dim ChkInt As String = ChkLoginUserStd()
+                '    If ChkInt <> "" Then
+                '        If ChkInt = "Internet connection မရပါ။" Then
+                '            MsgBox(ChkInt)
+                '            Exit Sub
+                '        Else
+                '            MsgBox(ChkInt)
+                '            End
+                '        End If
+                '    End If
+                'End If
             Else
                 MsgBox("Sale not complete!")
             End If

@@ -31,6 +31,17 @@ Public Class FrmOtherUserAdd
                 OpnAmt = PayAmt
             End If
 
+            '****************************************
+            Dim OpnAmt_2 As Double = 0
+            Dim YaAmt_2 As Double = ChangeNumber(txtYaAmt_2.Text)
+            Dim PayAmt_2 As Double = ChangeNumber(txtPayAmt_2.Text)
+
+            If YaAmt_2 > 0 Then
+                OpnAmt_2 = -1 * YaAmt_2
+            ElseIf PayAmt_2 > 0 Then
+                OpnAmt_2 = PayAmt_2
+            End If
+            '***************************************
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("AID") = AID.Text
             jsonObjectnew("txtName") = txtName.Text
@@ -41,6 +52,8 @@ Public Class FrmOtherUserAdd
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("OpnAmt") = OpnAmt.ToString
+            jsonObjectnew("OpnAmt_2") = OpnAmt_2.ToString
+            '            double OpnAmt_2 = Double.Parse(data.GetProperty("OpnAmt_2").GetString());
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Other_UserAdd", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
@@ -135,7 +148,6 @@ Public Class FrmOtherUserAdd
     '           txtClrs()
     '           Me.Close()
     '       End If
-
 
     Private Sub FrmAddCustomer_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
 

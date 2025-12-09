@@ -6,10 +6,12 @@ Public Class frmSupplierSub
         txtAddress.Text = ""
         txtName.Text = ""
         txtOAmt.Text = ""
+        txtOYaAmt.Text = ""
         txtPhNo.Text = ""
         cboDivision.Text = ""
         cboTown.Text = ""
         txtOAmtF.Text = ""
+        txtOYaAmtF.Text = ""
         AID.Text = ""
         txtRemark.Text = ""
         txtOrgName.Text = ""
@@ -29,8 +31,26 @@ Public Class frmSupplierSub
             isConsig = 1
         End If
         If txtName.Text <> "" Then
-            Dim PAmt As Double = ChangeNumber(txtOAmt.Text)
-            Dim YAmt As Double = ChangeNumber(txtOAmtF.Text)
+            Dim OpPayAmt As Double = ChangeNumber(txtOAmt.Text)
+            Dim OpPayAmt_f As Double = ChangeNumber(txtOAmtF.Text)
+
+            Dim OpYaAmt As Double = ChangeNumber(txtOYaAmt.Text)
+            Dim OpYaAmt_f As Double = ChangeNumber(txtOYaAmtF.Text)
+
+            Dim SvAmt As Double = 0
+            If OpPayAmt > 0 Then
+                SvAmt = OpPayAmt
+            Else
+                SvAmt = -1 * OpYaAmt
+            End If
+
+            Dim SvAmtF As Double = 0
+            If OpPayAmt_f > 0 Then
+                SvAmtF = OpPayAmt_f
+            Else
+                SvAmtF = -1 * OpYaAmt_f
+            End If
+
             Dim M_ As String = ""
             Dim sqLiteUpdate As String = ""
 
@@ -46,8 +66,8 @@ Public Class frmSupplierSub
             jsonObjectnew("txtTown") = cboTown.Text
             jsonObjectnew("txtRemark") = txtRemark.Text
             jsonObjectnew("isConsig") = isConsig.ToString
-            jsonObjectnew("PAmt") = PAmt.ToString
-            jsonObjectnew("YAmt") = YAmt.ToString
+            jsonObjectnew("PAmt") = SvAmt.ToString
+            jsonObjectnew("YAmt") = SvAmtF.ToString
             jsonObjectnew("cboDivision") = cboDivision.Text
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Add_SupplierSub", jsonToSendnew)
@@ -65,7 +85,7 @@ Public Class frmSupplierSub
                         'End If
                     Else
                         If sqLiteUpdate <> "" Then
-                            CreateTBL_Off(sqLiteUpdate)
+                            CreateTBL_Off(sqLiteUpdate.Replace("«", ";"))
                             SendNoti("", sqLiteUpdate)
                         End If
                     End If
@@ -156,59 +176,62 @@ Public Class frmSupplierSub
         txtName.Enabled = True
         txtName.Focus()
         lblCurSymbol.Text = Std_Currency
+        lblCurSymbol2.Text = Std_Currency
 
         If is_Consigment = True And Std_Currency <> "" Then
-            ChkConsig.Location = New Point(136, 313)
+            'ChkConsig.Location = New Point(136, 313)
 
-            Me.Height = 436
-            GroupBox1.Height = 349
-            Button1.Location = New Point(267, 360)
+            'Me.Height = 436
+            'GroupBox1.Height = 349
+            'Button1.Location = New Point(267, 360)
             ChkConsig.Visible = True
 
             lblCurSymbol.Visible = True
-            txtOAmtF.Visible = True
+            lblCurSymbol2.Visible = True
+            'txtOAmtF.Visible = True
+            txtOYaAmtF.Visible = True
             Label5.Visible = True
 
         ElseIf is_Consigment = False And Std_Currency <> "" Then
             ChkConsig.Visible = False
 
             lblCurSymbol.Visible = True
+            lblCurSymbol2.Visible = True
             txtOAmtF.Visible = True
-            Label5.Visible = True
+            txtOYaAmtF.Visible = True
+            'Label5.Visible = True
 
-            Me.Height = 400
-            GroupBox1.Height = 312
-            Button1.Location = New Point(267, 324)
+            'Me.Height = 400
+            'GroupBox1.Height = 312
+            'Button1.Location = New Point(267, 324)
 
         ElseIf is_Consigment = True And Std_Currency = "" Then
             ChkConsig.Visible = True
-            ChkConsig.Location = New Point(136, 276)
+            'ChkConsig.Location = New Point(136, 276)
 
             lblCurSymbol.Visible = False
+            lblCurSymbol2.Visible = False
             txtOAmtF.Visible = False
-            Label5.Visible = False
+            txtOYaAmtF.Visible = False
+            'Label5.Visible = False
 
-            Me.Height = 400
-            GroupBox1.Height = 312
-            Button1.Location = New Point(267, 324)
+            'Me.Height = 400
+            'GroupBox1.Height = 312
+            'Button1.Location = New Point(267, 324)
 
         ElseIf is_Consigment = False And Std_Currency = "" Then
             ChkConsig.Visible = False
 
             lblCurSymbol.Visible = False
+            lblCurSymbol2.Visible = False
             txtOAmtF.Visible = False
-            Label5.Visible = False
+            txtOYaAmtF.Visible = False
+            'Label5.Visible = False
 
-            Me.Height = 362
-            GroupBox1.Height = 276
-            Button1.Location = New Point(267, 288)
+            'Me.Height = 362
+            'GroupBox1.Height = 276
+            'Button1.Location = New Point(267, 288)
         End If
-
-        'If AID.Text = "" Then
-        '    New_Old = 1
-        'Else
-        '    New_Old = 0
-        'End If
     End Sub
 
     Private Sub FrmAddSupplier_Closed(sender As Object, e As EventArgs) Handles Me.Closed
@@ -224,7 +247,4 @@ Public Class frmSupplierSub
         End Try
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-
-    End Sub
 End Class

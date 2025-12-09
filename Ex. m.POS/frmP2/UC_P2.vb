@@ -1831,16 +1831,16 @@ Public Class UC_P2
                     ConsigID = 0
                     CustName = ""
                     lbl_CustomerName.Text = ""
-                    Dim ChkInt As String = ChkLoginUserStd()
-                    If ChkInt <> "" Then
-                        If ChkInt = "Internet connection မရပါ။" Then
-                            MsgBox(ChkInt)
-                            Exit Sub
-                        Else
-                            MsgBox(ChkInt)
-                            End
-                        End If
-                    End If
+                    'Dim ChkInt As String = ChkLoginUserStd()
+                    'If ChkInt <> "" Then
+                    '    If ChkInt = "Internet connection မရပါ။" Then
+                    '        MsgBox(ChkInt)
+                    '        Exit Sub
+                    '    Else
+                    '        MsgBox(ChkInt)
+                    '        End
+                    '    End If
+                    'End If
                 End If
                 Btn_New.BackgroundImage = My.Resources.add_customer
                 MsgBox(responseDictnew("message").ToString())

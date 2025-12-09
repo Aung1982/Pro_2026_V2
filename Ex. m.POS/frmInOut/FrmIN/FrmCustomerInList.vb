@@ -124,11 +124,6 @@ Public Class FrmCustomerInList
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'LoadCustomer("")
-
-        'txtSCName.Text = ""
-        'cboSearchType.SelectedIndex = 0
-
         LoadTextFiles()
         LoadCustomer("")
 
@@ -240,7 +235,7 @@ Public Class FrmCustomerInList
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If

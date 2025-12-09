@@ -552,10 +552,10 @@ Public Class UCShop
             MsgBox(lan_InvOffUsed)
             Exit Sub
         End If
-        If ChkLoginUserStd() <> "" Then
-            MsgBox(RegAcNo & lan_UsedOthCom)
-            Exit Sub
-        End If
+        'If ChkLoginUserStd() <> "" Then
+        '    MsgBox(RegAcNo & lan_UsedOthCom)
+        '    Exit Sub
+        'End If
 
         If LoginStore = "" Then
             MessageBox.Show(lan_PressLogin, "Must Do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -617,11 +617,11 @@ Public Class UCShop
             MsgBox(lan_InvOffUsed)
             Exit Sub
         End If
-        Dim ChkInt As String = ChkLoginUserStd()
-        If ChkInt <> "" Then
-            MsgBox(ChkInt)
-            End
-        End If
+        'Dim ChkInt As String = ChkLoginUserStd()
+        'If ChkInt <> "" Then
+        '    MsgBox(ChkInt)
+        '    End
+        'End If
         If LoginStore = "" Then
             MessageBox.Show(lan_PressLogin, "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub

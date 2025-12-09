@@ -178,10 +178,27 @@ Public Class FrmAddSupplierList
                     Else
                         frmSupplierSub.ChkConsig.Checked = True
                     End If
+
                     Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+                    '.txtOAmt.Text = Tp(Amt_)
+                    If Amt_ > 0 Then
+                        .txtOYaAmt.Text = 0
+                        .txtOAmt.Text = Amt_
+                    Else
+                        .txtOYaAmt.Text = (-1) * Amt_
+                        .txtOAmt.Text = 0
+                    End If
+
                     Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
-                    .txtOAmt.Text = Tp(Amt_)
-                    .txtOAmtF.Text = Tp(Amt_f)
+                    If Amt_ > 0 Then
+                        .txtOYaAmtF.Text = 0
+                        .txtOAmtF.Text = Amt_
+                    Else
+                        .txtOYaAmtF.Text = (-1) * Amt_
+                        .txtOAmtF.Text = 0
+                    End If
+
+                    '.txtOAmtF.Text = Tp(Amt_f)
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
 
@@ -212,7 +229,7 @@ Public Class FrmAddSupplierList
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        SendNoti("", "Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
                         DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)
@@ -275,11 +292,11 @@ Public Class FrmAddSupplierList
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        frmSupplierSub.txtOAmt.Visible = False
-        frmSupplierSub.Label4.Visible = False
+        frmSupplierSub.txtOYaAmt.Enabled = False
+        frmSupplierSub.txtOYaAmtF.Enabled = False
 
-        frmSupplierSub.txtOAmtF.Visible = False
-        frmSupplierSub.Label5.Visible = False
+        frmSupplierSub.txtOAmt.Enabled = False
+        frmSupplierSub.txtOAmtF.Enabled = False
 
         frmSupplierSub.ChkConsig.Enabled = True
         frmSupplierSub.ShowDialog()

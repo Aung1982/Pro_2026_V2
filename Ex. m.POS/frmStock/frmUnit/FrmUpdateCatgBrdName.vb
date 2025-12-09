@@ -36,8 +36,8 @@ Public Class FrmUpdateCatgBrdName
                 '  "Update TblStockTranfer Set Catg = N'" & txtName.Text & "' Where Catg = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';"
 
                 Std = GetID_to_String_off("SELECT AID FROM TblCatg  WHERE Catg = '" & txtOName.Text & "' LIMIT 1")
-                Sq_Lite = "Update TblCatg Set Catg = '" & txtName.Text & "' Where AID = '" & Std & "';" &
-             "Update TblStock Set Catg = '" & txtName.Text & "' Where Catg = '" & txtOName.Text & "';"
+                Sq_Lite = "Update TblCatg Set Catg = '" & txtName.Text & "' Where AID = '" & Std & "'«" &
+             "Update TblStock Set Catg = '" & txtName.Text & "' Where Catg = '" & txtOName.Text & "'«"
 
                 'b = "Select DISTINCT Catg as dta From TblStock Where Catg <>'' and Catg IS NOT NULL"
 
@@ -49,7 +49,7 @@ Public Class FrmUpdateCatgBrdName
                 '  "Update TblStockTranfer Set SubCatg = N'" & txtName.Text & "' Where SubCatg = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';"
 
                 Std = GetID_to_String_off("SELECT AID FROM TblSubCatg  WHERE SubCatg = '" & txtOName.Text & "' LIMIT 1")
-                Sq_Lite = "Update TblSubCatg Set SubCatg = '" & txtName.Text & "' Where AID = '" & Std & "';"
+                Sq_Lite = "Update TblSubCatg Set SubCatg = '" & txtName.Text & "' Where AID = '" & Std & "'«"
              '"Update TblSubCatg Set SubCatg = '" & txtName.Text & "' Where Catg = '" & txtOName.Text & "';"
 
                 'b = "Select DISTINCT SubCatg as dta From TblStock Where SubCatg <>'' and SubCatg IS NOT NULL"
@@ -62,7 +62,7 @@ Public Class FrmUpdateCatgBrdName
                 '"Update TblStockTranfer Set BrdnName = N'" & txtName.Text & "' Where BrdnName = N'" & txtOName.Text & "' and rKey = '" & RegKey & "';"
 
                 Std = GetID_to_String_off("SELECT AID FROM TblBrdnName  WHERE BrdnName = '" & txtOName.Text & "' LIMIT 1")
-                Sq_Lite = "Update TblBrdnName Set BrdnName = '" & txtName.Text & "' Where AID = '" & Std & "';"
+                Sq_Lite = "Update TblBrdnName Set BrdnName = '" & txtName.Text & "' Where AID = '" & Std & "'«"
                 '"Update TblBrdnName Set BrdnName = '" & txtName.Text & "' Where Catg = '" & txtOName.Text & "';"
                 'b = "Select DISTINCT BrdnName as dta From TblStock Where BrdnName <>'' and BrdnName IS NOT NULL"
 
@@ -80,12 +80,11 @@ Public Class FrmUpdateCatgBrdName
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 If Sq_Lite <> "" Then
-                    CreateTBL_Off(Sq_Lite)
+                    CreateTBL_Off(Sq_Lite.Replace("«", ";"))
                     SendNoti("", Sq_Lite)
                 End If
                 txtName.Text = ""
                 FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)
-
                 txtOName.Text = ""
                 Me.Close()
             End If

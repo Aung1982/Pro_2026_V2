@@ -2,6 +2,7 @@
 Imports System.Text.RegularExpressions
 Imports System.Windows.Input
 Imports Microsoft.AspNetCore.SignalR.Client
+Imports Newtonsoft.Json.Linq
 
 Module Mod_Noti
     Public connNoti As HubConnection
@@ -38,7 +39,7 @@ Module Mod_Noti
     Public Sub RcvMsgAction(ByVal Title As String, ByVal msg As String)
         Select Case Title
             Case ""
-                If msg <> "" Then CreateTBL_OffNonRtn(msg) 'Android တွင် သတိထားရန်  String[] queries = qry.split(";");
+                If msg <> "" Then CreateTBL_OffNonRtn(msg.Replace("«", ";")) 'Android တွင် သတိထားရန်  String[] queries = qry.split(";");
             '    For (String query : queries) {
             '    db.execSQL(query);
             '} 
@@ -56,7 +57,7 @@ Module Mod_Noti
                 Get_StaffName()
             Case "Store"
                 If msg <> "" Then
-                    CreateTBL_OffNonRtn(msg)
+                    CreateTBL_OffNonRtn(msg.Replace("«", ";"))
                     AllStoreLoad()
                 End If
             Case "Currency"
@@ -64,6 +65,22 @@ Module Mod_Noti
                 Currency_Rate = c(0)
                 Currency_AID = c(1)
                 UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+            Case "UserLogin"
+                Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("RegAcNo") = RegAcNo
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim api As ApiResult = PostJsonToApi_DT("Global/ChkLoginUserStd_2", jsonToSend)
+                If api.Success Then
+                    Std = api.val_1
+                End If
+                If GetLocalMachineId() <> Std Then
+                    If Std <> "error" Then
+                        MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
+                        End
+                    End If
+                End If
         End Select
     End Sub
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)

@@ -54,16 +54,16 @@ Public Class FrmDeshboard
             Exit Sub
         End If
 
-        Dim ChkInt As String = ChkLoginUserStd()
-        If ChkInt <> "" Then
-            If ChkInt = "Internet connection မရပါ။" Then
-                MsgBox(ChkInt)
-                Exit Sub
-            Else
-                MsgBox(ChkInt)
-                End
-            End If
-        End If
+        'Dim ChkInt As String = ChkLoginUserStd()
+        'If ChkInt <> "" Then
+        '    If ChkInt = "Internet connection မရပါ။" Then
+        '        MsgBox(ChkInt)
+        '        Exit Sub
+        '    Else
+        '        MsgBox(ChkInt)
+        '        End
+        '    End If
+        'End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -97,16 +97,18 @@ Public Class FrmDeshboard
             '            Exit Sub
             '    End Select
             'End If
-            Dim ChkInt As String = ChkLoginUserStd()
-            If ChkInt <> "" Then
-                If ChkInt = "Internet connection မရပါ။" Then
-                    MsgBox(ChkInt)
-                    Exit Sub
-                Else
-                    MsgBox(ChkInt)
-                    End
-                End If
-            End If
+
+
+            'Dim ChkInt As String = ChkLoginUserStd()
+            'If ChkInt <> "" Then
+            '    If ChkInt = "Internet connection မရပါ။" Then
+            '        MsgBox(ChkInt)
+            '        Exit Sub
+            '    Else
+            '        MsgBox(ChkInt)
+            '        End
+            '    End If
+            'End If
         End If
 
         If ChkData_Purchase() = False Then Exit Sub
@@ -355,9 +357,7 @@ Public Class FrmDeshboard
                 End If
             End If
         End If
-
         Await InitSignalR()
-
         Me.Cursor = Cursors.Arrow
     End Sub
 
@@ -373,16 +373,16 @@ Public Class FrmDeshboard
         End If
 
 
-        Dim ChkInt As String = ChkLoginUserStd()
-        If ChkInt <> "" Then
-            If ChkInt = "Internet connection မရပါ။" Then
-                MsgBox(ChkInt)
-                Exit Sub
-            Else
-                MsgBox(ChkInt)
-                End
-            End If
-        End If
+        'Dim ChkInt As String = ChkLoginUserStd()
+        'If ChkInt <> "" Then
+        '    If ChkInt = "Internet connection မရပါ။" Then
+        '        MsgBox(ChkInt)
+        '        Exit Sub
+        '    Else
+        '        MsgBox(ChkInt)
+        '        End
+        '    End If
+        'End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -401,16 +401,17 @@ Public Class FrmDeshboard
             Exit Sub
         End If
 
-        Dim ChkInt As String = ChkLoginUserStd()
-        If ChkInt <> "" Then
-            If ChkInt = "Internet connection မရပါ။" Then
-                MsgBox(ChkInt)
-                Exit Sub
-            Else
-                MsgBox(ChkInt)
-                End
-            End If
-        End If
+        'Dim ChkInt As String = ChkLoginUserStd()
+        'If ChkInt <> "" Then
+        '    If ChkInt = "Internet connection မရပါ။" Then
+        '        MsgBox(ChkInt)
+        '        Exit Sub
+        '    Else
+        '        MsgBox(ChkInt)
+        '        End
+        '    End If
+        'End If
+
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -442,16 +443,16 @@ Public Class FrmDeshboard
         End If
 
 
-        Dim ChkInt As String = ChkLoginUserStd()
-        If ChkInt <> "" Then
-            If ChkInt = "Internet connection မရပါ။" Then
-                MsgBox(ChkInt)
-                Exit Sub
-            Else
-                MsgBox(ChkInt)
-                End
-            End If
-        End If
+        'Dim ChkInt As String = ChkLoginUserStd()
+        'If ChkInt <> "" Then
+        '    If ChkInt = "Internet connection မရပါ။" Then
+        '        MsgBox(ChkInt)
+        '        Exit Sub
+        '    Else
+        '        MsgBox(ChkInt)
+        '        End
+        '    End If
+        'End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -507,16 +508,17 @@ Public Class FrmDeshboard
         '            Exit Sub
         '    End Select
         'End If
-        Dim ChkInt As String = ChkLoginUserStd()
-        If ChkInt <> "" Then
-            If ChkInt = "Internet connection မရပါ။" Then
-                MsgBox(ChkInt)
-                Exit Sub
-            Else
-                MsgBox(ChkInt)
-                End
-            End If
-        End If
+
+        'Dim ChkInt As String = ChkLoginUserStd()
+        'If ChkInt <> "" Then
+        '    If ChkInt = "Internet connection မရပါ။" Then
+        '        MsgBox(ChkInt)
+        '        Exit Sub
+        '    Else
+        '        MsgBox(ChkInt)
+        '        End
+        '    End If
+        'End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
@@ -658,10 +660,10 @@ Public Class FrmDeshboard
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
-        If ChkLoginUserStd() <> "" Then
-            MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
-            Exit Sub
-        End If
+        'If ChkLoginUserStd() <> "" Then
+        '    MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
+        '    Exit Sub
+        'End If
         If LoginStore = "" Then
             MessageBox.Show("အချက်များဖြည့်ပြီး Login ကိုနိပ်ပါ", "Must Do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -700,6 +702,12 @@ Public Class FrmDeshboard
             e.Cancel = True
         End If
 
+    End Sub
+
+    Private Sub lblStatus_TextChanged(sender As Object, e As EventArgs) Handles lblStatus.TextChanged
+        If lblStatus.Text = "🟢 Connected" Then
+            SendNoti("UserLogin", "")
+        End If
     End Sub
 
     'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing

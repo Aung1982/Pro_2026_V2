@@ -143,7 +143,6 @@ Public Class FrmCustomerList
                 'da.Fill(ds, "E")
                 'Dim dt As DataTable
                 'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Customer/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & RegKey)
-
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
                 jsonObject("Cname") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
@@ -207,7 +206,7 @@ Public Class FrmCustomerList
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If

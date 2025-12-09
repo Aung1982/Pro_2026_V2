@@ -766,34 +766,31 @@ Public Class UCRegisterItem
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdItem", jsonToSend)
-
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
                 Dim ExcuteSLite As String = responseDict("sliite").ToString
                 Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "')«"
                 End If
                 Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboPUnit.Text & "' LIMIT 1")
                 If StdUnit = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "')«"
                 End If
 
                 Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
                 If StdSubCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "')«"
                 End If
 
                 Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & cboBrdName.Text & "' LIMIT 1")
                 If StdBrdName = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblBrdnName (BrdnName) values ('" & cboBrdName.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblBrdnName (BrdnName) values ('" & cboBrdName.Text & "')«"
                 End If
-
                 If ExcuteSLite <> "" Then
-                    CreateTBL_Off(ExcuteSLite)
+                    CreateTBL_Off(ExcuteSLite.Replace("«", ";"))
                     SendNoti("", ExcuteSLite)
                 End If
-
                 If ExcuteSLite <> "" Then
                     LoadCatg()
                     LoadUnit()
@@ -956,30 +953,29 @@ Public Class UCRegisterItem
                     ExcuteSLite = ExcuteSLite & "Update TblStock set StockName = '" & txtStName.Text & "',Catg = '" & cboCatg.Text &
                     "',UName = '" & cboPUnit.Text & "',sUName = '" & cboSUnit.Text & "',SubCatg = '" & cboSubCatg.Text & "',BrdnName = '" &
                     cboBrdName.Text & "',SrtSName = '" & MMWords(txtStName.Text) & "',Reorder = '" & txtReorder.Text &
-                    "',CrStd = '" & cStd & "',isConsign = '" & isConsig & "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & cboStore.Text & "'"
+                    "',CrStd = '" & cStd & "',isConsign = '" & isConsig & "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & cboStore.Text & "'«"
                 End If
 
                 Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "')«"
                 End If
                 Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboPUnit.Text & "' LIMIT 1")
                 If StdUnit = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "')«"
                 End If
 
                 Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
                 If StdSubCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "')«"
                 End If
 
                 Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & cboBrdName.Text & "' LIMIT 1")
                 If StdBrdName = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblBrdnName (BrdnName) values ('" & cboBrdName.Text & "');"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblBrdnName (BrdnName) values ('" & cboBrdName.Text & "')«"
                 End If
-
                 If ExcuteSLite <> "" Then
-                    CreateTBL_Off(ExcuteSLite)
+                    CreateTBL_Off(ExcuteSLite.Replace("«", ";"))
                     SendNoti("", ExcuteSLite)
                 End If
                 Add_Dgv()

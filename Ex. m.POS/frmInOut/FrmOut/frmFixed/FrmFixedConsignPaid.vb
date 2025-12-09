@@ -163,7 +163,7 @@ Public Class FrmFixedConsignPaid
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_CgnPaid", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_CgnPaid", jsonToSend) '"UCFix/loadToday_2"  SY_AID_Fixed
             If api.Success Then
                 dt = api.Table
             Else
@@ -176,12 +176,12 @@ Public Class FrmFixedConsignPaid
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 4
+                    .ColumnCount = 5
                     .Columns(0).DataPropertyName = "IDate"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
                     .Columns(3).DataPropertyName = "AID"
-
+                    .Columns(4).DataPropertyName = "SY_AID_Fixed"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")

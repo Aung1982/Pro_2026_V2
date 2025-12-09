@@ -215,6 +215,16 @@ Public Class FrmOtherUserList
                         .txtYaAmt.Text = Tp((-1) * OpnAmt)
                         .txtPayAmt.Text = 0
                     End If
+                    '*********
+                    Dim OpnAmt_2 As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt_2").ToString)
+                    If OpnAmt_2 > 0 Then
+                        .txtYaAmt_2.Text = 0
+                        .txtPayAmt_2.Text = Tp(OpnAmt_2)
+                    Else
+                        .txtYaAmt_2.Text = Tp((-1) * OpnAmt_2)
+                        .txtPayAmt_2.Text = 0
+                    End If
+                    '********
                     ',PayAmt,YaAmt
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
@@ -245,7 +255,7 @@ Public Class FrmOtherUserList
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
+                        SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If

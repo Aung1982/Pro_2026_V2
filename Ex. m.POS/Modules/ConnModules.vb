@@ -332,33 +332,28 @@ Module ConnModules
         Return computerinfo
     End Function
 
-    Public Function ChkLoginUserStd() As String
-        'Dim LoginSql As String = "Select Top(1) Mac From  TblAccount Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "'"
-        Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
+    'Public Function ChkLoginUserStd() As String
+    '    'Dim LoginSql As String = "Select Top(1) Mac From  TblAccount Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "'"
+    '    Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
+    '    Dim jsonObject As New JObject()
+    '    jsonObject("RegKey") = RegKey
+    '    jsonObject("RegAcNo") = RegAcNo
+    '    Dim jsonToSend As String = jsonObject.ToString()
+    '    Dim api As ApiResult = PostJsonToApi_DT("Global/ChkLoginUserStd_2", jsonToSend)
+    '    If api.Success Then
+    '        Std = api.val_1
+    '    End If
+    '    If GetLocalMachineId() = Std Then
+    '        Return ""
+    '    Else
+    '        If Std = "error" Then
+    '            Return "Internet connection မရပါ။"
+    '        Else
+    '            Return RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။"
+    '        End If
+    '    End If
 
-        Dim jsonObject As New JObject()
-        jsonObject("RegKey") = RegKey
-        jsonObject("RegAcNo") = RegAcNo
-        Dim jsonToSend As String = jsonObject.ToString()
-        'Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Global/ChkLoginUserStd_2", jsonToSend)
-        If api.Success Then
-            Std = api.val_1
-            'Else
-            '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-        End If
-
-        If GetLocalMachineId() = Std Then
-            Return ""
-        Else
-            If Std = "error" Then
-                Return "Internet connection မရပါ။"
-            Else
-                Return RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။"
-            End If
-        End If
-
-    End Function
+    'End Function
 
 
 

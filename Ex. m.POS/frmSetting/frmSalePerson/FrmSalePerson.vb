@@ -65,7 +65,7 @@ Public Class FrmSalePerson
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblStaff Where Staff = '" & DgvEdit.CurrentRow.Cells(0).Value & "';")
-                        SendNoti("", "Delete from TblStaff Where Staff = '" & DgvEdit.CurrentRow.Cells(0).Value & "';")
+                        SendNoti("", "Delete from TblStaff Where Staff = '" & DgvEdit.CurrentRow.Cells(0).Value & "'«")
                         DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)

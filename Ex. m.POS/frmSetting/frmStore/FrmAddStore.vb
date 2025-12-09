@@ -18,16 +18,12 @@ Public Class FrmAddStore
         Dim Rnt As String = ""
         Dim Sq_Lite As String = ""
         Dim Upd_AID As Integer = 0
-
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("AID") = AID.Text
-
         jsonObjectnew("StName") = StName
         jsonObjectnew("RegKey") = RegKey
-
         jsonObjectnew("txtOName") = txtOName.Text
         jsonObjectnew("RegAcNo") = RegAcNo
-
         If txtOName.Text = "" Then
             'M_Lite = "INSERT INTO TblServices (SName,Price,UName) values ('"
             'M_Lite = M_Lite & txtName.Text & "','" & ChangeNumber(txtPrice.Text) & "','" & cboUnit.Text & "');"
@@ -42,9 +38,8 @@ Public Class FrmAddStore
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 Sq_Lite = responseDictnew("sqlite").ToString
-
                 If Sq_Lite <> "" Then
-                    CreateTBL_Off(Sq_Lite)
+                    CreateTBL_Off(Sq_Lite.Replace("«", ";"))
                     AllStoreLoad()
                     SendNoti("Store", Sq_Lite)
                 End If
