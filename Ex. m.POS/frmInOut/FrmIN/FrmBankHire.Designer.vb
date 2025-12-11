@@ -69,7 +69,7 @@ Partial Class FrmBankHire
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(74, 39)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3530
         Me.MenuStrip1.Text = "ကက"
         '
@@ -126,7 +126,7 @@ Partial Class FrmBankHire
         Me.GroupBox2.Controls.Add(Me.txtAmtIn)
         Me.GroupBox2.Controls.Add(Me.Label6)
         Me.GroupBox2.Controls.Add(Me.Label7)
-        Me.GroupBox2.Location = New System.Drawing.Point(12, 12)
+        Me.GroupBox2.Location = New System.Drawing.Point(10, 12)
         Me.GroupBox2.Name = "GroupBox2"
         Me.GroupBox2.Size = New System.Drawing.Size(380, 97)
         Me.GroupBox2.TabIndex = 3528
@@ -148,7 +148,7 @@ Partial Class FrmBankHire
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(17, 260)
+        Me.Label4.Location = New System.Drawing.Point(15, 260)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(64, 26)
         Me.Label4.TabIndex = 3522
@@ -159,7 +159,7 @@ Partial Class FrmBankHire
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(145, 255)
+        Me.txtRemark.Location = New System.Drawing.Point(143, 255)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(240, 33)
         Me.txtRemark.TabIndex = 3521
@@ -256,7 +256,7 @@ Partial Class FrmBankHire
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(17, 295)
+        Me.Label5.Location = New System.Drawing.Point(15, 295)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(61, 26)
         Me.Label5.TabIndex = 3525
@@ -267,7 +267,7 @@ Partial Class FrmBankHire
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmount.Location = New System.Drawing.Point(145, 290)
+        Me.txtAmount.Location = New System.Drawing.Point(143, 290)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(240, 33)
         Me.txtAmount.TabIndex = 3524
@@ -327,7 +327,7 @@ Partial Class FrmBankHire
         Me.GroupBox1.Controls.Add(Me.lblCounter)
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Controls.Add(Me.txtOBalance)
-        Me.GroupBox1.Location = New System.Drawing.Point(12, 117)
+        Me.GroupBox1.Location = New System.Drawing.Point(10, 117)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Size = New System.Drawing.Size(380, 132)
         Me.GroupBox1.TabIndex = 3527
@@ -354,7 +354,7 @@ Partial Class FrmBankHire
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(251, 329)
+        Me.Button4.Location = New System.Drawing.Point(249, 329)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
         Me.Button4.TabIndex = 3529
@@ -365,7 +365,7 @@ Partial Class FrmBankHire
         '
         Me.GroupBox3.Controls.Add(Me.MenuStrip1)
         Me.GroupBox3.Controls.Add(Me.DgvRow)
-        Me.GroupBox3.Location = New System.Drawing.Point(12, 370)
+        Me.GroupBox3.Location = New System.Drawing.Point(10, 370)
         Me.GroupBox3.Name = "GroupBox3"
         Me.GroupBox3.Size = New System.Drawing.Size(380, 212)
         Me.GroupBox3.TabIndex = 3586

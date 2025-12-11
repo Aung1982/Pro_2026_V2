@@ -32,16 +32,6 @@ Public Class FrmOtherUserAdd
             End If
 
             '****************************************
-            Dim OpnAmt_2 As Double = 0
-            Dim YaAmt_2 As Double = ChangeNumber(txtYaAmt_2.Text)
-            Dim PayAmt_2 As Double = ChangeNumber(txtPayAmt_2.Text)
-
-            If YaAmt_2 > 0 Then
-                OpnAmt_2 = -1 * YaAmt_2
-            ElseIf PayAmt_2 > 0 Then
-                OpnAmt_2 = PayAmt_2
-            End If
-            '***************************************
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("AID") = AID.Text
             jsonObjectnew("txtName") = txtName.Text
@@ -52,7 +42,7 @@ Public Class FrmOtherUserAdd
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("OpnAmt") = OpnAmt.ToString
-            jsonObjectnew("OpnAmt_2") = OpnAmt_2.ToString
+            Me.Cursor = Cursors.WaitCursor
             '            double OpnAmt_2 = Double.Parse(data.GetProperty("OpnAmt_2").GetString());
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Other_UserAdd", jsonToSendnew)
@@ -78,9 +68,12 @@ Public Class FrmOtherUserAdd
                 MsgBox(responseDictnew("message").ToString)
                 txtName.Enabled = True
                 txtClrs()
+                Me.Cursor = Cursors.Arrow
                 Me.Close()
             End If
+            Me.Cursor = Cursors.Arrow
         End If
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     '       If AID.Text = "" Then
@@ -159,6 +152,22 @@ Public Class FrmOtherUserAdd
             New_Old = 1
         Else
             New_Old = 0
+        End If
+
+        If (FrmOtherUserList.isFixed = 3 Or FrmOtherUserList.isFixed = 4) Then
+            txtYaAmt.Enabled = False
+            txtPayAmt.Enabled = False
+
+            Me.Height = 260
+            GroupBox1.Height = 170
+            Button4.Location = New Point(260, 180)
+        Else
+            txtYaAmt.Enabled = True
+            txtPayAmt.Enabled = True
+
+            Me.Height = 335
+            GroupBox1.Height = 244
+            Button4.Location = New Point(260, 255)
         End If
     End Sub
 

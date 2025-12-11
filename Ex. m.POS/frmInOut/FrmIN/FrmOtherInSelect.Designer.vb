@@ -23,25 +23,14 @@ Partial Class FrmOtherInSelect
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmOtherInSelect))
-        Me.Button6 = New System.Windows.Forms.Button()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.Button7 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
-        '
-        'Button6
-        '
-        Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button6.ForeColor = System.Drawing.Color.Black
-        Me.Button6.Location = New System.Drawing.Point(7, 133)
-        Me.Button6.Name = "Button6"
-        Me.Button6.Size = New System.Drawing.Size(242, 39)
-        Me.Button6.TabIndex = 3262
-        Me.Button6.Text = "ဘဏ်ချေးငွေရ"
-        Me.Button6.UseVisualStyleBackColor = True
         '
         'Button5
         '
@@ -58,7 +47,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Blue
-        Me.Button3.Location = New System.Drawing.Point(7, 220)
+        Me.Button3.Location = New System.Drawing.Point(7, 284)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(242, 39)
         Me.Button3.TabIndex = 3260
@@ -92,7 +81,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button2.ForeColor = System.Drawing.Color.Black
-        Me.Button2.Location = New System.Drawing.Point(7, 132)
+        Me.Button2.Location = New System.Drawing.Point(7, 131)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(242, 39)
         Me.Button2.TabIndex = 3265
@@ -110,17 +99,28 @@ Partial Class FrmOtherInSelect
         Me.Button4.Text = "စာရင်းဖွင့် ဘဏ်ချေးငွေ"
         Me.Button4.UseVisualStyleBackColor = True
         '
+        'Button7
+        '
+        Me.Button7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button7.ForeColor = System.Drawing.Color.Black
+        Me.Button7.Location = New System.Drawing.Point(7, 217)
+        Me.Button7.Name = "Button7"
+        Me.Button7.Size = New System.Drawing.Size(242, 64)
+        Me.Button7.TabIndex = 3270
+        Me.Button7.Text = "Prepaid Received (အငှားအတွက်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ကြိုရသော ဝင်ငွေများ)"
+        Me.Button7.UseVisualStyleBackColor = True
+        '
         'FrmOtherInSelect
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(257, 266)
+        Me.ClientSize = New System.Drawing.Size(257, 330)
+        Me.Controls.Add(Me.Button7)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button5)
         Me.Controls.Add(Me.Button3)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -137,12 +137,11 @@ Partial Class FrmOtherInSelect
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents Button6 As Button
     Friend WithEvents Button5 As Button
     Friend WithEvents Button3 As Button
     Friend WithEvents Button1 As Button
     Friend WithEvents Label3 As Label
     Friend WithEvents Button2 As Button
     Friend WithEvents Button4 As Button
+    Friend WithEvents Button7 As Button
 End Class

@@ -255,7 +255,7 @@ Public Class FrmSaYanForFixedAst
             MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
         End If
-        Dim TranAmt As String = ChangeNumber(txtAmount.Text)
+        Dim TranAmt As Double = ChangeNumber(txtAmount.Text)
         If TranAmt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub
@@ -388,7 +388,7 @@ Public Class FrmSaYanForFixedAst
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
-        FrmOtherUserList.isFixed = 1
+        FrmOtherUserList.isFixed = 3
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
         If OAID > 0 Then

@@ -197,7 +197,7 @@ Public Class frmCF_Inflow
         DoAction()
     End Sub
     Private Sub DoAction()
-        Dim TranAmt As String = ChangeNumber(txtAmount.Text)
+        Dim TranAmt As Double = ChangeNumber(txtAmount.Text)
         If TranAmt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub

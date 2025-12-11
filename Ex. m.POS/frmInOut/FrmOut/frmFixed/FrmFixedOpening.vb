@@ -1,5 +1,4 @@
-﻿'Public Class FrmFixedOpening
-Imports System.Security.Cryptography
+﻿
 Imports Newtonsoft.Json.Linq
 Imports Spire.Xls
 
@@ -153,7 +152,7 @@ Public Class FrmFixedOpening
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False ' "N'စားရင်းဖွင့် ပုံသေပိုင်'
                     .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "Abt"
+                    .Columns(0).DataPropertyName = "FixedName"
                     .Columns(1).DataPropertyName = "FixNetAmount"
                     .Columns(2).DataPropertyName = "FixAmount"
                     .Columns(3).DataPropertyName = "AID"
@@ -161,7 +160,7 @@ Public Class FrmFixedOpening
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(FixNetAmount)", "")
                     Dim r2 As Double = dt.Compute("SUM(FixAmount)", "")
-                    R("Abt") = "Total"
+                    R("FixedName") = "Total"
                     R("FixNetAmount") = r1
                     R("FixAmount") = r2
                     dt.Rows.Add(R)
@@ -202,9 +201,9 @@ Public Class FrmFixedOpening
             MsgBox("အမည် ရွေးချယ်ပါ")
             Exit Sub
         End If
-        Dim NetAmt As String = ChangeNumber(txtNetAmt.Text)
+        Dim NetAmt As Double = ChangeNumber(txtNetAmt.Text)
         If NetAmt < 0 Then
-            MsgBox("Invalid amount")
+            MsgBox("ငွေ Amount မှားနေသည်။")
             Exit Sub
         End If
 
@@ -218,10 +217,6 @@ Public Class FrmFixedOpening
         'End If
 
         Dim PerMonth As Integer = ChangeNumber(txtFixedMonth.Text)
-        If PerMonth <= 0 Then
-            MsgBox("ငွေ Amount မှားနေသည်။")
-            Exit Sub
-        End If
         If PerMonth <= 0 Then
             MsgBox("သက်တမ်း မှားနေသည်။")
             Exit Sub

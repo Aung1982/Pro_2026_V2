@@ -286,7 +286,7 @@ Public Class FrmSupplierIn
         End If
 
         Dim Amt As Double = ChangeNumber(txtOBalance.Text)
-        Dim OutAmt As String = ChangeNumber(txtAmount.Text)
+        Dim OutAmt As Double = ChangeNumber(txtAmount.Text)
         If OutAmt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub

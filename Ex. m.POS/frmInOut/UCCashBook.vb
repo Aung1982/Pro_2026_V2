@@ -1,6 +1,7 @@
 ﻿Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
+
 Public Class UCCashBook
     Public Shared U As UCCashBook
     'Public isLoadType As Integer
@@ -402,6 +403,16 @@ Public Class UCCashBook
 
     End Sub
     Private Sub DetailClick(ByVal cName As String)
+
+        Select Case cName
+            Case "CAOpening", "SLE", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "COutPayYanShiPay",
+                 "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutSaYan", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "SRA", "Expense§", "VC§", "OutFxAsstConPaid", "PrepaidExp", "OutSyFixed",
+                 "OutFxAsst", "PD§", "TrOut", "CAClosing"
+                Exit Select
+            Case Else
+                MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
+                Exit Sub
+        End Select
         'Dim st As String = ""
         Dim st_d As String = ""
 
@@ -409,8 +420,6 @@ Public Class UCCashBook
         If cboStore.Text <> "" Then st = cboStore.Text
         Dim dtime As Date = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim title As String = DgvCB.CurrentRow.Cells(4).Value.ToString
-        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/DetailClick/" & DbName & "/" & RegKey & "/" & st.Replace("/", "^") & "/" & dtime & "/" & cName.Replace("/", "^") & "/" & title)
-        'New
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("Store") = st
@@ -418,7 +427,7 @@ Public Class UCCashBook
         jsonObject("cName") = cName
         jsonObject("title") = title
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim dt As DataTable '= PostJsonToApi_DT("Cash/DetailClick_2", jsonToSend)
+        Dim dt As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Cash/DetailClick_2", jsonToSend)
         If api.Success Then
             dt = api.Table

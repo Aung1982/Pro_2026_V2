@@ -172,9 +172,9 @@ Public Class FrmBankLoneForPaid
             Exit Sub
         End If
 
-        Dim TotalAmt As String = ChangeNumber(txtAmount.Text)
-        Dim PaidAmt As String = ChangeNumber(txtPaidAmt.Text)
-        Dim NowAmt As String = ChangeNumber(txtPayAmt.Text)
+        Dim TotalAmt As Double = ChangeNumber(txtAmount.Text)
+        Dim PaidAmt As Double = ChangeNumber(txtPaidAmt.Text)
+        Dim NowAmt As Double = ChangeNumber(txtPayAmt.Text)
 
         If Amt < NowAmt Then
             MsgBox("လက်ကျန်ငွေ မလုံလောက်ပါ။")

@@ -1,5 +1,6 @@
 ﻿Imports System.Threading
 Imports Newtonsoft.Json.Linq
+Imports Spire.Pdf.Exporting.XPS.Schema
 
 Public Class UCGenrealLedger
     Public Shared U As UCGenrealLedger
@@ -67,13 +68,14 @@ Public Class UCGenrealLedger
     Public Sub AddRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
         dt_.Rows.Add(New Object() {Acc, plus, minus, act, f1})
     End Sub
-    Public Sub AssignToRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
+    Public Sub AssignToRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font, ByVal dte As String)
         DgvRow.Rows.Add()
         Dim rw As Integer = DgvRow.Rows.Count - 1
         DgvRow.Rows(rw).Cells(0).Value = Acc
         DgvRow.Rows(rw).Cells(1).Value = plus
         DgvRow.Rows(rw).Cells(2).Value = minus
         DgvRow.Rows(rw).Cells(3).Value = act
+        DgvRow.Rows(rw).Cells(4).Value = dte
         DgvRow.Rows(rw).Cells(0).Style.Font = f1
     End Sub
     Private Sub DataSetFrom_()
@@ -116,7 +118,7 @@ Public Class UCGenrealLedger
 
         '  Dim q As String = "Select IDate,Store,rKey,Description,Amt,Amt_b From dbo.fn_CashBookSummaryToday(NULL, N'mPosReg7764');" -- NULL ထည့်ရင် Store အားလုံး
         Try
-            cboDate.SelectedIndex = 0
+
             DgvRow.Rows.Clear()
             dt_.Rows.Clear()
             Dim st = ""
@@ -151,21 +153,21 @@ Public Class UCGenrealLedger
                     End With
                 Next
             End If
-            LoadToDgv()
+            LoadToDgv(cboDate.Text)
             Rpt_Print_Label = "Ledger (" & stDate & " to " & edDate & ")"
             Rpt_Print_Dgv = DgvRow
         Catch ex As Exception
 
         End Try
-
+        cboDate.SelectedIndex = 0
         Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub LoadToDgv()
+    Private Sub LoadToDgv(ByVal d As String)
 
         If dt_.Rows().Count > 0 Then
             For i As Integer = 0 To dt_.Rows().Count - 1
                 Dim clr As Font = dt_.Rows(i).Item("Color")
-                AssignToRow(dt_.Rows(i).Item("Title"), dt_.Rows(i).Item("Plus"), dt_.Rows(i).Item("Minus"), dt_.Rows(i).Item("Action"), clr)
+                AssignToRow(dt_.Rows(i).Item("Title"), dt_.Rows(i).Item("Plus"), dt_.Rows(i).Item("Minus"), dt_.Rows(i).Item("Action"), clr, d)
             Next
         End If
 
@@ -183,7 +185,7 @@ Public Class UCGenrealLedger
                 Dim chk As String = DgvRow.CurrentRow.Cells(3).Value.ToString
                 If e.ColumnIndex = 0 Then
                     Label1.Text = "Details: " & DgvRow.CurrentRow.Cells(0).Value.ToString
-                    DetailClick(chk)
+                    DetailClick(chk, DgvRow.CurrentRow.Cells(4).Value.ToString)
                 End If
             End If
         Catch ex As Exception
@@ -382,16 +384,23 @@ Public Class UCGenrealLedger
     '                RegKey + "' and Type = N'Expense§'" & dt & " and Title = N'" & DgvRow.CurrentRow.Cells(0).Value.ToString & "'  Group By Abt,rKey,Type,IDate"
     '            ShowDetails(Sq_)
     '    End Select
-    Private Sub DetailClick(ByVal cName As String)
+    Private Sub DetailClick(ByVal cName As String, ByVal d As String)
         Try
+            Select Case cName
+                Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR",
+                      "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "Refund", "VCost", "OutSyFixed", "OutFxAsst", "PD§",
+                      "TrOut", "OutFxAsstConPaid", "PrepaidExp", "Expense§"
+                    Exit Select
+                Case Else
+                    MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
+                    Exit Sub
+            End Select
+
             Dim stDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getLedger_DetailClick/" & DbName & "/" & cboDate.Text &
-            '                                  "/" & cName.Replace("/", "^") & "/" & RegKey & "/" & LoginStore.Replace("/", "^") & "/" & stDate & "/" & edDate & "/" & DgvRow.CurrentRow.Cells(0).Value.ToString.Replace("/", "^"))
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
-            jsonObject("cboDate") = cboDate.Text
+            jsonObject("cboDate") = d
             jsonObject("cName") = cName
             jsonObject("Title") = DgvRow.CurrentRow.Cells(0).Value.ToString
             jsonObject("txtSDate") = stDate

@@ -281,7 +281,7 @@ Public Class FrmFixedAssets
             Exit Sub
         End If
 
-        Dim TranAmt As String = ChangeNumber(txtNetAmt.Text)
+        Dim TranAmt As Double = ChangeNumber(txtNetAmt.Text)
         If TranAmt < 0 Then
             MsgBox("Invalid amount")
             Exit Sub

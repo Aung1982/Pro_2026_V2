@@ -218,7 +218,7 @@ Public Class FrmBankHire
         End If
 
         'Dim Amt As Double = ChangeNumber(txtOBalance.Text)
-        Dim Amt As String = ChangeNumber(txtAmount.Text)
+        Dim Amt As Double = ChangeNumber(txtAmount.Text)
         If Amt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub

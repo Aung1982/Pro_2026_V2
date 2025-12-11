@@ -72,6 +72,18 @@ Public Class FrmOtherUserList
 
                 FrmBankHireOpening.OName = txtSCName.Text
                 FrmBankHireOpening.OAID = cAID
+
+                frmPrepaidExpenses.OName = txtSCName.Text
+                frmPrepaidExpenses.OAID = cAID
+
+                frmPrepaidExpensesOpening.OName = txtSCName.Text
+                frmPrepaidExpensesOpening.OAID = cAID
+
+                FrmPrepaidReceived.OName = txtSCName.Text
+                FrmPrepaidReceived.OAID = cAID
+
+                FrmPrepaidReceivedOpening.OName = txtSCName.Text
+                FrmPrepaidReceivedOpening.OAID = cAID
                 Me.Close()
             End If
 
@@ -107,6 +119,18 @@ Public Class FrmOtherUserList
 
                         FrmBankHireOpening.OName = txtSCName.Text
                         FrmBankHireOpening.OAID = cAID
+
+                        frmPrepaidExpenses.OName = txtSCName.Text
+                        frmPrepaidExpenses.OAID = cAID
+
+                        frmPrepaidExpensesOpening.OName = txtSCName.Text
+                        frmPrepaidExpensesOpening.OAID = cAID
+
+                        FrmPrepaidReceived.OName = txtSCName.Text
+                        FrmPrepaidReceived.OAID = cAID
+
+                        FrmPrepaidReceivedOpening.OName = txtSCName.Text
+                        FrmPrepaidReceivedOpening.OAID = cAID
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -147,6 +171,18 @@ Public Class FrmOtherUserList
 
                     FrmBankHireOpening.OName = txtSCName.Text
                     FrmBankHireOpening.OAID = cAID
+
+                    frmPrepaidExpenses.OName = txtSCName.Text
+                    frmPrepaidExpenses.OAID = cAID
+
+                    frmPrepaidExpensesOpening.OName = txtSCName.Text
+                    frmPrepaidExpensesOpening.OAID = cAID
+
+                    FrmPrepaidReceived.OName = txtSCName.Text
+                    FrmPrepaidReceived.OAID = cAID
+
+                    FrmPrepaidReceivedOpening.OName = txtSCName.Text
+                    FrmPrepaidReceivedOpening.OAID = cAID
                     Me.Close()
                 End If
         End Select
@@ -214,15 +250,6 @@ Public Class FrmOtherUserList
                     Else
                         .txtYaAmt.Text = Tp((-1) * OpnAmt)
                         .txtPayAmt.Text = 0
-                    End If
-                    '*********
-                    Dim OpnAmt_2 As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt_2").ToString)
-                    If OpnAmt_2 > 0 Then
-                        .txtYaAmt_2.Text = 0
-                        .txtPayAmt_2.Text = Tp(OpnAmt_2)
-                    Else
-                        .txtYaAmt_2.Text = Tp((-1) * OpnAmt_2)
-                        .txtPayAmt_2.Text = 0
                     End If
                     '********
                     ',PayAmt,YaAmt

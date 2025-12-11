@@ -229,6 +229,7 @@ Public Class FrmRegisterBCode
                 "','" & SCatg & "','0','0','" & LoginStore & "','" & UName & "','" & Cur & "','" &
                  sUName & "','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'," &
                "'0','0','0','0','0','0','" & SubCatg & "','" & BrdnName & "','" & MMWords(SName) & "','0')«"
+
                 If GetID_to_String_off("Select Barcode From TblStock  WHERE UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')") = "" Then
                     SqLite_Sq = SqLite_Sq & StQry_Syn
                 End If
@@ -253,7 +254,6 @@ Public Class FrmRegisterBCode
                         SendNoti("", SqLite_Sq) 'ဒီနေရာပြန်စည်စားရန်
                     End If
                     'New 
-
                     For i As Integer = 0 To DGVSell.Rows.Count - 1
                         'Next
                         Dim ExcuteSLite As String = ""

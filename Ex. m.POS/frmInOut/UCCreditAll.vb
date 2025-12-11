@@ -555,9 +555,10 @@ Public Class UCCreditAll
                     .Columns(6).DataPropertyName = "OAmt"
                     .Columns(7).DataPropertyName = "OAmt_Pay"
 
-                    .Columns(8).DataPropertyName = "OAmt_2"
-                    .Columns(9).DataPropertyName = "OAmt_Pay_2"
-
+                    .Columns(8).DataPropertyName = "PreExpOpening"
+                    .Columns(9).DataPropertyName = "PreRcveOpening"
+                    '        PrepaidTbl.PreExpOpening,
+                    ' PrepaidTbl.PreRcveOpening
                     .Columns(10).DataPropertyName = "Amt_Ya"
                     .Columns(11).DataPropertyName = "Amt_Pay"
                     .Columns(12).DataPropertyName = "AID"
@@ -567,16 +568,16 @@ Public Class UCCreditAll
                     Dim r1 As Double = dt.Compute("SUM(OAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OAmt_Pay)", "")
                     Dim r3 As Double = dt.Compute("SUM(Amt_Pay)", "")
-                    Dim r4 As Double = dt.Compute("SUM(OAmt_2)", "")
-                    Dim r5 As Double = dt.Compute("SUM(OAmt_Pay_2)", "")
+                    Dim r4 As Double = dt.Compute("SUM(PreExpOpening)", "")
+                    Dim r5 As Double = dt.Compute("SUM(PreRcveOpening)", "")
 
                     R("Address") = "Total"
                     R("Amt_Ya") = r0
                     R("OAmt") = r1
                     R("OAmt_Pay") = r2
                     R("Amt_Pay") = r3
-                    R("OAmt_2") = r4
-                    R("OAmt_Pay_2") = r5
+                    R("PreExpOpening") = r4
+                    R("PreRcveOpening") = r5
                     dt.Rows.Add(R)
                     .DataSource = dt ' ds.Tables("E")
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
@@ -922,7 +923,7 @@ Public Class UCCreditAll
         cboAllorByOne.Items.Clear()
         cboAllorByOne.Items.Add("တစ်ဦးချင်း")
         cboAllorByOne.Items.Add("အားလုံး")
-        cboAllorByOne.Items.Add("By Due Date")
+        'cboAllorByOne.Items.Add("By Due Date")
     End Sub
     Private Sub cboRptType_DropDownClosed(sender As Object, e As EventArgs) Handles cboRptType.DropDownClosed
         Select Case cboRptType.Text

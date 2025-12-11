@@ -27,7 +27,9 @@ Module Mod_Noti
         connNoti.On(Of String, String, String, String)("ReceiveMessage",
             Sub(RegKey_, LoginAc, message, title)
                 ' Thread-safe UI update or global function call
-                If RegKey = RegKey_ AndAlso LoginAc <> RegAcNo Then
+                If title = "UserLogin" And RegKey = RegKey_ Then
+                    RcvMsgAction(title, message)
+                ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
                     RcvMsgAction(title, message)
                     'If message <> "" Then CreateTBL_OffNonRtn(message)
                     'MsgBox("📩 Message from " & LoginAc & "-> " & message)

@@ -1105,7 +1105,7 @@ Partial Class UCCreditAll
         '
         DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.Column20.DefaultCellStyle = DataGridViewCellStyle21
-        Me.Column20.HeaderText = "စာရင်းဖွင့် ကြိုတင်ပေး စားရိတ်"
+        Me.Column20.HeaderText = "စာရင်းဖွင့် ကြိုတင်ပေး အသုံးစားရိတ်"
         Me.Column20.Name = "Column20"
         Me.Column20.Width = 120
         '
@@ -1113,7 +1113,7 @@ Partial Class UCCreditAll
         '
         DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         Me.Column21.DefaultCellStyle = DataGridViewCellStyle22
-        Me.Column21.HeaderText = "စာရင်းဖွင့် ကြိုတင်ရ"
+        Me.Column21.HeaderText = "စာရင်းဖွင့် ကြိုတင်ရ ဝင်ငွေ"
         Me.Column21.Name = "Column21"
         '
         'DataGridViewTextBoxColumn8

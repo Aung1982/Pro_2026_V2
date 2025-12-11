@@ -13,4 +13,13 @@
         FrmOtherOut.Text = Button5.Text
         FrmOtherOut.ShowDialog()
     End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        Me.Width = 5
+        Me.Height = 5
+
+        FrmPrepaidExpensesSelect.ShowDialog()
+        Me.Width = 257
+        Me.Height = 244
+    End Sub
 End Class

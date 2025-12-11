@@ -117,7 +117,7 @@ Public Class FrmCB_CATransfer
             MsgBox("invalid လက်ခံ Account!")
             Exit Sub
         End If
-        Dim TranAmt As String = ChangeNumber(txtTranAmount.Text)
+        Dim TranAmt As Double = ChangeNumber(txtTranAmount.Text)
         If TranAmt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub

@@ -118,7 +118,7 @@ Public Class FrmBankHireOpening
         DoAction()
     End Sub
     Private Sub DoAction()
-        Dim Amt As String = ChangeNumber(txtAmount.Text)
+        Dim Amt As Double = ChangeNumber(txtAmount.Text)
         If Amt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub
