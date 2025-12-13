@@ -15,23 +15,24 @@ Public Class FrmSupplierIn
         End If
 
     End Sub
+
+    '(Item + In) - Out
+    '    Dim ds As New DataSet
+    '    Dim da As SqlDataAdapter
+
+
+    '    Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
+    '    - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
+    '    - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
+    '       SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
+    '       SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
+    'FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
+    'GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN (    SELECT D1.SAID,
+    '       SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
+    '       SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
+    '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
+    'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
     Private Sub cboName_TextChanged()
-        '(Item + In) - Out
-        '    Dim ds As New DataSet
-        '    Dim da As SqlDataAdapter
-
-
-        '    Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
-        '    - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
-        '    - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
-        '       SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
-        '       SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
-        'FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
-        'GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN (    SELECT D1.SAID,
-        '       SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
-        '       SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
-        '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
-        'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
         Dim dt As DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
         'da = New SqlDataAdapter(qy, conn)
@@ -46,16 +47,16 @@ Public Class FrmSupplierIn
                 Label6.Text = "စုစုပေါင်းရရန်ကျန်"
                 'txtAmtout.Text = Tp((-1) * Amt)
             End If
-
-            'txtRemain.Text = Tp(CStr(Amt))
-            'If Std_Currency <> "" Then
-            '    Dim AmtC As Double = ds.Tables("E").Rows(0).Item("FrAmt")
-            '    txtRemainC.Text = Tp(CStr(AmtC))
-            'End If
         Else
             txtClrs()
         End If
     End Sub
+    'txtRemain.Text = Tp(CStr(Amt))
+    'If Std_Currency <> "" Then
+    '    Dim AmtC As Double = ds.Tables("E").Rows(0).Item("FrAmt")
+    '    txtRemainC.Text = Tp(CStr(AmtC))
+    'End If
+
     '///////////New Here
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
@@ -78,6 +79,8 @@ Public Class FrmSupplierIn
         End With
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
+
         txtCashAccount.Text = LoginCashAccount
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
 
@@ -116,6 +119,7 @@ Public Class FrmSupplierIn
         LoadAbt()
         btnSave.Visible = True
         LoadAmount()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

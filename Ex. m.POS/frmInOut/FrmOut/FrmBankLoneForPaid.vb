@@ -25,6 +25,7 @@ Public Class FrmBankLoneForPaid
         End With
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         FixCgnAID = 0
         'LoadConsigFixed()
 
@@ -59,7 +60,7 @@ Public Class FrmBankLoneForPaid
 
         txtClrs()
         LoadAmount()
-
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub Dele()

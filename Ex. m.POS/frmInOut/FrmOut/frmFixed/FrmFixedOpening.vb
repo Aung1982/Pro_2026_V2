@@ -28,7 +28,7 @@ Public Class FrmFixedOpening
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        Me.Cursor = Cursors.WaitCursor
         DgvDesign2(DgvRow)
         loadToday()
 
@@ -40,7 +40,7 @@ Public Class FrmFixedOpening
 
         OName = ""
         OAID = 0
-
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -153,15 +153,15 @@ Public Class FrmFixedOpening
                     .AutoGenerateColumns = False ' "N'စားရင်းဖွင့် ပုံသေပိုင်'
                     .ColumnCount = 4
                     .Columns(0).DataPropertyName = "FixedName"
-                    .Columns(1).DataPropertyName = "FixNetAmount"
+                    .Columns(1).DataPropertyName = "Amount"
                     .Columns(2).DataPropertyName = "FixAmount"
                     .Columns(3).DataPropertyName = "AID"
 
                     Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(FixNetAmount)", "")
+                    Dim r1 As Double = dt.Compute("SUM(Amount)", "")
                     Dim r2 As Double = dt.Compute("SUM(FixAmount)", "")
                     R("FixedName") = "Total"
-                    R("FixNetAmount") = r1
+                    R("Amount") = r1
                     R("FixAmount") = r2
                     dt.Rows.Add(R)
                     .DataSource = dt

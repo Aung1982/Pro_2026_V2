@@ -25,6 +25,7 @@ Public Class FrmPrepaidReceivedPaid
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         PaidAID = 0
 
         DgvDesign2(DgvRow)
@@ -37,6 +38,7 @@ Public Class FrmPrepaidReceivedPaid
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
         txtClrs()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -72,7 +74,7 @@ Public Class FrmPrepaidReceivedPaid
             '     IDate,Paid,AID,PaidAID
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_PrepaidExp", jsonToSend) '"UCFix/loadToday_2"  SY_AID_Fixed
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_PrepaidExpRcv", jsonToSend) '"UCFix/loadToday_2"  SY_AID_Fixed
             If api.Success Then
                 dt = api.Table
             Else
@@ -114,7 +116,6 @@ Public Class FrmPrepaidReceivedPaid
         Dim TotalAmt As Double = ChangeNumber(txtAmount.Text)
         Dim PaidAmt As Double = ChangeNumber(txtPaidAmt.Text)
         Dim NowAmt As Double = ChangeNumber(txtPayAmt.Text)
-
         If (PaidAmt + NowAmt) > TotalAmt Then
             MsgBox("ပေးငွေ က ကျသင့်ငွေထက်များနေပါသည်။")
             Exit Sub

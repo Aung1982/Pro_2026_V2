@@ -38,6 +38,7 @@ Public Class FrmBankLoneForSelect
         End Try
     End Sub
     Private Sub FrmFixedCogsnItemSelect_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         If x_VrInPoint = True Then
             DgvRow.Columns(5).DefaultCellStyle.Format = "N2"
             DgvRow.Columns(6).DefaultCellStyle.Format = "N2"
@@ -50,10 +51,11 @@ Public Class FrmBankLoneForSelect
 
         DgvDesign2(DgvRow)
         loadToday()
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub loadToday()
-        Me.Cursor = Cursors.WaitCursor
+
         Try
             Dim dt As DataTable
             Dim jsonObject As New JObject()
@@ -105,6 +107,6 @@ Public Class FrmBankLoneForSelect
             Me.Cursor = Cursors.Arrow
             MsgBox("message: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
+
     End Sub
 End Class

@@ -38,6 +38,8 @@ Public Class frmPrepaidExpenses
         End If
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
+
         txtCashAccount.Text = LoginCashAccount
         DgvDesign2(DgvRow)
         loadToday()
@@ -68,6 +70,7 @@ Public Class frmPrepaidExpenses
         OAID = 0
         LoadAmount()
         loadToday()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

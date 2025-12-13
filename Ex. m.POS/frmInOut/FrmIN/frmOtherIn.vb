@@ -24,6 +24,8 @@ Public Class frmOtherIn
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+        Me.Cursor = Cursors.WaitCursor
         txtCashAccount.Text = LoginCashAccount
 
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
@@ -78,6 +80,7 @@ Public Class frmOtherIn
         End If
 
         LoadAmount()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

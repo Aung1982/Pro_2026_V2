@@ -26,6 +26,7 @@ Public Class frmPrepaidExpensesPaid
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         PaidAID = 0
 
         DgvDesign2(DgvRow)
@@ -38,6 +39,7 @@ Public Class frmPrepaidExpensesPaid
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
         txtClrs()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

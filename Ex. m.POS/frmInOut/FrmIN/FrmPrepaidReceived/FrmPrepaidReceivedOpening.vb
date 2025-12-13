@@ -26,7 +26,7 @@ Public Class FrmPrepaidReceivedOpening
         End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        Me.Cursor = Cursors.WaitCursor
         DgvDesign2(DgvRow)
         loadToday()
 
@@ -40,6 +40,7 @@ Public Class FrmPrepaidReceivedOpening
         OAID = 0
 
         LoadAbt()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadAbt()
         Try
@@ -110,12 +111,12 @@ Public Class FrmPrepaidReceivedOpening
                     .AutoGenerateColumns = False ' ItmName,Amount,BlcAID as AID
                     .ColumnCount = 3
                     .Columns(0).DataPropertyName = "ItmName"
-                    .Columns(1).DataPropertyName = "Amount"
+                    .Columns(1).DataPropertyName = "RcveAmount"
                     .Columns(2).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(Amount)", "")
+                    Dim r1 As Double = dt.Compute("SUM(RcveAmount)", "")
                     R("ItmName") = "Total"
-                    R("Amount") = r1
+                    R("RcveAmount") = r1
                     dt.Rows.Add(R)
                     .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b

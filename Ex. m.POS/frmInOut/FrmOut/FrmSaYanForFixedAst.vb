@@ -26,6 +26,7 @@ Public Class FrmSaYanForFixedAst
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         OName = ""
         OAID = 0
         txtCashAccount.Text = LoginCashAccount
@@ -72,6 +73,7 @@ Public Class FrmSaYanForFixedAst
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
         LoadAmount()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -388,7 +390,7 @@ Public Class FrmSaYanForFixedAst
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
-        FrmOtherUserList.isFixed = 3
+        FrmOtherUserList.isFixed = 1
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
         If OAID > 0 Then

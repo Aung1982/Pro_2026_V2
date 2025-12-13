@@ -34,6 +34,7 @@ Public Class FrmCustomerInPaidByVr
         End With
     End Sub
     Private Sub FrmCustomerInPaidByVr_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         MenuStrip2.Font = Ft11
         MenuStrip2.ForeColor = Color.White
         MenuStrip2.Items.Clear()
@@ -44,7 +45,7 @@ Public Class FrmCustomerInPaidByVr
         DgvDesign2(DGVVr)
 
         PaidByVouchercusp(sdte, edte, CID, findString, MeText, findString_Deli)
-
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub PaidByVr()
         MenuStrip2.Hide()

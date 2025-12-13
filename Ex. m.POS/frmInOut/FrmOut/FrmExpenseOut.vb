@@ -25,6 +25,7 @@ Public Class FrmExpenseOut
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         txtCashAccount.Text = LoginCashAccount
 
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
@@ -70,6 +71,7 @@ Public Class FrmExpenseOut
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
         LoadAmount()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

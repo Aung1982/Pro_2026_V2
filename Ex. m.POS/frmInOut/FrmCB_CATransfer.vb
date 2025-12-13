@@ -25,10 +25,9 @@ Public Class FrmCB_CATransfer
     End Sub
 
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         txtOCAccount.Text = LoginCashAccount
-
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
-
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount
@@ -60,16 +59,18 @@ Public Class FrmCB_CATransfer
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+        Me.Cursor = Cursors.Arrow
     End Sub
 
+
+    '            Dim Opmz As String = "SELECT    CASE  WHEN ISNULL(Acc.isBank, 0) = 1 THEN Bal.InAmt_B - Bal.OutAmt_B    ELSE Bal.InAmt - Bal.OutAmt END AS blc
+    'FROM (SELECT SUM(InAmt_B) AS InAmt_B,SUM(OutAmt_B) AS OutAmt_B,SUM(InAmt)  AS InAmt,SUM(OutAmt)  AS OutAmt   FROM TblBalance  WHERE rKey = '" & RegKey & "' 
+    '      AND CashAccount = N'" & txtOCAccount.Text & "'   AND bankName = N'" & cboOAccount.Text & "') Bal CROSS APPLY (SELECT TOP (1) isBank FROM TblCA_Account
+    '    WHERE rKey = '" & RegKey & "' AND Account = N'" & cboOAccount.Text & "' AND CA_AID = (SELECT AID  FROM TblCashAccount  WHERE rKey = '" & RegKey & "' 
+    '              AND CashAccount = N'" & txtOCAccount.Text & "'  AND Store = N'" & LoginStore & "')) Acc;"
+    '            Dim getBalance As Double = GetString_to_Double(Opmz)
     Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboOAccount.DropDownClosed
         If cboOAccount.Text <> "" Then
-            '            Dim Opmz As String = "SELECT    CASE  WHEN ISNULL(Acc.isBank, 0) = 1 THEN Bal.InAmt_B - Bal.OutAmt_B    ELSE Bal.InAmt - Bal.OutAmt END AS blc
-            'FROM (SELECT SUM(InAmt_B) AS InAmt_B,SUM(OutAmt_B) AS OutAmt_B,SUM(InAmt)  AS InAmt,SUM(OutAmt)  AS OutAmt   FROM TblBalance  WHERE rKey = '" & RegKey & "' 
-            '      AND CashAccount = N'" & txtOCAccount.Text & "'   AND bankName = N'" & cboOAccount.Text & "') Bal CROSS APPLY (SELECT TOP (1) isBank FROM TblCA_Account
-            '    WHERE rKey = '" & RegKey & "' AND Account = N'" & cboOAccount.Text & "' AND CA_AID = (SELECT AID  FROM TblCashAccount  WHERE rKey = '" & RegKey & "' 
-            '              AND CashAccount = N'" & txtOCAccount.Text & "'  AND Store = N'" & LoginStore & "')) Acc;"
-            '            Dim getBalance As Double = GetString_to_Double(Opmz)
             Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
                                         Where r.Field(Of String)("Account") = cboOAccount.Text
                                         Select r.Field(Of Double)("Amt")).FirstOrDefault()
@@ -92,8 +93,6 @@ Public Class FrmCB_CATransfer
             txtToAccount.DataSource = Nothing
         End If
     End Sub
-
-
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         If txtOCAccount.Text = "" Then

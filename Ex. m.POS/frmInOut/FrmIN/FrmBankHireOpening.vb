@@ -23,7 +23,7 @@ Public Class FrmBankHireOpening
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        Me.Cursor = Cursors.WaitCursor
         DgvDesign2(DgvRow)
         loadToday()
 
@@ -42,7 +42,7 @@ Public Class FrmBankHireOpening
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
-
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

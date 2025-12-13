@@ -223,7 +223,7 @@ Public Class FrmSupplierPaidByVr
         'Next
     End Sub
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        Me.Cursor = Cursors.WaitCursor
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -255,6 +255,7 @@ Public Class FrmSupplierPaidByVr
             lblRAmt.Text = "ကျန်ငွေ"
             cboBankName.Enabled = True
         End If
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub txtClrs()
         txtCash.Text = ""

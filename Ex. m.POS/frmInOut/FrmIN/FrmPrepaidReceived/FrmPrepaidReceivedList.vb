@@ -38,6 +38,7 @@ Public Class FrmPrepaidReceivedList
         End Try
     End Sub
     Private Sub FrmFixedCogsnItemSelect_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         If x_VrInPoint = True Then
             DgvRow.Columns(5).DefaultCellStyle.Format = "N2"
             DgvRow.Columns(6).DefaultCellStyle.Format = "N2"
@@ -45,9 +46,9 @@ Public Class FrmPrepaidReceivedList
             DgvRow.Columns(5).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(6).DefaultCellStyle.Format = "N0"
         End If
-
         DgvDesign2(DgvRow)
         loadToday()
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub loadToday()

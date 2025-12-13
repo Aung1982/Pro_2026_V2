@@ -44,6 +44,8 @@ Public Class FrmFixedConsignPaid
 
     'End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
+
         FixCgnAID = 0
         'LoadConsigFixed()
 
@@ -77,6 +79,7 @@ Public Class FrmFixedConsignPaid
         MenuStrip1.Hide()
 
         LoadAmount()
+        Me.Cursor = Cursors.Arrow
     End Sub
     'Private Sub cboFixedItem_DropDownClosed(sender As Object, e As EventArgs)
     '    If cboFixedItem.Text <> "" Then

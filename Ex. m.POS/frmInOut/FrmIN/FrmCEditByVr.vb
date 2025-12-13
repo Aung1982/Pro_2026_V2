@@ -33,27 +33,7 @@ Public Class FrmCEditByVr
         End If
 
         If txtVr.Text <> "" And caid_ > 0 Then
-            'Dim STime As String = Now.TimeOfDay().ToString()
-            'Dim InsDeli As String = ",'0','0',''"
-            'Dim InsSale As String = ""
-            'Dim LogRmk As String = "N'ဝယ်သူအမည် ၊ " & txtCName.Text & "'"
-            'If Str = "ပြင်ရန် " & "Deli COD ရငွေ" Then
-            '    InsDeli = ",'" & D_AID & "','" & Dm_AID & "',N'COD'"
-            '    InsSale = " and DliAID = '" & D_AID & "'"
-            '    LogRmk = "N'Deli: " & Deli & "'"
-            'End If
-            'Dim clm As String = "OutAmt"
-            'Dim clm2 As String = "InAmt"
-            'If bankName <> "CASH" Then
-            '    clm = "OutAmt_b"
-            '    clm2 = "InAmt_b"
-            'End If
-
             Dim VNo As String = txtVr.Text
-            'Dim Abt As String = "ဘောက်ချာလိုက် ပေးငွေပြင်ခြင်း"
-            'Dim M_ As String = ""
-
-
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("caid_") = caid_.ToString
             jsonObjectnew("bankName") = bankName

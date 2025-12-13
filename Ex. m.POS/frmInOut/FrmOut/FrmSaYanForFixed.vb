@@ -5,6 +5,7 @@ Public Class FrmSaYanForFixed
     Public SY_Qry As String
 
     Private Sub FrmSaYanForFixed_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         txtNetAmt.Text = ""
         DgvDesign2(DgvRow)
         AddHandler DgvRow.CellContentClick, AddressOf Dgv_Refund_CellContentClick
@@ -18,6 +19,7 @@ Public Class FrmSaYanForFixed
             DgvRow.Columns(3).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(4).DefaultCellStyle.Format = "N0"
         End If
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv

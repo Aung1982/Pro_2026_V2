@@ -26,7 +26,7 @@ Public Class frmPrepaidExpensesOpening
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        Me.Cursor = Cursors.WaitCursor
         DgvDesign2(DgvRow)
         loadToday()
 
@@ -39,6 +39,7 @@ Public Class frmPrepaidExpensesOpening
         OName = ""
         OAID = 0
         LoadAbt()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

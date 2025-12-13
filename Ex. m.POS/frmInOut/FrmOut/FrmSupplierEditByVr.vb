@@ -108,6 +108,7 @@ Public Class FrmSupplierEditByVr
 
 
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
         'CashAccount_Table = sp_getCashAccountCashBankAmount()
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         Dim jsonObject As New JObject()
@@ -129,6 +130,7 @@ Public Class FrmSupplierEditByVr
         'cboBankName.DataSource = bTable
         'cboBankName.DisplayMember = "Account"
         'cboBankName.Text = "CASH"
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub txtClrs()
         txtPaidAmt.Text = ""

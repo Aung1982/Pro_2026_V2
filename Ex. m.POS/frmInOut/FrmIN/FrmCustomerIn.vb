@@ -122,6 +122,8 @@ Public Class FrmCustomerIn
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.Cursor = Cursors.WaitCursor
+
         txtCashAccount.Text = LoginCashAccount
         loadMe()
 
@@ -162,6 +164,7 @@ Public Class FrmCustomerIn
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
         LoadAmount()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()

@@ -80,7 +80,7 @@ Public Class FrmSupplierOutPaidConsign
         End With
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        Me.Cursor = Cursors.WaitCursor
         SAID = 0
         CName = ""
         txtCashAccount.Text = LoginCashAccount
@@ -99,18 +99,11 @@ Public Class FrmSupplierOutPaidConsign
         End If
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
-        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
-        'Dim R As DataRow = bTable.NewRow
-        'R("Account") = ""
-        'bTable.Rows.InsertAt(R, 0)
-        'cboCashBank.DataSource = bTable
-        'cboCashBank.DisplayMember = "Account"
-
         DgvDesign2(DgvConsign)
-
         LoadAbt()
         txtClrs()
         LoadAmount()
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadAmount()
         If cboCashBank.Text <> "" Then
