@@ -528,6 +528,12 @@
     <Compile Include="frmInOut\FrmOut\FrmOut.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmOut\FrmPaidForTax.Designer.vb">
+      <DependentUpon>FrmPaidForTax.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\FrmPaidForTax.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpenses.Designer.vb">
       <DependentUpon>frmPrepaidExpenses.vb</DependentUpon>
     </Compile>
@@ -1501,6 +1507,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmOut.resx">
       <DependentUpon>FrmOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\FrmPaidForTax.resx">
+      <DependentUpon>FrmPaidForTax.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpenses.resx">
       <DependentUpon>frmPrepaidExpenses.vb</DependentUpon>

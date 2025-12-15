@@ -36,11 +36,12 @@ Partial Class FrmPrepaidExpensesSelect
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.DarkGray
-        Me.Label3.Location = New System.Drawing.Point(24, 4)
+        Me.Label3.Location = New System.Drawing.Point(42, 4)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(211, 52)
+        Me.Label3.Size = New System.Drawing.Size(174, 52)
         Me.Label3.TabIndex = 3270
-        Me.Label3.Text = "Prepaid Expenses (အငှားအတွက်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ကြိုပေးထားသော အသုံးစားရိတ်)"
+        Me.Label3.Text = "Prepaid Expenses " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(ကြိုတင်ပေး အသုံးစားရိတ်)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.Label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Button6
         '
@@ -61,7 +62,7 @@ Partial Class FrmPrepaidExpensesSelect
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(242, 39)
         Me.Button5.TabIndex = 3271
-        Me.Button5.Text = "စာရင်းဖွင့်"
+        Me.Button5.Text = "စာရင်းဖွင့် (သီးသန့်)"
         Me.Button5.UseVisualStyleBackColor = True
         '
         'Button1

@@ -145,7 +145,7 @@ Public Class FrmFixedConsignPaid
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_FixedAssets", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
-                        If FixCgnAID = 0 Then loadToday()
+                        If FixCgnAID > 0 Then loadToday()
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If

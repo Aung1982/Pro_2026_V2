@@ -75,7 +75,7 @@ Public Class FrmBankLoneForPaid
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
                 jsonObjectnew("bank") = bank.ToString
-                jsonObjectnew("S_AID") = DgvRow.CurrentRow.Cells(4).Value.ToString
+                jsonObjectnew("S_AID") = "" ' DgvRow.CurrentRow.Cells(4).Value.ToString
                 jsonObjectnew("MeText") = Me.Text
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
@@ -83,7 +83,7 @@ Public Class FrmBankLoneForPaid
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_FixedAssets", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
-                        If FixCgnAID = 0 Then loadToday()
+                        If FixCgnAID > 0 Then loadToday()
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
@@ -99,12 +99,11 @@ Public Class FrmBankLoneForPaid
             jsonObject("RegKey") = RegKey
             jsonObject("FixCgnAID") = FixCgnAID.ToString
             jsonObject("LoginCashAccount") = LoginCashAccount
-            jsonObject("Type") = "SOutBankAmt"
-            jsonObject("VNo") = Me.Text ' "ပုံသေပိုင်အရစ်ကျ ပေးချေခြင်း"
+            'jsonObject("VNo") = Me.Text
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_CgnPaid", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_BLonePaid", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -117,12 +116,12 @@ Public Class FrmBankLoneForPaid
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 4
+                    .ColumnCount = 5
                     .Columns(0).DataPropertyName = "IDate"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
                     .Columns(3).DataPropertyName = "AID"
-
+                    .Columns(4).DataPropertyName = "tp_"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
@@ -176,8 +175,9 @@ Public Class FrmBankLoneForPaid
         Dim TotalAmt As Double = ChangeNumber(txtAmount.Text)
         Dim PaidAmt As Double = ChangeNumber(txtPaidAmt.Text)
         Dim NowAmt As Double = ChangeNumber(txtPayAmt.Text)
+        Dim AtoeAmt As Double = ChangeNumber(txtAtoeAmt.Text)
 
-        If Amt < NowAmt Then
+        If Amt < (NowAmt + AtoeAmt) Then
             MsgBox("လက်ကျန်ငွေ မလုံလောက်ပါ။")
             Exit Sub
         End If
@@ -197,21 +197,23 @@ Public Class FrmBankLoneForPaid
         jsonObjectnew("OthAID") = OthAID.ToString
         jsonObjectnew("abt") = txtCgnItm.Text
         jsonObjectnew("rmk") = rmk
-        jsonObjectnew("MeText") = Me.Text
+        'jsonObjectnew("MeText") = Me.Text
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("NowAmt") = NowAmt.ToString
         jsonObjectnew("Type") = "SOutBankAmt"
+        jsonObjectnew("AtoeAmt") = AtoeAmt.ToString
 
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/FixedCosgnPaid", jsonToSendnew)
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/BankLonePaid", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 cboCashBank.SelectedIndex = 0
                 txtClrs()
                 If FixCgnAID > 0 Then loadToday()
+                LoadAmount()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
@@ -229,6 +231,7 @@ Public Class FrmBankLoneForPaid
         txtOName.Text = ""
         txtPayAmt.Text = ""
         txtPaidAmt.Text = ""
+        txtAtoeAmt.Text = ""
         OthAID = 0
     End Sub
     Private Sub txtAmount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAmount.KeyDown
@@ -257,7 +260,7 @@ Public Class FrmBankLoneForPaid
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvRow.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 10)
+                        MenuStrip1.Location = New Point(e.X, e.Y + 410)
                         MenuStrip1.Show()
                     End If
                 End If

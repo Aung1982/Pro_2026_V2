@@ -96,7 +96,7 @@ Partial Class FrmOtherInSelect
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(242, 39)
         Me.Button4.TabIndex = 3266
-        Me.Button4.Text = "စာရင်းဖွင့် ဘဏ်ချေးငွေ"
+        Me.Button4.Text = "စာရင်းဖွင့်(သီးသန့်) ဘဏ်ချေးငွေ"
         Me.Button4.UseVisualStyleBackColor = True
         '
         'Button7
@@ -107,7 +107,7 @@ Partial Class FrmOtherInSelect
         Me.Button7.Name = "Button7"
         Me.Button7.Size = New System.Drawing.Size(242, 64)
         Me.Button7.TabIndex = 3270
-        Me.Button7.Text = "Prepaid Received (အငှားအတွက်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ကြိုရသော ဝင်ငွေများ)"
+        Me.Button7.Text = "Prepaid Received " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(ကြိုရသော ဝင်ငွေများ)"
         Me.Button7.UseVisualStyleBackColor = True
         '
         'FrmOtherInSelect

@@ -435,7 +435,7 @@ Partial Class FrmFixedOpening
         Me.Name = "FrmFixedOpening"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "စားရင်းဖွင့် ပုံသေပိုင်"
+        Me.Text = "စားရင်းဖွင့်(သီးသန့်) ပုံသေပိုင်"
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox2.ResumeLayout(False)
         Me.GroupBox2.PerformLayout()

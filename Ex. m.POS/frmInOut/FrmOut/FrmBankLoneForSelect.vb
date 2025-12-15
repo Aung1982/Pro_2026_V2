@@ -60,9 +60,8 @@ Public Class FrmBankLoneForSelect
             Dim dt As DataTable
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
-            jsonObject("isBankLone") = "1"
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/getFixedConsignItem", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("UCFix/getBankLoneList", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

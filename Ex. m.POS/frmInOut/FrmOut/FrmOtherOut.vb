@@ -25,16 +25,6 @@ Public Class FrmOtherOut
         End With
     End Sub
 
-
-
-    'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
-    'Dim R As DataRow = bTable.NewRow
-    'R("Account") = ""
-    'bTable.Rows.InsertAt(R, 0)
-    'cboCashBank.DataSource = bTable
-    'cboCashBank.DisplayMember = "Account"
-    'CashAccount_Table = sp_getCashAccountCashBankAmount()
-    'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
         txtCashAccount.Text = LoginCashAccount

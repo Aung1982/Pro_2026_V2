@@ -28,13 +28,14 @@ Partial Class ForOtherOutSelect
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button2 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Button6
         '
         Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button6.ForeColor = System.Drawing.Color.Black
-        Me.Button6.Location = New System.Drawing.Point(6, 86)
+        Me.Button6.Location = New System.Drawing.Point(7, 86)
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(242, 39)
         Me.Button6.TabIndex = 3259
@@ -45,7 +46,7 @@ Partial Class ForOtherOutSelect
         '
         Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button5.ForeColor = System.Drawing.Color.Black
-        Me.Button5.Location = New System.Drawing.Point(6, 43)
+        Me.Button5.Location = New System.Drawing.Point(7, 43)
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(242, 39)
         Me.Button5.TabIndex = 3258
@@ -56,7 +57,7 @@ Partial Class ForOtherOutSelect
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Blue
-        Me.Button3.Location = New System.Drawing.Point(6, 196)
+        Me.Button3.Location = New System.Drawing.Point(7, 266)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(242, 39)
         Me.Button3.TabIndex = 3257
@@ -69,7 +70,7 @@ Partial Class ForOtherOutSelect
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.DarkGray
-        Me.Label3.Location = New System.Drawing.Point(83, 9)
+        Me.Label3.Location = New System.Drawing.Point(84, 9)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(80, 26)
         Me.Label3.TabIndex = 3268
@@ -79,19 +80,31 @@ Partial Class ForOtherOutSelect
         '
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.Black
-        Me.Button1.Location = New System.Drawing.Point(6, 128)
+        Me.Button1.Location = New System.Drawing.Point(7, 128)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(242, 64)
         Me.Button1.TabIndex = 3269
-        Me.Button1.Text = "Prepaid Expenses (အငှားအတွက်ကြိုပေးထားသော အသုံးစားရိတ်)"
+        Me.Button1.Text = "Prepaid Expenses " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(ကြိုတင်ပေး အသုံးစားရိတ်)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         Me.Button1.UseVisualStyleBackColor = True
+        '
+        'Button2
+        '
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.Black
+        Me.Button2.Location = New System.Drawing.Point(6, 195)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(242, 68)
+        Me.Button2.TabIndex = 3270
+        Me.Button2.Text = "ပေးရန်ရှိအခွန် (Payable Taxes)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ပေးရန်"
+        Me.Button2.UseVisualStyleBackColor = True
         '
         'ForOtherOutSelect
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(257, 241)
+        Me.ClientSize = New System.Drawing.Size(257, 309)
+        Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Button6)
@@ -117,4 +130,5 @@ Partial Class ForOtherOutSelect
     Friend WithEvents Button3 As Button
     Friend WithEvents Label3 As Label
     Friend WithEvents Button1 As Button
+    Friend WithEvents Button2 As Button
 End Class

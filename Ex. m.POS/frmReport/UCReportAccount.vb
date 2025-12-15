@@ -482,20 +482,6 @@ Public Class UCReportAccount
                             stMonth = stMth.AddMonths(1).AddDays(-1)
                             'dt_ft = " And IDate = '" & stMonth & "'"
                         End If
-                        'month to month
-                        ' yearly
-
-                        'Dim st As String = ""
-                        'If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
-                        ''အစဉ်လိုက် မဖြစ်သေး
-                        'Dim g As String = " Group By Description,Type,ft  ORDER BY aid;"
-                        'Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt_m) as Amt_m,Sum(Amt_p) as Amt_p,Type,ft From TblMonthlyTiral Where rKey = '" & RegKey & "'" & dt_ft & st & g
-                        'Dim da As SqlDataAdapter
-                        'Dim ds As New DataSet
-                        'da = New SqlDataAdapter(str, conn)
-                        'da.Fill(ds, "E")
-                        'Dim dt As DataTable = ds.Tables("E")
-                        'If dt.Rows().Count > 0 Then
 
                         Dim StMMonth As String = stMth_m.ToString("yyyy-MM-dd")
                         Dim EdMMonth As String = edMth_m.ToString("yyyy-MM-dd")
@@ -536,8 +522,7 @@ Public Class UCReportAccount
                     End If
                 Case Dgv_PL.Visible
                     ProfitLoss()
-                    'Case Dgv_BS.Visible
-                    '    BalanceSheet()
+
             End Select
 
         Catch ex As Exception
