@@ -83,6 +83,14 @@ Module Mod_Noti
                         End
                     End If
                 End If
+            Case "SaleUnit"
+                Get_CloudTblSaleUnit()
+                'Dim d_ As Integer = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & msg & "' LIMIT 1")
+                'If d_ > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & d_ & "'")
+            Case "PurchaseUnit"
+                Get_CloudPUnit()
+            Case "Services"
+                Get_CloudTblServices()
         End Select
     End Sub
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)

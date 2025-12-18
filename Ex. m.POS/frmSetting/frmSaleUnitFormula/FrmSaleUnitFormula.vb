@@ -121,6 +121,7 @@ Public Class FrmSaleUnitFormula
                         If responseDictnew("std") = 0 Then
                             AID_SqLite = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & SName_ & "' LIMIT 1")
                             If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & AID_SqLite & "'")
+                            SendNoti("SaleUnit", "")
                             DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
                         End If
                         MsgBox(responseDictnew("message").ToString)

@@ -926,8 +926,6 @@ Public Class UC_PVr
                     .Columns(23).DataPropertyName = "del_IMEI"
                     .Columns(24).DataPropertyName = "Org_IMEI"
                     .Columns(25).DataPropertyName = "isFOC"
-
-
                     'IMEI 21
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim r1 As Double = dt.Compute("SUM(FOC)", "")
@@ -1050,8 +1048,8 @@ Public Class UC_PVr
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
             'Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
-            Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
-            Dim IDate As String = dt.ToString("yyyy-MM-dd")
+            'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
+            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString() 'dt.ToString("yyyy-MM-dd")
 
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
             'Dim PPriceUpd_Off As String = ""
@@ -1342,8 +1340,8 @@ Public Class UC_PVr
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
             'Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
-            Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
-            Dim IDate As String = dt.ToString("yyyy-MM-dd")
+            'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
+            Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString() ' dt.ToString("yyyy-MM-dd")
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
             '---Pre Calculating
             If is_ImeiUsed Then

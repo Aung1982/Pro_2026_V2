@@ -1,6 +1,4 @@
-﻿Imports System.Data.SqlClient
-Imports System.Security.Cryptography
-Imports Newtonsoft.Json.Linq
+﻿Imports Newtonsoft.Json.Linq
 'Imports System.Reflection
 
 Public Class FrmStore
@@ -62,7 +60,6 @@ Public Class FrmStore
                         MsgBox("လက်ရှိအသုံးပြုနေသော ဆိုင်/ဂိုထောင် ဖြစ်သည် ဖျက်မရပါ။")
                         Exit Sub
                     End If
-
                     Dim jsonObjectnew As New JObject()
                     jsonObjectnew("AID") = AID_.ToString
                     jsonObjectnew("Name_") = Name_
@@ -70,26 +67,15 @@ Public Class FrmStore
                     jsonObjectnew("RegAcNo") = RegAcNo
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Store", jsonToSendnew)
-
                     If responseDictnew.ContainsKey("message") Then
-
                         If responseDictnew("std") = 0 Then
                             DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
                         End If
+                        Dim Sq_Lite As String = "Delete from TblStore Where Store = '" + Name_ + "'«"
+                        CreateTBL_Off(Sq_Lite.Replace("«", ";"))
+                        SendNoti("Store", Sq_Lite)
                         MsgBox(responseDictnew("message").ToString)
-
                     End If
-                    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where Store = N'" & Name_ & "' and rKey = '" & RegKey & "'")
-                    'If Chk_AID > 0 Then
-                    '    MsgBox("Already Used, Can't Delete!")
-                    '    Exit Sub
-                    'Else
-                    '    StSDrt = "Delete From TblSSaveDraft Where rKey = '" & RegKey & "' and Store = '" & Name_ & "';"
-                    'End If
-                    'If CreateTBL("Delete From TblStore where AID = '" & AID_ & "';" & StSDrt) = True Then
-                    '    DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
-                    '    MsgBox("Delete Complete!")
-                    'End If
                 Else
                     MsgBox("Invalid Delete!")
                 End If
@@ -98,6 +84,18 @@ Public Class FrmStore
 
         End Try
     End Sub
+    'Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where Store = N'" & Name_ & "' and rKey = '" & RegKey & "'")
+    'If Chk_AID > 0 Then
+    '    MsgBox("Already Used, Can't Delete!")
+    '    Exit Sub
+    'Else
+    '    StSDrt = "Delete From TblSSaveDraft Where rKey = '" & RegKey & "' and Store = '" & Name_ & "';"
+    'End If
+    'If CreateTBL("Delete From TblStore where AID = '" & AID_ & "';" & StSDrt) = True Then
+    '    DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
+    '    MsgBox("Delete Complete!")
+    'End If
+
     Public Sub loadDGV()
         Try
             'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Store,AID From TblStore Where rKey = '" & RegKey & "'"

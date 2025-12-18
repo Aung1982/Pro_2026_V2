@@ -96,6 +96,7 @@ Public Class frmServices
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_Service", jsonToSendnew)
                     If responseDictnew.ContainsKey("message") Then
                         If responseDictnew("std") = 0 Then
+                            SendNoti("Services", "")
                             DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
                         End If
                         MsgBox(responseDictnew("message").ToString)

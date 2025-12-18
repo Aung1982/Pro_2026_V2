@@ -90,34 +90,34 @@ Public Class FrmUpdateCatgBrdName
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-
-        'If AID.Text = "" Then
-        '    TblName = TblName & "IF NOT EXISTS (SELECT Top(1) Catg FROM TblCatg"
-        '    TblName = TblName & " WHERE Catg = N'" & txtName.Text & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblCatg (Catg,rKey) values (N'" & txtName.Text & "','" & RegKey & "') End;"
-        'Else
-        'Upd_AID = GetString_to_ID("Select Top(1) AID From TblCatg  Where  Catg = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
-
-        'StUpdSqLiteOth = Sq_Lite
-
-        'If Upd_AID <> 0 Then
-        '    MsgBox("နာမည်တူရှိနေပါသည် ပြင်မရပါ။")
-        '    Exit Sub
-        'End If
-        'If TblName <> "" Then
-        '    If Intr_Condi = True Then TblName = TblName & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-        '    If CreateTBL(TblName) = True Then
-        '        If Sq_Lite <> "" Then
-        '            CreateTBL_Off(Sq_Lite)
-        '        End If
-        '        txtName.Text = ""
-        '        FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)
-
-        '        txtOName.Text = ""
-        '        Me.Close()
-
-        '    End If
-        'End If
     End Sub
+    'If AID.Text = "" Then
+    '    TblName = TblName & "IF NOT EXISTS (SELECT Top(1) Catg FROM TblCatg"
+    '    TblName = TblName & " WHERE Catg = N'" & txtName.Text & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblCatg (Catg,rKey) values (N'" & txtName.Text & "','" & RegKey & "') End;"
+    'Else
+    'Upd_AID = GetString_to_ID("Select Top(1) AID From TblCatg  Where  Catg = N'" & txtName.Text & "' and rKey = '" & RegKey & "'")
+
+    'StUpdSqLiteOth = Sq_Lite
+
+    'If Upd_AID <> 0 Then
+    '    MsgBox("နာမည်တူရှိနေပါသည် ပြင်မရပါ။")
+    '    Exit Sub
+    'End If
+    'If TblName <> "" Then
+    '    If Intr_Condi = True Then TblName = TblName & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
+    '    If CreateTBL(TblName) = True Then
+    '        If Sq_Lite <> "" Then
+    '            CreateTBL_Off(Sq_Lite)
+    '        End If
+    '        txtName.Text = ""
+    '        FrmEditCatgBrdN.Load_data(FrmEditCatgBrdN.cboType.Text)
+
+    '        txtOName.Text = ""
+    '        Me.Close()
+
+    '    End If
+    'End If
+
 
     Private Sub FrmUpdateCatgBrdName_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 

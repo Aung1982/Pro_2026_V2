@@ -486,7 +486,7 @@ Public Class UC_PDraft
                     .AutoGenerateColumns = False
                     .ColumnCount = 6
                     .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "BCode"
+                    .Columns(1).DataPropertyName = "Barcode"
                     .Columns(2).DataPropertyName = "StockName"
                     .Columns(3).DataPropertyName = "Catg"
                     .Columns(4).DataPropertyName = "Qty"

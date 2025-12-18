@@ -576,8 +576,6 @@ Public Class UCRegisterItem
         cboSUnit.DataSource = ds.Tables("A")
         cboSUnit.DisplayMember = "sUName"
 
-        'FrmPQtyBySQty.cboSaleUnit.DataSource = ds.Tables("A")
-        'FrmPQtyBySQty.cboSaleUnit.DisplayMember = "sUName"
     End Sub
 
     Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblSaveUpdate.LinkClicked

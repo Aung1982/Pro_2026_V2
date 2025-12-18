@@ -71,6 +71,7 @@ Public Class frmPurchaseUnit
                         If responseDictnew("std") = 0 Then
                             AID_SqLite = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & Name_ & "' LIMIT 1")
                             If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblUnit where AID = '" & AID_SqLite & "'")
+                            SendNoti("PurchaseUnit", "")
                             DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
                         End If
                         MsgBox(responseDictnew("message").ToString)
@@ -164,5 +165,9 @@ Public Class frmPurchaseUnit
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Me.Close()
+    End Sub
+
+    Private Sub frmPurchaseUnit_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        'Get_CloudPUnit()
     End Sub
 End Class

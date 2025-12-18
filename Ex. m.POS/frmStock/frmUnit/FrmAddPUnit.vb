@@ -33,8 +33,9 @@ Public Class FrmAddPUnit
                 End If
                 If Sq_Lite <> "" Then
                     CreateTBL_Off(Sq_Lite)
-                    AllStoreLoad()
+                    'AllStoreLoad() ဒါမလိုပါ
                 End If
+                SendNoti("PurchaseUnit", "")
                 txtUnit.Text = ""
                 frmPurchaseUnit.loadDGV()
                 If AID.Text <> "" Then

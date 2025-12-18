@@ -980,9 +980,9 @@ Public Class UCItemHistory
                     Dim jsonSend As String = jsonObj.ToString()
                     Dim ai As ApiResult = PostJsonToApi_DT("Stock/StockHistoryGetQty_2", jsonSend)
                     If ai.Success Then
-                        rQty = ChangeNumber(api.val_1)
+                        rQty = ChangeNumber(ai.val_1)
                     Else
-                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        MsgBox("Error: " & ai.Message & " (Code: " & ai.ErrorCode & ")")
                         'Exit Sub
                     End If
 

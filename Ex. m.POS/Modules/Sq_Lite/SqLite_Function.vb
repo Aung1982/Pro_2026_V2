@@ -752,21 +752,16 @@ Module SqLite_Function
 
     '    End Try
     'End Sub
-    'Public Sub Get_CloudTblServices()
-    '    Try
-    '        'Dim qry As String = "Select SName,Max(UName) As UName,Max(Price) as Price From TblServices Where rKey = '" + RegKey + "' Group By SName"
-    '        Dim dt As DataTable
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'da = New SqlDataAdapter(qry, conn)
-    '        'da.Fill(ds, "E")
-    '        'dt = ds.Tables("E")
-    '        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblServices/" & DbName & "/" & RegKey)
-    '        FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
-    '    Catch Ex As Exception
+    Public Sub Get_CloudTblServices()
+        Try
+            ' "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,SName,Price,UName,AID From TblServices Where rKey = '" + RegKey + "'";
+            Dim dt As DataTable
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
+        Catch Ex As Exception
 
-    '    End Try
-    'End Sub
+        End Try
+    End Sub
     'Public Sub Get_CloudTblCurrency()
     '    'Dim qry As String = "Select Top(1) AID,Amt From TblCurrency Where rKey = '" + RegKey + "' Order By AID DESC"
     '    Dim dt As DataTable
@@ -840,9 +835,6 @@ Module SqLite_Function
                     If dt_s.Rows().Count > 0 Then
                         For j As Integer = 0 To dt_s.Rows().Count - 1
                             With dt_s.Rows(j)
-                                '                        sTable NVARCHAR(50),
-                                'sColumns NVARCHAR(MAX),
-                                'sData NVARCHAR(MAX),
                                 Dim cl As String = .Item("sColumns").ToString()
                                 Dim dat As String = .Item("sData").ToString().Replace("¢", "'")
                                 exSlite = exSlite & cl & dat & ";"
@@ -863,72 +855,72 @@ Module SqLite_Function
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Sub Get_SpleshData_dt()
+    'Public Sub Get_SpleshData_dt()
 
-        Try
-            Dim jsonObject As New JObject()
-            jsonObject("RegKey") = RegKey
-            Dim jsonToSend As String = jsonObject.ToString()
-            Dim dt_s As DataTable '= PostJsonToApi_DT("Splesh/Get_SpleshData_2", jsonToSend)
-            Dim api As ApiResult = PostJsonToApi_DT("Splesh/Get_SpleshData_2", jsonToSend)
-            If api.Success Then
-                dt_s = api.Table
-            Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                'Exit Sub
-            End If
+    '    Try
+    '        Dim jsonObject As New JObject()
+    '        jsonObject("RegKey") = RegKey
+    '        Dim jsonToSend As String = jsonObject.ToString()
+    '        Dim dt_s As DataTable '= PostJsonToApi_DT("Splesh/Get_SpleshData_2", jsonToSend)
+    '        Dim api As ApiResult = PostJsonToApi_DT("Splesh/Get_SpleshData_2", jsonToSend)
+    '        If api.Success Then
+    '            dt_s = api.Table
+    '        Else
+    '            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+    '            'Exit Sub
+    '        End If
 
-            If dt_s IsNot Nothing AndAlso dt_s.Rows.Count > 0 Then
-                'End If
-                'If dt_s.Rows.Count > 0 Then
-                Dim dl As String = "Delete From  TblLogin;" +
-                "Delete From   TblAccount;" +
-                "Delete From   TblStore;" +
-              "Delete From     TblAppSett;" +
-               "Delete From    TblServices;" +
-                 "Delete From  TblDMenProfile;" +
-                "Delete From   TblDProfile;" +
-                "Delete From   TblSaleUnit;" +
-                 "Delete From  TblCA_Account;" +
-              "Delete From     TblCashAccount;" +
-              "Delete From     TblStaff;" +
-              "Delete From     TblCatg;" +
-               "Delete From    TblSubCatg;" +
-                "Delete From   TblBrdnName;" +
-              "Delete From     TblUnit;" +
-              "Delete From     TblCProfile;" +
-              "Delete From     TblSProfile;" +
-              "Delete From     TblTitle;" +
-               "Delete From    TblOProfile;" +
-               "Delete From    TblCfTitle;" +
-                "Delete From   TblStockIMEI;" +
-               "Delete From    TblPurchasePrice;"
-                If CreateTBL_Off(dl) Then
-                    Dim exSlite As String = ""
-                    If dt_s.Rows().Count > 0 Then
-                        For j As Integer = 0 To dt_s.Rows().Count - 1
-                            With dt_s.Rows(j)
-                                '                        sTable NVARCHAR(50),
-                                'sColumns NVARCHAR(MAX),
-                                'sData NVARCHAR(MAX),
-                                Dim cl As String = .Item("sColumns").ToString()
-                                Dim dat As String = .Item("sData").ToString().Replace("¢", "'")
-                                exSlite = exSlite & cl & dat & ";"
-                            End With
-                            If (j > 0 And j Mod 100) = 0 Then
-                                If CreateTBL_Off(exSlite) Then
-                                    exSlite = ""
-                                End If
-                            End If
-                        Next
-                    End If
-                    If exSlite <> "" Then
-                        CreateTBL_Off(exSlite)
-                    End If
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
+    '        If dt_s IsNot Nothing AndAlso dt_s.Rows.Count > 0 Then
+    '            'End If
+    '            'If dt_s.Rows.Count > 0 Then
+    '            Dim dl As String = "Delete From  TblLogin;" +
+    '            "Delete From   TblAccount;" +
+    '            "Delete From   TblStore;" +
+    '          "Delete From     TblAppSett;" +
+    '           "Delete From    TblServices;" +
+    '             "Delete From  TblDMenProfile;" +
+    '            "Delete From   TblDProfile;" +
+    '            "Delete From   TblSaleUnit;" +
+    '             "Delete From  TblCA_Account;" +
+    '          "Delete From     TblCashAccount;" +
+    '          "Delete From     TblStaff;" +
+    '          "Delete From     TblCatg;" +
+    '           "Delete From    TblSubCatg;" +
+    '            "Delete From   TblBrdnName;" +
+    '          "Delete From     TblUnit;" +
+    '          "Delete From     TblCProfile;" +
+    '          "Delete From     TblSProfile;" +
+    '          "Delete From     TblTitle;" +
+    '           "Delete From    TblOProfile;" +
+    '           "Delete From    TblCfTitle;" +
+    '            "Delete From   TblStockIMEI;" +
+    '           "Delete From    TblPurchasePrice;"
+    '            If CreateTBL_Off(dl) Then
+    '                Dim exSlite As String = ""
+    '                If dt_s.Rows().Count > 0 Then
+    '                    For j As Integer = 0 To dt_s.Rows().Count - 1
+    '                        With dt_s.Rows(j)
+    '                            '                        sTable NVARCHAR(50),
+    '                            'sColumns NVARCHAR(MAX),
+    '                            'sData NVARCHAR(MAX),
+    '                            Dim cl As String = .Item("sColumns").ToString()
+    '                            Dim dat As String = .Item("sData").ToString().Replace("¢", "'")
+    '                            exSlite = exSlite & cl & dat & ";"
+    '                        End With
+    '                        If (j > 0 And j Mod 100) = 0 Then
+    '                            If CreateTBL_Off(exSlite) Then
+    '                                exSlite = ""
+    '                            End If
+    '                        End If
+    '                    Next
+    '                End If
+    '                If exSlite <> "" Then
+    '                    CreateTBL_Off(exSlite)
+    '                End If
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
 End Module

@@ -1295,11 +1295,9 @@ Public Class UC_SVr
                 Dim CID_ As Integer = Dgv_Refund.Rows(0).Cells(11).Value
                 If isCreditSale = 1 And CID_ <> 0 Then
                     If ExSq <> "" Then
-                        'Dim b_Date As String = Dgv_Refund.Rows(0).Cells(27).Value.ToString("yyyy-MM-dd")
-                        Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(27).Value.ToString())
-                        Dim b_Date As String = dt.ToString("yyyy-MM-dd")
-                        'b_VNo = Dgv_Refund.Rows(0).Cells(2).Value
-                        'Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseRefund3val/" & DbName & "/" & b_Date & "/" & b_VNo & "/" & CID_ & "/" & RegKey)
+
+                        'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(27).Value.ToString())
+                        Dim b_Date As String = Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
 
                         Dim InAmt As Double = 0 ' CashAmt(0)
                         Dim InAmt_b As Double = 0 ' CashAmt(1)

@@ -59,58 +59,54 @@ Public Class FrmSaleUnitFormulaADD
 
         Dim TblName As String = ""
         'TblSaleUnit AID,pUaid,u1Name,u1Qty,u2Name,u2Qty,u3Name,u3Qty,u4Name,u4Qty,rKey
-
-
-
         Dim jsonObjectnew As New JObject()
-            jsonObjectnew("cboPUnit") = cboPUnit.Text
-            jsonObjectnew("txtSaleUName") = txtSaleUName.Text
-            jsonObjectnew("cbo1Unit") = cbo1Unit.Text
-            jsonObjectnew("cbo2Unit") = cbo2Unit.Text
-            jsonObjectnew("cbo3Unit") = cbo3Unit.Text
-            jsonObjectnew("cbo4Unit") = cbo4Unit.Text
-            jsonObjectnew("u1q") = u1q.ToString
-            jsonObjectnew("u2q") = u2q.ToString
-            jsonObjectnew("u3q") = u3q.ToString
-            jsonObjectnew("u4q") = u4q.ToString
-            jsonObjectnew("AID") = AID.Text
-            jsonObjectnew("RegKey") = RegKey
-            Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/SaleUnitFormulaAdd", jsonToSendnew)
-            If responseDictnew.ContainsKey("message") Then
-                If responseDictnew("std") = 0 Then
-                    FrmSaleUnitFormula.LoadDgv()
-                    txtClrs()
-
-                    Me.Close()
-
-                End If
-                MsgBox(responseDictnew("message").ToString)
+        jsonObjectnew("cboPUnit") = cboPUnit.Text
+        jsonObjectnew("txtSaleUName") = txtSaleUName.Text
+        jsonObjectnew("cbo1Unit") = cbo1Unit.Text
+        jsonObjectnew("cbo2Unit") = cbo2Unit.Text
+        jsonObjectnew("cbo3Unit") = cbo3Unit.Text
+        jsonObjectnew("cbo4Unit") = cbo4Unit.Text
+        jsonObjectnew("u1q") = u1q.ToString
+        jsonObjectnew("u2q") = u2q.ToString
+        jsonObjectnew("u3q") = u3q.ToString
+        jsonObjectnew("u4q") = u4q.ToString
+        jsonObjectnew("AID") = AID.Text
+        jsonObjectnew("RegKey") = RegKey
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/SaleUnitFormulaAdd", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+                SendNoti("SaleUnit", "")
+                FrmSaleUnitFormula.LoadDgv()
+                txtClrs()
+                Me.Close()
             End If
-
-
-        '    Dim sUAid As Integer = GetString_to_ID("Select Top(1) AID From TblSaleUnit  Where  sUName = N'" & txtSaleUName.Text & "' and rKey = '" & RegKey & "'")
-        '    If sUAid <> 0 Then
-        '        MsgBox("အရောင်း unit အမည် ထည့်သွင်းထားပြီးဖြစ်သည် ထပ်မံထည့်သွင်းမရပါ")
-        '        Exit Sub
-        '    End If
-        '    TblName = TblName & "IF NOT EXISTS (SELECT Top(1) AID FROM TblSaleUnit"
-        '    TblName = TblName & " WHERE AID = N'" & sUAid & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblSaleUnit (pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty,rKey)"
-        '    TblName = TblName & " values (N'" & cboPUnit.Text & "',N'" & txtSaleUName.Text & "',N'" & cbo1Unit.Text & "',N'" & cbo2Unit.Text & "',N'" & cbo3Unit.Text & "',N'" & cbo4Unit.Text
-        '    TblName = TblName & "','" & u1q & "','" & u2q & "','" & u3q & "','" & u4q & "','" & RegKey & "') End;"
-        'Else
-        '    TblName = TblName & "Update TblSaleUnit Set pUName = N'" & cboPUnit.Text & "',u1Name = N'" & cbo1Unit.Text & "',u2Name = N'" & cbo2Unit.Text & "',u3Name = N'" & cbo3Unit.Text & "',u4Name = N'" & cbo4Unit.Text & "',"
-        '    TblName = TblName & "u1Qty = '" & u1q & "',u2Qty = '" & u2q & "',u3Qty = '" & u3q & "',u4Qty = '" & u4q & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
-        'End If
-        'If CreateTBL(TblName) = True Then
-        '    FrmSaleUnitFormula.LoadDgv()
-        '    txtClrs()
-        '    If AID.Text <> "" Then
-        '        MsgBox("Update Complete!")
-        '        Me.Close()
-        '    End If
-        'End If
+            MsgBox(responseDictnew("message").ToString)
+        End If
     End Sub
+
+    '    Dim sUAid As Integer = GetString_to_ID("Select Top(1) AID From TblSaleUnit  Where  sUName = N'" & txtSaleUName.Text & "' and rKey = '" & RegKey & "'")
+    '    If sUAid <> 0 Then
+    '        MsgBox("အရောင်း unit အမည် ထည့်သွင်းထားပြီးဖြစ်သည် ထပ်မံထည့်သွင်းမရပါ")
+    '        Exit Sub
+    '    End If
+    '    TblName = TblName & "IF NOT EXISTS (SELECT Top(1) AID FROM TblSaleUnit"
+    '    TblName = TblName & " WHERE AID = N'" & sUAid & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblSaleUnit (pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty,rKey)"
+    '    TblName = TblName & " values (N'" & cboPUnit.Text & "',N'" & txtSaleUName.Text & "',N'" & cbo1Unit.Text & "',N'" & cbo2Unit.Text & "',N'" & cbo3Unit.Text & "',N'" & cbo4Unit.Text
+    '    TblName = TblName & "','" & u1q & "','" & u2q & "','" & u3q & "','" & u4q & "','" & RegKey & "') End;"
+    'Else
+    '    TblName = TblName & "Update TblSaleUnit Set pUName = N'" & cboPUnit.Text & "',u1Name = N'" & cbo1Unit.Text & "',u2Name = N'" & cbo2Unit.Text & "',u3Name = N'" & cbo3Unit.Text & "',u4Name = N'" & cbo4Unit.Text & "',"
+    '    TblName = TblName & "u1Qty = '" & u1q & "',u2Qty = '" & u2q & "',u3Qty = '" & u3q & "',u4Qty = '" & u4q & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
+    'End If
+    'If CreateTBL(TblName) = True Then
+    '    FrmSaleUnitFormula.LoadDgv()
+    '    txtClrs()
+    '    If AID.Text <> "" Then
+    '        MsgBox("Update Complete!")
+    '        Me.Close()
+    '    End If
+    'End If
+
     Private Function Chk() As String
         If cbo1Unit.Text = "" Then
             Return "1st Unit အမည်ထည့်ရမည်။"

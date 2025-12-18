@@ -44,11 +44,11 @@ Partial Class FrmCB_CATransfer
         Me.txtTranAmount = New System.Windows.Forms.TextBox()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -285,16 +285,6 @@ Partial Class FrmCB_CATransfer
         Me.DgvRow.Size = New System.Drawing.Size(312, 170)
         Me.DgvRow.TabIndex = 3509
         '
-        'GroupBox3
-        '
-        Me.GroupBox3.Controls.Add(Me.DgvRow)
-        Me.GroupBox3.Location = New System.Drawing.Point(6, 357)
-        Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Size = New System.Drawing.Size(318, 197)
-        Me.GroupBox3.TabIndex = 3508
-        Me.GroupBox3.TabStop = False
-        Me.GroupBox3.Text = "မှတ်တမ်း (ပြင်/ဖျက်မရ မှားခဲ့ရင် ပြန်လွဲပါ)"
-        '
         'DataGridViewTextBoxColumn6
         '
         Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
@@ -324,6 +314,16 @@ Partial Class FrmCB_CATransfer
         Me.Column1.HeaderText = "AID"
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
+        '
+        'GroupBox3
+        '
+        Me.GroupBox3.Controls.Add(Me.DgvRow)
+        Me.GroupBox3.Location = New System.Drawing.Point(6, 357)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Size = New System.Drawing.Size(318, 197)
+        Me.GroupBox3.TabIndex = 3508
+        Me.GroupBox3.TabStop = False
+        Me.GroupBox3.Text = "မှတ်တမ်း (ပြင်/ဖျက်မရ မှားခဲ့ရင် ပြန်လွှဲပါ)"
         '
         'FrmCB_CATransfer
         '
