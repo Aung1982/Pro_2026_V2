@@ -231,7 +231,7 @@ Public Class UCCashBook
         If api.Success Then
             dt = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
         'New End
@@ -287,7 +287,7 @@ Public Class UCCashBook
         If api.Success Then
             dt = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
         'New End
@@ -361,7 +361,7 @@ Public Class UCCashBook
     '        End With
 
     '    Catch ex As Exception
-    '        MsgBox("Error: " & ex.Message)
+    '        MsgBox( ex.Message)
 
     '    End Try
     '    Me.Cursor = Cursors.Arrow
@@ -381,7 +381,8 @@ Public Class UCCashBook
         'pnlLoading.Visible = True
         'BackgroundWorker1.RunWorkerAsync()
     End Sub
-    Private Sub DgvCB_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvCB.CellContentClick
+    Private Sub DgvCB_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvCB.CellDoubleClick
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim senderGrid = DirectCast(sender, DataGridView)
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
@@ -398,12 +399,11 @@ Public Class UCCashBook
                 End If
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
-
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub DetailClick(ByVal cName As String)
-
         Select Case cName
             Case "CAOpening", "SLE", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "COutPayYanShiPay",
                  "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutSaYan", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "SRA", "Expense§", "VC§", "OutFxAsstConPaid", "PrepaidExp", "OutSyFixed",
@@ -432,7 +432,7 @@ Public Class UCCashBook
         If api.Success Then
             dt = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
         'New End
@@ -456,7 +456,7 @@ Public Class UCCashBook
             End With
 
         Catch Ex As Exception
-            MsgBox("Error: " & Ex.Message)
+            MsgBox(Ex.Message)
 
         End Try
         Me.Cursor = Cursors.Arrow
@@ -668,7 +668,7 @@ Public Class UCCashBook
     '            End If
     '        End With
     '    Catch ex As Exception
-    '        MsgBox("Error: " & ex.Message)
+    '        MsgBox( ex.Message)
     '    End Try
     '    Me.Cursor = Cursors.Arrow
     'End Sub

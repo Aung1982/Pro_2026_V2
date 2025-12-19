@@ -88,6 +88,7 @@ Public Class UCReportAccount
                New DataColumn("ft", GetType(Integer))
           })
         End If
+
         DgvMoney()
     End Sub
     Public Sub btn_color()
@@ -155,7 +156,9 @@ Public Class UCReportAccount
         MenuStrip1.Items.Add("Outflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewOut))
         MenuStrip1.Hide()
     End Sub
-    Private Sub DgvBS_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvBS.CellContentClick
+    'Private Sub DgvBS_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvBS.CellContentClick
+    Private Sub DgvBS_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvBS.CellDoubleClick
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim senderGrid = DirectCast(sender, DataGridView)
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
@@ -184,8 +187,9 @@ Public Class UCReportAccount
                 End If
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Function isTitle(ByVal t As String) As Boolean
         Select Case t
@@ -261,6 +265,8 @@ Public Class UCReportAccount
             Dgv_Tri.Columns(2).DefaultCellStyle.Format = "N2"
 
             DgvDetails.Columns(3).DefaultCellStyle.Format = "N2"
+
+            Details.Columns(1).DefaultCellStyle.Format = "N2"
         Else
             Dgv_CF.Columns(1).DefaultCellStyle.Format = "N0"
             Dgv_CF.Columns(2).DefaultCellStyle.Format = "N0"
@@ -276,6 +282,8 @@ Public Class UCReportAccount
             Dgv_Tri.Columns(2).DefaultCellStyle.Format = "N0"
 
             DgvDetails.Columns(3).DefaultCellStyle.Format = "N0"
+
+            Details.Columns(1).DefaultCellStyle.Format = "N0"
         End If
     End Sub
     Private Sub Add_NewIn()
@@ -381,13 +389,13 @@ Public Class UCReportAccount
             Dgv_Tri.Rows.Clear()
             DgvTri.Rows.Clear()
             dt_.Rows.Clear()
-            lblSearch.Text = ""
+
             Select Case True
                 Case Dgv_Tri.Visible
                     'If Dgv_Tri.Visible = True Then
                     If CboFromMonth.Text = "ယခုလအတွက်" Then
                         isMonthly = True
-                        lblSearch.Text = "Tiral: " & CboFromMonth.Text
+                        'lblSearch.Text = "Tiral: " & CboFromMonth.Text
                         Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
                         Dim curDate As String = Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
                         Dim st = ""
@@ -431,6 +439,7 @@ Public Class UCReportAccount
                             LoadToDgv()
                             Rpt_Print_Label = "Tiral Balance (" & CboFromMonth.Text & ")"
                             Rpt_Print_Dgv = Dgv_Tri
+                            Me.Cursor = Cursors.Arrow
                         End If
                     Else
                         'If CboSearch.SelectedIndex < 0 Then
@@ -462,33 +471,27 @@ Public Class UCReportAccount
                         Dim stMth_m As Date
                         Dim edMth_m As Date
                         If CboFromMonth.Text = "" Then 'Yearly Search
-                            lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
+                            'lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
                             stMth_m = New Date(yr, 1, 1)
                             edMth_m = New Date(yr, 12, 31)
-                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("yyyy-MM-dd") & "' AND '" & edMth_m.ToString("yyyy-MM-dd") & "'"
-                        ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
-                            lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
+                        ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then
+                            'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
                             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
                             stMth_m = New Date(yr, CboFromMonth.SelectedIndex - 1, 1)
 
                             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
                             edMth_m = endM.AddMonths(1).AddDays(-1)
-
-                            'dt_ft = " And IDate BETWEEN '" & stMth_m.ToString("yyyy-MM-dd") & "' AND '" & edMth_m.ToString("yyyy-MM-dd") & "'"
-                        ElseIf CboFromMonth.Text <> "" Then 'Monthly
+                        ElseIf CboFromMonth.Text <> "" Then
                             isMonthly = True
-                            lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " အတွက်"
+                            'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " အတွက်"
                             Dim stMth As Date = New Date(yr, CboFromMonth.SelectedIndex - 1, 1)   ' လ current ရဲ့ 1ရက်
                             stMonth = stMth.AddMonths(1).AddDays(-1)
-                            'dt_ft = " And IDate = '" & stMonth & "'"
                         End If
 
                         Dim StMMonth As String = stMth_m.ToString("yyyy-MM-dd")
                         Dim EdMMonth As String = edMth_m.ToString("yyyy-MM-dd")
                         Dim st As String = "Nothing"
                         If cboStore.Text <> "" Then st = cboStore.Text
-                        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/PictureBox4_Click/" & DbName & "/" & st & "/" & RegKey & "/" & StMMonth & "/" & EdMMonth & "/" & stMonth)
-
                         Dim jsonObject As New JObject()
                         jsonObject("RegKey") = RegKey
                         jsonObject("cboStore") = st
@@ -518,11 +521,12 @@ Public Class UCReportAccount
                             LoadToDgv()
                             Rpt_Print_Label = "Tiral Balance (" & StMMonth & " to " & EdMMonth & ")"
                             Rpt_Print_Dgv = Dgv_Tri
+                            Me.Cursor = Cursors.Arrow
                         End If
                     End If
                 Case Dgv_PL.Visible
                     ProfitLoss()
-
+                    Me.Cursor = Cursors.Arrow
             End Select
 
         Catch ex As Exception
@@ -552,39 +556,43 @@ Public Class UCReportAccount
         Dgv_Tri.Rows(rw).Cells(3).Value = act
         Dgv_Tri.Rows(rw).Cells(0).Style.Font = f1
     End Sub
-    Private Sub Dgv_Tri_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvTri.CellContentClick
+    'Private Sub Dgv_Tri_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvTri.CellContentClick
+    Private Sub DgvTri_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvTri.CellDoubleClick
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim senderGrid = DirectCast(sender, DataGridView)
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
             e.RowIndex >= 0 Then
                 Dim chk As String = Dgv_Tri.CurrentRow.Cells(3).Value.ToString
                 If e.ColumnIndex = 0 Then
-                    Label1.Text = "Details: " & Dgv_Tri.CurrentRow.Cells(0).Value.ToString
-                    DetailClick(chk)
+                    'Label1.Text = "Details: " & Dgv_Tri.CurrentRow.Cells(0).Value.ToString
+                    DetailClick(chk, Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
                 End If
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
-
+        Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub Dgv_PL_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvPL.CellContentClick
+    'Private Sub Dgv_PL_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvPL.CellContentClick
+    Private Sub DgvPL_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvPL.CellDoubleClick
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim senderGrid = DirectCast(sender, DataGridView)
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
             e.RowIndex >= 0 Then
                 Dim chk As String = Dgv_PL.CurrentRow.Cells(2).Value.ToString
                 If e.ColumnIndex = 0 Then
-                    Label1.Text = "Details: " & Dgv_PL.CurrentRow.Cells(0).Value.ToString
-                    DetailClick_PL(chk)
+                    'Label1.Text = "Details: " & Dgv_PL.CurrentRow.Cells(0).Value.ToString
+                    DetailClick_PL(chk, Dgv_PL.CurrentRow.Cells(0).Value.ToString)
                 End If
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
-
+        Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub DetailClick(ByVal cName As String)
+    Private Sub DetailClick(ByVal cName As String, ByVal title_ As String)
         If isMonthly = False Then
             MsgBox("ယခုလအတွင်းရှာသော အချက်အလက်များသာ အသေးစိတ်ကြည့်နိုင်ပါသည်")
             Exit Sub
@@ -657,6 +665,7 @@ Public Class UCReportAccount
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    .Columns(2).HeaderText = title_
                 End If
             End With
 
@@ -666,36 +675,7 @@ Public Class UCReportAccount
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-    'Public Sub ShowDetails(ByVal sq As String) ', ByVal isVisi As Boolean)
-    '    Try
-    '        Me.Cursor = Cursors.WaitCursor
-    '        Dim dt As DataTable
-    '        Dim da As SqlDataAdapter
-    '        Dim ds As New DataSet
-    '        da = New SqlDataAdapter(sq, conn)
-    '        da.Fill(ds, "E")
-    '        dt = ds.Tables("E")
-    '        With DgvDetails
-    '            .DataSource = Nothing
-    '            If dt.Rows().Count > 0 Then
-    '                .AutoGenerateColumns = False
-    '                .ColumnCount = 4
-    '                .Columns(0).DataPropertyName = "Row"
-    '                .Columns(1).DataPropertyName = "IDate"
-    '                .Columns(2).DataPropertyName = "VNo"
-    '                .Columns(3).DataPropertyName = "Amt"
-    '                .DataSource = dt
-    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '            End If
-    '        End With
 
-    '    Catch ex As Exception
-    '        MsgBox("Error: " & ex.Message)
-
-    '    End Try
-    '    Me.Cursor = Cursors.Arrow
-    'End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
@@ -787,26 +767,22 @@ Public Class UCReportAccount
         Dim edMth_m As Date
         Dim stMonth As String = "0"
         If CboFromMonth.Text = "" Then 'Yearly Search ok
-            lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
+            'lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
             stMth_m = New Date(yr, 1, 1)
             edMth_m = New Date(yr, 12, 31)
         ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
-            lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
-
+            'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
             stMth_m = New Date(yr, CboFromMonth.SelectedIndex, 1)
-
             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
             edMth_m = endM.AddMonths(1).AddDays(-1)
         ElseIf CboFromMonth.Text <> "" Then 'Monthly
             isMonthly = True
-            lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " အတွက်"
+            'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " အတွက်"
             Dim stMth As Date = New Date(yr, CboFromMonth.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
             stMonth = stMth.AddMonths(1).AddDays(-1)
-
             stMth_m = stMth
             edMth_m = stMonth
-            'dt_ft = " And IDate = '" & stMonth & "'"
         End If
 
         Dim St_Mth As String = stMth_m.ToString("yyyy-MM-dd")
@@ -1030,7 +1006,7 @@ Public Class UCReportAccount
             cboYearTo.Visible = True
         End If
     End Sub
-    Private Sub DetailClick_PL(ByVal cName As String)
+    Private Sub DetailClick_PL(ByVal cName As String, ByVal title_ As String)
         Select Case cName
             Case "SLE", "CrdSale", "SRA", "Tax", "StkValue", "DmgValue", "UsgValue", "FOC"
                 Exit Select
@@ -1043,34 +1019,23 @@ Public Class UCReportAccount
             Exit Sub
         End If
         Dim yr As Integer = ChangeNumber(cboYear.Text)
-        'Dim dt As String = "" ' " and IDate Between '" & txtSDate.Text & "' and '" & txtEDate.Text & "'"
         Dim stMonth As Date
         Dim curDate As String
-        'If CboFromMonth.Text = "ယခုလအတွက်" Then
-        '    stMonth = New Date(Today.Year, Today.Month, 1).ToString("yyyy-MM-dd")
-        '    curDate = Today.ToString("yyyy-MM-dd")
-        '    'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
-        'Else
         If CboFromMonth.SelectedIndex < 0 Then
-                MsgBox("Select Month again!")
-                Exit Sub
-            End If
-            stMonth = New Date(yr, CboFromMonth.SelectedIndex, 1)
-            curDate = stMonth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
-        'dt = " and IDate Between '" & stMonth & "' and '" & curDate & "'"
-        'End If
+            MsgBox("Select Month again!")
+            Exit Sub
+        End If
+        stMonth = New Date(yr, CboFromMonth.SelectedIndex, 1)
+        curDate = stMonth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
 
         DgvDetails.Columns(2).Visible = False
         DgvDetails.DataSource = Nothing
 
         Try
             Me.Cursor = Cursors.WaitCursor
-            'Dim dt As DataTable
             Dim Sto As String = "Nothing"
             If (cboStore.Text <> "") Then Sto = cboStore.Text
             Dim ST_month As String = stMonth.ToString("yyyy-MM-dd")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/DetailClick_PL/" & DbName & "/" & Sto & "/" & cName.Replace("/", "^") & "/" & RegKey & "/" & ST_month & "/" & curDate)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboStore") = Sto
@@ -1100,6 +1065,7 @@ Public Class UCReportAccount
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    .Columns(1).HeaderText = title_
                 End If
             End With
 

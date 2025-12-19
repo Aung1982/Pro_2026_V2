@@ -37,7 +37,7 @@ Public Class FrmOtherOut
         If api.Success Then
             CashAccount_Table = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             'Exit Sub
         End If
 
@@ -183,7 +183,7 @@ Public Class FrmOtherOut
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -418,7 +418,7 @@ Public Class FrmOtherOut
         If api.Success Then
             Amt = ChangeNumber(api.val_1)
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
 

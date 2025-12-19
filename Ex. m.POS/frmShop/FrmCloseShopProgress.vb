@@ -23,7 +23,7 @@ Public Class FrmCloseShopProgress
             If api.Success Then
                 rtn = api.val_1
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 'Exit Sub
             End If
         End If

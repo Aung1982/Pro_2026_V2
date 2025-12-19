@@ -51,7 +51,7 @@ Public Class FrmSplesh
                 End Select
             End If
         End If
-
+        FrmDeshboard.isConnected = False
         Intr_Condi = True
         BackgroundWorker1.ReportProgress(35)
         If isOfflineUser = False Then

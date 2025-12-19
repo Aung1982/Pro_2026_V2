@@ -148,19 +148,20 @@ Module Mod_Noti
         End Try
     End Function
 
-    Private Async Function JoinChat() As Task
-        'Try
-        '    Dim userConnection As New UserConnection() With {
-        '        .ConnectionID = connNoti.ConnectionId,
-        '        .RegKey = rKey,
-        '        .Store = RegNo,
-        '        .UserName = Environment.MachineName
-        '    }
 
-        '    Await connNoti.InvokeCoreAsync("JoinChat", New Object() {userConnection})
-        'Catch ex As Exception
-        '    MsgBox("JoinChat error: " & ex.Message)
-        'End Try
+    'Try
+    '    Dim userConnection As New UserConnection() With {
+    '        .ConnectionID = connNoti.ConnectionId,
+    '        .RegKey = rKey,
+    '        .Store = RegNo,
+    '        .UserName = Environment.MachineName
+    '    }
+
+    '    Await connNoti.InvokeCoreAsync("JoinChat", New Object() {userConnection})
+    'Catch ex As Exception
+    '    MsgBox("JoinChat error: " & ex.Message)
+    'End Try
+    Private Async Function JoinChat() As Task
         Try
             Dim userConnection As New UserConnection() With {.ConnectionID = connNoti.ConnectionId, .UserName = RegKey, .ShopName = RegAcNo}
             Await connNoti.InvokeCoreAsync("JoinChat", New Object() {userConnection})

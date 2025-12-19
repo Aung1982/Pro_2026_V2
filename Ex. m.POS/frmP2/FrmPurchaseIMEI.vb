@@ -76,7 +76,7 @@ Public Class FrmPurchaseIMEI
             'SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
             'lblIMEI.Text = "IMEI: " & CStr(SaleDgv.Rows.Count) & " လုံး"
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub Del_Profile()
@@ -86,7 +86,7 @@ Public Class FrmPurchaseIMEI
             SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
             lblIMEI.Text = "IMEI: " & CStr(SaleDgv.Rows.Count) & " လုံး"
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave

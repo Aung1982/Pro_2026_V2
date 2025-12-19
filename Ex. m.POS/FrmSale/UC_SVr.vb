@@ -54,7 +54,7 @@ Public Class UC_SVr
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -549,7 +549,7 @@ Public Class UC_SVr
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Return False
             End If
 
@@ -1074,7 +1074,7 @@ Public Class UC_SVr
         If api.Success Then
             dt = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
 
@@ -1187,7 +1187,7 @@ Public Class UC_SVr
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Return False
             End If
 
@@ -1259,7 +1259,7 @@ Public Class UC_SVr
             End With
 
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Return False
         End Try
     End Function
@@ -1315,7 +1315,7 @@ Public Class UC_SVr
                             InAmt_b = ChangeNumber(api.val_2)
                             Blc_AID = CInt(ChangeNumber(api.val_3))
                         Else
-                            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                             Exit Sub
                         End If
 
@@ -1749,7 +1749,7 @@ Public Class UC_SVr
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Return False
             End If
 
@@ -1841,7 +1841,7 @@ Public Class UC_SVr
             End With
 
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Return False
         End Try
     End Function
@@ -1943,7 +1943,7 @@ Public Class UC_SVr
             '        End If
             '    End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub DeliPick()
@@ -1967,7 +1967,7 @@ Public Class UC_SVr
             If api.Success Then
                 RtnQty = ChangeNumber(api.val_1)
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -2061,7 +2061,7 @@ Public Class UC_SVr
 
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub RemoveDeli()
@@ -2085,7 +2085,7 @@ Public Class UC_SVr
             If api.Success Then
                 RtnQty = ChangeNumber(api.val_1)
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 

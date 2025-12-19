@@ -1,4 +1,5 @@
 ﻿Imports System.Threading
+Imports System.Windows.Forms.VisualStyles.VisualStyleElement.ListView
 Imports Newtonsoft.Json.Linq
 Imports Spire.Pdf.Exporting.XPS.Schema
 
@@ -177,21 +178,21 @@ Public Class UCGenrealLedger
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         DataSetFrom_()
     End Sub
-    Private Sub DgvRow_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvRow.CellContentClick
+    Private Sub DgvRow_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim senderGrid = DirectCast(sender, DataGridView)
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
             e.RowIndex >= 0 Then
                 Dim chk As String = DgvRow.CurrentRow.Cells(3).Value.ToString
                 If e.ColumnIndex = 0 Then
-                    Label1.Text = "Details: " & DgvRow.CurrentRow.Cells(0).Value.ToString
-                    DetailClick(chk, DgvRow.CurrentRow.Cells(4).Value.ToString)
+                    DetailClick(chk, DgvRow.CurrentRow.Cells(4).Value.ToString, DgvRow.CurrentRow.Cells(0).Value.ToString)
                 End If
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
-
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     '    Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
@@ -384,7 +385,7 @@ Public Class UCGenrealLedger
     '                RegKey + "' and Type = N'Expense§'" & dt & " and Title = N'" & DgvRow.CurrentRow.Cells(0).Value.ToString & "'  Group By Abt,rKey,Type,IDate"
     '            ShowDetails(Sq_)
     '    End Select
-    Private Sub DetailClick(ByVal cName As String, ByVal d As String)
+    Private Sub DetailClick(ByVal cName As String, ByVal d As String, ByVal title_ As String)
         Try
             Select Case cName
                 Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR",
@@ -427,6 +428,7 @@ Public Class UCGenrealLedger
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    .Columns(1).HeaderText = title_
                 End If
             End With
 

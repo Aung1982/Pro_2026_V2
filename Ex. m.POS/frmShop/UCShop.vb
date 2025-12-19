@@ -107,6 +107,10 @@ Public Class UCShop
         If LoginStore = "" Or LoginUser = "" Or LoginCashAccount = "" Then
             pnlLogInSuccess.Visible = False
             Button3.Visible = True
+
+            CboUName.Enabled = True
+            cboCashAccount.Enabled = True
+            cboStore.Enabled = True
         Else
             cboStore.Text = LoginStore
             CboUName.Text = LoginUser
@@ -115,6 +119,10 @@ Public Class UCShop
             Button3.Visible = False
             pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
             pnlLogInSuccess.Enabled = False
+
+            CboUName.Enabled = False
+            cboCashAccount.Enabled = False
+            cboStore.Enabled = False
         End If
     End Sub
     Public Sub New()
@@ -327,7 +335,7 @@ Public Class UCShop
         If api.Success Then
             dt = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
 
@@ -422,6 +430,10 @@ Public Class UCShop
                 Button3.Visible = False
                 pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
                 pnlLogInSuccess.Visible = True
+
+                CboUName.Enabled = False
+                cboCashAccount.Enabled = False
+                cboStore.Enabled = False
 
                 Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
                 If Chk > 0 Then
@@ -540,6 +552,10 @@ Public Class UCShop
                     txtSDate.Text = LoginDate
                     Button3.Visible = False
                     btnStarting.Visible = False
+
+                    CboUName.Enabled = False
+                    cboCashAccount.Enabled = False
+                    cboStore.Enabled = False
                 End If
             End With
         Else

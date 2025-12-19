@@ -512,7 +512,7 @@ Public Class UC_P2
             End If
 
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub DeleteStock()
@@ -536,7 +536,7 @@ Public Class UC_P2
                 AddingToDgv()
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave

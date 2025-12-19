@@ -21,6 +21,7 @@ Public Class FrmDeshboard
     Public dwn_DefineStore As Integer
     Public chkDownTimer_2 As Timer
     Dim chk_Down As Boolean
+    Public Shared isConnected As Boolean
     Public Sub UCFormPanel(ByVal v1 As Object, ByVal pnl As Panel)
         If pnl.Controls.Count > 0 Then
             pnl.Controls.RemoveAt(0)
@@ -706,7 +707,10 @@ Public Class FrmDeshboard
 
     Private Sub lblStatus_TextChanged(sender As Object, e As EventArgs) Handles lblStatus.TextChanged
         If lblStatus.Text = "🟢 Connected" Then
-            SendNoti("UserLogin", "")
+            If isConnected = False Then
+                SendNoti("UserLogin", "Pc")
+                isConnected = True
+            End If
         End If
     End Sub
 

@@ -220,7 +220,7 @@ Public Class UC_PDraft
                     End If
                 End If
             Catch ex As Exception
-                MsgBox("error: " & ex.Message)
+                MsgBox(ex.Message)
             End Try
         End If
     End Sub
@@ -231,7 +231,7 @@ Public Class UC_PDraft
             FrmPurchaseIMEI.PurchasedIMEI = i_
             FrmPurchaseIMEI.ShowDialog()
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub SetToSale()

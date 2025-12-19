@@ -159,7 +159,7 @@ Public Class FrmAddSupplierList
                 If api.Success Then
                     dt = api.Table
                 Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                     Exit Sub
                 End If
 
@@ -236,7 +236,7 @@ Public Class FrmAddSupplierList
                 End If
             End If
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
 

@@ -436,7 +436,7 @@ Public Class UC_PVr
                     End If
                 End If
             Catch ex As Exception
-                MsgBox("error: " & ex.Message)
+                MsgBox(ex.Message)
             End Try
         End If
     End Sub
@@ -479,7 +479,7 @@ Public Class UC_PVr
                 Dgv_Refund.CurrentRow.Cells(24).Value = .PurchasedIMEI
             End With
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub EditExpDate()

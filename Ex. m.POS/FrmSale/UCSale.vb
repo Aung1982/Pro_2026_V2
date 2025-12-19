@@ -551,9 +551,7 @@ Public Class UCSale
             Case Keys.F6
                 If is_Delivery Then
                     If Intr_Condi = True Then
-                        If CustID <> 0 Then
-                            DeliSale()
-                        Else
+                        If CustID = 0 Then
                             Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
                             CustID = 0
                             CustName = ""
@@ -567,6 +565,7 @@ Public Class UCSale
                                 Exit Sub
                             End If
                         End If
+                        DeliSale()
                     Else
                         MsgBox("Deli Setting ပိတ်ထားသည်။")
                     End If

@@ -646,7 +646,7 @@ Module SqLite_Function
                 Return 0
             End If
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Return 0
         End Try
     End Function
@@ -866,7 +866,7 @@ Module SqLite_Function
     '        If api.Success Then
     '            dt_s = api.Table
     '        Else
-    '            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+    '            MsgBox( api.Message & " (Code: " & api.ErrorCode & ")")
     '            'Exit Sub
     '        End If
 

@@ -37,7 +37,7 @@ Public Class FrmCB_CATransfer
         If api.Success Then
             CashAccount_Table = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             'Exit Sub
         End If
         cboOAccount.DataSource = CashAccount_Table
@@ -59,10 +59,20 @@ Public Class FrmCB_CATransfer
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+        LoadAmount()
         Me.Cursor = Cursors.Arrow
     End Sub
 
-
+    Private Sub LoadAmount()
+        If cboOAccount.Text <> "" Then
+            Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
+                                        Where r.Field(Of String)("Account") = cboOAccount.Text
+                                        Select r.Field(Of Double)("Amt")).FirstOrDefault()
+            txtOBalance.Text = Tp(getBalance)
+        Else
+            txtOBalance.Text = "0"
+        End If
+    End Sub
     '            Dim Opmz As String = "SELECT    CASE  WHEN ISNULL(Acc.isBank, 0) = 1 THEN Bal.InAmt_B - Bal.OutAmt_B    ELSE Bal.InAmt - Bal.OutAmt END AS blc
     'FROM (SELECT SUM(InAmt_B) AS InAmt_B,SUM(OutAmt_B) AS OutAmt_B,SUM(InAmt)  AS InAmt,SUM(OutAmt)  AS OutAmt   FROM TblBalance  WHERE rKey = '" & RegKey & "' 
     '      AND CashAccount = N'" & txtOCAccount.Text & "'   AND bankName = N'" & cboOAccount.Text & "') Bal CROSS APPLY (SELECT TOP (1) isBank FROM TblCA_Account
@@ -131,7 +141,7 @@ Public Class FrmCB_CATransfer
         jsonObjectnew("cboOAccount") = cboOAccount.Text
         jsonObjectnew("txtToAccount") = txtToAccount.Text
         jsonObjectnew("Amt") = Amt.ToString
-        jsonObjectnew("txtToCAccount") = txtToCAccount.ToString
+        jsonObjectnew("txtToCAccount") = txtToCAccount.Text
         jsonObjectnew("TranAmt") = TranAmt.ToString
 
         jsonObjectnew("RegKey") = RegKey
@@ -154,10 +164,6 @@ Public Class FrmCB_CATransfer
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
-
-
-
-
 
     '       Dim abt1 As String = "To: CA. " & txtToCAccount.Text & ", CASH/BANK: " & txtToAccount.Text & "."
     '       Dim abt2 As String = "From: CA. " & txtOCAccount.Text & ", CASH/BANK: " & cboOAccount.Text '& " -> to: CA. " & txtToCAccount.Text & ", " & txtToAccount.Text & "."
@@ -205,7 +211,7 @@ Public Class FrmCB_CATransfer
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 

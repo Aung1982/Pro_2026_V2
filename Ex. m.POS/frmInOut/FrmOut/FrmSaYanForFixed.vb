@@ -99,7 +99,7 @@ Public Class FrmSaYanForFixed
                 End If
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub Cal_Consign_Cash() 'ByVal isChk As Boolean)

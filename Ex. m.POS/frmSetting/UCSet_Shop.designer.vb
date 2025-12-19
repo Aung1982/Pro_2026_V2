@@ -92,7 +92,7 @@ Partial Class UCSet_Shop
         Me.chkStockPM.AutoSize = True
         Me.chkStockPM.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStockPM.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkStockPM.Location = New System.Drawing.Point(571, 385)
+        Me.chkStockPM.Location = New System.Drawing.Point(571, 390)
         Me.chkStockPM.Name = "chkStockPM"
         Me.chkStockPM.Size = New System.Drawing.Size(337, 30)
         Me.chkStockPM.TabIndex = 3420
@@ -105,7 +105,7 @@ Partial Class UCSet_Shop
         Me.chkSalePPrice.AutoSize = True
         Me.chkSalePPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSalePPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkSalePPrice.Location = New System.Drawing.Point(571, 349)
+        Me.chkSalePPrice.Location = New System.Drawing.Point(571, 350)
         Me.chkSalePPrice.Name = "chkSalePPrice"
         Me.chkSalePPrice.Size = New System.Drawing.Size(302, 30)
         Me.chkSalePPrice.TabIndex = 3418
@@ -118,7 +118,7 @@ Partial Class UCSet_Shop
         Me.chkDis.AutoSize = True
         Me.chkDis.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDis.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDis.Location = New System.Drawing.Point(571, 313)
+        Me.chkDis.Location = New System.Drawing.Point(571, 309)
         Me.chkDis.Name = "chkDis"
         Me.chkDis.Size = New System.Drawing.Size(336, 30)
         Me.chkDis.TabIndex = 3413
@@ -184,7 +184,7 @@ Partial Class UCSet_Shop
         Me.chkDeliUsed.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkDeliUsed.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDeliUsed.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDeliUsed.Location = New System.Drawing.Point(617, 458)
+        Me.chkDeliUsed.Location = New System.Drawing.Point(617, 463)
         Me.chkDeliUsed.Name = "chkDeliUsed"
         Me.chkDeliUsed.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDeliUsed.Size = New System.Drawing.Size(104, 30)
@@ -198,7 +198,7 @@ Partial Class UCSet_Shop
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(804, 460)
+        Me.Label3.Location = New System.Drawing.Point(804, 465)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(85, 26)
         Me.Label3.TabIndex = 3483
@@ -250,7 +250,7 @@ Partial Class UCSet_Shop
         Me.chkExpDate.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkExpDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkExpDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkExpDate.Location = New System.Drawing.Point(208, 478)
+        Me.chkExpDate.Location = New System.Drawing.Point(208, 470)
         Me.chkExpDate.Name = "chkExpDate"
         Me.chkExpDate.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkExpDate.Size = New System.Drawing.Size(187, 30)
@@ -265,7 +265,7 @@ Partial Class UCSet_Shop
         Me.chkIMEI.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkIMEI.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkIMEI.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkIMEI.Location = New System.Drawing.Point(208, 514)
+        Me.chkIMEI.Location = New System.Drawing.Point(208, 508)
         Me.chkIMEI.Name = "chkIMEI"
         Me.chkIMEI.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkIMEI.Size = New System.Drawing.Size(134, 30)
@@ -280,7 +280,7 @@ Partial Class UCSet_Shop
         Me.ChkConsign.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.ChkConsign.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkConsign.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkConsign.Location = New System.Drawing.Point(208, 441)
+        Me.ChkConsign.Location = New System.Drawing.Point(208, 432)
         Me.ChkConsign.Name = "ChkConsign"
         Me.ChkConsign.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.ChkConsign.Size = New System.Drawing.Size(225, 30)
@@ -295,7 +295,7 @@ Partial Class UCSet_Shop
         Me.chkDueDate.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkDueDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDueDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDueDate.Location = New System.Drawing.Point(208, 404)
+        Me.chkDueDate.Location = New System.Drawing.Point(208, 394)
         Me.chkDueDate.Name = "chkDueDate"
         Me.chkDueDate.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDueDate.Size = New System.Drawing.Size(220, 30)
@@ -310,7 +310,7 @@ Partial Class UCSet_Shop
         Me.ChkFOC.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.ChkFOC.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkFOC.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkFOC.Location = New System.Drawing.Point(208, 315)
+        Me.ChkFOC.Location = New System.Drawing.Point(208, 317)
         Me.ChkFOC.Name = "ChkFOC"
         Me.ChkFOC.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.ChkFOC.Size = New System.Drawing.Size(189, 30)
@@ -325,7 +325,7 @@ Partial Class UCSet_Shop
         Me.ChkFOCPurchase.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.ChkFOCPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkFOCPurchase.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkFOCPurchase.Location = New System.Drawing.Point(208, 351)
+        Me.ChkFOCPurchase.Location = New System.Drawing.Point(208, 356)
         Me.ChkFOCPurchase.Name = "ChkFOCPurchase"
         Me.ChkFOCPurchase.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.ChkFOCPurchase.Size = New System.Drawing.Size(176, 30)
@@ -364,7 +364,7 @@ Partial Class UCSet_Shop
         Me.btnChkDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.btnChkDeli.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.btnChkDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnChkDeli.Location = New System.Drawing.Point(572, 455)
+        Me.btnChkDeli.Location = New System.Drawing.Point(572, 460)
         Me.btnChkDeli.Name = "btnChkDeli"
         Me.btnChkDeli.Size = New System.Drawing.Size(36, 36)
         Me.btnChkDeli.TabIndex = 3484
@@ -376,7 +376,7 @@ Partial Class UCSet_Shop
         Me.btnDeli.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
         Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDeli.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnDeli.Location = New System.Drawing.Point(758, 455)
+        Me.btnDeli.Location = New System.Drawing.Point(758, 460)
         Me.btnDeli.Name = "btnDeli"
         Me.btnDeli.Size = New System.Drawing.Size(36, 36)
         Me.btnDeli.TabIndex = 3482

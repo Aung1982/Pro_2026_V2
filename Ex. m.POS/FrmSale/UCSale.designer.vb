@@ -428,7 +428,7 @@ Partial Class UCSale
         Me.lblUShow.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
         Me.lblUShow.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
         Me.lblUShow.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lblUShow.Location = New System.Drawing.Point(211, 8)
+        Me.lblUShow.Location = New System.Drawing.Point(192, 3)
         Me.lblUShow.Name = "lblUShow"
         Me.lblUShow.Size = New System.Drawing.Size(13, 22)
         Me.lblUShow.TabIndex = 3413
@@ -451,7 +451,7 @@ Partial Class UCSale
         'lblUnit1
         '
         Me.lblUnit1.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblUnit1.Location = New System.Drawing.Point(113, 3)
+        Me.lblUnit1.Location = New System.Drawing.Point(94, 3)
         Me.lblUnit1.Name = "lblUnit1"
         Me.lblUnit1.Size = New System.Drawing.Size(20, 40)
         Me.lblUnit1.TabIndex = 3416
@@ -461,7 +461,7 @@ Partial Class UCSale
         'lblUnit2
         '
         Me.lblUnit2.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblUnit2.Location = New System.Drawing.Point(136, 3)
+        Me.lblUnit2.Location = New System.Drawing.Point(117, 3)
         Me.lblUnit2.Name = "lblUnit2"
         Me.lblUnit2.Size = New System.Drawing.Size(20, 40)
         Me.lblUnit2.TabIndex = 3417
@@ -471,7 +471,7 @@ Partial Class UCSale
         'lblUnit4
         '
         Me.lblUnit4.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblUnit4.Location = New System.Drawing.Point(185, 3)
+        Me.lblUnit4.Location = New System.Drawing.Point(166, 3)
         Me.lblUnit4.Name = "lblUnit4"
         Me.lblUnit4.Size = New System.Drawing.Size(20, 40)
         Me.lblUnit4.TabIndex = 3419
@@ -481,7 +481,7 @@ Partial Class UCSale
         'lblUnit3
         '
         Me.lblUnit3.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblUnit3.Location = New System.Drawing.Point(162, 3)
+        Me.lblUnit3.Location = New System.Drawing.Point(143, 3)
         Me.lblUnit3.Name = "lblUnit3"
         Me.lblUnit3.Size = New System.Drawing.Size(20, 40)
         Me.lblUnit3.TabIndex = 3418
@@ -494,7 +494,7 @@ Partial Class UCSale
         Me.lblSaleInfo.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
         Me.lblSaleInfo.ForeColor = System.Drawing.Color.Green
         Me.lblSaleInfo.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lblSaleInfo.Location = New System.Drawing.Point(41, -1)
+        Me.lblSaleInfo.Location = New System.Drawing.Point(22, -1)
         Me.lblSaleInfo.Name = "lblSaleInfo"
         Me.lblSaleInfo.Size = New System.Drawing.Size(48, 22)
         Me.lblSaleInfo.TabIndex = 3421
@@ -517,7 +517,7 @@ Partial Class UCSale
         'txtExpDate
         '
         Me.txtExpDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.txtExpDate.Location = New System.Drawing.Point(136, 43)
+        Me.txtExpDate.Location = New System.Drawing.Point(68, 3)
         Me.txtExpDate.Name = "txtExpDate"
         Me.txtExpDate.Size = New System.Drawing.Size(20, 40)
         Me.txtExpDate.TabIndex = 3423
@@ -527,7 +527,7 @@ Partial Class UCSale
         'txtBcodeEnt
         '
         Me.txtBcodeEnt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.txtBcodeEnt.Location = New System.Drawing.Point(54, 27)
+        Me.txtBcodeEnt.Location = New System.Drawing.Point(35, 3)
         Me.txtBcodeEnt.Name = "txtBcodeEnt"
         Me.txtBcodeEnt.Size = New System.Drawing.Size(28, 40)
         Me.txtBcodeEnt.TabIndex = 3424
@@ -536,7 +536,7 @@ Partial Class UCSale
         'txtExpQty
         '
         Me.txtExpQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.txtExpQty.Location = New System.Drawing.Point(172, 44)
+        Me.txtExpQty.Location = New System.Drawing.Point(230, 3)
         Me.txtExpQty.Name = "txtExpQty"
         Me.txtExpQty.Size = New System.Drawing.Size(20, 40)
         Me.txtExpQty.TabIndex = 3425
@@ -548,7 +548,7 @@ Partial Class UCSale
         Me.txtoPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtoPrice.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
         Me.txtoPrice.ForeColor = System.Drawing.Color.Black
-        Me.txtoPrice.Location = New System.Drawing.Point(25, 8)
+        Me.txtoPrice.Location = New System.Drawing.Point(6, 3)
         Me.txtoPrice.Name = "txtoPrice"
         Me.txtoPrice.Size = New System.Drawing.Size(10, 40)
         Me.txtoPrice.TabIndex = 3426
@@ -559,7 +559,7 @@ Partial Class UCSale
         '
         Me.txtU2QtyChk.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
         Me.txtU2QtyChk.ForeColor = System.Drawing.Color.Red
-        Me.txtU2QtyChk.Location = New System.Drawing.Point(215, 27)
+        Me.txtU2QtyChk.Location = New System.Drawing.Point(196, 3)
         Me.txtU2QtyChk.Name = "txtU2QtyChk"
         Me.txtU2QtyChk.Size = New System.Drawing.Size(28, 40)
         Me.txtU2QtyChk.TabIndex = 3428
@@ -573,7 +573,7 @@ Partial Class UCSale
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox1.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.PictureBox1.Location = New System.Drawing.Point(45, 24)
+        Me.PictureBox1.Location = New System.Drawing.Point(26, 3)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(37, 37)
         Me.PictureBox1.TabIndex = 3392
@@ -771,11 +771,12 @@ Partial Class UCSale
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Label1.Location = New System.Drawing.Point(1049, 68)
+        Me.Label1.Location = New System.Drawing.Point(1044, 68)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(40, 27)
         Me.Label1.TabIndex = 3434
         Me.Label1.Text = "QTY"
+        Me.Label1.Visible = False
         '
         'lblTotalQty
         '
@@ -783,12 +784,13 @@ Partial Class UCSale
         Me.lblTotalQty.Font = New System.Drawing.Font("Arial", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.lblTotalQty.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lblTotalQty.Location = New System.Drawing.Point(970, 61)
+        Me.lblTotalQty.Location = New System.Drawing.Point(965, 61)
         Me.lblTotalQty.Name = "lblTotalQty"
         Me.lblTotalQty.Size = New System.Drawing.Size(81, 30)
         Me.lblTotalQty.TabIndex = 3433
         Me.lblTotalQty.Text = "0"
         Me.lblTotalQty.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblTotalQty.Visible = False
         '
         'lblCustomerName
         '

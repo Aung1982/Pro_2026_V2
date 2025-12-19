@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
+Imports Spire.Xls.Core.Spreadsheet.ConditionalFormatting
 Public Class UCSet_Shop
     Dim U As UCSet_Shop
 
@@ -87,11 +88,21 @@ Public Class UCSet_Shop
         'Last Purchase Price 0
         'Average 1
         'FIFO 2
+        AddComboRptType()
         St_Gp = St_GpCalculationType
         cboGPCalculate.SelectedIndex = St_GpCalculationType
         cboSalePrice.SelectedIndex = St_NumSalePrice - 1
 
     End Sub
+
+    Public Sub AddComboRptType()
+        cboGPCalculate.Items.Clear()
+        cboGPCalculate.Items.Add("Last Price")
+        cboGPCalculate.Items.Add("Average")
+        If St_GpCalculationType > 1 And St_GpCalculationType = 2 Then cboGPCalculate.Items.Add("FIFO")
+        If St_GpCalculationType > 1 Then cboGPCalculate.Items.Add("LIFO")
+    End Sub
+
     Private Sub UCSet_Adding_Leave(sender As Object, e As EventArgs) Handles Me.Leave
         UpdAddingData()
     End Sub
@@ -262,9 +273,7 @@ Public Class UCSet_Shop
         jsonObjectnew("lg") = lg
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/UpdAddingData", jsonToSendnew)
-
         If responseDictnew.ContainsKey("message") Then
-
             If responseDictnew("std") = 0 Then
                 St_GpCalculationType = St_Gp
                 Std_Currency = cboCurrency.Text
@@ -288,44 +297,44 @@ Public Class UCSet_Shop
             MsgBox(responseDictnew("message").ToString)
 
         End If
-
-        'Dim M_ As String = ""
-        'M_ = M_ & "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett" &
-        '" WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
-        '"St_SalePPrice,St_StockQtyNoSale,rKey,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate," &
-        '"St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_PurchaseFocUsed,St_GpCalculationType) values (N'" & cboCurrency.Text & "','" & St_NumSP & "','" & rv(St_SaleD) & "','" &
-        'rv(SalePPrice) & "','" & rv(StockPM) & "','" & RegKey & "','" & rv(is_Deli) & "','" & rv(is_Expired) & "','" & rv(is_Imei) & "','" &
-        'rv(is_Consig) & "','" & rv(is_SaleDuDt) & "','" & rv(is_SaleFoc) & "','" & rv(is_Tax) & "','" & tx & "','" & rv(is_PurchaseFoc) & "','" & St_Gp &
-        '"') End ELSE Update TblAppSett Set Currency = N'" & cboCurrency.Text & "',NumSale = '" & St_NumSP & "',St_SaleInDis = '" & rv(St_SaleD) & "',St_SalePPrice = '" & rv(SalePPrice) &
-        '"',St_StockQtyNoSale = '" & rv(StockPM) & "',St_Delivery = '" & rv(is_Deli) & "',St_ExpiredUsed = '" & rv(is_Expired) &
-        '"',St_ImeiUsed = '" & rv(is_Imei) & "',St_Consigment = '" & rv(is_Consig) & "',St_SaleDueDate = '" & rv(is_SaleDuDt) & "',St_SaleFocUsed = '" & rv(is_SaleFoc) &
-        '"',St_TaxInclude = '" & rv(is_Tax) & "',get_TaxPer = '" & tx & "',St_PurchaseFocUsed = '" & rv(is_PurchaseFoc) & "',St_GpCalculationType = '" & St_Gp & "' Where rKey = '" & RegKey & "';"
-
-        'Dim Act As String = "ဖြည့်စွတ်အသုံးပြုရန်"
-        'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Act & "',N'" & LoginUser & "','" & RegKey & "',N'" & lg & "');"
-
-        'If CreateTBL(M_) = True Then
-        '    St_GpCalculationType = St_Gp
-        '    Std_Currency = cboCurrency.Text
-        '    St_NumSalePrice = St_NumSP
-        '    is_SaleInDis = chkDis.Checked
-        '    is_SalePPrice = chkSalePPrice.Checked
-        '    is_StockQtyNoSale = chkStockPM.Checked
-
-        '    'St_TypeOfShop = TypeOfShop
-        '    is_ExpiredUsed = chkExpDate.Checked
-        '    is_ImeiUsed = chkIMEI.Checked
-        '    is_Consigment = ChkConsign.Checked
-        '    is_Delivery = chkDeliUsed.Checked
-        '    is_TaxInclude = chkTax.Checked
-        '    is_SaleDueDate = chkDueDate.Checked
-        '    is_SaleFocUsed = ChkFOC.Checked
-        '    is_PurchaseFocUsed = ChkFOCPurchase.Checked
-        '    get_TaxPer = 0
-        '    If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
-        '    'St_SaleInSP = StSaleInSP
-        'End If
     End Sub
+    'Dim M_ As String = ""
+    'M_ = M_ & "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett" &
+    '" WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
+    '"St_SalePPrice,St_StockQtyNoSale,rKey,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate," &
+    '"St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_PurchaseFocUsed,St_GpCalculationType) values (N'" & cboCurrency.Text & "','" & St_NumSP & "','" & rv(St_SaleD) & "','" &
+    'rv(SalePPrice) & "','" & rv(StockPM) & "','" & RegKey & "','" & rv(is_Deli) & "','" & rv(is_Expired) & "','" & rv(is_Imei) & "','" &
+    'rv(is_Consig) & "','" & rv(is_SaleDuDt) & "','" & rv(is_SaleFoc) & "','" & rv(is_Tax) & "','" & tx & "','" & rv(is_PurchaseFoc) & "','" & St_Gp &
+    '"') End ELSE Update TblAppSett Set Currency = N'" & cboCurrency.Text & "',NumSale = '" & St_NumSP & "',St_SaleInDis = '" & rv(St_SaleD) & "',St_SalePPrice = '" & rv(SalePPrice) &
+    '"',St_StockQtyNoSale = '" & rv(StockPM) & "',St_Delivery = '" & rv(is_Deli) & "',St_ExpiredUsed = '" & rv(is_Expired) &
+    '"',St_ImeiUsed = '" & rv(is_Imei) & "',St_Consigment = '" & rv(is_Consig) & "',St_SaleDueDate = '" & rv(is_SaleDuDt) & "',St_SaleFocUsed = '" & rv(is_SaleFoc) &
+    '"',St_TaxInclude = '" & rv(is_Tax) & "',get_TaxPer = '" & tx & "',St_PurchaseFocUsed = '" & rv(is_PurchaseFoc) & "',St_GpCalculationType = '" & St_Gp & "' Where rKey = '" & RegKey & "';"
+
+    'Dim Act As String = "ဖြည့်စွတ်အသုံးပြုရန်"
+    'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Act & "',N'" & LoginUser & "','" & RegKey & "',N'" & lg & "');"
+
+    'If CreateTBL(M_) = True Then
+    '    St_GpCalculationType = St_Gp
+    '    Std_Currency = cboCurrency.Text
+    '    St_NumSalePrice = St_NumSP
+    '    is_SaleInDis = chkDis.Checked
+    '    is_SalePPrice = chkSalePPrice.Checked
+    '    is_StockQtyNoSale = chkStockPM.Checked
+
+    '    'St_TypeOfShop = TypeOfShop
+    '    is_ExpiredUsed = chkExpDate.Checked
+    '    is_ImeiUsed = chkIMEI.Checked
+    '    is_Consigment = ChkConsign.Checked
+    '    is_Delivery = chkDeliUsed.Checked
+    '    is_TaxInclude = chkTax.Checked
+    '    is_SaleDueDate = chkDueDate.Checked
+    '    is_SaleFocUsed = ChkFOC.Checked
+    '    is_PurchaseFocUsed = ChkFOCPurchase.Checked
+    '    get_TaxPer = 0
+    '    If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
+    '    'St_SaleInSP = StSaleInSP
+    'End If
+
     Private Function rv(ByVal ck As Boolean) As Integer
         If ck Then
             Return 1

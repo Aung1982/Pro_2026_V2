@@ -385,7 +385,7 @@ Public Class FrmSupplierOutPaidConsign
                 End If
             End If
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
 
     End Sub

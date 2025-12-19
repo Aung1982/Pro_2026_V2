@@ -594,7 +594,7 @@ Public Class UCPosReport
                     End If
                 End If
             Catch ex As Exception
-                MsgBox("error: " & ex.Message)
+                MsgBox(ex.Message)
             End Try
         End If
     End Sub
@@ -623,7 +623,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -643,7 +643,7 @@ Public Class UCPosReport
                 .ShowDialog()
             End With
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub Dgv_Stock_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs)
@@ -672,7 +672,7 @@ Public Class UCPosReport
                     End If
                 End If
             Catch ex As Exception
-                MsgBox("error: " & ex.Message)
+                MsgBox(ex.Message)
             End Try
         End If
     End Sub
@@ -698,7 +698,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -716,7 +716,7 @@ Public Class UCPosReport
 
             End With
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
     Public Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String)
@@ -742,7 +742,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -763,7 +763,7 @@ Public Class UCPosReport
 
             End With
         Catch ex As Exception
-            MsgBox("error: " & ex.Message)
+            MsgBox(ex.Message)
         End Try
     End Sub
 
@@ -1143,7 +1143,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
             With Dgv_Expired
@@ -1182,7 +1182,7 @@ Public Class UCPosReport
 
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -1290,7 +1290,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -1365,7 +1365,7 @@ Public Class UCPosReport
 
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
         cboDate.SelectedIndex = 0
@@ -1543,7 +1543,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -1594,7 +1594,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Sale
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -1620,7 +1620,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -1658,7 +1658,7 @@ Public Class UCPosReport
 
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -1691,7 +1691,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -1737,7 +1737,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_SaleBSelling
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -1783,7 +1783,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -1839,7 +1839,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Sale2
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -1883,7 +1883,7 @@ Public Class UCPosReport
                 If api.Success Then
                     dt = api.Table
                 Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                     Exit Sub
                 End If
 
@@ -1904,7 +1904,7 @@ Public Class UCPosReport
                 If api.Success Then
                     dt = api.Table
                 Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                     Exit Sub
                 End If
             End If
@@ -1970,7 +1970,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Sale2
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -2012,7 +2012,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
             With Dgv_Sale4
@@ -2084,7 +2084,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Sale4
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -2139,7 +2139,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -2216,7 +2216,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Deli
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -2434,7 +2434,7 @@ Public Class UCPosReport
     '        End With
     '        Me.Cursor = Cursors.Arrow
     '    Catch ex As Exception
-    '        MsgBox("Error: " & ex.Message)
+    '        MsgBox( ex.Message)
     '        Me.Cursor = Cursors.Arrow
     '    End Try
     '    cboDate.SelectedIndex = 0
@@ -2541,7 +2541,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
             With Dgv_Stock
@@ -2649,7 +2649,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Stock
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
@@ -2832,7 +2832,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
             With Dgv_Tranfer
@@ -2870,7 +2870,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Tranfer
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
         cboDate.SelectedIndex = 0
@@ -2929,7 +2929,7 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -2970,8 +2970,8 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_DmgUsed
             Me.Cursor = Cursors.Arrow
         Catch Ex As Exception
-            MsgBox("Error: " & Ex.Message)
-        Me.Cursor = Cursors.Arrow
+            MsgBox(Ex.Message)
+            Me.Cursor = Cursors.Arrow
         End Try
         cboDate.SelectedIndex = 0
 
@@ -3023,10 +3023,9 @@ Public Class UCPosReport
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
             With Dgv_Refund
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -3063,7 +3062,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Refund
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
         cboDate.SelectedIndex = 0
@@ -3096,20 +3095,7 @@ Public Class UCPosReport
         Else
             Curr = "none"
         End If
-        'Dim c As String = ",CASE WHEN FPrice > 0 THEN N'" & Std_Currency & "' ELSE 'KS' END cy"
-        'Dim b As String = ",CASE WHEN FPrice > 0 THEN (RQty * FPrice)  ELSE (RQty * Price) END Total"
-        'Dim d As String = ",CASE WHEN FPrice > 0 THEN FPrice  ELSE Price END Price"
-
-        'Dim Sq_ As String = "Select Catg,UName,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,RQty,rRemark" & c & b & d
-        'Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
         Try
-            'Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getReturn/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & Curr)
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboSearch") = Search
@@ -3118,13 +3104,14 @@ Public Class UCPosReport
             jsonObject("cboRptType") = RptType
             jsonObject("d1") = d1
             jsonObject("d2") = d2
+            jsonObject("Std_Currency") = Curr
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/getReturn_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
 
@@ -3165,7 +3152,7 @@ Public Class UCPosReport
             Rpt_Print_Dgv = Dgv_Return
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
+            MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
         cboDate.SelectedIndex = 0
