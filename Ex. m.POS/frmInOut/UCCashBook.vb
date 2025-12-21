@@ -1,7 +1,5 @@
 ﻿Imports System.Threading
 Imports Newtonsoft.Json.Linq
-
-
 Public Class UCCashBook
     Public Shared U As UCCashBook
     'Public isLoadType As Integer
@@ -207,26 +205,17 @@ Public Class UCCashBook
             lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ " & st
         End If
         Me.Cursor = Cursors.WaitCursor
-        '  Dim q As String = "Select IDate,Store,rKey,Description,Amt,Amt_b From dbo.fn_CashBookSummaryToday(NULL, N'mPosReg7764');" -- NULL ထည့်ရင် Store အားလုံး
-        'Try
         dt_right.Rows.Clear()
         dt_left.Rows.Clear()
         DgvCB.Rows.Clear()
         DgvRow.DataSource = Nothing
-
-        'Dim dt As DataTable = getCashBook_SP_dt(st) 'empty ဆို ရင် အားလုံး
-        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getCashBook_SP_dt/" & RegKey & "/" & st)
-        'If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
         Dim store As String = "Nothing"
         If cboStore.Text <> "" Then store = cboStore.Text
-        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getCashBook_SP_dt/" & DbName & "/" & RegKey & "/" & store.Replace("/", "^"))
-
-        'New
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("Store") = store
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim dt As DataTable '= PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
+        Dim dt As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
         If api.Success Then
             dt = api.Table
@@ -262,27 +251,14 @@ Public Class UCCashBook
         DgvRow.DataSource = Nothing
         Me.Cursor = Cursors.WaitCursor
         Dim stMonth As String = txtSDate.Value.ToString("yyyy-MM-dd")
-        'Dim st As String = ""
-        'If cboStore.Text <> "" Then st = " AND Store = N'" & cboStore.Text & "'"
-        ''အစဉ်လိုက် မဖြစ်သေး
-        ''TblCashBookSummary (Store, rKey, IDate, Description, Amt, Amt_b)
-        'Dim g As String = " Group By Description,Type,IOs  ORDER BY aid;"
-        'Dim str As String = "Select  MIN(aid) AS aid,Description,Sum(Amt) as Amt,Sum(Amt_b) as Amt_b,Type,IOs From TblCashBookSummary Where rKey = '" & RegKey & "' And IDate = '" & stMonth & "'" & st & g
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'da = New SqlDataAdapter(str, conn)
-        'da.Fill(ds, "E")
-        'Dim dt As DataTable = ds.Tables("E")
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
-        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/Prv_rcd_Search/" & DbName & "/" & RegKey & "/" & st.Replace("/", "^") & "/" & stMonth)
-        'New
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("Store") = st
         jsonObject("stMonth") = stMonth
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim dt As DataTable ' = PostJsonToApi_DT("Cash/Prv_rcd_Search_2", jsonToSend)
+        Dim dt As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Cash/Prv_rcd_Search_2", jsonToSend)
         If api.Success Then
             dt = api.Table
@@ -310,63 +286,12 @@ Public Class UCCashBook
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         FrmIn.ShowDialog()
         DataSetFrom_(LoginStore)
-        'isLoadType = 1
-        'If isUpdate Then
-        '    'isLoadType = 0
-        '    Button3.Enabled = False
-        '    Button4.Enabled = False
-        '    pnlLoading.Visible = True
-        '    BackgroundWorker1.RunWorkerAsync()
-        'End If
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         FrmOut.ShowDialog()
         DataSetFrom_(LoginStore)
-        'If isUpdate Then
-        '    'isLoadType = 0
-        '    Button3.Enabled = False
-        '    Button4.Enabled = False
-        '    pnlLoading.Visible = True
-        '    BackgroundWorker1.RunWorkerAsync()
-        'End If
     End Sub
-
-    'Public Sub GetCashSale(ByVal sq As String, ByVal isVisi As Boolean)
-    '    Try
-    '        '            Dim k As String = "SELECT     ROUND(SUM(CASE WHEN isFOC = 0 THEN Qty * (Price + Tax - Discount) ELSE 0 END), 2) AS Total,VNo FROM TblSale AS S
-    '        'WHERE Qty <> 0  AND IDate = '" & LoginDate & "'  AND isReturn = 0 GROUP BY VNo;"
-    '        DgvRow.Columns(2).Visible = isVisi
-    '        Me.Cursor = Cursors.WaitCursor
-    '        Dim dt As DataTable
-    '        Dim da As SqlDataAdapter
-    '        Dim ds As New DataSet
-    '        da = New SqlDataAdapter(sq, conn)
-    '        da.Fill(ds, "E")
-    '        dt = ds.Tables("E")
-    '        With DgvRow
-    '            .DataSource = Nothing
-    '            If dt.Rows().Count > 0 Then
-    '                .AutoGenerateColumns = False
-    '                .ColumnCount = 3
-    '                .Columns(0).DataPropertyName = "VNo"
-    '                .Columns(1).DataPropertyName = "Amt"
-    '                .Columns(2).DataPropertyName = "Amt_b"
-
-    '                .DataSource = dt
-    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-    '            End If
-    '        End With
-
-    '    Catch ex As Exception
-    '        MsgBox( ex.Message)
-
-    '    End Try
-    '    Me.Cursor = Cursors.Arrow
-    'End Sub
-
 
     Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
         'isLoadType = 0

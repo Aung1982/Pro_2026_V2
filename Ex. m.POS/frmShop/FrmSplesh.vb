@@ -259,25 +259,7 @@ Public Class FrmSplesh
             MsgBox("Banner image download error. " & ex.Message)
         End Try
     End Sub
-    'Private Sub LoadOffReg()
-    '    conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ";  Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
-    '    If RegisterCheck() = True Then
-    '        'ReadHelp()
-    '        RegKey = ""
-    '        RegStd = False
-    '        Intr_Condi = False
-    '        SrvLogin = False
-    '        BandwidthUpdateTimer.Stop()
-    '        FrmLogin.Show()
-    '        Me.Width = 1
-    '        Me.Height = 1
-    '        Me.Visible = False
-    '        Me.ShowInTaskbar = False
-    '        Me.Hide()
-    '    Else
-    '        'FrmRegOffline.ShowDialog()
-    '    End If
-    'End Sub
+
 
     Private Sub FrmSplesh_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Try
@@ -342,47 +324,6 @@ Public Class FrmSplesh
             MsgBox("Er:" & Ex.Message)
         End Try
     End Sub
-    'If Get_AppData = "" Then
-    '    RegStd = False
-    '    BackgroundWorker1.RunWorkerAsync()
-    'Else
-    '    If IsConnectedToInternet() = False Then
-    '        MsgBox("Internet မရပါ၊")
-    '        End
-    '    End If
-    '    Intr_Condi = True
-    '    Dim AppData() As String = Get_AppData.Split("£")
-    '    RegKey = AppData(0).Trim
-    '    DbName = AppData(1).Trim
-    '    SrvAddress = AppData(2).Trim
-    '    'SrvPassword = AppData(3).Trim
-    '    RegPhNo = AppData(4).Trim
-    '    RegPhNo2 = AppData(5).Trim
-
-    '    wSrvAddress = KeyHide(SrvAddress).Replace("/", "£")
-    '    wSrvPassword = KeyHide(wSrvPassword).Replace("/", "£")
-    '    wDbName = KeyHide(wDbName).Replace("/", "£")
-    '    SrvIPAddress = SrvAddress.Replace("-", ".")
-
-    '    If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Then
-    '        MsgBox("Invalid User!")
-    '        Exit Sub
-    '    Else
-    '        LoadNetConn()
-    '        Upd_PhNoGet(RegKey)
-    '        If sf_SrvPwd = "" Then
-    '            MsgBox("Cloud Server နှင့် ချိတ်ဆက်မရပါ၊ Internet ကို စစ်ဆေးပါ။")
-    '            End
-    '        End If
-    '        ApiUrl = SrvAddress.Trim & ":7070"
-    '        Dload_Sqlite()
-    '        RegAcNo = "Ex HO Acc"
-    '        FrmDeshboard.Show()
-    '        Me.Visible = False
-    '        Me.Hide()
-    '        FrmDeshboard.BringToFront()
-    '    End If
-    'End If
 
     Private Sub LoadNetConn()
         LoadNicComboBox()
@@ -420,53 +361,6 @@ Public Class FrmSplesh
             MsgBox(responseDictnew("message").ToString)
         End If
     End Sub
-    'Dim M_ As String = "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett WHERE  rKey= '" & RegKey &
-    '    "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,NoItmBCode,St_SaleInDis,St_VrInDis," &
-    '    "SalePPrice,CashType,St_StockQtyNoSale,rKey,St_SaleInSP,St_StockAdj)"
-    'M_ = M_ & " values ('','2','0','0','0','0','0','1','" & RegKey & "','0','0') End;"
-
-    '        Dim M_ As String = "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett" &
-    '        " WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
-    '        "St_SalePPrice,St_StockQtyNoSale,rKey,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer) values (N'" &
-    '        "','2','0','0','1','" & RegKey & "','1','0','0','0','0','0','0','0','0') End;"
-
-    '        M_ = M_ & "IF NOT EXISTS (SELECT Top(1) Store FROM TblStore"
-    '        M_ = M_ & " WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblStore (Store,rKey) values (N'Main Store','" & RegKey & "') End;"
-
-    '        M_ = M_ & "IF NOT EXISTS (SELECT Top(1) CashAccount FROM TblCashAccount" &
-    '" WHERE CashAccount = N'Main Account' AND rKey= '" & RegKey & "' and Store = 'Main Store') BEGIN " &
-    '"INSERT INTO TblCashAccount (Store,CashAccount,rKey) values (N'Main Store','Main Account','" & RegKey & "') End;"
-
-    '        'Main Store
-    '        Dim ad As String = "pb_SP_S,pb_SP_P,pb_SP_St,pb_CS_C,pb_CS_S,pb_IO_In,pb_IO_Out,pb_PL_PL,pb_PL_BL,"
-    '        ad = ad + "p_Set_Info,p_Set_Ac,p_Set_Add,p_Set_Ptr,p_Set_Log,p_Set_Paid,p_Set_Per,p_SC_IO,pb_SP_S_Prt,pr_EditStkAdj"
-
-    '        M_ = M_ & "IF NOT EXISTS (SELECT Top(1) UserName FROM TblLogin"
-    '        M_ = M_ & " WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblLogin (UserName,PWD,LoginType,Mac,LogInStd,rKey,"
-    '        M_ = M_ & "p_Sale,ps_Sale,ps_Draft,ps_Transfer,p_Purchase,pp_Purchase,pp_Draft,pp_Supplier,p_Return,pr_Sale,pr_Purchase,pr_Edit,pr_Record,p_InOut,pio_In,pio_Out,pio_Fix,p_Balance,pb_SP,pb_CS,pb_IO,pb_PL,"
-    '        M_ = M_ & "p_Setting,ps_rePrint,ps_EdSale," + ad + ") values (N'"
-    '        M_ = M_ & "Admin" & "',N'1',N'PC','','0','" & RegKey & "','1','1','1','1','"
-    '        M_ = M_ & "1','1','1','1','1','1','1','"
-    '        M_ = M_ & "1','1','1','1','1','1','"
-    '        M_ = M_ & "1','1','1','1','1','1','1','1','"
-    '        M_ = M_ & "1','1','1','1','1','1','1','1','1','1','1','1','1','1','1','1','1','1','0') End;"
-
-    '        If CreateTBL(M_) = True Then
-    '            Dim c_aid As String = "(SELECT Top(1) AID FROM TblCashAccount WHERE CashAccount = N'Main Account' AND rKey= '" & RegKey & "' and Store = 'Main Store')"
-    '            M_ = "IF NOT EXISTS (SELECT Top(1) CA_AID FROM TblCA_Account" &
-    '" WHERE Account = N'CASH' AND rKey= '" & RegKey & "' and CA_AID = " & c_aid & ") BEGIN " &
-    '"INSERT INTO TblCA_Account (CA_AID,Account,isBank,rKey) values (" & c_aid & ",'CASH','0','" & RegKey & "') End;"
-
-    '            'Dim Sq_lite As String = "Delete From TblSSaveDraft;"
-    '            'CreateTBL_Off(Sq_lite)
-    '            If CreateTBL(M_) = True Then
-
-
-    'Else
-    '    MsgBox("Initial data insert error! 1")
-    '    End
-    'End If
-    ' '   ps_edSale = dt.Rows(0).Item("ps_EdSale")
 
     Private Function ChkOwner() As String
         Dim AA As String = Command()
@@ -561,6 +455,4 @@ Public Class FrmSplesh
             BandwidthPerSec(CurrentNetworkInterface.GetIPv4Statistics)
         End If
     End Sub
-
-
 End Class

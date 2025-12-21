@@ -42,6 +42,7 @@ Partial Class UCItemSetPrice
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
+        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -65,7 +66,7 @@ Partial Class UCItemSetPrice
         Me.Column19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
+        Me.Column20 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -89,7 +90,7 @@ Partial Class UCItemSetPrice
         Me.DgvRow.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DgvRow.ColumnHeadersHeight = 50
         Me.DgvRow.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvRow.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn15, Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8, Me.Column3, Me.Column7, Me.Column4, Me.Column5, Me.Column6, Me.Column8, Me.Column9, Me.Column10, Me.Column11, Me.Column12, Me.Column13, Me.Column14, Me.Column15, Me.Column16, Me.Column17, Me.Column18, Me.Column19, Me.Column2, Me.Column1})
+        Me.DgvRow.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn15, Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8, Me.Column3, Me.Column7, Me.Column4, Me.Column5, Me.Column6, Me.Column8, Me.Column9, Me.Column10, Me.Column11, Me.Column12, Me.Column13, Me.Column14, Me.Column15, Me.Column16, Me.Column17, Me.Column18, Me.Column19, Me.Column2, Me.Column1, Me.Column20})
         DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle18.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle18.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -116,6 +117,16 @@ Partial Class UCItemSetPrice
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DgvRow.Size = New System.Drawing.Size(1088, 511)
         Me.DgvRow.TabIndex = 3487
+        '
+        'LinkLabel2
+        '
+        Me.LinkLabel2.AutoSize = True
+        Me.LinkLabel2.Location = New System.Drawing.Point(3, 75)
+        Me.LinkLabel2.Name = "LinkLabel2"
+        Me.LinkLabel2.Size = New System.Drawing.Size(33, 21)
+        Me.LinkLabel2.TabIndex = 3490
+        Me.LinkLabel2.TabStop = True
+        Me.LinkLabel2.Text = "Find"
         '
         'DataGridViewTextBoxColumn6
         '
@@ -323,15 +334,11 @@ Partial Class UCItemSetPrice
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
         '
-        'LinkLabel2
+        'Column20
         '
-        Me.LinkLabel2.AutoSize = True
-        Me.LinkLabel2.Location = New System.Drawing.Point(3, 75)
-        Me.LinkLabel2.Name = "LinkLabel2"
-        Me.LinkLabel2.Size = New System.Drawing.Size(33, 21)
-        Me.LinkLabel2.TabIndex = 3490
-        Me.LinkLabel2.TabStop = True
-        Me.LinkLabel2.Text = "Find"
+        Me.Column20.HeaderText = "CurStd"
+        Me.Column20.Name = "Column20"
+        Me.Column20.Visible = False
         '
         'UCItemSetPrice
         '
@@ -375,4 +382,5 @@ Partial Class UCItemSetPrice
     Friend WithEvents Column19 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents Column20 As DataGridViewTextBoxColumn
 End Class

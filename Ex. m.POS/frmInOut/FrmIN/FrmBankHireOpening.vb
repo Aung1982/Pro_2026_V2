@@ -24,6 +24,10 @@ Public Class FrmBankHireOpening
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
+        OAID = 0
+        OName = ""
+        txtOName.Text = ""
+
         DgvDesign2(DgvRow)
         loadToday()
 
@@ -80,7 +84,7 @@ Public Class FrmBankHireOpening
             jsonObject("isBankLone") = "1"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_FixedOpening", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_BankLone", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -198,7 +202,7 @@ Public Class FrmBankHireOpening
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvRow.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 250)
+                        MenuStrip1.Location = New Point(e.X, e.Y)
                         MenuStrip1.Show()
                     End If
                 End If

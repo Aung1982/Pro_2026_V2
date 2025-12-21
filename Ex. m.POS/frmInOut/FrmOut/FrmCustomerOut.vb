@@ -63,6 +63,11 @@ Public Class FrmCustomerOut
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
 
+        CAID = 0
+        CName = ""
+        txtCName.Text = ""
+        txtAmtIn.Text = ""
+
         txtCashAccount.Text = LoginCashAccount
 
         'CashAccount_Table = sp_getCashAccountCashBankAmount()

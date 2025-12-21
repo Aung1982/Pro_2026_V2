@@ -63,10 +63,10 @@ Public Class FrmSupplierOut
                 txtAmtInC.Text = Tp(FrAmt)
                 Label8.Text = "စုစုပေါင်းပေးရန်ကျန်"
             Else
-                txtAmtInC.Text = Tp((-1) * Amt)
+                txtAmtInC.Text = Tp((-1) * FrAmt)
                 Label8.Text = "စုစုပေါင်းရရန်ကျန်"
             End If
-
+            Label12.Text = Std_Currency
         Else
             txtClrs()
         End If
@@ -94,6 +94,11 @@ Public Class FrmSupplierOut
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
+        SAID = 0
+        CName = ""
+        txtCName.Text = ""
+        txtAmtIn.Text = ""
+        txtAmtInC.Text = ""
         Label12.Text = Std_Currency
         If Std_Currency <> "" Then
             lblAmtC.Text = "ပေးငွေ (" & Std_Currency & ")"

@@ -262,111 +262,14 @@ Public Class FrmCustomerInPaidByVr
     Private Sub MenuStrip2_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip2.Paint
         Form_Gradient(Me.MenuStrip2, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
     End Sub
-    'Public Sub PaidByVoucher(ByVal dt_f As String, ByVal isDeli As Boolean)
-    '    Try
-    '        Dim CashType As String = ""
-    '        If isDeli = False Then
-    '            CashType = " and DliCashType != N'COD' and S.CID > 0 and isCrdSale = 1"
-    '            DGVVr.Columns(11).Visible = False
-    '        Else
-    '            CashType = " and DliCashType = N'COD' and S.DliAID > 0  and isCrdSale = 0"
-    '            DGVVr.Columns(11).Visible = True
-    '        End If
-
-    '        'Dim A0 As String = "(Select Top(1) D.DName from TblDProfile As D where D.AID = S.DliAID and rKey = '" & RegKey & "') As DName,"
-    '        'Dim A1 As String = "(Select Top(1) D.IDate from TblSale As D where D.VNo = S.VNo and D.CID = S.CID and D.rKey = '" & RegKey & "') As IDate,"
-    '        'Dim A2 As String = "(Select Top(1) D.Store from TblSale As D where D.VNo = S.VNo and D.CID = S.CID and D.rKey = '" & RegKey & "') As Store,"
-    '        'Dim A3 As String = "(Select Top(1) D.CName from TblCProfile As D where D.AID = S.CID and rKey = '" & RegKey & "') As CName,"
-    '        'Dim sq As String = "Select " + A1 + A2 + A3 + A0 + "ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,VNo,DliAID,DMenAID,CID,Sum(Qty) As Qty,ROUND(SUM((Qty * (Price - Discount))),2) as Total,"
-    '        'sq = sq + "ROUND(SUM((Qty * ISNULL(Discount,0))),2) as DisTotal,SUM(ISNULL(VrPaid,0)) as paidAmt,ROUND(SUM((Qty * (Price - Discount))) -SUM(ISNULL(VrPaid,0))  ,2)  as BlcAmt from TblSale As S " +
-    '        '    dt_f + " and Qty <> 0 " & CashType & " Group By VNo,CID,DliAID,DMenAID Order by Max(AID) ASC"
-
-    '        'TblSale AID, IDate, VNo, Barcode, StockName, Catg, Qty, Discount, Price, Store, CID, rKey, SaleType, AvAID, PPrice, UName, Tax, isReturn, Counter,
-    '        'Cashier, uFormula, duPriceName, dQty, pQty, sUName, SaveSuName, SaveSuQtyFList,
-    '        'SaveSuQty, ExpDate, VrPaid, Remark, bankName, Staff, ITime, SubCatg, BrdnName, DliAID, DMenAID, DliCashType,
-    '        'dliRmk, pDate, pTime, isPick, isCrdSale, Device, dueDay, RQty, RDate, RRemark
-
-    '        Dim A0 As String = "(Select Top(1) D.DName from TblDProfile As D where D.AID = S.DliAID and rKey = '" & RegKey & "') As DName,"
-    '        Dim A1 As String = "(Select Top(1) D.IDate from TblSale As D where D.VNo = S.VNo and D.CID = S.CID) As IDate,"
-    '        Dim A2 As String = "(Select Top(1) D.Store from TblSale As D where D.VNo = S.VNo and D.CID = S.CID) As Store,"
-    '        Dim A3 As String = "(Select Top(1) D.CName from TblCProfile As D where D.AID = S.CID and rKey = '" & RegKey & "') As CName,"
-    '        Dim sq As String = "Select " + A1 + A2 + A3 + A0 + "ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,VNo,DliAID,DMenAID,CID,Sum(Qty) As Qty,ROUND(SUM((Qty * ((Price + Tax) - Discount))),2) as Total,Sum(pQty) As pQty,"
-    '        sq = sq + "ROUND(SUM((Qty * Discount)),2) as DisTotal,ROUND(SUM((Qty * Tax)),2) as TaxTotal,SUM(VrPaid) as paidAmt,ROUND(  SUM((Qty * ((Price + Tax) - Discount))) - SUM(VrPaid)  ,2)  as BlcAmt from TblSale As S " +
-    '            dt_f + " and Qty <> 0 " & CashType & " Group By VNo,CID,DliAID,DMenAID Order by Max(AID) ASC"
-    '        Dim dt As DataTable
-    '        Dim da As SqlDataAdapter
-    '        Dim ds As New DataSet
-    '        da = New SqlDataAdapter(sq, conn)
-    '        da.Fill(ds, "E")
-    '        dt = ds.Tables("E")
-    '        With DGVVr
-    '            .Visible = True
-    '            .DataSource = Nothing
-    '            If dt.Rows().Count > 0 Then
-    '                .AutoGenerateColumns = False
-    '                .ColumnCount = 15
-    '                .Columns(0).DataPropertyName = "Row"
-    '                .Columns(1).DataPropertyName = "IDate"
-    '                .Columns(2).DataPropertyName = "VNo"
-    '                .Columns(3).DataPropertyName = "CName"
-    '                .Columns(4).DataPropertyName = "Qty"
-    '                .Columns(5).DataPropertyName = "DisTotal"
-    '                .Columns(6).DataPropertyName = "Total"
-    '                .Columns(7).DataPropertyName = "paidAmt"
-    '                .Columns(8).DataPropertyName = "BlcAmt"
-    '                .Columns(9).DataPropertyName = "Store"
-    '                .Columns(10).DataPropertyName = "CID"
-    '                .Columns(11).DataPropertyName = "DName"
-    '                .Columns(12).DataPropertyName = "DliAID"
-    '                .Columns(13).DataPropertyName = "DMenAID"
-    '                .Columns(14).DataPropertyName = "pQty"
-
-    '                'Dim R As DataRow = dt.NewRow
-    '                'Dim r1 As Double = dt.Compute("SUM(Qty)", "")
-    '                'Dim r2 As Double = dt.Compute("SUM(Total)", "")
-    '                'Dim r3 As Double = dt.Compute("SUM(DisTotal)", "")
-    '                'Dim r30 As Double = dt.Compute("SUM(TaxTotal)", "")
-    '                'Dim r4 As Double = dt.Compute("SUM(paidAmt)", "")
-    '                'Dim r5 As Double = dt.Compute("SUM(BlcAmt)", "")
-    '                'R("VNo") = "Total"
-    '                'R("Qty") = r1
-    '                'R("Total") = r2
-    '                'R("DisTotal") = r3
-    '                'R("paidAmt") = r4
-    '                'R("BlcAmt") = r5
-    '                'dt.Rows.Add(R)
-
-    '                .DataSource = dt
-    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '                .Columns(5).Visible = False
-    '                'lbl_YaAmt.Text = Tp(CStr(r2))
-    '                'lblTotal.Text = Tp(CStr(r2))
-    '            End If
-    '        End With
-    '        Me.Cursor = Cursors.Arrow
-    '        'PnlSupCust.Visible = False
-    '    Catch ex As Exception
-    '        MsgBox("Error: " & ex.Message)
-    '        Me.Cursor = Cursors.Arrow
-    '    End Try
-    'End Sub
 
     Public Sub PaidByVouchercusp(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer, ByVal findtype As String, ByVal meText As String, ByVal isDeli As Boolean)
         Try
-            'Dim CashType As String = ""
             If isDeli = False Then
-                '    CashType = " and DliCashType != N'COD' and S.CID > 0 and isCrdSale = 1"
                 DGVVr.Columns(11).Visible = False
             Else
-                '    CashType = " and DliCashType = N'COD' and S.DliAID > 0  and isCrdSale = 0"
                 DGVVr.Columns(11).Visible = True
             End If
-
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchercusp/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText.Replace("/", "^") & "/" & sdt & "/" & edt & "/" & findtype.Replace("/", "^") & "/" & findString_Deli)
-
-            'New
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("sdt") = sdt

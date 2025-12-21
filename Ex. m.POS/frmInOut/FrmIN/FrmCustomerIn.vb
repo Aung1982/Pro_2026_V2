@@ -124,6 +124,11 @@ Public Class FrmCustomerIn
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
 
+        CAID = 0
+        CName = ""
+        txtCName.Text = ""
+        txtAmtIn.Text = ""
+
         txtCashAccount.Text = LoginCashAccount
         loadMe()
 
@@ -423,34 +428,6 @@ Public Class FrmCustomerIn
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
-    '        If cboCashBank.Text <> "CASH" Then
-    '            q_clm = "InAmt_b"
-    '            q_data = "'" & TranAmt & "'"
-    '        Else
-    '            q_clm = "InAmt,DisAmt"
-    '            q_data = "'" & TranAmt & "','" & Disc & "'"
-    '        End If
-    '        Dim t As String = GetDoType()
-    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & q_clm & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark," & CustOrDli & ",Title) values (" &
-    '  "N'Customer ဆီမှ'," & q_data & ",N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text & "',N'" & txtCashAccount.Text &
-    '"',N'" & t & "',N'" & rmk & "','" & CAID & "',N'" & Me.Text & "');"
-    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
-    '        If CreateTBL(sq) = True Then
-    '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
-    '            If Dr.Length = 0 Then
-    '                Dim R As DataRow = ExpenseTitle_Table.NewRow
-    '                R("Abt") = abt
-    '                R("Type") = t
-    '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-    '            End If
-    '            LoadAbt()
-    '            cboCashBank.SelectedIndex = 0
-    '            CAID = 0
-    '            CName = ""
-    '            txtClrs()
-    '            MsgBox("Save complete!")
-    '            loadToday()
-    'End If
 
     Private Function GetDoType() As String
         Dim rtn As String = ""

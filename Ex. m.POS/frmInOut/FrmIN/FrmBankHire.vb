@@ -25,6 +25,10 @@ Public Class FrmBankHire
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
+        OAID = 0
+        OName = ""
+        txtOName.Text = ""
+        txtAmtIn.Text = ""
 
         txtCashAccount.Text = LoginCashAccount
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
@@ -308,7 +312,7 @@ Public Class FrmBankHire
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvRow.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 250)
+                        MenuStrip1.Location = New Point(e.X, e.Y)
                         MenuStrip1.Show()
                     End If
                 End If

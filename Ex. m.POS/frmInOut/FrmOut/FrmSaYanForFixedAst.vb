@@ -27,6 +27,11 @@ Public Class FrmSaYanForFixedAst
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
+        OAID = 0
+        OName = ""
+        txtOName.Text = ""
+        txtAmtIn.Text = ""
+
         OName = ""
         OAID = 0
         txtCashAccount.Text = LoginCashAccount

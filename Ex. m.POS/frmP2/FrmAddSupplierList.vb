@@ -180,7 +180,6 @@ Public Class FrmAddSupplierList
                     End If
 
                     Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
-                    '.txtOAmt.Text = Tp(Amt_)
                     If Amt_ > 0 Then
                         .txtOYaAmt.Text = 0
                         .txtOAmt.Text = Amt_
@@ -190,15 +189,13 @@ Public Class FrmAddSupplierList
                     End If
 
                     Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
-                    If Amt_ > 0 Then
+                    If Amt_f > 0 Then
                         .txtOYaAmtF.Text = 0
-                        .txtOAmtF.Text = Amt_
+                        .txtOAmtF.Text = Amt_f
                     Else
-                        .txtOYaAmtF.Text = (-1) * Amt_
+                        .txtOYaAmtF.Text = (-1) * Amt_f
                         .txtOAmtF.Text = 0
                     End If
-
-                    '.txtOAmtF.Text = Tp(Amt_f)
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
 

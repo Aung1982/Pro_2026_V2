@@ -100,11 +100,7 @@ Module Mod_Noti
             MsgBox("Not connected!")
         End If
     End Sub
-    'If connNoti.State = HubConnectionState.Connected Then
-    '            Await connNoti.InvokeCoreAsync("SendMessage", New Object() {rKey, RegNo, txtSend.Text})
-    '        Else
-    '            MsgBox("Not connected!")
-    '        End If
+
     Public Function CreateTBL_OffNonRtn(ByVal v1 As String) As Boolean
         Dim cmd As SQLiteCommand
         Try
@@ -148,19 +144,6 @@ Module Mod_Noti
         End Try
     End Function
 
-
-    'Try
-    '    Dim userConnection As New UserConnection() With {
-    '        .ConnectionID = connNoti.ConnectionId,
-    '        .RegKey = rKey,
-    '        .Store = RegNo,
-    '        .UserName = Environment.MachineName
-    '    }
-
-    '    Await connNoti.InvokeCoreAsync("JoinChat", New Object() {userConnection})
-    'Catch ex As Exception
-    '    MsgBox("JoinChat error: " & ex.Message)
-    'End Try
     Private Async Function JoinChat() As Task
         Try
             Dim userConnection As New UserConnection() With {.ConnectionID = connNoti.ConnectionId, .UserName = RegKey, .ShopName = RegAcNo}

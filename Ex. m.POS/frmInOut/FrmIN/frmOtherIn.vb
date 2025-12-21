@@ -26,6 +26,11 @@ Public Class frmOtherIn
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
 
         Me.Cursor = Cursors.WaitCursor
+        OAID = 0
+        OName = ""
+        txtOName.Text = ""
+        txtAmtIn.Text = ""
+
         txtCashAccount.Text = LoginCashAccount
 
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))

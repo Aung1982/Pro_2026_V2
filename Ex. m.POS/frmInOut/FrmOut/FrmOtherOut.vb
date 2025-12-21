@@ -27,6 +27,12 @@ Public Class FrmOtherOut
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
+
+        OAID = 0
+        OName = ""
+        txtOName.Text = ""
+        txtAmtIn.Text = ""
+
         txtCashAccount.Text = LoginCashAccount
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey

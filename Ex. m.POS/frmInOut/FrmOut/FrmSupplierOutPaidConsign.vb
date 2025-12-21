@@ -83,6 +83,9 @@ Public Class FrmSupplierOutPaidConsign
         Me.Cursor = Cursors.WaitCursor
         SAID = 0
         CName = ""
+        txtCName.Text = ""
+        txtAmtIn.Text = ""
+
         txtCashAccount.Text = LoginCashAccount
         'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         Dim jsonObject As New JObject()

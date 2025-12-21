@@ -29,6 +29,11 @@ Public Class FrmFixedOpening
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
+
+        OAID = 0
+        OName = ""
+        txtOName.Text = ""
+        txtAmtIn.Text = ""
         DgvDesign2(DgvRow)
         loadToday()
 
@@ -136,7 +141,7 @@ Public Class FrmFixedOpening
             'Dim LDate = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
-            jsonObject("isBankLone") = "0"
+            jsonObject("Store") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_FixedOpening", jsonToSend)
@@ -146,23 +151,23 @@ Public Class FrmFixedOpening
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-            ' Abt,FixNetAmount,FixAmount,AID 
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False ' "N'စားရင်းဖွင့် ပုံသေပိုင်'
                     .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "FixedName"
-                    .Columns(1).DataPropertyName = "Amount"
-                    .Columns(2).DataPropertyName = "FixAmount"
+                    ' Abt,FixAmount,FixNetAmount,AID
+                    .Columns(0).DataPropertyName = "Abt"
+                    .Columns(1).DataPropertyName = "FixAmount"
+                    .Columns(2).DataPropertyName = "FixNetAmount"
                     .Columns(3).DataPropertyName = "AID"
 
                     Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(Amount)", "")
-                    Dim r2 As Double = dt.Compute("SUM(FixAmount)", "")
-                    R("FixedName") = "Total"
-                    R("Amount") = r1
-                    R("FixAmount") = r2
+                    Dim r1 As Double = dt.Compute("SUM(FixAmount)", "")
+                    Dim r2 As Double = dt.Compute("SUM(FixNetAmount)", "")
+                    R("Abt") = "Total"
+                    R("FixAmount") = r1
+                    R("FixNetAmount") = r2
                     dt.Rows.Add(R)
                     .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
@@ -176,19 +181,6 @@ Public Class FrmFixedOpening
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
-    'Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
-    '    LoadAmount()
-    'End Sub
-    'Private Sub LoadAmount()
-    '    If cboCashBank.Text <> "" Then
-    '        Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
-    '                                    Where r.Field(Of String)("Account") = cboCashBank.Text
-    '                                    Select r.Field(Of Double)("Amt")).FirstOrDefault()
-    '        txtOBalance.Text = Tp(getBalance)
-    '    Else
-    '        txtOBalance.Text = "0"
-    '    End If
-    'End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         DoAction()
     End Sub
@@ -209,12 +201,6 @@ Public Class FrmFixedOpening
 
         Dim abt As String = UnUsedRemove(cboAbout.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
-        'Dim qy_ As String = "OutAmt"
-        ''Dim qy_in As String = "InAmt"
-        'If cboCashBank.Text <> "CASH" Then
-        '    qy_ = "OutAmt_b"
-        '    'qy_in = "InAmt_b"
-        'End If
 
         Dim PerMonth As Integer = ChangeNumber(txtFixedMonth.Text)
         If PerMonth <= 0 Then
@@ -250,40 +236,7 @@ Public Class FrmFixedOpening
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
-    '        Dim EDate As Date = Dt_e.AddMonths(PerMonth)
-    '        EDate = EDate.AddDays(-1)
-    '        Dim NetAmt As Double = (TranAmt / PerMonth) ' / 30.41666
-    '        'Select Title,ISNULL(PerAmt,0) As InAmt,AID,Store,Remark From TbFixedAccess Where LstDate >='" & SDt & "' and IDate <= '" & SDt & "'" & StoStr
-    '        'Select Abt,PerAmt From TblBalance  Where LstDate >='" & SDt & "' and fixStDate <= '" & SDt & "'" & StoStr
 
-    '        Dim op_clm As String = ""
-    '        Dim op_dta As String = ""
-    '        If isAppInRealWorkflow = False Then
-    '            op_clm = ",isOpening"
-    '            op_dta = ",(SELECT TOP 1 isAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
-    '        End If
-    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,PrdMonth,LstDate,PerAmt,SY_AID_Fixed,fixStDate" & op_clm & ") values (" &
-    '  "N'ပုံသေပိုင်ဝယ် (fixed assets)','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
-    '"',N'" & txtCashAccount.Text & "','OutFxAsst',N'" & rmk & "','" & PerMonth & "','" & EDate.Date & "','" & NetAmt & "','" & FrmSaYanForFixed.SY_AID & "','" & Dt_e & "'" & op_dta & ");"
-
-    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
-    '        If CreateTBL(sq & FrmSaYanForFixed.SY_Qry) = True Then
-
-    '            cboCashBank.SelectedIndex = 0
-    '            txtClrs()
-    '            MsgBox("Save complete!")
-    '            loadToday()
-    '        End If
-
-    'Private Sub LoadAbt()
-    '    Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'OutFxAsst'")
-    '    Dim New_Dt As DataTable
-    '    If rows.Length > 0 Then
-    '        New_Dt = rows.CopyToDataTable()
-    '        cboAbout.DataSource = New_Dt
-    '        cboAbout.DisplayMember = "Abt"
-    '    End If
-    'End Sub
     Private Sub txtClrs()
         txtNetAmt.Text = ""
         txtRemark.Text = ""

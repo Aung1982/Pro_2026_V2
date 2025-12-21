@@ -1,4 +1,5 @@
 ﻿Imports System.Threading
+
 Imports Newtonsoft.Json.Linq
 
 Public Class UCReportAccount
@@ -22,6 +23,7 @@ Public Class UCReportAccount
         U = Me
     End Sub
     Public Sub LoadIni()
+        Button5.Visible = False
         isMonthly = False
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
@@ -597,11 +599,11 @@ Public Class UCReportAccount
             MsgBox("ယခုလအတွင်းရှာသော အချက်အလက်များသာ အသေးစိတ်ကြည့်နိုင်ပါသည်")
             Exit Sub
         End If
-
+        '"CAOpening", 
         Select Case cName
-            Case "CAOpening", "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa",
-                 "PrepaidRecv", "TrIn", "pReturn", "PUR", "CrdPUR", "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt",
-                 "SOutBankAmt", "Refund", "VCost", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§"
+            Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa",
+                 "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR", "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt",
+                 "SOutBankAmt", "SRA", "VCost", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§"
             Case Else
                 MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
                 Exit Sub
@@ -704,7 +706,7 @@ Public Class UCReportAccount
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-
+        Button5.Visible = True
         AddPL()
         btn_color()
         Button2.BackColor = Color.LightGray
@@ -1194,5 +1196,31 @@ Public Class UCReportAccount
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         Cal_CashFlow()
+    End Sub
+
+    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
+        Try
+            Dim jsonObject As New JObject()
+            jsonObject("rKey") = RegKey
+            jsonObject("Store") = cboStore.Text
+            Dim rtn As String = ""
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("RptPro/sp_ProfitLossInsertMonthly", jsonToSend)
+            If api.Success Then
+                rtn = api.val_1
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
+            If rtn = "Success" Then
+                MsgBox("Profit and Loss for " & cboStore.Text & "  Complete!")
+            Else
+                MsgBox(rtn)
+            End If
+        Catch ex As Exception
+
+        End Try
     End Sub
 End Class

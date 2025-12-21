@@ -25,32 +25,15 @@ Public Class FrmSupplierPaidByVr
             Exit Sub
         End If
         If txtVr.Text <> "" And caid_ > 0 Then
-            'Dim STime As String = Now.TimeOfDay().ToString()
-            'New 
             Dim VNo As String = txtVr.Text
-            'Dim Abt As String = "By Vr Cash"
-            'Dim M_ As String = ""
-            'TblBalance AID, IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CuryRate, rKey, Store,
-            'Type, sTime, bankName, CashAccount, DliAID, DMenAID, DliCashType, CrdSaleAmt, CrdPurchaseAmt, 
-            '                  isCrdSale, isCrdPurchase, dueDay, InAmt_b, OutAmt_b
-
-            'Dim cb As String = "OutAmt"
-            'If bankName <> "CASH" Then
-            '    cb = "OutAmt_b"
-            'End If
-            'If isCurrency Then
-            '    cb = "OutAmtC"
-            'End If
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("caid_") = caid_.ToString
             jsonObjectnew("bankName") = bankName
-
             jsonObjectnew("Amt") = Amt.ToString
             jsonObjectnew("txtCName") = txtCName.Text
             jsonObjectnew("txtRemark") = txtRemark.Text
             jsonObjectnew("txtSDt") = txtSDt.Text
             jsonObjectnew("VNo") = VNo
-
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
             jsonObjectnew("RegKey") = RegKey
@@ -77,7 +60,6 @@ Public Class FrmSupplierPaidByVr
                         Lbl_P(9) = ""
 
                         Dim RAmt As Double = ChangeNumber(txtRAmt.Text)
-
                         VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
                         VouFooterList.Add(Tuple.Create(lblTotal.Text, Tpc(tAmt), False))
                         VouFooterList.Add(Tuple.Create(lblPaidAmt.Text, Tpc(pAmt), False))
