@@ -2892,19 +2892,7 @@ Public Class UCPosReport
         If cboRptType.Text <> "" Then
             RptType = cboRptType.Text
         End If
-        ' If cboStore.Text <> "" Then
-        '     Sq = Sq & " and Store = N'" & cboStore.Text & "'"
-        ' End If
-        ' Dim Sq_ As String = "Select VNo,Catg,Barcode,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,RQty,(RQty * (Price - Discount + Tax)) as Total,Remark" &
-        '",Price from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & getOtherFilter() & "' and RDate BETWEEN '" & d1 & "' and '" & d2 & "' Order by AID"
         Try
-            'Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getRefund/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
 
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -2912,8 +2900,8 @@ Public Class UCPosReport
             jsonObject("cboStore") = St
             jsonObject("cboDoType") = DoType
             jsonObject("cboRptType") = RptType
-            jsonObject("d1") = d2
-            jsonObject("d2") = d1
+            jsonObject("d1") = d1
+            jsonObject("d2") = d2
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/getRefund_2", jsonToSend)
@@ -2938,7 +2926,7 @@ Public Class UCPosReport
                     .Columns(7).DataPropertyName = "Price"
                     .Columns(8).DataPropertyName = "Total"
                     .Columns(9).DataPropertyName = "Store"
-                    .Columns(10).DataPropertyName = "Remark"
+                    .Columns(10).DataPropertyName = "RRemark"
                     Dim R As DataRow = dt.NewRow
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
                     Dim fo As Double = dt.Compute("SUM(RQty)", "")
