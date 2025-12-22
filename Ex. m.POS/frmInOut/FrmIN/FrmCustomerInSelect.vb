@@ -13,8 +13,8 @@
     End Sub
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
-        FrmCustomerIn.Text = Button6.Text
-        FrmCustomerIn.ShowDialog()
+        FrmCustomerInPaidByVouOnly.Text = Button6.Text
+        FrmCustomerInPaidByVouOnly.ShowDialog()
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
@@ -28,8 +28,8 @@
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
-        FrmCustomerIn.Text = Button7.Text
-        FrmCustomerIn.ShowDialog()
+        FrmCustomerInPaidByVouOnly.Text = Button7.Text
+        FrmCustomerInPaidByVouOnly.ShowDialog()
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click

@@ -70,6 +70,9 @@ Public Class FrmCustomerInList
                 FrmCustomerIn.CName = txtSCName.Text
                 FrmCustomerIn.CAID = cAID
 
+                FrmCustomerInPaidByVouOnly.CName = txtSCName.Text
+                FrmCustomerInPaidByVouOnly.CAID = cAID
+
                 FrmCustomerOut.CName = txtSCName.Text
                 FrmCustomerOut.CAID = cAID
                 Me.Close()
@@ -89,6 +92,9 @@ Public Class FrmCustomerInList
                     If cAID <> "" Then
                         FrmCustomerIn.CName = txtSCName.Text
                         FrmCustomerIn.CAID = cAID
+
+                        FrmCustomerInPaidByVouOnly.CName = txtSCName.Text
+                        FrmCustomerInPaidByVouOnly.CAID = cAID
 
                         FrmCustomerOut.CName = txtSCName.Text
                         FrmCustomerOut.CAID = cAID
@@ -116,6 +122,9 @@ Public Class FrmCustomerInList
                 If cAID <> "" Then
                     FrmCustomerIn.CName = txtSCName.Text
                     FrmCustomerIn.CAID = cAID
+
+                    FrmCustomerInPaidByVouOnly.CName = txtSCName.Text
+                    FrmCustomerInPaidByVouOnly.CAID = cAID
 
                     FrmCustomerOut.CName = txtSCName.Text
                     FrmCustomerOut.CAID = cAID

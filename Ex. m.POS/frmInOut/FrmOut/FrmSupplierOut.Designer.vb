@@ -55,25 +55,15 @@ Partial Class FrmSupplierOut
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtOBalance = New System.Windows.Forms.TextBox()
         Me.Label5 = New System.Windows.Forms.Label()
-        Me.btnSave = New System.Windows.Forms.Button()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.lblCounter = New System.Windows.Forms.Label()
-        Me.lblVr = New System.Windows.Forms.GroupBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.PicrEDate = New System.Windows.Forms.PictureBox()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
-        Me.txtEDate = New System.Windows.Forms.DateTimePicker()
-        Me.txtSDate = New System.Windows.Forms.DateTimePicker()
         Me.txtAmountC = New System.Windows.Forms.TextBox()
         Me.lblAmtC = New System.Windows.Forms.Label()
+        Me.btnSave = New System.Windows.Forms.Button()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.lblgpName.SuspendLayout()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
-        Me.lblVr.SuspendLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'MenuStrip1
@@ -85,7 +75,7 @@ Partial Class FrmSupplierOut
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(18, 278)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3559
         Me.MenuStrip1.Text = "ကက"
         '
@@ -163,7 +153,7 @@ Partial Class FrmSupplierOut
         Me.DgvRow.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRow.EnableHeadersVisualStyles = False
         Me.DgvRow.GridColor = System.Drawing.Color.White
-        Me.DgvRow.Location = New System.Drawing.Point(6, 506)
+        Me.DgvRow.Location = New System.Drawing.Point(4, 479)
         Me.DgvRow.Name = "DgvRow"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -176,13 +166,13 @@ Partial Class FrmSupplierOut
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvRow.Size = New System.Drawing.Size(382, 163)
+        Me.DgvRow.Size = New System.Drawing.Size(382, 192)
         Me.DgvRow.TabIndex = 3555
         '
         'DataGridViewTextBoxColumn6
         '
         Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "Account"
+        Me.DataGridViewTextBoxColumn6.HeaderText = "NAME"
         Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
         '
@@ -410,21 +400,6 @@ Partial Class FrmSupplierOut
         Me.Label5.TabIndex = 3554
         Me.Label5.Text = "ပေးငွေ (ks)"
         '
-        'btnSave
-        '
-        Me.btnSave.BackColor = System.Drawing.Color.White
-        Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(247, 465)
-        Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(134, 35)
-        Me.btnSave.TabIndex = 3558
-        Me.btnSave.Text = "SAVE"
-        Me.btnSave.UseVisualStyleBackColor = False
-        '
         'GroupBox1
         '
         Me.GroupBox1.Controls.Add(Me.txtCashAccount)
@@ -451,70 +426,6 @@ Partial Class FrmSupplierOut
         Me.lblCounter.TabIndex = 3501
         Me.lblCounter.Text = "Cash Account"
         '
-        'lblVr
-        '
-        Me.lblVr.Controls.Add(Me.PictureBox1)
-        Me.lblVr.Controls.Add(Me.PicrEDate)
-        Me.lblVr.Controls.Add(Me.PictureBox3)
-        Me.lblVr.Controls.Add(Me.txtEDate)
-        Me.lblVr.Controls.Add(Me.txtSDate)
-        Me.lblVr.Location = New System.Drawing.Point(6, 438)
-        Me.lblVr.Name = "lblVr"
-        Me.lblVr.Size = New System.Drawing.Size(380, 64)
-        Me.lblVr.TabIndex = 3562
-        Me.lblVr.TabStop = False
-        Me.lblVr.Text = "ဘောက်ချာလိုက်ရှာရန်"
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(6, 27)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox1.TabIndex = 3541
-        Me.PictureBox1.TabStop = False
-        '
-        'PicrEDate
-        '
-        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
-        Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrEDate.Location = New System.Drawing.Point(159, 26)
-        Me.PicrEDate.Name = "PicrEDate"
-        Me.PicrEDate.Size = New System.Drawing.Size(32, 32)
-        Me.PicrEDate.TabIndex = 3538
-        Me.PicrEDate.TabStop = False
-        '
-        'PictureBox3
-        '
-        Me.PictureBox3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox3.Location = New System.Drawing.Point(329, 16)
-        Me.PictureBox3.Name = "PictureBox3"
-        Me.PictureBox3.Size = New System.Drawing.Size(45, 43)
-        Me.PictureBox3.TabIndex = 3540
-        Me.PictureBox3.TabStop = False
-        '
-        'txtEDate
-        '
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(195, 25)
-        Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(110, 33)
-        Me.txtEDate.TabIndex = 3539
-        '
-        'txtSDate
-        '
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(41, 27)
-        Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(110, 33)
-        Me.txtSDate.TabIndex = 3538
-        '
         'txtAmountC
         '
         Me.txtAmountC.BackColor = System.Drawing.Color.White
@@ -538,6 +449,21 @@ Partial Class FrmSupplierOut
         Me.lblAmtC.TabIndex = 3563
         Me.lblAmtC.Text = "ပေးငွေ"
         '
+        'btnSave
+        '
+        Me.btnSave.BackColor = System.Drawing.Color.White
+        Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSave.ForeColor = System.Drawing.Color.White
+        Me.btnSave.Location = New System.Drawing.Point(245, 438)
+        Me.btnSave.Name = "btnSave"
+        Me.btnSave.Size = New System.Drawing.Size(134, 35)
+        Me.btnSave.TabIndex = 3558
+        Me.btnSave.Text = "SAVE"
+        Me.btnSave.UseVisualStyleBackColor = False
+        '
         'FrmSupplierOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -557,7 +483,6 @@ Partial Class FrmSupplierOut
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.btnSave)
         Me.Controls.Add(Me.GroupBox1)
-        Me.Controls.Add(Me.lblVr)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
@@ -574,10 +499,6 @@ Partial Class FrmSupplierOut
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
-        Me.lblVr.ResumeLayout(False)
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -605,12 +526,6 @@ Partial Class FrmSupplierOut
     Friend WithEvents btnSave As Button
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents lblCounter As Label
-    Friend WithEvents lblVr As GroupBox
-    Friend WithEvents PictureBox1 As PictureBox
-    Friend WithEvents PicrEDate As PictureBox
-    Friend WithEvents PictureBox3 As PictureBox
-    Friend WithEvents txtEDate As DateTimePicker
-    Friend WithEvents txtSDate As DateTimePicker
     Friend WithEvents txtAmtInC As TextBox
     Friend WithEvents Label12 As Label
     Friend WithEvents Label10 As Label

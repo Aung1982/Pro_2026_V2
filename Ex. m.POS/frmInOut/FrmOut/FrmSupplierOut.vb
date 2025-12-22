@@ -4,15 +4,15 @@ Public Class FrmSupplierOut
     Public SAID As Integer
     Public CName As String
 
-    Private Sub loadMe()
-        lblVr.Visible = False
-        btnSave.Visible = True
-        lblgpName.Text = "Supplier"
-        If Me.Text = "Consigment ပေးငွေ" Or Me.Text = "အကြွေးဆပ် (ဘောက်ချာဖြင့်)" Then
-            lblVr.Visible = True
-            btnSave.Visible = False
-        End If
-    End Sub
+    'Private Sub loadMe()
+    '    lblVr.Visible = False
+    '    btnSave.Visible = True
+    '    lblgpName.Text = "Supplier"
+    '    If Me.Text = "Consigment ပေးငွေ" Or Me.Text = "အကြွေးဆပ် (ဘောက်ချာဖြင့်)" Then
+    '        lblVr.Visible = True
+    '        btnSave.Visible = False
+    '    End If
+    'End Sub
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         SAID = 0
         CName = ""
@@ -108,8 +108,8 @@ Public Class FrmSupplierOut
         End If
 
         txtCashAccount.Text = LoginCashAccount
-        loadMe()
-        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        'loadMe()
+
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount
@@ -243,15 +243,7 @@ Public Class FrmSupplierOut
     End Sub
     Private Sub loadToday()
         Try
-            'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-            '"' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = '" & GetDoType() & "'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            'Dim st As String = GetDoType().Replace("/", "^")
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st)
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
@@ -259,7 +251,8 @@ Public Class FrmSupplierOut
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmCustomerOut_loadToday_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_SupforPaidByVouAndConsig", jsonToSend)
+            'Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmCustomerOut_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -271,14 +264,14 @@ Public Class FrmSupplierOut
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "bankName"
+                    .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
                     .Columns(3).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
-                    R("bankName") = "Total"
+                    R("Name_") = "Total"
                     R("OutAmt") = r1
                     R("OutAmt_b") = r2
                     dt.Rows.Add(R)
@@ -388,54 +381,21 @@ Public Class FrmSupplierOut
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
-    '        If cboCashBank.Text <> "CASH" Then
-    '            q_clm = "OutAmt_b"
-    '            q_data = OutAmt
-    '        Else
-    '            q_clm = "OutAmt"
-    '            q_data = OutAmt
-    '        End If
-    '        Dim c_clm As String = ""
-    '        Dim c_data As String = ""
-    '        If OutAmtC > 0 Then
-    '            c_clm = ",OutAmtC"
-    '            c_data = ",'" & OutAmtC & "'"
-    '        End If
-    '        Dim t As String = GetDoType()
-    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & q_clm & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,SAID,Title" & c_clm & ") values (" &
-    ' "N'Supplier ဆီသို့'," & q_data & ", N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text & "',N'" & txtCashAccount.Text &
-    '"',N'" & t & "',N'" & rmk & "','" & SAID & "',N'" & Me.Text & "'" & c_data & ");"
-    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(OutAmt) & ", " & Std_Currency & ": " & OutAmtC & "');"
-    '        If CreateTBL(sq) = True Then
-    '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
-    '            If Dr.Length = 0 Then
-    '                Dim R As DataRow = ExpenseTitle_Table.NewRow
-    '                R("Abt") = abt
-    '                R("Type") = t ' "SupOut"
-    '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-    '            End If
-    '            LoadAbt()
-    '            cboCashBank.SelectedIndex = 0
-    '            SAID = 0
-    '            CName = ""
-    '            txtClrs()
-    '            MsgBox("Save complete!")
-    '            loadToday()
-    '        End If
+
 
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
             Case "အကြွေးဆပ် (ငွေပမာဏဖြင့်)"
                 rtn = "SOutByAmt"
-            Case "အကြွေးဆပ် (ဘောက်ချာဖြင့်)"
-                rtn = "SOutByVou"
+            'Case "အကြွေးဆပ် (ဘောက်ချာဖြင့်)"
+            '    rtn = "SOutByVou"
             Case "စရံပေး"
                 rtn = "SOutSaYanPay"
             Case "ပေးရန်ရှိ (ပေး)"
                 rtn = "SOutPayYanShiPay"
-            Case "Consigment ပေးငွေ"
-                rtn = "SOutConsg"
+            'Case "Consigment ပေးငွေ"
+            '    rtn = "SOutConsg"
             Case "ပေးရန်ရှိစာရင်းသွင်းရန်"
                 rtn = "SOutPayYanShiNote"
         End Select
@@ -495,40 +455,35 @@ Public Class FrmSupplierOut
 
         End Try
     End Sub
-    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
-        If SAID = 0 Then
-            MsgBox("Supplier အမည် ရွေးချယ်ပါ။")
-            Exit Sub
-        End If
-        FindByVr()
+    'Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
+    '    If SAID = 0 Then
+    '        MsgBox("Supplier အမည် ရွေးချယ်ပါ။")
+    '        Exit Sub
+    '    End If
+    '    FindByVr()
 
-    End Sub
-    Private Sub FindByVr()
+    'End Sub
+    'Private Sub FindByVr()
 
-        'Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
-        'Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
+    '    'Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
+    '    'Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
-        'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
-        'qy = qy & " and S.Store = N'" & LoginStore & "'"
+    '    'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
+    '    'qy = qy & " and S.Store = N'" & LoginStore & "'"
 
-        'Dim sq_l As String = " and S.SID = '" & SAID & "'"
+    '    'Dim sq_l As String = " and S.SID = '" & SAID & "'"
 
-        'FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
+    '    'FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
 
 
-        FrmSupplierOutPaidByVr.sdte = txtSDate.Value.ToString("yyyy-MM-dd") ' dte2
-        FrmSupplierOutPaidByVr.edte = txtEDate.Value.ToString("yyyy-MM-dd") 'dte1
+    '    FrmSupplierOutPaidByVr.sdte = txtSDate.Value.ToString("yyyy-MM-dd") ' dte2
+    '    FrmSupplierOutPaidByVr.edte = txtEDate.Value.ToString("yyyy-MM-dd") 'dte1
 
-        FrmSupplierOutPaidByVr.CID = SAID
-        FrmSupplierOutPaidByVr.findString = "Supplierout"
-        FrmSupplierOutPaidByVr.MeText = Me.Text
+    '    FrmSupplierOutPaidByVr.CID = SAID
+    '    FrmSupplierOutPaidByVr.findString = "Supplierout"
+    '    FrmSupplierOutPaidByVr.MeText = Me.Text
 
-        'FrmCustomerInPaidByVr.CID = SAID
-        'FrmCustomerInPaidByVr.findString = "supplierout"
-        'FrmCustomerInPaidByVr.MeText = "nothing"
-        'FrmCustomerInPaidByVr.findString_Deli = False
-
-        FrmSupplierOutPaidByVr.ShowDialog()
-    End Sub
+    '    FrmSupplierOutPaidByVr.ShowDialog()
+    'End Sub
 End Class
 

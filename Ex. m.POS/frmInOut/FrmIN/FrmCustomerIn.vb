@@ -3,21 +3,22 @@
 Public Class FrmCustomerIn
     Public CAID As Integer
     Public CName As String
-    Private Sub loadMe()
-        lblVr.Visible = False
-        btnSave.Visible = True
-        'Dim abt As String = cboAbt.Text
-        Select Case Me.Text
-            Case "Deli COD ရငွေ"
-                lblgpName.Text = "Deli"
-                lblVr.Visible = True
-                btnSave.Visible = False
-            Case "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
-                lblgpName.Text = "Customer"
-                lblVr.Visible = True
-                btnSave.Visible = False
-        End Select
-    End Sub
+    'Private Sub loadMe()
+    '    lblVr.Visible = False
+    '    btnSave.Visible = True
+    '    'Dim abt As String = cboAbt.Text
+    '    Select Case Me.Text
+    '        Case "Deli COD ရငွေ"
+    '            lblgpName.Text = "Deli"
+    '            lblVr.Visible = True
+    '            btnSave.Visible = False
+    '        Case "အကြွေးရငွေ (ဘောက်ချာဖြင့်)" 'အကြွေးရငွေ (ဘောက်ချာဖြင့်)
+    '            lblgpName.Text = "Customer"
+    '            lblVr.Visible = True
+    '            btnSave.Visible = False
+
+    '    End Select
+    'End Sub
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         CAID = 0
@@ -26,13 +27,13 @@ Public Class FrmCustomerIn
         If abt = "" Then
             MsgBox("အကြောင်းအရာ ရွေးချယ်ပါ။")
         Else
-            If Me.Text = "Deli COD ရငွေ" Then
-                FrmCustomerInList.isDeli = True
-                FrmCustomerInList.lblTile.Text = "Deli အမည်ရွေးချယ်ရန်"
-            Else
-                FrmCustomerInList.isDeli = False
+            'If Me.Text = "Deli COD ရငွေ" Then
+            '    FrmCustomerInList.isDeli = True
+            '    FrmCustomerInList.lblTile.Text = "Deli အမည်ရွေးချယ်ရန်"
+            'Else
+            FrmCustomerInList.isDeli = False
                 FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
-            End If
+            'End If
             FrmCustomerInList.ShowDialog()
             txtCName.Text = CName
             If CAID > 0 Then
@@ -41,33 +42,7 @@ Public Class FrmCustomerIn
         End If
     End Sub
 
-    'Private Sub Calculate_Cust()
 
-    '    Dim Q As String = "(Select Sum((InAmt  + InAmt_b) - (OutAmt + OutAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
-    '    Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
-    '    Dim Amt As Double = GetString_to_Double(qry)
-    '    If Amt > 0 Then
-    '        txtAmtIn.Text = Tp(Amt)
-    '    Else
-    '        txtAmtout.Text = Tp((-1) * Amt)
-    '    End If
-    'End Sub
-
-
-    '        Dim c2 As String = "SELECT  S.AID, ( ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0)   + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)
-    '    ) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)    - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    '    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
-    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    '    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "'    GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = '" & CAID & "';"
-    '        If Me.Text = "Deli COD ရငွေ" Then 'D1.DliCashType != 'COD' ဒီ အကြောင်းအရာကိုပြန်စစ်ရန်
-
-    '            c2 = "SELECT  S.AID, (ISNULL(S.OAmt,0) + ISNULL(SaleData.SaleAmt,0)  + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblDProfile AS S
-    'LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    '    FROM TblSale AS D    WHERE D.rKey ='" & RegKey & "' AND D.isFOC = 0    GROUP BY D.DliAID) SaleData ON SaleData.DliAID = S.AID LEFT JOIN (SELECT D1.DliAID,
-    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,
-    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    '    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
-    ') BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = '" & CAID & "';"
     Private Sub cboName_TextChanged()
         'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/cboName_TextChanged/" & DbName & "/" & RegKey & "/" & CAID & "/" & Me.Text.Replace("/", "^"))
         'New
@@ -130,9 +105,7 @@ Public Class FrmCustomerIn
         txtAmtIn.Text = ""
 
         txtCashAccount.Text = LoginCashAccount
-        loadMe()
-
-        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        'loadMe()
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount
@@ -268,21 +241,15 @@ Public Class FrmCustomerIn
     Private Sub loadToday()
         Try
 
-            'Dim Sq_ As String = "Select bankName,InAmt,InAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-            '    "' and CashAccount = N'" & LoginCashAccount & "' and (InAmt > 0 or InAmt_b > 0) and Type = '" & GetDoType() & "'"
-
-            'Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" &
-            '                                  LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
-            'New
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
             jsonObject("LoginCashAccount") = LoginCashAccount
             jsonObject("type") = GetDoType()
+            jsonObject("isDeli") = "0"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable '= PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forPaidByVouAndDeli", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -383,12 +350,9 @@ Public Class FrmCustomerIn
         Dim abt As String = UnUsedRemove(cboAboutTitle.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
 
-        Dim CustOrDli As String = "CAID"
-        If Me.Text = "Deli COD ရငွေ" Then CustOrDli = "DliAID"
+        'Dim CustOrDli As String = "CAID"
+        'If Me.Text = "Deli COD ရငွေ" Then CustOrDli = "DliAID"
         Dim Disc As Double = ChangeNumber(txtDiscount.Text)
-        'Dim OutAmt As Double = ChangeNumber(txtCash.Text)
-        'Dim q_clm As String = ""
-        'Dim q_data As String = ""
 
         Me.Cursor = Cursors.WaitCursor
         Dim jsonObjectnew As New JObject()
@@ -434,14 +398,14 @@ Public Class FrmCustomerIn
         Select Case Me.Text
             Case "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
                 rtn = "CInByAmt"
-            Case "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
-                rtn = "CInByVou"
+            'Case "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
+            '    rtn = "CInByVou"
             Case "စရံရငွေ"
                 rtn = "CInSaYan"
             Case "ရရန်ရှိ (ရ)"
                 rtn = "CInYaYanShiYa"
-            Case "Deli COD ရငွေ"
-                rtn = "CInCODYa"
+            'Case "Deli COD ရငွေ"
+            '    rtn = "CInCODYa"
             Case "ရရန်ရှိစာရင်းသွင်းရန်"
                 rtn = "CInYaYanShiNote"
         End Select
@@ -505,40 +469,31 @@ Public Class FrmCustomerIn
         End Try
     End Sub
 
-    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
-        If CAID = 0 Then
-            MsgBox(lblgpName.Text & " အမည် ရွေးချယ်ပါ။")
-            Exit Sub
-        End If
-        FindByVr()
+    'Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
+    '    If CAID = 0 Then
+    '        MsgBox(lblgpName.Text & " အမည် ရွေးချယ်ပါ။")
+    '        Exit Sub
+    '    End If
+    '    FindByVr()
 
-    End Sub
-    Private Sub FindByVr()
-        Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
-        Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
+    'End Sub
+    'Private Sub FindByVr()
+    '    Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
+    '    Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
+    '    Dim isdli As Boolean = False
+    '    If Me.Text = "Deli COD ရငွေ" Then
+    '        isdli = True
 
-        'If txtSCName.Text <> "" Then
-        'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
-        ''If cboStation.Text <> "" Then
-        'qy = qy & " and S.Store = N'" & LoginStore & "'"
-        ''End If
-        Dim isdli As Boolean = False
-        'Dim sq_l As String = " and S.CID ='" & CAID & "'"
-        If Me.Text = "Deli COD ရငွေ" Then
-            isdli = True
+    '    End If
+    '    FrmCustomerInPaidByVr.sdte = dte2
+    '    FrmCustomerInPaidByVr.edte = dte1
 
-        End If
-        'FrmCustomerInPaidByVr.PaidByVoucher(qy & " and S.IDate BETWEEN '" & dte2 & "' AND '" & dte1 & "'" & sq_l, isdli)
-        'FrmCustomerInPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte2 & "' AND '" & dte1 & "'" & sq_l
-        FrmCustomerInPaidByVr.sdte = dte2
-        FrmCustomerInPaidByVr.edte = dte1
-
-        FrmCustomerInPaidByVr.CID = CAID
-        FrmCustomerInPaidByVr.findString = "CustomerIn"
-        FrmCustomerInPaidByVr.MeText = Me.Text
-        FrmCustomerInPaidByVr.findString_Deli = isdli
-        FrmCustomerInPaidByVr.ShowDialog()
-        loadToday()
-    End Sub
+    '    FrmCustomerInPaidByVr.CID = CAID
+    '    FrmCustomerInPaidByVr.findString = "CustomerIn"
+    '    FrmCustomerInPaidByVr.MeText = Me.Text
+    '    FrmCustomerInPaidByVr.findString_Deli = isdli
+    '    FrmCustomerInPaidByVr.ShowDialog()
+    '    loadToday()
+    'End Sub
 
 End Class

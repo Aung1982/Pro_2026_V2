@@ -348,6 +348,12 @@
     <Compile Include="frmInOut\FrmIN\FrmBankHireOpening.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmIN\FrmCustomerInPaidByVouOnly.Designer.vb">
+      <DependentUpon>FrmCustomerInPaidByVouOnly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\FrmCustomerInPaidByVouOnly.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCustomerInSelect.Designer.vb">
       <DependentUpon>FrmCustomerInSelect.vb</DependentUpon>
     </Compile>
@@ -606,6 +612,12 @@
     <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceived.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmOut\FrmSupplierPaidByVouOnly.Designer.vb">
+      <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\FrmSupplierPaidByVouOnly.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\UCCashAccount.Designer.vb">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </Compile>
@@ -634,6 +646,12 @@
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
     </Compile>
     <Compile Include="frmReport\frmCF_Inflow.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\FrmRptForCheckGP.Designer.vb">
+      <DependentUpon>FrmRptForCheckGP.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmRptForCheckGP.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmReport\frmRptPrintRowSetting.Designer.vb">
@@ -1414,6 +1432,9 @@
     <EmbeddedResource Include="frmInOut\FrmIN\FrmBankHireOpening.resx">
       <DependentUpon>FrmBankHireOpening.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerInPaidByVouOnly.resx">
+      <DependentUpon>FrmCustomerInPaidByVouOnly.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerInSelect.resx">
       <DependentUpon>FrmCustomerInSelect.vb</DependentUpon>
     </EmbeddedResource>
@@ -1544,6 +1565,9 @@
     <EmbeddedResource Include="frmInOut\FrmOut\FrmSaYanForFixedAst.resx">
       <DependentUpon>FrmSaYanForFixedAst.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierPaidByVouOnly.resx">
+      <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCCashAccount.resx">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </EmbeddedResource>
@@ -1558,6 +1582,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\frmCF_Inflow.resx">
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmRptForCheckGP.resx">
+      <DependentUpon>FrmRptForCheckGP.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\frmRptPrintRowSetting.resx">
       <DependentUpon>frmRptPrintRowSetting.vb</DependentUpon>

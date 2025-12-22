@@ -24,6 +24,8 @@ Public Class UCReportAccount
     End Sub
     Public Sub LoadIni()
         Button5.Visible = False
+        Button6.Visible = False
+        Button7.Visible = False
         isMonthly = False
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
@@ -707,6 +709,8 @@ Public Class UCReportAccount
             Exit Sub
         End If
         Button5.Visible = True
+        Button6.Visible = True
+        Button7.Visible = True
         AddPL()
         btn_color()
         Button2.BackColor = Color.LightGray
@@ -1222,5 +1226,84 @@ Public Class UCReportAccount
         Catch ex As Exception
 
         End Try
+    End Sub
+
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
+        FrmRptForCheckGP.ShowDialog()
+    End Sub
+
+    Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
+        ProfitLoss_Test()
+    End Sub
+    Private Sub ProfitLoss_Test()
+        isMonthly = False
+        Dgv_PL.Rows.Clear()
+        If cboYear.Text = "" Then
+            MsgBox("Select Year again!")
+            Exit Sub
+        End If
+        Dim yr As Integer = ChangeNumber(cboYear.Text)
+        Dim dt_ft As String = ""
+        Dim stMth_m As Date = LoginDate
+        Dim edMth_m As Date = LoginDate
+        Dim stMonth As String = LoginDate.ToString("yyyy-MM-dd")
+        'If CboFromMonth.Text = "" Then 'Yearly Search ok
+        '    'lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
+        '    stMth_m = New Date(yr, 1, 1)
+        '    edMth_m = New Date(yr, 12, 31)
+        'ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
+        '    'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
+        '    Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
+        '    stMth_m = New Date(yr, CboFromMonth.SelectedIndex, 1)
+        '    Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
+        '    edMth_m = endM.AddMonths(1).AddDays(-1)
+        'ElseIf CboFromMonth.Text <> "" Then 'Monthly
+        '    isMonthly = True
+        '    'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " အတွက်"
+        '    Dim stMth As Date = New Date(yr, CboFromMonth.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
+        '    stMonth = stMth.AddMonths(1).AddDays(-1)
+        '    stMth_m = stMth
+        '    edMth_m = stMonth
+        'End If
+
+        Dim St_Mth As String = stMth_m.ToString("yyyy-MM-dd")
+        Dim Ed_Mth As String = edMth_m.ToString("yyyy-MM-dd")
+        Dim st As String = "Nothing"
+        If cboStore.Text <> "" Then st = cboStore.Text
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("cboStore") = st
+        jsonObject("stMth_m") = St_Mth
+        jsonObject("edMth_m") = Ed_Mth
+        jsonObject("stMonth") = stMonth
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("RptPro/ProfitLoss_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            For i As Integer = 0 To dt.Rows().Count - 1
+                With dt.Rows(i)
+                    Select Case cboGpType.SelectedIndex
+                        Case 0
+                            AssignToPL(.Item("Description"), Tp(.Item("Lp")), .Item("Type"), .Item("ft"))
+                        Case 1
+                            AssignToPL(.Item("Description"), Tp(.Item("Avg")), .Item("Type"), .Item("ft"))
+                        Case 2
+                            AssignToPL(.Item("Description"), Tp(.Item("Amt")), .Item("Type"), .Item("ft"))
+                        Case 3
+                            AssignToPL(.Item("Description"), Tp(.Item("lifo")), .Item("Type"), .Item("ft"))
+                    End Select
+                End With
+            Next
+            Rpt_Print_Label = "Profit / Loss (" & St_Mth & " to " & Ed_Mth & ")"
+            Rpt_Print_Dgv = Dgv_PL
+        End If
     End Sub
 End Class

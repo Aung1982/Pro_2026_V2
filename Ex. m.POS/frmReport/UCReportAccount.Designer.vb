@@ -107,6 +107,8 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn18 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Button5 = New System.Windows.Forms.Button()
+        Me.Button6 = New System.Windows.Forms.Button()
+        Me.Button7 = New System.Windows.Forms.Button()
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTriPs.SuspendLayout()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -792,7 +794,7 @@ Partial Class UCReportAccount
         Me.lblCf.AutoSize = True
         Me.lblCf.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCf.ForeColor = System.Drawing.SystemColors.GrayText
-        Me.lblCf.Location = New System.Drawing.Point(413, 24)
+        Me.lblCf.Location = New System.Drawing.Point(581, 24)
         Me.lblCf.Name = "lblCf"
         Me.lblCf.Size = New System.Drawing.Size(286, 21)
         Me.lblCf.TabIndex = 3552
@@ -861,18 +863,42 @@ Partial Class UCReportAccount
         '
         Me.Button5.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button5.Location = New System.Drawing.Point(26, 26)
+        Me.Button5.Location = New System.Drawing.Point(26, 13)
         Me.Button5.Name = "Button5"
-        Me.Button5.Size = New System.Drawing.Size(163, 32)
+        Me.Button5.Size = New System.Drawing.Size(151, 32)
         Me.Button5.TabIndex = 3554
         Me.Button5.Text = "Profit / Loss (Calculate)"
         Me.Button5.UseVisualStyleBackColor = True
+        '
+        'Button6
+        '
+        Me.Button6.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button6.Location = New System.Drawing.Point(183, 13)
+        Me.Button6.Name = "Button6"
+        Me.Button6.Size = New System.Drawing.Size(163, 32)
+        Me.Button6.TabIndex = 3555
+        Me.Button6.Text = "Check GP for this month"
+        Me.Button6.UseVisualStyleBackColor = True
+        '
+        'Button7
+        '
+        Me.Button7.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Button7.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button7.Location = New System.Drawing.Point(352, 13)
+        Me.Button7.Name = "Button7"
+        Me.Button7.Size = New System.Drawing.Size(129, 32)
+        Me.Button7.TabIndex = 3556
+        Me.Button7.Text = "Profit / Loss for test"
+        Me.Button7.UseVisualStyleBackColor = True
         '
         'UCReportAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Button7)
+        Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button5)
         Me.Controls.Add(Me.DgvBS)
         Me.Controls.Add(Me.pnlTriPs)
@@ -965,4 +991,6 @@ Partial Class UCReportAccount
     Friend WithEvents DataGridViewTextBoxColumn12 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Button5 As Button
+    Friend WithEvents Button6 As Button
+    Friend WithEvents Button7 As Button
 End Class

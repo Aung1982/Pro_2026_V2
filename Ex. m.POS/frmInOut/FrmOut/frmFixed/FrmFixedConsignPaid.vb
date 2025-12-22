@@ -320,7 +320,7 @@ Public Class FrmFixedConsignPaid
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvRow.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 10)
+                        MenuStrip1.Location = New Point(e.X, e.Y + 380)
                         MenuStrip1.Show()
                     End If
                 End If

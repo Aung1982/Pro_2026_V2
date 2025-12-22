@@ -41,29 +41,6 @@ Public Class FrmCPaidByVr
             Exit Sub
         End If
         If txtVr.Text <> "" And caid_ > 0 Then
-            'Dim SvStore As String = cboStation.Text
-            'Dim STime As String = Now.TimeOfDay().ToString()
-            ''New 
-            'Dim InsDeli As String = ",'0','0',''"
-            'Dim InsSale As String = ""
-            'Dim LogRmk As String = "N'ဝယ်သူအမည် ၊ " & txtCName.Text & ", မှတ်ချက်၊ " & txtRemark.Text & "'"
-            'If Me.Text = "Deli COD ရငွေ" Then
-            '    InsDeli = ",'" & D_AID & "','" & Dm_AID & "',N'COD'"
-            '    InsSale = " and DliAID = '" & D_AID & "'"
-            '    LogRmk = "N'Deli: " & Deli & ", မှတ်ချက်၊ " & txtRemark.Text & "'"
-            'End If
-
-            'Dim VNo As String = txtVr.Text
-            'Dim Abt As String = "By Vr Cash"
-            'Dim M_ As String = ""
-            ''TblBalance AID, IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CuryRate, rKey, Store,
-            ''Type, sTime, bankName, CashAccount, DliAID, DMenAID, DliCashType, CrdSaleAmt, CrdPurchaseAmt, 
-            ''                  isCrdSale, isCrdPurchase, dueDay, InAmt_b, OutAmt_b
-
-            'Dim cb As String = "InAmt"
-            'If bankName <> "CASH" Then
-            '    cb = "InAmt_b"
-            'End If
             Dim VNo As String = txtVr.Text
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("caid_") = caid_.ToString
@@ -81,7 +58,6 @@ Public Class FrmCPaidByVr
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
-
             If Me.Text = "Deli COD ရငွေ" Then
                 jsonObjectnew("Type") = "CInCODYa"
             Else
@@ -95,10 +71,11 @@ Public Class FrmCPaidByVr
                 If responseDictnew("std") = 0 Then
                     Print()
                     Dim isdli As Boolean = False
-                    If FrmCustomerIn.Text = "Deli COD ရငွေ" Then
+                    If FrmCustomerInPaidByVouOnly.Text = "Deli COD ရငွေ" Then
                         isdli = True
                     End If
-                    FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtEDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
+                    FrmCustomerInPaidByVouOnly.PaidByVouchercusp(FrmCustomerInPaidByVouOnly.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerInPaidByVouOnly.txtEDate.Value.ToString("yyyy-MM-dd"),
+                                                                 FrmCustomerInPaidByVouOnly.CAID, "CustomerIn", FrmCustomerInPaidByVouOnly.Text, isdli)
                 End If
                 Me.Cursor = Cursors.Arrow
                 MsgBox(responseDictnew("message").ToString)
@@ -110,35 +87,6 @@ Public Class FrmCPaidByVr
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
-    '   M_ = M_ & "INSERT INTO TblBalance (VNo," & cb & ",DisAmt,CAID,Abt,Remark,Store,rKey,sTime,bankName,CashAccount,Title,Type,DliAID,DMenAID,DliCashType) values (" &
-    '"N'" & VNo & "','" & Amt & "','0','" & caid_ & "',N'" & Abt & "',N'" & txtRemark.Text & "',N'" & LoginStore & "','" &
-    '           RegKey & "','" & STime & "',N'" & bankName & "',N'" & LoginCashAccount & "',N'" & Me.Text & "','CInByVou'" & InsDeli & ");"
-
-    '   M_ = M_ & "UPDATE TblSale SET VrPaid = VrPaid + '" & Amt & "' WHERE AID  IN " &
-    '   "(SELECT TOP(1) AID FROM TblSale  WHERE IDate = '" & txtSDt.Text & "' and VNo = N'" & txtVr.Text &
-    '    "' and CID = '" & CAID.Text & "' and rKey = '" & RegKey & "' ORDER BY AID ASC);"
-
-    '   M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဖေါက်သည်မှ ဘောက်ချာလိုက်ငွေချေခြင်း',N'" & RegAcNo & "','" & RegKey &
-    '           "',N'ဝယ်သူအမည် ၊ " & txtCName.Text & ", မှတ်ချက်၊ " & txtRemark.Text & "');"
-
-    '   If CreateTBL(M_) = True Then
-    '       Print()
-
-    '       'Dim qy As String = " Where S.rKey = '" & RegKey & "' and S.Store = N'" & LoginStore & "'"
-    '       Dim isdli As Boolean = False
-    '       'Dim sq_l As String = " and S.CID ='" & FrmCustomerIn.CAID & "'"
-    '       If FrmCustomerIn.Text = "Deli COD ရငွေ" Then
-    '           isdli = True
-    '           'sq_l = " and S.DliAID = '" & FrmCustomerIn.CAID & "'"
-    '       End If
-    '       'FrmCustomerInPaidByVr.PaidByVoucher(qy & " and S.IDate BETWEEN '" & FrmCustomerIn.txtEDate.Text & "' AND '" & FrmCustomerIn.txtSDate.Text & "'" & sq_l, isdli)
-    '       FrmCustomerInPaidByVr.PaidByVouchercusp(FrmCustomerIn.txtSDate.Text, FrmCustomerIn.txtEDate.Text, FrmCustomerIn.CAID, "CustomerIn", FrmCustomerIn.Text, isdli)
-
-    '       Me.Close()
-    '   Else
-    '       MsgBox("Fail!")
-    '       Me.Close()
-    '   End If
 
     Private Sub Print()
         If chkPrint.Checked = True Then

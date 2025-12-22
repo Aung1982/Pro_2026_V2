@@ -1095,21 +1095,6 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportExpired()
         Try
-            'Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
-            'Dim val As String = ""
-            'Dim bDay As Integer = ChangeNumber(txtbfDay.Text)
-            'If bDay > 0 Then
-            '    Dim chkDt As Date = Today.AddDays(bDay)
-            '    'Sq = Sq & " and S.ExpDate <= '" & chkDt & "'"
-            '    val = chkDt.ToString("yyyy-MM-dd")
-            '    'Else
-            '    '    If chkAllExpStock.Checked = True Then
-            '    '        Sq = Sq & " and CAST(S.ExpDate AS DATE) < CAST(GETDATE() AS DATE)"
-            '    '    End If
-            'End If
 
             Dim Sq As String = ""
             If cboStore.Text <> "" Then
@@ -1121,18 +1106,6 @@ Public Class UCPosReport
                 Dim chkDt As Date = Today.AddDays(bDay)
                 val = chkDt.ToString("yyyy-MM-dd")
             End If
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportExpired_dt/" & DbName & "/" & val & "/" & Sq.Replace("/", "^") & "/" & RegKey)
-            'Dim dt As DataTable = sp_ReportExpired_dt(val, Sq)
-            '            Dim dt As DataTable
-            '            Dim qry As String = "SELECT ROW_NUMBER() OVER (ORDER BY S.SName ASC) AS Row,S.SName,ROUND(S.Qty, 5) AS Qty,ROUND(S.Price * ROUND(S.Qty, 5), 2) AS Amt,
-            '    S.Store,D.StockName,D.UName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10), S.ExpDate, 103) END AS ExpDate FROM TblPurchasePrice AS S
-            'LEFT JOIN TblStock AS D ON S.SName = D.Barcode AND S.rKey = D.rKey AND S.Store = D.Store " + v1
-            '            Dim da As SqlDataAdapter
-            '            Dim ds As New DataSet
-            '            da = New SqlDataAdapter(qry, conn)
-            '            da.Fill(ds, "E")
-            '            dt = ds.Tables("E")
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboSearch") = val
@@ -1187,83 +1160,7 @@ Public Class UCPosReport
         End Try
     End Sub
 
-    'Private Sub PurchaseRpt()
-    '    Dim Sdt As String = ""
-    '    Dim Edt As String = ""
-    '    Select Case cboDate.Text
-    '        Case "Today"
-    '            Sdt = Today.ToString("yyyy-MM-dd")
-    '            Edt = Today.ToString("yyyy-MM-dd")
-    '        Case "This Week"
-    '            Dim today As Date = Date.Today
-    '            ' Sunday = 0, Monday = 1, ... Saturday = 6
-    '            Dim dow As Integer = CInt(today.DayOfWeek)
-    '            Dim offset As Integer = If(dow = 0, -6, (1 - dow))
-    '            Dim startOfWeek As Date = today.AddDays(offset)
-    '            Dim endOfWeek As Date = startOfWeek.AddDays(6)
-    '            ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
-    '            Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
-    '            Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
-    '            If startOfWeek < firstDayOfMonth Then
-    '                startOfWeek = firstDayOfMonth
-    '            End If
-    '            If endOfWeek > lastDayOfMonth Then
-    '                endOfWeek = lastDayOfMonth
-    '            End If
-    '            Sdt = startOfWeek.ToString("yyyy-MM-dd")
-    '            Edt = endOfWeek.ToString("yyyy-MM-dd")
-    '        Case "This Month"
-    '            Dim mth As Date = New Date(Today.Year, Today.Month, 1)
-    '            Sdt = mth.ToString("yyyy-MM-dd")
-    '            Edt = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
-    '        Case "Custom"
-    '            Sdt = txtSDate.Value.ToString("yyyy-MM-dd")
-    '            Edt = txtEDate.Value.ToString("yyyy-MM-dd")
-    '    End Select
-    '    Dim p_ As String = ""
-    '    Dim v_ As String = ""
-    '    If cboSearch.Text <> "" Then v_ = cboSearch.Text
-    '    Select Case cboDoType.Text
-    '        Case "ကုန်ပစ္စည်းအမည်"
-    '            p_ = "@StockName"
-    '        Case "Barcode"
-    '            p_ = "@Barcode"
-    '        Case "အမျိုးအစား"
-    '            p_ = "@Catg"
-    '        Case "အမျိုးအစားခွဲ"
-    '            p_ = "@SubCatg"
-    '        Case "Brand"
-    '            p_ = "@BrdnName"
-    '        Case "ဘောက်ချာနံပါတ်"
-    '            p_ = "@VNo"
-    '        Case "Cash Account အလိုက်"
-    '            p_ = "@Counter"
-    '        Case "Supplier Name"
-    '            p_ = "@SName"
-    '        Case "လက်ငင်းအဝယ်"
-    '            p_ = "@isCreditPurchase"
-    '            v_ = "0"
-    '        Case "အကြွေးအဝယ်"
-    '            p_ = "@isCreditPurchase"
-    '            v_ = "1"
-    '        Case "FOC"
-    '            p_ = "@isFOC"
-    '            v_ = "1"
-    '        Case "Discount များ"
-    '            p_ = "@isDis"
-    '            v_ = "1"
-    '        Case "Consigment"
-    '            p_ = "@isConsig"
-    '            v_ = "1"
-    '        Case "စာရင်းဖွင့်ကုန်ပစ္စည်း"
-    '            Dim d1 As Date = New Date(1990, 1, 1)
-    '            Sdt = d1.ToString("yyyy-MM-dd")
-    '            Edt = Today.ToString("yyyy-MM-dd")
-    '            p_ = "@isOpening"
-    '            v_ = "1"
-    '    End Select
-    '    ReportPurchase(p_, v_, Sdt, Edt)
-    'End Sub
+
     Private Sub PurchaseRpt()
         Try
             Dim dt1 As String = txtSDate.Value.ToString("yyyy-MM-dd")

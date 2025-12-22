@@ -84,7 +84,7 @@ Partial Class FrmFixedForSelect
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(242, 39)
         Me.Button1.TabIndex = 3271
-        Me.Button1.Text = "စရင်းဖွင့် ပုံသေပိုင်"
+        Me.Button1.Text = "စားရင်းဖွင့်(သီးသန့်) ပုံသေပိုင်"
         Me.Button1.UseVisualStyleBackColor = True
         '
         'Button2
