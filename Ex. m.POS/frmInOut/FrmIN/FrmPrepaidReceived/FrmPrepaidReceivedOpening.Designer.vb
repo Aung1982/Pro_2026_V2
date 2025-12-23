@@ -38,15 +38,15 @@ Partial Class FrmPrepaidReceivedOpening
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.cboAbout = New System.Windows.Forms.ComboBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox2.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
@@ -220,27 +220,6 @@ Partial Class FrmPrepaidReceivedOpening
         Me.DgvRow.Size = New System.Drawing.Size(374, 154)
         Me.DgvRow.TabIndex = 3556
         '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "အကြောင်းအရာ"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        '
-        'Column2
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle2
-        Me.Column2.HeaderText = "သင့်ငွေ"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 120
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
-        '
         'Label8
         '
         Me.Label8.AutoSize = True
@@ -309,6 +288,27 @@ Partial Class FrmPrepaidReceivedOpening
         Me.Label1.Text = "ယခု ကျသင့်ငွေ သည် Cash Account ထဲ ဝင်ရောက်ခြင်းမရှိပါ / " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Other profile ရဲ့ balan" &
     "ce တွင် လဲသက်ရောက်မှုရှိပါသည်။"
         '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "NAME"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'Column2
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle2
+        Me.Column2.HeaderText = "AMOUNT"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 120
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
         'FrmPrepaidReceivedOpening
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -357,13 +357,13 @@ Partial Class FrmPrepaidReceivedOpening
     Friend WithEvents GroupBox3 As GroupBox
     Friend WithEvents MenuStrip1 As MenuStrip
     Friend WithEvents DgvRow As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
-    Friend WithEvents Column2 As DataGridViewTextBoxColumn
-    Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Label8 As Label
     Friend WithEvents txtRemark As TextBox
     Friend WithEvents Label4 As Label
     Friend WithEvents cboAbout As ComboBox
     Friend WithEvents Label2 As Label
     Friend WithEvents Label1 As Label
+    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column1 As DataGridViewTextBoxColumn
 End Class

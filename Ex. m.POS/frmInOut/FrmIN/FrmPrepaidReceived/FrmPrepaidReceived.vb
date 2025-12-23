@@ -133,19 +133,17 @@ Public Class FrmPrepaidReceived
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-            '            //            SELECT TOP(200) AID, BlcAID, IDate, ItmName, Amount, Remark, OAID, rKey, Store, isOpening, isExpenses, Paid,PaidAID
-            '    //'FROM            TblPreExpRecv
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False ' ItmName,Amount,BlcAID as AID
                     .ColumnCount = 3
-                    .Columns(0).DataPropertyName = "ItmName"
+                    .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "RcveAmount"
                     .Columns(2).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(RcveAmount)", "")
-                    R("ItmName") = "Total"
+                    R("Name_") = "Total"
                     R("RcveAmount") = r1
                     dt.Rows.Add(R)
                     .DataSource = dt

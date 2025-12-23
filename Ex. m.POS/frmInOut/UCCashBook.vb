@@ -64,8 +64,8 @@ Public Class UCCashBook
             DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
             DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
 
-            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
@@ -74,8 +74,8 @@ Public Class UCCashBook
             DgvCB.Columns(6).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(7).DefaultCellStyle.Format = "N0"
 
-            DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
-            DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
@@ -314,13 +314,15 @@ Public Class UCCashBook
             e.RowIndex >= 0 Then
                 Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
                 If e.ColumnIndex = 0 Then
-                    Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(0).Value.ToString
+                    'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(0).Value.ToString
                     DetailClick(chk)
+                    DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(0).Value.ToString
                 End If
                 Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
                 If e.ColumnIndex = 4 Then
-                    Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(4).Value.ToString
+                    'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(4).Value.ToString
                     DetailClick(chk2)
+                    DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(4).Value.ToString
                 End If
             End If
         Catch ex As Exception
@@ -377,6 +379,7 @@ Public Class UCCashBook
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+
                 End If
             End With
 

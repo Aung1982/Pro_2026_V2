@@ -248,7 +248,7 @@ Public Class FrmCustomerIn
             jsonObject("type") = GetDoType()
             jsonObject("isDeli") = "0"
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim dt As DataTable '= PostJsonToApi_DT("Cash/loadToday_2", jsonToSend)
+            Dim dt As DataTable '= PostJsonToApi_DT("Cash/loadToday_2", jsonToSend) loadToday_forPaidByVouAndDeli
             Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forPaidByVouAndDeli", jsonToSend)
             If api.Success Then
                 dt = api.Table
@@ -263,14 +263,14 @@ Public Class FrmCustomerIn
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "bankName"
+                    .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "InAmt"
                     .Columns(2).DataPropertyName = "InAmt_b"
                     .Columns(3).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(InAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "")
-                    R("bankName") = "Total"
+                    R("Name_") = "Total"
                     R("InAmt") = r1
                     R("InAmt_b") = r2
                     dt.Rows.Add(R)

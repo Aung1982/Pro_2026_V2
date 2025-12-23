@@ -69,7 +69,7 @@ Public Class UCRegisterItem
             txtBarcode.Enabled = True
             lblSaveUpdate.Enabled = True
         End If
-
+        txtBarcode.Text = ""
         Dgv_Row = Me.DgvRow
         Panel3.Visible = False
         LoadCatg()
@@ -1007,7 +1007,7 @@ Public Class UCRegisterItem
                               cboSubCatg.Text, cboBrdName.Text, cboPUnit.Text, cboSUnit.Text,
                             txtReorder.Text, 0, chkSaleCury.Checked, False, 0})
         Else
-            Dgv_Row.Rows.Insert(j, New String() {j + 1, cboStore.Text, txtBarcode.Text, cboCatg.Text,
+            Dgv_Row.Rows.Insert(j, New String() {j + 1, cboStore.Text, txtBarcode.Text, txtStName.Text, cboCatg.Text,
                   cboSubCatg.Text, cboBrdName.Text, cboPUnit.Text, cboSUnit.Text,
                 txtReorder.Text, 0, chkSaleCury.Checked, False, 0})
         End If

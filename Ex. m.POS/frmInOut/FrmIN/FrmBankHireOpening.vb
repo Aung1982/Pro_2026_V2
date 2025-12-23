@@ -96,13 +96,13 @@ Public Class FrmBankHireOpening
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "FixedName"
+                    .ColumnCount = 3
+                    .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "NetAmount"
                     .Columns(2).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(NetAmount)", "")
-                    R("FixedName") = "Total"
+                    R("Name_") = "Total"
                     R("NetAmount") = r1
                     dt.Rows.Add(R)
                     .DataSource = dt

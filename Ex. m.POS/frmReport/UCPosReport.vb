@@ -583,7 +583,7 @@ Public Class UCPosReport
             'Dim exp As String = Dgv_Purchase.CurrentRow.Cells(38).Value.ToString
             Try
                 Dim b_ As String = Dgv_Purchase.CurrentRow.Cells(3).Value.ToString
-                Dim s_ As String = Dgv_Purchase.CurrentRow.Cells(12).Value.ToString
+                Dim s_ As String = Dgv_Purchase.CurrentRow.Cells(13).Value.ToString
                 Dim q_ As String = Dgv_Purchase.CurrentRow.Cells(2).Value.ToString
 
                 If e.ColumnIndex = 17 Then
@@ -598,20 +598,12 @@ Public Class UCPosReport
             End Try
         End If
     End Sub
+
     Public Sub ImeiClickPurchase(ByVal bar_ As String, ByVal S_ As String, ByVal vno As String)
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim q_ As Integer = 0
             Dim imei_ As String = ""
-            'Dim dt As DataTable
-            'Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ &
-            '    "' and VNo = N'" & vno & "' and isReturn = '1'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(qy, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClickPurchase/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey & "/" & vno.Replace("/", "^"))
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("bar_") = bar_
@@ -645,6 +637,7 @@ Public Class UCPosReport
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dgv_Stock_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs)
         Dim senderGrid = DirectCast(sender, DataGridView)

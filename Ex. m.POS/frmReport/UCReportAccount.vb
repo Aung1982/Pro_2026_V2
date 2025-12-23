@@ -605,7 +605,7 @@ Public Class UCReportAccount
         Select Case cName
             Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa",
                  "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR", "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt",
-                 "SOutBankAmt", "SRA", "VCost", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§", "SOutBankAmtAtoe", "OthOutPayForTax"
+                 "SOutBankAmt", "SRA", "VC§", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§", "SOutBankAmtAtoe", "OthOutPayForTax"
             Case Else
                 MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
                 Exit Sub

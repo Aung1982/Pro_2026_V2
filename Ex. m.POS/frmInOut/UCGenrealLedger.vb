@@ -200,7 +200,7 @@ Public Class UCGenrealLedger
             Select Case cName
                 Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR",
                       "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "Refund", "VCost", "OutSyFixed", "OutFxAsst", "PD§",
-                      "TrOut", "OutFxAsstConPaid", "PrepaidExp", "Expense§"
+                      "TrOut", "OutFxAsstConPaid", "PrepaidExp", "Expense§", "SOutBankAmtAtoe", "OthOutPayForTax", "VC§"
                     Exit Select
                 Case Else
                     MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
