@@ -44,7 +44,6 @@ Public Class FrmServicesAdd
 
                 If M_Lite <> "" Then
                     CreateTBL_Off(M_Lite.Replace("«", ";"))
-                    'SendNoti("", M_Lite)
                     SendNoti("Services", "")
                 End If
                 txtName.Text = ""

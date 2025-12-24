@@ -32,7 +32,6 @@ Partial Class FrmSupplierOutPaidByVr
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSupplierOutPaidByVr))
         Me.DGVVr = New System.Windows.Forms.DataGridView()
-        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.DataGridViewTextBoxColumn69 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn70 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn71 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -44,6 +43,7 @@ Partial Class FrmSupplierOutPaidByVr
         Me.DataGridViewTextBoxColumn78 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn81 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column26 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         CType(Me.DGVVr, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -61,7 +61,7 @@ Partial Class FrmSupplierOutPaidByVr
         DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DGVVr.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
-        Me.DGVVr.ColumnHeadersHeight = 50
+        Me.DGVVr.ColumnHeadersHeight = 30
         Me.DGVVr.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DGVVr.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn69, Me.DataGridViewTextBoxColumn70, Me.DataGridViewTextBoxColumn71, Me.Column25, Me.DataGridViewTextBoxColumn75, Me.DataGridViewTextBoxColumn79, Me.DataGridViewTextBoxColumn83, Me.Column37, Me.DataGridViewTextBoxColumn78, Me.DataGridViewTextBoxColumn81, Me.Column26})
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -91,18 +91,6 @@ Partial Class FrmSupplierOutPaidByVr
         Me.DGVVr.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DGVVr.Size = New System.Drawing.Size(717, 417)
         Me.DGVVr.TabIndex = 3507
-        '
-        'MenuStrip2
-        '
-        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip2.Location = New System.Drawing.Point(355, 206)
-        Me.MenuStrip2.Name = "MenuStrip2"
-        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip2.TabIndex = 3508
-        Me.MenuStrip2.Text = "ကက"
         '
         'DataGridViewTextBoxColumn69
         '
@@ -136,7 +124,6 @@ Partial Class FrmSupplierOutPaidByVr
         'DataGridViewTextBoxColumn75
         '
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle2.Format = ""
         Me.DataGridViewTextBoxColumn75.DefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridViewTextBoxColumn75.HeaderText = "အရေအတွက်"
         Me.DataGridViewTextBoxColumn75.MinimumWidth = 8
@@ -171,7 +158,6 @@ Partial Class FrmSupplierOutPaidByVr
         'DataGridViewTextBoxColumn78
         '
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle6.Format = ""
         Me.DataGridViewTextBoxColumn78.DefaultCellStyle = DataGridViewCellStyle6
         Me.DataGridViewTextBoxColumn78.HeaderText = "$"
         Me.DataGridViewTextBoxColumn78.MinimumWidth = 8
@@ -191,6 +177,18 @@ Partial Class FrmSupplierOutPaidByVr
         Me.Column26.HeaderText = "SID"
         Me.Column26.Name = "Column26"
         Me.Column26.Visible = False
+        '
+        'MenuStrip2
+        '
+        Me.MenuStrip2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MenuStrip2.Dock = System.Windows.Forms.DockStyle.None
+        Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
+        Me.MenuStrip2.Location = New System.Drawing.Point(355, 206)
+        Me.MenuStrip2.Name = "MenuStrip2"
+        Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
+        Me.MenuStrip2.TabIndex = 3508
+        Me.MenuStrip2.Text = "ကက"
         '
         'FrmSupplierOutPaidByVr
         '

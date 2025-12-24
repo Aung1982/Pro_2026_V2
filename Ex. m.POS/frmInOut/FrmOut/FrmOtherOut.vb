@@ -169,15 +169,7 @@ Public Class FrmOtherOut
     End Sub
     Private Sub loadToday()
         Try
-            'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-            '    "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = '" & GetDoType() & "'"
-            'Dim da As SqlDataAdapter
-            '    Dim ds As New DataSet
-            '    da = New SqlDataAdapter(Sq_, conn)
-            '    da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            'Dim st As String = GetDoType().Replace("/", "^")
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmCustomerOut_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st)
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
@@ -185,7 +177,7 @@ Public Class FrmOtherOut
             jsonObject("type") = "OthOutKyoAmt"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmCustomerOut_loadToday_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -198,14 +190,14 @@ Public Class FrmOtherOut
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 4
-                    .Columns(0).DataPropertyName = "bankName"
+                    .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
                     .Columns(3).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
-                    R("bankName") = "Total"
+                    R("Name_") = "Total"
                     R("OutAmt") = r1
                     R("OutAmt_b") = r2
                     dt.Rows.Add(R)

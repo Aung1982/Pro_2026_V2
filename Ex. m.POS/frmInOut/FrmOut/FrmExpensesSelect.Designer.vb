@@ -23,44 +23,12 @@ Partial Class FrmExpensesSelect
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmExpensesSelect))
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
-        Me.Button8 = New System.Windows.Forms.Button()
-        Me.Button9 = New System.Windows.Forms.Button()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.cboAbout = New System.Windows.Forms.ComboBox()
         Me.Button10 = New System.Windows.Forms.Button()
         Me.Button11 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
-        '
-        'Button6
-        '
-        Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button6.ForeColor = System.Drawing.Color.Black
-        Me.Button6.Location = New System.Drawing.Point(266, 112)
-        Me.Button6.Name = "Button6"
-        Me.Button6.Size = New System.Drawing.Size(22, 39)
-        Me.Button6.TabIndex = 3262
-        Me.Button6.Text = "အခွန်"
-        Me.Button6.UseVisualStyleBackColor = True
-        Me.Button6.Visible = False
-        '
-        'Button5
-        '
-        Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button5.ForeColor = System.Drawing.Color.Black
-        Me.Button5.Location = New System.Drawing.Point(266, 69)
-        Me.Button5.Name = "Button5"
-        Me.Button5.Size = New System.Drawing.Size(22, 39)
-        Me.Button5.TabIndex = 3261
-        Me.Button5.Text = "ဆိုင်/ရုံးစားရိတ်"
-        Me.Button5.UseVisualStyleBackColor = True
-        Me.Button5.Visible = False
         '
         'Button3
         '
@@ -72,78 +40,6 @@ Partial Class FrmExpensesSelect
         Me.Button3.TabIndex = 3260
         Me.Button3.Text = "<- BACK"
         Me.Button3.UseVisualStyleBackColor = True
-        '
-        'Button1
-        '
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.Black
-        Me.Button1.Location = New System.Drawing.Point(266, 173)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(22, 39)
-        Me.Button1.TabIndex = 3264
-        Me.Button1.Text = "ပိုင်ရှင်ယူငွေ"
-        Me.Button1.UseVisualStyleBackColor = True
-        Me.Button1.Visible = False
-        '
-        'Button2
-        '
-        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.ForeColor = System.Drawing.Color.Black
-        Me.Button2.Location = New System.Drawing.Point(266, 130)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(22, 39)
-        Me.Button2.TabIndex = 3263
-        Me.Button2.Text = "ငှားရမ်းခ (တစ်လအတွင်း)"
-        Me.Button2.UseVisualStyleBackColor = True
-        Me.Button2.Visible = False
-        '
-        'Button4
-        '
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.Black
-        Me.Button4.Location = New System.Drawing.Point(266, 261)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(22, 39)
-        Me.Button4.TabIndex = 3266
-        Me.Button4.Text = "မားကတ်တင်းစားရိတ်"
-        Me.Button4.UseVisualStyleBackColor = True
-        Me.Button4.Visible = False
-        '
-        'Button7
-        '
-        Me.Button7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button7.ForeColor = System.Drawing.Color.Black
-        Me.Button7.Location = New System.Drawing.Point(266, 218)
-        Me.Button7.Name = "Button7"
-        Me.Button7.Size = New System.Drawing.Size(22, 39)
-        Me.Button7.TabIndex = 3265
-        Me.Button7.Text = "အလှူငွေ"
-        Me.Button7.UseVisualStyleBackColor = True
-        Me.Button7.Visible = False
-        '
-        'Button8
-        '
-        Me.Button8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button8.ForeColor = System.Drawing.Color.Black
-        Me.Button8.Location = New System.Drawing.Point(266, 349)
-        Me.Button8.Name = "Button8"
-        Me.Button8.Size = New System.Drawing.Size(22, 39)
-        Me.Button8.TabIndex = 3268
-        Me.Button8.Text = "လစာနှင့်စားရိတ်"
-        Me.Button8.UseVisualStyleBackColor = True
-        Me.Button8.Visible = False
-        '
-        'Button9
-        '
-        Me.Button9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button9.ForeColor = System.Drawing.Color.Black
-        Me.Button9.Location = New System.Drawing.Point(266, 306)
-        Me.Button9.Name = "Button9"
-        Me.Button9.Size = New System.Drawing.Size(22, 39)
-        Me.Button9.TabIndex = 3267
-        Me.Button9.Text = "ပရိုမိုးရှင်းစားရိတ်"
-        Me.Button9.UseVisualStyleBackColor = True
-        Me.Button9.Visible = False
         '
         'Label3
         '
@@ -198,19 +94,11 @@ Partial Class FrmExpensesSelect
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(257, 213)
+        Me.ClientSize = New System.Drawing.Size(257, 215)
         Me.Controls.Add(Me.Button11)
         Me.Controls.Add(Me.Button10)
         Me.Controls.Add(Me.cboAbout)
         Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.Button8)
-        Me.Controls.Add(Me.Button9)
-        Me.Controls.Add(Me.Button4)
-        Me.Controls.Add(Me.Button7)
-        Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.Button2)
-        Me.Controls.Add(Me.Button6)
-        Me.Controls.Add(Me.Button5)
         Me.Controls.Add(Me.Button3)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
@@ -226,16 +114,7 @@ Partial Class FrmExpensesSelect
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents Button6 As Button
-    Friend WithEvents Button5 As Button
     Friend WithEvents Button3 As Button
-    Friend WithEvents Button1 As Button
-    Friend WithEvents Button2 As Button
-    Friend WithEvents Button4 As Button
-    Friend WithEvents Button7 As Button
-    Friend WithEvents Button8 As Button
-    Friend WithEvents Button9 As Button
     Friend WithEvents Label3 As Label
     Friend WithEvents cboAbout As ComboBox
     Friend WithEvents Button10 As Button

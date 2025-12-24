@@ -189,18 +189,12 @@ Public Class FrmRegisterBCode
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
             For i As Integer = 0 To DGVSell.Rows.Count - 1
                 'Next
-                'For Each row As DataRow In DGVSell.Rows
                 Dim map As New Dictionary(Of String, String)()
                 Dim SName As String = DGVSell.Rows(i).Cells(2).Value.ToString
                 SName = UnUsedRemove(SName)
-                'SName.Replace(vbCrLf, " ")
-                'SName = SName.Replace("'", "")
-                'SName = SName.Replace("""", "")
 
                 Dim SCatg As String = DGVSell.Rows(i).Cells(3).Value.ToString
-                SCatg = UnUsedRemove(SCatg) '.Replace(vbCrLf, " ")
-                'SCatg = SCatg.Replace("'", "")
-                'SCatg = SCatg.Replace("""", "")
+                SCatg = UnUsedRemove(SCatg)
 
                 Dim SubCatg As String = DGVSell.Rows(i).Cells(4).Value.ToString
                 SubCatg = UnUsedRemove(SubCatg)
@@ -250,8 +244,8 @@ Public Class FrmRegisterBCode
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     If SqLite_Sq <> "" Then
-                        CreateTBL_Off(SqLite_Sq)
-                        SendNoti("", SqLite_Sq) 'ဒီနေရာပြန်စည်စားရန်
+                        CreateTBL_Off(SqLite_Sq.Replace("«", ";"))
+                        SendNoti("", SqLite_Sq)
                     End If
                     'New 
                     For i As Integer = 0 To DGVSell.Rows.Count - 1
