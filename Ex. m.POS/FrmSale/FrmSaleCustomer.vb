@@ -131,13 +131,6 @@ Public Class FrmSaleCustomer
             dt.Columns.Add("Qty", GetType(Double))
             dt.Columns.Add("Store", GetType(String))
             dt.Columns.Add("rKey", GetType(String))
-            'Dim fruitGroups = UCSale.dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
-            'For Each grp In fruitGroups
-            '    dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
-            'Next
-
-            'Dim Str As String = ""
-            'If dt.Rows.Count > 0 Then Str = CheckSaledInQty(dt) ' GetID_to_String("SELECT  dbo.chk_sale_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "', '|') AS Result")
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
             Dim jsonObjectnew As New JObject()
 
@@ -270,8 +263,11 @@ Public Class FrmSaleCustomer
                 Exit Sub
             End Try
         End If
-        UCSale.U.SaveSale(Lbl_P, Lbl_Dta, V_lbl, chkPrint.Checked,
-                          x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, 1, dueDate)
+
+        Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
+        Dim NetCrdSaleAmt As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)
+
+        UCSale.U.SaveSale(Lbl_P, Lbl_Dta, V_lbl, chkPrint.Checked, x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, 1, dueDate, NetCrdSaleAmt)
         'DeliAID, DMenAid, DCashTyp, DPickDeli, CrdSaleStd, dueDate
         Me.Close()
     End Sub

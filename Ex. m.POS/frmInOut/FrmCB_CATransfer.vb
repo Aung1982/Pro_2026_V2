@@ -139,9 +139,9 @@ Public Class FrmCB_CATransfer
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtOCAccount") = txtOCAccount.Text
         jsonObjectnew("cboOAccount") = cboOAccount.Text
-        jsonObjectnew("txtToAccount") = txtToAccount.Text
+        jsonObjectnew("txtToAccount") = txtToCAccount.Text
         jsonObjectnew("Amt") = Amt.ToString
-        jsonObjectnew("txtToCAccount") = txtToCAccount.Text
+        jsonObjectnew("txtToCAccount") = txtToAccount.Text
         jsonObjectnew("TranAmt") = TranAmt.ToString
 
         jsonObjectnew("RegKey") = RegKey

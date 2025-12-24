@@ -1603,7 +1603,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         V_lbl(8) = ""
         V_lbl(9) = CTown
         V_lbl(10) = CDivision
-        SaveSale(Lbl_P, Lbl_Dta, V_lbl, Prt, x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, 0, "")
+        SaveSale(Lbl_P, Lbl_Dta, V_lbl, Prt, x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, 0, "", 0)
     End Sub
     Public Sub SaveDraft(ByVal CName As String, ByVal Odr As Integer, ByVal CID_ As Integer)
         If dt_Src.Rows.Count = 0 Then
@@ -2409,7 +2409,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
     End Function
     Public Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
-                        ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String)
+                        ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String, ByVal _NetCrdSaleAmt As Double)
         Try
             If IsConnectedToInternet() = False And Intr_Condi = True Then
                 Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းလုပ်မည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
@@ -2520,6 +2520,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
             jsonObjectnew("_CashAmt") = _CashAmt
             jsonObjectnew("_BnkAmt") = _BnkAmt
+            jsonObjectnew("_NetCrdSaleAmt") = _NetCrdSaleAmt
             jsonObjectnew("Currency_Rate") = Currency_Rate ' isAppInRealWorkflow
             jsonObjectnew("DeliPick") = DeliPick
             jsonObjectnew("isCrdSale") = isCrdSale

@@ -515,12 +515,6 @@ Public Class UCCashAccount
                 Dim mth As Date = New Date(Today.Year, Today.Month, 1)
                 edDate = mth.ToString("yyyy-MM-dd")
         End Select
-        '        Select Case Top(200) AID, IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CuryRate, rKey, Store, Type, sTime, bankName, CashAccount,
-        '        DliAID, DMenAID, DliCashType, CrdSaleAmt, 
-        '                         CrdPurchaseAmt, isCrdSale, isCrdPurchase, dueDay, InAmt_b, OutAmt_b, PrdMonth, LstDate, PerAmt, isSYFixedUsed, SY_AID_Fixed, OAID, Title, fixStDate, isOpening
-        'From TblBalance sp_ReportCashAccountHistory
-        'Dim in_ As String = "(InAmt_b - DisAmt) as inA,"
-        'Dim out_ As String = "(OutAmt_b - DisAmt) as OutA,"
         Dim isC As Integer = 0
         If cboCashBank.Text = "CASH" Then
             isC = 1

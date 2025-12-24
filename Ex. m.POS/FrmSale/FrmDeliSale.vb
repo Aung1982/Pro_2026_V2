@@ -183,8 +183,11 @@ Public Class FrmDeliSale
             b_A = tmp_pay
         End If
 
+        Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
+        Dim NetCrdSaleAmt As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)
+
         UCSale.U.SaveSale(Lbl_P, Lbl_Dta, V_lbl, chkPrint.Checked,
-                          x_CrPrintPreview, cboBankName.Text, ch_A, b_A, cr_A, DeliAID, DMenAid, DCashTyp, DPickDeli, CrdSaleStd, dueDate) ', D_Amt)
+                          x_CrPrintPreview, cboBankName.Text, ch_A, b_A, cr_A, DeliAID, DMenAid, DCashTyp, DPickDeli, CrdSaleStd, dueDate, NetCrdSaleAmt)
         Me.Close()
 
     End Sub

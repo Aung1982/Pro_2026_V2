@@ -424,7 +424,8 @@ Public Class UCReportAccount
                             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                             Exit Sub
                         End If
-
+                        Dim Total_Income As Double = 0
+                        Dim Total_Outcome As Double = 0
                         'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stMonth, curDate, 0)
                         If dt.Rows().Count > 0 Then
                             For i As Integer = 0 To dt.Rows().Count - 1
@@ -435,12 +436,16 @@ Public Class UCReportAccount
                                         Else
                                             AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
                                         End If
+                                        Total_Income += .Item("Amt_m")
+                                        Total_Outcome += .Item("Amt_p")
                                     ElseIf .Item("ft") = 1 Then
                                         AddRow(.Item("Description"), "", "", "", Ft11b)
                                     End If
                                 End With
                             Next
+
                             LoadToDgv()
+                            AssignToRow("TOTAL", Total_Income, Total_Outcome, "", Ft12b)
                             Rpt_Print_Label = "Tiral Balance (" & CboFromMonth.Text & ")"
                             Rpt_Print_Dgv = Dgv_Tri
                             Me.Cursor = Cursors.Arrow
@@ -482,7 +487,6 @@ Public Class UCReportAccount
                             'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
                             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
                             stMth_m = New Date(yr, CboFromMonth.SelectedIndex - 1, 1)
-
                             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
                             edMth_m = endM.AddMonths(1).AddDays(-1)
                         ElseIf CboFromMonth.Text <> "" Then
@@ -1236,7 +1240,7 @@ Public Class UCReportAccount
         ProfitLoss_Test()
     End Sub
     Private Sub ProfitLoss_Test()
-        isMonthly = False
+        isMonthly = True
         Dgv_PL.Rows.Clear()
         If cboYear.Text = "" Then
             MsgBox("Select Year again!")

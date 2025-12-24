@@ -198,23 +198,7 @@ Public Class UCCreditAll
         'End If
     End Sub
 
-    'Dim byOne As String = ""
-    'If pAID > 0 Then byOne = " S.CID = '" & pAID & "'"
 
-    '    'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/PaidByVouchercusp/" & RegKey & "/" & LoginStore & "/" & ID & "/" & meText & "/" & stde & "/" & etde & "/" & FindType & "/" & findString_Deli)
-
-    '    Dim New_ As String = "SELECT   CONVERT(VARCHAR(10), MIN(S.dueDay), 103) AS dueDay,CONVERT(VARCHAR(10), MIN(S.IDate), 103) AS IDate,MIN(S.Store) AS Store,C.CName,Dp.DName,ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,S.VNo, 
-    'S.DliAID,S.DMenAID,S.CID,SUM(S.Qty) As Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)),2) as Total,SUM(S.pQty) As pQty,ROUND(SUM(S.Qty * S.Discount),2) as DisTotal,
-    'ROUND(SUM(S.Qty * S.Tax),2) as TaxTotal,SUM(S.VrPaid) as paidAmt,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)) - SUM(S.VrPaid),2) as BlcAmt,
-    'MAX(S.AID) as MaxAID FROM TblSale S LEFT JOIN TblCProfile C ON C.AID = S.CID AND C.rKey = '" & RegKey & "' LEFT JOIN TblDProfile Dp ON Dp.AID = S.DliAID AND Dp.rKey = '" & RegKey & "'
-    'WHERE S.rKey = '" & RegKey & "' AND dueDay <= '" & Today.ToString("yyyy-MM-dd") & "'" & byOne & " AND S.Qty <> 0  AND S.DliCashType != N'COD'  AND S.CID > 0  AND S.isCrdSale = 1  GROUP BY  S.VNo,S.CID,S.DliAID,S.DMenAID, C.CName, Dp.DName
-    'ORDER BY   MaxAID ASC;"
-
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    da = New SqlDataAdapter(New_, conn)
-    '    da.Fill(ds, "E")
-    '    dt = ds.Tables("E")
     Private Sub FindByDueDate()
         Try
             Dim dt As DataTable
