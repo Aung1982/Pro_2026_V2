@@ -16,23 +16,6 @@ Public Class FrmSupplierOutPaidConsign
         End If
     End Sub
 
-    '    Dim ds As New DataSet
-    '    Dim da As SqlDataAdapter
-
-    '    Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
-    '    - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
-    '    - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
-    '       SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
-    '       SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
-    'FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
-    'GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN ( SELECT D1.SAID,
-    '       SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
-    '       SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
-    '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
-    'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
-
-    '    da = New SqlDataAdapter(qy, conn)
-    '    da.Fill(ds, "E")
     Private Sub cboName_TextChanged()
         Dim dt As DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
@@ -215,35 +198,6 @@ Public Class FrmSupplierOutPaidConsign
         Me.Cursor = Cursors.Arrow
     End Sub
 
-
-    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & q_clm & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,SAID,Title) values (" &
-    ' "N'Supplier ဆီသို့'," & q_data & ", N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text & "',N'" & txtCashAccount.Text &
-    '"',N'SOutConsg',N'" & rmk & "','" & SAID & "',N'" & Me.Text & "');"
-    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(OutAmt) & "');"
-
-
-    '        sq = sq & PaidToPurchase()
-    '        If CreateTBL(sq) = True Then
-    '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = 'SOutConsg'")
-    '            If Dr.Length = 0 Then
-    '                Dim R As DataRow = ExpenseTitle_Table.NewRow
-    '                R("Abt") = abt
-    '                R("Type") = "SOutConsg"
-    '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-    '            End If
-    '            If chkPrint.Checked = True Then
-    '                Print()
-    '            End If
-    '            LoadAbt()
-    '            SAID = 0
-    '            CName = ""
-    '            cboCashBank.SelectedIndex = 0
-    '            txtClrs()
-    '            DgvConsign.DataSource = Nothing
-    '            MsgBox("Save complete!")
-
-    '        End If
-
     Private Sub LoadAbt()
         Try
             Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'SOutConsg'")
@@ -294,22 +248,6 @@ Public Class FrmSupplierOutPaidConsign
         If chkAllConsign.Checked Then cons = True
 
         Try
-            'Dim sb As String = ""
-            'If chkAllConsign.Checked Then
-            '    sb = " and ConQty <> ConPaidQty"
-            'Else
-            '    sb = " and IDate Between '" & dte1 & "' and '" & dte2 & "'"
-            'End If
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim b_ As String = "ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,convert(varchar,IDate,103) as  IDate,VNo,Barcode,StockName," &
-            '"Qty,Price,(Qty * Price) as Total,(ConPaidQty * Price) as pAmt,((ConQty - ConPaidQty) * Price) as rAmt,ConQty,ConPaidQty,Store,AID,SID,0 as std"
-            'Dim qy As String = "Select " & b_ & " From TblPurchase Where rKey = '" & RegKey & "' and SID = '" & SAID & "' and isConsig = '1' and isFOC = '0'" & sb
-            'da = New SqlDataAdapter(qy, conn)
-            'da.Fill(ds, "E")
-
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/FindConsign/" & DbName & "/" & RegKey & "/" & SAID & "/" & cons & "/" & dte1 & "/" & dte2)
 
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -409,29 +347,11 @@ Public Class FrmSupplierOutPaidConsign
 
         End Try
     End Sub
-    'Private Function PaidToPurchase() As String
-    '    Dim rtn As String = ""
-    '    Try
-    '        'Dim b_ As String = "ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,convert(varchar,IDate,103) as  IDate,VNo,Barcode,StockName," &
-    '        '"Qty,Price,(Qty * Price) as Total,(ConPaidQty * Price) as pAmt,((ConQty - ConPaidQty)) * Price as rAmt,ConQty,ConPaidQty,Store,AID,SID,0 as std"
-    '        'Dim qy As String = "Select " & b_ & " From TblPurchase Where rKey = '" & RegKey & "' and SID = '" & AID.Text & "' and isConsig = '1'" & sb
-
-    '        For i As Integer = 0 To DgvConsign.Rows.Count - 1
-    '            With DgvConsign.Rows(i)
-    '                Dim isChk As Boolean = DgvConsign.Rows(i).Cells(15).Value
-    '                Dim amt As Double = DgvConsign.Rows(i).Cells(9).Value
-    '                If isChk And amt > 0 Then
-    '                    rtn = rtn & "Update TblPurchase Set ConPaidQty = ConQty Where AID = '" & DgvConsign.Rows(i).Cells(13).Value & "' and rKey = '" & RegKey & "';"
-    '                End If
-    '            End With
-    '        Next
-    '    Catch ex As Exception
-    '        MsgBox("message: " & ex.Message)
-    '    End Try
-    '    Return rtn
-    'End Function
 
     Private Sub AddToVrDGV()
+        Dim rmk As String = ""
+        If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+
         Dim Amt As Double = ChangeNumber(txtAmount.Text)
         Dim AmtC As Double = 0 ' ChangeNumber(txtCashC.Text)
         Dim s_ As String = ""
@@ -440,18 +360,13 @@ Public Class FrmSupplierOutPaidConsign
             s_ = Std_Currency
         End If
         Prt_Vr_DGV_2.Rows.Clear()
-        'For j = 0 To SDgv.RowCount - 1
-        '    With SDgv.Rows(j)
         Prt_Vr_DGV_2.Rows.Add()
         Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
-        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = Me.Text
+        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = Me.Text & "၊ " & rmk
         Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
         Prt_Vr_DGV_2.Rows(0).Cells(3).Value = s_ ' Tpc(.Cells(6).Value)
-        'If DoDisEnter = True Then
-        '    Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tpc(.Cells(10).Value * .Cells(6).Value)
-        'Else
         Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt) ' Tpc(.Cells(8).Value)
-        'End If
+
         Prt_Vr_DGV_2.Rows(0).Cells(5).Value = "" 'Tpc(.Cells(6).Value)
         Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
         '    End With
@@ -543,6 +458,10 @@ Public Class FrmSupplierOutPaidConsign
         End Try
         Return g
     End Function
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        FrmSelectVrSetup.ShowDialog()
+    End Sub
 End Class
 
 

@@ -34,6 +34,10 @@ Partial Class FrmCustomerOut
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.txtCName = New System.Windows.Forms.TextBox()
         Me.lblgpName = New System.Windows.Forms.GroupBox()
@@ -50,10 +54,6 @@ Partial Class FrmCustomerOut
         Me.btnSave = New System.Windows.Forms.Button()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.lblCounter = New System.Windows.Forms.Label()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.lblgpName.SuspendLayout()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -95,7 +95,7 @@ Partial Class FrmCustomerOut
         Me.cboAboutTitle.Location = New System.Drawing.Point(143, 248)
         Me.cboAboutTitle.Name = "cboAboutTitle"
         Me.cboAboutTitle.Size = New System.Drawing.Size(236, 34)
-        Me.cboAboutTitle.TabIndex = 3549
+        Me.cboAboutTitle.TabIndex = 1
         '
         'txtRemark
         '
@@ -105,7 +105,7 @@ Partial Class FrmCustomerOut
         Me.txtRemark.Location = New System.Drawing.Point(143, 285)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(236, 33)
-        Me.txtRemark.TabIndex = 3550
+        Me.txtRemark.TabIndex = 2
         '
         'Label2
         '
@@ -163,6 +163,36 @@ Partial Class FrmCustomerOut
         Me.DgvRow.Size = New System.Drawing.Size(382, 189)
         Me.DgvRow.TabIndex = 3555
         '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "အမည်"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
+        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
+        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Width = 90
+        '
+        'Column2
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Column2.HeaderText = "BANK"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 90
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
         'txtAmount
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
@@ -171,7 +201,7 @@ Partial Class FrmCustomerOut
         Me.txtAmount.Location = New System.Drawing.Point(143, 321)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(236, 33)
-        Me.txtAmount.TabIndex = 3553
+        Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtCName
@@ -325,7 +355,7 @@ Partial Class FrmCustomerOut
         Me.btnSave.Location = New System.Drawing.Point(245, 356)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(134, 35)
-        Me.btnSave.TabIndex = 3558
+        Me.btnSave.TabIndex = 4
         Me.btnSave.Text = "SAVE"
         Me.btnSave.UseVisualStyleBackColor = False
         '
@@ -354,36 +384,6 @@ Partial Class FrmCustomerOut
         Me.lblCounter.Size = New System.Drawing.Size(98, 26)
         Me.lblCounter.TabIndex = 3501
         Me.lblCounter.Text = "Cash Account"
-        '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "အမည်"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        '
-        'DataGridViewTextBoxColumn15
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
-        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Width = 90
-        '
-        'Column2
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Column2.HeaderText = "BANK"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 90
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
         '
         'FrmCustomerOut
         '

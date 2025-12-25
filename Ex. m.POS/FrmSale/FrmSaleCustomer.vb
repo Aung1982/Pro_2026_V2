@@ -200,25 +200,37 @@ Public Class FrmSaleCustomer
         Dim Lbl_P() As String
         ReDim Lbl_P(9)
         Lbl_P(0) = Vr_Footer_SubTotal ' lblSubTotal.Text
-        Lbl_P(1) = Vr_Footer_Dis 'lblDisc.Text
-        Lbl_P(2) = Vr_Footer_FOC
-        Lbl_P(3) = Vr_Footer_Tax
+        Lbl_P(1) = ""
+        Lbl_P(2) = ""
+        Lbl_P(3) = ""
         Lbl_P(4) = Vr_Footer_Total ' lblTotal.Text
         Lbl_P(5) = Vr_Footer_Crd_Cash '"စရံ/ပေးချေငွေ"
         Lbl_P(6) = Vr_Footer_Crd_NowRem '  "ယခုကျန်ငွေ" 
-        Lbl_P(7) = Vr_Footer_Crd_Rem '= "ယခင်ကျန်ငွေ" & Fr_Ft
+        Lbl_P(7) = ""
         Lbl_P(8) = Vr_Footer_Crd_TotalRem '= "စုစုပေါင်းကျန်ငွေ" & Fr_Ft
         Lbl_P(9) = ""
 
         VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
         VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tp(UCSale.Sale_SubTotal_ + UCSale.Sale_Foc_), False))
-        If Tp(D_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(D_Amt), False))
-        If Tp(UCSale.Sale_Foc_) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(UCSale.Sale_Foc_), False))
-        If Tp(UCSale.Sale_Tax_) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Tax, Tp(UCSale.Sale_Tax_), False))
-        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(TotalAmt), False))
+        If Tp(D_Amt) > 0 Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(D_Amt), False))
+            Lbl_P(1) = Vr_Footer_Dis 'lblDisc.Text
+        End If
+        If Tp(UCSale.Sale_Foc_) > 0 Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(UCSale.Sale_Foc_), False))
+            Lbl_P(2) = Vr_Footer_FOC
+        End If
+        If Tp(UCSale.Sale_Tax_) > 0 Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Tax, Tp(UCSale.Sale_Tax_), False))
+            Lbl_P(3) = Vr_Footer_Tax
+        End If
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(TotalAmt), True))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Cash, Tp(PayAmt_), False))
         VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_NowRem, Tp(RemainAmt), False))
-        If Tp(Prv_Amt) <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Rem, Tp(Prv_Amt), False))
+        If Tp(Prv_Amt) <> "0" Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_Rem, Tp(Prv_Amt), False))
+            Lbl_P(7) = Vr_Footer_Crd_Rem '= "ယခင်ကျန်ငွေ" & Fr_Ft
+        End If
         VouFooterList.Add(Tuple.Create(Vr_Footer_Crd_TotalRem, Tp(TotalRemain), False))
 
         Dim PrvShow As String = ""

@@ -27,9 +27,7 @@ Partial Class FrmSetShopData
         Me.txtTown = New System.Windows.Forms.TextBox()
         Me.Label16 = New System.Windows.Forms.Label()
         Me.txtDivision = New System.Windows.Forms.TextBox()
-        Me.Label15 = New System.Windows.Forms.Label()
         Me.Label14 = New System.Windows.Forms.Label()
-        Me.txtVSRmk = New System.Windows.Forms.TextBox()
         Me.txtSType = New System.Windows.Forms.TextBox()
         Me.txtVPhNo = New System.Windows.Forms.TextBox()
         Me.Label12 = New System.Windows.Forms.Label()
@@ -45,7 +43,7 @@ Partial Class FrmSetShopData
         Me.Label17.AutoSize = True
         Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label17.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label17.Location = New System.Drawing.Point(7, 293)
+        Me.Label17.Location = New System.Drawing.Point(7, 220)
         Me.Label17.Name = "Label17"
         Me.Label17.Size = New System.Drawing.Size(30, 26)
         Me.Label17.TabIndex = 3400
@@ -56,7 +54,7 @@ Partial Class FrmSetShopData
         Me.txtTown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtTown.ForeColor = System.Drawing.Color.Black
-        Me.txtTown.Location = New System.Drawing.Point(116, 290)
+        Me.txtTown.Location = New System.Drawing.Point(116, 217)
         Me.txtTown.Name = "txtTown"
         Me.txtTown.Size = New System.Drawing.Size(400, 33)
         Me.txtTown.TabIndex = 7
@@ -66,7 +64,7 @@ Partial Class FrmSetShopData
         Me.Label16.AutoSize = True
         Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label16.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label16.Location = New System.Drawing.Point(7, 257)
+        Me.Label16.Location = New System.Drawing.Point(7, 184)
         Me.Label16.Name = "Label16"
         Me.Label16.Size = New System.Drawing.Size(106, 26)
         Me.Label16.TabIndex = 3399
@@ -77,21 +75,10 @@ Partial Class FrmSetShopData
         Me.txtDivision.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtDivision.ForeColor = System.Drawing.Color.Black
-        Me.txtDivision.Location = New System.Drawing.Point(116, 254)
+        Me.txtDivision.Location = New System.Drawing.Point(116, 181)
         Me.txtDivision.Name = "txtDivision"
         Me.txtDivision.Size = New System.Drawing.Size(400, 33)
         Me.txtDivision.TabIndex = 6
-        '
-        'Label15
-        '
-        Me.Label15.AutoSize = True
-        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label15.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label15.Location = New System.Drawing.Point(7, 180)
-        Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(64, 26)
-        Me.Label15.TabIndex = 3398
-        Me.Label15.Text = "မှတ်ချက်"
         '
         'Label14
         '
@@ -103,17 +90,6 @@ Partial Class FrmSetShopData
         Me.Label14.Size = New System.Drawing.Size(103, 26)
         Me.Label14.TabIndex = 3397
         Me.Label14.Text = "ဆိုင်အမျိုးအစား"
-        '
-        'txtVSRmk
-        '
-        Me.txtVSRmk.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtVSRmk.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtVSRmk.ForeColor = System.Drawing.Color.Black
-        Me.txtVSRmk.Location = New System.Drawing.Point(116, 180)
-        Me.txtVSRmk.Multiline = True
-        Me.txtVSRmk.Name = "txtVSRmk"
-        Me.txtVSRmk.Size = New System.Drawing.Size(400, 71)
-        Me.txtVSRmk.TabIndex = 5
         '
         'txtSType
         '
@@ -197,7 +173,7 @@ Partial Class FrmSetShopData
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(382, 329)
+        Me.Button4.Location = New System.Drawing.Point(382, 255)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
         Me.Button4.TabIndex = 3401
@@ -209,15 +185,13 @@ Partial Class FrmSetShopData
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(520, 367)
+        Me.ClientSize = New System.Drawing.Size(520, 295)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Label17)
         Me.Controls.Add(Me.txtTown)
         Me.Controls.Add(Me.Label16)
         Me.Controls.Add(Me.txtDivision)
-        Me.Controls.Add(Me.Label15)
         Me.Controls.Add(Me.Label14)
-        Me.Controls.Add(Me.txtVSRmk)
         Me.Controls.Add(Me.txtSType)
         Me.Controls.Add(Me.txtVPhNo)
         Me.Controls.Add(Me.Label12)
@@ -244,9 +218,7 @@ Partial Class FrmSetShopData
     Friend WithEvents txtTown As TextBox
     Friend WithEvents Label16 As Label
     Friend WithEvents txtDivision As TextBox
-    Friend WithEvents Label15 As Label
     Friend WithEvents Label14 As Label
-    Friend WithEvents txtVSRmk As TextBox
     Friend WithEvents txtSType As TextBox
     Friend WithEvents txtVPhNo As TextBox
     Friend WithEvents Label12 As Label

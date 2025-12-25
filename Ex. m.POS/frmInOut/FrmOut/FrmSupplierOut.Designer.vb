@@ -34,6 +34,10 @@ Partial Class FrmSupplierOut
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.txtCName = New System.Windows.Forms.TextBox()
         Me.lblgpName = New System.Windows.Forms.GroupBox()
@@ -56,14 +60,17 @@ Partial Class FrmSupplierOut
         Me.txtAmountC = New System.Windows.Forms.TextBox()
         Me.lblAmtC = New System.Windows.Forms.Label()
         Me.btnSave = New System.Windows.Forms.Button()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.pnlPrinter = New System.Windows.Forms.Panel()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.PicrEDate = New System.Windows.Forms.PictureBox()
+        Me.chkPrint = New System.Windows.Forms.CheckBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.lblgpName.SuspendLayout()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
+        Me.pnlPrinter.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'MenuStrip1
@@ -101,7 +108,7 @@ Partial Class FrmSupplierOut
         Me.cboAboutTitle.Location = New System.Drawing.Point(130, 290)
         Me.cboAboutTitle.Name = "cboAboutTitle"
         Me.cboAboutTitle.Size = New System.Drawing.Size(251, 34)
-        Me.cboAboutTitle.TabIndex = 3549
+        Me.cboAboutTitle.TabIndex = 1
         '
         'txtRemark
         '
@@ -111,7 +118,7 @@ Partial Class FrmSupplierOut
         Me.txtRemark.Location = New System.Drawing.Point(130, 327)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3550
+        Me.txtRemark.TabIndex = 2
         '
         'Label2
         '
@@ -169,6 +176,36 @@ Partial Class FrmSupplierOut
         Me.DgvRow.Size = New System.Drawing.Size(382, 192)
         Me.DgvRow.TabIndex = 3555
         '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "အမည်"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
+        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
+        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Width = 90
+        '
+        'Column2
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Column2.HeaderText = "BANK"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 90
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
         'txtAmount
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
@@ -177,7 +214,7 @@ Partial Class FrmSupplierOut
         Me.txtAmount.Location = New System.Drawing.Point(130, 363)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(249, 33)
-        Me.txtAmount.TabIndex = 3553
+        Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtCName
@@ -405,7 +442,7 @@ Partial Class FrmSupplierOut
         Me.txtAmountC.Location = New System.Drawing.Point(130, 399)
         Me.txtAmountC.Name = "txtAmountC"
         Me.txtAmountC.Size = New System.Drawing.Size(249, 33)
-        Me.txtAmountC.TabIndex = 3514
+        Me.txtAmountC.TabIndex = 4
         Me.txtAmountC.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'lblAmtC
@@ -430,39 +467,52 @@ Partial Class FrmSupplierOut
         Me.btnSave.Location = New System.Drawing.Point(245, 438)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(134, 35)
-        Me.btnSave.TabIndex = 3558
+        Me.btnSave.TabIndex = 5
         Me.btnSave.Text = "SAVE"
         Me.btnSave.UseVisualStyleBackColor = False
         '
-        'DataGridViewTextBoxColumn6
+        'pnlPrinter
         '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "အမည်"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        Me.pnlPrinter.Controls.Add(Me.PictureBox1)
+        Me.pnlPrinter.Controls.Add(Me.PicrEDate)
+        Me.pnlPrinter.Controls.Add(Me.chkPrint)
+        Me.pnlPrinter.Location = New System.Drawing.Point(130, 439)
+        Me.pnlPrinter.Name = "pnlPrinter"
+        Me.pnlPrinter.Size = New System.Drawing.Size(104, 34)
+        Me.pnlPrinter.TabIndex = 3564
         '
-        'DataGridViewTextBoxColumn15
+        'PictureBox1
         '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
-        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Width = 90
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printsetting
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Location = New System.Drawing.Point(70, 0)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox1.TabIndex = 3539
+        Me.PictureBox1.TabStop = False
         '
-        'Column2
+        'PicrEDate
         '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Column2.HeaderText = "BANK"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 90
+        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
+        Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PicrEDate.Location = New System.Drawing.Point(33, 0)
+        Me.PicrEDate.Name = "PicrEDate"
+        Me.PicrEDate.Size = New System.Drawing.Size(32, 32)
+        Me.PicrEDate.TabIndex = 3538
+        Me.PicrEDate.TabStop = False
         '
-        'Column1
+        'chkPrint
         '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
+        Me.chkPrint.AutoSize = True
+        Me.chkPrint.BackColor = System.Drawing.Color.Transparent
+        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.chkPrint.Location = New System.Drawing.Point(6, 1)
+        Me.chkPrint.Name = "chkPrint"
+        Me.chkPrint.Size = New System.Drawing.Size(55, 30)
+        Me.chkPrint.TabIndex = 3537
+        Me.chkPrint.Text = "      "
+        Me.chkPrint.UseVisualStyleBackColor = False
         '
         'FrmSupplierOut
         '
@@ -470,6 +520,7 @@ Partial Class FrmSupplierOut
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(393, 676)
+        Me.Controls.Add(Me.pnlPrinter)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.lblAmtC)
         Me.Controls.Add(Me.txtAmountC)
@@ -499,6 +550,10 @@ Partial Class FrmSupplierOut
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
+        Me.pnlPrinter.ResumeLayout(False)
+        Me.pnlPrinter.PerformLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -535,4 +590,8 @@ Partial Class FrmSupplierOut
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents pnlPrinter As Panel
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents PicrEDate As PictureBox
+    Friend WithEvents chkPrint As CheckBox
 End Class

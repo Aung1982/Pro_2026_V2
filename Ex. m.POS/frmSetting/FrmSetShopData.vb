@@ -7,7 +7,7 @@
         txtVAddress.Text = x_SAddress
         txtVPhNo.Text = x_SPhNo
         'txtVmail.Text = x_SeMail
-        txtVSRmk.Text = x_SRemark
+        'txtVSRmk.Text = x_SRemark
         'ChkVrInChange.Checked = x_VrInChange
     End Sub
     Private Sub UpdShop()
@@ -15,7 +15,7 @@
         x_SType = txtSType.Text
         x_SAddress = txtVAddress.Text
         x_SPhNo = txtVPhNo.Text
-        x_SRemark = txtVSRmk.Text
+        'x_SRemark = txtVSRmk.Text
         'x_VrInChange = ChkVrInChange.Checked
         'x_VrInPoint = ChkVrInPoint.Checked
         'x_VrIn3inRemark = ChkVrInRemark.Checked

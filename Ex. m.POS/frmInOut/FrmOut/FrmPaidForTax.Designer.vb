@@ -233,7 +233,7 @@ Partial Class FrmPaidForTax
         Me.cboAboutTitle.Location = New System.Drawing.Point(136, 155)
         Me.cboAboutTitle.Name = "cboAboutTitle"
         Me.cboAboutTitle.Size = New System.Drawing.Size(246, 34)
-        Me.cboAboutTitle.TabIndex = 3533
+        Me.cboAboutTitle.TabIndex = 1
         '
         'txtRemark
         '
@@ -243,7 +243,7 @@ Partial Class FrmPaidForTax
         Me.txtRemark.Location = New System.Drawing.Point(136, 192)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(246, 33)
-        Me.txtRemark.TabIndex = 3534
+        Me.txtRemark.TabIndex = 2
         '
         'Label2
         '
@@ -275,7 +275,7 @@ Partial Class FrmPaidForTax
         Me.txtTaxAmount.Location = New System.Drawing.Point(136, 227)
         Me.txtTaxAmount.Name = "txtTaxAmount"
         Me.txtTaxAmount.Size = New System.Drawing.Size(246, 33)
-        Me.txtTaxAmount.TabIndex = 3537
+        Me.txtTaxAmount.TabIndex = 3
         Me.txtTaxAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'GroupBox1
@@ -304,7 +304,7 @@ Partial Class FrmPaidForTax
         Me.Button4.Location = New System.Drawing.Point(248, 300)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3542
+        Me.Button4.TabIndex = 5
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -327,7 +327,7 @@ Partial Class FrmPaidForTax
         Me.txtCashAmount.Location = New System.Drawing.Point(136, 263)
         Me.txtCashAmount.Name = "txtCashAmount"
         Me.txtCashAmount.Size = New System.Drawing.Size(246, 33)
-        Me.txtCashAmount.TabIndex = 3544
+        Me.txtCashAmount.TabIndex = 4
         Me.txtCashAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'FrmPaidForTax

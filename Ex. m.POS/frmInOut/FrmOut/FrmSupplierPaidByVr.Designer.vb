@@ -43,13 +43,15 @@ Partial Class FrmSupplierPaidByVr
         Me.UiGroupBox1 = New System.Windows.Forms.GroupBox()
         Me.txtPh = New System.Windows.Forms.TextBox()
         Me.txtAddress = New System.Windows.Forms.TextBox()
-        Me.chkPrint = New System.Windows.Forms.CheckBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.PicrEDate = New System.Windows.Forms.PictureBox()
         Me.uiBtnAdd = New System.Windows.Forms.Button()
+        Me.pnlPrinter = New System.Windows.Forms.Panel()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
+        Me.chkPrint = New System.Windows.Forms.CheckBox()
         Me.UiGroupBox1.SuspendLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlPrinter.SuspendLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'txtSDt
@@ -273,37 +275,6 @@ Partial Class FrmSupplierPaidByVr
         Me.txtAddress.TabIndex = 3480
         Me.txtAddress.Visible = False
         '
-        'chkPrint
-        '
-        Me.chkPrint.AutoSize = True
-        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkPrint.Location = New System.Drawing.Point(16, 326)
-        Me.chkPrint.Name = "chkPrint"
-        Me.chkPrint.Size = New System.Drawing.Size(15, 14)
-        Me.chkPrint.TabIndex = 3479
-        Me.chkPrint.UseVisualStyleBackColor = True
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.r_Load
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(76, 314)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox1.TabIndex = 3481
-        Me.PictureBox1.TabStop = False
-        '
-        'PicrEDate
-        '
-        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
-        Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrEDate.Location = New System.Drawing.Point(35, 314)
-        Me.PicrEDate.Name = "PicrEDate"
-        Me.PicrEDate.Size = New System.Drawing.Size(32, 32)
-        Me.PicrEDate.TabIndex = 3480
-        Me.PicrEDate.TabStop = False
-        '
         'uiBtnAdd
         '
         Me.uiBtnAdd.BackColor = System.Drawing.Color.White
@@ -320,19 +291,60 @@ Partial Class FrmSupplierPaidByVr
         Me.uiBtnAdd.Text = "ငွေချေရန်"
         Me.uiBtnAdd.UseVisualStyleBackColor = False
         '
+        'pnlPrinter
+        '
+        Me.pnlPrinter.Controls.Add(Me.PictureBox2)
+        Me.pnlPrinter.Controls.Add(Me.PictureBox3)
+        Me.pnlPrinter.Controls.Add(Me.chkPrint)
+        Me.pnlPrinter.Location = New System.Drawing.Point(7, 315)
+        Me.pnlPrinter.Name = "pnlPrinter"
+        Me.pnlPrinter.Size = New System.Drawing.Size(104, 34)
+        Me.pnlPrinter.TabIndex = 3565
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printsetting
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Location = New System.Drawing.Point(70, 0)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox2.TabIndex = 3539
+        Me.PictureBox2.TabStop = False
+        '
+        'PictureBox3
+        '
+        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
+        Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox3.Location = New System.Drawing.Point(33, 0)
+        Me.PictureBox3.Name = "PictureBox3"
+        Me.PictureBox3.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox3.TabIndex = 3538
+        Me.PictureBox3.TabStop = False
+        '
+        'chkPrint
+        '
+        Me.chkPrint.AutoSize = True
+        Me.chkPrint.BackColor = System.Drawing.Color.Transparent
+        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.chkPrint.Location = New System.Drawing.Point(6, 1)
+        Me.chkPrint.Name = "chkPrint"
+        Me.chkPrint.Size = New System.Drawing.Size(55, 30)
+        Me.chkPrint.TabIndex = 3537
+        Me.chkPrint.Text = "      "
+        Me.chkPrint.UseVisualStyleBackColor = False
+        '
         'FrmSupplierPaidByVr
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 22.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(370, 352)
+        Me.Controls.Add(Me.pnlPrinter)
         Me.Controls.Add(Me.txtPh)
-        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.txtAddress)
         Me.Controls.Add(Me.txtSDt)
-        Me.Controls.Add(Me.PicrEDate)
         Me.Controls.Add(Me.txtCName)
-        Me.Controls.Add(Me.chkPrint)
         Me.Controls.Add(Me.UiGroupBox1)
         Me.Controls.Add(Me.uiBtnAdd)
         Me.Controls.Add(Me.txtVr)
@@ -350,8 +362,10 @@ Partial Class FrmSupplierPaidByVr
         Me.Text = "ဘောက်ချာလိုက်ငွေပေးချေရန်"
         Me.UiGroupBox1.ResumeLayout(False)
         Me.UiGroupBox1.PerformLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlPrinter.ResumeLayout(False)
+        Me.pnlPrinter.PerformLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -376,9 +390,10 @@ Partial Class FrmSupplierPaidByVr
     Friend WithEvents txtCash As TextBox
     Friend WithEvents UiGroupBox1 As GroupBox
     Friend WithEvents uiBtnAdd As Button
-    Friend WithEvents PicrEDate As PictureBox
-    Friend WithEvents chkPrint As CheckBox
-    Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents txtPh As TextBox
     Friend WithEvents txtAddress As TextBox
+    Friend WithEvents pnlPrinter As Panel
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents PictureBox3 As PictureBox
+    Friend WithEvents chkPrint As CheckBox
 End Class

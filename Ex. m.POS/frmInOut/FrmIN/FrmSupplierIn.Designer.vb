@@ -49,11 +49,11 @@ Partial Class FrmSupplierIn
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.btnSave = New System.Windows.Forms.Button()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.btnSave = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
         Me.lblgpName.SuspendLayout()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -163,7 +163,7 @@ Partial Class FrmSupplierIn
         Me.txtAmount.Location = New System.Drawing.Point(145, 325)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(235, 33)
-        Me.txtAmount.TabIndex = 3542
+        Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtCName
@@ -272,7 +272,7 @@ Partial Class FrmSupplierIn
         Me.cboAboutTitle.Location = New System.Drawing.Point(145, 252)
         Me.cboAboutTitle.Name = "cboAboutTitle"
         Me.cboAboutTitle.Size = New System.Drawing.Size(235, 34)
-        Me.cboAboutTitle.TabIndex = 3538
+        Me.cboAboutTitle.TabIndex = 1
         '
         'txtRemark
         '
@@ -282,7 +282,7 @@ Partial Class FrmSupplierIn
         Me.txtRemark.Location = New System.Drawing.Point(145, 289)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(235, 33)
-        Me.txtRemark.TabIndex = 3539
+        Me.txtRemark.TabIndex = 2
         '
         'Label2
         '
@@ -340,21 +340,6 @@ Partial Class FrmSupplierIn
         Me.DgvRow.Size = New System.Drawing.Size(382, 189)
         Me.DgvRow.TabIndex = 3544
         '
-        'btnSave
-        '
-        Me.btnSave.BackColor = System.Drawing.Color.White
-        Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(246, 360)
-        Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(134, 35)
-        Me.btnSave.TabIndex = 3547
-        Me.btnSave.Text = "SAVE"
-        Me.btnSave.UseVisualStyleBackColor = False
-        '
         'DataGridViewTextBoxColumn6
         '
         Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
@@ -384,6 +369,21 @@ Partial Class FrmSupplierIn
         Me.Column1.HeaderText = "AID"
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
+        '
+        'btnSave
+        '
+        Me.btnSave.BackColor = System.Drawing.Color.White
+        Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSave.ForeColor = System.Drawing.Color.White
+        Me.btnSave.Location = New System.Drawing.Point(246, 360)
+        Me.btnSave.Name = "btnSave"
+        Me.btnSave.Size = New System.Drawing.Size(134, 35)
+        Me.btnSave.TabIndex = 4
+        Me.btnSave.Text = "SAVE"
+        Me.btnSave.UseVisualStyleBackColor = False
         '
         'FrmSupplierIn
         '

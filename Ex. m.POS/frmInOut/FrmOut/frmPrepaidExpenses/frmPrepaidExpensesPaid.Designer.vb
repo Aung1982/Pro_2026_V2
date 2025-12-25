@@ -74,7 +74,7 @@ Partial Class frmPrepaidExpensesPaid
         Me.txtOName.Location = New System.Drawing.Point(160, 78)
         Me.txtOName.Name = "txtOName"
         Me.txtOName.Size = New System.Drawing.Size(251, 33)
-        Me.txtOName.TabIndex = 3617
+        Me.txtOName.TabIndex = 1
         '
         'MenuStrip1
         '
@@ -97,7 +97,7 @@ Partial Class frmPrepaidExpensesPaid
         Me.txtPayAmt.Location = New System.Drawing.Point(159, 224)
         Me.txtPayAmt.Name = "txtPayAmt"
         Me.txtPayAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtPayAmt.TabIndex = 3629
+        Me.txtPayAmt.TabIndex = 5
         Me.txtPayAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label10
@@ -203,7 +203,7 @@ Partial Class frmPrepaidExpensesPaid
         Me.txtPaidAmt.Location = New System.Drawing.Point(159, 187)
         Me.txtPaidAmt.Name = "txtPaidAmt"
         Me.txtPaidAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtPaidAmt.TabIndex = 3627
+        Me.txtPaidAmt.TabIndex = 4
         Me.txtPaidAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtAmount
@@ -214,7 +214,7 @@ Partial Class frmPrepaidExpensesPaid
         Me.txtAmount.Location = New System.Drawing.Point(160, 150)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
-        Me.txtAmount.TabIndex = 3623
+        Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label8
@@ -236,7 +236,7 @@ Partial Class frmPrepaidExpensesPaid
         Me.txtRemark.Location = New System.Drawing.Point(160, 114)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3620
+        Me.txtRemark.TabIndex = 2
         '
         'Label4
         '
@@ -315,7 +315,7 @@ Partial Class frmPrepaidExpensesPaid
         Me.Button4.Location = New System.Drawing.Point(282, 276)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3626
+        Me.Button4.TabIndex = 6
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '

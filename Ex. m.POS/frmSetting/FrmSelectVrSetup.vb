@@ -1,6 +1,7 @@
 ﻿Public Class FrmSelectVrSetup
 
     Private Sub Load_Xml()
+        txtVSRmk.Text = x_SRemark
         ChkVrInPoint.Checked = x_VrInPoint
         cboPrinterName.Text = x_PrinterName
         CboPVrSize.Text = x_CrPrintVrSize
@@ -52,6 +53,8 @@
     End Sub
 
     Private Sub UiButton1_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        x_SRemark = txtVSRmk.Text
+
         x_VrInPoint = ChkVrInPoint.Checked
         x_PrinterName = cboPrinterName.Text
         x_CrPrintVrSize = CboPVrSize.Text

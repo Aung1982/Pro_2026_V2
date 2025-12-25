@@ -139,7 +139,7 @@ Partial Class FrmPrepaidReceivedPaid
         Me.txtPayAmt.Location = New System.Drawing.Point(190, 224)
         Me.txtPayAmt.Name = "txtPayAmt"
         Me.txtPayAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtPayAmt.TabIndex = 3629
+        Me.txtPayAmt.TabIndex = 3
         Me.txtPayAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtRemark
@@ -150,7 +150,7 @@ Partial Class FrmPrepaidReceivedPaid
         Me.txtRemark.Location = New System.Drawing.Point(191, 114)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3620
+        Me.txtRemark.TabIndex = 1
         '
         'Label10
         '
@@ -182,7 +182,7 @@ Partial Class FrmPrepaidReceivedPaid
         Me.txtAmount.Location = New System.Drawing.Point(191, 150)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
-        Me.txtAmount.TabIndex = 3623
+        Me.txtAmount.TabIndex = 2
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label6
@@ -230,7 +230,7 @@ Partial Class FrmPrepaidReceivedPaid
         Me.Button4.Location = New System.Drawing.Point(320, 277)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3636
+        Me.Button4.TabIndex = 4
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '

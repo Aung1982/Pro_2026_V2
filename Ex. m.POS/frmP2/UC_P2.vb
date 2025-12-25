@@ -30,30 +30,6 @@ Public Class UC_P2
         InitializeComponent()
         U = Me
     End Sub
-    'Currency ဖြင့် Consign မရပါ
-    'Private Sub ChkPurByCury_CheckedChanged(sender As Object, e As EventArgs)
-    '    If Chk_PurByCury.Checked = True Then
-    '        SelectedCurrency = Std_Currency
-    '        lblCurcy.Text = SelectedCurrency
-    '    Else
-    '        SelectedCurrency = ""
-    '        lblCurcy.Text = "Ks"
-    '    End If
-    'End Sub
-    'Private Sub Dgv_RowAdd(ByVal sender As Object, e As DataGridViewRowsAddedEventArgs)
-    '    If Dgv.Rows.Count > 0 Then
-    '        Chk_PurByCury.Enabled = False
-    '    Else
-    '        Chk_PurByCury.Enabled = True
-    '    End If
-    'End Sub
-    'Private Sub Dgv_RowRmv(ByVal sender As Object, e As DataGridViewRowsRemovedEventArgs)
-    '    If Dgv.Rows.Count > 0 Then
-    '        Chk_PurByCury.Enabled = False
-    '    Else
-    '        Chk_PurByCury.Enabled = True
-    '    End If
-    'End Sub
     Private Sub DgvDesign(ByVal dgv As DataGridView)
 
         With dgv
@@ -1651,7 +1627,7 @@ Public Class UC_P2
         'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
         '    isPurchacing = False
         'End If
-        SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, 0, isPurchacing)
+        SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, isPurchacing, 0)
     End Sub
 
     Public Function GetVrNo()
@@ -1695,7 +1671,7 @@ Public Class UC_P2
     End Function
     Public Sub SaveToPurchase(ByVal isCreditPurchase As Integer, ByVal CashType As String,
                               ByVal Prt As Boolean, ByVal P_lbl() As String, ByVal P_Dta() As String,
-                              ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double, ByVal CreditAmt As Double, ByVal isAppInRW As Boolean)
+                              ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double, ByVal isAppInRW As Boolean, ByVal _NetCrdPurchaseAmt As Double)
 
         Me.Cursor = Cursors.WaitCursor
         Try
@@ -1784,8 +1760,10 @@ Public Class UC_P2
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("isConsign") = isConsign
             jsonObjectnew("CashAmt") = CashAmt
-            jsonObjectnew("CreditAmt") = CreditAmt
+            'jsonObjectnew("CreditAmt") = CreditAmt
             jsonObjectnew("BankAmt") = BankAmt
+            jsonObjectnew("_NetCrdPurchaseAmt") = _NetCrdPurchaseAmt
+
             jsonObjectnew("Currency_Rate") = Currency_Rate
             jsonObjectnew("Machinetype") = "Pc"
             jsonObjectnew("isAppInRealWorkflow") = isAppInRW ' isAppInRealWorkflow
@@ -1850,186 +1828,6 @@ Public Class UC_P2
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-
-
-    'Public Sub SaveToPurchase(ByVal isCreditPurchase As Integer, ByVal CashType As String,
-    '                          ByVal Prt As Boolean, ByVal P_lbl() As String, ByVal P_Dta() As String,
-    '                          ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double, ByVal CreditAmt As Double, ByVal isAppInRW As Boolean)
-    '    'Dim M_ As String = ""
-    '    'For i As Integer = 0 To dt_Src.Rows.Count - 1
-    '    '    With dt_Src.Rows(i)
-    '    '        Dim _unit As String = .Item("UName").ToString
-    '    '        Dim _SUnit As String = .Item("sUName").ToString
-    '    '        If _unit = "" Or _SUnit = "" Then
-    '    '            MsgBox("အဝယ် unit နှင့် အရောင်း unit မရှိပါ၊ အဝယ်စာရင်းသွင်းမရပါ။")
-    '    '            Exit Sub
-    '    '        End If
-    '    '        Dim BCode As String = .Item("Barcode").ToString
-    '    '        Dim P_cur_Price As String = "'" & .Item("BPrice") - .Item("BDis") & "','0'"
-    '    '        Dim u_cur_Price As String = "Price = '" & .Item("BPrice") - .Item("BDis") & "',FPrice = '0'"
-    '    '        If SelectedCurrency <> "" Then
-    '    '            P_cur_Price = "'0','" & .Item("BPrice") - .Item("BDis") & "'"
-    '    '            u_cur_Price = "Price = '0',FPrice = '" & .Item("BPrice") - .Item("BDis") & "'"
-    '    '        End If
-
-    '    '        Dim isImei As String = ""
-    '    '        If is_ImeiUsed = True And .Item("IMEI_List").ToString <> "" Then
-    '    '            isImei = ",isIMEI ='1'"
-    '    '        End If
-
-    '    '        If .Item("CrStd") = 0 Then
-    '    '            M_ = M_ & "Update TblStock set Qty = Qty + '" & .Item("Qty") & "',SPrice1 = '" & .Item("SPrice1") &
-    '    '                "',SPrice2 = '" & .Item("SPrice2") & "',SPrice3 = '" & .Item("SPrice3") & "',Su2Price1 = '" & .Item("Su2Price1") &
-    '    '                "',Su2Price2 = '" & .Item("Su2Price2") & "',Su2Price3 = '" & .Item("Su2Price3") & "',Su3Price1 = '" &
-    '    '                .Item("Su3Price1") & "',Su3Price2 = '" & .Item("Su3Price2") & "',Su3Price3 = '" & .Item("Su3Price3") &
-    '    '                "',Su4Price1 = '" & .Item("Su4Price1") & "',Su4Price2 = '" & .Item("Su4Price2") & "',Su4Price3 = '" &
-    '    '                .Item("Su4Price3") & "'" & isImei & " Where Barcode = N'" & BCode & "' and rKey = '" & RegKey &
-    '    '                "' and Store = N'" & .Item("Store").ToString & "';"
-    '    '        Else
-    '    '            M_ = M_ & "Update TblStock set Qty = Qty + '" & .Item("Qty") & "',FSPrice1 = '" &
-    '    '                .Item("SPrice1") & "',FSPrice2 = '" & .Item("SPrice2") & "',FSPrice3 = '" & .Item("SPrice3") &
-    '    '             "',FSu2Price1 = '" & .Item("Su2Price1") & "',FSu2Price2 = '" & .Item("Su2Price2") & "',FSu2Price3 = '" &
-    '    '             .Item("Su2Price3") & "',FSu3Price1 = '" & .Item("Su3Price1") & "',FSu3Price2 = '" & .Item("Su3Price2") &
-    '    '           "',FSu3Price3 = '" & .Item("Su3Price3") & "',FSu4Price1 = '" & .Item("Su4Price1") & "',FSu4Price2 = '" &
-    '    '           .Item("Su4Price2") & "',FSu4Price3 = '" & .Item("Su4Price3") & "'" & isImei & " Where Barcode = N'" & BCode &
-    '    '           "' and rKey = '" & RegKey & "' and Store = N'" & .Item("Store").ToString & "';"
-    '    '        End If
-
-    '    '        Dim expClm As String = ""
-    '    '        Dim expDta As String = ""
-    '    '        Dim expDta_Lite As String = ""
-    '    '        If .Item("ExpDate").ToString <> "" And is_ExpiredUsed = True Then
-    '    '            expClm = ",ExpDate"
-    '    '            expDta = ",'" & .Item("ExpDate").ToString & "'"
-    '    '            Try
-    '    '                Dim xmlDate_0 As DateTime = CDate(.Item("ExpDate").ToString)
-    '    '                Dim spd As String = xmlDate_0.ToString("dd/MM/yyyy")
-    '    '                expDta_Lite = ",'" & spd & "'"
-    '    '            Catch ex As Exception
-    '    '                expDta_Lite = ",'" & .Item("ExpDate").ToString & "'"
-    '    '            End Try
-    '    '        End If
-    '    ' "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate)
-    '    '        Dim s_paid_c As Double = 0
-    '    '        If isCreditPurchase = 1 And i = 0 Then s_paid_c = CashAmt + BankAmt
-    '    '        If SelectedCurrency = "" Then
-    '    '            M_ = M_ & "INSERT INTO TblPurchase (VNo,Barcode,StockName,Catg,Qty,Price,Store,AVrID,UName,Remark,SID," &
-    '    '                "bankName,rKey" & expClm & ",isCreditPurchase,Staff,SubCatg,BrdnName,Counter,Cashier,Device,isConsig,Town,Division,VrPaid,FifoQty,isFOC,Discount) values (N'" &
-    '    '                  P_Vr(3) & "',N'" & BCode & "',N'" & .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" & .Item("Qty") & "','" &
-    '    '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Store").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
-    '    '                CustID & "',N'" & CashType & "','" & RegKey & "'" & expDta & ",'" & isCreditPurchase & "',N'" & Selected_SalePerson & "',N'" & .Item("SubCatg").ToString &
-    '    '                "',N'" & .Item("BrdnName").ToString & "',N'" & LoginCashAccount & "',N'" & LoginUser & "','Pc','" & isConsign & "',N'" & P_Vr(9) & "',N'" & P_Vr(10) &
-    '    '                "','" & s_paid_c & "','" & .Item("Qty") & "','" & .Item("isFOC") & "','" & .Item("BDis") & "');"
-    '    '            If expClm <> "" Then
-    '    '                M_ = M_ & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" & BCode & "','" &
-    '    '                .Item("Qty") & "','" & .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Store").ToString & "','" & RegKey &
-    '    '                "'" & expDta & ");"
-    '    '            End If
-    '    '        Else
-    '    '            M_ = M_ & "INSERT INTO TblPurchase (VNo,Barcode,StockName,Catg,Qty,FPrice,Store,AVrID,UName,Remark,SID," &
-    '    '                "bankName,rKey" & expClm & ",isCreditPurchase,Staff,SubCatg,BrdnName,Counter,Cashier,Device,CuryRate,isConsig,Town,Division,VrPaid,FifoQty,isFOC,Discount) values (N'" &
-    '    '                 P_Vr(3) & "',N'" & BCode & "',N'" & .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" & .Item("Qty") & "','" &
-    '    '                .Item("BPrice") - .Item("BDis") & "',N'" & .Item("Store").ToString & "','" & VrAID + 1 & "',N'" & _unit & "',N'" & .Item("Remark").ToString & "','" &
-    '    '                CustID & "',N'" & CashType & "','" & RegKey & "'" & expDta & ",'" & isCreditPurchase & "',N'" & Selected_SalePerson & "',N'" & .Item("SubCatg").ToString &
-    '    '                "',N'" & .Item("BrdnName").ToString & "',N'" & LoginCashAccount & "',N'" & LoginUser & "','Pc','" & Currency_Rate & "','" & isConsign & "',N'" & P_Vr(9) &
-    '    '                "',N'" & P_Vr(10) & "','" & s_paid_c & "','" & .Item("Qty") & "','" & .Item("isFOC") & "','" & .Item("BDis") & "');"
-    '    '            If expClm <> "" Then ' Consign နဲ့  expire မှာ TblPurchasePrice isConsign = 1 Or
-    '    '                M_ = M_ & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" & BCode & "','" &
-    '    '                .Item("Qty") & "','" & (.Item("BPrice") - .Item("BDis")) * Currency_Rate & "',N'" & .Item("Store").ToString &
-    '    '                "','" & RegKey & "'" & expDta & ");"
-    '    '            End If
-    '    '        End If
-    '    '        If is_ImeiUsed = True Then
-    '    '            M_ = M_ & SaveIMEI(.Item("IMEI_List").ToString, BCode, P_Vr(3))
-    '    '        End If
-    '    '    End With
-    '    'Next
-
-    '    'Dim Abt As String = "ကုန်ဝယ်အတွက် ပေးငွေ"
-    '    'If SelectedCurrency = "" Then
-    '    '    M_ = M_ & "INSERT INTO TblBalance (VNo,OutAmt,SAID,Abt,Type,Store,bankName,rKey,CashAccount,CrdPurchaseAmt,OutAmt_b,isCrdPurchase) values (" &
-    '    '         "N'" & P_Vr(3) & "','" & CashAmt & "','" & CustID & "',N'" & Abt & "','PUR',N'" & LoginStore & "',N'" & CashType & "','" & RegKey &
-    '    '        "',N'" & LoginCashAccount & "','" & CreditAmt & "','" & BankAmt & "','" & isCreditPurchase & "');"
-    '    'Else
-    '    '    M_ = M_ & "INSERT INTO TblBalance (VNo,OutAmtC,SAID,Abt,Type,Store,bankName,rKey,CashAccount,CrdPurchaseAmt,OutAmt_b,isCrdPurchase,CuryRate) values (" &
-    '    '         "N'" & P_Vr(3) & "','" & CashAmt & "','" & CustID & "',N'" & Abt & "','PUR',N'" & LoginStore & "',N'" & CashType & "','" & RegKey &
-    '    '        "',N'" & LoginCashAccount & "','" & CreditAmt & "','" & BankAmt & "','" & isCreditPurchase & "','" & Currency_Rate & "');"
-    '    'End If
-    '    ''If Intr_Condi = True Then
-    '    ''M_ = M_ & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-    '    ''If PPriceIns_Sync <> "" Then M_ = M_ & SqLiteUpdateStock(PPriceIns_Sync, "TblStockUpd")
-    '    ''End If
-    '    'If M_ <> "" Then
-    '    'Dim isTrue As Boolean = DoPurchaseProcedure(M_, P_Vr(3))
-    '    '    'If CreateTBL(M_) = True Then
-    '    '    If isTrue Then
-    '    '        If SrvCloud = "c" Then
-    '    '            'If SqLite_Sq <> "" Then SqLiteSave() 'CreateTBL_Off(SqLite_Sq)
-    '    '            'If Intr_Condi = True Then GetStockUpdateApi()
-    '    '        End If
-    '    '        If Prt Then
-    '    '            AddToVrDGV()
-    '    '            Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0)) ', "")
-    '    '        End If
-    '    '        Me.Cursor = Cursors.Arrow
-    '    '        MsgBox("Save Complete!")
-    '    '        Dgv.Rows.Clear()
-    '    '        dt_Src.Rows.Clear()
-    '    '        FrmPurchaseOption.ChkConsig.Checked = False
-    '    '        FrmPurchaseOption.ChkPurByCury.Checked = False
-    '    '        lblCurSign.Text = "Ks"
-    '    '        txtClrs_1()
-    '    '        CustID = 0
-    '    '        ConsigID = 0
-    '    '        CustName = ""
-    '    '        lbl_CustomerName.Text = ""
-
-    '    '        If SrvLogin = False And SrvCloud = "c" Then
-    '    '            Dim ChkInt As String = ChkLoginUserStd()
-    '    '            If ChkInt <> "" Then
-    '    '                If ChkInt = "Internet connection မရပါ။" Then
-    '    '                    MsgBox(ChkInt)
-    '    '                    Exit Sub
-    '    '                Else
-    '    '                    MsgBox(ChkInt)
-    '    '                    End
-    '    '                End If
-    '    '            End If
-    '    '        End If
-    '    '    End If
-    '    'End If
-    '    'Opening အတွက် TblPurchase မှာ ထည့်ရန်
-    '    'Dim op_clm As String = ""
-    '    'Dim op_dta As String = ""
-
-    '    'If isAppInRealWorkflow = False Then ' ဆိုင် မဖွင့်သေးဘူးဆိုရင်  isOpening = 1 ဖြစ်မယ် ဖွင့်ပြီးနောက်ပိုင်း 0
-    '    '    op_clm = ",isOpening"
-    '    '    op_dta = ",(SELECT TOP 1 isNotAppStarting FROM TblAppSett WHERE rKey = '" & RegKey & "')"
-    '    'End If
-
-
-    '    Catch ex As Exception
-    '        Me.Cursor = Cursors.Arrow
-    '    End Try
-    'End Sub
-
-
-    'Private Function SaveIMEI(ByVal imei As String, ByVal bcode As String, ByVal vNo As String) As String
-    '    Dim rtn As String = ""
-    '    Dim Imei_() As String = imei.Split("£")
-    '    If Imei_.Count > 0 Then
-    '        For i As Integer = 0 To Imei_.Count - 2
-    '            If Imei_(i).ToString <> "" Then
-    '                rtn = rtn & "Insert Into TblPurchaseIMEI (Barcode,Store,IMEI,rKey,VNo) values (N'" & bcode &
-    '                    "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "',N'" & vNo & "');"
-
-    '                rtn = rtn & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & bcode &
-    '                 "',N'" & LoginStore & "',N'" & Imei_(i) & "','" & RegKey & "');"
-    '            End If
-    '        Next
-    '    End If
-    '    Return rtn
-    'End Function
 
     Private Sub AddToVrDGV()
         Prt_Vr_DGV_2.Rows.Clear()

@@ -38,15 +38,15 @@ Partial Class FrmPrepaidReceivedOpening
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.cboAbout = New System.Windows.Forms.ComboBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox2.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
@@ -64,7 +64,7 @@ Partial Class FrmPrepaidReceivedOpening
         Me.Button4.Location = New System.Drawing.Point(253, 218)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3614
+        Me.Button4.TabIndex = 4
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -147,7 +147,7 @@ Partial Class FrmPrepaidReceivedOpening
         Me.txtNetAmt.Location = New System.Drawing.Point(136, 179)
         Me.txtNetAmt.Name = "txtNetAmt"
         Me.txtNetAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtNetAmt.TabIndex = 3616
+        Me.txtNetAmt.TabIndex = 3
         Me.txtNetAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'GroupBox3
@@ -220,6 +220,27 @@ Partial Class FrmPrepaidReceivedOpening
         Me.DgvRow.Size = New System.Drawing.Size(374, 154)
         Me.DgvRow.TabIndex = 3556
         '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "NAME"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'Column2
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle2
+        Me.Column2.HeaderText = "AMOUNT"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 120
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
         'Label8
         '
         Me.Label8.AutoSize = True
@@ -239,7 +260,7 @@ Partial Class FrmPrepaidReceivedOpening
         Me.txtRemark.Location = New System.Drawing.Point(136, 143)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3611
+        Me.txtRemark.TabIndex = 2
         '
         'Label4
         '
@@ -263,7 +284,7 @@ Partial Class FrmPrepaidReceivedOpening
         Me.cboAbout.Location = New System.Drawing.Point(136, 106)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(251, 34)
-        Me.cboAbout.TabIndex = 3610
+        Me.cboAbout.TabIndex = 1
         '
         'Label2
         '
@@ -287,27 +308,6 @@ Partial Class FrmPrepaidReceivedOpening
         Me.Label1.TabIndex = 3619
         Me.Label1.Text = "ယခု ကျသင့်ငွေ သည် Cash Account ထဲ ဝင်ရောက်ခြင်းမရှိပါ / " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Other profile ရဲ့ balan" &
     "ce တွင် လဲသက်ရောက်မှုရှိပါသည်။"
-        '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "NAME"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        '
-        'Column2
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle2
-        Me.Column2.HeaderText = "AMOUNT"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 120
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
         '
         'FrmPrepaidReceivedOpening
         '

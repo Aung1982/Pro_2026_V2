@@ -42,12 +42,12 @@ Partial Class FrmExpenseOut
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.lblCounter = New System.Windows.Forms.Label()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.lblCounter = New System.Windows.Forms.Label()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
@@ -74,7 +74,7 @@ Partial Class FrmExpenseOut
         Me.cboAbout.Location = New System.Drawing.Point(128, 159)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(251, 34)
-        Me.cboAbout.TabIndex = 3530
+        Me.cboAbout.TabIndex = 1
         '
         'Label2
         '
@@ -98,7 +98,7 @@ Partial Class FrmExpenseOut
         Me.Button4.Location = New System.Drawing.Point(245, 270)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3538
+        Me.Button4.TabIndex = 4
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -121,7 +121,7 @@ Partial Class FrmExpenseOut
         Me.txtAmount.Location = New System.Drawing.Point(128, 233)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
-        Me.txtAmount.TabIndex = 3534
+        Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtOBalance
@@ -157,7 +157,7 @@ Partial Class FrmExpenseOut
         Me.txtRemark.Location = New System.Drawing.Point(128, 196)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3531
+        Me.txtRemark.TabIndex = 2
         '
         'txtCashAccount
         '
@@ -250,32 +250,6 @@ Partial Class FrmExpenseOut
         Me.DgvRow.Size = New System.Drawing.Size(382, 220)
         Me.DgvRow.TabIndex = 3536
         '
-        'lblCounter
-        '
-        Me.lblCounter.AutoSize = True
-        Me.lblCounter.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblCounter.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblCounter.Location = New System.Drawing.Point(5, 25)
-        Me.lblCounter.Name = "lblCounter"
-        Me.lblCounter.Size = New System.Drawing.Size(98, 26)
-        Me.lblCounter.TabIndex = 3501
-        Me.lblCounter.Text = "Cash Account"
-        '
-        'GroupBox1
-        '
-        Me.GroupBox1.Controls.Add(Me.txtCashAccount)
-        Me.GroupBox1.Controls.Add(Me.cboCashBank)
-        Me.GroupBox1.Controls.Add(Me.Label3)
-        Me.GroupBox1.Controls.Add(Me.lblCounter)
-        Me.GroupBox1.Controls.Add(Me.Label1)
-        Me.GroupBox1.Controls.Add(Me.txtOBalance)
-        Me.GroupBox1.Location = New System.Drawing.Point(6, 8)
-        Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(380, 145)
-        Me.GroupBox1.TabIndex = 3537
-        Me.GroupBox1.TabStop = False
-        Me.GroupBox1.Text = "Your Account"
-        '
         'DataGridViewTextBoxColumn6
         '
         Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
@@ -305,6 +279,32 @@ Partial Class FrmExpenseOut
         Me.Column1.HeaderText = "AID"
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
+        '
+        'lblCounter
+        '
+        Me.lblCounter.AutoSize = True
+        Me.lblCounter.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblCounter.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.lblCounter.Location = New System.Drawing.Point(5, 25)
+        Me.lblCounter.Name = "lblCounter"
+        Me.lblCounter.Size = New System.Drawing.Size(98, 26)
+        Me.lblCounter.TabIndex = 3501
+        Me.lblCounter.Text = "Cash Account"
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.txtCashAccount)
+        Me.GroupBox1.Controls.Add(Me.cboCashBank)
+        Me.GroupBox1.Controls.Add(Me.Label3)
+        Me.GroupBox1.Controls.Add(Me.lblCounter)
+        Me.GroupBox1.Controls.Add(Me.Label1)
+        Me.GroupBox1.Controls.Add(Me.txtOBalance)
+        Me.GroupBox1.Location = New System.Drawing.Point(6, 8)
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.Size = New System.Drawing.Size(380, 145)
+        Me.GroupBox1.TabIndex = 3537
+        Me.GroupBox1.TabStop = False
+        Me.GroupBox1.Text = "Your Account"
         '
         'FrmExpenseOut
         '

@@ -174,6 +174,7 @@ Public Class FrmPurchaseSupplier
         If CashTp <> "CASH" Then
             Cash_ = ChangeNumber(txtTotal.Text)
             txtCash.Text = Cash_
+
             Bank_Amt = Cash_
             Cash_Amt = 0
         End If
@@ -252,7 +253,10 @@ Public Class FrmPurchaseSupplier
         V_lbl(9) = town_
         V_lbl(10) = dividion_
 
-        UC_P2.U.SaveToPurchase(1, CashTp, prt_, Lbl_P, Lbl_Dta, V_lbl, Cash_Amt, Bank_Amt, RemainAmt, True)
+        Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
+        Dim NetCrdPurAmt As Double = (S_Total - Discount_)
+
+        UC_P2.U.SaveToPurchase(1, CashTp, prt_, Lbl_P, Lbl_Dta, V_lbl, Cash_Amt, Bank_Amt, True, NetCrdPurAmt)
         Me.Close()
     End Sub
     Private Sub txtCash_TextChanged(sender As Object, e As EventArgs) Handles txtCash.TextChanged ', txtDiscount.TextChanged

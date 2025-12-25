@@ -66,8 +66,6 @@ Public Class FrmSupplierPaidByVr
                         VouFooterList.Add(Tuple.Create(lblRAmt.Text, Tpc(RAmt), False))
                         VouFooterList.Add(Tuple.Create(lblCash.Text, Tpc(Amt), True))
 
-                        'Dim tAmt As Double = ChangeNumber(txtTotal.Text)
-                        'Dim pAmt As Double = ChangeNumber(txtPaidAmt.Text)
                         Dim Lbl_Dta() As String
                         ReDim Lbl_Dta(9)
                         Lbl_Dta(0) = Tpc(tAmt)
@@ -110,19 +108,16 @@ Public Class FrmSupplierPaidByVr
     End Sub
 
     Private Sub AddToVrDGV()
+        Dim rmk As String = ""
+        If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+
         Dim Amt As Double = ChangeNumber(txtCash.Text)
-        'Dim AmtC As Double = ChangeNumber(txtC)
         Prt_Vr_DGV_2.Rows.Clear()
-        'For j = 0 To SDgv.RowCount - 1
-        '    With SDgv.Rows(j)
         Prt_Vr_DGV_2.Rows.Add()
         Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
-        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "Supplier သို့ ဘောက်ချာလိုက်အကြွေးဆပ်" '.Cells(2).Value
+        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "အကြွေးဆပ်၊ " & rmk
         Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
         Prt_Vr_DGV_2.Rows(0).Cells(3).Value = "" ' Tpc(.Cells(6).Value)
-        'If DoDisEnter = True Then
-        '    Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tpc(.Cells(10).Value * .Cells(6).Value)
-        'Else
         Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt) ' Tpc(.Cells(8).Value)
         'End If
         Prt_Vr_DGV_2.Rows(0).Cells(5).Value = "" 'Tpc(.Cells(6).Value)
@@ -176,7 +171,8 @@ Public Class FrmSupplierPaidByVr
         txtClrs()
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         FrmSelectVrSetup.ShowDialog()
     End Sub
 End Class

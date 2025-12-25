@@ -293,6 +293,16 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
+        Friend ReadOnly Property printsetting() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("printsetting", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized resource of type System.Drawing.Bitmap.
+        '''</summary>
         Friend ReadOnly Property r_Load() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("r_Load", resourceCulture)

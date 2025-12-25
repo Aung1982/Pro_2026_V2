@@ -138,7 +138,6 @@ Partial Class UCGenrealLedger
         '
         'PictureBox4
         '
-        Me.PictureBox4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
@@ -235,7 +234,6 @@ Partial Class UCGenrealLedger
         '
         'cboStore
         '
-        Me.cboStore.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.cboStore.BackColor = System.Drawing.Color.White
         Me.cboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

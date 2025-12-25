@@ -224,7 +224,7 @@ Public Class UCSet_Printer
         Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "ကိုက် ဈေး"
         Prt_Vr_DGV_2.Rows(0).Cells(7).Value = ""
 
-        For i As Integer = 1 To 17
+        For i As Integer = 1 To 8
             Prt_Vr_DGV_2.Rows.Add()
             Prt_Vr_DGV_2.Rows(i).Cells(0).Value = i + 1 ' "1"
             Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "ယိုးတယား ပန်းပွင့်ရိုက်"

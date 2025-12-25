@@ -47,6 +47,8 @@ Partial Class FrmSelectVrSetup
         Me.ChkVrInPoint = New System.Windows.Forms.CheckBox()
         Me.ChkVrInChange = New System.Windows.Forms.CheckBox()
         Me.ChkVrInUnitPrice = New System.Windows.Forms.CheckBox()
+        Me.Label15 = New System.Windows.Forms.Label()
+        Me.txtVSRmk = New System.Windows.Forms.TextBox()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         Me.SuspendLayout()
@@ -59,7 +61,7 @@ Partial Class FrmSelectVrSetup
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(261, 625)
+        Me.Button4.Location = New System.Drawing.Point(261, 664)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(99, 35)
         Me.Button4.TabIndex = 46
@@ -168,7 +170,7 @@ Partial Class FrmSelectVrSetup
         Me.GroupBox2.Controls.Add(Me.chkA45Line)
         Me.GroupBox2.Location = New System.Drawing.Point(7, 161)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(353, 174)
+        Me.GroupBox2.Size = New System.Drawing.Size(353, 164)
         Me.GroupBox2.TabIndex = 49
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "For Vr. A5"
@@ -179,7 +181,7 @@ Partial Class FrmSelectVrSetup
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(215, 62)
+        Me.Label9.Location = New System.Drawing.Point(215, 59)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(83, 26)
         Me.Label9.TabIndex = 3499
@@ -190,7 +192,7 @@ Partial Class FrmSelectVrSetup
         Me.chkPrinterLeft.AutoSize = True
         Me.chkPrinterLeft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrinterLeft.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkPrinterLeft.Location = New System.Drawing.Point(7, 60)
+        Me.chkPrinterLeft.Location = New System.Drawing.Point(7, 57)
         Me.chkPrinterLeft.Name = "chkPrinterLeft"
         Me.chkPrinterLeft.Size = New System.Drawing.Size(151, 30)
         Me.chkPrinterLeft.TabIndex = 49
@@ -202,7 +204,7 @@ Partial Class FrmSelectVrSetup
         Me.txtLMergin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtLMergin.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtLMergin.ForeColor = System.Drawing.Color.Black
-        Me.txtLMergin.Location = New System.Drawing.Point(304, 55)
+        Me.txtLMergin.Location = New System.Drawing.Point(304, 52)
         Me.txtLMergin.Name = "txtLMergin"
         Me.txtLMergin.Size = New System.Drawing.Size(43, 33)
         Me.txtLMergin.TabIndex = 3498
@@ -212,7 +214,7 @@ Partial Class FrmSelectVrSetup
         Me.chkA45Sign.AutoSize = True
         Me.chkA45Sign.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkA45Sign.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkA45Sign.Location = New System.Drawing.Point(7, 136)
+        Me.chkA45Sign.Location = New System.Drawing.Point(7, 128)
         Me.chkA45Sign.Name = "chkA45Sign"
         Me.chkA45Sign.Size = New System.Drawing.Size(140, 30)
         Me.chkA45Sign.TabIndex = 3492
@@ -224,7 +226,7 @@ Partial Class FrmSelectVrSetup
         Me.chkA45Line.AutoSize = True
         Me.chkA45Line.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkA45Line.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkA45Line.Location = New System.Drawing.Point(7, 98)
+        Me.chkA45Line.Location = New System.Drawing.Point(7, 93)
         Me.chkA45Line.Name = "chkA45Line"
         Me.chkA45Line.Size = New System.Drawing.Size(155, 30)
         Me.chkA45Line.TabIndex = 3491
@@ -236,7 +238,7 @@ Partial Class FrmSelectVrSetup
         Me.ChkPrintPrv.AutoSize = True
         Me.ChkPrintPrv.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkPrintPrv.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkPrintPrv.Location = New System.Drawing.Point(12, 569)
+        Me.ChkPrintPrv.Location = New System.Drawing.Point(12, 558)
         Me.ChkPrintPrv.Name = "ChkPrintPrv"
         Me.ChkPrintPrv.Size = New System.Drawing.Size(116, 30)
         Me.ChkPrintPrv.TabIndex = 50
@@ -248,7 +250,7 @@ Partial Class FrmSelectVrSetup
         Me.ChkVrMyanmar.AutoSize = True
         Me.ChkVrMyanmar.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkVrMyanmar.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrMyanmar.Location = New System.Drawing.Point(12, 341)
+        Me.ChkVrMyanmar.Location = New System.Drawing.Point(12, 330)
         Me.ChkVrMyanmar.Name = "ChkVrMyanmar"
         Me.ChkVrMyanmar.Size = New System.Drawing.Size(219, 30)
         Me.ChkVrMyanmar.TabIndex = 51
@@ -260,7 +262,7 @@ Partial Class FrmSelectVrSetup
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(222, 589)
+        Me.Label1.Location = New System.Drawing.Point(222, 561)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(79, 26)
         Me.Label1.TabIndex = 52
@@ -271,7 +273,7 @@ Partial Class FrmSelectVrSetup
         Me.txtCopy.BackColor = System.Drawing.Color.White
         Me.txtCopy.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCopy.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCopy.Location = New System.Drawing.Point(311, 586)
+        Me.txtCopy.Location = New System.Drawing.Point(311, 558)
         Me.txtCopy.Name = "txtCopy"
         Me.txtCopy.Size = New System.Drawing.Size(43, 33)
         Me.txtCopy.TabIndex = 53
@@ -283,7 +285,7 @@ Partial Class FrmSelectVrSetup
         Me.chkDisInVr.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkDisInVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDisInVr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDisInVr.Location = New System.Drawing.Point(12, 417)
+        Me.chkDisInVr.Location = New System.Drawing.Point(12, 406)
         Me.chkDisInVr.Name = "chkDisInVr"
         Me.chkDisInVr.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDisInVr.Size = New System.Drawing.Size(215, 30)
@@ -296,7 +298,7 @@ Partial Class FrmSelectVrSetup
         Me.chkSlip3InNo.AutoSize = True
         Me.chkSlip3InNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSlip3InNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkSlip3InNo.Location = New System.Drawing.Point(12, 493)
+        Me.chkSlip3InNo.Location = New System.Drawing.Point(12, 482)
         Me.chkSlip3InNo.Name = "chkSlip3InNo"
         Me.chkSlip3InNo.Size = New System.Drawing.Size(227, 30)
         Me.chkSlip3InNo.TabIndex = 3497
@@ -308,7 +310,7 @@ Partial Class FrmSelectVrSetup
         Me.ChkVrInPoint.AutoSize = True
         Me.ChkVrInPoint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkVrInPoint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrInPoint.Location = New System.Drawing.Point(12, 379)
+        Me.ChkVrInPoint.Location = New System.Drawing.Point(12, 368)
         Me.ChkVrInPoint.Name = "ChkVrInPoint"
         Me.ChkVrInPoint.Size = New System.Drawing.Size(247, 30)
         Me.ChkVrInPoint.TabIndex = 3498
@@ -320,7 +322,7 @@ Partial Class FrmSelectVrSetup
         Me.ChkVrInChange.AutoSize = True
         Me.ChkVrInChange.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkVrInChange.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrInChange.Location = New System.Drawing.Point(12, 531)
+        Me.ChkVrInChange.Location = New System.Drawing.Point(12, 520)
         Me.ChkVrInChange.Name = "ChkVrInChange"
         Me.ChkVrInChange.Size = New System.Drawing.Size(297, 30)
         Me.ChkVrInChange.TabIndex = 3499
@@ -332,19 +334,43 @@ Partial Class FrmSelectVrSetup
         Me.ChkVrInUnitPrice.AutoSize = True
         Me.ChkVrInUnitPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkVrInUnitPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkVrInUnitPrice.Location = New System.Drawing.Point(12, 455)
+        Me.ChkVrInUnitPrice.Location = New System.Drawing.Point(12, 444)
         Me.ChkVrInUnitPrice.Name = "ChkVrInUnitPrice"
         Me.ChkVrInUnitPrice.Size = New System.Drawing.Size(289, 30)
         Me.ChkVrInUnitPrice.TabIndex = 3500
         Me.ChkVrInUnitPrice.Text = "ဘောက်ချာတွင် ဈေး (ကိုက် ဈေး) ဖြုတ်မည်။"
         Me.ChkVrInUnitPrice.UseVisualStyleBackColor = True
         '
+        'Label15
+        '
+        Me.Label15.AutoSize = True
+        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label15.Location = New System.Drawing.Point(7, 589)
+        Me.Label15.Name = "Label15"
+        Me.Label15.Size = New System.Drawing.Size(133, 26)
+        Me.Label15.TabIndex = 3502
+        Me.Label15.Text = "ဘောက်ချာ မှတ်ချက်"
+        '
+        'txtVSRmk
+        '
+        Me.txtVSRmk.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtVSRmk.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtVSRmk.ForeColor = System.Drawing.Color.Black
+        Me.txtVSRmk.Location = New System.Drawing.Point(7, 618)
+        Me.txtVSRmk.Multiline = True
+        Me.txtVSRmk.Name = "txtVSRmk"
+        Me.txtVSRmk.Size = New System.Drawing.Size(353, 45)
+        Me.txtVSRmk.TabIndex = 3501
+        '
         'FrmSelectVrSetup
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(367, 663)
+        Me.ClientSize = New System.Drawing.Size(367, 703)
+        Me.Controls.Add(Me.Label15)
+        Me.Controls.Add(Me.txtVSRmk)
         Me.Controls.Add(Me.ChkVrInUnitPrice)
         Me.Controls.Add(Me.ChkVrInChange)
         Me.Controls.Add(Me.ChkVrInPoint)
@@ -400,4 +426,6 @@ Partial Class FrmSelectVrSetup
     Friend WithEvents ChkVrInPoint As CheckBox
     Friend WithEvents ChkVrInChange As CheckBox
     Friend WithEvents ChkVrInUnitPrice As CheckBox
+    Friend WithEvents Label15 As Label
+    Friend WithEvents txtVSRmk As TextBox
 End Class

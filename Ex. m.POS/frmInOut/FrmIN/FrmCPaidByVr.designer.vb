@@ -46,10 +46,10 @@ Partial Class FrmCPaidByVr
         Me.txtCash = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.txtVr = New System.Windows.Forms.TextBox()
-        Me.uiBtnAdd = New System.Windows.Forms.Button()
+        Me.chkPrint = New System.Windows.Forms.CheckBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PicrEDate = New System.Windows.Forms.PictureBox()
-        Me.chkPrint = New System.Windows.Forms.CheckBox()
+        Me.uiBtnAdd = New System.Windows.Forms.Button()
         Me.UiGroupBox1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -87,7 +87,7 @@ Partial Class FrmCPaidByVr
         '
         Me.txtDName.Location = New System.Drawing.Point(1, 339)
         Me.txtDName.Name = "txtDName"
-        Me.txtDName.Size = New System.Drawing.Size(30, 28)
+        Me.txtDName.Size = New System.Drawing.Size(15, 28)
         Me.txtDName.TabIndex = 3481
         Me.txtDName.Visible = False
         '
@@ -95,7 +95,7 @@ Partial Class FrmCPaidByVr
         '
         Me.DmAID.Location = New System.Drawing.Point(69, 350)
         Me.DmAID.Name = "DmAID"
-        Me.DmAID.Size = New System.Drawing.Size(30, 28)
+        Me.DmAID.Size = New System.Drawing.Size(15, 28)
         Me.DmAID.TabIndex = 3480
         Me.DmAID.Visible = False
         '
@@ -103,7 +103,7 @@ Partial Class FrmCPaidByVr
         '
         Me.DAID.Location = New System.Drawing.Point(37, 345)
         Me.DAID.Name = "DAID"
-        Me.DAID.Size = New System.Drawing.Size(30, 28)
+        Me.DAID.Size = New System.Drawing.Size(15, 28)
         Me.DAID.TabIndex = 3479
         Me.DAID.Visible = False
         '
@@ -111,7 +111,7 @@ Partial Class FrmCPaidByVr
         '
         Me.txtPh.Location = New System.Drawing.Point(45, 362)
         Me.txtPh.Name = "txtPh"
-        Me.txtPh.Size = New System.Drawing.Size(30, 28)
+        Me.txtPh.Size = New System.Drawing.Size(15, 28)
         Me.txtPh.TabIndex = 3478
         Me.txtPh.Visible = False
         '
@@ -119,7 +119,7 @@ Partial Class FrmCPaidByVr
         '
         Me.txtAddress.Location = New System.Drawing.Point(47, 384)
         Me.txtAddress.Name = "txtAddress"
-        Me.txtAddress.Size = New System.Drawing.Size(30, 28)
+        Me.txtAddress.Size = New System.Drawing.Size(15, 28)
         Me.txtAddress.TabIndex = 3477
         Me.txtAddress.Visible = False
         '
@@ -127,7 +127,7 @@ Partial Class FrmCPaidByVr
         '
         Me.txtCName.Location = New System.Drawing.Point(9, 385)
         Me.txtCName.Name = "txtCName"
-        Me.txtCName.Size = New System.Drawing.Size(30, 28)
+        Me.txtCName.Size = New System.Drawing.Size(15, 28)
         Me.txtCName.TabIndex = 3476
         Me.txtCName.Visible = False
         '
@@ -135,7 +135,7 @@ Partial Class FrmCPaidByVr
         '
         Me.txtSDt.Location = New System.Drawing.Point(59, 328)
         Me.txtSDt.Name = "txtSDt"
-        Me.txtSDt.Size = New System.Drawing.Size(16, 28)
+        Me.txtSDt.Size = New System.Drawing.Size(8, 28)
         Me.txtSDt.TabIndex = 3476
         Me.txtSDt.Visible = False
         '
@@ -151,7 +151,7 @@ Partial Class FrmCPaidByVr
         Me.cboBankName.Location = New System.Drawing.Point(105, 158)
         Me.cboBankName.Name = "cboBankName"
         Me.cboBankName.Size = New System.Drawing.Size(226, 34)
-        Me.cboBankName.TabIndex = 3474
+        Me.cboBankName.TabIndex = 2
         '
         'lblBankName
         '
@@ -192,7 +192,7 @@ Partial Class FrmCPaidByVr
         '
         Me.CAID.Location = New System.Drawing.Point(6, 350)
         Me.CAID.Name = "CAID"
-        Me.CAID.Size = New System.Drawing.Size(30, 28)
+        Me.CAID.Size = New System.Drawing.Size(15, 28)
         Me.CAID.TabIndex = 3212
         Me.CAID.Visible = False
         '
@@ -310,25 +310,21 @@ Partial Class FrmCPaidByVr
         Me.txtVr.TabIndex = 3215
         Me.txtVr.Visible = False
         '
-        'uiBtnAdd
+        'chkPrint
         '
-        Me.uiBtnAdd.BackColor = System.Drawing.Color.White
-        Me.uiBtnAdd.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.uiBtnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.uiBtnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.uiBtnAdd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.uiBtnAdd.ForeColor = System.Drawing.Color.White
-        Me.uiBtnAdd.Location = New System.Drawing.Point(206, 290)
-        Me.uiBtnAdd.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
-        Me.uiBtnAdd.Name = "uiBtnAdd"
-        Me.uiBtnAdd.Size = New System.Drawing.Size(134, 35)
-        Me.uiBtnAdd.TabIndex = 3188
-        Me.uiBtnAdd.Text = "ငွေချေရန်"
-        Me.uiBtnAdd.UseVisualStyleBackColor = False
+        Me.chkPrint.AutoSize = True
+        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.chkPrint.Location = New System.Drawing.Point(8, 294)
+        Me.chkPrint.Name = "chkPrint"
+        Me.chkPrint.Size = New System.Drawing.Size(55, 30)
+        Me.chkPrint.TabIndex = 3482
+        Me.chkPrint.Text = "      "
+        Me.chkPrint.UseVisualStyleBackColor = True
         '
         'PictureBox1
         '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printsetting
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Location = New System.Drawing.Point(70, 293)
         Me.PictureBox1.Name = "PictureBox1"
@@ -346,23 +342,28 @@ Partial Class FrmCPaidByVr
         Me.PicrEDate.TabIndex = 3483
         Me.PicrEDate.TabStop = False
         '
-        'chkPrint
+        'uiBtnAdd
         '
-        Me.chkPrint.AutoSize = True
-        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkPrint.Location = New System.Drawing.Point(8, 302)
-        Me.chkPrint.Name = "chkPrint"
-        Me.chkPrint.Size = New System.Drawing.Size(15, 14)
-        Me.chkPrint.TabIndex = 3482
-        Me.chkPrint.UseVisualStyleBackColor = True
+        Me.uiBtnAdd.BackColor = System.Drawing.Color.White
+        Me.uiBtnAdd.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.uiBtnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.uiBtnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.uiBtnAdd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.uiBtnAdd.ForeColor = System.Drawing.Color.White
+        Me.uiBtnAdd.Location = New System.Drawing.Point(206, 290)
+        Me.uiBtnAdd.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
+        Me.uiBtnAdd.Name = "uiBtnAdd"
+        Me.uiBtnAdd.Size = New System.Drawing.Size(134, 35)
+        Me.uiBtnAdd.TabIndex = 4
+        Me.uiBtnAdd.Text = "ငွေချေရန်"
+        Me.uiBtnAdd.UseVisualStyleBackColor = False
         '
         'FrmCPaidByVr
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(346, 330)
+        Me.ClientSize = New System.Drawing.Size(346, 331)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.PicrEDate)
         Me.Controls.Add(Me.chkPrint)

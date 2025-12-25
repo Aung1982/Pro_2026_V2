@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.IO
+Imports System.Net
 Imports Newtonsoft.Json.Linq
 Public Class FrmCustomerInList
     Public isDeli As Boolean
@@ -69,6 +70,8 @@ Public Class FrmCustomerInList
             If cAID <> "" Then
                 FrmCustomerIn.CName = txtSCName.Text
                 FrmCustomerIn.CAID = cAID
+                FrmCustomerIn.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
+                FrmCustomerIn.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString
 
                 FrmCustomerInPaidByVouOnly.CName = txtSCName.Text
                 FrmCustomerInPaidByVouOnly.CAID = cAID
@@ -92,6 +95,8 @@ Public Class FrmCustomerInList
                     If cAID <> "" Then
                         FrmCustomerIn.CName = txtSCName.Text
                         FrmCustomerIn.CAID = cAID
+                        FrmCustomerIn.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
+                        FrmCustomerIn.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString
 
                         FrmCustomerInPaidByVouOnly.CName = txtSCName.Text
                         FrmCustomerInPaidByVouOnly.CAID = cAID
@@ -122,6 +127,8 @@ Public Class FrmCustomerInList
                 If cAID <> "" Then
                     FrmCustomerIn.CName = txtSCName.Text
                     FrmCustomerIn.CAID = cAID
+                    FrmCustomerIn.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
+                    FrmCustomerIn.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString
 
                     FrmCustomerInPaidByVouOnly.CName = txtSCName.Text
                     FrmCustomerInPaidByVouOnly.CAID = cAID
@@ -171,15 +178,6 @@ Public Class FrmCustomerInList
         Try
             With FrmAddCustomer
                 Dim CName_ As String = ""
-                'Dim ds As New DataSet
-                'Dim da As SqlDataAdapter
-                'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address,Town,limitAmt,Remark,OAmt,Division" &
-                '                        " From TblCProfile As S Where CName = N'" &
-                '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
-                'da.Fill(ds, "E")
-                'Dim dt As DataTable
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Customer/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & RegKey)
-
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
                 jsonObject("Cname") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
@@ -254,27 +252,7 @@ Public Class FrmCustomerInList
         End Try
 
     End Sub
-    '                    MsgBox(responseDictnew("message").ToString)
-    '                    Dim QQ As String = "(((Select  Sum(((D.Price - Discount) * D.Qty) - (RQty * (Price  - Discount))) As Amt" &
-    '                    " from TblSale As D where D.CID = S.AID and rKey = '" + RegKey + "' Group By D.CID) + S.OAmt) "
-    '                    QQ = QQ + " - (Select Sum(InAmt  + DisAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" +
-    'RegKey + "' Group By D1.CAID)) As Balance"
-    '                    Dim qry As String = "Select " + QQ + " from TblCProfile As S Where rKey = '" & RegKey
-    '                    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-    '                    Dim Amt_() As Double = GetString_to_Double2Val(qry)
-    '                    If Amt_(0) = 0 And Amt_(1) = 0 Then
-    '                        If CreateTBL("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-    '                            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
 
-    '                            CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-    '                            MsgBox("Complete!")
-    '                        End If
-    '                    Else
-    '                        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-    '                    End If
-
-
-    'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub

@@ -1,8 +1,9 @@
 ﻿Imports System.Data.SqlClient
+Imports System.Net
 Imports Newtonsoft.Json.Linq
 Public Class FrmSupplierOut
     Public SAID As Integer
-    Public CName As String
+    Public CName, CPh, CAddress As String
 
     'Private Sub loadMe()
     '    lblVr.Visible = False
@@ -16,6 +17,8 @@ Public Class FrmSupplierOut
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         SAID = 0
         CName = ""
+        CPh = ""
+        CAddress = ""
         FrmSupplierInList.ShowDialog()
         txtCName.Text = CName
         If SAID > 0 Then
@@ -99,6 +102,16 @@ Public Class FrmSupplierOut
         txtCName.Text = ""
         txtAmtIn.Text = ""
         txtAmtInC.Text = ""
+
+        CPh = ""
+        CAddress = ""
+        If Me.Text = "အကြွေးဆပ် (ငွေပမာဏဖြင့်)" Then
+            pnlPrinter.Visible = True
+        Else
+            pnlPrinter.Visible = False
+            chkPrint.Checked = False
+        End If
+
         Label12.Text = Std_Currency
         If Std_Currency <> "" Then
             lblAmtC.Text = "ပေးငွေ (" & Std_Currency & ")"
@@ -361,6 +374,7 @@ Public Class FrmSupplierOut
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmSupplierOut_DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
+                Print()
                 Dim t As String = GetDoType()
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
@@ -373,6 +387,8 @@ Public Class FrmSupplierOut
                 cboCashBank.SelectedIndex = 0
                 SAID = 0
                 CName = ""
+                CPh = ""
+                CAddress = ""
                 txtClrs()
 
                 loadToday()
@@ -455,35 +471,99 @@ Public Class FrmSupplierOut
 
         End Try
     End Sub
-    'Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
-    '    If SAID = 0 Then
-    '        MsgBox("Supplier အမည် ရွေးချယ်ပါ။")
-    '        Exit Sub
-    '    End If
-    '    FindByVr()
 
-    'End Sub
-    'Private Sub FindByVr()
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmSelectVrSetup.ShowDialog()
+    End Sub
 
-    '    'Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
-    '    'Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
+    Private Sub Print()
+        If chkPrint.Checked = True Then
+            AddToVrDGV()
 
-    '    'Dim qy As String = " Where S.rKey = '" & RegKey & "'"
-    '    'qy = qy & " and S.Store = N'" & LoginStore & "'"
+            Dim InKs As Double = ChangeNumber(txtAmtIn.Text)
+            Dim InC As Double = ChangeNumber(txtAmtInC.Text)
 
-    '    'Dim sq_l As String = " and S.SID = '" & SAID & "'"
+            Dim pAmtKs As Double = ChangeNumber(txtAmount.Text)
+            Dim pAmtC As Double = ChangeNumber(txtAmountC.Text)
 
-    '    'FrmSupplierOutPaidByVr.findString = qy & " and S.IDate BETWEEN '" & dte1 & "' AND '" & dte2 & "'" & sq_l
+            Dim Lbl_P() As String
+            ReDim Lbl_P(9)
+            Lbl_P(0) = Label6.Text
+            If InC > 0 Then
+                Lbl_P(1) = Label8.Text
+            Else
+                Lbl_P(1) = ""
+            End If
+            Lbl_P(2) = ""
+            Lbl_P(3) = ""
+            Lbl_P(4) = Label5.Text
+            If pAmtC > 0 Then
+                Lbl_P(5) = lblAmtC.Text
+            Else
+                Lbl_P(5) = ""
+            End If
 
+            Lbl_P(6) = ""
+            Lbl_P(7) = ""
+            Lbl_P(8) = ""
+            Lbl_P(9) = ""
 
-    '    FrmSupplierOutPaidByVr.sdte = txtSDate.Value.ToString("yyyy-MM-dd") ' dte2
-    '    FrmSupplierOutPaidByVr.edte = txtEDate.Value.ToString("yyyy-MM-dd") 'dte1
+            VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+            VouFooterList.Add(Tuple.Create(Label6.Text, Tpc(InKs), False))
+            If InC > 0 Then VouFooterList.Add(Tuple.Create(Label8.Text, Tpc(InC), False))
+            VouFooterList.Add(Tuple.Create(Label5.Text, Tpc(pAmtKs), False))
+            If pAmtC > 0 Then VouFooterList.Add(Tuple.Create(lblAmtC.Text, Tpc(pAmtC), False))
 
-    '    FrmSupplierOutPaidByVr.CID = SAID
-    '    FrmSupplierOutPaidByVr.findString = "Supplierout"
-    '    FrmSupplierOutPaidByVr.MeText = Me.Text
+            Dim Lbl_Dta() As String
+            ReDim Lbl_Dta(9)
+            Lbl_Dta(0) = Tpc(InKs)
+            If InC > 0 Then
+                Lbl_Dta(1) = Tpc(InC)
+            Else
+                Lbl_Dta(1) = ""
+            End If
+            Lbl_Dta(2) = ""
+            Lbl_Dta(3) = ""
+            Lbl_Dta(4) = Tpc(pAmtKs)
+            If pAmtC > 0 Then
+                Lbl_Dta(5) = Tpc(pAmtC)
+            Else
+                Lbl_Dta(5) = ""
+            End If
+            Lbl_Dta(6) = ""
+            Lbl_Dta(7) = ""
+            Lbl_Dta(8) = ""
+            Lbl_Dta(9) = ""
 
-    '    FrmSupplierOutPaidByVr.ShowDialog()
-    'End Sub
+            Dim V_lbl() As String
+            ReDim V_lbl(11)
+            V_lbl(0) = txtCName.Text
+            V_lbl(1) = CAddress ' txtAddress.Text
+            V_lbl(2) = CPh ' txtPh.Text
+            V_lbl(3) = "( - )" 'txtVr.Text
+            V_lbl(4) = LoginDate & ": " & TimeOfDay()
+            V_lbl(5) = LoginUser
+            V_lbl(6) = ""
+            V_lbl(7) = "0"
+            V_lbl(8) = ""
+            V_lbl(9) = ""
+            V_lbl(10) = ""
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "")
+        End If
+    End Sub
+    Private Sub AddToVrDGV()
+        Dim Amt As Double = ChangeNumber(txtAmount.Text)
+        Prt_Vr_DGV_2.Rows.Clear()
+        Prt_Vr_DGV_2.Rows.Add()
+        Dim rmk As String = ""
+        If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+        Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
+        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "အကြွေးဆပ်ငွေ၊ " & rmk
+        Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
+        Prt_Vr_DGV_2.Rows(0).Cells(3).Value = "" ' Tpc(.Cells(6).Value)
+        Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt) ' Tpc(.Cells(8).Value)
+        Prt_Vr_DGV_2.Rows(0).Cells(5).Value = ""
+        Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
+    End Sub
 End Class
 

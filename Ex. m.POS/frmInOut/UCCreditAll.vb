@@ -715,9 +715,14 @@ Public Class UCCreditAll
                     Dim R As DataRow = dt.NewRow
                     Dim r0 As Double = dt.Compute("SUM(Amt)", "")
                     Dim r2 As Double = dt.Compute("SUM(FrAmt)", "")
+                    Dim p1 As Double = dt.Compute("SUM(OAmt)", "")
+                    Dim p2 As Double = dt.Compute("SUM(FAmt)", "")
+
                     R("Address") = "Total"
                     R("Amt") = r0
                     R("FrAmt") = r2
+                    R("OAmt") = p1
+                    R("FAmt") = p2
                     dt.Rows.Add(R)
                     .DataSource = dt ' ds.Tables("E")
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True

@@ -25,8 +25,8 @@ Partial Class FrmBankLoneForPaid
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmBankLoneForPaid))
         Me.txtCgnItm = New System.Windows.Forms.TextBox()
         Me.txtCashAccount = New System.Windows.Forms.TextBox()
@@ -40,6 +40,11 @@ Partial Class FrmBankLoneForPaid
         Me.txtPayAmt = New System.Windows.Forms.TextBox()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.txtPaidAmt = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
@@ -53,11 +58,6 @@ Partial Class FrmBankLoneForPaid
         Me.Button4 = New System.Windows.Forms.Button()
         Me.txtAtoeAmt = New System.Windows.Forms.TextBox()
         Me.Label7 = New System.Windows.Forms.Label()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -175,7 +175,7 @@ Partial Class FrmBankLoneForPaid
         Me.txtPayAmt.Location = New System.Drawing.Point(136, 337)
         Me.txtPayAmt.Name = "txtPayAmt"
         Me.txtPayAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtPayAmt.TabIndex = 3629
+        Me.txtPayAmt.TabIndex = 4
         Me.txtPayAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label10
@@ -234,6 +234,42 @@ Partial Class FrmBankLoneForPaid
         Me.DgvRow.Size = New System.Drawing.Size(381, 241)
         Me.DgvRow.TabIndex = 3618
         '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "Date"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
+        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
+        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Width = 110
+        '
+        'Column2
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Column2.HeaderText = "BANK"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 110
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Type"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 60
+        '
         'Label6
         '
         Me.Label6.AutoSize = True
@@ -254,7 +290,7 @@ Partial Class FrmBankLoneForPaid
         Me.txtPaidAmt.Location = New System.Drawing.Point(136, 300)
         Me.txtPaidAmt.Name = "txtPaidAmt"
         Me.txtPaidAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtPaidAmt.TabIndex = 3627
+        Me.txtPaidAmt.TabIndex = 3
         Me.txtPaidAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label2
@@ -302,7 +338,7 @@ Partial Class FrmBankLoneForPaid
         Me.txtAmount.Location = New System.Drawing.Point(137, 263)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
-        Me.txtAmount.TabIndex = 3623
+        Me.txtAmount.TabIndex = 2
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label8
@@ -324,7 +360,7 @@ Partial Class FrmBankLoneForPaid
         Me.txtRemark.Location = New System.Drawing.Point(137, 227)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3620
+        Me.txtRemark.TabIndex = 1
         '
         'Label4
         '
@@ -359,7 +395,7 @@ Partial Class FrmBankLoneForPaid
         Me.Button4.Location = New System.Drawing.Point(253, 409)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3626
+        Me.Button4.TabIndex = 6
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -371,7 +407,7 @@ Partial Class FrmBankLoneForPaid
         Me.txtAtoeAmt.Location = New System.Drawing.Point(136, 373)
         Me.txtAtoeAmt.Name = "txtAtoeAmt"
         Me.txtAtoeAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtAtoeAmt.TabIndex = 3633
+        Me.txtAtoeAmt.TabIndex = 5
         Me.txtAtoeAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label7
@@ -384,42 +420,6 @@ Partial Class FrmBankLoneForPaid
         Me.Label7.Size = New System.Drawing.Size(121, 26)
         Me.Label7.TabIndex = 3634
         Me.Label7.Text = "ယခုပေးမည့် အတိုး"
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "Type"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Width = 60
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
-        '
-        'Column2
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Column2.HeaderText = "BANK"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 110
-        '
-        'DataGridViewTextBoxColumn15
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
-        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Width = 110
-        '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "Date"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
         '
         'FrmBankLoneForPaid
         '

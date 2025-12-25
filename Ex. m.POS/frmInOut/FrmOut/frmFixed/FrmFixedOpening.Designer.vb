@@ -141,7 +141,7 @@ Partial Class FrmFixedOpening
         Me.txtNetAmt.Location = New System.Drawing.Point(130, 253)
         Me.txtNetAmt.Name = "txtNetAmt"
         Me.txtNetAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtNetAmt.TabIndex = 3588
+        Me.txtNetAmt.TabIndex = 6
         Me.txtNetAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'GroupBox3
@@ -273,7 +273,7 @@ Partial Class FrmFixedOpening
         Me.pikEDate.Location = New System.Drawing.Point(131, 214)
         Me.pikEDate.Name = "pikEDate"
         Me.pikEDate.Size = New System.Drawing.Size(123, 33)
-        Me.pikEDate.TabIndex = 3582
+        Me.pikEDate.TabIndex = 4
         '
         'txtFixedMonth
         '
@@ -283,7 +283,7 @@ Partial Class FrmFixedOpening
         Me.txtFixedMonth.Location = New System.Drawing.Point(348, 215)
         Me.txtFixedMonth.Name = "txtFixedMonth"
         Me.txtFixedMonth.Size = New System.Drawing.Size(34, 33)
-        Me.txtFixedMonth.TabIndex = 3581
+        Me.txtFixedMonth.TabIndex = 5
         Me.txtFixedMonth.Text = "1"
         '
         'Button4
@@ -297,7 +297,7 @@ Partial Class FrmFixedOpening
         Me.Button4.Location = New System.Drawing.Point(248, 292)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3580
+        Me.Button4.TabIndex = 7
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -309,7 +309,7 @@ Partial Class FrmFixedOpening
         Me.txtAmount.Location = New System.Drawing.Point(131, 177)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
-        Me.txtAmount.TabIndex = 3577
+        Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label8
@@ -331,7 +331,7 @@ Partial Class FrmFixedOpening
         Me.txtRemark.Location = New System.Drawing.Point(131, 141)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3574
+        Me.txtRemark.TabIndex = 2
         '
         'Label4
         '
@@ -356,7 +356,7 @@ Partial Class FrmFixedOpening
         Me.cboAbout.Location = New System.Drawing.Point(131, 104)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(251, 34)
-        Me.cboAbout.TabIndex = 3573
+        Me.cboAbout.TabIndex = 1
         '
         'Label2
         '

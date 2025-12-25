@@ -162,7 +162,7 @@ Partial Class FrmBankHire
         Me.txtRemark.Location = New System.Drawing.Point(143, 255)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(240, 33)
-        Me.txtRemark.TabIndex = 3521
+        Me.txtRemark.TabIndex = 1
         '
         'DgvRow
         '
@@ -270,7 +270,7 @@ Partial Class FrmBankHire
         Me.txtAmount.Location = New System.Drawing.Point(143, 290)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(240, 33)
-        Me.txtAmount.TabIndex = 3524
+        Me.txtAmount.TabIndex = 2
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtCashAccount
@@ -357,7 +357,7 @@ Partial Class FrmBankHire
         Me.Button4.Location = New System.Drawing.Point(249, 329)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3529
+        Me.Button4.TabIndex = 3
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '

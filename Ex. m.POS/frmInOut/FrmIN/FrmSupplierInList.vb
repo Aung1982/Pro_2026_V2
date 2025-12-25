@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.IO
+Imports System.Net
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmSupplierInList
@@ -68,6 +69,8 @@ Public Class FrmSupplierInList
 
                 FrmSupplierOut.CName = txtSCName.Text
                 FrmSupplierOut.SAID = cAID
+                FrmSupplierOut.CPh = DGV_AllList.CurrentRow.Cells(1).Value
+                FrmSupplierOut.CAddress = DGV_AllList.CurrentRow.Cells(2).Value
 
                 FrmSupplierOutPaidConsign.CName = txtSCName.Text
                 FrmSupplierOutPaidConsign.SAID = cAID
@@ -172,14 +175,6 @@ Public Class FrmSupplierInList
         Try
             With frmSupplierSub
                 Dim CName_ As String = ""
-                'Dim ds As New DataSet
-                'Dim da As SqlDataAdapter
-                'da = New SqlDataAdapter("Select Top(1) AID,SName,PhNo,Address,Town,limitAmt,Remark,OAmt,FAmt,isConsign,Division From TblSProfile As S Where CName = N'" &
-                '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
-                'da.Fill(ds, "E")
-                'Dim dt As DataTable
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Edit_Profile_Supplier/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & RegKey)
-
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
                 jsonObject("CName") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
@@ -300,8 +295,6 @@ Public Class FrmSupplierInList
             'MsgBox("Invalid Edit!")
         End Try
     End Sub
-
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         frmSupplierSub.txtOYaAmt.Enabled = True
         frmSupplierSub.txtOYaAmtF.Enabled = True

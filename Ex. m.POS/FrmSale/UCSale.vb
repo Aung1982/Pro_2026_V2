@@ -1556,25 +1556,36 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Dim Lbl_P() As String
         ReDim Lbl_P(9)
         Lbl_P(0) = Vr_Footer_SubTotal 'Sub Total
-        Lbl_P(1) = Vr_Footer_Dis 'Discount
-        Lbl_P(2) = Vr_Footer_FOC  'Tax
-        Lbl_P(3) = Vr_Footer_Tax 'FOC
+        Lbl_P(1) = ""
+        Lbl_P(2) = ""
+        Lbl_P(3) = ""
         Lbl_P(4) = Vr_Footer_Total 'Total
-        Lbl_P(5) = Vr_Footer_Ca_Cash 'Cash
-        Lbl_P(6) = Vr_Footer_Change 'Change
+        Lbl_P(5) = ""
+        Lbl_P(6) = ""
         Lbl_P(7) = ""
         Lbl_P(8) = ""
         Lbl_P(9) = ""
 
         VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
         VouFooterList.Add(Tuple.Create(Vr_Footer_SubTotal, Tp(Sale_SubTotal_ + UCSale.Sale_Foc_), False))
-        If Sale_Dis_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(Sale_Dis_), False))
-        If Sale_Foc_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(Sale_Foc_), False))
-        If Sale_Tax_ <> "0" Then VouFooterList.Add(Tuple.Create(Vr_Footer_Tax, Tp(Sale_Tax_), False))
-        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(Sale_NetTotal_), False))
+        If Sale_Dis_ > 0 Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Dis, Tp(Sale_Dis_), False))
+            Lbl_P(1) = Vr_Footer_Dis 'Discount
+        End If
+        If Sale_Foc_ > 0 Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_FOC, Tp(Sale_Foc_), False))
+            Lbl_P(2) = Vr_Footer_FOC  'Tax
+        End If
+        If Sale_Tax_ > 0 Then
+            VouFooterList.Add(Tuple.Create(Vr_Footer_Tax, Tp(Sale_Tax_), False))
+            Lbl_P(3) = Vr_Footer_Tax 'FOC
+        End If
+        VouFooterList.Add(Tuple.Create(Vr_Footer_Total, Tp(Sale_NetTotal_), True))
         If x_VrInChange = True Then
             VouFooterList.Add(Tuple.Create(Vr_Footer_Ca_Cash, Cash, False))
             VouFooterList.Add(Tuple.Create(Vr_Footer_Change, vChange, False))
+            Lbl_P(5) = Vr_Footer_Ca_Cash 'Cash
+            Lbl_P(6) = Vr_Footer_Change 'Change
         End If
 
         Dim Lbl_Dta() As String
@@ -2570,8 +2581,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             If CompleteStd = True Then
                 If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
                 If Prt = True Then
-                    AddToVrDGV()
-                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
+                    AddToVrDGV() 'If dt.Rows(0).Item("L_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
+                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0)) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
                 End If
                 Me.Cursor = Cursors.Arrow
                 MsgBox("Sale Complete!")

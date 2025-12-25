@@ -146,18 +146,15 @@ Public Class FrmCPaidByVr
     Private Sub AddToVrDGV()
         Dim Amt As Double = ChangeNumber(txtCash.Text)
         Prt_Vr_DGV_2.Rows.Clear()
-        'For j = 0 To SDgv.RowCount - 1
-        '    With SDgv.Rows(j)
+
+        Dim rmk As String = ""
+        If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
         Prt_Vr_DGV_2.Rows.Add()
         Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
-        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = Me.Text ' "Customer မှ ဘောက်ချာလိုက် အကြွေးဆပ်" '.Cells(2).Value
+        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "အကြွေးရငွေ၊ " & rmk
         Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
         Prt_Vr_DGV_2.Rows(0).Cells(3).Value = "" ' Tpc(.Cells(6).Value)
-        'If DoDisEnter = True Then
-        '    Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tpc(.Cells(10).Value * .Cells(6).Value)
-        'Else
-        Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt) ' Tpc(.Cells(8).Value)
-        'End If
+        Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt)
         Prt_Vr_DGV_2.Rows(0).Cells(5).Value = "" 'Tpc(.Cells(6).Value)
         Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
         '    End With

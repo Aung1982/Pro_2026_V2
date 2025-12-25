@@ -42,6 +42,12 @@ Partial Class FrmFixedAssets
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtOBalance = New System.Windows.Forms.TextBox()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.pikEDate = New System.Windows.Forms.DateTimePicker()
         Me.txtFixedMonth = New System.Windows.Forms.TextBox()
@@ -61,12 +67,6 @@ Partial Class FrmFixedAssets
         Me.ChkIsConsign = New System.Windows.Forms.CheckBox()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Label11 = New System.Windows.Forms.Label()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1.SuspendLayout()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox3.SuspendLayout()
@@ -95,7 +95,7 @@ Partial Class FrmFixedAssets
         Me.txtRemark.Location = New System.Drawing.Point(133, 276)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3551
+        Me.txtRemark.TabIndex = 2
         '
         'Label4
         '
@@ -120,7 +120,7 @@ Partial Class FrmFixedAssets
         Me.cboAbout.Location = New System.Drawing.Point(133, 239)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(251, 34)
-        Me.cboAbout.TabIndex = 3550
+        Me.cboAbout.TabIndex = 1
         '
         'Label2
         '
@@ -274,6 +274,49 @@ Partial Class FrmFixedAssets
         Me.DgvRow.Size = New System.Drawing.Size(374, 156)
         Me.DgvRow.TabIndex = 3556
         '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "အကြောင်းအရာ"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
+        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
+        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Visible = False
+        Me.DataGridViewTextBoxColumn15.Width = 110
+        '
+        'Column2
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Column2.HeaderText = "ကျသင့်ငွေ"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 110
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "SY_AID_Fixed"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Visible = False
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "Column4"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Visible = False
+        '
         'txtAmount
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
@@ -282,7 +325,7 @@ Partial Class FrmFixedAssets
         Me.txtAmount.Location = New System.Drawing.Point(133, 312)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
-        Me.txtAmount.TabIndex = 3554
+        Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'pikEDate
@@ -292,7 +335,7 @@ Partial Class FrmFixedAssets
         Me.pikEDate.Location = New System.Drawing.Point(133, 349)
         Me.pikEDate.Name = "pikEDate"
         Me.pikEDate.Size = New System.Drawing.Size(123, 33)
-        Me.pikEDate.TabIndex = 3562
+        Me.pikEDate.TabIndex = 4
         '
         'txtFixedMonth
         '
@@ -302,7 +345,7 @@ Partial Class FrmFixedAssets
         Me.txtFixedMonth.Location = New System.Drawing.Point(349, 348)
         Me.txtFixedMonth.Name = "txtFixedMonth"
         Me.txtFixedMonth.Size = New System.Drawing.Size(34, 33)
-        Me.txtFixedMonth.TabIndex = 3560
+        Me.txtFixedMonth.TabIndex = 5
         Me.txtFixedMonth.Text = "1"
         '
         'Label6
@@ -347,7 +390,7 @@ Partial Class FrmFixedAssets
         Me.txtSaYanAmt.Location = New System.Drawing.Point(133, 385)
         Me.txtSaYanAmt.Name = "txtSaYanAmt"
         Me.txtSaYanAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtSaYanAmt.TabIndex = 3566
+        Me.txtSaYanAmt.TabIndex = 6
         Me.txtSaYanAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LinkLabel1
@@ -383,7 +426,7 @@ Partial Class FrmFixedAssets
         Me.txtNetAmt.Location = New System.Drawing.Point(133, 421)
         Me.txtNetAmt.Name = "txtNetAmt"
         Me.txtNetAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtNetAmt.TabIndex = 3569
+        Me.txtNetAmt.TabIndex = 7
         Me.txtNetAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'GroupBox2
@@ -464,7 +507,7 @@ Partial Class FrmFixedAssets
         Me.ChkIsConsign.Location = New System.Drawing.Point(135, 459)
         Me.ChkIsConsign.Name = "ChkIsConsign"
         Me.ChkIsConsign.Size = New System.Drawing.Size(73, 26)
-        Me.ChkIsConsign.TabIndex = 3592
+        Me.ChkIsConsign.TabIndex = 8
         Me.ChkIsConsign.Text = "အရစ်ကျ"
         Me.ChkIsConsign.UseVisualStyleBackColor = True
         '
@@ -479,7 +522,7 @@ Partial Class FrmFixedAssets
         Me.Button4.Location = New System.Drawing.Point(249, 461)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3558
+        Me.Button4.TabIndex = 9
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -493,49 +536,6 @@ Partial Class FrmFixedAssets
         Me.Label11.Size = New System.Drawing.Size(311, 52)
         Me.Label11.TabIndex = 3593
         Me.Label11.Text = "Down Payment ပေးချေလိုလျင် - ပုံသေပိုင်အရစ်ကျ" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ပေးချေရန် နေရာမှ ပေးချေရမည်။"
-        '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "အကြောင်းအရာ"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        '
-        'DataGridViewTextBoxColumn15
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn15.HeaderText = "CASH"
-        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Visible = False
-        Me.DataGridViewTextBoxColumn15.Width = 110
-        '
-        'Column2
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Column2.HeaderText = "ကျသင့်ငွေ"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 110
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "SY_AID_Fixed"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Visible = False
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "Column4"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
         '
         'FrmFixedAssets
         '

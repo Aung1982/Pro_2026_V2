@@ -84,7 +84,7 @@ Partial Class frmPrepaidExpensesOpening
         Me.txtRemark.Location = New System.Drawing.Point(136, 148)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
-        Me.txtRemark.TabIndex = 3594
+        Me.txtRemark.TabIndex = 2
         '
         'Label4
         '
@@ -108,7 +108,7 @@ Partial Class frmPrepaidExpensesOpening
         Me.cboAbout.Location = New System.Drawing.Point(136, 111)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(251, 34)
-        Me.cboAbout.TabIndex = 3593
+        Me.cboAbout.TabIndex = 1
         '
         'Label2
         '
@@ -209,7 +209,7 @@ Partial Class frmPrepaidExpensesOpening
         Me.txtNetAmt.Location = New System.Drawing.Point(136, 184)
         Me.txtNetAmt.Name = "txtNetAmt"
         Me.txtNetAmt.Size = New System.Drawing.Size(251, 33)
-        Me.txtNetAmt.TabIndex = 3605
+        Me.txtNetAmt.TabIndex = 3
         Me.txtNetAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'GroupBox3
@@ -305,7 +305,7 @@ Partial Class frmPrepaidExpensesOpening
         Me.Button4.Location = New System.Drawing.Point(253, 223)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
-        Me.Button4.TabIndex = 3599
+        Me.Button4.TabIndex = 4
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
         '

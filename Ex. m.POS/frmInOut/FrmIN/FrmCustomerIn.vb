@@ -2,7 +2,8 @@
 
 Public Class FrmCustomerIn
     Public CAID As Integer
-    Public CName As String
+    Public CName, CPh, CAddress As String
+
     'Private Sub loadMe()
     '    lblVr.Visible = False
     '    btnSave.Visible = True
@@ -23,6 +24,8 @@ Public Class FrmCustomerIn
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         CAID = 0
         CName = ""
+        CPh = ""
+        CAddress = ""
         Dim abt As String = Me.Text
         If abt = "" Then
             MsgBox("အကြောင်းအရာ ရွေးချယ်ပါ။")
@@ -32,7 +35,7 @@ Public Class FrmCustomerIn
             '    FrmCustomerInList.lblTile.Text = "Deli အမည်ရွေးချယ်ရန်"
             'Else
             FrmCustomerInList.isDeli = False
-                FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
+            FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
             'End If
             FrmCustomerInList.ShowDialog()
             txtCName.Text = CName
@@ -98,12 +101,18 @@ Public Class FrmCustomerIn
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
-
         CAID = 0
         CName = ""
         txtCName.Text = ""
         txtAmtIn.Text = ""
-
+        CPh = ""
+        CAddress = ""
+        If Me.Text = "အကြွေးရငွေ (ငွေပမာဏဖြင့်)" Then
+            pnlPrinter.Visible = True
+        Else
+            pnlPrinter.Visible = False
+            chkPrint.Checked = False
+        End If
         txtCashAccount.Text = LoginCashAccount
         'loadMe()
         Dim jsonObject As New JObject()
@@ -168,18 +177,6 @@ Public Class FrmCustomerIn
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
-                'Dim dAmt As Double = cash
-                'Dim cb As String = "CASH"
-                'If bank > 0 Then
-                '    cb = "BANK"
-                '    dAmt = bank
-                'End If
-                'Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-                'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
-                'If CreateTBL(d) Then
-                '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
-                '    MsgBox("Delete complete!")
-                'End If
             End If
         Catch ex As Exception
 
@@ -240,7 +237,6 @@ Public Class FrmCustomerIn
     End Sub
     Private Sub loadToday()
         Try
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
@@ -300,24 +296,7 @@ Public Class FrmCustomerIn
             txtOBalance.Text = "0"
         End If
     End Sub
-    'Private Sub LoadAmount()
-    '    If cboCashBank.Text <> "" Then
-    '        'ဒီနေရာပြင်ရန်
-    '        'sp_getCashAccountCashBankAmount()
-    '        '            Dim Opmz As String = "SELECT    CASE  WHEN ISNULL(Acc.isBank, 0) = 1 THEN Bal.InAmt_B - Bal.OutAmt_B    ELSE Bal.InAmt - Bal.OutAmt END AS blc
-    '        'FROM (SELECT SUM(InAmt_B) AS InAmt_B,SUM(OutAmt_B) AS OutAmt_B,SUM(InAmt)  AS InAmt,SUM(OutAmt)  AS OutAmt   FROM TblBalance  WHERE rKey = '" & RegKey & "' 
-    '        '      AND CashAccount = N'" & txtCashAccount.Text & "'   AND bankName = N'" & cboCashBank.Text & "') Bal CROSS APPLY (SELECT TOP (1) isBank FROM TblCA_Account
-    '        '    WHERE rKey = '" & RegKey & "' AND Account = N'" & cboCashBank.Text & "' AND CA_AID = (SELECT AID  FROM TblCashAccount  WHERE rKey = '" & RegKey & "' 
-    '        '              AND CashAccount = N'" & txtCashAccount.Text & "'  AND Store = N'" & LoginStore & "')) Acc;"
-    '        Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
-    '                                    Where r.Field(Of String)("Account") = cboCashBank.Text
-    '                                    Select r.Field(Of Double)("Amt")).FirstOrDefault()
-    '        'Dim getBalance As Double = CashAccount_Table.Select(" Account = '" & cboCashBank.Text & "'") ' GetString_to_Double(Opmz)
-    '        txtOBalance.Text = Tp(getBalance)
-    '    Else
-    '        txtOBalance.Text = "0"
-    '    End If
-    'End Sub
+
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnSave.Click
         DoAction()
     End Sub
@@ -349,9 +328,6 @@ Public Class FrmCustomerIn
         End If
         Dim abt As String = UnUsedRemove(cboAboutTitle.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
-
-        'Dim CustOrDli As String = "CAID"
-        'If Me.Text = "Deli COD ရငွေ" Then CustOrDli = "DliAID"
         Dim Disc As Double = ChangeNumber(txtDiscount.Text)
 
         Me.Cursor = Cursors.WaitCursor
@@ -373,7 +349,7 @@ Public Class FrmCustomerIn
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-
+                Print()
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -385,6 +361,8 @@ Public Class FrmCustomerIn
                 cboCashBank.SelectedIndex = 0
                 CAID = 0
                 CName = ""
+                CPh = ""
+                CAddress = ""
                 txtClrs()
                 loadToday()
             End If
@@ -469,31 +447,77 @@ Public Class FrmCustomerIn
         End Try
     End Sub
 
-    'Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
-    '    If CAID = 0 Then
-    '        MsgBox(lblgpName.Text & " အမည် ရွေးချယ်ပါ။")
-    '        Exit Sub
-    '    End If
-    '    FindByVr()
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmSelectVrSetup.ShowDialog()
+    End Sub
 
-    'End Sub
-    'Private Sub FindByVr()
-    '    Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
-    '    Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
-    '    Dim isdli As Boolean = False
-    '    If Me.Text = "Deli COD ရငွေ" Then
-    '        isdli = True
+    Private Sub Print()
+        If chkPrint.Checked = True Then
+            AddToVrDGV()
+            Dim Lbl_P() As String
+            ReDim Lbl_P(9)
+            Lbl_P(0) = Label6.Text
+            Lbl_P(1) = "ပေးငွေ"
+            Lbl_P(2) = ""
+            Lbl_P(3) = ""
+            Lbl_P(4) = "လျော့ငွေ"
+            Lbl_P(5) = ""
+            Lbl_P(6) = ""
+            Lbl_P(7) = ""
+            Lbl_P(8) = ""
+            Lbl_P(9) = ""
+            Dim tAmt As Double = ChangeNumber(txtAmtIn.Text)
+            Dim pAmt As Double = ChangeNumber(txtAmount.Text)
+            Dim RAmt As Double = ChangeNumber(txtDiscount.Text)
 
-    '    End If
-    '    FrmCustomerInPaidByVr.sdte = dte2
-    '    FrmCustomerInPaidByVr.edte = dte1
+            VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+            VouFooterList.Add(Tuple.Create(Label6.Text, Tpc(tAmt), False))
+            VouFooterList.Add(Tuple.Create("ပေးငွေ", Tpc(pAmt), False))
+            VouFooterList.Add(Tuple.Create("လျော့ငွေ", Tpc(RAmt), False))
 
-    '    FrmCustomerInPaidByVr.CID = CAID
-    '    FrmCustomerInPaidByVr.findString = "CustomerIn"
-    '    FrmCustomerInPaidByVr.MeText = Me.Text
-    '    FrmCustomerInPaidByVr.findString_Deli = isdli
-    '    FrmCustomerInPaidByVr.ShowDialog()
-    '    loadToday()
-    'End Sub
+            Dim Lbl_Dta() As String
+            ReDim Lbl_Dta(9)
+            Lbl_Dta(0) = Tpc(tAmt)
+            Lbl_Dta(1) = Tpc(pAmt)
+            Lbl_Dta(2) = ""
+            Lbl_Dta(3) = ""
+            Lbl_Dta(4) = Tpc(RAmt)
+            Lbl_Dta(5) = ""
+            Lbl_Dta(6) = ""
+            Lbl_Dta(7) = ""
+            Lbl_Dta(8) = ""
+            Lbl_Dta(9) = ""
+
+            Dim V_lbl() As String
+            ReDim V_lbl(11)
+            V_lbl(0) = txtCName.Text
+            V_lbl(1) = CAddress ' txtAddress.Text
+            V_lbl(2) = CPh ' txtPh.Text
+            V_lbl(3) = "( - )" 'txtVr.Text
+            V_lbl(4) = LoginDate & ": " & TimeOfDay()
+            V_lbl(5) = LoginUser
+            V_lbl(6) = ""
+            V_lbl(7) = "0"
+            V_lbl(8) = ""
+            V_lbl(9) = ""
+            V_lbl(10) = ""
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "")
+        End If
+    End Sub
+    Private Sub AddToVrDGV()
+        Dim Amt As Double = ChangeNumber(txtAmount.Text)
+        Dim Dis As Double = ChangeNumber(txtDiscount.Text)
+        Prt_Vr_DGV_2.Rows.Clear()
+        Prt_Vr_DGV_2.Rows.Add()
+        Dim rmk As String = ""
+        If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+        Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
+        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "အကြွေးရငွေ၊ " & rmk
+        Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
+        Prt_Vr_DGV_2.Rows(0).Cells(3).Value = "" ' Tpc(.Cells(6).Value)
+        Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt) ' Tpc(.Cells(8).Value)
+        Prt_Vr_DGV_2.Rows(0).Cells(5).Value = Tpc(Dis)
+        Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
+    End Sub
 
 End Class
