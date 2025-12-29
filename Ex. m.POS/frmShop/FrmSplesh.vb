@@ -315,6 +315,12 @@ Public Class FrmSplesh
                     Dim d As String = "Insert Into TblConfig (Title,Valx) values ('x_A5LeftMergin','0');"
                     CreateTBL_Off(d)
                 End If
+
+                Dim strA4 As String = GetID_to_String_off("Select Title From TblConfig Where Title = 'x_A4RightMergin' LIMIT 1")
+                If strA4 = "" Then
+                    Dim d As String = "Insert Into TblConfig (Title,Valx) values ('x_A4RightMergin','40');"
+                    CreateTBL_Off(d)
+                End If
             Catch ex As Exception
 
             End Try

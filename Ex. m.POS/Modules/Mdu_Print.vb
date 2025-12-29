@@ -227,7 +227,7 @@ Module Mdu_Print
         Next
         Prt_Vr_DGV_2 = TDGV
     End Sub
-    Public Sub Global_Print(ByVal Ar_lbl() As String, ByVal Ar_Dta() As String, ByVal Ar_Vr() As String, ByVal Prv_ As Boolean, ByVal P_Name As String, ByVal P_Size As String, ByVal Cur_Name As String) ', ByVal pType As String)
+    Public Sub Global_Print(ByVal Ar_lbl() As String, ByVal Ar_Dta() As String, ByVal Ar_Vr() As String, ByVal Prv_ As Boolean, ByVal P_Name As String, ByVal P_Size As String, ByVal Cur_Name As String, ByVal isVou As Boolean) ', ByVal pType As String)
         P_lbl_1 = Ar_lbl(0)
         P_lbl_2 = Ar_lbl(1)
         P_lbl_3 = Ar_lbl(2)
@@ -278,7 +278,7 @@ Module Mdu_Print
         'VouFooterList.Add(Tuple.Create(P_lbl_7, P_Dta_7, False))
         'Prt_Vr_DGV_2.Rows.Clear()
         If Prt_Vr_DGV_2.RowCount > 1 Then
-            ToPrintBouchar(Prv_, P_Name, P_Size)
+            ToPrintBouchar(Prv_, P_Name, P_Size, isVou)
             'PrintTest(Prv_, P_Name, P_Size)
         End If
     End Sub
@@ -314,7 +314,7 @@ Module Mdu_Print
             End If
         Next
     End Sub
-    Private Sub ToPrintBouchar(ByVal Prw As Boolean, ByVal PName As String, ByVal PSize As String) ', ByVal vType As String)
+    Private Sub ToPrintBouchar(ByVal Prw As Boolean, ByVal PName As String, ByVal PSize As String, ByVal isVou_ As Boolean) ', ByVal vType As String)
         Try
             Dim rowOrg As Integer = Prt_Vr_DGV_2.RowCount - 1
             Select Case PSize
@@ -325,7 +325,11 @@ Module Mdu_Print
                     If x_VrInUnitPrice = 0 Then df_wdh += 70
                     If x_VrInDis = 0 Then df_wdh += 70
                     PrClPrint(df_wdh, Ft10)
-                    AddHandler pdoc.PrintPage, AddressOf PrintPage_A4
+                    If isVou_ Then
+                        AddHandler pdoc.PrintPage, AddressOf PrintPage_A4
+                    Else
+                        AddHandler pdoc.PrintPage, AddressOf PrintPage_A4_CreditPaid
+                    End If
                     Dim a As New System.Drawing.Printing.PaperSize("A4 (210 x 148 mm)", 827, 1169)
                     a.Width = 827
                     a.Height = 1169
@@ -355,8 +359,12 @@ Module Mdu_Print
                     If x_VrInUnitPrice = 0 Then df_wdh += 70
                     If x_VrInDis = 0 Then df_wdh += 70
                     PrClPrint(df_wdh, Ft10)
+                    If isVou_ Then
+                        AddHandler pdoc.PrintPage, AddressOf PrintPage_A5
+                    Else
+                        AddHandler pdoc.PrintPage, AddressOf PrintPage_A5_CreditPaid
+                    End If
 
-                    AddHandler pdoc.PrintPage, AddressOf PrintPage_A5
                     Dim a As New System.Drawing.Printing.PaperSize("A5 (210 x 148 mm)", 584, 827)
                     a.Width = 827
                     a.Height = 827
@@ -1257,248 +1265,6 @@ A:      Dim strNew As String = ""
     End Function
 
 #Region "A5 Print Test"
-    Private Sub PrintPage_A5_(sender As Object, e As PrintPageEventArgs)
-        Dim vrType As Integer = 1
-        If x_VrInUnitPrice = 1 And x_VrInDis = 1 Then 'Show All
-            vrType = 1
-        ElseIf x_VrInUnitPrice = 1 And x_VrInDis = 0 Then  'Hide Dis
-            vrType = 2
-        ElseIf x_VrInUnitPrice = 0 And x_VrInDis = 0 Then  'Both Hide
-            vrType = 3
-        ElseIf x_VrInUnitPrice = 0 And x_VrInDis = 1 Then 'Hide Unit Price
-            vrType = 4
-        End If
-
-        Dim g As Graphics = e.Graphics
-        g.PageUnit = GraphicsUnit.Display  ' Default pixel unit
-        g.SmoothingMode = Drawing2D.SmoothingMode.HighQuality
-        g.TextRenderingHint = Drawing.Text.TextRenderingHint.ClearTypeGridFit
-
-        Dim pageWidth As Integer = 580
-        Dim pageHeight As Integer = 785
-        Dim bottomSafe As Integer = 20
-        '---------------- HEADER ----------------
-
-        Dim Xx As Integer = 96 + x_A5LeftMergin
-        Dim Hildr As Integer = 96 + (x_A5LeftMergin)
-        If x_A5Middle = 0 Then
-            Hildr = -55 + (x_A5LeftMergin)
-            Xx = -20 + x_A5LeftMergin
-        End If
-
-        If A5img_vrStd = True Then
-            Dim iWith As Integer = A5img_vr.Width '760
-            Dim iHeight As Integer = A5img_vr.Height ' 143
-            Dim DWidth As Integer = 0
-            Dim DHeight As Integer = 0
-            If iWith < 535 Then
-                DWidth = A5img_vr.Width
-            Else
-                DWidth = 535
-            End If
-            If iHeight < 150 Then
-                DHeight = A5img_vr.Height
-            Else
-                DHeight = 150
-            End If
-            e.Graphics.DrawImage(A5img_vr, 30 + Xx, 10, DWidth, DHeight)
-        Else
-            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 155, 565 + Xx, 155)
-            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 156, 565 + Xx, 156)
-
-            MeasureStringWidthCentA5(e, x_SName & Fr_Ft, 580 + 51 + 260 + Hildr, 45, Ft16b)
-            MeasureStringWidthCentA5(e, x_SType & Fr_Ft, 580 + 51 + 260 + Hildr, 80, Ft12b)
-            MeasureStringWidthCentA5(e, x_SAddress & Fr_Ft, 580 + 51 + 260 + Hildr, 105, Ft10b)
-            MeasureStringWidthCentA5(e, x_SPhNo & Fr_Ft, 580 + 51 + 260 + Hildr, 130, Ft9b)
-        End If
-
-        e.Graphics.DrawString(Vr_Banner_Name, Ft9, Brushes.Black, 30 + Xx, 170)
-        e.Graphics.DrawString(Vr_Banner_Vr, Ft9, Brushes.Black, 365 + Xx, 168)
-
-        e.Graphics.DrawString(V_DTime, Ft9, Brushes.Black, 430 + Xx, 192 + 5)
-        e.Graphics.DrawString(Vr_Banner_Addr, Ft9, Brushes.Black, 30 + Xx, 200)
-        e.Graphics.DrawString(Vr_Banner_Date, Ft9, Brushes.Black, 365 + Xx, 200)
-
-        e.Graphics.DrawString(C_Name & Fr_Ft, Ft9, Brushes.Black, 75 + Xx, 167)
-        e.Graphics.DrawString(C_Address & Fr_Ft, Ft9, Brushes.Black, 75 + Xx, 197)
-        e.Graphics.DrawString(V_VrNo, Ft9, Brushes.Black, 430 + Xx, 167)
-
-        e.Graphics.DrawString("Ph.", Ft9, Brushes.Black, 200 + Xx, 170)
-        e.Graphics.DrawLine(Pens.LightGray, 220 + Xx, 185, 355 + Xx, 185)
-        e.Graphics.DrawString(C_Ph & Fr_Ft, Ft9, Brushes.Black, 220 + Xx, 167)
-
-        e.Graphics.DrawLine(Pens.LightGray, 75 + Xx, 185, 190 + Xx, 185)
-        e.Graphics.DrawLine(Pens.LightGray, 430 + Xx, 185, 565 + Xx, 185)
-
-        e.Graphics.DrawLine(Pens.LightGray, 75 + Xx, 210 + 5, 355 + Xx, 215)
-        e.Graphics.DrawLine(Pens.LightGray, 430 + Xx, 210 + 5, 565 + Xx, 215)
-        e.Graphics.FillRectangle(Brushes.LightGray, 30 + Xx, 225 + 1, (535), 50 - 2)
-        e.Graphics.DrawString(vr_Title_No, Ft10b, Brushes.Black, 35 + Xx, 235)
-        e.Graphics.DrawString(Vr_Title_Description, Ft10b, Brushes.Black, 128 + Xx, 235)
-
-        If vrType = 1 Then
-            e.Graphics.DrawString(Vr_Title_Qty_A5, Ft10b, Brushes.Black, 290 + Xx, 235) 'ဈေး
-            e.Graphics.DrawString(Vr_Title_Price, Ft10b, Brushes.Black, 353 + Xx, 235)
-            e.Graphics.DrawString(Vr_Title_Dis_A4A5, Ft10b, Brushes.Black, 418 + Xx, 235) 'လျော့ငွေ
-            e.Graphics.DrawString(Vr_Titlte_Total, Ft10b, Brushes.Black, 501 + Xx, 235)
-        ElseIf vrType = 2 Then
-            e.Graphics.DrawString(Vr_Title_Qty_A5, Ft10b, Brushes.Black, 353 + Xx, 235) 'ဈေး
-            e.Graphics.DrawString(Vr_Title_Price, Ft10b, Brushes.Black, 418 + Xx, 235)
-            e.Graphics.DrawString(Vr_Titlte_Total, Ft10b, Brushes.Black, 501 + Xx, 235)
-        ElseIf vrType = 3 Then
-            e.Graphics.DrawString(Vr_Title_Price, Ft10b, Brushes.Black, 418 + Xx, 235)
-            e.Graphics.DrawString(Vr_Titlte_Total, Ft10b, Brushes.Black, 501 + Xx, 235)
-        ElseIf vrType = 4 Then
-            e.Graphics.DrawString(Vr_Title_Price, Ft10b, Brushes.Black, 353 + Xx, 235) 'ဈေး
-            e.Graphics.DrawString(Vr_Title_Dis_A4A5, Ft10b, Brushes.Black, 418 + Xx, 235)
-            e.Graphics.DrawString(Vr_Titlte_Total, Ft10b, Brushes.Black, 501 + Xx, 235)
-        End If
-
-        e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 565 + Xx, 225)
-        e.Graphics.DrawLine(Pens.Black, 30 + Xx, 275, 565 + Xx, 275)
-
-        '---------------- TABLE HEADER ----------------
-        Dim y As Integer = 275
-        Dim UsingHight As Integer = 0
-        '---------------- ITEMS ----------------
-        Dim i As Integer = CurrentRow
-        Dim rowHeight As Integer = 25
-        Dim availableHeight As Integer = pageHeight - y
-
-        While i < Prt_Vr_DGV.RowCount - 1
-            If UsingHight + 25 > availableHeight Then
-                e.HasMorePages = True
-                CurrentRow = i
-                e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, y)
-                e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, y)
-
-                If vrType = 1 Then
-                    e.Graphics.DrawLine(Pens.Black, 270 + Xx, 225, 270 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-                ElseIf vrType = 2 Then
-                    e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-                ElseIf vrType = 3 Then
-                    e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-                ElseIf vrType = 4 Then
-                    e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-                    e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-                End If
-                e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, y)
-                e.Graphics.DrawLine(Pens.Black, 30 + Xx, y, 565 + Xx, y)
-                g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 270 + Xx, y + 5)
-                pageNo += 1
-                Return
-            End If
-
-            Dim prc, tot, dis, uprice, s4 As String
-            prc = Prt_Vr_DGV.Rows(i).Cells(3).Value
-            tot = Prt_Vr_DGV.Rows(i).Cells(4).Value
-            dis = Prt_Vr_DGV.Rows(i).Cells(5).Value
-            uprice = Prt_Vr_DGV.Rows(i).Cells(7).Value
-            s4 = Prt_Vr_DGV.Rows(i).Cells(6).Value
-            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(0).Value, Ft10, Brushes.Black, 35 + Xx, y)
-            If Prt_Vr_DGV.Rows(i).Cells(2).Value.ToString = "" Then
-                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft10, Brushes.Black, 70 + Xx, y)
-            Else
-                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft10b, Brushes.Black, 70 + Xx, y)
-            End If
-
-            If vrType = 1 Then 'Show All
-                e.Graphics.DrawString(uprice & Fr_Ft, Ft10, Brushes.Black, 272 + Xx, y)
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (410 - GetSize(e, prc, Ft10)) + Xx, y)
-                e.Graphics.DrawString(dis, Ft10, Brushes.Black, (480 - GetSize(e, dis, Ft10)) + Xx, y)
-            ElseIf vrType = 2 Then 'Hide Dis
-                e.Graphics.DrawString(uprice & Fr_Ft, Ft10, Brushes.Black, 342 + Xx, y)
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (480 - GetSize(e, prc, Ft10)) + Xx, y)
-            ElseIf vrType = 3 Then 'Both Hide
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (480 - GetSize(e, prc, Ft10)) + Xx, y)
-            ElseIf vrType = 4 Then 'Hide Unit Price
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (410 - GetSize(e, prc, Ft10)) + Xx, y)
-                e.Graphics.DrawString(dis, Ft10, Brushes.Black, (480 - GetSize(e, dis, Ft10)) + Xx, y)
-            End If
-            e.Graphics.DrawString(tot, Ft10b, Brushes.Black, (565) - GetSize(e, tot, Ft10b) + Xx + 3, y)
-            If x_A5LineHide = 0 And s4 = " " Then e.Graphics.DrawLine(Pens.Gray, 30 + Xx, y + 25, 565 + Xx, y + 25)
-            y += 25 'neededH
-            UsingHight += 25
-            i += 1
-        End While
-        CurrentRow = i
-
-        e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, y)
-        e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, y)
-        If vrType = 1 Then
-            e.Graphics.DrawLine(Pens.Black, 270 + Xx, 225, 270 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-        ElseIf vrType = 2 Then
-            e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-        ElseIf vrType = 3 Then
-            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-        ElseIf vrType = 4 Then
-            e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, y)
-            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
-        End If
-        e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, y)
-
-        e.Graphics.DrawLine(Pens.Black, 30 + Xx, y, 565 + Xx, y)
-        '---------------- FOOTER ----------------
-        Dim fH As Integer = UsingHight + (1 * 30)
-        If x_CrPrintStyle = "Normal" Then fH = UsingHight + (VouFooterList.Count * 30)
-        If fH > availableHeight Then
-            e.HasMorePages = True
-            CurrentRow = i
-            g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 270 + Xx, y + 5)
-            pageNo += 1
-            Return
-        End If
-        '---------------- FOOTER (BOTTOM ALIGNED) ----------------
-        Dim fy = y
-        If x_CrPrintStyle = "Normal" Then
-            For Each f In VouFooterList
-                Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
-                If f.Item2 <> "0" Then
-                    e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy + 2)
-                    e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (565) - (GetSize(e, f.Item2, fnt)) + Xx, fy + 2)
-                    fy += 30
-                    e.Graphics.DrawLine(Pens.Black, 340 + Xx, fy, 565 + Xx, fy)
-                End If
-            Next
-        Else
-            e.Graphics.DrawString(P_lbl_5 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy + 2)
-            e.Graphics.DrawString(P_Dta_5, Ft12b, Brushes.Black, (565) - (GetSize(e, P_Dta_5, Ft12b)) + Xx, fy + 2)
-            fy += 30
-            e.Graphics.DrawLine(Pens.Black, 340 + Xx, fy, 565 + Xx, fy)
-        End If
-        e.Graphics.DrawLine(Pens.Black, 340 + Xx, y, 340 + Xx, fy)
-        e.Graphics.DrawLine(Pens.Black, 480 + Xx, y, 480 + Xx, fy)
-        e.Graphics.DrawLine(Pens.Black, 565 + Xx, y, 565 + Xx, fy)
-
-        e.Graphics.DrawString(Vr_Banner_Cashier & ": " & V_Chashier & Fr_Ft, Ft9b, Brushes.Black, 30 + Xx, y + 10)
-        MeasureStringWidthMenu(e, x_SRemark & Fr_Ft, 280, 30 + Xx, y + 30, Ft9b)
-
-        If P_Dta_DeliCOD <> "" Then
-            e.Graphics.DrawString(P_Dta_DeliRmk & ", " & P_Dta_DeliCOD & Fr_Ft, Ft9b, Brushes.Black, 30 + Xx, y + 80)
-        Else
-            If x_A5SignHide = 0 Then e.Graphics.DrawString("Authorized by__________  Received by__________" & Fr_Ft, Ft8b, Brushes.Black, 30 + Xx, y + 80)
-        End If
-        g.DrawString("End Page", Ft9, Brushes.Black, 35 + Xx, y + 100)
-
-        e.HasMorePages = False
-        CurrentRow = 0
-        pageNo = 1
-    End Sub
-
     Private Sub PrintPage_A5(sender As Object, e As PrintPageEventArgs)
         Dim vrType As Integer = 1
         If x_VrInUnitPrice = 1 And x_VrInDis = 1 Then 'Show All
@@ -1517,7 +1283,7 @@ A:      Dim strNew As String = ""
         g.TextRenderingHint = Drawing.Text.TextRenderingHint.ClearTypeGridFit
 
         Dim pageWidth As Integer = 580
-        Dim pageHeight As Integer = 785
+        Dim pageHeight As Integer = 785 '+ 15
         Dim bottomSafe As Integer = 10
         '---------------- HEADER ----------------
 
@@ -1607,6 +1373,11 @@ A:      Dim strNew As String = ""
         Dim rowHeight As Integer = 25
         Dim availableHeight As Integer = pageHeight - y
 
+        Dim footerLineH As Integer = 30
+        Dim fCount As Integer = If(x_CrPrintStyle = "Normal", VouFooterList.Count, 1)
+        Dim footerExtraH As Integer = 0 '120
+        Dim footerH As Integer = (fCount * footerLineH) + footerExtraH
+
         While i < Prt_Vr_DGV.RowCount - 1
             If UsingHight + 25 > availableHeight Then
                 e.HasMorePages = True
@@ -1644,38 +1415,38 @@ A:      Dim strNew As String = ""
             dis = Prt_Vr_DGV.Rows(i).Cells(5).Value
             uprice = Prt_Vr_DGV.Rows(i).Cells(7).Value
             s4 = Prt_Vr_DGV.Rows(i).Cells(6).Value
-            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(0).Value, Ft10, Brushes.Black, 35 + Xx, y)
+            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(0).Value, Ft10, Brushes.Black, 35 + Xx, y + 2)
             If Prt_Vr_DGV.Rows(i).Cells(2).Value.ToString = "" Then
-                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft10, Brushes.Black, 70 + Xx, y)
+                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft10, Brushes.Black, 70 + Xx, y + 2)
             Else
-                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft10b, Brushes.Black, 70 + Xx, y)
+                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft10b, Brushes.Black, 70 + Xx, y + 2)
             End If
 
             If vrType = 1 Then 'Show All
-                e.Graphics.DrawString(uprice & Fr_Ft, Ft10, Brushes.Black, 272 + Xx, y)
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (410 - GetSize(e, prc, Ft10)) + Xx, y)
-                e.Graphics.DrawString(dis, Ft10, Brushes.Black, (480 - GetSize(e, dis, Ft10)) + Xx, y)
+                e.Graphics.DrawString(uprice & Fr_Ft, Ft10, Brushes.Black, 272 + Xx, y + 2)
+                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (410 - GetSize(e, prc, Ft10)) + Xx, y + 2)
+                e.Graphics.DrawString(dis, Ft10, Brushes.Black, (480 - GetSize(e, dis, Ft10)) + Xx, y + 2)
             ElseIf vrType = 2 Then 'Hide Dis
-                e.Graphics.DrawString(uprice & Fr_Ft, Ft10, Brushes.Black, 342 + Xx, y)
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (480 - GetSize(e, prc, Ft10)) + Xx, y)
+                e.Graphics.DrawString(uprice & Fr_Ft, Ft10, Brushes.Black, 342 + Xx, y + 2)
+                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (480 - GetSize(e, prc, Ft10)) + Xx, y + 2)
             ElseIf vrType = 3 Then 'Both Hide
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (480 - GetSize(e, prc, Ft10)) + Xx, y)
+                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (480 - GetSize(e, prc, Ft10)) + Xx, y + 2)
             ElseIf vrType = 4 Then 'Hide Unit Price
-                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (410 - GetSize(e, prc, Ft10)) + Xx, y)
-                e.Graphics.DrawString(dis, Ft10, Brushes.Black, (480 - GetSize(e, dis, Ft10)) + Xx, y)
+                e.Graphics.DrawString(prc, Ft10, Brushes.Black, (410 - GetSize(e, prc, Ft10)) + Xx, y + 2)
+                e.Graphics.DrawString(dis, Ft10, Brushes.Black, (480 - GetSize(e, dis, Ft10)) + Xx, y + 2)
             End If
-            e.Graphics.DrawString(tot, Ft10b, Brushes.Black, (565) - GetSize(e, tot, Ft10b) + Xx + 3, y)
+            e.Graphics.DrawString(tot, Ft10b, Brushes.Black, (565) - GetSize(e, tot, Ft10b) + Xx + 3, y + 2)
             If x_A5LineHide = 0 And s4 = " " Then e.Graphics.DrawLine(Pens.Gray, 30 + Xx, y + 25, 565 + Xx, y + 25)
             y += 25 'neededH
             UsingHight += 25
             i += 1
         End While
         CurrentRow = i
-
-
         '---------------- FOOTER ----------------
         Dim fH As Integer = UsingHight + (1 * 30)
         If x_CrPrintStyle = "Normal" Then fH = UsingHight + (VouFooterList.Count * 30)
+        Dim UpperFt As Integer = y + 5
+
         If fH > availableHeight Then
             e.HasMorePages = True
             CurrentRow = i
@@ -1702,60 +1473,61 @@ A:      Dim strNew As String = ""
                 e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
             End If
             e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, y)
-            'End
+            e.Graphics.DrawLine(Pens.Gray, 30 + Xx, y, 565 + Xx, y)
             Return
+        Else
+            e.Graphics.DrawLine(Pens.Black, 30 + Xx, y, 565 + Xx, y)
+            UpperFt = pageHeight - footerH - bottomSafe + 5
+            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, UpperFt)
         End If
-
         '---------------- FOOTER (BOTTOM ALIGNED) ----------------
+        Dim fy As Integer = UpperFt
 
-        Dim footerLineH As Integer = 30
-        Dim fCount As Integer = If(x_CrPrintStyle = "Normal", VouFooterList.Count, 1)
-        Dim footerExtraH As Integer = 0 '120
-        Dim footerH As Integer = (fCount * footerLineH) + footerExtraH
-        Dim UpperFt As Integer = pageHeight - footerH - bottomSafe
-        Dim fy As Integer = pageHeight - footerH - bottomSafe
+
+        If vrType = 1 Then
+            e.Graphics.DrawLine(Pens.Black, 270 + Xx, 225, 270 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
+        ElseIf vrType = 2 Then
+            e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
+        ElseIf vrType = 3 Then
+            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
+        ElseIf vrType = 4 Then
+            e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
+        End If
+        e.Graphics.DrawLine(Pens.Black, 30 + Xx, UpperFt, 565 + Xx, UpperFt)
         If x_CrPrintStyle = "Normal" Then
             For Each f In VouFooterList
-                'If f.Item2 <> "0" Then
                 Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
-                e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy)
-                e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (565 - GetSize(e, f.Item2, fnt)) + Xx, fy)
+                e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy + 5)
+                e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (565 - GetSize(e, f.Item2, fnt)) + Xx, fy + 5)
                 fy += footerLineH
                 e.Graphics.DrawLine(Pens.Black, 340 + Xx, fy, 565 + Xx, fy)
                 'End If
             Next
         Else
-            e.Graphics.DrawString(P_lbl_5 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy)
-            e.Graphics.DrawString(P_Dta_5, Ft12b, Brushes.Black, (565 - GetSize(e, P_Dta_5, Ft12b)) + Xx, fy)
+            e.Graphics.DrawString(P_lbl_5 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy + 5)
+            e.Graphics.DrawString(P_Dta_5, Ft12b, Brushes.Black, (565 - GetSize(e, P_Dta_5, Ft12b)) + Xx, fy + 5)
             fy += footerLineH
             e.Graphics.DrawLine(Pens.Black, 340 + Xx, fy, 565 + Xx, fy)
         End If
 
-        e.Graphics.DrawLine(Pens.Black, 340 + Xx, UpperFt, 340 + Xx, fy)
-            e.Graphics.DrawLine(Pens.Black, 480 + Xx, UpperFt, 480 + Xx, fy)
-            e.Graphics.DrawLine(Pens.Black, 565 + Xx, UpperFt, 565 + Xx, fy)
-            '-------------------------------------------------
-            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, UpperFt)
-            e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, UpperFt)
-            If vrType = 1 Then
-                e.Graphics.DrawLine(Pens.Black, 270 + Xx, 225, 270 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
-            ElseIf vrType = 2 Then
-                e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
-            ElseIf vrType = 3 Then
-                e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
-            ElseIf vrType = 4 Then
-                e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
-                e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
-            End If
-            e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, UpperFt)
-            e.Graphics.DrawLine(Pens.Black, 30 + Xx, UpperFt, 565 + Xx, UpperFt)
+        e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, fy)
+        e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, fy)
+        e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, fy)
+        '-------------------------------------------------
+        'e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, UpperFt)
+        'e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, UpperFt)
+
+        'e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, UpperFt)
+        '    e.Graphics.DrawLine(Pens.Black, 30 + Xx, UpperFt, 565 + Xx, UpperFt)
 
         ' CASHIER / REMARK / SIGN
         '-------------------------------------------------
@@ -1798,112 +1570,119 @@ A:      Dim strNew As String = ""
         g.TextRenderingHint = Drawing.Text.TextRenderingHint.ClearTypeGridFit
 
         Dim pageWidth As Integer = 580
-        Dim pageHeight As Integer = 1070
+        Dim pageHeight As Integer = 1099
+        Dim bottomSafe As Integer = 5
         '---------------- HEADER ----------------
-        Dim Xx As Integer = 20
+        Dim Xx As Integer = x_A4RightMergin
+        Dim xAdj As Integer = x_A5LeftMergin
         'Dim yy As Integer = 110
         If A4img_vrStd = True Then
-            Dim iWith As Integer = A4img_vr.Width '760
-            Dim iHeight As Integer = A4img_vr.Height ' 143
+            Dim iWith As Integer = A4img_vr.Width
+            Dim iHeight As Integer = A4img_vr.Height
             Dim DWidth As Integer = 0
             Dim DHeight As Integer = 0
-            If iWith < 760 Then
+            If iWith < 740 Then
                 DWidth = A4img_vr.Width
             Else
-                DWidth = 760
+                DWidth = 740
             End If
             If iHeight < 175 Then
                 DHeight = A4img_vr.Height
             Else
                 DHeight = 175
             End If
-            e.Graphics.DrawImage(A4img_vr, 25, 10, DWidth, DHeight)
+            Dim dvi As Integer = (x_A5LeftMergin / 2)
+            e.Graphics.DrawImage(A4img_vr, 25 + dvi, 10, DWidth, DHeight)
         Else
-            MeasureStringWidthCentA5(e, x_SName & Fr_Ft, 990, 20, Ft25b)
-            MeasureStringWidthCentA5(e, x_SType & Fr_Ft, 990, 80, Ft16b)
-            MeasureStringWidthCentA5(e, x_SAddress & Fr_Ft, 990, 115, Ft14b)
-            MeasureStringWidthCentA5(e, x_SPhNo & Fr_Ft, 990, 150, Ft11b)
-            e.Graphics.DrawLine(Pens.Black, 25, 185, 805 - Xx, 185)
-            e.Graphics.DrawLine(Pens.Black, 25, 186, 805 - Xx, 186)
+            MeasureStringWidthCentA5(e, x_SName & Fr_Ft, 990 + (xAdj / 2), 20, Ft25b)
+            MeasureStringWidthCentA5(e, x_SType & Fr_Ft, 990 + (xAdj / 2), 80, Ft16b)
+            MeasureStringWidthCentA5(e, x_SAddress & Fr_Ft, 990 + (xAdj / 2), 115, Ft14b)
+            MeasureStringWidthCentA5(e, x_SPhNo & Fr_Ft, 990 + (xAdj / 2), 150, Ft11b)
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 185, 805 - Xx + xAdj, 185)
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 186, 805 - Xx + xAdj, 186)
         End If
 
-        e.Graphics.DrawString(Vr_Banner_Name, Ft11, Brushes.Black, 25, 200)
-        e.Graphics.DrawString(Vr_Banner_Vr, Ft11, Brushes.Black, 275, 200)
-        e.Graphics.DrawString(Vr_Banner_Date, Ft11, Brushes.Black, 540, 200)
-        e.Graphics.DrawString(Vr_Banner_Addr, Ft11, Brushes.Black, 25, 235)
-        e.Graphics.DrawString(V_DTime, Ft11, Brushes.Black, 585, 195)
+        e.Graphics.DrawString(Vr_Banner_Name, Ft11, Brushes.Black, 25 + xAdj, 200)
+        e.Graphics.DrawString(Vr_Banner_Vr, Ft11, Brushes.Black, 275 + xAdj, 200)
+        e.Graphics.DrawString(Vr_Banner_Date, Ft11, Brushes.Black, 540 + xAdj, 200)
+        e.Graphics.DrawString(Vr_Banner_Addr, Ft11, Brushes.Black, 25 + xAdj, 235)
+        e.Graphics.DrawString(V_DTime, Ft11, Brushes.Black, 585 + xAdj, 195)
 
-        e.Graphics.DrawString("Ph.", Ft11, Brushes.Black, 540, 235)
-        e.Graphics.DrawLine(Pens.LightGray, 585, 250, 805 - Xx, 250)
-        e.Graphics.DrawString(C_Ph & Fr_Ft, Ft11, Brushes.Black, 585, 230)
-        e.Graphics.DrawLine(Pens.LightGray, 85, 215, 270, 215)
-        e.Graphics.DrawLine(Pens.LightGray, 355, 215, 525, 215)
-        e.Graphics.DrawLine(Pens.LightGray, 585, 215, 805 - Xx, 215)
-        e.Graphics.DrawLine(Pens.LightGray, 85, 250, 525, 250)
-        e.Graphics.DrawString(V_VrNo, Ft11, Brushes.Black, 355, 195)
-        e.Graphics.DrawString(C_Name & Fr_Ft, Ft11, Brushes.Black, 85, 195)
-        e.Graphics.DrawString(C_Address & Fr_Ft, Ft11, Brushes.Black, 85, 230)
+        e.Graphics.DrawString("Ph.", Ft11, Brushes.Black, 540 + xAdj, 235)
+        e.Graphics.DrawLine(Pens.LightGray, 585 + xAdj, 250, 805 - Xx, 250)
+        e.Graphics.DrawString(C_Ph & Fr_Ft, Ft11, Brushes.Black, 585 + xAdj, 230)
+        e.Graphics.DrawLine(Pens.LightGray, 85 + xAdj, 215, 270 + xAdj, 215)
+        e.Graphics.DrawLine(Pens.LightGray, 355 + xAdj, 215, 525 + xAdj, 215)
+        e.Graphics.DrawLine(Pens.LightGray, 585 + xAdj, 215, 805 - Xx + xAdj, 215)
+        e.Graphics.DrawLine(Pens.LightGray, 85 + xAdj, 250, 525 + xAdj, 250)
+        e.Graphics.DrawString(V_VrNo, Ft11, Brushes.Black, 355 + xAdj, 195)
+        e.Graphics.DrawString(C_Name & Fr_Ft, Ft11, Brushes.Black, 85 + xAdj, 195)
+        e.Graphics.DrawString(C_Address & Fr_Ft, Ft11, Brushes.Black, 85 + xAdj, 230)
 
-        e.Graphics.DrawLine(Pens.Black, 25, 260, 805 - Xx, 260)
-        e.Graphics.DrawLine(Pens.Black, 25, 310, 805 - Xx, 310)
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 805 - Xx + xAdj, 260)
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 310, 805 - Xx + xAdj, 310)
 
-        e.Graphics.FillRectangle(Brushes.LightGray, 25 + 1, 235 + 1 + 25, (805 - Xx) - 25 - 2, 50 - 2)
-        e.Graphics.DrawString(vr_Title_No, Ft11b, Brushes.Black, 35, 270)
-        e.Graphics.DrawString(Vr_Title_Description, Ft11b, Brushes.Black, 205, 270)
+        e.Graphics.FillRectangle(Brushes.LightGray, 26 + xAdj, 261, (805 - Xx) - 27, 48)
+        e.Graphics.DrawString(vr_Title_No, Ft11b, Brushes.Black, 35 + xAdj, 270)
+        e.Graphics.DrawString(Vr_Title_Description, Ft11b, Brushes.Black, 205 + xAdj, 270)
 
         If vrType = 1 Then
-            e.Graphics.DrawString(Vr_Title_Qty_A5, Ft11b, Brushes.Black, 445, 270) 'ဈေး
-            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 550 - Xx, 270)
-            e.Graphics.DrawString(Vr_Title_Dis_A4A5, Ft11b, Brushes.Black, 635 - Xx, 270) 'လျော့ငွေ
+            e.Graphics.DrawString(Vr_Title_Qty_A5, Ft11b, Brushes.Black, 445 + xAdj, 270) 'ဈေး
+            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 550 - (Xx / 2) + xAdj, 270)
+            e.Graphics.DrawString(Vr_Title_Dis_A4A5, Ft11b, Brushes.Black, 635 - (Xx / 2) + xAdj, 270) 'လျော့ငွေ
         ElseIf vrType = 2 Then
-            e.Graphics.DrawString(Vr_Title_Qty_A5, Ft11b, Brushes.Black, 550 - Xx, 270) 'ဈေး
-            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 635 - Xx, 270)
+            e.Graphics.DrawString(Vr_Title_Qty_A5, Ft11b, Brushes.Black, 550 - (Xx / 2) + xAdj, 270) 'ဈေး
+            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 635 - (Xx / 2) + xAdj, 270)
         ElseIf vrType = 3 Then
-            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 635 - Xx, 270)
+            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 635 - (Xx / 2) + xAdj, 270)
         ElseIf vrType = 4 Then
-            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 550 - Xx, 270) 'ဈေး
-            e.Graphics.DrawString(Vr_Title_Dis_A4A5, Ft11b, Brushes.Black, 635 - Xx, 270)
+            e.Graphics.DrawString(Vr_Title_Price, Ft11b, Brushes.Black, 550 - (Xx / 2) + xAdj, 270) 'ဈေး
+            e.Graphics.DrawString(Vr_Title_Dis_A4A5, Ft11b, Brushes.Black, 635 - (Xx / 2) + xAdj, 270)
         End If
-        e.Graphics.DrawString(Vr_Titlte_Total, Ft11b, Brushes.Black, 728 - Xx, 270)
-        e.Graphics.DrawLine(Pens.Black, 25, 260, 805 - Xx, 260)
-        e.Graphics.DrawLine(Pens.Black, 25, 310, 805 - Xx, 310)
+        e.Graphics.DrawString(Vr_Titlte_Total, Ft11b, Brushes.Black, 728 - (Xx / 2) + xAdj, 270)
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 805 - Xx + xAdj, 260)
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 310, 805 - Xx + xAdj, 310)
 
         '---------------- TABLE HEADER ----------------
         Dim y As Integer = 312
         Dim UsingHight As Integer = 0
         '---------------- ITEMS ----------------
         Dim i As Integer = CurrentRow
-        Dim rowHeight As Integer = 30
+        'Dim rowHeight As Integer = 30
+        Dim footerLineH As Integer = 35
+        Dim fCount As Integer = If(x_CrPrintStyle = "Normal", VouFooterList.Count, 1)
+        Dim footerExtraH As Integer = 5   ' cashier + remark + sign
+        Dim footerH As Integer = (fCount * footerLineH) + footerExtraH
+        'Dim availableHeight As Integer = pageHeight - y - footerH - bottomSafe
         Dim availableHeight As Integer = pageHeight - y
 
         While i < Prt_Vr_DGV.RowCount - 1
             If UsingHight + 30 > availableHeight Then
                 e.HasMorePages = True
                 CurrentRow = i
-                e.Graphics.DrawLine(Pens.Black, 25, 260, 25, y)
-                e.Graphics.DrawLine(Pens.Black, 70, 260, 70, y)
+                e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 25 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 70 + xAdj, 260, 70 + xAdj, y)
 
                 If vrType = 1 Then
-                    e.Graphics.DrawLine(Pens.Black, 420, 260, 420, y)
-                    e.Graphics.DrawLine(Pens.Black, 515, 260, 515, y)
-                    e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-                    e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
+                    e.Graphics.DrawLine(Pens.Black, 420 + xAdj, 260, 420 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
                 ElseIf vrType = 2 Then
-                    e.Graphics.DrawLine(Pens.Black, 515, 260, 515, y)
-                    e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-                    e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
+                    e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
                 ElseIf vrType = 3 Then
-                    e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-                    e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
+                    e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
                 ElseIf vrType = 4 Then
-                    e.Graphics.DrawLine(Pens.Black, 515, 260, 515, y)
-                    e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-                    e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
+                    e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                    e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
                 End If
-                e.Graphics.DrawLine(Pens.Black, 805 - Xx, 260, 805 - Xx, y)
-
-                e.Graphics.DrawLine(Pens.Black, 25, y, 805 - Xx, y)
-                g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 270 + Xx, y + 5)
+                e.Graphics.DrawLine(Pens.Black, 805 - Xx + xAdj, 260, 805 - Xx + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 25 + xAdj, y, 805 - Xx + xAdj, y)
+                g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 300 + Xx + xAdj, y + 5)
                 pageNo += 1
                 Return
             End If
@@ -1914,103 +1693,448 @@ A:      Dim strNew As String = ""
             dis = Prt_Vr_DGV.Rows(i).Cells(5).Value
             uprice = Prt_Vr_DGV.Rows(i).Cells(7).Value
             s4 = Prt_Vr_DGV.Rows(i).Cells(6).Value
-            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(0).Value, Ft11, Brushes.Black, 28, y)
+            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(0).Value, Ft11, Brushes.Black, 28 + xAdj, y)
             If Prt_Vr_DGV.Rows(i).Cells(2).Value.ToString = "" Then
-                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft11, Brushes.Black, 73, y)
+                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft11, Brushes.Black, 73 + xAdj, y)
             Else
-                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft11b, Brushes.Black, 73, y)
+                e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft11b, Brushes.Black, 73 + xAdj, y)
             End If
-
             If vrType = 1 Then 'Show All
-                e.Graphics.DrawString(uprice & Fr_Ft, Ft11, Brushes.Black, 422, y)
-                e.Graphics.DrawString(prc, Ft11, Brushes.Black, (605 - GetSize(e, prc, Ft11)), y)
-                e.Graphics.DrawString(dis, Ft11, Brushes.Black, ((715 - Xx) - GetSize(e, dis, Ft11)), y)
+                e.Graphics.DrawString(uprice & Fr_Ft, Ft11, Brushes.Black, 422 + xAdj, y)
+                e.Graphics.DrawString(prc, Ft11, Brushes.Black, (605 + xAdj - GetSize(e, prc, Ft11)), y)
+                e.Graphics.DrawString(dis, Ft11, Brushes.Black, ((715 - Xx + xAdj) - GetSize(e, dis, Ft11)), y)
             ElseIf vrType = 2 Then 'Hide Dis
-                e.Graphics.DrawString(uprice & Fr_Ft, Ft11, Brushes.Black, 518, y)
-                e.Graphics.DrawString(prc, Ft11, Brushes.Black, ((715 - Xx) - GetSize(e, prc, Ft11)), y)
+                e.Graphics.DrawString(uprice & Fr_Ft, Ft11, Brushes.Black, 518 + xAdj, y)
+                e.Graphics.DrawString(prc, Ft11, Brushes.Black, ((715 - Xx + xAdj) - GetSize(e, prc, Ft11)), y)
             ElseIf vrType = 3 Then 'Both Hide
-                e.Graphics.DrawString(prc, Ft11, Brushes.Black, ((715 - Xx) - GetSize(e, prc, Ft11)), y)
+                e.Graphics.DrawString(prc, Ft11, Brushes.Black, ((715 - Xx + xAdj) - GetSize(e, prc, Ft11)), y)
             ElseIf vrType = 4 Then 'Hide Unit Price
-                e.Graphics.DrawString(prc, Ft11, Brushes.Black, (605 - GetSize(e, prc, Ft11)), y)
-                e.Graphics.DrawString(dis, Ft11, Brushes.Black, ((715 - Xx) - GetSize(e, dis, Ft11)), y)
+                e.Graphics.DrawString(prc, Ft11, Brushes.Black, (605 + xAdj - GetSize(e, prc, Ft11)), y)
+                e.Graphics.DrawString(dis, Ft11, Brushes.Black, ((715 - Xx + xAdj) - GetSize(e, dis, Ft11)), y)
             End If
-            e.Graphics.DrawString(tot, Ft11b, Brushes.Black, (803 - Xx) - GetSize(e, tot, Ft11b) + 3, y)
-            If x_A5LineHide = 0 And s4 = " " And i <> Prt_Vr_DGV.RowCount - 2 Then e.Graphics.DrawLine(Pens.Gray, 25, y + 28, 805 - Xx, y + 28)
-            y += 30 'neededH
+            e.Graphics.DrawString(tot, Ft11b, Brushes.Black, (803 - Xx + xAdj) - GetSize(e, tot, Ft11b) + 3, y)
+            If x_A5LineHide = 0 And s4 = " " And i <> Prt_Vr_DGV.RowCount - 2 Then e.Graphics.DrawLine(Pens.Gray, 25 + xAdj, y + 28, 805 - Xx + xAdj, y + 28)
+            y += 30
             UsingHight += 30
             i += 1
         End While
         CurrentRow = i
-
-        e.Graphics.DrawLine(Pens.Black, 25, 260, 25, y)
-        e.Graphics.DrawLine(Pens.Black, 70, 260, 70, y)
-
-        If vrType = 1 Then
-            e.Graphics.DrawLine(Pens.Black, 420, 260, 420, y)
-            e.Graphics.DrawLine(Pens.Black, 515, 260, 515, y)
-            e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-            e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
-        ElseIf vrType = 2 Then
-            e.Graphics.DrawLine(Pens.Black, 515, 260, 515, y)
-            e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-            e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
-        ElseIf vrType = 3 Then
-            e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-            e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
-        ElseIf vrType = 4 Then
-            e.Graphics.DrawLine(Pens.Black, 515, 260, 515, y)
-            e.Graphics.DrawLine(Pens.Black, 605, 260, 605, y)
-            e.Graphics.DrawLine(Pens.Black, 715 - Xx, 260, 715 - Xx, y)
-        End If
-        e.Graphics.DrawLine(Pens.Black, 805 - Xx, 260, 805 - Xx, y)
-
-        e.Graphics.DrawLine(Pens.Black, 25, y, 805 - Xx, y)
+        'e.Graphics.DrawLine(Pens.Black, 25, y, 805 - Xx, y)
         '---------------- FOOTER ----------------
         Dim fH As Integer = UsingHight + (1 * 35)
         If x_CrPrintStyle = "Normal" Then fH = UsingHight + (VouFooterList.Count * 35)
+        Dim UpperFt As Integer = y + 5
         If fH > availableHeight Then
             e.HasMorePages = True
             CurrentRow = i
-            g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 270 + Xx, y + 5)
+            g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 300 + Xx + xAdj, y + 5)
             pageNo += 1
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 25 + xAdj, y)
+            e.Graphics.DrawLine(Pens.Black, 70 + xAdj, 260, 70 + xAdj, y)
+            If vrType = 1 Then
+                e.Graphics.DrawLine(Pens.Black, 420 + xAdj, 260, 420 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
+            ElseIf vrType = 2 Then
+                e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
+            ElseIf vrType = 3 Then
+                e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
+            ElseIf vrType = 4 Then
+                e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, y)
+            End If
+            e.Graphics.DrawLine(Pens.Black, 805 - Xx + xAdj, 260, 805 - Xx + xAdj, y)
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, y, 805 - Xx + xAdj, y)
             Return
+        Else
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, y - 2, 805 - Xx + xAdj, y - 2)
+            UpperFt = pageHeight - footerH - bottomSafe + 5
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 25 + xAdj, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 70 + xAdj, 260, 70 + xAdj, UpperFt)
         End If
 
-        Dim fy = y
+        Dim fy As Integer = UpperFt
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, UpperFt, 805 - Xx + xAdj, UpperFt)
+
+
+        If vrType = 1 Then
+            e.Graphics.DrawLine(Pens.Black, 420 + xAdj, 260, 420 + xAdj, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, UpperFt)
+        ElseIf vrType = 2 Then
+            e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, UpperFt)
+        ElseIf vrType = 3 Then
+            e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, UpperFt)
+        ElseIf vrType = 4 Then
+            e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 605 + xAdj, 260, 605 + xAdj, UpperFt)
+        End If
+
         If x_CrPrintStyle = "Normal" Then
             For Each f In VouFooterList
                 Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
                 If f.Item2 <> "0" Then
-                    e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 518, fy + 5)
-                    e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (803 - Xx) - (GetSize(e, f.Item2, fnt)), fy + 5)
-                    fy += 35
-                    e.Graphics.DrawLine(Pens.Black, 515, fy, 805 - Xx, fy)
+                    e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 518 + xAdj, fy + 5)
+                    e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (803 - Xx + xAdj) - GetSize(e, f.Item2, fnt), fy + 5)
+                    fy += footerLineH
+                    e.Graphics.DrawLine(Pens.Black, 515 + xAdj, fy, 805 - Xx + xAdj, fy)
                 End If
             Next
         Else
-            e.Graphics.DrawString(P_lbl_5 & Fr_Ft, Ft11, Brushes.Black, 518, fy + 5)
-            e.Graphics.DrawString(P_Dta_5, Ft12b, Brushes.Black, (805 - Xx) - (GetSize(e, P_Dta_5, Ft12b)), fy + 5)
-            fy += 35
-            e.Graphics.DrawLine(Pens.Black, 515, fy, 805 - Xx, fy)
+            e.Graphics.DrawString(P_lbl_5 & Fr_Ft, Ft11, Brushes.Black, 518 + xAdj, fy + 5)
+            e.Graphics.DrawString(P_Dta_5, Ft12b, Brushes.Black, (805 - Xx + xAdj) - GetSize(e, P_Dta_5, Ft12b), fy + 5)
+            fy += footerLineH
+            e.Graphics.DrawLine(Pens.Black, 515 + xAdj, fy, 805 - Xx + xAdj, fy)
         End If
-        e.Graphics.DrawLine(Pens.Black, 515, y, 515, fy)
-        e.Graphics.DrawLine(Pens.Black, 715 - Xx, y, 715 - Xx, fy)
-        e.Graphics.DrawLine(Pens.Black, 805 - Xx, y, 805 - Xx, fy)
+        e.Graphics.DrawLine(Pens.Black, 515 + xAdj, 260, 515 + xAdj, fy) ' အောက်ဆုံးထိဆွဲတဲ့ ၃ ကြောင်း
+        e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, fy)
+        e.Graphics.DrawLine(Pens.Black, 805 - Xx + xAdj, 260, 805 - Xx + xAdj, fy)
 
-        e.Graphics.DrawString(Vr_Banner_Cashier & ": " & V_Chashier & Fr_Ft, Ft9b, Brushes.Black, 30 + Xx, y + 10)
-        MeasureStringWidthMenu(e, x_SRemark & Fr_Ft, 280, 30 + Xx, y + 30, Ft9b)
-
+        e.Graphics.DrawString(Vr_Banner_Cashier & ": " & V_Chashier & Fr_Ft, Ft9b, Brushes.Black, 30 + xAdj, UpperFt + 10)
+        MeasureStringWidthMenu(e, x_SRemark & Fr_Ft, 280, 30 + xAdj, UpperFt + 30, Ft9b)
         If P_Dta_DeliCOD <> "" Then
-            e.Graphics.DrawString(P_Dta_DeliRmk & ", " & P_Dta_DeliCOD & Fr_Ft, Ft9b, Brushes.Black, 30 + Xx, y + 80)
+            e.Graphics.DrawString(P_Dta_DeliRmk & ", " & P_Dta_DeliCOD & Fr_Ft, Ft9b, Brushes.Black, 30 + xAdj, UpperFt + 80)
         Else
-            If x_A5SignHide = 0 Then e.Graphics.DrawString("Authorized by__________  Received by__________" & Fr_Ft, Ft8b, Brushes.Black, 30 + Xx, y + 80)
+            If x_A5SignHide = 0 Then e.Graphics.DrawString("Authorized by__________  Received by__________" & Fr_Ft, Ft8b, Brushes.Black, 30 + xAdj, UpperFt + 80)
         End If
-        g.DrawString("End Page", Ft9, Brushes.Black, 35 + Xx, y + 100)
+        g.DrawString("End Page", Ft9, Brushes.Black, 35 + xAdj, UpperFt + 105)
 
         e.HasMorePages = False
         CurrentRow = 0
         pageNo = 1
     End Sub
-#End Region
 
+#End Region
+    Private Sub PrintPage_A5_CreditPaid(sender As Object, e As PrintPageEventArgs)
+
+        Dim g As Graphics = e.Graphics
+        g.PageUnit = GraphicsUnit.Display  ' Default pixel unit
+        g.SmoothingMode = Drawing2D.SmoothingMode.HighQuality
+        g.TextRenderingHint = Drawing.Text.TextRenderingHint.ClearTypeGridFit
+
+        Dim pageWidth As Integer = 580
+        Dim pageHeight As Integer = 785 '+ 15
+        Dim bottomSafe As Integer = 10
+        '---------------- HEADER ----------------
+
+        Dim Xx As Integer = 96 + x_A5LeftMergin
+        Dim Hildr As Integer = 96 + (x_A5LeftMergin)
+        If x_A5Middle = 0 Then
+            Hildr = -55 + (x_A5LeftMergin)
+            Xx = -20 + x_A5LeftMergin
+        End If
+
+        If A5img_vrStd = True Then
+            Dim iWith As Integer = A5img_vr.Width '760
+            Dim iHeight As Integer = A5img_vr.Height ' 143
+            Dim DWidth As Integer = 0
+            Dim DHeight As Integer = 0
+            If iWith < 535 Then
+                DWidth = A5img_vr.Width
+            Else
+                DWidth = 535
+            End If
+            If iHeight < 150 Then
+                DHeight = A5img_vr.Height
+            Else
+                DHeight = 150
+            End If
+            e.Graphics.DrawImage(A5img_vr, 30 + Xx, 10, DWidth, DHeight)
+        Else
+            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 155, 565 + Xx, 155)
+            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 156, 565 + Xx, 156)
+
+            MeasureStringWidthCentA5(e, x_SName & Fr_Ft, 580 + 51 + 260 + Hildr, 45, Ft16b)
+            MeasureStringWidthCentA5(e, x_SType & Fr_Ft, 580 + 51 + 260 + Hildr, 80, Ft12b)
+            MeasureStringWidthCentA5(e, x_SAddress & Fr_Ft, 580 + 51 + 260 + Hildr, 105, Ft10b)
+            MeasureStringWidthCentA5(e, x_SPhNo & Fr_Ft, 580 + 51 + 260 + Hildr, 130, Ft9b)
+        End If
+
+        e.Graphics.DrawString(Vr_Banner_Name, Ft9, Brushes.Black, 30 + Xx, 170)
+        e.Graphics.DrawString(Vr_Banner_Vr, Ft9, Brushes.Black, 365 + Xx, 168)
+
+        e.Graphics.DrawString(V_DTime, Ft9, Brushes.Black, 430 + Xx, 192 + 5)
+        e.Graphics.DrawString(Vr_Banner_Addr, Ft9, Brushes.Black, 30 + Xx, 200)
+        e.Graphics.DrawString(Vr_Banner_Date, Ft9, Brushes.Black, 365 + Xx, 200)
+
+        e.Graphics.DrawString(C_Name & Fr_Ft, Ft9, Brushes.Black, 75 + Xx, 167)
+        e.Graphics.DrawString(C_Address & Fr_Ft, Ft9, Brushes.Black, 75 + Xx, 197)
+        e.Graphics.DrawString(V_VrNo, Ft9, Brushes.Black, 430 + Xx, 167)
+
+        e.Graphics.DrawString("Ph.", Ft9, Brushes.Black, 200 + Xx, 170)
+        e.Graphics.DrawLine(Pens.LightGray, 220 + Xx, 185, 355 + Xx, 185)
+        e.Graphics.DrawString(C_Ph & Fr_Ft, Ft9, Brushes.Black, 220 + Xx, 167)
+
+        e.Graphics.DrawLine(Pens.LightGray, 75 + Xx, 185, 190 + Xx, 185)
+        e.Graphics.DrawLine(Pens.LightGray, 430 + Xx, 185, 565 + Xx, 185)
+
+        e.Graphics.DrawLine(Pens.LightGray, 75 + Xx, 210 + 5, 355 + Xx, 215)
+        e.Graphics.DrawLine(Pens.LightGray, 430 + Xx, 210 + 5, 565 + Xx, 215)
+        e.Graphics.FillRectangle(Brushes.LightGray, 30 + Xx, 225 + 1, (535), 50 - 2)
+
+        e.Graphics.DrawString(vr_Title_No, Ft10b, Brushes.Black, 35 + Xx, 235)
+        e.Graphics.DrawString("အကြောင်းအရာ ", Ft10b, Brushes.Black, 210 + Xx, 235)
+        e.Graphics.DrawString("Amount", Ft10b, Brushes.Black, 501 + Xx, 235)
+
+        e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 565 + Xx, 225)
+        e.Graphics.DrawLine(Pens.Black, 30 + Xx, 275, 565 + Xx, 275)
+
+        '---------------- TABLE HEADER ----------------
+        Dim y As Integer = 275
+        Dim UsingHight As Integer = 0
+        '---------------- ITEMS ----------------
+        Dim i As Integer = CurrentRow
+        Dim rowHeight As Integer = 25
+        Dim availableHeight As Integer = pageHeight - y
+
+        Dim footerLineH As Integer = 30
+        Dim fCount As Integer = If(x_CrPrintStyle = "Normal", VouFooterList.Count, 1)
+        Dim footerExtraH As Integer = 0 '120
+        Dim footerH As Integer = (fCount * footerLineH) + footerExtraH
+
+        While i < Prt_Vr_DGV.RowCount - 1
+            If UsingHight + 25 > availableHeight Then
+                e.HasMorePages = True
+                CurrentRow = i
+
+                e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, y)
+                e.Graphics.DrawLine(Pens.Black, 30 + Xx, y, 565 + Xx, y)
+                g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 270 + Xx, y + 5)
+                pageNo += 1
+                Return
+            End If
+
+            Dim tot As String = Prt_Vr_DGV.Rows(i).Cells(4).Value
+            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(0).Value, Ft10, Brushes.Black, 35 + Xx, y + 10)
+            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft10, Brushes.Black, 70 + Xx, y + 10)
+            e.Graphics.DrawString(tot, Ft10b, Brushes.Black, (565) - GetSize(e, tot, Ft10b) + Xx + 3, y + 10)
+            y += 25 'neededH
+            UsingHight += 25
+            i += 1
+        End While
+        CurrentRow = i
+        '---------------- FOOTER ----------------
+        Dim fH As Integer = UsingHight + (1 * 30)
+        If x_CrPrintStyle = "Normal" Then fH = UsingHight + (VouFooterList.Count * 30)
+        Dim UpperFt As Integer = y + 5
+
+        If fH > availableHeight Then
+            e.HasMorePages = True
+            CurrentRow = i
+            g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 270 + Xx, y + 5)
+            pageNo += 1
+            'Line
+            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, y)
+            e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, y)
+            e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, y)
+            'e.Graphics.DrawLine(Pens.Gray, 30 + Xx, y, 565 + Xx, y)
+            Return
+        Else
+            'e.Graphics.DrawLine(Pens.Black, 30 + Xx, y, 565 + Xx, y)
+            UpperFt = pageHeight - footerH - bottomSafe + 5
+            e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, UpperFt)
+        End If
+        '---------------- FOOTER (BOTTOM ALIGNED) ----------------
+        Dim fy As Integer = UpperFt
+        e.Graphics.DrawLine(Pens.Black, 30 + Xx, UpperFt, 565 + Xx, UpperFt)
+        If x_CrPrintStyle = "Normal" Then
+            For Each f In VouFooterList
+                Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
+                e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy + 5)
+                e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (565 - GetSize(e, f.Item2, fnt)) + Xx, fy + 5)
+                fy += footerLineH
+                e.Graphics.DrawLine(Pens.Black, 340 + Xx, fy, 565 + Xx, fy)
+                'End If
+            Next
+        Else
+            e.Graphics.DrawString(P_lbl_5 & Fr_Ft, Ft11, Brushes.Black, 345 + Xx, fy + 5)
+            e.Graphics.DrawString(P_Dta_5, Ft12b, Brushes.Black, (565 - GetSize(e, P_Dta_5, Ft12b)) + Xx, fy + 5)
+            fy += footerLineH
+            e.Graphics.DrawLine(Pens.Black, 340 + Xx, fy, 565 + Xx, fy)
+        End If
+
+        e.Graphics.DrawLine(Pens.Black, 340 + Xx, UpperFt, 340 + Xx, fy)
+        e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, fy)
+        e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, fy)
+        '-------------------------------------------------
+        ' CASHIER / REMARK / SIGN
+        '-------------------------------------------------
+        e.Graphics.DrawString(Vr_Banner_Cashier & ": " & V_Chashier & Fr_Ft, Ft9b, Brushes.Black, 30 + Xx, UpperFt + 10)
+        MeasureStringWidthMenu(e, x_SRemark & Fr_Ft, 280, 30 + Xx, UpperFt + 30, Ft9b)
+
+        If x_A5SignHide = 0 Then
+            e.Graphics.DrawString("Authorized by__________  Received by__________" & Fr_Ft, Ft8b, Brushes.Black, 30 + Xx, UpperFt + 80)
+        End If
+        g.DrawString("End Page", Ft9, Brushes.Black, 35 + Xx, UpperFt + 105)
+        e.HasMorePages = False
+        CurrentRow = 0
+        pageNo = 1
+    End Sub
+
+    Private Sub PrintPage_A4_CreditPaid(ByVal sender As Object, ByVal e As System.Drawing.Printing.PrintPageEventArgs)
+
+        Dim g As Graphics = e.Graphics
+        g.PageUnit = GraphicsUnit.Display  ' Default pixel unit
+        g.SmoothingMode = Drawing2D.SmoothingMode.HighQuality
+        g.TextRenderingHint = Drawing.Text.TextRenderingHint.ClearTypeGridFit
+
+        Dim pageWidth As Integer = 580
+        Dim pageHeight As Integer = 1099
+        Dim bottomSafe As Integer = 5
+        '---------------- HEADER ----------------
+        Dim Xx As Integer = x_A4RightMergin
+        Dim xAdj As Integer = x_A5LeftMergin
+        'Dim yy As Integer = 110
+        If A4img_vrStd = True Then
+            Dim iWith As Integer = A4img_vr.Width
+            Dim iHeight As Integer = A4img_vr.Height
+            Dim DWidth As Integer = 0
+            Dim DHeight As Integer = 0
+            If iWith < 740 Then
+                DWidth = A4img_vr.Width
+            Else
+                DWidth = 740
+            End If
+            If iHeight < 175 Then
+                DHeight = A4img_vr.Height
+            Else
+                DHeight = 175
+            End If
+            Dim dvi As Integer = (x_A5LeftMergin / 2)
+            e.Graphics.DrawImage(A4img_vr, 25 + dvi, 10, DWidth, DHeight)
+        Else
+            MeasureStringWidthCentA5(e, x_SName & Fr_Ft, 990 + (xAdj / 2), 20, Ft25b)
+            MeasureStringWidthCentA5(e, x_SType & Fr_Ft, 990 + (xAdj / 2), 80, Ft16b)
+            MeasureStringWidthCentA5(e, x_SAddress & Fr_Ft, 990 + (xAdj / 2), 115, Ft14b)
+            MeasureStringWidthCentA5(e, x_SPhNo & Fr_Ft, 990 + (xAdj / 2), 150, Ft11b)
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 185, 805 - Xx + xAdj, 185)
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 186, 805 - Xx + xAdj, 186)
+        End If
+
+        e.Graphics.DrawString(Vr_Banner_Name, Ft11, Brushes.Black, 25 + xAdj, 200)
+        e.Graphics.DrawString(Vr_Banner_Vr, Ft11, Brushes.Black, 275 + xAdj, 200)
+        e.Graphics.DrawString(Vr_Banner_Date, Ft11, Brushes.Black, 540 + xAdj, 200)
+        e.Graphics.DrawString(Vr_Banner_Addr, Ft11, Brushes.Black, 25 + xAdj, 235)
+        e.Graphics.DrawString(V_DTime, Ft11, Brushes.Black, 585 + xAdj, 195)
+
+        e.Graphics.DrawString("Ph.", Ft11, Brushes.Black, 540 + xAdj, 235)
+        e.Graphics.DrawLine(Pens.LightGray, 585 + xAdj, 250, 805 - Xx, 250)
+        e.Graphics.DrawString(C_Ph & Fr_Ft, Ft11, Brushes.Black, 585 + xAdj, 230)
+        e.Graphics.DrawLine(Pens.LightGray, 85 + xAdj, 215, 270 + xAdj, 215)
+        e.Graphics.DrawLine(Pens.LightGray, 355 + xAdj, 215, 525 + xAdj, 215)
+        e.Graphics.DrawLine(Pens.LightGray, 585 + xAdj, 215, 805 - Xx + xAdj, 215)
+        e.Graphics.DrawLine(Pens.LightGray, 85 + xAdj, 250, 525 + xAdj, 250)
+        e.Graphics.DrawString(V_VrNo, Ft11, Brushes.Black, 355 + xAdj, 195)
+        e.Graphics.DrawString(C_Name & Fr_Ft, Ft11, Brushes.Black, 85 + xAdj, 195)
+        e.Graphics.DrawString(C_Address & Fr_Ft, Ft11, Brushes.Black, 85 + xAdj, 230)
+
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 805 - Xx + xAdj, 260)
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 310, 805 - Xx + xAdj, 310)
+
+        e.Graphics.FillRectangle(Brushes.LightGray, 26 + xAdj, 261, (805 - Xx) - 27, 48)
+        e.Graphics.DrawString(vr_Title_No, Ft11b, Brushes.Black, 35 + xAdj, 270)
+        e.Graphics.DrawString("အကြောင်းအရာ ", Ft11b, Brushes.Black, 320 + xAdj, 270)
+        e.Graphics.DrawString("Amount", Ft11b, Brushes.Black, 728 - (Xx / 2) + xAdj, 270)
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 805 - Xx + xAdj, 260)
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 310, 805 - Xx + xAdj, 310)
+
+        '---------------- TABLE HEADER ----------------
+        Dim y As Integer = 312
+        Dim UsingHight As Integer = 0
+        '---------------- ITEMS ----------------
+        Dim i As Integer = CurrentRow
+        'Dim rowHeight As Integer = 30
+        Dim footerLineH As Integer = 35
+        Dim fCount As Integer = If(x_CrPrintStyle = "Normal", VouFooterList.Count, 1)
+        Dim footerExtraH As Integer = 5   ' cashier + remark + sign
+        Dim footerH As Integer = (fCount * footerLineH) + footerExtraH
+        'Dim availableHeight As Integer = pageHeight - y - footerH - bottomSafe
+        Dim availableHeight As Integer = pageHeight - y
+
+        While i < Prt_Vr_DGV.RowCount - 1
+            If UsingHight + 30 > availableHeight Then
+                e.HasMorePages = True
+                CurrentRow = i
+
+                e.Graphics.DrawLine(Pens.Black, 805 - Xx + xAdj, 260, 805 - Xx + xAdj, y)
+                e.Graphics.DrawLine(Pens.Black, 25 + xAdj, y, 805 - Xx + xAdj, y)
+                g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 300 + Xx + xAdj, y + 5)
+                pageNo += 1
+                Return
+            End If
+            Dim tot As String = Prt_Vr_DGV.Rows(i).Cells(4).Value
+            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(0).Value, Ft11, Brushes.Black, 28 + xAdj, y + 10)
+            e.Graphics.DrawString(Prt_Vr_DGV.Rows(i).Cells(1).Value, Ft11, Brushes.Black, 73 + xAdj, y + 10)
+            e.Graphics.DrawString(tot, Ft11b, Brushes.Black, (803 - Xx + xAdj) - GetSize(e, tot, Ft11b) + 3, y + 10)
+            y += 30
+            UsingHight += 30
+            i += 1
+        End While
+        CurrentRow = i
+        '---------------- FOOTER ----------------
+        Dim fH As Integer = UsingHight + (1 * 35)
+        If x_CrPrintStyle = "Normal" Then fH = UsingHight + (VouFooterList.Count * 35)
+        Dim UpperFt As Integer = y + 5
+        If fH > availableHeight Then
+            e.HasMorePages = True
+            CurrentRow = i
+            g.DrawString("Page " & (pageNo), Ft9, Brushes.Black, 300 + Xx + xAdj, y + 5)
+            pageNo += 1
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 25 + xAdj, y)
+            e.Graphics.DrawLine(Pens.Black, 70 + xAdj, 260, 70 + xAdj, y)
+            e.Graphics.DrawLine(Pens.Black, 805 - Xx + xAdj, 260, 805 - Xx + xAdj, y)
+
+            Return
+        Else
+            UpperFt = pageHeight - footerH - bottomSafe + 5
+            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 25 + xAdj, UpperFt)
+            e.Graphics.DrawLine(Pens.Black, 70 + xAdj, 260, 70 + xAdj, UpperFt)
+        End If
+
+        Dim fy As Integer = UpperFt
+        e.Graphics.DrawLine(Pens.Black, 25 + xAdj, UpperFt, 805 - Xx + xAdj, UpperFt)
+
+
+
+        If x_CrPrintStyle = "Normal" Then
+            For Each f In VouFooterList
+                Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
+                If f.Item2 <> "0" Then
+                    e.Graphics.DrawString(f.Item1 & Fr_Ft, Ft11, Brushes.Black, 518 + xAdj, fy + 5)
+                    e.Graphics.DrawString(f.Item2, fnt, Brushes.Black, (803 - Xx + xAdj) - GetSize(e, f.Item2, fnt), fy + 5)
+                    fy += footerLineH
+                    e.Graphics.DrawLine(Pens.Black, 515 + xAdj, fy, 805 - Xx + xAdj, fy)
+                End If
+            Next
+        Else
+            e.Graphics.DrawString(P_lbl_5 & Fr_Ft, Ft11, Brushes.Black, 518 + xAdj, fy + 5)
+            e.Graphics.DrawString(P_Dta_5, Ft12b, Brushes.Black, (805 - Xx + xAdj) - GetSize(e, P_Dta_5, Ft12b), fy + 5)
+            fy += footerLineH
+            e.Graphics.DrawLine(Pens.Black, 515 + xAdj, fy, 805 - Xx + xAdj, fy)
+        End If
+
+        e.Graphics.DrawLine(Pens.Black, 515 + xAdj, UpperFt, 515 + xAdj, fy) ' အောက်ဆုံးထိဆွဲတဲ့ ၃ ကြောင်း
+        e.Graphics.DrawLine(Pens.Black, 715 - Xx + xAdj, 260, 715 - Xx + xAdj, fy)
+        e.Graphics.DrawLine(Pens.Black, 805 - Xx + xAdj, 260, 805 - Xx + xAdj, fy)
+
+        e.Graphics.DrawString(Vr_Banner_Cashier & ": " & V_Chashier & Fr_Ft, Ft9b, Brushes.Black, 30 + xAdj, UpperFt + 10)
+        MeasureStringWidthMenu(e, x_SRemark & Fr_Ft, 280, 30 + xAdj, UpperFt + 30, Ft9b)
+        If P_Dta_DeliCOD <> "" Then
+            e.Graphics.DrawString(P_Dta_DeliRmk & ", " & P_Dta_DeliCOD & Fr_Ft, Ft9b, Brushes.Black, 30 + xAdj, UpperFt + 80)
+        Else
+            If x_A5SignHide = 0 Then e.Graphics.DrawString("Authorized by__________  Received by__________" & Fr_Ft, Ft8b, Brushes.Black, 30 + xAdj, UpperFt + 80)
+        End If
+        g.DrawString("End Page", Ft9, Brushes.Black, 35 + xAdj, UpperFt + 105)
+
+        e.HasMorePages = False
+        CurrentRow = 0
+        pageNo = 1
+    End Sub
 End Module

@@ -364,9 +364,13 @@ Public Class UCSet_Shop
 
     Private Sub chkExpDate_CheckedChanged(sender As Object, e As EventArgs) Handles chkExpDate.CheckedChanged
         If chkExpDate.Checked Then
-            chkIMEI.Checked = False
-        Else
-            chkIMEI.Checked = True
+            If chkIMEI.Checked Then chkIMEI.Checked = False
+        End If
+    End Sub
+
+    Private Sub chkIMEI_CheckedChanged(sender As Object, e As EventArgs) Handles chkIMEI.CheckedChanged
+        If chkIMEI.Checked Then
+            If chkExpDate.Checked Then chkExpDate.Checked = False
         End If
     End Sub
 End Class

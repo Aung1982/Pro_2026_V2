@@ -583,11 +583,6 @@ Public Class UC_P2
         Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & _PUnit & "' LIMIT 1")
         Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblStock Where Barcode = '" & txtBCode.Text.Trim &
         "' and Store = '" & LoginStore & "' LIMIT 1")
-        'If SelectedCurrency <> "" Then CrySaleItem = 1 'ဒါသည် အဝယ်သာ ဖြစ် - အရောင်းက  CrStd ကို ယူရန်
-
-        'Dim CrySaleItem As Integer = 0 ' GetString_to_ID_off("Select CrStd From TblStock Where Barcode = '" & txtBCode.Text.Trim &
-        ''"' and Store = '" & LoginStore & "' LIMIT 1")
-        'If SelectedCurrency <> "" Then CrySaleItem = 1 'ဒါသည် အဝယ်သာ ဖြစ် - အရောင်းက  CrStd ကို ယူရန်
 
         If ChkPUnitExits = 0 Then
             MsgBox("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
@@ -1796,7 +1791,7 @@ Public Class UC_P2
                 If responseDictnew("std") = 0 Then
                     If Prt Then
                         AddToVrDGV()
-                        Global_Print(P_lbl, P_Dta, P_Vr, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0)) ', "")
+                        Global_Print(P_lbl, P_Dta, P_Vr, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0), True) ', "")
                     End If
                     Me.Cursor = Cursors.Arrow
                     Dgv.Rows.Clear()

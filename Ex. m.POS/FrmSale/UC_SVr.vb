@@ -28,17 +28,6 @@ Public Class UC_SVr
         U = Me
     End Sub
 
-    'Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END) as foc"
-    'Dim sq As String = "Select  ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Description,Qty,Discount,Price,Amount,VrNo," &
-    '    "DTime,CName,CAddress,CPh,Cashier,rKey,rpType,uFormula,duPriceName,sQty,sUName," & a_ &
-    ' ",L_SubTotal,L_Discount,L_FOC,L_Tax,L_Total,L_Cash,L_Change,L_PrvAmt,L_TotalRemain,D_SubTotal,D_Discount," &
-    ' "D_FOC, D_Tax,D_Total,D_Cash,D_Change,D_PrvAmt,D_TotalRemain From TblRePrint  where rKey = N'" + RegKey + "' and VrNo= N'" + v1 + "' Order By AID"
-
-    'Dim da As SqlDataAdapter
-    'Dim ds As New DataSet
-    'da = New SqlDataAdapter(sq, conn)
-    'da.Fill(ds, "E")
-    'dt = ds.Tables("E")
     Public Sub ReportSellByDate(ByVal v1 As String)
         Try
             'Dim dt As DataTable
@@ -185,13 +174,13 @@ Public Class UC_SVr
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-        Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-        Dim dateFormat As String = "dd/MM/yyyy"
-        Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
-        If convertedDate <> Today.Date Then
-            MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-            Exit Sub
-        End If
+        'Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
+        'Dim dateFormat As String = "dd/MM/yyyy"
+        'Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
+        'If convertedDate <> Today.Date Then
+        '    MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
+        '    Exit Sub
+        'End If
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
@@ -202,8 +191,6 @@ Public Class UC_SVr
                 Dgv_Refund.Visible = True
                 DGVDeliPick.Visible = False
                 PnlDeli.Visible = False
-                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                'GetRefund(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
                 GetRefund(Vno)
                 Button3.Visible = True
                 btnOk.Text = "Save"
@@ -430,101 +417,7 @@ Public Class UC_SVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-    'Private Sub ChangeSalePrice()
-    '    MenuStrip1.Hide()
-    '    Try
-    '        Dim gDate As String = Dgv_Refund.CurrentRow.Cells(1).Value.ToString
-    '        Dim dateFormat As String = "dd/MM/yyyy"
-    '        Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
 
-    '        If convertedDate <> Today.Date Then
-    '            MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-    '            Exit Sub
-    '        End If
-
-    '        ChPrice_CAmt = 0
-    '        ChPrice_BAmt = 0
-    '        ChPrice_AID = 0
-
-    '        Dim M_ As String = ""
-    '        Dim d2 As Integer = MessageBox.Show("ရောင်းဈေးနှုန်း ပြင်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-    '        If d2 = 6 Then
-    '            'Dim Sq As String = " Where rKey = '" & RegKey & "'"
-    '            Dim rtn As String = SalePriceChange(Dgv_Refund.CurrentRow.Cells(2).Value.ToString)
-    '            'Dim rtn As String = SalePriceChange(Sq & " and VNo = N'" & Dgv_Refund.CurrentRow.Cells(2).Value.ToString & "'")
-    '            If rtn = "" Then
-    '                Dim ed_AID As Integer = Dgv_Refund.CurrentRow.Cells(19).Value
-    '                Dim o_SRate As Double = Dgv_Refund.CurrentRow.Cells(8).Value 'Dis နုတ်ပြီးသား
-    '                Dim o_SQty As Double = Dgv_Refund.CurrentRow.Cells(6).Value
-    '                Dim ed_SRate As Double = 0
-    '                With FrmChangeSalePrice
-    '                    .txtPrice.Text = o_SRate
-    '                    .ShowDialog()
-    '                    ed_SRate = ChangeNumber(.txtPrice.Text)
-    '                End With
-    '                'For Bank cash update
-    '                Dim upd_Qry As String = ""
-    '                Dim DefPrice As Double = ed_SRate - o_SRate
-
-    '                Dim jsonObjectnew As New JObject()
-    '                jsonObjectnew("ChPrice_CAmt") = ChPrice_CAmt
-    '                jsonObjectnew("DefPrice") = DefPrice
-    '                jsonObjectnew("o_SQty") = o_SQty
-    '                jsonObjectnew("ChPrice_AID") = ChPrice_AID
-
-    '                jsonObjectnew("RegKey") = RegKey
-    '                jsonObjectnew("RegAcNo") = RegAcNo
-    '                jsonObjectnew("ChPrice_VNo_StName") = ChPrice_VNo_StName
-
-    '                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UsgDmg", jsonToSendnew)
-
-    '                If ChPrice_CAmt > 0 Then
-    '                    If DefPrice > 0 Then
-    '                        upd_Qry = "csh_Amt = csh_Amt + '" & DefPrice * o_SQty & "'"
-    '                    Else
-    '                        upd_Qry = "csh_Amt = csh_Amt - '" & (-1) * (DefPrice * o_SQty) & "'"
-    '                    End If
-    '                Else
-    '                    If DefPrice > 0 Then
-    '                        upd_Qry = "bnk_Amt = bnk_Amt + '" & DefPrice * o_SQty & "'"
-    '                    Else
-    '                        upd_Qry = "bnk_Amt = bnk_Amt - '" & (-1) * (DefPrice * o_SQty) & "'"
-    '                    End If
-    '                End If
-    '                'End update
-    '                M_ = "Update TblSale Set " & upd_Qry & " Where AID = '" &
-    '                         ChPrice_AID & "' and rKey = '" & RegKey & "';" ' Update for Cash / Bank
-
-    '                M_ = M_ & "Update TblSale Set Price = '" & ed_SRate & "' Where AID = '" &
-    '                         ed_AID & "' and rKey = '" & RegKey & "';" ' Update for price
-
-    '                M_ = M_ & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'ရောင်းဈေး ပြင်ခြင်း','" & RegAcNo & "','" & RegKey &
-    '                        "',N'" & ChPrice_VNo_StName & "');"
-
-    '                If CreateTBL(M_) = True Then
-    '                    'Dgv_Refund.Rows.Remove(Dgv_Refund.CurrentRow)
-    '                    Dgv_Refund.DataSource = Nothing
-    '                    DgvVr.Rows.Remove(DgvVr.CurrentRow)
-    '                    'Dgv_Refund.CurrentRow.Cells(8).Value = ed_SRate
-    '                    MsgBox("Change Complete!")
-    '                Else
-    '                    MsgBox("Error!")
-    '                End If
-    '                ChPrice_CAmt = 0
-    '                ChPrice_BAmt = 0
-    '                ChPrice_AID = 0
-    '                ChPrice_VNo_StName = ""
-    '            Else
-    '                MsgBox(rtn)
-    '            End If
-
-    '        End If
-
-    '    Catch ex As Exception
-    '        MsgBox("error! " & ex.Message)
-    '    End Try
-    'End Sub
     Public Function SalePriceChange(ByVal v1 As String) As String
         Try
 
@@ -576,42 +469,7 @@ Public Class UC_SVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-    'Public Function SalePriceChange(ByVal v1 As String) As String
-    '    Try
 
-    '        Dim CAID_ As Integer = 0
-    '        Dim da As SqlDataAdapter
-    '        Dim ds As New DataSet
-    '        Dim Sq_ As String = "Select Top(1) CID,csh_Amt as csh_Amt,bnk_Amt as bnk_Amt," &
-    '            "bankName,StockName,AID,VNo from TblSale As S " & v1 & " and isReturn <> 1 and (csh_Amt > 0 or " &
-    '            "bnk_Amt > 0)"
-    '        Dim VNo As String = ""
-    '        da = New SqlDataAdapter(Sq_, conn)
-    '        da.Fill(ds, "E")
-
-    '        If ds.Tables("E").Rows().Count > 0 Then
-    '            ChPrice_CAmt = ds.Tables("E").Rows(0).Item("csh_Amt")
-    '            ChPrice_BAmt = ds.Tables("E").Rows(0).Item("bnk_Amt")
-    '            ChPrice_AID = ds.Tables("E").Rows(0).Item("AID")
-    '            CAID_ = ds.Tables("E").Rows(0).Item("CID")
-    '            ChPrice_VNo_StName = "Vou. " & ds.Tables("E").Rows(0).Item("VNo").ToString & ", Stock Name: " &
-    '                ds.Tables("E").Rows(0).Item("StockName").ToString
-    '        Else
-    '            Return "Invalid Voucher!"
-    '        End If
-    '        If ChPrice_CAmt > 0 And ChPrice_BAmt > 0 Then
-    '            Return "Bank နှင့် Cash ပေးချေထားသော ဘောက်ချာကို ပြင်မရပါ။"
-    '        End If
-    '        If CAID_ > 0 Then
-    '            Return "အကြွေးရောင်းထားသော ပစ္စည်းကို ဈေးနှုန်း ပြင်မရပါ။"
-    '        Else
-    '            Return ""
-    '        End If
-
-    '    Catch ex As Exception
-    '        Return ("Error: " & ex.Message)
-    '    End Try
-    'End Function
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
             DgvVr.Columns(5).DefaultCellStyle.Format = "N2"
@@ -1104,7 +962,7 @@ Public Class UC_SVr
         If btnOk.Visible = True Then
             Select Case RePrint
                 Case 1
-                    Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0))
+                    Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0), True)
                     Prt_Vr_DGV_2.Rows.Clear()
                     Dgv_All.Rows.Clear()
                     RePrint = 0
@@ -1196,7 +1054,12 @@ Public Class UC_SVr
                     .Columns(14).DataPropertyName = "CName"
                     .Columns(15).DataPropertyName = "edit"
                     .Columns(16).DataPropertyName = "isCrdSale"
-                    .Columns(17).DataPropertyName = "IMEI"
+                    'ExpDate
+                    If is_ExpiredUsed Then
+                        .Columns(17).DataPropertyName = "ExpDate"
+                    Else
+                        .Columns(17).DataPropertyName = "IMEI"
+                    End If
                     .Columns(18).DataPropertyName = "isConsign"
                     .Columns(19).DataPropertyName = "Discount"
                     .Columns(20).DataPropertyName = "Tax"

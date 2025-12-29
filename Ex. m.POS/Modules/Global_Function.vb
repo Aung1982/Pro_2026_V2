@@ -119,6 +119,7 @@ Module Global_Function
     Public x_VrInUnitPrice As Integer = 0
     Public x_A5SignHide As Integer = 0
     Public x_A5LeftMergin As Integer = 0
+    Public x_A4RightMergin As Integer = 0
     Public x_3inSlipinNo As Integer = 0
     Public x_RptPrinter As String = ""
     Public isStockAdjFinish As Boolean

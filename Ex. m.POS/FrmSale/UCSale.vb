@@ -1128,7 +1128,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             FrmSalePacking.cboExpDate.DataSource = Nothing
             Dim dt As DataTable
             If Intr_Condi = False Then
-                Dim MyNew As String = "SELECT  COALESCE(strftime('%d/%m/%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
+                'Dim MyNew As String = "SELECT  COALESCE(strftime('%d/%m/%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
+                Dim MyNew As String = "SELECT  COALESCE(strftime('%Y-%m-%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
                 "MAX(D.sUName) AS sUName,'' AS uSaleUnit FROM TblPurchasePrice AS S LEFT JOIN TblStock AS D " &
                 "On S.SName = D.Barcode  AND S.Store = D.Store WHERE  S.SName = '" & txtBcodeEnt.Text & "'  AND S.Store = '" & LoginStore & "'" &
                 "GROUP BY S.ExpDate, S.SName;"
@@ -1219,7 +1220,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         '" Where S.SName = N'" & txtBcodeEnt.Text & "' and S.Store = N'" & LoginStore & "' and S.rKey = '" & RegKey & "' and S.ExpDate IS NOT NULL group by S.expDate,S.SName"
         Dim dt As DataTable
         If Intr_Condi = False Then
-            Dim MyNew As String = "SELECT  COALESCE(strftime('%d/%m/%Y', S.ExpDate), '') AS expDate," &
+            'Dim MyNew As String = "SELECT  COALESCE(strftime('%d/%m/%Y', S.ExpDate), '') AS expDate," &
+            Dim MyNew As String = "SELECT  COALESCE(strftime('%Y/%m/%d', S.ExpDate), '') AS expDate," &
             "SUM(S.Qty) AS Qty,MAX(D.sUName) AS sUName,'' AS uSaleUnit FROM TblPurchasePrice AS S " &
             "Left JOIN TblStock AS D ON S.SName = D.Barcode  AND S.Store = D.Store WHERE  S.SName = '" &
             txtBcodeEnt.Text & "' AND S.Store = '" & LoginStore & "'  AND S.ExpDate IS NOT NULL GROUP BY S.ExpDate, S.SName;"
@@ -1726,58 +1728,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             MsgBox(responseDictnew1("message").ToString)
         End If
     End Sub
-    'For i As Integer = 0 To dt_Src.Rows.Count - 1
-    '    With dt_Src.Rows(i)
-    '        off_m = off_m & "INSERT INTO TblSSaveDraft (IDate,VrNo,StockName,dQty,BCode,Catg,Discount,Price,Store,SaleType,UName,Services,CID,CrStd,Total,DpyPrice,CName,"
-    '        off_m = off_m & "duPriceName,uFormula,pQty,oPrice,sUName,sQty,SaveSuName,SaveSuQtyFList,SaveSuQty,ExpDate,ChkCgPrice,rKey,OdType,SubCatg,BrdnName,isConsign,TaxRate,isFOC) values ('"
-    '        off_m = off_m & LoginDate & "',N'" & VID & "',N'" & .Item("StockName").ToString & "',N'" & .Item("dQty") & "',N'" & .Item("BCode").ToString & "',N'"
-    '        off_m = off_m & .Item("Catg") & "','" & .Item("Discount") & "','" & .Item("DpyPrice") & "',N'" & .Item("Store").ToString & "',N'" & .Item("SaleType").ToString & "',N'"
-    '        off_m = off_m & .Item("pUName").ToString & "',N'" & .Item("Services").ToString & "','" & CID_ & "','" & .Item("CrStd") & "','"
-    '        off_m = off_m & .Item("Total") & "','" & .Item("DpyPrice") & "',N'" & CName & "',N'" & .Item("duPriceName") & "',N'" & .Item("uFormula") & "','" & .Item("pQty") & "','" & .Item("oPrice") & "',N'"
-    '        off_m = off_m & .Item("sUName") & "','" & .Item("sQty") & "',N'" & .Item("SaveSuName") & "',N'" & .Item("SaveSuQtyFList") &
-    '            "',N'" & .Item("SaveSuQty") & "','" & .Item("ExpDate") & "','" & .Item("ChkCgPrice") & "','" & RegKey & "','" & Odr & "',N'" &
-    '            .Item("SubCatg") & "',N'" & .Item("BrdnName") & "',N'" & .Item("isConsign") & "','" & .Item("TaxRate") & "','" & .Item("isFOC") & "');"
-
-    '        If Odr = 1 Then
-    '            Dim Upd As String = "UPDATE TblStock SET Qty= Qty - '" & .Item("Qty") & "' WHERE Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" &
-    '    .Item("Store").ToString & "' and rKey = '" & RegKey & "';"
-    '            'UpdSqlite = UpdStock(.Item("StockName").ToString, .Item("Store").ToString, .Item("Qty"))
-    '            'StUpdSqLiteOth = StUpdSqLiteOth &
-    '            off_m = off_m & Upd
-    '            'Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
-    '        End If
-
-    '    End With
-    'Next
-    ''If Intr_Condi = True And SrvCloud = "c" And StUpdSqLiteOth <> "" And Odr = 1 Then off_m = off_m &
-    ''    SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-    'If off_m <> "" Then
-    '    If CreateTBL(off_m) = True Then
-    '        'If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
-    '        MsgBox("Save Draft Complete!")
-    '        SDgv.Rows.Clear()
-    '        dt_Src.Rows.Clear()
-    '        CustID = 0
-    '        CustName = ""
-    '        lbl_CustomerName.Text = ""
-    '        txtClrs_2()
-    '    End If
-    'End If
-
-
-    'Private Function UpdStock(ByVal BCode As String, ByVal St As String, ByVal Qty As Double) As Array
-    '    Dim RtnLst() As String
-    '    ReDim RtnLst(2)
-    '    'If St_StockQtyNoSale = 0 Then
-    '    Dim Sq_ As String = "Select Top(1) Qty,AID from TblStock Where Barcode = N'" & BCode & "' and Store = N'" &
-    '        St & "' and rKey = '" & RegKey & "'"
-    '    RtnLst(0) = "UPDATE TblStock SET Qty= Qty - '" & Qty & "' WHERE Barcode = N'" & BCode & "' and Store = N'" &
-    '        St & "' and rKey = '" & RegKey & "';"
-    '    RtnLst(1) = "UPDATE TblStock SET Qty=Qty - '" & Qty & "' WHERE UPPER(Barcode) = UPPER('" & BCode &
-    '        "') and UPPER(Store) = UPPER('" & St & "');"
-    '    RtnLst(2) = Sq_
-    '    Return RtnLst
-    'End Function
 
     Public Sub UsgDmg(ByVal Std As Integer, ByVal Rmk As String, ByVal Msg As String)
         Dim dt_Consign As New DataTable()
@@ -2308,22 +2258,12 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         End If
         Return rtn
     End Function
-    Public Sub CallSaveDraft(ByVal val As String, ByVal CName As String, ByVal d_cid As String)
+    Public Sub CallSaveDraft(ByVal val As String, ByVal OdType As String, ByVal CAID As String)
         dt_Src.Rows.Clear()
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'da = New SqlDataAdapter("SELECT * FROM TblSSaveDraft As S Where VrNo = N'" & val & "'", conn)
-        'da.Fill(ds, "E")
-        'If ds.Tables("E").Rows().Count > 0 Then
-        '    For j As Integer = 0 To ds.Tables("E").Rows().Count - 1
-        '        With ds.Tables("E").Rows(j)
-
-        'Dim dt As DataTable
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallSaveDraft/" & DbName & "/" & val & "/" & RegKey)
-
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("VrNo") = val
+        jsonObject("OdType") = OdType
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Sale/CallSaveDraft_2", jsonToSend)
@@ -2349,7 +2289,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             'TaxRate,isFOC
 
 
-            Dim c_ As Integer = ChangeNumber(d_cid)
+            Dim c_ As Integer = ChangeNumber(CAID)
             If c_ > 0 Then
                 CustID = c_
                 lbl_CustomerName.Text = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
@@ -2582,7 +2522,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
                 If Prt = True Then
                     AddToVrDGV() 'If dt.Rows(0).Item("L_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
-                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0)) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
+                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), True) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
                 End If
                 Me.Cursor = Cursors.Arrow
                 MsgBox("Sale Complete!")

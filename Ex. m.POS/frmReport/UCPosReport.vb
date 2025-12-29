@@ -2766,26 +2766,8 @@ Public Class UCPosReport
         cboDate.SelectedIndex = 0
     End Sub
     Private Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer)
-        '        SELECT        TOP (200) AID, IDate, Barcode, StockName, Catg, Qty, SPrice, Store, rKey, PPrice, UName, Remark, U_Std, uFormula, duPriceName, dQty, pQty, sUName, SaveSuName,
-        '        SaveSuQtyFList, SaveSuQty, ExpDate, SubCatg, 
-        '                         BrdnName, ITime, PPriceLP, FifoPrice, Std_Currency, Currency_Rate
-        'FROM            TblUsgDmg
-
-        'Dim Sq As String = ""
-        'If cboStore.Text <> "" Then
-        '    Sq = Sq & " and Store = N'" & cboStore.Text & "'"
-        'End If
-        'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,Barcode,StockName,Catg,dQty,Store,
-        '            (Qty * FifoPrice) As Total,FifoPrice,Remark,U_Std,pQty,AID,ISNULL(ExpDate,'') As ExpDate From TblUsgDmg Where U_Std = " & t & " and rKey = '" & RegKey & "'" & Sq & getOtherFilter() &
-        '            " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
-        'Try 'FifoPrice,PPriceLP,PPrice
         Try
-            'Dim dt As DataTable
-            '    Dim da As SqlDataAdapter
-            '    Dim ds As New DataSet
-            '    da = New SqlDataAdapter(Sq_, conn)
-            '    da.Fill(ds, "E")
-            '    dt = ds.Tables("E")
+
             Dim St As String = ""
             Dim Search As String = ""
             Dim DoType As String = ""
@@ -2813,6 +2795,8 @@ Public Class UCPosReport
             jsonObject("cboRptType") = RptType
             jsonObject("d1") = d1
             jsonObject("d2") = d2
+            jsonObject("t") = t
+            '  Int t = Data.GetProperty("t").GetInt32();   // U_Std (1 = Usage, 2 = Damage)
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/GetDmgOrUsaged_2", jsonToSend)

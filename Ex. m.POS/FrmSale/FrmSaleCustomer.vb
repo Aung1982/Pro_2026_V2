@@ -414,6 +414,7 @@ Public Class FrmSaleCustomer
     Private Sub txtDiscount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDiscount.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
+                UCSale.DoDisEnter = True
                 DisKeyDown()
         End Select
     End Sub
@@ -421,9 +422,7 @@ Public Class FrmSaleCustomer
         'Dim SubTotal_ As Double = ChangeNumber(txtSubTotal.Text)
         Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
         isDiscountKDownAmt = Discount_
-        UCSale.DoDisEnter = True
         Dim Total As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)
-
         txtTotal.Text = Total
         Dim DisRate As Double = (100 * Discount_) / (UCSale.Sale_SubTotal_)
         txtDisP.Text = Tp(DisRate)
@@ -451,6 +450,7 @@ Public Class FrmSaleCustomer
     Private Sub txtDisP_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDisP.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
+                UCSale.DoDisEnter = True
                 DisPKeyDown()
                 '    End If
         End Select
@@ -460,7 +460,6 @@ Public Class FrmSaleCustomer
         Dim Discount_ As Double = 0 ' ChangeNumber(txtDiscount.Text)
         Dim DisRate As Double = ChangeNumber(txtDisP.Text)
         isDisKDownAmt = DisRate
-        UCSale.DoDisEnter = True
         Discount_ = (UCSale.Sale_SubTotal_ * DisRate) / 100
         txtDiscount.Text = Discount_
         Dim Total As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)

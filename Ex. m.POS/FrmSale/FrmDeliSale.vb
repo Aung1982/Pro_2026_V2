@@ -534,7 +534,10 @@ Public Class FrmDeliSale
     Private Sub cboDeliCashType_DropDownClosed(sender As Object, e As EventArgs) Handles cboDeliCashType.DropDownClosed
         If cboDeliCashType.Text <> "" Then
             txtPrvAmt.Text = "0"
+            txtCash.Enabled = False
+            txtCash.Text = "0"
         Else
+            txtCash.Enabled = True
             txtPrvAmt.Text = txtPrvAmtOrg.Text
         End If
         Calculate()

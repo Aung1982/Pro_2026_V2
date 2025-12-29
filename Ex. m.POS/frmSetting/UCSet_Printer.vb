@@ -224,7 +224,7 @@ Public Class UCSet_Printer
         Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "ကိုက် ဈေး"
         Prt_Vr_DGV_2.Rows(0).Cells(7).Value = ""
 
-        For i As Integer = 1 To 8
+        For i As Integer = 1 To 10
             Prt_Vr_DGV_2.Rows.Add()
             Prt_Vr_DGV_2.Rows(i).Cells(0).Value = i + 1 ' "1"
             Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "ယိုးတယား ပန်းပွင့်ရိုက်"
@@ -236,7 +236,7 @@ Public Class UCSet_Printer
             Prt_Vr_DGV_2.Rows(i).Cells(7).Value = ""
         Next
         'x_CrPrintStyle = CboPVrStyle.Text
-        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung")
+        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung", True)
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
@@ -245,7 +245,12 @@ Public Class UCSet_Printer
             Dim d As String = "Insert Into TblConfig (Title,Valx) values ('x_A5LeftMergin','0');"
             CreateTBL_Off(d)
         End If
-        'x_A5LeftMergin = ChangeNumber(txtLMergin.Text)
+        Dim strA4 As String = GetID_to_String_off("Select Title From TblConfig Where Title = 'x_A4RightMergin' LIMIT 1")
+        If strA4 = "" Then
+            Dim d As String = "Insert Into TblConfig (Title,Valx) values ('x_A4RightMergin','40');"
+            CreateTBL_Off(d)
+        End If
+
         Select Case True
             Case radSlipL.Checked
                 x_SlipAllign = "L"

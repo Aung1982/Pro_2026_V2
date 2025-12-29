@@ -47,7 +47,8 @@ Public Class FrmCustomerInPaidByVouOnly
         DgvDesign2(DgvRow)
         loadToday()
 
-        DGVVr.Rows.Clear()
+        DGVVr.DataSource = Nothing
+        DGVVr.DataSource = Nothing
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -362,7 +363,7 @@ Public Class FrmCustomerInPaidByVouOnly
         jsonObject("CAID") = CAID.ToString()
         jsonObject("MeText") = Me.Text
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim dt As DataTable '= PostJsonToApi_DT("Cash/cboName_TextChanged_2", jsonToSend)
+        Dim dt As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Cash/cboName_TextChanged_2", jsonToSend)
         If api.Success Then
             dt = api.Table

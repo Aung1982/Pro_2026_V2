@@ -211,7 +211,8 @@ Public Class UCReportAccount
                 Return True
             Case "Hire_Purchase"
                 Return True
-
+            Case "PersonalDraw"
+                Return True
         End Select
         Return False
     End Function

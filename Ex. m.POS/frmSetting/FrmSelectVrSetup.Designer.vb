@@ -49,8 +49,12 @@ Partial Class FrmSelectVrSetup
         Me.ChkVrInUnitPrice = New System.Windows.Forms.CheckBox()
         Me.Label15 = New System.Windows.Forms.Label()
         Me.txtVSRmk = New System.Windows.Forms.TextBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtRMergin = New System.Windows.Forms.TextBox()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
+        Me.GroupBox3.SuspendLayout()
         Me.SuspendLayout()
         '
         'Button4
@@ -162,26 +166,23 @@ Partial Class FrmSelectVrSetup
         '
         'GroupBox2
         '
-        Me.GroupBox2.Controls.Add(Me.Label9)
         Me.GroupBox2.Controls.Add(Me.chkPrinterLeft)
-        Me.GroupBox2.Controls.Add(Me.txtLMergin)
         Me.GroupBox2.Controls.Add(Me.chkPrinterMiddle)
         Me.GroupBox2.Controls.Add(Me.chkA45Sign)
         Me.GroupBox2.Controls.Add(Me.chkA45Line)
         Me.GroupBox2.Location = New System.Drawing.Point(7, 161)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(353, 164)
+        Me.GroupBox2.Size = New System.Drawing.Size(198, 164)
         Me.GroupBox2.TabIndex = 49
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "For Vr. A5"
         '
         'Label9
         '
-        Me.Label9.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(215, 59)
+        Me.Label9.Location = New System.Drawing.Point(6, 38)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(83, 26)
         Me.Label9.TabIndex = 3499
@@ -204,9 +205,9 @@ Partial Class FrmSelectVrSetup
         Me.txtLMergin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtLMergin.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtLMergin.ForeColor = System.Drawing.Color.Black
-        Me.txtLMergin.Location = New System.Drawing.Point(304, 52)
+        Me.txtLMergin.Location = New System.Drawing.Point(103, 35)
         Me.txtLMergin.Name = "txtLMergin"
-        Me.txtLMergin.Size = New System.Drawing.Size(43, 33)
+        Me.txtLMergin.Size = New System.Drawing.Size(40, 33)
         Me.txtLMergin.TabIndex = 3498
         '
         'chkA45Sign
@@ -363,12 +364,47 @@ Partial Class FrmSelectVrSetup
         Me.txtVSRmk.Size = New System.Drawing.Size(353, 45)
         Me.txtVSRmk.TabIndex = 3501
         '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(6, 80)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(94, 26)
+        Me.Label2.TabIndex = 3501
+        Me.Label2.Text = "Right mergin"
+        '
+        'txtRMergin
+        '
+        Me.txtRMergin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtRMergin.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRMergin.ForeColor = System.Drawing.Color.Black
+        Me.txtRMergin.Location = New System.Drawing.Point(103, 77)
+        Me.txtRMergin.Name = "txtRMergin"
+        Me.txtRMergin.Size = New System.Drawing.Size(40, 33)
+        Me.txtRMergin.TabIndex = 3500
+        '
+        'GroupBox3
+        '
+        Me.GroupBox3.Controls.Add(Me.Label2)
+        Me.GroupBox3.Controls.Add(Me.txtLMergin)
+        Me.GroupBox3.Controls.Add(Me.Label9)
+        Me.GroupBox3.Controls.Add(Me.txtRMergin)
+        Me.GroupBox3.Location = New System.Drawing.Point(211, 160)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Size = New System.Drawing.Size(149, 164)
+        Me.GroupBox3.TabIndex = 3493
+        Me.GroupBox3.TabStop = False
+        Me.GroupBox3.Text = "For Vr. A5 / A5"
+        '
         'FrmSelectVrSetup
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(367, 703)
+        Me.Controls.Add(Me.GroupBox3)
         Me.Controls.Add(Me.Label15)
         Me.Controls.Add(Me.txtVSRmk)
         Me.Controls.Add(Me.ChkVrInUnitPrice)
@@ -397,6 +433,8 @@ Partial Class FrmSelectVrSetup
         Me.GroupBox1.PerformLayout()
         Me.GroupBox2.ResumeLayout(False)
         Me.GroupBox2.PerformLayout()
+        Me.GroupBox3.ResumeLayout(False)
+        Me.GroupBox3.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -428,4 +466,7 @@ Partial Class FrmSelectVrSetup
     Friend WithEvents ChkVrInUnitPrice As CheckBox
     Friend WithEvents Label15 As Label
     Friend WithEvents txtVSRmk As TextBox
+    Friend WithEvents Label2 As Label
+    Friend WithEvents txtRMergin As TextBox
+    Friend WithEvents GroupBox3 As GroupBox
 End Class

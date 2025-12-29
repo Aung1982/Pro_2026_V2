@@ -92,7 +92,7 @@ Public Class FrmSupplierPaidByVr
                         V_lbl(8) = ""
                         V_lbl(9) = ""
                         V_lbl(10) = ""
-                        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "")
+                        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, False)
                     End If
                     Dim dte1 As String = FrmSupplierPaidByVouOnly.txtSDate.Text
                     Dim dte2 As String = FrmSupplierPaidByVouOnly.txtEDate.Text

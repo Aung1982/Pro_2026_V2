@@ -567,10 +567,10 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "sf_additionalfile" Then sf_additionalfile = .Item("Valx")
                     If .Item("Title") = "ShpName" Then x_ShpName = .Item("Valx")
                     If .Item("Title") = "x_A5LeftMergin" Then x_A5LeftMergin = .Item("Valx")
-
+                    If .Item("Title") = "x_A4RightMergin" Then x_A4RightMergin = .Item("Valx")
                     If .Item("Title") = "x_VrInUnitPrice" Then x_VrInUnitPrice = .Item("Valx")
                     If .Item("Title") = "x_VrInDis" Then x_VrInDis = .Item("Valx")
-                    'x_VrInUnitPrice,x_VrInDis,
+
                     If .Item("Title") = "ApiLink" Then
                         If DbName = "ExcellentOfflinePOS_PRO" Then
                             ApiUrl = .Item("Valx")

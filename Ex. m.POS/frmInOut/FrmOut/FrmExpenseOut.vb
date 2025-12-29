@@ -190,7 +190,7 @@ Public Class FrmExpenseOut
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/ExpenseOut_loadToday", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

@@ -185,14 +185,17 @@ Public Class FrmFixedOpening
         DoAction()
     End Sub
     Private Sub DoAction()
-        'Dim isNotOpening As Boolean = True
-        'If chkOpening.Checked = True Then
-        '    isNotOpening = False
-        'End If
-        If OAID = 0 Then
-            MsgBox("အမည် ရွေးချယ်ပါ")
-            Exit Sub
+
+        If ChkIsConsign.Checked Then
+            If OAID = 0 Then
+                MsgBox("အရစ်ကျ ပစ္စည်းဖြစ်လျင် အမည် ရွေးချယ်ရမည်။")
+                Exit Sub
+            End If
         End If
+        'If OAID = 0 Then
+        '    MsgBox("အမည် ရွေးချယ်ပါ")
+        '    Exit Sub
+        'End If
         Dim NetAmt As Double = ChangeNumber(txtNetAmt.Text)
         If NetAmt < 0 Then
             MsgBox("ငွေ Amount မှားနေသည်။")

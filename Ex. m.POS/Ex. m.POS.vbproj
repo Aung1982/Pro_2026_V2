@@ -432,10 +432,10 @@
     <Compile Include="frmInOut\FrmOut\FrmExpensesSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmFixedAssets.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedAssets.Designer.vb">
       <DependentUpon>FrmFixedAssets.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmFixedAssets.vb">
+    <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedAssets.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCustomerIn.Designer.vb">
@@ -1478,7 +1478,7 @@
     <EmbeddedResource Include="frmInOut\FrmOut\FrmExpensesSelect.resx">
       <DependentUpon>FrmExpensesSelect.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmFixedAssets.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmFixed\FrmFixedAssets.resx">
       <DependentUpon>FrmFixedAssets.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerIn.resx">

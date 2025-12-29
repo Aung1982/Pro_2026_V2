@@ -17,22 +17,8 @@ Public Class UCDraft
         U = Me
     End Sub
 
-    'Dim da As SqlDataAdapter
-    'Dim ds As New DataSet
-    'Dim S_SName As String = "Max(Time) As Tim,Max(IDate) As Dt,Max(CID) As S_AID,Max(CName) as CName,Max(OdType) as OdType,"
-    'Dim sq As String = "SELECT " & S_SName & "ROW_NUMBER() OVER(ORDER BY S.VrNo ASC) AS Row,VrNo,Sum(sQty * (Price - ((Discount * Price) / 100))) as total,"
-    'sq = sq & "Sum(sQty) As Qt FROM TblSSaveDraft As S Where rKey = '" & RegKey & "' and Store = N'" & LoginStore &
-    '    "' and OdType = '" & val & "' group by VrNo"
-    'da = New SqlDataAdapter(sq, conn)
-    'da.Fill(ds, "E")
-    'dt = ds.Tables("E")
     Public Sub CallDraft(ByVal val As String)
         Try
-            'Dim dt As DataTable
-            'Dim type As String = val.Replace("+", "§")
-            'type = type.Replace("/", "^")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraft/" & DbName & "/" & type & "/" & LoginStore.Replace("/", "^") & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("type") = val
@@ -175,7 +161,6 @@ Public Class UCDraft
         Dgv_Item = Me.DGVStock
 
         AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
-        'AddHandler Dgv_All.CellContentClick, AddressOf Dgv_All_CellContentClick
     End Sub
     Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
         If AddCtrlStd = False Then
@@ -200,49 +185,16 @@ Public Class UCDraft
         Dgv_All.Controls.Clear()
         Dgv_Item.Controls.Clear()
     End Sub
-
-    'Private Sub Dgv_All_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) ' Handles DataGridView1.CellContentClick
-    '    Dim senderGrid = DirectCast(sender, DataGridView)
-    '    If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
-    '    e.RowIndex >= 0 Then
-    '        Dim imei_ As String = Dgv_All.CurrentRow.Cells(9).Value.ToString
-    '        Try
-    '            Dim b_ As String = Dgv_All.CurrentRow.Cells(10).Value.ToString
-    '            'Dim s_ As String = Dgv_All.CurrentRow.Cells(9).Value.ToString
-    '            Dim q_ As String = Dgv_All.CurrentRow.Cells(3).Value.ToString
-    '            If e.ColumnIndex = 9 Then
-    '                If imei_ = "None" Then
-    '                    MsgBox("IMEI ဖြင့် အဝယ်သွင်းထားခြင်းမရှိပါ။")
-    '                Else
-    '                    ImeiClick(b_, q_) ', LoginStore, q_)
-    '                End If
-    '            End If
-    '        Catch ex As Exception
-    '            MsgBox(ex.Message)
-    '        End Try
-    '    End If
-    'End Sub
-    'Public Sub ImeiClick(ByVal i_ As String, ByVal pQty As String) ', ByVal S_ As String, ByVal pQty As String)
-    '    Try
-    '        FrmPurchaseIMEI.isEditType = 3
-    '        FrmPurchaseIMEI.lblQty.Text = "Qty: " & pQty
-    '        FrmPurchaseIMEI.PurchasedIMEI = i_
-    '        FrmPurchaseIMEI.ShowDialog()
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '    End Try
-    'End Sub
     Private Sub SetToSale()
         If Dgv_Draft.CurrentRow.Cells(1).Value.ToString <> "" Then
             Dim rDix As Integer = Dgv_Draft.CurrentRow.Index
             Dim VNo_ As String = Dgv_Draft.CurrentRow.Cells(1).Value.ToString
-
-            Dim VNo8_ As String = Dgv_Draft.CurrentRow.Cells(8).Value.ToString
-            Dim VNo7_ As String = Dgv_Draft.CurrentRow.Cells(7).Value.ToString
+            Dim OdType As String = Dgv_Draft.CurrentRow.Cells(8).Value.ToString
+            Dim CAID_ As String = Dgv_Draft.CurrentRow.Cells(7).Value.ToString
 
             FrmDeshboard.UCFormPanel(UC_Sale, FrmDeshboard.Panel_Main)
             UC_Sale.LoadSaleSetting()
-            UC_Sale.CallSaveDraft(VNo_, VNo8_, VNo7_)
+            UC_Sale.CallSaveDraft(VNo_, OdType, CAID_)
             UCSaleOut.U.InClr()
             UCSaleOut.U.LoadIni()
             UCSaleOut.U.btnOption.Visible = True
@@ -274,7 +226,6 @@ Public Class UCDraft
                 jsonObjectnew("rkey") = RegKey
                 jsonObjectnew("Val") = Val
                 jsonObjectnew("vno") = vno
-
                 jsonObjectnew("isStockQtyNoSale") = is_StockQtyNoSale
                 jsonObjectnew("RegAcNo") = RegAcNo
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -284,54 +235,11 @@ Public Class UCDraft
                         Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)
-                    'Dim Sqlite_Qry As String = responseDictnew("sqlite").ToString
-                    'If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
                 End If
             End If
         Catch ex As Exception
         End Try
     End Sub
-    '    If Val = "1" Then
-    '        Dim da As SqlDataAdapter
-    '        Dim ds As New DataSet
-    '        'TblSSaveDraft (IDate,VrNo,StockName,Qty,BCode,Catg,Discount,Price,Store,Time,CID,Total,CName,rKey,Order
-    '        Dim Sq_ As String = "Select BCode,Qty,Store  from TblSSaveDraft Where rKey = '" & RegKey & "' and VrNo = N'" & vno & "' and OdType = '1'"
-    '        da = New SqlDataAdapter(Sq_, conn)
-    '        da.Fill(ds, "E")
-    '        If ds.Tables("E").Rows().Count > 0 Then
-    '            For i As Integer = 0 To ds.Tables("E").Rows().Count - 1
-    '                Dim UpdSqlite() As String
-    'UpdSqlite = UpdStock(ds.Tables("E").Rows(i).Item("BCode").ToString, ds.Tables("E").Rows(i).Item("Store").ToString, ds.Tables("E").Rows(i).Item("Qty"))
-    '                StUpdSqLiteOth = StUpdSqLiteOth & UpdSqlite(1)
-    '                off_m = off_m & UpdSqlite(0)
-    '                Sqlite_Qry = Sqlite_Qry & UpdSqlite(1)
-    '            Next
-    '            off_m = off_m & "DELETE From TblSSaveDraft Where VrNo = N'" & vno & "' and rKey = '" & RegKey & "';"
-    '            off_m = off_m & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-    '            If off_m <> "" Then
-    '                If CreateTBL(off_m) = True Then
-    '                    If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
-    '                    Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
-    '                    MsgBox("Delete Complete")
-    '                End If
-    '            End If
-    '        End If
-    '    Else
-    '        'Dim Acc_ As String = vno.Replace("+", "§")
-    '        'Acc_ = Acc_.Replace("/", "^")
-    '        'Dim url_ As String = "http://" & SrvIPAddress & ":8015/api/MiniPosGet/GetDeleteDraft/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey & "/" & Acc_
-    '        'rtn = Api_String(url_)
-    '        Dim q_ As String = "DELETE From TblSSaveDraft Where VrNo = N'" + vno + "' and rKey = '" + RegKey + "';"
-    '        If CreateTBL(q_) Then
-    '            Dgv_Draft.Rows.Remove(Dgv_Draft.CurrentRow)
-    '            MsgBox("Delete Complete")
-    '        Else
-    '            MsgBox("Delete Fail!")
-    '        End If
-    '    End If
-    'Else
-    '    Exit Sub
-    'End If
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)
         DesignDGV(DGVStock)
@@ -370,13 +278,6 @@ Public Class UCDraft
         Try
             Label1.Text = "Ks"
             Label2.Text = "အမည်"
-            'Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter("SELECT * FROM TblSSaveDraft As S " & nSq & " Order by VrNo", conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadAllDraft/" & DbName & "/" & nSq & "/" & RegKey)
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = nSq

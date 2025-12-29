@@ -32,6 +32,7 @@ Public Class FrmCashAccountName
             If responseDictnew("std") = 0 Then
                 txtCashAcName.Text = ""
                 txtOName.Text = ""
+                AID.Text = ""
                 'FrmCashAccount.LoadCashAcName()
                 UCCashAccount.U.LoadCashAcName()
                 Me.Close()

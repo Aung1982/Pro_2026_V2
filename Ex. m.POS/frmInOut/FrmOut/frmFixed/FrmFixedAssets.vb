@@ -307,7 +307,6 @@ Public Class FrmFixedAssets
             End If
         End If
         'Dim DpAmt As Double = ChangeNumber(txtDPAmt.Text)
-
         'If DpAmt > TranAmt Then
         '    MsgBox("Down Payment က ကျသင့်ငွေထက်များနေပါသည်။")
         '    Exit Sub

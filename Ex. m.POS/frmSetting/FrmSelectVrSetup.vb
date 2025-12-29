@@ -46,6 +46,7 @@
             ChkVrInUnitPrice.Checked = False
         End If
         txtLMergin.Text = x_A5LeftMergin
+        txtRMergin.Text = x_A4RightMergin
     End Sub
 
     Private Sub FrmSelectVrSetup_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -98,6 +99,7 @@
             x_VrInUnitPrice = 0
         End If
         x_A5LeftMergin = ChangeNumber(txtLMergin.Text)
+        x_A4RightMergin = ChangeNumber(txtRMergin.Text)
         ConfigUpdate()
         VrLanCheck()
         MsgBox("Update Complete")

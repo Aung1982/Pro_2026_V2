@@ -432,7 +432,7 @@ Public Class FrmSupplierOutPaidConsign
         V_lbl(8) = ""
         V_lbl(9) = ""
         V_lbl(10) = ""
-        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "")
+        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, CName, False)
     End Sub
 
     Private Function Find_SupData() As Array

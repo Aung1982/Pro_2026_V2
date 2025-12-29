@@ -174,15 +174,15 @@ Partial Class UCSet_Printer
         Me.GroupBox3.Size = New System.Drawing.Size(780, 172)
         Me.GroupBox3.TabIndex = 3303
         Me.GroupBox3.TabStop = False
-        Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.6 in x 1.75 in)"
+        Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.4 in x 1.75 in)"
         '
         'PicA4
         '
         Me.PicA4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicA4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PicA4.Location = New System.Drawing.Point(8, 23)
+        Me.PicA4.Location = New System.Drawing.Point(21, 23)
         Me.PicA4.Name = "PicA4"
-        Me.PicA4.Size = New System.Drawing.Size(760, 140)
+        Me.PicA4.Size = New System.Drawing.Size(740, 140)
         Me.PicA4.TabIndex = 0
         Me.PicA4.TabStop = False
         '

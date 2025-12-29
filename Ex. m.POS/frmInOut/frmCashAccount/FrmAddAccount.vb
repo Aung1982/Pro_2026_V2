@@ -43,6 +43,7 @@ Public Class FrmAddAccount
             If responseDictnew("std") = 0 Then
                 txtAccount.Text = ""
                 txtOName.Text = ""
+                AID.Text = ""
                 UCCashAccount.U.LoadCashBank(CA_AID)
                 Me.Close()
             End If
