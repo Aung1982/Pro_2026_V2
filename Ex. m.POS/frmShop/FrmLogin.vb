@@ -190,10 +190,8 @@ Public Class FrmLogin
                     Dim jsonObjectnew As New JObject()
                     jsonObjectnew("RegKey") = RegKey
                     jsonObjectnew("UpdMac") = UpdMac
-
                     jsonObjectnew("RegPhNo") = RegPhNo
                     jsonObjectnew("RegPhNo2") = RegPhNo2
-
                     jsonObjectnew("AID") = dt.Rows(0).Item("AID").ToString()
                     jsonObjectnew("txtUName") = txtUName.Text
                     jsonObjectnew("RegAcNo") = RegAcNo

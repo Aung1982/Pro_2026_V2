@@ -418,17 +418,17 @@ Public Class UCSale
                 End If
 
             Case Keys.F12 ' And Keys.Control
-                If Intr_Condi = True Then
-                    With FrmSerchStockItem
-                        .lblAll.Visible = True
-                        .lblF1.Visible = True
-                    End With
-                Else
-                    With FrmSerchStockItem
-                        .lblAll.Visible = False
-                        .lblF1.Visible = False
-                    End With
-                End If
+                'If Intr_Condi = True Then
+                '    With FrmSerchStockItem
+                '        .lblAll.Visible = True
+                '        .lblF1.Visible = True
+                '    End With
+                'Else
+                '    With FrmSerchStockItem
+                '        .lblAll.Visible = False
+                '        .lblF1.Visible = False
+                '    End With
+                'End If
                 With FrmSerchStockItem
                     .StName = LoginStore
                     .ShowDialog()
@@ -474,8 +474,13 @@ Public Class UCSale
 
     End Sub
     Public Sub Action_Sale(ByVal k As Keys)
+
         Select Case k
             Case Keys.F1
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းသွင်းမည်, Without Print Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim CashTp As String = "CASH"
@@ -483,6 +488,10 @@ Public Class UCSale
                     SaveToPurchase(False, CashTp, "", "", Sale_NetTotal_, 0, 0)
                 End If
             Case Keys.F2
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 Dim v_Change As String = ""
                 Dim V_Cash As String = ""
                 Dim SP_Chk As Boolean = False
@@ -503,25 +512,29 @@ Public Class UCSale
                     '  Dim ch_ As Double = ChangeNumber(tx_Total.Text)
                     SaveToPurchase(True, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
                 End If
-            Case Keys.F3 And Keys.Control
-                If Intr_Condi = True Then
-                    With FrmSerchStockItem
-                        .lblAll.Visible = True
-                        .lblF1.Visible = True
-                    End With
-                Else
-                    With FrmSerchStockItem
-                        .lblAll.Visible = False
-                        .lblF1.Visible = False
-                    End With
-                End If
+            'Case Keys.F3 And Keys.Control
+            '    If Intr_Condi = True Then
+            '        With FrmSerchStockItem
+            '            .lblAll.Visible = True
+            '            .lblF1.Visible = True
+            '        End With
+            '    Else
+            '        With FrmSerchStockItem
+            '            .lblAll.Visible = False
+            '            .lblF1.Visible = False
+            '        End With
+            '    End If
 
-                With FrmSerchStockItem
-                    .StName = LoginStore
-                    .ShowDialog()
-                    txtBarCode.Text = .SelectBCode
-                End With
+            '    With FrmSerchStockItem
+            '        .StName = LoginStore
+            '        .ShowDialog()
+            '        txtBarCode.Text = .SelectBCode
+            '    End With
             Case Keys.F3
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 Dim v_Change As String = ""
                 Dim V_Cash As String = ""
                 Dim SP_Chk As Boolean = False
@@ -549,6 +562,10 @@ Public Class UCSale
             Case Keys.F4
                 FrmAddServices.ShowDialog()
             Case Keys.F6
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 If is_Delivery Then
                     If Intr_Condi = True Then
                         If CustID = 0 Then
@@ -573,8 +590,16 @@ Public Class UCSale
                     MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့်ရောင်းမရပါ")
                 End If
             Case Keys.F7
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 CustSale()
             Case Keys.F8
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 If Intr_Condi = True Then
                     Dim CName As String = ""
                     If CustID <> 0 Then
@@ -602,6 +627,10 @@ Public Class UCSale
                 End If
 
             Case Keys.F9
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 If Intr_Condi = True Then
                     Dim CName As String = ""
                     If CustID <> 0 Then
@@ -632,6 +661,10 @@ Public Class UCSale
                     MsgBox("Offline အရောင်းတွင် အော်ဒါကောက်မရပါ")
                 End If
             Case Keys.F10
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 Dim BName As String = ""
                 With FrmSetBankAcc
                     .txtTotal.Text = Sale_NetTotal_ ' tx_Total.Text
@@ -647,17 +680,17 @@ Public Class UCSale
             Case Keys.F11
 
             Case Keys.F12
-                If Intr_Condi = True Then
-                    With FrmSerchStockItem
-                        .lblAll.Visible = True
-                        .lblF1.Visible = True
-                    End With
-                Else
-                    With FrmSerchStockItem
-                        .lblAll.Visible = False
-                        .lblF1.Visible = False
-                    End With
-                End If
+                'If Intr_Condi = True Then
+                '    With FrmSerchStockItem
+                '        .lblAll.Visible = True
+                '        .lblF1.Visible = True
+                '    End With
+                'Else
+                '    With FrmSerchStockItem
+                '        .lblAll.Visible = False
+                '        .lblF1.Visible = False
+                '    End With
+                'End If
                 With FrmSerchStockItem
                     .StName = LoginStore
                     .ShowDialog()
@@ -952,7 +985,11 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                     'Set Expire Date
                     If sU2Qty > 0 Then
                         .cboExpDate.Enabled = True
-                        If gExp > 0 Then Exp_Select_ForPack() '.Item("exp"))
+                        If gExp > 0 Then
+                            Exp_Select_ForPack() '.Item("exp"))
+                        Else
+                            .cboExpDate.DataSource = Nothing
+                        End If
                     Else
                         .cboExpDate.Enabled = False
                     End If
@@ -1139,7 +1176,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 da.Fill(dsExp, "A")
                 dt = dsExp.Tables("A")
             Else
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Exp_Select_ForPack/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
 
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey

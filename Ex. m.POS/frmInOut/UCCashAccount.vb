@@ -86,12 +86,16 @@ Public Class UCCashAccount
         'CboType.SelectedText = 1
 
         pnlCashAccount.Visible = False
+        cboDate.SelectedIndex = 0
+        CboType.SelectedIndex = 0
+        cboCashAccount.Visible = False
+        cboCashBank.Visible = False
+        pnlDate.Visible = False
+        Button4.Visible = False
+        Dgv_CA.Visible = False
+        pnlCashAccount.Visible = True
 
-        cboCashAccount.Visible = True
-        cboCashBank.Visible = True
-        pnlDate.Visible = True
-        Button4.Visible = True
-        Dgv_CA.Visible = True
+
 
         cboCashAccount.DataSource = Get_CashAccountDataTable("") 'cboStore.Text)
         cboCashAccount.DisplayMember = "CashAccount"
@@ -190,11 +194,7 @@ Public Class UCCashAccount
         End Try
     End Sub
     Public Sub LoadCashAcName()
-        'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,AID,Store,CashAccount,rKey  From TblCashAccount Where rKey = '" & RegKey & "'"
-        'Dim da As SqlDataAdapter
         Dim dt As New DataTable
-        'da = New SqlDataAdapter(Rnt, conn)
-        'da.Fill(ds, "E")
         dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashAcName/" & DbName & "/" & RegKey)
         With DGVCAName
             .DataSource = Nothing
@@ -235,27 +235,12 @@ Public Class UCCashAccount
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
-
-                '    Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
-                '    If AID_ > 0 Then 'ဒီ bank account မှာ balance 0 ဆိုရင် ဖျက်ခွင့်ရှိရမယ် အဲ့ဒါကိုပြင်ရင် 
-                '        Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblBalance Where CashAccount = N'" & DGV_CAName.CurrentRow.Cells(2).Value.ToString & "' and rKey = '" & RegKey & "'")
-                '        If Chk_AID > 0 Then
-                '            MsgBox("Already Used, Can't Delete!")
-                '            Exit Sub
-                '        End If
-                '        Dim Del As String = "Delete From TblCashAccount Where AID  = '" & AID_ & "' and rKey = '" & RegKey & "';"
-                '        If CreateTBL(Del) = True Then
-                '            DGV_CAName.Rows.Remove(DGV_CAName.CurrentRow)
-                '            MsgBox("Delete Complete!")
-                '        End If
-                '    Else
-                '        MsgBox("Invalid Delete!")
-                '    End If
             End If
         Catch ex As Exception
 
         End Try
     End Sub
+
     Private Sub Edit_()
         MenuStrip1.Hide()
         Try
@@ -303,15 +288,6 @@ Public Class UCCashAccount
         End If
     End Sub
     Public Sub LoadCashBank(ByVal id As Integer)
-        'TblCA_Account AID, CA_AID, Account, isBank, rKey
-        '",CASE WHEN  (InAmt > 0 or OutAmt> 0) THEN N'CASH' ELSE bankName END as bankName"
-        'Dim a_ As String = ",CASE WHEN isBank = 1 THEN N'BANK' ELSE N'CASH' END as CB"
-        'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,CA_AID,Account,isBank,rKey" & a_ & "  From TblCA_Account Where rKey = '" &
-        '    RegKey & "' and CA_AID = '" & id & "'"
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'da = New SqlDataAdapter(Rnt, conn)
-        'da.Fill(ds, "E")
         Dim dt As New DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashBank/" & DbName & "/" & RegKey & "/" & id)
         With DGVCBName
@@ -378,24 +354,6 @@ Public Class UCCashAccount
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
-
-
-
-
-                'If AID_ > 0 Then 'ဒီ bank account မှာ balance 0 ဆိုရင် ဖျက်ခွင့်ရှိရမယ် အဲ့ဒါကိုပြင်ရင် 
-                '    Dim Chk_AID As Integer = GetString_to_ID("Select Top(1) AID From TblBalance Where bankName = N'" & DGV_CBName.CurrentRow.Cells(2).Value.ToString & "' and rKey = '" & RegKey & "'")
-                '    If Chk_AID > 0 Then
-                '        MsgBox("Already Used, Can't Delete!")
-                '        Exit Sub
-                '    End If
-                '    Dim Del As String = "Delete From TblCA_Account Where AID  = '" & AID_ & "' and rKey = '" & RegKey & "';"
-                '    If CreateTBL(Del) = True Then
-                '        DGV_CBName.Rows.Remove(DGV_CBName.CurrentRow)
-                '        MsgBox("Delete Complete!")
-                '    End If
-                'Else
-                '    MsgBox("Invalid Delete!")
-                'End If
             End If
         Catch ex As Exception
 
@@ -528,19 +486,7 @@ Public Class UCCashAccount
             Dgv_CA.Columns(5).Visible = False
             Dgv_CA.Columns(6).Visible = False
         End If
-
-        '        Dim qy As String = " Where rKey = '" & RegKey & "' and IDate Between '" & stDate & "' and '" & edDate & "' and CashAccount = N'" &
-        '            cboCashAccount.Text & "' and bankName = N'" & cboCashBank.Text & "' Order By AID"
-
-        '        Dim sq As String = "Select ROW_NUMBER() OVER (ORDER BY AID ASC) AS Row,CONVERT(VARCHAR(10),IDate, 103) AS IDate," & in_ & out_ &
-        '"InAmtC,OutAmtC,IDate,VNo,Abt,Remark,sTime From TblBalance " & qy
-
-        'New
         Try
-            'Dim dt As DataTable = sp_ReportCashAccountHistory_dt(stDate, edDate, cboCashAccount.Text, cboCashBank.Text, isC)
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/sp_ReportCashAccountHistory_dt/" & DbName &
-            '                                  "/" & stDate & "/" & edDate & "/" & cboCashAccount.Text.Replace("/", "^") & "/" & cboCashBank.Text.Replace("/", "^") & "/" & isC & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("sDt") = stDate

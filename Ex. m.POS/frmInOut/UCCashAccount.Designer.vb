@@ -300,7 +300,7 @@ Partial Class UCCashAccount
         '
         'pnlCashAccount
         '
-        Me.pnlCashAccount.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.pnlCashAccount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
         Me.pnlCashAccount.Controls.Add(Me.Button3)
         Me.pnlCashAccount.Controls.Add(Me.MenuStrip2)
         Me.pnlCashAccount.Controls.Add(Me.Button2)
@@ -316,6 +316,7 @@ Partial Class UCCashAccount
         '
         'Button3
         '
+        Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.Bottom
         Me.Button3.BackColor = System.Drawing.Color.White
         Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
@@ -343,6 +344,7 @@ Partial Class UCCashAccount
         '
         'Button2
         '
+        Me.Button2.Anchor = System.Windows.Forms.AnchorStyles.Bottom
         Me.Button2.BackColor = System.Drawing.Color.White
         Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
@@ -358,6 +360,7 @@ Partial Class UCCashAccount
         '
         'Button1
         '
+        Me.Button1.Anchor = System.Windows.Forms.AnchorStyles.Bottom
         Me.Button1.BackColor = System.Drawing.Color.White
         Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
@@ -395,6 +398,7 @@ Partial Class UCCashAccount
         '
         Me.DGV_CBName.AllowUserToAddRows = False
         Me.DGV_CBName.AllowUserToDeleteRows = False
+        Me.DGV_CBName.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
         Me.DGV_CBName.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(250, Byte), Integer))
         Me.DGV_CBName.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGV_CBName.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
@@ -474,6 +478,7 @@ Partial Class UCCashAccount
         '
         Me.DGV_CAName.AllowUserToAddRows = False
         Me.DGV_CAName.AllowUserToDeleteRows = False
+        Me.DGV_CAName.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
         Me.DGV_CAName.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(250, Byte), Integer))
         Me.DGV_CAName.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGV_CAName.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
@@ -536,11 +541,11 @@ Partial Class UCCashAccount
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.DgvCA)
         Me.Controls.Add(Me.CboType)
         Me.Controls.Add(Me.cboCashBank)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.cboCashAccount)
-        Me.Controls.Add(Me.DgvCA)
         Me.Controls.Add(Me.pnlCashAccount)
         Me.Controls.Add(Me.pnlDate)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))

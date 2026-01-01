@@ -380,8 +380,7 @@ Public Class UCItemHistory
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        'Form2.ShowDialog()
-        'Exit Sub
+
         If cboType.Text = "" Then
             MsgBox("Select ရှာဖွေမှုပုံစံ")
             Exit Sub
@@ -412,12 +411,11 @@ Public Class UCItemHistory
             IMEI_History()
         ElseIf cboType.Text = "Conversion Record" Then
             RptConv()
-            'Else
-            '    'ReportSellByDate(GetTbl(), cboDoType.SelectedIndex.ToString)
-            '    ReportSellByDate(cboDoType.SelectedIndex.ToString)
+
         End If
     End Sub
     Public Sub RptConv()
+        Me.Cursor = Cursors.WaitCursor
         Try
             'TblConversion (CBarcode,CStore,Barcode,Store,Qty,Unit,SalePrice,PurPrice,rKey)
             'TblConversionCreate (IDate,ITime,CBarcode,CStore,Barcode,Store,Qty,Price,cQty,rKey
@@ -454,6 +452,7 @@ Public Class UCItemHistory
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     'Public Sub RptConv()
     '    Try
@@ -523,11 +522,7 @@ Public Class UCItemHistory
 
         Dgv_Conv.Columns(1).Width = 200
         Dgv_Conv.Columns(2).Width = 200
-        'Dim groups = dt.AsEnumerable().
-        '    GroupBy(Function(r) New With {
-        '        Key .cBarcode = r.Field(Of String)("cBarcode"),
-        '        Key .Date = r.Field(Of Date)("IDate")
-        '    })
+
         Dim groups = dt.AsEnumerable().
     GroupBy(Function(r)
                 Dim dtVal As Date
@@ -856,6 +851,7 @@ Public Class UCItemHistory
     '        End Try
     '    End Sub
     Public Sub IMEI_History()
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
@@ -893,43 +889,23 @@ Public Class UCItemHistory
                 Next
                 Rpt_Print_Label = "IMEI History"
                 Rpt_Print_Dgv = Dgv_IMEI
-
-                'Dgv_IMEI.Rows.Add()
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(2).Value = "Total"
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Value = InQty
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(4).Value = OutQty
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Style.Font = Ft11b
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(4).Style.Font = Ft11b
-                'Dim stQy As String = "Select Qty From TblStock WHERE  (Barcode = N'" &
-                '                                             bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
-                '    Dim rQty As Double = GetString_to_Double(stQy)
-
-                'Dgv_IMEI.Rows.Add()
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(2).Value = "ဆိုင်လက်ကျန်"
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Value = rQty
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(4).Value = 0
-                'Dgv_IMEI.Rows(Dgv_IMEI.Rows.Count - 1).Cells(3).Style.Font = Ft13b
-
                 Dgv_IMEI.DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 Dgv_IMEI.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
             End If
-
-            'MsgBox(Sq_)
         Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
+
             MsgBox("Error: " & ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     Public Sub StockHistory()
+        Me.Cursor = Cursors.WaitCursor
         Try
             Dim InQty As Double = 0
             Dim OutQty As Double = 0
             Dim bc_ As String = CboSerch.Text
             Dim st_ As String = cboDoType.Text
-            'Dim dt As System.Data.DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockHistory/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("Store") = st_
@@ -967,9 +943,6 @@ Public Class UCItemHistory
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Value = OutQty
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(3).Style.Font = Ft11b
                     Dgv_history.Rows(Dgv_history.Rows.Count - 1).Cells(4).Style.Font = Ft11b
-                    'Dim stQy As String = "Select Qty From TblStock WHERE  (Barcode = N'" &
-                    '                                         bc_ & "') AND (Store = N'" & st_ & "') AND (rKey = '" & RegKey & "')"
-                    'Dim rQty As Double = GetString_to_Double(stQy)
 
                     Dim rQty As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Stock/StockHistoryGetQty/" & DbName & "/" & RegKey & "/" & st_ & "/" & bc_)
 
@@ -994,16 +967,16 @@ Public Class UCItemHistory
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-
                     Rpt_Print_Label = cboType.Text
                     Rpt_Print_Dgv = Dgv_history
                 End If
             End With
             'MsgBox(Sq_)
         Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
+
             MsgBox("Error: " & ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     '    Public Sub StockHistory()
     '        Try

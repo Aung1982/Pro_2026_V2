@@ -31,6 +31,8 @@ Partial Class UC_SVr
         Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -45,8 +47,6 @@ Partial Class UC_SVr
         Dim DataGridViewCellStyle25 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -74,6 +74,18 @@ Partial Class UC_SVr
         Me.lblInfo = New System.Windows.Forms.Label()
         Me.lblTotalRemain = New System.Windows.Forms.Label()
         Me.DgvVr = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column25 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column26 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
+        Me.Column27 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column33 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.cboCustomer = New System.Windows.Forms.ComboBox()
         Me.DgvRefund = New System.Windows.Forms.DataGridView()
@@ -140,18 +152,6 @@ Partial Class UC_SVr
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
-        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column14 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column25 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column26 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.Column27 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column33 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DetailsDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvRefund, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -506,6 +506,86 @@ Partial Class UC_SVr
         Me.DgvVr.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DgvVr.Size = New System.Drawing.Size(564, 518)
         Me.DgvVr.TabIndex = 3501
+        '
+        'DataGridViewTextBoxColumn5
+        '
+        Me.DataGridViewTextBoxColumn5.HeaderText = "စဉ်"
+        Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
+        Me.DataGridViewTextBoxColumn5.Width = 50
+        '
+        'DataGridViewTextBoxColumn8
+        '
+        Me.DataGridViewTextBoxColumn8.HeaderText = "ရက်စွဲ"
+        Me.DataGridViewTextBoxColumn8.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
+        Me.DataGridViewTextBoxColumn8.Width = 85
+        '
+        'DataGridViewTextBoxColumn9
+        '
+        Me.DataGridViewTextBoxColumn9.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopLeft
+        Me.DataGridViewTextBoxColumn9.DefaultCellStyle = DataGridViewCellStyle8
+        Me.DataGridViewTextBoxColumn9.HeaderText = "ဘောက်ချာ"
+        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Customer"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 110
+        '
+        'DataGridViewTextBoxColumn10
+        '
+        Me.DataGridViewTextBoxColumn10.HeaderText = "အရေအတွက်"
+        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
+        Me.DataGridViewTextBoxColumn10.Width = 95
+        '
+        'DataGridViewTextBoxColumn11
+        '
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle9
+        Me.DataGridViewTextBoxColumn11.HeaderText = "သင့်ငွေ"
+        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
+        Me.DataGridViewTextBoxColumn11.Width = 90
+        '
+        'Column13
+        '
+        Me.Column13.HeaderText = "CASH / BANK"
+        Me.Column13.Name = "Column13"
+        Me.Column13.Width = 95
+        '
+        'Column14
+        '
+        Me.Column14.HeaderText = "ဝန်ထမ်း"
+        Me.Column14.Name = "Column14"
+        Me.Column14.Width = 95
+        '
+        'Column25
+        '
+        Me.Column25.HeaderText = "Deli"
+        Me.Column25.Name = "Column25"
+        Me.Column25.Width = 80
+        '
+        'Column26
+        '
+        Me.Column26.HeaderText = "Pick"
+        Me.Column26.Name = "Column26"
+        Me.Column26.Width = 40
+        '
+        'Column27
+        '
+        Me.Column27.HeaderText = "DliAID"
+        Me.Column27.Name = "Column27"
+        Me.Column27.Visible = False
+        '
+        'Column33
+        '
+        Me.Column33.HeaderText = "RQty"
+        Me.Column33.Name = "Column33"
+        Me.Column33.Visible = False
         '
         'Label1
         '
@@ -1065,7 +1145,7 @@ Partial Class UC_SVr
         Me.Button3.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Button3.Location = New System.Drawing.Point(572, 576)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(221, 35)
+        Me.Button3.Size = New System.Drawing.Size(230, 35)
         Me.Button3.TabIndex = 3516
         Me.Button3.Text = "ဘောက်ချာတစ်စောင်လုံးဖျက်ရန်"
         Me.Button3.UseVisualStyleBackColor = False
@@ -1135,86 +1215,6 @@ Partial Class UC_SVr
         Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip2.TabIndex = 3522
         Me.MenuStrip2.Text = "ကက"
-        '
-        'DataGridViewTextBoxColumn5
-        '
-        Me.DataGridViewTextBoxColumn5.HeaderText = "စဉ်"
-        Me.DataGridViewTextBoxColumn5.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
-        Me.DataGridViewTextBoxColumn5.Width = 50
-        '
-        'DataGridViewTextBoxColumn8
-        '
-        Me.DataGridViewTextBoxColumn8.HeaderText = "ရက်စွဲ"
-        Me.DataGridViewTextBoxColumn8.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
-        Me.DataGridViewTextBoxColumn8.Width = 85
-        '
-        'DataGridViewTextBoxColumn9
-        '
-        Me.DataGridViewTextBoxColumn9.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopLeft
-        Me.DataGridViewTextBoxColumn9.DefaultCellStyle = DataGridViewCellStyle8
-        Me.DataGridViewTextBoxColumn9.HeaderText = "ဘောက်ချာ"
-        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "Customer"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Width = 110
-        '
-        'DataGridViewTextBoxColumn10
-        '
-        Me.DataGridViewTextBoxColumn10.HeaderText = "အရေအတွက်"
-        Me.DataGridViewTextBoxColumn10.Name = "DataGridViewTextBoxColumn10"
-        Me.DataGridViewTextBoxColumn10.Width = 95
-        '
-        'DataGridViewTextBoxColumn11
-        '
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle9
-        Me.DataGridViewTextBoxColumn11.HeaderText = "သင့်ငွေ"
-        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
-        Me.DataGridViewTextBoxColumn11.Width = 90
-        '
-        'Column13
-        '
-        Me.Column13.HeaderText = "CASH / BANK"
-        Me.Column13.Name = "Column13"
-        Me.Column13.Width = 95
-        '
-        'Column14
-        '
-        Me.Column14.HeaderText = "ဝန်ထမ်း"
-        Me.Column14.Name = "Column14"
-        Me.Column14.Width = 95
-        '
-        'Column25
-        '
-        Me.Column25.HeaderText = "Deli"
-        Me.Column25.Name = "Column25"
-        Me.Column25.Width = 80
-        '
-        'Column26
-        '
-        Me.Column26.HeaderText = "Pick"
-        Me.Column26.Name = "Column26"
-        Me.Column26.Width = 40
-        '
-        'Column27
-        '
-        Me.Column27.HeaderText = "DliAID"
-        Me.Column27.Name = "Column27"
-        Me.Column27.Visible = False
-        '
-        'Column33
-        '
-        Me.Column33.HeaderText = "RQty"
-        Me.Column33.Name = "Column33"
-        Me.Column33.Visible = False
         '
         'UC_SVr
         '

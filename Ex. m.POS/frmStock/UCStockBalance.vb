@@ -59,8 +59,8 @@ Public Class UCStockBalance
         cboStore.Text = LoginStore
         BcodeSet()
         DgvEdit = False
-        If x_VrInPoint = True Then
-            Dgv_1.Columns(4).DefaultCellStyle.Format = "N2"
+        'If x_VrInPoint = True Then
+        Dgv_1.Columns(4).DefaultCellStyle.Format = "N2"
             Dgv_1.Columns(5).DefaultCellStyle.Format = "N2"
             Dgv_1.Columns(6).DefaultCellStyle.Format = "N2"
             Dgv_1.Columns(7).DefaultCellStyle.Format = "N2"
@@ -69,19 +69,24 @@ Public Class UCStockBalance
             Dgv_1.Columns(10).DefaultCellStyle.Format = "N2"
             Dgv_1.Columns(11).DefaultCellStyle.Format = "N2"
             Dgv_1.Columns(12).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(13).DefaultCellStyle.Format = "N2"
-        Else
-            Dgv_1.Columns(4).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(5).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(6).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(7).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(8).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(9).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(10).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(11).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(12).DefaultCellStyle.Format = "N0"
-            Dgv_1.Columns(13).DefaultCellStyle.Format = "N0"
-        End If
+        Dgv_1.Columns(13).DefaultCellStyle.Format = "N2"
+        Dgv_1.Columns(14).DefaultCellStyle.Format = "N2"
+        Dgv_1.Columns(15).DefaultCellStyle.Format = "N2"
+        Dgv_1.Columns(16).DefaultCellStyle.Format = "N2"
+        Dgv_1.Columns(17).DefaultCellStyle.Format = "N2"
+        Dgv_1.Columns(18).DefaultCellStyle.Format = "N2"
+        'Else
+        '    Dgv_1.Columns(4).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(5).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(6).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(7).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(8).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(9).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(10).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(11).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(12).DefaultCellStyle.Format = "N0"
+        '    Dgv_1.Columns(13).DefaultCellStyle.Format = "N0"
+        'End If
     End Sub
 
     Private Sub UCRtnEdit_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -261,10 +266,6 @@ Public Class UCStockBalance
         strBlcType = If(String.IsNullOrWhiteSpace(strBlcType), "NULL", strBlcType)
         strBlcSerch = If(String.IsNullOrWhiteSpace(strBlcSerch), "NULL", strBlcSerch)
         strBlcStore = If(String.IsNullOrWhiteSpace(strBlcStore), "NULL", strBlcStore)
-
-        'Dim dt As DataTable
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/StockBalance/" & DbName & "/" & RegKey & "/" & LoginStore & "/" & strBlcType & "/" & dts & "/" & dte & "/" & strBlcSerch & "/" & strBlcStore)
-
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginStore") = LoginStore

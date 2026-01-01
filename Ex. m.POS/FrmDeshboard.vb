@@ -87,31 +87,34 @@ Public Class FrmDeshboard
             Exit Sub
         End If
 
-        If Intr_Condi = True Then
-            'If IsConnectedToInternet() = False Then
-            '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            '    Select Case result
-            '        Case DialogResult.Yes
-            '            Intr_Condi = False
-            '            UC_ShopClose.Close_ShopFunction()
-            '        Case DialogResult.No
-            '            Exit Sub
-            '    End Select
-            'End If
+        'If Intr_Condi = True Then
+        'If IsConnectedToInternet() = False Then
+        '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+        '    Select Case result
+        '        Case DialogResult.Yes
+        '            Intr_Condi = False
+        '            UC_ShopClose.Close_ShopFunction()
+        '        Case DialogResult.No
+        '            Exit Sub
+        '    End Select
+        'End If
 
 
-            'Dim ChkInt As String = ChkLoginUserStd()
-            'If ChkInt <> "" Then
-            '    If ChkInt = "Internet connection မရပါ။" Then
-            '        MsgBox(ChkInt)
-            '        Exit Sub
-            '    Else
-            '        MsgBox(ChkInt)
-            '        End
-            '    End If
-            'End If
+        'Dim ChkInt As String = ChkLoginUserStd()
+        'If ChkInt <> "" Then
+        '    If ChkInt = "Internet connection မရပါ။" Then
+        '        MsgBox(ChkInt)
+        '        Exit Sub
+        '    Else
+        '        MsgBox(ChkInt)
+        '        End
+        '    End If
+        'End If
+        'End If
+        If St_GpCalculationType = 0 Then
+            MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ ရွေးချယ်ပါ။")
+            Exit Sub
         End If
-
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
@@ -598,32 +601,32 @@ Public Class FrmDeshboard
     End Sub
 
 
-    Private Sub CkDownToLocal()
-        Dim dwn_ As Boolean = True
-        Try
-            Dim pName As String = "Cloud_Sqlite_DefineStore"
-            Dim psList() As Process
-            psList = Process.GetProcesses()
-            For Each p As Process In psList
-                If (pName = p.ProcessName) Then
-                    'btnDownload.BackgroundImage = My.Resources.download_data
-                    dwn_ = True
-                    Exit Sub
-                End If
-            Next p
-            dwn_ = False
-            If dwn_DefineStore = 1 Then dwn_DefineStore = 2
-        Catch ex As Exception
-        End Try
+    'Private Sub CkDownToLocal()
+    '    Dim dwn_ As Boolean = True
+    '    Try
+    '        Dim pName As String = "Cloud_Sqlite_DefineStore"
+    '        Dim psList() As Process
+    '        psList = Process.GetProcesses()
+    '        For Each p As Process In psList
+    '            If (pName = p.ProcessName) Then
+    '                'btnDownload.BackgroundImage = My.Resources.download_data
+    '                dwn_ = True
+    '                Exit Sub
+    '            End If
+    '        Next p
+    '        dwn_ = False
+    '        If dwn_DefineStore = 1 Then dwn_DefineStore = 2
+    '    Catch ex As Exception
+    '    End Try
 
-        'If dwn_ = False Then
-        '    chk_Down = True
-        '    'btnDownload.BackgroundImage = My.Resources.down_empty
-        '    If dwn_DefineStore = 2 Then
-        '        If System.IO.File.Exists(Application.StartupPath & "\DbBackground.exe") Then Process.Start(Application.StartupPath & "\DbBackground.exe", RegAcNo)
-        '    End If
-        'End If
-    End Sub
+    '    'If dwn_ = False Then
+    '    '    chk_Down = True
+    '    '    'btnDownload.BackgroundImage = My.Resources.down_empty
+    '    '    If dwn_DefineStore = 2 Then
+    '    '        If System.IO.File.Exists(Application.StartupPath & "\DbBackground.exe") Then Process.Start(Application.StartupPath & "\DbBackground.exe", RegAcNo)
+    '    '    End If
+    '    'End If
+    'End Sub
 
     Private Sub btnBonus_Click(sender As Object, e As EventArgs) Handles btnBonus.Click
         If Intr_Condi = False Then

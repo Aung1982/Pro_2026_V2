@@ -2131,6 +2131,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\deli_img.png" />
     <None Include="Resources\printsetting.png" />
     <None Include="Resources\staff2.png" />
     <None Include="Resources\staff.png" />

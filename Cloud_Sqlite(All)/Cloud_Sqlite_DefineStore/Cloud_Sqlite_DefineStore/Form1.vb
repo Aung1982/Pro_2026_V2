@@ -93,14 +93,9 @@ Public Class Form1
 
         Dim qySql As String = "All"
         If st <> "" Then
-            'qylite = " Where Store = '" & st & "'"
-            'qySql = " and Store = N'" & st & "'"
             qySql = st
         End If
         Try
-
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Global/sp_GetStockForAppStart_dt/" & DbName & "/" & RegKey & "/" & qySql)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("Store") = qySql
@@ -109,9 +104,6 @@ Public Class Form1
             Dim api As ApiResult = PostJsonToApi_DT("Global/sp_GetStockForAppStart_dt_2", jsonToSend, ApiUrl)
             If api.Success Then
                 dt = api.Table
-                'Else
-                '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                '    Exit Sub
                 Dim DelSq As String = "Delete From " & TblName '& qylite
                 If CreateTBL_Off(DelSq) = True Then
                     If dt.Rows.Count > 0 Then
@@ -167,6 +159,7 @@ Public Class Form1
     End Function
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Dim mm As String = MMWords("မြန်မာလို ပစ္စည်း")
         Me.WindowState = FormWindowState.Minimized
         GetConfig()
         If RegKey = "" Or DbName = "" Or SrvAddress = "" Then
@@ -185,7 +178,7 @@ Public Class Form1
     End Sub
     Private Function ChkOwner() As String
         Dim AA As String = Command()
-        Return AA ' "Main Store£2026@ProTesting£4600" '"Main Store£2026@ProTesting£4500"
+        Return AA '"Main Store£2026@ProTesting£4600"
     End Function
 
     Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal rKey As String, ByVal store As String) As String
@@ -207,11 +200,7 @@ Public Class Form1
             Dim api As ApiResult = PostJsonToApi_DT("Global/DownCsvToPc_API_2", jsonToSend, ApiUrl)
             If api.Success Then
                 dt = api.Table
-                'Else
-                '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                '    Exit Sub
             End If
-
             If dt.Rows().Count > 0 Then
                 Dim g As String = dt.Rows(0).Item("AID")
                 If g = "" Then
@@ -242,8 +231,6 @@ Public Class Form1
 
                         Dim f_path As String = Path.GetFileNameWithoutExtension(file_name)
                         oldfiledelete_folder(f_path)
-
-                        'Dim zipPath As String = Application.StartupPath & "\" & zip_File ' "c:\example\result.zip"
                         Dim extractPath As String = Application.StartupPath & "\" & f_path  ' "c:\example\extract"
                         ZipFile.ExtractToDirectory(file_name, extractPath)
 

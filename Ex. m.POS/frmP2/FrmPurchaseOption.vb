@@ -96,28 +96,28 @@ Public Class FrmPurchaseOption
     Private Sub Button10_Click(sender As Object, e As EventArgs) Handles btnFindStock.Click
         Me.Close()
         Try
-            If Intr_Condi = True Then
-                With FrmSerchStockItem
-                    .lblAll.Visible = True
-                    .lblF1.Visible = True
-                End With
-            Else
-                With FrmSerchStockItem
-                    .lblAll.Visible = False
-                    .lblF1.Visible = False
-                End With
-            End If
-            Dim pName As String = "Cloud_Sqlite_DefineStore"
-            Dim psList() As Process
-            psList = Process.GetProcesses()
-            For Each p As Process In psList
-                If (pName = p.ProcessName) Then
-                    With FrmSerchStockItem
-                        .lblAll.Visible = False
-                        .lblF1.Visible = False
-                    End With
-                End If
-            Next p
+            'If Intr_Condi = True Then
+            '    With FrmSerchStockItem
+            '        .lblAll.Visible = True
+            '        .lblF1.Visible = True
+            '    End With
+            'Else
+            '    With FrmSerchStockItem
+            '        .lblAll.Visible = False
+            '        .lblF1.Visible = False
+            '    End With
+            'End If
+            'Dim pName As String = "Cloud_Sqlite_DefineStore"
+            'Dim psList() As Process
+            'psList = Process.GetProcesses()
+            'For Each p As Process In psList
+            '    If (pName = p.ProcessName) Then
+            '        With FrmSerchStockItem
+            '            .lblAll.Visible = False
+            '            .lblF1.Visible = False
+            '        End With
+            '    End If
+            'Next p
         Catch ex As Exception
         End Try
         'Panel3.Visible = False

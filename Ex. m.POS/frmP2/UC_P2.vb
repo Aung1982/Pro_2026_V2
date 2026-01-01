@@ -1176,6 +1176,10 @@ Public Class UC_P2
     Private Sub txtBCode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBCode.KeyDown
         Select Case e.KeyData
             Case Keys.F8
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 Dim CName As String = ""
                 If lbl_CustomerName.Text = "" Then
                     Dim d2 As Integer = MessageBox.Show("ကုန်သွင်းသူအမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
@@ -1193,12 +1197,20 @@ Public Class UC_P2
             Case Keys.Enter
                 NoItmBCode_BEnter()
             Case Keys.F2
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောက်ချာထုတ်မည် Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
                     CashSave(True, "CASH", PayAmt, 0)
                 End If
             Case Keys.F1
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောက်ချာမထုတ်ပါ Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
@@ -1206,6 +1218,10 @@ Public Class UC_P2
                 End If
                 'FrmSelectBank
             Case Keys.F7
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 If FrmPurchaseOption.chkOpening.Checked = True Then
                     MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
                     Exit Sub
@@ -1217,36 +1233,36 @@ Public Class UC_P2
                 toCash()
             Case Keys.F3
                 Try
-                    If Intr_Condi = True Then
-                        With FrmSerchStockItem
-                            .lblAll.Visible = True
-                            .lblF1.Visible = True
-                        End With
-                    Else
-                        With FrmSerchStockItem
-                            .lblAll.Visible = False
-                            .lblF1.Visible = False
-                        End With
-                    End If
-                    Dim pName As String = "Cloud_Sqlite_DefineStore"
-                    Dim psList() As Process
-                    psList = Process.GetProcesses()
-                    For Each p As Process In psList
-                        If (pName = p.ProcessName) Then
-                            With FrmSerchStockItem
-                                .lblAll.Visible = False
-                                .lblF1.Visible = False
-                            End With
-                        End If
-                    Next p
+                    'If Intr_Condi = True Then
+                    '    With FrmSerchStockItem
+                    '        .lblAll.Visible = True
+                    '        .lblF1.Visible = True
+                    '    End With
+                    'Else
+                    '    With FrmSerchStockItem
+                    '        .lblAll.Visible = False
+                    '        .lblF1.Visible = False
+                    '    End With
+                    'End If
+                    'Dim pName As String = "Cloud_Sqlite_DefineStore"
+                    'Dim psList() As Process
+                    'psList = Process.GetProcesses()
+                    'For Each p As Process In psList
+                    '    If (pName = p.ProcessName) Then
+                    '        'With FrmSerchStockItem
+                    '        '    .lblAll.Visible = False
+                    '        '    .lblF1.Visible = False
+                    '        'End With
+                    '    End If
+                    'Next p
                 Catch ex As Exception
                 End Try
                 Panel3.Visible = False
-                With FrmSerchStockItem
-                    .StName = LoginStore
-                    .ShowDialog()
-                    txtBCode.Text = .SelectBCode
-                End With
+                'With FrmSerchStockItem
+                '    .StName = LoginStore
+                '    .ShowDialog()
+                '    txtBCode.Text = .SelectBCode
+                'End With
                 Panel3.Hide()
             Case Keys.Down
                 If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
@@ -1254,14 +1270,14 @@ Public Class UC_P2
                     DataGridView2.Rows(0).Selected = True
                 End If
             Case Keys.F6
-                'If chkSaleCury.Checked = True Then
-                '    chkSaleCury.Checked = False
-                'Else
-                '    chkSaleCury.Checked = True
-                'End If
+
             Case Keys.F10
                 FrmPurchaseDiscount.ShowDialog()
             Case Keys.F11
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
                 CashByBank(True)
                 'If UC_POut2.SetBank = True And St_BankCash = 1 Then
                 '    UC_POut2.U.chkBankSale.Checked = False

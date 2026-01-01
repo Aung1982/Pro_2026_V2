@@ -117,11 +117,13 @@ Public Class FrmSaleCustomer
         End If
         Dim D_Amt As Double = ChangeNumber(txtDiscount.Text)
         Dim Dp_Amt As Double = ChangeNumber(txtDisP.Text)
-        If D_Amt <> isDiscountKDownAmt Or Dp_Amt <> isDisKDownAmt Then
-            If D_Amt > 0 Then
-                DisKeyDown()
-            Else
-                DisPKeyDown()
+        If UCSale.DoDisEnter Then
+            If D_Amt <> isDiscountKDownAmt Or Dp_Amt <> isDisKDownAmt Then
+                If D_Amt > 0 Then
+                    DisKeyDown()
+                Else
+                    DisPKeyDown()
+                End If
             End If
         End If
         '############

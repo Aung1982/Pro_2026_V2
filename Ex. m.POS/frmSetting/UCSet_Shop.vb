@@ -34,6 +34,10 @@ Public Class UCSet_Shop
         txtTaxPer.Enabled = chkTax.Checked
     End Sub
 
+    Private Sub Label3_Click(sender As Object, e As EventArgs) Handles Label3.Click
+        FrmDeli.ShowDialog()
+    End Sub
+
     Public Sub LoadIni()
 
         St_NumSP = St_NumSalePrice
@@ -93,14 +97,21 @@ Public Class UCSet_Shop
         cboGPCalculate.SelectedIndex = St_GpCalculationType
         cboSalePrice.SelectedIndex = St_NumSalePrice - 1
 
+        If St_GpCalculationType = 0 Then
+            cboGPCalculate.Enabled = True
+        Else
+            cboGPCalculate.Enabled = False
+        End If
     End Sub
 
     Public Sub AddComboRptType()
         cboGPCalculate.Items.Clear()
-        cboGPCalculate.Items.Add("Last Price")
+        cboGPCalculate.Items.Add("")
         cboGPCalculate.Items.Add("Average")
-        If St_GpCalculationType > 1 And St_GpCalculationType = 2 Then cboGPCalculate.Items.Add("FIFO")
-        If St_GpCalculationType > 1 Then cboGPCalculate.Items.Add("LIFO")
+        cboGPCalculate.Items.Add("FIFO")
+        cboGPCalculate.Items.Add("LIFO")
+        'If St_GpCalculationType > 1 And St_GpCalculationType = 2 Then
+        '    If St_GpCalculationType > 1 Then
     End Sub
 
     Private Sub UCSet_Adding_Leave(sender As Object, e As EventArgs) Handles Me.Leave
