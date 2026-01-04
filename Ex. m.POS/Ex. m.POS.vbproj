@@ -330,6 +330,12 @@
     <Compile Include="frmChat\FrmShopName.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmIN\FrmCapitalIn.Designer.vb">
+      <DependentUpon>FrmCapitalIn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\FrmCapitalIn.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmEditInCashAccount.Designer.vb">
       <DependentUpon>FrmEditInCashAccount.vb</DependentUpon>
     </Compile>
@@ -990,6 +996,12 @@
     <Compile Include="frmInOut\frmCashAccount\FrmCashAccountName.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmSetting\FrmCustomFontSelect.Designer.vb">
+      <DependentUpon>FrmCustomFontSelect.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\FrmCustomFontSelect.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\frmDeli\FrmAddDeli.Designer.vb">
       <DependentUpon>FrmAddDeli.vb</DependentUpon>
     </Compile>
@@ -1423,6 +1435,9 @@
     <EmbeddedResource Include="frmChat\FrmShopName.resx">
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\FrmCapitalIn.resx">
+      <DependentUpon>FrmCapitalIn.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmEditInCashAccount.resx">
       <DependentUpon>FrmEditInCashAccount.vb</DependentUpon>
     </EmbeddedResource>
@@ -1762,6 +1777,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\frmCashAccount\FrmCashAccountName.resx">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\FrmCustomFontSelect.resx">
+      <DependentUpon>FrmCustomFontSelect.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmDeli\FrmAddDeli.resx">
       <DependentUpon>FrmAddDeli.vb</DependentUpon>

@@ -38,8 +38,29 @@ Public Class UCSet_Shop
         FrmDeli.ShowDialog()
     End Sub
 
-    Public Sub LoadIni()
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        Dim jsonObjectnew As New JObject()
+        Dim NewDate As String = St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
+        Try
+            St_AppRegDate = Date.ParseExact(NewDate, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
+        Catch ex As Exception
+            MsgBox(ex.Message & " ရက်/လ ဂဏန်း ၂ လုံးဖြစ်ရမည်။")
+            Exit Sub
+        End Try
+        jsonObjectnew("NewDate") = NewDate
+        jsonObjectnew("RegKey") = RegKey
+        jsonObjectnew("RegAcNo") = RegAcNo
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/UpdAddingData_Bgd", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            'If responseDictnew("std") = 0 Then
 
+            'End If
+            MsgBox(responseDictnew("message").ToString)
+        End If
+    End Sub
+
+    Public Sub LoadIni()
         St_NumSP = St_NumSalePrice
         cury_ = Std_Currency
         St_SaleD = is_SaleInDis
@@ -97,16 +118,18 @@ Public Class UCSet_Shop
         cboGPCalculate.SelectedIndex = St_GpCalculationType
         cboSalePrice.SelectedIndex = St_NumSalePrice - 1
 
-        If St_GpCalculationType = 0 Then
-            cboGPCalculate.Enabled = True
-        Else
-            cboGPCalculate.Enabled = False
-        End If
+        txtBgDay.Text = St_AppRegDate.Day.ToString()
+        txtBgMonth.Text = St_AppRegDate.Month.ToString()
+        'If St_GpCalculationType = 0 Then
+        '    cboGPCalculate.Enabled = True
+        'Else
+        '    cboGPCalculate.Enabled = False
+        'End If
     End Sub
 
     Public Sub AddComboRptType()
         cboGPCalculate.Items.Clear()
-        cboGPCalculate.Items.Add("")
+        cboGPCalculate.Items.Add("Last Price")
         cboGPCalculate.Items.Add("Average")
         cboGPCalculate.Items.Add("FIFO")
         cboGPCalculate.Items.Add("LIFO")
@@ -264,7 +287,6 @@ Public Class UCSet_Shop
         Dim tx As Double = ChangeNumber(txtTaxPer.Text)
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("cboCurrency") = cboCurrency.Text
-
         jsonObjectnew("St_NumSP") = St_NumSP
         jsonObjectnew("St_SaleD") = rv(St_SaleD)
         jsonObjectnew("SalePPrice") = rv(SalePPrice)

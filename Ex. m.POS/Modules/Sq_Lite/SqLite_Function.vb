@@ -331,6 +331,25 @@ Module SqLite_Function
         End Try
         'FillCopy_SqLite_Dt("Delete From TbFixedAccess", "TbFixedAccess", dt)
     End Sub
+    Public Sub Get_BS_SaveDate_Table()
+        Try
+            'Dim qry As String = "Select DISTINCT Action From TblLog Where  rKey = '" + RegKey + "' and Action <>''"
+            Dim dt As DataTable
+            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/BalanceSheetGet_dt_BgyDate/" & DbName & "/" & RegKey)
+            If dt.Rows.Count = 0 Then
+                Dim dt_temp As DataTable = New DataTable()
+                dt_temp.Columns.AddRange(New DataColumn() {
+                  New DataColumn("IDate", GetType(String))
+                   })
+                dt = dt_temp
+            End If
+            BS_SaveDate_Table = dt
+        Catch ex As Exception
+
+        End Try
+        'FillCopy_SqLite_Dt("Delete From TbFixedAccess", "TbFixedAccess", dt)
+    End Sub
+
     'Public Sub Get_ExpenseTitle()
     '    Try
     '        'Dim qry As String = "Select DISTINCT Abt,Type From TblBalance Where  rKey = '" + RegKey + "'" ' "' and " & ftr

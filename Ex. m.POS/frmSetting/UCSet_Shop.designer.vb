@@ -53,6 +53,13 @@ Partial Class UCSet_Shop
         Me.PictureBox7 = New System.Windows.Forms.PictureBox()
         Me.btnServices = New System.Windows.Forms.PictureBox()
         Me.btnStore = New System.Windows.Forms.PictureBox()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.txtBgDay = New System.Windows.Forms.TextBox()
+        Me.txtBgMonth = New System.Windows.Forms.TextBox()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnChkDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDeli, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -60,6 +67,8 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel1.SuspendLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label4
@@ -467,11 +476,94 @@ Partial Class UCSet_Shop
         Me.btnStore.TabIndex = 3348
         Me.btnStore.TabStop = False
         '
+        'Panel1
+        '
+        Me.Panel1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Panel1.Controls.Add(Me.PictureBox2)
+        Me.Panel1.Controls.Add(Me.Label10)
+        Me.Panel1.Controls.Add(Me.Label9)
+        Me.Panel1.Controls.Add(Me.txtBgMonth)
+        Me.Panel1.Controls.Add(Me.txtBgDay)
+        Me.Panel1.Controls.Add(Me.Label7)
+        Me.Panel1.Location = New System.Drawing.Point(200, 478)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(245, 47)
+        Me.Panel1.TabIndex = 3520
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(3, 10)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(90, 26)
+        Me.Label7.TabIndex = 3521
+        Me.Label7.Text = "Budget Date"
+        '
+        'txtBgDay
+        '
+        Me.txtBgDay.BackColor = System.Drawing.Color.White
+        Me.txtBgDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtBgDay.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtBgDay.Location = New System.Drawing.Point(98, 7)
+        Me.txtBgDay.Name = "txtBgDay"
+        Me.txtBgDay.Size = New System.Drawing.Size(22, 33)
+        Me.txtBgDay.TabIndex = 3522
+        Me.txtBgDay.Text = "12"
+        Me.txtBgDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'txtBgMonth
+        '
+        Me.txtBgMonth.BackColor = System.Drawing.Color.White
+        Me.txtBgMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtBgMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtBgMonth.Location = New System.Drawing.Point(149, 7)
+        Me.txtBgMonth.Name = "txtBgMonth"
+        Me.txtBgMonth.Size = New System.Drawing.Size(22, 33)
+        Me.txtBgMonth.TabIndex = 3523
+        Me.txtBgMonth.Text = "12"
+        Me.txtBgMonth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label9.Location = New System.Drawing.Point(123, 10)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(20, 26)
+        Me.Label9.TabIndex = 3524
+        Me.Label9.Text = "d"
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label10.Location = New System.Drawing.Point(172, 10)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(24, 26)
+        Me.Label10.TabIndex = 3525
+        Me.Label10.Text = "m"
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(200, 2)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox2.TabIndex = 3548
+        Me.PictureBox2.TabStop = False
+        '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Label6)
         Me.Controls.Add(Me.PictureBox1)
@@ -514,6 +606,9 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -549,4 +644,11 @@ Partial Class UCSet_Shop
     Friend WithEvents Label6 As Label
     Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents Button1 As Button
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Label10 As Label
+    Friend WithEvents Label9 As Label
+    Friend WithEvents txtBgMonth As TextBox
+    Friend WithEvents txtBgDay As TextBox
+    Friend WithEvents Label7 As Label
+    Friend WithEvents PictureBox2 As PictureBox
 End Class

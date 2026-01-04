@@ -111,10 +111,10 @@ Public Class FrmDeshboard
         '    End If
         'End If
         'End If
-        If St_GpCalculationType = 0 Then
-            MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ ရွေးချယ်ပါ။")
-            Exit Sub
-        End If
+        'If St_GpCalculationType = 0 Then
+        '    MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ ရွေးချယ်ပါ။")
+        '    Exit Sub
+        'End If
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
@@ -270,10 +270,11 @@ Public Class FrmDeshboard
         If Intr_Condi = True Then
             If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
             If LoginStore = "" Then LoginStore = "Nothing"
-            GetAppSetting()
-        Else
-            GetAppSetting_Off()
+            '    GetAppSetting()
+            'Else
+            '    GetAppSetting_Off()
         End If
+        GetAppSetting_Off()
         VrLanCheck()
         AllStoreLoad()
         Currency_Rate = 0

@@ -7,7 +7,7 @@
         frmOtherIn.ShowDialog()
 
         Me.Width = 257
-        Me.Height = 330
+        Me.Height = 368
     End Sub
 
 
@@ -26,7 +26,7 @@
         frmOtherIn.ShowDialog()
 
         Me.Width = 257
-        Me.Height = 330
+        Me.Height = 368
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
@@ -37,7 +37,7 @@
         FrmBankHire.ShowDialog()
 
         Me.Width = 257
-        Me.Height = 330
+        Me.Height = 368
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
@@ -48,7 +48,7 @@
         FrmBankHireOpening.ShowDialog()
 
         Me.Width = 257
-        Me.Height = 330
+        Me.Height = 368
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
@@ -59,6 +59,16 @@
         FrmPrepaidReceivedSelect.ShowDialog()
 
         Me.Width = 257
-        Me.Height = 330
+        Me.Height = 368
+    End Sub
+
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
+        Me.Width = 5
+        Me.Height = 5
+
+        FrmCapitalIn.ShowDialog()
+
+        Me.Width = 257
+        Me.Height = 368
     End Sub
 End Class

@@ -30,6 +30,7 @@ Partial Class FrmOtherInSelect
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Button7 = New System.Windows.Forms.Button()
+        Me.Button6 = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Button5
@@ -47,7 +48,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Blue
-        Me.Button3.Location = New System.Drawing.Point(7, 284)
+        Me.Button3.Location = New System.Drawing.Point(7, 324)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(242, 39)
         Me.Button3.TabIndex = 3260
@@ -58,7 +59,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.Black
-        Me.Button1.Location = New System.Drawing.Point(7, 88)
+        Me.Button1.Location = New System.Drawing.Point(7, 86)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(242, 39)
         Me.Button1.TabIndex = 3263
@@ -81,7 +82,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button2.ForeColor = System.Drawing.Color.Black
-        Me.Button2.Location = New System.Drawing.Point(7, 131)
+        Me.Button2.Location = New System.Drawing.Point(7, 129)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(242, 39)
         Me.Button2.TabIndex = 3265
@@ -92,7 +93,7 @@ Partial Class FrmOtherInSelect
         '
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.Black
-        Me.Button4.Location = New System.Drawing.Point(7, 175)
+        Me.Button4.Location = New System.Drawing.Point(7, 171)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(242, 39)
         Me.Button4.TabIndex = 3266
@@ -103,19 +104,31 @@ Partial Class FrmOtherInSelect
         '
         Me.Button7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button7.ForeColor = System.Drawing.Color.Black
-        Me.Button7.Location = New System.Drawing.Point(7, 217)
+        Me.Button7.Location = New System.Drawing.Point(7, 213)
         Me.Button7.Name = "Button7"
         Me.Button7.Size = New System.Drawing.Size(242, 64)
         Me.Button7.TabIndex = 3270
         Me.Button7.Text = "Prepaid Received " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(ကြိုရသော ဝင်ငွေများ)"
         Me.Button7.UseVisualStyleBackColor = True
         '
+        'Button6
+        '
+        Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button6.ForeColor = System.Drawing.Color.Black
+        Me.Button6.Location = New System.Drawing.Point(7, 281)
+        Me.Button6.Name = "Button6"
+        Me.Button6.Size = New System.Drawing.Size(242, 39)
+        Me.Button6.TabIndex = 3271
+        Me.Button6.Text = "ထပ်တိုး ရင်းနှီးမတည်ငွေ"
+        Me.Button6.UseVisualStyleBackColor = True
+        '
         'FrmOtherInSelect
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(257, 330)
+        Me.ClientSize = New System.Drawing.Size(257, 368)
+        Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button7)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Button2)
@@ -144,4 +157,5 @@ Partial Class FrmOtherInSelect
     Friend WithEvents Button2 As Button
     Friend WithEvents Button4 As Button
     Friend WithEvents Button7 As Button
+    Friend WithEvents Button6 As Button
 End Class

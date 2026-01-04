@@ -200,7 +200,7 @@ Public Class FrmSplesh
         'Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         'If ARW = 0 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(85)
-
+        Get_BS_SaveDate_Table()
         Get_Township() ' Register စလုပ်တဲ့ တစ်ကြိမ်သာလုပ်ရန် Pc ပြင်ထားပြီး
         BackgroundWorker1.ReportProgress(90)
         Set_ExpenseTitle()

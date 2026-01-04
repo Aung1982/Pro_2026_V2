@@ -334,7 +334,7 @@ Public Class UCCashBook
         Select Case cName
             Case "CAOpening", "SLE", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "COutPayYanShiPay",
                  "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutSaYan", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "SRA", "Expense§", "VC§", "OutFxAsstConPaid", "PrepaidExp", "OutSyFixed",
-                 "OutFxAsst", "PD§", "TrOut", "CAClosing", "SOutBankAmtAtoe", "OthOutPayForTax"
+                 "OutFxAsst", "PD§", "TrOut", "CAClosing", "SOutBankAmtAtoe", "OthOutPayForTax", "CapitalIn"
                 Exit Select
             Case Else
                 MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")

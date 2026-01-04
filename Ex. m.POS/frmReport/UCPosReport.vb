@@ -155,6 +155,8 @@ Public Class UCPosReport
         MenuStrip1.Hide()
 
     End Sub
+    '        public IActionResult BalanceSheetGet_dt_BgyDate(string db, string rkey)
+
     Private Sub dgv_fmt()
         'If is_TaxInclude Then
         '    Dgv_Sale4.Columns(6).Visible = True
@@ -978,6 +980,10 @@ Public Class UCPosReport
                     Case 2
                         Dim R As DataRow = ds.Tables("E").NewRow
                         R("Staff") = "FIFO"
+                        ds.Tables("E").Rows.InsertAt(R, 0)
+                    Case 3
+                        Dim R As DataRow = ds.Tables("E").NewRow
+                        R("Staff") = "LIFO"
                         ds.Tables("E").Rows.InsertAt(R, 0)
                 End Select
                 '@@@@ "FIFO","Last Price""Average"

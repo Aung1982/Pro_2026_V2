@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmSetShopData
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class FrmSetShopData
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSetShopData))
         Me.Label17 = New System.Windows.Forms.Label()
@@ -42,8 +42,8 @@ Partial Class FrmSetShopData
         '
         Me.Label17.AutoSize = True
         Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label17.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label17.Location = New System.Drawing.Point(7, 220)
+        Me.Label17.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label17.Location = New System.Drawing.Point(8, 222)
         Me.Label17.Name = "Label17"
         Me.Label17.Size = New System.Drawing.Size(30, 26)
         Me.Label17.TabIndex = 3400
@@ -54,7 +54,7 @@ Partial Class FrmSetShopData
         Me.txtTown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtTown.ForeColor = System.Drawing.Color.Black
-        Me.txtTown.Location = New System.Drawing.Point(116, 217)
+        Me.txtTown.Location = New System.Drawing.Point(116, 219)
         Me.txtTown.Name = "txtTown"
         Me.txtTown.Size = New System.Drawing.Size(400, 33)
         Me.txtTown.TabIndex = 7
@@ -63,8 +63,8 @@ Partial Class FrmSetShopData
         '
         Me.Label16.AutoSize = True
         Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label16.Location = New System.Drawing.Point(7, 184)
+        Me.Label16.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label16.Location = New System.Drawing.Point(8, 186)
         Me.Label16.Name = "Label16"
         Me.Label16.Size = New System.Drawing.Size(106, 26)
         Me.Label16.TabIndex = 3399
@@ -75,7 +75,7 @@ Partial Class FrmSetShopData
         Me.txtDivision.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtDivision.ForeColor = System.Drawing.Color.Black
-        Me.txtDivision.Location = New System.Drawing.Point(116, 181)
+        Me.txtDivision.Location = New System.Drawing.Point(116, 183)
         Me.txtDivision.Name = "txtDivision"
         Me.txtDivision.Size = New System.Drawing.Size(400, 33)
         Me.txtDivision.TabIndex = 6
@@ -84,8 +84,8 @@ Partial Class FrmSetShopData
         '
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label14.Location = New System.Drawing.Point(7, 50)
+        Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label14.Location = New System.Drawing.Point(8, 52)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(103, 26)
         Me.Label14.TabIndex = 3397
@@ -96,7 +96,7 @@ Partial Class FrmSetShopData
         Me.txtSType.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtSType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSType.ForeColor = System.Drawing.Color.Black
-        Me.txtSType.Location = New System.Drawing.Point(116, 47)
+        Me.txtSType.Location = New System.Drawing.Point(116, 49)
         Me.txtSType.Name = "txtSType"
         Me.txtSType.Size = New System.Drawing.Size(400, 33)
         Me.txtSType.TabIndex = 2
@@ -106,7 +106,7 @@ Partial Class FrmSetShopData
         Me.txtVPhNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtVPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtVPhNo.ForeColor = System.Drawing.Color.Black
-        Me.txtVPhNo.Location = New System.Drawing.Point(116, 144)
+        Me.txtVPhNo.Location = New System.Drawing.Point(116, 146)
         Me.txtVPhNo.Name = "txtVPhNo"
         Me.txtVPhNo.Size = New System.Drawing.Size(400, 33)
         Me.txtVPhNo.TabIndex = 4
@@ -115,8 +115,8 @@ Partial Class FrmSetShopData
         '
         Me.Label12.AutoSize = True
         Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label12.Location = New System.Drawing.Point(7, 147)
+        Me.Label12.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label12.Location = New System.Drawing.Point(8, 149)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(71, 26)
         Me.Label12.TabIndex = 3396
@@ -127,7 +127,7 @@ Partial Class FrmSetShopData
         Me.txtVAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtVAddress.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtVAddress.ForeColor = System.Drawing.Color.Black
-        Me.txtVAddress.Location = New System.Drawing.Point(116, 83)
+        Me.txtVAddress.Location = New System.Drawing.Point(116, 85)
         Me.txtVAddress.Multiline = True
         Me.txtVAddress.Name = "txtVAddress"
         Me.txtVAddress.Size = New System.Drawing.Size(400, 58)
@@ -137,8 +137,8 @@ Partial Class FrmSetShopData
         '
         Me.Label11.AutoSize = True
         Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label11.Location = New System.Drawing.Point(7, 83)
+        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label11.Location = New System.Drawing.Point(8, 85)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(53, 26)
         Me.Label11.TabIndex = 3395
@@ -158,8 +158,8 @@ Partial Class FrmSetShopData
         '
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(7, 15)
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label10.Location = New System.Drawing.Point(8, 15)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(75, 26)
         Me.Label10.TabIndex = 3394
@@ -173,7 +173,7 @@ Partial Class FrmSetShopData
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(382, 255)
+        Me.Button4.Location = New System.Drawing.Point(382, 258)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
         Me.Button4.TabIndex = 3401
@@ -185,7 +185,7 @@ Partial Class FrmSetShopData
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(520, 295)
+        Me.ClientSize = New System.Drawing.Size(520, 296)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Label17)
         Me.Controls.Add(Me.txtTown)

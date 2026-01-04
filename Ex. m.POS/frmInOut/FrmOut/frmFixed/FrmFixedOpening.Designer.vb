@@ -251,9 +251,9 @@ Partial Class FrmFixedOpening
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label7.Location = New System.Drawing.Point(2, 217)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(114, 26)
+        Me.Label7.Size = New System.Drawing.Size(103, 21)
         Me.Label7.TabIndex = 3584
-        Me.Label7.Text = "စတင်သုံးမည့်ရက်"
+        Me.Label7.Text = "စတင်သုံးခဲ့သည့်ရက်"
         '
         'Label6
         '

@@ -31,6 +31,7 @@ Public Class UCReportAccount
         cboStore.Text = LoginStore
         btn_color()
         AddTiral()
+        Button8.Visible = False
 
         cboGpType.Visible = False
         pnlTriPs.Visible = True
@@ -40,7 +41,7 @@ Public Class UCReportAccount
         Dgv_BS.Visible = False
         Dgv_CF.Visible = False
         pnlCF.Visible = False
-        lblCf.Visible = False
+        PnlBS.Visible = False
         Button1.BackColor = Color.LightGray
         CboFromMonth.SelectedIndex = 0
         cboYear.Items.Clear()
@@ -49,20 +50,31 @@ Public Class UCReportAccount
         cboYear_CF.Items.Clear()
         cboYear_CF.Items.Add("2024")
         cboYearTo_CF.Items.Clear()
+        cboBSYear.Items.Clear()
+
         For i As Integer = 2025 To Today.Year
             cboYear.Items.Add(i.ToString)
             cboYearTo.Items.Add(i.ToString)
             cboYear_CF.Items.Add(i.ToString)
             cboYearTo_CF.Items.Add(i.ToString)
+            cboBSYear.Items.Add(i.ToString)
         Next
         cboYear.SelectedIndex = 0
         cboYearTo.SelectedIndex = 0
+        cboBSYear.SelectedIndex = 0
+
         cboGpType.Enabled = False
         cboGpType.SelectedIndex = St_GpCalculationType
         cboMonth_CF.SelectedIndex = 0
         cboYear_CF.SelectedIndex = 0
         cboYearTo_CF.SelectedIndex = cboYearTo_CF.Items.Count - 1
         cboMonthTo_CF.SelectedIndex = 11
+
+
+        cboBSYear.Visible = False
+        cboBSMonth.Visible = False
+        lblBs.Visible = False
+
         CtrlAdd()
         If dt_.Columns.Count = 0 Then
             dt_.Columns.AddRange(New DataColumn() {
@@ -609,7 +621,7 @@ Public Class UCReportAccount
         Select Case cName
             Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa",
                  "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR", "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt",
-                 "SOutBankAmt", "SRA", "VC§", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§", "SOutBankAmtAtoe", "OthOutPayForTax"
+                 "SOutBankAmt", "SRA", "VC§", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§", "SOutBankAmtAtoe", "OthOutPayForTax", "CapitalIn"
             Case Else
                 MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
                 Exit Sub
@@ -704,7 +716,7 @@ Public Class UCReportAccount
         Dgv_CF.Visible = False
         pnlCF.Visible = False
         DgvDetails.DataSource = Nothing
-        lblCf.Visible = False
+        PnlBS.Visible = False
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
@@ -728,7 +740,7 @@ Public Class UCReportAccount
         Dgv_CF.Visible = False
         pnlCF.Visible = False
         DgvDetails.DataSource = Nothing
-        lblCf.Visible = False
+        PnlBS.Visible = False
     End Sub
     Private Sub AddTiral()
         CboFromMonth.Items.Clear()
@@ -769,6 +781,14 @@ Public Class UCReportAccount
         Dgv_PL.Rows.Clear()
         If cboYear.Text = "" Then
             MsgBox("Select Year again!")
+            Exit Sub
+        End If
+        If St_GpCalculationType = 3 And cboGpType.SelectedIndex = 2 Then
+            MsgBox("FIFO ဖြင့်ရှာမရပါ။")
+            Exit Sub
+        End If
+        If St_GpCalculationType = 2 And cboGpType.SelectedIndex = 3 Then
+            MsgBox("LIFO ဖြင့်ရှာမရပါ။")
             Exit Sub
         End If
         Dim yr As Integer = ChangeNumber(cboYear.Text)
@@ -876,8 +896,9 @@ Public Class UCReportAccount
         pnlTriPs.Visible = False
         Dgv_CF.Visible = False
         pnlCF.Visible = False
-        BalanceSheet()
-        lblCf.Visible = False
+        PnlBS.Visible = True
+        cboBSType.SelectedIndex = 0
+        Button8.Visible = True
         'sp_BalanceSheetGet   @Store NVARCHAR(50) = NULL,
         '@rKey NVARCHAR(50)
         'AID Int IDENTITY(1, 1) Not NULL,
@@ -888,121 +909,8 @@ Public Class UCReportAccount
         'Type NVARCHAR(50),
         'ft INT
     End Sub
-    Private Sub BalanceSheet()
-        Me.Cursor = Cursors.WaitCursor
-        'Try
-        dt_right.Rows.Clear()
-        dt_left.Rows.Clear()
-        Dgv_BS.Rows.Clear()
-        'Dim dt As DataTable = sp_BalanceSheetGet_dt()
-        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/BalanceSheetGet_dt/" & DbName & "/" & RegKey)
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            For i As Integer = 0 To dt.Rows().Count - 1
-                With dt.Rows(i)
-                    If .Item("isLeft") = 0 Then
-                        dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_p")), .Item("Type"), .Item("ft")})
-                    ElseIf .Item("isLeft") = 1 Then
-                        dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_m")), .Item("Type"), .Item("ft")})
-                    End If
-                End With
-            Next
-            LoadAll_BS()
-            Rpt_Print_Label = "Balance Sheet"
-            Rpt_Print_Dgv = Dgv_BS
-        End If
-        'Catch ex As Exception
-        '    MsgBox(ex.Message)
-        'End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
-    Private Sub LoadAll_BS()
-        Dim rc As Integer = dt_right.Rows().Count - 1
-        Dim lc As Integer = dt_left.Rows.Count - 1
-        Dim nf As Font = Ft11
-        Dim stCount As Integer = lc
-        If rc > lc Then stCount = rc
-        For i As Integer = 0 To stCount
-            Dim lf_d As String = ""
-            Dim lf_a As String = ""
-            Dim lf_t As String = ""
-            Dim lf_f As String = ""
 
-            Dim rf_d As String = ""
-            Dim rf_a As String = ""
-            Dim rf_t As String = ""
-            Dim rf_f As String = ""
-            If i <= lc Then
-                lf_d = dt_left.Rows(i).Item("Description")
-                lf_a = dt_left.Rows(i).Item("Amt")
-                lf_t = dt_left.Rows(i).Item("Type")
-                lf_f = dt_left.Rows(i).Item("ft")
-            End If
 
-            If i <= rc Then
-                rf_d = dt_right.Rows(i).Item("Description")
-                rf_a = dt_right.Rows(i).Item("Amt")
-                rf_t = dt_right.Rows(i).Item("Type")
-                rf_f = dt_right.Rows(i).Item("ft")
-            End If
-            AssignToBS(lf_d, lf_a, rf_d, rf_a, lf_t, rf_t, lf_f, rf_f)
-
-        Next
-    End Sub
-    Public Sub AssignToBS(ByVal t1 As String, ByVal amt1 As String, ByVal t2 As String, ByVal amt2 As String,
-                           ByVal k1 As String, ByVal k2 As String, ByVal f1 As String, ByVal f2 As String)
-        Dgv_BS.Rows.Add()
-        Dim rw As Integer = Dgv_BS.Rows.Count - 1
-        Dgv_BS.Rows(rw).Cells(0).Value = t1
-        Dgv_BS.Rows(rw).Cells(1).Value = amt1
-        Dgv_BS.Rows(rw).Cells(2).Value = t2
-        Dgv_BS.Rows(rw).Cells(3).Value = amt2
-        Dgv_BS.Rows(rw).Cells(4).Value = k1
-        Dgv_BS.Rows(rw).Cells(5).Value = k2
-
-        Select Case f1
-            Case "1"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11
-            Case "2"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11b
-                Dgv_BS.Rows(rw).Cells(0).Style.BackColor = Color.Gray
-
-                Dgv_BS.Rows(rw).Cells(1).Value = ""
-                Dgv_BS.Rows(rw).Cells(1).Style.BackColor = Color.Gray
-            Case "3"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11
-                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.Red
-            Case "4"
-                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft14b
-                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.Yellow
-                Dgv_BS.Rows(rw).Cells(0).Style.BackColor = Color.Gray
-
-                Dgv_BS.Rows(rw).Cells(1).Style.Font = Ft14b
-                Dgv_BS.Rows(rw).Cells(1).Style.ForeColor = Color.Yellow
-                Dgv_BS.Rows(rw).Cells(1).Style.BackColor = Color.Gray
-        End Select
-
-        Select Case f2
-            Case "1"
-                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11
-            Case "2"
-                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11b
-                Dgv_BS.Rows(rw).Cells(2).Style.BackColor = Color.Gray
-
-                Dgv_BS.Rows(rw).Cells(3).Value = ""
-                Dgv_BS.Rows(rw).Cells(3).Style.BackColor = Color.Gray
-            Case "3"
-                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11
-                Dgv_BS.Rows(rw).Cells(2).Style.ForeColor = Color.Red
-            Case "4"
-                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft14b
-                Dgv_BS.Rows(rw).Cells(2).Style.ForeColor = Color.Yellow
-                Dgv_BS.Rows(rw).Cells(2).Style.BackColor = Color.Gray
-
-                Dgv_BS.Rows(rw).Cells(3).Style.Font = Ft14b
-                Dgv_BS.Rows(rw).Cells(3).Style.ForeColor = Color.Yellow
-                Dgv_BS.Rows(rw).Cells(3).Style.BackColor = Color.Gray
-        End Select
-    End Sub
     Private Sub CboSearch_TextChanged(sender As Object, e As EventArgs) Handles CboFromMonth.TextChanged
         If CboFromMonth.Text = "ယခုလအတွက်" Then
             cboYear.Visible = False
@@ -1100,7 +1008,7 @@ Public Class UCReportAccount
         pnlTriPs.Visible = False
         Dgv_CF.Visible = True
         pnlCF.Visible = True
-        lblCf.Visible = True
+        PnlBS.Visible = False
     End Sub
 
     Public Sub Cal_CashFlow()
@@ -1251,24 +1159,7 @@ Public Class UCReportAccount
         Dim stMth_m As Date = LoginDate
         Dim edMth_m As Date = LoginDate
         Dim stMonth As String = LoginDate.ToString("yyyy-MM-dd")
-        'If CboFromMonth.Text = "" Then 'Yearly Search ok
-        '    'lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
-        '    stMth_m = New Date(yr, 1, 1)
-        '    edMth_m = New Date(yr, 12, 31)
-        'ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then ' Month to Month
-        '    'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
-        '    Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
-        '    stMth_m = New Date(yr, CboFromMonth.SelectedIndex, 1)
-        '    Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
-        '    edMth_m = endM.AddMonths(1).AddDays(-1)
-        'ElseIf CboFromMonth.Text <> "" Then 'Monthly
-        '    isMonthly = True
-        '    'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " အတွက်"
-        '    Dim stMth As Date = New Date(yr, CboFromMonth.SelectedIndex, 1)   ' လ current ရဲ့ 1ရက်
-        '    stMonth = stMth.AddMonths(1).AddDays(-1)
-        '    stMth_m = stMth
-        '    edMth_m = stMonth
-        'End If
+
 
         Dim St_Mth As String = stMth_m.ToString("yyyy-MM-dd")
         Dim Ed_Mth As String = edMth_m.ToString("yyyy-MM-dd")
@@ -1309,5 +1200,222 @@ Public Class UCReportAccount
             Rpt_Print_Label = "Profit / Loss (" & St_Mth & " to " & Ed_Mth & ")"
             Rpt_Print_Dgv = Dgv_PL
         End If
+    End Sub
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        'အားလုံး
+        'Custom
+        'Budget Year
+        'Select Case cboBSType.SelectedIndex
+        '    Case 0
+        '    Case 1
+        '    Case 2
+        'End Select
+        BalanceSheet("0")
+    End Sub
+    Private Sub BalanceSheet(ByVal BgY As String)
+        If cboBSType.SelectedIndex < 0 Then
+            MsgBox("Select Balance Sheet Type!")
+            Exit Sub
+        End If
+        If cboBSType.SelectedIndex = 1 Then
+            If cboBSMonth.SelectedIndex < 0 Then
+                MsgBox("Select Month!")
+                Exit Sub
+            End If
+
+            If cboBSYear.Text = "" Then
+                MsgBox("Select Year!")
+                Exit Sub
+            End If
+        End If
+        If cboBSType.SelectedIndex = 2 Then
+            If cboBSMonth.Text = "" Then
+                MsgBox("Budget date အတွက် data မရှိသေးပါ။")
+                Exit Sub
+            End If
+        End If
+        Me.Cursor = Cursors.WaitCursor
+        'Try
+        dt_right.Rows.Clear()
+        dt_left.Rows.Clear()
+        Dgv_BS.Rows.Clear()
+        'New Here
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("BsYear") = cboBSYear.Text
+        jsonObject("BsMonth") = CStr(cboBSMonth.SelectedIndex + 1)
+        jsonObject("BsType") = cboBSType.SelectedIndex.ToString
+        jsonObject("isBudgetYear") = BgY
+        jsonObject("BgdDate") = cboBSMonth.Text
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("RptPro/BalanceSheetGet_dt_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        'End New
+        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/BalanceSheetGet_dt/" & DbName & "/" & RegKey & "/" & cboBSType.SelectedIndex.ToString)
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            For i As Integer = 0 To dt.Rows().Count - 1
+                With dt.Rows(i)
+                    If .Item("isLeft") = 0 Then
+                        dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_p")), .Item("Type"), .Item("ft")})
+                    ElseIf .Item("isLeft") = 1 Then
+                        dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt_m")), .Item("Type"), .Item("ft")})
+                    End If
+                End With
+            Next
+            LoadAll_BS()
+            Rpt_Print_Label = "Balance Sheet"
+            Rpt_Print_Dgv = Dgv_BS
+        End If
+        'Catch ex As Exception
+        '    MsgBox(ex.Message)
+        'End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+    Private Sub LoadAll_BS()
+        Dim rc As Integer = dt_right.Rows().Count - 1
+        Dim lc As Integer = dt_left.Rows.Count - 1
+        Dim nf As Font = Ft11
+        Dim stCount As Integer = lc
+        If rc > lc Then stCount = rc
+        For i As Integer = 0 To stCount
+            Dim lf_d As String = ""
+            Dim lf_a As String = ""
+            Dim lf_t As String = ""
+            Dim lf_f As String = ""
+
+            Dim rf_d As String = ""
+            Dim rf_a As String = ""
+            Dim rf_t As String = ""
+            Dim rf_f As String = ""
+            If i <= lc Then
+                lf_d = dt_left.Rows(i).Item("Description")
+                lf_a = dt_left.Rows(i).Item("Amt")
+                lf_t = dt_left.Rows(i).Item("Type")
+                lf_f = dt_left.Rows(i).Item("ft")
+            End If
+
+            If i <= rc Then
+                rf_d = dt_right.Rows(i).Item("Description")
+                rf_a = dt_right.Rows(i).Item("Amt")
+                rf_t = dt_right.Rows(i).Item("Type")
+                rf_f = dt_right.Rows(i).Item("ft")
+            End If
+            AssignToBS(lf_d, lf_a, rf_d, rf_a, lf_t, rf_t, lf_f, rf_f)
+
+        Next
+    End Sub
+    Public Sub AssignToBS(ByVal t1 As String, ByVal amt1 As String, ByVal t2 As String, ByVal amt2 As String,
+                           ByVal k1 As String, ByVal k2 As String, ByVal f1 As String, ByVal f2 As String)
+        Dgv_BS.Rows.Add()
+        Dim rw As Integer = Dgv_BS.Rows.Count - 1
+        Dgv_BS.Rows(rw).Cells(0).Value = t1
+        Dgv_BS.Rows(rw).Cells(1).Value = amt1
+        Dgv_BS.Rows(rw).Cells(2).Value = t2
+        Dgv_BS.Rows(rw).Cells(3).Value = amt2
+        Dgv_BS.Rows(rw).Cells(4).Value = k1
+        Dgv_BS.Rows(rw).Cells(5).Value = k2
+
+        Select Case f1
+            Case "1"
+                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11
+            Case "2"
+                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11b
+                Dgv_BS.Rows(rw).Cells(0).Style.BackColor = Color.Gray
+
+                Dgv_BS.Rows(rw).Cells(1).Value = ""
+                Dgv_BS.Rows(rw).Cells(1).Style.BackColor = Color.Gray
+            Case "3"
+                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft11
+                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.Red
+            Case "4"
+                Dgv_BS.Rows(rw).Cells(0).Style.Font = Ft14b
+                Dgv_BS.Rows(rw).Cells(0).Style.ForeColor = Color.Yellow
+                Dgv_BS.Rows(rw).Cells(0).Style.BackColor = Color.Gray
+
+                Dgv_BS.Rows(rw).Cells(1).Style.Font = Ft14b
+                Dgv_BS.Rows(rw).Cells(1).Style.ForeColor = Color.Yellow
+                Dgv_BS.Rows(rw).Cells(1).Style.BackColor = Color.Gray
+        End Select
+
+        Select Case f2
+            Case "1"
+                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11
+            Case "2"
+                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11b
+                Dgv_BS.Rows(rw).Cells(2).Style.BackColor = Color.Gray
+
+                Dgv_BS.Rows(rw).Cells(3).Value = ""
+                Dgv_BS.Rows(rw).Cells(3).Style.BackColor = Color.Gray
+            Case "3"
+                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft11
+                Dgv_BS.Rows(rw).Cells(2).Style.ForeColor = Color.Red
+            Case "4"
+                Dgv_BS.Rows(rw).Cells(2).Style.Font = Ft14b
+                Dgv_BS.Rows(rw).Cells(2).Style.ForeColor = Color.Yellow
+                Dgv_BS.Rows(rw).Cells(2).Style.BackColor = Color.Gray
+
+                Dgv_BS.Rows(rw).Cells(3).Style.Font = Ft14b
+                Dgv_BS.Rows(rw).Cells(3).Style.ForeColor = Color.Yellow
+                Dgv_BS.Rows(rw).Cells(3).Style.BackColor = Color.Gray
+        End Select
+    End Sub
+
+    Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
+        BalanceSheet("1")
+    End Sub
+
+    Private Sub cboBSType_DropDownClosed(sender As Object, e As EventArgs) Handles cboBSType.DropDownClosed
+        'အားလုံး
+        'Custom
+        'Budget Year
+        Select Case cboBSType.SelectedIndex
+            Case 0
+                cboBSYear.Visible = False
+                cboBSMonth.Visible = False
+                lblBs.Visible = False
+            Case 1
+                cboBSYear.Visible = True
+                cboBSMonth.Visible = True
+                lblBs.Visible = True
+                AddBSMonth()
+            Case 2
+                AddBS_BgYr()
+                cboBSYear.Visible = False
+                cboBSMonth.Visible = True
+                lblBs.Visible = False
+        End Select
+    End Sub
+
+    Private Sub AddBSMonth()
+        cboBSMonth.Items.Clear()
+        cboBSMonth.Items.Add("January")
+        cboBSMonth.Items.Add("February")
+        cboBSMonth.Items.Add("March")
+        cboBSMonth.Items.Add("April")
+        cboBSMonth.Items.Add("May")
+        cboBSMonth.Items.Add("June")
+        cboBSMonth.Items.Add("July")
+        cboBSMonth.Items.Add("August")
+        cboBSMonth.Items.Add("September")
+        cboBSMonth.Items.Add("October")
+        cboBSMonth.Items.Add("November")
+        cboBSMonth.Items.Add("December")
+    End Sub
+    Private Sub AddBS_BgYr()
+        Try
+            cboBSMonth.Items.Clear()
+            For i As Integer = 0 To BS_SaveDate_Table.Rows.Count - 1
+                cboBSMonth.Items.Add(BS_SaveDate_Table.Rows(i).Item("IDate").ToString)
+            Next
+        Catch ex As Exception
+
+        End Try
     End Sub
 End Class

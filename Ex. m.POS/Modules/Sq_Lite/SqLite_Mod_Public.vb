@@ -225,6 +225,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'St_PurchaseFocUsed
+        If Chk_Db_Off("SELECT  St_PurchaseFocUsed FROM TblAppSett Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD St_PurchaseFocUsed INTEGER DEFAULT 0"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
         'TblCashAccount CashAccount,Store,Cash,Bank
         If Chk_Db_Off("SELECT CashAccount FROM TblCashAccount Limit 1") = False Then 'နောက်ပိုင်း ပြန်စစ်ရန်
             If CreateTBL_Off("CREATE TABLE TblCashAccount (AID INTEGER,Store TEXT,CashAccount TEXT)") = False Then

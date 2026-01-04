@@ -1,4 +1,14 @@
-﻿Public Class FrmSetShopData
+﻿Imports System.Drawing.Text
+Imports System.IO
+Imports System.Windows.Forms.VisualStyles.VisualStyleElement
+
+
+
+
+Public Class FrmSetShopData
+
+
+
     Private Sub FrmSetShopData_Load(sender As Object, e As EventArgs) Handles Me.Load
         'ChkVrInPoint.Checked = x_VrInPoint
 
@@ -28,4 +38,7 @@
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         UpdShop()
     End Sub
+
+
+
 End Class
