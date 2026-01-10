@@ -164,6 +164,7 @@ Partial Class UCCreditAll
         Me.Column17 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column18 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.DGVSup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -635,7 +636,7 @@ Partial Class UCCreditAll
         Me.DGVCust.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle17
         Me.DGVCust.ColumnHeadersHeight = 50
         Me.DGVCust.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DGVCust.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.DataGridViewTextBoxColumn5, Me.Column3, Me.DataGridViewTextBoxColumn6, Me.Column14, Me.Column20, Me.Column21, Me.DataGridViewTextBoxColumn8, Me.Column17, Me.DataGridViewTextBoxColumn10, Me.DataGridViewTextBoxColumn11})
+        Me.DGVCust.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.DataGridViewTextBoxColumn5, Me.Column3, Me.DataGridViewTextBoxColumn6, Me.Column14, Me.Column20, Me.Column21, Me.DataGridViewTextBoxColumn8, Me.Column17, Me.DataGridViewTextBoxColumn10, Me.DataGridViewTextBoxColumn11, Me.Column18})
         DataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle25.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -1142,6 +1143,11 @@ Partial Class UCCreditAll
         Me.DataGridViewTextBoxColumn11.HeaderText = "မှတ်ချက်"
         Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
         '
+        'Column18
+        '
+        Me.Column18.HeaderText = "Type"
+        Me.Column18.Name = "Column18"
+        '
         'UCCreditAll
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -1278,4 +1284,5 @@ Partial Class UCCreditAll
     Friend WithEvents Column17 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
+    Friend WithEvents Column18 As DataGridViewTextBoxColumn
 End Class

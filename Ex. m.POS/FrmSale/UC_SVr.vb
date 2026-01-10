@@ -210,7 +210,7 @@ Public Class UC_SVr
         End If
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-            Dim dateFormat As String = "dd/MM/yyyy"
+            Dim dateFormat As String = "yyyy-MM-dd" '"dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
             If convertedDate <> Today.Date Then
                 MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
@@ -332,9 +332,7 @@ Public Class UC_SVr
 
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-
-            'Dim dateString As String = "19/11/2024" ' Date string in "dd/MM/yyyy" format
-            Dim dateFormat As String = "dd/MM/yyyy"
+            Dim dateFormat As String = "yyyy-MM-dd" ' "dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
 
             If convertedDate <> Today.Date Then
@@ -1003,24 +1001,9 @@ Public Class UC_SVr
     End Sub
     Public Function GetRefund(ByVal v1 As String) As Boolean
         Try
-
-            'Dim ds As New DataSet
-            'Dim a_ As String = "(Case When isFOC = 1 Then ' #(FOC)' else '' END)) as StockName"
-            'Dim f_ As String = "CASE WHEN isFOC = 1 THEN (Qty * (Price - Discount)) ELSE 0 END as FOC,"
-            'Dim cName As String = "ISNULL((Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID and rKey = '" & RegKey & "'),'') As CName,"
-            'Dim Sq_ As String = "Select  " & f_ & cName & "ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,AID,Barcode,(StockName + " & a_ & "," &
-            '    "Store,convert(varchar,IDate,103) as IDate,VNo,dQty,(Qty * (Price - Discount)) as Total,(Price - Discount) As SRate," &
-            '    "Qty,pQty,CID,PPrice,'' as edit,isCrdSale,IMEI,isConsign,Discount,Tax,(Qty * Tax) as TaxTotal,isFOC from TblSale As S " & v1 & " and isReturn = 0"
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/GetRefund/" & DbName & "/" & v1 & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = v1
-
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("Sale/GetRefund_2", jsonToSend)
@@ -1064,20 +1047,8 @@ Public Class UC_SVr
                     .Columns(19).DataPropertyName = "Discount"
                     .Columns(20).DataPropertyName = "Tax"
                     .Columns(21).DataPropertyName = "isFOC"
-                    '.Columns(22).DataPropertyName = "Now Ed Qty"
-                    '22 is Ed Qty
                     .Columns(22).DataPropertyName = "avlRQty" 'Return  လုပ်လို့ရတဲ့ qTy
                     .Columns(23).DataPropertyName = "avlRpQty" 'Return  လုပ်လို့ရတဲ့ qTy
-
-                    '.Columns(24).DataPropertyName = "ReduceQty"
-                    '.Columns(25).DataPropertyName = "ReducepQty"
-                    'Dim Su_Qty_Str As String = Dgv_Refund.CurrentRow.Cells(26).Value.ToString 'SaveSuQty
-                    'Dim Su_List_Str As String = Dgv_Refund.CurrentRow.Cells(27).Value.ToString 'SaveSuName
-                    'Dim SaveSuQtyFList As String = Dgv_Refund.CurrentRow.Cells(29).Value.ToString 'SaveSuQtyFList
-                    'Dim PerPrice As String = Dgv_Refund.CurrentRow.Cells(28).Value.ToString 'duPriceName
-                    'Dgv_Refund.CurrentRow.Cells(30).Value = u1 & "¢" & u2 & "¢" & u3 & "¢" & u4 ' to update SaveSuQty
-                    'SaveSuQty,SaveSuName,duPriceName,SaveSuQtyFList
-
                     .Columns(26).DataPropertyName = "SaveSuQty"
                     .Columns(27).DataPropertyName = "SaveSuName"
                     .Columns(28).DataPropertyName = "duPriceName"
@@ -1117,8 +1088,8 @@ Public Class UC_SVr
             dt_Cgn.Columns.Add("rKey", GetType(String))
             If Intr_Condi = True Then
                 Dim DefAmt As Double = 0
-                Dim ExSq As String = ""
-                'Dim VrNo As String = ""
+                'Dim DefAmtTax As Double = 0
+                'Dim ExSq As String = ""
                 Dim Store As String = ""
                 Dim CashBank As String = ""
                 Dim b_VNo As String = lblVrNo.Text ' Dgv_Refund.Rows(0).Cells(2).Value.ToString
@@ -1130,20 +1101,21 @@ Public Class UC_SVr
                     With Dgv_Refund.Rows(i)
                         If .Cells(15).Value = "1" Then
                             Dim isFoc As Integer = .Cells(21).Value
-                            If isFoc = 0 Then DefAmt += (.Cells(3).Value + .Cells(20).Value) * .Cells(12).Value '((Price - Discount) + Tax) * Qty // if isFOC is False than
+                            If isFoc = 0 Then
+                                DefAmt += (.Cells(3).Value + .Cells(20).Value) * .Cells(12).Value '((Price - Discount) + Tax) * Qty // if isFOC is False than
+                                'DefAmtTax += (.Cells(20).Value) * .Cells(12).Value
+                            End If
                         End If
                     End With
                 Next
                 Dim ReFundAmt As Double = DefAmt
-
+                'Dim ReFundTaxAmt As Double = DefAmtTax
                 Dim isCreditSale As Double = Dgv_Refund.Rows(0).Cells(16).Value
                 Dim CID_ As Integer = Dgv_Refund.Rows(0).Cells(11).Value
                 If isCreditSale = 1 And CID_ <> 0 Then
-                    If ExSq <> "" Then
-
-                        'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(27).Value.ToString())
-                        Dim b_Date As String = Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
-
+                    'If ExSq <> "" Then
+                    'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(27).Value.ToString())
+                    Dim b_Date As String = Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
                         Dim InAmt As Double = 0 ' CashAmt(0)
                         Dim InAmt_b As Double = 0 ' CashAmt(1)
                         Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
@@ -1163,7 +1135,6 @@ Public Class UC_SVr
                             MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                             Exit Sub
                         End If
-
                         Dim Blc_Upd As Double = 0
                         Dim B_Upd As String = ""
 
@@ -1189,18 +1160,20 @@ Public Class UC_SVr
                             Dim d2 As Integer = MessageBox.Show("အရောင်းဘောက်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
                                                                 " ရှိသည်၊ ယခု Cancel အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                             If d2 = 6 Then
-                                ReFundAmt = Blc_Upd
-                                isCreditSale = 1
+                            'ReFundAmt = Blc_Upd - ReFundTaxAmt
+                            isCreditSale = 1
                             Else
-                                ReFundAmt = 0
+                            'ReFundTaxAmt = 0
+                            ReFundAmt = 0
                                 isCreditSale = 0
                             End If
                         Else
-                            ReFundAmt = 0
+                        'ReFundTaxAmt = 0
+                        ReFundAmt = 0
                             isCreditSale = 0
                         End If
+                        'End If
                     End If
-                End If
 
                 'ဒီနေရာမှစ၍ API ရေးရန်
 
@@ -1216,8 +1189,6 @@ Public Class UC_SVr
                             map("AID") = .Cells(10).Value.ToString()
                             map("isConsign") = .Cells(18).Value.ToString()
                             map("IMEI") = .Cells(17).Value.ToString()
-                            'Double ReduceRQty = Convert.ToDouble(chk.GetProperty("ReduceRQty").GetString()); // ဒါနဲ့ စစ်ရင် ရပြ
-                            'Double ReduceRpQty = Convert.ToDouble(chk.GetProperty("ReduceRpQty").GetString());
                             map("ReduceRQty") = .Cells(24).Value.ToString()
                             map("ReduceRpQty") = .Cells(25).Value.ToString()
                             map("UpdSaveSuQty") = .Cells(30).Value.ToString()
@@ -1236,6 +1207,7 @@ Public Class UC_SVr
                 jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
                 jsonObjectnew("VrNo") = b_VNo
                 jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
+                'jsonObjectnew("ReFundTaxAmt") = ReFundTaxAmt.ToString
                 jsonObjectnew("LoginStore") = LoginStore
                 jsonObjectnew("LoginCashAccount") = LoginCashAccount
                 jsonObjectnew("isCreditSale") = isCreditSale.ToString

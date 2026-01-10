@@ -1,4 +1,5 @@
 ﻿Imports System.Drawing.Printing
+Imports System.Drawing.Text
 
 
 Module Mdu_Print
@@ -48,6 +49,7 @@ Module Mdu_Print
 
     Public Ft25 As Font = New Font("Pyidaungsu", 25, FontStyle.Regular)
     Public Ft25b As Font = New Font("Pyidaungsu", 25, FontStyle.Bold)
+    Public VouFont As Font = Nothing
 
     Dim P_lbl_1 As String
     Dim P_lbl_2 As String
@@ -883,10 +885,10 @@ A:      Dim strNew As String = ""
         End If
         Dim Yxis As Integer = yy
         If x_SName <> "" Then
-            If std_DfSlip3 = False Then
-                Yxis += 35 * MeasureStringWidthCentMultiLine(e, x_SName & Fr_Ft, 293, Yxis, Ft14b, 35)
+            If std_DfSlip3 = False Then 'VouFont
+                Yxis += 35 * MeasureStringWidthCentMultiLine(e, x_SName & Fr_Ft, 293, Yxis, VouFont, 35)
             Else
-                e.Graphics.DrawString(x_SName & Fr_Ft, Ft14b, Brushes.Black, 55, Yxis)
+                e.Graphics.DrawString(x_SName & Fr_Ft, VouFont, Brushes.Black, 55, Yxis)
             End If
             Yxis += 35
         End If
@@ -1048,9 +1050,9 @@ A:      Dim strNew As String = ""
         Dim Yxis As Integer = yy
         If x_SName <> "" Then
             If std_DfSlip3 = False Then
-                Yxis += 33 * MeasureStringWidthCentMultiLine(e, x_SName & Fr_Ft, 220, Yxis, Ft12b, 33)
+                Yxis += 33 * MeasureStringWidthCentMultiLine(e, x_SName & Fr_Ft, 220, Yxis, VouFont, 33)
             Else
-                e.Graphics.DrawString(x_SName & Fr_Ft, Ft12b, Brushes.Black, 55, Yxis)
+                e.Graphics.DrawString(x_SName & Fr_Ft, VouFont, Brushes.Black, 55, Yxis)
             End If
             Yxis += 33
         End If
@@ -1231,6 +1233,7 @@ A:      Dim strNew As String = ""
         End While
         If gk = 1 Then
             Dim xx As Integer = ((StrSize - (stringSize.Width)) / 2)
+            e.Graphics.TextRenderingHint = Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit
             e.Graphics.DrawString(Str, stringFont, Brushes.Black, xx, x2 + (yHeight * PlusYx))
         Else
             Dim xx As Integer = ((StrSize - (stringSize.Width)) / 2)
@@ -1314,7 +1317,7 @@ A:      Dim strNew As String = ""
             e.Graphics.DrawLine(Pens.Black, 30 + Xx, 155, 565 + Xx, 155)
             e.Graphics.DrawLine(Pens.Black, 30 + Xx, 156, 565 + Xx, 156)
 
-            MeasureStringWidthCentA5(e, x_SName & Fr_Ft, 580 + 51 + 260 + Hildr, 45, Ft16b)
+            MeasureStringWidthCentA5(e, x_SName & Fr_Ft, 580 + 51 + 260 + Hildr, 45, VouFont)
             MeasureStringWidthCentA5(e, x_SType & Fr_Ft, 580 + 51 + 260 + Hildr, 80, Ft12b)
             MeasureStringWidthCentA5(e, x_SAddress & Fr_Ft, 580 + 51 + 260 + Hildr, 105, Ft10b)
             MeasureStringWidthCentA5(e, x_SPhNo & Fr_Ft, 580 + 51 + 260 + Hildr, 130, Ft9b)

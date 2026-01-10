@@ -289,12 +289,10 @@ Public Class FrmFixedOpening
 
     Private Sub txtAmount_TextChanged(sender As Object, e As EventArgs) Handles txtAmount.TextChanged, txtFixedMonth.TextChanged
         CalAmount()
-        'txtNetAmt.Text = ChangeNumber(txtAmount.Text) - ChangeNumber(txtSaYanAmt.Text)
     End Sub
 
     Private Sub DateTimePicker1_ValueChanged(sender As Object, e As EventArgs) Handles pikEDate.ValueChanged
         CalAmount()
-        'TextBox1.Text = DateTimePicker1.Value.ToString("dd/MM/yyyy")
     End Sub
 
     Private Sub CalAmount()

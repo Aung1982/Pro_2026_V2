@@ -344,7 +344,7 @@ Partial Class FrmSsOption
         Me.btnConv.Name = "btnConv"
         Me.btnConv.Size = New System.Drawing.Size(200, 43)
         Me.btnConv.TabIndex = 3344
-        Me.btnConv.Text = "Conversion(လက်ဆောင်ခြင်း)"
+        Me.btnConv.Text = "Gift Set(လက်ဆောင်ခြင်း)"
         Me.btnConv.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnConv.UseVisualStyleBackColor = False
         '

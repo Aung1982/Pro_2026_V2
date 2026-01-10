@@ -485,6 +485,27 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         Else
             q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInDis','" & x_VrInDis & "');"
         End If
+
+        Dim f_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrLabelFonts' LIMIT 1")
+        If f_ <> "" Then
+            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrLabelFonts & "' Where Title ='x_VrLabelFonts';"
+        Else
+            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrLabelFonts','" & x_VrLabelFonts & "');"
+        End If
+
+        Dim x_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrLabelFontsStyle' LIMIT 1")
+        If x_ <> "" Then
+            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrLabelFontsStyle & "' Where Title ='x_VrLabelFontsStyle';"
+        Else
+            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrLabelFontsStyle','" & x_VrLabelFontsStyle & "');"
+        End If
+
+        Dim y_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrLabelFontsSize' LIMIT 1")
+        If y_ <> "" Then
+            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrLabelFontsSize & "' Where Title ='x_VrLabelFontsSize';"
+        Else
+            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrLabelFontsSize','" & x_VrLabelFontsSize & "');"
+        End If
         Return CreateTBL_Off(q_)
 
     End Function
@@ -529,7 +550,6 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         If ds.Tables("A").Rows().Count > 0 Then
             For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
                 With ds.Tables("A").Rows(j)
-
                     If .Item("Title") = "bC_NumRwBcode" Then bC_NumRwBcode = .Item("Valx")
                     If .Item("Title") = "bC_LblPWidth" Then bC_LblPWidth = .Item("Valx")
                     If .Item("Title") = "bC_bWidth" Then bC_bWidth = .Item("Valx")
@@ -578,6 +598,9 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "x_A4RightMergin" Then x_A4RightMergin = .Item("Valx")
                     If .Item("Title") = "x_VrInUnitPrice" Then x_VrInUnitPrice = .Item("Valx")
                     If .Item("Title") = "x_VrInDis" Then x_VrInDis = .Item("Valx")
+                    If .Item("Title") = "x_VrLabelFonts" Then x_VrLabelFonts = .Item("Valx")
+                    If .Item("Title") = "x_VrLabelFontsStyle" Then x_VrLabelFontsStyle = .Item("Valx")
+                    If .Item("Title") = "x_VrLabelFontsSize" Then x_VrLabelFontsSize = .Item("Valx")
 
                     If .Item("Title") = "ApiLink" Then
                         If DbName = "ExcellentOfflinePOS_PRO" Then

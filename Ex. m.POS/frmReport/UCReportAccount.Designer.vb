@@ -67,6 +67,7 @@ Partial Class UCReportAccount
         Me.Label2 = New System.Windows.Forms.Label()
         Me.cboMonth = New System.Windows.Forms.ComboBox()
         Me.cboGpType = New System.Windows.Forms.ComboBox()
+        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.cboYear = New System.Windows.Forms.ComboBox()
         Me.CboFromMonth = New System.Windows.Forms.ComboBox()
         Me.DgvDetails = New System.Windows.Forms.DataGridView()
@@ -97,6 +98,7 @@ Partial Class UCReportAccount
         Me.cboMonth_CF = New System.Windows.Forms.ComboBox()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.pnlCF = New System.Windows.Forms.Panel()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.cboMonthTo_CF = New System.Windows.Forms.ComboBox()
         Me.cboYearTo_CF = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -108,25 +110,23 @@ Partial Class UCReportAccount
         Me.Button7 = New System.Windows.Forms.Button()
         Me.PnlBS = New System.Windows.Forms.Panel()
         Me.cboBSType = New System.Windows.Forms.ComboBox()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.lblBs = New System.Windows.Forms.Label()
         Me.cboBSMonth = New System.Windows.Forms.ComboBox()
         Me.cboBSYear = New System.Windows.Forms.ComboBox()
         Me.Button8 = New System.Windows.Forms.Button()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTriPs.SuspendLayout()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvPL, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvBS, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvCF, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlCF.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Details, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PnlBS.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Button1
@@ -332,6 +332,17 @@ Partial Class UCReportAccount
         Me.cboGpType.Name = "cboGpType"
         Me.cboGpType.Size = New System.Drawing.Size(98, 34)
         Me.cboGpType.TabIndex = 3538
+        '
+        'PictureBox4
+        '
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox4.Location = New System.Drawing.Point(663, 2)
+        Me.PictureBox4.Name = "PictureBox4"
+        Me.PictureBox4.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox4.TabIndex = 3537
+        Me.PictureBox4.TabStop = False
         '
         'cboYear
         '
@@ -740,6 +751,17 @@ Partial Class UCReportAccount
         Me.pnlCF.Size = New System.Drawing.Size(424, 49)
         Me.pnlCF.TabIndex = 3551
         '
+        'PictureBox1
+        '
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(375, 3)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox1.TabIndex = 3547
+        Me.PictureBox1.TabStop = False
+        '
         'cboMonthTo_CF
         '
         Me.cboMonthTo_CF.BackColor = System.Drawing.Color.White
@@ -893,6 +915,17 @@ Partial Class UCReportAccount
         Me.cboBSType.Size = New System.Drawing.Size(111, 34)
         Me.cboBSType.TabIndex = 3548
         '
+        'PictureBox2
+        '
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(371, 4)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox2.TabIndex = 3547
+        Me.PictureBox2.TabStop = False
+        '
         'lblBs
         '
         Me.lblBs.AutoSize = True
@@ -939,47 +972,12 @@ Partial Class UCReportAccount
         Me.Button8.Text = "BS Calculate Budget Date" & Global.Microsoft.VisualBasic.ChrW(9)
         Me.Button8.UseVisualStyleBackColor = True
         '
-        'PictureBox2
-        '
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(371, 4)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(43, 43)
-        Me.PictureBox2.TabIndex = 3547
-        Me.PictureBox2.TabStop = False
-        '
-        'PictureBox4
-        '
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(663, 2)
-        Me.PictureBox4.Name = "PictureBox4"
-        Me.PictureBox4.Size = New System.Drawing.Size(43, 43)
-        Me.PictureBox4.TabIndex = 3537
-        Me.PictureBox4.TabStop = False
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(375, 3)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(43, 43)
-        Me.PictureBox1.TabIndex = 3547
-        Me.PictureBox1.TabStop = False
-        '
         'UCReportAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.Button8)
-        Me.Controls.Add(Me.PnlBS)
-        Me.Controls.Add(Me.pnlTriPs)
         Me.Controls.Add(Me.Button7)
         Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button5)
@@ -990,11 +988,13 @@ Partial Class UCReportAccount
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.pnlCF)
         Me.Controls.Add(Me.DgvCF)
         Me.Controls.Add(Me.DgvPL)
         Me.Controls.Add(Me.DgvTri)
         Me.Controls.Add(Me.Details)
+        Me.Controls.Add(Me.PnlBS)
+        Me.Controls.Add(Me.pnlCF)
+        Me.Controls.Add(Me.pnlTriPs)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCReportAccount"
@@ -1002,18 +1002,18 @@ Partial Class UCReportAccount
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlTriPs.ResumeLayout(False)
         Me.pnlTriPs.PerformLayout()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvPL, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvBS, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvCF, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlCF.ResumeLayout(False)
         Me.pnlCF.PerformLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Details, System.ComponentModel.ISupportInitialize).EndInit()
         Me.PnlBS.ResumeLayout(False)
         Me.PnlBS.PerformLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

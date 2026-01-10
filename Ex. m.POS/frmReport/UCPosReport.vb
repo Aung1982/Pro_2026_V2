@@ -237,7 +237,6 @@ Public Class UCPosReport
             Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N0"
 
             DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N0"
-
             For i As Integer = 10 To 36
                 Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N0"
             Next
@@ -279,48 +278,6 @@ Public Class UCPosReport
         End Try
 
     End Sub
-
-    '        ExSq = ExSq & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where Barcode = N'" & K_Bcode & "' and  Store = N'" & K_Store & "' and rKey = '" & RegKey & "';"
-    'Ex_Sqlite = "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
-    '        'StUpdSqLiteOth = StUpdSqLiteOth & "Update TblStock Set Qty = Qty + '" & DefQty & "' Where UPPER(Barcode) = UPPER('" & K_Bcode & "') and  UPPER(Store) = UPPER('" & K_Store & "');"
-    '        If K_exp <> "" Then
-    '            If is_ExpiredUsed = True Then
-    '                Try
-    '                    Dim spd As String = K_exp.ToString("yyyy-MM-dd")
-    '                    ExSq = ExSq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey,ExpDate) values (N'" & K_Bcode & "','" &
-    '                   DefQty & "','" & K_PPrice & "',N'" & K_Store & "','" & RegKey & "','" & spd & "');"
-    '                Catch ex As Exception
-
-    '                End Try
-    '            ElseIf is_ImeiUsed = True Then
-    '                ExSq = ExSq & "Insert Into TblStockIMEI (Barcode,Store,IMEI,rKey) values (N'" & K_Bcode & "',N'" & K_Store & "',N'" & K_exp & "','" & RegKey & "');"
-    '            End If
-    'Dim cmd As New SqlCommand("sp_ReportDeleteUsgDmg", conn)
-    'cmd.CommandType = CommandType.StoredProcedure
-    'cmd.Parameters.AddWithValue("@AID", AID)
-    'cmd.Parameters.AddWithValue("@Barcode", K_Bcode)
-    'cmd.Parameters.AddWithValue("@Store", K_Store)
-    'cmd.Parameters.AddWithValue("@rKey", RegKey)
-    'cmd.Parameters.AddWithValue("@DefQty", DefQty)
-    'cmd.Parameters.AddWithValue("@PPrice", K_PPrice)
-    'cmd.Parameters.AddWithValue("@ExpDate", If(IsDate(K_exp), CDate(K_exp), DBNull.Value))
-    'cmd.Parameters.AddWithValue("@Usr", LoginUser)
-    'cmd.Parameters.AddWithValue("@Del_Section", Del_Section)
-    'cmd.Parameters.AddWithValue("@isExpiredUsed", is_ExpiredUsed)
-    'cmd.Parameters.AddWithValue("@isImeiUsed", is_ImeiUsed)
-    'cmd.Parameters.AddWithValue("@Imei", K_exp)
-    'cmd.Parameters.AddWithValue("@StockName", sName)
-    '' OUTPUT parameter
-    'Dim outMsg As New SqlParameter("@ResultMsg", SqlDbType.NVarChar, 500)
-    'outMsg.Direction = ParameterDirection.Output
-    'cmd.Parameters.Add(outMsg)
-    'If conn.State = ConnectionState.Closed Then conn.Open()
-    'cmd.ExecuteNonQuery()
-    'If conn.State = ConnectionState.Open Then conn.Close()
-    '' String return ကို ထုတ်ယူ
-    'Dim resultMessage As String = outMsg.Value.ToString()
-    'MsgBox(resultMessage)
-    'Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
     Public Sub Delete_(ByVal Del_Section As String)
         Try
 
@@ -370,107 +327,7 @@ Public Class UCPosReport
             MsgBox(ex.Message)
         End Try
     End Sub
-    'Next
-    'If ExSq <> "" Then
-    'ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" + Del_Section + " ဖျက်ခြင်း',N'" & LoginUser & "','" & RegKey & "',N'" & sName & ", Qty(" & DefQty & ")');"
-    'If Intr_Condi = True Then
-    '    ExSq = ExSq & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-    'End If
-    'If ExSq <> "" Then
-    'If CreateTBL(ExSq) = True Then
-    '    'If Ex_Sqlite <> "" Then CreateTBL_Off(Ex_Sqlite)
-    '    Dgv_DmgUsed.Rows.Remove(Dgv_DmgUsed.CurrentRow)
-    '    MsgBox(Del_Section + " ဖျက်ပြီးပါပြီ။")
-    'Else
-    '    MsgBox("Error")
-    'End If
-    'End If
-    'End If
 
-    'Private Sub DgvMoney()
-    '    If x_VrInPoint = True Then
-    '        Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N2"
-    '        Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N2"
-
-    '        For i As Integer = 10 To 36
-    '            Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N2"
-    '        Next
-
-    '        Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N2"
-    '        Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N2"
-    '        Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N2"
-    '        Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N2"
-
-    '        Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N2"
-    '        Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N2"
-    '        Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N2"
-    '        Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N2"
-
-    '        For i As Integer = 8 To 12
-    '            Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N2"
-    '        Next
-
-    '        DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N2"
-
-    '        Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N2"
-    '        Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N2"
-    '        Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N2"
-    '        Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N2"
-
-    '        Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N2"
-    '        Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N2"
-
-    '        Dgv_Return.Columns(7).DefaultCellStyle.Format = "N2"
-    '        Dgv_Return.Columns(8).DefaultCellStyle.Format = "N2"
-
-    '        Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N2"
-    '        Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N2"
-
-    '        Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N2"
-    '        Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N2"
-
-    '    Else
-    '        Dgv_Sale.Columns(8).DefaultCellStyle.Format = "N0"
-    '        Dgv_Sale.Columns(9).DefaultCellStyle.Format = "N0"
-
-    '        For i As Integer = 10 To 36
-    '            Dgv_Stock.Columns(i).DefaultCellStyle.Format = "N0"
-    '        Next
-
-    '        Dgv_Deli.Columns(8).DefaultCellStyle.Format = "N0"
-    '        Dgv_Deli.Columns(9).DefaultCellStyle.Format = "N0"
-    '        Dgv_Deli.Columns(10).DefaultCellStyle.Format = "N0"
-    '        Dgv_Deli.Columns(11).DefaultCellStyle.Format = "N0"
-
-    '        Dgv_Sale2.Columns(3).DefaultCellStyle.Format = "N0"
-    '        Dgv_Sale2.Columns(4).DefaultCellStyle.Format = "N0"
-    '        Dgv_Sale2.Columns(5).DefaultCellStyle.Format = "N0"
-    '        Dgv_Sale2.Columns(6).DefaultCellStyle.Format = "N0"
-
-    '        For i As Integer = 8 To 12
-    '            Dgv_Purchase.Columns(i).DefaultCellStyle.Format = "N0"
-    '        Next
-
-    '        DGV_SaleTaxDisTax.Columns(6).DefaultCellStyle.Format = "N0"
-
-    '        Dgv_Sale4.Columns(5).DefaultCellStyle.Format = "N0"
-    '        Dgv_Sale4.Columns(6).DefaultCellStyle.Format = "N0"
-    '        Dgv_Sale4.Columns(7).DefaultCellStyle.Format = "N0"
-    '        Dgv_Sale4.Columns(8).DefaultCellStyle.Format = "N0"
-
-    '        Dgv_Refund.Columns(7).DefaultCellStyle.Format = "N0"
-    '        Dgv_Refund.Columns(8).DefaultCellStyle.Format = "N0"
-
-    '        Dgv_Return.Columns(7).DefaultCellStyle.Format = "N0"
-    '        Dgv_Return.Columns(8).DefaultCellStyle.Format = "N0"
-
-    '        Dgv_DmgUsed.Columns(7).DefaultCellStyle.Format = "N0"
-    '        Dgv_DmgUsed.Columns(8).DefaultCellStyle.Format = "N0"
-
-    '        Dgv_Tranfer.Columns(7).DefaultCellStyle.Format = "N0"
-    '        Dgv_Tranfer.Columns(8).DefaultCellStyle.Format = "N0"
-    '    End If
-    'End Sub
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
@@ -1446,6 +1303,7 @@ Public Class UCPosReport
             With Dgv_Sale
                 .Visible = True
                 .DataSource = Nothing
+                '.Columns(1).DefaultCellStyle.Format = "yyyy-MM-dd"
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 17
@@ -1484,6 +1342,8 @@ Public Class UCPosReport
                     lblBalanceC.Visible = False
                     lblCury.Visible = False
                     lblTotal.Text = Tp(CStr(r2 - fo))
+                    'MsgBox(dt.Columns("IDate").DataType.FullName)
+                    'MsgBox(dt.Rows(0)("IDate").ToString())
                 End If
             End With
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSType.Text & ")"
@@ -1519,7 +1379,6 @@ Public Class UCPosReport
                 MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
             With DGV_SaleTaxDisTax
                 .DataSource = Nothing
                 .Visible = True
@@ -1534,6 +1393,7 @@ Public Class UCPosReport
                     .Columns(5).DataPropertyName = "dQty"
                     .Columns(6).DataPropertyName = "Total"
                     .Columns(7).DataPropertyName = "Store"
+
                     .Columns(6).HeaderText = "Total " & para
                     Dim R As DataRow = dt.NewRow
                     Dim r2 As Double = dt.Compute("SUM(Total)", "")
@@ -1551,7 +1411,6 @@ Public Class UCPosReport
             End With
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboDoType.Text & ")"
             Rpt_Print_Dgv = DGV_SaleTaxDisTax
-
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox(ex.Message)

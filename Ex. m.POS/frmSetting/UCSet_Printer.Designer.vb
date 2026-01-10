@@ -58,6 +58,9 @@ Partial Class UCSet_Printer
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
+        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
+        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         CType(Me.PicA4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -168,10 +171,11 @@ Partial Class UCSet_Printer
         'GroupBox3
         '
         Me.GroupBox3.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.GroupBox3.Controls.Add(Me.LinkLabel2)
         Me.GroupBox3.Controls.Add(Me.PicA4)
-        Me.GroupBox3.Location = New System.Drawing.Point(300, 92)
+        Me.GroupBox3.Location = New System.Drawing.Point(300, 90)
         Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Size = New System.Drawing.Size(780, 172)
+        Me.GroupBox3.Size = New System.Drawing.Size(780, 184)
         Me.GroupBox3.TabIndex = 3303
         Me.GroupBox3.TabStop = False
         Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.4 in x 1.75 in)"
@@ -180,7 +184,7 @@ Partial Class UCSet_Printer
         '
         Me.PicA4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicA4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PicA4.Location = New System.Drawing.Point(21, 23)
+        Me.PicA4.Location = New System.Drawing.Point(21, 18)
         Me.PicA4.Name = "PicA4"
         Me.PicA4.Size = New System.Drawing.Size(740, 140)
         Me.PicA4.TabIndex = 0
@@ -193,10 +197,11 @@ Partial Class UCSet_Printer
         'GroupBox4
         '
         Me.GroupBox4.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.GroupBox4.Controls.Add(Me.LinkLabel3)
         Me.GroupBox4.Controls.Add(Me.PicA5)
-        Me.GroupBox4.Location = New System.Drawing.Point(300, 291)
+        Me.GroupBox4.Location = New System.Drawing.Point(300, 292)
         Me.GroupBox4.Name = "GroupBox4"
-        Me.GroupBox4.Size = New System.Drawing.Size(550, 165)
+        Me.GroupBox4.Size = New System.Drawing.Size(550, 181)
         Me.GroupBox4.TabIndex = 3304
         Me.GroupBox4.TabStop = False
         Me.GroupBox4.Text = "for A5 voucher in Logo (Max Size 5.35 in x 1.5 in)"
@@ -205,7 +210,7 @@ Partial Class UCSet_Printer
         '
         Me.PicA5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PicA5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PicA5.Location = New System.Drawing.Point(8, 23)
+        Me.PicA5.Location = New System.Drawing.Point(8, 20)
         Me.PicA5.Name = "PicA5"
         Me.PicA5.Size = New System.Drawing.Size(535, 130)
         Me.PicA5.TabIndex = 0
@@ -326,15 +331,16 @@ Partial Class UCSet_Printer
         'GroupBox5
         '
         Me.GroupBox5.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.GroupBox5.Controls.Add(Me.LinkLabel1)
         Me.GroupBox5.Controls.Add(Me.Label6)
         Me.GroupBox5.Controls.Add(Me.radSlipR)
         Me.GroupBox5.Controls.Add(Me.radSlipM)
         Me.GroupBox5.Controls.Add(Me.radSlipL)
         Me.GroupBox5.Controls.Add(Me.Label5)
         Me.GroupBox5.Controls.Add(Me.PicSlip)
-        Me.GroupBox5.Location = New System.Drawing.Point(866, 292)
+        Me.GroupBox5.Location = New System.Drawing.Point(866, 293)
         Me.GroupBox5.Name = "GroupBox5"
-        Me.GroupBox5.Size = New System.Drawing.Size(210, 164)
+        Me.GroupBox5.Size = New System.Drawing.Size(210, 180)
         Me.GroupBox5.TabIndex = 3396
         Me.GroupBox5.TabStop = False
         Me.GroupBox5.Text = "for 3in, 2in Slip"
@@ -461,6 +467,36 @@ Partial Class UCSet_Printer
         Me.PictureBox1.TabIndex = 3493
         Me.PictureBox1.TabStop = False
         '
+        'LinkLabel1
+        '
+        Me.LinkLabel1.AutoSize = True
+        Me.LinkLabel1.Location = New System.Drawing.Point(123, 152)
+        Me.LinkLabel1.Name = "LinkLabel1"
+        Me.LinkLabel1.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel1.TabIndex = 3495
+        Me.LinkLabel1.TabStop = True
+        Me.LinkLabel1.Text = "Remove Logo"
+        '
+        'LinkLabel2
+        '
+        Me.LinkLabel2.AutoSize = True
+        Me.LinkLabel2.Location = New System.Drawing.Point(681, 161)
+        Me.LinkLabel2.Name = "LinkLabel2"
+        Me.LinkLabel2.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel2.TabIndex = 3496
+        Me.LinkLabel2.TabStop = True
+        Me.LinkLabel2.Text = "Remove Logo"
+        '
+        'LinkLabel3
+        '
+        Me.LinkLabel3.AutoSize = True
+        Me.LinkLabel3.Location = New System.Drawing.Point(463, 153)
+        Me.LinkLabel3.Name = "LinkLabel3"
+        Me.LinkLabel3.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel3.TabIndex = 3496
+        Me.LinkLabel3.TabStop = True
+        Me.LinkLabel3.Text = "Remove Logo"
+        '
         'UCSet_Printer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -486,8 +522,10 @@ Partial Class UCSet_Printer
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         Me.GroupBox3.ResumeLayout(False)
+        Me.GroupBox3.PerformLayout()
         CType(Me.PicA4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox4.ResumeLayout(False)
+        Me.GroupBox4.PerformLayout()
         CType(Me.PicA5, System.ComponentModel.ISupportInitialize).EndInit()
         Me.grpDatabase.ResumeLayout(False)
         Me.GroupBox5.ResumeLayout(False)
@@ -535,4 +573,7 @@ Partial Class UCSet_Printer
     Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents Button3 As Button
     Friend WithEvents Button2 As Button
+    Friend WithEvents LinkLabel1 As LinkLabel
+    Friend WithEvents LinkLabel2 As LinkLabel
+    Friend WithEvents LinkLabel3 As LinkLabel
 End Class

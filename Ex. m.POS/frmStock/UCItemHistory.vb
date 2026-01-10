@@ -380,7 +380,6 @@ Public Class UCItemHistory
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-
         If cboType.Text = "" Then
             MsgBox("Select ရှာဖွေမှုပုံစံ")
             Exit Sub
@@ -872,11 +871,15 @@ Public Class UCItemHistory
                 Exit Sub
             End If
 
+            Dim dv As New DataView(dt)
+            dv.Sort = "IDate  DESC"   ' Column နာမည်
+            Dim sortedDt As DataTable = dv.ToTable()
+
             Dgv_IMEI.Rows.Clear()
-            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                For j As Integer = 0 To dt.Rows().Count - 1
+            If sortedDt IsNot Nothing AndAlso sortedDt.Rows.Count > 0 Then
+                For j As Integer = 0 To sortedDt.Rows().Count - 1
                     Dgv_IMEI.Rows.Add()
-                    With dt.Rows(j)
+                    With sortedDt.Rows(j)
                         Dgv_IMEI.Rows(j).Cells(0).Value = j + 1
                         Dgv_IMEI.Rows(j).Cells(1).Value = .Item("IDate").ToString
                         Dgv_IMEI.Rows(j).Cells(2).Value = .Item("TranType").ToString
@@ -919,13 +922,19 @@ Public Class UCItemHistory
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
+            'Dim sortedDt As DataTable = (From r In dt.AsEnumerable()
+            '                             Order By r.Field(Of Date)("IDate") Descending
+            '                             Select r).CopyToDataTable()
 
+            Dim dv As New DataView(dt)
+            dv.Sort = "IDate  DESC"   ' Column နာမည်
+            Dim sortedDt As DataTable = dv.ToTable()
             With Dgv_history
                 .Rows.Clear()
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    For j As Integer = 0 To dt.Rows().Count - 1
+                If sortedDt IsNot Nothing AndAlso sortedDt.Rows.Count > 0 Then
+                    For j As Integer = 0 To sortedDt.Rows().Count - 1
                         Dgv_history.Rows.Add()
-                        With dt.Rows(j)
+                        With sortedDt.Rows(j)
                             Dgv_history.Rows(j).Cells(0).Value = j + 1
                             Dgv_history.Rows(j).Cells(1).Value = .Item("IDate").ToString
                             Dgv_history.Rows(j).Cells(2).Value = .Item("TranType").ToString

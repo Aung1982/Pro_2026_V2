@@ -142,7 +142,7 @@ Public Class FrmPurchaseEditExpire
             Try
                 Dim dtd() As String = txtOrgExpDate.Text.Split("/")
                 Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-                expClm = xmlDate_0.ToString("dd/MM/yyyy")
+                expClm = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
             Catch ex As Exception
                 expClm = txtOrgExpDate.Text
             End Try
@@ -153,7 +153,7 @@ Public Class FrmPurchaseEditExpire
         If ExpDt <> "" Then
             Try
                 Dim xmlDate_0 As DateTime = CDate(ExpDt)
-                ExpDt = xmlDate_0.ToString("dd/MM/yyyy")
+                ExpDt = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
             Catch ex As Exception
 
             End Try

@@ -120,11 +120,17 @@ Public Class UCSet_Shop
 
         txtBgDay.Text = St_AppRegDate.Day.ToString()
         txtBgMonth.Text = St_AppRegDate.Month.ToString()
+
         'If St_GpCalculationType = 0 Then
         '    cboGPCalculate.Enabled = True
         'Else
         '    cboGPCalculate.Enabled = False
         'End If
+        If St_GpCalculationType = 3 Or St_GpCalculationType = 2 Then
+            cboGPCalculate.Enabled = False
+        Else
+            cboGPCalculate.Enabled = True
+        End If
     End Sub
 
     Public Sub AddComboRptType()
@@ -133,7 +139,7 @@ Public Class UCSet_Shop
         cboGPCalculate.Items.Add("Average")
         cboGPCalculate.Items.Add("FIFO")
         cboGPCalculate.Items.Add("LIFO")
-        'If St_GpCalculationType > 1 And St_GpCalculationType = 2 Then
+
         '    If St_GpCalculationType > 1 Then
     End Sub
 

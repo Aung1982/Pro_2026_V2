@@ -229,8 +229,13 @@ Public Class FrmPurchaseOption
         '    Me.Height = 450
         '    btnClose.Location = New Point(1, 405)
         'End If
+        btnClose.Focus()
     End Sub
-
+    Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs) Handles btnClose.KeyDown
+        If e.KeyCode = Keys.Escape Then
+            Me.Close()
+        End If
+    End Sub
     Private Sub ChkPurByCury_CheckedChanged(sender As Object, e As EventArgs) Handles ChkPurByCury.CheckedChanged
         'chkSaleCury.Visible = Chk_PurByCury.Checked
         If ChkPurByCury.Checked = True Then

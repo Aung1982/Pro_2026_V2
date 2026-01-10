@@ -94,11 +94,16 @@ Module Mod_Noti
         End Select
     End Sub
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)
-        If connNoti.State = HubConnectionState.Connected Then
-            Await connNoti.InvokeCoreAsync("SendMessage", New Object() {RegKey, RegAcNo, msg, title})
-        Else
-            MsgBox("Not connected!")
-        End If
+        Try
+            If connNoti.State = HubConnectionState.Connected Then
+                Await connNoti.InvokeCoreAsync("SendMessage", New Object() {RegKey, RegAcNo, msg, title})
+            Else
+                MsgBox("Not connected!")
+            End If
+        Catch ex As Exception
+
+        End Try
+
     End Sub
 
     Public Function CreateTBL_OffNonRtn(ByVal v1 As String) As Boolean

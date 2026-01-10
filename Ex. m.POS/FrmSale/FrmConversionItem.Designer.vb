@@ -203,7 +203,7 @@ Partial Class FrmConversionItem
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label1.Location = New System.Drawing.Point(3, 27)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(86, 21)
+        Me.Label1.Size = New System.Drawing.Size(107, 26)
         Me.Label1.TabIndex = 3504
         Me.Label1.Text = "Barcode (New)"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -249,7 +249,7 @@ Partial Class FrmConversionItem
         Me.Label3.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label3.Location = New System.Drawing.Point(130, 27)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(40, 21)
+        Me.Label3.Size = New System.Drawing.Size(50, 26)
         Me.Label3.TabIndex = 3508
         Me.Label3.Text = "အမည်"
         Me.Label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -262,7 +262,7 @@ Partial Class FrmConversionItem
         Me.Label4.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label4.Location = New System.Drawing.Point(568, 27)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(27, 21)
+        Me.Label4.Size = New System.Drawing.Size(34, 26)
         Me.Label4.TabIndex = 3509
         Me.Label4.Text = "Qty"
         Me.Label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -275,7 +275,7 @@ Partial Class FrmConversionItem
         Me.Label5.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label5.Location = New System.Drawing.Point(615, 27)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(31, 21)
+        Me.Label5.Size = New System.Drawing.Size(39, 26)
         Me.Label5.TabIndex = 3510
         Me.Label5.Text = "Unit"
         Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -300,7 +300,7 @@ Partial Class FrmConversionItem
         Me.Label6.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label6.Location = New System.Drawing.Point(721, 27)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(59, 21)
+        Me.Label6.Size = New System.Drawing.Size(74, 26)
         Me.Label6.TabIndex = 3512
         Me.Label6.Text = "ရောင်းဈေး"
         Me.Label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -313,7 +313,7 @@ Partial Class FrmConversionItem
         Me.Label7.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label7.Location = New System.Drawing.Point(818, 27)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(49, 21)
+        Me.Label7.Size = New System.Drawing.Size(61, 26)
         Me.Label7.TabIndex = 3514
         Me.Label7.Text = "ဝယ်ဈေး"
         Me.Label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -338,7 +338,7 @@ Partial Class FrmConversionItem
         Me.Label8.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label8.Location = New System.Drawing.Point(914, 27)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(74, 21)
+        Me.Label8.Size = New System.Drawing.Size(92, 26)
         Me.Label8.TabIndex = 3516
         Me.Label8.Text = "Sale Amount"
         Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -372,10 +372,10 @@ Partial Class FrmConversionItem
         Me.lblSaveUpdate.AutoSize = True
         Me.lblSaveUpdate.Location = New System.Drawing.Point(887, 4)
         Me.lblSaveUpdate.Name = "lblSaveUpdate"
-        Me.lblSaveUpdate.Size = New System.Drawing.Size(119, 21)
+        Me.lblSaveUpdate.Size = New System.Drawing.Size(97, 21)
         Me.lblSaveUpdate.TabIndex = 3517
         Me.lblSaveUpdate.TabStop = True
-        Me.lblSaveUpdate.Text = "Add Conversion Item"
+        Me.lblSaveUpdate.Text = "Add Gift Set Item"
         '
         'cboCatg
         '
@@ -398,7 +398,7 @@ Partial Class FrmConversionItem
         Me.Label9.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label9.Location = New System.Drawing.Point(410, 27)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(62, 21)
+        Me.Label9.Size = New System.Drawing.Size(78, 26)
         Me.Label9.TabIndex = 3520
         Me.Label9.Text = "အမျိုးအစား"
         Me.Label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -447,7 +447,7 @@ Partial Class FrmConversionItem
         Me.Name = "FrmConversionItem"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Conversion (လက်ဆောင်ခြင်း)"
+        Me.Text = "Gift Set(လက်ဆောင်ခြင်း)"
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

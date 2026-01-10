@@ -71,23 +71,53 @@ Public Class UCSale
     End Sub
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
+            ' 전체 background (empty area)
+            .BackgroundColor = Color.White
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            ' row ရှိတဲ့နေရာမှာပဲ underline ပါ
+            .CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
+            .GridColor = Color.FromArgb(180, 180, 180)
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            ' header / row header
+            .RowHeadersVisible = False
+            .EnableHeadersVisualStyles = False
+            .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
+            ' selection flat
+            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            .MultiSelect = False
         End With
+
+        With dgv.DefaultCellStyle
+            .BackColor = Color.White
+            .ForeColor = Color.Black
+
+            ' Selection ဖြစ်လည်း white ပဲ
+            .SelectionBackColor = Color.White
+            .SelectionForeColor = Color.Black
+        End With
+
+        dgv.RowTemplate.Height = 34
+
+        'With dgv
+        '    .BorderStyle = BorderStyle.None
+        '    .DefaultCellStyle.Font = Ft11
+        '    .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+        '    .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+        '    .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+        '    .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+        '    .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+        '    .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+        '    .GridColor = Color.FromArgb(218, 218, 218)
+        '    .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+        '    .DefaultCellStyle.ForeColor = Color.Black
+        '    .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+        '    .DefaultCellStyle.SelectionForeColor = Color.Black
+        'End With
     End Sub
     Private Sub LoadSP()
         Cbo_SType.Items.Clear()
@@ -2093,207 +2123,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-        'Dim std As Boolean
-        'std = responseDictnew("std")
-        'If (std = True) Then
-
-        '    If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
-        '    If prt Then
-        '        'AddToVrDGV()
-        '        'Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
-        '    End If
-        '    MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
-        '    SDgv.Rows.Clear()
-        '    dt_Src.Rows.Clear()
-        '    txtClrs_2()
-        '    txtBarCode.Focus()
-        'End If
-        'Dim StUpdSqLiteOth As String = ""
-        'Dim StUpdSqLiteOth_Line As String = ""
-        'Dim PPriceUpd_Off As String = ""
-        'Dim PPriceUpd_Line As String = ""
-        'For i As Integer = 0 To dt_Src.Rows.Count - 1
-        '    With dt_Src.Rows(i)
-        '        If .Item("BCode").ToString <> "" Then
-        '            'Dim Get_PPrice() As String
-        '            'Get_PPrice = GetPPrice_Exp(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, .Item("ExpDate").ToString)
-        '            'Dim gPPrice As String = "'0'"
-        '            'If .Item("BCode").ToString <> "" Then
-        '            '    gPPrice = "(SELECT Top(50) CASE WHEN SUM(Qty) = 0 THEN 0  ELSE SUM(Price * Qty) / SUM(Qty)  END AS AvgPrice FROM TblPurchasePrice Where rKey = '" & RegKey &
-        '            ' "' and Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" & .Item("Store").ToString & "' and Price > 0 Order By AID DESC)"
-        '            'End If
-        '            Dim expClm As String = ""
-        '            Dim expDta As String = ""
-        '            If is_ExpiredUsed = True Then
-        '                If .Item("ExpDate").ToString <> "" And .Item("Services").ToString <> "1" And .Item("BCode").ToString <> "" Then
-        '                    expClm = ",ExpDate"
-        '                    'M_ = M_ & GetPPrice_Exp_3(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, .Item("ExpDate").ToString)
-        '                    'dt_Exp.Rows.Add(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, RegKey, .Item("ExpDate").ToString)
-        '                    Try
-        '                        Dim dtd() As String = .Item("ExpDate").ToString.Split("/")
-        '                        Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-        '                        expDta = ",'" & xmlDate_0 & "'"
-        '                    Catch ex As Exception
-        '                        expDta = ",'" & .Item("ExpDate").ToString & "'"
-        '                    End Try
-        '                End If
-        '            ElseIf is_ImeiUsed = True Then
-        '                If .Item("ExpDate").ToString <> "" And .Item("Services").ToString <> "1" And .Item("BCode").ToString <> "" Then
-        '                    expClm = ",IMEI"
-        '                    expDta = "," & .Item("ExpDate").ToString
-        '                    M_ = M_ & "Update TblStockIMEI Set Store = N'" & ToStore & "'  Where rKey = '" & RegKey & "' and IMEI = N'" & .Item("ExpDate").ToString & "' and Barcode = N'" & .Item("BCode").ToString & "';"
-        '                End If
-        '            End If
-
-        '            '#####
-        '            'M_ = M_ & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store,rKey" & expClm & ") values (N'" &
-        '            '.Item("BCode").ToString & "','" & .Item("pQty") & "','" & Get_PPrice(0) & "',N'" & ToStore & "','" & RegKey &
-        '            '"'" & expDta & ");"
-
-        '            'SqLite_Sq = SqLite_Sq & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store" & expClm & ") values ('"
-        '            'SqLite_Sq = SqLite_Sq & .Item("BCode").ToString & "','" & .Item("pQty") & "','" & Get_PPrice(0) & "','" & ToStore & "'" & expDta & ");"
-        '            'End
-        '            M_ = M_ & "INSERT INTO TblStockTranfer (IDate,Barcode,StockName,Catg,Qty,UName,Remark,FrmStore,ToStore,rKey" &
-        '                expClm & ",SubCatg,BrdnName) values ('" & LoginDate & "',N'" & .Item("BCode").ToString & "',N'" &
-        '                .Item("StockName").ToString & "',N'" & .Item("Catg").ToString & "','" & .Item("pQty") & "',N'" &
-        '                .Item("pUName").ToString & "',N'" & Rmk & "',N'" & FrmStore & "',N'" & ToStore & "','" & RegKey &
-        '                "'" & expDta & ",N'" & .Item("SubCatg").ToString & "',N'" & .Item("BrdnName").ToString & "');"
-        '            'Dim Upd_SqLite() As String
-        '            'Upd_SqLite = UpdStock(.Item("BCode").ToString, .Item("Store").ToString, .Item("pQty"), .Item("CrStd"))
-        '            Dim Upd As String = "UPDATE TblStock SET Qty= Round(Qty - '" & .Item("pQty") & "',5) WHERE Barcode = N'" & .Item("BCode").ToString &
-        '                "' and Store = N'" & .Item("Store").ToString & "' and rKey = '" & RegKey & "' and CrStd = '" & .Item("CrStd") & "';"
-        '            M_ = M_ & Upd
-
-        '            SqLite_Sq = SqLite_Sq & "UPDATE TblStock SET Qty= Round(Qty - '" & .Item("pQty") & "',5) WHERE UPPER(Barcode) = UPPER('" & .Item("BCode").ToString &
-        '                "') and UPPER(Store) = UPPER('" & .Item("Store").ToString & "') and CrStd = '" & .Item("CrStd") & "';"
-        '            'StUpdSqLiteOth_Line = StUpdSqLiteOth_Line & Upd_SqLite(1)
-
-        '            'Dim epDt As String = " "
-        '            'If .Item("ExpDate").ToString <> "" Then epDt = .Item("ExpDate").ToString
-        '            'Dim Sv As String = .Item("BCode").ToString & "»" & .Item("pQty") & "»" & .Item("Store").ToString & "»" & epDt & "«"
-        '            'PPriceUpd_Off = PPriceUpd_Off & Sv
-        '            'PPriceUpd_Line = PPriceUpd_Line & "INSERT INTO TblPurchasePrice (SName,Qty,Price,Store" & expClm & ") values ('"
-        '            'PPriceUpd_Line = PPriceUpd_Line & .Item("BCode").ToString & "','" & .Item("pQty") & "','" & Get_PPrice(0) & "','" & ToStore & "'" & expDta & ");"
-        '            '#############
-        '            Noti_ = Noti_ & .Item("StockName").ToString & ". " & .Item("pQty").ToString & ", "
-
-        '            '                    "SELECT TOP (200) AID, Barcode, StockName, Catg, Qty, SPrice1, SPrice2, Reorder, Store, rKey, SPrice3, SPrice4, DSP1, DSP2, DSP3,
-        '            '                    DSP4, UName, FSPrice1, FSPrice2, FSPrice3, FSPrice4, CrStd, D1, D2, D3, D4, PkSale1, PkSale2, PkSale3, PkSale4, FPkSale1, FPkSale2, FPkSale3,
-        '            '                    FPkSale4, PackSize, sUName, Su2Price1, Su2Price2, Su2Price3, Su3Price1, Su3Price2, Su3Price3, Su4Price1, Su4Price2, Su4Price3, FSu2Price1,
-        '            '                    FSu2Price2, FSu2Price3, FSu3Price1, FSu3Price2, FSu3Price3,FSu4Price1, FSu4Price2, FSu4Price3, PkUName, SrtSName, SubCatg, BrdnName, isConversion, isConsign
-        '            'FROM     TblStock"
-        '            Dim StQry As String = "INSERT INTO TblStock (Barcode,StockName,Catg,'" & .Item("pQty") & "' as Qty,SPrice1,SPrice2,Reorder,N'" & ToStore & "' as Store,rKey,SPrice3,SPrice4,DSP1,DSP2,DSP3" &
-        '                ",DSP4,UName,FSPrice1,FSPrice2,FSPrice3,FSPrice4,CrStd,D1,D2,D3,D4,PkSale1,PkSale2,PkSale3,PkSale4,FPkSale1,FPkSale2,FPkSale3," &
-        '                "FPkSale4,PackSize,sUName,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,FSu2Price1," &
-        '                "FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3,PkUName,SrtSName,SubCatg,BrdnName,isConversion,isConsign) " &
-        '                "Select Top(1) Barcode,StockName,Catg,Qty,SPrice1,SPrice2,Reorder,Store,rKey,SPrice3,SPrice4,DSP1,DSP2,DSP3" &
-        '                ",DSP4,UName,FSPrice1,FSPrice2,FSPrice3,FSPrice4,CrStd,D1,D2,D3,D4,PkSale1,PkSale2,PkSale3,PkSale4,FPkSale1,FPkSale2,FPkSale3," &
-        '                "FPkSale4,PackSize,sUName,Su2Price1,Su2Price2,Su2Price3,Su3Price1, Su3Price2, Su3Price3,Su4Price1,Su4Price2,Su4Price3,FSu2Price1," &
-        '                "FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3,PkUName,SrtSName,SubCatg,BrdnName,isConversion,isConsign From TblStock "
-        '            Dim uPrice As String = ""
-        '            If P_Std = True Then
-        '                uPrice = TrnStr_ChPrice(.Item("BCode").ToString, FrmStore)
-        '            End If
-        '            StQry = StQry & "Where Barcode = N'" & .Item("BCode").ToString & "' and Store = N'" & FrmStore & "' and rKey = '" & RegKey & "'"
-
-        '            Dim StUpd As String = "Update TblStock set Qty= Qty + '" & .Item("pQty") & "'" & uPrice & " Where Barcode = N'" & .Item("BCode").ToString & "' and rKey = '" & RegKey & "' and Store = N'" & ToStore & "';"
-        '            M_ = M_ & "IF NOT EXISTS (SELECT Top(1) StockName FROM TblStock WHERE Barcode = N'" & .Item("BCode").ToString & "' AND rKey= '" & RegKey & "' and Store = N'" & ToStore & "') BEGIN "
-        '            M_ = M_ & StQry & "  End ELSE " & StUpd
-
-        '            'Dim StQry_Syn As String = StSaveSqlite(.Item("pQty"), ToStore, FrmStore, .Item("BCode").ToString)
-        '            'StUpdSqLiteOth = StUpdSqLiteOth & StQry_Syn
-        '            'StUpdSqLiteOth = StUpdSqLiteOth & "¢Update TblStock set Qty = Qty + '" & .Item("pQty") & "'" & uPrice & " WHERE UPPER(Barcode) = UPPER('" & .Item("BCode").ToString & "') and UPPER(Store) = UPPER('" & ToStore
-        '            'StUpdSqLiteOth = StUpdSqLiteOth & "') and CrStd = '" & .Item("CrStd") & "';¢" & .Item("BCode").ToString & "¢" & ToStore & "¢"
-        '            'If GetID_to_String_off("Select Barcode From TblStock  WHERE UPPER(Barcode) = UPPER('" & .Item("BCode").ToString & "') and UPPER(Store) = UPPER('" & ToStore & "') and CrStd = '" & .Item("CrStd") & "'") = "" Then
-        '            '    SqLite_Sq = SqLite_Sq & StQry_Syn
-        '            'Else
-        '            '    SqLite_Sq = SqLite_Sq & "Update TblStock set Qty = Qty + '" & .Item("pQty") & "'" & uPrice & " WHERE UPPER(Barcode) = UPPER('" & .Item("BCode").ToString & "') and UPPER(Store) = UPPER('" & ToStore & "') and CrStd = '" & .Item("CrStd") & "';"
-        '            'End If
-        '        End If
-
-        '    End With
-        'Next
-        ''Transfer လုပ်လိုက်တဲ့ Store က barcode မရှိသေးရင် အသစ်အတွက် ဖျက်ထား TblStock update လုပ်ပြီးမှ ထည့်မယ်
-        'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Stock Transfer',N'" & LoginUser & "','" & RegKey & "',N'From: " & FrmStore & ", To: " & ToStore & "');"
-        ''If Intr_Condi = True Then
-        ''M_ = M_ & SqLiteUpdateStock(StUpdSqLiteOth, "TblStockUpd")
-        ''M_ = M_ & SqLiteUpdateStock(StUpdSqLiteOth_Line, "TblStockUpd")
-        ''If PPriceUpd_Line <> "" Then M_ = M_ & SqLiteUpdateStock(PPriceUpd_Line, "TblStockUpd")
-        ''If PPriceUpd_Off <> "" Then M_ = M_ & SqLiteUpdateStock(PPriceUpd_Off, "TblStockUpd")
-        ''End If
-        ''If c_SleTrans = 1 Then M_ = M_ & InsNoti("ကုန်ပစ္စည်းအပြောင်းအရွှေ့", "From: " & FrmStore & ", To: " & ToStore & ". (" & Noti_ & ")")
-        'If M_ <> "" Then
-        '    'Dim sale_Exp As Integer = 0
-        '    'If dt_Exp.Rows.Count > 0 Then
-        '    '    sale_Exp = 1
-        '    'End If
-        '    'Dim std As Boolean = CheckPRtnExpireReduce(M_, dt_Exp, sale_Exp)
-        '    'If std Then
-        '    If CreateTBL(M_) = True Then
-        '        If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
-        '        MsgBox("ကုန်ပစ္စည်း ဆိုင် / ဂိုထောင်ပြောင်းပြီးဖြစ်ပါသည်။")
-        '        SDgv.Rows.Clear()
-        '        dt_Src.Rows.Clear()
-        '        txtClrs_2()
-        '        txtBarCode.Focus()
-        '    End If
-        'End If
 
     End Sub
-
-    'Private Function StSaveSqlite(ByVal qty As Double, ByVal tStore As String, ByVal fStore As String, ByVal bCode As String) As String
-    '    Dim StQry_Syn As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3,"
-    '    StQry_Syn = StQry_Syn & "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,"
-    '    StQry_Syn = StQry_Syn & "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1," &
-    '        "FSu4Price2,FSu4Price3,Price,FPrice,SubCatg,BrdnName) values ('"
-
-    '    Dim ds As New DataSet
-    '    ds = New DataSet()
-    '    Dim da As SQLiteDataAdapter
-    '    Dim strQuery As String = "Select Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3,"
-    '    strQuery = strQuery & "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,FSPrice1,FSPrice2,FSPrice3,"
-    '    strQuery = strQuery & "FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3,Price,FPrice,SubCatg,BrdnName  From TblStock As S "
-    '    strQuery = strQuery & "  WHERE UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & fStore & "') LIMIT 1"
-    '    da = New SQLiteDataAdapter(strQuery, con_off)
-    '    da.Fill(ds, "A")
-    '    If ds.Tables("A").Rows().Count > 0 Then
-    '        With ds.Tables("A").Rows(0)
-    '            StQry_Syn = StQry_Syn & .Item("Barcode").ToString & "','" & .Item("StockName").ToString & "','" & .Item("Catg").ToString & "','" & qty & "','" & .Item("Reorder") & "','" & tStore & "','" & .Item("UName") & "','"
-    '            StQry_Syn = StQry_Syn & .Item("CrStd") & "','" & .Item("sUName") & "','" & .Item("D1") & "','" & .Item("D2") & "','" & .Item("D3") & "','" & .Item("SPrice1") & "','" & .Item("SPrice2") & "','" & .Item("SPrice3") & "','"
-    '            StQry_Syn = StQry_Syn & .Item("Su2Price1") & "','" & .Item("Su2Price2") & "','" & .Item("Su2Price3") & "','" & .Item("Su3Price1") & "','" & .Item("Su3Price2") & "','" & .Item("Su3Price3") & "','" & .Item("Su4Price1") & "','" & .Item("Su4Price2") & "','"
-    '            StQry_Syn = StQry_Syn & .Item("Su4Price3") & "','" & .Item("FSPrice1") & "','" & .Item("FSPrice2") & "','" & .Item("FSPrice3") & "','" & .Item("FSu2Price1") & "','" & .Item("FSu2Price2") & "','" & .Item("FSu2Price3") & "','"
-    '            StQry_Syn = StQry_Syn & .Item("FSu3Price1") & "','" & .Item("FSu3Price2") & "','" & .Item("FSu3Price3") & "','" & .Item("FSu4Price1") & "','" & .Item("FSu4Price2") & "','" & .Item("FSu4Price3") & "','" & .Item("Price") & "','" & .Item("FPrice") & "');"
-    '        End With
-    '        Return StQry_Syn
-    '    Else
-    '        Return ""
-    '    End If
-    'End Function
-    Private Function TrnStr_ChPrice(ByVal bCode As String, ByVal fStore As String) As String
-        Dim rtn As String = ""
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'Dim Sq As String = "SELECT Top(1) SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,"
-        'Sq = Sq & "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3 FROM TblStock "
-        'Sq = Sq & "Where Barcode = N'" & bCode & "' and Store = N'" & fStore & "' and rKey = '" & RegKey & "'"
-        'da = New SqlDataAdapter(Sq, conn)
-        'da.Fill(ds, "E")
-        'If ds.Tables("E").Rows().Count > 0 Then
-        '    With ds.Tables("E").Rows(0)
-        Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/TrnStr_ChPrice/" & DbName & "/" & bCode & "/" & fStore & "/" & RegKey)
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            With dt.Rows(0)
-                rtn = rtn & ",SPrice1 = '" & .Item("SPrice1") & "',SPrice2 = '" & .Item("SPrice2") & "',SPrice3 = '" & .Item("SPrice3") & "',Su2Price1 = '" & .Item("Su2Price1")
-                rtn = rtn & "',Su2Price2 = '" & .Item("Su2Price2") & "',Su2Price3 = '" & .Item("Su2Price3") & "',Su3Price1 = '" & .Item("Su3Price1") & "',Su3Price2 = '" & .Item("Su3Price2")
-                rtn = rtn & "',Su3Price3 = '" & .Item("Su3Price3") & "',Su4Price1 = '" & .Item("Su4Price1") & "',Su4Price2 = '" & .Item("Su4Price2") & "',Su4Price3 = '" & .Item("Su4Price3")
-                rtn = rtn & "',FSPrice1 = '" & .Item("FSPrice1") & "',FSPrice2 = '" & .Item("FSPrice2") & "',FSPrice3 = '" & .Item("FSPrice3") & "',FSu2Price1 = '" & .Item("FSu2Price1")
-                rtn = rtn & "',FSu2Price2 = '" & .Item("FSu2Price2") & "',FSu2Price3 = '" & .Item("FSu2Price3") & "',FSu3Price1 = '" & .Item("FSu3Price1") & "',FSu3Price2 = '" & .Item("FSu3Price2")
-                rtn = rtn & "',FSu3Price3 = '" & .Item("FSu3Price3") & "',FSu4Price1 = '" & .Item("FSu4Price1") & "',FSu4Price2 = '" & .Item("FSu4Price2") & "',FSu4Price3 = '" & .Item("FSu4Price3") & "'"
-            End With
-        End If
-        Return rtn
-    End Function
     Public Sub CallSaveDraft(ByVal val As String, ByVal OdType As String, ByVal CAID As String)
         dt_Src.Rows.Clear()
         Dim jsonObject As New JObject()
@@ -2387,13 +2218,13 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Return Pre_ & LoginDate.ToString("yyyy-MM-dd") & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
     End Function
 
-    Private Function GenerateChar() As String
-        Dim str As String = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        Dim rnd As New Random(Date.Now.Millisecond)
-        Dim index As Int32 = rnd.Next(0, str.Length - 1)
-        Dim rndChar As Char = str(index)
-        Return rndChar
-    End Function
+    'Private Function GenerateChar() As String
+    '    Dim str As String = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    '    Dim rnd As New Random(Date.Now.Millisecond)
+    '    Dim index As Int32 = rnd.Next(0, str.Length - 1)
+    '    Dim rndChar As Char = str(index)
+    '    Return rndChar
+    'End Function
     Public Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
                         ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String, ByVal _NetCrdSaleAmt As Double)
@@ -2518,6 +2349,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             jsonObjectnew("DliAID") = DliAID
             jsonObjectnew("DMenAID") = DMenAID
             jsonObjectnew("CustID") = CustID
+            'jsonObjectnew("Sale_Tax_Amt") = Sale_Tax_ 'Tax ခ ကျသင့်ငွေ
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
             Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
@@ -2639,7 +2471,7 @@ AA:         Dim qy As String = " AID > '0'"
                 Try
                     Dim dtd() As String = expDt.Split("/")
                     Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-                    expClm = xmlDate_0.ToString("dd/MM/yyyy")
+                    expClm = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
                 Catch ex As Exception
                     expClm = expDt
                 End Try
@@ -3220,32 +3052,6 @@ AA:         Dim qy As String = " AID > '0'"
         End If
     End Sub
 
-
-    'If IsDate(tx_ExpDate.Text) = True Then
-    '    Dim ExpQty As Double = 0
-    '    Dim expSq As String = ""
-    '    Dim expClm As String = ""
-    '    Try
-    '        Dim dtd() As String = tx_ExpDate.Text.Split("/")
-    '        Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-    '        expClm = xmlDate_0.ToString("dd/MM/yyyy")
-    '    Catch ex As Exception
-    '        expClm = tx_ExpDate.Text
-    '    End Try
-    '    expSq = " and ExpDate = '" & expClm & "'"
-    '    ExpQty = ChangeNumber(tx_ExpQty.Text)
-    '    Dim rows As DataRow() = dt_Src.Select(" BCode = '" & BCode & "' and Store = '" & LoginStore & "' and DpyPrice = '" & DpyPrice & "' and  CrStd = '" & CStd & "' and Services = '0'" & expSq)
-    '    If rows.Count > 0 Then
-    '        If tx_ExpDate.Text <> "" Then
-    '            Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & BCode & "' and Store = '" & LoginStore & "' and DpyPrice = '" &
-    '                                                                DpyPrice & "' and  CrStd = '" & CStd & "' and Services = '0'" & expSq))
-    '            If ExpQty < (pQty + saleQty) Then
-    '                MsgBox("Expire လက်ကျန်ထက် အရောင်းအရေအတွက်များနေပါသည်။")
-    '                Exit Sub
-    '            End If
-    '        End If
-    '    End If
-    'End If
     Private Sub SaveToDt(ByVal StName As String, ByVal dQty As String, ByVal BCode As String, ByVal StCatg As String, ByVal Dis As Double, ByVal DpyPrice As Double, ByVal uFormula As String, ByVal SType As String, ByVal SrvStd As String,
                  ByVal CStd As Integer, ByVal pUnit As String, ByVal sUnit As String, ByVal pQty As Double, ByVal sQty As Double,
                  ByVal SaveSuName As String, ByVal SaveSuQtyFList As String, ByVal SaveSuQty As String, ByVal Tax_Rate As Double, ByVal isFOC As Integer)

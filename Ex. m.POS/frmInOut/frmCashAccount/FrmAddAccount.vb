@@ -37,6 +37,10 @@ Public Class FrmAddAccount
         jsonObjectnew("isBank") = isBank.ToString
         jsonObjectnew("txtAccount") = txtAccount.Text
         jsonObjectnew("RegKey") = RegKey
+
+        jsonObjectnew("LinkCA") = cboLinkCA.Text
+        jsonObjectnew("LinkCA_CB") = cboLinkBank.Text
+
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Save_AddAccountName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -77,5 +81,78 @@ Public Class FrmAddAccount
             Case Keys.Enter
                 Save()
         End Select
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        MsgBox("Link Cash Account BANK ကို auto ငွေလွှဲမည်။")
+    End Sub
+    Private Sub Un_CA_Load()
+        Try
+
+            Dim dt As DataTable
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("LoginCashAccount") = txtCAName.Text
+
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccount_UN_CA", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                'Exit Sub
+            End If
+            Dim R As DataRow = dt.NewRow
+            R("CashAccount") = ""
+            dt.Rows.InsertAt(R, 0)
+            cboLinkCA.DataSource = dt
+            cboLinkCA.DisplayMember = "CashAccount"
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+
+
+    Private Sub cboLinkCA_DropDownClosed(sender As Object, e As EventArgs) Handles cboLinkCA.DropDownClosed
+        'sp_getCashAccount_UN_CA_Bank
+        If cboLinkCA.Text <> "" Then
+            Un_CA_Load_Bank()
+        Else
+            cboLinkBank.DataSource = Nothing
+        End If
+    End Sub
+    Private Sub Un_CA_Load_Bank()
+        Me.Cursor = Cursors.WaitCursor
+        Try
+
+            Dim dt As DataTable
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("CashAccount") = cboLinkCA.Text
+
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccount_UN_CA_Bank", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                'Exit Sub
+            End If
+
+            'Dim R As DataRow = dt.NewRow
+            'R("Account") = ""
+            'dt.Rows.InsertAt(R, 0)
+
+            cboLinkBank.DataSource = dt
+            cboLinkBank.DisplayMember = "Account"
+        Catch ex As Exception
+
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+
+    Private Sub FrmAddAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Un_CA_Load()
     End Sub
 End Class

@@ -44,9 +44,9 @@ Public Class UCSet_Printer
             Case "R"
                 radSlipR.Checked = True
         End Select
-        LoadImgA4(Application.StartupPath & "\xData\A4Logo.jpg")
-        LoadImgA5(Application.StartupPath & "\xData\A5Logo.jpg")
-        LoadImgSlip(Application.StartupPath & "\xData\SlipLogo.jpg")
+        If A4img_vrStd Then LoadImgA4(Application.StartupPath & "\xData\A4Logo.jpg")
+        If A5img_vrStd Then LoadImgA5(Application.StartupPath & "\xData\A5Logo.jpg")
+        If Slipimg_vrStd Then LoadImgSlip(Application.StartupPath & "\xData\SlipLogo.jpg")
 
         If DbName = "ExcellentOfflinePOS_PRO" Then
             grpDatabase.Visible = True
@@ -578,5 +578,50 @@ Public Class UCSet_Printer
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         FrmJobAgient.ShowDialog()
+    End Sub
+
+    Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
+        Slipimg_vrStd = False
+        Dim file_name As String = Application.StartupPath & "\xData\SlipLogo.jpg"
+        If File.Exists(file_name) Then
+            IO.File.Delete(file_name)
+        End If
+        Try
+            PicSlip.BackgroundImage.Dispose()
+            PicSlip.BackgroundImage = Nothing
+        Catch ex As Exception
+
+        End Try
+        MsgBox("Complete!")
+    End Sub
+
+    Private Sub LinkLabel3_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel3.LinkClicked
+        A5img_vrStd = False
+        Dim file_name As String = Application.StartupPath & "\xData\A5Logo.jpg"
+        If File.Exists(file_name) Then
+            IO.File.Delete(file_name)
+        End If
+        Try
+            PicA5.BackgroundImage.Dispose()
+            PicA5.BackgroundImage = Nothing
+        Catch ex As Exception
+
+        End Try
+        MsgBox("Complete!")
+    End Sub
+
+    Private Sub LinkLabel2_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel2.LinkClicked
+        A4img_vrStd = False
+        Dim file_name As String = Application.StartupPath & "\xData\A4Logo.jpg"
+        If File.Exists(file_name) Then
+            IO.File.Delete(file_name)
+        End If
+        Try
+            PicA4.BackgroundImage.Dispose()
+            PicA4.BackgroundImage = Nothing
+        Catch ex As Exception
+
+        End Try
+        MsgBox("Complete!")
     End Sub
 End Class

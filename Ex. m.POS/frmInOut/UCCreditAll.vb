@@ -198,11 +198,9 @@ Public Class UCCreditAll
         'End If
     End Sub
 
-
     Private Sub FindByDueDate()
         Try
             Dim dt As DataTable
-            '        [HttpGet("[action]/{db}/{RegKey}/{pAID}")]
             dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/FindByDueDate/" & DbName & "/" & RegKey & "/" & pAID)
             With DGV_DueDate
                 .Visible = True
@@ -513,7 +511,7 @@ Public Class UCCreditAll
             jsonObject("cboRptType") = cboRptType.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadDgvAllCust_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadDgvAllCust_2", jsonToSend) 'U_Type
             If api.Success Then
                 dt = api.Table
             Else
@@ -529,7 +527,7 @@ Public Class UCCreditAll
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 14
+                    .ColumnCount = 15
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "SName"
                     .Columns(2).DataPropertyName = "PhNo"
@@ -547,6 +545,8 @@ Public Class UCCreditAll
                     .Columns(11).DataPropertyName = "Amt_Pay"
                     .Columns(12).DataPropertyName = "AID"
                     .Columns(13).DataPropertyName = "Remark"
+
+                    .Columns(14).DataPropertyName = "U_Type"
                     Dim R As DataRow = dt.NewRow
                     Dim r0 As Double = dt.Compute("SUM(Amt_Ya)", "")
                     Dim r1 As Double = dt.Compute("SUM(OAmt)", "")
@@ -585,6 +585,8 @@ Public Class UCCreditAll
                             .Columns(11).Visible = True
 
                             .Columns(13).Visible = True
+
+                            .Columns(14).Visible = False
                         Case "Delivery"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
@@ -596,6 +598,7 @@ Public Class UCCreditAll
                             .Columns(9).Visible = False
 
                             .Columns(13).Visible = False
+                            .Columns(14).Visible = False
                         Case "Other"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
@@ -608,7 +611,8 @@ Public Class UCCreditAll
                             .Columns(10).Visible = True
                             .Columns(11).Visible = True
 
-                            .Columns(11).Visible = False
+                            .Columns(13).Visible = False
+                            .Columns(14).Visible = True
                     End Select
                     'If DoSle_Std = "CustomerAll" Then
                     '    lblYaAmtKs.Text = Tp(CStr(r0))

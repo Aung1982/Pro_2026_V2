@@ -305,7 +305,7 @@ Public Class FrmExportToExcelProgrss
 
             Dim tempdate As DateTime = Convert.ToDateTime(Value)
             Dim culture As New CultureInfo("en-US")
-            rng.NumberFormat = "dd/MM/yyyy"
+            rng.NumberFormat = "yyyy-MM-dd" ' "dd/MM/yyyy"
             worksheet.Cells(row, col) = tempdate.ToString("yyyy-MM-dd")
             rng.HorizontalAlignment = XlHAlign.xlHAlignRight
 

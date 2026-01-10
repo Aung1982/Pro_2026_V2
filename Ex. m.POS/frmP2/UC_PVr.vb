@@ -26,28 +26,20 @@ Public Class UC_PVr
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-        Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-        Dim dateFormat As String = "dd/MM/yyyy"
-        Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
-
-        If convertedDate <> Today.Date Then
-            MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-            Exit Sub
-        End If
+        'Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
+        'Dim dateFormat As String = "yyyy-MM-dd"
+        'Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
+        'If convertedDate <> Today.Date Then
+        '    MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
+        '    Exit Sub
+        'End If
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
             Dim RQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(10).Value.ToString)
-
-            'Dim RtnQty As Double = GetString_to_Double("Select Sum(RQty) as OQty From TblPurchase Where VNo = N'" &
-            '                                           DgvVr.CurrentRow.Cells(2).Value.ToString & "'  and isReturn = 1 Group By VNo")
             Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value)
-            'Dim RtnQty As Double = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/SRtn_RtnQty_Purchase/" & DbName & "/" & Vno & "/" & RegKey)
             If SaleQty > RQty Then
-                'Dgv_All.Visible = False
                 Dgv_Refund.Visible = True
-                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                'GetRefund(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
                 GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
                 Button3.Visible = True
             Else
@@ -66,7 +58,7 @@ Public Class UC_PVr
         End If
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-            Dim dateFormat As String = "dd/MM/yyyy"
+            Dim dateFormat As String = "yyyy-MM-dd" ' "dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
 
             If convertedDate <> Today.Date Then
@@ -213,7 +205,7 @@ Public Class UC_PVr
         End If
         Try
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-            Dim dateFormat As String = "dd/MM/yyyy"
+            Dim dateFormat As String = "yyyy-MM-dd" ' "dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
             If convertedDate <> Today.Date Then
                 MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
@@ -313,7 +305,7 @@ Public Class UC_PVr
         MenuStrip1.Hide()
         Try
             Dim gDate As String = Dgv_Refund.CurrentRow.Cells(19).Value.ToString
-            Dim dateFormat As String = "dd/MM/yyyy"
+            Dim dateFormat As String = "yyyy-MM-dd" ' "dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
             If convertedDate <> Today.Date Then
                 MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
@@ -1668,6 +1660,7 @@ Public Class UC_PVr
             Return False
         End Try
     End Function
+
 
     'Public Sub Edit_Currency_Purchaseing(ByVal rmk As String)
     '    Try

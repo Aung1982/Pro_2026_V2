@@ -1,4 +1,5 @@
-﻿Imports System.IO
+﻿Imports System.Drawing.Text
+Imports System.IO
 
 Public Class FrmDeshboard
 
@@ -22,6 +23,9 @@ Public Class FrmDeshboard
     Public chkDownTimer_2 As Timer
     Dim chk_Down As Boolean
     Public Shared isConnected As Boolean
+
+
+    Private previewPfc As PrivateFontCollection = Nothing
     Public Sub UCFormPanel(ByVal v1 As Object, ByVal pnl As Panel)
         If pnl.Controls.Count > 0 Then
             pnl.Controls.RemoveAt(0)
@@ -196,35 +200,35 @@ Public Class FrmDeshboard
                 'Select Case is_ExpiredUsed
                 'Case True
                 If UCSale.dt_Src.Rows.Count > 0 Then
-                            Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ခဏသိမ်းမည် Press(Yes), မသိမ်းပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
-                            Select Case result
-                                Case DialogResult.Cancel
-                                    Return False
-                                Case DialogResult.Yes
-                                    Dim CName As String = ""
-                                    Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                                    If d2 = 6 Then
-                                        With FrmSaleSdraftCName
-                                            .ShowDialog()
-                                            CName = .txtSearch.Text
-                                        End With
-                                    End If
-                                    UC_Sale.SaveDraft(CName, 0, ChangeNumber(UC_Sale.CustID))
-                                    UCSale.dt_Src.Rows.Clear()
-                                    UCSale.SDgv.DataSource = Nothing
-                                    Return True
-                                Case DialogResult.No
-                                    UCSale.dt_Src.Rows.Clear()
-                                    UCSale.SDgv.DataSource = Nothing
-                                    Return True
-                                Case Else
-                                    Return True
-                            End Select
-                        Else
-                            'UCSale.dt_Src.Rows.Clear()
-                            'UCSale.SDgv.DataSource = Nothing
+                    Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ခဏသိမ်းမည် Press(Yes), မသိမ်းပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+                    Select Case result
+                        Case DialogResult.Cancel
+                            Return False
+                        Case DialogResult.Yes
+                            Dim CName As String = ""
+                            Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                            If d2 = 6 Then
+                                With FrmSaleSdraftCName
+                                    .ShowDialog()
+                                    CName = .txtSearch.Text
+                                End With
+                            End If
+                            UC_Sale.SaveDraft(CName, 0, ChangeNumber(UC_Sale.CustID))
+                            UCSale.dt_Src.Rows.Clear()
+                            UCSale.SDgv.DataSource = Nothing
                             Return True
-                        End If
+                        Case DialogResult.No
+                            UCSale.dt_Src.Rows.Clear()
+                            UCSale.SDgv.DataSource = Nothing
+                            Return True
+                        Case Else
+                            Return True
+                    End Select
+                Else
+                    'UCSale.dt_Src.Rows.Clear()
+                    'UCSale.SDgv.DataSource = Nothing
+                    Return True
+                End If
                 '    Case Else
                 '        Return True
                 'End Select
@@ -363,9 +367,53 @@ Public Class FrmDeshboard
             End If
         End If
         Await InitSignalR()
+
+        'LoadFontsToComboBox()
+        'If x_VrLabelFonts <> "" Then
+        '    'Dim key As String = cboFonts.SelectedItem.ToString()
+        '    If Not FontPathMap.ContainsKey(x_VrLabelFonts) Then Exit Sub
+        '    ' old font dispose
+        '    If VouFont IsNot Nothing Then VouFont.Dispose()
+        '    If previewPfc IsNot Nothing Then previewPfc.Dispose()
+        '    ' 🔑 keep PFC alive for label
+        '    previewPfc = New PrivateFontCollection()
+        '    previewPfc.AddFontFile(FontPathMap(x_VrLabelFonts))
+        '    VouFont = New Font(previewPfc.Families(0), 14.0F, FontStyle.Bold)
+        '    'lblFonts.AutoSize = False
+        '    'lblFonts.Font = VouFont
+        'End If
+        ApplyPreviewFont()
         Me.Cursor = Cursors.Arrow
     End Sub
+    Private Sub ApplyPreviewFont()
+        VouFont = Ft14b
+        Try
 
+            If x_VrLabelFonts = "" Or x_VrLabelFontsStyle = "" Or x_VrLabelFontsSize = "" Then
+                Exit Sub
+            End If
+            Dim style As FontStyle = FontStyle.Regular
+            Select Case x_VrLabelFontsStyle
+                Case "Bold" : style = FontStyle.Bold
+                Case "Italic" : style = FontStyle.Italic
+                Case "BoldItalic" : style = FontStyle.Bold Or FontStyle.Italic
+            End Select
+            VouFont = New Font(x_VrLabelFonts, CSng(ChangeNumber(x_VrLabelFontsSize)), style, GraphicsUnit.Point)
+            'lblFonts.Text = "မြန်မာစာ စမ်းသပ်ခြင်း / Voucher Preview"
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Private Sub LoadFontsToComboBox()
+        Dim fontDir As String = Application.StartupPath & "\VouFonts"
+        If Not Directory.Exists(fontDir) Then Exit Sub
+        FontPathMap.Clear()
+        For Each fpath In IO.Directory.GetFiles(fontDir, "*.ttf")
+            Dim key As String = IO.Path.GetFileNameWithoutExtension(fpath)
+            FontPathMap(key) = fpath
+        Next
+    End Sub
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles BtnSetting.Click
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)

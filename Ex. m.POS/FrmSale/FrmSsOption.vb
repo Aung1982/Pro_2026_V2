@@ -10,7 +10,11 @@ Public Class FrmSsOption
         Me.Close()
         FrmSelectVrSetup.ShowDialog()
     End Sub
-
+    Private Sub Form1_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
+        If e.KeyCode = Keys.Escape Then
+            Me.Close()
+        End If
+    End Sub
     'Private Sub btnOrder_Click(sender As Object, e As EventArgs)
     '    Dim PrtLabel As String = ""
     '    Select Case Do_Dgv
@@ -230,6 +234,7 @@ Public Class FrmSsOption
         btnConv.Location = New Point(1, 616 - def)
         btnPrint.Location = New Point(1, 660 - def)
         btnClose.Location = New Point(1, 704 - def)
+        btnClose.Focus()
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnDmg.Click
@@ -389,5 +394,11 @@ Public Class FrmSsOption
         Me.Close()
         UC_Sale.Action_Sale(Keys.F12)
 
+    End Sub
+
+    Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs) Handles btnClose.KeyDown
+        If e.KeyCode = Keys.Escape Then
+            Me.Close()
+        End If
     End Sub
 End Class

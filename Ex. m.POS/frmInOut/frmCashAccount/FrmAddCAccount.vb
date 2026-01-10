@@ -159,7 +159,7 @@ Public Class FrmAddCAccount
 
                         If dt.Rows(j).Item("IDate").ToString <> "" Then
                             Dim gDate As String = dt.Rows(j).Item("IDate").ToString
-                            Dim dateFormat As String = "dd/MM/yyyy"
+                            Dim dateFormat As String = "yyyy-MM-dd" '"dd/MM/yyyy"
                             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
                             If convertedDate <> LoginDate Then
                                 .Rows(j).Cells(1).ReadOnly = True
@@ -169,8 +169,6 @@ Public Class FrmAddCAccount
                         Else
                             .Rows(j).Cells(1).ReadOnly = False
                         End If
-
-
                     End With
                 Next
             Else
@@ -213,7 +211,7 @@ Public Class FrmAddCAccount
                 txtCashOpDate.Text = dt.Rows(0).Item("IDate").ToString
 
                 Dim gDate As String = txtCashOpDate.Text
-                Dim dateFormat As String = "dd/MM/yyyy"
+                Dim dateFormat As String = "yyyy-MM-dd" '"dd/MM/yyyy"
                 Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
                 If convertedDate <> LoginDate Then
                     txtCash.Enabled = False

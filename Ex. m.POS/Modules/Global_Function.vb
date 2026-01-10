@@ -124,6 +124,9 @@ Module Global_Function
     Public x_A4RightMergin As Integer = 0
     Public x_3inSlipinNo As Integer = 0
     Public x_RptPrinter As String = ""
+    Public x_VrLabelFonts As String = ""
+    Public x_VrLabelFontsStyle As String = ""
+    Public x_VrLabelFontsSize As String = ""
     Public isStockAdjFinish As Boolean
     Public CashAccount_Table As DataTable
     'Public isAppInRealWorkflow As Boolean
@@ -138,6 +141,9 @@ Module Global_Function
 
     Public Rpt_Print_Label As String = ""
     Public Rpt_Print_Dgv As DataGridView
+
+
+    Public FontPathMap As New Dictionary(Of String, String)
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
         rtn = str.Trim

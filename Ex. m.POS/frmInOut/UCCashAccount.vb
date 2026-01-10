@@ -294,13 +294,15 @@ Public Class UCCashAccount
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 .AutoGenerateColumns = False
-                .ColumnCount = 6
+                .ColumnCount = 8
                 .Columns(0).DataPropertyName = "Row"
                 .Columns(1).DataPropertyName = "Account"
                 .Columns(2).DataPropertyName = "CB"
                 .Columns(3).DataPropertyName = "isBank"
                 .Columns(4).DataPropertyName = "AID"
                 .Columns(5).DataPropertyName = "CA_AID"
+                .Columns(6).DataPropertyName = "LinkCA"
+                .Columns(7).DataPropertyName = "LinkCA_CB"
                 .DataSource = dt
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -326,6 +328,9 @@ Public Class UCCashAccount
 
                     CA_AID = DGV_CBName.CurrentRow.Cells(5).Value
                     .AID.Text = DGV_CBName.CurrentRow.Cells(4).Value
+
+                    .cboLinkCA.SelectedItem = DGV_CBName.CurrentRow.Cells(6).Value.ToString
+                    .cboLinkBank.SelectedItem = DGV_CBName.CurrentRow.Cells(7).Value.ToString
                     .ShowDialog()
                 End With
             End If

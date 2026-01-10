@@ -125,7 +125,6 @@ Public Class FrmCustomerIn
             CashAccount_Table = api.Table
         Else
             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-            'Exit Sub
         End If
 
         cboCashBank.DataSource = CashAccount_Table

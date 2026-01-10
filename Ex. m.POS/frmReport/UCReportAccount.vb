@@ -63,7 +63,7 @@ Public Class UCReportAccount
         cboYearTo.SelectedIndex = 0
         cboBSYear.SelectedIndex = 0
 
-        cboGpType.Enabled = False
+        cboGpType.Enabled = True
         cboGpType.SelectedIndex = St_GpCalculationType
         cboMonth_CF.SelectedIndex = 0
         cboYear_CF.SelectedIndex = 0
@@ -224,6 +224,10 @@ Public Class UCReportAccount
                 Return True
             Case "PersonalDraw"
                 Return True
+            Case "Non_Current_Assets_Opening"
+                Return True
+                'Case "TaxesPayable"
+                '    Return True
         End Select
         Return False
     End Function
@@ -621,7 +625,8 @@ Public Class UCReportAccount
         Select Case cName
             Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa",
                  "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR", "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt",
-                 "SOutBankAmt", "SRA", "VC§", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§", "SOutBankAmtAtoe", "OthOutPayForTax", "CapitalIn"
+                 "SOutBankAmt", "SRA", "VC§", "OutSyFixed", "OutFxAsst", "OutFxAsstConPaid", "PrepaidExp", "PD§", "TrOut", "Expense§",
+                 "SOutBankAmtAtoe", "OthOutPayForTax", "CapitalIn"
             Case Else
                 MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
                 Exit Sub
@@ -653,9 +658,6 @@ Public Class UCReportAccount
             Dim Sto As String = "Nothing"
             If (cboStore.Text <> "") Then Sto = cboStore.Text
             Dim StMMonth As String = stMonth.ToString("yyyy-MM-dd")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/DetailClick/" & DbName & "/" & Sto & "/" & cName.Replace("/", "^") & "/" & RegKey & "/" &
-            '                 StMMonth & "/" & curDate & "/" & Dgv_Tri.CurrentRow.Cells(0).Value.ToString.Replace("/", "^"))
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboStore") = Sto
@@ -698,7 +700,7 @@ Public Class UCReportAccount
 
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-
+        Button8.Visible = False
         If P_Rpt_Tri = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
@@ -720,6 +722,7 @@ Public Class UCReportAccount
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Button8.Visible = False
         If P_Rpt_PL = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
@@ -926,7 +929,7 @@ Public Class UCReportAccount
     End Sub
     Private Sub DetailClick_PL(ByVal cName As String, ByVal title_ As String)
         Select Case cName
-            Case "SLE", "CrdSale", "SRA", "Tax", "StkValue", "DmgValue", "UsgValue", "FOC"
+            Case "SLE", "CrdSale", "SRA", "Tax", "StkValue", "DmgValue", "UsgValue", "FOC", "SOutBankAmtAtoe"
                 Exit Select
             Case Else
                 MsgBox("ဒီ ခေါင်းစဉ်အား အသေးစိတ်ကြည့်မရပါ")

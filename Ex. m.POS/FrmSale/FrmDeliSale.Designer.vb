@@ -512,7 +512,7 @@ Partial Class FrmDeliSale
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(88, 26)
         Me.Label14.TabIndex = 3544
-        Me.Label14.Text = "dd/MM/yyyy"
+        Me.Label14.Text = "dd-MM-yyyy"
         '
         'chkDueDate
         '
