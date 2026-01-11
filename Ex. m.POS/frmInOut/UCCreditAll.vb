@@ -10,6 +10,7 @@ Public Class UCCreditAll
     Public Shared DGV_Oth As DataGridView
     Public Shared Dgv_ByOneSup As DataGridView
     Public Shared DGV_DueDate As DataGridView
+    Public Shared DGV_Point As DataGridView
     Dim isAllFilter As Boolean
     Dim pAID As Integer
     Public Sub New()
@@ -27,12 +28,12 @@ Public Class UCCreditAll
         DGV_DueDate.Visible = False
         Dgv_ByOneSup.Visible = False
         DGV_Oth.Visible = False
+        DGV_Point.Visible = False
         DGV_Cust.Visible = False
         pnlAllSC.Visible = False
         Dgv_ByOne.Visible = False
         Dgv_Sup.Visible = True
-        'cboSearchType.Visible = False
-        'txtFindBySelect.Visible = False
+
         txtSDate.Visible = False
         PictureBox4.Visible = False
         txtEDate.Visible = False
@@ -67,6 +68,7 @@ Public Class UCCreditAll
             DGV_Cust.Columns(7).DefaultCellStyle.Format = "N2"
             DGV_Cust.Columns(8).DefaultCellStyle.Format = "N2"
             DGV_Cust.Columns(9).DefaultCellStyle.Format = "N2"
+            DGV_Cust.Columns(15).DefaultCellStyle.Format = "N2"
 
             DGV_Oth.Columns(5).DefaultCellStyle.Format = "N2"
             DGV_Oth.Columns(6).DefaultCellStyle.Format = "N2"
@@ -76,6 +78,9 @@ Public Class UCCreditAll
             Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N2"
             Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N2"
             Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N2"
+
+            DGV_Point.Columns(3).DefaultCellStyle.Format = "N2"
+            DGV_Point.Columns(4).DefaultCellStyle.Format = "N2"
         Else
             DGV_DueDate.Columns(5).DefaultCellStyle.Format = "N0"
             DGV_DueDate.Columns(6).DefaultCellStyle.Format = "N0"
@@ -96,6 +101,7 @@ Public Class UCCreditAll
             DGV_Cust.Columns(7).DefaultCellStyle.Format = "N0"
             DGV_Cust.Columns(8).DefaultCellStyle.Format = "N0"
             DGV_Cust.Columns(9).DefaultCellStyle.Format = "N0"
+            DGV_Cust.Columns(15).DefaultCellStyle.Format = "N0"
 
             DGV_Oth.Columns(5).DefaultCellStyle.Format = "N0"
             DGV_Oth.Columns(6).DefaultCellStyle.Format = "N0"
@@ -105,6 +111,9 @@ Public Class UCCreditAll
             Dgv_ByOneSup.Columns(8).DefaultCellStyle.Format = "N0"
             Dgv_ByOneSup.Columns(9).DefaultCellStyle.Format = "N0"
             Dgv_ByOneSup.Columns(10).DefaultCellStyle.Format = "N0"
+
+            DGV_Point.Columns(3).DefaultCellStyle.Format = "N0"
+            DGV_Point.Columns(4).DefaultCellStyle.Format = "N0"
         End If
 
         pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
@@ -143,6 +152,11 @@ Public Class UCCreditAll
         DesignDGV(DGVOth)
         DesignDGV(DgvByOneSup)
         DesignDGV(DGVDueDate)
+        DesignDGV(DGVPoint)
+
+        DGVPoint.Location = New Point(1, 98)
+        DGVPoint.Width = 1092
+        DGVPoint.Height = 511
 
         DGVDueDate.Location = New Point(1, 98)
         DGVDueDate.Width = 1092
@@ -174,6 +188,7 @@ Public Class UCCreditAll
         DGV_Cust = Me.DGVCust
         DGV_Oth = Me.DGVOth
         Dgv_ByOneSup = Me.DgvByOneSup
+        DGV_Point = Me.DGVPoint
         'pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
     End Sub
     Private Sub UIbyOneOrAll(ByVal v As Boolean)
@@ -191,13 +206,61 @@ Public Class UCCreditAll
                 FindByOne()
             Case "By Due Date"
                 FindByDueDate()
+            Case "Point History"
+                UIbyOneOrAll(False)
+                FindByPoint()
         End Select
 
         'If cboAllorByOne.Text = "တစ်ဦးချင်း" Then
         'Else
         'End If
     End Sub
+    Private Sub FindByPoint()
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("pAID") = pAID
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_Cust_Point_History", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        'AID Int IDENTITY(1, 1) Not NULL,
+        'IDate Date,
+        'Description NVARCHAR(200),
+        'Amt_m FLOAT,
+        'Amt_p FLOAT
+        Try
+            With DGV_Point
+                .Visible = True
+                DGV_Cust.Visible = False
+                Dgv_Sup.Visible = False
+                DGV_Oth.Visible = False
+                Dgv_ByOneSup.Visible = False
+                .DataSource = Nothing
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 5
+                    .Columns(0).DataPropertyName = "AID"
+                    .Columns(1).DataPropertyName = "IDate"
+                    .Columns(2).DataPropertyName = "Description"
+                    .Columns(3).DataPropertyName = "Amt_m"
+                    .Columns(4).DataPropertyName = "Amt_p"
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                End If
+            End With
+            Rpt_Print_Label = cboRptType.Text & " တစ်ဦးချင်း Point History"
+            Rpt_Print_Dgv = Dgv_Point
 
+        Catch Ex As Exception
+            MsgBox("Error: " & Ex.Message)
+        End Try
+    End Sub
     Private Sub FindByDueDate()
         Try
             Dim dt As DataTable
@@ -311,6 +374,7 @@ Public Class UCCreditAll
                         DGV_Cust.Visible = False
                         Dgv_Sup.Visible = False
                         DGV_Oth.Visible = False
+                        DGV_Point.Visible = False
                         Dgv_ByOneSup.Visible = False
                         .DataSource = Nothing
                         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -367,6 +431,7 @@ Public Class UCCreditAll
                         DGV_Cust.Visible = False
                         Dgv_Sup.Visible = False
                         DGV_Oth.Visible = False
+                        DGV_Point.Visible = False
                         Dgv_ByOne.Visible = False
                         .DataSource = Nothing
                         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -426,6 +491,7 @@ Public Class UCCreditAll
                 DGV_Cust.Visible = False
                 Dgv_Sup.Visible = False
                 DGV_Oth.Visible = False
+                DGV_Point.Visible = False
                 Dgv_ByOne.Visible = True
                 Dgv_ByOneSup.Visible = True
             Case "By Due Date"
@@ -434,6 +500,16 @@ Public Class UCCreditAll
                 DGV_Cust.Visible = False
                 Dgv_Sup.Visible = False
                 DGV_Oth.Visible = False
+                DGV_Point.Visible = False
+                Dgv_ByOne.Visible = False
+                Dgv_ByOneSup.Visible = False
+            Case "Point History"
+                UIbyOneOrAll(False)
+                DGV_DueDate.Visible = False
+                DGV_Cust.Visible = False
+                Dgv_Sup.Visible = False
+                DGV_Oth.Visible = False
+                DGV_Point.Visible = True
                 Dgv_ByOne.Visible = False
                 Dgv_ByOneSup.Visible = False
         End Select
@@ -524,10 +600,11 @@ Public Class UCCreditAll
                 Dgv_ByOne.Visible = False
                 Dgv_Sup.Visible = False
                 DGV_Oth.Visible = False
+                DGV_Point.Visible = False
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 15
+                    .ColumnCount = 16
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "SName"
                     .Columns(2).DataPropertyName = "PhNo"
@@ -536,17 +613,15 @@ Public Class UCCreditAll
                     .Columns(5).DataPropertyName = "limitAmt"
                     .Columns(6).DataPropertyName = "OAmt"
                     .Columns(7).DataPropertyName = "OAmt_Pay"
-
                     .Columns(8).DataPropertyName = "PreExpOpening"
                     .Columns(9).DataPropertyName = "PreRcveOpening"
-                    '        PrepaidTbl.PreExpOpening,
-                    ' PrepaidTbl.PreRcveOpening
                     .Columns(10).DataPropertyName = "Amt_Ya"
                     .Columns(11).DataPropertyName = "Amt_Pay"
                     .Columns(12).DataPropertyName = "AID"
                     .Columns(13).DataPropertyName = "Remark"
-
                     .Columns(14).DataPropertyName = "U_Type"
+                    .Columns(15).DataPropertyName = "PointAmt"
+
                     Dim R As DataRow = dt.NewRow
                     Dim r0 As Double = dt.Compute("SUM(Amt_Ya)", "")
                     Dim r1 As Double = dt.Compute("SUM(OAmt)", "")
@@ -587,6 +662,7 @@ Public Class UCCreditAll
                             .Columns(13).Visible = True
 
                             .Columns(14).Visible = False
+                            .Columns(15).Visible = True
                         Case "Delivery"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
@@ -599,6 +675,7 @@ Public Class UCCreditAll
 
                             .Columns(13).Visible = False
                             .Columns(14).Visible = False
+                            .Columns(15).Visible = False
                         Case "Other"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
@@ -613,6 +690,7 @@ Public Class UCCreditAll
 
                             .Columns(13).Visible = False
                             .Columns(14).Visible = True
+                            .Columns(15).Visible = False
                     End Select
                     'If DoSle_Std = "CustomerAll" Then
                     '    lblYaAmtKs.Text = Tp(CStr(r0))
@@ -694,6 +772,7 @@ Public Class UCCreditAll
                 Dgv_ByOne.Visible = False
                 DGV_Cust.Visible = False
                 DGV_Oth.Visible = False
+                DGV_Point.Visible = False
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
                     .AutoGenerateColumns = False
@@ -911,12 +990,13 @@ Public Class UCCreditAll
         cboAllorByOne.Items.Add("တစ်ဦးချင်း")
         cboAllorByOne.Items.Add("အားလုံး")
         cboAllorByOne.Items.Add("By Due Date")
+        cboAllorByOne.Items.Add("Point History")
     End Sub
     Private Sub Normal()
         cboAllorByOne.Items.Clear()
         cboAllorByOne.Items.Add("တစ်ဦးချင်း")
         cboAllorByOne.Items.Add("အားလုံး")
-        'cboAllorByOne.Items.Add("By Due Date")
+        'cboAllorByOne.Items.Add("Point History")
     End Sub
     Private Sub cboRptType_DropDownClosed(sender As Object, e As EventArgs) Handles cboRptType.DropDownClosed
         Select Case cboRptType.Text
@@ -924,6 +1004,7 @@ Public Class UCCreditAll
                 DGV_Cust.Visible = True
                 Dgv_Sup.Visible = False
                 DGV_Oth.Visible = False
+                DGV_Point.Visible = False
                 Dgv_ByOneSup.Visible = False
                 AddComboTwn()
                 AddDueDate()
@@ -932,6 +1013,7 @@ Public Class UCCreditAll
                 Dgv_Sup.Visible = True
                 DGV_Cust.Visible = False
                 DGV_Oth.Visible = False
+                DGV_Point.Visible = False
                 Dgv_ByOneSup.Visible = False
                 Normal()
             Case "Delivery", "Other"
@@ -939,6 +1021,7 @@ Public Class UCCreditAll
                 DGV_Cust.Visible = True
                 Dgv_Sup.Visible = False
                 DGV_Oth.Visible = False
+                DGV_Point.Visible = False
                 Dgv_ByOneSup.Visible = False
                 Normal()
         End Select

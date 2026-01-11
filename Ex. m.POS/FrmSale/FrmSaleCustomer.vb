@@ -376,6 +376,7 @@ Public Class FrmSaleCustomer
                 chkPrvAmt.Location = New Point(20, 410)
             End If
         End If
+        Button1.Location = New Point(103, txtCash.Location.Y)
         txtFOC.Enabled = False
         isDisKDownAmt = 0
         isDiscountKDownAmt = 0
@@ -513,6 +514,7 @@ Public Class FrmSaleCustomer
                 txtLimit.Text = dt.Rows(0).Item("limitAmt").ToString
                 town_ = dt.Rows(0).Item("Town").ToString
                 dividion_ = dt.Rows(0).Item("Division").ToString
+                FrmCustPointSet.PrvPoint = dt.Rows(0).Item("PrvPoint")
             Else
                 MsgBox("Invalid Customer!")
                 Me.Close()
@@ -536,4 +538,7 @@ Public Class FrmSaleCustomer
         SaveToPurchase()
     End Sub
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        FrmCustPointSet.ShowDialog()
+    End Sub
 End Class

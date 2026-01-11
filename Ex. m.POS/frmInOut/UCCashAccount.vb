@@ -162,6 +162,8 @@ Public Class UCCashAccount
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         FrmCashAccountName.AID.Text = ""
+        'FrmCashAccountName.OldCashAccount = ""
+        FrmCashAccountName.cboStore.Enabled = True
         FrmCashAccountName.ShowDialog()
     End Sub
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
@@ -247,8 +249,10 @@ Public Class UCCashAccount
             Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
             If AID_ > 0 Then
                 With FrmCashAccountName
+                    .cboStore.Enabled = False
                     .cboStore.Text = DGV_CAName.CurrentRow.Cells(1).Value.ToString
                     .txtOName.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+                    '.OldCashAccount = DGV_CAName.CurrentRow.Cells(2).Value.ToString
                     .txtCashAcName.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
                     .AID.Text = DGV_CAName.CurrentRow.Cells(3).Value
                     .ShowDialog()
@@ -280,7 +284,9 @@ Public Class UCCashAccount
         Dim x_ As Integer = CA_AID ' ChangeNumber(txtCA_AID.Text)
         If x_ > 0 Then
             With FrmAddAccount
+                .cboCashBank.Enabled = True
                 .txtCAName.Text = txtCA_Name.Text
+                .OldAccount = ""
                 .ShowDialog()
             End With
         Else
@@ -325,7 +331,8 @@ Public Class UCCashAccount
                     Else
                         .cboCashBank.SelectedIndex = 1
                     End If
-
+                    .cboCashBank.Enabled = False
+                    .OldAccount = DGV_CBName.CurrentRow.Cells(1).Value.ToString
                     CA_AID = DGV_CBName.CurrentRow.Cells(5).Value
                     .AID.Text = DGV_CBName.CurrentRow.Cells(4).Value
 

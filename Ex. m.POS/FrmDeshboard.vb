@@ -84,41 +84,42 @@ Public Class FrmDeshboard
         UC_PurchaseOut.btnPurchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         'UC_PurchaseOut.lblPurchase.ForeColor = Sl_Clr
     End Sub
+
+
+    'If Intr_Condi = True Then
+    'If IsConnectedToInternet() = False Then
+    '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '    Select Case result
+    '        Case DialogResult.Yes
+    '            Intr_Condi = False
+    '            UC_ShopClose.Close_ShopFunction()
+    '        Case DialogResult.No
+    '            Exit Sub
+    '    End Select
+    'End If
+
+
+    'Dim ChkInt As String = ChkLoginUserStd()
+    'If ChkInt <> "" Then
+    '    If ChkInt = "Internet connection မရပါ။" Then
+    '        MsgBox(ChkInt)
+    '        Exit Sub
+    '    Else
+    '        MsgBox(ChkInt)
+    '        End
+    '    End If
+    'End If
+    'End If
+    'If St_GpCalculationType = 0 Then
+    '    MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ ရွေးချယ်ပါ။")
+    '    Exit Sub
+    'End If
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnSale.Click
 
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
         End If
-
-        'If Intr_Condi = True Then
-        'If IsConnectedToInternet() = False Then
-        '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-        '    Select Case result
-        '        Case DialogResult.Yes
-        '            Intr_Condi = False
-        '            UC_ShopClose.Close_ShopFunction()
-        '        Case DialogResult.No
-        '            Exit Sub
-        '    End Select
-        'End If
-
-
-        'Dim ChkInt As String = ChkLoginUserStd()
-        'If ChkInt <> "" Then
-        '    If ChkInt = "Internet connection မရပါ။" Then
-        '        MsgBox(ChkInt)
-        '        Exit Sub
-        '    Else
-        '        MsgBox(ChkInt)
-        '        End
-        '    End If
-        'End If
-        'End If
-        'If St_GpCalculationType = 0 Then
-        '    MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ ရွေးချယ်ပါ။")
-        '    Exit Sub
-        'End If
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
@@ -610,31 +611,9 @@ Public Class FrmDeshboard
                 End
             End If
             If Intr_Condi = True Then
-                'Dim Ct_msg As String = "(" & LoginCashAccount & ") မှထွက်ပြီးဖြစ်ပါသည်။"
-                'Dim Sq As String = "Update TblLogin Set LogInStd = 0 where rKey = '" & RegKey & "' and UserName = N'" & LoginUser & "';"
-                'Sq = Sq & "Update TblAccount Set LogInStd_79 = '0' Where UserName = N'" & RegAcNo & "' and rKey = '" & RegKey & "';"
-                'Sq = Sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Logout Counter',N'" & LoginUser & "','" & RegKey & "',N'ဆိုင်/ဆိုင်ခွဲ၊ " & LoginStore &
-                '    ", Cash Account: " & LoginCashAccount & "');"
-                'Dim ShpOpStd As Integer = GetString_to_ID("Select Top(1) StoreStd From TblStore Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'")
-                '################################
-                'If ShpOpStd = 1 Then
                 FrmCloseShopProgress.DoUpdStock = isStockAdjFinish
                 FrmCloseShopProgress.ShowDialog()
 
-                'Dim jsonObjectnew As New JObject()
-                'jsonObjectnew("LoginCashAccount") = LoginCashAccount
-                'jsonObjectnew("RegKey") = RegKey
-                'jsonObjectnew("LoginUser") = LoginUser
-                'jsonObjectnew("RegAcNo") = RegAcNo
-                'jsonObjectnew("LoginStore") = LoginStore
-                'Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                'Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Logout/Close_ShopFunction", jsonToSendnew)
-                'If responseDictnew.ContainsKey("message") Then
-                '    SetAppSetting_Off()
-                '    Me.Cursor = Cursors.Arrow
-                '    End
-                '    MsgBox(responseDictnew("message").ToString)
-                'End If
             Else
                 Dim d2 As Integer = MessageBox.Show("Excellent POS မှထွက်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then

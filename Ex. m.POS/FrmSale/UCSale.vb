@@ -291,6 +291,8 @@ Public Class UCSale
               New DataColumn("SaveSunit", GetType(String))
            })
         End If
+        FrmCustPointSet.UsedPoint = 0
+
         dt_TSUPrice.Rows.Clear()
         LoadSP()
         Panel3.Visible = False
@@ -2349,6 +2351,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             jsonObjectnew("DliAID") = DliAID
             jsonObjectnew("DMenAID") = DMenAID
             jsonObjectnew("CustID") = CustID
+
+            jsonObjectnew("UsedPoint") = FrmCustPointSet.UsedPoint
             'jsonObjectnew("Sale_Tax_Amt") = Sale_Tax_ 'Tax ခ ကျသင့်ငွေ
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
@@ -2405,6 +2409,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                     cboExpDate.DataSource = Nothing
                     cboExpDate.Text = ""
                 End If
+                FrmCustPointSet.UsedPoint = 0
                 DoDisEnter = False
                 txtClrs_2()
                 tx_Price.Text = "0"

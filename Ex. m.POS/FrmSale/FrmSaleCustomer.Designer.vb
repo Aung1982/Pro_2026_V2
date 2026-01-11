@@ -60,6 +60,7 @@ Partial Class FrmSaleCustomer
         Me.txtTax = New System.Windows.Forms.TextBox()
         Me.txtSCName = New System.Windows.Forms.TextBox()
         Me.txtFOC = New System.Windows.Forms.TextBox()
+        Me.Button1 = New System.Windows.Forms.Button()
         CType(Me.PicPrinter, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PnlDueDate.SuspendLayout()
         Me.SuspendLayout()
@@ -495,6 +496,16 @@ Partial Class FrmSaleCustomer
         Me.txtFOC.TabIndex = 2
         Me.txtFOC.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
+        'Button1
+        '
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.Location = New System.Drawing.Point(103, 313)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(35, 40)
+        Me.Button1.TabIndex = 3557
+        Me.Button1.Text = "P*"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
         'FrmSaleCustomer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -503,6 +514,7 @@ Partial Class FrmSaleCustomer
         Me.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.diaglog_background1
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(371, 551)
+        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.txtFOC)
         Me.Controls.Add(Me.txtSCName)
         Me.Controls.Add(Me.lblTax)
@@ -590,4 +602,5 @@ Partial Class FrmSaleCustomer
     Friend WithEvents txtTax As TextBox
     Friend WithEvents txtSCName As TextBox
     Friend WithEvents txtFOC As TextBox
+    Friend WithEvents Button1 As Button
 End Class

@@ -1,6 +1,7 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmAddAccount
+    Public OldAccount As String
     Private Sub cboCashBank_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
         If cboCashBank.Text = "CASH" Then
             txtAccount.Text = "CASH"
@@ -24,23 +25,25 @@ Public Class FrmAddAccount
             MsgBox("Empty Cash Account!")
             Exit Sub
         End If
+        If AID.Text <> "0" And OldAccount = "" Then
+            MsgBox("Invalid Account!")
+            Exit Sub
+        End If
         Dim M_ As String = ""
         Dim CA_AID As Integer = ChangeNumber(UCCashAccount.CA_AID)
         Dim isBank As Integer = 0
         If cboCashBank.Text <> "CASH" Then isBank = 1
-
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         Dim jsonObjectnew As New JObject()
-
         jsonObjectnew("CA_AID") = CA_AID.ToString
         jsonObjectnew("AID") = AID.Text
         jsonObjectnew("isBank") = isBank.ToString
         jsonObjectnew("txtAccount") = txtAccount.Text
         jsonObjectnew("RegKey") = RegKey
-
         jsonObjectnew("LinkCA") = cboLinkCA.Text
         jsonObjectnew("LinkCA_CB") = cboLinkBank.Text
 
+        jsonObjectnew("OldAccount") = OldAccount
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Save_AddAccountName", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -48,6 +51,7 @@ Public Class FrmAddAccount
                 txtAccount.Text = ""
                 txtOName.Text = ""
                 AID.Text = ""
+                OldAccount = ""
                 UCCashAccount.U.LoadCashBank(CA_AID)
                 Me.Close()
             End If
