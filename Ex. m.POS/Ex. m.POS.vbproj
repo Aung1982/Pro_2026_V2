@@ -738,6 +738,12 @@
     <Compile Include="frmReport\FrmReportExpiredDate.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmAddServiceItem.Designer.vb">
+      <DependentUpon>FrmAddServiceItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmAddServiceItem.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\FrmCustPointSet.Designer.vb">
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
     </Compile>
@@ -958,6 +964,12 @@
       <DependentUpon>FrmSsOption.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmSsOption.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmViewServiceItem.Designer.vb">
+      <DependentUpon>FrmViewServiceItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmViewServiceItem.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\UCDraft.Designer.vb">
@@ -1646,6 +1658,9 @@
     <EmbeddedResource Include="frmReport\FrmReportExpiredDate.resx">
       <DependentUpon>FrmReportExpiredDate.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmAddServiceItem.resx">
+      <DependentUpon>FrmAddServiceItem.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmCustPointSet.resx">
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
     </EmbeddedResource>
@@ -1759,6 +1774,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSsOption.resx">
       <DependentUpon>FrmSsOption.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmViewServiceItem.resx">
+      <DependentUpon>FrmViewServiceItem.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\UCDraft.resx">
       <DependentUpon>UCDraft.vb</DependentUpon>

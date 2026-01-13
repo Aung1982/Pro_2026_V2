@@ -450,6 +450,7 @@ Public Class FrmCustomerIn
         FrmSelectVrSetup.ShowDialog()
     End Sub
 
+
     Private Sub Print()
         If chkPrint.Checked = True Then
             AddToVrDGV()

@@ -546,6 +546,7 @@ Module Mdu_Print
                 PreCalStrWidth_New(.Cells(1).Value & Fr_Ft, VrLineLimitSize, VrLineFont, .Cells(2).Value, .Cells(3).Value, .Cells(4).Value, .Cells(0).Value, .Cells(5).Value, .Cells(6).Value)
             End With
         Next
+        ' Prt_Vr_DGV_2.Rows(i).Cells(1).Value
     End Sub
     Public Function PreCalStrWidth(ByVal Str As String, ByVal StrSize As Integer, ByVal stringFont As Font, ByVal Qt As String, ByVal Prc As String, ByVal Amt As String, ByVal no As String, ByVal Dis_ As String) As Integer
         Dim DplyStr As String = Str
@@ -959,12 +960,9 @@ A:      Dim strNew As String = ""
         For i As Integer = StatusA5Pn To DCount - 1
             Dim Price As String = Prt_Vr_DGV.Rows(i).Cells(3).Value
             Dim Amount As String = Prt_Vr_DGV.Rows(i).Cells(4).Value
-            'If x_CrPrintStyle <> "Simple 2" Then
-            '    MeasureStringWidth(e, Prt_Vr_DGV.Rows(i).Cells(2).Value & " " & Prt_Vr_DGV.Rows(i).Cells(7).Value & Fr_Ft, 55, 137, Yxis, Ft8b)
-            '    e.Graphics.DrawString(Price, Ft8, Brushes.Black, (265) - (GetSize(e, Price, Ft8) + 45), Yxis)
-            'End If
             e.Graphics.DrawString(Price, Ft8, Brushes.Black, (265) - (GetSize(e, Price, Ft8) + 45), Yxis)
             e.Graphics.DrawString(Amount, Ft8b, Brushes.Black, (265) - GetSize(e, Amount, Ft8b), Yxis)
+
             If Prt_Vr_DGV.Rows(i).Cells(2).Value.ToString = "" Then
                 Dim N_ As String = Prt_Vr_DGV.Rows(i).Cells(1).Value & Fr_Ft
                 If x_3inSlipinNo = 1 Then N_ = Prt_Vr_DGV.Rows(i).Cells(0).Value & ". " & Prt_Vr_DGV.Rows(i).Cells(1).Value & Fr_Ft
@@ -1364,7 +1362,6 @@ A:      Dim strNew As String = ""
             e.Graphics.DrawString(Vr_Title_Dis_A4A5, Ft10b, Brushes.Black, 418 + Xx, 235)
             e.Graphics.DrawString(Vr_Titlte_Total, Ft10b, Brushes.Black, 501 + Xx, 235)
         End If
-
         e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 565 + Xx, 225)
         e.Graphics.DrawLine(Pens.Black, 30 + Xx, 275, 565 + Xx, 275)
 
@@ -1476,18 +1473,16 @@ A:      Dim strNew As String = ""
                 e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, y)
             End If
             e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, y)
-            e.Graphics.DrawLine(Pens.Gray, 30 + Xx, y, 565 + Xx, y)
+            e.Graphics.DrawLine(Pens.Gray, 30 + Xx, y, 565 + Xx, y) 'One
             Return
         Else
-            e.Graphics.DrawLine(Pens.Black, 30 + Xx, y, 565 + Xx, y)
+            'e.Graphics.DrawLine(Pens.Black, 30 + Xx, y, 565 + Xx, y) 'Two
             UpperFt = pageHeight - footerH - bottomSafe + 5
             e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, UpperFt)
             e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, UpperFt)
         End If
         '---------------- FOOTER (BOTTOM ALIGNED) ----------------
         Dim fy As Integer = UpperFt
-
-
         If vrType = 1 Then
             e.Graphics.DrawLine(Pens.Black, 270 + Xx, 225, 270 + Xx, UpperFt)
             e.Graphics.DrawLine(Pens.Black, 340 + Xx, 225, 340 + Xx, UpperFt)
@@ -1505,7 +1500,7 @@ A:      Dim strNew As String = ""
             e.Graphics.DrawLine(Pens.Black, 410 + Xx, 225, 410 + Xx, UpperFt)
             e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, UpperFt)
         End If
-        e.Graphics.DrawLine(Pens.Black, 30 + Xx, UpperFt, 565 + Xx, UpperFt)
+        e.Graphics.DrawLine(Pens.Black, 30 + Xx, UpperFt, 565 + Xx, UpperFt) 'three
         If x_CrPrintStyle = "Normal" Then
             For Each f In VouFooterList
                 Dim fnt As Font = If(f.Item3, Ft13b, Ft11)
@@ -1526,12 +1521,6 @@ A:      Dim strNew As String = ""
         e.Graphics.DrawLine(Pens.Black, 480 + Xx, 225, 480 + Xx, fy)
         e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, fy)
         '-------------------------------------------------
-        'e.Graphics.DrawLine(Pens.Black, 30 + Xx, 225, 30 + Xx, UpperFt)
-        'e.Graphics.DrawLine(Pens.Black, 65 + Xx, 225, 65 + Xx, UpperFt)
-
-        'e.Graphics.DrawLine(Pens.Black, 565 + Xx, 225, 565 + Xx, UpperFt)
-        '    e.Graphics.DrawLine(Pens.Black, 30 + Xx, UpperFt, 565 + Xx, UpperFt)
-
         ' CASHIER / REMARK / SIGN
         '-------------------------------------------------
         e.Graphics.DrawString(Vr_Banner_Cashier & ": " & V_Chashier & Fr_Ft, Ft9b, Brushes.Black, 30 + Xx, UpperFt + 10)
@@ -1755,7 +1744,7 @@ A:      Dim strNew As String = ""
             e.Graphics.DrawLine(Pens.Black, 25 + xAdj, y, 805 - Xx + xAdj, y)
             Return
         Else
-            e.Graphics.DrawLine(Pens.Black, 25 + xAdj, y - 2, 805 - Xx + xAdj, y - 2)
+            'e.Graphics.DrawLine(Pens.Black, 25 + xAdj, y - 2, 805 - Xx + xAdj, y - 2)
             UpperFt = pageHeight - footerH - bottomSafe + 5
             e.Graphics.DrawLine(Pens.Black, 25 + xAdj, 260, 25 + xAdj, UpperFt)
             e.Graphics.DrawLine(Pens.Black, 70 + xAdj, 260, 70 + xAdj, UpperFt)

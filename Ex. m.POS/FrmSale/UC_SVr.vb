@@ -30,6 +30,18 @@ Public Class UC_SVr
 
     Public Sub ReportSellByDate(ByVal v1 As String)
         Try
+            '  Dim DT_ As DataTable = New DataTable()
+            '  DT_.Columns.AddRange(New DataColumn() {
+            'New DataColumn("a1", GetType(String)),
+            'New DataColumn("a2", GetType(String)),
+            'New DataColumn("a3", GetType(String)),
+            ' New DataColumn("a4", GetType(String)),
+            'New DataColumn("a5", GetType(String)),
+            '   New DataColumn("a6", GetType(String)),
+            '                New DataColumn("a7", GetType(String)),
+            '                             New DataColumn("a8", GetType(String))
+            ' })
+            '  DT_.Rows.Clear()
             'Dim dt As DataTable
             Dgv_All.Columns(8).Visible = False
             'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/ReportSellByDate/" & DbName & "/" & Vno & "/" & RegKey)
@@ -70,7 +82,9 @@ Public Class UC_SVr
                     Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tp2(dt.Rows(j).Item("Amount"))
                     Prt_Vr_DGV_2.Rows(j).Cells(6).Value = dt.Rows(j).Item("duPriceName").ToString
                     Prt_Vr_DGV_2.Rows(j).Cells(7).Value = dt.Rows(j).Item("foc").ToString
-
+                    'DT_.Rows.Add(New Object() {dt.Rows(j).Item("Row").ToString, dt.Rows(j).Item("Description").ToString & dt.Rows(j).Item("foc").ToString,
+                    '    dt.Rows(j).Item("Qty").ToString, (dt.Rows(j).Item("Price").ToString), (dt.Rows(j).Item("Amount").ToString), (dt.Rows(j).Item("Discount").ToString), dt.Rows(j).Item("duPriceName").ToString,
+                    '    dt.Rows(j).Item("foc").ToString})
                     Dgv_All.Rows.Add()
                     Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
                     Dgv_All.Rows(j).Cells(0).Value = dt.Rows(j).Item("Row").ToString
@@ -804,7 +818,7 @@ Public Class UC_SVr
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvVr.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 10)
+                        MenuStrip1.Location = New Point(e.X, e.Y - 80)
                         MenuStrip1.Show()
                     End If
                 End If
@@ -814,7 +828,7 @@ Public Class UC_SVr
 
         End Try
     End Sub
-    Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.Click
+    Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.MouseLeave
         MenuStrip2.Hide()
     End Sub
     Private Sub MenuStrip2_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip2.Paint

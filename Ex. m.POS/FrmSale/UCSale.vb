@@ -269,9 +269,12 @@ Public Class UCSale
           New DataColumn("BrdnName", GetType(String)),
           New DataColumn("isConsign", GetType(Integer)),
           New DataColumn("TaxRate", GetType(Double)),
-             New DataColumn("isFOC", GetType(Integer))
+             New DataColumn("isFOC", GetType(Integer)),
+              New DataColumn("LinkItem", GetType(String)),
+               New DataColumn("LinkQty", GetType(String))
         })
         End If
+        'LinkItem
         dt_Src.Rows.Clear()
 
         If dt_TSUPrice.Columns.Count = 0 Then
@@ -327,7 +330,7 @@ Public Class UCSale
         FrmDeliSale.cboDeli.DataSource = bTable
         FrmDeliSale.cboDeli.DisplayMember = "DName"
         'End If
-
+        txtBarCode.Focus()
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -351,6 +354,7 @@ Public Class UCSale
         AddHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
         AddHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
         AddHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
+        AddHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
     End Sub
     Public Sub CtrlRemove()
         AddCtrlStd = False
@@ -359,6 +363,7 @@ Public Class UCSale
         RemoveHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
         RemoveHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
         RemoveHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
+        RemoveHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
         Cbo_SType.Controls.Clear()
         tx_Total.Controls.Clear()
         tx_ExpDate.Controls.Clear()
@@ -370,6 +375,7 @@ Public Class UCSale
         lbl_UShow.Controls.Clear()
         lbl_SaleInfo.Controls.Clear()
     End Sub
+
     Private Sub UCSale_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(SaleDgv)
         DgvDesign(DgvUpper)
@@ -386,7 +392,7 @@ Public Class UCSale
             If d2 = 6 Then
                 Dim Dr() As DataRow
                 If SDgv.CurrentRow.Cells(1).Value.ToString <> "" Then
-                    Dr = dt_Src.Select("Bcode = '" & SDgv.CurrentRow.Cells(1).Value.ToString & "'")
+                    Dr = dt_Src.Select("Bcode = '" & SDgv.CurrentRow.Cells(1).Value.ToString & "' and dQty = '" + SDgv.CurrentRow.Cells(3).Value.ToString + "'")
                     For i As Integer = 0 To Dr.Length - 1
                         If Dr(i).Item("Bcode") = SDgv.CurrentRow.Cells(1).Value.ToString Then
                             dt_Src.Rows.Remove(Dr(i))
@@ -394,7 +400,7 @@ Public Class UCSale
                         End If
                     Next
                 Else
-                    Dr = dt_Src.Select("StockName = '" & SDgv.CurrentRow.Cells(2).Value.ToString & "'")
+                    Dr = dt_Src.Select("StockName = '" & SDgv.CurrentRow.Cells(2).Value.ToString & "' and dQty = '" + SDgv.CurrentRow.Cells(3).Value.ToString + "'")
                     For i As Integer = 0 To Dr.Length - 1
                         If Dr(i).Item("StockName") = SDgv.CurrentRow.Cells(2).Value.ToString Then
                             dt_Src.Rows.Remove(Dr(i))
@@ -544,24 +550,7 @@ Public Class UCSale
                     '  Dim ch_ As Double = ChangeNumber(tx_Total.Text)
                     SaveToPurchase(True, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
                 End If
-            'Case Keys.F3 And Keys.Control
-            '    If Intr_Condi = True Then
-            '        With FrmSerchStockItem
-            '            .lblAll.Visible = True
-            '            .lblF1.Visible = True
-            '        End With
-            '    Else
-            '        With FrmSerchStockItem
-            '            .lblAll.Visible = False
-            '            .lblF1.Visible = False
-            '        End With
-            '    End If
 
-            '    With FrmSerchStockItem
-            '        .StName = LoginStore
-            '        .ShowDialog()
-            '        txtBarCode.Text = .SelectBCode
-            '    End With
             Case Keys.F3
                 If dt_Src.Rows.Count = 0 Then
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
@@ -1495,29 +1484,71 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         End Try
     End Sub
     Private Sub AddToVrDGV()
+        'Dim DT_ As DataTable = New DataTable()
+        'DT_.Columns.AddRange(New DataColumn() {
+        '  New DataColumn("a1", GetType(String)),
+        '  New DataColumn("a2", GetType(String)),
+        '  New DataColumn("a3", GetType(String)),
+        '   New DataColumn("a4", GetType(String)),
+        '  New DataColumn("a5", GetType(String)),
+        '     New DataColumn("a6", GetType(String)),
+        '                  New DataColumn("a7", GetType(String)),
+        '                               New DataColumn("a8", GetType(String))
+        '   })
+        'DT_.Rows.Clear()
         Prt_Vr_DGV_2.Rows.Clear()
+        Dim num As Integer = 0
         For j As Integer = 0 To dt_Src.Rows.Count - 1
             With SDgv.Rows(j)
-                Prt_Vr_DGV_2.Rows.Add()
-                Prt_Vr_DGV_2.Rows(j).Cells(0).Value = j + 1
-                Dim imei_ As String = ""
-                '          New DataColumn("ExpDate", GetType(String)),
-                If (is_ImeiUsed = True And dt_Src.Rows(j).Item("ExpDate").ToString <> "") Then imei_ = " @(" & dt_Src.Rows(j).Item("ExpDate").ToString & ")"
-                Dim foc As String = ""
-                If dt_Src.Rows(j).Item("isFOC") = 1 Then foc = " #(FOC)"
-                Prt_Vr_DGV_2.Rows(j).Cells(1).Value = dt_Src.Rows(j).Item("StockName").ToString & imei_ & foc
-                Prt_Vr_DGV_2.Rows(j).Cells(2).Value = dt_Src.Rows(j).Item("dQty")
-                Prt_Vr_DGV_2.Rows(j).Cells(3).Value = Tp(dt_Src.Rows(j).Item("DpyPrice"))
-                Dim DRate As Double = 0
-                If dt_Src.Rows(j).Item("isFOC") = 0 Then DRate = ((dt_Src.Rows(j).Item("DpyPrice") * ChangeNumber(dt_Src.Rows(j).Item("Discount").ToString)) / 100)
-                If DoDisEnter = True Then
-                    Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tp(dt_Src.Rows(j).Item("DpyPrice") * dt_Src.Rows(j).Item("sQty"))
+                If dt_Src.Rows(j).Item("Catg").ToString = "§Special" Then
+                    Dim Itm() As String = dt_Src.Rows(j).Item("LinkItem").ToString.Split("§")
+                    Dim Qty_() As String = dt_Src.Rows(j).Item("LinkQty").ToString.Split("§")
+                    If Itm.Count > 0 Then
+                        For g As Integer = 0 To Itm.Count - 2
+                            If Itm(g).ToString <> "" Then
+                                Prt_Vr_DGV_2.Rows.Add()
+                                Prt_Vr_DGV_2.Rows(num).Cells(0).Value = num + 1
+                                Prt_Vr_DGV_2.Rows(num).Cells(1).Value = Itm(g).ToString
+                                Prt_Vr_DGV_2.Rows(num).Cells(2).Value = Qty_(g).ToString
+                                Prt_Vr_DGV_2.Rows(num).Cells(3).Value = ""
+                                Prt_Vr_DGV_2.Rows(num).Cells(4).Value = "0"
+                                Prt_Vr_DGV_2.Rows(num).Cells(5).Value = "0"
+                                Prt_Vr_DGV_2.Rows(num).Cells(6).Value = ""
+                                Prt_Vr_DGV_2.Rows(num).Cells(7).Value = ""
+
+                                '       DT_.Rows.Add(New Object() {num + 1, Itm(g).ToString,
+                                'Qty_(g).ToString, "", "0", "0", "", ""})
+                                num += 1
+                            End If
+                        Next
+                    End If
                 Else
-                    Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tp(dt_Src.Rows(j).Item("Total") - (DRate * dt_Src.Rows(j).Item("sQty")))
+                    Prt_Vr_DGV_2.Rows.Add()
+                    Prt_Vr_DGV_2.Rows(num).Cells(0).Value = num + 1
+                    Dim imei_ As String = ""
+                    If (is_ImeiUsed = True And dt_Src.Rows(j).Item("ExpDate").ToString <> "") Then imei_ = " @(" & dt_Src.Rows(j).Item("ExpDate").ToString & ")"
+                    Dim foc As String = ""
+                    If dt_Src.Rows(j).Item("isFOC") = 1 Then foc = " #(FOC)"
+                    Prt_Vr_DGV_2.Rows(num).Cells(1).Value = dt_Src.Rows(j).Item("StockName").ToString & imei_ & foc
+                    Prt_Vr_DGV_2.Rows(num).Cells(2).Value = dt_Src.Rows(j).Item("dQty")
+                    Prt_Vr_DGV_2.Rows(num).Cells(3).Value = Tp(dt_Src.Rows(j).Item("DpyPrice"))
+                    Dim DRate As Double = 0
+                    If dt_Src.Rows(j).Item("isFOC") = 0 Then DRate = ((dt_Src.Rows(j).Item("DpyPrice") * ChangeNumber(dt_Src.Rows(j).Item("Discount").ToString)) / 100)
+                    If DoDisEnter = True Then
+                        Prt_Vr_DGV_2.Rows(num).Cells(4).Value = Tp(dt_Src.Rows(j).Item("DpyPrice") * dt_Src.Rows(j).Item("sQty"))
+                    Else
+                        Prt_Vr_DGV_2.Rows(num).Cells(4).Value = Tp(dt_Src.Rows(j).Item("Total") - (DRate * dt_Src.Rows(j).Item("sQty")))
+                    End If
+                    Prt_Vr_DGV_2.Rows(num).Cells(5).Value = Tp(DRate * dt_Src.Rows(j).Item("DpyPrice"))
+                    Prt_Vr_DGV_2.Rows(num).Cells(6).Value = dt_Src.Rows(j).Item("duPriceName")
+                    Prt_Vr_DGV_2.Rows(num).Cells(7).Value = foc
+                    'DT_.Rows.Add(New Object() {num + 1, dt_Src.Rows(j).Item("StockName").ToString & imei_ & foc,
+                    '      dt_Src.Rows(j).Item("dQty"), Tp(dt_Src.Rows(j).Item("DpyPrice")), Tp(dt_Src.Rows(j).Item("DpyPrice") * dt_Src.Rows(j).Item("sQty")), Tp(DRate * dt_Src.Rows(j).Item("DpyPrice")), dt_Src.Rows(j).Item("duPriceName"),
+                    '  foc})
+
+                    num += 1
                 End If
-                Prt_Vr_DGV_2.Rows(j).Cells(5).Value = Tp(DRate * dt_Src.Rows(j).Item("DpyPrice"))
-                Prt_Vr_DGV_2.Rows(j).Cells(6).Value = dt_Src.Rows(j).Item("duPriceName")
-                Prt_Vr_DGV_2.Rows(j).Cells(7).Value = foc
+
             End With
         Next
     End Sub
@@ -1744,7 +1775,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Dim jsonObject As New JObject()
         For Each row As DataRow In dt_Src.Rows
             Dim map As New Dictionary(Of String, String)()
-            map("LoginDate") = LoginDate
+            'map("LoginDate") = LoginDate
             map("VID") = VID
             map("StockName") = row("StockName").ToString()
 
@@ -1779,6 +1810,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             map("isConsign") = row("isConsign").ToString()
             map("TaxRate") = row("TaxRate").ToString()
             map("isFOC") = row("isFOC").ToString()
+
+                 map("LinkItem") = row("LinkItem").ToString()
+                 map("LinkQty") = row("LinkQty").ToString()
             orderList.Add(map)
         Next
         jsonObject("address1") = JArray.FromObject(orderList)
@@ -2152,12 +2186,10 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                                              .Item("Services").ToString, .Item("CrStd"), .Item("UName").ToString, .Item("sUName").ToString,
                                             .Item("pQty"), .Item("sQty"), .Item("oPrice"), .Item("SaveSuName").ToString, .Item("SaveSuQtyFList").ToString,
                                             .Item("SaveSuQty").ToString, .Item("ExpDate").ToString, .Item("ChkCgPrice"), .Item("SubCatg"), .Item("BrdnName"),
-                                            .Item("isConsign"), .Item("TaxRate"), .Item("isFOC")}) 'ChkCgPrice
+                                            .Item("isConsign"), .Item("TaxRate"), .Item("isFOC"), .Item("LinkItem"), .Item("LinkQty")}) 'ChkCgPrice
                 End With
             Next
             'TaxRate,isFOC
-
-
             Dim c_ As Integer = ChangeNumber(CAID)
             If c_ > 0 Then
                 CustID = c_
@@ -2303,6 +2335,10 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 map("SubCatg") = row("SubCatg").ToString()
                 map("BrdnName") = row("BrdnName").ToString()
                 map("CrStd") = row("CrStd").ToString()
+
+                map("LinkItem") = row("LinkItem").ToString()
+                map("LinkQty") = row("LinkQty").ToString()
+
                 If row("Services").ToString = "1" Then
                     Dim Std As String = GetID_to_String_off("SELECT SName FROM TblServices  WHERE UPPER(SName )= UPPER('" &
                                                       row("StockName").ToString & "') LIMIT 1")
@@ -2323,6 +2359,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 End If
                 orderListnew.Add(map)
             Next
+
             jsonObjectnew("rkey") = RegKey
             jsonObjectnew("SaleTime") = SaleTime
             jsonObjectnew("dueDate") = dueDate
@@ -2351,7 +2388,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             jsonObjectnew("DliAID") = DliAID
             jsonObjectnew("DMenAID") = DMenAID
             jsonObjectnew("CustID") = CustID
-
             jsonObjectnew("UsedPoint") = FrmCustPointSet.UsedPoint
             'jsonObjectnew("Sale_Tax_Amt") = Sale_Tax_ 'Tax ခ ကျသင့်ငွေ
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
@@ -2975,6 +3011,7 @@ AA:         Dim qy As String = " AID > '0'"
                     .Cells(8).Value = dt_Src.Rows(j).Item("Total") - (DRate * dt_Src.Rows(j).Item("sQty"))
                     .Cells(9).Value = dt_Src.Rows(j).Item("uFormula")
                     .Cells(10).Value = dt_Src.Rows(j).Item("sQty")
+                    .Cells(11).Value = dt_Src.Rows(j).Item("Catg")
                 End With
             Next
             GetTota()
@@ -3244,5 +3281,54 @@ AA:         Dim qy As String = " AID > '0'"
 
         txtQty.Enabled = chk_EditItem.Checked
         Cbo_SType.Enabled = chk_EditItem.Checked
+    End Sub
+    Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) ' Handles SaleDgv.CellDoubleClick
+        Try
+            Dim catg As String = SDgv.CurrentRow.Cells(11).Value.ToString
+            If catg = "§Special" Then
+                Dim Dr() As DataRow
+                If SDgv.CurrentRow.Cells(2).Value.ToString <> "" Then
+                    Dr = dt_Src.Select("Catg = '" & catg & "'")
+                    'For i As Integer = 0 To Dr.Length - 1
+                    Dim itm_ As String = Dr(0).Item("LinkItem")
+                    Dim qty_ As String = Dr(0).Item("LinkQty")
+                    getServiceItem(itm_, qty_)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Public Sub getServiceItem(ByVal itm As String, ByVal qty As String)
+        Me.Cursor = Cursors.WaitCursor
+        Try
+            Dim q_ As Integer = 0
+            Dim imei_ As String = ""
+            If itm <> "" Then
+                With FrmViewServiceItem
+                    .SaleDgv.Rows.Clear()
+                    Dim Qty_() As String = qty.Split("§")
+                    Dim IMEI() As String = itm.Split("§")
+                    If IMEI.Count > 0 Then
+                        For j As Integer = 0 To IMEI.Count - 2
+                            If IMEI(j).ToString <> "" Then
+                                .SaleDgv.Rows.Add()
+                                .SaleDgv.Rows(j).Cells(0).Value = j + 1
+                                .SaleDgv.Rows(j).Cells(1).Value = IMEI(j).ToString
+                                .SaleDgv.Rows(j).Cells(2).Value = Qty_(j).ToString
+                            End If
+                        Next
+                    End If
+                    .ShowDialog()
+                End With
+            Else
+                MsgBox("Service ပစ္စည်းမရှိပါ")
+                Exit Sub
+            End If
+
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
 End Class

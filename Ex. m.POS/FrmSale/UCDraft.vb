@@ -1,4 +1,6 @@
-﻿Imports System.Threading
+﻿Imports System.Data.SQLite
+Imports System.Net
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCDraft
@@ -33,34 +35,137 @@ Public Class UCDraft
                 Exit Sub
             End If
 
-            Dgv_Draft.DataSource = Nothing
-            With Dgv_Draft
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 9
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "VrNo"
-                    .Columns(2).DataPropertyName = "Dt"
-                    .Columns(3).DataPropertyName = "Tim"
-                    .Columns(4).DataPropertyName = "Qt"
-                    .Columns(5).DataPropertyName = "total"
-                    .Columns(6).DataPropertyName = "CName"
-                    .Columns(7).DataPropertyName = "S_AID"
-                    .Columns(8).DataPropertyName = "OdType"
-                    .Columns(7).Visible = False
-                    .Columns(8).Visible = False
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            'Dgv_Draft.DataSource = Nothing
+            'With Dgv_Draft
+            '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            '        .AutoGenerateColumns = False
+            '        .ColumnCount = 9
+            '        .Columns(0).DataPropertyName = "Row"
+            '        .Columns(1).DataPropertyName = "VrNo"
+            '        .Columns(2).DataPropertyName = "Dt"
+            '        .Columns(3).DataPropertyName = "Tim"
+            '        .Columns(4).DataPropertyName = "Qt"
+            '        .Columns(5).DataPropertyName = "total"
+            '        .Columns(6).DataPropertyName = "CName"
+            '        .Columns(7).DataPropertyName = "S_AID"
+            '        .Columns(8).DataPropertyName = "OdType"
+            '        .Columns(7).Visible = False
+            '        .Columns(8).Visible = False
+            '        .DataSource = dt
+            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
-                    Rpt_Print_Label = cboSearchType.Text
-                    Rpt_Print_Dgv = Dgv_Draft
-                End If
-            End With
+            '        Rpt_Print_Label = cboSearchType.Text
+            '        Rpt_Print_Dgv = Dgv_Draft
+            '    End If
+            'End With
+
+            Dgv_Draft.Rows.Clear()
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    Dgv_Draft.Rows.Add()
+                    With dt.Rows(j)
+                        Dgv_Draft.Rows(j).Cells(0).Value = .Item("Row").ToString
+                        Dgv_Draft.Rows(j).Cells(1).Value = .Item("VrNo").ToString
+                        Dgv_Draft.Rows(j).Cells(2).Value = .Item("dt").ToString
+                        Dgv_Draft.Rows(j).Cells(3).Value = .Item("Tim").ToString
+                        Dgv_Draft.Rows(j).Cells(4).Value = .Item("Qt").ToString
+                        Dgv_Draft.Rows(j).Cells(5).Value = .Item("total").ToString
+                        Dgv_Draft.Rows(j).Cells(6).Value = .Item("CName").ToString
+                        Dgv_Draft.Rows(j).Cells(7).Value = .Item("S_AID").ToString
+                        Dgv_Draft.Rows(j).Cells(8).Value = .Item("OdType").ToString
+
+                        If .Item("LinkItem").ToString = "" Then
+                            Dgv_Draft.Rows(j).Cells(9).Value = "None"
+                        Else
+                            Dgv_Draft.Rows(j).Cells(9).Value = "လက်ခံပစ္စည်း"
+                        End If
+
+                        Dgv_Draft.Rows(j).Cells(10).Value = .Item("LinkItem").ToString
+                        Dgv_Draft.Rows(j).Cells(11).Value = .Item("LinkQty").ToString
+                    End With
+                Next
+                Rpt_Print_Label = cboSearchType.Text
+                Rpt_Print_Dgv = Dgv_Draft
+            End If
+
         Catch ex As Exception
         End Try
     End Sub
+    Private Sub Dgv_Purchase_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs)
 
+        Dim senderGrid = DirectCast(sender, DataGridView)
+        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
+        e.RowIndex >= 0 Then
+            Try
+                Dim imei_ As String = Dgv_Draft.CurrentRow.Cells(9).Value.ToString
+                Dim v_ As String = Dgv_Draft.CurrentRow.Cells(1).Value.ToString
+                Dim cName_ As String = Dgv_Draft.CurrentRow.Cells(6).Value.ToString
+                Dim cAID_ As String = Dgv_Draft.CurrentRow.Cells(7).Value.ToString
+                Dim i_ As String = Dgv_Draft.CurrentRow.Cells(10).Value.ToString
+                Dim q_ As String = Dgv_Draft.CurrentRow.Cells(11).Value.ToString
+                If e.ColumnIndex = 9 Then
+                    If imei_ = "None" And i_ = "" Then
+                        MsgBox("လက်ခံပစ္စည်းမရှိပါ။")
+                    Else
+                        getServiceItem(v_, cName_, cAID_, i_, q_)
+                    End If
+                End If
+            Catch Ex As Exception
+                MsgBox(Ex.Message)
+            End Try
+        End If
+    End Sub
+    Public Sub getServiceItem(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String)
+        Me.Cursor = Cursors.WaitCursor
+        Try
+            Dim q_ As Integer = 0
+            Dim imei_ As String = ""
+            If itm <> "" Then
+                With FrmAddServiceItem
+                    .DraftNo = DrfNo
+                    .btnStore.Enabled = False
+                    .txtCName.Text = N_
+                    .CAID = ChangeNumber(id_)
+                    LoadCustomer(id_)
+                    .SaleDgv.Rows.Clear()
+                    Dim Qty_() As String = qty.Split("§")
+                    Dim IMEI() As String = itm.Split("§")
+                    If IMEI.Count > 0 Then
+                        For j As Integer = 0 To IMEI.Count - 2
+                            If IMEI(j).ToString <> "" Then
+                                .SaleDgv.Rows.Add()
+                                .SaleDgv.Rows(j).Cells(0).Value = j + 1
+                                .SaleDgv.Rows(j).Cells(1).Value = IMEI(j).ToString
+                                .SaleDgv.Rows(j).Cells(2).Value = Qty_(j).ToString
+                            End If
+                        Next
+                    End If
+                    .ShowDialog()
+                End With
+            Else
+                MsgBox("Service ပစ္စည်းမရှိပါ")
+                Exit Sub
+            End If
+
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+    Private Sub LoadCustomer(ByVal id_ As String)
+        Dim dt As DataTable
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select  AID,CName,PhNo,Address,Town From TblCProfile Where AID = '" & id_ & "' LIMIT 1", con_off)
+        da.Fill(ds, "A")
+        dt = ds.Tables("A")
+        If ds.Tables("A").Rows().Count > 0 Then
+            FrmAddServiceItem.CPh = ds.Tables("A").Rows(0).Item("PhNo").ToString
+            FrmAddServiceItem.CAddress = ds.Tables("A").Rows(0).Item("Address").ToString
+        End If
+    End Sub
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
@@ -161,6 +266,7 @@ Public Class UCDraft
         Dgv_Item = Me.DGVStock
 
         AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
+        AddHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
     End Sub
     Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
         If AddCtrlStd = False Then
@@ -180,7 +286,7 @@ Public Class UCDraft
     Public Sub CtrlRemove()
         AddCtrlStd = False
         RemoveHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
-        'RemoveHandler Dgv_All.CellContentClick, AddressOf Dgv_All_CellContentClick
+        RemoveHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
         Dgv_Draft.Controls.Clear()
         Dgv_All.Controls.Clear()
         Dgv_Item.Controls.Clear()
@@ -355,15 +461,6 @@ Public Class UCDraft
         End Select
     End Sub
 
-    'Dim S_SName As String = "StockName,Catg,UName,"
-    'Dim Sq As String = "SELECT " + S_SName + "ROW_NUMBER() OVER(ORDER BY S.BCode ASC) AS Row,"
-    'Sq = Sq + "sQty,BCode FROM TblSSaveDraft As S Where rKey = '" + RegKey + "' and Store = N'" + LoginStore +
-    '"' and OdType = '" + val + "'"
-    'Dim da As SqlDataAdapter
-    'Dim ds As New DataSet
-    'da = New SqlDataAdapter(Sq, conn)
-    'da.Fill(ds, "E")
-    'dt = ds.Tables("E")
     Public Sub CallDraftByItem(ByVal val As String)
         Try
             'Dim dt As DataTable

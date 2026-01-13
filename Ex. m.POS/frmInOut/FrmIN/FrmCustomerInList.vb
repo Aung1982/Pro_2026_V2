@@ -78,6 +78,11 @@ Public Class FrmCustomerInList
 
                 FrmCustomerOut.CName = txtSCName.Text
                 FrmCustomerOut.CAID = cAID
+
+                FrmAddServiceItem.CName = txtSCName.Text
+                FrmAddServiceItem.CAID = cAID
+                FrmAddServiceItem.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
+                FrmAddServiceItem.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString
                 Me.Close()
             End If
 
@@ -103,6 +108,11 @@ Public Class FrmCustomerInList
 
                         FrmCustomerOut.CName = txtSCName.Text
                         FrmCustomerOut.CAID = cAID
+
+                        FrmAddServiceItem.CName = txtSCName.Text
+                        FrmAddServiceItem.CAID = cAID
+                        FrmAddServiceItem.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
+                        FrmAddServiceItem.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -135,6 +145,11 @@ Public Class FrmCustomerInList
 
                     FrmCustomerOut.CName = txtSCName.Text
                     FrmCustomerOut.CAID = cAID
+
+                    FrmAddServiceItem.CName = txtSCName.Text
+                    FrmAddServiceItem.CAID = cAID
+                    FrmAddServiceItem.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
+                    FrmAddServiceItem.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString
                     Me.Close()
                 End If
         End Select

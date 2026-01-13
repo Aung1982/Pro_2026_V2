@@ -15,18 +15,7 @@ Public Class FrmSsOption
             Me.Close()
         End If
     End Sub
-    'Private Sub btnOrder_Click(sender As Object, e As EventArgs)
-    '    Dim PrtLabel As String = ""
-    '    Select Case Do_Dgv
-    '        Case "All"
-    '            PrtLabel = "ခဏသိမ်းစာရင်း"
-    '            exam_DGV_1(UCDraft.Dgv_Draft)
-    '        Case "Details"
-    '            PrtLabel = "ခဏသိမ်းအသေးစိတ်စာရင်း"
-    '            exam_DGV_1(UCDraft.Dgv_All)
-    '    End Select
-    '    printbonus_1(PrtLabel & ", Date: " & LoginDate)
-    'End Sub
+
     Public Sub printbonus_1(ByVal Title_ As String)
         GridPrinter = Nothing
         If GridPrinter Is Nothing Then
@@ -214,26 +203,27 @@ Public Class FrmSsOption
     Private Sub FrmSsOption_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim def As Integer = 0 '-44
         If is_Delivery Then
-            '394, 744
-            Me.Height = 744
-            btnDeli.Visible = True
+            'Me.Height = 744
+            'btnDeli.Visible = True
+            btnDeli.Enabled = True
         Else
-            Me.Height = 700
-            btnDeli.Visible = False
-            def = 44
+            'Me.Height = 700
+            'btnDeli.Visible = False
+            'def = 44
+            btnDeli.Enabled = False
         End If
-        btnCrdSale.Location = New Point(1, 220 - def)
-        btnDraft.Location = New Point(1, 264 - def)
-        btnOrder.Location = New Point(1, 308 - def)
-        btnDiscount.Location = New Point(1, 352 - def)
-        btnBank.Location = New Point(1, 396 - def)
-        btnFind.Location = New Point(1, 440 - def)
-        btnTras.Location = New Point(1, 484 - def)
-        btnUsed.Location = New Point(1, 528 - def)
-        btnDmg.Location = New Point(1, 572 - def)
-        btnConv.Location = New Point(1, 616 - def)
-        btnPrint.Location = New Point(1, 660 - def)
-        btnClose.Location = New Point(1, 704 - def)
+        'btnCrdSale.Location = New Point(1, 220 - def)
+        'btnDraft.Location = New Point(1, 264 - def)
+        'btnOrder.Location = New Point(1, 308 - def)
+        'btnDiscount.Location = New Point(1, 352 - def)
+        'btnBank.Location = New Point(1, 396 - def)
+        'btnFind.Location = New Point(1, 440 - def)
+        'btnTras.Location = New Point(1, 484 - def)
+        'btnUsed.Location = New Point(1, 528 - def)
+        'btnDmg.Location = New Point(1, 572 - def)
+        'btnConv.Location = New Point(1, 616 - def)
+        'btnPrint.Location = New Point(1, 660 - def)
+        'btnClose.Location = New Point(1, 704 - def)
         btnClose.Focus()
     End Sub
 
@@ -400,5 +390,17 @@ Public Class FrmSsOption
         If e.KeyCode = Keys.Escape Then
             Me.Close()
         End If
+    End Sub
+
+    Private Sub Button2_Click_1(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        FrmAddServiceItem.btnStore.Enabled = True
+        FrmAddServiceItem.DraftNo = ""
+        FrmAddServiceItem.txtCName.Text = ""
+        FrmAddServiceItem.CAID = 0
+        FrmAddServiceItem.CPh = ""
+        FrmAddServiceItem.CAddress = ""
+        FrmAddServiceItem.SaleDgv.Rows.Clear()
+        FrmAddServiceItem.ShowDialog()
     End Sub
 End Class
