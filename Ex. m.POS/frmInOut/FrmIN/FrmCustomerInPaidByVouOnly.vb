@@ -48,14 +48,14 @@ Public Class FrmCustomerInPaidByVouOnly
         loadToday()
 
         DGVVr.DataSource = Nothing
-        DGVVr.DataSource = Nothing
+        'DGVVr.DataSource = Nothing
 
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
+        'MenuStrip1.Font = Ft11
+        'MenuStrip1.ForeColor = Color.White
+        'MenuStrip1.Items.Clear()
+        'MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
+        'MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
+        'MenuStrip1.Hide()
 
         Me.Cursor = Cursors.Arrow
     End Sub
@@ -196,8 +196,10 @@ Public Class FrmCustomerInPaidByVouOnly
             Dim BAmt As Double = CAmt - PAmt
             If BAmt > 0 Then
                 With FrmCEditByVr
-                    .Text = "ပြင်ရန် " & FrmCustomerIn.Text
-                    If Deli <> "" Then .Text = "ပြင်ရန် " & FrmCustomerIn.Text & " (" & Deli & ")"
+                    '.Text = "ပြင်ရန် " & FrmCustomerIn.Text
+                    'If Deli <> "" Then .Text = "ပြင်ရန် " & FrmCustomerIn.Text & " (" & Deli & ")"
+                    .Text = "ပြင်ရန် " & Me.Text
+                    If Deli <> "" Then .Text = "ပြင်ရန် " & Me.Text & " (" & Deli & ")"
                     .txtTotal.Text = CAmt
                     .txtPaidAmt.Text = PAmt
                     .txtOrgPaidAmt.Text = PAmt
@@ -356,8 +358,6 @@ Public Class FrmCustomerInPaidByVouOnly
         End If
     End Sub
     Private Sub cboName_TextChanged()
-        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/cboName_TextChanged/" & DbName & "/" & RegKey & "/" & CAID & "/" & Me.Text.Replace("/", "^"))
-        'New
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("CAID") = CAID.ToString()
@@ -437,11 +437,21 @@ Public Class FrmCustomerInPaidByVouOnly
                     .Columns(3).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(InAmt)", "")
-                    Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "")
-                    R("Name_") = "Total"
-                    R("InAmt") = r1
-                    R("InAmt_b") = r2
-                    dt.Rows.Add(R)
+                    Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "") 'OutAmt,OutAmt_b
+
+                    Dim rR1 As Double = dt.Compute("SUM(OutAmt)", "")
+                    Dim rR2 As Double = dt.Compute("SUM(OutAmt_b)", "")
+                    R("Name_") = "ပြင်ဆင်ခြင်းသို့ ပြန်အမ်း"
+                    R("InAmt") = rR1
+                    R("InAmt_b") = rR2
+
+                    Dim Rw As DataRow = dt.NewRow
+                    Rw("Name_") = "Total"
+                    Rw("InAmt") = r1 - rR1
+                    Rw("InAmt_b") = r2 - rR2
+
+                    If rR1 > 0 Or rR2 > 0 Then dt.Rows.Add(R)
+                    dt.Rows.Add(Rw)
                     .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True

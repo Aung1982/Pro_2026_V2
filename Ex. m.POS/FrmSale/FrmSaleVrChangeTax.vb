@@ -46,60 +46,58 @@
         txtTotal.Text = Tp(UCSale.Sale_NetTotal_)
         txtChange.Text = "0"
         If is_TaxInclude And get_TaxPer > 0 Then
-            'Me.Width = 504
-            Me.Height = 484
-
+            'Me.Height = 484
             lblTax.Text = "Tax (" & get_TaxPer & ") %"
-            lblTax.Visible = True
-            txtTax.Visible = True
-            pnlTax.Visible = True
+            lblTax.Enabled = Text
+            txtTax.Enabled = True
+            'pnlTax.Visible = True
 
             lblTotal.Location = New Point(6, 148)
             txtTotal.Location = New Point(188, 138)
-            pnlTotal.Location = New Point(0, 197)
+            'pnlTotal.Location = New Point(0, 197)
 
             lblCash.Location = New Point(6, 212)
             txtCash.Location = New Point(188, 202)
-            pnlCash.Location = New Point(0, 262)
+            'pnlCash.Location = New Point(0, 262)
 
             lblChange.Location = New Point(6, 278)
             txtChange.Location = New Point(188, 268)
-            pnlChange.Location = New Point(0, 330)
+            'pnlChange.Location = New Point(0, 330)
 
-            btnOk.Location = New Point(2, 334)
-            pnlOk.Location = New Point(0, 408)
+            'btnOk.Location = New Point(2, 334)
+            'pnlOk.Location = New Point(0, 408)
 
-            btnCancel.Location = New Point(2, 419)
-            pnlCancel.Location = New Point(2, 482)
+            'btnCancel.Location = New Point(2, 419)
+            'pnlCancel.Location = New Point(2, 482)
         Else
-            lblTax.Visible = False
-            txtTax.Visible = False
-            pnlTax.Visible = False
+            lblTax.Enabled = False
+            txtTax.Enabled = False
+            'pnlTax.Visible = False
 
             'Me.Width = 504
-            Me.Height = 429
+            'Me.Height = 429
 
             lblTotal.Location = New Point(6, 84)
             txtTotal.Location = New Point(188, 74)
-            pnlTotal.Location = New Point(0, 137)
+            'pnlTotal.Location = New Point(0, 137)
 
             lblCash.Location = New Point(6, 155)
             txtCash.Location = New Point(188, 145)
-            pnlCash.Location = New Point(0, 207)
+            'pnlCash.Location = New Point(0, 207)
 
             lblChange.Location = New Point(6, 226)
             txtChange.Location = New Point(188, 216)
-            pnlChange.Location = New Point(0, 275)
+            'pnlChange.Location = New Point(0, 275)
 
-            btnOk.Location = New Point(2, 281)
-            pnlOk.Location = New Point(0, 353)
+            'btnOk.Location = New Point(2, 281)
+            'pnlOk.Location = New Point(0, 353)
 
-            btnCancel.Location = New Point(2, 356)
-            pnlCancel.Location = New Point(0, 427)
+            'btnCancel.Location = New Point(2, 356)
+            'pnlCancel.Location = New Point(0, 427)
         End If
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnOk.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim Cash As Double = ChangeNumber(txtCash.Text)
         Dim Total As Double = ChangeNumber(txtTotal.Text)
         If Cash >= Total Then
@@ -140,9 +138,11 @@
         End If
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         SaleDone = False
         Me.Close()
     End Sub
+
+
 End Class
 

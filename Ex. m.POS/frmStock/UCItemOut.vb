@@ -27,12 +27,8 @@ Public Class UCItemOut
         'LoadCatg()
         InClr()
         imgItem.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-        'btnOption.Visible = False
-        'If pr_EditQtyIn = 1 Then
-        '    imgQty.BackgroundImage = img_Sale
-        'ElseIf pr_Edit = 1 Then
-        '    imgItem.BackgroundImage = img_Sale
-        'End If
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = True
     End Sub
 
     Private Sub lblCust_Click(sender As Object, e As EventArgs) Handles lblItem.Click
@@ -84,7 +80,4 @@ Public Class UCItemOut
         UC_StockBalance.LoadIni()
     End Sub
 
-    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-        FrmRptOption.ShowDialog()
-    End Sub
 End Class

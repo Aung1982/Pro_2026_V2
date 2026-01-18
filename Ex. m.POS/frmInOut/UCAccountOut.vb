@@ -24,6 +24,9 @@ Public Class UCAccountOut
         imgFix.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
         btnCredit.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
         btnCA.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = True
     End Sub
 
     Private Function ChkData_Sale() As Boolean
@@ -55,7 +58,7 @@ Public Class UCAccountOut
         End If
     End Function
 
-    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+    Private Sub btnOption_Click(sender As Object, e As EventArgs)
         'If Sl_Type = "Draft" Then
         '    FrmDraftOption.ShowDialog()
         'Else

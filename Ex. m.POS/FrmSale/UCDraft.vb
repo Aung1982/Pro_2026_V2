@@ -303,8 +303,9 @@ Public Class UCDraft
             UC_Sale.CallSaveDraft(VNo_, OdType, CAID_)
             UCSaleOut.U.InClr()
             UCSaleOut.U.LoadIni()
-            UCSaleOut.U.btnOption.Visible = True
-            UCSaleOut.Sl_Type = "Sale"
+
+            FrmDeshboard.Option_Select = "Sale"
+            FrmDeshboard.btnOption.Visible = True
         Else
             MsgBox("Not aviliable!")
         End If

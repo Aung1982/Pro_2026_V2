@@ -12,6 +12,8 @@ Public Class UCShopOut
     End Sub
 
     Public Sub Ini()
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = False
         lblInfo.Visible = True
         lblInfo.Text = Ho_Information
     End Sub

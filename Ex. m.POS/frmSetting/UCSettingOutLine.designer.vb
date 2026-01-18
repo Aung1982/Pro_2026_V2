@@ -42,7 +42,7 @@ Partial Class UCSettingOutLine
         Me.lblShopDetails.AutoSize = True
         Me.lblShopDetails.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblShopDetails.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblShopDetails.ForeColor = System.Drawing.Color.White
+        Me.lblShopDetails.ForeColor = System.Drawing.Color.Black
         Me.lblShopDetails.Location = New System.Drawing.Point(856, 14)
         Me.lblShopDetails.Name = "lblShopDetails"
         Me.lblShopDetails.Size = New System.Drawing.Size(99, 26)
@@ -55,7 +55,7 @@ Partial Class UCSettingOutLine
         Me.lblPermission.AutoSize = True
         Me.lblPermission.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPermission.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPermission.ForeColor = System.Drawing.Color.White
+        Me.lblPermission.ForeColor = System.Drawing.Color.Black
         Me.lblPermission.Location = New System.Drawing.Point(971, 14)
         Me.lblPermission.Name = "lblPermission"
         Me.lblPermission.Size = New System.Drawing.Size(73, 26)
@@ -68,7 +68,7 @@ Partial Class UCSettingOutLine
         Me.lblRcd.AutoSize = True
         Me.lblRcd.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblRcd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRcd.ForeColor = System.Drawing.Color.White
+        Me.lblRcd.ForeColor = System.Drawing.Color.Black
         Me.lblRcd.Location = New System.Drawing.Point(1095, 14)
         Me.lblRcd.Name = "lblRcd"
         Me.lblRcd.Size = New System.Drawing.Size(35, 26)
@@ -81,7 +81,7 @@ Partial Class UCSettingOutLine
         Me.lblPrtVr.AutoSize = True
         Me.lblPrtVr.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPrtVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPrtVr.ForeColor = System.Drawing.Color.White
+        Me.lblPrtVr.ForeColor = System.Drawing.Color.Black
         Me.lblPrtVr.Location = New System.Drawing.Point(1186, 14)
         Me.lblPrtVr.Name = "lblPrtVr"
         Me.lblPrtVr.Size = New System.Drawing.Size(55, 26)
@@ -136,7 +136,7 @@ Partial Class UCSettingOutLine
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.imgShop)
         Me.Controls.Add(Me.imgPermission)
         Me.Controls.Add(Me.imgRcd)

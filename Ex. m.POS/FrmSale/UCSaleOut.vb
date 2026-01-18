@@ -7,8 +7,7 @@ Public Class UCSaleOut
     Dim UC_SaleDraft As UCDraft = New UCDraft
     Dim UC_Reprint As UC_SVr = New UC_SVr
     Private _toolTip As New ToolTip()
-    Public Shared Sl_Type As String
-    'Public Shared Do_Dgv As String
+    'Public Shared Sl_Type As String
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -47,19 +46,15 @@ Public Class UCSaleOut
                 PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
             End If
         End If
-        'cboToStore.DataSource = Store_TableForTransfer
-        'cboToStore.DisplayMember = "Store"
 
         imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         'lblSale.ForeColor = Sl_Clr
 
-        'If St_BankCash = 1 Then
-        '    chkBankSale.Visible = True
-        '    SetBank = chkBankSale.Checked
-        'Else
-        '    chkBankSale.Visible = False
-        '    SetBank = False
-        'End If
+        If Selected_SalePerson = "" Then
+            lblSalerName.Text = ""
+        Else
+            lblSalerName.Text = Selected_SalePerson
+        End If
     End Sub
     Private Sub btnsale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         If Intr_Condi = True Then
@@ -70,7 +65,8 @@ Public Class UCSaleOut
         End If
         If ChkData_Sale() = False Then Exit Sub
         InClr()
-        Sl_Type = "Sale"
+        FrmDeshboard.Option_Select = "Sale"
+        FrmDeshboard.btnOption.Visible = True
         FrmDeshboard.UCFormPanel(UC_Sale, FrmDeshboard.Panel_Main)
         UC_Sale.LoadSaleSetting()
         imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
@@ -112,11 +108,12 @@ Public Class UCSaleOut
         End If
         If ChkData_Sale() = False Then Exit Sub
         InClr()
-        Sl_Type = "Draft"
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = True
         FrmDeshboard.UCFormPanel(UC_SaleDraft, FrmDeshboard.Panel_Main)
         UC_SaleDraft.LoadIni()
         imgDraft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-        btnOption.Visible = True
+
         '##############
 
     End Sub
@@ -135,17 +132,32 @@ Public Class UCSaleOut
         If ChkData_Sale() = False Then Exit Sub
         InClr()
         FrmDeshboard.UCFormPanel(UC_Reprint, FrmDeshboard.Panel_Main)
-        Sl_Type = "Voucher"
+        FrmDeshboard.Option_Select = ""
+        FrmDeshboard.btnOption.Visible = False
+        'Sl_Type = "Voucher"
         UC_Reprint.LoadIni()
         imgVr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
-    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-        If Sl_Type = "Sale" Then
-            FrmSsOption.ShowDialog()
+    Private Sub btnOption_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub btnOption_Click_1(sender As Object, e As EventArgs) Handles btnOption.Click
+        FrmSelectSalePerson.ShowDialog()
+        If Selected_SalePerson = "" Then
+            lblSalerName.Text = ""
         Else
-            FrmRptOption.ShowDialog()
+            lblSalerName.Text = Selected_SalePerson
         End If
     End Sub
+
+    'Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+    '    If Sl_Type = "Sale" Then
+    '        FrmSsOption.ShowDialog()
+    '    Else
+    '        FrmRptOption.ShowDialog()
+    '    End If
+    'End Sub
 
 End Class

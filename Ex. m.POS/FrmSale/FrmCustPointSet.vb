@@ -18,4 +18,8 @@
     Private Sub txtUsedPoint_TextChanged(sender As Object, e As EventArgs) Handles txtUsedPoint.TextChanged
         txtRemain.Text = Tp((UCSale.Sale_NetTotal_ + PrvPoint) - ChangeNumber(txtUsedPoint.Text))
     End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
+    End Sub
 End Class

@@ -28,15 +28,16 @@ Partial Class UCSaleOut
         Me.lblSale = New System.Windows.Forms.Label()
         Me.lblVr = New System.Windows.Forms.Label()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
+        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.imgVr = New System.Windows.Forms.PictureBox()
         Me.imgDraft = New System.Windows.Forms.PictureBox()
         Me.imgSale = New System.Windows.Forms.PictureBox()
-        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.PicExLogo = New System.Windows.Forms.PictureBox()
+        Me.lblSalerName = New System.Windows.Forms.Label()
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgDraft, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgSale, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -44,7 +45,7 @@ Partial Class UCSaleOut
         '
         Me.lblExRate.AutoSize = True
         Me.lblExRate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.lblExRate.ForeColor = System.Drawing.Color.White
+        Me.lblExRate.ForeColor = System.Drawing.Color.Black
         Me.lblExRate.Location = New System.Drawing.Point(54, 17)
         Me.lblExRate.Name = "lblExRate"
         Me.lblExRate.Size = New System.Drawing.Size(73, 33)
@@ -57,7 +58,7 @@ Partial Class UCSaleOut
         Me.lblDraft.AutoSize = True
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblDraft.ForeColor = System.Drawing.Color.White
+        Me.lblDraft.ForeColor = System.Drawing.Color.Black
         Me.lblDraft.Location = New System.Drawing.Point(1084, 14)
         Me.lblDraft.Name = "lblDraft"
         Me.lblDraft.Size = New System.Drawing.Size(67, 26)
@@ -70,7 +71,7 @@ Partial Class UCSaleOut
         Me.lblSale.AutoSize = True
         Me.lblSale.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSale.ForeColor = System.Drawing.Color.White
+        Me.lblSale.ForeColor = System.Drawing.Color.Black
         Me.lblSale.Location = New System.Drawing.Point(981, 14)
         Me.lblSale.Name = "lblSale"
         Me.lblSale.Size = New System.Drawing.Size(64, 26)
@@ -83,7 +84,7 @@ Partial Class UCSaleOut
         Me.lblVr.AutoSize = True
         Me.lblVr.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblVr.ForeColor = System.Drawing.Color.White
+        Me.lblVr.ForeColor = System.Drawing.Color.Black
         Me.lblVr.Location = New System.Drawing.Point(1184, 14)
         Me.lblVr.Name = "lblVr"
         Me.lblVr.Size = New System.Drawing.Size(77, 26)
@@ -99,6 +100,18 @@ Partial Class UCSaleOut
         Me.PrintPreviewDialog1.Icon = CType(resources.GetObject("PrintPreviewDialog1.Icon"), System.Drawing.Icon)
         Me.PrintPreviewDialog1.Name = "PrintPreviewDialog1"
         Me.PrintPreviewDialog1.Visible = False
+        '
+        'btnOption
+        '
+        Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.m_customer
+        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOption.Location = New System.Drawing.Point(179, 3)
+        Me.btnOption.Name = "btnOption"
+        Me.btnOption.Size = New System.Drawing.Size(35, 35)
+        Me.btnOption.TabIndex = 3427
+        Me.btnOption.TabStop = False
         '
         'imgVr
         '
@@ -133,17 +146,6 @@ Partial Class UCSaleOut
         Me.imgSale.TabIndex = 3321
         Me.imgSale.TabStop = False
         '
-        'btnOption
-        '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(141, 9)
-        Me.btnOption.Name = "btnOption"
-        Me.btnOption.Size = New System.Drawing.Size(45, 45)
-        Me.btnOption.TabIndex = 3272
-        Me.btnOption.TabStop = False
-        '
         'PicExLogo
         '
         Me.PicExLogo.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.US
@@ -154,28 +156,41 @@ Partial Class UCSaleOut
         Me.PicExLogo.TabIndex = 3231
         Me.PicExLogo.TabStop = False
         '
+        'lblSalerName
+        '
+        Me.lblSalerName.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblSalerName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSalerName.ForeColor = System.Drawing.Color.Black
+        Me.lblSalerName.Location = New System.Drawing.Point(111, 39)
+        Me.lblSalerName.Name = "lblSalerName"
+        Me.lblSalerName.Size = New System.Drawing.Size(175, 26)
+        Me.lblSalerName.TabIndex = 3428
+        Me.lblSalerName.Text = "ဝန်ထမ်းရွေးချယ်ရန်"
+        Me.lblSalerName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
         'UCSaleOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.btnOption)
         Me.Controls.Add(Me.imgVr)
         Me.Controls.Add(Me.imgDraft)
         Me.Controls.Add(Me.imgSale)
-        Me.Controls.Add(Me.btnOption)
         Me.Controls.Add(Me.lblVr)
         Me.Controls.Add(Me.lblSale)
         Me.Controls.Add(Me.lblDraft)
         Me.Controls.Add(Me.lblExRate)
         Me.Controls.Add(Me.PicExLogo)
+        Me.Controls.Add(Me.lblSalerName)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.Name = "UCSaleOut"
         Me.Size = New System.Drawing.Size(1280, 65)
+        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgDraft, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgSale, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -187,8 +202,9 @@ Partial Class UCSaleOut
     Friend WithEvents lblSale As Label
     Friend WithEvents lblVr As Label
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
-    Friend WithEvents btnOption As PictureBox
     Friend WithEvents imgSale As PictureBox
     Friend WithEvents imgDraft As PictureBox
     Friend WithEvents imgVr As PictureBox
+    Friend WithEvents btnOption As PictureBox
+    Friend WithEvents lblSalerName As Label
 End Class

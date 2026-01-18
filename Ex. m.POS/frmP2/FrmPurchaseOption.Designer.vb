@@ -235,7 +235,7 @@ Partial Class FrmPurchaseOption
         DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle1
-        Me.DataGridView7.Location = New System.Drawing.Point(89, 239)
+        Me.DataGridView7.Location = New System.Drawing.Point(120, 422)
         Me.DataGridView7.Name = "DataGridView7"
         Me.DataGridView7.RowHeadersWidth = 51
         DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]

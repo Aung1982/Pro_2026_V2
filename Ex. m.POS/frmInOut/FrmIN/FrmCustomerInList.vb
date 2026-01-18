@@ -6,7 +6,6 @@ Imports Newtonsoft.Json.Linq
 Public Class FrmCustomerInList
     Public isDeli As Boolean
     Private Sub LoadCustomer(ByVal v1 As String)
-
         Dim sq As String = "AID,CName,PhNo,Address,Town From TblCProfile "
         If isDeli Then sq = "AID,DName as CName,PhNo,Address,Town From TblDProfile "
 

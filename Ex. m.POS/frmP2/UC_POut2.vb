@@ -6,7 +6,7 @@ Public Class UC_POut2
     Dim UCPVr As UC_PVr = New UC_PVr
     Public Shared U As UC_POut2
     Public Shared lbl_SubTotal As Label
-    Public Shared Sl_Type As String
+    'Public Shared Sl_Type As String
     Public Shared btn_Purchase, btn_Draft, img_Vr As PictureBox
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
@@ -44,7 +44,6 @@ Public Class UC_POut2
             End If
         End If
         btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-        btnOption.Visible = True
     End Sub
 
     Private Sub btnDraft_Click(sender As Object, e As EventArgs) Handles lblDraft.Click
@@ -54,9 +53,10 @@ Public Class UC_POut2
         FrmDeshboard.UCFormPanel(UC_Draft, FrmDeshboard.Panel_Main)
         UC_Draft.LoadIni()
         UC_Draft.Dgv_Draft.Visible = True
-        Sl_Type = "Draft"
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = True
+
         OthClick(False)
-        btnOption.Visible = True
     End Sub
 
 
@@ -69,8 +69,9 @@ Public Class UC_POut2
         FrmDeshboard.UCFormPanel(UC_Pr2, FrmDeshboard.Panel_Main)
         UC_Pr2.LoadIni()
         OthClick(True)
-        Sl_Type = "Purchase"
-        btnOption.Visible = True
+
+        FrmDeshboard.Option_Select = "Purchase"
+        FrmDeshboard.btnOption.Visible = True
         IniLoad()
     End Sub
     Public Sub OthClick(ByVal std As Boolean)
@@ -114,13 +115,7 @@ Public Class UC_POut2
         FrmSetExRate.ShowDialog()
         lblExRate.Text = CStr(Currency_Rate) & " Ks"
     End Sub
-    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-        If Sl_Type = "Purchase" Then
-            FrmPurchaseOption.ShowDialog()
-        Else
-            FrmRptOption.ShowDialog()
-        End If
-    End Sub
+
     Private Sub lblReprint_Click(sender As Object, e As EventArgs) Handles lblReprint.Click
         If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
@@ -130,8 +125,8 @@ Public Class UC_POut2
         InClr()
         img_Vr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         FrmDeshboard.UCFormPanel(UCPVr, FrmDeshboard.Panel_Main)
-        Sl_Type = "Voucher"
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = True
         UCPVr.LoadIni()
-        btnOption.Visible = False
     End Sub
 End Class

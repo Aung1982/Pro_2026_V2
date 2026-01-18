@@ -60,12 +60,12 @@ Public Class FrmSupplierPaidByVouOnly
         End If
 
         loadToday()
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
+        'MenuStrip1.Font = Ft11
+        'MenuStrip1.ForeColor = Color.White
+        'MenuStrip1.Items.Clear()
+        'MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
+        'MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
+        'MenuStrip1.Hide()
 
         txtClrs()
 
@@ -481,10 +481,20 @@ Public Class FrmSupplierPaidByVouOnly
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
-                    R("Name_") = "Total"
-                    R("OutAmt") = r1
-                    R("OutAmt_b") = r2
-                    dt.Rows.Add(R)
+                    ',InAmt,InAmt_b
+                    Dim rR1 As Double = dt.Compute("SUM(InAmt)", "")
+                    Dim rR2 As Double = dt.Compute("SUM(InAmt_b)", "")
+                    R("Name_") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်"
+                    R("OutAmt") = rR1
+                    R("OutAmt_b") = rR2
+
+                    Dim rw2 As DataRow = dt.NewRow
+                    rw2("Name_") = "Total"
+                    rw2("OutAmt") = r1 - rR1
+                    rw2("OutAmt_b") = r2 - rR2
+
+                    If rR1 > 0 Or rR2 > 0 Then dt.Rows.Add(R)
+                    dt.Rows.Add(rw2)
                     .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True

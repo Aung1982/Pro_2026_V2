@@ -1216,7 +1216,6 @@ Public Class UC_P2
                     Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
                     CashSave(False, "CASH", PayAmt, 0)
                 End If
-                'FrmSelectBank
             Case Keys.F7
                 If dt_Src.Rows.Count = 0 Then
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")

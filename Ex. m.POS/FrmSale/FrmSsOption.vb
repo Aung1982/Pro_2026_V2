@@ -190,11 +190,9 @@ Public Class FrmSsOption
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-        With FrmSale_Tran_Usg_Dmg
+        With Frm_Sale_In_Used_Dmg
+            .lblText.Text = "အသုံးစာရင်းသွင်းရန်"
             .Text = "အသုံးစာရင်းသွင်းရန်"
-            .cboToStore.Visible = False
-            .Label1.Visible = False
-            .ChkTrnPrice.Visible = False
             Me.Close()
             .ShowDialog()
         End With
@@ -224,7 +222,7 @@ Public Class FrmSsOption
         'btnConv.Location = New Point(1, 616 - def)
         'btnPrint.Location = New Point(1, 660 - def)
         'btnClose.Location = New Point(1, 704 - def)
-        btnClose.Focus()
+
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnDmg.Click
@@ -233,17 +231,15 @@ Public Class FrmSsOption
             Exit Sub
         End If
 
-        With FrmSale_Tran_Usg_Dmg
-            .Text = "အပျက်စာရင်းသွင်းရန် "
-            .cboToStore.Visible = False
-            .Label1.Visible = False
-            .ChkTrnPrice.Visible = False
+        With Frm_Sale_In_Used_Dmg
+            .lblText.Text = "အပျက်စာရင်းသွင်းရန်"
+            .Text = "အပျက်စာရင်းသွင်းရန်"
             Me.Close()
             .ShowDialog()
         End With
     End Sub
 
-    Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+    Private Sub btnClose_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 
@@ -386,7 +382,7 @@ Public Class FrmSsOption
 
     End Sub
 
-    Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs) Handles btnClose.KeyDown
+    Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs)
         If e.KeyCode = Keys.Escape Then
             Me.Close()
         End If
@@ -402,5 +398,9 @@ Public Class FrmSsOption
         FrmAddServiceItem.CAddress = ""
         FrmAddServiceItem.SaleDgv.Rows.Clear()
         FrmAddServiceItem.ShowDialog()
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
     End Sub
 End Class

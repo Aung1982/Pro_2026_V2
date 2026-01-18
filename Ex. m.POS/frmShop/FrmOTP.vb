@@ -271,34 +271,6 @@ Public Class FrmOTP
         End Try
     End Sub
 
-    'Private Sub VerifyLogin(ByVal Std As Integer)
-    '    Dim Db_Str As String = GetID_to_String_Login("Select Top(1) DBName From TblRegistration Where RegPhNo = '" & lblRegPhNo.Text & "' and OTP = '" & txtOTP.Text.Trim & "'")
-    '    Dim UpdSql As String = "Update TblRegistration Set OTP = '' Where RegPhNo = '" & lblRegPhNo.Text & "';"
-    '    'If type_Otp = "Demo" Then
-    '    '    OTP_AID = GetString_to_ID_Login("Select Top(1) AID From TblDemoKey Where AID = '" & Dm_AID & "' and OTP = '" & txtOTP.Text.Trim & "'")
-    '    '    UpdSql = "Update TblDemoKey Set OTP = '' Where AID = '" & Dm_AID & "';"
-    '    'End If
-    '    If Db_Str = "" Then
-    '        MsgBox("Wrong OTP Code! Try Again!")
-    '        txtOTP.Enabled = True
-    '        Exit Sub
-    '    End If
-    '    Dim CkPro As String = Db_Str.Substring(Db_Str.Length - 4, 4)
-    '    If CkPro <> "_Pro" Then
-    '        MsgBox("Excellent POS Pro version အတွက် Database မကိုက်ညီပါ, ကျေဇူးပြုပြီး Excellent နှင့်ဆက်သွယ်ပါ။")
-    '        VerifyStd = False
-    '        lblDisplay.Visible = False
-    '        Me.Close()
-    '    End If
-    '    If CreateTBL_LogIn(UpdSql) = True Then
-    '        VerifyStd = True
-    '        lblDisplay.Visible = False
-    '        Me.Close()
-    '    Else
-    '        MsgBox("Fill to connect to server!")
-    '        Exit Sub
-    '    End If
-    'End Sub
     Private Sub lblreSend_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblreSend.LinkClicked
         If lblreSend.Text = "reSend OTP" Then
             VerifyStd = False

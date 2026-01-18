@@ -1,4 +1,5 @@
-﻿Imports System.Threading
+﻿Imports System.Security.Cryptography
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 Public Class UCCashBook
     Public Shared U As UCCashBook
@@ -375,6 +376,28 @@ Public Class UCCashBook
                     .Columns(1).DataPropertyName = "Amt"
                     .Columns(2).DataPropertyName = "Amt_b"
 
+                    If cName = "CInByAmt" Then
+                        Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
+                        Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
+
+                        Dim Rw As DataRow = dt.NewRow
+                        Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
+                        Rw("Amt") = rR1
+                        Rw("Amt_b") = rR2
+                        dt.Rows.Add(Rw)
+                    End If
+
+                    If cName = "SOutByAmt" Then 'd.InAmt AS Ad1,d.InAmt_b AS Ad2
+                        Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
+                        Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
+
+                        Dim Rw As DataRow = dt.NewRow
+                        Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
+                        Rw("Amt") = rR1
+                        Rw("Amt_b") = rR2
+                        dt.Rows.Add(Rw)
+                    End If
+
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -382,7 +405,6 @@ Public Class UCCashBook
 
                 End If
             End With
-
         Catch Ex As Exception
             MsgBox(Ex.Message)
 

@@ -28,14 +28,12 @@ Partial Class UCAccountOut
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.imgFix = New System.Windows.Forms.PictureBox()
         Me.imgCashBook = New System.Windows.Forms.PictureBox()
-        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.lblCredit = New System.Windows.Forms.Label()
         Me.btnCredit = New System.Windows.Forms.PictureBox()
         Me.lblCA = New System.Windows.Forms.Label()
         Me.btnCA = New System.Windows.Forms.PictureBox()
         CType(Me.imgFix, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgCashBook, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnCredit, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnCA, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -46,7 +44,7 @@ Partial Class UCAccountOut
         Me.lblCashBook.AutoSize = True
         Me.lblCashBook.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCashBook.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCashBook.ForeColor = System.Drawing.Color.White
+        Me.lblCashBook.ForeColor = System.Drawing.Color.Black
         Me.lblCashBook.Location = New System.Drawing.Point(869, 14)
         Me.lblCashBook.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblCashBook.Name = "lblCashBook"
@@ -60,7 +58,7 @@ Partial Class UCAccountOut
         Me.lblFix.AutoSize = True
         Me.lblFix.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblFix.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblFix.ForeColor = System.Drawing.Color.White
+        Me.lblFix.ForeColor = System.Drawing.Color.Black
         Me.lblFix.Location = New System.Drawing.Point(989, 14)
         Me.lblFix.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblFix.Name = "lblFix"
@@ -102,26 +100,13 @@ Partial Class UCAccountOut
         Me.imgCashBook.TabIndex = 3332
         Me.imgCashBook.TabStop = False
         '
-        'btnOption
-        '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Enabled = False
-        Me.btnOption.Location = New System.Drawing.Point(141, 9)
-        Me.btnOption.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
-        Me.btnOption.Name = "btnOption"
-        Me.btnOption.Size = New System.Drawing.Size(45, 45)
-        Me.btnOption.TabIndex = 3331
-        Me.btnOption.TabStop = False
-        '
         'lblCredit
         '
         Me.lblCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblCredit.AutoSize = True
         Me.lblCredit.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCredit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCredit.ForeColor = System.Drawing.Color.White
+        Me.lblCredit.ForeColor = System.Drawing.Color.Black
         Me.lblCredit.Location = New System.Drawing.Point(1089, 14)
         Me.lblCredit.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblCredit.Name = "lblCredit"
@@ -147,7 +132,7 @@ Partial Class UCAccountOut
         Me.lblCA.AutoSize = True
         Me.lblCA.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCA.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCA.ForeColor = System.Drawing.Color.White
+        Me.lblCA.ForeColor = System.Drawing.Color.Black
         Me.lblCA.Location = New System.Drawing.Point(1173, 14)
         Me.lblCA.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblCA.Name = "lblCA"
@@ -172,7 +157,7 @@ Partial Class UCAccountOut
         Me.AccessibleDescription = " "
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.lblCA)
         Me.Controls.Add(Me.btnCA)
         Me.Controls.Add(Me.lblCredit)
@@ -181,14 +166,12 @@ Partial Class UCAccountOut
         Me.Controls.Add(Me.lblFix)
         Me.Controls.Add(Me.imgFix)
         Me.Controls.Add(Me.imgCashBook)
-        Me.Controls.Add(Me.btnOption)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
         Me.Name = "UCAccountOut"
         Me.Size = New System.Drawing.Size(1280, 65)
         CType(Me.imgFix, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgCashBook, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnCredit, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnCA, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
@@ -200,7 +183,6 @@ Partial Class UCAccountOut
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents imgFix As PictureBox
     Friend WithEvents imgCashBook As PictureBox
-    Friend WithEvents btnOption As PictureBox
     Friend WithEvents lblCredit As Label
     Friend WithEvents btnCredit As PictureBox
     Friend WithEvents lblCA As Label

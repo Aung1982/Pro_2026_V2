@@ -243,8 +243,8 @@ Public Class UC_PDraft
             UC_POut2.btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
             UC_POut2.U.InClr()
             UC_POut2.U.IniLoad()
-            UC_POut2.U.btnOption.Visible = True
-            UC_POut2.Sl_Type = "Purchase"
+            FrmDeshboard.Option_Select = "Purchase"
+            FrmDeshboard.btnOption.Visible = True
         Else
             MsgBox("Not aviliable!")
         End If

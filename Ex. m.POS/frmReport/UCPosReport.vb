@@ -731,6 +731,10 @@ Public Class UCPosReport
                 cboSearch.DisplayMember = "BrdnName"
                 'cboSType.Items.Clear()
                 'cboSType.Items.Add("By item")
+            Case "ဆိုင်-ဆိုင်ခွဲ သို့"
+                cboSearch.DataSource = Store_Table
+                cboSearch.DisplayMember = "Store"
+
             Case "Cash Account အလိုက်"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -847,6 +851,7 @@ Public Class UCPosReport
                 cboSearch.DataSource = ds.Tables("E")
                 cboSearch.DisplayMember = "Staff"
                 cboSearch.SelectedIndex = 0
+
         End Select
         cboSType.SelectedIndex = 0
     End Sub
@@ -1215,8 +1220,8 @@ Public Class UCPosReport
                 p_ = "@SaleType"
                 v_ = "လက်လီ"
             Case "လက်ကားစုစုပေါင်းအရောင်း"
-                p_ = "@SaleType2"
-                v_ = "လက်လီ"
+                p_ = "@SaleType"
+                v_ = "လက်ကား ၁"
             Case "FOC"
                 IniVisivle()
                 v_ = "FOC"
@@ -2657,11 +2662,10 @@ Public Class UCPosReport
             jsonObject("cboSearch") = Search
             jsonObject("cboStore") = St
             jsonObject("cboDoType") = DoType
-            jsonObject("cboRptType") = RptType
+            'jsonObject("cboRptType") = RptType
             jsonObject("d1") = d1
             jsonObject("d2") = d2
             jsonObject("t") = t
-            '  Int t = Data.GetProperty("t").GetInt32();   // U_Std (1 = Usage, 2 = Damage)
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/GetDmgOrUsaged_2", jsonToSend)
@@ -2683,7 +2687,7 @@ Public Class UCPosReport
                     .Columns(3).DataPropertyName = "StockName"
                     .Columns(4).DataPropertyName = "Catg"
                     .Columns(5).DataPropertyName = "dQty"
-                    .Columns(6).DataPropertyName = "FifoPrice"
+                    .Columns(6).DataPropertyName = "Price"
                     .Columns(7).DataPropertyName = "Total"
                     .Columns(8).DataPropertyName = "Store"
                     .Columns(9).DataPropertyName = "Remark"

@@ -5,6 +5,8 @@
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     Public Sub loadIni()
         imgShop.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = False
     End Sub
     Public Sub InClr()
         imgShop.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
@@ -29,6 +31,8 @@
 
         UC_Shop.LoadIni()
         FrmDeshboard.UCFormPanel(UC_Shop, FrmDeshboard.Panel_Main)
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = False
     End Sub
 
     Private Sub lblPermission_Click(sender As Object, e As EventArgs) Handles lblPermission.Click
@@ -40,6 +44,8 @@
         imgPermission.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         uc_uSRpER.LoadIni()
         FrmDeshboard.UCFormPanel(uc_uSRpER, FrmDeshboard.Panel_Main)
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = False
     End Sub
     Private Sub lblPrtVr_Click(sender As Object, e As EventArgs) Handles lblPrtVr.Click
         If P_Sett_Ptr = 0 Then
@@ -50,6 +56,8 @@
         imgPtr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         UC_SPrinter.loadIni()
         FrmDeshboard.UCFormPanel(UC_SPrinter, FrmDeshboard.Panel_Main)
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = False
     End Sub
 
     Private Sub lblBillRpt_Click(sender As Object, e As EventArgs) Handles lblRcd.Click
@@ -61,5 +69,7 @@
         FrmDeshboard.UCFormPanel(uc_ULog, FrmDeshboard.Panel_Main)
         uc_ULog.LoadIni()
         imgRcd.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = True
     End Sub
 End Class

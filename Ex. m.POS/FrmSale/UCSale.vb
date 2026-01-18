@@ -8,7 +8,7 @@ Public Class UCSale
     Public Shared dt_TSUPrice As DataTable = New DataTable()
     Dim tmpDt_ExpDt As New DataTable
     Public Shared U As UCSale
-    Public Shared SDgv, Dgv_Upper As DataGridView
+    Public Shared SDgv As DataGridView 'Dgv_Upper
     Dim StockCur_Std As Integer
     Public Shared tx_Total As Label
     Public Shared Cbo_SType As ComboBox
@@ -21,6 +21,7 @@ Public Class UCSale
     Public Shared lbl_UShow As Label
     Public Shared lbl_SaleInfo As Label
     Public Shared tx_ExpDate As TextBox
+    Public Shared tx_Barcode As TextBox
     Public Shared tx_ExpQty As TextBox
     Public Shared chk_EditItem As CheckBox
     Public Shared Btn_New As Button
@@ -77,8 +78,8 @@ Public Class UCSale
 
             ' row ရှိတဲ့နေရာမှာပဲ underline ပါ
             .CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
-            .GridColor = Color.FromArgb(180, 180, 180)
-
+            '.GridColor = Color.FromArgb(180, 180, 180)
+            .GridColor = Color.FromArgb(51, 51, 51)
             ' header / row header
             .RowHeadersVisible = False
             .EnableHeadersVisualStyles = False
@@ -87,6 +88,9 @@ Public Class UCSale
             ' selection flat
             .SelectionMode = DataGridViewSelectionMode.FullRowSelect
             .MultiSelect = False
+
+            .DefaultCellStyle.Font = Ft13
+            .ColumnHeadersDefaultCellStyle.Font = Ft13
         End With
 
         With dgv.DefaultCellStyle
@@ -99,26 +103,51 @@ Public Class UCSale
         End With
 
         dgv.RowTemplate.Height = 34
-
-        'With dgv
-        '    .BorderStyle = BorderStyle.None
-        '    .DefaultCellStyle.Font = Ft11
-        '    .ColumnHeadersDefaultCellStyle.Font = Ft11
-
-        '    .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-        '    .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-        '    .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
-        '    .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-        '    .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-
-        '    .GridColor = Color.FromArgb(218, 218, 218)
-        '    .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
-        '    .DefaultCellStyle.ForeColor = Color.Black
-        '    .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
-        '    .DefaultCellStyle.SelectionForeColor = Color.Black
-        'End With
     End Sub
+    'Private Sub dgv_CellPainting(sender As Object, e As DataGridViewCellPaintingEventArgs) Handles SaleDgv.CellPainting   ' ← သင့် DataGridView name
+
+    '    ' Header Row
+    '    If e.RowIndex = -1 Then
+    '        e.PaintBackground(e.ClipBounds, False)
+
+    '        ' Header background color (သင်သုံးတဲ့ grey)
+    '        Using br As New SolidBrush(Color.FromArgb(96, 96, 96))
+    '            e.Graphics.FillRectangle(br, e.CellBounds)
+    '        End Using
+
+    '        ' Header Text
+    '        TextRenderer.DrawText(
+    '        e.Graphics,
+    '        e.FormattedValue.ToString(),
+    '        e.CellStyle.Font,
+    '        e.CellBounds,
+    '        Color.White,
+    '        TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter
+    '    )
+
+    '        e.Handled = True   ' 🔴 default grid line မဆွဲဘူး
+    '    End If
+    'End Sub
+
+    'With dgv
+    '    .BorderStyle = BorderStyle.None
+    '    .DefaultCellStyle.Font = Ft11
+    '    .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+    '    .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+    '    .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+    '    .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+    '    .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+    '    .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+    '    .GridColor = Color.FromArgb(218, 218, 218)
+    '    .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+    '    .DefaultCellStyle.ForeColor = Color.Black
+    '    .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+    '    .DefaultCellStyle.SelectionForeColor = Color.Black
+    'End With
+
     Private Sub LoadSP()
         Cbo_SType.Items.Clear()
         Select Case St_NumSalePrice
@@ -163,7 +192,6 @@ Public Class UCSale
     End Sub
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
-
             SDgv.Columns(6).DefaultCellStyle.Format = "N2"
             SDgv.Columns(7).DefaultCellStyle.Format = "N2"
             SDgv.Columns(8).DefaultCellStyle.Format = "N2"
@@ -173,7 +201,6 @@ Public Class UCSale
             SDgv.Columns(8).DefaultCellStyle.Format = "N0"
         End If
     End Sub
-
     Public Sub LoadSaleSetting()
         CtrlAdd()
         DgvMoney()
@@ -188,50 +215,46 @@ Public Class UCSale
         LoadQtyChk()
         LoadSrvName()
         SDgv.Columns(10).Visible = False
-        Dgv_Upper.Columns(10).Visible = False
+        ' Dgv_Upper.Columns(10).Visible = False
 
-        'If St_SaleInDis = 0 Then
         txtItDiscount.Visible = is_SaleInDis
         If txtItDiscount.Visible = False Then
             txtItDiscount.Enabled = False
         End If
         SDgv.Columns(7).Visible = is_SaleInDis
-        Dgv_Upper.Columns(7).Visible = is_SaleInDis
-        'Else
-        '    txtItDiscount.Visible = True
-        '    SDgv.Columns(7).Visible = True
-        '    Dgv_Upper.Columns(7).Visible = True
-        'End If
+        'Dgv_Upper.Columns(7).Visible = is_SaleInDis
 
         If is_ExpiredUsed = True Then
             SDgv.Columns(4).Visible = True
-            Dgv_Upper.Columns(4).Visible = True
+            'Dgv_Upper.Columns(4).Visible = True
             cboExpDate.Visible = True
-            Dgv_Upper.Columns(4).HeaderText = "Expired Date"
+            'Dgv_Upper.Columns(4).HeaderText = "Expired Date"
         ElseIf is_ImeiUsed = True Then
 
             SDgv.Columns(4).Visible = True
-            Dgv_Upper.Columns(4).Visible = True
-            Dgv_Upper.Columns(4).HeaderText = "IMEI"
+            'Dgv_Upper.Columns(4).Visible = True
+            'Dgv_Upper.Columns(4).HeaderText = "IMEI"
             cboExpDate.Visible = True
 
         Else
             SDgv.Columns(4).Visible = False
-            Dgv_Upper.Columns(4).Visible = False
+            'Dgv_Upper.Columns(4).Visible = False
             cboExpDate.Visible = False
         End If
         Dim StNameClmW As Integer = SDgv.Columns(2).Width - 1
 
         txtStName.Width = StNameClmW
-        txtQty.Location = New Point(txtStName.Location.X + StNameClmW + 1, 147)
-        cboExpDate.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 147)
+        pnlStName.Width = StNameClmW
+
+        pnlQty.Location = New Point(pnlStName.Location.X + StNameClmW + 1, pnlBarcode.Location.Y)
+        cboExpDate.Location = New Point(pnlQty.Location.X + pnlQty.Width + 1, pnlBarcode.Location.Y)
         If is_ExpiredUsed = True Or is_ImeiUsed = True Then
-            cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, 147)
+            cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, pnlBarcode.Location.Y)
         Else
-            cboSlaeType.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 147)
+            cboSlaeType.Location = New Point(pnlQty.Location.X + pnlQty.Width + 1, pnlBarcode.Location.Y)
         End If
-        tx_Price.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, 147)
-        txtItDiscount.Location = New Point(tx_Price.Location.X + tx_Price.Width + 1, 147)
+        pnlPrice.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, pnlBarcode.Location.Y)
+        pnlDiscount.Location = New Point(pnlPrice.Location.X + pnlPrice.Width + 1, pnlBarcode.Location.Y)
 
         'DoOther = False
         DgvEdit = False
@@ -332,6 +355,158 @@ Public Class UCSale
         'End If
         txtBarCode.Focus()
     End Sub
+    'Public Sub LoadSaleSetting()
+    '    CtrlAdd()
+    '    DgvMoney()
+    '    If Intr_Condi = True Then
+    '        If P_s_Sale = 0 Then
+    '            txtBarCode.Enabled = False
+    '            MsgBox("Not Allowed!")
+    '        Else
+    '            txtBarCode.Enabled = True
+    '        End If
+    '    End If
+    '    LoadQtyChk()
+    '    LoadSrvName()
+    '    SDgv.Columns(10).Visible = False
+    '    ' Dgv_Upper.Columns(10).Visible = False
+
+    '    txtItDiscount.Visible = is_SaleInDis
+    '    If txtItDiscount.Visible = False Then
+    '        txtItDiscount.Enabled = False
+    '    End If
+    '    SDgv.Columns(7).Visible = is_SaleInDis
+    '    'Dgv_Upper.Columns(7).Visible = is_SaleInDis
+
+    '    If is_ExpiredUsed = True Then
+    '        SDgv.Columns(4).Visible = True
+    '        'Dgv_Upper.Columns(4).Visible = True
+    '        cboExpDate.Visible = True
+    '        'Dgv_Upper.Columns(4).HeaderText = "Expired Date"
+    '    ElseIf is_ImeiUsed = True Then
+
+    '        SDgv.Columns(4).Visible = True
+    '        'Dgv_Upper.Columns(4).Visible = True
+    '        'Dgv_Upper.Columns(4).HeaderText = "IMEI"
+    '        cboExpDate.Visible = True
+
+    '    Else
+    '        SDgv.Columns(4).Visible = False
+    '        'Dgv_Upper.Columns(4).Visible = False
+    '        cboExpDate.Visible = False
+    '    End If
+    '    Dim StNameClmW As Integer = SDgv.Columns(2).Width - 1
+
+    '    txtStName.Width = StNameClmW
+    '    txtQty.Location = New Point(txtStName.Location.X + StNameClmW + 1, txtBarCode.Location.Y)
+    '    cboExpDate.Location = New Point(txtQty.Location.X + txtQty.Width + 1, txtBarCode.Location.Y)
+    '    If is_ExpiredUsed = True Or is_ImeiUsed = True Then
+    '        cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, txtBarCode.Location.Y)
+    '    Else
+    '        cboSlaeType.Location = New Point(txtQty.Location.X + txtQty.Width + 1, txtBarCode.Location.Y)
+    '    End If
+    '    tx_Price.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, txtBarCode.Location.Y)
+    '    txtItDiscount.Location = New Point(tx_Price.Location.X + tx_Price.Width + 1, txtBarCode.Location.Y)
+
+    '    'DoOther = False
+    '    DgvEdit = False
+    '    DoDisEnter = False
+    '    UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+    '    ToolTpLoad()
+
+    '    If dt_Src.Columns.Count = 0 Then
+    '        dt_Src.Columns.AddRange(New DataColumn() {
+    '      New DataColumn("No", GetType(Integer)),
+    '      New DataColumn("StockName", GetType(String)),
+    '      New DataColumn("dQty", GetType(String)),
+    '      New DataColumn("BCode", GetType(String)),
+    '      New DataColumn("Catg", GetType(String)),
+    '      New DataColumn("Discount", GetType(Double)), '% သာထည့်ရန်
+    '      New DataColumn("DpyPrice", GetType(Double)),
+    '      New DataColumn("Total", GetType(Double)),
+    '      New DataColumn("duPriceName", GetType(String)), 'ကဒ်ဈေး
+    '      New DataColumn("uFormula", GetType(String)),
+    '      New DataColumn("Store", GetType(String)),
+    '      New DataColumn("SaleType", GetType(String)),
+    '      New DataColumn("Services", GetType(String)),
+    '      New DataColumn("CrStd", GetType(String)),
+    '      New DataColumn("pUName", GetType(String)),
+    '      New DataColumn("sUName", GetType(String)),
+    '      New DataColumn("pQty", GetType(Double)),
+    '      New DataColumn("sQty", GetType(Double)),
+    '      New DataColumn("oPrice", GetType(Double)),
+    '      New DataColumn("SaveSuName", GetType(String)),
+    '      New DataColumn("SaveSuQtyFList", GetType(String)),
+    '      New DataColumn("SaveSuQty", GetType(String)),
+    '      New DataColumn("ExpDate", GetType(String)),
+    '      New DataColumn("ChkCgPrice", GetType(Double)),
+    '      New DataColumn("SubCatg", GetType(String)),
+    '      New DataColumn("BrdnName", GetType(String)),
+    '      New DataColumn("isConsign", GetType(Integer)),
+    '      New DataColumn("TaxRate", GetType(Double)),
+    '         New DataColumn("isFOC", GetType(Integer)),
+    '          New DataColumn("LinkItem", GetType(String)),
+    '           New DataColumn("LinkQty", GetType(String))
+    '    })
+    '    End If
+    '    'LinkItem
+    '    dt_Src.Rows.Clear()
+
+    '    If dt_TSUPrice.Columns.Count = 0 Then
+    '        dt_TSUPrice.Columns.AddRange(New DataColumn() {
+    '      New DataColumn("SUnit", GetType(String)),
+    '      New DataColumn("Stype", GetType(String)),
+    '      New DataColumn("CrStd", GetType(Integer)),
+    '       New DataColumn("Discount", GetType(Double)),
+    '      New DataColumn("Amt", GetType(Double)),
+    '         New DataColumn("SuQty", GetType(String)),
+    '       New DataColumn("StockName", GetType(String)),
+    '       New DataColumn("Barcode", GetType(String)),
+    '       New DataColumn("Catg", GetType(String)),
+    '       New DataColumn("UName", GetType(String)),
+    '         New DataColumn("SuQtyOne", GetType(Double)),
+    '         New DataColumn("SuList", GetType(String)),
+    '          New DataColumn("SaveSunit", GetType(String))
+    '       })
+    '    End If
+    '    FrmCustPointSet.UsedPoint = 0
+
+    '    dt_TSUPrice.Rows.Clear()
+    '    LoadSP()
+    '    Panel3.Visible = False
+    '    txtBcodeEnt.Text = ""
+    '    gImei = 0
+    '    gExp = 0
+    '    StkQty = 0
+    '    isCong = 0
+    '    SDgv.Rows.Clear()
+
+    '    Cbo_SType.SelectedIndex = 0
+    '    txtClrs_2()
+    '    MenuStrip1.Font = Ft11
+    '    MenuStrip1.ForeColor = Color.White
+    '    MenuStrip1.Items.Clear()
+    '    MenuStrip1.Items.Add("စာရင်းအား ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
+    '    MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
+    '    MenuStrip1.Hide()
+
+    '    Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+    '    CustID = 0
+    '    CustName = ""
+    '    lbl_CustomerName.Text = ""
+    '    sl_SubCatg = ""
+    '    sl_BrdnName = ""
+
+    '    'If is_Delivery = 1 Then
+    '    Dim bTable As DataTable = Get_DeliOff()
+    '    Dim R As DataRow = bTable.NewRow
+    '    R("DName") = ""
+    '    bTable.Rows.InsertAt(R, 0)
+    '    FrmDeliSale.cboDeli.DataSource = bTable
+    '    FrmDeliSale.cboDeli.DisplayMember = "DName"
+    '    'End If
+    '    txtBarCode.Focus()
+    'End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
         Cbo_SType = Me.cboSlaeType
@@ -341,13 +516,14 @@ Public Class UCSale
 
         chk_EditItem = Me.chkEditItem
         SDgv = Me.SaleDgv
-        Dgv_Upper = Me.DgvUpper
+        'Dgv_Upper = Me.DgvUpper
         tx_Price = Me.txtPrice
         lbl_UShow = Me.lblUShow
         lbl_SaleInfo = Me.lblSaleInfo
         lbl_CustomerName = Me.lblCustomerName
         lbl_Qty = Me.lblTotalQty
         Btn_New = Me.BtnNew
+        tx_Barcode = Me.txtBarCode
 
         AddHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
         AddHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
@@ -369,6 +545,7 @@ Public Class UCSale
         tx_ExpDate.Controls.Clear()
         tx_ExpQty.Controls.Clear()
         chk_EditItem.Controls.Clear()
+        tx_Barcode.Controls.Clear()
 
         SDgv.Controls.Clear()
         tx_Price.Controls.Clear()
@@ -378,7 +555,7 @@ Public Class UCSale
 
     Private Sub UCSale_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(SaleDgv)
-        DgvDesign(DgvUpper)
+        'DgvDesign(DgvUpper)
     End Sub
 
     Private Sub DeleteStock()
@@ -455,22 +632,12 @@ Public Class UCSale
                     DataGridView2.Rows(0).Selected = True
                 End If
 
-            Case Keys.F12 ' And Keys.Control
-                'If Intr_Condi = True Then
-                '    With FrmSerchStockItem
-                '        .lblAll.Visible = True
-                '        .lblF1.Visible = True
-                '    End With
-                'Else
-                '    With FrmSerchStockItem
-                '        .lblAll.Visible = False
-                '        .lblF1.Visible = False
-                '    End With
-                'End If
+            Case Keys.F12
                 With FrmSerchStockItem
                     .StName = LoginStore
                     .ShowDialog()
                     txtBarCode.Text = .SelectBCode
+                    tx_Barcode.Text = .SelectBCode
                 End With
 
             Case Keys.F3
@@ -701,21 +868,11 @@ Public Class UCSale
             Case Keys.F11
 
             Case Keys.F12
-                'If Intr_Condi = True Then
-                '    With FrmSerchStockItem
-                '        .lblAll.Visible = True
-                '        .lblF1.Visible = True
-                '    End With
-                'Else
-                '    With FrmSerchStockItem
-                '        .lblAll.Visible = False
-                '        .lblF1.Visible = False
-                '    End With
-                'End If
                 With FrmSerchStockItem
                     .StName = LoginStore
                     .ShowDialog()
                     txtBarCode.Text = .SelectBCode
+                    tx_Barcode.Text = .SelectBCode
                 End With
         End Select
     End Sub
@@ -1052,16 +1209,25 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 End If
             End If
 
-            Select Case True
-                Case tx_Price.Enabled
-                    tx_Price.Focus()
-                    tx_Price.SelectAll()
-                Case txtItDiscount.Enabled 'And txtItDiscount.Visible
-                    txtItDiscount.Focus()
-                    txtItDiscount.SelectAll()
-                Case Else
-                    If txtBcodeEnt.Text <> "" And txtBarCode.Text <> "" Then AddToSell()
-            End Select
+            If tx_Price.ReadOnly = False Then
+                tx_Price.Focus()
+                tx_Price.SelectAll()
+            ElseIf txtItDiscount.Enabled Then
+                txtItDiscount.Focus()
+                txtItDiscount.SelectAll()
+            Else
+                If txtBcodeEnt.Text <> "" And txtBarCode.Text <> "" Then AddToSell()
+            End If
+            'Select Case True
+            '    Case tx_Price.Enabled
+            '        tx_Price.Focus()
+            '        tx_Price.SelectAll()
+            '    Case txtItDiscount.Enabled
+            '        txtItDiscount.Focus()
+            '        txtItDiscount.SelectAll()
+            '    Case Else
+            '        If txtBcodeEnt.Text <> "" And txtBarCode.Text <> "" Then AddToSell()
+            'End Select
         Catch ex As Exception
             MsgBox("message: " & ex.Message)
         End Try
@@ -1108,7 +1274,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                         If Cbo_SType.Enabled = True Then
                             Cbo_SType.Focus()
                             Cbo_SType.DroppedDown = True
-                        ElseIf tx_Price.Enabled = True Then
+                            'ElseIf tx_Price.Enabled = True Then
+                        ElseIf tx_Price.ReadOnly = False Then
                             tx_Price.Focus()
                             tx_Price.SelectAll()
                         ElseIf txtItDiscount.Enabled = True Then
@@ -1123,7 +1290,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 ElseIf Cbo_SType.Enabled = True Then
                     Cbo_SType.Focus()
                     Cbo_SType.DroppedDown = True
-                ElseIf tx_Price.Enabled = True Then
+                    'ElseIf tx_Price.Enabled = True Then
+                ElseIf tx_Price.ReadOnly = False Then
                     tx_Price.Focus()
                     tx_Price.SelectAll()
                 ElseIf txtItDiscount.Enabled = True Then
@@ -1157,7 +1325,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         If Cbo_SType.Enabled = True Then
             Cbo_SType.Focus()
             Cbo_SType.DroppedDown = True
-        ElseIf tx_Price.Enabled = True Then
+            'ElseIf tx_Price.Enabled = True Then
+        ElseIf tx_Price.ReadOnly = False Then
             tx_Price.Focus()
             tx_Price.SelectAll()
         ElseIf txtItDiscount.Enabled = True Then
@@ -1168,7 +1337,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         End If
     End Sub
     Private Sub cboSlaeType_DropDownClosed(sender As Object, e As EventArgs) ' Handles cboSlaeType.DropDownClosed
-        If tx_Price.Enabled = True Then
+        '        If tx_Price.Enabled = True Then
+        If tx_Price.ReadOnly = False Then
             tx_Price.Focus()
             tx_Price.SelectAll()
         ElseIf txtItDiscount.Enabled = True Then
@@ -1845,6 +2015,14 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         dt_Exp.Columns.Add("rKey", GetType(String))
         dt_Exp.Columns.Add("ExpDate", GetType(String))
         '===========================================
+        Dim isFIFOUsed As Integer = 0
+        Dim isLifoUsed As Integer = 0
+        'If St_GpCalculationType = 2 Then isFIFOUsed = 1
+        If St_GpCalculationType = 3 Then
+            isLifoUsed = 1
+        Else
+            isFIFOUsed = 1
+        End If
         If is_StockQtyNoSale = False Then
             If Intr_Condi = True Then
                 Dim dt As New DataTable()
@@ -1938,6 +2116,10 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         jsonObjectnew("Std") = Std
         jsonObjectnew("Std_Currency") = Std_Currency.ToString
         jsonObjectnew("Currency_Rate") = Currency_Rate.ToString
+
+        jsonObjectnew("isFIFOUsed") = isFIFOUsed.ToString
+        jsonObjectnew("isLifoUsed") = isLifoUsed.ToString
+
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UsgDmg", jsonToSendnew)
@@ -2588,6 +2770,9 @@ AA:         Dim qy As String = " AID > '0'"
         End If
 
         SaveToDt(SvName, Qty & Uit, "", "Services", D_, Sprice, "", Sale_Type, "1", 0, Uit, "", Qty, Qty, "", "", "", Tax_, is_Foc)
+
+
+
         txtoPrice.Text = "0"
         txtBcodeEnt.Text = ""
         txtBarCode.Text = ""
@@ -2600,9 +2785,15 @@ AA:         Dim qy As String = " AID > '0'"
         txtQty.Text = "0"
         txtGTotal.Text = "0"
         txtItDiscount.Text = "0"
-        'chkQty.Enabled = True
         txtQty.Enabled = True
         txtClrs_sUnit()
+
+        txtBarCode.Text = "Barcode"
+        txtStName.Text = "အမည်"
+        txtQty.Text = "အရေအတွက်"
+        tx_Price.Text = "ဈေးနှုန်း"
+        txtItDiscount.Text = "လျော့ငွေ %"
+        txtGTotal.Text = "ကျသင့်ငွေ"
         txtBarCode.Focus()
     End Sub
     Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarCode.TextChanged
@@ -2615,6 +2806,9 @@ AA:         Dim qy As String = " AID > '0'"
     End Sub
     Private Sub Find_List(ByVal v1 As String)
         Try
+            'Find_List_SName("(UPPER(StockName) like UPPER('" & txtStockName.Text & "%') or UPPER(SrtSName) like UPPER('" &
+            '                txtStockName.Text & "%'))and UPPER(Store) = UPPER('" & LoginStore & "')")
+
             DataGridView2.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
@@ -2734,10 +2928,12 @@ AA:         Dim qy As String = " AID > '0'"
         Dim ckQty_ As Integer = GetString_to_ID_off("Select Valx From TblConfig Where Title = 'SaleChkQty' LIMIT 1")
         If ckQty_ > 0 Then
             chk_EditItem.Checked = True
-            tx_Price.Enabled = True
+            tx_Price.ReadOnly = False
+            'tx_Price.Enabled = True
         Else
             chk_EditItem.Checked = False
-            tx_Price.Enabled = False
+            'tx_Price.Enabled = False
+            tx_Price.ReadOnly = True
         End If
     End Sub
     Private Sub btnFresh_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles btnFresh.LinkClicked
@@ -3070,19 +3266,20 @@ AA:         Dim qy As String = " AID > '0'"
                 sl_SubCatg = ""
                 sl_BrdnName = ""
                 dt_TSUPrice.Rows.Clear()
-                txtBarCode.Text = ""
                 txtBcodeEnt.Text = ""
-                tx_Price.Text = "0"
-                txtItDiscount.Text = "0"
                 tx_ExpDate.Text = ""
                 tx_ExpQty.Text = ""
-                txtGTotal.Text = "0"
                 gImei = 0
                 gExp = 0
                 StkQty = 0
                 isCong = 0
-                txtStName.Text = ""
-                txtQty.Text = "1"
+
+                txtBarCode.Text = "Barcode"
+                txtStName.Text = "အမည်"
+                txtQty.Text = "အရေအတွက်"
+                tx_Price.Text = "ဈေးနှုန်း"
+                txtItDiscount.Text = "လျော့ငွေ %"
+                txtGTotal.Text = "ကျသင့်ငွေ"
                 txtClrs_sUnit()
                 txtBarCode.Focus()
             Else
@@ -3268,15 +3465,18 @@ AA:         Dim qy As String = " AID > '0'"
     Private Sub chkEditItem_CheckedChanged(sender As Object, e As EventArgs) Handles chkEditItem.CheckedChanged
         If chk_EditItem.Checked Then
             If P_s_EdPrice = 1 Then
-                tx_Price.Enabled = True
+                'tx_Price.Enabled = True
+                tx_Price.ReadOnly = False
             Else
-                tx_Price.Enabled = False
+                tx_Price.ReadOnly = True
+                'tx_Price.Enabled = False
             End If
             txtItDiscount.Enabled = is_SaleInDis
             'End If
         Else
             txtItDiscount.Enabled = False
-            tx_Price.Enabled = False
+            'tx_Price.Enabled = False
+            tx_Price.ReadOnly = True
         End If
 
         txtQty.Enabled = chk_EditItem.Checked

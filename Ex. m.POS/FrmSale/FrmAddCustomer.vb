@@ -153,27 +153,20 @@ Public Class FrmAddCustomer
     Private Sub FrmAddCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtName.Enabled = True
 
-        If isOpening Then
-            Label1.Location = New Point(5, 380)
-            txtLAmt.Location = New Point(153, 377)
+        'If isOpening Then
+        '    Label1.Location = New Point(5, 380)
+        '    txtLAmt.Location = New Point(153, 377)
+        '    Button4.Location = New Point(283, 430)
+        '    Me.Height = 511
+        'Else
 
-            Button4.Location = New Point(283, 430)
+        '    Label1.Location = New Point(5, 311)
+        '    txtLAmt.Location = New Point(153, 305)
 
-            GroupBox1.Height = 419 ' 342
-
-            Me.Height = 511
-        Else
-
-            Label1.Location = New Point(5, 311)
-            txtLAmt.Location = New Point(153, 305)
-
-            GroupBox1.Height = 342
-
-
-            Button4.Location = New Point(283, 354)
-
-            Me.Height = 432
-        End If
+        '    GroupBox1.Height = 342
+        '    Button4.Location = New Point(283, 354)
+        '    Me.Height = 432
+        'End If
     End Sub
 
     Private Sub cboDivision_TextChanged(sender As Object, e As EventArgs) Handles cboDivision.TextChanged
@@ -184,5 +177,9 @@ Public Class FrmAddCustomer
         Catch ex As Exception
             MsgBox("Message: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
     End Sub
 End Class

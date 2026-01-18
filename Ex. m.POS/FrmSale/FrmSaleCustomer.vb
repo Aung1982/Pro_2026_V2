@@ -293,90 +293,86 @@ Public Class FrmSaleCustomer
             lblTax.Visible = True
             txtTax.Visible = True
 
-            lblSubTotal.Location = New Point(27, 148)
-            txtSubTotal.Location = New Point(139, 140)
+            'lblSubTotal.Location = New Point(27, 148)
+            'txtSubTotal.Location = New Point(139, 140)
 
-            lblPrvReamin.Location = New Point(27, 189)
-            txtPrvReamin.Location = New Point(139, 182)
+            'lblPrvReamin.Location = New Point(27, 189)
+            'txtPrvReamin.Location = New Point(139, 182)
 
-            lblTotal.Location = New Point(27, 232)
-            txtTotal.Location = New Point(139, 225)
+            'lblTotal.Location = New Point(27, 232)
+            'txtTotal.Location = New Point(139, 225)
 
-            lblBankAcc.Location = New Point(26, 275)
-            cboBankAcc.Location = New Point(139, 268)
+            'lblBankAcc.Location = New Point(26, 275)
+            'cboBankAcc.Location = New Point(139, 268)
 
-            lblCash.Location = New Point(27, 320)
-            txtCash.Location = New Point(139, 313)
+            'lblCash.Location = New Point(27, 320)
+            'txtCash.Location = New Point(139, 313)
 
-            lblRemain.Location = New Point(27, 364)
-            txtRemain.Location = New Point(139, 356)
+            'lblRemain.Location = New Point(27, 364)
+            'txtRemain.Location = New Point(139, 356)
 
-            lblTotalRemain.Location = New Point(27, 406)
-            txtTotalRemain.Location = New Point(139, 399)
+            'lblTotalRemain.Location = New Point(27, 406)
+            'txtTotalRemain.Location = New Point(139, 399)
 
             If is_SaleDueDate Then
                 Me.Height = 551
                 PnlDueDate.Visible = True
 
-                PnlDueDate.Location = New Point(32, 444)
-                chkPrint.Location = New Point(161, 504)
-                PicPrinter.Location = New Point(182, 495)
-                Button2.Location = New Point(220, 494)
-                chkPrvAmt.Location = New Point(20, 504)
+                'PnlDueDate.Location = New Point(32, 444)
+                'chkPrint.Location = New Point(161, 504)
+                'Button2.Location = New Point(220, 494)
+                'chkPrvAmt.Location = New Point(20, 504)
             Else
                 Me.Height = 500
                 PnlDueDate.Visible = False
 
-                chkPrint.Location = New Point(161, 452)
-                PicPrinter.Location = New Point(182, 443)
-                Button2.Location = New Point(220, 442)
-                chkPrvAmt.Location = New Point(20, 452)
+                'chkPrint.Location = New Point(161, 452)
+                'Button2.Location = New Point(220, 442)
+                'chkPrvAmt.Location = New Point(20, 452)
             End If
         Else
             lblTax.Visible = False
             txtTax.Visible = False
 
-            lblSubTotal.Location = New Point(27, 104)
-            txtSubTotal.Location = New Point(139, 97)
+            'lblSubTotal.Location = New Point(27, 104)
+            'txtSubTotal.Location = New Point(139, 97)
 
-            lblPrvReamin.Location = New Point(27, 148)
-            txtPrvReamin.Location = New Point(139, 140)
+            'lblPrvReamin.Location = New Point(27, 148)
+            'txtPrvReamin.Location = New Point(139, 140)
 
-            lblTotal.Location = New Point(27, 189)
-            txtTotal.Location = New Point(139, 182)
+            'lblTotal.Location = New Point(27, 189)
+            'txtTotal.Location = New Point(139, 182)
 
-            lblBankAcc.Location = New Point(26, 232)
-            cboBankAcc.Location = New Point(139, 225)
+            'lblBankAcc.Location = New Point(26, 232)
+            'cboBankAcc.Location = New Point(139, 225)
 
-            lblCash.Location = New Point(27, 275)
-            txtCash.Location = New Point(139, 268)
+            'lblCash.Location = New Point(27, 275)
+            'txtCash.Location = New Point(139, 268)
 
-            lblRemain.Location = New Point(27, 320)
-            txtRemain.Location = New Point(139, 313)
+            'lblRemain.Location = New Point(27, 320)
+            'txtRemain.Location = New Point(139, 313)
 
-            lblTotalRemain.Location = New Point(27, 364)
-            txtTotalRemain.Location = New Point(139, 356)
+            'lblTotalRemain.Location = New Point(27, 364)
+            'txtTotalRemain.Location = New Point(139, 356)
             If is_SaleDueDate Then
                 Me.Height = 503
                 PnlDueDate.Visible = True
-                PnlDueDate.Location = New Point(33, 399)
-                chkPrint.Location = New Point(161, 458)
-                PicPrinter.Location = New Point(182, 449)
-                Button2.Location = New Point(220, 448)
+                'PnlDueDate.Location = New Point(33, 399)
+                'chkPrint.Location = New Point(161, 458)
+                'Button2.Location = New Point(220, 448)
 
-                chkPrvAmt.Location = New Point(20, 458)
+                'chkPrvAmt.Location = New Point(20, 458)
             Else
                 Me.Height = 457
                 PnlDueDate.Visible = False
 
-                chkPrint.Location = New Point(161, 410)
-                PicPrinter.Location = New Point(182, 401)
-                Button2.Location = New Point(220, 400)
+                'chkPrint.Location = New Point(161, 410)
+                'Button2.Location = New Point(220, 400)
 
-                chkPrvAmt.Location = New Point(20, 410)
+                'chkPrvAmt.Location = New Point(20, 410)
             End If
         End If
-        Button1.Location = New Point(103, txtCash.Location.Y)
+        'Button1.Location = New Point(103, txtCash.Location.Y)
         txtFOC.Enabled = False
         isDisKDownAmt = 0
         isDiscountKDownAmt = 0
@@ -399,7 +395,6 @@ Public Class FrmSaleCustomer
         dividion_ = ""
         LoadCust()
 
-        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
         cboBankAcc.DataSource = CashAccount_Table
         cboBankAcc.DisplayMember = "Account"
         cboBankAcc.Text = "CASH"
@@ -525,11 +520,6 @@ Public Class FrmSaleCustomer
         End Try
     End Sub
 
-
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
-        Me.Close()
-    End Sub
-
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         If UC_Sale.U.CustID = 0 Then
             MsgBox("Select Customer။")
@@ -540,5 +530,9 @@ Public Class FrmSaleCustomer
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         FrmCustPointSet.ShowDialog()
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
     End Sub
 End Class

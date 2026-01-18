@@ -972,6 +972,12 @@
     <Compile Include="FrmSale\FrmViewServiceItem.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\Frm_Sale_In_Used_Dmg.Designer.vb">
+      <DependentUpon>Frm_Sale_In_Used_Dmg.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\Frm_Sale_In_Used_Dmg.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\UCDraft.Designer.vb">
       <DependentUpon>UCDraft.vb</DependentUpon>
     </Compile>
@@ -1778,6 +1784,9 @@
     <EmbeddedResource Include="FrmSale\FrmViewServiceItem.resx">
       <DependentUpon>FrmViewServiceItem.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\Frm_Sale_In_Used_Dmg.resx">
+      <DependentUpon>Frm_Sale_In_Used_Dmg.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\UCDraft.resx">
       <DependentUpon>UCDraft.vb</DependentUpon>
     </EmbeddedResource>
@@ -2176,6 +2185,20 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\find_icon1.png" />
+    <None Include="Resources\find_icon.png" />
+    <None Include="Resources\close.png" />
+    <None Include="Resources\m_customer.png" />
+    <None Include="Resources\m_enter.png" />
+    <None Include="Resources\m_shop.png" />
+    <None Include="Resources\m_sale.png" />
+    <None Include="Resources\m_StockItem.png" />
+    <None Include="Resources\m_setting.png" />
+    <None Include="Resources\m_rpt.png" />
+    <None Include="Resources\m_report.png" />
+    <None Include="Resources\m_purchase_2.png" />
+    <None Include="Resources\m_purchase.png" />
+    <None Include="Resources\m1.png" />
     <None Include="Resources\deli_img.png" />
     <None Include="Resources\printsetting.png" />
     <None Include="Resources\staff2.png" />

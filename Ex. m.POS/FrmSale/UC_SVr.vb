@@ -19,6 +19,7 @@ Public Class UC_SVr
     Dim ChPrice_VNo_StName As String
     Dim rtnType As String
     Public Shared AddCtrlStd As Boolean
+
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -30,22 +31,7 @@ Public Class UC_SVr
 
     Public Sub ReportSellByDate(ByVal v1 As String)
         Try
-            '  Dim DT_ As DataTable = New DataTable()
-            '  DT_.Columns.AddRange(New DataColumn() {
-            'New DataColumn("a1", GetType(String)),
-            'New DataColumn("a2", GetType(String)),
-            'New DataColumn("a3", GetType(String)),
-            ' New DataColumn("a4", GetType(String)),
-            'New DataColumn("a5", GetType(String)),
-            '   New DataColumn("a6", GetType(String)),
-            '                New DataColumn("a7", GetType(String)),
-            '                             New DataColumn("a8", GetType(String))
-            ' })
-            '  DT_.Rows.Clear()
-            'Dim dt As DataTable
             Dgv_All.Columns(8).Visible = False
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/ReportSellByDate/" & DbName & "/" & Vno & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = v1
@@ -188,14 +174,6 @@ Public Class UC_SVr
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-        'Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-        'Dim dateFormat As String = "dd/MM/yyyy"
-        'Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
-        'If convertedDate <> Today.Date Then
-        '    MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-        '    Exit Sub
-        'End If
-
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
             Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
@@ -429,7 +407,6 @@ Public Class UC_SVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-
     Public Function SalePriceChange(ByVal v1 As String) As String
         Try
 
@@ -481,7 +458,6 @@ Public Class UC_SVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
             DgvVr.Columns(5).DefaultCellStyle.Format = "N2"
@@ -591,17 +567,18 @@ Public Class UC_SVr
         MenuStrip2.Font = Ft11
         MenuStrip2.ForeColor = Color.White
         MenuStrip2.Items.Clear()
-        MenuStrip2.Items.Add("အရေအတွက်လျော့", Nothing, New EventHandler(AddressOf EditQty))
-        MenuStrip2.Items.Add("အရောင်းဖျက်ရန်", Nothing, New EventHandler(AddressOf DelQty))
+        MenuStrip2.Items.Add("အရေအတွက်လျော့ရန်", Nothing, New EventHandler(AddressOf EditQty))
+        MenuStrip2.Items.Add("Delete Item", Nothing, New EventHandler(AddressOf DelQty))
         'MenuStrip2.Items.Add("ရောင်ဈေးပြင်ရန် (ဘောက်ပြန်ထုတ်ရာတွင်ပြင်သွားမည်မဟုတ်)", Nothing, New EventHandler(AddressOf ChangeSalePrice))
         MenuStrip2.Hide()
         'AddHandler btnOk.Click, AddressOf Button2_Click
-
+        MenuStrip2.Items(1).ForeColor = Color.Red
         'If Std_Currency <> "" Then
         'DgvVr.Columns(6).Visible = True
         'Else
         '    DgvVr.Columns(6).Visible = False
         'End If
+
 
         If is_ImeiUsed = True Then '17
             Dgv_Refund.Columns(17).Visible = True
@@ -625,6 +602,7 @@ Public Class UC_SVr
 
         DgvMoney()
     End Sub
+
     Private Sub EditQty()
         MenuStrip2.Hide()
         Try
@@ -882,10 +860,11 @@ Public Class UC_SVr
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238) 'Color.White ' Color.WhiteSmoke
+            .BackgroundColor = Color.FromArgb(218, 218, 218)
 
             .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238) ' Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
@@ -1130,64 +1109,64 @@ Public Class UC_SVr
                     'If ExSq <> "" Then
                     'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(27).Value.ToString())
                     Dim b_Date As String = Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
-                        Dim InAmt As Double = 0 ' CashAmt(0)
-                        Dim InAmt_b As Double = 0 ' CashAmt(1)
-                        Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
+                    Dim InAmt As Double = 0 ' CashAmt(0)
+                    Dim InAmt_b As Double = 0 ' CashAmt(1)
+                    Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
 
-                        Dim jsonObject As New JObject()
-                        jsonObject("RegKey") = RegKey
-                        jsonObject("IDate") = b_Date
-                        jsonObject("VrNo") = b_VNo
-                        jsonObject("b_SAID") = CID_.ToString()
-                        Dim jsonToSend As String = jsonObject.ToString()
-                        Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseRefund3val_2", jsonToSend)
-                        If api.Success Then
-                            InAmt = ChangeNumber(api.val_1)
-                            InAmt_b = ChangeNumber(api.val_2)
-                            Blc_AID = CInt(ChangeNumber(api.val_3))
-                        Else
-                            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-                            Exit Sub
-                        End If
-                        Dim Blc_Upd As Double = 0
-                        Dim B_Upd As String = ""
+                    Dim jsonObject As New JObject()
+                    jsonObject("RegKey") = RegKey
+                    jsonObject("IDate") = b_Date
+                    jsonObject("VrNo") = b_VNo
+                    jsonObject("b_SAID") = CID_.ToString()
+                    Dim jsonToSend As String = jsonObject.ToString()
+                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseRefund3val_2", jsonToSend)
+                    If api.Success Then
+                        InAmt = ChangeNumber(api.val_1)
+                        InAmt_b = ChangeNumber(api.val_2)
+                        Blc_AID = CInt(ChangeNumber(api.val_3))
+                    Else
+                        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+                        Exit Sub
+                    End If
+                    Dim Blc_Upd As Double = 0
+                    Dim B_Upd As String = ""
 
-                        Dim CashTypeAmt As Double = 0
-                        Dim CashType As String
-                        If InAmt > 0 Then
-                            CashTypeAmt = InAmt
-                            CashType = "InAmt"
-                        Else
-                            CashTypeAmt = InAmt_b
-                            CashType = "InAmt_b"
-                        End If
+                    Dim CashTypeAmt As Double = 0
+                    Dim CashType As String
+                    If InAmt > 0 Then
+                        CashTypeAmt = InAmt
+                        CashType = "InAmt"
+                    Else
+                        CashTypeAmt = InAmt_b
+                        CashType = "InAmt_b"
+                    End If
 
+                    B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
+                    If DefAmt < CashTypeAmt Then
                         B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                        If DefAmt < CashTypeAmt Then
-                            B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                            Blc_Upd = DefAmt
-                        Else
-                            B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                            Blc_Upd = CashTypeAmt
-                        End If
-                        If Blc_Upd > 0 Then
-                            Dim d2 As Integer = MessageBox.Show("အရောင်းဘောက်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
+                        Blc_Upd = DefAmt
+                    Else
+                        B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
+                        Blc_Upd = CashTypeAmt
+                    End If
+                    If Blc_Upd > 0 Then
+                        Dim d2 As Integer = MessageBox.Show("အရောင်းဘောက်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
                                                                 " ရှိသည်၊ ယခု Cancel အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                            If d2 = 6 Then
+                        If d2 = 6 Then
                             'ReFundAmt = Blc_Upd - ReFundTaxAmt
                             isCreditSale = 1
-                            Else
+                        Else
                             'ReFundTaxAmt = 0
                             ReFundAmt = 0
-                                isCreditSale = 0
-                            End If
-                        Else
-                        'ReFundTaxAmt = 0
-                        ReFundAmt = 0
                             isCreditSale = 0
                         End If
-                        'End If
+                    Else
+                        'ReFundTaxAmt = 0
+                        ReFundAmt = 0
+                        isCreditSale = 0
                     End If
+                    'End If
+                End If
 
                 'ဒီနေရာမှစ၍ API ရေးရန်
 
@@ -1685,5 +1664,10 @@ Public Class UC_SVr
     Private Sub Button1_Click(sender As Object, e As EventArgs)
 
     End Sub
+
+    Private Sub MenuStrip2_MouseClick(sender As Object, e As MouseEventArgs) Handles MenuStrip2.MouseClick
+
+    End Sub
 End Class
+
 

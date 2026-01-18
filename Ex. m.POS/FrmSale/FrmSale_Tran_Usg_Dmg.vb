@@ -18,16 +18,8 @@
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         Dim rmk As String = ""
-        Select Case Me.Text
-            Case "အပျက်စာရင်းသွင်းရန် "
-                Me.Close()
 
-                UC_Sale.UsgDmg(2, txtRemark.Text, "အပျက်စာရင်းသွင်းပြီးပါပြီ။")
-            Case "အသုံးစာရင်းသွင်းရန်"
-                Me.Close()
-                UC_Sale.UsgDmg(1, txtRemark.Text, "အသုံးစာရင်းသွင်းပြီးပါပြီ။")
-            Case "ပြောင်းရွှေ့ရန်"
-                If LoginStore = cboToStore.Text Then
+        If LoginStore = cboToStore.Text Then
                     MsgBox("ဆိုင်အမည်တူနေပါသည်!")
                     Exit Sub
                 End If
@@ -41,8 +33,10 @@
                 End If
                 Me.Close()
                 UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, ChkTrnPrice.Checked, False)
-        End Select
+
     End Sub
 
-
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
+    End Sub
 End Class

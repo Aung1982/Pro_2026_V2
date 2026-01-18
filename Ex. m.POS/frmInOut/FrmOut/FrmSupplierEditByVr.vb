@@ -25,7 +25,7 @@ Public Class FrmSupplierEditByVr
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("caid_") = caid_.ToString
             jsonObjectnew("bankName") = bankName
-
+            jsonObjectnew("CashAccount") = LoginCashAccount
             jsonObjectnew("pAmt") = pAmt.ToString
             jsonObjectnew("OrgPAmt") = OrgPAmt.ToString
             jsonObjectnew("txtCName") = txtCName.Text

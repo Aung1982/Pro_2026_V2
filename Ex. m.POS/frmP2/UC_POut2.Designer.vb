@@ -33,13 +33,11 @@ Partial Class UC_POut2
         Me.imgVr = New System.Windows.Forms.PictureBox()
         Me.btnDraft = New System.Windows.Forms.PictureBox()
         Me.btnPurchase = New System.Windows.Forms.PictureBox()
-        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.PicExLogo = New System.Windows.Forms.PictureBox()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -47,7 +45,7 @@ Partial Class UC_POut2
         '
         Me.lblExRate.AutoSize = True
         Me.lblExRate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.lblExRate.ForeColor = System.Drawing.Color.White
+        Me.lblExRate.ForeColor = System.Drawing.Color.Black
         Me.lblExRate.Location = New System.Drawing.Point(55, 15)
         Me.lblExRate.Name = "lblExRate"
         Me.lblExRate.Size = New System.Drawing.Size(73, 33)
@@ -94,7 +92,7 @@ Partial Class UC_POut2
         Me.lblDraft.AutoSize = True
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblDraft.ForeColor = System.Drawing.Color.White
+        Me.lblDraft.ForeColor = System.Drawing.Color.Black
         Me.lblDraft.Location = New System.Drawing.Point(1096, 13)
         Me.lblDraft.Name = "lblDraft"
         Me.lblDraft.Size = New System.Drawing.Size(67, 26)
@@ -107,7 +105,7 @@ Partial Class UC_POut2
         Me.lblPurchase.AutoSize = True
         Me.lblPurchase.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblPurchase.ForeColor = System.Drawing.Color.White
+        Me.lblPurchase.ForeColor = System.Drawing.Color.Black
         Me.lblPurchase.Location = New System.Drawing.Point(1008, 13)
         Me.lblPurchase.Name = "lblPurchase"
         Me.lblPurchase.Size = New System.Drawing.Size(51, 26)
@@ -120,10 +118,10 @@ Partial Class UC_POut2
         Me.lblReprint.AutoSize = True
         Me.lblReprint.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblReprint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblReprint.ForeColor = System.Drawing.Color.White
+        Me.lblReprint.ForeColor = System.Drawing.Color.Black
         Me.lblReprint.Location = New System.Drawing.Point(1186, 13)
         Me.lblReprint.Name = "lblReprint"
-        Me.lblReprint.Size = New System.Drawing.Size(70, 26)
+        Me.lblReprint.Size = New System.Drawing.Size(77, 26)
         Me.lblReprint.TabIndex = 3323
         Me.lblReprint.Text = "ဘောက်ချာ"
         '
@@ -160,17 +158,6 @@ Partial Class UC_POut2
         Me.btnPurchase.TabIndex = 3320
         Me.btnPurchase.TabStop = False
         '
-        'btnOption
-        '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(141, 9)
-        Me.btnOption.Name = "btnOption"
-        Me.btnOption.Size = New System.Drawing.Size(45, 45)
-        Me.btnOption.TabIndex = 3271
-        Me.btnOption.TabStop = False
-        '
         'PicExLogo
         '
         Me.PicExLogo.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.US
@@ -186,12 +173,11 @@ Partial Class UC_POut2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.imgVr)
         Me.Controls.Add(Me.lblReprint)
         Me.Controls.Add(Me.btnDraft)
         Me.Controls.Add(Me.btnPurchase)
-        Me.Controls.Add(Me.btnOption)
         Me.Controls.Add(Me.lblPurchase)
         Me.Controls.Add(Me.lblDraft)
         Me.Controls.Add(Me.DataGridView2)
@@ -206,7 +192,6 @@ Partial Class UC_POut2
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -219,7 +204,6 @@ Partial Class UC_POut2
     Friend WithEvents DataGridView2 As DataGridView
     Friend WithEvents lblDraft As Label
     Friend WithEvents lblPurchase As Label
-    Friend WithEvents btnOption As PictureBox
     Friend WithEvents btnPurchase As PictureBox
     Friend WithEvents btnDraft As PictureBox
     Friend WithEvents imgVr As PictureBox

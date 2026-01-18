@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class UCItemOut
     Inherits System.Windows.Forms.UserControl
 
     'UserControl overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class UCItemOut
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.lblItem = New System.Windows.Forms.Label()
         Me.lblSH = New System.Windows.Forms.Label()
@@ -30,12 +30,10 @@ Partial Class UCItemOut
         Me.imgSB = New System.Windows.Forms.PictureBox()
         Me.imgItem = New System.Windows.Forms.PictureBox()
         Me.imgSH = New System.Windows.Forms.PictureBox()
-        Me.btnOption = New System.Windows.Forms.PictureBox()
         CType(Me.imgSalePrice, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgSB, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgItem, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgSH, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'lblItem
@@ -44,7 +42,7 @@ Partial Class UCItemOut
         Me.lblItem.AutoSize = True
         Me.lblItem.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblItem.ForeColor = System.Drawing.Color.White
+        Me.lblItem.ForeColor = System.Drawing.Color.Black
         Me.lblItem.Location = New System.Drawing.Point(1185, 12)
         Me.lblItem.Name = "lblItem"
         Me.lblItem.Size = New System.Drawing.Size(74, 26)
@@ -57,7 +55,7 @@ Partial Class UCItemOut
         Me.lblSH.AutoSize = True
         Me.lblSH.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSH.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSH.ForeColor = System.Drawing.Color.White
+        Me.lblSH.ForeColor = System.Drawing.Color.Black
         Me.lblSH.Location = New System.Drawing.Point(1067, 12)
         Me.lblSH.Name = "lblSH"
         Me.lblSH.Size = New System.Drawing.Size(96, 26)
@@ -70,7 +68,7 @@ Partial Class UCItemOut
         Me.lblSB.AutoSize = True
         Me.lblSB.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSB.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSB.ForeColor = System.Drawing.Color.White
+        Me.lblSB.ForeColor = System.Drawing.Color.Black
         Me.lblSB.Location = New System.Drawing.Point(962, 12)
         Me.lblSB.Name = "lblSB"
         Me.lblSB.Size = New System.Drawing.Size(93, 26)
@@ -83,7 +81,7 @@ Partial Class UCItemOut
         Me.lblSalePrice.AutoSize = True
         Me.lblSalePrice.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSalePrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSalePrice.ForeColor = System.Drawing.Color.White
+        Me.lblSalePrice.ForeColor = System.Drawing.Color.Black
         Me.lblSalePrice.Location = New System.Drawing.Point(864, 12)
         Me.lblSalePrice.Name = "lblSalePrice"
         Me.lblSalePrice.Size = New System.Drawing.Size(74, 26)
@@ -134,24 +132,11 @@ Partial Class UCItemOut
         Me.imgSH.TabIndex = 3314
         Me.imgSH.TabStop = False
         '
-        'btnOption
-        '
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(141, 9)
-        Me.btnOption.Margin = New System.Windows.Forms.Padding(2, 4, 2, 4)
-        Me.btnOption.Name = "btnOption"
-        Me.btnOption.Size = New System.Drawing.Size(45, 45)
-        Me.btnOption.TabIndex = 3332
-        Me.btnOption.TabStop = False
-        '
         'UCItemOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Controls.Add(Me.btnOption)
+        Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.imgSalePrice)
         Me.Controls.Add(Me.lblSalePrice)
         Me.Controls.Add(Me.imgSB)
@@ -168,7 +153,6 @@ Partial Class UCItemOut
         CType(Me.imgSB, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgItem, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.imgSH, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -182,5 +166,4 @@ Partial Class UCItemOut
     Friend WithEvents lblSB As Label
     Friend WithEvents imgSalePrice As PictureBox
     Friend WithEvents lblSalePrice As Label
-    Friend WithEvents btnOption As PictureBox
 End Class

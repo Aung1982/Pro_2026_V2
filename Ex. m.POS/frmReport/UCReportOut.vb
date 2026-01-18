@@ -18,6 +18,8 @@ Public Class UCReportOut
     End Sub
     Public Sub LoadIni()
         imgAccount.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        FrmDeshboard.Option_Select = "Report"
+        FrmDeshboard.btnOption.Visible = True
     End Sub
 
     Private Sub lblSale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
@@ -34,9 +36,5 @@ Public Class UCReportOut
         UCRptPS.LoadIni()
         'UCRptPS.AddCombo()
         imgPOS.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-    End Sub
-
-    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-        FrmRptOption.ShowDialog()
     End Sub
 End Class

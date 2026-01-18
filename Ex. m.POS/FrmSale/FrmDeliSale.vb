@@ -208,117 +208,113 @@ Public Class FrmDeliSale
             lblTax.Text = "Tax (" & Tp(get_TaxPer) & ") %"
             lblTax.Visible = True
             txtTax.Visible = True
-            lblTotal.Location = New Point(14, 153)
-            txtTotal.Location = New Point(137, 143)
+            'lblTotal.Location = New Point(14, 153)
+            'txtTotal.Location = New Point(137, 143)
 
-            lblPrvAmt.Location = New Point(14, 193)
-            txtPrvAmt.Location = New Point(137, 184)
+            'lblPrvAmt.Location = New Point(14, 193)
+            'txtPrvAmt.Location = New Point(137, 184)
 
-            lblAllTotal.Location = New Point(14, 234)
-            txtAllTotal.Location = New Point(137, 225)
+            'lblAllTotal.Location = New Point(14, 234)
+            'txtAllTotal.Location = New Point(137, 225)
 
-            lblBankName.Location = New Point(14, 274)
-            cboBankName.Location = New Point(137, 266)
+            'lblBankName.Location = New Point(14, 274)
+            'cboBankName.Location = New Point(137, 266)
 
-            lblCash.Location = New Point(14, 317)
-            txtCash.Location = New Point(137, 308)
+            'lblCash.Location = New Point(14, 317)
+            'txtCash.Location = New Point(137, 308)
 
-            lblRemain.Location = New Point(14, 358)
-            txtRemain.Location = New Point(137, 349)
+            'lblRemain.Location = New Point(14, 358)
+            'txtRemain.Location = New Point(137, 349)
 
-            lblTotalRemain.Location = New Point(14, 399)
-            txtTotalRemain.Location = New Point(137, 390)
+            'lblTotalRemain.Location = New Point(14, 399)
+            'txtTotalRemain.Location = New Point(137, 390)
 
-            lblDeli.Location = New Point(14, 441)
-            cboDeli.Location = New Point(137, 432)
+            'lblDeli.Location = New Point(14, 441)
+            'cboDeli.Location = New Point(137, 432)
 
-            lblDeliMen.Location = New Point(14, 484)
-            cboDeliMen.Location = New Point(137, 475)
+            'lblDeliMen.Location = New Point(14, 484)
+            'cboDeliMen.Location = New Point(137, 475)
 
-            chkPickDeli.Location = New Point(140, 520)
+            'chkPickDeli.Location = New Point(140, 520)
 
-            lblDeliCashType.Location = New Point(14, 558)
-            cboDeliCashType.Location = New Point(137, 549)
+            'lblDeliCashType.Location = New Point(14, 558)
+            'cboDeliCashType.Location = New Point(137, 549)
 
-            lblDeliRemark.Location = New Point(14, 602)
-            txtDeliRemark.Location = New Point(137, 593)
+            'lblDeliRemark.Location = New Point(14, 602)
+            'txtDeliRemark.Location = New Point(137, 593)
 
             If is_SaleDueDate Then
                 Me.Height = 766
                 PnlDueDate.Visible = True
 
-                PnlDueDate.Location = New Point(17, 655)
-                chkPrint.Location = New Point(150, 714)
-                PicPrinter.Location = New Point(169, 705)
-                btnCash.Location = New Point(218, 704)
+                'PnlDueDate.Location = New Point(17, 655)
+                'chkPrint.Location = New Point(150, 714)
+                'btnCash.Location = New Point(218, 704)
 
-                chkPrvAmt.Location = New Point(20, 712)
+                'chkPrvAmt.Location = New Point(20, 712)
             Else
                 Me.Height = 722
                 PnlDueDate.Visible = False
 
-                chkPrint.Location = New Point(150, 669)
-                PicPrinter.Location = New Point(169, 660)
-                btnCash.Location = New Point(218, 659)
+                'chkPrint.Location = New Point(150, 669)
+                'btnCash.Location = New Point(218, 659)
 
-                chkPrvAmt.Location = New Point(20, 662)
+                'chkPrvAmt.Location = New Point(20, 662)
             End If
         Else
             lblTax.Visible = False
             txtTax.Visible = False
 
-            lblTotal.Location = New Point(14, 110)
-            txtTotal.Location = New Point(137, 100)
+            'lblTotal.Location = New Point(14, 110)
+            'txtTotal.Location = New Point(137, 100)
 
-            lblPrvAmt.Location = New Point(14, 153)
-            txtPrvAmt.Location = New Point(137, 143)
+            'lblPrvAmt.Location = New Point(14, 153)
+            'txtPrvAmt.Location = New Point(137, 143)
 
-            lblAllTotal.Location = New Point(14, 193)
-            txtAllTotal.Location = New Point(137, 184)
+            'lblAllTotal.Location = New Point(14, 193)
+            'txtAllTotal.Location = New Point(137, 184)
 
-            lblBankName.Location = New Point(14, 234)
-            cboBankName.Location = New Point(137, 225)
+            'lblBankName.Location = New Point(14, 234)
+            'cboBankName.Location = New Point(137, 225)
 
-            lblCash.Location = New Point(14, 274)
-            txtCash.Location = New Point(137, 266)
+            'lblCash.Location = New Point(14, 274)
+            'txtCash.Location = New Point(137, 266)
 
-            lblRemain.Location = New Point(14, 317)
-            txtRemain.Location = New Point(137, 308)
+            'lblRemain.Location = New Point(14, 317)
+            'txtRemain.Location = New Point(137, 308)
 
-            lblTotalRemain.Location = New Point(14, 358)
-            txtTotalRemain.Location = New Point(137, 394)
+            'lblTotalRemain.Location = New Point(14, 358)
+            'txtTotalRemain.Location = New Point(137, 394)
 
-            lblDeli.Location = New Point(14, 399)
-            cboDeli.Location = New Point(137, 390)
+            'lblDeli.Location = New Point(14, 399)
+            'cboDeli.Location = New Point(137, 390)
 
-            lblDeliMen.Location = New Point(14, 441)
-            cboDeliMen.Location = New Point(137, 432)
+            'lblDeliMen.Location = New Point(14, 441)
+            'cboDeliMen.Location = New Point(137, 432)
 
-            chkPickDeli.Location = New Point(140, 477)
+            'chkPickDeli.Location = New Point(140, 477)
 
-            lblDeliCashType.Location = New Point(14, 473)
-            cboDeliCashType.Location = New Point(137, 509)
+            'lblDeliCashType.Location = New Point(14, 473)
+            'cboDeliCashType.Location = New Point(137, 509)
 
-            lblDeliRemark.Location = New Point(14, 515)
-            txtDeliRemark.Location = New Point(137, 551)
+            'lblDeliRemark.Location = New Point(14, 515)
+            'txtDeliRemark.Location = New Point(137, 551)
             'ဒီနေရာ
             If is_SaleDueDate Then
                 Me.Height = 722
                 PnlDueDate.Visible = True
-                PnlDueDate.Location = New Point(17, 615)
-                chkPrint.Location = New Point(150, 671)
-                PicPrinter.Location = New Point(169, 662)
-                btnCash.Location = New Point(218, 661)
+                'PnlDueDate.Location = New Point(17, 615)
+                'chkPrint.Location = New Point(150, 671)
+                'btnCash.Location = New Point(218, 661)
 
-                chkPrvAmt.Location = New Point(20, 664)
+                'chkPrvAmt.Location = New Point(20, 664)
             Else
                 Me.Height = 684
                 PnlDueDate.Visible = False
 
-                chkPrint.Location = New Point(150, 628)
-                PicPrinter.Location = New Point(169, 619)
-                btnCash.Location = New Point(218, 618)
-                chkPrvAmt.Location = New Point(20, 621)
+                'chkPrint.Location = New Point(150, 628)
+                'btnCash.Location = New Point(218, 618)
+                'chkPrvAmt.Location = New Point(20, 621)
             End If
         End If
     End Sub
@@ -349,7 +345,7 @@ Public Class FrmDeliSale
         cboDeliMen.DataSource = Nothing
         cboDeliCashType.SelectedIndex = 0
         txtDeliRemark.Text = ""
-        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
+
         cboBankName.DataSource = CashAccount_Table
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
@@ -469,11 +465,11 @@ Public Class FrmDeliSale
         End If
     End Sub
 
-    Private Sub Label6_Click(sender As Object, e As EventArgs) Handles Label6.Click
+    Private Sub Label6_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 
-    Private Sub PicrEDate_Click(sender As Object, e As EventArgs) Handles PicPrinter.Click
+    Private Sub PicrEDate_Click(sender As Object, e As EventArgs)
         If chkPrint.Checked Then
             chkPrint.Checked = False
         Else
@@ -541,5 +537,9 @@ Public Class FrmDeliSale
             txtPrvAmt.Text = txtPrvAmtOrg.Text
         End If
         Calculate()
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
     End Sub
 End Class

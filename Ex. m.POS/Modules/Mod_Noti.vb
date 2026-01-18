@@ -143,9 +143,9 @@ Module Mod_Noti
         Try
             Await connNoti.StartAsync()
             Await JoinChat()
-            SetStatus("🟢 Connected", Color.LimeGreen)
+            SetStatus("Connected", Color.LimeGreen)
         Catch ex As Exception
-            SetStatus("🔴 Disconnected ❌ " & ex.Message, Color.Red)
+            SetStatus("Disconnected ❌ " & ex.Message, Color.Red)
         End Try
     End Function
 
@@ -165,7 +165,7 @@ Module Mod_Noti
     End Function
 
     Private Async Function OnReconnected(connectionId As String) As Task
-        SetStatus("🟢 Connected", Color.LimeGreen)
+        SetStatus("Connected", Color.LimeGreen)
         Console.WriteLine("✅ Reconnected with ID: " & connectionId)
         Await JoinChat()
     End Function

@@ -60,11 +60,11 @@ Public Class FrmCustomerList
     'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
     Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
         Try
-            txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
+            Dim n_ As String = DGV_AllList.CurrentRow.Cells(0).Value
             txtSCName.Focus()
             Dim cAID As String = DGV_AllList.CurrentRow.Cells(3).Value.ToString
             If cAID <> "" Then
-                UCSale.CustName = txtSCName.Text
+                UCSale.CustName = n_ ' txtSCName.Text
                 UCSale.CustID = cAID
                 Me.Close()
             End If
@@ -77,11 +77,11 @@ Public Class FrmCustomerList
         Select Case e.KeyData
             Case Keys.Enter
                 Try
-                    txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
+                    Dim n_ As String = DGV_AllList.CurrentRow.Cells(0).Value
                     txtSCName.Focus()
                     Dim cAID As String = DGV_AllList.CurrentRow.Cells(3).Value.ToString
                     If cAID <> "" Then
-                        UCSale.CustName = txtSCName.Text
+                        UCSale.CustName = n_ ' txtSCName.Text
                         UCSale.CustID = cAID
                         Me.Close()
                     End If
@@ -103,17 +103,39 @@ Public Class FrmCustomerList
             Case Keys.Enter
                 Dim cAID As String = GetID_to_String_off("Select AID From TblCProfile Where CName = '" & txtSCName.Text & "' LIMIT 1")
                 If cAID <> "" Then
+                    Dim n_ As String = GetID_to_String_off("Select AID From TblCProfile Where AID = '" & cAID & "' LIMIT 1")
                     UCSale.CustName = txtSCName.Text
                     UCSale.CustID = cAID
                     Me.Close()
                 End If
         End Select
     End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(51, 51, 51)
+            .DefaultCellStyle.BackColor = Color.FromArgb(243, 243, 243) ' Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 51)
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+        End With
+    End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
         'If Intr_Condi = True Then GetStockUpdateApi()
         LoadTextFiles()
         LoadCustomer("")
-
+        DesignDGV(DGV_AllList)
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
@@ -268,11 +290,15 @@ Public Class FrmCustomerList
             'MsgBox("Invalid Edit!")
         End Try
     End Sub
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+    Private Sub Label1_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         With FrmAddCustomer
             .isOpening = False
             .txtPayAmt.Text = "0"

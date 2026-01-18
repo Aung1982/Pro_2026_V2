@@ -77,15 +77,19 @@
         'cboExpDate.Focus()
 
         If is_ExpiredUsed = True Then
-            Me.Height = 265
+            'Me.Height = 265
             cboExpDate.Visible = True
             Label1.Visible = True
-            Button1.Location = New Point(143, 227)
+            'Button1.Location = New Point(143, 227)
         Else
-            Me.Height = 228
+            'Me.Height = 228
             cboExpDate.Visible = False
             Label1.Visible = False
-            Button1.Location = New Point(143, 189)
+            'Button1.Location = New Point(143, 189)
         End If
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
     End Sub
 End Class

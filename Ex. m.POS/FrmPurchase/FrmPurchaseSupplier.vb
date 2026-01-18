@@ -172,8 +172,8 @@ Public Class FrmPurchaseSupplier
         Dim Bank_Amt As Double = 0
         Dim Cash_Amt As Double = Cash_
         If CashTp <> "CASH" Then
-            Cash_ = ChangeNumber(txtTotal.Text)
-            txtCash.Text = Cash_
+            'Cash_ = ChangeNumber(txtTotal.Text)
+            'txtCash.Text = Cash_
 
             Bank_Amt = Cash_
             Cash_Amt = 0

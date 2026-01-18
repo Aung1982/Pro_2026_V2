@@ -34,7 +34,6 @@ Public Class FrmSetBankAcc
             '                                "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         End Try
 
-
         cboBankAcc.DataSource = CashAccount_Table
         cboBankAcc.DisplayMember = "Account"
 
@@ -44,7 +43,7 @@ Public Class FrmSetBankAcc
         txtBankAmt.Text = ChangeNumber(txtTotal.Text) - ChangeNumber(txtCash.Text)
     End Sub
 
-    Private Sub Label6_Click(sender As Object, e As EventArgs) Handles Label6.Click
+    Private Sub Label6_Click(sender As Object, e As EventArgs)
         SaleDone = False
         Me.Close()
     End Sub
@@ -78,5 +77,9 @@ Public Class FrmSetBankAcc
             Case Keys.Enter
                 Paid()
         End Select
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Me.Close()
     End Sub
 End Class

@@ -328,10 +328,11 @@ Public Class UCCreditAll
         End Select
     End Sub
     Private Sub FindByOne()
-        If isAllFilter = False Then
+        If pAID = 0 Then
             MsgBox("Find User First!")
             Exit Sub
         End If
+
         Find_CustDeli_ByOne()
     End Sub
     Private Sub Find_CustDeli_ByOne()
@@ -831,10 +832,11 @@ Public Class UCCreditAll
     End Sub
     Private Sub DataGridView1_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
         Try
+            isAllFilter = True
             txtFindBySelect.Text = DataGridView1.CurrentRow.Cells(0).Value
             txtFindBySelect.Focus()
             pAID = DataGridView1.CurrentRow.Cells(3).Value
-            isAllFilter = True
+
         Catch ex As Exception
         End Try
         pnlAllSC.Visible = False
@@ -843,10 +845,11 @@ Public Class UCCreditAll
         Select Case e.KeyData
             Case Keys.Enter
                 Try
+                    isAllFilter = True
                     txtFindBySelect.Text = DataGridView1.CurrentRow.Cells(0).Value
                     txtFindBySelect.Focus()
                     pAID = DataGridView1.CurrentRow.Cells(3).Value
-                    isAllFilter = True
+
                 Catch ex As Exception
                 End Try
                 pnlAllSC.Visible = False
@@ -869,7 +872,10 @@ Public Class UCCreditAll
         End Select
     End Sub
     Private Sub txtSCAll_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtFindBySelect.TextChanged
-        isAllFilter = False
+        If isAllFilter Then
+            isAllFilter = False
+            Exit Sub
+        End If
         pAID = 0
         If txtFindBySelect.Text <> "" Then
             pnlAllSC.Visible = True
