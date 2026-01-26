@@ -83,10 +83,10 @@ Public Class frmServices
                 Dim AID_ As Integer = DgvEdit.CurrentRow.Cells(4).Value
                 Dim Name_ As String = DgvEdit.CurrentRow.Cells(1).Value.ToString
                 If AID_ > 0 Then ' check all Store in table
-                    If LoginStore = Name_ Then
-                        MsgBox("လက်ရှိအသုံးပြုနေသော ဆိုင်/ဂိုထောင် ဖြစ်သည် ဖျက်မရပါ။")
-                        Exit Sub
-                    End If
+                    'If LoginStore = Name_ Then
+                    '    MsgBox("လက်ရှိအသုံးပြုနေသော ဆိုင်/ဂိုထောင် ဖြစ်သည် ဖျက်မရပါ။")
+                    '    Exit Sub
+                    'End If
                     Dim jsonObjectnew As New JObject()
                     jsonObjectnew("AID") = AID_.ToString
                     jsonObjectnew("Name_") = Name_
@@ -123,11 +123,6 @@ Public Class frmServices
 
     Public Sub loadDGV()
         Try
-            'Dim Rnt As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,SName,Price,UName,AID From TblServices Where rKey = '" & RegKey & "'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Rnt, conn)
-            'da.Fill(ds, "E")
             Dim dt As DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service/" & DbName & "/" & RegKey)
             With DgvEdit

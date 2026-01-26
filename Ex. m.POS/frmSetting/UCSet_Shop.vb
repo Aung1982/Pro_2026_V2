@@ -60,6 +60,10 @@ Public Class UCSet_Shop
         End If
     End Sub
 
+    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
+        frmServices.ShowDialog()
+    End Sub
+
     Public Sub LoadIni()
         St_NumSP = St_NumSalePrice
         cury_ = Std_Currency
@@ -393,7 +397,7 @@ Public Class UCSet_Shop
     End Sub
 
     Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
-        frmServices.ShowDialog()
+        frmServices2.ShowDialog()
     End Sub
 
 

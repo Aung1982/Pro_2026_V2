@@ -98,7 +98,7 @@ Public Class FrmConversionItem
         cboBarcode.Text = UnUsedRemove(cboBarcode.Text)
         txtStName.Text = UnUsedRemove(txtStName.Text)
         cboCatg.Text = UnUsedRemove(cboCatg.Text)
-
+        'cboSubCatg.Text = UnUsedRemove(cboCatg.Text)
         'If cboStore.Text = "" Then
         '    MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ")
         '    cboStore.Focus()
@@ -187,17 +187,14 @@ Public Class FrmConversionItem
                     "',UName = '" & cboUnit.Text & "',sUName = '" & cboUnit.Text & "',SubCatg = '" & cboCatg.Text & "',BrdnName = '',SrtSName = '" &
                     MMWords(txtStName.Text) & "',Reorder = '0',CrStd = '" & cStd & "' Where Barcode = '" & cboBarcode.Text & "' and Store = '" & LoginStore & "'«"
                 End If
-                Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
+                Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' AND SubCatg = '" & cboCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "')«"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg,SubCatg) values ('" & cboCatg.Text & "','" & cboCatg.Text & "')«"
+                    '"INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "')«"
                 End If
                 Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboUnit.Text & "' LIMIT 1")
                 If StdUnit = "" Then
                     ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboUnit.Text & "')«"
-                End If
-                Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & cboCatg.Text & "' LIMIT 1")
-                If StdSubCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboCatg.Text & "')«"
                 End If
                 If ExcuteSLite <> "" Then
                     CreateTBL_Off(ExcuteSLite.Replace("«", ";"))

@@ -45,6 +45,7 @@ Public Class UCCreditAll
 
             Dgv_Sup.Columns(6).HeaderText = "စာရင်းဖွင့် (" & Std_Currency & ")"
             Dgv_Sup.Columns(8).HeaderText = "ပေးရန်ကျန် (" & Std_Currency & ")"
+            Dgv_Sup.Columns(10).HeaderText = "ရရန်ကျန် (" & Std_Currency & ")"
         End If
         AddTitle()
 
@@ -58,6 +59,8 @@ Public Class UCCreditAll
             Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N2"
             Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N2"
             Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(9).DefaultCellStyle.Format = "N2"
+            Dgv_Sup.Columns(10).DefaultCellStyle.Format = "N2"
 
             Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N2"
             Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N2"
@@ -91,6 +94,8 @@ Public Class UCCreditAll
             Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N0"
             Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N0"
             Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N0"
+                        Dgv_Sup.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(10).DefaultCellStyle.Format = "N0"
 
             Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N0"
             Dgv_ByOne.Columns(7).DefaultCellStyle.Format = "N0"
@@ -777,7 +782,7 @@ Public Class UCCreditAll
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 11
+                    .ColumnCount = 13
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "SName"
                     .Columns(2).DataPropertyName = "PhNo"
@@ -788,25 +793,34 @@ Public Class UCCreditAll
                     .Columns(7).DataPropertyName = "Amt"
                     .Columns(8).DataPropertyName = "FrAmt"
                     If Std_Currency <> "" Then 'Dgv_Sup
+                        .Columns(10).Visible = True
                         .Columns(8).Visible = True
                         .Columns(6).Visible = True
                     Else
-                        .Columns(8).Visible = True
-                        .Columns(6).Visible = True
+                        .Columns(10).Visible = False
+                        .Columns(8).Visible = False
+                        .Columns(6).Visible = False
                     End If
-                    .Columns(9).DataPropertyName = "AID"
-                    .Columns(10).DataPropertyName = "Remark"
+                    .Columns(9).DataPropertyName = "YaYanAmt"
+                    .Columns(10).DataPropertyName = "YaYanAmt_f"
+
+                    .Columns(11).DataPropertyName = "AID"
+                    .Columns(12).DataPropertyName = "Remark"
                     Dim R As DataRow = dt.NewRow
                     Dim r0 As Double = dt.Compute("SUM(Amt)", "")
                     Dim r2 As Double = dt.Compute("SUM(FrAmt)", "")
                     Dim p1 As Double = dt.Compute("SUM(OAmt)", "")
                     Dim p2 As Double = dt.Compute("SUM(FAmt)", "")
+                    Dim y1 As Double = dt.Compute("SUM(YaYanAmt)", "")
+                    Dim y2 As Double = dt.Compute("SUM(YaYanAmt_f)", "")
 
                     R("Address") = "Total"
                     R("Amt") = r0
                     R("FrAmt") = r2
                     R("OAmt") = p1
                     R("FAmt") = p2
+                    R("YaYanAmt") = y1
+                    R("YaYanAmt_f") = y2
                     dt.Rows.Add(R)
                     .DataSource = dt ' ds.Tables("E")
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
@@ -815,13 +829,6 @@ Public Class UCCreditAll
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-
-                    'If DoSle_Std = "CustomerAll" Then
-                    '    lblYaAmtKs.Text = Tp(CStr(r0))
-                    'Else
-                    '    lblPayAmtKs.Text = Tp(CStr(r0))
-                    '    lblPayAmtC.Text = Tp(CStr(r2))
-                    'End If
                 End If
             End With
             Rpt_Print_Label = cboRptType.Text & " အားလုံး"

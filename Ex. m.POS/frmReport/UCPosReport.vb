@@ -643,6 +643,25 @@ Public Class UCPosReport
         cboSType.Items.Add("By Voucher")
         cboSType.Items.Add("By Date")
     End Sub
+    'cboDoType = "အမျိုးအစား"
+    Private Sub cboSearch_TextChanged(sender As Object, e As EventArgs) Handles cboSearch.TextChanged
+        If cboDoType.Text = "အမျိုးအစား" Then 'cboSubCatg
+            cboSubCatg.Visible = True
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select SubCatg From TblCatg Where Catg = '" & cboSearch.Text & "'", con_off)
+            da.Fill(ds, "A")
+            Dim R As DataRow = ds.Tables("A").NewRow
+            R("SubCatg") = ""
+            ds.Tables("A").Rows.InsertAt(R, 0)
+            cboSubCatg.DataSource = ds.Tables("A")
+            cboSubCatg.DisplayMember = "SubCatg"
+        Else
+            cboSubCatg.DataSource = Nothing
+            cboSubCatg.Visible = False
+        End If
+    End Sub
     Private Sub cboDoType_DropDownClosed(sender As Object, e As EventArgs) Handles cboDoType.DropDownClosed
         SaleRptType()
         pnlDeli.Visible = False
@@ -705,19 +724,18 @@ Public Class UCPosReport
                 cboSearch.DisplayMember = "Catg"
                 'cboSType.Items.Clear()
                 'cboSType.Items.Add("By item")
-            Case "အမျိုးအစားခွဲ"
-                Dim ds As New DataSet
-                ds = New DataSet()
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter("Select SubCatg From TblSubCatg", con_off)
-                da.Fill(ds, "A")
-                Dim R As DataRow = ds.Tables("A").NewRow
-                R("SubCatg") = ""
-                ds.Tables("A").Rows.InsertAt(R, 0)
-                cboSearch.DataSource = ds.Tables("A")
-                cboSearch.DisplayMember = "SubCatg"
-                'cboSType.Items.Clear()
-                'cboSType.Items.Add("By item")
+            'Case "အမျိုးအစားခွဲ"
+            '    Dim ds As New DataSet
+            '    ds = New DataSet()
+            '    Dim da As SQLiteDataAdapter
+            '    da = New SQLiteDataAdapter("Select SubCatg From TblCatg Where Catg = '" & & "'", con_off)
+            '    da.Fill(ds, "A")
+            '    Dim R As DataRow = ds.Tables("A").NewRow
+            '    R("SubCatg") = ""
+            '    ds.Tables("A").Rows.InsertAt(R, 0)
+            '    cboSearch.DataSource = ds.Tables("A")
+            '    cboSearch.DisplayMember = "SubCatg"
+
             Case "Brand"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -903,7 +921,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("ကုန်ပစ္စည်းအမည်")
         cboDoType.Items.Add("Barcode")
         cboDoType.Items.Add("အမျိုးအစား")
-        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        'cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
         cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
         cboDoType.Items.Add("Cash Account အလိုက်")
@@ -1020,8 +1038,6 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-
-
     Private Sub PurchaseRpt()
         Try
             Dim dt1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
@@ -1032,8 +1048,6 @@ Public Class UCPosReport
             If cboSearch.Text <> "" Then v_ = cboSearch.Text
             Dim dotype As String = ""
             If cboDoType.Text <> "" Then dotype = cboDoType.Text
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & DbName & "/" & cboDate.Text & "/" & Store & "/" & v_ & "/" & RegKey & "/" & dotype & "/" & dt1 & "/" & dt2)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboDate") = cboDate.Text
@@ -1042,6 +1056,10 @@ Public Class UCPosReport
             jsonObject("cboDoType") = dotype
             jsonObject("txtSDate") = dt1
             jsonObject("txtEDate") = dt2
+            jsonObject("cboSubCatg") = cboSubCatg.Text
+            '               If cboSubCatg.Text <> "" Then
+            'p_ = "@SubCatg"
+            'End If
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportPurchase_2", jsonToSend)
@@ -1089,29 +1107,31 @@ Public Class UCPosReport
                         .Columns(15).Visible = False
                     End If
                     Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(Qty)", "")
-                    Dim r2 As Double = dt.Compute("SUM(Total)", "")
-                    Dim dis As Double = dt.Compute("SUM(DisTotal)", "")
+                    Dim rg As Double = ChangeNumber(dt.Compute("SUM(Total)", "StockName = '#RETURN'").ToString)
+                    Dim rg_f As Double = ChangeNumber(dt.Compute("SUM(FTotal)", "StockName = '#RETURN'").ToString)
+                    Dim r1 As Double = ChangeNumber(dt.Compute("SUM(Qty)", "StockName <> '#RETURN'").ToString)
+                    Dim r2 As Double = ChangeNumber(dt.Compute("SUM(Total)", "StockName <> '#RETURN'").ToString)
+                    Dim dis As Double = ChangeNumber(dt.Compute("SUM(DisTotal)", "StockName <> '#RETURN'").ToString)
 
-                    Dim fo As Double = dt.Compute("SUM(FOC)", "")
-                    Dim fo_f As Double = dt.Compute("SUM(FOC_f)", "")
+                    Dim fo As Double = ChangeNumber(dt.Compute("SUM(FOC)", "StockName <> '#RETURN'").ToString)
+                    Dim fo_f As Double = ChangeNumber(dt.Compute("SUM(FOC_f)", "StockName <> '#RETURN'").ToString)
                     R("Store") = "#FOC ks " & fo
                     R("SName") = "#FOC $ " & fo_f
 
-                    R("Catg") = "Total (-FOC)"
+                    R("Catg") = "Total (-FOC, -Return)"
                     R("Qty") = r1
-                    R("Total") = r2 - fo
+                    R("Total") = r2 - (fo + rg)
                     R("DisTotal") = dis
                     Dim r3 As Double = dt.Compute("SUM(FTotal)", "")
-                    R("FTotal") = r3 - fo_f
+                    R("FTotal") = r3 - (fo_f + rg_f)
 
                     dt.Rows.Add(R)
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    lblTotal.Text = Tp(CStr(r2 - fo))
-                    lblBalanceC.Text = Tp(CStr(r3 - fo_f))
+                    lblTotal.Text = Tp(CStr(r2 - (fo + rg)))
+                    lblBalanceC.Text = Tp(CStr(r3 - (fo_f + rg_f)))
                 End If
             End With
             Rpt_Print_Label = "အဝယ်စာရင်း"
@@ -1183,7 +1203,6 @@ Public Class UCPosReport
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
-
                 IniVisivle()
                 Dgv_Deli.Visible = True
                 ReportSell_ByDelivery(Sdt, Edt)
@@ -1196,8 +1215,13 @@ Public Class UCPosReport
                 p_ = "@Barcode"
             Case "အမျိုးအစား"
                 p_ = "@Catg"
-            Case "အမျိုးအစားခွဲ"
-                p_ = "@SubCatg"
+                If cboSubCatg.Text <> "" Then
+                    p_ = "@SubCatg"
+                    v_ = cboSubCatg.Text
+                End If
+
+            'Case "အမျိုးအစားခွဲ"
+            '    p_ = "@SubCatg"
             Case "Brand"
                 p_ = "@BrdnName"
             Case "ဘောက်ချာနံပါတ်"
@@ -1287,7 +1311,6 @@ Public Class UCPosReport
         Try
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1295,6 +1318,7 @@ Public Class UCPosReport
             jsonObject("para") = para
             jsonObject("vlue") = vlue
             jsonObject("Store") = Store
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByItem_dt_2", jsonToSend)
@@ -1308,7 +1332,6 @@ Public Class UCPosReport
             With Dgv_Sale
                 .Visible = True
                 .DataSource = Nothing
-                '.Columns(1).DefaultCellStyle.Format = "yyyy-MM-dd"
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 17
@@ -1362,19 +1385,15 @@ Public Class UCPosReport
     Public Sub ReportSell_ByItem_FocTax_Dis(ByVal para As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByItem_FocDisTax_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & Store & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
             jsonObject("d2") = d2
             jsonObject("para") = para
             jsonObject("Store") = Store
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByItem_FocDisTax_dt_2", jsonToSend)
@@ -1424,27 +1443,16 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_BSelItm(ByVal d1 As String, ByVal d2 As String, ByVal Ord As String, ByVal pPrice As Integer)
         Try
-            ' "FIFO","Last Price""Average"
-            '  Dim dt As DataTable
-            '  Dim sq As String = "Select ROW_NUMBER() OVER(ORDER BY Sum(Qty) ASC) AS Row,Max(Barcode) As Barcode,Store,Max(StockName) As StockName," &
-            '   "Max(sUName) As sUName,Max(Catg) As Catg,Max(UName) As UName,Sum(pQty) As Qty,Sum(((Price - Discount + Tax) - " & pPrice & ") *  Qty) as Amt,'' as suQty  From TblSale " &
-            'dt_f & v1 & " And (Barcode Is Not NULL) And (Barcode <> '') and Qty <> 0  Group By Barcode,Store"
             cboDate.SelectedIndex = 0
-            'Dim st As String = ""
-            'If cboStore.Text <> "" Then
-            '    st = cboStore.Text
-            'End If
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleBsetSelling_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & pPrice & "/" & Store & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
             jsonObject("d2") = d2
             jsonObject("pPrice") = pPrice
             jsonObject("Store") = Store
-
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleBsetSelling_dt_2", jsonToSend)
@@ -1503,11 +1511,6 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByVoucher(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            '            Dim n_ As String = "SELECT    ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,ISNULL(J.CName, '') AS CName,
-            '    MIN(S.IDate) AS IDate,MIN(S.Store) AS Store,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
-            '    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * (S.Price + S.Tax - S.Discount)), 2) AS Total,
-            '    S.VNo FROM TblSale AS S LEFT JOIN TblCProfile AS J ON J.rKey = S.rKey  AND J.AID = S.CID " + dt_f + v1 + " AND S.Qty <> 0   AND S.isReturn = 0
-            'GROUP BY S.VNo, S.rKey, J.CName;"
             cboDate.SelectedIndex = 0
             Dgv_Sale2.Columns(2).Visible = True
             Dgv_Sale2.Columns(8).Visible = True
@@ -1516,20 +1519,10 @@ Public Class UCPosReport
             Dgv_Sale2.Columns(4).Visible = False
             Dgv_Sale2.Columns(5).Visible = False
             Dgv_Sale2.Columns(6).Visible = True
-            'Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
-            ''Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
-            ''Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
-            'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByVoucher")
-
             Dim Store As String = ""
             If para = "" Then para = ""
             If vlue = "" Then vlue = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByVoucher_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1537,6 +1530,7 @@ Public Class UCPosReport
             jsonObject("para") = para
             jsonObject("vlue") = vlue
             jsonObject("Store") = Store
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByVoucher_dt_2", jsonToSend)
@@ -1605,13 +1599,7 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByDate(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            '            Dim n_ As String = "SELECT    ROW_NUMBER() OVER(ORDER BY S.VNo ASC) AS Row,ISNULL(J.CName, '') AS CName,
-            '    MIN(S.IDate) AS IDate,MIN(S.Store) AS Store,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
-            '    ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * (S.Price + S.Tax - S.Discount)), 2) AS Total,
-            '    S.VNo FROM TblSale AS S LEFT JOIN TblCProfile AS J ON J.rKey = S.rKey  AND J.AID = S.CID " + dt_f + v1 + " AND S.Qty <> 0   AND S.isReturn = 0
-            'GROUP BY S.VNo, S.rKey, J.CName;"
             cboDate.SelectedIndex = 0
-
             Dgv_Sale2.Columns(2).Visible = False
             Dgv_Sale2.Columns(8).Visible = False
 
@@ -1619,26 +1607,18 @@ Public Class UCPosReport
             Dgv_Sale2.Columns(4).Visible = False
             Dgv_Sale2.Columns(5).Visible = False
             Dgv_Sale2.Columns(6).Visible = True
-            'Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
             Dim Store As String = ""
 
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim dt As DataTable
             If vlue = "GroupStaff" Then
                 Dgv_Sale2.Columns(5).HeaderText = "ရောင်းရငွေ"
-                'dt = sp_ReportSaleByVoucher_dt(d1, d2, "", "", Sq, "sp_ReportSaleByDateStaff")
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDateStaff_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & Store & "/" & RegKey)
-
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
                 jsonObject("d1") = d1
                 jsonObject("d2") = d2
                 jsonObject("Store") = Store
                 Dim jsonToSend As String = jsonObject.ToString()
-                'Dim dt As DataTable
                 Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByDateStaff_dt_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
@@ -1668,14 +1648,6 @@ Public Class UCPosReport
                     Exit Sub
                 End If
             End If
-            '        CREATE PROCEDURE [dbo].[sp_ReportSaleByDateStaff]
-            '@SDate DATE,
-            '@EDate DATE,
-            '@rKey NVARCHAR(50),
-            '@Store NVARCHAR(100) = NULL
-
-            'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
-            'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
             With Dgv_Sale2
                 .DataSource = Nothing
@@ -1735,30 +1707,10 @@ Public Class UCPosReport
         End Try
     End Sub
 
-    'Dim Optz As String = "SELECT  su.sUName,ISNULL(st.Qty, 0) AS SQty,ISNULL(sname.StockName, 'Services') AS SName,sname.Catg AS Cg,
-    '    ROW_NUMBER() OVER (ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.Store,SUM(S.pQty) AS Qty,ROUND(SUM(S.Qty * ((S.Price + S.Tax) - S.Discount)), 2) AS Total,
-    '    ROUND(SUM(S.Qty * S.Tax), 2) AS TaxTotal,ROUND(SUM(S.Qty * S.Discount), 2) AS DisTotal,SUM(CASE WHEN S.isFOC = 1 THEN ROUND(S.Price * S.Qty, 2) ELSE 0 END) AS FOC,
-    '    '' AS SaleQty,'' AS StockQty FROM TblSale AS S OUTER APPLY (SELECT TOP 1 D1.sUName  FROM TblSale AS D1  WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
-    '    ORDER BY D1.AID DESC) su OUTER APPLY (SELECT TOP 1 D1.StockName, D1.Catg   FROM TblSale AS D1   WHERE D1.Barcode = S.Barcode AND D1.Store = S.Store  
-    '    ORDER BY D1.AID DESC) sname LEFT JOIN TblStock st ON st.Barcode = S.Barcode AND st.Store = S.Store Where IDate Between '" & d1 & "' and '" & d2 & "'   AND S.Qty <> 0  GROUP BY S.Barcode,
-    'S.Store, su.sUName, st.Qty, sname.StockName, sname.Catg ORDER BY S.Barcode ASC;"
-    'Dim dt As DataTable
-    'Dim da As SqlDataAdapter
-    'Dim ds As New DataSet
-    'da = New SqlDataAdapter(Optz, conn)
-    'da.Fill(ds, "E")
-    'dt = ds.Tables("E")
-    'Dim Sq As String = ""
-    'If cboStore.Text <> "" Then
-    '    Sq = cboStore.Text
-    'End If
-
     Public Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByTotal_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1766,6 +1718,7 @@ Public Class UCPosReport
             jsonObject("para") = para
             jsonObject("vlue") = vlue
             jsonObject("Store") = Store
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByTotal_dt_2", jsonToSend)
@@ -1850,42 +1803,13 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByDelivery(ByVal d1 As String, ByVal d2 As String)
         Try
-
             cboDate.SelectedIndex = 0
-            'Dim para As String = ""
-            'Dim vlue As String = ""
-            'Select Case CboDeliDoType.Text
-            '    Case "Deli Name"
-            '        para = "@DlAID"
-            '        If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
-            '        'If cboDeliSearch.Text <> "" Then dt_f = dt_f & " and S.DliAID = (Select Top(1) AID From TblDProfile Where DName = N'" &
-            '        'cboDeliSearch.Text & "' and rKey = '" & RegKey & "')"
-            '    Case "Delivery Men"
-            '        para = "@DMAID"
-            '        If cboDeliSearch.Text <> "" Then vlue = cboDeliSearch.Text
-            '    Case "Picked Deli"
-            '        para = "@isPk"
-            '        vlue = "1"
-            '        'dt_f = dt_f & " and isPick = '1'"
-            '    Case "unPick Deli"
-            '        para = "@isPk"
-            '        vlue = "1"
-            '        'dt_f = dt_f & " and isPick = '0'"
-            'End Select
-
-            'Dim Sq As String = ""
-            'If cboStore.Text <> "" Then
-            '    Sq = cboStore.Text
-            'End If
-
             Dim DelidoType As String = ""
             Dim DeliSearch As String = ""
             Dim Store As String = ""
             If cboDeliSearch.Text <> "" Then DeliSearch = cboDeliSearch.Text
             If CboDeliDoType.Text <> "" Then DelidoType = CboDeliDoType.Text
             If cboStore.Text <> "" Then Store = cboStore.Text
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSell_ByDelivery/" & DbName & "/" & d1 & "/" & d2 & "/" & DelidoType & "/" & DeliSearch & "/" & Store & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1893,6 +1817,7 @@ Public Class UCPosReport
             jsonObject("CboDeliDoType") = DelidoType
             jsonObject("cboDeliSearch") = DeliSearch
             jsonObject("cboStore") = Store
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSell_ByDelivery_2", jsonToSend)
@@ -1902,8 +1827,6 @@ Public Class UCPosReport
                 MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
-            'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleDeliReport")
             With Dgv_Deli
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -2078,7 +2001,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("ကုန်ပစ္စည်းအမည်")
         cboDoType.Items.Add("Barcode")
         cboDoType.Items.Add("အမျိုးအစား")
-        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        'cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
         cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
         cboDoType.Items.Add("Cash Account အလိုက်")
@@ -2096,7 +2019,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("ကုန်ပစ္စည်းအမည်")
         cboDoType.Items.Add("Barcode")
         cboDoType.Items.Add("အမျိုးအစား")
-        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        'cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
         cboDoType.Items.Add("အနည်းဆုံးလက်ကျန်အောက်")
         cboDoType.Items.Add("အများဆုံးလက်ကျန်")
@@ -2104,172 +2027,6 @@ Public Class UCPosReport
         cboDoType.Items.Add("လက်ကျန်မရှိသောစာရင်း")
         cboDoType.Items.Add("Discount %")
     End Sub
-    'Public Sub ReportPurchase(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
-    '    Try
-    '        Dim Sq As String = ""
-    '        If cboStore.Text <> "" Then
-    '            Sq = cboStore.Text
-    '        End If
-    '        'Dim Sdt As String = txtSDate.Value.ToString("yyyy-MM-dd")
-    '        'Dim Edt As String = txtEDate.Value.ToString("yyyy-MM-dd")
-
-    '        'Dim dt As DataTable = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportPurchase")
-    '        Dim Store As String = "All"
-
-    '        If cboStore.Text <> "" Then Store = cboStore.Text
-    '        Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportPurchase/" & d1 & "/" & d2 & "/" & para & "/" & vlue & "/" & Store & "/" & RegKey)
-
-    '        '        Dim dt As DataTable
-    '        '        Dim imei_1 As String = ",'' as IMEI"
-    '        '        Dim imei_2 As String = ""
-    '        '        If is_ImeiUsed = True Then
-    '        '            imei_1 = ",CASE WHEN PI.Barcode IS NOT NULL THEN 'IMEI' ELSE 'None' END AS IMEI"
-    '        '            imei_2 = "LEFT JOIN (SELECT DISTINCT Barcode, Store, rKey   FROM TblPurchaseIMEI
-    '        '                            WHERE rKey = '" & RegKey & "') AS PI  ON PI.Barcode = S.Barcode   AND PI.Store = S.Store"
-    '        '        End If
-    '        '        Dim n_ As String = "SELECT  ISNULL(D1.SName, '') AS SName,CASE WHEN S.ExpDate IS NULL THEN '' ELSE CONVERT(VARCHAR(10),S.ExpDate, 103) END AS ExpDate,
-    '        'ROW_NUMBER() OVER (ORDER BY S.AID ASC) AS Row,S.Barcode,S.StockName,S.Store,S.IDate,S.VNo,ROUND(S.Qty, 5) AS Qty,S.Price,S.FPrice,(S.Qty * S.Price) AS Total,
-    '        '(S.Qty * S.FPrice) AS FTotal,S.Catg,S.UName,S.Remark" & imei_1 & " FROM TblPurchase AS S LEFT JOIN TblSProfile AS D1 ON D1.AID = S.SID " & imei_2 & dt_f & v1 &
-    '        '"  AND S.Qty <> 0 ORDER BY S.AID ASC;"
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'da = New SqlDataAdapter(n_, conn)
-    '        'da.Fill(ds, "E")
-    '        'dt = ds.Tables("E")
-    '        With Dgv_Purchase
-    '            .DataSource = Nothing
-    '            If dt.Rows().Count > 0 Then
-    '                .AutoGenerateColumns = False
-    '                .ColumnCount = 19
-    '                .Columns(0).DataPropertyName = "Row"
-    '                .Columns(1).DataPropertyName = "IDate"
-    '                .Columns(2).DataPropertyName = "VNo"
-    '                .Columns(3).DataPropertyName = "Barcode"
-    '                .Columns(4).DataPropertyName = "StockName"
-    '                .Columns(5).DataPropertyName = "Catg"
-    '                .Columns(6).DataPropertyName = "Qty"
-    '                .Columns(7).DataPropertyName = "UName"
-    '                .Columns(8).DataPropertyName = "Price"
-    '                .Columns(9).DataPropertyName = "FPrice"
-    '                .Columns(10).DataPropertyName = "DisTotal"
-    '                .Columns(11).DataPropertyName = "Total"
-    '                .Columns(12).DataPropertyName = "FTotal"
-    '                .Columns(13).DataPropertyName = "Store"
-    '                .Columns(14).DataPropertyName = "SName"
-    '                .Columns(15).DataPropertyName = "CrRate"
-    '                .Columns(16).DataPropertyName = "expDate"
-    '                .Columns(17).DataPropertyName = "IMEI"
-    '                .Columns(18).DataPropertyName = "Remark"
-
-    '                .Columns(16).Visible = is_ExpiredUsed
-    '                .Columns(17).Visible = is_ImeiUsed
-    '                If Std_Currency <> "" Then
-    '                    .Columns(9).Visible = True
-    '                    .Columns(12).Visible = True
-    '                    .Columns(15).Visible = True
-    '                Else
-    '                    .Columns(9).Visible = False
-    '                    .Columns(12).Visible = False
-    '                    .Columns(15).Visible = False
-    '                End If
-    '                Dim R As DataRow = dt.NewRow
-    '                Dim r1 As Double = dt.Compute("SUM(Qty)", "")
-    '                Dim r2 As Double = dt.Compute("SUM(Total)", "")
-    '                Dim dis As Double = dt.Compute("SUM(DisTotal)", "")
-    '                R("Catg") = "Total"
-    '                R("Qty") = r1
-    '                R("Total") = r2
-    '                R("DisTotal") = dis
-
-    '                Dim r3 As Double = dt.Compute("SUM(FTotal)", "")
-    '                R("FTotal") = r3
-    '                dt.Rows.Add(R)
-    '                .DataSource = dt
-    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '                If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-    '                lblTotal.Text = Tp(CStr(r2))
-    '                lblBalanceC.Text = Tp(CStr(r3))
-    '            End If
-    '        End With
-    '        Me.Cursor = Cursors.Arrow
-    '    Catch ex As Exception
-    '        MsgBox( ex.Message)
-    '        Me.Cursor = Cursors.Arrow
-    '    End Try
-    '    cboDate.SelectedIndex = 0
-    'End Sub
-
-
-    ''Dim imei As String = ",'' as IMEI"
-    ''If is_ImeiUsed = True Then
-    ''    imei = ",CASE WHEN EXISTS (SELECT 1  FROM TblStockIMEI AS i  WHERE i.Barcode = S.Barcode   AND i.rKey = '" & RegKey & "' 
-    ''  AND i.Store = S.Store ) THEN 'IMEI' ELSE 'None' END AS IMEI"
-    ''End If
-    ''Dim exp As String = ",'' as exp"
-    ''If is_ExpiredUsed = True Then
-    ''    exp = ",Case When ISNULL((Select Count(ExpDate)  From TblPurchasePrice as i Where i.SName = S.Barcode and rKey = '" & RegKey &
-    ''      "' and i.Store = S.Store),0) > 0 THEN 'Expired'  Else 'None' END as exp"
-    ''End If
-    ''Dim dt As DataTable
-    ''Dim jDta As String = "D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty As u1Qty,D.u2Qty As u2Qty,D.u3Qty As u3Qty,D.u4Qty As u4Qty,'' As uSaleUnit" & imei & exp
-    ''Dim StQry As String = "Select  ROW_NUMBER() OVER(ORDER BY S.Barcode ASC) AS Row,S.Barcode,S.StockName,S.Catg,ROUND(Qty,5) As Qt,Qty As Qty,S.Reorder,S.Store,S.UName,S.sUName,S.D1,S.D2,S.D3,"
-    ''StQry = StQry & "S.SPrice1,S.SPrice2,S.SPrice3,S.Su2Price1,S.Su2Price2,S.Su2Price3,S.Su3Price1,S.Su3Price2,S.Su3Price3,S.Su4Price1,S.Su4Price2,S.Su4Price3,(S.SPrice1 * Qty) as Sp1Amt,"
-    ''StQry = StQry & "S.FSPrice1,S.FSPrice2,S.FSPrice3,S.FSu2Price1,S.FSu2Price2,S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3," + jDta + " From TblStock As S "
-    ''StQry = StQry + " Left Join TblSaleUnit As D On S.sUName = D.sUName and S.rKey = D.rKey "
-    ''StQry = StQry + v1 + OrdBy
-
-    ''Dim da As SqlDataAdapter
-    ''Dim ds As New DataSet
-    ''da = New SqlDataAdapter(StQry, conn)
-    ''da.Fill(ds, "E")
-    ''dt = ds.Tables("E")
-    'Dim p_ As String = ""
-    'Dim v_ As String = ""
-    'If cboSearch.Text <> "" Then v_ = cboSearch.Text
-    'Dim Sq As String = ""
-    'If cboStore.Text <> "" Then
-    '    Sq = cboStore.Text
-    'End If
-    'Dim Odr As Integer = 2
-    'Dim Type As Integer = 0
-    'If is_ImeiUsed = True Then Type = 1
-    'If is_ExpiredUsed = True Then Type = 2
-
-    ''Dim Sq2 As String = ""
-    'Select Case cboDoType.Text
-    '    Case "ကုန်ပစ္စည်းအမည်"
-    '        p_ = "@StockName"
-    '    Case "Barcode"
-    '        p_ = "@Barcode"
-    '    Case "အမျိုးအစား"
-    '        p_ = "@Catg"
-    '    Case "အမျိုးအစားခွဲ"
-    '        p_ = "@SubCatg"
-    '    Case "Brand"
-    '        p_ = "@BrdnName"
-    '    Case "အနည်းဆုံးလက်ကျန်အောက်"
-    '        p_ = "@Reorder"
-    '        v_ = "1"
-    '    'Sq = Sq & " AND (S.Qty <= S.Reorder)"
-    '    Case "အများဆုံးလက်ကျန်"
-    '        p_ = ""
-    '        Odr = 0
-    '    'Sq2 = Sq2 & " Order By (S.Qty) DESC"
-    '    Case "အနည်းဆုံးလက်ကျန်"
-    '        p_ = ""
-    '        Odr = 1
-    '    'Sq2 = Sq2 & " Order By (S.Qty) ASC "
-    '    Case "လက်ကျန်မရှိသောစာရင်း"
-    '        p_ = "@Qty"
-    '        v_ = "0"
-    '    'Sq2 = Sq2 & " And S.Qty <= '0' Order By (S.Qty) ASC "
-    '    Case "Discount %"
-    '        p_ = "@Dis"
-    '        v_ = "0"
-    'End Select
-    'sp_ReportStock_dt(ByVal typ As Integer, ByVal Odr As Integer, ByVal st As String, ByVal AsgPara As String, ByVal AsgValue As String) 
-
     Public Sub ReportStock()
         Try
             Dim p_ As String = ""
@@ -2287,14 +2044,13 @@ Public Class UCPosReport
             If cboDoType.Text <> "" Then
                 dotype = cboDoType.Text
             End If
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportStock_dt/" & DbName & "/" & v_ & "/" & Sq & "/" & dotype & "/" & Type & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboSearch") = v_
             jsonObject("cboStore") = Sq
             jsonObject("cboDoType") = dotype
             jsonObject("Type") = Type
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportStock_dt_2", jsonToSend)
@@ -2542,16 +2298,6 @@ Public Class UCPosReport
 
     End Sub
     Private Sub getTranser(ByVal d1 As String, ByVal d2 As String)
-        '        Select Case Top(200) AID, IDate, VNo, Barcode, StockName, Qty, Catg, FrmStore, ToStore, rKey, UName, Remark, ExpDate, PPrice, SubCatg, BrdnName, IMEI, ITime,
-        '        PPriceLP, Std_Currency, Currency_Rate, FifoPrice
-        'From TblStockTranfer
-        'Dim Sq_Tran As String = ""
-        'If cboStore.Text <> "" Then
-        '    Sq_Tran = Sq_Tran & " and FrmStore = N'" & cboStore.Text & "'"
-        'End If
-        'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate,VNo,Barcode,StockName,Catg,ROUND(Qty,5) + ' ' + UName as Qty,
-        '        FrmStore,ToStore,Remark,(Qty * FifoPrice) as Total,FifoPrice From TblStockTranfer  Where rKey = '" & RegKey & "'" & Sq_Tran & getOtherFilter() &
-        '        " and IDate BETWEEN '" & d1 & "' and '" & d2 & "' Order By AID"
         Dim St As String = ""
         Dim Search As String = ""
         Dim DoType As String = ""
@@ -2570,14 +2316,7 @@ Public Class UCPosReport
             RptType = cboRptType.Text
         End If
 
-        Try 'FifoPrice,PPriceLP,PPrice
-            'Dim dt As DataTable
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-            'dt = ds.Tables("E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/getTranser/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2)
+        Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboSearch") = Search
@@ -2586,6 +2325,7 @@ Public Class UCPosReport
             jsonObject("cboRptType") = RptType
             jsonObject("d1") = d1
             jsonObject("d2") = d2
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/getTranser_2", jsonToSend)
@@ -2637,7 +2377,6 @@ Public Class UCPosReport
     End Sub
     Private Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer)
         Try
-
             Dim St As String = ""
             Dim Search As String = ""
             Dim DoType As String = ""
@@ -2655,17 +2394,15 @@ Public Class UCPosReport
             If cboRptType.Text <> "" Then
                 RptType = cboRptType.Text
             End If
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/GetDmgOrUsaged/" & DbName & "/" & Search & "/" & St & "/" & RegKey & "/" & DoType & "/" & RptType & "/" & d1 & "/" & d2 & "/" & t)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboSearch") = Search
             jsonObject("cboStore") = St
             jsonObject("cboDoType") = DoType
-            'jsonObject("cboRptType") = RptType
             jsonObject("d1") = d1
             jsonObject("d2") = d2
             jsonObject("t") = t
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/GetDmgOrUsaged_2", jsonToSend)
@@ -2748,6 +2485,7 @@ Public Class UCPosReport
             jsonObject("cboRptType") = RptType
             jsonObject("d1") = d1
             jsonObject("d2") = d2
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/getRefund_2", jsonToSend)
@@ -2800,9 +2538,6 @@ Public Class UCPosReport
     End Sub
     Private Sub getReturn(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
-        'If cboStore.Text <> "" Then
-        '    Sq = Sq & " and Store = N'" & cboStore.Text & "'"
-        'End If
         Dim St As String = ""
         Dim Search As String = ""
         Dim DoType As String = ""
@@ -2836,6 +2571,7 @@ Public Class UCPosReport
             jsonObject("d1") = d1
             jsonObject("d2") = d2
             jsonObject("Std_Currency") = Curr
+            jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/getReturn_2", jsonToSend)
@@ -2888,79 +2624,14 @@ Public Class UCPosReport
         End Try
         cboDate.SelectedIndex = 0
     End Sub
-    Private Function getOtherFilter() As String
-        Dim rtn As String = ""
-        Select Case cboDoType.Text
-            Case "ကုန်ပစ္စည်းအမည်"
-                rtn = " and StockName = N'" & cboSearch.Text & "'"
-            Case "Barcode"
-                rtn = " and Barcode = N'" & cboSearch.Text & "'"
-            Case "အမျိုးအစား"
-                rtn = " and Catg = N'" & cboSearch.Text & "'"
-            Case "အမျိုးအစားခွဲ"
-                rtn = " and SubCatg = N'" & cboSearch.Text & "'"
-            Case "Brand"
-                rtn = " and BrdnName = N'" & cboSearch.Text & "'"
-            Case "ဆိုင်-ဆိုင်ခွဲ သို့"
-                If cboRptType.Text = "အပြောင်းအရွှေ့စာရင်း" Then rtn = " and ToStore = N'" & cboSearch.Text & "'"
-        End Select
-        Return rtn
-    End Function
     Public Sub AddComboOther()
         cboDoType.Items.Clear()
         cboDoType.Items.Add("")
         cboDoType.Items.Add("ကုန်ပစ္စည်းအမည်")
         cboDoType.Items.Add("Barcode")
         cboDoType.Items.Add("အမျိုးအစား")
-        cboDoType.Items.Add("အမျိုးအစားခွဲ")
+        'cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
         If cboRptType.Text = "အပြောင်းအရွှေ့စာရင်း" Then cboDoType.Items.Add("ဆိုင်-ဆိုင်ခွဲ သို့")
     End Sub
-    'Private Function GetTbl() As String
-    '    Dim Rnt As String = "" '"TblSale"
-
-    '    Dim Sq As String = ""
-    '    If cboStation.Text <> "" Then
-    '        Sq = Sq & " and Store = N'" & cboStation.Text & "'"
-    '    End If
-
-    '    Select Case cboDoType.Text
-    '        Case "အရောင်းပြန်ပို့"
-    '            'Dim SupName As String = "(Select Top(1) D1.CName from TblCProfile As D1 where D1.AID = S.CID  and rKey = '" & RegKey & "')  As SC_Name,"
-    '            Dim Sq_ As String = "Select VNo,Catg,Barcode,Barcode,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,RQty,(RQty * (Price - Discount)) as Total,Remark"
-    '            Sq_ = Sq_ & " from TblSale As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & "' and RDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order by AID"
-    '            Rnt = Sq_
-    '            Dgv_Rpt.Columns(9).HeaderText = "ကျသင့်ငွေ (" & Std_Currency & ")"
-    '        Case "အဝယ်ပြန်ပို့"
-    '            Dim SupName As String = "(Select Top(1) D1.SName from TblSProfile As D1 where D1.AID = S.SID and rKey = '" & RegKey & "')  As SC_Name,"
-    '            Dim P_Std As String = "(RQty * Price)  As Total,"
-    '            Dim P_StdF As String = "(RQty * FPrice)  As TotalF,"
-    '            Dim Stro As String = "Catg,UName,RQtyRcd,RDateRcd,Barcode,Barcode,0 as U_Std,0 as PPrice,AID,"
-
-    '            Dim Sq_ As String = "Select " & SupName & Stro & P_Std & P_StdF & "ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,StockName,Store,RDate,VNo,(RQty) As Qt,rRemark  as Rmk,0 as pQty"
-    '            Sq_ = Sq_ & " from TblPurchase As S Where RQty > 0  " & Sq & " and rKey = '" & RegKey & "' and RDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-    '            Rnt = Sq_
-    '        Case "အပြောင်းအရွှေ့"
-    '            Dim Sq_Tran As String = ""
-    '            If cboStation.Text <> "" Then
-    '                Sq_Tran = Sq_Tran & " and FrmStore = N'" & cboStation.Text & "'"
-    '            End If
-    '            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' as  VNo,Barcode,StockName,Catg,(UName) as Store,ROUND(Qty,5) as Qt,"
-    '            Sq_ = Sq_ & "FrmStore as SC_Name,ToStore as RDateRcd,(Remark) as RQtyRcd,(Qty * PPrice) as Total,0  as TotalF,Barcode,0 as U_Std,0 as PPrice,AID,0 as pQty From TblStockTranfer  Where rKey = '" &
-    '                RegKey & "'" & Sq_Tran & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-    '            Rnt = Sq_
-    '        Case "အပျက်စာရင်း"
-    '            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' As VNo,Barcode,StockName,Catg,(dQty) as Qt,"
-    '            Sq_ = Sq_ & "Store,(Qty * SPrice) As Total,(sUName) as SC_Name,(Remark) as RQtyRcd,0  As TotalF,U_Std,PPrice,AID,pQty From TblUsgDmg Where U_Std = 2 and rKey = '" &
-    '                RegKey & "'" & Sq & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-    '            Rnt = Sq_
-    '        Case "ဆိုင်သုံးစာရင်း"
-    '            Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,IDate as RDate,'' As VNo,Barcode,StockName,Catg,(dQty) as Qt,"
-    '            Sq_ = Sq_ & "Store,(Qty * SPrice) As Total,(sUName) as SC_Name,(Remark) as RQtyRcd,0  As TotalF,U_Std,PPrice,AID,pQty From TblUsgDmg Where U_Std = 1 and rKey = '" &
-    '                RegKey & "'" & Sq & " and IDate BETWEEN '" & txtSDate.Text & "' and '" & txtEDate.Text & "' Order By AID"
-    '            Rnt = Sq_
-    '    End Select
-    '    Sr_Type = cboDoType.Text
-    '    Return Rnt
-    'End Function
 End Class

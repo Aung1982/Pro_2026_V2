@@ -219,8 +219,6 @@ Public Class UC_SVr
             End If
             Dim d2 As Integer = MessageBox.Show(ChangeStd, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                'Dim rtn As String = BankCashChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'", toCh)
                 Dim rtn As String = BankCashChange(DgvVr.CurrentRow.Cells(2).Value.ToString, toCh)
                 MsgBox(rtn)
             End If
@@ -231,67 +229,14 @@ Public Class UC_SVr
     End Sub
     Public Function BankCashChange(ByVal v1 As String, ByVal toChange As String) As String
         Try
-            'Dim M_ As String = ""
-            'Dim CAmt As Double = 0
-            'Dim BAmt As Double = 0
             Dim BName As String = ""
-            'Dim AID_ As Integer = 0
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            ''            Select Case Top(200) AID, IDate, VNo, InAmt, OutAmt, InAmtC, OutAmtC, DisAmt, DisAmtC, SAID, CAID, Abt, Remark, CuryRate,
-            ''            rKey, Store, Type, sTime, bankName, CashAccount, DliAID, DMenAID, DliCashType, CrdSaleAmt, 
-            ''                         CrdPurchaseAmt, isCrdSale, isCrdPurchase, dueDay, InAmt_b, OutAmt_b
-            ''From TblBalance
-            'Dim Sq_ As String = "Select Top(1) InAmt,InAmt_b,AID,VNo,bankName from TblBalance As S " & v1
-            'Dim VNo As String = ""
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-
-            'If ds.Tables("E").Rows().Count > 0 Then
-            '    CAmt = ds.Tables("E").Rows(0).Item("InAmt")
-            '    BAmt = ds.Tables("E").Rows(0).Item("InAmt_b")
-            '    BName = ds.Tables("E").Rows(0).Item("bankName").ToString
-            '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-            '    AID_ = ds.Tables("E").Rows(0).Item("AID")
-            'End If
-            'If CAmt = 0 And BAmt = 0 Then
-            '    Return "ငွေ Amount များ သုည ဖြစ်နေသည်။ ပြောင်းမရပါ။"
-            'Else
-            If toChange = "CASH" Then
-                'M_ = "Update TblBalance Set InAmt = InAmt + '" & BAmt &
-                '    "',InAmt_b = '0',bankName = 'CASH' Where AID = '" &
-                '   AID_ & "' and rKey = '" & RegKey & "';"
-            Else
+            If toChange <> "CASH" Then
                 With FrmRefundCashBank
                     .ShowDialog()
                     BName = .cboBankName.Text
                 End With
-                'M_ = "Update TblBalance Set InAmt_b = InAmt_b + '" & CAmt &
-                '   "',InAmt = '0',bankName = N'" & BName & "' Where AID = '" &
-                '  AID_ & "' and rKey = '" & RegKey & "';"
             End If
-
-            '    M_ = M_ & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'CASH / BANK ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-            '        "',N'Vou. " & VNo & ", Cash Amount၊ " & CAmt & ", Bank Amount၊ " & BAmt & "," & toChange & " သို့ပြောင်းခြင်း');"
-            '    '," & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း' " & toChange & " သို့ပြောင်းခြင်း
-            '    If M_ <> "" Then
-            '        If CreateTBL(M_) = True Then
-            '            If toChange = "CASH" Then
-            '                DgvVr.CurrentRow.Cells(6).Value = "CASH"
-            '            Else
-            '                DgvVr.CurrentRow.Cells(6).Value = BName
-            '            End If
-
-            '            Return "Change Complete!"
-            '        Else
-            '            Return "Error!"
-            '        End If
-            '    Else
-            '        Return "Error!"
-            '    End If
-            'End If
             Dim jsonObjectnew As New JObject()
-
             jsonObjectnew("Vno") = v1
             jsonObjectnew("toChange") = toChange
             jsonObjectnew("BName") = BName
@@ -300,7 +245,6 @@ Public Class UC_SVr
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/BankCashChange", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
-
                 If responseDictnew("std") = 0 Then
                     If toChange = "CASH" Then
                         DgvVr.CurrentRow.Cells(6).Value = "CASH"
@@ -702,9 +646,7 @@ Public Class UC_SVr
                         Dgv_Refund.CurrentRow.Cells(30).Value = u1 & "¢" & u2 & "¢" & u3 & "¢" & u4 ' to update SaveSuQty
                         Dgv_Refund.CurrentRow.Cells(15).Value = "1"
                         btnOk.Visible = True
-                        'Dim Get_Lst() As String = RtnSUnitLintl(gRow(0).Item("SaveSuName").ToString, Suq, gRow(0).Item("pUName").ToString)
-                        'Dim dQty As String = Get_Lst(0)
-                        'End If
+
                     End With
                 Else
                     MsgBox("အရောင်းပြန်အမ်းပြီးဖြစ်ပါတယ်။ အရေအတွက် ပြင်မရပါ!")
@@ -1095,7 +1037,10 @@ Public Class UC_SVr
                         If .Cells(15).Value = "1" Then
                             Dim isFoc As Integer = .Cells(21).Value
                             If isFoc = 0 Then
-                                DefAmt += (.Cells(3).Value + .Cells(20).Value) * .Cells(12).Value '((Price - Discount) + Tax) * Qty // if isFOC is False than
+                                'Dgv_Refund.Rows(i).Cells(24).Value = avlRQty - t_sQty
+                                'Dgv_Refund.Rows(i).Cells(25).Value = avlRpQty - pQty
+
+                                DefAmt += (.Cells(3).Value + .Cells(20).Value) * .Cells(24).Value '((Price - Discount) + Tax) * Qty // if isFOC is False than
                                 'DefAmtTax += (.Cells(20).Value) * .Cells(12).Value
                             End If
                         End If
@@ -1661,13 +1606,7 @@ Public Class UC_SVr
         End If
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs)
 
-    End Sub
-
-    Private Sub MenuStrip2_MouseClick(sender As Object, e As MouseEventArgs) Handles MenuStrip2.MouseClick
-
-    End Sub
 End Class
 
 

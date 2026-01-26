@@ -234,7 +234,7 @@ Public Class UCGenrealLedger
                     .ColumnCount = 3
                     .Columns(0).DataPropertyName = "IDate"
                     .Columns(1).DataPropertyName = "VNo"
-                    .Columns(2).DataPropertyName = "Amt2"
+                    .Columns(2).DataPropertyName = "Amt"
 
                     If cName = "CInByAmt" Then
                         Dim rR1 As Double = dt.Compute("SUM(Amt2)", "")

@@ -132,15 +132,10 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
+
+
         If Chk_Db_Off("SELECT AID FROM TblBrdnName Limit 1") = False Then
             If CreateTBL_Off("CREATE TABLE TblBrdnName (AID INTEGER,BrdnName TEXT,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
-                MsgBox("Erorr")
-                End
-            End If
-        End If
-
-        If Chk_Db_Off("SELECT AID FROM TblSubCatg Limit 1") = False Then
-            If CreateTBL_Off("CREATE TABLE TblSubCatg " + "(AID INTEGER,SubCatg TEXT,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
                 MsgBox("Erorr")
                 End
             End If
@@ -288,6 +283,28 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         If Chk_Db_Off("SELECT  s_EdPrice FROM TblLogin Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblLogin ADD s_EdPrice INTEGER  DEFAULT 0;"
             If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT SubCatg FROM TblCatg Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblCatg ADD SubCatg TEXT DEFAULT '';"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+        'Catg_1,Catg_2,Catg_3,C1Price,C2Price,C3Price
+        If Chk_Db_Off("SELECT Catg_1 FROM TblServices Limit 1") = False Then
+            Dim n_ As String = "ALTER TABLE TblServices ADD COLUMN Catg_1 TEXT DEFAULT '';
+ALTER TABLE TblServices ADD COLUMN Catg_2 TEXT DEFAULT '';
+ALTER TABLE TblServices ADD COLUMN Catg_3 TEXT DEFAULT '';
+ALTER TABLE TblServices ADD COLUMN C1Price REAL DEFAULT 0;
+ALTER TABLE TblServices ADD COLUMN C2Price REAL DEFAULT 0;
+ALTER TABLE TblServices ADD COLUMN C3Price REAL DEFAULT 0;"
+            'Dim CrSql_ As String = "ALTER TABLE TblServices ADD Catg_1 TEXT DEFAULT '',Catg_2 TEXT DEFAULT '',Catg_3 TEXT DEFAULT '',C1Price FLOAT DEFAULT 0,C2Price FLOAT DEFAULT 0,C3Price FLOAT DEFAULT 0;"
+            If CreateTBL_Off(n_) = False Then
                 MsgBox("Erorr")
                 End
             End If

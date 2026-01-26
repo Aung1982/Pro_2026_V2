@@ -69,7 +69,7 @@ Partial Class FrmSelectBank
         Me.txtBankAmt.Location = New System.Drawing.Point(43, 241)
         Me.txtBankAmt.Name = "txtBankAmt"
         Me.txtBankAmt.Size = New System.Drawing.Size(278, 40)
-        Me.txtBankAmt.TabIndex = 3457
+        Me.txtBankAmt.TabIndex = 2
         Me.txtBankAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label4
@@ -103,7 +103,7 @@ Partial Class FrmSelectBank
         Me.txtCash.Location = New System.Drawing.Point(43, 164)
         Me.txtCash.Name = "txtCash"
         Me.txtCash.Size = New System.Drawing.Size(278, 40)
-        Me.txtCash.TabIndex = 3456
+        Me.txtCash.TabIndex = 1
         Me.txtCash.Text = "0"
         Me.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -149,7 +149,7 @@ Partial Class FrmSelectBank
         Me.Button3.Location = New System.Drawing.Point(127, 371)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(205, 35)
-        Me.Button3.TabIndex = 3459
+        Me.Button3.TabIndex = 4
         Me.Button3.Text = "ငွေရှင်းမည်"
         Me.Button3.UseVisualStyleBackColor = False
         '
@@ -176,7 +176,7 @@ Partial Class FrmSelectBank
         Me.cboBankName.Location = New System.Drawing.Point(43, 320)
         Me.cboBankName.Name = "cboBankName"
         Me.cboBankName.Size = New System.Drawing.Size(278, 41)
-        Me.cboBankName.TabIndex = 3458
+        Me.cboBankName.TabIndex = 3
         '
         'FrmSelectBank
         '

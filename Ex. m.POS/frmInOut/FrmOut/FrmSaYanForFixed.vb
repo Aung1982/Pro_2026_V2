@@ -44,14 +44,6 @@ Public Class FrmSaYanForFixed
 
     Private Sub loadToday()
         Try
-            '' FrmFixedAssets.OName = txtSCName.Text
-            ''FrmFixedAssets.OAID = cAID
-            'Dim Sq_ As String = "Select CashAccount,bankName,OutAmt,OutAmt_b,Abt,AID,1 as std From TblBalance Where rKey = '" & RegKey &
-            '    "' and isSYFixedUsed = '0' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'SyFixed' and OAID = '" & FrmFixedAssets.OAID & "'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
             Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSayanForFixed_loadToday/" & DbName & "/" & RegKey & "/" & FrmFixedAssets.OAID)
             With DgvRow
                 .DataSource = Nothing

@@ -90,7 +90,9 @@ Module Mod_Noti
             Case "PurchaseUnit"
                 Get_CloudPUnit()
             Case "Services"
-                Get_CloudTblServices()
+                Get_CloudTblServices2()
+                'Case "Services2"
+                '    Get_CloudTblServices2()
         End Select
     End Sub
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)

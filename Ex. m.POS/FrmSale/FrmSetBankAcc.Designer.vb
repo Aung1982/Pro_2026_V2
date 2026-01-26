@@ -43,7 +43,7 @@ Partial Class FrmSetBankAcc
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(105, 265)
+        Me.Label4.Location = New System.Drawing.Point(105, 273)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(150, 26)
         Me.Label4.TabIndex = 3467
@@ -57,7 +57,7 @@ Partial Class FrmSetBankAcc
         Me.txtBankAmt.Location = New System.Drawing.Point(260, 265)
         Me.txtBankAmt.Name = "txtBankAmt"
         Me.txtBankAmt.Size = New System.Drawing.Size(278, 44)
-        Me.txtBankAmt.TabIndex = 3458
+        Me.txtBankAmt.TabIndex = 2
         Me.txtBankAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label5
@@ -92,7 +92,7 @@ Partial Class FrmSetBankAcc
         Me.txtCash.Location = New System.Drawing.Point(260, 177)
         Me.txtCash.Name = "txtCash"
         Me.txtCash.Size = New System.Drawing.Size(278, 44)
-        Me.txtCash.TabIndex = 3457
+        Me.txtCash.TabIndex = 1
         Me.txtCash.Text = "0"
         Me.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -129,7 +129,7 @@ Partial Class FrmSetBankAcc
         Me.Button3.Location = New System.Drawing.Point(150, 435)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(388, 46)
-        Me.Button3.TabIndex = 3460
+        Me.Button3.TabIndex = 4
         Me.Button3.Text = "ငွေရှင်းမည်"
         Me.Button3.UseVisualStyleBackColor = False
         '
@@ -156,7 +156,7 @@ Partial Class FrmSetBankAcc
         Me.cboBankAcc.Location = New System.Drawing.Point(260, 349)
         Me.cboBankAcc.Name = "cboBankAcc"
         Me.cboBankAcc.Size = New System.Drawing.Size(278, 44)
-        Me.cboBankAcc.TabIndex = 3459
+        Me.cboBankAcc.TabIndex = 3
         '
         'lblSubTotal
         '
@@ -167,9 +167,9 @@ Partial Class FrmSetBankAcc
         Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.lblSubTotal.Location = New System.Drawing.Point(13, 6)
         Me.lblSubTotal.Name = "lblSubTotal"
-        Me.lblSubTotal.Size = New System.Drawing.Size(101, 33)
+        Me.lblSubTotal.Size = New System.Drawing.Size(152, 33)
         Me.lblSubTotal.TabIndex = 3563
-        Me.lblSubTotal.Text = "ဝန်ဆောင်ခ"
+        Me.lblSubTotal.Text = "ဘဏ်ဖြင့်ငွေချေရန်"
         '
         'PictureBox1
         '

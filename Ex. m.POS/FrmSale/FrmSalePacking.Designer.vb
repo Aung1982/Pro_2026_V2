@@ -51,7 +51,7 @@ Partial Class FrmSalePacking
         Me.Label1.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label1.Location = New System.Drawing.Point(195, 364)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(92, 26)
+        Me.Label1.Size = New System.Drawing.Size(118, 33)
         Me.Label1.TabIndex = 3416
         Me.Label1.Text = "Expired Date"
         '
@@ -67,7 +67,7 @@ Partial Class FrmSalePacking
         Me.cboExpDate.FormattingEnabled = True
         Me.cboExpDate.Location = New System.Drawing.Point(290, 355)
         Me.cboExpDate.Name = "cboExpDate"
-        Me.cboExpDate.Size = New System.Drawing.Size(202, 44)
+        Me.cboExpDate.Size = New System.Drawing.Size(202, 53)
         Me.cboExpDate.TabIndex = 6
         '
         'Label3
@@ -78,7 +78,7 @@ Partial Class FrmSalePacking
         Me.Label3.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label3.Location = New System.Drawing.Point(195, 312)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(74, 26)
+        Me.Label3.Size = New System.Drawing.Size(92, 33)
         Me.Label3.TabIndex = 3414
         Me.Label3.Text = "ရောင်းဈေး"
         '
@@ -95,7 +95,7 @@ Partial Class FrmSalePacking
         Me.cboSuPrice.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
         Me.cboSuPrice.Location = New System.Drawing.Point(290, 303)
         Me.cboSuPrice.Name = "cboSuPrice"
-        Me.cboSuPrice.Size = New System.Drawing.Size(202, 44)
+        Me.cboSuPrice.Size = New System.Drawing.Size(202, 53)
         Me.cboSuPrice.TabIndex = 5
         '
         'lbl4Unit
@@ -106,7 +106,7 @@ Partial Class FrmSalePacking
         Me.lbl4Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl4Unit.Location = New System.Drawing.Point(196, 262)
         Me.lbl4Unit.Name = "lbl4Unit"
-        Me.lbl4Unit.Size = New System.Drawing.Size(35, 26)
+        Me.lbl4Unit.Size = New System.Drawing.Size(44, 33)
         Me.lbl4Unit.TabIndex = 3412
         Me.lbl4Unit.Text = "ထွာ"
         '
@@ -118,7 +118,7 @@ Partial Class FrmSalePacking
         Me.txt4Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.txt4Unit.Location = New System.Drawing.Point(290, 253)
         Me.txt4Unit.Name = "txt4Unit"
-        Me.txt4Unit.Size = New System.Drawing.Size(202, 44)
+        Me.txt4Unit.Size = New System.Drawing.Size(202, 53)
         Me.txt4Unit.TabIndex = 4
         Me.txt4Unit.Text = "0"
         '
@@ -130,7 +130,7 @@ Partial Class FrmSalePacking
         Me.lbl3Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl3Unit.Location = New System.Drawing.Point(196, 207)
         Me.lbl3Unit.Name = "lbl3Unit"
-        Me.lbl3Unit.Size = New System.Drawing.Size(53, 26)
+        Me.lbl3Unit.Size = New System.Drawing.Size(66, 33)
         Me.lbl3Unit.TabIndex = 3410
         Me.lbl3Unit.Text = "တောင်"
         '
@@ -142,7 +142,7 @@ Partial Class FrmSalePacking
         Me.txt3Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.txt3Unit.Location = New System.Drawing.Point(290, 202)
         Me.txt3Unit.Name = "txt3Unit"
-        Me.txt3Unit.Size = New System.Drawing.Size(202, 44)
+        Me.txt3Unit.Size = New System.Drawing.Size(202, 53)
         Me.txt3Unit.TabIndex = 3
         Me.txt3Unit.Text = "0"
         '
@@ -154,7 +154,7 @@ Partial Class FrmSalePacking
         Me.lbl2Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl2Unit.Location = New System.Drawing.Point(196, 155)
         Me.lbl2Unit.Name = "lbl2Unit"
-        Me.lbl2Unit.Size = New System.Drawing.Size(30, 26)
+        Me.lbl2Unit.Size = New System.Drawing.Size(38, 33)
         Me.lbl2Unit.TabIndex = 3408
         Me.lbl2Unit.Text = "ပေ"
         '
@@ -166,7 +166,7 @@ Partial Class FrmSalePacking
         Me.txt2Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.txt2Unit.Location = New System.Drawing.Point(290, 151)
         Me.txt2Unit.Name = "txt2Unit"
-        Me.txt2Unit.Size = New System.Drawing.Size(202, 44)
+        Me.txt2Unit.Size = New System.Drawing.Size(202, 53)
         Me.txt2Unit.TabIndex = 2
         Me.txt2Unit.Text = "0"
         '
@@ -178,7 +178,7 @@ Partial Class FrmSalePacking
         Me.lbl1Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl1Unit.Location = New System.Drawing.Point(196, 106)
         Me.lbl1Unit.Name = "lbl1Unit"
-        Me.lbl1Unit.Size = New System.Drawing.Size(44, 26)
+        Me.lbl1Unit.Size = New System.Drawing.Size(55, 33)
         Me.lbl1Unit.TabIndex = 3406
         Me.lbl1Unit.Text = "ကိုက်"
         '
@@ -190,7 +190,7 @@ Partial Class FrmSalePacking
         Me.txt1Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.txt1Unit.Location = New System.Drawing.Point(290, 101)
         Me.txt1Unit.Name = "txt1Unit"
-        Me.txt1Unit.Size = New System.Drawing.Size(202, 44)
+        Me.txt1Unit.Size = New System.Drawing.Size(202, 53)
         Me.txt1Unit.TabIndex = 1
         Me.txt1Unit.Text = "0"
         '
@@ -200,7 +200,7 @@ Partial Class FrmSalePacking
         Me.txtPrQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPrQty.Location = New System.Drawing.Point(564, 431)
         Me.txtPrQty.Name = "txtPrQty"
-        Me.txtPrQty.Size = New System.Drawing.Size(39, 33)
+        Me.txtPrQty.Size = New System.Drawing.Size(39, 40)
         Me.txtPrQty.TabIndex = 8
         Me.txtPrQty.Text = "0"
         Me.txtPrQty.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -241,7 +241,7 @@ Partial Class FrmSalePacking
         Me.TextBox1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.TextBox1.Location = New System.Drawing.Point(19, 12)
         Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(218, 33)
+        Me.TextBox1.Size = New System.Drawing.Size(218, 41)
         Me.TextBox1.TabIndex = 3562
         Me.TextBox1.Text = "Sale"
         '
@@ -249,7 +249,6 @@ Partial Class FrmSalePacking
         '
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.close
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Enabled = False
         Me.PictureBox1.Location = New System.Drawing.Point(629, 18)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(25, 25)
@@ -258,7 +257,7 @@ Partial Class FrmSalePacking
         '
         'FrmSalePacking
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(660, 520)

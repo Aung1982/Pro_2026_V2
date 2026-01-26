@@ -5,15 +5,7 @@ Public Class FrmSupplierOut
     Public SAID As Integer
     Public CName, CPh, CAddress As String
 
-    'Private Sub loadMe()
-    '    lblVr.Visible = False
-    '    btnSave.Visible = True
-    '    lblgpName.Text = "Supplier"
-    '    If Me.Text = "Consigment ပေးငွေ" Or Me.Text = "အကြွေးဆပ် (ဘောက်ချာဖြင့်)" Then
-    '        lblVr.Visible = True
-    '        btnSave.Visible = False
-    '    End If
-    'End Sub
+
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         SAID = 0
         CName = ""
@@ -334,12 +326,6 @@ Public Class FrmSupplierOut
             Exit Sub
         End If
 
-        'Dim About_ As String = cboAbt.Text
-        'If About_ = "" Then
-        '    MsgBox("အကြောင်းအရာရွေးချယ်ပါ။")
-        '    Exit Sub
-        'End If
-
         If SAID = 0 Then
             MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
@@ -398,7 +384,6 @@ Public Class FrmSupplierOut
         Me.Cursor = Cursors.Arrow
     End Sub
 
-
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
@@ -412,8 +397,8 @@ Public Class FrmSupplierOut
                 rtn = "SOutPayYanShiPay"
             'Case "Consigment ပေးငွေ"
             '    rtn = "SOutConsg"
-            Case "ပေးရန်ရှိစာရင်းသွင်းရန်"
-                rtn = "SOutPayYanShiNote"
+            Case "ရရန်ရှိစာရင်းသွင်းရန်" '"ပေးရန်ရှိစာရင်းသွင်းရန်"
+                rtn = "SInYanYanShoNote" '"SOutPayYanShiNote"
         End Select
         Return rtn
     End Function

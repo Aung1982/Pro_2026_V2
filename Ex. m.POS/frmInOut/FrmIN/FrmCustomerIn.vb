@@ -47,8 +47,6 @@ Public Class FrmCustomerIn
 
 
     Private Sub cboName_TextChanged()
-        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/cboName_TextChanged/" & DbName & "/" & RegKey & "/" & CAID & "/" & Me.Text.Replace("/", "^"))
-        'New
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("CAID") = CAID.ToString()
@@ -383,8 +381,8 @@ Public Class FrmCustomerIn
                 rtn = "CInYaYanShiYa"
             'Case "Deli COD ရငွေ"
             '    rtn = "CInCODYa"
-            Case "ရရန်ရှိစာရင်းသွင်းရန်"
-                rtn = "CInYaYanShiNote"
+            Case "ပေးရန်ရှိစာရင်းသွင်းရန်" '"ရရန်ရှိစာရင်းသွင်းရန်"
+                rtn = "COutPayYanShiNote" '"CInYaYanShiNote"
         End Select
         Return rtn
     End Function
@@ -445,12 +443,9 @@ Public Class FrmCustomerIn
 
         End Try
     End Sub
-
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmSelectVrSetup.ShowDialog()
     End Sub
-
-
     Private Sub Print()
         If chkPrint.Checked = True Then
             AddToVrDGV()

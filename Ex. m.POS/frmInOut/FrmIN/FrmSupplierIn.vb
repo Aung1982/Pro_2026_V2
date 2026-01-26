@@ -15,23 +15,6 @@ Public Class FrmSupplierIn
         End If
 
     End Sub
-
-    '(Item + In) - Out
-    '    Dim ds As New DataSet
-    '    Dim da As SqlDataAdapter
-
-
-    '    Dim qy As String = "SELECT TOP(1)  (ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
-    '    - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
-    '    - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
-    '       SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
-    '       SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
-    'FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
-    'GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN (    SELECT D1.SAID,
-    '       SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
-    '       SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
-    '       SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
-    'FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'   AND S.AID = N'" & SAID & "';"
     Private Sub cboName_TextChanged()
         Dim dt As DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
@@ -104,13 +87,6 @@ Public Class FrmSupplierIn
 
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
-        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
-        'Dim R As DataRow = bTable.NewRow
-        'R("Account") = ""
-        'bTable.Rows.InsertAt(R, 0)
-        'cboCashBank.DataSource = bTable
-        'cboCashBank.DisplayMember = "Account"
-
         DgvDesign2(DgvRow)
         loadToday()
 
@@ -133,19 +109,6 @@ Public Class FrmSupplierIn
             If aid <> "" Then
                 Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-                'Dim dAmt As Double = cash
-                'Dim cb As String = "CASH"
-                'If bank > 0 Then
-                '    cb = "BANK"
-                '    dAmt = bank
-                'End If
-                'Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-                'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
-                'If CreateTBL(d) Then
-
-                '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
-                '    MsgBox("Delete complete!")
-                'End If
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
@@ -222,9 +185,6 @@ Public Class FrmSupplierIn
     Private Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            'Dim st As String = GetDoType()
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^") & "/" & st.Replace("/", "^"))
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
@@ -300,13 +260,6 @@ Public Class FrmSupplierIn
             MsgBox("Invalid amount")
             Exit Sub
         End If
-
-        'Dim About_ As String = cboAbt.Text
-        'If About_ = "" Then
-        '    MsgBox("အကြောင်းအရာရွေးချယ်ပါ။")
-        '    Exit Sub
-        'End If
-
         If SAID = 0 Then
             MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
@@ -364,37 +317,6 @@ Public Class FrmSupplierIn
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    '        If cboCashBank.Text <> "CASH" Then
-    '            q_clm = "InAmt_b"
-    '            q_data = OutAmt
-    '        Else
-    '            q_clm = "InAmt"
-    '            q_data = OutAmt
-    '        End If
-    '        Dim t As String = GetDoType()
-    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & q_clm & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,SAID,Title) values (" &
-    ' "N'Supplier ဆီမှ'," & q_data & ", N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text & "',N'" & txtCashAccount.Text &
-    '"',N'" & t & "',N'" & rmk & "','" & SAID & "',N'" & Me.Text & "');"
-    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(OutAmt) & "');"
-    '        If CreateTBL(sq) = True Then
-    '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
-    '            If Dr.Length = 0 Then
-    '                Dim R As DataRow = ExpenseTitle_Table.NewRow
-    '                R("Abt") = abt
-    '                R("Type") = t
-    '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-    '            End If
-    '            LoadAbt()
-    '            cboCashBank.SelectedIndex = 0
-    '            SAID = 0
-    '            CName = ""
-    '            txtClrs()
-    '            MsgBox("Save complete!")
-    '            loadToday()
-    '            Me.Close()
-    '            FrmIn.Show()
-    '        End If
-
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
@@ -402,8 +324,8 @@ Public Class FrmSupplierIn
                 rtn = "SInSaYanBack"
             Case "ရရန်ရှိ (ရ)"
                 rtn = "SInYaYanShiYa"
-            Case "ရရန်ရှိစာရင်းသွင်းရန်"
-                rtn = "SInYanYanShoNote"
+            Case "ပေးရန်ရှိစာရင်းသွင်းရန်" '"ရရန်ရှိစာရင်းသွင်းရန်"
+                rtn = "SOutPayYanShiNote" '"SInYanYanShoNote"
         End Select
         Return rtn
     End Function

@@ -76,7 +76,7 @@ Public Class UCRegisterItem
         LoadUnit()
         LoadSaleUnit()
         LoadStore()
-        LoadSubCatg()
+        'LoadSubCatg()
         LoadBrdName()
 
         MenuStrip1.Font = Ft11
@@ -343,18 +343,23 @@ Public Class UCRegisterItem
         cboCatg.DataSource = ds.Tables("A")
         cboCatg.DisplayMember = "Catg"
     End Sub
-    Private Sub LoadSubCatg()
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select SubCatg From TblSubCatg", con_off) 'Group By Catg
-        da.Fill(ds, "A")
+    Private Sub cboCatg_TextChanged(sender As Object, e As EventArgs) Handles cboCatg.TextChanged
+        If cboCatg.Text <> "" Then
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select SubCatg From TblCatg Where Catg = '" & cboCatg.Text & "'", con_off) 'Group By Catg
+            da.Fill(ds, "A")
 
-        Dim R As DataRow = ds.Tables("A").NewRow
-        R("SubCatg") = ""
-        ds.Tables("A").Rows.InsertAt(R, 0)
-        cboSubCatg.DataSource = ds.Tables("A")
-        cboSubCatg.DisplayMember = "SubCatg"
+            Dim R As DataRow = ds.Tables("A").NewRow
+            R("SubCatg") = ""
+            ds.Tables("A").Rows.InsertAt(R, 0)
+            cboSubCatg.DataSource = ds.Tables("A")
+            cboSubCatg.DisplayMember = "SubCatg"
+        Else
+            cboSubCatg.DataSource = Nothing
+        End If
+
     End Sub
     Private Sub LoadBrdName()
         Dim ds As New DataSet
@@ -455,106 +460,6 @@ Public Class UCRegisterItem
         txtBarcode.Enabled = True
     End Sub
 
-    'Dim cStd As Integer = 0
-    'If chkSaleCury.Checked Then cStd = 1
-    'Dim S_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where Barcode = N'" & txtBarcode.Text &
-    '                                           "' and Store = N'" & cboStore.Text & "' and rKey = '" & RegKey & "'")
-    'If S_AID = 0 Then
-    '    MsgBox(txtBarcode.Text & " ကို " & cboStore.Text & " တွင် Register လုပ်ထားခြင်း မရှိပါ။ ပြင်ဆင်၍မရပါ။")
-    '    Exit Sub
-    'End If
-
-    ''TblStockIMEI  AID, Barcode, Store, IMEI, rKey
-    'If is_ImeiUsed = True Then
-    '    Dim isImeiStock As String = GetID_to_String("Select Top(1) IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" &
-    '                                                 txtBarcode.Text & "' and Store = N'" & cboStore.Text & "'")
-    '    If isImeiStock <> "" Then
-    '        Dim SecondUnit As Double = GetString_to_Double("Select Top(1) u2Qty From TblSaleUnit Where rKey = '" & RegKey & "' and sUName = N'" & cboSUnit.Text & "'")
-    '        If SecondUnit > 0 Then
-    '            MsgBox("IMEI အသုံးပြုရာတွင် အရောင်း Unit ကို  ၁ ခု ဝင် ၁ ထွက် Unit ကို အသုံးပြုရမည်")
-    '            Exit Sub
-    '        End If
-    '    End If
-    'End If
-
-    'Dim isConsig As Integer = 0
-    'If chkConsig.Checked And is_Consigment Then isConsig = 1
-
-    'Dim StQry As String = "Update TblStock Set StockName = N'" & txtStName.Text & "',Catg = N'" & cboCatg.Text &
-    '    "',Reorder = '" & txtReorder.Text & "',UName =N'" & cboPUnit.Text & "',sUName = N'" & cboSUnit.Text &
-    '    "',SubCatg = N'" & cboSubCatg.Text & "',BrdnName =N'" & cboBrdName.Text & "',CrStd = '" & cStd &
-    '    "' Where Barcode = N'" & txtBarcode.Text & "' and Store = N'" & cboStore.Text & "' and rKey = '" & RegKey & "';"
-    '',isConsign = '" & isConsig & "'
-
-    'Dim SLite As String = "Update TblStock Set StockName = '" & txtStName.Text & "',Catg = '" & cboCatg.Text &
-    '    "',Reorder = '" & txtReorder.Text & "',UName ='" & cboPUnit.Text & "',sUName = '" & cboSUnit.Text &
-    '    "',SubCatg = '" & cboSubCatg.Text & "',BrdnName ='" & cboBrdName.Text & "',SrtSName ='" &
-    '    MMWords(txtStName.Text) & "',CrStd = '" & cStd & "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & cboStore.Text & "';"
-    '',isConsign = '" & isConsig & "'
-    'If SrvCloud = "c" Then
-    '    StQry = StQry & SqLiteUpdateStock(SLite, "TblStockUpd")
-    'End If
-
-    'If CreateTBL(StQry) = True Then
-    '    Dim ExcuteSLite As String = SLite
-
-    '    Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
-    '    If StdCatg = "" Then
-    '        ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "');"
-    '    End If
-    '    Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboPUnit.Text & "' LIMIT 1")
-    '    If StdUnit = "" Then
-    '        ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "');"
-    '    End If
-
-    '    Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
-    '    If StdSubCatg = "" Then
-    '        ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "');"
-    '    End If
-
-    '    Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & cboBrdName.Text & "' LIMIT 1")
-    '    If StdBrdName = "" Then
-    '        ExcuteSLite = ExcuteSLite & "INSERT INTO TblBrdnName (BrdnName) values ('" & cboBrdName.Text & "');"
-    '    End If
-
-    '    If SrvCloud = "c" And ExcuteSLite <> "" Then
-    '        CreateTBL_Off(ExcuteSLite)
-    '    End If
-
-    '    If ExcuteSLite <> "" Then
-    '        LoadCatg()
-    '        LoadUnit()
-    '        LoadSaleUnit()
-    '        LoadStore()
-    '        LoadSubCatg()
-    '        LoadBrdName()
-    '    End If
-    '    With Dgv_Row.CurrentRow
-    '        If is_Consigment Then .Cells(0).Value = chkConsig.Checked
-    '        .Cells(1).Value = cboStore.Text
-    '        .Cells(2).Value = txtBarcode.Text
-    '        .Cells(3).Value = txtStName.Text
-    '        .Cells(4).Value = cboCatg.Text
-    '        .Cells(5).Value = cboSubCatg.Text
-    '        .Cells(6).Value = cboBrdName.Text
-    '        .Cells(7).Value = cboPUnit.Text
-    '        .Cells(8).Value = cboSUnit.Text
-    '        .Cells(9).Value = txtReorder.Text
-    '        .Cells(11).Value = chkSaleCury.CheckState
-    '        '.Cells(10).Value = Dis
-    '    End With
-    '    txtAID.Text = ""
-    '    txtBarcode.Text = ""
-    '    txtStName.Text = ""
-    '    txtReorder.Text = "0"
-    '    cboBrdName.Text = ""
-    '    cboCatg.Text = ""
-    '    cboSubCatg.Text = ""
-    '    chkConsig.Enabled = True
-    '    chkConsig.Checked = False
-    '    MsgBox("Update Complete!")
-    '    txtBarcode.Focus()
-    'End If
     Private Sub UpdItem()
         Dim cStd As Integer = 0
         If chkSaleCury.Checked Then cStd = 1
@@ -583,18 +488,13 @@ Public Class UCRegisterItem
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
                 Dim ExcuteSLite As String = responseDict("sliite").ToString
-                Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
+                Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' and SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "')«"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg,SubCatg) values ('" & cboCatg.Text & "','" & cboSubCatg.Text & "')«"
                 End If
                 Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboPUnit.Text & "' LIMIT 1")
                 If StdUnit = "" Then
                     ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "')«"
-                End If
-
-                Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
-                If StdSubCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "')«"
                 End If
 
                 Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & cboBrdName.Text & "' LIMIT 1")
@@ -610,7 +510,7 @@ Public Class UCRegisterItem
                     LoadUnit()
                     LoadSaleUnit()
                     LoadStore()
-                    LoadSubCatg()
+                    'LoadSubCatg()
                     LoadBrdName()
                 End If
                 With Dgv_Row.CurrentRow
@@ -643,92 +543,6 @@ Public Class UCRegisterItem
         End If
     End Sub
 
-    'CrStd
-    ' Dim S_AID As Integer = GetString_to_ID("Select Top(1) AID From TblStock Where Barcode = N'" & txtBarcode.Text &
-    '                                            "' and Store = N'" & cboStore.Text & "' and rKey = '" & RegKey & "'")
-    ' If S_AID > 0 Then
-    '     MsgBox(txtBarcode.Text & " ကို " & cboStore.Text & " တွင် Register လုပ်ထားပြီးဖြစ်ပါသည်။ ထပ်မံ ထည့်သွင်းမရပါ။")
-    '     Exit Sub
-    ' End If
-    ' Dim cStd As Integer = 0
-    ' If chkSaleCury.Checked Then cStd = 1
-
-    ' Dim isConsig As Integer = 0
-    ' If chkConsig.Checked And is_Consigment Then isConsig = 1
-
-    ' Dim StQry As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,rKey,sUName,D1,D2,D3," &
-    ' "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3," &
-    '  "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1,FSu4Price2,FSu4Price3,SubCatg,BrdnName,isConsign) values (N'" &
-    ' txtBarcode.Text & "',N'" & txtStName.Text & "',N'" & cboCatg.Text & "','0','" & txtReorder.Text & "',N'" & cboStore.Text & "',N'" & cboPUnit.Text &
-    ' "','" & cStd & "','" & RegKey & "',N'" & cboSUnit.Text & "','0','0','0','0','0','0','0','0','0','0','" &
-    '  "0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0',N'" & cboSubCatg.Text & "',N'" & cboBrdName.Text & "','" & isConsig & "');"
-
-    ' Dim SLite As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3," &
-    '"SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3," &
-    ' "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1," &
-    ' "FSu4Price2,FSu4Price3,SubCatg,BrdnName,SrtSName,isConsign) values ('" & txtBarcode.Text & "','" & txtStName.Text &
-    ' "','" & cboCatg.Text & "','0','" & txtReorder.Text & "','" & cboStore.Text & "','" & cboPUnit.Text & "','" & cStd & "','" &
-    ' cboSUnit.Text & "','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'," &
-    ' "'0','0','0','0','0','0','" & cboSubCatg.Text & "','" & cboBrdName.Text & "','" & MMWords(txtStName.Text) & "','" & isConsig & "');"
-
-    ' If SrvCloud = "c" Then
-    '     StQry = StQry & SqLiteUpdateStock(SLite, "TblStockUpd")
-    ' End If
-    ' If CreateTBL(StQry) = True Then
-    '     Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where Barcode = '" & txtBarcode.Text &
-    '                                         "' and Store = '" & cboStore.Text & "' LIMIT 1")
-    '     Dim ExcuteSLite As String = ""
-    '     If OffChk = 0 Then
-    '         ExcuteSLite = ExcuteSLite & SLite
-    '     Else
-    '         ExcuteSLite = ExcuteSLite & "Update TblStock set StockName = '" & txtStName.Text & "',Catg = '" & cboCatg.Text &
-    '         "',UName = '" & cboPUnit.Text & "',sUName = '" & cboSUnit.Text & "',SubCatg = '" & cboSubCatg.Text & "',BrdnName = '" &
-    '         cboBrdName.Text & "',SrtSName = '" & MMWords(txtStName.Text) & "',Reorder = '" & txtReorder.Text &
-    '         "',CrStd = '" & cStd & "',isConsign = '" & isConsig & "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & cboStore.Text & "'"
-    '     End If
-
-    '     Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
-    '     If StdCatg = "" Then
-    '         ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "');"
-    '     End If
-    '     Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboPUnit.Text & "' LIMIT 1")
-    '     If StdUnit = "" Then
-    '         ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "');"
-    '     End If
-
-    '     Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
-    '     If StdSubCatg = "" Then
-    '         ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "');"
-    '     End If
-
-    '     Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & cboBrdName.Text & "' LIMIT 1")
-    '     If StdBrdName = "" Then
-    '         ExcuteSLite = ExcuteSLite & "INSERT INTO TblBrdnName (BrdnName) values ('" & cboBrdName.Text & "');"
-    '     End If
-
-    '     If SrvCloud = "c" And ExcuteSLite <> "" Then
-    '         CreateTBL_Off(ExcuteSLite)
-    '     End If
-
-    '     If SrvCloud = "c" And ExcuteSLite <> "" Then
-    '         LoadCatg()
-    '         LoadUnit()
-    '         LoadSaleUnit()
-    '         LoadStore()
-    '         LoadSubCatg()
-    '         LoadBrdName()
-    '     End If
-    '     Add_Dgv()
-    '     txtAID.Text = ""
-    '     txtBarcode.Text = ""
-    '     txtStName.Text = ""
-    '     txtReorder.Text = "0"
-    '     chkConsig.Enabled = True
-    '     chkConsig.Checked = False
-    '     chkSaleCury.Checked = False
-    '     MsgBox("Save Complete!")
-    '     txtBarcode.Focus()
-    ' End If
     Private Sub SaveItem()
         Dim cStd As Integer = 0
         If chkSaleCury.Checked Then cStd = 1
@@ -770,18 +584,13 @@ Public Class UCRegisterItem
                     "',CrStd = '" & cStd & "',isConsign = '" & isConsig & "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & cboStore.Text & "'«"
                 End If
 
-                Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' LIMIT 1")
+                Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE  Catg = '" & cboCatg.Text & "' and SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "')«"
+                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg,SubCatg) values ('" & cboCatg.Text & "','" & cboSubCatg.Text & "')«"
                 End If
                 Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboPUnit.Text & "' LIMIT 1")
                 If StdUnit = "" Then
                     ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "')«"
-                End If
-
-                Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
-                If StdSubCatg = "" Then
-                    ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & cboSubCatg.Text & "')«"
                 End If
 
                 Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & cboBrdName.Text & "' LIMIT 1")
@@ -798,7 +607,7 @@ Public Class UCRegisterItem
                     LoadUnit()
                     LoadSaleUnit()
                     LoadStore()
-                    LoadSubCatg()
+                    'LoadSubCatg()
                     LoadBrdName()
                 End If
 
@@ -899,10 +708,6 @@ Public Class UCRegisterItem
     'End Sub
     Public Sub ReportSellByDateItemRegister(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
-
-            'Dim dt As System.Data.DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/ReportSellByDateItemRegister/" & DbName & "/" & RegKey & "/" & store_ & "/" & cboDoType & "/" & CboSerch)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginStore") = LoginStore
@@ -981,7 +786,7 @@ Public Class UCRegisterItem
     Private Sub LinkLabel4_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel4.LinkClicked
         FrmEditCatgBrdN.ShowDialog()
         LoadCatg()
-        LoadSubCatg()
+        'LoadSubCatg()
         LoadBrdName()
     End Sub
 
@@ -1074,5 +879,7 @@ Public Class UCRegisterItem
     Private Sub LinkLabel5_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel5.LinkClicked
         FrmRegisterBCode.ShowDialog()
     End Sub
+
+
 End Class
 

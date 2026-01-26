@@ -54,12 +54,13 @@ Partial Class UCSet_Shop
         Me.btnServices = New System.Windows.Forms.PictureBox()
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.txtBgDay = New System.Windows.Forms.TextBox()
-        Me.txtBgMonth = New System.Windows.Forms.TextBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.txtBgMonth = New System.Windows.Forms.TextBox()
+        Me.txtBgDay = New System.Windows.Forms.TextBox()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnChkDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDeli, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -69,6 +70,7 @@ Partial Class UCSet_Shop
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label4
@@ -490,28 +492,38 @@ Partial Class UCSet_Shop
         Me.Panel1.Size = New System.Drawing.Size(245, 47)
         Me.Panel1.TabIndex = 3520
         '
-        'Label7
+        'PictureBox2
         '
-        Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(3, 10)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(90, 26)
-        Me.Label7.TabIndex = 3521
-        Me.Label7.Text = "Budget Date"
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(200, 2)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox2.TabIndex = 3548
+        Me.PictureBox2.TabStop = False
         '
-        'txtBgDay
+        'Label10
         '
-        Me.txtBgDay.BackColor = System.Drawing.Color.White
-        Me.txtBgDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtBgDay.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtBgDay.Location = New System.Drawing.Point(98, 7)
-        Me.txtBgDay.Name = "txtBgDay"
-        Me.txtBgDay.Size = New System.Drawing.Size(22, 33)
-        Me.txtBgDay.TabIndex = 3522
-        Me.txtBgDay.Text = "12"
-        Me.txtBgDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label10.Location = New System.Drawing.Point(172, 10)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(24, 26)
+        Me.Label10.TabIndex = 3525
+        Me.Label10.Text = "m"
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label9.Location = New System.Drawing.Point(123, 10)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(20, 26)
+        Me.Label9.TabIndex = 3524
+        Me.Label9.Text = "d"
         '
         'txtBgMonth
         '
@@ -525,44 +537,47 @@ Partial Class UCSet_Shop
         Me.txtBgMonth.Text = "12"
         Me.txtBgMonth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
-        'Label9
+        'txtBgDay
         '
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(123, 10)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(20, 26)
-        Me.Label9.TabIndex = 3524
-        Me.Label9.Text = "d"
+        Me.txtBgDay.BackColor = System.Drawing.Color.White
+        Me.txtBgDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtBgDay.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtBgDay.Location = New System.Drawing.Point(98, 7)
+        Me.txtBgDay.Name = "txtBgDay"
+        Me.txtBgDay.Size = New System.Drawing.Size(22, 33)
+        Me.txtBgDay.TabIndex = 3522
+        Me.txtBgDay.Text = "12"
+        Me.txtBgDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
-        'Label10
+        'Label7
         '
-        Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(172, 10)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(24, 26)
-        Me.Label10.TabIndex = 3525
-        Me.Label10.Text = "m"
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(3, 10)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(90, 26)
+        Me.Label7.TabIndex = 3521
+        Me.Label7.Text = "Budget Date"
         '
-        'PictureBox2
+        'PictureBox3
         '
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(200, 2)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(43, 43)
-        Me.PictureBox2.TabIndex = 3548
-        Me.PictureBox2.TabStop = False
+        Me.PictureBox3.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
+        Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox3.Location = New System.Drawing.Point(416, 242)
+        Me.PictureBox3.Name = "PictureBox3"
+        Me.PictureBox3.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox3.TabIndex = 3521
+        Me.PictureBox3.TabStop = False
         '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox3)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Label6)
@@ -609,6 +624,7 @@ Partial Class UCSet_Shop
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -651,4 +667,5 @@ Partial Class UCSet_Shop
     Friend WithEvents txtBgDay As TextBox
     Friend WithEvents Label7 As Label
     Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents PictureBox3 As PictureBox
 End Class

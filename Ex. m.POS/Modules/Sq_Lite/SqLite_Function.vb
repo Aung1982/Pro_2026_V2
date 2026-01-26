@@ -669,43 +669,7 @@ Module SqLite_Function
             Return 0
         End Try
     End Function
-    'New Adding
-    'Public Sub Get_CloudCatg()
-    '    'Dim qry As String = "Select DISTINCT Catg From TblStock  Where  rKey = '" + RegKey + "' and Catg <>'' and Catg IS NOT NULL" '
-    '    '"Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
-    '    Dim dt As DataTable
-    '    'Dim da As SqlDataAdapter
-    '    'Dim ds As New DataSet
-    '    'da = New SqlDataAdapter(qry, conn)
-    '    'da.Fill(ds, "E")
-    '    'dt = ds.Tables("E")
-    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudCatg/" & DbName & "/" & RegKey)
-    '    FillCopy_SqLite_Dt("Delete From TblCatg", "TblCatg", dt)
-    'End Sub
-    'Public Sub Get_CloudSubCatg()
-    '    'Dim qry As String = "Select DISTINCT SubCatg From TblStock  Where  rKey = '" + RegKey + "' and SubCatg <>'' and SubCatg IS NOT NULL" '
-    '    '"Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
-    '    Dim dt As DataTable
-    '    'Dim da As SqlDataAdapter
-    '    'Dim ds As New DataSet
-    '    'da = New SqlDataAdapter(qry, conn)
-    '    'da.Fill(ds, "E")
-    '    'dt = ds.Tables("E")
-    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudSubCatg/" & DbName & "/" & RegKey)
-    '    FillCopy_SqLite_Dt("Delete From TblSubCatg", "TblSubCatg", dt)
-    'End Sub
-    'Public Sub Get_CloudBrdnName()
-    '    'Dim qry As String = "Select DISTINCT BrdnName From TblStock  Where  rKey = '" + RegKey + "' and BrdnName <>'' and BrdnName IS NOT NULL" '
-    '    '"Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
-    '    Dim dt As DataTable
-    '    'Dim da As SqlDataAdapter
-    '    'Dim ds As New DataSet
-    '    'da = New SqlDataAdapter(qry, conn)
-    '    'da.Fill(ds, "E")
-    '    'dt = ds.Tables("E")
-    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudBrdnName/" & DbName & "/" & RegKey)
-    '    FillCopy_SqLite_Dt("Delete From TblBrdnName", "TblBrdnName", dt)
-    'End Sub
+
     Public Sub Get_CloudPUnit()
         Dim dt As DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudPUnit/" & DbName & "/" & RegKey)
@@ -773,9 +737,17 @@ Module SqLite_Function
     'End Sub
     Public Sub Get_CloudTblServices()
         Try
-            ' "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,SName,Price,UName,AID From TblServices Where rKey = '" + RegKey + "'";
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service/" & DbName & "/" & RegKey)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service2/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
+        Catch Ex As Exception
+
+        End Try
+    End Sub
+    Public Sub Get_CloudTblServices2()
+        Try
+            Dim dt As DataTable
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service2/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
         Catch Ex As Exception
 
@@ -839,7 +811,6 @@ Module SqLite_Function
               "Delete From     TblCashAccount;" +
               "Delete From     TblStaff;" +
               "Delete From     TblCatg;" +
-               "Delete From    TblSubCatg;" +
                 "Delete From   TblBrdnName;" +
               "Delete From     TblUnit;" +
               "Delete From     TblCProfile;" +
@@ -874,72 +845,5 @@ Module SqLite_Function
             MsgBox(ex.Message)
         End Try
     End Sub
-    'Public Sub Get_SpleshData_dt()
 
-    '    Try
-    '        Dim jsonObject As New JObject()
-    '        jsonObject("RegKey") = RegKey
-    '        Dim jsonToSend As String = jsonObject.ToString()
-    '        Dim dt_s As DataTable '= PostJsonToApi_DT("Splesh/Get_SpleshData_2", jsonToSend)
-    '        Dim api As ApiResult = PostJsonToApi_DT("Splesh/Get_SpleshData_2", jsonToSend)
-    '        If api.Success Then
-    '            dt_s = api.Table
-    '        Else
-    '            MsgBox( api.Message & " (Code: " & api.ErrorCode & ")")
-    '            'Exit Sub
-    '        End If
-
-    '        If dt_s IsNot Nothing AndAlso dt_s.Rows.Count > 0 Then
-    '            'End If
-    '            'If dt_s.Rows.Count > 0 Then
-    '            Dim dl As String = "Delete From  TblLogin;" +
-    '            "Delete From   TblAccount;" +
-    '            "Delete From   TblStore;" +
-    '          "Delete From     TblAppSett;" +
-    '           "Delete From    TblServices;" +
-    '             "Delete From  TblDMenProfile;" +
-    '            "Delete From   TblDProfile;" +
-    '            "Delete From   TblSaleUnit;" +
-    '             "Delete From  TblCA_Account;" +
-    '          "Delete From     TblCashAccount;" +
-    '          "Delete From     TblStaff;" +
-    '          "Delete From     TblCatg;" +
-    '           "Delete From    TblSubCatg;" +
-    '            "Delete From   TblBrdnName;" +
-    '          "Delete From     TblUnit;" +
-    '          "Delete From     TblCProfile;" +
-    '          "Delete From     TblSProfile;" +
-    '          "Delete From     TblTitle;" +
-    '           "Delete From    TblOProfile;" +
-    '           "Delete From    TblCfTitle;" +
-    '            "Delete From   TblStockIMEI;" +
-    '           "Delete From    TblPurchasePrice;"
-    '            If CreateTBL_Off(dl) Then
-    '                Dim exSlite As String = ""
-    '                If dt_s.Rows().Count > 0 Then
-    '                    For j As Integer = 0 To dt_s.Rows().Count - 1
-    '                        With dt_s.Rows(j)
-    '                            '                        sTable NVARCHAR(50),
-    '                            'sColumns NVARCHAR(MAX),
-    '                            'sData NVARCHAR(MAX),
-    '                            Dim cl As String = .Item("sColumns").ToString()
-    '                            Dim dat As String = .Item("sData").ToString().Replace("¢", "'")
-    '                            exSlite = exSlite & cl & dat & ";"
-    '                        End With
-    '                        If (j > 0 And j Mod 100) = 0 Then
-    '                            If CreateTBL_Off(exSlite) Then
-    '                                exSlite = ""
-    '                            End If
-    '                        End If
-    '                    Next
-    '                End If
-    '                If exSlite <> "" Then
-    '                    CreateTBL_Off(exSlite)
-    '                End If
-    '            End If
-    '        End If
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '    End Try
-    'End Sub
 End Module

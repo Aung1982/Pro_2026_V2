@@ -1,7 +1,6 @@
 ﻿Public Class FrmSupplierSelect
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Me.Close()
-        'FrmIn.Show()
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click

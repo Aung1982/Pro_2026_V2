@@ -171,8 +171,6 @@ Public Class FrmSplesh
                     Next
                 End With
             End If
-            'Dim q_ As String = "Update TblConfig Set Valx = '" & EnCer(SrvPassword) & "' Where Title = 'SrvPassword';"
-            'CreateTBL_Off(q_)
         Catch ex As Exception
 
         End Try

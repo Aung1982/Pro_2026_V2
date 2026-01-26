@@ -156,7 +156,7 @@ Public Class FrmRegisterBCode
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select SubCatg From TblSubCatg", con_off)
+        da = New SQLiteDataAdapter("Select SubCatg From TblCatg", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("SubCatg") = ""
@@ -259,13 +259,10 @@ Public Class FrmRegisterBCode
 
                         Dim BrdnName As String = DGVSell.Rows(i).Cells(5).Value.ToString
                         BrdnName = UnUsedRemove(BrdnName)
-                        Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & SCatg & "' LIMIT 1")
+
+                        Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & SCatg & "' and  SubCatg = '" & SubCatg & "' LIMIT 1")
                         If StdCatg = "" Then
-                            ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg) values ('" & SCatg & "');"
-                        End If
-                        Dim StdSubCatg As String = GetID_to_String_off("SELECT SubCatg FROM TblSubCatg  WHERE SubCatg = '" & SubCatg & "' LIMIT 1")
-                        If StdSubCatg = "" Then
-                            ExcuteSLite = ExcuteSLite & "INSERT INTO TblSubCatg (SubCatg) values ('" & SubCatg & "');"
+                            ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg,SubCatg) values ('" & SCatg & "','" & SubCatg & "');"
                         End If
                         Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & BrdnName & "' LIMIT 1")
                         If StdBrdName = "" Then

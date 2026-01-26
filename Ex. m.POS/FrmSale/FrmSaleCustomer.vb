@@ -271,7 +271,7 @@ Public Class FrmSaleCustomer
         If chkDueDate.Checked = True Then
             Try
                 Dim gDate As Date = DateSerial(CInt(ChangeNumber(txtYear.Text)), CInt(ChangeNumber(txtMonth.Text)), CInt(ChangeNumber(txtDay.Text)))
-                dueDate = "'" & gDate.ToString & "',"
+                dueDate = ",'" & gDate.ToString("yyyy-MM-dd") & "'"
             Catch ex As Exception
                 MsgBox("Wrong Due Date: " & ex.Message)
                 Exit Sub

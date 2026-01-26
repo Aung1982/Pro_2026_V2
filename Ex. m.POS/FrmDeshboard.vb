@@ -669,12 +669,12 @@ Public Class FrmDeshboard
         If Intr_Condi = True Then
             Try
                 Timer2.Stop()
-                Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
-                If m_ct > 0 Then
-                    lblChatPlus.Text = m_ct
-                Else
-                    lblChatPlus.Text = ""
-                End If
+                'Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
+                'If m_ct > 0 Then
+                '    lblChatPlus.Text = m_ct
+                'Else
+                '    lblChatPlus.Text = ""
+                'End If
                 Timer2.Start()
             Catch ex As Exception
 

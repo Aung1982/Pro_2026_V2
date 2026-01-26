@@ -83,7 +83,7 @@ Partial Class FrmSupplierSelect
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(242, 39)
         Me.Button1.TabIndex = 3270
-        Me.Button1.Text = "ရရန်ရှိစာရင်းသွင်းရန်"
+        Me.Button1.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
         Me.Button1.UseVisualStyleBackColor = True
         '
         'FrmSupplierSelect

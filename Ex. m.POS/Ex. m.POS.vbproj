@@ -744,6 +744,12 @@
     <Compile Include="FrmSale\FrmAddServiceItem.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmAddServices2.Designer.vb">
+      <DependentUpon>FrmAddServices2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmAddServices2.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\FrmCustPointSet.Designer.vb">
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
     </Compile>
@@ -1096,6 +1102,18 @@
       <DependentUpon>frmServices.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\frmServices\frmServices.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmServices\frmServices2.Designer.vb">
+      <DependentUpon>frmServices2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmServices\frmServices2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmServices\FrmServicesAdd2.Designer.vb">
+      <DependentUpon>FrmServicesAdd2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmServices\FrmServicesAdd2.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\FrmSetShopData.Designer.vb">
@@ -1667,6 +1685,9 @@
     <EmbeddedResource Include="FrmSale\FrmAddServiceItem.resx">
       <DependentUpon>FrmAddServiceItem.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmAddServices2.resx">
+      <DependentUpon>FrmAddServices2.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmCustPointSet.resx">
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
     </EmbeddedResource>
@@ -1852,6 +1873,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmServices\frmServices.resx">
       <DependentUpon>frmServices.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmServices\frmServices2.resx">
+      <DependentUpon>frmServices2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmServices\FrmServicesAdd2.resx">
+      <DependentUpon>FrmServicesAdd2.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmSetShopData.resx">
       <DependentUpon>FrmSetShopData.vb</DependentUpon>

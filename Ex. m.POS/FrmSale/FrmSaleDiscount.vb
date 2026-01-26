@@ -25,8 +25,9 @@
                     BName = .cboBankAcc.Text
                     Dim CAmt As Double = ChangeNumber(.txtCash.Text)
                     Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
-                    Dim V_Cash As String = Tpc(ChangeNumber(.txtCash.Text))
-                    UC_Sale.SaveToPurchase(.chkPrint.Checked, BName, "", V_Cash, CAmt, BAmt, 0)
+                    Dim V_Cash As String = Tpc(CAmt + BAmt)
+                    Dim v_Change As String = Tpc((CAmt + BAmt) - UCSale.Sale_NetTotal_)
+                    UC_Sale.SaveToPurchase(.chkPrint.Checked, BName, v_Change, V_Cash, CAmt, BAmt, 0)
                 End With
                 Me.Close()
             Case Keys.F2
@@ -94,8 +95,9 @@
                     BName = .cboBankAcc.Text
                     Dim CAmt As Double = ChangeNumber(.txtCash.Text)
                     Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
-                    Dim V_Cash As String = Tpc(ChangeNumber(.txtCash.Text))
-                    UC_Sale.SaveToPurchase(.chkPrint.Checked, BName, "", V_Cash, CAmt, BAmt, 0)
+                    Dim V_Cash As String = Tpc(CAmt + BAmt)
+                    Dim v_Change As String = Tpc((CAmt + BAmt) - UCSale.Sale_NetTotal_)
+                    UC_Sale.SaveToPurchase(.chkPrint.Checked, BName, v_Change, V_Cash, CAmt, BAmt, 0)
                 End With
                 Me.Close()
             Case Keys.F2

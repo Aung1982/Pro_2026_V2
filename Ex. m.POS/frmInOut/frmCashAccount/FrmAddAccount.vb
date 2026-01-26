@@ -25,7 +25,7 @@ Public Class FrmAddAccount
             MsgBox("Empty Cash Account!")
             Exit Sub
         End If
-        If AID.Text <> "0" And OldAccount = "" Then
+        If AID.Text <> "" And OldAccount = "" Then
             MsgBox("Invalid Account!")
             Exit Sub
         End If
@@ -42,7 +42,6 @@ Public Class FrmAddAccount
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LinkCA") = cboLinkCA.Text
         jsonObjectnew("LinkCA_CB") = cboLinkBank.Text
-
         jsonObjectnew("OldAccount") = OldAccount
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Save_AddAccountName", jsonToSendnew)

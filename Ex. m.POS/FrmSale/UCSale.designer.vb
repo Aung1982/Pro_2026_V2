@@ -75,7 +75,6 @@ Partial Class UCSale
         Me.txtExpQty = New System.Windows.Forms.TextBox()
         Me.txtoPrice = New System.Windows.Forms.TextBox()
         Me.txtU2QtyChk = New System.Windows.Forms.TextBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.txtStName = New System.Windows.Forms.TextBox()
         Me.chkEditItem = New System.Windows.Forms.CheckBox()
         Me.txtGTotal = New System.Windows.Forms.TextBox()
@@ -83,7 +82,6 @@ Partial Class UCSale
         Me.Label1 = New System.Windows.Forms.Label()
         Me.lblTotalQty = New System.Windows.Forms.Label()
         Me.lblCustomerName = New System.Windows.Forms.Label()
-        Me.BtnNew = New System.Windows.Forms.Button()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.pnlBarcode = New System.Windows.Forms.Panel()
@@ -93,10 +91,11 @@ Partial Class UCSale
         Me.pnlDiscount = New System.Windows.Forms.Panel()
         Me.pnlTotal = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.BtnNew = New System.Windows.Forms.Button()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.pnlBarcode.SuspendLayout()
         Me.pnlStName.SuspendLayout()
@@ -104,6 +103,7 @@ Partial Class UCSale
         Me.pnlPrice.SuspendLayout()
         Me.pnlDiscount.SuspendLayout()
         Me.pnlTotal.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'cboSlaeType
@@ -576,20 +576,6 @@ Partial Class UCSale
         Me.txtU2QtyChk.Text = "0"
         Me.txtU2QtyChk.Visible = False
         '
-        'PictureBox1
-        '
-        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.h2
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.PictureBox1.Location = New System.Drawing.Point(26, 3)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(37, 37)
-        Me.PictureBox1.TabIndex = 3392
-        Me.PictureBox1.TabStop = False
-        Me.PictureBox1.Visible = False
-        '
         'txtStName
         '
         Me.txtStName.BackColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
@@ -682,22 +668,6 @@ Partial Class UCSale
         Me.lblCustomerName.TabIndex = 3492
         Me.lblCustomerName.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
-        'BtnNew
-        '
-        Me.BtnNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnNew.BackColor = System.Drawing.Color.White
-        Me.BtnNew.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.add_customer
-        Me.BtnNew.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.BtnNew.FlatAppearance.BorderColor = System.Drawing.Color.White
-        Me.BtnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.BtnNew.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.BtnNew.ForeColor = System.Drawing.Color.Black
-        Me.BtnNew.Location = New System.Drawing.Point(1046, 8)
-        Me.BtnNew.Name = "BtnNew"
-        Me.BtnNew.Size = New System.Drawing.Size(40, 40)
-        Me.BtnNew.TabIndex = 3491
-        Me.BtnNew.UseVisualStyleBackColor = False
-        '
         'Panel1
         '
         Me.Panel1.Controls.Add(Me.chkEditItem)
@@ -787,6 +757,36 @@ Partial Class UCSale
         Me.Panel2.Size = New System.Drawing.Size(1089, 5)
         Me.Panel2.TabIndex = 3500
         '
+        'BtnNew
+        '
+        Me.BtnNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.BtnNew.BackColor = System.Drawing.Color.White
+        Me.BtnNew.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.add_customer
+        Me.BtnNew.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.BtnNew.FlatAppearance.BorderColor = System.Drawing.Color.White
+        Me.BtnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.BtnNew.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.BtnNew.ForeColor = System.Drawing.Color.Black
+        Me.BtnNew.Location = New System.Drawing.Point(1046, 8)
+        Me.BtnNew.Name = "BtnNew"
+        Me.BtnNew.Size = New System.Drawing.Size(40, 40)
+        Me.BtnNew.TabIndex = 3491
+        Me.BtnNew.UseVisualStyleBackColor = False
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.h2
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.PictureBox1.Location = New System.Drawing.Point(26, 3)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(37, 37)
+        Me.PictureBox1.TabIndex = 3392
+        Me.PictureBox1.TabStop = False
+        Me.PictureBox1.Visible = False
+        '
         'UCSale
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -830,7 +830,6 @@ Partial Class UCSale
         Me.Panel3.ResumeLayout(False)
         Me.Panel3.PerformLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
         Me.pnlBarcode.ResumeLayout(False)
@@ -845,6 +844,7 @@ Partial Class UCSale
         Me.pnlDiscount.PerformLayout()
         Me.pnlTotal.ResumeLayout(False)
         Me.pnlTotal.PerformLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

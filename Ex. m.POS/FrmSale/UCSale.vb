@@ -181,13 +181,14 @@ Public Class UCSale
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
+        'da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
+        da = New SQLiteDataAdapter("Select SName From TblServices", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("SName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
-        FrmAddServices.CboName.DataSource = ds.Tables("A")
-        FrmAddServices.CboName.DisplayMember = "SName"
+        FrmAddServices2.CboName.DataSource = ds.Tables("A")
+        FrmAddServices2.CboName.DisplayMember = "SName"
         'LoadSrvUnit()
     End Sub
     Private Sub DgvMoney()
@@ -861,8 +862,9 @@ Public Class UCSale
                     BName = .cboBankAcc.Text
                     Dim CAmt As Double = ChangeNumber(.txtCash.Text)
                     Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
-                    Dim V_Cash As String = Tpc(ChangeNumber(.txtCash.Text))
-                    SaveToPurchase(.chkPrint.Checked, BName, "", V_Cash, CAmt, BAmt, 0)
+                    Dim V_Cash As String = Tpc(CAmt + BAmt)
+                    Dim v_Change As String = Tpc((CAmt + BAmt) - Sale_NetTotal_)
+                    SaveToPurchase(.chkPrint.Checked, BName, v_Change, V_Cash, CAmt, BAmt, 0)
 
                 End With
             Case Keys.F11
