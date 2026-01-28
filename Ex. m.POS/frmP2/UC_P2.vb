@@ -1306,14 +1306,7 @@ Public Class UC_P2
             Else
                 MsgBox(api.Message)
                 Exit Sub
-                'txtPPrice.Text = "0"
             End If
-            'Dim ds As New DataSet
-            'ds = New DataSet()
-            'Dim da As SQLiteDataAdapter
-            'Dim strQuery As String = " UPPER(Barcode) = UPPER('" & txtBCode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
-            'da = New SQLiteDataAdapter("Select * From TblStock Where " & strQuery & " LIMIT 1", con_off)
-            'da.Fill(ds, "A")
             If dt.Rows().Count > 0 Then
                 With dt.Rows(0)
                     If .Item("CrStd") > 0 And SelectedCurrency = "" Then
@@ -1322,10 +1315,6 @@ Public Class UC_P2
                         txtBCode.Focus()
                         Exit Sub
                     End If
-                    'If .Item("CrStd") <> CrStd Then
-                    '    MsgBox("Barcode: " & txtBCode.Text & " ရောင်းဈေးသတ်မှတ်ထားသည့် Currency မတူသဖြင့် စာရင်းသွင်းမရပါ။")
-                    '    Exit Sub
-                    'End If
                     Find_SaleUnit(.Item("sUName"))
                     cboItemName.Text = .Item("StockName").ToString
 
@@ -1388,27 +1377,7 @@ Public Class UC_P2
                             .Rows(3).Cells(3).Value = dt.Rows(0).Item("FSu4Price3")
                         End With
                     End If
-
                     txtPPrice.Text = Math.Round(ChangeNumber(dt.Rows(0).Item("Price")), 2)
-
-                    'txtPPrice.Text = Math.Round(GetString_to_Double("Select Top(1) FPrice From TblPurchase Where Barcode = N'" & txtBCode.Text & "' and Store = N'" & LoginStore & "' Order By AID DESC"), 2)
-                    'txtPPrice.Text = Math.Round(CDbl(GetDataFromApi("http://" & ApiUrl & "/api/Purchase/CurrencyPrice/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & SCurrency & "/" & RegKey)), 2).ToString()
-
-                    'Dim SCurrency As String = ""
-                    'If SelectedCurrency <> "" Then SCurrency = SelectedCurrency
-                    'Dim jsonObject As New JObject()
-                    'jsonObject("RegKey") = RegKey
-                    'jsonObject("txtBCode") = txtBCode.Text
-                    'jsonObject("LoginStore") = LoginStore
-                    'jsonObject("SelectedCurrency") = SCurrency
-                    'Dim jsonToSend As String = jsonObject.ToString()
-                    'Dim api As ApiResult = PostJsonToApi_DT("Purchase/CurrencyPrice_2", jsonToSend)
-                    'If api.Success Then
-                    '    txtPPrice.Text = Math.Round(ChangeNumber(api.val_1), 2)
-                    'Else
-                    '    txtPPrice.Text = "0"
-                    'End If
-
                     ItSelected = True
                     _PUnit = .Item("UName")
                     _SUnit = .Item("sUName")
@@ -1426,7 +1395,8 @@ Public Class UC_P2
                 txtClrs()
                 MsgBox("ကုန်ပစ္စည်းစာရင်းသွင်းထားခြင်းမရှိပါ။")
                 txtBCode.Text = ""
-                txtBCode.Focus()
+                FrmStockRegister.ShowDialog()
+                'txtBCode.Focus()
             End If
         Else
             txtClrs()
@@ -2030,6 +2000,11 @@ Public Class UC_P2
             MsgBox("Error : " & ex.Message)
         End Try
     End Sub
+
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+        FrmStockRegister.ShowDialog()
+    End Sub
+
     Private Function CkDownToSqLite() As String
         Dim pName As String = "Cloud_Sqlite_DefineStore"
         Dim psList() As Process

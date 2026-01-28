@@ -648,6 +648,12 @@
     <Compile Include="FrmPurchase\FrmSerchStockItem.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmPurchase\FrmStockRegister.Designer.vb">
+      <DependentUpon>FrmStockRegister.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPurchase\FrmStockRegister.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\frmCF_Inflow.Designer.vb">
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
     </Compile>
@@ -960,6 +966,18 @@
     <Compile Include="FrmSale\FrmSetBankAcc.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmSetServiceForUpdate.Designer.vb">
+      <DependentUpon>FrmSetServiceForUpdate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSetServiceForUpdate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSetServices.Designer.vb">
+      <DependentUpon>FrmSetServices.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSetServices.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\FrmSShortcut.Designer.vb">
       <DependentUpon>FrmSShortcut.vb</DependentUpon>
     </Compile>
@@ -1098,22 +1116,28 @@
     <Compile Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormulaADD.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesNewAdd.Designer.vb">
+      <DependentUpon>FrmServicesNewAdd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesNewAdd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesSetting.Designer.vb">
+      <DependentUpon>FrmServicesSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmServicesWithSub\FrmServicesSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmServicesWithSub\FrmSubServicesAdd.Designer.vb">
+      <DependentUpon>FrmSubServicesAdd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmServicesWithSub\FrmSubServicesAdd.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\frmServices\frmServices.Designer.vb">
       <DependentUpon>frmServices.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\frmServices\frmServices.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmServices\frmServices2.Designer.vb">
-      <DependentUpon>frmServices2.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmServices\frmServices2.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmServices\FrmServicesAdd2.Designer.vb">
-      <DependentUpon>FrmServicesAdd2.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmServices\FrmServicesAdd2.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\FrmSetShopData.Designer.vb">
@@ -1637,6 +1661,9 @@
     <EmbeddedResource Include="FrmPurchase\FrmSerchStockItem.resx">
       <DependentUpon>FrmSerchStockItem.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmPurchase\FrmStockRegister.resx">
+      <DependentUpon>FrmStockRegister.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmReport\frmCF_Inflow.resx">
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
     </EmbeddedResource>
@@ -1796,6 +1823,12 @@
     <EmbeddedResource Include="FrmSale\FrmSetBankAcc.resx">
       <DependentUpon>FrmSetBankAcc.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSetServiceForUpdate.resx">
+      <DependentUpon>FrmSetServiceForUpdate.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSetServices.resx">
+      <DependentUpon>FrmSetServices.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSShortcut.resx">
       <DependentUpon>FrmSShortcut.vb</DependentUpon>
     </EmbeddedResource>
@@ -1871,14 +1904,17 @@
     <EmbeddedResource Include="frmSetting\frmSaleUnitFormula\FrmSaleUnitFormulaADD.resx">
       <DependentUpon>FrmSaleUnitFormulaADD.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmServicesWithSub\FrmServicesNewAdd.resx">
+      <DependentUpon>FrmServicesNewAdd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmServicesWithSub\FrmServicesSetting.resx">
+      <DependentUpon>FrmServicesSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmServicesWithSub\FrmSubServicesAdd.resx">
+      <DependentUpon>FrmSubServicesAdd.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmServices\frmServices.resx">
       <DependentUpon>frmServices.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmServices\frmServices2.resx">
-      <DependentUpon>frmServices2.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmServices\FrmServicesAdd2.resx">
-      <DependentUpon>FrmServicesAdd2.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmSetShopData.resx">
       <DependentUpon>FrmSetShopData.vb</DependentUpon>

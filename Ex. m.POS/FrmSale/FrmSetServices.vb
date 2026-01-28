@@ -1,0 +1,204 @@
+﻿Imports System.Data.Entity.Core.Common.EntitySql
+Imports System.Data.SQLite
+Imports System.Reflection
+Imports Newtonsoft.Json.Linq
+Public Class FrmSetServices
+    Dim Cls As UCSale = New UCSale
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+        End With
+    End Sub
+    Private Sub cboService_DropDownClosed(sender As Object, e As EventArgs) Handles cboService.DropDownClosed
+        If cboService.Text <> "" Then
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select UName,Price,AID From TblServicesNew Where SName = '" & cboService.Text & "' LIMIT 1", con_off)
+            da.Fill(ds, "A")
+            If ds.Tables("A").Rows().Count > 0 Then
+                SrvAID.Text = ds.Tables("A").Rows(0).Item("AID")
+                txtUnit.Text = ds.Tables("A").Rows(0).Item("UName").ToString
+                load_SubServices(SrvAID.Text)
+            Else
+                SrvAID.Text = ""
+                txtUnit.Text = ""
+                cboSubServices.DataSource = Nothing
+            End If
+        Else
+            SrvAID.Text = ""
+            txtUnit.Text = ""
+            cboSubServices.DataSource = Nothing
+        End If
+    End Sub
+
+    Private Sub FrmSetServices_Load(sender As Object, e As EventArgs) Handles Me.Load
+        SrvAID.Text = ""
+        txtUnit.Text = ""
+        load_()
+        cboStaffName.SelectedIndex = 0
+        DesignDGV(DGV_SubSrv)
+
+        MenuStrip1.Font = Ft11
+        MenuStrip1.ForeColor = Color.White
+        MenuStrip1.Items.Clear()
+        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
+        MenuStrip1.Hide()
+    End Sub
+    Private Sub Dele()
+        MenuStrip1.Hide()
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
+                GetAmt()
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
+        MenuStrip1.Hide()
+    End Sub
+    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
+        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+    Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGV_SubSrv.MouseClick
+        Try
+            If DGV_SubSrv.Rows.Count > 0 Then
+                Dim hitTestInfo As DataGridView.HitTestInfo
+                Dim RIndex As Integer = DGV_SubSrv.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+                Dim IndexRow As Integer
+                If RIndex > 0 Then
+                    For i As Integer = 0 To RIndex - 1
+                        IndexRow = DGV_SubSrv.CurrentRow.Index
+                    Next
+                End If
+                If (e.Button = Windows.Forms.MouseButtons.Right) Then
+                    hitTestInfo = DGV_SubSrv.HitTest(e.X, e.Y)
+                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+                        MenuStrip1.Location = New Point(e.X, e.Y + 10)
+                        MenuStrip1.Show()
+                    End If
+                End If
+            End If
+            '     End If
+        Catch ex As Exception
+            MsgBox("Invalid Edit!")
+        End Try
+    End Sub
+    Private Sub SrvAID_TextChanged(sender As Object, e As EventArgs) Handles SrvAID.TextChanged
+        txtAmount.Text = ""
+        txtTotalAmt.Text = ""
+        DGV_SubSrv.Rows.Clear()
+        cboStaffName.SelectedIndex = 0
+    End Sub
+    Private Sub load_SubServices(ByVal id As Integer)
+        Try
+            Dim qry As String = "Select SubName From TblServicesSub Where SrvAID = '" & id & "'"
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            Dim R As DataRow = dt.NewRow
+            R("SubName") = ""
+            dt.Rows.InsertAt(R, 0)
+            cboSubServices.DataSource = dt
+            cboSubServices.DisplayMember = "SubName"
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Private Sub load_()
+        Try
+            Dim qry As String = "Select Staff From TblStaff"
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            Dim R As DataRow = dt.NewRow
+            R("Staff") = ""
+            dt.Rows.InsertAt(R, 0)
+            cboStaffName.DataSource = dt
+            cboStaffName.DisplayMember = "Staff"
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
+
+    Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
+        FrmSalePerson.ShowDialog()
+    End Sub
+    Private Sub cboSubServices_DropDownClosed(sender As Object, e As EventArgs) Handles cboSubServices.DropDownClosed
+        '        Select Case Top(200) AID, SrvAID, SubName, Price, rKey
+        'From TblServicesSub
+        If cboSubServices.Text <> "" Then
+            txtAmount.Text = GetString_to_Double_off("Select Price From TblServicesSub Where SubName = '" & cboSubServices.Text & "' LIMIT 1")
+        Else
+            txtAmount.Text = ""
+        End If
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        If cboSubServices.Text = "" Then
+            MsgBox("Select SubService Name!")
+            Exit Sub
+        End If
+        If cboService.Text = "" Then
+            MsgBox("Select Service Name!")
+            Exit Sub
+        End If
+        AddDGV()
+        GetAmt()
+        cboSubServices.SelectedIndex = 0
+        txtAmount.Text = ""
+    End Sub
+    Private Sub AddDGV()
+        Dim num As Integer = DGV_SubSrv.Rows.Count
+        DGV_SubSrv.Rows.Add()
+        DGV_SubSrv.Rows(num).Cells(0).Value = num + 1
+        DGV_SubSrv.Rows(num).Cells(1).Value = cboSubServices.Text
+        DGV_SubSrv.Rows(num).Cells(2).Value = ChangeNumber(txtAmount.Text)
+        DGV_SubSrv.Rows(num).Cells(3).Value = cboStaffName.Text
+    End Sub
+    Private Sub GetAmt()
+        Dim amt As Double = 0
+        For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
+            amt += ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString)
+        Next
+        txtTotalAmt.Text = Tp(amt)
+    End Sub
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+
+        Dim id_ As Integer = ChangeNumber(SrvAID.Text)
+        If cboService.Text <> "" Then
+            'Dim D_p As Double = (Dis * 100) / Prc
+            Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")
+            For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
+                Cls.SetServices(i + 1, " - " & DGV_SubSrv.Rows(i).Cells(1).Value.ToString, ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), "", 0, id_, 0, DGV_SubSrv.Rows(i).Cells(3).Value.ToString)
+            Next
+            Me.Close()
+        End If
+    End Sub
+End Class

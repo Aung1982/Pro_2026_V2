@@ -166,7 +166,7 @@ Public Class FrmFixedConsignPaid
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_CgnPaid", jsonToSend) '"UCFix/loadToday_2"  SY_AID_Fixed
+            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_CgnPaid", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

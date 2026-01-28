@@ -93,11 +93,11 @@ Partial Class UC_POut2
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(1096, 13)
+        Me.lblDraft.Location = New System.Drawing.Point(1083, 13)
         Me.lblDraft.Name = "lblDraft"
-        Me.lblDraft.Size = New System.Drawing.Size(67, 26)
+        Me.lblDraft.Size = New System.Drawing.Size(89, 26)
         Me.lblDraft.TabIndex = 3260
-        Me.lblDraft.Text = "ခဏသိမ်း"
+        Me.lblDraft.Text = "အဝယ်ဆိုင်းငံ့"
         '
         'lblPurchase
         '

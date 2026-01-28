@@ -261,10 +261,10 @@ Partial Class UCRegisterItem
         Me.LinkLabel1.AutoSize = True
         Me.LinkLabel1.Location = New System.Drawing.Point(43, 75)
         Me.LinkLabel1.Name = "LinkLabel1"
-        Me.LinkLabel1.Size = New System.Drawing.Size(82, 21)
+        Me.LinkLabel1.Size = New System.Drawing.Size(60, 21)
         Me.LinkLabel1.TabIndex = 3516
         Me.LinkLabel1.TabStop = True
-        Me.LinkLabel1.Text = "Purchase Unit"
+        Me.LinkLabel1.Text = "Main Unit"
         '
         'lblCancel
         '

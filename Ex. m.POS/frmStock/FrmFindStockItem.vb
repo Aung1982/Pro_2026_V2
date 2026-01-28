@@ -85,12 +85,16 @@ Public Class FrmFindStockItem
                             Sq = Sq & " and StockName = N'" & CboSerch.Text & "'" & Sc_
                     End Select
                     Me.Cursor = Cursors.WaitCursor
-
                     If SearchFrom = "1" Then
-                        UC_ItemRegister.U.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
+                        FrmStockRegister.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
                     ElseIf SearchFrom = "2" Then
                         UC_ItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
                     End If
+                    'If SearchFrom = "1" Then
+                    '    UC_ItemRegister.U.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
+                    'ElseIf SearchFrom = "2" Then
+                    '    UC_ItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
+                    'End If
                     Me.Cursor = Cursors.Arrow
                     Me.Close()
                 End If

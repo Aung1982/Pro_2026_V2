@@ -34,32 +34,6 @@ Public Class UCDraft
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
-            'Dgv_Draft.DataSource = Nothing
-            'With Dgv_Draft
-            '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            '        .AutoGenerateColumns = False
-            '        .ColumnCount = 9
-            '        .Columns(0).DataPropertyName = "Row"
-            '        .Columns(1).DataPropertyName = "VrNo"
-            '        .Columns(2).DataPropertyName = "Dt"
-            '        .Columns(3).DataPropertyName = "Tim"
-            '        .Columns(4).DataPropertyName = "Qt"
-            '        .Columns(5).DataPropertyName = "total"
-            '        .Columns(6).DataPropertyName = "CName"
-            '        .Columns(7).DataPropertyName = "S_AID"
-            '        .Columns(8).DataPropertyName = "OdType"
-            '        .Columns(7).Visible = False
-            '        .Columns(8).Visible = False
-            '        .DataSource = dt
-            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-
-            '        Rpt_Print_Label = cboSearchType.Text
-            '        Rpt_Print_Dgv = Dgv_Draft
-            '    End If
-            'End With
-
             Dgv_Draft.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -249,10 +223,10 @@ Public Class UCDraft
         End If
 
         cboSearchType.Items.Clear()
-        cboSearchType.Items.Add("ခဏသိမ်း / Preorder")
+        cboSearchType.Items.Add("အရောင်းဆိုင်းငံ့ / Preorder")
         cboSearchType.Items.Add("အော်ဒါကောက်")
 
-        cboSearchType.Items.Add("ခဏသိမ်း ကုန်ပစ္စည်းစာရင်း")
+        cboSearchType.Items.Add("အရောင်းဆိုင်းငံ့ ကုန်ပစ္စည်းစာရင်း")
         cboSearchType.Items.Add("အော်ဒါ ကုန်ပစ္စည်းစာရင်း")
         cboSearchType.SelectedIndex = 0
 
@@ -314,7 +288,6 @@ Public Class UCDraft
     Private Sub ViewDetails()
         MenuStrip1.Hide()
         Try
-            'LoadAllDraft(" Where VrNo = N'" & Dgv_Draft.CurrentRow.Cells(1).Value.ToString & "' and rKey = '" & RegKey & "'")
             LoadAllDraft(Dgv_Draft.CurrentRow.Cells(1).Value.ToString)
         Catch ex As Exception
 
@@ -377,10 +350,6 @@ Public Class UCDraft
             .RowTemplate.Height = 38
         End With
     End Sub
-    'Private Sub PictureBox1_Click(sender As Object, e As EventArgs)
-    '    If l_SellDraft <> "" Then NavigateWebURL(l_SellDraft, l_Browser)
-    'End Sub
-
     Public Sub LoadAllDraft(ByVal nSq As String)
         Try
             Label1.Text = "Ks"
@@ -433,7 +402,7 @@ Public Class UCDraft
 
     Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
         Select Case cboSearchType.Text
-            Case "ခဏသိမ်း / Preorder"
+            Case "အရောင်းဆိုင်းငံ့ / Preorder"
                 Dgv_Draft.Visible = True
                 DGV_AllList.Visible = True
                 Dgv_Item.Visible = False
@@ -454,7 +423,7 @@ Public Class UCDraft
                 DGV_AllList.Visible = False
                 Dgv_Item.Visible = True
                 CallDraftByItem("1")
-            Case "ခဏသိမ်း ကုန်ပစ္စည်းစာရင်း"
+            Case "အရောင်းဆိုင်းငံ့ ကုန်ပစ္စည်းစာရင်း"
                 Dgv_Draft.Visible = False
                 DGV_AllList.Visible = False
                 Dgv_Item.Visible = True
@@ -464,11 +433,6 @@ Public Class UCDraft
 
     Public Sub CallDraftByItem(ByVal val As String)
         Try
-            'Dim dt As DataTable
-            'Dim type As String = val.Replace("+", "§")
-            'type = type.Replace("/", "^")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/CallDraftByItem/" & DbName & "/" & type & "/" & LoginStore & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("type") = val

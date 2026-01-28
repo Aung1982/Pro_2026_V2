@@ -91,8 +91,9 @@ Module Mod_Noti
                 Get_CloudPUnit()
             Case "Services"
                 Get_CloudTblServices2()
-                'Case "Services2"
-                '    Get_CloudTblServices2()
+            Case "ServicesNew"
+                Get_CloudTblServicesNewAll()
+                Get_CloudTblServicesSub()
         End Select
     End Sub
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)

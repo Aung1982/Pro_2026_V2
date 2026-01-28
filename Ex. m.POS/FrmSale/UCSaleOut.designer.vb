@@ -59,11 +59,11 @@ Partial Class UCSaleOut
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(1084, 14)
+        Me.lblDraft.Location = New System.Drawing.Point(1066, 14)
         Me.lblDraft.Name = "lblDraft"
-        Me.lblDraft.Size = New System.Drawing.Size(67, 26)
+        Me.lblDraft.Size = New System.Drawing.Size(102, 26)
         Me.lblDraft.TabIndex = 3245
-        Me.lblDraft.Text = "ခဏသိမ်း"
+        Me.lblDraft.Text = "အရောင်းဆိုင်းငံ့"
         '
         'lblSale
         '

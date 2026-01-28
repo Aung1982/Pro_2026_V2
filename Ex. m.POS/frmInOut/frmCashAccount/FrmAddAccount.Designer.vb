@@ -33,11 +33,11 @@ Partial Class FrmAddAccount
         Me.Label2 = New System.Windows.Forms.Label()
         Me.txtCAName = New System.Windows.Forms.TextBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.cboLinkCA = New System.Windows.Forms.ComboBox()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.cboLinkBank = New System.Windows.Forms.ComboBox()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.cboLinkCA = New System.Windows.Forms.ComboBox()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -155,6 +155,30 @@ Partial Class FrmAddAccount
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Link Account"
         '
+        'cboLinkCA
+        '
+        Me.cboLinkCA.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboLinkCA.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboLinkCA.BackColor = System.Drawing.Color.White
+        Me.cboLinkCA.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboLinkCA.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboLinkCA.ForeColor = System.Drawing.Color.Black
+        Me.cboLinkCA.FormattingEnabled = True
+        Me.cboLinkCA.Items.AddRange(New Object() {"BANK", "CASH"})
+        Me.cboLinkCA.Location = New System.Drawing.Point(110, 16)
+        Me.cboLinkCA.Name = "cboLinkCA"
+        Me.cboLinkCA.Size = New System.Drawing.Size(230, 34)
+        Me.cboLinkCA.TabIndex = 3354
+        '
+        'Button1
+        '
+        Me.Button1.Location = New System.Drawing.Point(317, 54)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(23, 34)
+        Me.Button1.TabIndex = 3351
+        Me.Button1.Text = "?"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
         'Label3
         '
         Me.Label3.AutoSize = True
@@ -192,36 +216,12 @@ Partial Class FrmAddAccount
         Me.cboLinkBank.Size = New System.Drawing.Size(203, 34)
         Me.cboLinkBank.TabIndex = 3351
         '
-        'Button1
-        '
-        Me.Button1.Location = New System.Drawing.Point(317, 54)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(23, 34)
-        Me.Button1.TabIndex = 3351
-        Me.Button1.Text = "?"
-        Me.Button1.UseVisualStyleBackColor = True
-        '
-        'cboLinkCA
-        '
-        Me.cboLinkCA.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cboLinkCA.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboLinkCA.BackColor = System.Drawing.Color.White
-        Me.cboLinkCA.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboLinkCA.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.cboLinkCA.ForeColor = System.Drawing.Color.Black
-        Me.cboLinkCA.FormattingEnabled = True
-        Me.cboLinkCA.Items.AddRange(New Object() {"BANK", "CASH"})
-        Me.cboLinkCA.Location = New System.Drawing.Point(110, 16)
-        Me.cboLinkCA.Name = "cboLinkCA"
-        Me.cboLinkCA.Size = New System.Drawing.Size(230, 34)
-        Me.cboLinkCA.TabIndex = 3354
-        '
         'FrmAddAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(359, 255)
+        Me.ClientSize = New System.Drawing.Size(359, 257)
         Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.txtCAName)

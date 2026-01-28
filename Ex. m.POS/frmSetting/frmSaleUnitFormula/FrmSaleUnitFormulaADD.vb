@@ -30,7 +30,7 @@ Public Class FrmSaleUnitFormulaADD
         ClrsUnNeed()
         'TblUnit (UName,rKey
         If cboPUnit.Text = "" Then
-            MsgBox("အဝယ် unit ထည့်ပါ")
+            MsgBox("Main unit ထည့်ပါ")
             Exit Sub
         End If
         If txtSaleUName.Text = "" Then
@@ -182,8 +182,12 @@ Public Class FrmSaleUnitFormulaADD
     Private Sub cboPUnit_DropDownClosed(sender As Object, e As EventArgs) Handles cboPUnit.DropDownClosed
         If cboPUnit.Text <> "" Then
             lblPU1.Text = "၁ " & cboPUnit.Text
+            txt1Unit.Text = "1"
+            cbo1Unit.Text = cboPUnit.Text
         Else
             lblPU1.Text = ""
+            txt1Unit.Text = ""
+            cbo1Unit.Text = ""
         End If
     End Sub
 

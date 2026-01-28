@@ -63,14 +63,14 @@ Partial Class FrmSaleUnitFormulaADD
         '
         'Button1
         '
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Plus
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.ForeColor = System.Drawing.Color.White
         Me.Button1.Location = New System.Drawing.Point(344, 5)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(29, 29)
-        Me.Button1.TabIndex = 3
+        Me.Button1.TabIndex = 2
         Me.Button1.UseVisualStyleBackColor = True
         '
         'cboPUnit
@@ -83,19 +83,20 @@ Partial Class FrmSaleUnitFormulaADD
         Me.cboPUnit.Location = New System.Drawing.Point(5, 3)
         Me.cboPUnit.Name = "cboPUnit"
         Me.cboPUnit.Size = New System.Drawing.Size(333, 34)
-        Me.cboPUnit.TabIndex = 3
+        Me.cboPUnit.TabIndex = 1
         '
         'txt1Unit
         '
         Me.txt1Unit.BackColor = System.Drawing.Color.White
         Me.txt1Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt1Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txt1Unit.Location = New System.Drawing.Point(150, 40)
+        Me.txt1Unit.Location = New System.Drawing.Point(263, 300)
         Me.txt1Unit.Name = "txt1Unit"
         Me.txt1Unit.Size = New System.Drawing.Size(87, 33)
         Me.txt1Unit.TabIndex = 5
         Me.txt1Unit.Text = "0"
         Me.txt1Unit.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.txt1Unit.Visible = False
         '
         'cbo1Unit
         '
@@ -103,17 +104,18 @@ Partial Class FrmSaleUnitFormulaADD
         Me.cbo1Unit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cbo1Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cbo1Unit.FormattingEnabled = True
-        Me.cbo1Unit.Location = New System.Drawing.Point(241, 40)
+        Me.cbo1Unit.Location = New System.Drawing.Point(354, 300)
         Me.cbo1Unit.Name = "cbo1Unit"
         Me.cbo1Unit.Size = New System.Drawing.Size(132, 34)
         Me.cbo1Unit.TabIndex = 6
+        Me.cbo1Unit.Visible = False
         '
         'txt2Unit
         '
         Me.txt2Unit.BackColor = System.Drawing.Color.White
         Me.txt2Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt2Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txt2Unit.Location = New System.Drawing.Point(150, 75)
+        Me.txt2Unit.Location = New System.Drawing.Point(150, 43)
         Me.txt2Unit.Name = "txt2Unit"
         Me.txt2Unit.Size = New System.Drawing.Size(87, 33)
         Me.txt2Unit.TabIndex = 7
@@ -126,7 +128,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.cbo2Unit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cbo2Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cbo2Unit.FormattingEnabled = True
-        Me.cbo2Unit.Location = New System.Drawing.Point(241, 75)
+        Me.cbo2Unit.Location = New System.Drawing.Point(241, 43)
         Me.cbo2Unit.Name = "cbo2Unit"
         Me.cbo2Unit.Size = New System.Drawing.Size(132, 34)
         Me.cbo2Unit.TabIndex = 8
@@ -136,7 +138,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.txt4Unit.BackColor = System.Drawing.Color.White
         Me.txt4Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt4Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txt4Unit.Location = New System.Drawing.Point(150, 147)
+        Me.txt4Unit.Location = New System.Drawing.Point(150, 115)
         Me.txt4Unit.Name = "txt4Unit"
         Me.txt4Unit.Size = New System.Drawing.Size(87, 33)
         Me.txt4Unit.TabIndex = 11
@@ -149,7 +151,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.cbo4Unit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cbo4Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cbo4Unit.FormattingEnabled = True
-        Me.cbo4Unit.Location = New System.Drawing.Point(241, 147)
+        Me.cbo4Unit.Location = New System.Drawing.Point(241, 115)
         Me.cbo4Unit.Name = "cbo4Unit"
         Me.cbo4Unit.Size = New System.Drawing.Size(132, 34)
         Me.cbo4Unit.TabIndex = 12
@@ -159,7 +161,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.txt3Unit.BackColor = System.Drawing.Color.White
         Me.txt3Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt3Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txt3Unit.Location = New System.Drawing.Point(150, 111)
+        Me.txt3Unit.Location = New System.Drawing.Point(150, 79)
         Me.txt3Unit.Name = "txt3Unit"
         Me.txt3Unit.Size = New System.Drawing.Size(87, 33)
         Me.txt3Unit.TabIndex = 9
@@ -172,7 +174,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.cbo3Unit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cbo3Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cbo3Unit.FormattingEnabled = True
-        Me.cbo3Unit.Location = New System.Drawing.Point(241, 111)
+        Me.cbo3Unit.Location = New System.Drawing.Point(241, 79)
         Me.cbo3Unit.Name = "cbo3Unit"
         Me.cbo3Unit.Size = New System.Drawing.Size(132, 34)
         Me.cbo3Unit.TabIndex = 10
@@ -200,7 +202,7 @@ Partial Class FrmSaleUnitFormulaADD
         'PAID
         '
         Me.PAID.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.PAID.Location = New System.Drawing.Point(12, 227)
+        Me.PAID.Location = New System.Drawing.Point(12, 195)
         Me.PAID.Name = "PAID"
         Me.PAID.Size = New System.Drawing.Size(25, 28)
         Me.PAID.TabIndex = 24
@@ -215,7 +217,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.Button16.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button16.ForeColor = System.Drawing.Color.White
-        Me.Button16.Location = New System.Drawing.Point(249, 220)
+        Me.Button16.Location = New System.Drawing.Point(249, 188)
         Me.Button16.Name = "Button16"
         Me.Button16.Size = New System.Drawing.Size(124, 35)
         Me.Button16.TabIndex = 14
@@ -227,7 +229,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.txtSaleUName.BackColor = System.Drawing.Color.White
         Me.txtSaleUName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtSaleUName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSaleUName.Location = New System.Drawing.Point(108, 184)
+        Me.txtSaleUName.Location = New System.Drawing.Point(108, 152)
         Me.txtSaleUName.Name = "txtSaleUName"
         Me.txtSaleUName.Size = New System.Drawing.Size(265, 33)
         Me.txtSaleUName.TabIndex = 13
@@ -237,7 +239,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(5, 189)
+        Me.Label2.Location = New System.Drawing.Point(5, 157)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(95, 26)
         Me.Label2.TabIndex = 26
@@ -247,7 +249,7 @@ Partial Class FrmSaleUnitFormulaADD
         '
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.Location = New System.Drawing.Point(129, 151)
+        Me.Label9.Location = New System.Drawing.Point(129, 119)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(16, 22)
         Me.Label9.TabIndex = 34
@@ -258,7 +260,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.lblPU4.AutoSize = True
         Me.lblPU4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPU4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblPU4.Location = New System.Drawing.Point(5, 152)
+        Me.lblPU4.Location = New System.Drawing.Point(5, 120)
         Me.lblPU4.Name = "lblPU4"
         Me.lblPU4.Size = New System.Drawing.Size(57, 26)
         Me.lblPU4.TabIndex = 33
@@ -268,7 +270,7 @@ Partial Class FrmSaleUnitFormulaADD
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.Location = New System.Drawing.Point(129, 115)
+        Me.Label7.Location = New System.Drawing.Point(129, 83)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(16, 22)
         Me.Label7.TabIndex = 32
@@ -279,7 +281,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.lblPU3.AutoSize = True
         Me.lblPU3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPU3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblPU3.Location = New System.Drawing.Point(5, 116)
+        Me.lblPU3.Location = New System.Drawing.Point(5, 84)
         Me.lblPU3.Name = "lblPU3"
         Me.lblPU3.Size = New System.Drawing.Size(57, 26)
         Me.lblPU3.TabIndex = 31
@@ -289,7 +291,7 @@ Partial Class FrmSaleUnitFormulaADD
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(129, 79)
+        Me.Label5.Location = New System.Drawing.Point(129, 47)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(16, 22)
         Me.Label5.TabIndex = 30
@@ -300,7 +302,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.lblPU2.AutoSize = True
         Me.lblPU2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPU2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblPU2.Location = New System.Drawing.Point(5, 80)
+        Me.lblPU2.Location = New System.Drawing.Point(5, 48)
         Me.lblPU2.Name = "lblPU2"
         Me.lblPU2.Size = New System.Drawing.Size(57, 26)
         Me.lblPU2.TabIndex = 29
@@ -310,29 +312,31 @@ Partial Class FrmSaleUnitFormulaADD
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(129, 44)
+        Me.Label4.Location = New System.Drawing.Point(242, 304)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(16, 22)
         Me.Label4.TabIndex = 28
         Me.Label4.Text = "="
+        Me.Label4.Visible = False
         '
         'lblPU1
         '
         Me.lblPU1.AutoSize = True
         Me.lblPU1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPU1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblPU1.Location = New System.Drawing.Point(5, 45)
+        Me.lblPU1.Location = New System.Drawing.Point(118, 305)
         Me.lblPU1.Name = "lblPU1"
         Me.lblPU1.Size = New System.Drawing.Size(57, 26)
         Me.lblPU1.TabIndex = 27
         Me.lblPU1.Text = "၁ မီတာ"
+        Me.lblPU1.Visible = False
         '
         'FrmSaleUnitFormulaADD
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(377, 258)
+        Me.ClientSize = New System.Drawing.Size(378, 228)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.cbo4Unit)
         Me.Controls.Add(Me.cboPUnit)

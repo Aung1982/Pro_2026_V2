@@ -397,9 +397,8 @@ Public Class UCSet_Shop
     End Sub
 
     Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
-        frmServices2.ShowDialog()
+        FrmServicesSetting.ShowDialog()
     End Sub
-
 
     Private Sub btnDeli_Click(sender As Object, e As EventArgs) Handles btnDeli.Click
         FrmDeli.ShowDialog()

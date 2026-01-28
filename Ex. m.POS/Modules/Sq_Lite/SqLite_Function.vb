@@ -735,11 +735,20 @@ Module SqLite_Function
 
     '    End Try
     'End Sub
-    Public Sub Get_CloudTblServices()
+    Public Sub Get_CloudTblServicesNewAll()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service2/" & DbName & "/" & RegKey)
-            FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNewAll/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblServicesNew", "TblServicesNew", dt)
+        Catch Ex As Exception
+
+        End Try
+    End Sub
+    Public Sub Get_CloudTblServicesSub()
+        Try
+            Dim dt As DataTable
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubServiceAll/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblServicesSub", "TblServicesSub", dt)
         Catch Ex As Exception
 
         End Try
@@ -804,6 +813,8 @@ Module SqLite_Function
                 "Delete From   TblStore;" +
               "Delete From     TblAppSett;" +
                "Delete From    TblServices;" +
+               "Delete From    TblServicesNew;" +
+               "Delete From    TblServicesSub;" +
                  "Delete From  TblDMenProfile;" +
                 "Delete From   TblDProfile;" +
                 "Delete From   TblSaleUnit;" +

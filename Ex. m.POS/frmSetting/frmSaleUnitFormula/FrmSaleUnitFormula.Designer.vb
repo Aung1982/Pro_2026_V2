@@ -68,6 +68,7 @@ Partial Class FrmSaleUnitFormula
         Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
         Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(68, 300)
         Me.MenuStrip1.Name = "MenuStrip1"
@@ -125,7 +126,7 @@ Partial Class FrmSaleUnitFormula
         '
         'Column1
         '
-        Me.Column1.HeaderText = "အဝယ် Unit အမည်"
+        Me.Column1.HeaderText = "Main Unit"
         Me.Column1.Name = "Column1"
         '
         'Column11

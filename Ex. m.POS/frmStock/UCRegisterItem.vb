@@ -440,7 +440,7 @@ Public Class UCRegisterItem
         End If
 
         If cboPUnit.Text = "" Then
-            MsgBox("အဝယ် unit ထည့်ပါ။")
+            MsgBox("Main unit ထည့်ပါ။")
             cboPUnit.Focus()
             Exit Sub
         End If
@@ -879,7 +879,5 @@ Public Class UCRegisterItem
     Private Sub LinkLabel5_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel5.LinkClicked
         FrmRegisterBCode.ShowDialog()
     End Sub
-
-
 End Class
 

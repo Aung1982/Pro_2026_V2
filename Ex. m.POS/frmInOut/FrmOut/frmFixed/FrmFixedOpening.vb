@@ -214,9 +214,8 @@ Public Class FrmFixedOpening
         Dim Dt_e As String = pikEDate.Value.ToString("yyyy-MM-dd")
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         Dim jsonObjectnew As New JObject()
-
-        jsonObjectnew("Amt") = ChangeNumber(txtAmount.Text).ToString
-        jsonObjectnew("NetAmt") = NetAmt.ToString
+        jsonObjectnew("Amt") = ChangeNumber(txtAmount.Text).ToString 'FixNetAmount
+        jsonObjectnew("NetAmt") = NetAmt.ToString 'FixAmount
         jsonObjectnew("PerMonth") = PerMonth.ToString
         jsonObjectnew("Dt_e") = Dt_e
         jsonObjectnew("abt") = abt

@@ -94,7 +94,7 @@ Partial Class FrmPurchaseOption
         Me.btnDraft.Name = "btnDraft"
         Me.btnDraft.Size = New System.Drawing.Size(210, 43)
         Me.btnDraft.TabIndex = 3320
-        Me.btnDraft.Text = "ခဏသိမ်း / Preorder         F8"
+        Me.btnDraft.Text = "အဝယ်ဆိုင်းငံ့ / Preorder   F8"
         Me.btnDraft.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDraft.UseVisualStyleBackColor = False
         '

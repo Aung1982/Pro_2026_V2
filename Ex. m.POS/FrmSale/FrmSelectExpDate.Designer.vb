@@ -119,7 +119,7 @@ Partial Class FrmSelectExpDate
         Me.lbl4Unit.Name = "lbl4Unit"
         Me.lbl4Unit.Size = New System.Drawing.Size(153, 52)
         Me.lbl4Unit.TabIndex = 3412
-        Me.lbl4Unit.Text = "လက်ကျန် အရေအတွက်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "အဝယ် Unit"
+        Me.lbl4Unit.Text = "လက်ကျန် အရေအတွက်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Main Unit"
         Me.lbl4Unit.Visible = False
         '
         'txtPrQty

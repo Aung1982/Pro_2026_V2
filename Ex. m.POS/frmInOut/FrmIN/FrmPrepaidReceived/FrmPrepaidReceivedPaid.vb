@@ -74,7 +74,7 @@ Public Class FrmPrepaidReceivedPaid
             '     IDate,Paid,AID,PaidAID
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_PrepaidExpRcv", jsonToSend) '"UCFix/loadToday_2"  SY_AID_Fixed
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_PrepaidExpRcv", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

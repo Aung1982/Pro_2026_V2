@@ -148,7 +148,8 @@ Public Class FrmSsOption
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         Me.Close()
-        FrmAddServices2.ShowDialog()
+        'FrmAddServices2.ShowDialog()
+        FrmSetServices.ShowDialog()
     End Sub
 
     Private Sub btnDiscount_Click(sender As Object, e As EventArgs) Handles btnDiscount.Click

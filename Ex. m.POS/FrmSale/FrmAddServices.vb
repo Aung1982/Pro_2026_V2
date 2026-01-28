@@ -50,18 +50,12 @@ Public Class FrmAddServices
         Dim Prc As Double = ChangeNumber(txtPrice.Text)
         Dim Dis As Double = ChangeNumber(txtDiscount.Text)
 
-        CboName.Text = CboName.Text.Trim
-        CboName.Text = CboName.Text.Replace(vbCrLf, " ")
-        CboName.Text = CboName.Text.Replace("'", "")
-        CboName.Text = CboName.Text.Replace("""", "")
+        CboName.Text = UnUsedRemove(CboName.Text)
+        cboUnit.Text = UnUsedRemove(cboUnit.Text)
 
-        cboUnit.Text = cboUnit.Text.Trim
-        cboUnit.Text = cboUnit.Text.Replace(vbCrLf, " ")
-        cboUnit.Text = cboUnit.Text.Replace("'", "")
-        cboUnit.Text = cboUnit.Text.Replace("""", "")
         If CboName.Text <> "" And Qt > 0 Then
             Dim D_p As Double = (Dis * 100) / Prc
-            Cls.SetServices(Qt, CboName.Text, Prc, cboUnit.Text, D_p)
+            Cls.SetServices(Qt, CboName.Text, Prc, cboUnit.Text, D_p, 0, 0, "")
             Me.Close()
         End If
     End Sub

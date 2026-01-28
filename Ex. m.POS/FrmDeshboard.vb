@@ -19,6 +19,7 @@ Public Class FrmDeshboard
     Dim UC_Bonus As UCBonus = New UCBonus
     Dim UC_CashBook As UCCashBook = New UCCashBook
     Dim UC_ItemRegister As UCRegisterItem = New UCRegisterItem
+    Dim UC_SalePrice As UCItemSetPrice = New UCItemSetPrice
     Public dwn_DefineStore As Integer
     Public chkDownTimer_2 As Timer
     Dim chk_Down As Boolean
@@ -158,7 +159,7 @@ Public Class FrmDeshboard
         Try
             If Intr_Condi = True Then
                 If UC_P2.dt_Src.Rows.Count > 0 Then
-                    Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ခဏသိမ်းမည် Press(Yes), မသိမ်းပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+                    Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
                     Select Case result
                         Case DialogResult.Cancel
                             Return False
@@ -205,7 +206,7 @@ Public Class FrmDeshboard
                 'Select Case is_ExpiredUsed
                 'Case True
                 If UCSale.dt_Src.Rows.Count > 0 Then
-                    Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ခဏသိမ်းမည် Press(Yes), မသိမ်းပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+                    Dim result As DialogResult = MessageBox.Show("အရောင်း စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
                     Select Case result
                         Case DialogResult.Cancel
                             Return False
@@ -582,11 +583,13 @@ Public Class FrmDeshboard
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         btnItemReg.BackColor = Sl_MainLeft
-        UCFormPanel(UC_ItemRegister, Panel_Main)
+        'UCFormPanel(UC_ItemRegister, Panel_Main)
+        UCFormPanel(UC_SalePrice, Panel_Main)
         UCFormPanel(UC_ItemOut, Panel_Out)
-        UC_ItemRegister.LoadIni()
+        'UC_ItemRegister.LoadIni()
+        UC_SalePrice.LoadIni()
         UC_ItemOut.InClr()
-        UC_ItemOut.imgItem.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        UC_ItemOut.imgSalePrice.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
         Option_Select = "Report"
         btnOption.Visible = True
     End Sub

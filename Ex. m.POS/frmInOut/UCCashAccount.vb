@@ -37,17 +37,6 @@ Public Class UCCashAccount
             .RowTemplate.Height = 38
         End With
     End Sub
-    'Private Sub btnCounter_Click(sender As Object, e As EventArgs) Handles btnCounter.Click
-    '    FrmCashAccount.ShowDialog()
-    '    Try
-    '        Me.Cursor = Cursors.WaitCursor
-    '        Get_CA_Account()
-    '        Get_CashAccount()
-    '        Me.Cursor = Cursors.Arrow
-    '    Catch ex As Exception
-    '        Me.Cursor = Cursors.Arrow
-    '    End Try
-    'End Sub
 
     Private Sub UCCashAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DgvCA)
@@ -95,8 +84,6 @@ Public Class UCCashAccount
         Dgv_CA.Visible = False
         pnlCashAccount.Visible = True
 
-
-
         cboCashAccount.DataSource = Get_CashAccountDataTable("") 'cboStore.Text)
         cboCashAccount.DisplayMember = "CashAccount"
 
@@ -136,7 +123,6 @@ Public Class UCCashAccount
             End Try
         End If
     End Sub
-
 
     Private Sub CboType_TextChanged(sender As Object, e As EventArgs) Handles CboType.TextChanged
         If CboType.Text = "Cash Account" Then

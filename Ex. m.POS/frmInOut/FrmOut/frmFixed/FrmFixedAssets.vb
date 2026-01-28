@@ -227,7 +227,7 @@ Public Class FrmFixedAssets
                     .Columns(0).DataPropertyName = "bankName"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
-                    .Columns(3).DataPropertyName = "AID"
+                    .Columns(3).DataPropertyName = "AID" 
                     .Columns(4).DataPropertyName = "SY_AID_Fixed"
                     '.Columns(5).DataPropertyName = "isOpening"
                     Dim R As DataRow = dt.NewRow
@@ -265,16 +265,16 @@ Public Class FrmFixedAssets
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         DoAction()
     End Sub
+
+    'Dim isNotOpening As Boolean = True
+    'If chkOpening.Checked = True Then
+    '    isNotOpening = False
+    'End If
+
+    'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
+    '    isNotOpening = False
+    'End If
     Private Sub DoAction()
-        'Dim isNotOpening As Boolean = True
-        'If chkOpening.Checked = True Then
-        '    isNotOpening = False
-        'End If
-
-        'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
-        '    isNotOpening = False
-        'End If
-
         If txtCashAccount.Text = "" Then
             MsgBox("invalid your cash account!")
             Exit Sub
@@ -289,13 +289,13 @@ Public Class FrmFixedAssets
             Exit Sub
         End If
 
-        Dim TranAmt As Double = ChangeNumber(txtNetAmt.Text)
-        If TranAmt < 0 Then
+        Dim NetAmt As Double = ChangeNumber(txtNetAmt.Text)
+        If NetAmt < 0 Then
             MsgBox("Invalid amount")
             Exit Sub
         End If
 
-        If Amt < TranAmt Then
+        If Amt < NetAmt Then
             MsgBox("လက်ကျန်ငွေ မလုံလောက်ပါ။")
             Exit Sub
         End If
@@ -332,7 +332,7 @@ Public Class FrmFixedAssets
         jsonObjectnew("cboCashBank") = cboCashBank.Text
         'jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("SY_AID") = FrmSaYanForFixed.SY_AID.ToString
-        jsonObjectnew("TranAmt") = TranAmt.ToString
+        jsonObjectnew("TranAmt") = NetAmt.ToString
         jsonObjectnew("PerMonth") = PerMonth.ToString
         jsonObjectnew("Dt_e") = Dt_e.ToString
         jsonObjectnew("abt") = abt
@@ -344,8 +344,8 @@ Public Class FrmFixedAssets
         'jsonObjectnew("isAppInRealWorkflow") = isNotOpening 'isAppInRealWorkflow
         jsonObjectnew("SY_Qry") = FrmSaYanForFixed.SY_Qry
         jsonObjectnew("isCondsign") = ChkIsConsign.Checked
-        jsonObjectnew("Amt") = ChangeNumber(txtAmount.Text).ToString
-        jsonObjectnew("NetAmt") = (TranAmt).ToString '(TranAmt - DpAmt).ToString
+        jsonObjectnew("Amt") = ChangeNumber(txtAmount.Text).ToString 'FixNetAmount
+        jsonObjectnew("NetAmt") = (NetAmt).ToString '(TranAmt - DpAmt).ToString
         jsonObjectnew("OAID") = (OAID).ToString
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()

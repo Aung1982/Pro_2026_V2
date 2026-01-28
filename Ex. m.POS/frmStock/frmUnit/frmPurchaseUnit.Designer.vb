@@ -159,7 +159,7 @@ Partial Class frmPurchaseUnit
         Me.Name = "frmPurchaseUnit"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Purchase Unit"
+        Me.Text = "Main Unit"
         CType(Me.DgvEdit, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

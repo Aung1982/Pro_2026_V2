@@ -40,7 +40,7 @@ Public Class FrmServicesAdd
                 txtPrice.Text = "0"
                 cboUnit.Text = ""
                 txtOName.Text = ""
-                frmServices.loadDGV() 'Rnt, "Service")
+                frmServices.loadDGV()
                 If AID.Text <> "" Then
                     Me.Close()
                 End If
@@ -49,7 +49,4 @@ Public Class FrmServicesAdd
 
         End If
     End Sub
-
-
-
 End Class

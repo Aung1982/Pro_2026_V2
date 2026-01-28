@@ -43,11 +43,12 @@ Partial Class UCItemOut
         Me.lblItem.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblItem.ForeColor = System.Drawing.Color.Black
-        Me.lblItem.Location = New System.Drawing.Point(1185, 12)
+        Me.lblItem.Location = New System.Drawing.Point(637, 12)
         Me.lblItem.Name = "lblItem"
         Me.lblItem.Size = New System.Drawing.Size(74, 26)
         Me.lblItem.TabIndex = 3313
         Me.lblItem.Text = "ကုန်ပစ္စည်း"
+        Me.lblItem.Visible = False
         '
         'lblSH
         '
@@ -56,7 +57,7 @@ Partial Class UCItemOut
         Me.lblSH.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSH.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSH.ForeColor = System.Drawing.Color.Black
-        Me.lblSH.Location = New System.Drawing.Point(1067, 12)
+        Me.lblSH.Location = New System.Drawing.Point(1176, 13)
         Me.lblSH.Name = "lblSH"
         Me.lblSH.Size = New System.Drawing.Size(96, 26)
         Me.lblSH.TabIndex = 3312
@@ -69,7 +70,7 @@ Partial Class UCItemOut
         Me.lblSB.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSB.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSB.ForeColor = System.Drawing.Color.Black
-        Me.lblSB.Location = New System.Drawing.Point(962, 12)
+        Me.lblSB.Location = New System.Drawing.Point(1071, 13)
         Me.lblSB.Name = "lblSB"
         Me.lblSB.Size = New System.Drawing.Size(93, 26)
         Me.lblSB.TabIndex = 3316
@@ -82,7 +83,7 @@ Partial Class UCItemOut
         Me.lblSalePrice.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSalePrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSalePrice.ForeColor = System.Drawing.Color.Black
-        Me.lblSalePrice.Location = New System.Drawing.Point(864, 12)
+        Me.lblSalePrice.Location = New System.Drawing.Point(973, 13)
         Me.lblSalePrice.Name = "lblSalePrice"
         Me.lblSalePrice.Size = New System.Drawing.Size(74, 26)
         Me.lblSalePrice.TabIndex = 3318
@@ -93,7 +94,7 @@ Partial Class UCItemOut
         Me.imgSalePrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.imgSalePrice.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgSalePrice.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgSalePrice.Location = New System.Drawing.Point(863, 42)
+        Me.imgSalePrice.Location = New System.Drawing.Point(972, 43)
         Me.imgSalePrice.Name = "imgSalePrice"
         Me.imgSalePrice.Size = New System.Drawing.Size(75, 11)
         Me.imgSalePrice.TabIndex = 3319
@@ -104,7 +105,7 @@ Partial Class UCItemOut
         Me.imgSB.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.imgSB.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgSB.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgSB.Location = New System.Drawing.Point(971, 42)
+        Me.imgSB.Location = New System.Drawing.Point(1080, 43)
         Me.imgSB.Name = "imgSB"
         Me.imgSB.Size = New System.Drawing.Size(75, 11)
         Me.imgSB.TabIndex = 3317
@@ -115,18 +116,19 @@ Partial Class UCItemOut
         Me.imgItem.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.imgItem.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select_empty
         Me.imgItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgItem.Location = New System.Drawing.Point(1181, 42)
+        Me.imgItem.Location = New System.Drawing.Point(633, 42)
         Me.imgItem.Name = "imgItem"
         Me.imgItem.Size = New System.Drawing.Size(75, 11)
         Me.imgItem.TabIndex = 3315
         Me.imgItem.TabStop = False
+        Me.imgItem.Visible = False
         '
         'imgSH
         '
         Me.imgSH.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.imgSH.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
         Me.imgSH.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgSH.Location = New System.Drawing.Point(1076, 42)
+        Me.imgSH.Location = New System.Drawing.Point(1185, 43)
         Me.imgSH.Name = "imgSH"
         Me.imgSH.Size = New System.Drawing.Size(75, 11)
         Me.imgSH.TabIndex = 3314

@@ -93,7 +93,7 @@ Public Class FrmAddServices2
         CboName.Text = UnUsedRemove(CboName.Text)
         If CboName.Text <> "" Then
             Dim D_p As Double = (Dis * 100) / Prc
-            Cls.SetServices(1, CboName.Text, Prc, txtUnit.Text, D_p)
+            Cls.SetServices(1, CboName.Text, Prc, txtUnit.Text, D_p, 0, 0, "")
             Me.Close()
         End If
     End Sub

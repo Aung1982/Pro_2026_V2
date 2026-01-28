@@ -326,7 +326,7 @@ Partial Class UC_PDraft
         Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboSearchType.ForeColor = System.Drawing.Color.Black
         Me.cboSearchType.FormattingEnabled = True
-        Me.cboSearchType.Items.AddRange(New Object() {"ခဏသိမ်း / Preorder", "အော်ဒါကောက်", "ခဏသိမ်း ကုန်ပစ္စည်းစာရင်း", "အော်ဒါ ကုန်ပစ္စည်းစာရင်း"})
+        Me.cboSearchType.Items.AddRange(New Object() {"အဝယ်ဆိုင်းငံ့ / Preorder", "အော်ဒါကောက်", "အဝယ်ဆိုင်းငံ့ ကုန်ပစ္စည်းစာရင်း", "အော်ဒါ ကုန်ပစ္စည်းစာရင်း"})
         Me.cboSearchType.Location = New System.Drawing.Point(2, 58)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(214, 34)

@@ -165,8 +165,8 @@ Public Class UC_PDraft
             Dgv_All.Columns(10).Visible = False
         End If
         cboSearchType.Items.Clear()
-        cboSearchType.Items.Add("ခဏသိမ်း / Preorder")
-        cboSearchType.Items.Add("ခဏသိမ်း ကုန်ပစ္စည်းစာရင်း")
+        cboSearchType.Items.Add("အဝယ်ဆိုင်းငံ့ / Preorder")
+        cboSearchType.Items.Add("အဝယ်ဆိုင်းငံ့ ကုန်ပစ္စည်းစာရင်း")
         cboSearchType.SelectedIndex = 0
     End Sub
     Public Sub CtrlAdd()
@@ -438,14 +438,14 @@ Public Class UC_PDraft
     End Sub
     Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
         Select Case cboSearchType.Text
-            Case "ခဏသိမ်း / Preorder"
+            Case "အဝယ်ဆိုင်းငံ့ / Preorder"
                 Dgv_Draft.Visible = True
                 DGV_AllList.Visible = True
                 Dgv_Item.Visible = False
                 CallDraft()
                 'FrmPDraftOption.Do_Dgv = "All"
 
-            Case "ခဏသိမ်း ကုန်ပစ္စည်းစာရင်း"
+            Case "အဝယ်ဆိုင်းငံ့ ကုန်ပစ္စည်းစာရင်း"
                 Dgv_Draft.Visible = False
                 DGV_AllList.Visible = False
                 Dgv_Item.Visible = True

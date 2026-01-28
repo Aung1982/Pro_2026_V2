@@ -790,7 +790,7 @@ Public Class UCPosReport
                 ds.Tables("E").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("E")
                 cboSearch.DisplayMember = "SName"
-            Case "အရောင်းဝန်ထမ်း တစ်ဦးချင်း"
+            Case "အရောင်းဝန်ထမ်း တစ်ဦးချင်း", "Service ဝန်ထမ်း တစ်ဦးချင်း"
                 Dim qry As String = "Select Staff From TblStaff"
                 Dim ds As New DataSet
                 Dim da As SQLiteDataAdapter
@@ -927,6 +927,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("Cash Account အလိုက်")
         cboDoType.Items.Add("Customer Name")
         cboDoType.Items.Add("အရောင်းဝန်ထမ်း တစ်ဦးချင်း")
+        cboDoType.Items.Add("Service ဝန်ထမ်း တစ်ဦးချင်း")
         cboDoType.Items.Add("အရောင်းဝန်ထမ်း နှိုင်းယှဉ်ချက်")
         cboDoType.Items.Add("လက်ငင်းအရောင်း")
         cboDoType.Items.Add("အကြွေးရောင်း")
@@ -1232,6 +1233,8 @@ Public Class UCPosReport
                 p_ = "@CName"
             Case "အရောင်းဝန်ထမ်း တစ်ဦးချင်း"
                 p_ = "@Staff"
+            Case "Service ဝန်ထမ်း တစ်ဦးချင်း"
+                p_ = "@SrvStaff"
             Case "ဒေသအလိုက်ရောင်းအား"
                 p_ = "@Town"
             Case "လက်ငင်းအရောင်း"
@@ -1334,7 +1337,7 @@ Public Class UCPosReport
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 17
+                    .ColumnCount = 18
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "IDate"
                     .Columns(2).DataPropertyName = "VNo"
@@ -1352,6 +1355,7 @@ Public Class UCPosReport
                     .Columns(14).DataPropertyName = "Counter"
                     .Columns(15).DataPropertyName = "Cashier"
                     .Columns(16).DataPropertyName = "Staff"
+                    .Columns(17).DataPropertyName = "SrvStaff"
                     'Refund Amount တွေ ဖေါ်ပြပေးရန်လို
                     .Columns(10).Visible = is_ExpiredUsed
                     .Columns(11).Visible = is_ImeiUsed
@@ -1370,8 +1374,7 @@ Public Class UCPosReport
                     lblBalanceC.Visible = False
                     lblCury.Visible = False
                     lblTotal.Text = Tp(CStr(r2 - fo))
-                    'MsgBox(dt.Columns("IDate").DataType.FullName)
-                    'MsgBox(dt.Rows(0)("IDate").ToString())
+
                 End If
             End With
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSType.Text & ")"
