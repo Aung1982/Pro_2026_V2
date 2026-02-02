@@ -77,7 +77,7 @@ Public Class FrmDeshboard
         btnPurchase.BackColor = Sl_MainLeft
         UCFormPanel(UC_Purchase, Panel_Main)
         UCFormPanel(UC_PurchaseOut, Panel_Out)
-        UC_PurchaseOut.OthClick(True)
+        'UC_PurchaseOut.OthClick(True)
         UC_Purchase.LoadIni()
         UC_PurchaseOut.InClr()
         Option_Select = "Purchase"
@@ -87,35 +87,6 @@ Public Class FrmDeshboard
         'UC_PurchaseOut.lblPurchase.ForeColor = Sl_Clr
     End Sub
 
-
-    'If Intr_Condi = True Then
-    'If IsConnectedToInternet() = False Then
-    '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-    '    Select Case result
-    '        Case DialogResult.Yes
-    '            Intr_Condi = False
-    '            UC_ShopClose.Close_ShopFunction()
-    '        Case DialogResult.No
-    '            Exit Sub
-    '    End Select
-    'End If
-
-
-    'Dim ChkInt As String = ChkLoginUserStd()
-    'If ChkInt <> "" Then
-    '    If ChkInt = "Internet connection မရပါ။" Then
-    '        MsgBox(ChkInt)
-    '        Exit Sub
-    '    Else
-    '        MsgBox(ChkInt)
-    '        End
-    '    End If
-    'End If
-    'End If
-    'If St_GpCalculationType = 0 Then
-    '    MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ ရွေးချယ်ပါ။")
-    '    Exit Sub
-    'End If
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnSale.Click, lblSale.Click, icoSale.Click
 
         If LoginStore = "" Then
@@ -249,23 +220,16 @@ Public Class FrmDeshboard
 
         End Try
     End Function
-    'Private Sub SetDefaultValue()
-    '    Rpt_Print_Dgv = DgvRptPrint
-    '    Dim dt As New DataTable()
-    '    dt.Columns.Add("chkSelect", GetType(Boolean))
-    '    dt.Columns.Add("ColName", GetType(String))
-    '    ' Default Checked Row ထည့်ခြင်း
-    '    Dim dr As DataRow = dt.NewRow()
-    '    dr("chkSelect") = True
-    '    dr("ColName") = "ItemName"
-    '    dt.Rows.Add(dr)
-    '    Rpt_Print_Dgv.DataSource = dt
-    'End Sub
+
     Private Async Sub FrmDeshboard_LoadAsync(sender As Object, e As EventArgs) Handles Me.Load
         If IsConnectedToInternet() = True Then
-            btnConnection.BackgroundImage = My.Resources.connect ' img_cont
+            btnConnection.BackgroundImage = My.Resources.des_connected ' img_cont
+            lblConnectionStd.Text = "Connected"
+            lblConnectionStd.ForeColor = Color.LimeGreen
         Else
             btnConnection.BackgroundImage = My.Resources.connect_no ' img_Nocont
+            lblConnectionStd.Text = "not Connected"
+            lblConnectionStd.ForeColor = Color.Red
         End If
         Option_Select = ""
         btnOption.Visible = False
@@ -281,9 +245,6 @@ Public Class FrmDeshboard
         If Intr_Condi = True Then
             If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
             If LoginStore = "" Then LoginStore = "Nothing"
-            '    GetAppSetting()
-            'Else
-            '    GetAppSetting_Off()
         End If
         GetAppSetting_Off()
         VrLanCheck()
@@ -307,8 +268,10 @@ Public Class FrmDeshboard
             Me.Text = "EXCELLENT POS - PROFESSIONAL VERSION (" & sf_version & ")"
         End If
 
-        UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
-        UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+        'UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+        'UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+
+
 
         UCFormPanel(UC_Shop, Panel_Main)
         UCFormPanel(UC_ShopOut, Panel_Out)
@@ -347,7 +310,6 @@ Public Class FrmDeshboard
 
         dwn_DefineStore = 0
         chk_Down = False
-        'btnBonus.Text = Ho_Bonus
         chkDownTimer_2 = Me.Timer1
         AddHandler chkDownTimer_2.Tick, AddressOf Timer1_Tick
         chkDownTimer_2.Start()
@@ -384,6 +346,15 @@ Public Class FrmDeshboard
         '    'lblFonts.AutoSize = False
         '    'lblFonts.Font = VouFont
         'End If
+        If Std_Currency = "" Then
+            lblExRate.Visible = False
+            lblCurrency.Visible = False
+        Else
+            lblExRate.Visible = True
+            lblCurrency.Visible = True
+            lblExRate.Text = CStr(Currency_Rate) & " Ks"
+            lblCurrency.Text = Std_Currency
+        End If
         ApplyPreviewFont()
         Me.Cursor = Cursors.Arrow
     End Sub
@@ -540,9 +511,13 @@ Public Class FrmDeshboard
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) 'Handles Timer1.Tick
         If IsConnectedToInternet() = True Then
-            btnConnection.BackgroundImage = My.Resources.connect
+            btnConnection.BackgroundImage = My.Resources.des_connected
+            lblConnectionStd.Text = "Connected"
+            lblConnectionStd.ForeColor = Color.LimeGreen
         Else
             btnConnection.BackgroundImage = My.Resources.connect_no
+            lblConnectionStd.Text = "not Connected"
+            lblConnectionStd.ForeColor = Color.Red
         End If
     End Sub
 
@@ -685,7 +660,7 @@ Public Class FrmDeshboard
         End If
     End Sub
 
-    Private Sub btnChat_Click(sender As Object, e As EventArgs) Handles btnChat.Click
+    Private Sub btnChat_Click(sender As Object, e As EventArgs)
         If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
@@ -755,10 +730,10 @@ Public Class FrmDeshboard
 
     End Sub
 
-
-
-
-
+    Private Sub lblExRate_Click(sender As Object, e As EventArgs) Handles lblExRate.Click, lblCurrency.Click
+        FrmSetExRate.ShowDialog()
+        lblExRate.Text = CStr(Currency_Rate) & " Ks"
+    End Sub
 
     'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
     '    Dim d2 As Integer = MessageBox.Show("Software မှ ထွက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)

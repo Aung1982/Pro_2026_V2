@@ -84,17 +84,10 @@ Public Class FrmConversionItem
         End If
     End Sub
 
-    'Private Sub cboBarcode_DropDownClosed(sender As Object, e As EventArgs) Handles cboBarcode.DropDownClosed
-    '    'If cboBarcode.Text <> "" Then
-
-    '    'End If
-    '    ''TblConversion AID,IDate,CBarcode,CStore,Barcode,Store,Qty,SalePrice,PurPrice,Unit
-    '    ''TblStock isConversion
-    '    'Dim Strw As String = "CREATE TABLE TblConversion (AID int IDENTITY,IDate smalldatetime,CBarcode nvarchar(500),CStore nvarchar(50),Barcode nvarchar(500)," &
-    '    '"Store nvarchar(50),Unit nvarchar(50),Qty float,SalePrice float,PurPrice float,rKey nvarchar(50));"
-    'End Sub
-
     Private Sub lblSaveUpdate_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblSaveUpdate.LinkClicked
+        Save_Conv_item()
+    End Sub
+    Private Sub Save_Conv_item()
         cboBarcode.Text = UnUsedRemove(cboBarcode.Text)
         txtStName.Text = UnUsedRemove(txtStName.Text)
         cboCatg.Text = UnUsedRemove(cboCatg.Text)
@@ -134,7 +127,6 @@ Public Class FrmConversionItem
         End If
         SaveItem()
     End Sub
-
 
     Private Sub SaveItem()
         Dim sUnit As String = GetID_to_String_off("Select sUName From TblSaleUnit Where pUName = '" & cboUnit.Text & "' LIMIT 1")
@@ -221,4 +213,19 @@ Public Class FrmConversionItem
         'End Try
     End Sub
 
+    Private Sub txtAmt_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAmt.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                Save_Conv_item()
+        End Select
+    End Sub
+
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        Save_Conv_item()
+    End Sub
 End Class

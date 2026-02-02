@@ -96,19 +96,6 @@ Public Class FrmOtherOut
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
-
-                'Dim dAmt As Double = cash
-                'Dim cb As String = "CASH"
-                'If bank > 0 Then
-                '    cb = "BANK"
-                '    dAmt = bank
-                'End If
-                'Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-                'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
-                'If CreateTBL(d) Then
-                '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
-                '    MsgBox("Delete complete!")
-                'End If
             End If
         Catch ex As Exception
 
@@ -152,15 +139,6 @@ Public Class FrmOtherOut
                         End If
                         MsgBox(responseDictnew("message").ToString)
                     End If
-                    'Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
-                    'ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
-                    'If CreateTBL(ed_) Then
-
-                    '    loadToday()
-                    '    MsgBox("Update complete!")
-                    '    txtClrs()
-                    '    cboCashBank.SelectedText = 0
-                    'End If
                 End With
             End If
         Catch ex As Exception

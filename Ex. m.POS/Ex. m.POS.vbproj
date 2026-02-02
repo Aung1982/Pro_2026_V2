@@ -330,6 +330,36 @@
     <Compile Include="frmChat\FrmShopName.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.Designer.vb">
+      <DependentUpon>FrmCashBookOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.Designer.vb">
+      <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningDelivery.Designer.vb">
+      <DependentUpon>FrmOpeningDelivery.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningDelivery.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningOther.Designer.vb">
+      <DependentUpon>FrmOpeningOther.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningOther.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.Designer.vb">
+      <DependentUpon>FrmOpeningSupplier.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCapitalIn.Designer.vb">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </Compile>
@@ -750,12 +780,6 @@
     <Compile Include="FrmSale\FrmAddServiceItem.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmSale\FrmAddServices2.Designer.vb">
-      <DependentUpon>FrmAddServices2.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\FrmAddServices2.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="FrmSale\FrmCustPointSet.Designer.vb">
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
     </Compile>
@@ -772,6 +796,12 @@
       <DependentUpon>FrmRefundQty.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmRefundQty.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSalePrinterSetting.Designer.vb">
+      <DependentUpon>FrmSalePrinterSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSalePrinterSetting.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmSaleVrChangeTax.Designer.vb">
@@ -892,6 +922,12 @@
       <DependentUpon>FrmDeliSale.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmDeliSale.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmSetDueDate.Designer.vb">
+      <DependentUpon>FrmSetDueDate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSetDueDate.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmSetRntRmk.Designer.vb">
@@ -1501,6 +1537,21 @@
     <EmbeddedResource Include="frmChat\FrmShopName.resx">
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.resx">
+      <DependentUpon>FrmCashBookOpening.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.resx">
+      <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningDelivery.resx">
+      <DependentUpon>FrmOpeningDelivery.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningOther.resx">
+      <DependentUpon>FrmOpeningOther.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.resx">
+      <DependentUpon>FrmOpeningSupplier.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCapitalIn.resx">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </EmbeddedResource>
@@ -1712,9 +1763,6 @@
     <EmbeddedResource Include="FrmSale\FrmAddServiceItem.resx">
       <DependentUpon>FrmAddServiceItem.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\FrmAddServices2.resx">
-      <DependentUpon>FrmAddServices2.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmCustPointSet.resx">
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
     </EmbeddedResource>
@@ -1723,6 +1771,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmRefundQty.resx">
       <DependentUpon>FrmRefundQty.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSalePrinterSetting.resx">
+      <DependentUpon>FrmSalePrinterSetting.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSaleVrChangeTax.resx">
       <DependentUpon>FrmSaleVrChangeTax.vb</DependentUpon>
@@ -1783,6 +1834,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmDeliSale.resx">
       <DependentUpon>FrmDeliSale.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSetDueDate.resx">
+      <DependentUpon>FrmSetDueDate.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSetRntRmk.resx">
       <DependentUpon>FrmSetRntRmk.vb</DependentUpon>
@@ -2248,6 +2302,43 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\sale_search.png" />
+    <None Include="Resources\draft_refresh.png" />
+    <None Include="Resources\draft_delete.png" />
+    <None Include="Resources\sale_printer.png" />
+    <None Include="Resources\sale_add_data.png" />
+    <None Include="Resources\sale_customer_select1.png" />
+    <None Include="Resources\sale_customer1.png" />
+    <None Include="Resources\des_is_connected.png" />
+    <None Include="Resources\isConnected.png" />
+    <None Include="Resources\sale_staff_add.png" />
+    <None Include="Resources\sale_customer_select.png" />
+    <None Include="Resources\sale_customer.png" />
+    <None Include="Resources\bg_btn_cancel.png" />
+    <None Include="Resources\bg_btn_ok.png" />
+    <None Include="Resources\des_aichat.png" />
+    <None Include="Resources\des_reteng.png" />
+    <None Include="Resources\des_connected.png" />
+    <None Include="Resources\des_enter.png" />
+    <None Include="Resources\db_setting.png" />
+    <None Include="Resources\db_report.png" />
+    <None Include="Resources\db_cashbook.png" />
+    <None Include="Resources\db_stock.png" />
+    <None Include="Resources\db_purchase.png" />
+    <None Include="Resources\db_Sale.png" />
+    <None Include="Resources\db_home.png" />
+    <None Include="Resources\lg_vr.png" />
+    <None Include="Resources\lg_pro.png" />
+    <None Include="Resources\lg_pos.png" />
+    <None Include="Resources\log0_pos.png" />
+    <None Include="Resources\des_setting.png" />
+    <None Include="Resources\des_report.png" />
+    <None Include="Resources\des_cashbook.png" />
+    <None Include="Resources\des_stock.png" />
+    <None Include="Resources\des_purchase.png" />
+    <None Include="Resources\des_sale.png" />
+    <None Include="Resources\des_home.png" />
+    <None Include="Resources\Cash_Book_test.png" />
     <None Include="Resources\find_icon1.png" />
     <None Include="Resources\find_icon.png" />
     <None Include="Resources\close.png" />

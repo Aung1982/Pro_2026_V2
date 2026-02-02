@@ -24,34 +24,11 @@ Public Class FrmFixedConsignPaid
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    'Private Sub LoadConsigFixed()
-    '    Try
-    '        Dim jsonObject As New JObject()
-    '        jsonObject("RegKey") = RegKey
-    '        Dim jsonToSend As String = jsonObject.ToString()
-    '        Dim api As ApiResult = PostJsonToApi_DT("UCFix/getFixedConsignItem", jsonToSend)
-    '        If api.Success Then
-    '            FixedCgn_Table = api.Table
-    '        Else
-    '            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-    '        End If
 
-    '        cboFixedItem.DataSource = FixedCgn_Table
-    '        cboFixedItem.DisplayMember = "FixedName"
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '    End Try
-
-    'End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
-
         FixCgnAID = 0
-        'LoadConsigFixed()
-
         txtCashAccount.Text = LoginCashAccount
-
-        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount

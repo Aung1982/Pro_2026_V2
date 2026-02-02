@@ -17,14 +17,6 @@ Public Class FrmDeliSale
     End Sub
     Private Sub LoadCustomer()
         Try
-            'Dim Stq As String = " +  ISNULL(S.OAmt,0)"
-            'Dim Q1 As String = "((ISNULL((Select  Sum(((Price -  ISNULL(Discount,0)) *  Qty) - (RQty * (Price  -  ISNULL(Discount,0)))) As Amt from TblSale As D where D.CID = S.AID  and rKey = '" & RegKey & "' and isFOC = 0 Group By D.CID),0)" & Stq & ") "
-            'Q1 = Q1 & " - ISNULL((Select Sum(InAmt - OutAmt) from TblBalance As D1 where D1.CAID = S.AID  and rKey = '" & RegKey & "' Group By D1.CAID),0)) As Amt"
-            ''Dim Qry As String = "Select Top(1) AID," & Q1 & " from TblCProfile As S Where rKey = '" & RegKey & "' and CName = N'" & txtSCName.Text & "'"
-            'Dim ds As New DataSet
-            'Dim da As SqlDataAdapter
-            'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address," & Q1 & ",Town,Division From TblCProfile AS S Where AID = '" & UCSale.CustID & "'", conn)
-            'da.Fill(ds, "E")
             Dim dt As DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_Deli_Sale/" & DbName & "/" & UCSale.CustID & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -73,30 +65,30 @@ Public Class FrmDeliSale
         Dim DCashTypVr As String = ""
         Dim DeliRmk As String = ""
         Dim CrdSaleStd As Integer = 1
-        If is_Delivery Then
-            If cboDeli.Text <> "" Then
+        'If is_Delivery Then
+        If cboDeli.Text <> "" Then
                 DeliRmk = txtDeliRemark.Text
-                If cboDeliCashType.Text <> "" Then
-                    CrdSaleStd = 0
+                'If cboDeliCashType.Text <> "" Then
+                CrdSaleStd = 0
                     DCashTyp = "COD"
-                    DCashTypVr = cboDeliCashType.Text
-                End If
-                If chkPickDeli.Checked Then DPickDeli = 1
+                    DCashTypVr = "COD (Cash On Delivery)"
+                    'End If
+                    If chkPickDeli.Checked Then DPickDeli = 1
 
                 DeliAID = GetString_to_ID_off("Select AID From TblDProfile Where DName = '" & cboDeli.Text & "' LIMIT 1")
                 If cboDeliMen.Text <> "" Then DMenAid = GetString_to_ID_off("Select AID From TblDMenProfile Where MName = '" & cboDeliMen.Text & "' LIMIT 1")
             End If
-        End If
+        'End If
         Dim dueDate As String = ""
-        If CrdSaleStd = 1 And chkDueDate.Checked = True Then
-            Try
-                Dim gDate As Date = DateSerial(CInt(ChangeNumber(txtYear.Text)), CInt(ChangeNumber(txtMonth.Text)), CInt(ChangeNumber(txtDay.Text)))
-                dueDate = "'" & gDate.ToString & "',"
-            Catch ex As Exception
-                MsgBox("Wrong Due Date: " & ex.Message)
-                Exit Sub
-            End Try
-        End If
+        'If CrdSaleStd = 1 And chkDueDate.Checked = True Then
+        '    Try
+        '        Dim gDate As Date = DateSerial(CInt(ChangeNumber(txtYear.Text)), CInt(ChangeNumber(txtMonth.Text)), CInt(ChangeNumber(txtDay.Text)))
+        '        dueDate = "'" & gDate.ToString & "',"
+        '    Catch ex As Exception
+        '        MsgBox("Wrong Due Date: " & ex.Message)
+        '        Exit Sub
+        '    End Try
+        'End If
 
         Dim D_Amt As Double = ChangeNumber(txtDiscount.Text)
         Dim Dp_Amt As Double = ChangeNumber(txtDisP.Text)
@@ -208,118 +200,15 @@ Public Class FrmDeliSale
             lblTax.Text = "Tax (" & Tp(get_TaxPer) & ") %"
             lblTax.Visible = True
             txtTax.Visible = True
-            'lblTotal.Location = New Point(14, 153)
-            'txtTotal.Location = New Point(137, 143)
-
-            'lblPrvAmt.Location = New Point(14, 193)
-            'txtPrvAmt.Location = New Point(137, 184)
-
-            'lblAllTotal.Location = New Point(14, 234)
-            'txtAllTotal.Location = New Point(137, 225)
-
-            'lblBankName.Location = New Point(14, 274)
-            'cboBankName.Location = New Point(137, 266)
-
-            'lblCash.Location = New Point(14, 317)
-            'txtCash.Location = New Point(137, 308)
-
-            'lblRemain.Location = New Point(14, 358)
-            'txtRemain.Location = New Point(137, 349)
-
-            'lblTotalRemain.Location = New Point(14, 399)
-            'txtTotalRemain.Location = New Point(137, 390)
-
-            'lblDeli.Location = New Point(14, 441)
-            'cboDeli.Location = New Point(137, 432)
-
-            'lblDeliMen.Location = New Point(14, 484)
-            'cboDeliMen.Location = New Point(137, 475)
-
-            'chkPickDeli.Location = New Point(140, 520)
-
-            'lblDeliCashType.Location = New Point(14, 558)
-            'cboDeliCashType.Location = New Point(137, 549)
-
-            'lblDeliRemark.Location = New Point(14, 602)
-            'txtDeliRemark.Location = New Point(137, 593)
-
-            If is_SaleDueDate Then
-                Me.Height = 766
-                PnlDueDate.Visible = True
-
-                'PnlDueDate.Location = New Point(17, 655)
-                'chkPrint.Location = New Point(150, 714)
-                'btnCash.Location = New Point(218, 704)
-
-                'chkPrvAmt.Location = New Point(20, 712)
-            Else
-                Me.Height = 722
-                PnlDueDate.Visible = False
-
-                'chkPrint.Location = New Point(150, 669)
-                'btnCash.Location = New Point(218, 659)
-
-                'chkPrvAmt.Location = New Point(20, 662)
-            End If
         Else
             lblTax.Visible = False
             txtTax.Visible = False
 
-            'lblTotal.Location = New Point(14, 110)
-            'txtTotal.Location = New Point(137, 100)
-
-            'lblPrvAmt.Location = New Point(14, 153)
-            'txtPrvAmt.Location = New Point(137, 143)
-
-            'lblAllTotal.Location = New Point(14, 193)
-            'txtAllTotal.Location = New Point(137, 184)
-
-            'lblBankName.Location = New Point(14, 234)
-            'cboBankName.Location = New Point(137, 225)
-
-            'lblCash.Location = New Point(14, 274)
-            'txtCash.Location = New Point(137, 266)
-
-            'lblRemain.Location = New Point(14, 317)
-            'txtRemain.Location = New Point(137, 308)
-
-            'lblTotalRemain.Location = New Point(14, 358)
-            'txtTotalRemain.Location = New Point(137, 394)
-
-            'lblDeli.Location = New Point(14, 399)
-            'cboDeli.Location = New Point(137, 390)
-
-            'lblDeliMen.Location = New Point(14, 441)
-            'cboDeliMen.Location = New Point(137, 432)
-
-            'chkPickDeli.Location = New Point(140, 477)
-
-            'lblDeliCashType.Location = New Point(14, 473)
-            'cboDeliCashType.Location = New Point(137, 509)
-
-            'lblDeliRemark.Location = New Point(14, 515)
-            'txtDeliRemark.Location = New Point(137, 551)
-            'ဒီနေရာ
-            If is_SaleDueDate Then
-                Me.Height = 722
-                PnlDueDate.Visible = True
-                'PnlDueDate.Location = New Point(17, 615)
-                'chkPrint.Location = New Point(150, 671)
-                'btnCash.Location = New Point(218, 661)
-
-                'chkPrvAmt.Location = New Point(20, 664)
-            Else
-                Me.Height = 684
-                PnlDueDate.Visible = False
-
-                'chkPrint.Location = New Point(150, 628)
-                'btnCash.Location = New Point(218, 618)
-                'chkPrvAmt.Location = New Point(20, 621)
-            End If
         End If
     End Sub
     Private Sub FrmSaleCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
         LoadDesign()
+        LoadDeli()
         cboBankName.Text = "CASH"
         chkPickDeli.Checked = False
         chkPickDeli.Enabled = False
@@ -343,16 +232,12 @@ Public Class FrmDeliSale
 
         cboDeli.SelectedIndex = 0
         cboDeliMen.DataSource = Nothing
-        cboDeliCashType.SelectedIndex = 0
+        'cboDeliCashType.SelectedIndex = 0
         txtDeliRemark.Text = ""
 
         cboBankName.DataSource = CashAccount_Table
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
-
-        txtYear.Text = Today.Year
-        txtMonth.Text = Today.Month
-        txtDay.Text = Today.Day
         If Intr_Condi = True Then
             CashLabelStd()
         Else
@@ -448,7 +333,7 @@ Public Class FrmDeliSale
         txtTotalRemain.Text = Tp(AllTotal - Cash)
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnCash.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button1.Click
         If cboBankName.Text = "" Then
             MsgBox("Select CASH / BANK!")
             Exit Sub
@@ -464,17 +349,13 @@ Public Class FrmDeliSale
             SaveToPurchase(True) ', "CASH")
         End If
     End Sub
-
-    Private Sub Label6_Click(sender As Object, e As EventArgs)
-        Me.Close()
-    End Sub
-
-    Private Sub PicrEDate_Click(sender As Object, e As EventArgs)
-        If chkPrint.Checked Then
-            chkPrint.Checked = False
-        Else
-            chkPrint.Checked = True
-        End If
+    Private Sub LoadDeli()
+        Dim bTable As DataTable = Get_DeliOff()
+        Dim R As DataRow = bTable.NewRow
+        R("DName") = ""
+        bTable.Rows.InsertAt(R, 0)
+        cboDeli.DataSource = bTable
+        cboDeli.DisplayMember = "DName"
     End Sub
 
     Private Sub txtDiscount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDiscount.KeyDown
@@ -504,13 +385,13 @@ Public Class FrmDeliSale
             cboDeliMen.DisplayMember = "MName"
 
             txtDeliRemark.Enabled = True
-            cboDeliCashType.Enabled = True
+            'cboDeliCashType.Enabled = True
         Else
             txtDeliRemark.Enabled = False
             txtDeliRemark.Text = ""
 
-            cboDeliCashType.SelectedIndex = 0
-            cboDeliCashType.Enabled = False
+            'cboDeliCashType.SelectedIndex = 0
+            'cboDeliCashType.Enabled = False
             cboDeliMen.DataSource = Nothing
         End If
     End Sub
@@ -527,19 +408,33 @@ Public Class FrmDeliSale
         FrmDeli.ShowDialog()
     End Sub
 
-    Private Sub cboDeliCashType_DropDownClosed(sender As Object, e As EventArgs) Handles cboDeliCashType.DropDownClosed
-        If cboDeliCashType.Text <> "" Then
-            txtPrvAmt.Text = "0"
-            txtCash.Enabled = False
-            txtCash.Text = "0"
-        Else
-            txtCash.Enabled = True
-            txtPrvAmt.Text = txtPrvAmtOrg.Text
-        End If
-        Calculate()
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
+
+    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+        FrmDeli.ShowDialog()
+        LoadDeli()
     End Sub
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        Me.Close()
+        FrmDeli.ShowDialog()
+        LoadDeli()
     End Sub
+
+
+
+    'Private Sub cboDeliCashType_DropDownClosed(sender As Object, e As EventArgs)
+    '    If cboDeliCashType.Text <> "" Then
+    '        txtPrvAmt.Text = "0"
+    '        txtCash.Enabled = False
+    '        txtCash.Text = "0"
+    '    Else
+    '        txtCash.Enabled = True
+    '        txtPrvAmt.Text = txtPrvAmtOrg.Text
+    '    End If
+    '    Calculate()
+    'End Sub
+
+
 End Class

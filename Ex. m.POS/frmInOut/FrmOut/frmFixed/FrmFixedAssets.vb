@@ -26,28 +26,6 @@ Public Class FrmFixedAssets
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-
-
-    'chkOpening.Visible = True
-    'chkOpening.Checked = False
-
-    'If isAppInRealWorkflow = False Then
-    'chkOpening.Visible = True
-    '    chkOpening.Checked = True
-    'Else
-    '    chkOpening.Visible = False
-    '    chkOpening.Checked = False
-    'End If
-
-    'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
-    'Dim R As DataRow = bTable.NewRow
-    'R("Account") = ""
-    'bTable.Rows.InsertAt(R, 0)
-    'cboCashBank.DataSource = bTable
-    'cboCashBank.DisplayMember = "Account"
-    'CashAccount_Table = sp_getCashAccountCashBankAmount()
-
-    'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
         OAID = 0
@@ -193,17 +171,7 @@ Public Class FrmFixedAssets
     'End Sub
     Private Sub loadToday()
         Try
-            'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID,SY_AID_Fixed,isOpening From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-            '    "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'OutFxAsst'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-
             Dim LDate = LoginDate.ToString("yyyy-MM-dd")
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/UCFix/loadToday/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LDate)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
@@ -266,14 +234,6 @@ Public Class FrmFixedAssets
         DoAction()
     End Sub
 
-    'Dim isNotOpening As Boolean = True
-    'If chkOpening.Checked = True Then
-    '    isNotOpening = False
-    'End If
-
-    'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
-    '    isNotOpening = False
-    'End If
     Private Sub DoAction()
         If txtCashAccount.Text = "" Then
             MsgBox("invalid your cash account!")

@@ -128,6 +128,9 @@ Public Class FrmSplesh
         GetConfig()
     End Sub
     Private Sub Upd_PhNoGet(ByVal rKey As String)
+        '     INSERT INTO @RtnTable (CName, gData, d1, d2, d3, d4, d5) --0
+        'Select Case Top(1) ti.RegPhNo,ti.RegPhNo2,ti.HostApi,ti.ShName,ti.eMail,ti.AnncByShop,ti.ProSfType
+        RegisterShopName = ""
         Try
             Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getLoginCtrlData_Pro2026/" & RegKey 'Android မှာ ပြင်ရန်
             Dim dt As DataTable = Api_DtTable(Qry_Login)
@@ -137,7 +140,7 @@ Public Class FrmSplesh
                         If i = 0 Then
                             RegPhNo = .Rows(0).Item("CName").ToString()
                             RegPhNo2 = .Rows(0).Item("gData").ToString()
-                            'HostApi = .Rows(0).Item("d1").ToString()
+                            RegisterShopName = .Rows(0).Item("d2").ToString()
                             RegMail = .Rows(0).Item("d3").ToString
                         End If
                         If i = 1 Then

@@ -68,7 +68,6 @@ Partial Class FrmAddAccount
         Me.cboCashBank.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboCashBank.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboCashBank.BackColor = System.Drawing.Color.White
-        Me.cboCashBank.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboCashBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True

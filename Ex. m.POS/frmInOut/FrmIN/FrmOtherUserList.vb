@@ -28,7 +28,8 @@ Public Class FrmOtherUserList
             Next
         End If
     End Sub
-
+    'စာရင်းဖွင့်ထည့်ရတာဖြစ်တဲ့အတွက် ဘယ်က profile လဲဆိုတာ မသိတော့ဘူး
+    'Opening က isFixed = 10 ထည်
     Private Sub txtSCName_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtSCName.TextChanged
         If cboSearchType.Text <> "" Then
             If txtSCName.Text <> "" Then
@@ -39,9 +40,9 @@ Public Class FrmOtherUserList
                     Case "ဖုန်းနံပါတ်"
                         fit = "PhNo"
                 End Select
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  and isFixed = '" & isFixed & "' order by CName")
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  and (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
             Else
-                LoadCustomer(" Where  isFixed = '" & isFixed & "' order by CName")
+                LoadCustomer(" Where  (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
             End If
         End If
     End Sub
@@ -188,7 +189,7 @@ Public Class FrmOtherUserList
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadCustomer(" Where  isFixed = '" & isFixed & "' order by CName")
+        LoadCustomer(" Where  (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -211,20 +212,10 @@ Public Class FrmOtherUserList
         Try
             With FrmOtherUserAdd
                 Dim CName_ As String = ""
-                'Dim ds As New DataSet
-                'Dim da As SqlDataAdapter
-                'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address From TblOProfile As S Where CName = N'" &
-                '                        DGV_AllList.CurrentRow.Cells(0).Value & "' and isFixed = '" & isFixed & "'", conn)
-                'da.Fill(ds, "E")
-
-                'Dim dt As DataTable
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/Edit_Profile/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & isFixed)
-
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
-                jsonObject("CName") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
+                jsonObject("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
                 jsonObject("isFixed") = isFixed.ToString
-
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
                 Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Profile_2", jsonToSend)
@@ -234,29 +225,15 @@ Public Class FrmOtherUserList
                     MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                     Exit Sub
                 End If
-
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .txtName.Enabled = False
                     CName_ = dt.Rows(0).Item("CName").ToString
                     .txtName.Text = dt.Rows(0).Item("CName").ToString
                     .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
                     .txtAddress.Text = dt.Rows(0).Item("Address").ToString
                     .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
-
-                    Dim OpnAmt As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt").ToString)
-                    If OpnAmt > 0 Then
-                        .txtYaAmt.Text = 0
-                        .txtPayAmt.Text = Tp(OpnAmt)
-                    Else
-                        .txtYaAmt.Text = Tp((-1) * OpnAmt)
-                        .txtPayAmt.Text = 0
-                    End If
-                    '********
-                    ',PayAmt,YaAmt
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
-                    LoadCustomer(" Where  isFixed = '" & isFixed & "' order by CName")
-                    .txtName.Enabled = True
+                    LoadCustomer(" Where  (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
                     Exit Sub
                 End If
             End With
@@ -283,6 +260,7 @@ Public Class FrmOtherUserList
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                         SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
+                        DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
@@ -291,20 +269,6 @@ Public Class FrmOtherUserList
 
         End Try
     End Sub
-    '    Dim Q As String = "(Select Sum((InAmt  + InAmt_b) - (OutAmt + OutAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
-    '    Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-    '    Dim Amt As Double = GetString_to_Double(qry)
-    '    If Amt = 0 Then
-    '        If CreateTBL("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-    '            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
-    '            CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-    '            MsgBox("Complete!")
-    '        End If
-    '    Else
-    '        MsgBox("ငွေလက်ကျန် (" & Amt & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-    '    End If
-
-
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub

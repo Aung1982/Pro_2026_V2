@@ -29,7 +29,6 @@ Public Class FrmFixedOpening
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
-
         OAID = 0
         OName = ""
         txtOName.Text = ""
@@ -322,9 +321,7 @@ Public Class FrmFixedOpening
         End If
     End Sub
     Private Sub CalculateB()
-        'Dim Q As String = "(Select Sum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
-        'Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
-        'Dim Amt As Double = GetString_to_Double(qry)
+
         Dim Amt As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey

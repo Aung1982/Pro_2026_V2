@@ -1,7 +1,7 @@
 ﻿Imports System.Data.SQLite
 
 Public Class FrmSelectSalePerson
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         If cboStaff.Text <> "" Then
             Dim chk_Stock As String = GetID_to_String_off("SELECT Staff FROM TblStaff WHERE Staff = '" & cboStaff.Text & "' LIMIT 1")
             If (chk_Stock = "") Then
@@ -30,5 +30,9 @@ Public Class FrmSelectSalePerson
         dt.Rows.InsertAt(R, 0)
         cboStaff.DataSource = dt
         cboStaff.DisplayMember = "Staff"
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
     End Sub
 End Class

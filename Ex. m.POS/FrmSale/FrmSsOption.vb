@@ -8,7 +8,7 @@ Public Class FrmSsOption
     Dim UC_Sale As UCSale = New UCSale
     Private Sub btnPrint_Click(sender As Object, e As EventArgs) Handles btnPrint.Click
         Me.Close()
-        FrmSelectVrSetup.ShowDialog()
+        FrmSalePrinterSetting.ShowDialog()
     End Sub
     Private Sub Form1_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
         If e.KeyCode = Keys.Escape Then
@@ -192,8 +192,7 @@ Public Class FrmSsOption
             Exit Sub
         End If
         With Frm_Sale_In_Used_Dmg
-            .lblText.Text = "အသုံးစာရင်းသွင်းရန်"
-            .Text = "အသုံးစာရင်းသွင်းရန်"
+            .Text = "ဆိုင်သုံးစာရင်းသွင်းရန်"
             Me.Close()
             .ShowDialog()
         End With
@@ -211,18 +210,7 @@ Public Class FrmSsOption
             'def = 44
             btnDeli.Enabled = False
         End If
-        'btnCrdSale.Location = New Point(1, 220 - def)
-        'btnDraft.Location = New Point(1, 264 - def)
-        'btnOrder.Location = New Point(1, 308 - def)
-        'btnDiscount.Location = New Point(1, 352 - def)
-        'btnBank.Location = New Point(1, 396 - def)
-        'btnFind.Location = New Point(1, 440 - def)
-        'btnTras.Location = New Point(1, 484 - def)
-        'btnUsed.Location = New Point(1, 528 - def)
-        'btnDmg.Location = New Point(1, 572 - def)
-        'btnConv.Location = New Point(1, 616 - def)
-        'btnPrint.Location = New Point(1, 660 - def)
-        'btnClose.Location = New Point(1, 704 - def)
+
 
     End Sub
 
@@ -233,8 +221,7 @@ Public Class FrmSsOption
         End If
 
         With Frm_Sale_In_Used_Dmg
-            .lblText.Text = "အပျက်စာရင်းသွင်းရန်"
-            .Text = "အပျက်စာရင်းသွင်းရန်"
+            .Text = "အပျက်အစီးစာရင်းသွင်းရန်"
             Me.Close()
             .ShowDialog()
         End With
@@ -302,12 +289,7 @@ Public Class FrmSsOption
                 'Dim Get_PPrice() As String
                 Dim gPPrice As String = "0"
                 If .Item("BCode").ToString <> "" Then
-
-                    '                gPPrice = GetString_to_Double("SELECT CASE  WHEN SUM(Qty) = 0 THEN 0  ELSE SUM(Price * Qty) / SUM(Qty)  END AS AvgPricen  FROM (" &
-                    '"SELECT TOP 50 Qty,Price  FROM TblPurchase WHERE rKey = '" & RegKey & "' AND Store = N'" & .Item("Store").ToString & "' AND Price > 0 AND Barcode = N'" &
-                    '.Item("BCode").ToString & "' ORDER BY AID DESC) AS Sub")
-                    gPPrice = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Sale/GetP_Price_For_Conversion/" & DbName & "/" & .Item("BCode").ToString & "/" & .Item("Store").ToString & "/" & RegKey)
-
+                    gPPrice = 0
                     Dim jsonObject As New JObject()
                     jsonObject("rKey") = RegKey
                     jsonObject("BCode") = .Item("BCode").ToString
@@ -319,25 +301,6 @@ Public Class FrmSsOption
                         gPPrice = ChangeNumber(api.val_1)
                     End If
                 End If
-
-                'If Intr_Condi = True  Then
-                '    asdasd
-                '    Get_PPrice = UC_Sale.GetPPrice_Exp(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, .Item("ExpDate").ToString)
-                'Else
-                '    Get_PPrice = UC_Sale.GetPPrice_offExp(.Item("BCode").ToString, .Item("pQty"), .Item("Store").ToString, .Item("ExpDate").ToString)
-                'End If
-                'Else
-                '    ReDim Get_PPrice(2)
-                '    Get_PPrice(0) = "0"
-                '    Get_PPrice(1) = ""
-
-                'Dim gPPrice As Double = ChangeNumber(Get_PPrice(0))
-                'If ChangeNumber(Get_PPrice(0)) = 0 And .Item("BCode").ToString <> "" Then
-                '    gPPrice = "(Select Top(1) Case When Price > 0 Then Price else FPrice * " &
-                '            Currency_Rate & " END  From TblPurchase Where  Barcode = N'" &
-                '            .Item("BCode").ToString & "' and rKey = '" & RegKey & "' Order By AID DESC)"
-                'End If
-                'End Find
                 FrmConversionItem.DGVStock.Rows(i).Cells(7).Value = gPPrice ' ဝယ်ဈေး
                 FrmConversionItem.DGVStock.Rows(i).Cells(8).Value = ChangeNumber(.Item("pQty").ToString) * gPPrice
 
@@ -356,15 +319,6 @@ Public Class FrmSsOption
         FrmConversionItem.txtAmt.Text = Tp(SAmt)
         FrmConversionItem.ShowDialog()
         Me.Close()
-        'off_m = off_m & "INSERT INTO TblSSaveDraft (IDate,VrNo,StockName,dQty,BCode,Catg,Discount,Price,Store,SaleType,UName,Services,Time,CID,CrStd,Total,DpyPrice,CName,"
-        '        off_m = off_m & "duPriceName,uFormula,pQty,oPrice,sUName,sQty,SaveSuName,SaveSuQtyFList,SaveSuQty,ExpDate,ChkCgPrice,rKey,OdType,SubCatg,BrdnName) values ('"
-        '        off_m = off_m & LoginDate & "',N'" & VID & "',N'" & .Item("StockName").ToString & "',N'" & .Item("dQty") & "',N'" & .Item("BCode").ToString & "',N'"
-        '        off_m = off_m & .Item("Catg") & "','" & .Item("Discount") & "','" & .Item("DpyPrice") & "',N'" & .Item("Store").ToString & "',N'" & .Item("SaleType").ToString & "',N'"
-        '        off_m = off_m & .Item("pUName").ToString & "',N'" & .Item("Services").ToString & "','" & CStr(TimeOfDay()) & "','" & CID_ & "','" & .Item("CrStd") & "','"
-        '        off_m = off_m & .Item("Total") & "','" & .Item("DpyPrice") & "',N'" & CName & "',N'" & .Item("duPriceName") & "',N'" & .Item("uFormula") & "','" & .Item("pQty") & "','" & .Item("oPrice") & "',N'"
-        '        off_m = off_m & .Item("sUName") & "','" & .Item("sQty") & "',N'" & .Item("SaveSuName") & "',N'" & .Item("SaveSuQtyFList") &
-        '            "',N'" & .Item("SaveSuQty") & "','" & .Item("ExpDate") & "','" & .Item("ChkCgPrice") &
-        '            "','" & RegKey & "','" & Odr & "',N'" & .Item("SubCatg") & "',N'" & .Item("BrdnName") & "');"
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles btnDeli.Click
@@ -391,7 +345,6 @@ Public Class FrmSsOption
 
     Private Sub Button2_Click_1(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
-        FrmAddServiceItem.btnStore.Enabled = True
         FrmAddServiceItem.DraftNo = ""
         FrmAddServiceItem.txtCName.Text = ""
         FrmAddServiceItem.CAID = 0
@@ -401,7 +354,7 @@ Public Class FrmSsOption
         FrmAddServiceItem.ShowDialog()
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 End Class

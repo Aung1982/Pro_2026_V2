@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmAddDeli
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class FrmAddDeli
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmAddDeli))
         Me.Button4 = New System.Windows.Forms.Button()
@@ -34,8 +34,6 @@ Partial Class FrmAddDeli
         Me.Label15 = New System.Windows.Forms.Label()
         Me.txtOrgName = New System.Windows.Forms.TextBox()
         Me.AID = New System.Windows.Forms.TextBox()
-        Me.txtYaAmt = New System.Windows.Forms.TextBox()
-        Me.Label16 = New System.Windows.Forms.Label()
         Me.SuspendLayout()
         '
         'Button4
@@ -161,36 +159,12 @@ Partial Class FrmAddDeli
         Me.AID.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.AID.Visible = False
         '
-        'txtYaAmt
-        '
-        Me.txtYaAmt.BackColor = System.Drawing.Color.White
-        Me.txtYaAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtYaAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtYaAmt.Location = New System.Drawing.Point(533, 270)
-        Me.txtYaAmt.Name = "txtYaAmt"
-        Me.txtYaAmt.Size = New System.Drawing.Size(230, 33)
-        Me.txtYaAmt.TabIndex = 53
-        Me.txtYaAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.txtYaAmt.Visible = False
-        '
-        'Label16
-        '
-        Me.Label16.AutoSize = True
-        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label16.Location = New System.Drawing.Point(403, 272)
-        Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(100, 26)
-        Me.Label16.TabIndex = 54
-        Me.Label16.Text = "ယခင်ရရန်ကျန်"
-        Me.Label16.Visible = False
-        '
         'FrmAddDeli
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(328, 233)
+        Me.ClientSize = New System.Drawing.Size(333, 235)
         Me.Controls.Add(Me.txtTown)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Label2)
@@ -200,9 +174,7 @@ Partial Class FrmAddDeli
         Me.Controls.Add(Me.AID)
         Me.Controls.Add(Me.txtAddress)
         Me.Controls.Add(Me.Label10)
-        Me.Controls.Add(Me.txtYaAmt)
         Me.Controls.Add(Me.Label14)
-        Me.Controls.Add(Me.Label16)
         Me.Controls.Add(Me.Label15)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -230,6 +202,4 @@ Partial Class FrmAddDeli
     Friend WithEvents Label15 As Label
     Friend WithEvents txtOrgName As TextBox
     Friend WithEvents AID As TextBox
-    Friend WithEvents txtYaAmt As TextBox
-    Friend WithEvents Label16 As Label
 End Class

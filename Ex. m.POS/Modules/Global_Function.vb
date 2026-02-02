@@ -24,6 +24,7 @@ Module Global_Function
     Public RegPhNo2 As String
     Public RegAcNo As String
     Public RegMail As String
+    Public RegisterShopName As String = ""
 
     Public Banner_Img As String
     Public Banner_Link As String

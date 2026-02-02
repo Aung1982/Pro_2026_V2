@@ -1,36 +1,11 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Data.SQLite
 Imports System.IO
+Imports System.Reflection.Emit
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerList
 
-    Private Sub LoadCustomer(ByVal v1 As String)
-        DGV_AllList.Rows.Clear()
-        Dim dt As DataTable
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select  AID,CName,PhNo,Address,Town,Division From TblCProfile " & v1, con_off)
-            da.Fill(ds, "A")
-        dt = ds.Tables("A")
-        If ds.Tables("A").Rows().Count > 0 Then
-            For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
-                DGV_AllList.Rows.Add()
-                With ds.Tables("A").Rows(j)
-                    DGV_AllList.Rows(j).Cells(0).Value = .Item("CName").ToString
-                    DGV_AllList.Rows(j).Cells(1).Value = .Item("PhNo").ToString
-                    DGV_AllList.Rows(j).Cells(2).Value = .Item("Address").ToString
-                    DGV_AllList.Rows(j).Cells(3).Value = .Item("AID")
-                    DGV_AllList.Rows(j).Cells(4).Value = .Item("Town").ToString
-                    DGV_AllList.Rows(j).Cells(5).Value = .Item("Division").ToString
-                    DGV_AllList.Rows(j).Height = 30
-                    DGV_AllList.Rows(j).DefaultCellStyle.Font = Ft11
-
-                End With
-            Next
-        End If
-    End Sub
     Private Sub LoadTextFiles()
         Dim fl As String = Application.StartupPath & "\Division.txt"
         If System.IO.File.Exists(fl) Then
@@ -60,9 +35,9 @@ Public Class FrmCustomerList
     'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
     Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
         Try
-            Dim n_ As String = DGV_AllList.CurrentRow.Cells(0).Value
+            Dim n_ As String = DGV_AllList.CurrentRow.Cells(1).Value
             txtSCName.Focus()
-            Dim cAID As String = DGV_AllList.CurrentRow.Cells(3).Value.ToString
+            Dim cAID As String = DGV_AllList.CurrentRow.Cells(4).Value.ToString
             If cAID <> "" Then
                 UCSale.CustName = n_ ' txtSCName.Text
                 UCSale.CustID = cAID
@@ -77,9 +52,9 @@ Public Class FrmCustomerList
         Select Case e.KeyData
             Case Keys.Enter
                 Try
-                    Dim n_ As String = DGV_AllList.CurrentRow.Cells(0).Value
+                    Dim n_ As String = DGV_AllList.CurrentRow.Cells(1).Value
                     txtSCName.Focus()
-                    Dim cAID As String = DGV_AllList.CurrentRow.Cells(3).Value.ToString
+                    Dim cAID As String = DGV_AllList.CurrentRow.Cells(4).Value.ToString
                     If cAID <> "" Then
                         UCSale.CustName = n_ ' txtSCName.Text
                         UCSale.CustID = cAID
@@ -112,23 +87,20 @@ Public Class FrmCustomerList
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-
-            .GridColor = Color.FromArgb(51, 51, 51)
-            .DefaultCellStyle.BackColor = Color.FromArgb(243, 243, 243) ' Color.White ' Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 51)
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
         End With
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -157,17 +129,9 @@ Public Class FrmCustomerList
         Try
             With FrmAddCustomer
                 Dim CName_ As String = ""
-                'Dim ds As New DataSet
-                'Dim da As SqlDataAdapter
-                'da = New SqlDataAdapter("Select Top(1) AID,CName,PhNo,Address,Town,limitAmt,Remark,OAmt,Division" &
-                '                        " From TblCProfile As S Where CName = N'" &
-                '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
-                'da.Fill(ds, "E")
-                'Dim dt As DataTable
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Edit_Profile_Customer/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & RegKey)
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
-                jsonObject("Cname") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
+                jsonObject("AID") = DGV_AllList.CurrentRow.Cells(4).Value.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
                 Dim api As ApiResult = PostJsonToApi_DT("Sale/Edit_Profile_Customer_2", jsonToSend)
@@ -179,7 +143,6 @@ Public Class FrmCustomerList
                 End If
 
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .txtName.Enabled = False
                     CName_ = dt.Rows(0).Item("CName").ToString
                     .txtName.Text = dt.Rows(0).Item("CName").ToString
                     .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -188,22 +151,10 @@ Public Class FrmCustomerList
                     .cboTown.Text = dt.Rows(0).Item("Town").ToString
                     .cboDivision.Text = dt.Rows(0).Item("Division").ToString
                     Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
-
-                    If Amt_ > 0 Then
-                        .txtPayAmt.Text = 0
-                        .txtYaAmt.Text = Amt_
-                    Else
-                        .txtPayAmt.Text = (-1) * Amt_
-                        .txtYaAmt.Text = 0
-                    End If
-
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
-                    '.txt.Text = ds.Tables("E").Rows(0).Item("limitAmt")
-                    .isOpening = False
                     .ShowDialog()
-                    LoadCustomer("") '" Where UPPER(CName) like UPPER('%" & CName_ & "%')  order by CName")
-                    .txtName.Enabled = True
+                    LoadCustomer("")
                     Exit Sub
                 End If
             End With
@@ -221,14 +172,14 @@ Public Class FrmCustomerList
             Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim jsonObjectnew As New JObject()
-                jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
+                jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(4).Value.ToString
                 jsonObjectnew("RegKey") = RegKey
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
-                        CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
+                        CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(4).Value & "';")
+                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(4).Value & "'«")
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
@@ -236,30 +187,8 @@ Public Class FrmCustomerList
         Catch ex As Exception
 
         End Try
-
     End Sub
 
-    '                    MsgBox(responseDictnew("message").ToString)
-    '                    Dim QQ As String = "(((Select  Sum(((D.Price - Discount) * D.Qty) - (RQty * (Price  - Discount))) As Amt" &
-    '                    " from TblSale As D where D.CID = S.AID and rKey = '" + RegKey + "' Group By D.CID) + S.OAmt) "
-    '                    QQ = QQ + " - (Select Sum(InAmt  + DisAmt) from TblBalance As D1 where D1.CAID = S.AID and rKey = '" +
-    'RegKey + "' Group By D1.CAID)) As Balance"
-    '                    Dim qry As String = "Select " + QQ + " from TblCProfile As S Where rKey = '" & RegKey
-    '                    qry = qry & "' and AID = N'" & DGV_AllList.CurrentRow.Cells(3).Value & "'"
-
-    '                    Dim Amt_() As Double = GetString_to_Double2Val(qry)
-    '                    If Amt_(0) = 0 And Amt_(1) = 0 Then
-    '                        If CreateTBL("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';") Then
-    '                            DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
-
-    '                            CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-    '                            MsgBox("Complete!")
-    '                        End If
-    '                    Else
-    '                        MsgBox("ငွေလက်ကျန် (" & Amt_(0) & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-    '                    End If
-
-    'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()
     End Sub
@@ -290,27 +219,92 @@ Public Class FrmCustomerList
             'MsgBox("Invalid Edit!")
         End Try
     End Sub
-    Private Sub Label1_Click(sender As Object, e As EventArgs)
-        Me.Close()
-    End Sub
-
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        Me.Close()
-    End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        With FrmAddCustomer
-            .isOpening = False
-            .txtPayAmt.Text = "0"
-            .txtYaAmt.Text = "0"
-            .Label16.Visible = False
-            .txtPayAmt.Visible = False
-            .Label7.Visible = False
-            .txtYaAmt.Visible = False
-            .ShowDialog()
-        End With
-
+        FrmAddCustomer.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select CName From TblCProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
+    End Sub
+
+    Private Sub Dgv_Refund_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellContentClick
+        Try
+            Dim senderGrid = DirectCast(sender, DataGridView)
+            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewCheckBoxColumn AndAlso
+            e.RowIndex >= 0 Then
+                Dim CAid As Integer = DGV_AllList.CurrentRow.Cells(5).Value
+                If e.ColumnIndex = 8 Then
+                    GetCredit(CAid)
+                End If
+                If e.ColumnIndex = 7 Then
+                    GetPoint(CAid)
+                End If
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+    End Sub
+    Private Sub GetCredit(ByVal id As Integer)
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("CAID") = id.ToString()
+        jsonObject("MeText") = Me.Text
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/cboName_TextChanged_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            DGV_AllList.CurrentRow.Cells(8).Value = dt.Rows(0).Item("Amt").ToString
+        End If
+    End Sub
+    Private Sub GetPoint(ByVal id As Integer)
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("CAID") = id
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/GetCustPoint", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            DGV_AllList.CurrentRow.Cells(7).Value = dt.Rows(0).Item("PointAmt").ToString
+        End If
+    End Sub
+    Private Sub LoadCustomer(ByVal v1 As String)
+        DGV_AllList.Rows.Clear()
+        Dim dt As DataTable
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select  AID,CName,PhNo,Address,Town,Division From TblCProfile " & v1, con_off)
+        da.Fill(ds, "A")
+        dt = ds.Tables("A")
+        If ds.Tables("A").Rows().Count > 0 Then
+            For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
+                DGV_AllList.Rows.Add()
+                With ds.Tables("A").Rows(j)
+                    DGV_AllList.Rows(j).Cells(0).Value = j + 1
+                    DGV_AllList.Rows(j).Cells(1).Value = .Item("CName").ToString
+                    DGV_AllList.Rows(j).Cells(2).Value = .Item("PhNo").ToString
+                    DGV_AllList.Rows(j).Cells(3).Value = .Item("Address").ToString
+                    DGV_AllList.Rows(j).Cells(4).Value = .Item("AID")
+                    DGV_AllList.Rows(j).Cells(5).Value = .Item("Town").ToString
+                    DGV_AllList.Rows(j).Cells(6).Value = .Item("Division").ToString
+                    DGV_AllList.Rows(j).Cells(7).Value = "Click"
+                    DGV_AllList.Rows(j).Cells(8).Value = "Click"
+                    DGV_AllList.Rows(j).Height = 30
+                    DGV_AllList.Rows(j).DefaultCellStyle.Font = Ft11
+
+                End With
+            Next
+        End If
     End Sub
 End Class

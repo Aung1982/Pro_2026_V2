@@ -4,14 +4,11 @@
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
             .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-
             .GridColor = Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black

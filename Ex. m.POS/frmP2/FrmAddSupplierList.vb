@@ -142,17 +142,9 @@ Public Class FrmAddSupplierList
         Try
             With frmSupplierSub
                 Dim CName_ As String = ""
-                'Dim ds As New DataSet
-                'Dim da As SqlDataAdapter
-                'da = New SqlDataAdapter("Select Top(1) AID,SName,PhNo,Address,Town,limitAmt,Remark,OAmt,FAmt,isConsign,Division From TblSProfile As S Where CName = N'" &
-                '                        DGV_AllList.CurrentRow.Cells(0).Value & "'", conn)
-                'da.Fill(ds, "E")
-                'Dim dt As DataTable
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/Edit_Profile_Supplier/" & DbName & "/" & DGV_AllList.CurrentRow.Cells(0).Value.ToString.Replace("/", "^") & "/" & RegKey)
-
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
-                jsonObject("CName") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
+                jsonObject("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
                 Dim api As ApiResult = PostJsonToApi_DT("Purchase/Edit_Profile_Supplier_2", jsonToSend)
@@ -164,7 +156,6 @@ Public Class FrmAddSupplierList
                 End If
 
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .txtName.Enabled = False
                     frmSupplierSub.ChkConsig.Enabled = False
                     CName_ = dt.Rows(0).Item("SName").ToString
                     .txtName.Text = dt.Rows(0).Item("SName").ToString
@@ -178,30 +169,26 @@ Public Class FrmAddSupplierList
                     Else
                         frmSupplierSub.ChkConsig.Checked = True
                     End If
-
-                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
-                    If Amt_ > 0 Then
-                        .txtOYaAmt.Text = 0
-                        .txtOAmt.Text = Amt_
-                    Else
-                        .txtOYaAmt.Text = (-1) * Amt_
-                        .txtOAmt.Text = 0
-                    End If
-
-                    Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
-                    If Amt_f > 0 Then
-                        .txtOYaAmtF.Text = 0
-                        .txtOAmtF.Text = Amt_f
-                    Else
-                        .txtOYaAmtF.Text = (-1) * Amt_f
-                        .txtOAmtF.Text = 0
-                    End If
+                    'Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+                    'If Amt_ > 0 Then
+                    '    .txtOYaAmt.Text = 0
+                    '    .txtOAmt.Text = Amt_
+                    'Else
+                    '    .txtOYaAmt.Text = (-1) * Amt_
+                    '    .txtOAmt.Text = 0
+                    'End If
+                    'Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
+                    'If Amt_f > 0 Then
+                    '    .txtOYaAmtF.Text = 0
+                    '    .txtOAmtF.Text = Amt_f
+                    'Else
+                    '    .txtOYaAmtF.Text = (-1) * Amt_f
+                    '    .txtOAmtF.Text = 0
+                    'End If
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
-
                     .ShowDialog()
                     LoadCustomer("")
-                    .txtName.Enabled = True
                     Exit Sub
                 End If
             End With
@@ -289,12 +276,6 @@ Public Class FrmAddSupplierList
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        frmSupplierSub.txtOYaAmt.Enabled = False
-        frmSupplierSub.txtOYaAmtF.Enabled = False
-
-        frmSupplierSub.txtOAmt.Enabled = False
-        frmSupplierSub.txtOAmtF.Enabled = False
-
         frmSupplierSub.ChkConsig.Enabled = True
         frmSupplierSub.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")

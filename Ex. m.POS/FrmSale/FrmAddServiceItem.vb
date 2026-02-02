@@ -1,4 +1,5 @@
-﻿Imports System.Reflection
+﻿Imports System.Data.SQLite
+Imports System.Reflection
 Imports System.Security.Cryptography
 Imports System.Windows.Input
 Imports Newtonsoft.Json.Linq
@@ -7,7 +8,7 @@ Public Class FrmAddServiceItem
     Public CAID As Integer
     Public CName, CPh, CAddress As String
     Public DraftNo As String
-    Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
+    Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         CAID = 0
         CName = ""
         CPh = ""
@@ -18,26 +19,27 @@ Public Class FrmAddServiceItem
 
         FrmCustomerInList.ShowDialog()
         txtCName.Text = CName
-        txtAddress.Text = CAddress
+        'txtAddress.Text = CAddress
     End Sub
 
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
@@ -51,6 +53,8 @@ Public Class FrmAddServiceItem
         MenuStrip1.Items.Clear()
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
+
+        load_()
     End Sub
 
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
@@ -119,7 +123,7 @@ Public Class FrmAddServiceItem
             Case Keys.Enter
                 txtItem.Text = UnUsedRemove(txtItem.Text)
                 If txtItem.Text = "" Then
-                    MsgBox("အမျိုးအမည် or အကြောင်းအရာ ထည့်ပါ။")
+                    MsgBox("အမည် ထည့်ပါ။")
                     Exit Sub
                 Else
                     txtQty.Focus()
@@ -127,8 +131,31 @@ Public Class FrmAddServiceItem
         End Select
 
     End Sub
-
-    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+    Private Sub txtQty_KeyDown(sender As Object, e As KeyEventArgs) Handles txtQty.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                txtRemark.Focus()
+        End Select
+    End Sub
+    Private Sub txtRemark_KeyDown(sender As Object, e As KeyEventArgs) Handles txtRemark.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                txtItem.Text = UnUsedRemove(txtItem.Text)
+                txtQty.Text = UnUsedRemove(txtQty.Text)
+                txtRemark.Text = UnUsedRemove(txtRemark.Text)
+                If txtItem.Text = "" And txtQty.Text = "" Then
+                    MsgBox("အမည် နှင့်  အရေအတွက်ထည့်ပါ ထည့်ပါ။")
+                    Exit Sub
+                Else
+                    Load_DGV()
+                    txtItem.Text = ""
+                    txtQty.Text = ""
+                    txtRemark.Text = ""
+                    txtItem.Focus()
+                End If
+        End Select
+    End Sub
+    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim rw As Integer = SaleDgv.Rows.Count
         If rw = 0 Then
             MsgBox("စာရင်းသွင်းရန် data မရှိပါ။")
@@ -141,6 +168,7 @@ Public Class FrmAddServiceItem
         SaveDraft()
     End Sub
     Public Sub SaveDraft()
+
         'off_m = off_m + "INSERT INTO TblSSaveDraft (VrNo,StockName,Store,CID,rKey) values (N'";
         '            off_m = off_m + VID + "',N'§Special',N'" + LoginStore + "','" + CID + "','" + rkey + "');";
         Dim orderList As New List(Of Dictionary(Of String, String))()
@@ -149,6 +177,7 @@ Public Class FrmAddServiceItem
             Dim map As New Dictionary(Of String, String)()
             map("txtItem") = SaleDgv.Rows(j).Cells(1).Value.ToString
             map("txtQty") = SaleDgv.Rows(j).Cells(2).Value.ToString
+            map("txtRemark") = SaleDgv.Rows(j).Cells(3).Value.ToString
             orderList.Add(map)
         Next
         jsonObject("VID") = DraftNo
@@ -157,6 +186,8 @@ Public Class FrmAddServiceItem
         jsonObject("LoginUser") = LoginUser
         jsonObject("CID") = CAID.ToString
         jsonObject("CName") = CName
+        jsonObject("Staff") = cboStaffName.Text
+
         jsonObject("address") = JArray.FromObject(orderList)
         Dim jsonToSendnew1 As String = jsonObject.ToString()
         Dim responseDictnew1 As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveDraftServiceItem", jsonToSendnew1)
@@ -170,41 +201,44 @@ Public Class FrmAddServiceItem
                 CPh = ""
                 CAddress = ""
                 txtCName.Text = ""
-                txtAddress.Text = ""
             End If
             MsgBox(responseDictnew1("message").ToString)
             Me.Close()
         End If
     End Sub
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        FrmSelectVrSetup.ShowDialog()
-    End Sub
 
-    Private Sub txtQty_KeyDown(sender As Object, e As KeyEventArgs) Handles txtQty.KeyDown
-        Select Case e.KeyData
-            Case Keys.Enter
-                txtItem.Text = UnUsedRemove(txtItem.Text)
-                txtQty.Text = UnUsedRemove(txtQty.Text)
-                If txtItem.Text = "" Or txtQty.Text = "" Then
-                    MsgBox("အမျိုးအမည် or အကြောင်းအရာ၊ အရေအတွက်ထည့်ပါ ထည့်ပါ။")
-                    Exit Sub
-                Else
-                    Load_DGV()
-                    txtItem.Text = ""
-                    txtQty.Text = ""
-                    txtItem.Focus()
-                End If
-        End Select
-    End Sub
     Private Sub Load_DGV()
         Dim rw As Integer = SaleDgv.Rows.Count
         SaleDgv.Rows.Add()
         SaleDgv.Rows(rw).Cells(0).Value = rw + 1
         SaleDgv.Rows(rw).Cells(1).Value = txtItem.Text
         SaleDgv.Rows(rw).Cells(2).Value = txtQty.Text
-
+        SaleDgv.Rows(rw).Cells(3).Value = txtRemark.Text
     End Sub
 
+    Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
+        FrmSalePerson.ShowDialog()
+        load_()
+    End Sub
+    Private Sub load_()
+        Try
+            Dim qry As String = "Select Staff From TblStaff"
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            Dim R As DataRow = dt.NewRow
+            R("Staff") = ""
+            dt.Rows.InsertAt(R, 0)
+            cboStaffName.DataSource = dt
+            cboStaffName.DisplayMember = "Staff"
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
     Private Sub Print()
         If chkPrint.Checked = True Then
             AddToVrDGV()
@@ -274,7 +308,7 @@ Public Class FrmAddServiceItem
                 Prt_Vr_DGV_2.Rows.Add()
                 Prt_Vr_DGV_2.Rows(j).Cells(0).Value = j + 1
                 Prt_Vr_DGV_2.Rows(0).Cells(1).Value = .Cells(1).Value.ToString
-                Prt_Vr_DGV_2.Rows(0).Cells(2).Value = ""
+                Prt_Vr_DGV_2.Rows(0).Cells(2).Value = .Cells(3).Value.ToString
                 Prt_Vr_DGV_2.Rows(0).Cells(3).Value = ""
                 Prt_Vr_DGV_2.Rows(0).Cells(4).Value = .Cells(2).Value.ToString
                 Prt_Vr_DGV_2.Rows(0).Cells(5).Value = ""
@@ -283,4 +317,6 @@ Public Class FrmAddServiceItem
             End With
         Next
     End Sub
+
+
 End Class

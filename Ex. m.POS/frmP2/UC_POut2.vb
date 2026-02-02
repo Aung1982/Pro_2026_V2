@@ -30,19 +30,18 @@ Public Class UC_POut2
         img_Vr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
     End Sub
     Public Sub IniLoad()
-        If Std_Currency = "" Then
-            lblExRate.Visible = False
-            PicExLogo.Visible = False
-        Else
-
-            lblExRate.Visible = True
-            PicExLogo.Visible = True
-            lblExRate.Text = CStr(Currency_Rate) & " Ks"
-            Dim Path_ As String = Application.StartupPath & "\xData\xCurrency\" & Std_Currency & ".png"
-            If File.Exists(Path_) Then
-                PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
-            End If
-        End If
+        'If Std_Currency = "" Then
+        '    lblExRate.Visible = False
+        '    PicExLogo.Visible = False
+        'Else
+        '    lblExRate.Visible = True
+        '    PicExLogo.Visible = True
+        '    lblExRate.Text = CStr(Currency_Rate) & " Ks"
+        '    Dim Path_ As String = Application.StartupPath & "\xData\xCurrency\" & Std_Currency & ".png"
+        '    If File.Exists(Path_) Then
+        '        PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
+        '    End If
+        'End If
         btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
     End Sub
 
@@ -56,7 +55,7 @@ Public Class UC_POut2
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
 
-        OthClick(False)
+        'OthClick(False)
     End Sub
 
 
@@ -68,16 +67,16 @@ Public Class UC_POut2
         'lblPurchase.ForeColor = Sl_Clr
         FrmDeshboard.UCFormPanel(UC_Pr2, FrmDeshboard.Panel_Main)
         UC_Pr2.LoadIni()
-        OthClick(True)
+        'OthClick(True)
 
         FrmDeshboard.Option_Select = "Purchase"
         FrmDeshboard.btnOption.Visible = True
         IniLoad()
     End Sub
-    Public Sub OthClick(ByVal std As Boolean)
-        lblExRate.Visible = std
-        PicExLogo.Visible = std
-    End Sub
+    'Public Sub OthClick(ByVal std As Boolean)
+    '    lblExRate.Visible = std
+    '    PicExLogo.Visible = std
+    'End Sub
     Public Function ChkData_Purchase() As Boolean
         If UC_P2.dt_Src.Rows.Count > 0 Then
             Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
@@ -111,10 +110,7 @@ Public Class UC_POut2
             Return True
         End If
     End Function
-    Private Sub PicExLogo_Click(sender As Object, e As EventArgs) Handles PicExLogo.Click
-        FrmSetExRate.ShowDialog()
-        lblExRate.Text = CStr(Currency_Rate) & " Ks"
-    End Sub
+
 
     Private Sub lblReprint_Click(sender As Object, e As EventArgs) Handles lblReprint.Click
         If Intr_Condi = False Then

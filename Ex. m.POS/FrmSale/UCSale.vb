@@ -10,7 +10,7 @@ Public Class UCSale
     Public Shared dt_TSUPrice As DataTable = New DataTable()
     Dim tmpDt_ExpDt As New DataTable
     Public Shared U As UCSale
-    Public Shared SDgv As DataGridView 'Dgv_Upper
+    Public Shared SDgv, Dgv_Upper As DataGridView
     Dim StockCur_Std As Integer
     Public Shared tx_Total As Label
     Public Shared Cbo_SType As ComboBox
@@ -53,15 +53,15 @@ Public Class UCSale
         U = Me
     End Sub
 
-    Private Sub DgvDesign(ByVal dgv As DataGridView)
+    Private Sub DgvDesign_Upper(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft10
-            .ColumnHeadersDefaultCellStyle.Font = Ft10
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
             .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke
@@ -149,7 +149,26 @@ Public Class UCSale
     '    .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
     '    .DefaultCellStyle.SelectionForeColor = Color.Black
     'End With
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(247, 247, 247)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) ' Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+        End With
+    End Sub
     Private Sub LoadSP()
         Cbo_SType.Items.Clear()
         Select Case St_NumSalePrice
@@ -179,20 +198,7 @@ Public Class UCSale
         _toolTip.SetToolTip(txtBarCode, "F1 (Sale Not Print),F2 (Sale and Print),F7 (Sale with Customer),F8 (Save Draft).")
         _toolTip.SetToolTip(txtItDiscount, "Discount % or amount, rate.")
     End Sub
-    Private Sub LoadSrvName()
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        'da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
-        da = New SQLiteDataAdapter("Select SName From TblServices", con_off)
-        da.Fill(ds, "A")
-        Dim R As DataRow = ds.Tables("A").NewRow
-        R("SName") = ""
-        ds.Tables("A").Rows.InsertAt(R, 0)
-        FrmAddServices2.CboName.DataSource = ds.Tables("A")
-        FrmAddServices2.CboName.DisplayMember = "SName"
-        'LoadSrvUnit()
-    End Sub
+
     Private Sub LoadNewSrvName()
         Dim ds As New DataSet
         ds = New DataSet()
@@ -230,54 +236,49 @@ Public Class UCSale
             End If
         End If
         LoadQtyChk()
-        LoadSrvName()
         LoadNewSrvName()
         SDgv.Columns(10).Visible = False
-        ' Dgv_Upper.Columns(10).Visible = False
+        Dgv_Upper.Columns(10).Visible = False
 
         txtItDiscount.Visible = is_SaleInDis
         If txtItDiscount.Visible = False Then
             txtItDiscount.Enabled = False
         End If
         SDgv.Columns(7).Visible = is_SaleInDis
-        'Dgv_Upper.Columns(7).Visible = is_SaleInDis
+        Dgv_Upper.Columns(7).Visible = is_SaleInDis
 
         If is_ExpiredUsed = True Then
             SDgv.Columns(4).Visible = True
-            'Dgv_Upper.Columns(4).Visible = True
+            Dgv_Upper.Columns(4).Visible = True
             cboExpDate.Visible = True
-            'Dgv_Upper.Columns(4).HeaderText = "Expired Date"
+            Dgv_Upper.Columns(4).HeaderText = "Expired Date"
         ElseIf is_ImeiUsed = True Then
 
             SDgv.Columns(4).Visible = True
-            'Dgv_Upper.Columns(4).Visible = True
-            'Dgv_Upper.Columns(4).HeaderText = "IMEI"
+            Dgv_Upper.Columns(4).Visible = True
+            Dgv_Upper.Columns(4).HeaderText = "IMEI"
             cboExpDate.Visible = True
 
         Else
             SDgv.Columns(4).Visible = False
-            'Dgv_Upper.Columns(4).Visible = False
+            Dgv_Upper.Columns(4).Visible = False
             cboExpDate.Visible = False
         End If
         Dim StNameClmW As Integer = SDgv.Columns(2).Width - 1
 
         txtStName.Width = StNameClmW
-        pnlStName.Width = StNameClmW
-
-        pnlQty.Location = New Point(pnlStName.Location.X + StNameClmW + 1, pnlBarcode.Location.Y)
-        cboExpDate.Location = New Point(pnlQty.Location.X + pnlQty.Width + 1, pnlBarcode.Location.Y)
+        txtQty.Location = New Point(txtStName.Location.X + StNameClmW + 1, 1) '147)
+        cboExpDate.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 1) '47)
         If is_ExpiredUsed = True Or is_ImeiUsed = True Then
-            cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, pnlBarcode.Location.Y)
+            cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, 1) '47)
         Else
-            cboSlaeType.Location = New Point(pnlQty.Location.X + pnlQty.Width + 1, pnlBarcode.Location.Y)
+            cboSlaeType.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 1) '47)
         End If
-        pnlPrice.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, pnlBarcode.Location.Y)
-        pnlDiscount.Location = New Point(pnlPrice.Location.X + pnlPrice.Width + 1, pnlBarcode.Location.Y)
-
+        tx_Price.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, 1) '47)
+        txtItDiscount.Location = New Point(tx_Price.Location.X + tx_Price.Width + 1, 1) '47)
         'DoOther = False
         DgvEdit = False
         DoDisEnter = False
-        UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         ToolTpLoad()
 
         If dt_Src.Columns.Count = 0 Then
@@ -315,8 +316,11 @@ Public Class UCSale
                New DataColumn("LinkQty", GetType(String)),
                 New DataColumn("SrvAID", GetType(Integer)),
                  New DataColumn("SrvisTitle", GetType(Integer)),
-                 New DataColumn("SrvStaff", GetType(String))
+                 New DataColumn("SrvStaff", GetType(String)),
+                  New DataColumn("LinkRemark", GetType(String)),
+                    New DataColumn("LinkStaff", GetType(String))
         })
+            'LinkStaff
         End If
         'SrvAID, SrvisTitle,SrvStaff
         dt_Src.Rows.Clear()
@@ -359,7 +363,7 @@ Public Class UCSale
         MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
         MenuStrip1.Hide()
 
-        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+        Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
         CustID = 0
         CustName = ""
         lbl_CustomerName.Text = ""
@@ -367,12 +371,7 @@ Public Class UCSale
         sl_BrdnName = ""
 
         'If is_Delivery = 1 Then
-        Dim bTable As DataTable = Get_DeliOff()
-        Dim R As DataRow = bTable.NewRow
-        R("DName") = ""
-        bTable.Rows.InsertAt(R, 0)
-        FrmDeliSale.cboDeli.DataSource = bTable
-        FrmDeliSale.cboDeli.DisplayMember = "DName"
+
         'End If
         txtBarCode.Focus()
     End Sub
@@ -386,7 +385,7 @@ Public Class UCSale
 
         chk_EditItem = Me.chkEditItem
         SDgv = Me.SaleDgv
-        'Dgv_Upper = Me.DgvUpper
+        Dgv_Upper = Me.DgvUpper
         tx_Price = Me.txtPrice
         lbl_UShow = Me.lblUShow
         lbl_SaleInfo = Me.lblSaleInfo
@@ -424,8 +423,8 @@ Public Class UCSale
     End Sub
 
     Private Sub UCSale_Load(sender As Object, e As EventArgs) Handles Me.Load
-        DgvDesign2(SaleDgv)
-        'DgvDesign(DgvUpper)
+        DesignDGV(SaleDgv)
+        DgvDesign_Upper(DgvUpper)
     End Sub
 
     Private Sub DeleteStock()
@@ -641,14 +640,14 @@ Public Class UCSale
                 If is_Delivery Then
                     If Intr_Condi = True Then
                         If CustID = 0 Then
-                            Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+                            Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
                             CustID = 0
                             CustName = ""
                             lbl_CustomerName.Text = ""
                             FrmCustomerList.ShowDialog()
                             If CustID <> 0 Then
                                 lbl_CustomerName.Text = CustName
-                                Btn_New.BackgroundImage = My.Resources.added_customer ' img_Sale_CAdd
+                                Btn_New.BackgroundImage = My.Resources.sale_customer_select ' img_Sale_CAdd
                             Else
                                 MsgBox("Select Customer!")
                                 Exit Sub
@@ -714,14 +713,14 @@ Public Class UCSale
                             CName = ds.Tables("E").Rows(0).Item("CName").ToString
                         End If
                     Else
-                        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+                        Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
                         CustID = 0
                         CustName = ""
                         lbl_CustomerName.Text = ""
                         FrmCustomerList.ShowDialog()
                         If CustID <> 0 Then
                             lbl_CustomerName.Text = CustName
-                            Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
+                            Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
                             CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
                         Else
                             MsgBox("ဝယ်သူမရွေးချယ်ထားပါ။")
@@ -1523,18 +1522,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         End Try
     End Sub
     Private Sub AddToVrDGV()
-        'Dim DT_ As DataTable = New DataTable()
-        'DT_.Columns.AddRange(New DataColumn() {
-        '  New DataColumn("a1", GetType(String)),
-        '  New DataColumn("a2", GetType(String)),
-        '  New DataColumn("a3", GetType(String)),
-        '   New DataColumn("a4", GetType(String)),
-        '  New DataColumn("a5", GetType(String)),
-        '     New DataColumn("a6", GetType(String)),
-        '                  New DataColumn("a7", GetType(String)),
-        '                               New DataColumn("a8", GetType(String))
-        '   })
-        'DT_.Rows.Clear()
+
         Prt_Vr_DGV_2.Rows.Clear()
         Dim num As Integer = 0
         For j As Integer = 0 To dt_Src.Rows.Count - 1
@@ -1542,6 +1530,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 If dt_Src.Rows(j).Item("Catg").ToString = "§Special" Then
                     Dim Itm() As String = dt_Src.Rows(j).Item("LinkItem").ToString.Split("§")
                     Dim Qty_() As String = dt_Src.Rows(j).Item("LinkQty").ToString.Split("§")
+                    Dim Rmk_() As String = dt_Src.Rows(j).Item("LinkRemark").ToString.Split("§")
                     If Itm.Count > 0 Then
                         For g As Integer = 0 To Itm.Count - 2
                             If Itm(g).ToString <> "" Then
@@ -1549,7 +1538,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                                 Prt_Vr_DGV_2.Rows(num).Cells(0).Value = num + 1
                                 Prt_Vr_DGV_2.Rows(num).Cells(1).Value = Itm(g).ToString
                                 Prt_Vr_DGV_2.Rows(num).Cells(2).Value = Qty_(g).ToString
-                                Prt_Vr_DGV_2.Rows(num).Cells(3).Value = ""
+                                Prt_Vr_DGV_2.Rows(num).Cells(3).Value = Rmk_(g).ToString
                                 Prt_Vr_DGV_2.Rows(num).Cells(4).Value = "0"
                                 Prt_Vr_DGV_2.Rows(num).Cells(5).Value = "0"
                                 Prt_Vr_DGV_2.Rows(num).Cells(6).Value = ""
@@ -1850,6 +1839,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             map("isFOC") = row("isFOC").ToString()
             map("LinkItem") = row("LinkItem").ToString()
             map("LinkQty") = row("LinkQty").ToString()
+            map("LinkRemark") = row("LinkRemark").ToString()
+            map("LinkStaff") = row("LinkStaff").ToString()
             ' SrvAID, SrvisTitle
             map("SrvAID") = row("SrvAID").ToString()
             map("SrvisTitle") = row("SrvisTitle").ToString()
@@ -2147,7 +2138,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                                             .Item("pQty"), .Item("sQty"), .Item("oPrice"), .Item("SaveSuName").ToString, .Item("SaveSuQtyFList").ToString,
                                             .Item("SaveSuQty").ToString, .Item("ExpDate").ToString, .Item("ChkCgPrice"), .Item("SubCatg"), .Item("BrdnName"),
                                             .Item("isConsign"), .Item("TaxRate"), .Item("isFOC"), .Item("LinkItem"), .Item("LinkQty"),
-                                            .Item("SrvAID"), .Item("SrvisTitle"), .Item("SrvStaff")}) 'SrvStaff
+                                            .Item("SrvAID"), .Item("SrvisTitle"), .Item("SrvStaff"), .Item("LinkRemark"), .Item("LinkStaff")}) 'SrvStaff
                 End With
             Next
             'TaxRate,isFOC
@@ -2155,12 +2146,12 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             If c_ > 0 Then
                 CustID = c_
                 lbl_CustomerName.Text = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
-                Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
+                Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
             Else
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+                Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
             End If
 
             AddingToDgv()
@@ -2293,7 +2284,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 map("LinkQty") = row("LinkQty").ToString()
                 map("SrvStaff") = row("SrvStaff").ToString()
                 map("SrvAID") = row("SrvAID").ToString()
-
+                map("LinkRemark") = row("LinkRemark").ToString()
+                map("LinkStaff") = row("LinkStaff").ToString()
                 If row("Services").ToString = "1" And row("SrvAID").ToString = "0" Then
                     Dim Std As String = GetID_to_String_off("SELECT SName FROM TblServices  WHERE UPPER(SName )= UPPER('" &
                                                       row("StockName").ToString & "') LIMIT 1")
@@ -2416,10 +2408,10 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                Btn_New.BackgroundImage = My.Resources.add_customer
-                If SrvStd = True Then
-                    LoadSrvName()
-                End If
+                Btn_New.BackgroundImage = My.Resources.sale_customer
+                'If SrvStd = True Then
+                '    LoadSrvName()
+                'End If
 
             Else
                 MsgBox("Sale not complete!")
@@ -2511,7 +2503,8 @@ AA:         Dim qy As String = " AID > '0'"
         End If
         Return Rtn
     End Function
-    Public Sub SetServices(ByVal Qty As Double, ByVal SvName As String, ByVal Sprice As Double, ByVal Uit As String, ByVal D_ As Double, ByVal Srv_AID As Integer, ByVal Srv_isTitle As Integer, ByVal Srv_Staff As String)
+    Public Sub SetServices(ByVal Qty As Double, ByVal SvName As String, ByVal Sprice As Double, ByVal Uit As String, ByVal D_ As Double,
+                           ByVal Srv_AID As Integer, ByVal Srv_isTitle As Integer, ByVal Srv_Staff As String)
         Dim is_Foc As Integer = 0
         Dim Sale_Type As String = "လက်လီ"
         Select Case Cbo_SType.Text
@@ -2549,12 +2542,12 @@ AA:         Dim qy As String = " AID > '0'"
         txtQty.Enabled = True
         txtClrs_sUnit()
 
-        txtBarCode.Text = "Barcode"
-        txtStName.Text = "အမည်"
-        txtQty.Text = "အရေအတွက်"
-        tx_Price.Text = "ဈေးနှုန်း"
-        txtItDiscount.Text = "လျော့ငွေ %"
-        txtGTotal.Text = "ကျသင့်ငွေ"
+        txtBarCode.Text = ""
+        txtStName.Text = ""
+        txtQty.Text = ""
+        tx_Price.Text = ""
+        txtItDiscount.Text = ""
+        txtGTotal.Text = ""
         txtBarCode.Focus()
     End Sub
     Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarCode.TextChanged
@@ -2639,14 +2632,14 @@ AA:         Dim qy As String = " AID > '0'"
                     .ShowDialog()
                 End With
             Else
-                Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+                Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
                 FrmCustomerList.ShowDialog()
                 If CustID <> 0 Then
                     lbl_CustomerName.Text = CustName
-                    Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
+                    Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
 
                     With FrmSaleCustomer
                         .txtVNo.Text = ""
@@ -2790,6 +2783,8 @@ AA:         Dim qy As String = " AID > '0'"
     Public Sub Load_Edit_For_Service(ByVal SrvAID As String)
         '  Dim isTitle As Integer = ChangeNumber(SDgv.CurrentRow.Cells(13).Value.ToString)
         'Service တစ်မျိုးထဲ ၂ ကြိမ်ထည့်မရ
+        'r("pQty") = pQty
+        'r("sQty") = sQty
         Dim rw As Integer = 0
         Dim rows As DataRow() = dt_Src.Select(" SrvAID = '" & SrvAID & "'") '"' and StockName = '" & SDgv.CurrentRow.Cells(2).Value.ToString &
         If rows.Count > 0 Then
@@ -2802,9 +2797,11 @@ AA:         Dim qy As String = " AID > '0'"
                     Else
                         .DGV_SubSrv.Rows.Add()
                         .DGV_SubSrv.Rows(rw).Cells(0).Value = rw + 1
-                        .DGV_SubSrv.Rows(rw).Cells(1).Value = rows(i).Item("StockName").ToString ' cboSubServices.Text
+                        .DGV_SubSrv.Rows(rw).Cells(1).Value = rows(i).Item("StockName").ToString.Replace(" - ", "")
                         .DGV_SubSrv.Rows(rw).Cells(2).Value = rows(i).Item("DpyPrice").ToString  'DpyPrice
-                        .DGV_SubSrv.Rows(rw).Cells(3).Value = rows(i).Item("SrvStaff").ToString ' cboStaffName.Text
+                        .DGV_SubSrv.Rows(rw).Cells(3).Value = rows(i).Item("pQty").ToString
+                        .DGV_SubSrv.Rows(rw).Cells(4).Value = rows(i).Item("pUName").ToString
+                        .DGV_SubSrv.Rows(rw).Cells(5).Value = rows(i).Item("SrvStaff").ToString ' cboStaffName.Text
                         rw += 1
                     End If
                 End With
@@ -3085,12 +3082,12 @@ AA:         Dim qy As String = " AID > '0'"
                 StkQty = 0
                 isCong = 0
 
-                txtBarCode.Text = "Barcode"
-                txtStName.Text = "အမည်"
-                txtQty.Text = "အရေအတွက်"
-                tx_Price.Text = "ဈေးနှုန်း"
-                txtItDiscount.Text = "လျော့ငွေ %"
-                txtGTotal.Text = "ကျသင့်ငွေ"
+                txtBarCode.Text = ""
+                txtStName.Text = ""
+                txtQty.Text = ""
+                tx_Price.Text = ""
+                txtItDiscount.Text = ""
+                txtGTotal.Text = ""
                 txtClrs_sUnit()
                 txtBarCode.Focus()
             Else
@@ -3173,8 +3170,10 @@ AA:         Dim qy As String = " AID > '0'"
         r("isConsign") = isCong
         r("TaxRate") = Tax_Rate
         r("isFOC") = isFOC
-        r("LinkItem") = "" ' LinkItem
+        r("LinkItem") = ""
         r("LinkQty") = "" ' LinkQty
+        r("LinkRemark") = ""
+        r("LinkStaff") = ""
         r("SrvAID") = If(String.IsNullOrEmpty(SrvAID), 0, CInt(SrvAID))
         r("SrvisTitle") = If(String.IsNullOrEmpty(SrvisTitle), 0, CInt(SrvisTitle))
         r("SrvStaff") = SrvStaff
@@ -3266,14 +3265,14 @@ AA:         Dim qy As String = " AID > '0'"
     End Sub
 
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
-        Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
+        Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
         CustID = 0
         lbl_CustomerName.Text = ""
         CustName = ""
         FrmCustomerList.ShowDialog()
         If CustID <> 0 Then
             lbl_CustomerName.Text = CustName
-            Btn_New.BackgroundImage = My.Resources.added_customer 'img_Sale_CAdd
+            Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
         End If
     End Sub
 
@@ -3342,14 +3341,16 @@ AA:         Dim qy As String = " AID > '0'"
                     'For i As Integer = 0 To Dr.Length - 1
                     Dim itm_ As String = Dr(0).Item("LinkItem")
                     Dim qty_ As String = Dr(0).Item("LinkQty")
-                    getServiceItem(itm_, qty_)
+                    Dim rmk_ As String = Dr(0).Item("LinkRemark")
+                    Dim stf As String = Dr(0).Item("LinkStaff")
+                    getServiceItem(itm_, qty_, rmk_, stf)
                 End If
             End If
         Catch ex As Exception
 
         End Try
     End Sub
-    Public Sub getServiceItem(ByVal itm As String, ByVal qty As String)
+    Public Sub getServiceItem(ByVal itm As String, ByVal qty As String, ByVal r_ As String, ByVal AName As String)
         Me.Cursor = Cursors.WaitCursor
         Try
             Dim q_ As Integer = 0
@@ -3357,8 +3358,10 @@ AA:         Dim qy As String = " AID > '0'"
             If itm <> "" Then
                 With FrmViewServiceItem
                     .SaleDgv.Rows.Clear()
+                    .lblAccept.Text = AName
                     Dim Qty_() As String = qty.Split("§")
                     Dim IMEI() As String = itm.Split("§")
+                    Dim rmk() As String = r_.Split("§")
                     If IMEI.Count > 0 Then
                         For j As Integer = 0 To IMEI.Count - 2
                             If IMEI(j).ToString <> "" Then
@@ -3366,6 +3369,7 @@ AA:         Dim qy As String = " AID > '0'"
                                 .SaleDgv.Rows(j).Cells(0).Value = j + 1
                                 .SaleDgv.Rows(j).Cells(1).Value = IMEI(j).ToString
                                 .SaleDgv.Rows(j).Cells(2).Value = Qty_(j).ToString
+                                .SaleDgv.Rows(j).Cells(3).Value = rmk(j).ToString
                             End If
                         Next
                     End If

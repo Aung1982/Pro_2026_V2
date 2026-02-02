@@ -44,10 +44,7 @@ Partial Class FrmSsOption
         Me.btnDeli = New System.Windows.Forms.Button()
         Me.btnFind = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.lblSubTotal = New System.Windows.Forms.Label()
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DataGridView7
@@ -61,7 +58,7 @@ Partial Class FrmSsOption
         DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
         DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle3
-        Me.DataGridView7.Location = New System.Drawing.Point(-3, 368)
+        Me.DataGridView7.Location = New System.Drawing.Point(17, 325)
         Me.DataGridView7.Name = "DataGridView7"
         Me.DataGridView7.RowHeadersWidth = 51
         DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
@@ -77,15 +74,15 @@ Partial Class FrmSsOption
         Me.Button10.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button10.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button10.FlatAppearance.BorderSize = 0
-        Me.Button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button10.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button10.ForeColor = System.Drawing.Color.Black
         Me.Button10.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button10.Location = New System.Drawing.Point(65, 156)
+        Me.Button10.Location = New System.Drawing.Point(18, 131)
         Me.Button10.Name = "Button10"
-        Me.Button10.Size = New System.Drawing.Size(258, 45)
+        Me.Button10.Size = New System.Drawing.Size(255, 40)
         Me.Button10.TabIndex = 3335
-        Me.Button10.Text = "Cash without Print                         F3"
+        Me.Button10.Text = "Cash without Print                            F3"
         Me.Button10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button10.UseVisualStyleBackColor = False
         '
@@ -95,15 +92,15 @@ Partial Class FrmSsOption
         Me.btnDraft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDraft.FlatAppearance.BorderSize = 0
-        Me.btnDraft.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnDraft.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnDraft.ForeColor = System.Drawing.Color.Black
         Me.btnDraft.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnDraft.Location = New System.Drawing.Point(65, 364)
+        Me.btnDraft.Location = New System.Drawing.Point(18, 351)
         Me.btnDraft.Name = "btnDraft"
-        Me.btnDraft.Size = New System.Drawing.Size(258, 45)
+        Me.btnDraft.Size = New System.Drawing.Size(255, 40)
         Me.btnDraft.TabIndex = 3334
-        Me.btnDraft.Text = "အရောင်းဆိုင်းငံ့ / Preorder              F8"
+        Me.btnDraft.Text = "အရောင်းဆိုင်းငံ့ / Preorder                   F8"
         Me.btnDraft.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDraft.UseVisualStyleBackColor = False
         '
@@ -113,15 +110,15 @@ Partial Class FrmSsOption
         Me.Button8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button8.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button8.FlatAppearance.BorderSize = 0
-        Me.Button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button8.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button8.ForeColor = System.Drawing.Color.Black
         Me.Button8.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button8.Location = New System.Drawing.Point(65, 104)
+        Me.Button8.Location = New System.Drawing.Point(18, 76)
         Me.Button8.Name = "Button8"
-        Me.Button8.Size = New System.Drawing.Size(258, 45)
+        Me.Button8.Size = New System.Drawing.Size(255, 40)
         Me.Button8.TabIndex = 3333
-        Me.Button8.Text = "Cash && Print                                   F2"
+        Me.Button8.Text = "Cash && Print                                      F2"
         Me.Button8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button8.UseVisualStyleBackColor = False
         '
@@ -131,13 +128,13 @@ Partial Class FrmSsOption
         Me.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnPrint.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnPrint.FlatAppearance.BorderSize = 0
-        Me.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnPrint.ForeColor = System.Drawing.Color.Black
         Me.btnPrint.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnPrint.Location = New System.Drawing.Point(349, 467)
+        Me.btnPrint.Location = New System.Drawing.Point(281, 405)
         Me.btnPrint.Name = "btnPrint"
-        Me.btnPrint.Size = New System.Drawing.Size(258, 45)
+        Me.btnPrint.Size = New System.Drawing.Size(255, 40)
         Me.btnPrint.TabIndex = 3332
         Me.btnPrint.Text = "Print Setting"
         Me.btnPrint.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -149,15 +146,15 @@ Partial Class FrmSsOption
         Me.btnCrdSale.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnCrdSale.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnCrdSale.FlatAppearance.BorderSize = 0
-        Me.btnCrdSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnCrdSale.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnCrdSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnCrdSale.ForeColor = System.Drawing.Color.Black
         Me.btnCrdSale.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnCrdSale.Location = New System.Drawing.Point(65, 312)
+        Me.btnCrdSale.Location = New System.Drawing.Point(18, 296)
         Me.btnCrdSale.Name = "btnCrdSale"
-        Me.btnCrdSale.Size = New System.Drawing.Size(258, 45)
+        Me.btnCrdSale.Size = New System.Drawing.Size(255, 40)
         Me.btnCrdSale.TabIndex = 3328
-        Me.btnCrdSale.Text = "အကြွေးရောင်းရန်                             F7"
+        Me.btnCrdSale.Text = "အကြွေးရောင်းရန်                                 F7"
         Me.btnCrdSale.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnCrdSale.UseVisualStyleBackColor = False
         '
@@ -167,15 +164,15 @@ Partial Class FrmSsOption
         Me.btnBank.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnBank.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnBank.FlatAppearance.BorderSize = 0
-        Me.btnBank.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnBank.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnBank.ForeColor = System.Drawing.Color.Black
         Me.btnBank.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnBank.Location = New System.Drawing.Point(349, 52)
+        Me.btnBank.Location = New System.Drawing.Point(281, 21)
         Me.btnBank.Name = "btnBank"
-        Me.btnBank.Size = New System.Drawing.Size(258, 45)
+        Me.btnBank.Size = New System.Drawing.Size(255, 40)
         Me.btnBank.TabIndex = 3327
-        Me.btnBank.Text = "ဘဏ်ဖြင့်ငွေချေရန်                         F10"
+        Me.btnBank.Text = "ဘဏ်ဖြင့်ငွေချေရန်                             F10"
         Me.btnBank.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnBank.UseVisualStyleBackColor = False
         '
@@ -185,17 +182,18 @@ Partial Class FrmSsOption
         Me.btnDiscount.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDiscount.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDiscount.FlatAppearance.BorderSize = 0
-        Me.btnDiscount.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnDiscount.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnDiscount.ForeColor = System.Drawing.Color.Black
         Me.btnDiscount.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnDiscount.Location = New System.Drawing.Point(349, 104)
+        Me.btnDiscount.Location = New System.Drawing.Point(21, 246)
         Me.btnDiscount.Name = "btnDiscount"
-        Me.btnDiscount.Size = New System.Drawing.Size(258, 45)
+        Me.btnDiscount.Size = New System.Drawing.Size(10, 40)
         Me.btnDiscount.TabIndex = 3326
         Me.btnDiscount.Text = "Discount                                        F11"
         Me.btnDiscount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDiscount.UseVisualStyleBackColor = False
+        Me.btnDiscount.Visible = False
         '
         'btnHome
         '
@@ -203,15 +201,15 @@ Partial Class FrmSsOption
         Me.btnHome.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnHome.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnHome.FlatAppearance.BorderSize = 0
-        Me.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnHome.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnHome.ForeColor = System.Drawing.Color.Black
         Me.btnHome.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnHome.Location = New System.Drawing.Point(65, 52)
+        Me.btnHome.Location = New System.Drawing.Point(18, 21)
         Me.btnHome.Name = "btnHome"
-        Me.btnHome.Size = New System.Drawing.Size(258, 45)
+        Me.btnHome.Size = New System.Drawing.Size(255, 40)
         Me.btnHome.TabIndex = 3325
-        Me.btnHome.Text = "Cash                                                F1"
+        Me.btnHome.Text = "Cash                                                   F1"
         Me.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnHome.UseVisualStyleBackColor = False
         '
@@ -231,15 +229,15 @@ Partial Class FrmSsOption
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button1.FlatAppearance.BorderSize = 0
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button1.ForeColor = System.Drawing.Color.Black
         Me.Button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button1.Location = New System.Drawing.Point(65, 208)
+        Me.Button1.Location = New System.Drawing.Point(18, 186)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(258, 45)
+        Me.Button1.Size = New System.Drawing.Size(255, 40)
         Me.Button1.TabIndex = 3339
-        Me.Button1.Text = "ဝန်ဆောင်ခထည့်ရန်                          F4"
+        Me.Button1.Text = "ဝန်ဆောင်ခထည့်ရန်                             F4"
         Me.Button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button1.UseVisualStyleBackColor = False
         '
@@ -249,13 +247,13 @@ Partial Class FrmSsOption
         Me.btnDmg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDmg.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDmg.FlatAppearance.BorderSize = 0
-        Me.btnDmg.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnDmg.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnDmg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnDmg.ForeColor = System.Drawing.Color.Black
         Me.btnDmg.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnDmg.Location = New System.Drawing.Point(349, 364)
+        Me.btnDmg.Location = New System.Drawing.Point(281, 296)
         Me.btnDmg.Name = "btnDmg"
-        Me.btnDmg.Size = New System.Drawing.Size(258, 45)
+        Me.btnDmg.Size = New System.Drawing.Size(255, 40)
         Me.btnDmg.TabIndex = 3342
         Me.btnDmg.Text = "အပျက်စာရင်းသွင်းရန် "
         Me.btnDmg.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -267,13 +265,13 @@ Partial Class FrmSsOption
         Me.btnUsed.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnUsed.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnUsed.FlatAppearance.BorderSize = 0
-        Me.btnUsed.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnUsed.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnUsed.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnUsed.ForeColor = System.Drawing.Color.Black
         Me.btnUsed.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnUsed.Location = New System.Drawing.Point(349, 312)
+        Me.btnUsed.Location = New System.Drawing.Point(281, 241)
         Me.btnUsed.Name = "btnUsed"
-        Me.btnUsed.Size = New System.Drawing.Size(258, 45)
+        Me.btnUsed.Size = New System.Drawing.Size(255, 40)
         Me.btnUsed.TabIndex = 3341
         Me.btnUsed.Text = "အသုံးစာရင်းသွင်းရန်"
         Me.btnUsed.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -285,13 +283,13 @@ Partial Class FrmSsOption
         Me.btnTras.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnTras.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnTras.FlatAppearance.BorderSize = 0
-        Me.btnTras.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnTras.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnTras.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnTras.ForeColor = System.Drawing.Color.Black
         Me.btnTras.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnTras.Location = New System.Drawing.Point(349, 260)
+        Me.btnTras.Location = New System.Drawing.Point(281, 186)
         Me.btnTras.Name = "btnTras"
-        Me.btnTras.Size = New System.Drawing.Size(258, 45)
+        Me.btnTras.Size = New System.Drawing.Size(255, 40)
         Me.btnTras.TabIndex = 3340
         Me.btnTras.Text = "ပြောင်းရွှေ့ရန်"
         Me.btnTras.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -303,15 +301,15 @@ Partial Class FrmSsOption
         Me.btnOrder.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnOrder.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnOrder.FlatAppearance.BorderSize = 0
-        Me.btnOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnOrder.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnOrder.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnOrder.ForeColor = System.Drawing.Color.Black
         Me.btnOrder.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnOrder.Location = New System.Drawing.Point(65, 416)
+        Me.btnOrder.Location = New System.Drawing.Point(18, 406)
         Me.btnOrder.Name = "btnOrder"
-        Me.btnOrder.Size = New System.Drawing.Size(258, 45)
+        Me.btnOrder.Size = New System.Drawing.Size(255, 40)
         Me.btnOrder.TabIndex = 3343
-        Me.btnOrder.Text = "အော်ဒါကောက်ရန်                           F9"
+        Me.btnOrder.Text = "အော်ဒါကောက်ရန်                               F9"
         Me.btnOrder.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnOrder.UseVisualStyleBackColor = False
         '
@@ -321,13 +319,13 @@ Partial Class FrmSsOption
         Me.btnConv.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnConv.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnConv.FlatAppearance.BorderSize = 0
-        Me.btnConv.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnConv.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnConv.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnConv.ForeColor = System.Drawing.Color.Black
         Me.btnConv.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnConv.Location = New System.Drawing.Point(349, 416)
+        Me.btnConv.Location = New System.Drawing.Point(281, 351)
         Me.btnConv.Name = "btnConv"
-        Me.btnConv.Size = New System.Drawing.Size(258, 45)
+        Me.btnConv.Size = New System.Drawing.Size(255, 40)
         Me.btnConv.TabIndex = 3344
         Me.btnConv.Text = "Gift Set ပြုလုပ်ရန်"
         Me.btnConv.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -339,15 +337,15 @@ Partial Class FrmSsOption
         Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDeli.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnDeli.FlatAppearance.BorderSize = 0
-        Me.btnDeli.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnDeli.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnDeli.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnDeli.ForeColor = System.Drawing.Color.Black
         Me.btnDeli.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnDeli.Location = New System.Drawing.Point(65, 260)
+        Me.btnDeli.Location = New System.Drawing.Point(18, 241)
         Me.btnDeli.Name = "btnDeli"
-        Me.btnDeli.Size = New System.Drawing.Size(258, 45)
+        Me.btnDeli.Size = New System.Drawing.Size(255, 40)
         Me.btnDeli.TabIndex = 3345
-        Me.btnDeli.Text = "Delivery Sale                                   F6"
+        Me.btnDeli.Text = "COD                                                   F6"
         Me.btnDeli.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDeli.UseVisualStyleBackColor = False
         '
@@ -357,15 +355,15 @@ Partial Class FrmSsOption
         Me.btnFind.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnFind.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnFind.FlatAppearance.BorderSize = 0
-        Me.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnFind.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnFind.ForeColor = System.Drawing.Color.Black
         Me.btnFind.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnFind.Location = New System.Drawing.Point(349, 156)
+        Me.btnFind.Location = New System.Drawing.Point(281, 76)
         Me.btnFind.Name = "btnFind"
-        Me.btnFind.Size = New System.Drawing.Size(258, 45)
+        Me.btnFind.Size = New System.Drawing.Size(255, 40)
         Me.btnFind.TabIndex = 3346
-        Me.btnFind.Text = "FIND STOCK                                  F12"
+        Me.btnFind.Text = "FIND STOCK                                     F12"
         Me.btnFind.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnFind.UseVisualStyleBackColor = False
         '
@@ -375,48 +373,24 @@ Partial Class FrmSsOption
         Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button2.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button2.FlatAppearance.BorderSize = 0
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button2.ForeColor = System.Drawing.Color.Black
         Me.Button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button2.Location = New System.Drawing.Point(349, 207)
+        Me.Button2.Location = New System.Drawing.Point(281, 130)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(258, 45)
+        Me.Button2.Size = New System.Drawing.Size(255, 40)
         Me.Button2.TabIndex = 3347
         Me.Button2.Text = "Service ပစ္စည်း လက်ခံရန်             "
         Me.Button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button2.UseVisualStyleBackColor = False
         '
-        'PictureBox1
-        '
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.close
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(623, 12)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(25, 25)
-        Me.PictureBox1.TabIndex = 3562
-        Me.PictureBox1.TabStop = False
-        '
-        'lblSubTotal
-        '
-        Me.lblSubTotal.AutoSize = True
-        Me.lblSubTotal.BackColor = System.Drawing.Color.FromArgb(CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer), CType(CType(243, Byte), Integer))
-        Me.lblSubTotal.Enabled = False
-        Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.lblSubTotal.Location = New System.Drawing.Point(13, 6)
-        Me.lblSubTotal.Name = "lblSubTotal"
-        Me.lblSubTotal.Size = New System.Drawing.Size(58, 33)
-        Me.lblSubTotal.TabIndex = 3563
-        Me.lblSubTotal.Text = "Menu"
-        '
         'FrmSsOption
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(660, 520)
-        Me.Controls.Add(Me.lblSubTotal)
-        Me.Controls.Add(Me.PictureBox1)
+        Me.BackColor = System.Drawing.Color.White
+        Me.ClientSize = New System.Drawing.Size(559, 472)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.btnFind)
         Me.Controls.Add(Me.btnDeli)
@@ -436,19 +410,18 @@ Partial Class FrmSsOption
         Me.Controls.Add(Me.btnHome)
         Me.Controls.Add(Me.DataGridView7)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSsOption"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "FrmSsOption"
+        Me.Text = "Menu"
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
 
@@ -471,6 +444,4 @@ Partial Class FrmSsOption
     Friend WithEvents btnDeli As Button
     Friend WithEvents btnFind As Button
     Friend WithEvents Button2 As Button
-    Friend WithEvents PictureBox1 As PictureBox
-    Friend WithEvents lblSubTotal As Label
 End Class

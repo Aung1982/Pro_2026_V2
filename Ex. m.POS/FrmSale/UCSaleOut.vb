@@ -29,27 +29,29 @@ Public Class UCSaleOut
     End Sub
 
     Public Sub InClr()
-        imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        imgDraft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        imgVr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        pnlVou.BackColor = Color.White
+        pnlSale.BackColor = Color.White
+        pnlDraft.BackColor = Color.White
+
+        lblSale.ForeColor = Color.Black
+        lblDraft.ForeColor = Color.Black
+        lblVr.ForeColor = Color.Black
     End Sub
     Public Sub LoadIni()
-        If Std_Currency = "" Then
-            lblExRate.Visible = False
-            PicExLogo.Visible = False
-        Else
-            lblExRate.Visible = True
-            PicExLogo.Visible = True
-            lblExRate.Text = CStr(Currency_Rate) & " Ks"
-            Dim Path_ As String = Application.StartupPath & "\xData\xCurrency\" & Std_Currency & ".png"
-            If File.Exists(Path_) Then
-                PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
-            End If
-        End If
-
-        imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-        'lblSale.ForeColor = Sl_Clr
-
+        'If Std_Currency = "" Then
+        '    lblExRate.Visible = False
+        '    PicExLogo.Visible = False
+        'Else
+        '    lblExRate.Visible = True
+        '    PicExLogo.Visible = True
+        '    lblExRate.Text = CStr(Currency_Rate) & " Ks"
+        '    Dim Path_ As String = Application.StartupPath & "\xData\xCurrency\" & Std_Currency & ".png"
+        '    If File.Exists(Path_) Then
+        '        PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
+        '    End If
+        'End If
+        pnlSale.BackColor = Sl_Clr
+        lblSale.ForeColor = Color.White
         If Selected_SalePerson = "" Then
             lblSalerName.Text = ""
         Else
@@ -69,8 +71,8 @@ Public Class UCSaleOut
         FrmDeshboard.btnOption.Visible = True
         FrmDeshboard.UCFormPanel(UC_Sale, FrmDeshboard.Panel_Main)
         UC_Sale.LoadSaleSetting()
-        imgSale.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-
+        pnlSale.BackColor = Sl_Clr
+        lblSale.ForeColor = Color.White
     End Sub
 
     Private Function ChkData_Sale() As Boolean
@@ -112,17 +114,9 @@ Public Class UCSaleOut
         FrmDeshboard.btnOption.Visible = True
         FrmDeshboard.UCFormPanel(UC_SaleDraft, FrmDeshboard.Panel_Main)
         UC_SaleDraft.LoadIni()
-        imgDraft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-
-        '##############
-
+        pnlDraft.BackColor = Sl_Clr
+        lblDraft.ForeColor = Color.White
     End Sub
-
-    Private Sub PicExLogo_Click(sender As Object, e As EventArgs) Handles PicExLogo.Click
-        FrmSetExRate.ShowDialog()
-        lblExRate.Text = CStr(Currency_Rate) & " Ks"
-    End Sub
-
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles lblVr.Click
         If Intr_Condi = False Then
@@ -136,11 +130,8 @@ Public Class UCSaleOut
         FrmDeshboard.btnOption.Visible = False
         'Sl_Type = "Voucher"
         UC_Reprint.LoadIni()
-        imgVr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-    End Sub
-
-    Private Sub btnOption_Click(sender As Object, e As EventArgs)
-
+        pnlVou.BackColor = Sl_Clr
+        lblVr.ForeColor = Color.White
     End Sub
 
     Private Sub btnOption_Click_1(sender As Object, e As EventArgs) Handles btnOption.Click
@@ -151,13 +142,5 @@ Public Class UCSaleOut
             lblSalerName.Text = Selected_SalePerson
         End If
     End Sub
-
-    'Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
-    '    If Sl_Type = "Sale" Then
-    '        FrmSsOption.ShowDialog()
-    '    Else
-    '        FrmRptOption.ShowDialog()
-    '    End If
-    'End Sub
 
 End Class

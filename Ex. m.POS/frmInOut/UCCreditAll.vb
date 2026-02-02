@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SQLite
+Imports System.Runtime.CompilerServices
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
@@ -21,10 +22,90 @@ Public Class UCCreditAll
         InitializeComponent()
         U = Me
     End Sub
+
+    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
+        MenuStrip1.Hide()
+    End Sub
+    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
+        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+
+    Private Sub MenuStrip3_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip3.MouseLeave
+        MenuStrip3.Hide()
+    End Sub
+    Private Sub MenuStrip3_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip3.Paint
+        Form_Gradient(Me.MenuStrip3, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+    Private Sub MenuStrip4_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip4.MouseLeave
+        MenuStrip4.Hide()
+    End Sub
+    Private Sub MenuStrip4_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip4.Paint
+        Form_Gradient(Me.MenuStrip4, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+    Private Sub DGV_Cust_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGVCust.MouseClick
+        Try
+            If DGVCust.Rows.Count > 0 Then
+                Dim hitTestInfo As DataGridView.HitTestInfo
+                Dim RIndex As Integer = DGVCust.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+                Dim IndexRow As Integer
+                If RIndex > 0 Then
+                    For i As Integer = 0 To RIndex - 1
+                        IndexRow = DGVCust.CurrentRow.Index
+                    Next
+                End If
+                If (e.Button = Windows.Forms.MouseButtons.Right) Then
+                    hitTestInfo = DGVCust.HitTest(e.X, e.Y)
+                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+                        Select Case cboRptType.Text
+                            Case "Customer"
+                                MenuStrip1.Location = New Point(e.X, e.Y + 30)
+                                MenuStrip1.Show()
+                            Case "Delivery"
+                                MenuStrip3.Location = New Point(e.X, e.Y + 30)
+                                MenuStrip3.Show()
+                            Case "Other"
+                                MenuStrip4.Location = New Point(e.X, e.Y + 30)
+                                MenuStrip4.Show()
+                        End Select
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.MouseLeave
+        MenuStrip2.Hide()
+    End Sub
+    Private Sub MenuStrip2_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip2.Paint
+        Form_Gradient(Me.MenuStrip2, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
+    End Sub
+    Private Sub DGVSup_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGVSup.MouseClick
+        Try
+            If DGVSup.Rows.Count > 0 Then
+                Dim hitTestInfo As DataGridView.HitTestInfo
+                Dim RIndex As Integer = DGVSup.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+                Dim IndexRow As Integer
+                If RIndex > 0 Then
+                    For i As Integer = 0 To RIndex - 1
+                        IndexRow = DGVSup.CurrentRow.Index
+                    Next
+                End If
+                If (e.Button = Windows.Forms.MouseButtons.Right) Then
+                    hitTestInfo = DGVSup.HitTest(e.X, e.Y)
+                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+                        MenuStrip2.Location = New Point(e.X, e.Y + 30)
+                        MenuStrip2.Show()
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
     Public Sub LoadIni()
         isAllFilter = False
         pAID = 0
-
         DGV_DueDate.Visible = False
         Dgv_ByOneSup.Visible = False
         DGV_Oth.Visible = False
@@ -94,7 +175,7 @@ Public Class UCCreditAll
             Dgv_Sup.Columns(6).DefaultCellStyle.Format = "N0"
             Dgv_Sup.Columns(7).DefaultCellStyle.Format = "N0"
             Dgv_Sup.Columns(8).DefaultCellStyle.Format = "N0"
-                        Dgv_Sup.Columns(9).DefaultCellStyle.Format = "N0"
+            Dgv_Sup.Columns(9).DefaultCellStyle.Format = "N0"
             Dgv_Sup.Columns(10).DefaultCellStyle.Format = "N0"
 
             Dgv_ByOne.Columns(6).DefaultCellStyle.Format = "N0"
@@ -122,6 +203,399 @@ Public Class UCCreditAll
         End If
 
         pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
+
+        MenuStrip1.Font = Ft11
+        MenuStrip1.ForeColor = Color.White
+        MenuStrip1.Items.Clear()
+        MenuStrip1.Items.Add("Customer profile ပြင်ရန်", Nothing, New EventHandler(AddressOf EditCustomer))
+        MenuStrip1.Items.Add("Customer profile ဖျက်ရန်", Nothing, New EventHandler(AddressOf DelCustomer))
+        MenuStrip1.Items.Add("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", Nothing, New EventHandler(AddressOf None))
+        MenuStrip1.Items.Add("အကြွေးဆုံးသတ်မှတ်ရန်", Nothing, New EventHandler(AddressOf SetCreditLoss))
+        MenuStrip1.Items.Add("အကြွေးဆုံးသတ်မှတ်ထားခြင်းကို ပယ်ဖျက်ရန်", Nothing, New EventHandler(AddressOf RemoveDB))
+        MenuStrip1.Hide()
+
+        MenuStrip2.Font = Ft11
+        MenuStrip2.ForeColor = Color.White
+        MenuStrip2.Items.Clear()
+        MenuStrip2.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf EditSupplier))
+        MenuStrip2.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf DelSupplier))
+        MenuStrip2.Hide()
+
+        MenuStrip3.Font = Ft11
+        MenuStrip3.ForeColor = Color.White
+        MenuStrip3.Items.Clear()
+        MenuStrip3.Items.Add("Delivery Profile ပြင်ရန်", Nothing, New EventHandler(AddressOf EditDeli))
+        MenuStrip3.Items.Add("Delivery Profile ဖျက်ရန်", Nothing, New EventHandler(AddressOf DelDeli))
+        MenuStrip3.Hide()
+
+        MenuStrip4.Font = Ft11
+        MenuStrip4.ForeColor = Color.White
+        MenuStrip4.Items.Clear()
+        MenuStrip4.Items.Add("Other Profile ပြင်ရန်", Nothing, New EventHandler(AddressOf EditOther))
+        MenuStrip4.Items.Add("Other Profile ဖျက်ရန်", Nothing, New EventHandler(AddressOf DelOther))
+        MenuStrip4.Hide()
+    End Sub
+    Private Sub DelOther()
+        MenuStrip4.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+            Exit Sub
+        End If
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to other customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                jsonObjectnew("RegKey") = RegKey
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser_Opening", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
+                        SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
+                        DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub EditOther()
+        MenuStrip4.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
+            Exit Sub
+        End If
+        Try
+            With FrmOpeningOther
+                Dim CName_ As String = ""
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                jsonObject("isFixed") = "10" ' isFixed.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Profile_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    CName_ = dt.Rows(0).Item("CName").ToString
+                    .txtName.Text = dt.Rows(0).Item("CName").ToString
+                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                    Dim OpnAmt As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt").ToString)    '   Ya Yan shi (-)
+                    If OpnAmt > 0 Then
+                        .txtYaAmt.Text = 0
+                        .txtPayAmt.Text = Tp(OpnAmt)
+                    Else
+                        .txtYaAmt.Text = Tp((-1) * OpnAmt)
+                        .txtPayAmt.Text = 0
+                    End If
+                    '********
+                    .AID.Text = dt.Rows(0).Item("AID").ToString
+                    .ShowDialog()
+                    LoadDgvAllCust()
+                    Exit Sub
+                End If
+            End With
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub DelDeli()
+        MenuStrip3.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+            Exit Sub
+        End If
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to deli profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("title") = DGV_Cust.CurrentRow.Cells(1).Value.ToString
+                jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Profile_Opening", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblDProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value.ToString() & "';" &
+                                      "Delete from TblDMenProfile Where DAID = '" & DGV_Cust.CurrentRow.Cells(12).Value.ToString() & "';")
+                        DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+    End Sub
+    Private Sub EditDeli()
+        MenuStrip3.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
+            Exit Sub
+        End If
+        Try
+            With FrmOpeningDelivery
+                Dim dt As DataTable
+                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DGV_Cust.CurrentRow.Cells(12).Value & "/" & RegKey)
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    .txtName.Text = dt.Rows(0).Item("DName").ToString
+                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("DName").ToString
+                    .txtTown.Text = dt.Rows(0).Item("Town").ToString
+                    .AID.Text = dt.Rows(0).Item("AID").ToString
+
+                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+                    If Amt_ > 0 Then
+                        .txtPayAmt.Text = 0
+                        .txtYaAmt.Text = Amt_
+                    Else
+                        .txtPayAmt.Text = (-1) * Amt_
+                        .txtYaAmt.Text = 0
+                    End If
+                    .ShowDialog()
+                    LoadDgvAllCust()
+                    Exit Sub
+                End If
+            End With
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+    End Sub
+    Private Sub DelCustomer()
+        MenuStrip2.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+            Exit Sub
+        End If
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_Opening", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
+                        SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub EditCustomer()
+        MenuStrip1.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
+            Exit Sub
+        End If
+        Try
+            With FrmOpeningCustomer
+                Dim CName_ As String = ""
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Sale/Edit_Profile_Customer_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    CName_ = dt.Rows(0).Item("CName").ToString
+                    .txtName.Text = dt.Rows(0).Item("CName").ToString
+                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                    .cboTown.Text = dt.Rows(0).Item("Town").ToString
+                    .cboDivision.Text = dt.Rows(0).Item("Division").ToString
+                    .AID.Text = dt.Rows(0).Item("AID").ToString
+                    .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
+                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+                    If Amt_ > 0 Then
+                        .txtPayAmt.Text = 0
+                        .txtYaAmt.Text = Amt_
+                    Else
+                        .txtPayAmt.Text = (-1) * Amt_
+                        .txtYaAmt.Text = 0
+                    End If
+                    .ShowDialog()
+                    LoadDgvAllCust()
+                    Exit Sub
+                End If
+            End With
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub None()
+        MenuStrip1.Hide()
+    End Sub
+    Private Sub EditSupplier()
+        MenuStrip2.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
+            Exit Sub
+        End If
+        Try
+            With FrmOpeningSupplier
+                Dim CName_ As String = ""
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("AID") = Dgv_Sup.CurrentRow.Cells(11).Value.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Purchase/Edit_Profile_Supplier_2", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    FrmOpeningSupplier.ChkConsig.Enabled = False
+                    CName_ = dt.Rows(0).Item("SName").ToString
+                    .txtName.Text = dt.Rows(0).Item("SName").ToString
+                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                    .txtOrgName.Text = dt.Rows(0).Item("SName").ToString
+                    .cboTown.Text = dt.Rows(0).Item("Town").ToString
+                    .cboDivision.Text = dt.Rows(0).Item("Division").ToString
+                    If dt.Rows(0).Item("isConsign") = 0 Then
+                        frmSupplierSub.ChkConsig.Checked = False
+                    Else
+                        frmSupplierSub.ChkConsig.Checked = True
+                    End If
+                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+                    If Amt_ > 0 Then
+                        .txtOYaAmt.Text = 0
+                        .txtOAmt.Text = Amt_
+                    Else
+                        .txtOYaAmt.Text = (-1) * Amt_
+                        .txtOAmt.Text = 0
+                    End If
+
+                    Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
+                    If Amt_f > 0 Then
+                        .txtOYaAmtF.Text = 0
+                        .txtOAmtF.Text = Amt_f
+                    Else
+                        .txtOYaAmtF.Text = (-1) * Amt_f
+                        .txtOAmtF.Text = 0
+                    End If
+                    .AID.Text = dt.Rows(0).Item("AID").ToString
+                    .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
+                    .ShowDialog()
+                    LoadDgvAllSup()
+                    'Get_SupplierCloudToOff()
+                    Exit Sub
+                End If
+            End With
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub DelSupplier()
+        MenuStrip2.Hide()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+            Exit Sub
+        End If
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = Dgv_Sup.CurrentRow.Cells(11).Value.ToString
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Del_Profile_Supplier_Opening", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblSProfile Where AID = '" & Dgv_Sup.CurrentRow.Cells(11).Value & "';")
+                        SendNoti("", "Delete from TblSProfile Where AID = '" & Dgv_Sup.CurrentRow.Cells(11).Value & "'«")
+                        Dgv_Sup.Rows.Remove(Dgv_Sup.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+    End Sub
+    Private Sub SetCreditLoss()
+        MenuStrip1.Hide()
+        Try
+            Dim aid As String = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+            If aid <> "" Then
+                Dim Amt_Ya As Double = ChangeNumber(DGV_Cust.CurrentRow.Cells(10).Value.ToString)
+                If Amt_Ya > 0 Then
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("aid") = aid
+                    jsonObjectnew("Amt_Ya") = Amt_Ya.ToString
+                    jsonObjectnew("MeText") = "အကြွေးဆုံးသတ်မှတ်ခြင်း"
+                    jsonObjectnew("RegAcNo") = RegAcNo
+                    jsonObjectnew("RegKey") = RegKey
+                    jsonObjectnew("LoginStore") = LoginStore
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SetCreditLoss", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            MsgBox("")
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
+                    End If
+                Else
+                    MsgBox("အကြွေးဆုံးသတ်မှတ်ရန် ရရန်ရှိ ငွေမရှိပါ။")
+                End If
+
+            End If
+
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub RemoveDB()
+        MenuStrip1.Hide()
+        Try
+            Dim aid As String = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+            If aid <> "" Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("aid") = aid
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SetCreditLossReverse", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        MsgBox("")
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
     End Sub
     Private Sub AddTitle()
         cboRptType.Items.Clear()
@@ -204,9 +678,11 @@ Public Class UCCreditAll
         PictureBox3.Visible = v
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        BtnOpening.Visible = False
         Select Case cboAllorByOne.Text
             Case "အားလုံး"
                 FindByAll()
+                BtnOpening.Visible = True
             Case "တစ်ဦးချင်း"
                 FindByOne()
             Case "By Due Date"
@@ -341,21 +817,8 @@ Public Class UCCreditAll
         Find_CustDeli_ByOne()
     End Sub
     Private Sub Find_CustDeli_ByOne()
-        'Dim dt As DataTable
-        'Select Case cboRptType.Text
-        '    Case "Customer"
-        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditCustomerLedger")
-        '    Case "Deli"
-        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditDeliLedger")
-        '    Case "Other"
-        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditOtherLedger")
-        '    Case "Supplier"
-        '        dt = sp_CreditCustomerLedger(pAID, txtSDate.Text, txtEDate.Text, "sp_CreditSupplierLedger")
-        'End Select
         Dim stDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CustDeli_ByOne/" & DbName & "/" & pAID & "/" & stDate & "/" & edDate & "/" & RegKey & "/" & cboRptType.Text.Replace("/", "^"))
-
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("pAID") = pAID
@@ -478,7 +941,6 @@ Public Class UCCreditAll
 
     End Sub
     Private Sub cboAllorByOne_DropDownClosed(sender As Object, e As EventArgs) Handles cboAllorByOne.DropDownClosed
-        '        cboAllorByOne.Items.Add("By Due Date")
         Select Case cboAllorByOne.Text
             Case "အားလုံး"
                 UIbyOneOrAll(False)
@@ -526,61 +988,6 @@ Public Class UCCreditAll
         txtFindBySelect.Text = ""
     End Sub
 
-    '            Dim adding As String = ""
-    '            If isAllFilter Then
-    '                Select Case cboSearchType.Text
-    '                    Case "အမည်"
-    '                        adding = " and S.CName = N'" & txtFindBySelect.Text & "'"
-    '                    Case "ဖုန်းနံပါတ်"
-    '                        adding = " and S.PhNo = N'" & txtFindBySelect.Text & "'"
-    '                    Case "လိပ်စာ"
-    '                        adding = " and S.Address = N'" & txtFindBySelect.Text & "'"
-    '                    Case "မြို့အမည်"
-    '                        adding = " and S.Town = N'" & txtFindBySelect.Text & "'"
-    '                End Select
-    '            End If
-
-    '            Dim qy As String = ""
-    '            Select Case cboRptType.Text
-    '                Case "Customer"
-    '                    '                  qy = "SELECT ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.AID,S.CName AS SName,S.PhNo,S.Address,S.OAmt,ISNULL(Sale.Amt,0) + S.OAmt - ISNULL(Bal.Amt,0) AS Blc,
-    '                    '  S.Remark,S.limitAmt,(S.Town + ', ' + S.Division) AS TwnDivi FROM TblCProfile AS S LEFT JOIN (SELECT CID, SUM((Price - Discount + Tax) * Qty) AS Amt   FROM TblSale   WHERE isFOC = 0           
-    '                    '  GROUP BY CID) AS Sale ON Sale.CID = S.AID LEFT JOIN (SELECT CAID, SUM(((InAmt + InAmt_b) + DisAmt) - (OutAmt + OutAmt_b)) AS Amt  FROM TblBalance  GROUP BY CAID) AS Bal ON Bal.CAID = S.AID WHERE S.AID > 0  
-    '                    'AND S.rKey = '" & RegKey & "'" & adding & ";"
-
-    '                    qy = "SELECT  ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.CName AS SName,S.PhNo,S.Address,S.OAmt,S.AID,S.Remark,S.limitAmt,
-    '(S.Town + ', ' + S.Division) AS TwnDivi,( ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0)   + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)
-    '    ) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)    - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    '    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
-    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    '    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "' GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
-    '                Case "Deli"
-    '                    '                  qy = "SELECT ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.AID,S.DName AS SName,S.PhNo,S.Address,0 as OAmt,ISNULL(Sale.Amt,0)  - ISNULL(Bal.Amt,0) AS Blc,
-    '                    '  '' as Remark,0 as limitAmt,'' AS TwnDivi FROM TblDProfile AS S LEFT JOIN (SELECT DliAID, SUM((Price - Discount + Tax) * Qty) AS Amt   FROM TblSale   WHERE isFOC = 0           
-    '                    '  GROUP BY DliAID) AS Sale ON Sale.DliAID = S.AID LEFT JOIN (SELECT DliAID, SUM(((InAmt + InAmt_b) + DisAmt) - (OutAmt + OutAmt_b)) AS Amt  FROM TblBalance  GROUP BY DliAID) AS Bal ON Bal.DliAID = S.AID WHERE S.AID > 0  
-    '                    'AND S.rKey = '" & RegKey & "'" & adding & ";"
-
-    '                    qy = "SELECT   ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,S.DName AS SName,S.PhNo,S.Address,S.OAmt,S.AID,'' as Remark,0 as limitAmt,
-    'S.Town AS TwnDivi,(ISNULL(S.OAmt,0) + ISNULL(SaleData.SaleAmt,0)  + ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblDProfile AS S
-    'LEFT JOIN (SELECT D.DliAID,   SUM(((D.Price + D.Tax - D.Discount) * D.Qty)  - ((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt
-    '    FROM TblSale AS D    WHERE D.rKey ='" & RegKey & "' AND D.isFOC = 0    GROUP BY D.DliAID) SaleData ON SaleData.DliAID = S.AID LEFT JOIN (SELECT D1.DliAID,
-    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,
-    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    '    FROM TblBalance AS D1     WHERE D1.rKey = '" & RegKey & "'    GROUP BY D1.DliAID
-    ') BalData ON BalData.DliAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
-
-    '                Case "Other"
-    '                    Dim Q As String = "(SELECT ISNULL(SUM(D1.OutAmt + D1.OutAmt_b),0)  - ISNULL(SUM(D1.InAmt + D1.InAmt_b),0) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Amt"
-    '                    qy = "SELECT  CName AS SName,PhNo,Address,0 as OAmt,'' as Remark,0 as limitAmt,'' AS TwnDivi," & Q & " FROM    TblOProfile As S Where S.rKey = '" & RegKey & "'" & adding & ""
-    '            End Select
-
-    'Dim dt As DataTable
-    'Dim da As SqlDataAdapter
-    'Dim ds As New DataSet
-    'da = New SqlDataAdapter(qy, conn)
-    'da.Fill(ds, "E")
-    'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllCust/" & DbName & "/" & isAllFilter & "/" & cboSearchType.Text.Replace("/", "^") & "/" &
-    'SrType & "/" & cboRptType.Text.Replace("/", "^") & "/" & RegKey)
     Public Sub LoadDgvAllCust() 'ByVal v1 As String, ByVal str As String)
         Try
             Dim SrType As String = ""
@@ -656,8 +1063,8 @@ Public Class UCCreditAll
                             .Columns(4).Visible = True
                             .Columns(5).Visible = True
 
-                            .Columns(6).Visible = True
-                            .Columns(7).Visible = True
+                            .Columns(6).Visible = False
+                            .Columns(7).Visible = False
 
                             .Columns(8).Visible = False
                             .Columns(9).Visible = False
@@ -686,8 +1093,9 @@ Public Class UCCreditAll
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
 
-                            .Columns(6).Visible = True
-                            .Columns(7).Visible = True
+                            .Columns(6).Visible = False
+                            .Columns(7).Visible = False
+
                             .Columns(8).Visible = True
                             .Columns(9).Visible = True
 
@@ -713,50 +1121,10 @@ Public Class UCCreditAll
         End Try
     End Sub
 
-    'Dim adding As String = ""
-    'If isAllFilter Then
-    '    Select Case cboSearchType.Text
-    '        Case "အမည်"
-    '            adding = " and S.SName = N'" & txtFindBySelect.Text & "'"
-    '        Case "ဖုန်းနံပါတ်"
-    '            adding = " and S.PhNo = N'" & txtFindBySelect.Text & "'"
-    '        Case "လိပ်စာ"
-    '            adding = " and S.Address = N'" & txtFindBySelect.Text & "'"
-    '        Case "မြို့အမည်"
-    '            adding = " and S.Town = N'" & txtFindBySelect.Text & "'"
-    '    End Select
-    'End If
-
-    '            '            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,(S.Town + ', ' + S.Division) as TwnDivi,
-    '            '    ISNULL(P.PAmt, 0) + S.OAmt - ISNULL(B.BAmt, 0) AS Blc,ISNULL(P.FAmt, 0) + S.FAmt - ISNULL(B.BAmtC, 0) AS Blc2 FROM TblSProfile AS S
-    '            'LEFT JOIN (SELECT SID, SUM(Price * Qty) AS PAmt, SUM(FPrice * Qty) AS FAmt  FROM TblPurchase  GROUP BY SID) AS P ON P.SID = S.AID
-    '            'LEFT JOIN (SELECT SAID, SUM(OutAmt + DisAmt) AS BAmt, SUM(OutAmtC + DisAmtC) AS BAmtC  FROM TblBalance Where  isFOC = 0    GROUP BY SAID) AS B ON B.SAID = S.AID
-    '            'WHERE S.AID > 0  AND S.rKey = '" & RegKey & "'" & adding & ";"
-    '            Dim qy As String = "SELECT  S.AID,S.SName,S.PhNo,S.Address,S.OAmt,S.FAmt,S.Remark,ROW_NUMBER() OVER(ORDER BY S.AID ASC) AS Row,
-    '(S.Town + ', ' + S.Division) as TwnDivi,(ISNULL(S.OAmt,0)  + ISNULL(P.PurchaseAmt,0) + ISNULL(B.InAmt,0)
-    '        - ISNULL(B.OutAmt,0) ) AS Amt, ( ISNULL(P.FPurchaseAmt,0)
-    '        - ISNULL(B.OutCost,0)) AS FrAmt FROM TblSProfile AS S LEFT JOIN ( SELECT D.SID,
-    '           SUM((D.Price * D.Qty) - (D.Price * D.RQty)) AS PurchaseAmt,
-    '           SUM((D.FPrice * D.Qty) - (D.FPrice * D.RQty)) AS FPurchaseAmt
-    '    FROM TblPurchase AS D    WHERE rKey = '" & RegKey & "' AND isFOC = 0
-    '    GROUP BY D.SID) P ON P.SID = S.AID LEFT JOIN ( SELECT D1.SAID,
-    '           SUM(ISNULL(InAmt,0) + ISNULL(DisAmt,0) + ISNULL(InAmt_b,0)) AS InAmt,
-    '           SUM(ISNULL(OutAmt,0) + ISNULL(DisAmt,0) + ISNULL(OutAmt_b,0)) AS OutAmt,
-    '           SUM(ISNULL(OutAmtC,0) + ISNULL(DisAmtC,0)) AS OutCost
-    '    FROM TblBalance AS D1    WHERE rKey = '" & RegKey & "'    GROUP BY D1.SAID) B ON B.SAID = S.AID WHERE S.rKey = '" & RegKey & "'" & adding & ";"
-    '            Dim da As SqlDataAdapter
-    '            Dim ds As New DataSet
-    '            da = New SqlDataAdapter(qy, conn)
-    '            da.Fill(ds, "E")
-    '            dt = ds.Tables("E")
     Public Sub LoadDgvAllSup()
         Try
             Dim FindBySelect As String = ""
             If txtFindBySelect.Text <> "" Then FindBySelect = txtFindBySelect.Text
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadDgvAllSup/" & DbName & "/" & isAllFilter &
-            '                 "/" & cboSearchType.Text.Replace("/", "^") & "/" & FindBySelect & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("isAllFilter") = isAllFilter
@@ -772,7 +1140,6 @@ Public Class UCCreditAll
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
             With Dgv_Sup
                 .Visible = True
                 Dgv_ByOne.Visible = False
@@ -1038,5 +1405,27 @@ Public Class UCCreditAll
                 Dgv_ByOneSup.Visible = False
                 Normal()
         End Select
+    End Sub
+
+    Private Sub BtnOpening_Click(sender As Object, e As EventArgs) Handles BtnOpening.Click
+        Select Case cboRptType.Text
+            Case "Customer"
+                FrmOpeningCustomer.ShowDialog()
+                LoadDgvAllCust()
+                Get_Customer()
+            Case "Supplier"
+                FrmOpeningSupplier.ShowDialog()
+                LoadDgvAllSup()
+                Get_SupplierCloudToOff()
+            Case "Delivery"
+                FrmOpeningDelivery.ShowDialog()
+                LoadDgvAllCust()
+                Get_Deli()
+            Case "Other"
+                FrmOpeningOther.ShowDialog()
+                LoadDgvAllCust()
+                Get_OtherName()
+        End Select
+
     End Sub
 End Class

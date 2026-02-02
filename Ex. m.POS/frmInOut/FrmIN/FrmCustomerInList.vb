@@ -194,7 +194,7 @@ Public Class FrmCustomerInList
                 Dim CName_ As String = ""
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
-                jsonObject("Cname") = DGV_AllList.CurrentRow.Cells(0).Value.ToString
+                jsonObject("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
                 Dim api As ApiResult = PostJsonToApi_DT("Sale/Edit_Profile_Customer_2", jsonToSend)
@@ -206,7 +206,6 @@ Public Class FrmCustomerInList
                 End If
 
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .txtName.Enabled = False
                     CName_ = dt.Rows(0).Item("CName").ToString
                     .txtName.Text = dt.Rows(0).Item("CName").ToString
                     .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -214,23 +213,13 @@ Public Class FrmCustomerInList
                     .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
                     .cboTown.Text = dt.Rows(0).Item("Town").ToString
                     .cboDivision.Text = dt.Rows(0).Item("Division").ToString
-                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
-
-                    If Amt_ > 0 Then
-                        .txtPayAmt.Text = 0
-                        .txtYaAmt.Text = Amt_
-                    Else
-                        .txtPayAmt.Text = (-1) * Amt_
-                        .txtYaAmt.Text = 0
-                    End If
 
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
                     '.txt.Text = ds.Tables("E").Rows(0).Item("limitAmt")
-                    .isOpening = True
+
                     .ShowDialog()
                     LoadCustomer("") '" Where UPPER(CName) like UPPER('%" & CName_ & "%')  order by CName")
-                    .txtName.Enabled = True
                     Exit Sub
                 End If
             End With
@@ -301,13 +290,7 @@ Public Class FrmCustomerInList
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         With FrmAddCustomer
-            .isOpening = True
-            .txtPayAmt.Text = "0"
-            .txtYaAmt.Text = "0"
-            .Label16.Visible = True
-            .txtPayAmt.Visible = True
-            .Label7.Visible = True
-            .txtYaAmt.Visible = True
+
             .ShowDialog()
         End With
         Dim cAID As String = GetID_to_String_off("Select CName From TblCProfile Order by AID DESC LIMIT 1")

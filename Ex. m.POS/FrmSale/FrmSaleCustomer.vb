@@ -8,7 +8,7 @@ Public Class FrmSaleCustomer
     Private isDiscountKDownAmt As Double
     Dim town_ As String
     Dim dividion_ As String
-
+    Public isDueDate As Boolean
     Private Sub ToolTpLoad()
         _toolTip.Active = True
         _toolTip.AutoPopDelay = 5000
@@ -268,111 +268,46 @@ Public Class FrmSaleCustomer
         V_lbl(10) = dividion_
 
         Dim dueDate As String = ""
-        If chkDueDate.Checked = True Then
+        If isDueDate = True Then
             Try
-                Dim gDate As Date = DateSerial(CInt(ChangeNumber(txtYear.Text)), CInt(ChangeNumber(txtMonth.Text)), CInt(ChangeNumber(txtDay.Text)))
+                Dim gDate As Date = txtDueDate.Text ' DateSerial(CInt(ChangeNumber(txtYear.Text)), CInt(ChangeNumber(txtMonth.Text)), CInt(ChangeNumber(txtDay.Text)))
                 dueDate = ",'" & gDate.ToString("yyyy-MM-dd") & "'"
+                'dueDate = ",'" & txtDueDate.Text & "'"
             Catch ex As Exception
                 MsgBox("Wrong Due Date: " & ex.Message)
                 Exit Sub
             End Try
         End If
-
         Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
         Dim NetCrdSaleAmt As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)
-
         UCSale.U.SaveSale(Lbl_P, Lbl_Dta, V_lbl, chkPrint.Checked, x_CrPrintPreview, CashTp, Cash_Amt, Bank_Amt, Crd_Amt, 0, 0, "", 0, 1, dueDate, NetCrdSaleAmt)
-        'DeliAID, DMenAid, DCashTyp, DPickDeli, CrdSaleStd, dueDate
         Me.Close()
     End Sub
 
     Private Sub FrmSaleCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
+        isDueDate = False
         If is_TaxInclude And get_TaxPer > 0 Then
             lblTax.Text = "Tax (" & Tp(get_TaxPer) & ") %"
-
             lblTax.Visible = True
             txtTax.Visible = True
-
-            'lblSubTotal.Location = New Point(27, 148)
-            'txtSubTotal.Location = New Point(139, 140)
-
-            'lblPrvReamin.Location = New Point(27, 189)
-            'txtPrvReamin.Location = New Point(139, 182)
-
-            'lblTotal.Location = New Point(27, 232)
-            'txtTotal.Location = New Point(139, 225)
-
-            'lblBankAcc.Location = New Point(26, 275)
-            'cboBankAcc.Location = New Point(139, 268)
-
-            'lblCash.Location = New Point(27, 320)
-            'txtCash.Location = New Point(139, 313)
-
-            'lblRemain.Location = New Point(27, 364)
-            'txtRemain.Location = New Point(139, 356)
-
-            'lblTotalRemain.Location = New Point(27, 406)
-            'txtTotalRemain.Location = New Point(139, 399)
-
-            If is_SaleDueDate Then
-                Me.Height = 551
-                PnlDueDate.Visible = True
-
-                'PnlDueDate.Location = New Point(32, 444)
-                'chkPrint.Location = New Point(161, 504)
-                'Button2.Location = New Point(220, 494)
-                'chkPrvAmt.Location = New Point(20, 504)
-            Else
-                Me.Height = 500
-                PnlDueDate.Visible = False
-
-                'chkPrint.Location = New Point(161, 452)
-                'Button2.Location = New Point(220, 442)
-                'chkPrvAmt.Location = New Point(20, 452)
-            End If
+            'If is_SaleDueDate Then
+            '    PnlDueDate.Visible = True
+            'Else
+            '    PnlDueDate.Visible = False
+            'End If
         Else
             lblTax.Visible = False
             txtTax.Visible = False
 
-            'lblSubTotal.Location = New Point(27, 104)
-            'txtSubTotal.Location = New Point(139, 97)
-
-            'lblPrvReamin.Location = New Point(27, 148)
-            'txtPrvReamin.Location = New Point(139, 140)
-
-            'lblTotal.Location = New Point(27, 189)
-            'txtTotal.Location = New Point(139, 182)
-
-            'lblBankAcc.Location = New Point(26, 232)
-            'cboBankAcc.Location = New Point(139, 225)
-
-            'lblCash.Location = New Point(27, 275)
-            'txtCash.Location = New Point(139, 268)
-
-            'lblRemain.Location = New Point(27, 320)
-            'txtRemain.Location = New Point(139, 313)
-
-            'lblTotalRemain.Location = New Point(27, 364)
-            'txtTotalRemain.Location = New Point(139, 356)
-            If is_SaleDueDate Then
-                Me.Height = 503
-                PnlDueDate.Visible = True
-                'PnlDueDate.Location = New Point(33, 399)
-                'chkPrint.Location = New Point(161, 458)
-                'Button2.Location = New Point(220, 448)
-
-                'chkPrvAmt.Location = New Point(20, 458)
-            Else
-                Me.Height = 457
-                PnlDueDate.Visible = False
-
-                'chkPrint.Location = New Point(161, 410)
-                'Button2.Location = New Point(220, 400)
-
-                'chkPrvAmt.Location = New Point(20, 410)
-            End If
+            'If is_SaleDueDate Then
+            '    Me.Height = 503
+            '    PnlDueDate.Visible = True
+            'Else
+            '    Me.Height = 457
+            '    PnlDueDate.Visible = False
+            'End If
         End If
-        'Button1.Location = New Point(103, txtCash.Location.Y)
+
         txtFOC.Enabled = False
         isDisKDownAmt = 0
         isDiscountKDownAmt = 0
@@ -382,7 +317,6 @@ Public Class FrmSaleCustomer
                 Case DialogResult.Yes
                     Intr_Condi = False
                     End
-                    'UC_ShopClose.Close_ShopFunction()
                 Case DialogResult.No
                     Exit Sub
             End Select
@@ -390,7 +324,6 @@ Public Class FrmSaleCustomer
         ToolTpLoad()
         CustTxtClrs()
         cboBankAcc.Text = ""
-        'txtSubTotal.Text = ChangeNumber(txtSubTotal.Text)
         town_ = ""
         dividion_ = ""
         LoadCust()
@@ -404,9 +337,6 @@ Public Class FrmSaleCustomer
         Else
             CashLabelStd_off()
         End If
-        txtYear.Text = Today.Year
-        txtMonth.Text = Today.Month
-        txtDay.Text = Today.Day
     End Sub
 
     Private Sub txtDiscount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDiscount.KeyDown
@@ -480,23 +410,6 @@ Public Class FrmSaleCustomer
         End If
     End Sub
 
-    'sender As Object, e As EventArgs)
-    '        Dim Cust As String = "SELECT TOP (1)  S.limitAmt,S.AID,S.CName,S.PhNo,S.Address,S.OAmt,S.Town,S.Division,S.AID,S.OAmt + ISNULL(SUM_Sale.TotalSale, 0) - ISNULL(SUM_Balance.TotalBalance, 0) AS Amt
-    'FROM TblCProfile AS S LEFT JOIN (SELECT  D.CID,SUM(((D.Price + D.Tax) - D.Discount) * D.Qty  - ((D.Price + D.Tax) - D.Discount) * D.RQty) AS TotalSale
-    '    FROM TblSale AS D  WHERE D.rKey = '" & RegKey & "' and D.isFOC = 0 GROUP BY D.CID) AS SUM_Sale   ON SUM_Sale.CID = S.AID LEFT JOIN (SELECT  D1.CAID,
-    'SUM((D1.InAmt + D1.DisAmt + D1.InAmt_b) - (D1.OutAmt + D1.OutAmt_b)) AS TotalBalance  FROM TblBalance AS D1 WHERE D1.rKey = '" & RegKey & "'
-    '      AND D1.DliCashType != 'COD' GROUP BY D1.CAID) AS SUM_Balance  ON SUM_Balance.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = N'" & UC_Sale.U.CustID & "';"
-
-    '        Dim c2 As String = "SELECT  TOP (1)  S.limitAmt,S.AID,S.CName,S.PhNo,S.Address,S.OAmt,S.Town,S.Division,S.AID,(ISNULL(S.OAmt,0)  + ISNULL(SaleData.SaleAmt,0) 
-    '+ ISNULL(BalData.OutAmt,0)  - ISNULL(BalData.InAmt,0)) AS Amt FROM TblCProfile AS S LEFT JOIN (SELECT D.CID, SUM(((D.Price + D.Tax - D.Discount) * D.Qty)   -
-    '((D.Price + D.Tax - D.Discount) * D.RQty)) AS SaleAmt    FROM TblSale AS D   WHERE D.rKey = '" & RegKey & "' and isFOC = 0   GROUP BY D.CID) SaleData ON SaleData.CID = S.AID LEFT JOIN ( SELECT D1.CAID,
-    '           SUM(CASE WHEN D1.DliCashType != 'COD' THEN (OutAmt + OutAmt_b) ELSE 0 END) AS OutAmt,  SUM(CASE WHEN D1.DliCashType != 'COD' THEN (InAmt + DisAmt + InAmt_b) ELSE 0 END) AS InAmt
-    '    FROM TblBalance AS D1    WHERE D1.rKey ='" & RegKey & "'    GROUP BY D1.CAID) BalData ON BalData.CAID = S.AID WHERE S.rKey = '" & RegKey & "'  AND S.AID = '" & UC_Sale.U.CustID & "';"
-
-    '        Dim ds As New DataSet
-    '        Dim da As SqlDataAdapter
-    '        da = New SqlDataAdapter(c2, conn)
-    '        da.Fill(ds, "E")
     Private Sub LoadCust()
         Try
             Dim dt As DataTable
@@ -520,7 +433,7 @@ Public Class FrmSaleCustomer
         End Try
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button4.Click
         If UC_Sale.U.CustID = 0 Then
             MsgBox("Select Customer။")
             Exit Sub
@@ -532,7 +445,12 @@ Public Class FrmSaleCustomer
         FrmCustPointSet.ShowDialog()
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Me.Close()
+    End Sub
+
+    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+        FrmSetDueDate.ShowDialog()
     End Sub
 End Class

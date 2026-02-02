@@ -35,7 +35,6 @@ Public Class FrmSaYanForFixedAst
         OName = ""
         OAID = 0
         txtCashAccount.Text = LoginCashAccount
-        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount
@@ -109,19 +108,6 @@ Public Class FrmSaYanForFixedAst
 
         End Try
     End Sub
-    'Dim dAmt As Double = cash
-    'Dim cb As String = "CASH"
-    'If bank > 0 Then
-    '    cb = "BANK"
-    '    dAmt = bank
-    'End If
-    'Dim d As String = "Delete From TblBalance Where AID = '" & aid & "' and rKey ='" & RegKey & "';"
-    'd = d & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Delete',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(dAmt) & "');"
-    'If CreateTBL(d) Then
-
-    '    DgvRow.Rows.Remove(DgvRow.CurrentRow)
-    '    MsgBox("Delete complete!")
-    'End If
 
     Private Sub Edit()
         MenuStrip1.Hide()
@@ -177,15 +163,7 @@ Public Class FrmSaYanForFixedAst
     End Sub
     Private Sub loadToday()
         Try
-            'Dim Sq_ As String = "Select bankName,OutAmt,OutAmt_b,AID From TblBalance Where rKey = '" & RegKey & "' and IDate = '" & LoginDate &
-            '    "' and CashAccount = N'" & LoginCashAccount & "' and (OutAmt > 0 or OutAmt_b > 0) and Type = 'OutSyFixed' and isSYFixedUsed = '0'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSayanforfixedast_loadToday/" & DbName & "/" & RegKey & "/" & LDate & "/" & LoginCashAccount.Replace("/", "^"))
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
@@ -310,32 +288,6 @@ Public Class FrmSaYanForFixedAst
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    '        Dim qy_ As String = "OutAmt"
-    '        'Dim qy_in As String = "InAmt"
-    '        If cboCashBank.Text <> "CASH" Then
-    '            qy_ = "OutAmt_b"
-    '            'qy_in = "InAmt_b"
-    '        End If
-
-    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,OAID,Title) values (" &
-    '  "N'ပုံသေပိုင်အတွက်စရံပေး','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
-    '"',N'" & txtCashAccount.Text & "','OutSyFixed',N'" & rmk & "','" & OAID & "',N'ပုံသေပိုင်အတွက်စရံပေး');"
-    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
-    '        If CreateTBL(sq) = True Then
-    '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "' and Type = 'OutSyFixed'")
-    '            If Dr.Length = 0 Then
-    '                Dim R As DataRow = ExpenseTitle_Table.NewRow
-    '                R("Abt") = abt
-    '                R("Type") = "OutSyFixed"
-    '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-    '            End If
-    '            LoadAbt()
-    '            cboCashBank.SelectedIndex = 0
-    '            txtClrs()
-    '            MsgBox("Save complete!")
-    '            loadToday()
-    '        End If
-
     Private Sub LoadAbt()
         Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'OutSyFixed'")
         Dim New_Dt As DataTable
@@ -403,9 +355,7 @@ Public Class FrmSaYanForFixedAst
         End If
     End Sub
     Private Sub CalculateB()
-        'Dim Q As String = "(SelectSum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
-        'Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
-        'Dim Amt As Double = GetString_to_Double(qry)
+
         Dim Amt As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey

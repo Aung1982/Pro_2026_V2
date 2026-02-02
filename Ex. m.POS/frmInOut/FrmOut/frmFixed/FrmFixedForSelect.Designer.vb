@@ -39,7 +39,7 @@ Partial Class FrmFixedForSelect
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(242, 39)
         Me.Button6.TabIndex = 3256
-        Me.Button6.Text = "ပုံသေပိုင်ဝယ်/ငှား(fixed assets)"
+        Me.Button6.Text = "ပုံသေပိုင်ဝယ် (fixed assets)"
         Me.Button6.UseVisualStyleBackColor = True
         '
         'Button5

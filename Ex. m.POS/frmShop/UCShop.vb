@@ -51,33 +51,7 @@ Public Class UCShop
         'LoadLanEng()
         'LoadLanMM()
         btnStarting.Visible = False
-
-        'If Intr_Condi Then
-        '    If isAppInRealWorkflow = False Then
-        '        btnStarting.Visible = True
-        '        Dim currentDate As Date = DateTime.Now
-        '        Dim daysDiff As Integer = DateDiff(DateInterval.Day, St_AppRegDate, currentDate)
-        '        Dim Remain_d As Integer = (30 - daysDiff)
-        '        btnStarting.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်, လက်ကျန် ရက် (" & Remain_d & " ရက်)"
-        '        If Remain_d <= 0 Then
-        '            MsgBox("လုပ်ငန်းစတင်လည်ပါတ်ရန် သတ်မှတ်ချိန်ပြည့်သွားပါသဖြင့် , Auto သတ်မှတ်ပါမည်။")
-
-        '            Dim Success As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Shop/sp_setAppStarting_String/" & DbName & "/" & RegKey)
-        '            If Success = 1 Then
-        '                MsgBox("လုပ်ငန်းစတင်လည်ပါတ်မည့်ရက် သတ်မှတ်ပြီးပါပြီ။")
-        '                btnStarting.Visible = False
-        '                isAppInRealWorkflow = True
-        '            Else
-        '                MsgBox("error: Excellent နှင့်ဆက်သွယ်ပါ။")
-        '            End If
-        '        End If
-        '    Else
-        '        btnStarting.Visible = False
-        '    End If
-        'Else
-        '    btnStarting.Visible = False
-        'End If
-
+        lblShopDate.Text = RegisterShopName
         LnUShop_Std_off = "အသုံးပြုသူ ဝင်ရောက်ထားခြင်းမရှိပါ"
         LnUShop_Std_on = "အသုံးပြုသူ ဝင်ရောက်ပြီးဖြစ်ပါသည်။"
         lan_FillDetails = "အချက်အလက်ပြည့်စုံစွာထည့်ပါ"
@@ -87,7 +61,6 @@ Public Class UCShop
         lan_PressLogin = "အချက်များဖြည့်ပြီး Login ကိုနိပ်ပါ"
         lan_CloudToLocal = "Cloud database မှ data များကို local database သို့ ထည့်မည်(synchronizing)"
         lan_OfftoCloud = "Excellent Multi POS (offline) data များကို mPOS cloud database သို့ ပြောင်းမည်။"
-
         Load_User()
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
@@ -393,7 +366,7 @@ Public Class UCShop
             MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
             Exit Sub
         End If
-
+        FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         'Dim Get_() As String
         'Get_ = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
 
@@ -417,7 +390,6 @@ Public Class UCShop
         'End If
 
         With FrmCPwd
-            txtSDate.Text = SrvDate
             LoginDate = SrvDate
             .St_ = cboStore.Text
             .CashAc_ = cbo_CashAc.Text
@@ -425,7 +397,6 @@ Public Class UCShop
             .CashAmt = CAmt
             .BankAmt = BAmt
             .ShowDialog()
-            txtSDate.Text = SrvDate
             If .loginStd = True Then
                 Button3.Visible = False
                 pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
@@ -539,20 +510,16 @@ Public Class UCShop
         If ds.Tables("E").Rows.Count > 0 Then
             With FrmCPwd
                 LoginDate = Today.ToString("yyyy-MM-dd")
-                txtSDate.Text = LoginDate
                 LoginStVrNo = ds.Tables("E").Rows(0).Item("StartVrNo").ToString
                 .St_ = cboStore.Text
                 .CashAc_ = cbo_CashAc.Text
                 .Usr_ = CboUName.Text
                 .ShowDialog()
                 If .loginStd = True Then
-                    'CtAmtSet() CashAccount အတွက် စဉ်စားရန်
                     pnlLogInSuccess.BackgroundImage = My.Resources.succcess
                     pnlLogInSuccess.Visible = True
-                    txtSDate.Text = LoginDate
                     Button3.Visible = False
                     btnStarting.Visible = False
-
                     CboUName.Enabled = False
                     cboCashAccount.Enabled = False
                     cboStore.Enabled = False

@@ -66,7 +66,7 @@ Module Mod_Noti
                 Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
                 Currency_Rate = c(0)
                 Currency_AID = c(1)
-                UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+                FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
             Case "UserLogin"
                 Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
                 Dim jsonObject As New JObject()

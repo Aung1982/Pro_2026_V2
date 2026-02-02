@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class UC_POut2
     Inherits System.Windows.Forms.UserControl
 
     'UserControl overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,10 +20,9 @@ Partial Class UC_POut2
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(UC_POut2))
-        Me.lblExRate = New System.Windows.Forms.Label()
         Me.lblSubTotal = New System.Windows.Forms.Label()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
@@ -33,24 +32,11 @@ Partial Class UC_POut2
         Me.imgVr = New System.Windows.Forms.PictureBox()
         Me.btnDraft = New System.Windows.Forms.PictureBox()
         Me.btnPurchase = New System.Windows.Forms.PictureBox()
-        Me.PicExLogo = New System.Windows.Forms.PictureBox()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
-        '
-        'lblExRate
-        '
-        Me.lblExRate.AutoSize = True
-        Me.lblExRate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!)
-        Me.lblExRate.ForeColor = System.Drawing.Color.Black
-        Me.lblExRate.Location = New System.Drawing.Point(55, 15)
-        Me.lblExRate.Name = "lblExRate"
-        Me.lblExRate.Size = New System.Drawing.Size(73, 33)
-        Me.lblExRate.TabIndex = 3231
-        Me.lblExRate.Text = "1560 ks"
         '
         'lblSubTotal
         '
@@ -158,17 +144,6 @@ Partial Class UC_POut2
         Me.btnPurchase.TabIndex = 3320
         Me.btnPurchase.TabStop = False
         '
-        'PicExLogo
-        '
-        Me.PicExLogo.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.US
-        Me.PicExLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicExLogo.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PicExLogo.Location = New System.Drawing.Point(5, 9)
-        Me.PicExLogo.Name = "PicExLogo"
-        Me.PicExLogo.Size = New System.Drawing.Size(45, 45)
-        Me.PicExLogo.TabIndex = 3230
-        Me.PicExLogo.TabStop = False
-        '
         'UC_POut2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -181,8 +156,6 @@ Partial Class UC_POut2
         Me.Controls.Add(Me.lblPurchase)
         Me.Controls.Add(Me.lblDraft)
         Me.Controls.Add(Me.DataGridView2)
-        Me.Controls.Add(Me.lblExRate)
-        Me.Controls.Add(Me.PicExLogo)
         Me.Controls.Add(Me.lblSubTotal)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
@@ -192,13 +165,10 @@ Partial Class UC_POut2
         CType(Me.imgVr, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PicExLogo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents lblExRate As Label
-    Friend WithEvents PicExLogo As PictureBox
     Friend WithEvents lblSubTotal As Label
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents DataGridView2 As DataGridView

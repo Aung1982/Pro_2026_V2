@@ -1147,7 +1147,6 @@ Public Class UCPosReport
             MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
-        cboDate.SelectedIndex = 0
 
     End Sub
 
@@ -1308,7 +1307,6 @@ Public Class UCPosReport
                 Dgv_Sale4.Visible = True
                 ReportSell_ByTotal(p_, v_, Sdt, Edt)
         End Select
-        cboDate.SelectedIndex = 0
     End Sub
     Public Sub ReportSell_ByItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
@@ -1446,7 +1444,6 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_BSelItm(ByVal d1 As String, ByVal d2 As String, ByVal Ord As String, ByVal pPrice As Integer)
         Try
-            cboDate.SelectedIndex = 0
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
             Dim jsonObject As New JObject()
@@ -1514,7 +1511,6 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByVoucher(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            cboDate.SelectedIndex = 0
             Dgv_Sale2.Columns(2).Visible = True
             Dgv_Sale2.Columns(8).Visible = True
 
@@ -1602,7 +1598,6 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByDate(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
-            cboDate.SelectedIndex = 0
             Dgv_Sale2.Columns(2).Visible = False
             Dgv_Sale2.Columns(8).Visible = False
 
@@ -1806,7 +1801,6 @@ Public Class UCPosReport
     End Sub
     Public Sub ReportSell_ByDelivery(ByVal d1 As String, ByVal d2 As String)
         Try
-            cboDate.SelectedIndex = 0
             Dim DelidoType As String = ""
             Dim DeliSearch As String = ""
             Dim Store As String = ""
@@ -2376,7 +2370,6 @@ Public Class UCPosReport
             MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
-        cboDate.SelectedIndex = 0
     End Sub
     Private Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer)
         Try
@@ -2456,8 +2449,6 @@ Public Class UCPosReport
             MsgBox(Ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
-        cboDate.SelectedIndex = 0
-
     End Sub
     Private Sub getRefund(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
@@ -2537,7 +2528,6 @@ Public Class UCPosReport
             MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
-        cboDate.SelectedIndex = 0
     End Sub
     Private Sub getReturn(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
@@ -2625,7 +2615,7 @@ Public Class UCPosReport
             MsgBox(ex.Message)
             Me.Cursor = Cursors.Arrow
         End Try
-        cboDate.SelectedIndex = 0
+
     End Sub
     Public Sub AddComboOther()
         cboDoType.Items.Clear()
@@ -2636,5 +2626,9 @@ Public Class UCPosReport
         'cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
         If cboRptType.Text = "အပြောင်းအရွှေ့စာရင်း" Then cboDoType.Items.Add("ဆိုင်-ဆိုင်ခွဲ သို့")
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        cboDate.SelectedIndex = 0
     End Sub
 End Class

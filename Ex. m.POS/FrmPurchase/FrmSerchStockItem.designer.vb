@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmSerchStockItem
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class FrmSerchStockItem
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -63,13 +63,7 @@ Partial Class FrmSerchStockItem
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSerchStockItem))
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.lblAll = New System.Windows.Forms.LinkLabel()
-        Me.lblF1 = New System.Windows.Forms.Label()
         Me.TxtName = New System.Windows.Forms.TextBox()
-        Me.Rad3 = New System.Windows.Forms.RadioButton()
-        Me.Rad2 = New System.Windows.Forms.RadioButton()
-        Me.Rad1 = New System.Windows.Forms.RadioButton()
-        Me.Rad1_S = New System.Windows.Forms.RadioButton()
-        Me.chkStock = New System.Windows.Forms.CheckBox()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -117,13 +111,18 @@ Partial Class FrmSerchStockItem
         Me.Column38 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.chkStockSUnit = New System.Windows.Forms.CheckBox()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.DataGridViewTextBoxColumn22 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn23 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.cboSearchType = New System.Windows.Forms.ComboBox()
+        Me.chkPrice1 = New System.Windows.Forms.CheckBox()
+        Me.chkPrice2 = New System.Windows.Forms.CheckBox()
+        Me.chkPPrice = New System.Windows.Forms.CheckBox()
+        Me.chkStockQty = New System.Windows.Forms.CheckBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.chkStockSUnit = New System.Windows.Forms.CheckBox()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -137,7 +136,7 @@ Partial Class FrmSerchStockItem
         '
         Me.lblAll.AutoSize = True
         Me.lblAll.LinkColor = System.Drawing.Color.Red
-        Me.lblAll.Location = New System.Drawing.Point(1037, 21)
+        Me.lblAll.Location = New System.Drawing.Point(1077, 6)
         Me.lblAll.Name = "lblAll"
         Me.lblAll.Size = New System.Drawing.Size(147, 21)
         Me.lblAll.TabIndex = 3419
@@ -145,90 +144,16 @@ Partial Class FrmSerchStockItem
         Me.lblAll.Text = "Redownload all stock data"
         Me.lblAll.Visible = False
         '
-        'lblF1
-        '
-        Me.lblF1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblF1.AutoSize = True
-        Me.lblF1.ForeColor = System.Drawing.Color.Blue
-        Me.lblF1.Location = New System.Drawing.Point(961, 1)
-        Me.lblF1.Name = "lblF1"
-        Me.lblF1.Size = New System.Drawing.Size(223, 21)
-        Me.lblF1.TabIndex = 3418
-        Me.lblF1.Text = "Cloud တွင်တိုက်ရိုက်ရှာရန်အတွက် (F1) နိပ်ပါ"
-        Me.lblF1.Visible = False
-        '
         'TxtName
         '
         Me.TxtName.AcceptsTab = True
         Me.TxtName.BackColor = System.Drawing.Color.White
         Me.TxtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.TxtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TxtName.Location = New System.Drawing.Point(433, 16)
+        Me.TxtName.Location = New System.Drawing.Point(187, 11)
         Me.TxtName.Name = "TxtName"
-        Me.TxtName.Size = New System.Drawing.Size(234, 33)
+        Me.TxtName.Size = New System.Drawing.Size(194, 33)
         Me.TxtName.TabIndex = 3417
-        '
-        'Rad3
-        '
-        Me.Rad3.AutoSize = True
-        Me.Rad3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Rad3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Rad3.Location = New System.Drawing.Point(334, 17)
-        Me.Rad3.Name = "Rad3"
-        Me.Rad3.Size = New System.Drawing.Size(96, 30)
-        Me.Rad3.TabIndex = 3416
-        Me.Rad3.Text = "အမျိုးအစား"
-        Me.Rad3.UseVisualStyleBackColor = True
-        '
-        'Rad2
-        '
-        Me.Rad2.AutoSize = True
-        Me.Rad2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Rad2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Rad2.Location = New System.Drawing.Point(245, 17)
-        Me.Rad2.Name = "Rad2"
-        Me.Rad2.Size = New System.Drawing.Size(82, 30)
-        Me.Rad2.TabIndex = 3415
-        Me.Rad2.Text = "Barcode"
-        Me.Rad2.UseVisualStyleBackColor = True
-        '
-        'Rad1
-        '
-        Me.Rad1.AutoSize = True
-        Me.Rad1.Checked = True
-        Me.Rad1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Rad1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Rad1.Location = New System.Drawing.Point(5, 17)
-        Me.Rad1.Name = "Rad1"
-        Me.Rad1.Size = New System.Drawing.Size(68, 30)
-        Me.Rad1.TabIndex = 3414
-        Me.Rad1.TabStop = True
-        Me.Rad1.Text = "အမည်"
-        Me.Rad1.UseVisualStyleBackColor = True
-        '
-        'Rad1_S
-        '
-        Me.Rad1_S.AutoSize = True
-        Me.Rad1_S.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Rad1_S.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Rad1_S.Location = New System.Drawing.Point(80, 17)
-        Me.Rad1_S.Name = "Rad1_S"
-        Me.Rad1_S.Size = New System.Drawing.Size(157, 30)
-        Me.Rad1_S.TabIndex = 3420
-        Me.Rad1_S.Text = "အမည်(အတိုကောက်)"
-        Me.Rad1_S.UseVisualStyleBackColor = True
-        '
-        'chkStock
-        '
-        Me.chkStock.AutoSize = True
-        Me.chkStock.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkStock.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkStock.Location = New System.Drawing.Point(676, 4)
-        Me.chkStock.Name = "chkStock"
-        Me.chkStock.Size = New System.Drawing.Size(134, 56)
-        Me.chkStock.TabIndex = 3411
-        Me.chkStock.Text = "အချက်အလက်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "အားလုံးကြည့်မည်"
-        Me.chkStock.UseVisualStyleBackColor = True
         '
         'Column1
         '
@@ -312,7 +237,7 @@ Partial Class FrmSerchStockItem
         Me.DGVStock.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGVStock.EnableHeadersVisualStyles = False
         Me.DGVStock.GridColor = System.Drawing.Color.White
-        Me.DGVStock.Location = New System.Drawing.Point(1, 66)
+        Me.DGVStock.Location = New System.Drawing.Point(1, 50)
         Me.DGVStock.Name = "DGVStock"
         DataGridViewCellStyle36.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle36.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -325,7 +250,7 @@ Partial Class FrmSerchStockItem
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 51
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(1183, 634)
+        Me.DGVStock.Size = New System.Drawing.Size(885, 460)
         Me.DGVStock.TabIndex = 3413
         '
         'DataGridViewTextBoxColumn17
@@ -677,26 +602,14 @@ Partial Class FrmSerchStockItem
         Me.Column3.Name = "Column3"
         Me.Column3.Width = 80
         '
-        'chkStockSUnit
-        '
-        Me.chkStockSUnit.AutoSize = True
-        Me.chkStockSUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkStockSUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkStockSUnit.Location = New System.Drawing.Point(818, 4)
-        Me.chkStockSUnit.Name = "chkStockSUnit"
-        Me.chkStockSUnit.Size = New System.Drawing.Size(137, 56)
-        Me.chkStockSUnit.TabIndex = 3412
-        Me.chkStockSUnit.Text = "အရောင်း unit ဖြင့်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ကြည့်မည်"
-        Me.chkStockSUnit.UseVisualStyleBackColor = True
-        '
         'Panel3
         '
         Me.Panel3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel3.Controls.Add(Me.DataGridView2)
-        Me.Panel3.Location = New System.Drawing.Point(433, 49)
+        Me.Panel3.Location = New System.Drawing.Point(186, 43)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(469, 428)
+        Me.Panel3.Size = New System.Drawing.Size(469, 432)
         Me.Panel3.TabIndex = 3521
         '
         'DataGridView2
@@ -733,20 +646,8 @@ Partial Class FrmSerchStockItem
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(469, 428)
+        Me.DataGridView2.Size = New System.Drawing.Size(469, 432)
         Me.DataGridView2.TabIndex = 4
-        '
-        'Label1
-        '
-        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label1.AutoSize = True
-        Me.Label1.ForeColor = System.Drawing.Color.Blue
-        Me.Label1.Location = New System.Drawing.Point(961, 42)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(230, 21)
-        Me.Label1.TabIndex = 3522
-        Me.Label1.Text = "ဝယ်ဈေးဖေါ်ပြလျင် cloud မှ တိုက်ရိုက်ရှာသည်။"
-        Me.Label1.Visible = False
         '
         'DataGridViewTextBoxColumn22
         '
@@ -770,22 +671,109 @@ Partial Class FrmSerchStockItem
         Me.Column5.Name = "Column5"
         Me.Column5.Width = 130
         '
+        'cboSearchType
+        '
+        Me.cboSearchType.BackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.cboSearchType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboSearchType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.cboSearchType.FormattingEnabled = True
+        Me.cboSearchType.Items.AddRange(New Object() {"အမည်", "Barcode", "အမျိုးအစား", "အတိုကောက်"})
+        Me.cboSearchType.Location = New System.Drawing.Point(69, 10)
+        Me.cboSearchType.Name = "cboSearchType"
+        Me.cboSearchType.Size = New System.Drawing.Size(112, 34)
+        Me.cboSearchType.TabIndex = 3563
+        '
+        'chkPrice1
+        '
+        Me.chkPrice1.AutoSize = True
+        Me.chkPrice1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrice1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkPrice1.Location = New System.Drawing.Point(467, 12)
+        Me.chkPrice1.Name = "chkPrice1"
+        Me.chkPrice1.Size = New System.Drawing.Size(47, 30)
+        Me.chkPrice1.TabIndex = 3564
+        Me.chkPrice1.Text = "လီ"
+        Me.chkPrice1.UseVisualStyleBackColor = True
+        '
+        'chkPrice2
+        '
+        Me.chkPrice2.AutoSize = True
+        Me.chkPrice2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrice2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkPrice2.Location = New System.Drawing.Point(520, 12)
+        Me.chkPrice2.Name = "chkPrice2"
+        Me.chkPrice2.Size = New System.Drawing.Size(58, 30)
+        Me.chkPrice2.TabIndex = 3565
+        Me.chkPrice2.Text = "ကား"
+        Me.chkPrice2.UseVisualStyleBackColor = True
+        '
+        'chkPPrice
+        '
+        Me.chkPPrice.AutoSize = True
+        Me.chkPPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkPPrice.Location = New System.Drawing.Point(584, 12)
+        Me.chkPPrice.Name = "chkPPrice"
+        Me.chkPPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.chkPPrice.Size = New System.Drawing.Size(80, 30)
+        Me.chkPPrice.TabIndex = 3566
+        Me.chkPPrice.Text = "ဝယ်ဈေး"
+        Me.chkPPrice.UseVisualStyleBackColor = True
+        '
+        'chkStockQty
+        '
+        Me.chkStockQty.AutoSize = True
+        Me.chkStockQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkStockQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkStockQty.Location = New System.Drawing.Point(670, 12)
+        Me.chkStockQty.Name = "chkStockQty"
+        Me.chkStockQty.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.chkStockQty.Size = New System.Drawing.Size(90, 30)
+        Me.chkStockQty.TabIndex = 3567
+        Me.chkStockQty.Text = "လက်ကျန်"
+        Me.chkStockQty.UseVisualStyleBackColor = True
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(387, 14)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(74, 26)
+        Me.Label2.TabIndex = 3568
+        Me.Label2.Text = "ရောင်းဈေး"
+        Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'chkStockSUnit
+        '
+        Me.chkStockSUnit.AutoSize = True
+        Me.chkStockSUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkStockSUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.chkStockSUnit.Location = New System.Drawing.Point(912, 5)
+        Me.chkStockSUnit.Name = "chkStockSUnit"
+        Me.chkStockSUnit.Size = New System.Drawing.Size(137, 56)
+        Me.chkStockSUnit.TabIndex = 3412
+        Me.chkStockSUnit.Text = "အရောင်း unit ဖြင့်" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "ကြည့်မည်"
+        Me.chkStockSUnit.UseVisualStyleBackColor = True
+        Me.chkStockSUnit.Visible = False
+        '
         'FrmSerchStockItem
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(1184, 701)
-        Me.Controls.Add(Me.Label1)
+        Me.ClientSize = New System.Drawing.Size(887, 511)
+        Me.Controls.Add(Me.Label2)
+        Me.Controls.Add(Me.chkStockQty)
+        Me.Controls.Add(Me.chkPPrice)
+        Me.Controls.Add(Me.chkPrice2)
+        Me.Controls.Add(Me.chkPrice1)
+        Me.Controls.Add(Me.cboSearchType)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.lblAll)
-        Me.Controls.Add(Me.lblF1)
         Me.Controls.Add(Me.TxtName)
-        Me.Controls.Add(Me.Rad3)
-        Me.Controls.Add(Me.Rad2)
-        Me.Controls.Add(Me.Rad1)
-        Me.Controls.Add(Me.Rad1_S)
-        Me.Controls.Add(Me.chkStock)
         Me.Controls.Add(Me.DGVStock)
         Me.Controls.Add(Me.chkStockSUnit)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -797,7 +785,7 @@ Partial Class FrmSerchStockItem
         Me.Name = "FrmSerchStockItem"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ရှာရန်"
+        Me.Text = "ကုန်ပစ္စည်းရှာရန်"
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel3.ResumeLayout(False)
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
@@ -808,13 +796,7 @@ Partial Class FrmSerchStockItem
 
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
     Friend WithEvents lblAll As LinkLabel
-    Friend WithEvents lblF1 As Label
     Friend WithEvents TxtName As TextBox
-    Friend WithEvents Rad3 As RadioButton
-    Friend WithEvents Rad2 As RadioButton
-    Friend WithEvents Rad1 As RadioButton
-    Friend WithEvents Rad1_S As RadioButton
-    Friend WithEvents chkStock As CheckBox
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents EmployeeID As DataGridViewTextBoxColumn
     Friend WithEvents EmployeeName As DataGridViewTextBoxColumn
@@ -823,7 +805,6 @@ Partial Class FrmSerchStockItem
     Friend WithEvents Column4 As DataGridViewTextBoxColumn
     Friend WithEvents ID As DataGridViewTextBoxColumn
     Friend WithEvents DGVStock As DataGridView
-    Friend WithEvents chkStockSUnit As CheckBox
     Friend WithEvents DataGridViewTextBoxColumn17 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
@@ -865,8 +846,14 @@ Partial Class FrmSerchStockItem
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents Panel3 As Panel
     Friend WithEvents DataGridView2 As DataGridView
-    Friend WithEvents Label1 As Label
     Friend WithEvents DataGridViewTextBoxColumn22 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn23 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
+    Friend WithEvents cboSearchType As ComboBox
+    Friend WithEvents chkPrice1 As CheckBox
+    Friend WithEvents chkPrice2 As CheckBox
+    Friend WithEvents chkPPrice As CheckBox
+    Friend WithEvents chkStockQty As CheckBox
+    Friend WithEvents Label2 As Label
+    Friend WithEvents chkStockSUnit As CheckBox
 End Class

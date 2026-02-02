@@ -29,9 +29,7 @@ Public Class FrmBankHire
         OName = ""
         txtOName.Text = ""
         txtAmtIn.Text = ""
-
         txtCashAccount.Text = LoginCashAccount
-        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount
@@ -99,60 +97,7 @@ Public Class FrmBankHire
 
         End Try
     End Sub
-    'Private Sub Edit()
-    '    MenuStrip1.Hide()
-    '    Try
-    '        Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-    '        Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-    '        Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
 
-    '        'Dim cb As String = "CASH"
-    '        'Dim qy_ As String = "InAmt"
-    '        If aid <> "" Then
-    '            With FrmEditInCashAccount
-    '                If bank > 0 Then
-    '                    'cb = "BANK"
-    '                    'qy_ = "InAmt_b"
-    '                    .txtAmt.Text = Tp(bank)
-    '                Else
-    '                    .txtAmt.Text = Tp(cash)
-    '                End If
-    '                .ShowDialog()
-    '                Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
-    '                Dim jsonObjectnew As New JObject()
-    '                jsonObjectnew("aid") = aid
-    '                jsonObjectnew("cash") = cash.ToString
-    '                jsonObjectnew("bank") = bank.ToString
-    '                jsonObjectnew("eAmt") = eAmt.ToString
-
-    '                jsonObjectnew("MeText") = Me.Text
-    '                jsonObjectnew("RegAcNo") = RegAcNo
-    '                jsonObjectnew("RegKey") = RegKey
-
-    '                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerIn", jsonToSendnew)
-    '                If responseDictnew.ContainsKey("message") Then
-    '                    If responseDictnew("std") = 0 Then
-    '                        loadToday()
-    '                        txtClrs()
-    '                        cboCashBank.SelectedText = 0
-    '                    End If
-    '                    MsgBox(responseDictnew("message").ToString)
-    '                End If
-    '                'Dim ed_ As String = "Update TblBalance Set " & qy_ & " = '" & eAmt & "' Where AID = '" & aid & "' and rKey = '" & RegKey & "';"
-    '                'ed_ = ed_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & " / Edit',N'" & RegAcNo & "','" & RegKey & "',N'" & cb & " / Amount: " & Tp(eAmt) & "');"
-    '                'If CreateTBL(ed_) Then
-    '                '    loadToday()
-    '                '    MsgBox("Update complete!")
-    '                '    txtClrs()
-    '                '    cboCashBank.SelectedText = 0
-    '                'End If
-    '            End With
-    '        End If
-    '    Catch ex As Exception
-
-    '    End Try
-    'End Sub
     Private Sub loadToday()
         Try
             Dim jsonObject As New JObject()

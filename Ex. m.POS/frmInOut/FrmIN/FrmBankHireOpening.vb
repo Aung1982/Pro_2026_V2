@@ -158,19 +158,6 @@ Public Class FrmBankHireOpening
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    'Private Function GetDoType() As String
-    '    Dim rtn As String = ""
-    '    Select Case Me.Text
-    '        Case "ကြိုငွေပြန်ရ"
-    '            rtn = "OthInKyoYa"
-    '        Case "ဘဏ်ချေးငွေရ"
-    '            rtn = "OthInBnk"
-    '        Case "အထွေထွေရ"
-    '            rtn = "OthInGenYa"
-    '    End Select
-    '    Return rtn
-    'End Function
-
     Private Sub txtClrs()
         txtOName.Text = ""
         txtRemark.Text = ""

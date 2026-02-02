@@ -4,6 +4,8 @@
     Public Store As String
     Public dt_Expired As DataTable
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    End Sub
+    Private Sub Add_to_Sale()
         Dim u1 As Double = ChangeNumber(txt1Unit.Text)
         Dim u2 As Double = ChangeNumber(txt2Unit.Text)
         Dim u3 As Double = ChangeNumber(txt3Unit.Text)
@@ -87,9 +89,50 @@
             Label1.Visible = False
             'Button1.Location = New Point(143, 189)
         End If
+        txt1Unit.SelectAll()
+        txt1Unit.Focus()
+
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        Me.Close()
+
+
+    Private Sub txt1Unit_KeyDown(sender As Object, e As KeyEventArgs) Handles txt1Unit.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If txt2Unit.Enabled = True Then
+                    txt2Unit.Focus()
+                Else
+                    Add_to_Sale()
+                End If
+        End Select
+    End Sub
+
+    Private Sub txt2Unit_KeyDown(sender As Object, e As KeyEventArgs) Handles txt2Unit.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If txt3Unit.Enabled = True Then
+                    txt3Unit.Focus()
+                Else
+                    Add_to_Sale()
+                End If
+        End Select
+    End Sub
+
+    Private Sub txt3Unit_KeyDown(sender As Object, e As KeyEventArgs) Handles txt3Unit.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If txt4Unit.Enabled = True Then
+                    txt4Unit.Focus()
+                Else
+                    Add_to_Sale()
+                End If
+        End Select
+    End Sub
+
+    Private Sub txt4Unit_KeyDown(sender As Object, e As KeyEventArgs) Handles txt4Unit.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                Add_to_Sale()
+        End Select
     End Sub
 End Class

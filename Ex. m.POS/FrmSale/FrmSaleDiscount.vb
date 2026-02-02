@@ -171,7 +171,17 @@
         isDiscountKDownAmt = 0
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        Dim DisRate As Double = ChangeNumber(txtDisP.Text)
+        If DisRate > 0 Then
+            DisPKeyDown()
+        Else
+            DisKeyDown()
+        End If
         Me.Close()
     End Sub
 End Class

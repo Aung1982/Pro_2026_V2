@@ -31,6 +31,9 @@ Partial Class FrmViewServiceItem
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.lblAccept = New System.Windows.Forms.Label()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -53,7 +56,7 @@ Partial Class FrmViewServiceItem
         Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.SaleDgv.ColumnHeadersHeight = 50
         Me.SaleDgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column5, Me.Column2})
+        Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column5, Me.Column2, Me.Column3})
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -65,7 +68,7 @@ Partial Class FrmViewServiceItem
         Me.SaleDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.SaleDgv.EnableHeadersVisualStyles = False
         Me.SaleDgv.GridColor = System.Drawing.Color.White
-        Me.SaleDgv.Location = New System.Drawing.Point(1, 0)
+        Me.SaleDgv.Location = New System.Drawing.Point(1, 1)
         Me.SaleDgv.Name = "SaleDgv"
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -79,7 +82,7 @@ Partial Class FrmViewServiceItem
         Me.SaleDgv.RowHeadersWidth = 51
         Me.SaleDgv.RowTemplate.Height = 28
         Me.SaleDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.SaleDgv.Size = New System.Drawing.Size(617, 358)
+        Me.SaleDgv.Size = New System.Drawing.Size(617, 293)
         Me.SaleDgv.TabIndex = 3435
         '
         'Column1
@@ -91,14 +94,41 @@ Partial Class FrmViewServiceItem
         'Column5
         '
         Me.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.Column5.HeaderText = "အမျိုးအမည် / အကြောင်းအရာ"
+        Me.Column5.HeaderText = "အမည်"
         Me.Column5.MinimumWidth = 6
         Me.Column5.Name = "Column5"
         '
         'Column2
         '
-        Me.Column2.HeaderText = "အရေအတွက်"
+        Me.Column2.HeaderText = "Qty"
         Me.Column2.Name = "Column2"
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "မှတ်ချက်"
+        Me.Column3.Name = "Column3"
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(12, 312)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(105, 26)
+        Me.Label1.TabIndex = 3436
+        Me.Label1.Text = "ပစ္စည်းလက်ခံသူ"
+        '
+        'lblAccept
+        '
+        Me.lblAccept.AutoSize = True
+        Me.lblAccept.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAccept.ForeColor = System.Drawing.Color.Black
+        Me.lblAccept.Location = New System.Drawing.Point(123, 312)
+        Me.lblAccept.Name = "lblAccept"
+        Me.lblAccept.Size = New System.Drawing.Size(17, 26)
+        Me.lblAccept.TabIndex = 3437
+        Me.lblAccept.Text = "-"
         '
         'FrmViewServiceItem
         '
@@ -106,6 +136,8 @@ Partial Class FrmViewServiceItem
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(619, 358)
+        Me.Controls.Add(Me.lblAccept)
+        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.SaleDgv)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -119,6 +151,7 @@ Partial Class FrmViewServiceItem
         Me.Text = "လက်ခံပစ္စည်းများ"
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
 
@@ -126,4 +159,7 @@ Partial Class FrmViewServiceItem
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewTextBoxColumn
+    Friend WithEvents Label1 As Label
+    Friend WithEvents lblAccept As Label
 End Class

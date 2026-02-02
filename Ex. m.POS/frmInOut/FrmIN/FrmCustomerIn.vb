@@ -44,8 +44,6 @@ Public Class FrmCustomerIn
             End If
         End If
     End Sub
-
-
     Private Sub cboName_TextChanged()
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey

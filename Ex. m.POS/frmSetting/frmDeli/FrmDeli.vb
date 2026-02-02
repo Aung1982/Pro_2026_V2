@@ -103,21 +103,6 @@ Public Class FrmDeli
         End Try
 
     End Sub
-    'Dim log_ As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Delivery Men',N'" &
-    '   RegAcNo & "','" & RegKey & "',N'အမည်၊ " & DgvMen.CurrentRow.Cells(2).Value & "');"
-
-    'log_ = log_ & SqLiteUpdateStock("Customer©" & "Delete from TblDMenProfile Where AID = '" &
-    '                                DgvMen.CurrentRow.Cells(5).Value & "';", "TblStockUpd")
-
-    ''Dim Del As String = "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';"
-    'Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
-
-    'If CreateTBL("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "' and rKey = '" & RegKey & "';" & log_) Then
-    '    CreateTBL_Off("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value & "';")
-    '    DgvMen.Rows.Remove(DgvMen.CurrentRow)
-    '    MsgBox("Complete!")
-    'End If
-
 
     Private Sub Edit_Profile()
         MenuStrip1.Hide()
@@ -126,14 +111,8 @@ Public Class FrmDeli
             Exit Sub
         End If
         Try
-            'Row,AID,DName,PhNo,Address,OAmt,Town From TblDProfile 
-            With FrmAddDeli
-                'Dim ds As New DataSet
-                'Dim da As SqlDataAdapter
-                'da = New SqlDataAdapter("Select Top(1)  AID,DName,PhNo,Address,OAmt,Town From TblDProfile As S Where AID = N'" &
-                '                        DgvDeli.CurrentRow.Cells(6).Value & "'", conn)
-                'da.Fill(ds, "E")
 
+            With FrmAddDeli
                 Dim dt As DataTable
                 dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -142,8 +121,8 @@ Public Class FrmDeli
                     .txtAddress.Text = dt.Rows(0).Item("Address").ToString
                     .txtOrgName.Text = dt.Rows(0).Item("DName").ToString
                     .txtTown.Text = dt.Rows(0).Item("Town").ToString
-                    Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
-                    .txtYaAmt.Text = Amt_
+                    'Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+                    '.txtYaAmt.Text = Amt_
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
                     LoadDeli()
@@ -163,7 +142,6 @@ Public Class FrmDeli
         Try
             Dim d2 As Integer = MessageBox.Show("You want to deli profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
@@ -185,36 +163,6 @@ Public Class FrmDeli
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-
-    'Dim Stq As String = "" ' " +  ISNULL(S.OAmt,0)"
-    'Dim Q1 As String = "((ISNULL((Select  Sum(((Price -  Discount) *  Qty) - (RQty * (Price  -  Discount))) As Amt from TblSale As D where D.DliAID = S.AID  " &
-    '    "and D.DliCashType = 'COD' and rKey = '" & RegKey & "' Group By D.DliAID),0)" & Stq & ") "
-    'Q1 = Q1 & " - ISNULL((Select Sum(InAmt - OutAmt) from TblBalance As D1 where D1.DliAID = S.AID  and D1.DliCashType = 'COD' and rKey = '" & RegKey & "' Group By D1.DliAID),0)) As Blc"
-
-    'Dim qry As String = "Select " + Q1 + " from TblDProfile As S Where rKey = '" & RegKey
-    'qry = qry & "' and AID = N'" & DgvDeli.CurrentRow.Cells(6).Value & "'"
-    'Dim Amt_ As Double = GetString_to_Double(qry)
-    'If Amt_ = 0 Then
-    '    Dim log_ As String = "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Deli',N'" &
-    '   RegAcNo & "','" & RegKey & "',N'အမည်၊ " & DgvDeli.CurrentRow.Cells(1).Value & "');"
-    '    log_ = log_ & "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "' and rKey = '" & RegKey & "';"
-
-    '    Dim Del As String = "Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';" &
-    '        "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';"
-    '    Dim oth_ As String = SqLiteUpdateStock("Customer©" & Del, "TblStockUpd")
-
-    '    If CreateTBL("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "' and rKey = '" & RegKey & "';" & log_ & oth_) Then
-    '        CreateTBL_Off("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';" &
-    '                      "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value & "';")
-    '        DgvDeli.Rows.Remove(DgvDeli.CurrentRow)
-    '        DgvMen.DataSource = Nothing
-    '        MsgBox("Complete!")
-    '    End If
-    'Else
-    '    MsgBox("ငွေလက်ကျန် (" & Amt_ & ") ရှိနေသဖြင့် ဖျက်မရပါ!")
-    'End If
-
-
 
     Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
         MenuStrip1.Hide()

@@ -463,7 +463,7 @@ Public Class UC_SVr
         Button2.Visible = False
         btnOk.Visible = False
 
-        DgV_(DgvVr)
+        DgV_N(DgvVr)
         DgV_(Dgv_All)
         DgV_(DgvRefund)
         DgV_(DGVDeliPick)
@@ -546,7 +546,48 @@ Public Class UC_SVr
 
         DgvMoney()
     End Sub
+    Private Sub DgV_N(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
 
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
+    Private Sub DgV_(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
     Private Sub EditQty()
         MenuStrip2.Hide()
         Try
@@ -786,54 +827,29 @@ Public Class UC_SVr
     Private Sub UCSReprint_Load(sender As Object, e As EventArgs) Handles Me.Load
         Dgv_All = Me.DetailsDgv
         Dgv_Refund = Me.DgvRefund
+
         btnOk = Me.Button2
+
         cboStation.DataSource = Store_Table
         cboStation.DisplayMember = "Store"
         cboStation.Text = LoginStore
     End Sub
-    Private Sub DgV_(ByVal dgv As DataGridView)
-        With dgv
-            .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238) 'Color.White ' Color.WhiteSmoke
-            .BackgroundColor = Color.FromArgb(218, 218, 218)
-
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.FromArgb(238, 238, 238) ' Color.White ' Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
-        End With
-    End Sub
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         FindVrNo()
     End Sub
 
     Private Sub FindVrNo()
-        'Dim dt1 As String = txtSDate.Text
-        'Dim dt2 As String = txtEDate.Text
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
         If Store = "" Then
             MsgBox("ဆိုင် / ဆိုင်ခွဲ ရွေးချယ်ပါ။")
             Exit Sub
         End If
-        'Dim dt As DataTable
         Dim dts As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim dte As String = txtEDate.Value.ToString("yyyy-MM-dd")
-
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/FindVrNo/" & DbName & "/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte)
-
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("Store") = Store
@@ -841,6 +857,7 @@ Public Class UC_SVr
         jsonObject("cboCustomer") = customerParam
         jsonObject("dts") = dts
         jsonObject("dte") = dte
+        jsonObject("SerType") = cboSearchType.Text
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Sale/FindVrNo_2", jsonToSend)
@@ -1605,8 +1622,29 @@ Public Class UC_SVr
             cboDeliMen.DataSource = Nothing
         End If
     End Sub
+    'Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
 
+    'End Sub
 
+    Private Sub cboSearchType_TextChanged(sender As Object, e As EventArgs) Handles cboSearchType.TextChanged
+        Select Case cboSearchType.Text
+            Case "Voucher No."
+                txtVrNo.Visible = True
+                cboCustomer.Visible = False
+                txtSDate.Visible = False
+                txtEDate.Visible = False
+            Case "အမည်"
+                txtVrNo.Visible = False
+                cboCustomer.Visible = True
+                txtSDate.Visible = False
+                txtEDate.Visible = False
+            Case "Date"
+                txtVrNo.Visible = False
+                cboCustomer.Visible = False
+                txtSDate.Visible = True
+                txtEDate.Visible = True
+        End Select
+    End Sub
 End Class
 
 

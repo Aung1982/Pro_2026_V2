@@ -113,7 +113,7 @@ Public Class UC_P2
         Panel3.Visible = False
         CtrlAdd()
 
-        UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+        'UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
 
         If dt_Src.Columns.Count = 0 Then
             dt_Src.Columns.AddRange(New DataColumn() {

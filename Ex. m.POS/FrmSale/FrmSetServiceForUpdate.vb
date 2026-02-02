@@ -5,53 +5,30 @@ Public Class FrmSetServiceForUpdate
     Dim Cls As UCSale = New UCSale
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
         End With
     End Sub
-    'Private Sub cboService_DropDownClosed(sender As Object, e As EventArgs) Handles cboService.DropDownClosed
-    '    If cboService.Text <> "" Then
-    '        Dim ds As New DataSet
-    '        ds = New DataSet()
-    '        Dim da As SQLiteDataAdapter
-    '        da = New SQLiteDataAdapter("Select UName,Price,AID From TblServicesNew Where SName = '" & cboService.Text & "' LIMIT 1", con_off)
-    '        da.Fill(ds, "A")
-    '        If ds.Tables("A").Rows().Count > 0 Then
-    '            SrvAID.Text = ds.Tables("A").Rows(0).Item("AID")
-    '            txtUnit.Text = ds.Tables("A").Rows(0).Item("UName").ToString
-    '            load_SubServices(SrvAID.Text)
-    '        Else
-    '            SrvAID.Text = ""
-    '            txtUnit.Text = ""
-    '            cboSubServices.DataSource = Nothing
-    '        End If
-    '    Else
-    '        SrvAID.Text = ""
-    '        txtUnit.Text = ""
-    '        cboSubServices.DataSource = Nothing
-    '    End If
-    'End Sub
-    'Private Sub SrvAID_TextChanged(sender As Object, e As EventArgs) Handles SrvAID.TextChanged
-    '    txtAmount.Text = ""
-    '    txtTotalAmt.Text = ""
-    '    DGV_SubSrv.Rows.Clear()
-    '    cboStaffName.SelectedIndex = 0
-    'End Sub
-    Private Sub FrmSetServices_Load(sender As Object, e As EventArgs) Handles Me.Load
 
+    Private Sub FrmSetServices_Load(sender As Object, e As EventArgs) Handles Me.Load
         load_()
+        LoadUnit()
+
         cboStaffName.SelectedIndex = 0
         DesignDGV(DGV_SubSrv)
         load_SubServices(SrvAID.Text)
@@ -62,6 +39,18 @@ Public Class FrmSetServiceForUpdate
         MenuStrip1.Items.Clear()
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
+    End Sub
+    Private Sub LoadUnit()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
+        da.Fill(ds, "A")
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("UName") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        cboUnit.DataSource = ds.Tables("A")
+        cboUnit.DisplayMember = "UName"
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -95,7 +84,7 @@ Public Class FrmSetServiceForUpdate
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DGV_SubSrv.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 10)
+                        MenuStrip1.Location = New Point(e.X, e.Y + 200)
                         MenuStrip1.Show()
                     End If
                 End If
@@ -147,6 +136,7 @@ Public Class FrmSetServiceForUpdate
 
     Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
         FrmSalePerson.ShowDialog()
+        load_()
     End Sub
     Private Sub cboSubServices_DropDownClosed(sender As Object, e As EventArgs) Handles cboSubServices.DropDownClosed
         '        Select Case Top(200) AID, SrvAID, SubName, Price, rKey
@@ -167,6 +157,11 @@ Public Class FrmSetServiceForUpdate
             MsgBox("Select Service Name!")
             Exit Sub
         End If
+        Dim qty As Double = ChangeNumber(txtQty.Text)
+        If qty <= 0 Then
+            MsgBox("အရေအတွက်မှားနေပါသည်။")
+            Exit Sub
+        End If
         AddDGV()
         GetAmt()
         cboSubServices.SelectedIndex = 0
@@ -177,24 +172,38 @@ Public Class FrmSetServiceForUpdate
         DGV_SubSrv.Rows.Add()
         DGV_SubSrv.Rows(num).Cells(0).Value = num + 1
         DGV_SubSrv.Rows(num).Cells(1).Value = cboSubServices.Text
-        DGV_SubSrv.Rows(num).Cells(2).Value = ChangeNumber(txtAmount.Text)
-        DGV_SubSrv.Rows(num).Cells(3).Value = cboStaffName.Text
+        DGV_SubSrv.Rows(num).Cells(2).Value = ChangeNumber(txtQty.Text)
+        DGV_SubSrv.Rows(num).Cells(3).Value = ChangeNumber(txtQty.Text) * ChangeNumber(txtAmount.Text)
+        DGV_SubSrv.Rows(num).Cells(4).Value = "" ' cboUnit.Text
+        DGV_SubSrv.Rows(num).Cells(5).Value = cboStaffName.Text
+        DGV_SubSrv.Rows(num).Cells(6).Value = ChangeNumber(txtAmount.Text)
     End Sub
     Private Sub GetAmt()
         Dim amt As Double = 0
         For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
-            amt += ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString)
+            amt += ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString) * ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString)
         Next
         txtTotalAmt.Text = Tp(amt)
     End Sub
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim id_ As Integer = ChangeNumber(SrvAID.Text)
         If cboService.Text <> "" Then
             Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")
             For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
-                Cls.SetServices(i + 1, " - " & DGV_SubSrv.Rows(i).Cells(1).Value.ToString, ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), "", 0, id_, 0, DGV_SubSrv.Rows(i).Cells(3).Value.ToString)
+                Cls.SetServices(ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), " - " & DGV_SubSrv.Rows(i).Cells(1).Value.ToString,
+                                ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString), DGV_SubSrv.Rows(i).Cells(4).Value.ToString, 0, id_, 0,
+                                DGV_SubSrv.Rows(i).Cells(5).Value.ToString)
             Next
             Me.Close()
         End If
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmServicesSetting.ShowDialog()
+        LoadUnit()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
     End Sub
 End Class

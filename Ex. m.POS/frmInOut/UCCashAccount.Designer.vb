@@ -63,10 +63,6 @@ Partial Class UCCashAccount
         Me.txtCA_Name = New System.Windows.Forms.TextBox()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.DGV_CBName = New System.Windows.Forms.DataGridView()
-        Me.DGV_CAName = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -75,6 +71,10 @@ Partial Class UCCashAccount
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DGV_CAName = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlDate.SuspendLayout()
         CType(Me.DgvCA, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlCashAccount.SuspendLayout()
@@ -331,6 +331,7 @@ Partial Class UCCashAccount
         Me.Button3.TabIndex = 3369
         Me.Button3.Text = "စာရင်းဖွင့် ထည့်ရန်"
         Me.Button3.UseVisualStyleBackColor = False
+        Me.Button3.Visible = False
         '
         'MenuStrip2
         '
@@ -443,6 +444,53 @@ Partial Class UCCashAccount
         Me.DGV_CBName.Size = New System.Drawing.Size(555, 447)
         Me.DGV_CBName.TabIndex = 3365
         '
+        'DataGridViewTextBoxColumn1
+        '
+        Me.DataGridViewTextBoxColumn1.HeaderText = "စဉ်"
+        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
+        Me.DataGridViewTextBoxColumn1.Width = 50
+        '
+        'DataGridViewTextBoxColumn5
+        '
+        Me.DataGridViewTextBoxColumn5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn5.HeaderText = "Account Name"
+        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
+        '
+        'Column2
+        '
+        Me.Column2.HeaderText = "CASH / BANK"
+        Me.Column2.Name = "Column2"
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "isBank"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Visible = False
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "AID"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Visible = False
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "CA_AID"
+        Me.Column5.Name = "Column5"
+        Me.Column5.Visible = False
+        '
+        'Column9
+        '
+        Me.Column9.HeaderText = "Link Cash Account"
+        Me.Column9.Name = "Column9"
+        Me.Column9.Width = 120
+        '
+        'Column10
+        '
+        Me.Column10.HeaderText = "LCA BANK"
+        Me.Column10.Name = "Column10"
+        Me.Column10.Width = 120
+        '
         'DGV_CAName
         '
         Me.DGV_CAName.AllowUserToAddRows = False
@@ -504,53 +552,6 @@ Partial Class UCCashAccount
         Me.Column1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
         Me.Column1.HeaderText = "Account Name"
         Me.Column1.Name = "Column1"
-        '
-        'DataGridViewTextBoxColumn1
-        '
-        Me.DataGridViewTextBoxColumn1.HeaderText = "စဉ်"
-        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
-        Me.DataGridViewTextBoxColumn1.Width = 50
-        '
-        'DataGridViewTextBoxColumn5
-        '
-        Me.DataGridViewTextBoxColumn5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn5.HeaderText = "Account Name"
-        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
-        '
-        'Column2
-        '
-        Me.Column2.HeaderText = "CASH / BANK"
-        Me.Column2.Name = "Column2"
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "isBank"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "AID"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Visible = False
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "CA_AID"
-        Me.Column5.Name = "Column5"
-        Me.Column5.Visible = False
-        '
-        'Column9
-        '
-        Me.Column9.HeaderText = "Link Cash Account"
-        Me.Column9.Name = "Column9"
-        Me.Column9.Width = 120
-        '
-        'Column10
-        '
-        Me.Column10.HeaderText = "LCA BANK"
-        Me.Column10.Name = "Column10"
-        Me.Column10.Width = 120
         '
         'UCCashAccount
         '

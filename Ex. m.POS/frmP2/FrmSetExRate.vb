@@ -23,7 +23,7 @@ Public Class FrmSetExRate
                     End If
                     MsgBox(responseDictnew("message"))
                 End If
-                UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+                FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
                 Me.Close()
         End Select
 

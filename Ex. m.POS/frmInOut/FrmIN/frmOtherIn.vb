@@ -24,16 +24,12 @@ Public Class frmOtherIn
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-
         Me.Cursor = Cursors.WaitCursor
         OAID = 0
         OName = ""
         txtOName.Text = ""
         txtAmtIn.Text = ""
-
         txtCashAccount.Text = LoginCashAccount
-
-        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount
@@ -49,20 +45,6 @@ Public Class frmOtherIn
 
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
-
-        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
-        'Dim R As DataRow = bTable.NewRow
-        'R("Account") = ""
-        'bTable.Rows.InsertAt(R, 0)
-        'cboCashBank.DataSource = bTable
-        'cboCashBank.DisplayMember = "Account"
-
-        'Dim cTable As DataTable = Get_CashAccountDataTable("")
-        'Dim R2 As DataRow = cTable.NewRow
-        'R2("CashAccount") = ""
-        'cTable.Rows.InsertAt(R2, 0)
-        'txtToCAccount.DataSource = cTable
-        'txtToCAccount.DisplayMember = "CashAccount"
 
         DgvDesign2(DgvRow)
         loadToday()
@@ -263,14 +245,11 @@ Public Class frmOtherIn
             MsgBox("invalid account!")
             Exit Sub
         End If
-
-        'Dim Amt As Double = ChangeNumber(txtOBalance.Text)
         Dim TranAmt As Double = ChangeNumber(txtAmount.Text)
         If TranAmt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub
         End If
-
         If OAID = 0 Then
             MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
@@ -316,33 +295,7 @@ Public Class frmOtherIn
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
-    '        Dim qy_ As String = "InAmt"
-    '        If cboCashBank.Text <> "CASH" Then
-    '            qy_ = "InAmt_b"
-    '        End If
 
-    '        Dim t As String = GetDoType()
-    '        Dim sq As String = "INSERT INTO TblBalance (VNo," & qy_ & ",Abt,rKey,Store,bankName,CashAccount,Type,Remark,OAID,Title) values (" &
-    ' "N'အခြားဝင်ငွေ','" & TranAmt & "',N'" & abt & "','" & RegKey & "',N'" & LoginStore & "',N'" & cboCashBank.Text &
-    '"',N'" & txtCashAccount.Text & "',N'" & t & "',N'" & rmk & "','" & OAID & "',N'" & Me.Text & "');"
-    '        sq = sq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Me.Text & "',N'" & RegAcNo & "','" & RegKey & "',N'" & cboCashBank.Text & " / Amount: " & Tp(TranAmt) & "');"
-    '        If CreateTBL(sq) = True Then
-
-    '            Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
-    '            If Dr.Length = 0 Then
-    '                Dim R As DataRow = ExpenseTitle_Table.NewRow
-    '                R("Abt") = abt
-    '                R("Type") = t
-    '                ExpenseTitle_Table.Rows.InsertAt(R, 0)
-    '            End If
-    '            LoadAbt()
-    '            cboCashBank.SelectedIndex = 0
-    '            OAID = 0
-    '            OName = ""
-    '            txtClrs()
-    '            MsgBox("Save complete!")
-    '            loadToday()
-    '        End If
 
     Private Function GetDoType() As String
         Dim rtn As String = ""
@@ -421,11 +374,7 @@ Public Class frmOtherIn
         End If
     End Sub
     Private Sub CalculateB()
-
-        'Dim Q As String = "(Select Sum((OutAmt + OutAmt_b) - (InAmt  + InAmt_b)) from TblBalance As D1 where D1.OAID = S.AID and rKey = '" + RegKey + "' Group By D1.OAID) As Balance"
-        'Dim qry As String = "Select " + Q + " from TblOProfile As S Where rKey = '" & RegKey & "' and AID = '" & OAID & "'"
-        'Dim Amt As Double = GetString_to_Double(qry)
-        Dim Amt As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
+        Dim Amt As Double = 0
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("OAID") = OAID.ToString
