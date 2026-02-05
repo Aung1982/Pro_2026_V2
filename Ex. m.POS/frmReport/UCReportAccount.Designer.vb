@@ -218,7 +218,7 @@ Partial Class UCReportAccount
         Me.DgvTri.RowHeadersVisible = False
         Me.DgvTri.RowHeadersWidth = 51
         Me.DgvTri.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvTri.Size = New System.Drawing.Size(628, 515)
+        Me.DgvTri.Size = New System.Drawing.Size(1053, 515)
         Me.DgvTri.TabIndex = 3532
         '
         'DataGridViewTextBoxColumn1
@@ -374,7 +374,7 @@ Partial Class UCReportAccount
         '
         Me.DgvDetails.AllowUserToAddRows = False
         Me.DgvDetails.AllowUserToDeleteRows = False
-        Me.DgvDetails.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
+        Me.DgvDetails.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.DgvDetails.BackgroundColor = System.Drawing.Color.White
         Me.DgvDetails.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvDetails.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
@@ -400,7 +400,7 @@ Partial Class UCReportAccount
         Me.DgvDetails.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvDetails.EnableHeadersVisualStyles = False
         Me.DgvDetails.GridColor = System.Drawing.Color.White
-        Me.DgvDetails.Location = New System.Drawing.Point(671, 98)
+        Me.DgvDetails.Location = New System.Drawing.Point(1095, 606)
         Me.DgvDetails.Name = "DgvDetails"
         DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -413,8 +413,9 @@ Partial Class UCReportAccount
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(418, 511)
+        Me.DgvDetails.Size = New System.Drawing.Size(10, 10)
         Me.DgvDetails.TabIndex = 3536
+        Me.DgvDetails.Visible = False
         '
         'Column2
         '
@@ -484,7 +485,7 @@ Partial Class UCReportAccount
         Me.DgvPL.RowHeadersVisible = False
         Me.DgvPL.RowHeadersWidth = 51
         Me.DgvPL.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvPL.Size = New System.Drawing.Size(628, 515)
+        Me.DgvPL.Size = New System.Drawing.Size(1065, 515)
         Me.DgvPL.TabIndex = 3538
         '
         'DataGridViewTextBoxColumn7
@@ -553,7 +554,7 @@ Partial Class UCReportAccount
         Me.DgvBS.RowHeadersVisible = False
         Me.DgvBS.RowHeadersWidth = 51
         Me.DgvBS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvBS.Size = New System.Drawing.Size(799, 510)
+        Me.DgvBS.Size = New System.Drawing.Size(1085, 510)
         Me.DgvBS.TabIndex = 3539
         Me.DgvBS.Visible = False
         '
@@ -603,7 +604,7 @@ Partial Class UCReportAccount
         '
         Me.DgvCF.AllowUserToAddRows = False
         Me.DgvCF.AllowUserToDeleteRows = False
-        Me.DgvCF.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
+        Me.DgvCF.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.DgvCF.BackgroundColor = System.Drawing.Color.White
         Me.DgvCF.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvCF.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
@@ -629,7 +630,7 @@ Partial Class UCReportAccount
         Me.DgvCF.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvCF.EnableHeadersVisualStyles = False
         Me.DgvCF.GridColor = System.Drawing.Color.White
-        Me.DgvCF.Location = New System.Drawing.Point(166, 98)
+        Me.DgvCF.Location = New System.Drawing.Point(1104, 590)
         Me.DgvCF.Name = "DgvCF"
         DataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -642,8 +643,9 @@ Partial Class UCReportAccount
         Me.DgvCF.RowHeadersVisible = False
         Me.DgvCF.RowHeadersWidth = 51
         Me.DgvCF.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvCF.Size = New System.Drawing.Size(802, 515)
+        Me.DgvCF.Size = New System.Drawing.Size(10, 10)
         Me.DgvCF.TabIndex = 3542
+        Me.DgvCF.Visible = False
         '
         'DataGridViewTextBoxColumn13
         '
@@ -746,10 +748,11 @@ Partial Class UCReportAccount
         Me.pnlCF.Controls.Add(Me.Label3)
         Me.pnlCF.Controls.Add(Me.cboMonth_CF)
         Me.pnlCF.Controls.Add(Me.cboYear_CF)
-        Me.pnlCF.Location = New System.Drawing.Point(665, 48)
+        Me.pnlCF.Location = New System.Drawing.Point(574, -10)
         Me.pnlCF.Name = "pnlCF"
         Me.pnlCF.Size = New System.Drawing.Size(424, 49)
         Me.pnlCF.TabIndex = 3551
+        Me.pnlCF.Visible = False
         '
         'PictureBox1
         '
@@ -801,7 +804,7 @@ Partial Class UCReportAccount
         '
         Me.Details.AllowUserToAddRows = False
         Me.Details.AllowUserToDeleteRows = False
-        Me.Details.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
+        Me.Details.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Details.BackgroundColor = System.Drawing.Color.White
         Me.Details.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.Details.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
@@ -827,7 +830,7 @@ Partial Class UCReportAccount
         Me.Details.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.Details.EnableHeadersVisualStyles = False
         Me.Details.GridColor = System.Drawing.Color.White
-        Me.Details.Location = New System.Drawing.Point(804, 99)
+        Me.Details.Location = New System.Drawing.Point(1092, 590)
         Me.Details.Name = "Details"
         DataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle29.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -840,8 +843,9 @@ Partial Class UCReportAccount
         Me.Details.RowHeadersVisible = False
         Me.Details.RowHeadersWidth = 40
         Me.Details.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.Details.Size = New System.Drawing.Size(288, 511)
+        Me.Details.Size = New System.Drawing.Size(10, 10)
         Me.Details.TabIndex = 3553
+        Me.Details.Visible = False
         '
         'DataGridViewTextBoxColumn18
         '
@@ -981,7 +985,6 @@ Partial Class UCReportAccount
         Me.Controls.Add(Me.Button7)
         Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button5)
-        Me.Controls.Add(Me.DgvBS)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.DgvDetails)
         Me.Controls.Add(Me.Button4)
@@ -989,12 +992,13 @@ Partial Class UCReportAccount
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.DgvCF)
-        Me.Controls.Add(Me.DgvPL)
         Me.Controls.Add(Me.DgvTri)
         Me.Controls.Add(Me.Details)
-        Me.Controls.Add(Me.PnlBS)
         Me.Controls.Add(Me.pnlCF)
         Me.Controls.Add(Me.pnlTriPs)
+        Me.Controls.Add(Me.PnlBS)
+        Me.Controls.Add(Me.DgvBS)
+        Me.Controls.Add(Me.DgvPL)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCReportAccount"

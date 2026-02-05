@@ -30,7 +30,6 @@ Public Class FrmSplesh
             End
         End If
         ApiUrl = SrvAddress.Trim & ":7070"
-        'conn.ConnectionString = "DATA SOURCE=" & SrvAddress & ",1433; Initial Catalog = " & DbName & "; User Id =sa; Password = " & SrvPassword & ";MultipleActiveResultSets=true;"
         BandwidthUpdateTimer.Stop()
         FrmLogin.Show()
         Me.Hide()
@@ -115,7 +114,6 @@ Public Class FrmSplesh
     End Sub
 
     Private Sub Upd_BCode_Format()
-
         bC_bWidth = 126
         bC_bHeight = 75
         bC_tMrgn = 15
@@ -216,7 +214,6 @@ Public Class FrmSplesh
                 MsgBox("error: Monthly insert!")
             End If
         End If
-
         BackgroundWorker1.ReportProgress(100)
     End Sub
     Private Sub GetInfoBanner()

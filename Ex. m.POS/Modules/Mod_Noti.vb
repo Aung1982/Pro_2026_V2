@@ -94,6 +94,15 @@ Module Mod_Noti
             Case "ServicesNew"
                 Get_CloudTblServicesNewAll()
                 Get_CloudTblServicesSub()
+            Case "StaffBalance"
+                Get_StaffBalance()
+            Case "BankBalance"
+                Get_BankBalance()
+            Case "ExpenseTitle"
+                getExpenseTitle()
+                getExpenseSubTitle()
+                'Case "Staff"
+
         End Select
     End Sub
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)

@@ -25,7 +25,6 @@ Public Class FrmOtherUserAdd
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("txtPhNo") = txtPhNo.Text
             jsonObjectnew("txtAddress") = txtAddress.Text
-            jsonObjectnew("isFixed") = FrmOtherUserList.isFixed.ToString
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("OpnAmt") = "0"
@@ -77,22 +76,7 @@ Public Class FrmOtherUserAdd
         Else
             New_Old = 0
         End If
-
-        'If (FrmOtherUserList.isFixed = 3 Or FrmOtherUserList.isFixed = 4) Then
-        '    txtYaAmt.Enabled = False
-        '    txtPayAmt.Enabled = False
-
-        '    Me.Height = 260
-        '    GroupBox1.Height = 170
-        '    Button4.Location = New Point(260, 180)
-        'Else
-        '    txtYaAmt.Enabled = True
-        '    txtPayAmt.Enabled = True
-
-        '    Me.Height = 335
-        '    GroupBox1.Height = 244
-        '    Button4.Location = New Point(260, 255)
-        'End If
     End Sub
+
 
 End Class

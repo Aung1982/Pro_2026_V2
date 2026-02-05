@@ -22,10 +22,9 @@ Public Class FrmCPaidByVr
         'New Insert
         Dim D_AID As Integer = ChangeNumber(DAID.Text)
         Dim Dm_AID As Integer = ChangeNumber(DmAID.Text)
-
         Dim Deli As String = txtDName.Text
 
-        If Me.Text = "Deli COD ရငွေ" Then
+        If Me.Text = "COD" Then
             If D_AID = 0 Or Deli = "" Then
                 MsgBox("Deli COD ရငွေ ပေချေ၍ မရပါ။")
                 Me.Close()
@@ -58,7 +57,8 @@ Public Class FrmCPaidByVr
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("RegAcNo") = RegAcNo
-            If Me.Text = "Deli COD ရငွေ" Then
+            'If Me.Text = "Deli COD ရငွေ" Then
+            If Me.Text = "COD" Then
                 jsonObjectnew("Type") = "CInCODYa"
             Else
                 jsonObjectnew("Type") = "CInByVou"
@@ -71,7 +71,8 @@ Public Class FrmCPaidByVr
                 If responseDictnew("std") = 0 Then
                     Print()
                     Dim isdli As Boolean = False
-                    If FrmCustomerInPaidByVouOnly.Text = "Deli COD ရငွေ" Then
+                    'If FrmCustomerInPaidByVouOnly.Text = "Deli COD ရငွေ" Then
+                    If FrmCustomerInPaidByVouOnly.Text = "COD" Then
                         isdli = True
                     End If
                     FrmCustomerInPaidByVouOnly.PaidByVouchercusp(FrmCustomerInPaidByVouOnly.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerInPaidByVouOnly.txtEDate.Value.ToString("yyyy-MM-dd"),

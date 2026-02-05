@@ -171,41 +171,41 @@ Public Class UCReportAccount
         MenuStrip1.Items.Add("Outflow ထည့်ရန်", Nothing, New EventHandler(AddressOf Add_NewOut))
         MenuStrip1.Hide()
     End Sub
-    'Private Sub DgvBS_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvBS.CellContentClick
-    Private Sub DgvBS_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvBS.CellDoubleClick
-        Me.Cursor = Cursors.WaitCursor
-        Try
-            Dim senderGrid = DirectCast(sender, DataGridView)
-            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
-            e.RowIndex >= 0 Then
-                'Dim chk As String = Dgv_PL.CurrentRow.Cells(2).Value.ToString
-                Dim click_L As String = DgvBS.CurrentRow.Cells(4).Value
-                Dim click_R As String = DgvBS.CurrentRow.Cells(5).Value
-                If e.ColumnIndex = 0 Or e.ColumnIndex = 1 Then
-                    If click_L <> "" Then
-                        If isTitle(click_L) Then
-                            DetailClick_BS(click_L)
-                            Details.Columns(0).HeaderText = DgvBS.CurrentRow.Cells(0).Value.ToString
-                        Else
-                            MsgBox("ဒီ ခေါင်းစဉ်အား အသေးစိတ်ကြည့်မရပါ။")
-                        End If
-                    End If
-                ElseIf e.ColumnIndex = 2 Or e.ColumnIndex = 3 Then
-                    If click_R <> "" Then
-                        If isTitle(click_R) Then
-                            DetailClick_BS(click_R)
-                            Details.Columns(0).HeaderText = DgvBS.CurrentRow.Cells(2).Value.ToString
-                        Else
-                            MsgBox("ဒီ ခေါင်းစဉ်အား အသေးစိတ်ကြည့်မရပါ။")
-                        End If
-                    End If
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
+
+    'Private Sub DgvBS_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvBS.CellDoubleClick
+    '    Me.Cursor = Cursors.WaitCursor
+    '    Try
+    '        Dim senderGrid = DirectCast(sender, DataGridView)
+    '        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+    '        e.RowIndex >= 0 Then
+    '            'Dim chk As String = Dgv_PL.CurrentRow.Cells(2).Value.ToString
+    '            Dim click_L As String = DgvBS.CurrentRow.Cells(4).Value
+    '            Dim click_R As String = DgvBS.CurrentRow.Cells(5).Value
+    '            If e.ColumnIndex = 0 Or e.ColumnIndex = 1 Then
+    '                If click_L <> "" Then
+    '                    If isTitle(click_L) Then
+    '                        DetailClick_BS(click_L)
+    '                        Details.Columns(0).HeaderText = DgvBS.CurrentRow.Cells(0).Value.ToString
+    '                    Else
+    '                        MsgBox("ဒီ ခေါင်းစဉ်အား အသေးစိတ်ကြည့်မရပါ။")
+    '                    End If
+    '                End If
+    '            ElseIf e.ColumnIndex = 2 Or e.ColumnIndex = 3 Then
+    '                If click_R <> "" Then
+    '                    If isTitle(click_R) Then
+    '                        DetailClick_BS(click_R)
+    '                        Details.Columns(0).HeaderText = DgvBS.CurrentRow.Cells(2).Value.ToString
+    '                    Else
+    '                        MsgBox("ဒီ ခေါင်းစဉ်အား အသေးစိတ်ကြည့်မရပါ။")
+    '                    End If
+    '                End If
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
     Private Function isTitle(ByVal t As String) As Boolean
         Select Case t
             Case "AccReceive"
@@ -422,7 +422,6 @@ Public Class UCReportAccount
                         If (cboStore.Text <> "") Then st = cboStore.Text
                         Dim stDate As String = stMonth.Replace("/", "-")
                         Dim edDate As String = curDate.Replace("/", "-")
-                        'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getLedger_SP_dt/" & DbName & "/" & CboSearch.Text & "/" & st & "/" & RegKey & "/" & 0 & "/" & stDate & "/" & edDate)
 
                         Dim jsonObject As New JObject()
                         jsonObject("RegKey") = RegKey
@@ -580,42 +579,42 @@ Public Class UCReportAccount
         Dgv_Tri.Rows(rw).Cells(3).Value = act
         Dgv_Tri.Rows(rw).Cells(0).Style.Font = f1
     End Sub
-    'Private Sub Dgv_Tri_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvTri.CellContentClick
-    Private Sub DgvTri_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvTri.CellDoubleClick
-        Me.Cursor = Cursors.WaitCursor
-        Try
-            Dim senderGrid = DirectCast(sender, DataGridView)
-            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
-            e.RowIndex >= 0 Then
-                Dim chk As String = Dgv_Tri.CurrentRow.Cells(3).Value.ToString
-                If e.ColumnIndex = 0 Then
-                    'Label1.Text = "Details: " & Dgv_Tri.CurrentRow.Cells(0).Value.ToString
-                    DetailClick(chk, Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
-    'Private Sub Dgv_PL_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DgvPL.CellContentClick
-    Private Sub DgvPL_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvPL.CellDoubleClick
-        Me.Cursor = Cursors.WaitCursor
-        Try
-            Dim senderGrid = DirectCast(sender, DataGridView)
-            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
-            e.RowIndex >= 0 Then
-                Dim chk As String = Dgv_PL.CurrentRow.Cells(2).Value.ToString
-                If e.ColumnIndex = 0 Then
-                    'Label1.Text = "Details: " & Dgv_PL.CurrentRow.Cells(0).Value.ToString
-                    DetailClick_PL(chk, Dgv_PL.CurrentRow.Cells(0).Value.ToString)
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
+
+    'Private Sub DgvTri_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvTri.CellDoubleClick
+    '    Me.Cursor = Cursors.WaitCursor
+    '    Try
+    '        Dim senderGrid = DirectCast(sender, DataGridView)
+    '        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+    '        e.RowIndex >= 0 Then
+    '            Dim chk As String = Dgv_Tri.CurrentRow.Cells(3).Value.ToString
+    '            If e.ColumnIndex = 0 Then
+    '                'Label1.Text = "Details: " & Dgv_Tri.CurrentRow.Cells(0).Value.ToString
+    '                DetailClick(chk, Dgv_Tri.CurrentRow.Cells(0).Value.ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
+    'Private Sub DgvPL_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvPL.CellDoubleClick
+    '    Me.Cursor = Cursors.WaitCursor
+    '    Try
+    '        Dim senderGrid = DirectCast(sender, DataGridView)
+    '        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+    '        e.RowIndex >= 0 Then
+    '            Dim chk As String = Dgv_PL.CurrentRow.Cells(2).Value.ToString
+    '            If e.ColumnIndex = 0 Then
+    '                'Label1.Text = "Details: " & Dgv_PL.CurrentRow.Cells(0).Value.ToString
+    '                DetailClick_PL(chk, Dgv_PL.CurrentRow.Cells(0).Value.ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
+
     Private Sub DetailClick(ByVal cName As String, ByVal title_ As String)
         If isMonthly = False Then
             MsgBox("ယခုလအတွင်းရှာသော အချက်အလက်များသာ အသေးစိတ်ကြည့်နိုင်ပါသည်")
@@ -714,8 +713,6 @@ Public Class UCReportAccount
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-
-
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         Button8.Visible = False
         If P_Rpt_Tri = 0 Then

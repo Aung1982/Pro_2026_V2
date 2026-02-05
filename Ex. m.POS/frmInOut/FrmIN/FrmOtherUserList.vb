@@ -1,10 +1,8 @@
-﻿
-Imports System.Data.SQLite
+﻿Imports System.Data.SQLite
 Imports System.Security.Cryptography
 Imports Newtonsoft.Json.Linq
-'FrmOtherUserList.isFixed
+
 Public Class FrmOtherUserList
-    Public isFixed As Integer
     Private Sub LoadCustomer(ByVal v1 As String)
         DGV_AllList.Rows.Clear()
         Dim dt As DataTable
@@ -12,7 +10,7 @@ Public Class FrmOtherUserList
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select AID,CName,PhNo,Address From TblOProfile " & v1, con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         dt = ds.Tables("A")
         If ds.Tables("A").Rows().Count > 0 Then
             For j As Integer = 0 To ds.Tables("A").Rows().Count - 1
@@ -40,9 +38,9 @@ Public Class FrmOtherUserList
                     Case "ဖုန်းနံပါတ်"
                         fit = "PhNo"
                 End Select
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  and (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') order by CName")
             Else
-                LoadCustomer(" Where  (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
+                LoadCustomer("  order by CName")
             End If
         End If
     End Sub
@@ -150,7 +148,7 @@ Public Class FrmOtherUserList
                     DGV_AllList.Rows(0).Selected = True
                 End If
             Case Keys.Enter
-                Dim cAID As String = GetID_to_String_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "' and isFixed = '" & isFixed & "' LIMIT 1")
+                Dim cAID As String = GetID_to_String_off("Select AID From TblOProfile Where CName = '" & txtSCName.Text & "'  LIMIT 1")
                 If cAID <> "" Then
                     frmOtherIn.OName = txtSCName.Text
                     frmOtherIn.OAID = cAID
@@ -189,7 +187,7 @@ Public Class FrmOtherUserList
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadCustomer(" Where  (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
+        LoadCustomer("  order by CName")
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -215,7 +213,6 @@ Public Class FrmOtherUserList
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
                 jsonObject("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
-                jsonObject("isFixed") = isFixed.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
                 Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Profile_2", jsonToSend)
@@ -233,7 +230,7 @@ Public Class FrmOtherUserList
                     .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
-                    LoadCustomer(" Where  (isFixed = '" & isFixed & "' or isFixed = '10') order by CName")
+                    LoadCustomer("  order by CName")
                     Exit Sub
                 End If
             End With
@@ -306,7 +303,7 @@ Public Class FrmOtherUserList
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         FrmOtherUserAdd.txtClrs()
         FrmOtherUserAdd.ShowDialog()
-        Dim cAID As String = GetID_to_String_off("Select CName From TblOProfile Where isFixed = '" & isFixed & "' Order by AID DESC LIMIT 1")
+        Dim cAID As String = GetID_to_String_off("Select CName From TblOProfile  Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
     End Sub
 End Class

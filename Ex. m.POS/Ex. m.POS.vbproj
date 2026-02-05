@@ -336,6 +336,12 @@
     <Compile Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmBankOpening.Designer.vb">
+      <DependentUpon>FrmBankOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmBankOpening.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.Designer.vb">
       <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
     </Compile>
@@ -360,10 +366,16 @@
     <Compile Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCapitalIn.Designer.vb">
+    <Compile Include="frmInOut\frmCreditOpening\FrmStaffOpening.Designer.vb">
+      <DependentUpon>FrmStaffOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\frmCreditOpening\FrmStaffOpening.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCapitalIn.Designer.vb">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCapitalIn.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCapitalIn.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmEditInCashAccount.Designer.vb">
@@ -372,10 +384,10 @@
     <Compile Include="frmInOut\FrmEditInCashAccount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmBankHire.Designer.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmBankHire.Designer.vb">
       <DependentUpon>FrmBankHire.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmBankHire.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmBankHire.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmBankHireOpening.Designer.vb">
@@ -384,10 +396,10 @@
     <Compile Include="frmInOut\FrmIN\FrmBankHireOpening.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCustomerInPaidByVouOnly.Designer.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerInPaidByVouOnly.Designer.vb">
       <DependentUpon>FrmCustomerInPaidByVouOnly.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCustomerInPaidByVouOnly.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerInPaidByVouOnly.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCustomerInSelect.Designer.vb">
@@ -432,16 +444,58 @@
     <Compile Include="frmInOut\FrmIN\FrmSupplierSelect.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankAdd.Designer.vb">
+      <DependentUpon>FrmBankAdd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankAdd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankList.Designer.vb">
+      <DependentUpon>FrmBankList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmGeneralIncome.Designer.vb">
+      <DependentUpon>FrmGeneralIncome.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmGeneralIncome.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncome.Designer.vb">
+      <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncome.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffAdd.Designer.vb">
+      <DependentUpon>FrmStaffAdd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffAdd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.Designer.vb">
+      <DependentUpon>FrmStaffIn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffList.Designer.vb">
+      <DependentUpon>FrmStaffList.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffList.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmOut\ForOtherOutSelect.Designer.vb">
       <DependentUpon>ForOtherOutSelect.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmOut\ForOtherOutSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmBankLoneForPaid.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.Designer.vb">
       <DependentUpon>FrmBankLoneForPaid.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmBankLoneForPaid.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\FrmBankLoneForSelect.Designer.vb">
@@ -456,10 +510,40 @@
     <Compile Include="frmInOut\FrmOut\FrmCustomerSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmExpenseOut.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmExpense.Designer.vb">
+      <DependentUpon>FrmExpense.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmExpense.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmKyoTinPayPrePaidExpns.Designer.vb">
+      <DependentUpon>FrmKyoTinPayPrePaidExpns.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmKyoTinPayPrePaidExpns.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpense.Designer.vb">
+      <DependentUpon>FrmTitleExpense.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpense.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpenseAdd.Designer.vb">
+      <DependentUpon>FrmTitleExpenseAdd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpenseAdd.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpenseAddSub.Designer.vb">
+      <DependentUpon>FrmTitleExpenseAddSub.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpenseAddSub.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmExpenseOut.Designer.vb">
       <DependentUpon>FrmExpenseOut.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmExpenseOut.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmExpenseOut.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\FrmExpensesSelect.Designer.vb">
@@ -468,16 +552,16 @@
     <Compile Include="frmInOut\FrmOut\FrmExpensesSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedAssets.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmFixedAssets.Designer.vb">
       <DependentUpon>FrmFixedAssets.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedAssets.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmFixedAssets.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCustomerIn.Designer.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerIn.Designer.vb">
       <DependentUpon>FrmCustomerIn.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCustomerIn.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerIn.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCustomerInList.Designer.vb">
@@ -510,10 +594,10 @@
     <Compile Include="frmInOut\FrmIN\FrmOtherUserList.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmSupplierIn.Designer.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmSupplierIn.Designer.vb">
       <DependentUpon>FrmSupplierIn.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmSupplierIn.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmSupplierIn.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmSupplierInList.Designer.vb">
@@ -522,16 +606,22 @@
     <Compile Include="frmInOut\FrmIN\FrmSupplierInList.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\frmOtherIn.Designer.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\frmOtherIn.Designer.vb">
       <DependentUpon>frmOtherIn.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\frmOtherIn.vb">
+    <Compile Include="frmInOut\FrmIN\frmUsingPlus\frmOtherIn.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmCustomerOut.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmStaffOut.Designer.vb">
+      <DependentUpon>FrmStaffOut.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmStaffOut.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmCustomerOut.Designer.vb">
       <DependentUpon>FrmCustomerOut.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmCustomerOut.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmCustomerOut.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedCogsnItemSelect.Designer.vb">
@@ -540,10 +630,10 @@
     <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedCogsnItemSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedConsignPaid.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmFixedConsignPaid.Designer.vb">
       <DependentUpon>FrmFixedConsignPaid.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedConsignPaid.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmFixedConsignPaid.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedForSelect.Designer.vb">
@@ -558,10 +648,10 @@
     <Compile Include="frmInOut\FrmOut\frmFixed\FrmFixedOpening.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmOtherOut.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmOtherOut.Designer.vb">
       <DependentUpon>FrmOtherOut.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmOtherOut.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmOtherOut.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\FrmOut.Designer.vb">
@@ -570,10 +660,10 @@
     <Compile Include="frmInOut\FrmOut\FrmOut.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmPaidForTax.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmPaidForTax.Designer.vb">
       <DependentUpon>FrmPaidForTax.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmPaidForTax.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmPaidForTax.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpenses.Designer.vb">
@@ -606,10 +696,10 @@
     <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\FrmPrepaidExpensesSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierOut.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOut.Designer.vb">
       <DependentUpon>FrmSupplierOut.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierOut.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOut.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\FrmSupplierOutPaidByVr.Designer.vb">
@@ -618,10 +708,10 @@
     <Compile Include="frmInOut\FrmOut\FrmSupplierOutPaidByVr.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierOutPaidConsign.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOutPaidConsign.Designer.vb">
       <DependentUpon>FrmSupplierOutPaidConsign.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierOutPaidConsign.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOutPaidConsign.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\FrmSupplierOutSelect.Designer.vb">
@@ -648,10 +738,10 @@
     <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceived.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierPaidByVouOnly.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.Designer.vb">
       <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierPaidByVouOnly.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\UCCashAccount.Designer.vb">
@@ -726,10 +816,10 @@
     <Compile Include="frmInOut\frmCashAccount\FrmAddCAccount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmCB_CATransfer.Designer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmCB_CATransfer.Designer.vb">
       <DependentUpon>FrmCB_CATransfer.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmCB_CATransfer.vb">
+    <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmCB_CATransfer.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCEditByVr.designer.vb">
@@ -1540,6 +1630,9 @@
     <EmbeddedResource Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.resx">
       <DependentUpon>FrmCashBookOpening.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmBankOpening.resx">
+      <DependentUpon>FrmBankOpening.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.resx">
       <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
     </EmbeddedResource>
@@ -1552,19 +1645,22 @@
     <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.resx">
       <DependentUpon>FrmOpeningSupplier.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmCapitalIn.resx">
+    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmStaffOpening.resx">
+      <DependentUpon>FrmStaffOpening.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmCapitalIn.resx">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmEditInCashAccount.resx">
       <DependentUpon>FrmEditInCashAccount.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmBankHire.resx">
+    <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmBankHire.resx">
       <DependentUpon>FrmBankHire.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmBankHireOpening.resx">
       <DependentUpon>FrmBankHireOpening.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerInPaidByVouOnly.resx">
+    <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerInPaidByVouOnly.resx">
       <DependentUpon>FrmCustomerInPaidByVouOnly.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerInSelect.resx">
@@ -1591,11 +1687,32 @@
     <EmbeddedResource Include="frmInOut\FrmIN\FrmSupplierSelect.resx">
       <DependentUpon>FrmSupplierSelect.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmBankAdd.resx">
+      <DependentUpon>FrmBankAdd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmBankList.resx">
+      <DependentUpon>FrmBankList.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmGeneralIncome.resx">
+      <DependentUpon>FrmGeneralIncome.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncome.resx">
+      <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmStaffAdd.resx">
+      <DependentUpon>FrmStaffAdd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.resx">
+      <DependentUpon>FrmStaffIn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmStaffList.resx">
+      <DependentUpon>FrmStaffList.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\ForOtherOutSelect.resx">
       <DependentUpon>ForOtherOutSelect.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmBankLoneForPaid.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.resx">
       <DependentUpon>FrmBankLoneForPaid.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmBankLoneForSelect.resx">
@@ -1604,16 +1721,31 @@
     <EmbeddedResource Include="frmInOut\FrmOut\FrmCustomerSelect.resx">
       <DependentUpon>FrmCustomerSelect.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmExpenseOut.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmExpense.resx">
+      <DependentUpon>FrmExpense.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmKyoTinPayPrePaidExpns.resx">
+      <DependentUpon>FrmKyoTinPayPrePaidExpns.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpense.resx">
+      <DependentUpon>FrmTitleExpense.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpenseAdd.resx">
+      <DependentUpon>FrmTitleExpenseAdd.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmTitleExpenseAddSub.resx">
+      <DependentUpon>FrmTitleExpenseAddSub.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmExpenseOut.resx">
       <DependentUpon>FrmExpenseOut.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmExpensesSelect.resx">
       <DependentUpon>FrmExpensesSelect.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmFixed\FrmFixedAssets.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmFixedAssets.resx">
       <DependentUpon>FrmFixedAssets.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerIn.resx">
+    <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerIn.resx">
       <DependentUpon>FrmCustomerIn.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerInList.resx">
@@ -1631,22 +1763,25 @@
     <EmbeddedResource Include="frmInOut\FrmIN\FrmOtherUserList.resx">
       <DependentUpon>FrmOtherUserList.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmSupplierIn.resx">
+    <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmSupplierIn.resx">
       <DependentUpon>FrmSupplierIn.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmSupplierInList.resx">
       <DependentUpon>FrmSupplierInList.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\frmOtherIn.resx">
+    <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\frmOtherIn.resx">
       <DependentUpon>frmOtherIn.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmCustomerOut.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmStaffOut.resx">
+      <DependentUpon>FrmStaffOut.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmCustomerOut.resx">
       <DependentUpon>FrmCustomerOut.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmFixed\FrmFixedCogsnItemSelect.resx">
       <DependentUpon>FrmFixedCogsnItemSelect.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmFixed\FrmFixedConsignPaid.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmFixedConsignPaid.resx">
       <DependentUpon>FrmFixedConsignPaid.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmFixed\FrmFixedForSelect.resx">
@@ -1655,13 +1790,13 @@
     <EmbeddedResource Include="frmInOut\FrmOut\frmFixed\FrmFixedOpening.resx">
       <DependentUpon>FrmFixedOpening.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmOtherOut.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmOtherOut.resx">
       <DependentUpon>FrmOtherOut.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmOut.resx">
       <DependentUpon>FrmOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmPaidForTax.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmPaidForTax.resx">
       <DependentUpon>FrmPaidForTax.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpenses.resx">
@@ -1679,13 +1814,13 @@
     <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\FrmPrepaidExpensesSelect.resx">
       <DependentUpon>FrmPrepaidExpensesSelect.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierOut.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOut.resx">
       <DependentUpon>FrmSupplierOut.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierOutPaidByVr.resx">
       <DependentUpon>FrmSupplierOutPaidByVr.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierOutPaidConsign.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOutPaidConsign.resx">
       <DependentUpon>FrmSupplierOutPaidConsign.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierOutSelect.resx">
@@ -1697,7 +1832,7 @@
     <EmbeddedResource Include="frmInOut\FrmOut\FrmSaYanForFixedAst.resx">
       <DependentUpon>FrmSaYanForFixedAst.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierPaidByVouOnly.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.resx">
       <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCCashAccount.resx">
@@ -1736,7 +1871,7 @@
     <EmbeddedResource Include="frmInOut\frmCashAccount\FrmAddCAccount.resx">
       <DependentUpon>FrmAddCAccount.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmCB_CATransfer.resx">
+    <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmCB_CATransfer.resx">
       <DependentUpon>FrmCB_CATransfer.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCEditByVr.resx">

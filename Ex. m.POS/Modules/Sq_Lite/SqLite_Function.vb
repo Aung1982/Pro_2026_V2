@@ -298,6 +298,24 @@ Module SqLite_Function
 
         End Try
     End Sub
+    Public Sub Get_StaffBalance()
+        Try
+            Dim dt_s As DataTable
+            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_StaffBalance/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblStfProfile", "TblStfProfile", dt_s)
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Public Sub Get_BankBalance()
+        Try
+            Dim dt_s As DataTable
+            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_BankBalance/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblBnkProfile", "TblBnkProfile", dt_s)
+        Catch ex As Exception
+
+        End Try
+    End Sub
     Public Sub Get_Township()
         Try
             Dim aid_ As Integer = GetString_to_ID_off("Select AID From tbltownship LIMIT 1")
@@ -753,6 +771,25 @@ Module SqLite_Function
 
         End Try
     End Sub
+    '        'TblExpTitle AID,tName,rKey
+    Public Sub getExpenseTitle()
+        Try
+            Dim dt As DataTable
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/getExpenseTitle/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblExpTitle", "TblExpTitle", dt)
+        Catch Ex As Exception
+
+        End Try
+    End Sub
+    Public Sub getExpenseSubTitle()
+        Try
+            Dim dt As DataTable
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/getExpenseSubTitle/" & DbName & "/" & RegKey)
+            FillCopy_SqLite_Dt("Delete From TblExpSubTitle", "TblExpSubTitle", dt)
+        Catch Ex As Exception
+
+        End Try
+    End Sub
     Public Sub Get_CloudTblServices2()
         Try
             Dim dt As DataTable
@@ -828,6 +865,8 @@ Module SqLite_Function
               "Delete From     TblSProfile;" +
               "Delete From     TblTitle;" +
                "Delete From    TblOProfile;" +
+                "Delete From    TblStfProfile;" +
+                "Delete From    TblBnkProfile;" +
                "Delete From    TblCfTitle;" +
                 "Delete From   TblStockIMEI;" +
                "Delete From    TblPurchasePrice;"

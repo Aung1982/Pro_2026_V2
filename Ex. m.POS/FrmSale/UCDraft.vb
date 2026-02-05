@@ -123,7 +123,7 @@ Public Class UCDraft
                 Dim i_ As String = Dgv_Draft.CurrentRow.Cells(10).Value.ToString
                 Dim q_ As String = Dgv_Draft.CurrentRow.Cells(11).Value.ToString
                 If e.ColumnIndex = 9 Then
-                    If imei_ = "None" And i_ = "" Then
+                    If imei_ = "Sale" And i_ = "" Then
                         MsgBox("လက်ခံပစ္စည်းမရှိပါ။")
                     Else
                         getServiceItem(v_, cName_, cAID_, i_, q_)

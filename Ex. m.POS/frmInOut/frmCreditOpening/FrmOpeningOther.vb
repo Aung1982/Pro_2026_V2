@@ -35,7 +35,7 @@ Public Class FrmOpeningOther
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("txtPhNo") = txtPhNo.Text
             jsonObjectnew("txtAddress") = txtAddress.Text
-            jsonObjectnew("isFixed") = "10" 'FrmOtherUserList.isFixed.ToString 'စာရင်းဖွင့်ထည့်ရတာဖြစ်တဲ့အတွက် ဘယ်က profile လဲဆိုတာ မသိတော့ဘူး
+            'jsonObjectnew("isFixed") = "10" 'FrmOtherUserList.isFixed.ToString 'စာရင်းဖွင့်ထည့်ရတာဖြစ်တဲ့အတွက် ဘယ်က profile လဲဆိုတာ မသိတော့ဘူး
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("OpnAmt") = OpnAmt.ToString
@@ -82,14 +82,6 @@ Public Class FrmOpeningOther
         Else
             New_Old = 0
         End If
-
-        'If (FrmOtherUserList.isFixed = 3 Or FrmOtherUserList.isFixed = 4) Then
-        '    txtYaAmt.Enabled = False
-        '    txtPayAmt.Enabled = False
-        'Else
-        '    txtYaAmt.Enabled = True
-        '    txtPayAmt.Enabled = True
-        'End If
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click

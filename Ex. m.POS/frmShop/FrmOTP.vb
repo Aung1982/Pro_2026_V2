@@ -38,79 +38,6 @@ Public Class FrmOTP
         lblDisplay.Visible = True
     End Sub
 
-    'Private Sub BackgroundWorker2_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker2.DoWork
-    '    Try
-    '        Dim GetOTPCode As String = ""
-    '        Dim RegChk As Integer
-    '        Dim mgs_ As String = ""
-    '        Dim Sdr_Ph As String = lblRegPhNo.Text
-    '        Dim UpdSql As String = ""
-    '        Select Case type_Otp
-    '            Case "new"
-    '                GetOTPCode = GenerateOTP(6)
-    '                mgs_ = "OTP: " & GetOTPCode & " Registration for POS Multi Pro."
-    '                RegChk = 0
-    '                UpdSql = "Update TblRegistration Set OTP = '" & GetOTPCode & "' Where RegPhNo = '" & Sdr_Ph & "';"
-    '            Case "login"
-    '                GetOTPCode = GenerateOTPLogin(5)
-    '                mgs_ = "OTP: " & GetOTPCode & " Login for POS Multi Pro."
-    '                RegChk = 1
-    '                UpdSql = "Update TblRegistration Set OTP = '" & GetOTPCode & "' Where RegPhNo = '" & Sdr_Ph & "';"
-    '            Case "Demo"
-    '                GetOTPCode = GenerateOTPLogin(6)
-    '                mgs_ = "OTP: " & GetOTPCode & " Demo for POS Multi Pro."
-    '                RegChk = 1
-    '                UpdSql = "Update TblDemoKey Set OTP = '" & GetOTPCode & "' Where AID = '" & Dm_AID & "';"
-    '                Sdr_Ph = Dm_Ph
-    '        End Select
-
-    '        If CreateTBL_LogIn(UpdSql) = True Then
-    '            If OTP_Mail <> "" Then
-    '                '###
-    '                If SendOTP_Mail(OTP_Mail, mgs_) = True Then
-    '                    BkWorkerStd = True
-    '                    BackgroundWorker2.ReportProgress(100)
-    '                Else
-    '                    MsgBox("OTP mail Services error!")
-    '                    BkWorkerStd = False
-    '                End If
-    '                '###
-    '            Else
-    '                If SendToOTP(Sdr_Ph, mgs_) = True Then
-    '                    BkWorkerStd = True
-    '                    BackgroundWorker2.ReportProgress(100)
-    '                Else
-    '                    MsgBox("OTP Services error!")
-    '                    BkWorkerStd = False
-    '                End If
-    '            End If
-    '            'If SendToOTP(Sdr_Ph, mgs_) = True Then
-    '            '    BkWorkerStd = True
-    '            '    BackgroundWorker2.ReportProgress(100)
-    '            'Else
-    '            '    MsgBox("OTP Services error!")
-    '            '    BkWorkerStd = False
-    '            'End If
-    '        Else
-    '            BkWorkerStd = False
-    '            MsgBox("Connection Error!")
-    '        End If
-    '    Catch ex As Exception
-    '        BkWorkerStd = False
-    '    End Try
-    'End Sub
-    'Private Sub BackgroundWorker2_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs) Handles BackgroundWorker2.RunWorkerCompleted
-    '    ButtonTimer.Stop()
-    '    RemoveHandler ButtonTimer.Tick, AddressOf ButtonTimer_Tick
-    '    ButtonTimer.Dispose()
-    '    lblreSend.Text = "reSend OTP"
-    '    If BkWorkerStd = True Then
-    '        txtOTP.Enabled = True
-    '        MsgBox("Send OTP to " & lblRegPhNo.Text)
-    '    Else
-    '        BtnIni()
-    '    End If
-    'End Sub
     Private Sub BackgroundWorker2_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker2.DoWork
         Try
             Dim GetOTPCode As String = ""
@@ -189,24 +116,7 @@ Public Class FrmOTP
                 End If
 
         End Select
-        'Dim ChCount As Integer = txtOTP.Text.Count
-        'Select Case type_Otp
-        '    Case "new"
-        '        If ChCount = 6 Then
-        '            txtOTP.Enabled = False
-        '            VerifyLogin(0)
-        '        End If
-        '    Case "login"
-        '        If ChCount = 5 Then
-        '            txtOTP.Enabled = False
-        '            VerifyLogin(1)
-        '        End If
-        '    Case "Demo"
-        '        If ChCount = 6 Then
-        '            txtOTP.Enabled = False
-        '            VerifyLogin(0)
-        '        End If
-        'End Select
+
     End Sub
     Public Sub ConfirmToServer(ByVal otp As String, ByVal regPNo_ As String, ByVal mal As String, ByVal login_ As Integer)
         Try
@@ -233,7 +143,6 @@ Public Class FrmOTP
                                 End
                             End If
                         End If
-
                         RegKey = dt.Rows(0).Item("RegKey").ToString()
                         DbName = UnHideKey(dt.Rows(0).Item("DBName").ToString())
                         SrvAddress = UnHideKey(dt.Rows(0).Item("SrvAddress").ToString())

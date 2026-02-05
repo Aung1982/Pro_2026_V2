@@ -94,13 +94,27 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
          If Chk_Db_Off("SELECT  AID FROM TblOProfile Limit 1") = False Then
-            Dim CrSql_ As String = "CREATE TABLE TblOProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '',isFixed float DEFAULT 0)"
+            Dim CrSql_ As String = "CREATE TABLE TblOProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End
             End If
         End If
 
+        If Chk_Db_Off("SELECT  AID FROM TblStfProfile Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblStfProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+        If Chk_Db_Off("SELECT  AID FROM TblBnkProfile Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblBnkProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
         If Chk_Db_Off("SELECT  AID FROM TblSProfile Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblSProfile (AID INTEGER,SName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '',Town TEXT  DEFAULT '',Division TEXT  DEFAULT '',isConsign INTEGER DEFAULT 0)"
             'AID,SName, PhNo, Address, Town, isConsign, Division
@@ -301,6 +315,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'TblExpTitle AID,tName,rKey
+        If Chk_Db_Off("SELECT  AID FROM TblExpTitle Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblExpTitle (AID INTEGER,tName TEXT DEFAULT '')"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
 
         If Chk_Db_Off("SELECT  AID FROM TblServicesSub Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblServicesSub (AID INTEGER,SrvAID INTEGER DEFAULT 0,SubName TEXT DEFAULT '',Price FLOAT  DEFAULT 0)"
@@ -309,6 +331,15 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'TblExpSubTitle AID,tAID,SubName,rKey
+        If Chk_Db_Off("SELECT  AID FROM TblExpSubTitle Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblExpSubTitle (AID INTEGER,tAID INTEGER DEFAULT 0,SubName TEXT DEFAULT '')"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
         '  TblServicesSub AID, SrvAID, SubName, Price, rKey
         'Catg_1,Catg_2,Catg_3,C1Price,C2Price,C3Price
         '        If Chk_Db_Off("SELECT Catg_1 FROM TblServices Limit 1") = False Then

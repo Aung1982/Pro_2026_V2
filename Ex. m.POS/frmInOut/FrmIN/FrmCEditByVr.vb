@@ -58,7 +58,8 @@ Public Class FrmCEditByVr
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     Dim isdli As Boolean = False
-                    If FrmCustomerInPaidByVouOnly.Text = "Deli COD ရငွေ" Then
+                    'If FrmCustomerInPaidByVouOnly.Text = "Deli COD ရငွေ" Then
+                    If FrmCustomerInPaidByVouOnly.Text = "COD" Then
                         isdli = True
                     End If
                     FrmCustomerInPaidByVouOnly.PaidByVouchercusp(FrmCustomerInPaidByVouOnly.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerInPaidByVouOnly.txtEDate.Value.ToString("yyyy-MM-dd"),

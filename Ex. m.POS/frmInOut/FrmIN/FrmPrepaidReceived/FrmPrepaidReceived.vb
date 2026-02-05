@@ -272,7 +272,7 @@ Public Class FrmPrepaidReceived
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
-        FrmOtherUserList.isFixed = 4
+
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
         If OAID > 0 Then

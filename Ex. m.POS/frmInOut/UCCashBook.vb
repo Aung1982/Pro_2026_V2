@@ -22,8 +22,11 @@ Public Class UCCashBook
         cboStore.DisplayMember = "Store"
 
         cboStore.Text = LoginStore
+
     End Sub
     Public Sub LoadIni()
+        MstPlus.Hide()
+        MstMinus.Hide()
         If P_Acc_CB = 0 Then
             MsgBox("Not Allowed!")
             Button15.Enabled = False
@@ -210,11 +213,10 @@ Public Class UCCashBook
         dt_left.Rows.Clear()
         DgvCB.Rows.Clear()
         DgvRow.DataSource = Nothing
-        Dim store As String = "Nothing"
-        If cboStore.Text <> "" Then store = cboStore.Text
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
-        jsonObject("Store") = store
+        jsonObject("Store") = cboStore.Text
+        jsonObject("IDate") = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
@@ -251,6 +253,7 @@ Public Class UCCashBook
         dt_left.Rows.Clear()
         DgvRow.DataSource = Nothing
         Me.Cursor = Cursors.WaitCursor
+        '	EXEC sp_InsertDailyCashBook @Store = @Store,@rKey = @RegKey, @LgDate = @LoginDate,@isNow=0;
         Dim stMonth As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
@@ -285,13 +288,21 @@ Public Class UCCashBook
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
-        FrmIn.ShowDialog()
-        DataSetFrom_(LoginStore)
+        'FrmIn.ShowDialog()
+
+        MstPlus.Left = (Me.ClientSize.Width - MstPlus.Width) \ 2
+        MstPlus.Top = (Me.ClientSize.Height - MstPlus.Height) \ 2
+        MstPlus.Show()
+        'DataSetFrom_(LoginStore)
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        FrmOut.ShowDialog()
-        DataSetFrom_(LoginStore)
+        'FrmOut.ShowDialog()
+        'DataSetFrom_(LoginStore)
+        MstMinus.Left = (Me.ClientSize.Width - MstMinus.Width) \ 2
+        MstMinus.Top = (Me.ClientSize.Height - MstMinus.Height) \ 2
+        MstMinus.Show()
+        'DataSetFrom_(LoginStore)
     End Sub
 
     Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
@@ -299,38 +310,34 @@ Public Class UCCashBook
         If txtSDate.Value.Date = Today.Date Then
             DataSetFrom_(cboStore.Text)
         Else
-            Prv_rcd_Search()
+        Prv_rcd_Search()
         End If
 
-        'Button3.Enabled = False
-        'Button4.Enabled = False
-        'pnlLoading.Visible = True
-        'BackgroundWorker1.RunWorkerAsync()
     End Sub
-    Private Sub DgvCB_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvCB.CellDoubleClick
-        Me.Cursor = Cursors.WaitCursor
-        Try
-            Dim senderGrid = DirectCast(sender, DataGridView)
-            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
-            e.RowIndex >= 0 Then
-                Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
-                If e.ColumnIndex = 0 Then
-                    'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(0).Value.ToString
-                    DetailClick(chk)
-                    DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(0).Value.ToString
-                End If
-                Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
-                If e.ColumnIndex = 4 Then
-                    'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(4).Value.ToString
-                    DetailClick(chk2)
-                    DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(4).Value.ToString
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
+    'Private Sub DgvCB_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvCB.CellDoubleClick
+    '    Me.Cursor = Cursors.WaitCursor
+    '    Try
+    '        Dim senderGrid = DirectCast(sender, DataGridView)
+    '        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+    '        e.RowIndex >= 0 Then
+    '            Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
+    '            If e.ColumnIndex = 0 Then
+    '                'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(0).Value.ToString
+    '                DetailClick(chk)
+    '                DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(0).Value.ToString
+    '            End If
+    '            Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
+    '            If e.ColumnIndex = 4 Then
+    '                'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(4).Value.ToString
+    '                DetailClick(chk2)
+    '                DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(4).Value.ToString
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
     Private Sub DetailClick(ByVal cName As String)
         Select Case cName
             Case "CAOpening", "SLE", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "COutPayYanShiPay",
@@ -414,5 +421,208 @@ Public Class UCCashBook
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         FrmCashBookOpening.ShowDialog()
+    End Sub
+
+    'ဒီကနေပြန်စရန်
+    Private Sub PaidCreditByAmount_Click(sender As Object, e As EventArgs) Handles PaidCreditByAmount.Click
+        FrmCustomerIn.Text = "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
+        FrmCustomerIn.ShowDialog()
+    End Sub
+    Private Sub PaidCreditByVou_Click(sender As Object, e As EventArgs) Handles PaidCreditByVou.Click
+        FrmCustomerInPaidByVouOnly.Text = "အကြွေးရငွေ (ဘောက်ချာဖြင့်)" ' PaidCreditByVou.Text
+        FrmCustomerInPaidByVouOnly.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CODMenuItem1.Click
+        FrmCustomerInPaidByVouOnly.Text = "COD" ' CODMenuItem1.Text
+        FrmCustomerInPaidByVouOnly.ShowDialog()
+    End Sub
+
+    Private Sub CustomerAdvRcdMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerAdvRcdMenuItem.Click
+        FrmCustomerIn.Text = "စရံရ (Advance received)" ' AdvanceReceivedToolStripMenuItem.Text
+        FrmCustomerIn.ShowDialog()
+    End Sub
+
+    Private Sub APCustomerMenuItem_Click(sender As Object, e As EventArgs) Handles APCustomerMenuItem.Click
+        FrmCustomerIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        FrmCustomerIn.ShowDialog()
+    End Sub
+
+    Private Sub APSupplierMenuItem_Click(sender As Object, e As EventArgs) Handles APSupplierMenuItem.Click
+        FrmSupplierIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        FrmSupplierIn.ShowDialog()
+    End Sub
+
+    Private Sub APOtherMenuItem_Click(sender As Object, e As EventArgs) Handles APOtherMenuItem.Click
+        frmOtherIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        frmOtherIn.ShowDialog()
+    End Sub
+
+    Private Sub APStaffMenuItem_Click(sender As Object, e As EventArgs) Handles APStaffMenuItem.Click
+        FrmStaffIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        FrmStaffIn.ShowDialog()
+    End Sub
+
+    Private Sub SaYanBackSupplierMenuItem_Click(sender As Object, e As EventArgs) Handles SaYanBackSupplierMenuItem.Click
+        FrmSupplierIn.Text = "စရံပြန်အမ်းငွေရ" ' SaYanBackMenuItem.Text
+        FrmSupplierIn.ShowDialog()
+    End Sub
+
+    Private Sub SaYanBackOtherMenuItem_Click(sender As Object, e As EventArgs) Handles SaYanBackOtherMenuItem.Click
+        frmOtherIn.Text = "စရံပြန်အမ်းငွေရ" 'SaYanBackMenuItem.Text
+        frmOtherIn.ShowDialog()
+    End Sub
+
+    Private Sub CustomerSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerSiteBackMenuItem.Click
+        FrmCustomerIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        FrmCustomerIn.ShowDialog()
+    End Sub
+
+    Private Sub SupplierSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles SupplierSiteBackMenuItem.Click
+        FrmSupplierIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        FrmSupplierIn.ShowDialog()
+    End Sub
+
+    Private Sub StaffSiteBackToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles StaffSiteBackToolStripMenuItem.Click
+        FrmStaffIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        FrmStaffIn.ShowDialog()
+    End Sub
+
+    Private Sub OtherSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles OtherSiteBackMenuItem.Click
+        frmOtherIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        frmOtherIn.ShowDialog()
+    End Sub
+
+    Private Sub BankToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BankToolStripMenuItem.Click
+        FrmBankHire.Text = "ဘဏ်ချေးငွေရ (Bank Loan)"
+        FrmBankHire.ShowDialog()
+    End Sub
+
+    Private Sub OthIncomeToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles OthIncomeToolStripMenuItem.Click
+        FrmGeneralIncome.Text = "အထွေထွေရငွေ (Other Income)"
+        FrmGeneralIncome.ShowDialog()
+    End Sub
+
+    Private Sub CapitalToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CapitalToolStripMenuItem.Click
+        FrmCapitalIn.ShowDialog()
+    End Sub
+
+    Private Sub OtherPrePaidMenuItem_Click(sender As Object, e As EventArgs) Handles OtherPrePaidMenuItem.Click
+        FrmPrePaidIncome.ShowDialog()
+    End Sub
+
+    Private Sub YaYanIncomeOtherMenuItem_Click(sender As Object, e As EventArgs) Handles YaYanIncomeOtherMenuItem.Click
+        frmOtherIn.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
+        frmOtherIn.ShowDialog()
+    End Sub
+
+    Private Sub CLoseToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CLoseToolStripMenuItem.Click
+        DataSetFrom_(cboStore.Text)
+        MstPlus.Hide()
+    End Sub
+
+
+
+    Private Sub ToolStripMenuItem15_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem15.Click
+        FrmCustomerOut.Text = "ရရန်ရှိ (Account Receivable)"
+        FrmCustomerOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem16_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem16.Click
+        FrmCustomerOut.Text = "စရံငွေပြန်အမ်း"
+        FrmCustomerOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem19_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem19.Click
+        FrmCustomerOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmCustomerOut.ShowDialog()
+    End Sub
+
+
+    Private Sub ToolStripMenuItem29_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem29.Click
+        FrmSupplierOut.Text = "အကြွေးဆပ် (ငွေပမာဏဖြင့်)"
+        FrmSupplierOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem30_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem30.Click
+        FrmSupplierPaidByVouOnly.Text = "အကြွေးဆပ် (ဘောက်ချာဖြင့်)"
+        FrmSupplierPaidByVouOnly.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem18_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem18.Click
+        FrmSupplierOut.Text = "စရံပေး"
+        FrmSupplierOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem20_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem20.Click
+        FrmSupplierOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmSupplierOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem22_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem22.Click
+        FrmOtherOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmOtherOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem21_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem21.Click
+        FrmStaffOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmStaffOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem23_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem23.Click
+        FrmBankLoneForPaid.Text = "Bank ချေးငွေဆပ်"
+        FrmBankLoneForPaid.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem24_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem24.Click
+        FrmSupplierOutPaidConsign.Text = "Consignment အတွက် ပေးငွေ"
+        FrmSupplierOutPaidConsign.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem8_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem8.Click
+        FrmCB_CATransfer.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem9_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem9.Click
+        FrmExpenseOut.Text = "ပိုင်ရှင်ယူငွေ (Drawing)"
+        FrmExpenseOut.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem25_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem25.Click
+        'Depc
+        FrmKyoTinPayPrePaidExpns.Text = "ကြိုတင်ပေးအသုံးစာရိတ်(Prepaid Expense)"
+        FrmKyoTinPayPrePaidExpns.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem26.Click
+        FrmKyoTinPayPrePaidExpns.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး"
+        FrmKyoTinPayPrePaidExpns.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem27_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem27.Click
+        FrmFixedAssets.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem13_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem13.Click
+        FrmPaidForTax.Text = "ပေးရန်ရှိအခွန် (ပေး) (commercial tax)"
+        FrmPaidForTax.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem28_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem28.Click
+        FrmFixedConsignPaid.Text = ""
+        FrmFixedConsignPaid.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem14_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem14.Click
+        FrmExpense.ShowDialog()
+    End Sub
+
+    Private Sub CloseMinusMenuItem_Click_1(sender As Object, e As EventArgs) Handles CloseMinusMenuItem.Click
+        DataSetFrom_(cboStore.Text)
+        MstMinus.Hide()
+    End Sub
+
+    Private Sub ToolStripMenuItem12_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem12.Click
+
     End Sub
 End Class

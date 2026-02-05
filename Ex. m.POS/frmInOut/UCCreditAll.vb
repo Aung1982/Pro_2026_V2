@@ -63,7 +63,7 @@ Public Class UCCreditAll
                             Case "Delivery"
                                 MenuStrip3.Location = New Point(e.X, e.Y + 30)
                                 MenuStrip3.Show()
-                            Case "Other"
+                            Case "Other", "ဝန်ထမ်း", "Bank"
                                 MenuStrip4.Location = New Point(e.X, e.Y + 30)
                                 MenuStrip4.Show()
                         End Select
@@ -244,20 +244,51 @@ Public Class UCCreditAll
         Try
             Dim d2 As Integer = MessageBox.Show("You want to other customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
-                jsonObjectnew("RegKey") = RegKey
+                Select Case cboRptType.Text
+                    Case "Other"
+                        Dim jsonObjectnew As New JObject()
+                        jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                        jsonObjectnew("RegKey") = RegKey
+                        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser_Opening", jsonToSendnew)
+                        If responseDictnew.ContainsKey("message") Then
+                            If responseDictnew("std") = 0 Then
+                                CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
+                                SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
+                                DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
+                            End If
+                            MsgBox(responseDictnew("message").ToString)
+                        End If
+                    Case "ဝန်ထမ်း"
+                        Dim jsonObjectnew As New JObject()
+                        jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                        jsonObjectnew("RegKey") = RegKey
+                        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_Staff_Opening", jsonToSendnew)
+                        If responseDictnew.ContainsKey("message") Then
+                            If responseDictnew("std") = 0 Then
+                                CreateTBL_Off("Delete from TblStfProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
+                                SendNoti("", "Delete from TblStfProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
+                                DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
+                            End If
+                            MsgBox(responseDictnew("message").ToString)
+                        End If
+                    Case "Bank"
+                        Dim jsonObjectnew As New JObject()
+                        jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                        jsonObjectnew("RegKey") = RegKey
+                        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_Bank_Opening", jsonToSendnew)
+                        If responseDictnew.ContainsKey("message") Then
+                            If responseDictnew("std") = 0 Then
+                                CreateTBL_Off("Delete from TblBnkProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
+                                SendNoti("", "Delete from TblBnkProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
+                                DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
+                            End If
+                            MsgBox(responseDictnew("message").ToString)
+                        End If
+                End Select
 
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser_Opening", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
-                        SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
-                        DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
             End If
         Catch ex As Exception
 
@@ -270,42 +301,116 @@ Public Class UCCreditAll
             Exit Sub
         End If
         Try
-            With FrmOpeningOther
-                Dim CName_ As String = ""
-                Dim jsonObject As New JObject()
-                jsonObject("RegKey") = RegKey
-                jsonObject("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
-                jsonObject("isFixed") = "10" ' isFixed.ToString
-                Dim jsonToSend As String = jsonObject.ToString()
-                Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Profile_2", jsonToSend)
-                If api.Success Then
-                    dt = api.Table
-                Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                    Exit Sub
-                End If
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    CName_ = dt.Rows(0).Item("CName").ToString
-                    .txtName.Text = dt.Rows(0).Item("CName").ToString
-                    .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
-                    .txtAddress.Text = dt.Rows(0).Item("Address").ToString
-                    .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
-                    Dim OpnAmt As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt").ToString)    '   Ya Yan shi (-)
-                    If OpnAmt > 0 Then
-                        .txtYaAmt.Text = 0
-                        .txtPayAmt.Text = Tp(OpnAmt)
-                    Else
-                        .txtYaAmt.Text = Tp((-1) * OpnAmt)
-                        .txtPayAmt.Text = 0
-                    End If
-                    '********
-                    .AID.Text = dt.Rows(0).Item("AID").ToString
-                    .ShowDialog()
-                    LoadDgvAllCust()
-                    Exit Sub
-                End If
-            End With
+            Select Case cboRptType.Text
+                Case "Other"
+                    With FrmOpeningOther
+                        Dim CName_ As String = ""
+                        Dim jsonObject As New JObject()
+                        jsonObject("RegKey") = RegKey
+                        jsonObject("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                        Dim jsonToSend As String = jsonObject.ToString()
+                        Dim dt As DataTable
+                        Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Profile_2", jsonToSend)
+                        If api.Success Then
+                            dt = api.Table
+                        Else
+                            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                            Exit Sub
+                        End If
+                        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                            CName_ = dt.Rows(0).Item("CName").ToString
+                            .txtName.Text = dt.Rows(0).Item("CName").ToString
+                            .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                            .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                            .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                            Dim OpnAmt As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt").ToString)    '   Ya Yan shi (-)
+                            If OpnAmt > 0 Then
+                                .txtYaAmt.Text = 0
+                                .txtPayAmt.Text = Tp(OpnAmt)
+                            Else
+                                .txtYaAmt.Text = Tp((-1) * OpnAmt)
+                                .txtPayAmt.Text = 0
+                            End If
+                            '********
+                            .AID.Text = dt.Rows(0).Item("AID").ToString
+                            .ShowDialog()
+                            LoadDgvAllCust()
+                            Exit Sub
+                        End If
+                    End With
+                Case "ဝန်ထမ်း"
+                    With FrmStaffOpening
+                        Dim CName_ As String = ""
+                        Dim jsonObject As New JObject()
+                        jsonObject("RegKey") = RegKey
+                        jsonObject("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                        Dim jsonToSend As String = jsonObject.ToString()
+                        Dim dt As DataTable
+                        Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Staff_Profile", jsonToSend)
+                        If api.Success Then
+                            dt = api.Table
+                        Else
+                            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                            Exit Sub
+                        End If
+                        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                            CName_ = dt.Rows(0).Item("CName").ToString
+                            .txtName.Text = dt.Rows(0).Item("CName").ToString
+                            .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                            .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                            .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                            Dim OpnAmt As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt").ToString)
+                            If OpnAmt > 0 Then
+                                .txtYaAmt.Text = 0
+                                .txtPayAmt.Text = Tp(OpnAmt)
+                            Else
+                                .txtYaAmt.Text = Tp((-1) * OpnAmt)
+                                .txtPayAmt.Text = 0
+                            End If
+                            .AID.Text = dt.Rows(0).Item("AID").ToString
+                            .ShowDialog()
+                            Get_StaffBalance()
+                            Exit Sub
+                        End If
+                    End With
+                Case "Bank"
+                    With FrmBankOpening
+                        Dim CName_ As String = ""
+                        Dim jsonObject As New JObject()
+                        jsonObject("RegKey") = RegKey
+                        jsonObject("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                        Dim jsonToSend As String = jsonObject.ToString()
+                        Dim dt As DataTable
+                        Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/Edit_Bank_Profile", jsonToSend)
+                        If api.Success Then
+                            dt = api.Table
+                        Else
+                            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                            Exit Sub
+                        End If
+                        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                            CName_ = dt.Rows(0).Item("CName").ToString
+                            .txtName.Text = dt.Rows(0).Item("CName").ToString
+                            .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+                            .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+                            .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
+                            Dim OpnAmt As Double = ChangeNumber(dt.Rows(0).Item("OpnAmt").ToString)
+                            If OpnAmt > 0 Then
+                                .txtYaAmt.Text = 0
+                                .txtPayAmt.Text = Tp(OpnAmt)
+                            Else
+                                .txtYaAmt.Text = Tp((-1) * OpnAmt)
+                                .txtPayAmt.Text = 0
+                            End If
+                            .AID.Text = dt.Rows(0).Item("AID").ToString
+                            .ShowDialog()
+                            Get_BankBalance()
+                            Exit Sub
+                        End If
+                    End With
+            End Select
+
+
         Catch ex As Exception
 
         End Try
@@ -603,6 +708,8 @@ Public Class UCCreditAll
         cboRptType.Items.Add("Supplier")
         If is_Delivery Then cboRptType.Items.Add("Delivery")
         cboRptType.Items.Add("Other")
+        cboRptType.Items.Add("ဝန်ထမ်း")
+        cboRptType.Items.Add("Bank")
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -802,7 +909,7 @@ Public Class UCCreditAll
     End Sub
     Private Sub FindByAll()
         Select Case cboRptType.Text
-            Case "Customer", "Delivery", "Other"
+            Case "Customer", "Delivery", "Other", "ဝန်ထမ်း", "Bank"
                 LoadDgvAllCust()
             Case "Supplier"
                 LoadDgvAllSup()
@@ -867,7 +974,7 @@ Public Class UCCreditAll
                     End With
                     Rpt_Print_Label = cboRptType.Text & " တစ်ဦးချင်း " & txtFindBySelect.Text
                     Rpt_Print_Dgv = Dgv_ByOne
-                Case "Other"
+                Case "Other", "ဝန်ထမ်း", "Bank"
                     With DGV_Oth
                         .Visible = True
                         DGV_Cust.Visible = False
@@ -1007,7 +1114,6 @@ Public Class UCCreditAll
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
             With DGV_Cust
                 .Visible = True
                 Dgv_ByOne.Visible = False
@@ -1089,7 +1195,7 @@ Public Class UCCreditAll
                             .Columns(13).Visible = False
                             .Columns(14).Visible = False
                             .Columns(15).Visible = False
-                        Case "Other"
+                        Case "Other", "ဝန်ထမ်း", "Bank"
                             .Columns(4).Visible = False
                             .Columns(5).Visible = False
 
@@ -1425,6 +1531,13 @@ Public Class UCCreditAll
                 FrmOpeningOther.ShowDialog()
                 LoadDgvAllCust()
                 Get_OtherName()
+
+            Case "ဝန်ထမ်း"
+                FrmStaffOpening.ShowDialog()
+                Get_StaffBalance()
+            Case "Bank"
+                FrmBankOpening.ShowDialog()
+                Get_BankBalance()
         End Select
 
     End Sub
