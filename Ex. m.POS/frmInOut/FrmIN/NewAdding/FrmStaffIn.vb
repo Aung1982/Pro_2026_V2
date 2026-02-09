@@ -154,7 +154,7 @@ Public Class FrmStaffIn
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forStaffIn", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forOtherIn", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -333,7 +333,8 @@ Public Class FrmStaffIn
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
-        FrmStaffList.ShowDialog()
+        FrmOtherUserList.type = "Staff"
+        FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
         'If OAID > 0 Then
         '    CalculateB()

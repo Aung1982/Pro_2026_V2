@@ -30,9 +30,7 @@ Partial Class FrmFixedOpening
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmFixedOpening))
         Me.txtOName = New System.Windows.Forms.TextBox()
         Me.btnStore = New System.Windows.Forms.PictureBox()
-        Me.Label9 = New System.Windows.Forms.Label()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.txtAmtIn = New System.Windows.Forms.TextBox()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.txtNetAmt = New System.Windows.Forms.TextBox()
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
@@ -85,42 +83,17 @@ Partial Class FrmFixedOpening
         Me.btnStore.TabIndex = 3505
         Me.btnStore.TabStop = False
         '
-        'Label9
-        '
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(5, 54)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(118, 26)
-        Me.Label9.TabIndex = 3504
-        Me.Label9.Text = "စုစုပေါင်းရရန်ကျန်"
-        '
         'GroupBox2
         '
         Me.GroupBox2.Controls.Add(Me.txtOName)
         Me.GroupBox2.Controls.Add(Me.btnStore)
-        Me.GroupBox2.Controls.Add(Me.txtAmtIn)
-        Me.GroupBox2.Controls.Add(Me.Label9)
         Me.GroupBox2.Controls.Add(Me.Label10)
         Me.GroupBox2.Location = New System.Drawing.Point(7, 5)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(380, 89)
+        Me.GroupBox2.Size = New System.Drawing.Size(380, 55)
         Me.GroupBox2.TabIndex = 3590
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "Other"
-        '
-        'txtAmtIn
-        '
-        Me.txtAmtIn.BackColor = System.Drawing.Color.White
-        Me.txtAmtIn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmtIn.Enabled = False
-        Me.txtAmtIn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmtIn.Location = New System.Drawing.Point(129, 51)
-        Me.txtAmtIn.Name = "txtAmtIn"
-        Me.txtAmtIn.Size = New System.Drawing.Size(244, 33)
-        Me.txtAmtIn.TabIndex = 3500
-        Me.txtAmtIn.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label10
         '
@@ -138,7 +111,7 @@ Partial Class FrmFixedOpening
         Me.txtNetAmt.BackColor = System.Drawing.Color.White
         Me.txtNetAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtNetAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtNetAmt.Location = New System.Drawing.Point(130, 253)
+        Me.txtNetAmt.Location = New System.Drawing.Point(130, 226)
         Me.txtNetAmt.Name = "txtNetAmt"
         Me.txtNetAmt.Size = New System.Drawing.Size(251, 33)
         Me.txtNetAmt.TabIndex = 6
@@ -148,9 +121,9 @@ Partial Class FrmFixedOpening
         '
         Me.GroupBox3.Controls.Add(Me.MenuStrip1)
         Me.GroupBox3.Controls.Add(Me.DgvRow)
-        Me.GroupBox3.Location = New System.Drawing.Point(2, 333)
+        Me.GroupBox3.Location = New System.Drawing.Point(3, 306)
         Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Size = New System.Drawing.Size(380, 181)
+        Me.GroupBox3.Size = New System.Drawing.Size(380, 208)
         Me.GroupBox3.TabIndex = 3585
         Me.GroupBox3.TabStop = False
         Me.GroupBox3.Text = "မှတ်တမ်း (ပြင်မရ မှားခဲ့ရင် ဖျက်ပါ)"
@@ -211,7 +184,7 @@ Partial Class FrmFixedOpening
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvRow.Size = New System.Drawing.Size(374, 154)
+        Me.DgvRow.Size = New System.Drawing.Size(374, 181)
         Me.DgvRow.TabIndex = 3556
         '
         'DataGridViewTextBoxColumn6
@@ -249,9 +222,9 @@ Partial Class FrmFixedOpening
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(2, 217)
+        Me.Label7.Location = New System.Drawing.Point(2, 190)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(103, 21)
+        Me.Label7.Size = New System.Drawing.Size(129, 26)
         Me.Label7.TabIndex = 3584
         Me.Label7.Text = "စတင်သုံးခဲ့သည့်ရက်"
         '
@@ -260,7 +233,7 @@ Partial Class FrmFixedOpening
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(258, 218)
+        Me.Label6.Location = New System.Drawing.Point(258, 191)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(82, 26)
         Me.Label6.TabIndex = 3583
@@ -270,7 +243,7 @@ Partial Class FrmFixedOpening
         '
         Me.pikEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.pikEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.pikEDate.Location = New System.Drawing.Point(131, 214)
+        Me.pikEDate.Location = New System.Drawing.Point(131, 187)
         Me.pikEDate.Name = "pikEDate"
         Me.pikEDate.Size = New System.Drawing.Size(123, 33)
         Me.pikEDate.TabIndex = 4
@@ -280,7 +253,7 @@ Partial Class FrmFixedOpening
         Me.txtFixedMonth.BackColor = System.Drawing.Color.White
         Me.txtFixedMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtFixedMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtFixedMonth.Location = New System.Drawing.Point(348, 215)
+        Me.txtFixedMonth.Location = New System.Drawing.Point(348, 188)
         Me.txtFixedMonth.Name = "txtFixedMonth"
         Me.txtFixedMonth.Size = New System.Drawing.Size(34, 33)
         Me.txtFixedMonth.TabIndex = 5
@@ -294,7 +267,7 @@ Partial Class FrmFixedOpening
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(248, 292)
+        Me.Button4.Location = New System.Drawing.Point(248, 265)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
         Me.Button4.TabIndex = 7
@@ -306,7 +279,7 @@ Partial Class FrmFixedOpening
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmount.Location = New System.Drawing.Point(131, 177)
+        Me.txtAmount.Location = New System.Drawing.Point(131, 150)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
         Me.txtAmount.TabIndex = 3
@@ -317,7 +290,7 @@ Partial Class FrmFixedOpening
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(1, 256)
+        Me.Label8.Location = New System.Drawing.Point(1, 229)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(101, 26)
         Me.Label8.TabIndex = 3589
@@ -328,7 +301,7 @@ Partial Class FrmFixedOpening
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(131, 141)
+        Me.txtRemark.Location = New System.Drawing.Point(131, 114)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
         Me.txtRemark.TabIndex = 2
@@ -338,7 +311,7 @@ Partial Class FrmFixedOpening
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(2, 144)
+        Me.Label4.Location = New System.Drawing.Point(2, 117)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(64, 26)
         Me.Label4.TabIndex = 3575
@@ -353,7 +326,7 @@ Partial Class FrmFixedOpening
         Me.cboAbout.ForeColor = System.Drawing.Color.Black
         Me.cboAbout.FormattingEnabled = True
         Me.cboAbout.Items.AddRange(New Object() {"မြေ", "အဆောက်အအုံ", "လုပ်ငန်းသုံးယာဉ်များ", "စက်ပစ္စည်းများ", "ရုံးသုံးပစ္စည်းများ"})
-        Me.cboAbout.Location = New System.Drawing.Point(131, 104)
+        Me.cboAbout.Location = New System.Drawing.Point(131, 77)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(251, 34)
         Me.cboAbout.TabIndex = 1
@@ -363,7 +336,7 @@ Partial Class FrmFixedOpening
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(2, 106)
+        Me.Label2.Location = New System.Drawing.Point(2, 79)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(104, 26)
         Me.Label2.TabIndex = 3576
@@ -374,7 +347,7 @@ Partial Class FrmFixedOpening
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(2, 180)
+        Me.Label5.Location = New System.Drawing.Point(2, 153)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(127, 26)
         Me.Label5.TabIndex = 3578
@@ -384,12 +357,13 @@ Partial Class FrmFixedOpening
         '
         Me.ChkIsConsign.AutoSize = True
         Me.ChkIsConsign.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkIsConsign.Location = New System.Drawing.Point(131, 292)
+        Me.ChkIsConsign.Location = New System.Drawing.Point(7, 265)
         Me.ChkIsConsign.Name = "ChkIsConsign"
         Me.ChkIsConsign.Size = New System.Drawing.Size(73, 26)
         Me.ChkIsConsign.TabIndex = 3591
         Me.ChkIsConsign.Text = "အရစ်ကျ"
         Me.ChkIsConsign.UseVisualStyleBackColor = True
+        Me.ChkIsConsign.Visible = False
         '
         'Label1
         '
@@ -449,9 +423,7 @@ Partial Class FrmFixedOpening
 
     Friend WithEvents txtOName As TextBox
     Friend WithEvents btnStore As PictureBox
-    Friend WithEvents Label9 As Label
     Friend WithEvents GroupBox2 As GroupBox
-    Friend WithEvents txtAmtIn As TextBox
     Friend WithEvents Label10 As Label
     Friend WithEvents txtNetAmt As TextBox
     Friend WithEvents GroupBox3 As GroupBox

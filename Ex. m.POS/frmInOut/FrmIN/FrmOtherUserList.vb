@@ -3,6 +3,7 @@ Imports System.Security.Cryptography
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmOtherUserList
+    Public type As String
     Private Sub LoadCustomer(ByVal v1 As String)
         DGV_AllList.Rows.Clear()
         Dim dt As DataTable
@@ -38,9 +39,9 @@ Public Class FrmOtherUserList
                     Case "ဖုန်းနံပါတ်"
                         fit = "PhNo"
                 End Select
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') order by CName")
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') and Type = '" & type & "' order by CName")
             Else
-                LoadCustomer("  order by CName")
+                LoadCustomer(" Where Type = '" & type & "'   order by CName")
             End If
         End If
     End Sub
@@ -83,6 +84,15 @@ Public Class FrmOtherUserList
 
                 FrmPrepaidReceivedOpening.OName = txtSCName.Text
                 FrmPrepaidReceivedOpening.OAID = cAID
+
+                FrmPayYanShiExpense.OName = txtSCName.Text
+                FrmPayYanShiExpense.OAID = cAID
+
+                FrmStaffIn.OName = txtSCName.Text
+                FrmStaffIn.OAID = cAID
+
+                FrmStaffOut.OName = txtSCName.Text
+                FrmStaffOut.OAID = cAID
                 Me.Close()
             End If
 
@@ -130,6 +140,15 @@ Public Class FrmOtherUserList
 
                         FrmPrepaidReceivedOpening.OName = txtSCName.Text
                         FrmPrepaidReceivedOpening.OAID = cAID
+
+                        FrmPayYanShiExpense.OName = txtSCName.Text
+                        FrmPayYanShiExpense.OAID = cAID
+
+                        FrmStaffIn.OName = txtSCName.Text
+                        FrmStaffIn.OAID = cAID
+
+                        FrmStaffOut.OName = txtSCName.Text
+                        FrmStaffOut.OAID = cAID
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -177,17 +196,20 @@ Public Class FrmOtherUserList
                     frmPrepaidExpensesOpening.OName = txtSCName.Text
                     frmPrepaidExpensesOpening.OAID = cAID
 
-                    FrmPrepaidReceived.OName = txtSCName.Text
-                    FrmPrepaidReceived.OAID = cAID
+                    FrmPayYanShiExpense.OName = txtSCName.Text
+                    FrmPayYanShiExpense.OAID = cAID
 
-                    FrmPrepaidReceivedOpening.OName = txtSCName.Text
-                    FrmPrepaidReceivedOpening.OAID = cAID
+                    FrmStaffIn.OName = txtSCName.Text
+                    FrmStaffIn.OAID = cAID
+
+                    FrmStaffOut.OName = txtSCName.Text
+                    FrmStaffOut.OAID = cAID
                     Me.Close()
                 End If
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        LoadCustomer("  order by CName")
+        LoadCustomer("  Where Type = '" & type & "'   order by CName")
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -230,7 +252,7 @@ Public Class FrmOtherUserList
                     .txtOrgName.Text = dt.Rows(0).Item("CName").ToString
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
-                    LoadCustomer("  order by CName")
+                    LoadCustomer(" Where Type = '" & type & "'   order by CName")
                     Exit Sub
                 End If
             End With
@@ -296,7 +318,7 @@ Public Class FrmOtherUserList
             'MsgBox("Invalid Edit!")
         End Try
     End Sub
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+    Private Sub Label1_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 

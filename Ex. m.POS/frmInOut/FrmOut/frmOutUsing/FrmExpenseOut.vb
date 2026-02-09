@@ -157,7 +157,7 @@ Public Class FrmExpenseOut
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
             jsonObject("LoginCashAccount") = LoginCashAccount
-            jsonObject("type") = GetDoType()
+            jsonObject("type") = "PD§" 'GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
@@ -238,7 +238,6 @@ Public Class FrmExpenseOut
         End If
         Dim abt As String = UnUsedRemove(cboAbout.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
-
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text
@@ -255,7 +254,7 @@ Public Class FrmExpenseOut
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmExpenseOut_DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Dim t As String = GetDoType()
+                Dim t As String = "PD§" 'GetDoType()
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "' and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -273,20 +272,20 @@ Public Class FrmExpenseOut
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Function GetDoType() As String
-        Dim vno As String = ""
-        Select Case Me.Text
-            Case "Variable Cost"
-                vno = "VC§"
-            Case "ပိုင်ရှင်ယူငွေ"
-                vno = "PD§"
-            Case Else
-                vno = "Expense§"
-        End Select
-        Return vno
-    End Function
+    'Private Function GetDoType() As String
+    '    Dim vno As String = ""
+    '    Select Case Me.Text
+    '        Case "Variable Cost"
+    '            vno = "VC§"
+    '        Case "ပိုင်ရှင်ယူငွေ"
+    '            vno = "PD§"
+    '        Case Else
+    '            vno = "Expense§"
+    '    End Select
+    '    Return vno
+    'End Function
     Private Sub LoadAbt()
-        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & GetDoType() & "'")
+        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & "PD§" & "'")
         Dim New_Dt As DataTable
         If rows.Length > 0 Then
             New_Dt = rows.CopyToDataTable()

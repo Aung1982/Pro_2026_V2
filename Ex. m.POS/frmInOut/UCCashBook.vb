@@ -16,7 +16,7 @@ Public Class UCCashBook
     End Sub
     Public Sub UCCashBook_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DgvCB)
-        DesignDGV(DgvRow)
+        'DesignDGV(DgvRow)
 
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
@@ -25,8 +25,10 @@ Public Class UCCashBook
 
     End Sub
     Public Sub LoadIni()
+        lblDate.Text = txtSDate.Value.ToString("yyyy-MM-ddd")
         MstPlus.Hide()
         MstMinus.Hide()
+        MstLedger.Hide()
         If P_Acc_CB = 0 Then
             MsgBox("Not Allowed!")
             Button15.Enabled = False
@@ -68,8 +70,8 @@ Public Class UCCashBook
             DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
             DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
 
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
+            'DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            'DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
@@ -78,29 +80,29 @@ Public Class UCCashBook
             DgvCB.Columns(6).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(7).DefaultCellStyle.Format = "N0"
 
-            DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
+            'DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
+            'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
         End With
     End Sub
 
@@ -146,7 +148,7 @@ Public Class UCCashBook
                     in_t += inT ' ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
                 Else
                     If dt_right.Rows(i).Item("Title") = "ယနေ့စာရင်းပိတ်ငွေ" Then
-                        nf = Ft11b
+                        nf = Ft11
                     Else
                         nf = Ft11
                     End If
@@ -162,7 +164,7 @@ Public Class UCCashBook
                 out_t += outT ' ChangeNumber(dt_right.Rows(i).Item("Total").ToString)
             Next
             AssignToRow("စုစုပေါင်း", Tp(in_c), Tp(in_b), Tp(in_t),
-                              "စုစုပေါင်း", Tp(out_c), Tp(out_b), Tp(out_t), Ft11b, Ft11b, "", "")
+                              "စုစုပေါင်း", Tp(out_c), Tp(out_b), Tp(out_t), Ft11, Ft11, "", "")
 
 
         End If
@@ -199,6 +201,14 @@ Public Class UCCashBook
         DgvCB.Rows(rw).Cells(4).Style.Font = f2
         DgvCB.Rows(rw).Cells(8).Value = k1
         DgvCB.Rows(rw).Cells(9).Value = k2
+        If t2 = "ယနေ့စာရင်းပိတ်ငွေ" Then
+            DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Red
+        Else
+            DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Black
+        End If
+        If t2 = "စုစုပေါင်း" Then
+            DgvCB.Rows(rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
+        End If
         'DgvRow.Rows(rw).DefaultCellStyle.BackColor = dgv_BClr
     End Sub
     'ဒီက စရန်
@@ -212,7 +222,7 @@ Public Class UCCashBook
         dt_right.Rows.Clear()
         dt_left.Rows.Clear()
         DgvCB.Rows.Clear()
-        DgvRow.DataSource = Nothing
+        'DgvRow.DataSource = Nothing
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("Store") = cboStore.Text
@@ -251,7 +261,7 @@ Public Class UCCashBook
         DgvCB.Rows.Clear()
         dt_right.Rows.Clear()
         dt_left.Rows.Clear()
-        DgvRow.DataSource = Nothing
+        'DgvRow.DataSource = Nothing
         Me.Cursor = Cursors.WaitCursor
         '	EXEC sp_InsertDailyCashBook @Store = @Store,@rKey = @RegKey, @LgDate = @LoginDate,@isNow=0;
         Dim stMonth As String = txtSDate.Value.ToString("yyyy-MM-dd")
@@ -312,7 +322,7 @@ Public Class UCCashBook
         Else
         Prv_rcd_Search()
         End If
-
+        lblDate.Text = txtSDate.Value.ToString("yyyy-MM-dd")
     End Sub
     'Private Sub DgvCB_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvCB.CellDoubleClick
     '    Me.Cursor = Cursors.WaitCursor
@@ -338,90 +348,87 @@ Public Class UCCashBook
     '    End Try
     '    Me.Cursor = Cursors.Arrow
     'End Sub
-    Private Sub DetailClick(ByVal cName As String)
-        Select Case cName
-            Case "CAOpening", "SLE", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "COutPayYanShiPay",
-                 "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutSaYan", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "SRA", "Expense§", "VC§", "OutFxAsstConPaid", "PrepaidExp", "OutSyFixed",
-                 "OutFxAsst", "PD§", "TrOut", "CAClosing", "SOutBankAmtAtoe", "OthOutPayForTax", "CapitalIn"
-                Exit Select
-            Case Else
-                MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
-                Exit Sub
-        End Select
-        'Dim st As String = ""
-        Dim st_d As String = ""
+    'Private Sub DetailClick(ByVal cName As String)
+    '    Select Case cName
+    '        Case "CAOpening", "SLE", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "COutPayYanShiPay",
+    '             "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutSaYan", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "SRA", "Expense§", "VC§", "OutFxAsstConPaid", "PrepaidExp", "OutSyFixed",
+    '             "OutFxAsst", "PD§", "TrOut", "CAClosing", "SOutBankAmtAtoe", "OthOutPayForTax", "CapitalIn"
+    '            Exit Select
+    '        Case Else
+    '            MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
+    '            Exit Sub
+    '    End Select
+    '    'Dim st As String = ""
+    '    Dim st_d As String = ""
 
-        Dim st As String = "Nothing"
-        If cboStore.Text <> "" Then st = cboStore.Text
-        Dim dtime As Date = txtSDate.Value.ToString("yyyy-MM-dd")
-        Dim title As String = DgvCB.CurrentRow.Cells(4).Value.ToString
-        Dim jsonObject As New JObject()
-        jsonObject("RegKey") = RegKey
-        jsonObject("Store") = st
-        jsonObject("serDate") = dtime
-        jsonObject("cName") = cName
-        jsonObject("title") = title
-        Dim jsonToSend As String = jsonObject.ToString()
-        Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/DetailClick_2", jsonToSend)
-        If api.Success Then
-            dt = api.Table
-        Else
-            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-            Exit Sub
-        End If
-        'New End
-        Try
-            DgvRow.Columns(2).Visible = True
-            Me.Cursor = Cursors.WaitCursor
-            With DgvRow
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 3
-                    .Columns(0).DataPropertyName = "VNo"
-                    .Columns(1).DataPropertyName = "Amt"
-                    .Columns(2).DataPropertyName = "Amt_b"
+    '    Dim st As String = "Nothing"
+    '    If cboStore.Text <> "" Then st = cboStore.Text
+    '    Dim dtime As Date = txtSDate.Value.ToString("yyyy-MM-dd")
+    '    Dim title As String = DgvCB.CurrentRow.Cells(4).Value.ToString
+    '    Dim jsonObject As New JObject()
+    '    jsonObject("RegKey") = RegKey
+    '    jsonObject("Store") = st
+    '    jsonObject("serDate") = dtime
+    '    jsonObject("cName") = cName
+    '    jsonObject("title") = title
+    '    Dim jsonToSend As String = jsonObject.ToString()
+    '    Dim dt As DataTable
+    '    Dim api As ApiResult = PostJsonToApi_DT("Cash/DetailClick_2", jsonToSend)
+    '    If api.Success Then
+    '        dt = api.Table
+    '    Else
+    '        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+    '        Exit Sub
+    '    End If
+    '    'New End
+    '    Try
+    '        DgvRow.Columns(2).Visible = True
+    '        Me.Cursor = Cursors.WaitCursor
+    '        With DgvRow
+    '            .DataSource = Nothing
+    '            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+    '                .AutoGenerateColumns = False
+    '                .ColumnCount = 3
+    '                .Columns(0).DataPropertyName = "VNo"
+    '                .Columns(1).DataPropertyName = "Amt"
+    '                .Columns(2).DataPropertyName = "Amt_b"
 
-                    If cName = "CInByAmt" Then
-                        Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
-                        Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
+    '                If cName = "CInByAmt" Then
+    '                    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
+    '                    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
 
-                        Dim Rw As DataRow = dt.NewRow
-                        Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
-                        Rw("Amt") = rR1
-                        Rw("Amt_b") = rR2
-                        dt.Rows.Add(Rw)
-                    End If
+    '                    Dim Rw As DataRow = dt.NewRow
+    '                    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
+    '                    Rw("Amt") = rR1
+    '                    Rw("Amt_b") = rR2
+    '                    dt.Rows.Add(Rw)
+    '                End If
 
-                    If cName = "SOutByAmt" Then 'd.InAmt AS Ad1,d.InAmt_b AS Ad2
-                        Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
-                        Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
+    '                If cName = "SOutByAmt" Then 'd.InAmt AS Ad1,d.InAmt_b AS Ad2
+    '                    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
+    '                    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
 
-                        Dim Rw As DataRow = dt.NewRow
-                        Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
-                        Rw("Amt") = rR1
-                        Rw("Amt_b") = rR2
-                        dt.Rows.Add(Rw)
-                    End If
+    '                    Dim Rw As DataRow = dt.NewRow
+    '                    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
+    '                    Rw("Amt") = rR1
+    '                    Rw("Amt_b") = rR2
+    '                    dt.Rows.Add(Rw)
+    '                End If
 
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+    '                .DataSource = dt
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
 
-                End If
-            End With
-        Catch Ex As Exception
-            MsgBox(Ex.Message)
+    '            End If
+    '        End With
+    '    Catch Ex As Exception
+    '        MsgBox(Ex.Message)
 
-        End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
+    '    End Try
+    '    Me.Cursor = Cursors.Arrow
+    'End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        FrmCashBookOpening.ShowDialog()
-    End Sub
 
     'ဒီကနေပြန်စရန်
     Private Sub PaidCreditByAmount_Click(sender As Object, e As EventArgs) Handles PaidCreditByAmount.Click
@@ -511,17 +518,15 @@ Public Class UCCashBook
         FrmPrePaidIncome.ShowDialog()
     End Sub
 
-    Private Sub YaYanIncomeOtherMenuItem_Click(sender As Object, e As EventArgs) Handles YaYanIncomeOtherMenuItem.Click
-        frmOtherIn.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
-        frmOtherIn.ShowDialog()
-    End Sub
+    'Private Sub YaYanIncomeOtherMenuItem_Click(sender As Object, e As EventArgs)
+    '    frmOtherIn.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
+    '    frmOtherIn.ShowDialog()
+    'End Sub
 
     Private Sub CLoseToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CLoseToolStripMenuItem.Click
         DataSetFrom_(cboStore.Text)
         MstPlus.Hide()
     End Sub
-
-
 
     Private Sub ToolStripMenuItem15_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem15.Click
         FrmCustomerOut.Text = "ရရန်ရှိ (Account Receivable)"
@@ -594,10 +599,10 @@ Public Class UCCashBook
         FrmKyoTinPayPrePaidExpns.ShowDialog()
     End Sub
 
-    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem26.Click
-        FrmKyoTinPayPrePaidExpns.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး"
-        FrmKyoTinPayPrePaidExpns.ShowDialog()
-    End Sub
+    'Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs)
+    '    FrmKyoTinPayPrePaidExpns.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး"
+    '    FrmKyoTinPayPrePaidExpns.ShowDialog()
+    'End Sub
 
     Private Sub ToolStripMenuItem27_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem27.Click
         FrmFixedAssets.ShowDialog()
@@ -622,7 +627,39 @@ Public Class UCCashBook
         MstMinus.Hide()
     End Sub
 
-    Private Sub ToolStripMenuItem12_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem12.Click
-
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        MstLedger.Left = (Me.ClientSize.Width - MstLedger.Width) \ 2
+        MstLedger.Top = (Me.ClientSize.Height - MstLedger.Height) \ 2
+        MstLedger.Show()
     End Sub
+
+    Private Sub ToolStripMenuItem57_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem57.Click
+        MstLedger.Hide()
+    End Sub
+
+    Private Sub ToolStripMenuItem11_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem11.Click
+        FrmPayYanShiExpense.Text = "ပေးရန်ရှိအသုံးစားရိတ်"
+        FrmPayYanShiExpense.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem31_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem31.Click
+        FrmPayYanShiExpense.Text = "ရရန်ရှိဝင်ငွေ"
+        FrmPayYanShiExpense.ShowDialog()
+    End Sub
+
+
+    Private Sub OtherToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles OtherToolStripMenuItem1.Click
+        FrmPayYanShiPaid.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး"
+        FrmPayYanShiPaid.ShowDialog()
+    End Sub
+
+    Private Sub OtherToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles OtherToolStripMenuItem.Click
+        FrmPayYanShiPaid.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
+        FrmPayYanShiPaid.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem26.Click
+        FrmFixedOpening.ShowDialog()
+    End Sub
+
 End Class

@@ -310,7 +310,6 @@ Public Class FrmSupplierIn
                 loadToday()
                 Me.Cursor = Cursors.Arrow
                 Me.Close()
-                FrmIn.Show()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If

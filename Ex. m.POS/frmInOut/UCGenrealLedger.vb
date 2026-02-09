@@ -43,27 +43,48 @@ Public Class UCGenrealLedger
     End Sub
     Private Sub loadData()
         DesignDGV(DgvRow)
-        DesignDGV(DgvDetails)
+        DesignDGV_Details(DgvDetails)
     End Sub
-    Private Sub DesignDGV(ByVal dgv As DataGridView)
+    Private Sub DesignDGV_Details(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(125, 125, 125) ' Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.FromArgb(125, 125, 125) ' Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
             .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
         End With
     End Sub
     Public Sub AddRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
@@ -124,8 +145,6 @@ Public Class UCGenrealLedger
             dt_.Rows.Clear()
             Dim st = ""
             If (cboStore.Text <> "") Then st = cboStore.Text
-            'Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/getLedger_SP_dt/" & DbName & "/" & cboDate.Text & "/" & st & "/" & RegKey & "/" & 1 & "/" & stDate & "/" & edDate)
-            'Dim dt As DataTable = getLedger_SP_dt(cboStore.Text, stDate, edDate, 1) 'empty ဆို ရင် အားလုံး
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboDate") = cboDate.Text
@@ -160,7 +179,6 @@ Public Class UCGenrealLedger
         Catch ex As Exception
 
         End Try
-        cboDate.SelectedIndex = 0
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadToDgv(ByVal d As String)
@@ -175,7 +193,7 @@ Public Class UCGenrealLedger
     End Sub
 
 
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles Button15.Click
         DataSetFrom_()
     End Sub
     Private Sub DgvRow_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
@@ -264,8 +282,6 @@ Public Class UCGenrealLedger
 
         End Try
         Me.Cursor = Cursors.Arrow
-
-        cboDate.SelectedIndex = 0
     End Sub
     Private Sub UCGenrealLedger_Load(sender As Object, e As EventArgs) Handles Me.Load
         cboStore.DataSource = Store_Table
@@ -285,4 +301,7 @@ Public Class UCGenrealLedger
         End If
     End Sub
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        cboDate.SelectedIndex = 0
+    End Sub
 End Class

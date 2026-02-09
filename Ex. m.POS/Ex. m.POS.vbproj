@@ -330,18 +330,6 @@
     <Compile Include="frmChat\FrmShopName.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.Designer.vb">
-      <DependentUpon>FrmCashBookOpening.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmBankOpening.Designer.vb">
-      <DependentUpon>FrmBankOpening.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmBankOpening.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.Designer.vb">
       <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
     </Compile>
@@ -364,12 +352,6 @@
       <DependentUpon>FrmOpeningSupplier.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmStaffOpening.Designer.vb">
-      <DependentUpon>FrmStaffOpening.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmStaffOpening.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCapitalIn.Designer.vb">
@@ -402,18 +384,6 @@
     <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerInPaidByVouOnly.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCustomerInSelect.Designer.vb">
-      <DependentUpon>FrmCustomerInSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmCustomerInSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmOtherInSelect.Designer.vb">
-      <DependentUpon>FrmOtherInSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmOtherInSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedList.Designer.vb">
       <DependentUpon>FrmPrepaidReceivedList.vb</DependentUpon>
     </Compile>
@@ -438,24 +408,6 @@
     <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedSelect.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmSupplierSelect.Designer.vb">
-      <DependentUpon>FrmSupplierSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmSupplierSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankAdd.Designer.vb">
-      <DependentUpon>FrmBankAdd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankAdd.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankList.Designer.vb">
-      <DependentUpon>FrmBankList.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmBankList.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmIN\NewAdding\FrmGeneralIncome.Designer.vb">
       <DependentUpon>FrmGeneralIncome.vb</DependentUpon>
     </Compile>
@@ -468,46 +420,28 @@
     <Compile Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncome.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffAdd.Designer.vb">
-      <DependentUpon>FrmStaffAdd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffAdd.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.Designer.vb">
       <DependentUpon>FrmStaffIn.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffList.Designer.vb">
-      <DependentUpon>FrmStaffList.vb</DependentUpon>
+    <Compile Include="frmInOut\frmJournal\FrmPayYanShiExpense.Designer.vb">
+      <DependentUpon>FrmPayYanShiExpense.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffList.vb">
+    <Compile Include="frmInOut\frmJournal\FrmPayYanShiExpense.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\ForOtherOutSelect.Designer.vb">
-      <DependentUpon>ForOtherOutSelect.vb</DependentUpon>
+    <Compile Include="frmInOut\frmJournal\FrmPayYanShiPaid.Designer.vb">
+      <DependentUpon>FrmPayYanShiPaid.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\ForOtherOutSelect.vb">
+    <Compile Include="frmInOut\frmJournal\FrmPayYanShiPaid.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.Designer.vb">
       <DependentUpon>FrmBankLoneForPaid.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmBankLoneForSelect.Designer.vb">
-      <DependentUpon>FrmBankLoneForSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmBankLoneForSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmCustomerSelect.Designer.vb">
-      <DependentUpon>FrmCustomerSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmCustomerSelect.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmNewOut\FrmExpense.Designer.vb">
@@ -546,12 +480,6 @@
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmExpenseOut.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmExpensesSelect.Designer.vb">
-      <DependentUpon>FrmExpensesSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmExpensesSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmFixedAssets.Designer.vb">
       <DependentUpon>FrmFixedAssets.vb</DependentUpon>
     </Compile>
@@ -574,12 +502,6 @@
       <DependentUpon>FrmCustomerInPaidByVr.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCustomerInPaidByVr.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmIn.Designer.vb">
-      <DependentUpon>FrmIn.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmIn.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmOtherUserAdd.Designer.vb">
@@ -654,12 +576,6 @@
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmOtherOut.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmOut.Designer.vb">
-      <DependentUpon>FrmOut.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmOut.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmPaidForTax.Designer.vb">
       <DependentUpon>FrmPaidForTax.vb</DependentUpon>
     </Compile>
@@ -712,12 +628,6 @@
       <DependentUpon>FrmSupplierOutPaidConsign.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOutPaidConsign.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierOutSelect.Designer.vb">
-      <DependentUpon>FrmSupplierOutSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\FrmSupplierOutSelect.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\FrmSaYanForFixed.Designer.vb">
@@ -1627,12 +1537,6 @@
     <EmbeddedResource Include="frmChat\FrmShopName.resx">
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCashBookOpening\FrmCashBookOpening.resx">
-      <DependentUpon>FrmCashBookOpening.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmBankOpening.resx">
-      <DependentUpon>FrmBankOpening.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.resx">
       <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
     </EmbeddedResource>
@@ -1644,9 +1548,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.resx">
       <DependentUpon>FrmOpeningSupplier.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmStaffOpening.resx">
-      <DependentUpon>FrmStaffOpening.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmCapitalIn.resx">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
@@ -1663,12 +1564,6 @@
     <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerInPaidByVouOnly.resx">
       <DependentUpon>FrmCustomerInPaidByVouOnly.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerInSelect.resx">
-      <DependentUpon>FrmCustomerInSelect.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmOtherInSelect.resx">
-      <DependentUpon>FrmOtherInSelect.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceived.resx">
       <DependentUpon>FrmPrepaidReceived.vb</DependentUpon>
     </EmbeddedResource>
@@ -1684,42 +1579,23 @@
     <EmbeddedResource Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedSelect.resx">
       <DependentUpon>FrmPrepaidReceivedSelect.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmSupplierSelect.resx">
-      <DependentUpon>FrmSupplierSelect.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmBankAdd.resx">
-      <DependentUpon>FrmBankAdd.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmBankList.resx">
-      <DependentUpon>FrmBankList.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmGeneralIncome.resx">
       <DependentUpon>FrmGeneralIncome.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncome.resx">
       <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmStaffAdd.resx">
-      <DependentUpon>FrmStaffAdd.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.resx">
       <DependentUpon>FrmStaffIn.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmStaffList.resx">
-      <DependentUpon>FrmStaffList.vb</DependentUpon>
+    <EmbeddedResource Include="frmInOut\frmJournal\FrmPayYanShiExpense.resx">
+      <DependentUpon>FrmPayYanShiExpense.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\ForOtherOutSelect.resx">
-      <DependentUpon>ForOtherOutSelect.vb</DependentUpon>
-      <SubType>Designer</SubType>
+    <EmbeddedResource Include="frmInOut\frmJournal\FrmPayYanShiPaid.resx">
+      <DependentUpon>FrmPayYanShiPaid.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.resx">
       <DependentUpon>FrmBankLoneForPaid.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmBankLoneForSelect.resx">
-      <DependentUpon>FrmBankLoneForSelect.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmCustomerSelect.resx">
-      <DependentUpon>FrmCustomerSelect.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmExpense.resx">
       <DependentUpon>FrmExpense.vb</DependentUpon>
@@ -1739,9 +1615,6 @@
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmExpenseOut.resx">
       <DependentUpon>FrmExpenseOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmExpensesSelect.resx">
-      <DependentUpon>FrmExpensesSelect.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmFixedAssets.resx">
       <DependentUpon>FrmFixedAssets.vb</DependentUpon>
     </EmbeddedResource>
@@ -1753,9 +1626,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCustomerInPaidByVr.resx">
       <DependentUpon>FrmCustomerInPaidByVr.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmIn.resx">
-      <DependentUpon>FrmIn.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmOtherUserAdd.resx">
       <DependentUpon>FrmOtherUserAdd.vb</DependentUpon>
@@ -1793,9 +1663,6 @@
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmOtherOut.resx">
       <DependentUpon>FrmOtherOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmOut.resx">
-      <DependentUpon>FrmOut.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmPaidForTax.resx">
       <DependentUpon>FrmPaidForTax.vb</DependentUpon>
     </EmbeddedResource>
@@ -1822,9 +1689,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOutPaidConsign.resx">
       <DependentUpon>FrmSupplierOutPaidConsign.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\FrmSupplierOutSelect.resx">
-      <DependentUpon>FrmSupplierOutSelect.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\FrmSaYanForFixed.resx">
       <DependentUpon>FrmSaYanForFixed.vb</DependentUpon>
@@ -2437,6 +2301,17 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\Splesh_version.png" />
+    <None Include="Resources\Splesh_Professional.png" />
+    <None Include="Resources\Splesh_since_2009.png" />
+    <None Include="Resources\Splesh_Excellent_POS.png" />
+    <None Include="Resources\Login_Excellent_POS.png" />
+    <None Include="Resources\Login_Pro.png" />
+    <None Include="Resources\login_icon.png" />
+    <None Include="Resources\sale_menu.png" />
+    <None Include="Resources\journal.png" />
+    <None Include="Resources\sale_staff_minus.png" />
+    <None Include="Resources\sale_search_white.png" />
     <None Include="Resources\sale_search.png" />
     <None Include="Resources\draft_refresh.png" />
     <None Include="Resources\draft_delete.png" />

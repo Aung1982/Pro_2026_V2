@@ -187,6 +187,12 @@ Partial Class UCCreditAll
         Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.MenuStrip3 = New System.Windows.Forms.MenuStrip()
         Me.MenuStrip4 = New System.Windows.Forms.MenuStrip()
+        Me.MstLedger = New System.Windows.Forms.MenuStrip()
+        Me.ToolStripMenuItem11 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem31 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem57 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.cboOthType = New System.Windows.Forms.ComboBox()
         CType(Me.DGVSup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -198,6 +204,7 @@ Partial Class UCCreditAll
         CType(Me.DgvByOneSup, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVDueDate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGVPoint, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.MstLedger.SuspendLayout()
         Me.SuspendLayout()
         '
         'DGVSup
@@ -342,9 +349,9 @@ Partial Class UCCreditAll
         Me.cboRptType.ForeColor = System.Drawing.Color.Black
         Me.cboRptType.FormattingEnabled = True
         Me.cboRptType.Items.AddRange(New Object() {"Customer", "Supplier", "Delivery", "Other", "ဝန်ထမ်း", "Bank"})
-        Me.cboRptType.Location = New System.Drawing.Point(97, 61)
+        Me.cboRptType.Location = New System.Drawing.Point(3, 61)
         Me.cboRptType.Name = "cboRptType"
-        Me.cboRptType.Size = New System.Drawing.Size(183, 34)
+        Me.cboRptType.Size = New System.Drawing.Size(103, 34)
         Me.cboRptType.TabIndex = 3493
         '
         'cboAllorByOne
@@ -1289,7 +1296,8 @@ Partial Class UCCreditAll
         '
         'BtnOpening
         '
-        Me.BtnOpening.Location = New System.Drawing.Point(19, 12)
+        Me.BtnOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.BtnOpening.Location = New System.Drawing.Point(990, 3)
         Me.BtnOpening.Name = "BtnOpening"
         Me.BtnOpening.Size = New System.Drawing.Size(98, 36)
         Me.BtnOpening.TabIndex = 3561
@@ -1336,11 +1344,69 @@ Partial Class UCCreditAll
         Me.MenuStrip4.TabIndex = 3564
         Me.MenuStrip4.Text = "ကက"
         '
+        'MstLedger
+        '
+        Me.MstLedger.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.MstLedger.BackColor = System.Drawing.SystemColors.Control
+        Me.MstLedger.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MstLedger.Dock = System.Windows.Forms.DockStyle.None
+        Me.MstLedger.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MstLedger.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.MstLedger.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem11, Me.ToolStripMenuItem31, Me.ToolStripMenuItem1, Me.ToolStripMenuItem57})
+        Me.MstLedger.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
+        Me.MstLedger.Location = New System.Drawing.Point(461, 0)
+        Me.MstLedger.Name = "MstLedger"
+        Me.MstLedger.Size = New System.Drawing.Size(157, 126)
+        Me.MstLedger.TabIndex = 3565
+        '
+        'ToolStripMenuItem11
+        '
+        Me.ToolStripMenuItem11.BackColor = System.Drawing.SystemColors.Control
+        Me.ToolStripMenuItem11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ToolStripMenuItem11.ForeColor = System.Drawing.Color.Black
+        Me.ToolStripMenuItem11.Name = "ToolStripMenuItem11"
+        Me.ToolStripMenuItem11.Size = New System.Drawing.Size(150, 30)
+        Me.ToolStripMenuItem11.Text = "ရရန်ရှိ / ပေးရန်ရှိ"
+        '
+        'ToolStripMenuItem31
+        '
+        Me.ToolStripMenuItem31.Name = "ToolStripMenuItem31"
+        Me.ToolStripMenuItem31.Size = New System.Drawing.Size(150, 30)
+        Me.ToolStripMenuItem31.Text = "ပေးရန်ရှိအသုံးစားရိတ်"
+        '
+        'ToolStripMenuItem1
+        '
+        Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
+        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(150, 30)
+        Me.ToolStripMenuItem1.Text = "ရရန်ရှိဝင်ငွေ"
+        '
+        'ToolStripMenuItem57
+        '
+        Me.ToolStripMenuItem57.Name = "ToolStripMenuItem57"
+        Me.ToolStripMenuItem57.Size = New System.Drawing.Size(150, 30)
+        Me.ToolStripMenuItem57.Text = "Close"
+        '
+        'cboOthType
+        '
+        Me.cboOthType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cboOthType.BackColor = System.Drawing.Color.White
+        Me.cboOthType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboOthType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboOthType.ForeColor = System.Drawing.Color.Black
+        Me.cboOthType.FormattingEnabled = True
+        Me.cboOthType.Items.AddRange(New Object() {"ရရန်ရှိ / ပေးရန်ရှိ", "ပေးရန်ရှိအသုံးစားရိတ်", "ရရန်ရှိဝင်ငွေ"})
+        Me.cboOthType.Location = New System.Drawing.Point(115, 61)
+        Me.cboOthType.Name = "cboOthType"
+        Me.cboOthType.Size = New System.Drawing.Size(162, 34)
+        Me.cboOthType.TabIndex = 3566
+        '
         'UCCreditAll
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.cboOthType)
+        Me.Controls.Add(Me.MstLedger)
         Me.Controls.Add(Me.MenuStrip4)
         Me.Controls.Add(Me.MenuStrip3)
         Me.Controls.Add(Me.MenuStrip2)
@@ -1379,6 +1445,8 @@ Partial Class UCCreditAll
         CType(Me.DgvByOneSup, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVDueDate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGVPoint, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.MstLedger.ResumeLayout(False)
+        Me.MstLedger.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1494,4 +1562,10 @@ Partial Class UCCreditAll
     Friend WithEvents MenuStrip2 As MenuStrip
     Friend WithEvents MenuStrip3 As MenuStrip
     Friend WithEvents MenuStrip4 As MenuStrip
+    Friend WithEvents MstLedger As MenuStrip
+    Friend WithEvents ToolStripMenuItem11 As ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem31 As ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem57 As ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem1 As ToolStripMenuItem
+    Friend WithEvents cboOthType As ComboBox
 End Class

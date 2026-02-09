@@ -49,10 +49,8 @@ Partial Class frmOtherIn
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
         Me.txtOName = New System.Windows.Forms.TextBox()
-        Me.txtAmtIn = New System.Windows.Forms.TextBox()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
         Me.btnStore = New System.Windows.Forms.PictureBox()
+        Me.Label7 = New System.Windows.Forms.Label()
         Me.Button4 = New System.Windows.Forms.Button()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
@@ -228,7 +226,7 @@ Partial Class frmOtherIn
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(16, 240)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3519
         Me.MenuStrip1.Text = "ကက"
         '
@@ -303,8 +301,6 @@ Partial Class frmOtherIn
         '
         Me.GroupBox2.Controls.Add(Me.txtOName)
         Me.GroupBox2.Controls.Add(Me.btnStore)
-        Me.GroupBox2.Controls.Add(Me.txtAmtIn)
-        Me.GroupBox2.Controls.Add(Me.Label6)
         Me.GroupBox2.Controls.Add(Me.Label7)
         Me.GroupBox2.Location = New System.Drawing.Point(4, 7)
         Me.GroupBox2.Name = "GroupBox2"
@@ -324,40 +320,6 @@ Partial Class frmOtherIn
         Me.txtOName.Size = New System.Drawing.Size(204, 33)
         Me.txtOName.TabIndex = 3506
         '
-        'txtAmtIn
-        '
-        Me.txtAmtIn.BackColor = System.Drawing.Color.White
-        Me.txtAmtIn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmtIn.Enabled = False
-        Me.txtAmtIn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmtIn.Location = New System.Drawing.Point(133, 58)
-        Me.txtAmtIn.Name = "txtAmtIn"
-        Me.txtAmtIn.Size = New System.Drawing.Size(240, 33)
-        Me.txtAmtIn.TabIndex = 3500
-        Me.txtAmtIn.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label6
-        '
-        Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(5, 61)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(118, 26)
-        Me.Label6.TabIndex = 3504
-        Me.Label6.Text = "စုစုပေါင်းရရန်ကျန်"
-        '
-        'Label7
-        '
-        Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(5, 25)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(50, 26)
-        Me.Label7.TabIndex = 3501
-        Me.Label7.Text = "အမည်"
-        '
         'btnStore
         '
         Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -369,6 +331,17 @@ Partial Class frmOtherIn
         Me.btnStore.Size = New System.Drawing.Size(30, 30)
         Me.btnStore.TabIndex = 3505
         Me.btnStore.TabStop = False
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(5, 25)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(50, 26)
+        Me.Label7.TabIndex = 3501
+        Me.Label7.Text = "အမည်"
         '
         'Button4
         '
@@ -440,8 +413,6 @@ Partial Class frmOtherIn
     Friend WithEvents Label4 As Label
     Friend WithEvents txtRemark As TextBox
     Friend WithEvents GroupBox2 As GroupBox
-    Friend WithEvents txtAmtIn As TextBox
-    Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
     Friend WithEvents btnStore As PictureBox
     Friend WithEvents txtOName As TextBox

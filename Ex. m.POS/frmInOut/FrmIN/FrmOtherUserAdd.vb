@@ -29,6 +29,7 @@ Public Class FrmOtherUserAdd
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("OpnAmt") = "0"
             jsonObjectnew("isOpening") = "0"
+            jsonObjectnew("Type") = FrmOtherUserList.type
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Other_UserAdd", jsonToSendnew)

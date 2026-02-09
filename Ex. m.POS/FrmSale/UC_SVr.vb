@@ -278,9 +278,6 @@ Public Class UC_SVr
 
             Dim d2 As Integer = MessageBox.Show("အရောင်းဝန်ထမ်း အမည်ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                'Dim rtn As String = CashierChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'")
-
                 Dim rtn As String = CashierChange(DgvVr.CurrentRow.Cells(2).Value.ToString)
                 MsgBox(rtn)
             End If
@@ -291,23 +288,7 @@ Public Class UC_SVr
     End Sub
     Public Function CashierChange(ByVal v1 As String) As String
         Try
-            'Dim M_ As String = ""
-
             Dim CName As String = ""
-            'Dim AID_ As Integer = 0
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim Sq_ As String = "Select Top(1) bankName,Staff,AID,VNo from TblSale As S " & v1 & " and isReturn = 0 "
-            'Dim VNo As String = ""
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-
-            'If ds.Tables("E").Rows().Count > 0 Then
-            '    CName = ds.Tables("E").Rows(0).Item("Staff").ToString
-            '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-            '    AID_ = ds.Tables("E").Rows(0).Item("AID")
-            'End If
-
             With FrmChangeStaffGetName
                 .ShowDialog()
                 CName = .cboBankName.Text
@@ -328,25 +309,7 @@ Public Class UC_SVr
                 Return responseDictnew("message").ToString()
 
             End If
-            'M_ = "Update TblSale Set Staff = N'" & CName & "' Where VNo = N'" &
-            '          VNo & "' and rKey = '" & RegKey & "';"
 
-            'M_ = M_ & "Update TblRePrint Set Cashier = N'" & CName & "' Where VrNo = N'" &
-            '          VNo & "' and rKey = '" & RegKey & "';"
-
-            'M_ = M_ & "INSERT INTO TblLog(Action,Usr,rKey,Remark) values (N'ဝန်ထမ်းအမည်ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-            '        "',N'Vou. " & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း'
-
-            'If M_ <> "" Then
-            '    If CreateTBL(M_) = True Then
-            '        DgvVr.CurrentRow.Cells(7).Value = CName
-            '        Return "Change Complete!"
-            '    Else
-            '        Return "Error!"
-            '    End If
-            'Else
-            '    Return "Error!"
-            'End If
         Catch ex As Exception
             Return ("Error: " & ex.Message)
         End Try
@@ -355,17 +318,6 @@ Public Class UC_SVr
         Try
 
             Dim CAID_ As Integer = 0
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'Dim Sq_ As String = "Select Top(1) CID,csh_Amt as csh_Amt,bnk_Amt as bnk_Amt," &
-            '    "bankName,StockName,AID,VNo from TblSale As S " & v1 & " and isReturn <> 1 and (csh_Amt > 0 or " &
-            '    "bnk_Amt > 0)"
-            'Dim VNo As String = ""
-            'da = New SqlDataAdapter(Sq_, conn)
-            'da.Fill(ds, "E")
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/SalePriceChange/" & DbName & "/" & v1 & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("Vno") = v1
@@ -798,11 +750,6 @@ Public Class UC_SVr
     Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
         Try
             If Dgv_Refund.Rows.Count > 0 Then
-                'Dim Qty As Double = ChangeNumber(Dgv.CurrentRow.Cells(13).Value.ToString)
-                'If Qty = 0 Then
-                '    MsgBox("Invalid Edit!")
-                '    Exit Sub
-                'End If
                 Dim hitTestInfo As DataGridView.HitTestInfo
                 Dim RIndex As Integer = Dgv_Refund.Rows.GetRowCount(DataGridViewElementStates.Displayed)
                 Dim IndexRow As Integer
@@ -1040,11 +987,9 @@ Public Class UC_SVr
             dt_Cgn.Columns.Add("rKey", GetType(String))
             If Intr_Condi = True Then
                 Dim DefAmt As Double = 0
-                'Dim DefAmtTax As Double = 0
-                'Dim ExSq As String = ""
                 Dim Store As String = ""
                 Dim CashBank As String = ""
-                Dim b_VNo As String = lblVrNo.Text ' Dgv_Refund.Rows(0).Cells(2).Value.ToString
+                Dim b_VNo As String = lblVrNo.Text
                 With FrmRefundCashBank
                     .ShowDialog()
                     CashBank = .cboBankName.Text
@@ -1054,22 +999,15 @@ Public Class UC_SVr
                         If .Cells(15).Value = "1" Then
                             Dim isFoc As Integer = .Cells(21).Value
                             If isFoc = 0 Then
-                                'Dgv_Refund.Rows(i).Cells(24).Value = avlRQty - t_sQty
-                                'Dgv_Refund.Rows(i).Cells(25).Value = avlRpQty - pQty
-
                                 DefAmt += (.Cells(3).Value + .Cells(20).Value) * .Cells(24).Value '((Price - Discount) + Tax) * Qty // if isFOC is False than
-                                'DefAmtTax += (.Cells(20).Value) * .Cells(12).Value
                             End If
                         End If
                     End With
                 Next
                 Dim ReFundAmt As Double = DefAmt
-                'Dim ReFundTaxAmt As Double = DefAmtTax
                 Dim isCreditSale As Double = Dgv_Refund.Rows(0).Cells(16).Value
                 Dim CID_ As Integer = Dgv_Refund.Rows(0).Cells(11).Value
                 If isCreditSale = 1 And CID_ <> 0 Then
-                    'If ExSq <> "" Then
-                    'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(27).Value.ToString())
                     Dim b_Date As String = Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
                     Dim InAmt As Double = 0 ' CashAmt(0)
                     Dim InAmt_b As Double = 0 ' CashAmt(1)
@@ -1644,6 +1582,12 @@ Public Class UC_SVr
                 txtSDate.Visible = True
                 txtEDate.Visible = True
         End Select
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        MenuStrip1.Left = (Me.ClientSize.Width - MenuStrip1.Width) \ 2
+        MenuStrip1.Top = (Me.ClientSize.Height - MenuStrip1.Height) \ 2
+        MenuStrip1.Show()
     End Sub
 End Class
 

@@ -146,16 +146,18 @@ Partial Class UC_SVr
         Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.cboSearchType = New System.Windows.Forms.ComboBox()
+        Me.Panel5 = New System.Windows.Forms.Panel()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
         CType(Me.DetailsDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvRefund, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.PnlDeli.SuspendLayout()
         CType(Me.DGVDeliPick, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -286,7 +288,7 @@ Partial Class UC_SVr
         Me.DetailsDgv.RowHeadersWidth = 51
         Me.DetailsDgv.RowTemplate.Height = 28
         Me.DetailsDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DetailsDgv.Size = New System.Drawing.Size(519, 382)
+        Me.DetailsDgv.Size = New System.Drawing.Size(519, 280)
         Me.DetailsDgv.TabIndex = 3506
         '
         'ID
@@ -382,27 +384,27 @@ Partial Class UC_SVr
         Me.txtVrNo.BackColor = System.Drawing.Color.White
         Me.txtVrNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtVrNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtVrNo.Location = New System.Drawing.Point(323, 60)
+        Me.txtVrNo.Location = New System.Drawing.Point(318, 61)
         Me.txtVrNo.Name = "txtVrNo"
-        Me.txtVrNo.Size = New System.Drawing.Size(221, 33)
+        Me.txtVrNo.Size = New System.Drawing.Size(201, 33)
         Me.txtVrNo.TabIndex = 3489
         '
         'txtSDate
         '
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(323, 60)
+        Me.txtSDate.Location = New System.Drawing.Point(318, 61)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(109, 33)
+        Me.txtSDate.Size = New System.Drawing.Size(100, 33)
         Me.txtSDate.TabIndex = 3499
         '
         'txtEDate
         '
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(435, 60)
+        Me.txtEDate.Location = New System.Drawing.Point(419, 61)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(109, 33)
+        Me.txtEDate.Size = New System.Drawing.Size(100, 33)
         Me.txtEDate.TabIndex = 3496
         '
         'cboStation
@@ -413,7 +415,7 @@ Partial Class UC_SVr
         Me.cboStation.ForeColor = System.Drawing.Color.Black
         Me.cboStation.FormattingEnabled = True
         Me.cboStation.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
-        Me.cboStation.Location = New System.Drawing.Point(0, 59)
+        Me.cboStation.Location = New System.Drawing.Point(0, 60)
         Me.cboStation.Name = "cboStation"
         Me.cboStation.Size = New System.Drawing.Size(180, 34)
         Me.cboStation.TabIndex = 3488
@@ -576,9 +578,9 @@ Partial Class UC_SVr
         Me.cboCustomer.ForeColor = System.Drawing.Color.Black
         Me.cboCustomer.FormattingEnabled = True
         Me.cboCustomer.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
-        Me.cboCustomer.Location = New System.Drawing.Point(323, 60)
+        Me.cboCustomer.Location = New System.Drawing.Point(318, 60)
         Me.cboCustomer.Name = "cboCustomer"
-        Me.cboCustomer.Size = New System.Drawing.Size(221, 34)
+        Me.cboCustomer.Size = New System.Drawing.Size(201, 34)
         Me.cboCustomer.TabIndex = 3490
         '
         'DgvRefund
@@ -625,7 +627,7 @@ Partial Class UC_SVr
         Me.DgvRefund.RowHeadersDefaultCellStyle = DataGridViewCellStyle20
         Me.DgvRefund.RowHeadersVisible = False
         Me.DgvRefund.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvRefund.Size = New System.Drawing.Size(519, 377)
+        Me.DgvRefund.Size = New System.Drawing.Size(519, 243)
         Me.DgvRefund.TabIndex = 3518
         '
         'DataGridViewTextBoxColumn2
@@ -994,7 +996,7 @@ Partial Class UC_SVr
         Me.DGVDeliPick.RowHeadersDefaultCellStyle = DataGridViewCellStyle25
         Me.DGVDeliPick.RowHeadersVisible = False
         Me.DGVDeliPick.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGVDeliPick.Size = New System.Drawing.Size(519, 382)
+        Me.DGVDeliPick.Size = New System.Drawing.Size(496, 111)
         Me.DGVDeliPick.TabIndex = 3521
         '
         'DataGridViewTextBoxColumn19
@@ -1131,58 +1133,10 @@ Partial Class UC_SVr
         Me.cboSearchType.ForeColor = System.Drawing.Color.Black
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"Voucher No.", "အမည်", "Date"})
-        Me.cboSearchType.Location = New System.Drawing.Point(186, 60)
+        Me.cboSearchType.Location = New System.Drawing.Point(183, 60)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(131, 34)
         Me.cboSearchType.TabIndex = 3524
-        '
-        'Button3
-        '
-        Me.Button3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button3.BackColor = System.Drawing.Color.White
-        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
-        Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Button3.Location = New System.Drawing.Point(750, 54)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(230, 35)
-        Me.Button3.TabIndex = 3516
-        Me.Button3.Text = "ဘောက်ချာတစ်စောင်လုံးဖျက်ရန်"
-        Me.Button3.UseVisualStyleBackColor = False
-        Me.Button3.Visible = False
-        '
-        'Button2
-        '
-        Me.Button2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button2.BackColor = System.Drawing.Color.White
-        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
-        Me.Button2.ForeColor = System.Drawing.Color.White
-        Me.Button2.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.Button2.Location = New System.Drawing.Point(986, 54)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(103, 35)
-        Me.Button2.TabIndex = 3515
-        Me.Button2.Text = "Save"
-        Me.Button2.UseVisualStyleBackColor = False
-        Me.Button2.Visible = False
-        '
-        'PictureBox4
-        '
-        Me.PictureBox4.BackColor = System.Drawing.Color.Transparent
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search
-        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(545, 64)
-        Me.PictureBox4.Name = "PictureBox4"
-        Me.PictureBox4.Size = New System.Drawing.Size(25, 25)
-        Me.PictureBox4.TabIndex = 3500
-        Me.PictureBox4.TabStop = False
         '
         'Panel5
         '
@@ -1205,11 +1159,73 @@ Partial Class UC_SVr
         Me.Label3.TabIndex = 3526
         Me.Label3.Text = "ကျသင့်ငွေ"
         '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox1.BackColor = System.Drawing.Color.White
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_menu
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(1057, 68)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(24, 18)
+        Me.PictureBox1.TabIndex = 3527
+        Me.PictureBox1.TabStop = False
+        '
+        'Button3
+        '
+        Me.Button3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button3.BackColor = System.Drawing.Color.White
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
+        Me.Button3.ForeColor = System.Drawing.Color.White
+        Me.Button3.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.Button3.Location = New System.Drawing.Point(598, 57)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(230, 35)
+        Me.Button3.TabIndex = 3516
+        Me.Button3.Text = "ဘောက်ချာတစ်စောင်လုံးဖျက်ရန်"
+        Me.Button3.UseVisualStyleBackColor = False
+        Me.Button3.Visible = False
+        '
+        'Button2
+        '
+        Me.Button2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button2.BackColor = System.Drawing.Color.White
+        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
+        Me.Button2.ForeColor = System.Drawing.Color.White
+        Me.Button2.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.Button2.Location = New System.Drawing.Point(834, 57)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(103, 35)
+        Me.Button2.TabIndex = 3515
+        Me.Button2.Text = "Save"
+        Me.Button2.UseVisualStyleBackColor = False
+        Me.Button2.Visible = False
+        '
+        'PictureBox4
+        '
+        Me.PictureBox4.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox4.Location = New System.Drawing.Point(523, 62)
+        Me.PictureBox4.Name = "PictureBox4"
+        Me.PictureBox4.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox4.TabIndex = 3500
+        Me.PictureBox4.TabStop = False
+        '
         'UC_SVr
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Panel5)
         Me.Controls.Add(Me.cboSearchType)
@@ -1248,6 +1264,7 @@ Partial Class UC_SVr
         Me.PnlDeli.ResumeLayout(False)
         Me.PnlDeli.PerformLayout()
         CType(Me.DGVDeliPick, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -1357,4 +1374,5 @@ Partial Class UC_SVr
     Friend WithEvents cboSearchType As ComboBox
     Friend WithEvents Panel5 As Panel
     Friend WithEvents Label3 As Label
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

@@ -491,7 +491,9 @@ Public Class FrmDeshboard
         UC_CashBook.LoadIni()
         UCFormPanel(UC_AccountingOut, Panel_Out)
         UC_AccountingOut.InClr()
-        UC_AccountingOut.imgCashBook.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
+        UC_AccountingOut.pnlCashBook.BackColor = Sl_Clr
+        UC_AccountingOut.lblCashBook.ForeColor = Color.White
         Option_Select = "Report"
         btnOption.Visible = True
     End Sub
