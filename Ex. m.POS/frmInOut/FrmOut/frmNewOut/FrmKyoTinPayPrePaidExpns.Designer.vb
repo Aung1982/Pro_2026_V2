@@ -48,8 +48,6 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.txtFixedMonth = New System.Windows.Forms.TextBox()
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.txtOName = New System.Windows.Forms.TextBox()
-        Me.txtAmtIn = New System.Windows.Forms.TextBox()
-        Me.Label9 = New System.Windows.Forms.Label()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
@@ -117,9 +115,9 @@ Partial Class FrmKyoTinPayPrePaidExpns
         '
         Me.GroupBox3.Controls.Add(Me.MenuStrip1)
         Me.GroupBox3.Controls.Add(Me.DgvRow)
-        Me.GroupBox3.Location = New System.Drawing.Point(9, 438)
+        Me.GroupBox3.Location = New System.Drawing.Point(9, 401)
         Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Size = New System.Drawing.Size(380, 237)
+        Me.GroupBox3.Size = New System.Drawing.Size(380, 268)
         Me.GroupBox3.TabIndex = 3625
         Me.GroupBox3.TabStop = False
         Me.GroupBox3.Text = "မှတ်တမ်း (ပြင်မရ မှားခဲ့ရင် ဖျက်ပါ)"
@@ -180,7 +178,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvRow.Size = New System.Drawing.Size(374, 210)
+        Me.DgvRow.Size = New System.Drawing.Size(374, 241)
         Me.DgvRow.TabIndex = 3556
         '
         'DataGridViewTextBoxColumn6
@@ -252,7 +250,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(10, 357)
+        Me.Label7.Location = New System.Drawing.Point(10, 320)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(114, 26)
         Me.Label7.TabIndex = 3624
@@ -263,7 +261,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(266, 358)
+        Me.Label6.Location = New System.Drawing.Point(266, 321)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(82, 26)
         Me.Label6.TabIndex = 3623
@@ -273,7 +271,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         '
         Me.pikEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.pikEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.pikEDate.Location = New System.Drawing.Point(139, 354)
+        Me.pikEDate.Location = New System.Drawing.Point(139, 317)
         Me.pikEDate.Name = "pikEDate"
         Me.pikEDate.Size = New System.Drawing.Size(123, 33)
         Me.pikEDate.TabIndex = 3616
@@ -283,7 +281,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.txtFixedMonth.BackColor = System.Drawing.Color.White
         Me.txtFixedMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtFixedMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtFixedMonth.Location = New System.Drawing.Point(355, 353)
+        Me.txtFixedMonth.Location = New System.Drawing.Point(355, 316)
         Me.txtFixedMonth.Name = "txtFixedMonth"
         Me.txtFixedMonth.Size = New System.Drawing.Size(34, 33)
         Me.txtFixedMonth.TabIndex = 3617
@@ -294,7 +292,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmount.Location = New System.Drawing.Point(139, 317)
+        Me.txtAmount.Location = New System.Drawing.Point(139, 280)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(251, 33)
         Me.txtAmount.TabIndex = 3615
@@ -310,29 +308,6 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.txtOName.Name = "txtOName"
         Me.txtOName.Size = New System.Drawing.Size(208, 33)
         Me.txtOName.TabIndex = 3506
-        '
-        'txtAmtIn
-        '
-        Me.txtAmtIn.BackColor = System.Drawing.Color.White
-        Me.txtAmtIn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmtIn.Enabled = False
-        Me.txtAmtIn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmtIn.Location = New System.Drawing.Point(129, 51)
-        Me.txtAmtIn.Name = "txtAmtIn"
-        Me.txtAmtIn.Size = New System.Drawing.Size(244, 33)
-        Me.txtAmtIn.TabIndex = 3500
-        Me.txtAmtIn.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label9
-        '
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(5, 54)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(118, 26)
-        Me.Label9.TabIndex = 3504
-        Me.Label9.Text = "စုစုပေါင်းရရန်ကျန်"
         '
         'Label10
         '
@@ -353,7 +328,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(252, 400)
+        Me.Button4.Location = New System.Drawing.Point(252, 363)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(134, 35)
         Me.Button4.TabIndex = 3618
@@ -364,12 +339,10 @@ Partial Class FrmKyoTinPayPrePaidExpns
         '
         Me.GroupBox2.Controls.Add(Me.txtOName)
         Me.GroupBox2.Controls.Add(Me.btnStore)
-        Me.GroupBox2.Controls.Add(Me.txtAmtIn)
-        Me.GroupBox2.Controls.Add(Me.Label9)
         Me.GroupBox2.Controls.Add(Me.Label10)
         Me.GroupBox2.Location = New System.Drawing.Point(12, 12)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(380, 89)
+        Me.GroupBox2.Size = New System.Drawing.Size(380, 55)
         Me.GroupBox2.TabIndex = 3626
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "Other"
@@ -379,7 +352,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(139, 281)
+        Me.txtRemark.Location = New System.Drawing.Point(139, 244)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(251, 33)
         Me.txtRemark.TabIndex = 3614
@@ -389,7 +362,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(10, 284)
+        Me.Label4.Location = New System.Drawing.Point(10, 247)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(64, 26)
         Me.Label4.TabIndex = 3619
@@ -404,7 +377,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.cboAbout.ForeColor = System.Drawing.Color.Black
         Me.cboAbout.FormattingEnabled = True
         Me.cboAbout.Items.AddRange(New Object() {"မြေ", "အဆောက်အအုံ", "လုပ်ငန်းသုံးယာဉ်များ", "စက်ပစ္စည်းများ", "ရုံးသုံးပစ္စည်းများ"})
-        Me.cboAbout.Location = New System.Drawing.Point(139, 244)
+        Me.cboAbout.Location = New System.Drawing.Point(139, 207)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(251, 34)
         Me.cboAbout.TabIndex = 3613
@@ -414,7 +387,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(10, 320)
+        Me.Label5.Location = New System.Drawing.Point(10, 283)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(72, 26)
         Me.Label5.TabIndex = 3621
@@ -428,7 +401,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.GroupBox1.Controls.Add(Me.lblCounter)
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Controls.Add(Me.txtOBalance)
-        Me.GroupBox1.Location = New System.Drawing.Point(12, 110)
+        Me.GroupBox1.Location = New System.Drawing.Point(12, 73)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Size = New System.Drawing.Size(380, 128)
         Me.GroupBox1.TabIndex = 3622
@@ -440,7 +413,7 @@ Partial Class FrmKyoTinPayPrePaidExpns
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(10, 246)
+        Me.Label2.Location = New System.Drawing.Point(10, 209)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(104, 26)
         Me.Label2.TabIndex = 3620
@@ -510,8 +483,6 @@ Partial Class FrmKyoTinPayPrePaidExpns
     Friend WithEvents txtFixedMonth As TextBox
     Friend WithEvents txtAmount As TextBox
     Friend WithEvents txtOName As TextBox
-    Friend WithEvents txtAmtIn As TextBox
-    Friend WithEvents Label9 As Label
     Friend WithEvents Label10 As Label
     Friend WithEvents Button4 As Button
     Friend WithEvents GroupBox2 As GroupBox

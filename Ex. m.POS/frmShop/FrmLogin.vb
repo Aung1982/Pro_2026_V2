@@ -300,7 +300,7 @@ Public Class FrmLogin
         End Select
     End Sub
 
-    Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
+    Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles Label1.Click
         If Intr_Condi = False Then
             MsgBox("no internet connection!")
             Exit Sub

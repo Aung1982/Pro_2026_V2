@@ -34,8 +34,6 @@ Partial Class FrmOtherOut
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtOName = New System.Windows.Forms.TextBox()
-        Me.txtAmtIn = New System.Windows.Forms.TextBox()
-        Me.Label6 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
         Me.btnStore = New System.Windows.Forms.PictureBox()
@@ -146,29 +144,6 @@ Partial Class FrmOtherOut
         Me.txtOName.Size = New System.Drawing.Size(208, 33)
         Me.txtOName.TabIndex = 3506
         '
-        'txtAmtIn
-        '
-        Me.txtAmtIn.BackColor = System.Drawing.Color.White
-        Me.txtAmtIn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmtIn.Enabled = False
-        Me.txtAmtIn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmtIn.Location = New System.Drawing.Point(129, 58)
-        Me.txtAmtIn.Name = "txtAmtIn"
-        Me.txtAmtIn.Size = New System.Drawing.Size(244, 33)
-        Me.txtAmtIn.TabIndex = 3500
-        Me.txtAmtIn.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label6
-        '
-        Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(5, 61)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(118, 26)
-        Me.Label6.TabIndex = 3504
-        Me.Label6.Text = "စုစုပေါင်းရရန်ကျန်"
-        '
         'Label7
         '
         Me.Label7.AutoSize = True
@@ -184,8 +159,6 @@ Partial Class FrmOtherOut
         '
         Me.GroupBox2.Controls.Add(Me.txtOName)
         Me.GroupBox2.Controls.Add(Me.btnStore)
-        Me.GroupBox2.Controls.Add(Me.txtAmtIn)
-        Me.GroupBox2.Controls.Add(Me.Label6)
         Me.GroupBox2.Controls.Add(Me.Label7)
         Me.GroupBox2.Location = New System.Drawing.Point(6, 9)
         Me.GroupBox2.Name = "GroupBox2"
@@ -423,8 +396,6 @@ Partial Class FrmOtherOut
     End Sub
     Friend WithEvents DgvRow As DataGridView
     Friend WithEvents txtOName As TextBox
-    Friend WithEvents txtAmtIn As TextBox
-    Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
     Friend WithEvents GroupBox2 As GroupBox
     Friend WithEvents btnStore As PictureBox

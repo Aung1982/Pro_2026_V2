@@ -90,7 +90,6 @@ Public Class FrmCustomerIn
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
         CAID = 0

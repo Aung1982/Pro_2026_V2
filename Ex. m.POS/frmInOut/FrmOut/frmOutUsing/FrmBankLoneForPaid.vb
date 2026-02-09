@@ -1,9 +1,8 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmBankLoneForPaid
-
-    Public FixCgnAID As Integer
-    Public OthAID As Integer
+    Public OAID As Integer
+    Public OName As String
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -24,10 +23,13 @@ Public Class FrmBankLoneForPaid
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
+
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
-        FixCgnAID = 0
-        'LoadConsigFixed()
+        OAID = 0
+        OName = ""
+        txtOName.Text = ""
+        txtAmount.Text = ""
 
         txtCashAccount.Text = LoginCashAccount
         Dim jsonObject As New JObject()
@@ -39,7 +41,7 @@ Public Class FrmBankLoneForPaid
         If api.Success Then
             CashAccount_Table = api.Table
         Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             'Exit Sub
         End If
 
@@ -47,20 +49,27 @@ Public Class FrmBankLoneForPaid
         cboCashBank.DisplayMember = "Account"
 
         DgvDesign2(DgvRow)
-        If FixCgnAID > 0 Then loadToday()
+        loadToday()
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
-        'MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
+        MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
 
-        txtClrs()
+        LoadAbt()
+        If x_VrInPoint = True Then
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
+        Else
+            DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
+            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
+        End If
+
         LoadAmount()
         Me.Cursor = Cursors.Arrow
     End Sub
-
     Private Sub Dele()
         MenuStrip1.Hide()
         Try
@@ -68,20 +77,20 @@ Public Class FrmBankLoneForPaid
             If aid <> "" Then
                 Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("aid") = aid
                 jsonObjectnew("cash") = cash.ToString
                 jsonObjectnew("bank") = bank.ToString
-                jsonObjectnew("S_AID") = "" ' DgvRow.CurrentRow.Cells(4).Value.ToString
                 jsonObjectnew("MeText") = Me.Text
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("RegKey") = RegKey
+
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_FixedAssets", jsonToSendnew)
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
-                        If FixCgnAID > 0 Then loadToday()
+                        DgvRow.Rows.Remove(DgvRow.CurrentRow)
+                        loadToday()
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
@@ -90,39 +99,75 @@ Public Class FrmBankLoneForPaid
 
         End Try
     End Sub
+    Private Sub Edit()
+        MenuStrip1.Hide()
+        Try
+            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+            Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+            If aid <> "" Then
+                With FrmEditInCashAccount
+                    If bank > 0 Then
+                        .txtAmt.Text = Tp(bank)
+                    Else
+                        .txtAmt.Text = Tp(cash)
+                    End If
+                    .ShowDialog()
+                    Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("aid") = aid
+                    jsonObjectnew("cash") = cash.ToString
+                    jsonObjectnew("bank") = bank.ToString
+                    jsonObjectnew("eAmt") = eAmt.ToString
+                    jsonObjectnew("MeText") = Me.Text
+                    jsonObjectnew("RegAcNo") = RegAcNo
+                    jsonObjectnew("RegKey") = RegKey
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerOut", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            loadToday()
+                            txtClrs()
+                            cboCashBank.SelectedText = 0
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
+                    End If
+                End With
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
     Private Sub loadToday()
         Try
-
+            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
-            jsonObject("FixCgnAID") = FixCgnAID.ToString
+            jsonObject("LoginDate") = LDate
             jsonObject("LoginCashAccount") = LoginCashAccount
-            'jsonObject("VNo") = Me.Text
-
+            jsonObject("type") = "OthInBnk"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_BLonePaid", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-            'IDate,OutAmt,OutAmt_b,AID
-            'N'ပုံသေပိုင်ဝယ် (fixed assets)'
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 5
-                    .Columns(0).DataPropertyName = "IDate"
+                    .ColumnCount = 4
+                    .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "OutAmt"
                     .Columns(2).DataPropertyName = "OutAmt_b"
                     .Columns(3).DataPropertyName = "AID"
-                    .Columns(4).DataPropertyName = "tp_"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(OutAmt)", "")
                     Dim r2 As Double = dt.Compute("SUM(OutAmt_b)", "")
+                    R("Name_") = "Total"
                     R("OutAmt") = r1
                     R("OutAmt_b") = r2
                     dt.Rows.Add(R)
@@ -138,6 +183,8 @@ Public Class FrmBankLoneForPaid
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
+
+
     Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
         LoadAmount()
     End Sub
@@ -146,9 +193,9 @@ Public Class FrmBankLoneForPaid
             Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
                                         Where r.Field(Of String)("Account") = cboCashBank.Text
                                         Select r.Field(Of Double)("Amt")).FirstOrDefault()
-            txtOBalance.Text = Tp(getBalance)
+            txtBalance.Text = Tp(getBalance)
         Else
-            txtOBalance.Text = "0"
+            txtBalance.Text = "0"
         End If
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
@@ -164,75 +211,88 @@ Public Class FrmBankLoneForPaid
             Exit Sub
         End If
 
-        Dim Amt As Double = ChangeNumber(txtOBalance.Text)
-        If Amt <= 0 Then
-            MsgBox("ငွေမလုံလောက်ပါ။")
+        If OAID = 0 Then
+            MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
         End If
 
-        Dim TotalAmt As Double = ChangeNumber(txtAmount.Text)
-        Dim PaidAmt As Double = ChangeNumber(txtPaidAmt.Text)
-        Dim NowAmt As Double = ChangeNumber(txtPayAmt.Text)
-        Dim AtoeAmt As Double = ChangeNumber(txtAtoeAmt.Text)
+        Dim Balance As Double = ChangeNumber(txtBalance.Text)
+        Dim PaidAmt As Double = ChangeNumber(txtPaid.Text)
+        Dim Amount As Double = ChangeNumber(txtAmount.Text)
 
-        If Amt < (NowAmt + AtoeAmt) Then
+        If PaidAmt <= 0 Then
+            MsgBox("Invalid amount")
+            Exit Sub
+        End If
+        If Balance <= 0 Then
             MsgBox("လက်ကျန်ငွေ မလုံလောက်ပါ။")
             Exit Sub
         End If
 
-        If (PaidAmt + NowAmt) > TotalAmt Then
-            MsgBox("ပေးငွေ က ကျသင့်ငွေထက်များနေပါသည်။")
+        If PaidAmt > Balance Then
+            MsgBox("ချေးငွေပေါင်းထက် ဆပ်ငွေက များနေပါသည်။")
             Exit Sub
         End If
+
+        Dim abt As String = UnUsedRemove(cboAboutTitle.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
-
-        Dim orderListnew As New List(Of Dictionary(Of String, String))()
         Dim jsonObjectnew As New JObject()
-
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-        jsonObjectnew("FixCgnAID") = FixCgnAID.ToString
-        jsonObjectnew("OthAID") = OthAID.ToString
-        jsonObjectnew("abt") = txtCgnItm.Text
+        jsonObjectnew("PaidAmt") = PaidAmt.ToString
+        jsonObjectnew("OAID") = OAID.ToString
+        jsonObjectnew("abt") = abt
         jsonObjectnew("rmk") = rmk
-        'jsonObjectnew("MeText") = Me.Text
+        jsonObjectnew("MeText") = Me.Text
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
-        jsonObjectnew("NowAmt") = NowAmt.ToString
-        jsonObjectnew("Type") = "SOutBankAmt"
-        jsonObjectnew("AtoeAmt") = AtoeAmt.ToString
-
+        jsonObjectnew("LoginDate") = LoginDate
+        jsonObjectnew("Type") = "OthInBnk"
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/BankLonePaid", jsonToSendnew)
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Bank_Lone_Paid", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
+                Dim t As String = "OthInBnk"
+                Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
+                If Dr.Length = 0 Then
+                    Dim R As DataRow = ExpenseTitle_Table.NewRow
+                    R("Abt") = abt
+                    R("Type") = t
+                    ExpenseTitle_Table.Rows.InsertAt(R, 0)
+                End If
+                LoadAbt()
+                OAID = 0
+                OName = ""
                 cboCashBank.SelectedIndex = 0
                 txtClrs()
-                If FixCgnAID > 0 Then loadToday()
-                LoadAmount()
+                loadToday()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Sub txtClrs()
-        txtRemark.Text = ""
-        txtAmount.Text = ""
-        txtOBalance.Text = ""
-        cboCashBank.SelectedIndex = 0
-
-        txtCgnItm.Text = ""
-
-        txtOName.Text = ""
-        txtPayAmt.Text = ""
-        txtPaidAmt.Text = ""
-        txtAtoeAmt.Text = ""
-        OthAID = 0
+    Private Sub LoadAbt()
+        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & "OthInBnk" & "'")
+        Dim New_Dt As DataTable
+        If rows.Length > 0 Then
+            New_Dt = rows.CopyToDataTable()
+            cboAboutTitle.DataSource = New_Dt
+            cboAboutTitle.DisplayMember = "Abt"
+        End If
     End Sub
-    Private Sub txtAmount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAmount.KeyDown
+    Private Sub txtClrs()
+        txtOName.Text = ""
+        txtAmount.Text = ""
+        txtRemark.Text = ""
+        txtPaid.Text = ""
+        cboAboutTitle.Text = ""
+        txtBalance.Text = ""
+        cboCashBank.SelectedIndex = 0
+    End Sub
+    Private Sub txtAmount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPaid.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
                 DoAction()
@@ -258,7 +318,7 @@ Public Class FrmBankLoneForPaid
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = DgvRow.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 410)
+                        MenuStrip1.Location = New Point(e.X, e.Y + 250)
                         MenuStrip1.Show()
                     End If
                 End If
@@ -269,8 +329,32 @@ Public Class FrmBankLoneForPaid
     End Sub
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
-        FrmBankLoneForSelect.ShowDialog()
-        If FixCgnAID > 0 Then loadToday()
+        OAID = 0
+        OName = ""
+        FrmOtherUserList.type = "Bank"
+        FrmOtherUserList.ShowDialog()
+        txtOName.Text = OName
+        If OAID > 0 Then
+            CalculateB()
+        End If
     End Sub
-
+    Private Sub CalculateB()
+        Dim Amt As Double = 0
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("OAID") = OAID.ToString
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/Calculate_BankBalance", jsonToSend)
+        If api.Success Then
+            Amt = ChangeNumber(api.val_1)
+        Else
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        txtAmount.Text = Tp(Amt)
+    End Sub
 End Class
+
+
+
+

@@ -103,7 +103,7 @@ Public Class FrmBankHire
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginCashAccount") = LoginCashAccount
-            jsonObject("type") = GetDoType()
+            jsonObject("type") = "OthInBnk"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadBankLone", jsonToSend)
@@ -179,9 +179,7 @@ Public Class FrmBankHire
             MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
         End If
-
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
-
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = txtCashAccount.Text
         jsonObjectnew("cboCashBank") = cboCashBank.Text
@@ -192,7 +190,7 @@ Public Class FrmBankHire
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
-        jsonObjectnew("Type") = GetDoType()
+        jsonObjectnew("Type") = "OthInBnk"
 
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -210,14 +208,14 @@ Public Class FrmBankHire
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Function GetDoType() As String
-        Dim rtn As String = ""
-        Select Case Me.Text
-            Case "ဘဏ်ချေးငွေရ (Bank Loan)"
-                rtn = "OthInBnk"
-        End Select
-        Return rtn
-    End Function
+    'Private Function GetDoType() As String
+    '    Dim rtn As String = ""
+    '    Select Case Me.Text
+    '        Case "ဘဏ်ချေးငွေရ (Bank Loan)"
+    '            rtn = "OthInBnk"
+    '    End Select
+    '    Return rtn
+    'End Function
 
     Private Sub txtClrs()
         txtOName.Text = ""
@@ -266,7 +264,8 @@ Public Class FrmBankHire
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
-        FrmBankList.ShowDialog()
+        FrmOtherUserList.type = "Bank"
+        FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
         'If OAID > 0 Then
         '    CalculateB()

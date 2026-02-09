@@ -20,10 +20,15 @@ Public Class UCAccountOut
         U = Me
     End Sub
     Public Sub InClr()
-        imgCashBook.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        imgFix.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        btnCredit.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        btnCA.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        pnlCashBook.BackColor = Color.White
+        pnlLedger.BackColor = Color.White
+        pnlCredit.BackColor = Color.White
+        pnlCashAccount.BackColor = Color.White
+
+        lblCashBook.ForeColor = Color.Black
+        lblFix.ForeColor = Color.Black
+        lblCredit.ForeColor = Color.Black
+        lblCA.ForeColor = Color.Black
 
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
@@ -58,15 +63,6 @@ Public Class UCAccountOut
         End If
     End Function
 
-    Private Sub btnOption_Click(sender As Object, e As EventArgs)
-        'If Sl_Type = "Draft" Then
-        '    FrmDraftOption.ShowDialog()
-        'Else
-        '    FrmSsOption.ShowDialog()
-        'End If
-    End Sub
-
-
     Private Sub lblCashBook_Click(sender As Object, e As EventArgs) Handles lblCashBook.Click
         If P_Acc_CB = 0 Then
             MsgBox("Not Allowed!")
@@ -76,7 +72,9 @@ Public Class UCAccountOut
         InClr()
         FrmDeshboard.UCFormPanel(UC_CashBook, FrmDeshboard.Panel_Main)
         UC_CashBook.LoadIni()
-        imgCashBook.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
+        pnlCashBook.BackColor = Sl_Clr
+        lblCashBook.ForeColor = Color.White
     End Sub
 
     Private Sub lblFix_Click(sender As Object, e As EventArgs) Handles lblFix.Click
@@ -88,7 +86,9 @@ Public Class UCAccountOut
         InClr()
         FrmDeshboard.UCFormPanel(UC_GenrealLedger, FrmDeshboard.Panel_Main)
         UC_GenrealLedger.LoadIni()
-        imgFix.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
+        pnlLedger.BackColor = Sl_Clr
+        lblFix.ForeColor = Color.White
     End Sub
 
     Private Sub lblCredit_Click(sender As Object, e As EventArgs) Handles lblCredit.Click
@@ -100,7 +100,9 @@ Public Class UCAccountOut
         InClr()
         FrmDeshboard.UCFormPanel(UC_CreditAll, FrmDeshboard.Panel_Main)
         UC_CreditAll.LoadIni()
-        btnCredit.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
+        pnlCredit.BackColor = Sl_Clr
+        lblCredit.ForeColor = Color.White
     End Sub
 
     Private Sub lblCA_Click(sender As Object, e As EventArgs) Handles lblCA.Click
@@ -112,6 +114,8 @@ Public Class UCAccountOut
         InClr()
         FrmDeshboard.UCFormPanel(UC_CashAccount, FrmDeshboard.Panel_Main)
         UC_CashAccount.LoadIni()
-        btnCA.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
+        pnlCashAccount.BackColor = Sl_Clr
+        lblCA.ForeColor = Color.White
     End Sub
 End Class

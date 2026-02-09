@@ -50,8 +50,8 @@ Partial Class FrmStaffOut
         Me.Label7 = New System.Windows.Forms.Label()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.btnStore = New System.Windows.Forms.PictureBox()
+        Me.Button4 = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox2.SuspendLayout()
@@ -315,7 +315,7 @@ Partial Class FrmStaffOut
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(19, 199)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3541
         Me.MenuStrip1.Text = "ကက"
         '
@@ -331,6 +331,18 @@ Partial Class FrmStaffOut
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "Staff"
         '
+        'btnStore
+        '
+        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
+        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStore.Location = New System.Drawing.Point(343, 21)
+        Me.btnStore.Name = "btnStore"
+        Me.btnStore.Size = New System.Drawing.Size(30, 30)
+        Me.btnStore.TabIndex = 3505
+        Me.btnStore.TabStop = False
+        '
         'Button4
         '
         Me.Button4.BackColor = System.Drawing.Color.White
@@ -345,18 +357,6 @@ Partial Class FrmStaffOut
         Me.Button4.TabIndex = 3540
         Me.Button4.Text = "SAVE"
         Me.Button4.UseVisualStyleBackColor = False
-        '
-        'btnStore
-        '
-        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
-        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnStore.Location = New System.Drawing.Point(343, 21)
-        Me.btnStore.Name = "btnStore"
-        Me.btnStore.Size = New System.Drawing.Size(30, 30)
-        Me.btnStore.TabIndex = 3505
-        Me.btnStore.TabStop = False
         '
         'FrmStaffOut
         '

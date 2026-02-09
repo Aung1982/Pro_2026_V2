@@ -1,4 +1,5 @@
 ﻿
+Imports System.Reflection
 Imports Newtonsoft.Json.Linq
 Imports Spire.Xls
 
@@ -32,19 +33,46 @@ Public Class FrmFixedOpening
         OAID = 0
         OName = ""
         txtOName.Text = ""
-        txtAmtIn.Text = ""
+        'txtAmtIn.Text = ""
         DgvDesign2(DgvRow)
         loadToday()
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
+        MenuStrip1.Items.Add("Depreciation တွက်ချက်မှုရပ်တန့်မည်", Nothing, New EventHandler(AddressOf Dep_Stop))
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
 
         OName = ""
         OAID = 0
         Me.Cursor = Cursors.Arrow
+    End Sub
+    Private Sub Dep_Stop()
+        MenuStrip1.Hide()
+        Try
+            Dim d2 As Integer = MessageBox.Show("Depreciation တွက်ချက်မှုရပ်တန့်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+                If aid <> "" Then
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("aid") = aid
+                    jsonObjectnew("MeText") = Me.Text
+                    jsonObjectnew("RegAcNo") = RegAcNo
+                    jsonObjectnew("RegKey") = RegKey
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/StopDepreciation", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            loadToday()
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
     End Sub
     Private Sub Dele()
         MenuStrip1.Hide()
@@ -243,9 +271,8 @@ Public Class FrmFixedOpening
         txtRemark.Text = ""
         txtAmount.Text = ""
         txtFixedMonth.Text = "1"
-
         txtOName.Text = ""
-        txtAmtIn.Text = ""
+        'txtAmtIn.Text = ""
         OName = ""
         OAID = 0
     End Sub
@@ -313,36 +340,36 @@ Public Class FrmFixedOpening
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         OAID = 0
         OName = ""
-
+        FrmOtherUserList.type = "OutFxAsst"
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
-        If OAID > 0 Then
-            CalculateB()
-        End If
+        'If OAID > 0 Then
+        '    CalculateB()
+        'End If
     End Sub
-    Private Sub CalculateB()
+    'Private Sub CalculateB()
 
-        Dim Amt As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
-        Dim jsonObject As New JObject()
-        jsonObject("RegKey") = RegKey
-        jsonObject("OAID") = OAID.ToString
-        Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/CalculateB_2", jsonToSend)
-        If api.Success Then
-            Amt = ChangeNumber(api.val_1)
-        Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-            Exit Sub
-        End If
+    '    Dim Amt As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
+    '    Dim jsonObject As New JObject()
+    '    jsonObject("RegKey") = RegKey
+    '    jsonObject("OAID") = OAID.ToString
+    '    Dim jsonToSend As String = jsonObject.ToString()
+    '    Dim api As ApiResult = PostJsonToApi_DT("Cash/CalculateB_2", jsonToSend)
+    '    If api.Success Then
+    '        Amt = ChangeNumber(api.val_1)
+    '    Else
+    '        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+    '        Exit Sub
+    '    End If
 
-        If Amt > 0 Then
-            txtAmtIn.Text = Tp(Amt)
-            Label9.Text = "စုစုပေါင်းရရန်ကျန်"
-        Else
-            txtAmtIn.Text = Tp((-1) * Amt)
-            Label9.Text = "စုစုပေါင်းပေးရန်ကျန်"
-        End If
-    End Sub
+    '    If Amt > 0 Then
+    '        txtAmtIn.Text = Tp(Amt)
+    '        Label9.Text = "စုစုပေါင်းရရန်ကျန်"
+    '    Else
+    '        txtAmtIn.Text = Tp((-1) * Amt)
+    '        Label9.Text = "စုစုပေါင်းပေးရန်ကျန်"
+    '    End If
+    'End Sub
 End Class
 
 

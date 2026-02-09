@@ -94,10 +94,10 @@ Module Mod_Noti
             Case "ServicesNew"
                 Get_CloudTblServicesNewAll()
                 Get_CloudTblServicesSub()
-            Case "StaffBalance"
-                Get_StaffBalance()
-            Case "BankBalance"
-                Get_BankBalance()
+            'Case "StaffBalance"
+            '    Get_StaffBalance()
+            'Case "BankBalance"
+            '    Get_BankBalance()
             Case "ExpenseTitle"
                 getExpenseTitle()
                 getExpenseSubTitle()
