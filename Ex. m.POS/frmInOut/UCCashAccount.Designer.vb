@@ -331,7 +331,6 @@ Partial Class UCCashAccount
         Me.Button3.TabIndex = 3369
         Me.Button3.Text = "စာရင်းဖွင့် ထည့်ရန်"
         Me.Button3.UseVisualStyleBackColor = False
-        Me.Button3.Visible = False
         '
         'MenuStrip2
         '

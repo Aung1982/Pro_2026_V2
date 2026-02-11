@@ -13,28 +13,33 @@ Public Class UCReportOut
         U = Me
     End Sub
     Public Sub InClr()
-        imgAccount.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        imgPOS.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        pnlCashBook.BackColor = Color.White
+        pnlPOS.BackColor = Color.White
+
+        lblCashBook.ForeColor = Color.Black
+        lblPOS.ForeColor = Color.Black
     End Sub
     Public Sub LoadIni()
-        imgAccount.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        pnlCashBook.BackColor = Sl_Clr
+        lblCashBook.ForeColor = Color.White
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
     End Sub
 
-    Private Sub lblSale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
+    Private Sub lblSale_Click(sender As Object, e As EventArgs) Handles lblCashBook.Click
         InClr()
         FrmDeshboard.UCFormPanel(UC_ReportAccount, FrmDeshboard.Panel_Main)
         UC_ReportAccount.LoadIni()
-        imgAccount.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        pnlCashBook.BackColor = Sl_Clr
+        lblCashBook.ForeColor = Color.White
     End Sub
 
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles lblPOS.Click
         InClr()
         FrmDeshboard.UCFormPanel(UCRptPS, FrmDeshboard.Panel_Main)
         UCRptPS.DGVSaleByItem.Visible = True
         UCRptPS.LoadIni()
-        'UCRptPS.AddCombo()
-        imgPOS.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        pnlPOS.BackColor = Sl_Clr
+        lblPOS.ForeColor = Color.White
     End Sub
 End Class

@@ -26,13 +26,6 @@ Public Class UC_PVr
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-        'Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-        'Dim dateFormat As String = "yyyy-MM-dd"
-        'Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
-        'If convertedDate <> Today.Date Then
-        '    MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-        '    Exit Sub
-        'End If
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
@@ -75,8 +68,6 @@ Public Class UC_PVr
             End If
             Dim d2 As Integer = MessageBox.Show(ChangeStd, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                'Dim rtn As String = BankCashChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'", toCh)
                 Dim rtn As String = BankCashChange(DgvVr.CurrentRow.Cells(2).Value.ToString, toCh)
                 MsgBox(rtn)
             End If
@@ -167,60 +158,7 @@ Public Class UC_PVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-    'Public Function CashierChange(ByVal v1 As String) As String
-    '    Try
-    '        'Dim M_ As String = ""
-    '        Dim CName As String = ""
-    '        'Dim AID_ As Integer = 0
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'Dim Sq_ As String = "Select Top(1) Staff,AID,VNo from TblPurchase As S " & v1 & " and isReturn = 0"
-    '        'Dim VNo As String = ""
-    '        'da = New SqlDataAdapter(Sq_, conn)
-    '        'da.Fill(ds, "E")
 
-    '        'If ds.Tables("E").Rows().Count > 0 Then
-    '        '    CName = ds.Tables("E").Rows(0).Item("Staff").ToString
-    '        '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-    '        '    AID_ = ds.Tables("E").Rows(0).Item("AID")
-    '        'End If
-
-    '        With FrmChangeStaffGetName
-    '            .ShowDialog()
-    '            CName = .cboBankName.Text
-    '        End With
-    '        'M_ = "Update TblPurchase Set Staff = N'" & CName & "' Where VNo = N'" &
-    '        '          VNo & "' and rKey = '" & RegKey & "';"
-    '        'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဝန်ထမ်းအမည်ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-    '        '        "',N'Vou. " & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း'
-
-    '        'If M_ <> "" Then
-    '        '    If CreateTBL(M_) = True Then
-    '        '        DgvVr.CurrentRow.Cells(9).Value = CName
-    '        '        Return "Change Complete!"
-    '        '    Else
-    '        '        Return "Error!"
-    '        '    End If
-    '        'Else
-    '        '    Return "Error!"
-    '        'End If
-    '        Dim jsonObjectnew As New JObject()
-    '        jsonObjectnew("Vno") = v1
-    '        jsonObjectnew("CName") = CName
-    '        jsonObjectnew("RegAcNo") = RegAcNo
-    '        jsonObjectnew("RegKey") = RegKey
-    '        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/ChangeCashier", jsonToSendnew)
-    '        If responseDictnew.ContainsKey("message") Then
-    '            If responseDictnew("std") = 0 Then
-    '                DgvVr.CurrentRow.Cells(9).Value = CName
-    '            End If
-    '            Return responseDictnew("message").ToString()
-    '        End If
-    '    Catch ex As Exception
-    '        Return ("Error: " & ex.Message)
-    '    End Try
-    'End Function
     Private Sub ChangeSalePrice()
         MenuStrip1.Hide()
         Try
@@ -355,10 +293,6 @@ Public Class UC_PVr
     Public Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String, ByVal pQty As String)
         Try
             Dim imei_ As String = ""
-            'Dim dt As DataTable
-            'Dim Vno As String = lblVrNo.Text.Replace("/", "^")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & DbName & "/" & RegKey & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & Vno)
-            'Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "' and VNo = N'" & lblVrNo.Text & "' and isReturn = '0'"
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VNo") = lblVrNo.Text

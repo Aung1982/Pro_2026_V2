@@ -67,6 +67,7 @@ Public Class FrmExpense
     Private Sub cboTitle_DropDownClosed(sender As Object, e As EventArgs) Handles cboTitle.DropDownClosed
         If cboTitle.Text <> "" Then
             '	--TblExpSubTitle AID,tAID,SubName,rKey
+            cboSubTitle.DataSource = Nothing
             Dim ds As New DataSet
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
@@ -75,12 +76,13 @@ Public Class FrmExpense
             Dim R As DataRow = ds.Tables("A").NewRow
             R("SubName") = ""
             ds.Tables("A").Rows.InsertAt(R, 0)
-            cboTitle.DataSource = ds.Tables("A")
-            cboTitle.DisplayMember = "SubName"
+            cboSubTitle.DataSource = ds.Tables("A")
+            cboSubTitle.DisplayMember = "SubName"
         End If
     End Sub
     Private Sub LoadTitle()
         '	-- TblExpTitle AID,tName,rKey
+        cboTitle.DataSource = Nothing
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter

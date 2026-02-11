@@ -3,7 +3,7 @@
 Public Class FrmFindStockItem
     Dim UC_ItemRegister As UCRegisterItem
     Dim UC_ItemSetPrice As UCItemSetPrice
-    Public SearchFrom As String
+    'Public SearchFrom As String
     Private Sub BcodeSet()
         Dim ds As New DataSet
         Dim qy As String = " Where Store = N'" & LoginStore & "'"
@@ -85,17 +85,15 @@ Public Class FrmFindStockItem
                             Sq = Sq & " and StockName = N'" & CboSerch.Text & "'" & Sc_
                     End Select
                     Me.Cursor = Cursors.WaitCursor
-                    If SearchFrom = "1" Then
-                        FrmStockRegister.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
-                    ElseIf SearchFrom = "2" Then
-                        UC_ItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
-                    End If
-                    'If SearchFrom = "1" Then
-                    '    UC_ItemRegister.U.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
-                    'ElseIf SearchFrom = "2" Then
-                    '    UC_ItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
-                    'End If
-                    Me.Cursor = Cursors.Arrow
+
+                    FrmStockRegister.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
+
+                        'If SearchFrom = "1" Then
+                        '    UC_ItemRegister.U.ReportSellByDateItemRegister(cboDoType.Text, CboSerch.Text)
+                        'ElseIf SearchFrom = "2" Then
+                        '    UC_ItemSetPrice.U.ReportSellByDate(cboDoType.Text, CboSerch.Text)
+                        'End If
+                        Me.Cursor = Cursors.Arrow
                     Me.Close()
                 End If
 

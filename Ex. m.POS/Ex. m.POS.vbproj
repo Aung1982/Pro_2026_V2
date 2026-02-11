@@ -384,30 +384,6 @@
     <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerInPaidByVouOnly.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedList.Designer.vb">
-      <DependentUpon>FrmPrepaidReceivedList.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedList.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedOpening.Designer.vb">
-      <DependentUpon>FrmPrepaidReceivedOpening.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedOpening.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedPaid.Designer.vb">
-      <DependentUpon>FrmPrepaidReceivedPaid.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedPaid.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedSelect.Designer.vb">
-      <DependentUpon>FrmPrepaidReceivedSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmIN\NewAdding\FrmGeneralIncome.Designer.vb">
       <DependentUpon>FrmGeneralIncome.vb</DependentUpon>
     </Compile>
@@ -582,36 +558,6 @@
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmPaidForTax.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpenses.Designer.vb">
-      <DependentUpon>frmPrepaidExpenses.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpenses.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesList.Designer.vb">
-      <DependentUpon>frmPrepaidExpensesList.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesList.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesOpening.Designer.vb">
-      <DependentUpon>frmPrepaidExpensesOpening.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesOpening.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesPaid.Designer.vb">
-      <DependentUpon>frmPrepaidExpensesPaid.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesPaid.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\FrmPrepaidExpensesSelect.Designer.vb">
-      <DependentUpon>FrmPrepaidExpensesSelect.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmOut\frmPrepaidExpenses\FrmPrepaidExpensesSelect.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOut.Designer.vb">
       <DependentUpon>FrmSupplierOut.vb</DependentUpon>
     </Compile>
@@ -640,12 +586,6 @@
       <DependentUpon>FrmSaYanForFixedAst.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmOut\FrmSaYanForFixedAst.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceived.Designer.vb">
-      <DependentUpon>FrmPrepaidReceived.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceived.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.Designer.vb">
@@ -790,6 +730,18 @@
       <DependentUpon>FrmIMEIEditPurchase.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmIMEIEditPurchase.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\frmSaleInNew\FrmIsRePrintYesNo.Designer.vb">
+      <DependentUpon>FrmIsRePrintYesNo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\frmSaleInNew\FrmIsRePrintYesNo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\frmSaleInNew\FrmPickDeli.Designer.vb">
+      <DependentUpon>FrmPickDeli.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\frmSaleInNew\FrmPickDeli.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmRefundQty.Designer.vb">
@@ -1423,6 +1375,12 @@
     <Compile Include="frmShop\UCShopOut.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmStock\FrmAdjustStock.Designer.vb">
+      <DependentUpon>FrmAdjustStock.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmStock\FrmAdjustStock.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmStock\FrmFindStockItem.Designer.vb">
       <DependentUpon>FrmFindStockItem.vb</DependentUpon>
     </Compile>
@@ -1564,21 +1522,6 @@
     <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmCustomerInPaidByVouOnly.resx">
       <DependentUpon>FrmCustomerInPaidByVouOnly.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceived.resx">
-      <DependentUpon>FrmPrepaidReceived.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedList.resx">
-      <DependentUpon>FrmPrepaidReceivedList.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedOpening.resx">
-      <DependentUpon>FrmPrepaidReceivedOpening.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedPaid.resx">
-      <DependentUpon>FrmPrepaidReceivedPaid.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmIN\FrmPrepaidReceived\FrmPrepaidReceivedSelect.resx">
-      <DependentUpon>FrmPrepaidReceivedSelect.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmGeneralIncome.resx">
       <DependentUpon>FrmGeneralIncome.vb</DependentUpon>
     </EmbeddedResource>
@@ -1666,21 +1609,6 @@
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmPaidForTax.resx">
       <DependentUpon>FrmPaidForTax.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpenses.resx">
-      <DependentUpon>frmPrepaidExpenses.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesList.resx">
-      <DependentUpon>frmPrepaidExpensesList.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesOpening.resx">
-      <DependentUpon>frmPrepaidExpensesOpening.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\frmPrepaidExpensesPaid.resx">
-      <DependentUpon>frmPrepaidExpensesPaid.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\FrmOut\frmPrepaidExpenses\FrmPrepaidExpensesSelect.resx">
-      <DependentUpon>FrmPrepaidExpensesSelect.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierOut.resx">
       <DependentUpon>FrmSupplierOut.vb</DependentUpon>
     </EmbeddedResource>
@@ -1767,6 +1695,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmIMEIEditPurchase.resx">
       <DependentUpon>FrmIMEIEditPurchase.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\frmSaleInNew\FrmIsRePrintYesNo.resx">
+      <DependentUpon>FrmIsRePrintYesNo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\frmSaleInNew\FrmPickDeli.resx">
+      <DependentUpon>FrmPickDeli.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmRefundQty.resx">
       <DependentUpon>FrmRefundQty.vb</DependentUpon>
@@ -2095,6 +2029,9 @@
     <EmbeddedResource Include="frmShop\UCShopOut.resx">
       <DependentUpon>UCShopOut.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmStock\FrmAdjustStock.resx">
+      <DependentUpon>FrmAdjustStock.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmStock\FrmFindStockItem.resx">
       <DependentUpon>FrmFindStockItem.vb</DependentUpon>
     </EmbeddedResource>
@@ -2301,6 +2238,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\purchase_down_33.png" />
+    <None Include="Resources\purchase_down.png" />
+    <None Include="Resources\Stock_Adjust.png" />
+    <None Include="Resources\edit_in_dgv.png" />
+    <None Include="Resources\delete_in_dgv.png" />
+    <None Include="Resources\Sale_Save.png" />
     <None Include="Resources\Splesh_version.png" />
     <None Include="Resources\Splesh_Professional.png" />
     <None Include="Resources\Splesh_since_2009.png" />

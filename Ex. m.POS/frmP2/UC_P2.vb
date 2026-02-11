@@ -31,72 +31,74 @@ Public Class UC_P2
         U = Me
     End Sub
     Private Sub DgvDesign(ByVal dgv As DataGridView)
-
         With dgv
-            .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft10
-            .ColumnHeadersDefaultCellStyle.Font = Ft10
-
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke
-
-            .DefaultCellStyle.BackColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
-        End With
-    End Sub
-    Private Sub DgvDesign2(ByVal dgv As DataGridView)
-        With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White ' Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
+
+    Private Sub DgvDesign_White(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.White '  Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White '  Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(91, 91, 91) ' Color.White ' Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(91, 91, 91) ' Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
     Private Sub UC_P2_Load(sender As Object, e As EventArgs) Handles Me.Load
-        DgvDesign2(DGVSell)
+        DgvDesign(DGVSell)
         DgvDesign(DgvColumn)
+        DgvDesign_White(DgvPrice)
     End Sub
     Private Sub DgvMoneyColumn()
         If x_VrInPoint = True Then
             Dgv.Columns(4).DefaultCellStyle.Format = "N2"
-            Dgv.Columns(5).DefaultCellStyle.Format = "N2"
+            Dgv.Columns(7).DefaultCellStyle.Format = "N2"
             Dgv.Columns(8).DefaultCellStyle.Format = "N2"
-            Dgv.Columns(9).DefaultCellStyle.Format = "N2"
-            Dgv.Columns(10).DefaultCellStyle.Format = "N2"
+
+            DgvPrice.Columns(1).DefaultCellStyle.Format = "N2"
+            DgvPrice.Columns(2).DefaultCellStyle.Format = "N2"
+            DgvPrice.Columns(3).DefaultCellStyle.Format = "N2"
         Else
             Dgv.Columns(4).DefaultCellStyle.Format = "N0"
-            Dgv.Columns(5).DefaultCellStyle.Format = "N0"
+            Dgv.Columns(7).DefaultCellStyle.Format = "N0"
             Dgv.Columns(8).DefaultCellStyle.Format = "N0"
-            Dgv.Columns(9).DefaultCellStyle.Format = "N0"
-            Dgv.Columns(10).DefaultCellStyle.Format = "N0"
+
+            DgvPrice.Columns(1).DefaultCellStyle.Format = "N0"
+            DgvPrice.Columns(2).DefaultCellStyle.Format = "N0"
+            DgvPrice.Columns(3).DefaultCellStyle.Format = "N0"
         End If
     End Sub
     Public Sub LoadIni()
-        'If isAppInRealWorkflow = False Then
-        '    Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
-        '    If ARW = 0 Then isAppInRealWorkflow = True
-        'End If
         SelectedCurrency = ""
-        'lblCurcy.Text = "Ks"
-
         isImei_ = 0
         _PUnit = ""
         _SUnit = ""
@@ -165,84 +167,8 @@ Public Class UC_P2
         MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
         MenuStrip1.Hide()
 
-        If is_ExpiredUsed = True Then
-            txtExpDay.Visible = True
-            txtExpMonth.Visible = True
-            txtExpYear.Visible = True
-            Dgv.Columns(7).Visible = True
-            DgvColumn.Columns(5).Visible = True
+        Sf_Design()
 
-            DgvColumn.Columns(9).Visible = False
-            Dgv.Columns(13).Visible = False
-            btnImei.Visible = False
-        Else
-            txtExpDay.Visible = False
-            txtExpMonth.Visible = False
-            txtExpYear.Visible = False
-            Dgv.Columns(7).Visible = False
-            DgvColumn.Columns(5).Visible = False
-
-            If is_ImeiUsed = True Then
-                DgvColumn.Columns(9).Visible = True
-                Dgv.Columns(13).Visible = True
-                btnImei.Visible = True
-            Else
-                DgvColumn.Columns(9).Visible = False
-                Dgv.Columns(13).Visible = False
-                btnImei.Visible = False
-            End If
-        End If
-        Dim StNameClmW As Integer = Dgv.Columns(2).Width - 3
-
-        cboItemName.Width = StNameClmW
-        txtQty.Location = New Point(cboItemName.Location.X + StNameClmW + 1, 147)
-        btnQtyDetails.Location = New Point(txtQty.Location.X + txtQty.Width + 0, 147)
-        'txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 131)
-
-        If is_PurchaseFocUsed Then
-            '(FOC)ဝယ်ဈေးနှုန်း
-            DgvColumn.Columns(4).HeaderText = "(FOC)ဝယ်ဈေးနှုန်း"
-            chkFoc.Visible = True
-            txtPPrice.Width = 80
-            chkFoc.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 156)
-            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1 + 17, 147)
-        Else
-            DgvColumn.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
-            chkFoc.Visible = False
-            txtPPrice.Width = 98
-            txtPPrice.Location = New Point(btnQtyDetails.Location.X + btnQtyDetails.Width + 1, 147)
-        End If
-
-        If is_ExpiredUsed = True Then
-            txtExpDay.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 147)
-            txtExpMonth.Location = New Point(txtExpDay.Location.X + txtExpDay.Width + 1, 147)
-            txtExpYear.Location = New Point(txtExpMonth.Location.X + txtExpMonth.Width + 1, 147)
-
-            txtDiscountDgv.Location = New Point(txtExpYear.Location.X + txtExpYear.Width + 1, 147)
-            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 147)
-            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 147)
-        Else
-            txtDiscountDgv.Location = New Point(txtPPrice.Location.X + txtPPrice.Width + 1, 147)
-            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 147)
-            btnShowPrice.Location = New Point(txtTotalDgv.Location.X + txtTotalDgv.Width + 1, 147)
-
-            'If IS_IMEI = True Then
-            '    DgvColumn.Columns(9).Visible = True
-            '    Dgv.Columns(13).Visible = True
-            '    btnImei.Visible = True
-            'Else
-            '    DgvColumn.Columns(9).Visible = False
-            '    Dgv.Columns(13).Visible = False
-            '    btnImei.Visible = False
-            'End If
-        End If
-        Select Case St_NumSalePrice
-            Case 1
-                FrmPurchaseInSalePriceShow.DgvRow.Columns(2).Visible = False
-                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).Visible = False
-            Case 2
-                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).Visible = False
-        End Select
         AddHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
         Btn_New.BackgroundImage = My.Resources.add_customer ' img_Sale_C
         CustID = 0
@@ -251,6 +177,70 @@ Public Class UC_P2
         DgvMoneyColumn()
 
         lblCurSign.Text = "Ks"
+    End Sub
+    Private Sub Sf_Design()
+        If is_ExpiredUsed = True Then
+            pnlExpDate.Visible = True
+            Dgv.Columns(5).Visible = True
+            DgvColumn.Columns(5).Visible = True
+            DgvColumn.Columns(5).HeaderText = "Expired Date"
+            Dgv.Columns(5).Visible = True
+            Dgv.Columns(6).Visible = False
+            btnImei.Visible = False
+        Else
+            pnlExpDate.Visible = False
+
+            Dgv.Columns(5).Visible = False
+            DgvColumn.Columns(5).Visible = False
+
+            If is_ImeiUsed = True Then
+                DgvColumn.Columns(6).HeaderText = "IMEI"
+                Dgv.Columns(5).Visible = False
+                Dgv.Columns(6).Visible = True
+                btnImei.Visible = True
+            Else
+                Dgv.Columns(5).Visible = False
+                Dgv.Columns(6).Visible = False
+                btnImei.Visible = False
+            End If
+        End If
+
+        Dim StNameClmW As Integer = Dgv.Columns(2).Width
+        cboItemName.Width = StNameClmW
+        pnlQty.Location = New Point(cboItemName.Location.X + StNameClmW + 1, 1)
+
+        If is_PurchaseFocUsed Then
+            DgvColumn.Columns(4).HeaderText = "(FOC)ဝယ်ဈေး"
+            chkFoc.Visible = True
+        Else
+            DgvColumn.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
+            chkFoc.Visible = False
+        End If
+        pnlPPrice.Location = New Point(pnlQty.Location.X + pnlQty.Width + 1, 1)
+
+        If is_ExpiredUsed = True Then
+            pnlExpDate.Location = New Point(pnlPPrice.Location.X + pnlPPrice.Width + 1, 1)
+
+            txtDiscountDgv.Location = New Point(pnlExpDate.Location.X + pnlExpDate.Width + 1, 1)
+            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 1)
+        Else
+            txtDiscountDgv.Location = New Point(pnlPPrice.Location.X + pnlPPrice.Width + 1, 1)
+            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 1)
+        End If
+        Select Case St_NumSalePrice
+            Case 1
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(2).Visible = False
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).Visible = False
+            Case 2
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).Visible = False
+        End Select
+        Select Case St_NumSalePrice
+            Case 1
+                DgvPrice.Columns(2).Visible = False
+                DgvPrice.Columns(3).Visible = False
+            Case 2
+                DgvPrice.Columns(3).Visible = False
+        End Select
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -348,7 +338,7 @@ Public Class UC_P2
                                     .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
                                 End If
                                 .Rows(0).Cells(1).Value = rows(0).Item("SPrice1")
-                        .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
+                                .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
                                 .Rows(0).Cells(3).Value = rows(0).Item("SPrice3")
 
                                 .Rows(1).Cells(1).Value = rows(0).Item("Su2Price1")
@@ -670,25 +660,15 @@ Public Class UC_P2
                 Return False
             End If
             Dim PrvImei As String = ""
-                If is_ImeiUsed = True Then
-                    PrvImei = PurchasedIMEI
-                End If
+            If is_ImeiUsed = True Then
+                PrvImei = PurchasedIMEI
+            End If
             dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
                 _Catg, 0, _PUnit, BPrice, 0, BDis, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
                 u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
                 CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
-
-
-            '            New DataColumn("Su4Price3", GetType(Double)),
-            'New DataColumn("Qty", GetType(Double)),
-            'New DataColumn("Remark", GetType(String)),
-            'New DataColumn("Store", GetType(String)),
-            ' New DataColumn("CrStd", GetType(Integer)), CrySaleItem
-            'New DataColumn("Total", GetType(Double)),
-            'New DataColumn("sUName", GetType(String)),
-            'PurchasedIMEI = ""
         End If
-            AddingToDgv()
+        AddingToDgv()
         Return True
     End Function
     Private Sub txtClrs()
@@ -844,44 +824,9 @@ Public Class UC_P2
             isConsign = 1
         End If
         Dim SID_ As Integer = ChangeNumber(CustID)
-        'Dim VrAID As Integer = GetString_to_ID("Select Top(1) AVrID  From  TblPurchase Where rKey = '" & RegKey & "' Order By AID DESC")
         Dim VrAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/VrAID/" & DbName & "/" & RegKey)
         Dim VID As String = "p." & CaNo & "." & VrAID + 1 & Now.Year & Now.Day & Now.Minute & Now.Second
-        'Dim M_ As String = ""
-        'For i As Integer = 0 To dt_Src.Rows.Count - 1
-        '    With dt_Src.Rows(i)
-        '        M_ = M_ & "INSERT INTO TblPSaveDraft (IDate,VrNo,Barcode,StockName,Catg,Reorder,UName,BPrice,BDisPer,BDis,Qty," &
-        '            "Remark,Store,SID,SelectedCurrency,rKey,CrStd,Total,sUName,SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2," &
-        '            "Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3,ExpDate,SName,IMEI_List,isConsign,SubCatg,BrdnName,isIMEI,isFOC) values ('" &
-        '            LoginDate & "',N'" & VID & "',N'" & .Item("Barcode").ToString & "',N'" & .Item("StockName").ToString & "',N'" &
-        '            .Item("Catg").ToString & "','" & .Item("Reorder") & "',N'" & .Item("UName").ToString & "','" & .Item("BPrice") &
-        '         "','" & .Item("BDisPer") & "','" & .Item("BDis") & "','" & .Item("Qty") & "',N'" & .Item("Remark").ToString &
-        '        "',N'" & .Item("Store").ToString & "','" & SID_ & "','" & SelectedCurrency & "','" & RegKey & "','" &
-        '        .Item("CrStd") & "','" & .Item("Total") & "',N'" & .Item("sUName") & "','" & .Item("SPrice1") & "','" &
-        '            .Item("SPrice2") & "','" & .Item("SPrice3") & "','" & .Item("Su2Price1") & "','" & .Item("Su2Price2") & "','" & .Item("Su2Price3") &
-        '             "','" & .Item("Su3Price1") & "','" & .Item("Su3Price2") & "','" & .Item("Su3Price3") & "','" & .Item("Su4Price1") & "','" & .Item("Su4Price2") &
-        '             "','" & .Item("Su4Price3") & "','" & .Item("ExpDate") & "',N'" & pName & "',N'" & .Item("IMEI_List").ToString & "','" & isConsign & "',N'" &
-        '             .Item("SubCatg").ToString & "',N'" & .Item("BrdnName").ToString & "','" & .Item("isIMEI") & "','" & .Item("isFOC") & "');"
-        '    End With
-        'Next
 
-
-        'If M_ <> "" Then
-        '    If CreateTBL(M_) = True Then
-        '        MsgBox("Save Complete!")
-        '        FrmPurchaseOption.ChkConsig.Checked = False
-        '        dt_Src.Rows.Clear()
-        '        Dgv.Rows.Clear()
-        '        txtClrs()
-        '        txtBCode.Text = ""
-        '        txtBCode.Focus()
-        '        lbl_Total.Text = "0"
-        '        CustID = 0
-        '        ConsigID = 0
-        '        CustName = ""
-        '        lbl_CustomerName.Text = ""
-        '    End If
-        'End If
         Dim ss As String = SelectedCurrency
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         For Each row As DataRow In dt_Src.Rows
@@ -1083,23 +1028,14 @@ Public Class UC_P2
                 Else
                     Dgv.Rows(j).Cells(2).Value = .Item("StockName")
                 End If
-
                 Dgv.Rows(j).Cells(3).Value = .Item("Qty")
                 Dgv.Rows(j).Cells(4).Value = .Item("BPrice")
-                Dgv.Rows(j).Cells(5).Value = .Item("Total")
-                Dgv.Rows(j).Cells(6).Value = .Item("sUName")
-                Dgv.Rows(j).Cells(7).Value = .Item("ExpDate")
-                Dgv.Rows(j).Cells(8).Value = .Item("SPrice1")
-                Dgv.Rows(j).Cells(9).Value = .Item("BDis")
-                Dgv.Rows(j).Cells(10).Value = .Item("Total")
-                Dgv.Rows(j).Cells(11).Value = .Item("UName")
-                Dgv.Rows(j).Cells(12).Value = "..."
-                'Dgv.Rows(j).Cells(13).Value = "..."
-
+                Dgv.Rows(j).Cells(5).Value = .Item("ExpDate")
+                Dgv.Rows(j).Cells(7).Value = .Item("BDis")
+                Dgv.Rows(j).Cells(8).Value = .Item("Total")
                 Dim i_ As String = .Item("IMEI_List").ToString
                 Dim i_count() As String = i_.Split("£")
-                Dgv.Rows(j).Cells(13).Value = CStr(i_count.Count - 1)
-
+                Dgv.Rows(j).Cells(6).Value = CStr(i_count.Count - 1)
                 Dgv.Rows(j).Height = 38
             End With
         Next
@@ -2001,8 +1937,12 @@ Public Class UC_P2
         End Try
     End Sub
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs)
         FrmStockRegister.ShowDialog()
+    End Sub
+
+    Private Sub chkFoc_CheckedChanged(sender As Object, e As EventArgs) Handles chkFoc.CheckedChanged
+
     End Sub
 
     Private Function CkDownToSqLite() As String

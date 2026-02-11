@@ -7,7 +7,9 @@ Public Class UC_POut2
     Public Shared U As UC_POut2
     Public Shared lbl_SubTotal As Label
     'Public Shared Sl_Type As String
-    Public Shared btn_Purchase, btn_Draft, img_Vr As PictureBox
+    'Public Shared btn_Purchase, btn_Draft, img_Vr As PictureBox
+    Public Shared pnl_Purchase As Panel
+    Public Shared lbl_Purchase As Label
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -17,17 +19,19 @@ Public Class UC_POut2
         U = Me
     End Sub
     Private Sub UCPurchaseOutLine_Load(sender As Object, e As EventArgs) Handles Me.Load
-
         lbl_SubTotal = Me.lblSubTotal
-        'ToolTpLoad()
-        btn_Purchase = Me.btnPurchase
-        btn_Draft = Me.btnDraft
-        img_Vr = Me.imgVr
+
+        pnl_Purchase = Me.pnlPurchase
+        lbl_Purchase = Me.lblPurchase
     End Sub
     Public Sub InClr()
-        btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        btn_Draft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-        img_Vr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
+        pnlPurchase.BackColor = Color.White
+        pnlDraft.BackColor = Color.White
+        pnlVou.BackColor = Color.White
+
+        lblPurchase.ForeColor = Color.Black
+        lblDraft.ForeColor = Color.Black
+        lblVou.ForeColor = Color.Black
     End Sub
     Public Sub IniLoad()
         'If Std_Currency = "" Then
@@ -42,13 +46,17 @@ Public Class UC_POut2
         '        PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
         '    End If
         'End If
-        btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
+        pnlPurchase.BackColor = Sl_Clr
+        lblPurchase.ForeColor = Color.White
     End Sub
 
     Private Sub btnDraft_Click(sender As Object, e As EventArgs) Handles lblDraft.Click
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
-        btn_Draft.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+
+        pnlDraft.BackColor = Sl_Clr
+        lblDraft.ForeColor = Color.White
         FrmDeshboard.UCFormPanel(UC_Draft, FrmDeshboard.Panel_Main)
         UC_Draft.LoadIni()
         UC_Draft.Dgv_Draft.Visible = True
@@ -62,21 +70,17 @@ Public Class UC_POut2
     Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles lblPurchase.Click
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
-        'IniLoad()
-        btn_Purchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-        'lblPurchase.ForeColor = Sl_Clr
+
+        pnlPurchase.BackColor = Sl_Clr
+        lblPurchase.ForeColor = Color.White
         FrmDeshboard.UCFormPanel(UC_Pr2, FrmDeshboard.Panel_Main)
         UC_Pr2.LoadIni()
-        'OthClick(True)
 
         FrmDeshboard.Option_Select = "Purchase"
         FrmDeshboard.btnOption.Visible = True
         IniLoad()
     End Sub
-    'Public Sub OthClick(ByVal std As Boolean)
-    '    lblExRate.Visible = std
-    '    PicExLogo.Visible = std
-    'End Sub
+
     Public Function ChkData_Purchase() As Boolean
         If UC_P2.dt_Src.Rows.Count > 0 Then
             Dim result As DialogResult = MessageBox.Show("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ ဆိုင်းငံ့လုပ်မည် Press(Yes), မလုပ်ပါ (No) , ဒီအတိုင်းရှိနေမည် Cancel!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
@@ -112,14 +116,16 @@ Public Class UC_POut2
     End Function
 
 
-    Private Sub lblReprint_Click(sender As Object, e As EventArgs) Handles lblReprint.Click
+    Private Sub lblReprint_Click(sender As Object, e As EventArgs) Handles lblVou.Click
         If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
-        img_Vr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        pnlVou.BackColor = Sl_Clr
+        lblVou.ForeColor = Color.White
+
         FrmDeshboard.UCFormPanel(UCPVr, FrmDeshboard.Panel_Main)
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True

@@ -641,7 +641,7 @@ Public Class UCRegisterItem
     End Sub
 
     Private Sub LinkLabel2_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel2.LinkClicked
-        FrmFindStockItem.SearchFrom = "1"
+        'FrmFindStockItem.SearchFrom = "1"
         FrmFindStockItem.ShowDialog()
     End Sub
     'Public Sub ReportSellByDate(ByVal v1 As String)

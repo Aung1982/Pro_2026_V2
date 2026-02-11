@@ -73,18 +73,6 @@ Public Class FrmOtherUserList
                 FrmBankHireOpening.OName = txtSCName.Text
                 FrmBankHireOpening.OAID = cAID
 
-                frmPrepaidExpenses.OName = txtSCName.Text
-                frmPrepaidExpenses.OAID = cAID
-
-                frmPrepaidExpensesOpening.OName = txtSCName.Text
-                frmPrepaidExpensesOpening.OAID = cAID
-
-                FrmPrepaidReceived.OName = txtSCName.Text
-                FrmPrepaidReceived.OAID = cAID
-
-                FrmPrepaidReceivedOpening.OName = txtSCName.Text
-                FrmPrepaidReceivedOpening.OAID = cAID
-
                 FrmPayYanShiExpense.OName = txtSCName.Text
                 FrmPayYanShiExpense.OAID = cAID
 
@@ -93,6 +81,12 @@ Public Class FrmOtherUserList
 
                 FrmStaffOut.OName = txtSCName.Text
                 FrmStaffOut.OAID = cAID
+
+                FrmPrePaidIncome.OName = txtSCName.Text
+                FrmPrePaidIncome.OAID = cAID
+
+                FrmKyoTinPayPrePaidExpns.OName = txtSCName.Text
+                FrmKyoTinPayPrePaidExpns.OAID = cAID
                 Me.Close()
             End If
 
@@ -129,18 +123,6 @@ Public Class FrmOtherUserList
                         FrmBankHireOpening.OName = txtSCName.Text
                         FrmBankHireOpening.OAID = cAID
 
-                        frmPrepaidExpenses.OName = txtSCName.Text
-                        frmPrepaidExpenses.OAID = cAID
-
-                        frmPrepaidExpensesOpening.OName = txtSCName.Text
-                        frmPrepaidExpensesOpening.OAID = cAID
-
-                        FrmPrepaidReceived.OName = txtSCName.Text
-                        FrmPrepaidReceived.OAID = cAID
-
-                        FrmPrepaidReceivedOpening.OName = txtSCName.Text
-                        FrmPrepaidReceivedOpening.OAID = cAID
-
                         FrmPayYanShiExpense.OName = txtSCName.Text
                         FrmPayYanShiExpense.OAID = cAID
 
@@ -149,6 +131,12 @@ Public Class FrmOtherUserList
 
                         FrmStaffOut.OName = txtSCName.Text
                         FrmStaffOut.OAID = cAID
+
+                        FrmPrePaidIncome.OName = txtSCName.Text
+                        FrmPrePaidIncome.OAID = cAID
+
+                        FrmKyoTinPayPrePaidExpns.OName = txtSCName.Text
+                        FrmKyoTinPayPrePaidExpns.OAID = cAID
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -190,12 +178,6 @@ Public Class FrmOtherUserList
                     FrmBankHireOpening.OName = txtSCName.Text
                     FrmBankHireOpening.OAID = cAID
 
-                    frmPrepaidExpenses.OName = txtSCName.Text
-                    frmPrepaidExpenses.OAID = cAID
-
-                    frmPrepaidExpensesOpening.OName = txtSCName.Text
-                    frmPrepaidExpensesOpening.OAID = cAID
-
                     FrmPayYanShiExpense.OName = txtSCName.Text
                     FrmPayYanShiExpense.OAID = cAID
 
@@ -204,6 +186,12 @@ Public Class FrmOtherUserList
 
                     FrmStaffOut.OName = txtSCName.Text
                     FrmStaffOut.OAID = cAID
+
+                    FrmPrePaidIncome.OName = txtSCName.Text
+                    FrmPrePaidIncome.OAID = cAID
+
+                    FrmKyoTinPayPrePaidExpns.OName = txtSCName.Text
+                    FrmKyoTinPayPrePaidExpns.OAID = cAID
                     Me.Close()
                 End If
         End Select

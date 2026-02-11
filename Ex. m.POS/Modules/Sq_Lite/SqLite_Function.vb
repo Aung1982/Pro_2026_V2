@@ -867,6 +867,8 @@ Module SqLite_Function
                "Delete From    TblOProfile;" +
                "Delete From    TblCfTitle;" +
                 "Delete From   TblStockIMEI;" +
+                 "Delete From   TblExpTitle;" +
+                  "Delete From   TblExpSubTitle;" +
                "Delete From    TblPurchasePrice;"
                 '"Delete From    TblStfProfile;" +
                 '"Delete From    TblBnkProfile;" +

@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class UCItemHistory
     Inherits System.Windows.Forms.UserControl
 
     'UserControl overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class UCItemHistory
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -71,9 +71,6 @@ Partial Class UCItemHistory
         Me.Column11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn18 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.PicrEDate = New System.Windows.Forms.PictureBox()
-        Me.PicrSDate = New System.Windows.Forms.PictureBox()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.DgvIMEI = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -81,12 +78,25 @@ Partial Class UCItemHistory
         Me.DataGridViewTextBoxColumn20 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn21 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn22 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.pnlAdj = New System.Windows.Forms.Panel()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.cboDate = New System.Windows.Forms.ComboBox()
+        Me.Button15 = New System.Windows.Forms.Button()
+        Me.pnlItemHistory = New System.Windows.Forms.Panel()
+        Me.CboSerchHistory = New System.Windows.Forms.ComboBox()
+        Me.cboDoTypeHistory = New System.Windows.Forms.ComboBox()
+        Me.pnlConv = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.CboDateConv = New System.Windows.Forms.ComboBox()
+        Me.txtDt2 = New System.Windows.Forms.DateTimePicker()
+        Me.txtDt1 = New System.Windows.Forms.DateTimePicker()
         CType(Me.DgvHistory, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DataGridView3, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PicrSDate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvIMEI, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlAdj.SuspendLayout()
+        Me.pnlItemHistory.SuspendLayout()
+        Me.pnlConv.SuspendLayout()
         Me.SuspendLayout()
         '
         'DgvHistory
@@ -100,11 +110,11 @@ Partial Class UCItemHistory
         Me.DgvHistory.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvHistory.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         DataGridViewCellStyle1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         DataGridViewCellStyle1.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
-        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvHistory.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DgvHistory.ColumnHeadersHeight = 50
@@ -121,7 +131,7 @@ Partial Class UCItemHistory
         Me.DgvHistory.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvHistory.EnableHeadersVisualStyles = False
         Me.DgvHistory.GridColor = System.Drawing.Color.White
-        Me.DgvHistory.Location = New System.Drawing.Point(2, 98)
+        Me.DgvHistory.Location = New System.Drawing.Point(2, 222)
         Me.DgvHistory.Name = "DgvHistory"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -134,7 +144,7 @@ Partial Class UCItemHistory
         Me.DgvHistory.RowHeadersVisible = False
         Me.DgvHistory.RowHeadersWidth = 51
         Me.DgvHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvHistory.Size = New System.Drawing.Size(1090, 530)
+        Me.DgvHistory.Size = New System.Drawing.Size(1090, 406)
         Me.DgvHistory.TabIndex = 3402
         '
         'DataGridViewTextBoxColumn8
@@ -185,35 +195,32 @@ Partial Class UCItemHistory
         '
         'cboType
         '
-        Me.cboType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboType.BackColor = System.Drawing.Color.White
         Me.cboType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboType.ForeColor = System.Drawing.Color.Black
         Me.cboType.FormattingEnabled = True
         Me.cboType.Items.AddRange(New Object() {"အရေအတွက်ညှိခြင်း", "ပစ္စည်းရာဇဝင်ကြည့်ရန်", "Conversion Record"})
-        Me.cboType.Location = New System.Drawing.Point(9, 60)
+        Me.cboType.Location = New System.Drawing.Point(3, 59)
         Me.cboType.Name = "cboType"
-        Me.cboType.Size = New System.Drawing.Size(221, 34)
+        Me.cboType.Size = New System.Drawing.Size(173, 34)
         Me.cboType.TabIndex = 3403
         '
         'cboStore
         '
-        Me.cboStore.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboStore.BackColor = System.Drawing.Color.White
         Me.cboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
         Me.cboStore.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
-        Me.cboStore.Location = New System.Drawing.Point(234, 60)
+        Me.cboStore.Location = New System.Drawing.Point(3, 3)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(150, 34)
         Me.cboStore.TabIndex = 3491
         '
         'CboSerch
         '
-        Me.CboSerch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.CboSerch.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.CboSerch.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.CboSerch.BackColor = System.Drawing.Color.White
@@ -221,43 +228,40 @@ Partial Class UCItemHistory
         Me.CboSerch.ForeColor = System.Drawing.Color.Black
         Me.CboSerch.FormattingEnabled = True
         Me.CboSerch.Items.AddRange(New Object() {"Barcode", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
-        Me.CboSerch.Location = New System.Drawing.Point(542, 60)
+        Me.CboSerch.Location = New System.Drawing.Point(157, 3)
         Me.CboSerch.Name = "CboSerch"
-        Me.CboSerch.Size = New System.Drawing.Size(212, 34)
+        Me.CboSerch.Size = New System.Drawing.Size(173, 34)
         Me.CboSerch.TabIndex = 3490
         '
         'cboDoType
         '
-        Me.cboDoType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboDoType.BackColor = System.Drawing.Color.White
         Me.cboDoType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboDoType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboDoType.ForeColor = System.Drawing.Color.Black
         Me.cboDoType.FormattingEnabled = True
         Me.cboDoType.Items.AddRange(New Object() {"Barcode", "အမည်", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
-        Me.cboDoType.Location = New System.Drawing.Point(388, 60)
+        Me.cboDoType.Location = New System.Drawing.Point(3, 3)
         Me.cboDoType.Name = "cboDoType"
         Me.cboDoType.Size = New System.Drawing.Size(150, 34)
         Me.cboDoType.TabIndex = 3489
         '
         'txtEDate
         '
-        Me.txtEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(932, 61)
+        Me.txtEDate.Location = New System.Drawing.Point(429, 4)
         Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(106, 33)
+        Me.txtEDate.Size = New System.Drawing.Size(90, 33)
         Me.txtEDate.TabIndex = 3494
         '
         'txtSDate
         '
-        Me.txtSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(790, 61)
+        Me.txtSDate.Location = New System.Drawing.Point(336, 4)
         Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(106, 33)
+        Me.txtSDate.Size = New System.Drawing.Size(90, 33)
         Me.txtSDate.TabIndex = 3493
         '
         'DataGridView2
@@ -271,11 +275,11 @@ Partial Class UCItemHistory
         Me.DataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DataGridView2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         DataGridViewCellStyle6.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         DataGridViewCellStyle6.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
-        DataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView2.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle6
         Me.DataGridView2.ColumnHeadersHeight = 50
@@ -292,7 +296,7 @@ Partial Class UCItemHistory
         Me.DataGridView2.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DataGridView2.EnableHeadersVisualStyles = False
         Me.DataGridView2.GridColor = System.Drawing.Color.White
-        Me.DataGridView2.Location = New System.Drawing.Point(2, 143)
+        Me.DataGridView2.Location = New System.Drawing.Point(2, 245)
         Me.DataGridView2.Name = "DataGridView2"
         DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -305,7 +309,7 @@ Partial Class UCItemHistory
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(1049, 327)
+        Me.DataGridView2.Size = New System.Drawing.Size(1049, 225)
         Me.DataGridView2.TabIndex = 3497
         '
         'DataGridViewTextBoxColumn1
@@ -392,11 +396,11 @@ Partial Class UCItemHistory
         Me.DataGridView3.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DataGridView3.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         DataGridViewCellStyle11.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         DataGridViewCellStyle11.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
-        DataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView3.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle11
         Me.DataGridView3.ColumnHeadersHeight = 50
@@ -470,43 +474,6 @@ Partial Class UCItemHistory
         Me.DataGridViewTextBoxColumn19.Name = "DataGridViewTextBoxColumn19"
         Me.DataGridViewTextBoxColumn19.Width = 80
         '
-        'PicrEDate
-        '
-        Me.PicrEDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
-        Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrEDate.Location = New System.Drawing.Point(899, 62)
-        Me.PicrEDate.Name = "PicrEDate"
-        Me.PicrEDate.Size = New System.Drawing.Size(32, 32)
-        Me.PicrEDate.TabIndex = 3496
-        Me.PicrEDate.TabStop = False
-        '
-        'PicrSDate
-        '
-        Me.PicrSDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PicrSDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
-        Me.PicrSDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PicrSDate.Location = New System.Drawing.Point(757, 62)
-        Me.PicrSDate.Name = "PicrSDate"
-        Me.PicrSDate.Size = New System.Drawing.Size(32, 32)
-        Me.PicrSDate.TabIndex = 3495
-        Me.PicrSDate.TabStop = False
-        '
-        'Button4
-        '
-        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(1044, 49)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(45, 45)
-        Me.Button4.TabIndex = 3492
-        Me.Button4.UseVisualStyleBackColor = False
-        '
         'DgvIMEI
         '
         Me.DgvIMEI.AllowUserToAddRows = False
@@ -518,11 +485,11 @@ Partial Class UCItemHistory
         Me.DgvIMEI.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DgvIMEI.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
+        DataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         DataGridViewCellStyle15.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         DataGridViewCellStyle15.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(49, Byte), Integer), CType(CType(49, Byte), Integer), CType(CType(83, Byte), Integer))
-        DataGridViewCellStyle15.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        DataGridViewCellStyle15.SelectionForeColor = System.Drawing.Color.White
         DataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DgvIMEI.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle15
         Me.DgvIMEI.ColumnHeadersHeight = 50
@@ -596,24 +563,161 @@ Partial Class UCItemHistory
         Me.DataGridViewTextBoxColumn22.Name = "DataGridViewTextBoxColumn22"
         Me.DataGridViewTextBoxColumn22.Width = 200
         '
+        'pnlAdj
+        '
+        Me.pnlAdj.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlAdj.Controls.Add(Me.Button1)
+        Me.pnlAdj.Controls.Add(Me.cboDate)
+        Me.pnlAdj.Controls.Add(Me.txtSDate)
+        Me.pnlAdj.Controls.Add(Me.txtEDate)
+        Me.pnlAdj.Controls.Add(Me.CboSerch)
+        Me.pnlAdj.Controls.Add(Me.cboDoType)
+        Me.pnlAdj.Location = New System.Drawing.Point(505, 56)
+        Me.pnlAdj.Name = "pnlAdj"
+        Me.pnlAdj.Size = New System.Drawing.Size(553, 40)
+        Me.pnlAdj.TabIndex = 3541
+        '
+        'Button1
+        '
+        Me.Button1.Location = New System.Drawing.Point(521, 4)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(27, 33)
+        Me.Button1.TabIndex = 3540
+        Me.Button1.Text = "^"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
+        'cboDate
+        '
+        Me.cboDate.BackColor = System.Drawing.Color.White
+        Me.cboDate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboDate.ForeColor = System.Drawing.Color.Black
+        Me.cboDate.FormattingEnabled = True
+        Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "Custom"})
+        Me.cboDate.Location = New System.Drawing.Point(336, 3)
+        Me.cboDate.Name = "cboDate"
+        Me.cboDate.Size = New System.Drawing.Size(183, 34)
+        Me.cboDate.TabIndex = 3539
+        '
+        'Button15
+        '
+        Me.Button15.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Button15.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.Button15.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Button15.ForeColor = System.Drawing.Color.White
+        Me.Button15.Location = New System.Drawing.Point(1060, 60)
+        Me.Button15.Name = "Button15"
+        Me.Button15.Size = New System.Drawing.Size(30, 30)
+        Me.Button15.TabIndex = 3542
+        Me.Button15.UseVisualStyleBackColor = False
+        '
+        'pnlItemHistory
+        '
+        Me.pnlItemHistory.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlItemHistory.Controls.Add(Me.CboSerchHistory)
+        Me.pnlItemHistory.Controls.Add(Me.cboDoTypeHistory)
+        Me.pnlItemHistory.Location = New System.Drawing.Point(724, 56)
+        Me.pnlItemHistory.Name = "pnlItemHistory"
+        Me.pnlItemHistory.Size = New System.Drawing.Size(334, 40)
+        Me.pnlItemHistory.TabIndex = 3542
+        '
+        'CboSerchHistory
+        '
+        Me.CboSerchHistory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.CboSerchHistory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.CboSerchHistory.BackColor = System.Drawing.Color.White
+        Me.CboSerchHistory.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.CboSerchHistory.ForeColor = System.Drawing.Color.Black
+        Me.CboSerchHistory.FormattingEnabled = True
+        Me.CboSerchHistory.Items.AddRange(New Object() {"Barcode", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
+        Me.CboSerchHistory.Location = New System.Drawing.Point(157, 3)
+        Me.CboSerchHistory.Name = "CboSerchHistory"
+        Me.CboSerchHistory.Size = New System.Drawing.Size(173, 34)
+        Me.CboSerchHistory.TabIndex = 3490
+        '
+        'cboDoTypeHistory
+        '
+        Me.cboDoTypeHistory.BackColor = System.Drawing.Color.White
+        Me.cboDoTypeHistory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboDoTypeHistory.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboDoTypeHistory.ForeColor = System.Drawing.Color.Black
+        Me.cboDoTypeHistory.FormattingEnabled = True
+        Me.cboDoTypeHistory.Items.AddRange(New Object() {"Barcode", "အမည်", "အမျိုးအစား", "ဆိုင် / ဆိုင်ခွဲ"})
+        Me.cboDoTypeHistory.Location = New System.Drawing.Point(3, 3)
+        Me.cboDoTypeHistory.Name = "cboDoTypeHistory"
+        Me.cboDoTypeHistory.Size = New System.Drawing.Size(150, 34)
+        Me.cboDoTypeHistory.TabIndex = 3489
+        '
+        'pnlConv
+        '
+        Me.pnlConv.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlConv.Controls.Add(Me.Button2)
+        Me.pnlConv.Controls.Add(Me.cboStore)
+        Me.pnlConv.Controls.Add(Me.CboDateConv)
+        Me.pnlConv.Controls.Add(Me.txtDt2)
+        Me.pnlConv.Controls.Add(Me.txtDt1)
+        Me.pnlConv.Location = New System.Drawing.Point(684, 56)
+        Me.pnlConv.Name = "pnlConv"
+        Me.pnlConv.Size = New System.Drawing.Size(374, 40)
+        Me.pnlConv.TabIndex = 3543
+        '
+        'Button2
+        '
+        Me.Button2.Location = New System.Drawing.Point(342, 4)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(27, 33)
+        Me.Button2.TabIndex = 3540
+        Me.Button2.Text = "^"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
+        'CboDateConv
+        '
+        Me.CboDateConv.BackColor = System.Drawing.Color.White
+        Me.CboDateConv.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.CboDateConv.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CboDateConv.ForeColor = System.Drawing.Color.Black
+        Me.CboDateConv.FormattingEnabled = True
+        Me.CboDateConv.Items.AddRange(New Object() {"Today", "This Week", "This Month", "Custom"})
+        Me.CboDateConv.Location = New System.Drawing.Point(157, 3)
+        Me.CboDateConv.Name = "CboDateConv"
+        Me.CboDateConv.Size = New System.Drawing.Size(183, 34)
+        Me.CboDateConv.TabIndex = 3539
+        '
+        'txtDt2
+        '
+        Me.txtDt2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtDt2.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.txtDt2.Location = New System.Drawing.Point(250, 4)
+        Me.txtDt2.Name = "txtDt2"
+        Me.txtDt2.Size = New System.Drawing.Size(90, 33)
+        Me.txtDt2.TabIndex = 3494
+        '
+        'txtDt1
+        '
+        Me.txtDt1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtDt1.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.txtDt1.Location = New System.Drawing.Point(157, 4)
+        Me.txtDt1.Name = "txtDt1"
+        Me.txtDt1.Size = New System.Drawing.Size(90, 33)
+        Me.txtDt1.TabIndex = 3493
+        '
         'UCItemHistory
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.pnlItemHistory)
+        Me.Controls.Add(Me.Button15)
         Me.Controls.Add(Me.DgvIMEI)
         Me.Controls.Add(Me.DataGridView3)
         Me.Controls.Add(Me.DataGridView2)
-        Me.Controls.Add(Me.PicrEDate)
-        Me.Controls.Add(Me.PicrSDate)
-        Me.Controls.Add(Me.txtEDate)
-        Me.Controls.Add(Me.txtSDate)
-        Me.Controls.Add(Me.Button4)
-        Me.Controls.Add(Me.cboStore)
-        Me.Controls.Add(Me.CboSerch)
-        Me.Controls.Add(Me.cboDoType)
         Me.Controls.Add(Me.cboType)
         Me.Controls.Add(Me.DgvHistory)
+        Me.Controls.Add(Me.pnlConv)
+        Me.Controls.Add(Me.pnlAdj)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCItemHistory"
@@ -621,9 +725,10 @@ Partial Class UCItemHistory
         CType(Me.DgvHistory, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DataGridView3, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PicrSDate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvIMEI, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlAdj.ResumeLayout(False)
+        Me.pnlItemHistory.ResumeLayout(False)
+        Me.pnlConv.ResumeLayout(False)
         Me.ResumeLayout(False)
 
     End Sub
@@ -633,9 +738,6 @@ Partial Class UCItemHistory
     Friend WithEvents cboStore As ComboBox
     Friend WithEvents CboSerch As ComboBox
     Friend WithEvents cboDoType As ComboBox
-    Friend WithEvents Button4 As Button
-    Friend WithEvents PicrEDate As PictureBox
-    Friend WithEvents PicrSDate As PictureBox
     Friend WithEvents txtEDate As DateTimePicker
     Friend WithEvents txtSDate As DateTimePicker
     Friend WithEvents DataGridView2 As DataGridView
@@ -669,4 +771,16 @@ Partial Class UCItemHistory
     Friend WithEvents DataGridViewTextBoxColumn20 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn21 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn22 As DataGridViewTextBoxColumn
+    Friend WithEvents pnlAdj As Panel
+    Friend WithEvents Button1 As Button
+    Friend WithEvents cboDate As ComboBox
+    Friend WithEvents Button15 As Button
+    Friend WithEvents pnlItemHistory As Panel
+    Friend WithEvents CboSerchHistory As ComboBox
+    Friend WithEvents cboDoTypeHistory As ComboBox
+    Friend WithEvents pnlConv As Panel
+    Friend WithEvents Button2 As Button
+    Friend WithEvents CboDateConv As ComboBox
+    Friend WithEvents txtDt1 As DateTimePicker
+    Friend WithEvents txtDt2 As DateTimePicker
 End Class
