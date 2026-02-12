@@ -87,6 +87,9 @@ Public Class FrmOtherUserList
 
                 FrmKyoTinPayPrePaidExpns.OName = txtSCName.Text
                 FrmKyoTinPayPrePaidExpns.OAID = cAID
+
+                FrmPayYanShiPaid.OName = txtSCName.Text
+                FrmPayYanShiPaid.OAID = cAID
                 Me.Close()
             End If
 
@@ -137,6 +140,10 @@ Public Class FrmOtherUserList
 
                         FrmKyoTinPayPrePaidExpns.OName = txtSCName.Text
                         FrmKyoTinPayPrePaidExpns.OAID = cAID
+
+                        FrmPayYanShiPaid.OName = txtSCName.Text
+                        FrmPayYanShiPaid.OAID = cAID
+
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -192,6 +199,9 @@ Public Class FrmOtherUserList
 
                     FrmKyoTinPayPrePaidExpns.OName = txtSCName.Text
                     FrmKyoTinPayPrePaidExpns.OAID = cAID
+
+                    FrmPayYanShiPaid.OName = txtSCName.Text
+                    FrmPayYanShiPaid.OAID = cAID
                     Me.Close()
                 End If
         End Select

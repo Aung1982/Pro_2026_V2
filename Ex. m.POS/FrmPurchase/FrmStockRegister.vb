@@ -4,21 +4,8 @@ Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmStockRegister
-    'Public Shared U As UCRegisterItem
-    'Public Shared UC_ItemOut As UCItemOut
+
     Public Dgv_Row As DataGridView
-    'Public Sub New()
-    '    If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
-    '        'Throw New Exception("UCRegisterItem must be created on STA thread")
-    '        Exit Sub
-    '    End If
-    '    InitializeComponent()
-    '    U = Me
-    'End Sub
-    'Public Sub New()
-    '    InitializeComponent()
-    '    U = Me
-    'End Sub
     Private Sub DgvDesign(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -139,26 +126,10 @@ Public Class FrmStockRegister
             Dgv_Row.Width = rw
         End If
 
-        'Dim StNameClmW As Integer = DgvColumn.Columns(3).Width + (Scro - 1)
-        'txtStName.Width = StNameClmW
-        'cboCatg.Location = New Point(txtStName.Location.X + StNameClmW + 0, 147)
-        'cboSubCatg.Location = New Point(cboCatg.Location.X + cboCatg.Width + 0, 147)
-        'cboBrdName.Location = New Point(cboSubCatg.Location.X + cboSubCatg.Width + 0, 147)
-        'cboPUnit.Location = New Point(cboBrdName.Location.X + cboBrdName.Width + 1, 147)
-        'cboSUnit.Location = New Point(cboPUnit.Location.X + cboPUnit.Width + 1, 147)
-        'txtReorder.Location = New Point(cboSUnit.Location.X + cboSUnit.Width + 1, 147)
     End Sub
     Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
         Try
             If DgvRow.Rows.Count > 0 Then
-                'Dim hitTestInfo As DataGridView.HitTestInfo
-                'Dim RIndex As Integer = DataGridView1.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                'Dim IndexRow As Integer
-                'If RIndex > 0 Then
-                '    For i As Integer = 0 To RIndex - 1
-                '        IndexRow = DataGridView1.CurrentRow.Index
-                '    Next
-                'End If
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     'hitTestInfo = DataGridView1.HitTest(e.X, e.Y)
                     'If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
@@ -186,9 +157,7 @@ Public Class FrmStockRegister
                     Exit Sub
                 End If
             End If
-            Dim rtn As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Stock/sp_DeleteConversionItemdt/" & DbName & "/" & RegKey & "/" & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "/" & Dgv_Row.CurrentRow.Cells(1).Value.ToString &
-            '"/" & RegAcNo & "/" & isConvert & "/" & Dgv_Row.CurrentRow.Cells(3).Value.ToString)
-
+            Dim rtn As String = ""
             Dim jsonObject As New JObject()
             jsonObject("Rkey") = RegKey
             jsonObject("bcode") = Dgv_Row.CurrentRow.Cells(2).Value.ToString
@@ -246,11 +215,7 @@ Public Class FrmStockRegister
                 chkSaleCury.Checked = True
             End If
             chkConsig.Enabled = False
-            'If Dgv_Row.CurrentRow.Cells(0).Value.ToString = "False" Then
-            '    chkConsig.Checked = False
-            'Else
-            '    If is_Consigment Then chkConsig.Checked = True
-            'End If
+
             txtStName.Focus()
         Catch ex As Exception
 

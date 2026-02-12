@@ -247,6 +247,7 @@ Public Class FrmCustomerInList
                         CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                         SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
                     End If
+                    LoadCustomer("")
                     MsgBox(responseDictnew("message").ToString)
                 End If
             End If

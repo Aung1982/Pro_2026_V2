@@ -42,7 +42,7 @@ Public Class FrmOtherUserAdd
                         'SendNoti("Other", "")
                     Else
                         If sqLiteUpdate <> "" Then
-                            CreateTBL_Off(sqLiteUpdate)
+                            CreateTBL_Off(sqLiteUpdate.Replace("«", ";"))
                             SendNoti("", sqLiteUpdate)
                         End If
                     End If

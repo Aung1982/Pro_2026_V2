@@ -310,9 +310,9 @@ Partial Class UCItemSetPrice
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
         Me.Panel1.Controls.Add(Me.DgvRow)
-        Me.Panel1.Controls.Add(Me.pnlAllAction)
         Me.Panel1.Controls.Add(Me.DgvPrice)
         Me.Panel1.Controls.Add(Me.lblSaleUnit)
+        Me.Panel1.Controls.Add(Me.pnlAllAction)
         Me.Panel1.Location = New System.Drawing.Point(0, 98)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(1092, 514)

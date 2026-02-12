@@ -336,7 +336,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(378, 228)
+        Me.ClientSize = New System.Drawing.Size(377, 228)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.cbo4Unit)
         Me.Controls.Add(Me.cboPUnit)
