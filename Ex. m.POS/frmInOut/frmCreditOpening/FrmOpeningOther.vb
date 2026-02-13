@@ -25,9 +25,9 @@ Public Class FrmOpeningOther
             Dim PayAmt As Double = ChangeNumber(txtPayAmt.Text)
 
             If YaAmt > 0 Then
-                OpnAmt = -1 * YaAmt
+                OpnAmt = YaAmt
             ElseIf PayAmt > 0 Then
-                OpnAmt = PayAmt
+                OpnAmt = -1 * PayAmt
             End If
 
             Dim jsonObjectnew As New JObject()

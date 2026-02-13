@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SQLite
+Imports System.IO
 Imports System.Runtime.CompilerServices
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
@@ -209,8 +210,8 @@ Public Class UCCreditAll
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("Customer profile ပြင်ရန်", Nothing, New EventHandler(AddressOf EditCustomer))
-        MenuStrip1.Items.Add("Customer profile ဖျက်ရန်", Nothing, New EventHandler(AddressOf DelCustomer))
+        MenuStrip1.Items.Add("profile ပြင်ရန်", Nothing, New EventHandler(AddressOf EditCustomer))
+        MenuStrip1.Items.Add("profile ဖျက်ရန်", Nothing, New EventHandler(AddressOf DelCustomer))
         MenuStrip1.Items.Add("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", Nothing, New EventHandler(AddressOf None))
         MenuStrip1.Items.Add("အကြွေးဆုံးသတ်မှတ်ရန်", Nothing, New EventHandler(AddressOf SetCreditLoss))
         MenuStrip1.Items.Add("အကြွေးဆုံးသတ်မှတ်ထားခြင်းကို ပယ်ဖျက်ရန်", Nothing, New EventHandler(AddressOf RemoveDB))
@@ -250,19 +251,19 @@ Public Class UCCreditAll
                 'Select Case cboRptType.Text
                 '    Case "Other", "ဝန်ထမ်း"
                 Dim jsonObjectnew As New JObject()
-                        jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
-                        jsonObjectnew("RegKey") = RegKey
-                        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser_Opening", jsonToSendnew)
-                        If responseDictnew.ContainsKey("message") Then
-                            If responseDictnew("std") = 0 Then
-                                CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
-                                SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
-                                DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
-                            End If
-                            MsgBox(responseDictnew("message").ToString)
-                        End If
-                    'Case "ဝန်ထမ်း"
+                jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser_Opening", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "';")
+                        SendNoti("", "Delete from TblOProfile Where AID = '" & DGV_Cust.CurrentRow.Cells(12).Value & "'«")
+                        DGV_Cust.Rows.Remove(DGV_Cust.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+                'Case "ဝန်ထမ်း"
                 'Dim jsonObjectnew As New JObject()
                 'jsonObjectnew("AID") = DGV_Cust.CurrentRow.Cells(12).Value.ToString
                 'jsonObjectnew("RegKey") = RegKey
@@ -776,6 +777,15 @@ Public Class UCCreditAll
         Dgv_ByOneSup = Me.DgvByOneSup
         DGV_Point = Me.DGVPoint
         'pnlAllSC.Location = New Point(txtFindBySelect.Location.X, txtFindBySelect.Location.Y + 30)
+        LoadTextFiles()
+    End Sub
+    Private Sub LoadTextFiles()
+        Dim fl As String = Application.StartupPath & "\Division.txt"
+        If System.IO.File.Exists(fl) Then
+            Dim lines As String() = File.ReadAllLines(fl)
+            FrmAddCustomer.cboDivision.Items.Clear()
+            FrmAddCustomer.cboDivision.Items.AddRange(lines)
+        End If
     End Sub
     Private Sub UIbyOneOrAll(ByVal v As Boolean)
         pnlAllSC.Visible = False
@@ -843,7 +853,7 @@ Public Class UCCreditAll
                 End If
             End With
             Rpt_Print_Label = cboRptType.Text & " တစ်ဦးချင်း Point History"
-            Rpt_Print_Dgv = Dgv_Point
+            Rpt_Print_Dgv = DGV_Point
 
         Catch Ex As Exception
             MsgBox("Error: " & Ex.Message)
@@ -1394,7 +1404,7 @@ Public Class UCCreditAll
                         Case "လိပ်စာ"
                             Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
                     End Select
-                Case "Other"
+                Case "Other", "ဝန်ထမ်း", "Bank"
                     Select Case cboSearchType.Text
                         Case "အမည်"
                             Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFindBySelect.Text & "%')  order by CName")
@@ -1403,6 +1413,7 @@ Public Class UCCreditAll
                         Case "လိပ်စာ"
                             Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFindBySelect.Text & "%')  order by Address")
                     End Select
+
             End Select
         Else
             pnlAllSC.Visible = False

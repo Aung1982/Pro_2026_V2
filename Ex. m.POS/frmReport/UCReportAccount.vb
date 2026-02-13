@@ -1136,6 +1136,7 @@ Public Class UCReportAccount
             Dim jsonObject As New JObject()
             jsonObject("rKey") = RegKey
             jsonObject("Store") = cboStore.Text
+            ' EXEC sp_ProfitLossInsertMonthly @Store =@Store, @rKey = @RegKey,@isNow =0;		
             Dim rtn As String = ""
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable

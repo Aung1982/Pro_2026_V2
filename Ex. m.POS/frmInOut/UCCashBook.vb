@@ -614,7 +614,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem28_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem28.Click
-        FrmFixedConsignPaid.Text = ""
+        FrmFixedConsignPaid.Text = "ပုံသေပိုင်အရစ်ကျဆပ်"
         FrmFixedConsignPaid.ShowDialog()
     End Sub
 

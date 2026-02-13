@@ -339,8 +339,18 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+
         If Chk_Db_Off("SELECT Type FROM TblOProfile Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblOProfile ADD Type TEXT DEFAULT '';"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+        'isNoStock,isNoTax
+        If Chk_Db_Off("SELECT isNoStock FROM TblStock Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblStock ADD isNoStock INTEGER DEFAULT 0;" +
+              "ALTER TABLE TblStock ADD isNoTax INTEGER DEFAULT 0;"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End

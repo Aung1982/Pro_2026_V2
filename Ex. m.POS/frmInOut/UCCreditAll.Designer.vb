@@ -1354,7 +1354,7 @@ Partial Class UCCreditAll
         Me.MstLedger.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.MstLedger.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem11, Me.ToolStripMenuItem31, Me.ToolStripMenuItem1, Me.ToolStripMenuItem57})
         Me.MstLedger.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
-        Me.MstLedger.Location = New System.Drawing.Point(461, 0)
+        Me.MstLedger.Location = New System.Drawing.Point(347, 0)
         Me.MstLedger.Name = "MstLedger"
         Me.MstLedger.Size = New System.Drawing.Size(157, 126)
         Me.MstLedger.TabIndex = 3565
