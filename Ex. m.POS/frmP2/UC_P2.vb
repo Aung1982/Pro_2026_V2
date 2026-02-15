@@ -939,13 +939,6 @@ Public Class UC_P2
         Dim d_cid As Integer = 0
         Dim Purchase_Consign As Integer = 0
         dt_Src.Rows.Clear()
-        'Dim da As SqlDataAdapter
-        'Dim ds As New DataSet
-        'da = New SqlDataAdapter("SELECT * FROM TblPSaveDraft As S Where S.rKey = '" & RegKey & "' and VrNo = '" & val & "'", conn)
-        'da.Fill(ds, "E")
-        'Dim dt As DataTable
-        'Dim Vno As String = val.Replace("/", "^")
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/CallSaveDraft/" & DbName & "/" & RegKey & "/" & Vno)
 
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -977,8 +970,6 @@ Public Class UC_P2
                 End With
             Next
             Dim std As Boolean = False
-            'PostMethodToAPISimple("http://" & ApiUrl & "/api/Purchase/DeleteCallSaveDraft/" & DbName & "/" & RegKey & "/" & val)
-            'If CreateTBL("Delete From TblPSaveDraft Where rKey = '" & RegKey & "' and VrNo = '" & val & "'") = False Then
 
             Dim jsonObj As New JObject()
             jsonObj("RegKey") = RegKey
@@ -987,8 +978,6 @@ Public Class UC_P2
             Dim api_2 As ApiResult = PostJsonToApi_DT("Purchase/DeleteCallSaveDraft_2", jsonSend)
             std = api_2.Success
             If api_2.Success = False Then
-                'std = api_2.Table
-                'Else
                 MsgBox("Error: " & api_2.Message & " (Code: " & api_2.ErrorCode & ")")
                 Exit Sub
             End If
@@ -1201,36 +1190,11 @@ Public Class UC_P2
                 toCash()
             Case Keys.F3
                 Try
-                    'If Intr_Condi = True Then
-                    '    With FrmSerchStockItem
-                    '        .lblAll.Visible = True
-                    '        .lblF1.Visible = True
-                    '    End With
-                    'Else
-                    '    With FrmSerchStockItem
-                    '        .lblAll.Visible = False
-                    '        .lblF1.Visible = False
-                    '    End With
-                    'End If
-                    'Dim pName As String = "Cloud_Sqlite_DefineStore"
-                    'Dim psList() As Process
-                    'psList = Process.GetProcesses()
-                    'For Each p As Process In psList
-                    '    If (pName = p.ProcessName) Then
-                    '        'With FrmSerchStockItem
-                    '        '    .lblAll.Visible = False
-                    '        '    .lblF1.Visible = False
-                    '        'End With
-                    '    End If
-                    'Next p
+
                 Catch ex As Exception
                 End Try
                 Panel3.Visible = False
-                'With FrmSerchStockItem
-                '    .StName = LoginStore
-                '    .ShowDialog()
-                '    txtBCode.Text = .SelectBCode
-                'End With
+
                 Panel3.Hide()
             Case Keys.Down
                 If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
@@ -1278,6 +1242,9 @@ Public Class UC_P2
             End If
             If dt.Rows().Count > 0 Then
                 With dt.Rows(0)
+                    'If .Item("isNoStock") = 1 Then
+                    '    MsgBox("လက်ကျန်မလိုအပ်သော ပစ္စည်းဖြစ်သဖြင့် အဝယ်")
+                    'End If
                     If .Item("CrStd") > 0 And SelectedCurrency = "" Then
                         MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
                         txtBCode.Text = ""
@@ -1286,7 +1253,6 @@ Public Class UC_P2
                     End If
                     Find_SaleUnit(.Item("sUName"))
                     cboItemName.Text = .Item("StockName").ToString
-
                     If .Item("CrStd") = 0 Then
                         With FrmPurchaseInSalePriceShow.DgvRow
                             If .Rows.Count = 0 Then
@@ -1595,10 +1561,7 @@ Public Class UC_P2
             AcNo = RegAcNo
         End If
         Dim StVr As Integer = 1
-
         Try
-            'Dim a As String = "Select Top(1) AVrID,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblPurchase  Where rKey = '" & RegKey & "' Order By AID DESC"
-            'Dim get2() As String = GetString_to_2Val(a)
             Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Purchase/GetVrNo/" & DbName & "/" & RegKey)
             StVr = ChangeNumber(get2(0)) + 1
             LoginDate = get2(1)
@@ -1609,11 +1572,6 @@ Public Class UC_P2
         If FrmPurchaseOption.chkOpening.Checked = True Then
             pre = "Opening - "
         End If
-
-        'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
-        '    pre = "Opening - "
-        'End If
-
         rtn(0) = pre & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
         rtn(1) = StVr
         Return rtn
@@ -1709,14 +1667,13 @@ Public Class UC_P2
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("isConsign") = isConsign
             jsonObjectnew("CashAmt") = CashAmt
-            'jsonObjectnew("CreditAmt") = CreditAmt
             jsonObjectnew("BankAmt") = BankAmt
             jsonObjectnew("_NetCrdPurchaseAmt") = _NetCrdPurchaseAmt
-
             jsonObjectnew("Currency_Rate") = Currency_Rate
             jsonObjectnew("Machinetype") = "Pc"
             jsonObjectnew("isAppInRealWorkflow") = isAppInRW ' isAppInRealWorkflow
             jsonObjectnew("RegAcNo") = RegAcNo
+
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
             Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
@@ -1740,7 +1697,7 @@ Public Class UC_P2
             jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveToPurchase", jsonToSendnew)
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveToPurchase_2", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     If Prt Then
@@ -2231,6 +2188,10 @@ Public Class UC_P2
         chkNoQty.Checked = False
         chkNoTax.Checked = False
 
+        chkSaleCury.Enabled = True
+        chkConsig.Enabled = True
+        chkNoQty.Enabled = True
+
         txtReorder.Text = "0"
         cboPUnit.Text = ""
         lblPU1.Text = ""
@@ -2641,7 +2602,8 @@ Public Class UC_P2
                     ExcuteSLite = ExcuteSLite & "Update TblStock set StockName = '" & txtStName.Text & "',Catg = '" & cboCatg.Text &
                     "',UName = '" & cboPUnit.Text & "',sUName = '" & txtSaleUName.Text & "',SubCatg = '" & cboSubCatg.Text & "',BrdnName = '" &
                     cboBrdName.Text & "',SrtSName = '" & MMWords(txtStName.Text) & "',Reorder = '" & txtReorder.Text &
-                    "',CrStd = '" & cStd & "',isConsign = '" & isConsig & "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & LoginStore & "'«"
+                    "',CrStd = '" & cStd & "',isConsign = '" & isConsig & "',isNoStock = '" & isNoQty & "',isNoTax = '" & isNoTax &
+                    "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & LoginStore & "'«"
                 End If
                 Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE  Catg = '" & cboCatg.Text & "' and SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
@@ -2997,20 +2959,30 @@ Public Class UC_P2
                     cboSubCatg.Text = .Item("SubCatg").ToString
                     cboBrdName.Text = .Item("BrdnName").ToString
 
-                    If .Item("CrStd") = 0 Then
-                        chkSaleCury.Checked = False
+                    If .Item("isConversion") = 1 Then
+                        chkSaleCury.Enabled = False
+                        chkConsig.Enabled = False
+                        chkNoQty.Enabled = False
                     Else
-                        chkSaleCury.Checked = True
-                    End If
-                    If .Item("isConsign") = 0 Then
-                        chkConsig.Checked = False
-                    Else
-                        chkConsig.Checked = True
-                    End If
-                    If .Item("isNoStock") = 0 Then
-                        chkNoQty.Checked = False
-                    Else
-                        chkNoQty.Checked = True
+                        chkSaleCury.Enabled = True
+                        chkConsig.Enabled = True
+                        chkNoQty.Enabled = True
+
+                        If .Item("CrStd") = 0 Then
+                            chkSaleCury.Checked = False
+                        Else
+                            chkSaleCury.Checked = True
+                        End If
+                        If .Item("isConsign") = 0 Then
+                            chkConsig.Checked = False
+                        Else
+                            chkConsig.Checked = True
+                        End If
+                        If .Item("isNoStock") = 0 Then
+                            chkNoQty.Checked = False
+                        Else
+                            chkNoQty.Checked = True
+                        End If
                     End If
                     If .Item("isNoTax") = 0 Then
                         chkNoTax.Checked = False

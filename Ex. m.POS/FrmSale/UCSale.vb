@@ -36,6 +36,8 @@ Public Class UCSale
     Dim gExp As Integer = 0
     Dim StkQty As Integer = 0
     Dim isCong As Integer = 0
+    Dim isNoStock As Integer = 0
+    Dim isNoTax As Integer = 0
 
     Public Shared Sale_SubTotal_ As Double = 0
     Public Shared Sale_NetTotal_ As Double = 0
@@ -318,8 +320,11 @@ Public Class UCSale
                  New DataColumn("SrvisTitle", GetType(Integer)),
                  New DataColumn("SrvStaff", GetType(String)),
                   New DataColumn("LinkRemark", GetType(String)),
-                    New DataColumn("LinkStaff", GetType(String))
+                    New DataColumn("LinkStaff", GetType(String)),
+                     New DataColumn("isNoStock", GetType(Integer)),
+                      New DataColumn("isNoTax", GetType(Integer))
         })
+            'isNoStock,isNoTax
             'LinkStaff
         End If
         'SrvAID, SrvisTitle,SrvStaff
@@ -352,6 +357,8 @@ Public Class UCSale
         gExp = 0
         StkQty = 0
         isCong = 0
+        isNoStock = 0
+        isNoTax = 0
         SDgv.Rows.Clear()
 
         Cbo_SType.SelectedIndex = 0
@@ -804,6 +811,8 @@ Public Class UCSale
             gExp = 0
             StkQty = 0
             isCong = 0
+            isNoStock = 0
+            isNoTax = 0
             Dim dt As DataTable
             If Intr_Condi = False Then
                 'ဒီ Internet မရတဲ့ အခါမှာ TblPurchasePrice,TblStockIMEI မှာ update လုပ်မယ် ကျန်တဲ့အချိန် မလုပ်ဘူး
@@ -816,31 +825,22 @@ Public Class UCSale
                 Dim exp As String = "0 as exp,"
                 If is_ExpiredUsed = True Then
                     exp = "CASE  WHEN EXISTS (SELECT 1  FROM TblPurchasePrice AS i  WHERE i.SName = S.Barcode AND i.Store = S.Store) THEN 1   ELSE 0  END AS exp,"
-                    'exp = "CASE WHEN EXISTS (SELECT 1  FROM TblPurchasePrice AS i  WHERE i.SName = S.Barcode AND i.rKey = S.rKey AND i.Store = S.Store) THEN 1 ELSE 0 END AS exp,"
                 End If
                 Dim ime As String = "0 as imei,"
                 If is_ImeiUsed = True Then
                     ime = "CASE  WHEN EXISTS (SELECT 1  FROM TblStockIMEI AS i  WHERE i.Barcode = S.Barcode AND i.Store = S.Store) THEN 1 ELSE 0  END AS imei,"
-                    'ime = "CASE WHEN EXISTS (SELECT 1 FROM TblStockIMEI AS i WHERE i.Barcode = S.Barcode AND i.rKey = S.rKey AND i.Store = S.Store) THEN 1 ELSE 0 END AS imei,"
                 End If
-                'Dim MyNewQry As String = "SELECT  " & exp & ime & "S.Barcode,S.StockName,S.Catg,S.UName,S.sUName,S.CrStd,S.SPrice1, S.SPrice2, S.SPrice3,S.Su2Price1," &
-                '    " S.Su2Price2, S.Su2Price3,S.Su3Price1, S.Su3Price2, S.Su3Price3,S.Su4Price1, S.Su4Price2, S.Su4Price3,S.FSPrice1, S.FSPrice2,S.FSPrice3,S.FSu2Price1," &
-                '    "S.FSu2Price2, S.FSu2Price3,S.FSu3Price1,S.FSu3Price2,S.FSu3Price3,S.FSu4Price1,S.FSu4Price2,S.FSu4Price3,S.D1,S.D2, S.D3,D.u1Name,D.u2Name," &
-                '    " D.u3Name,D.u4Name,D.u1Qty,D.u2Qty, D.u3Qty,D.u4Qty,S.SubCatg,S.BrdnName,S.Qty,S.isConsign FROM TblStock AS S LEFT JOIN TblSaleUnit AS D ON S.sUName = D.sUName" & strQuery
-
                 Dim n_ As String = "SELECT " & exp & ime & "S.Barcode,S.StockName,S.Catg,S.UName,S.sUName,S.CrStd,S.SPrice1,
 S.SPrice2, S.SPrice3,S.Su2Price1, S.Su2Price2, S.Su2Price3,S.Su3Price1, S.Su3Price2, S.Su3Price3,S.Su4Price1, S.Su4Price2,
 S.Su4Price3,S.FSPrice1, S.FSPrice2, S.FSPrice3,S.FSu2Price1, S.FSu2Price2, 
 S.FSu2Price3,S.FSu3Price1, S.FSu3Price2, S.FSu3Price3,S.FSu4Price1, S.FSu4Price2, S.FSu4Price3,S.D1, S.D2, S.D3, D.u1Name, D.u2Name, 
-D.u3Name, D.u4Name,D.u1Qty, D.u2Qty, D.u3Qty, D.u4Qty,S.SubCatg,S.BrdnName,S.Qty,S.isConsign FROM TblStock AS S
+D.u3Name, D.u4Name,D.u1Qty, D.u2Qty, D.u3Qty, D.u4Qty,S.SubCatg,S.BrdnName,S.Qty,S.isConsign,S.isNoStock,S.isNoTax FROM TblStock AS S
 LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(n_, con_off)
                 da.Fill(ds, "A")
                 dt = ds.Tables("A")
             Else
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/BarCode_KeyDown/" & DbName & "/" & txtBarCode.Text & "/" & LoginStore & "/" & is_ExpiredUsed & "/" & is_ImeiUsed & "/" & RegKey)
-
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
                 jsonObject("BCode") = txtBarCode.Text
@@ -865,6 +865,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                     gExp = .Item("exp")
                     StkQty = .Item("Qty")
                     isCong = .Item("isConsign")
+                    isNoStock = .Item("isNoStock")
+                    isNoTax = .Item("isNoTax")
+
                     txtBcodeEnt.Text = .Item("Barcode").ToString
                     txtStName.Text = .Item("StockName").ToString
                     sl_SubCatg = .Item("SubCatg").ToString
@@ -1625,7 +1628,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
 
             Dim fruitGroups = dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
             For Each grp In fruitGroups
-                If grp.First().Field(Of String)("BCode").ToString <> "" Then
+                If grp.First().Field(Of String)("BCode").ToString <> "" Then ' And grp.First().Field(Of String)("isNoStock") = 0 Then
                     dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
                     Dim map As New Dictionary(Of String, String)()
                     map("BCode") = grp.First().Field(Of String)("BCode").ToString
@@ -1673,14 +1676,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             CTown = g(3)
             CDivision = g(4)
         End If
-
-        'Dim TotalAmt As Double = ChangeNumber(tx_Total.Text)
-        'Dim InAmt As Double = TotalAmt
-        'Dim Cash_Show As String = Tpc(Sale_NetTotal_)
-        'If Cash <> "" Then
-        '    Cash_Show = Cash
-        'End If
-        'Dim Srv_Amt As Double = 0
 
         Dim Lbl_P() As String
         ReDim Lbl_P(9)
@@ -1763,7 +1758,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 Dim jsonObjectnew As New JObject()
                 Dim fruitGroups = dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
                 For Each grp In fruitGroups
-                    If grp.First().Field(Of String)("BCode").ToString <> "" Then
+                    If grp.First().Field(Of String)("BCode").ToString <> "" Then ' And grp.First().Field(Of String)("isNoStock") = 0 Then
                         dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
                         Dim map As New Dictionary(Of String, String)()
                         map("BCode") = grp.First().Field(Of String)("BCode").ToString
@@ -1844,6 +1839,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             ' SrvAID, SrvisTitle
             map("SrvAID") = row("SrvAID").ToString()
             map("SrvisTitle") = row("SrvisTitle").ToString()
+            map("isNoStock") = row("isNoStock").ToString()
+            map("isNoTax") = row("isNoTax").ToString()
+
             orderList.Add(map)
         Next
         jsonObject("address1") = JArray.FromObject(orderList)
@@ -1891,16 +1889,11 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 dt.Columns.Add("Qty", GetType(Double))
                 dt.Columns.Add("Store", GetType(String))
                 dt.Columns.Add("rKey", GetType(String))
-                'Dim fruitGroups = dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
-                'For Each grp In fruitGroups
-                '    If grp.First().Field(Of String)("BCode").ToString <> "" Then
-                '        dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
-                '    End If
-                'Next
+
                 Dim fruitGroups = dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
                 Dim orderList As New List(Of Dictionary(Of String, String))()
                 For Each grp In fruitGroups
-                    If grp.First().Field(Of String)("BCode").ToString() <> "" Then
+                    If grp.First().Field(Of String)("BCode").ToString() <> "" Then ' And grp.First().Field(Of String)("isNoStock") = 0 Then
                         Dim map As New Dictionary(Of String, String)()
                         map("BCode") = grp.First().Field(Of String)("BCode").ToString()
                         map("pQty") = Math.Round(grp.Sum(Function(r) r.Field(Of Double)("pQty")), 5).ToString()
@@ -1911,7 +1904,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 Next
                 If orderList.Count > 0 Then
                     Dim Str As String = ""
-                    'If dt.Rows.Count > 0 Then Str = CheckSaledInQty(dt) ' GetID_to_String("SELECT  dbo.chk_sale_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "', '|') AS Result")
                     Dim jsonObject As New JObject()
                     jsonObject("address") = JArray.FromObject(orderList)
                     Dim jsonToSend As String = jsonObject.ToString()
@@ -1977,10 +1969,8 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         jsonObjectnew("Std") = Std
         jsonObjectnew("Std_Currency") = Std_Currency.ToString
         jsonObjectnew("Currency_Rate") = Currency_Rate.ToString
-
         jsonObjectnew("isFIFOUsed") = isFIFOUsed.ToString
         jsonObjectnew("isLifoUsed") = isLifoUsed.ToString
-
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/UsgDmg", jsonToSendnew)
@@ -2010,7 +2000,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 Dim fruitGroups = dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
                 Dim orderList As New List(Of Dictionary(Of String, String))()
                 For Each grp In fruitGroups
-                    If grp.First().Field(Of String)("BCode").ToString() <> "" Then
+                    If grp.First().Field(Of String)("BCode").ToString() <> "" Then ' And grp.First().Field(Of String)("isNoStock") = 0 Then
                         Dim map As New Dictionary(Of String, String)()
                         map("BCode") = grp.First().Field(Of String)("BCode").ToString()
                         map("pQty") = Math.Round(grp.Sum(Function(r) r.Field(Of Double)("pQty")), 5).ToString()
@@ -2019,9 +2009,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                         orderList.Add(map)
                     End If
                 Next
+
                 If orderList.Count > 0 Then
                     Dim Str As String = ""
-                    'If dt.Rows.Count > 0 Then Str = CheckSaledInQty(dt) ' GetID_to_String("SELECT  dbo.chk_sale_qty(N'" & BStr & "', '" & QStr & "', N'" & SStr & "','" & RegKey & "', '|') AS Result")
                     Dim jsonObject As New JObject()
                     jsonObject("address") = JArray.FromObject(orderList)
                     Dim jsonToSend As String = jsonObject.ToString()
@@ -2046,7 +2036,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
 
         Dim M_ As String = ""
         Dim Noti_ As String = ""
-
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         For Each row As DataRow In dt_Src.Rows
             Dim map As New Dictionary(Of String, String)()
@@ -2138,7 +2127,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                                             .Item("pQty"), .Item("sQty"), .Item("oPrice"), .Item("SaveSuName").ToString, .Item("SaveSuQtyFList").ToString,
                                             .Item("SaveSuQty").ToString, .Item("ExpDate").ToString, .Item("ChkCgPrice"), .Item("SubCatg"), .Item("BrdnName"),
                                             .Item("isConsign"), .Item("TaxRate"), .Item("isFOC"), .Item("LinkItem"), .Item("LinkQty"),
-                                            .Item("SrvAID"), .Item("SrvisTitle"), .Item("SrvStaff"), .Item("LinkRemark"), .Item("LinkStaff")}) 'SrvStaff
+                                            .Item("SrvAID"), .Item("SrvisTitle"), .Item("SrvStaff"), .Item("LinkRemark"), .Item("LinkStaff"), .Item("isNoStock"), .Item("isNoTax")}) 'SrvStaff
                 End With
             Next
             'TaxRate,isFOC
@@ -2267,6 +2256,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 map("isConsign") = row("isConsign").ToString()
                 map("pQty") = row("pQty").ToString()
                 map("oPrice") = row("oPrice").ToString()
+
                 map("TaxRate") = row("TaxRate").ToString()
                 map("ExpDate") = row("ExpDate").ToString()
                 map("Store") = row("Store").ToString()
@@ -2286,6 +2276,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 map("SrvAID") = row("SrvAID").ToString()
                 map("LinkRemark") = row("LinkRemark").ToString()
                 map("LinkStaff") = row("LinkStaff").ToString()
+                map("isNoStock") = row("isNoStock").ToString()
+                map("isNoTax") = row("isNoTax").ToString()
+
                 If row("Services").ToString = "1" And row("SrvAID").ToString = "0" Then
                     Dim Std As String = GetID_to_String_off("SELECT SName FROM TblServices  WHERE UPPER(SName )= UPPER('" &
                                                       row("StockName").ToString & "') LIMIT 1")
@@ -2536,6 +2529,8 @@ AA:         Dim qy As String = " AID > '0'"
         gExp = 0
         StkQty = 0
         isCong = 0
+        isNoStock = 0
+        isNoTax = 0
         txtQty.Text = "0"
         txtGTotal.Text = "0"
         txtItDiscount.Text = "0"
@@ -2821,11 +2816,6 @@ AA:         Dim qy As String = " AID > '0'"
     Private Sub Edit_()
         MenuStrip1.Hide()
         Try
-            '',SrvAID,SrvisTitle
-            'If SDgv.CurrentRow.Cells(1).Value.ToString = "" Then
-            '    MsgBox("ဝန်‌ဆောင်မှုများကိုပြင်မရပါ။")
-            '    Exit Sub
-            'End If
             If SDgv.CurrentRow.Cells(1).Value.ToString = "" Then
                 Dim id As Integer = ChangeNumber(SDgv.CurrentRow.Cells(12).Value.ToString)
                 Dim isTitle As Integer = ChangeNumber(SDgv.CurrentRow.Cells(13).Value.ToString)
@@ -2838,9 +2828,6 @@ AA:         Dim qy As String = " AID > '0'"
                 End If
                 'Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")
             End If
-            '.Cells(12).Value = dt_Src.Rows(j).Item("SrvAID")
-            '.Cells(13).Value = dt_Src.Rows(j).Item("SrvisTitle")
-
             Dim SuP_Name As String = ""
             Dim rows As DataRow() = dt_Src.Select(" BCode = '" & SDgv.CurrentRow.Cells(1).Value.ToString & "'") '& "' and Station = '" & LoginStore 
             If rows.Count > 0 Then
@@ -2890,7 +2877,6 @@ AA:         Dim qy As String = " AID > '0'"
                     .cboSuPrice.Items.Clear()
                     .cboSuPrice.Items.Add(SuP_Name)
                     .cboSuPrice.SelectedIndex = 0
-                    '.cboSuPrice.Text = SuP_Name
                     .cboSuPrice.Enabled = False
                     .cboExpDate.Enabled = False
                     .ShowDialog()
@@ -2980,7 +2966,7 @@ AA:         Dim qy As String = " AID > '0'"
                     Sale_Dis_ += (DRate * .Item("sQty"))
                 End If
                 Sale_tQty += .Item("sQty")
-                If is_TaxInclude And get_TaxPer > 0 And .Item("isFOC") = 0 Then
+                If is_TaxInclude And get_TaxPer > 0 And .Item("isFOC") = 0 And .Item("isNoTax") = 0 Then
                     Sale_Tax_ += ((.Item("DpyPrice") * get_TaxPer) / 100) * .Item("sQty")
                 End If
             End With
@@ -3012,10 +2998,8 @@ AA:         Dim qy As String = " AID > '0'"
                     .Cells(9).Value = dt_Src.Rows(j).Item("uFormula")
                     .Cells(10).Value = dt_Src.Rows(j).Item("sQty")
                     .Cells(11).Value = dt_Src.Rows(j).Item("Catg")
-
                     .Cells(12).Value = dt_Src.Rows(j).Item("SrvAID")
                     .Cells(13).Value = dt_Src.Rows(j).Item("SrvisTitle")
-
                 End With
             Next
             GetTota()
@@ -3057,7 +3041,7 @@ AA:         Dim qy As String = " AID > '0'"
                 Dim Dis_ As Double = 0
                 If is_Foc = 0 Then Dis_ = Dis_Rate
                 Dim Tax_ As Double = 0
-                If is_TaxInclude And get_TaxPer > 0 And is_Foc = 0 Then
+                If is_TaxInclude And get_TaxPer > 0 And is_Foc = 0 And isNoTax = 0 Then
                     Tax_ = (dpy_Sprice * get_TaxPer) / 100
                 End If
 
@@ -3081,7 +3065,8 @@ AA:         Dim qy As String = " AID > '0'"
                 gExp = 0
                 StkQty = 0
                 isCong = 0
-
+                isNoStock = 0
+                isNoTax = 0
                 txtBarCode.Text = ""
                 txtStName.Text = ""
                 txtQty.Text = ""
@@ -3108,7 +3093,7 @@ AA:         Dim qy As String = " AID > '0'"
             Exit Sub
         End If
 
-        If is_StockQtyNoSale = False And StCatg <> "Services" Then
+        If is_StockQtyNoSale = False And StCatg <> "Services" And isNoStock = 0 Then
             If StkQty < pQty Then
                 MsgBox("အရေအတွက် မလုံလောက်ပါ - လက်ကျန် (" & StkQty & " " & pUnit & ")")
                 Exit Sub
@@ -3137,9 +3122,7 @@ AA:         Dim qy As String = " AID > '0'"
                 End If
             End If
         End If
-        'dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, StName, dQty, BCode, StCatg, Dis, DpyPrice, sQty * DpyPrice, lblUShow.Text & " ဈေး", uFormula, LoginStore, SType, SrvStd, CStd,
-        '       pUnit, sUnit, pQty, sQty, DpyPrice, SaveSuName, SaveSuQtyFList, SaveSuQty, exp_Imei, ChangeNumber(txtoPrice.Text), sl_SubCatg,
-        '       sl_BrdnName, isCong, Tax_Rate, isFOC, SrvAID, SrvisTitle, SrvStaff})
+
         Dim r As DataRow = dt_Src.NewRow()
         r("No") = dt_Src.Rows.Count + 1
         r("StockName") = StName
@@ -3168,6 +3151,7 @@ AA:         Dim qy As String = " AID > '0'"
         r("SubCatg") = sl_SubCatg
         r("BrdnName") = sl_BrdnName
         r("isConsign") = isCong
+        If isNoTax = 1 Then Tax_Rate = 0
         r("TaxRate") = Tax_Rate
         r("isFOC") = isFOC
         r("LinkItem") = ""
@@ -3177,6 +3161,8 @@ AA:         Dim qy As String = " AID > '0'"
         r("SrvAID") = If(String.IsNullOrEmpty(SrvAID), 0, CInt(SrvAID))
         r("SrvisTitle") = If(String.IsNullOrEmpty(SrvisTitle), 0, CInt(SrvisTitle))
         r("SrvStaff") = SrvStaff
+        r("isNoStock") = isNoStock
+        r("isNoTax") = isNoTax
         dt_Src.Rows.Add(r)
 
         AddingToDgv()

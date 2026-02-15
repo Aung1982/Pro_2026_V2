@@ -290,22 +290,9 @@ Public Class FrmSaleCustomer
             lblTax.Text = "Tax (" & Tp(get_TaxPer) & ") %"
             lblTax.Visible = True
             txtTax.Visible = True
-            'If is_SaleDueDate Then
-            '    PnlDueDate.Visible = True
-            'Else
-            '    PnlDueDate.Visible = False
-            'End If
         Else
             lblTax.Visible = False
             txtTax.Visible = False
-
-            'If is_SaleDueDate Then
-            '    Me.Height = 503
-            '    PnlDueDate.Visible = True
-            'Else
-            '    Me.Height = 457
-            '    PnlDueDate.Visible = False
-            'End If
         End If
 
         txtFOC.Enabled = False
@@ -347,7 +334,6 @@ Public Class FrmSaleCustomer
         End Select
     End Sub
     Private Sub DisKeyDown()
-        'Dim SubTotal_ As Double = ChangeNumber(txtSubTotal.Text)
         Dim Discount_ As Double = ChangeNumber(txtDiscount.Text)
         isDiscountKDownAmt = Discount_
         Dim Total As Double = (UCSale.Sale_SubTotal_ + UCSale.Sale_Tax_) - (Discount_)

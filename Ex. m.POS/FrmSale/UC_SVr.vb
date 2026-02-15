@@ -18,7 +18,6 @@ Public Class UC_SVr
     Dim ChPrice_VNo_StName As String
     Dim rtnType As String
     'Public Shared AddCtrlStd As Boolean
-
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -148,25 +147,27 @@ Public Class UC_SVr
 
     End Sub
     Private Sub SRtn()
+        Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
+        GetRefund(Vno)
         'MenuStrip1.Hide()
-        If P_s_Refund = 0 Then
-            MsgBox("Not Allowed!")
-            Exit Sub
-        End If
-        Try
-            DgvRefundedItem.Rows.Clear()
-            Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
-            Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
-            Dim RtnQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(11).Value.ToString)
-            If SaleQty > RtnQty Then
-                GetRefund(Vno)
-            Else
-                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
-            End If
+        'If P_s_Refund = 0 Then
+        '    MsgBox("Not Allowed!")
+        '    Exit Sub
+        'End If
+        'Try
+        '    DgvRefundedItem.Rows.Clear()
+        '    Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
+        '    Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
+        '    Dim RtnQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(11).Value.ToString)
+        '    If SaleQty > RtnQty Then
+        '        GetRefund(Vno)
+        '    Else
+        '        MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
+        '    End If
 
-        Catch ex As Exception
+        'Catch ex As Exception
 
-        End Try
+        'End Try
     End Sub
     Private Sub ChangeCashBank()
         MenuStrip1.Hide()
@@ -461,20 +462,30 @@ Public Class UC_SVr
     End Sub
     Private Sub SavedVr()
         MenuStrip1.Hide()
-        Dgv_Refund.Columns(31).Visible = True
-        Dgv_Refund.Columns(32).Visible = True
+        If P_s_Refund = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+        Try
+            DgvRefundedItem.Rows.Clear()
+            Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
+            Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Dim RtnQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(11).Value.ToString)
+            If SaleQty > RtnQty Then
+                Dgv_Refund.Columns(31).Visible = True
+                Dgv_Refund.Columns(32).Visible = True
 
-        btnSave.Visible = True
-        lblRtnAmt.Visible = True
-        lblRtn.Visible = True
-        'Try
-        '    With FrmSetRntRmk
-        '        .ShowDialog()
-        '        Edit_Purchaseing(False, .txtRmk.Text)
-        '    End With
-        'Catch ex As Exception
+                btnSave.Visible = True
+                lblRtnAmt.Visible = True
+                lblRtn.Visible = True
+            Else
+                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
+            End If
 
-        'End Try
+        Catch ex As Exception
+
+        End Try
+
     End Sub
     Private Sub DeleteWholeVr() 'Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Try
@@ -1154,7 +1165,6 @@ Public Class UC_SVr
                     End If
                     'End If
                 End If
-
                 'ဒီနေရာမှစ၍ API ရေးရန်
 
                 Dim orderListnew As New List(Of Dictionary(Of String, String))()

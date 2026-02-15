@@ -3,21 +3,12 @@ Imports Newtonsoft.Json.Linq
 
 Public Class FrmConversionItem
     Dim UC_Sale As UCSale = New UCSale
-    'Private Sub LoadStore()
-    '    Dim ds As New DataSet
-    '    ds = New DataSet()
-    '    Dim da As SQLiteDataAdapter
-    '    da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-    '    da.Fill(ds, "A")
-    '    cboStore.DataSource = ds.Tables("A")
-    '    cboStore.DisplayMember = "Store"
-    'End Sub
     Private Sub LoadUnit()
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
-            da.Fill(ds, "A")
+        da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UName") = ""
         ds.Tables("A").Rows.InsertAt(R, 0)
@@ -165,7 +156,7 @@ Public Class FrmConversionItem
         Next
         jsonObject("address") = JArray.FromObject(orderList)
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveItem", jsonToSend)
+        Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveItemConversation", jsonToSend)
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
                 Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where Barcode = '" & cboBarcode.Text &

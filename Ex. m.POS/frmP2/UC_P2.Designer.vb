@@ -614,9 +614,9 @@ Partial Class UC_P2
         Me.pnlStockHints.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.pnlStockHints.Controls.Add(Me.DataGridView1)
-        Me.pnlStockHints.Location = New System.Drawing.Point(331, 76)
+        Me.pnlStockHints.Location = New System.Drawing.Point(83, 76)
         Me.pnlStockHints.Name = "pnlStockHints"
-        Me.pnlStockHints.Size = New System.Drawing.Size(38, 449)
+        Me.pnlStockHints.Size = New System.Drawing.Size(286, 317)
         Me.pnlStockHints.TabIndex = 3555
         '
         'DataGridView1
@@ -653,7 +653,7 @@ Partial Class UC_P2
         Me.DataGridView1.RowHeadersVisible = False
         Me.DataGridView1.RowHeadersWidth = 51
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(38, 449)
+        Me.DataGridView1.Size = New System.Drawing.Size(286, 317)
         Me.DataGridView1.TabIndex = 4
         '
         'DataGridViewTextBoxColumn13
@@ -1017,8 +1017,9 @@ Partial Class UC_P2
         Me.txtSaleUName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSaleUName.Location = New System.Drawing.Point(3, 148)
         Me.txtSaleUName.Name = "txtSaleUName"
-        Me.txtSaleUName.Size = New System.Drawing.Size(161, 33)
+        Me.txtSaleUName.Size = New System.Drawing.Size(18, 33)
         Me.txtSaleUName.TabIndex = 3543
+        Me.txtSaleUName.Visible = False
         '
         'lblPU4
         '

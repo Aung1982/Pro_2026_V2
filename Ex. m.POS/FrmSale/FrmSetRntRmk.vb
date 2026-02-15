@@ -1,5 +1,5 @@
 ﻿Public Class FrmSetRntRmk
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Me.Close()
     End Sub
 
@@ -15,13 +15,10 @@
     End Sub
 
     Private Sub FrmSetRntRmk_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
-        txtRmk.Text = txtRmk.Text.Trim
-        txtRmk.Text = txtRmk.Text.Replace(vbCrLf, " ")
-        txtRmk.Text = txtRmk.Text.Replace("'", "")
-        txtRmk.Text = txtRmk.Text.Replace("""", "")
+        txtRmk.Text = UnUsedRemove(txtRmk.Text)
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
 End Class

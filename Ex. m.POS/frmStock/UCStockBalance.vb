@@ -66,7 +66,7 @@ Public Class UCStockBalance
         cboBlcStore.SelectedIndex = 0
 
         DesignDGV(DataGridView1)
-        DesignDGV(DgvDetails)
+        DesignDGV_Bw(DgvDetails)
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -173,7 +173,6 @@ Public Class UCStockBalance
             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
-
         Dgv_1.DataSource = Nothing
         Try
             With Dgv_1
@@ -189,13 +188,11 @@ Public Class UCStockBalance
                     .Columns(6).DataPropertyName = "OutTotal"
                     .Columns(7).DataPropertyName = "Closing"
                     .Columns(8).DataPropertyName = "AID"
-
                     .Columns(9).DataPropertyName = "Pur"
                     .Columns(10).DataPropertyName = "ConvIn"
                     .Columns(11).DataPropertyName = "TranIn"
                     .Columns(12).DataPropertyName = "Refund"
                     .Columns(13).DataPropertyName = "AdjIn"
-
                     .Columns(14).DataPropertyName = "Sale"
                     .Columns(15).DataPropertyName = "TranOut" ' TrnOut
                     .Columns(16).DataPropertyName = "Dmg" ' Damage
@@ -204,10 +201,10 @@ Public Class UCStockBalance
                     .Columns(19).DataPropertyName = "Rtn"
                     .Columns(20).DataPropertyName = "Ord"
                     .Columns(21).DataPropertyName = "AdjOut"
-
                     .Columns(22).DataPropertyName = "UName"
                     .Columns(23).DataPropertyName = "Qty"
                     .Columns(24).DataPropertyName = "Catg"
+                    '.Columns(25).DataPropertyName = "isNoStock"
                     .DataSource = dt
                 End If
             End With

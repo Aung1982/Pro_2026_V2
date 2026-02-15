@@ -145,7 +145,7 @@ Public Class FrmBankLoneForPaid
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
             jsonObject("LoginCashAccount") = LoginCashAccount
-            jsonObject("type") = "OthInBnk"
+            jsonObject("type") = "SOutBankAmt"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
@@ -248,13 +248,13 @@ Public Class FrmBankLoneForPaid
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("LoginDate") = LoginDate
-        jsonObjectnew("Type") = "OthInBnk"
+        jsonObjectnew("Type") = "SOutBankAmt"
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Bank_Lone_Paid", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Dim t As String = "OthInBnk"
+                Dim t As String = "SOutBankAmt"
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -275,7 +275,7 @@ Public Class FrmBankLoneForPaid
     End Sub
 
     Private Sub LoadAbt()
-        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & "OthInBnk" & "'")
+        Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & "SOutBankAmt" & "'")
         Dim New_Dt As DataTable
         If rows.Length > 0 Then
             New_Dt = rows.CopyToDataTable()

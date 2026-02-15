@@ -396,6 +396,12 @@
     <Compile Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncome.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncomeOpening.Designer.vb">
+      <DependentUpon>FrmPrePaidIncomeOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncomeOpening.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.Designer.vb">
       <DependentUpon>FrmStaffIn.vb</DependentUpon>
     </Compile>
@@ -1527,6 +1533,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncome.resx">
       <DependentUpon>FrmPrePaidIncome.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmPrePaidIncomeOpening.resx">
+      <DependentUpon>FrmPrePaidIncomeOpening.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\NewAdding\FrmStaffIn.resx">
       <DependentUpon>FrmStaffIn.vb</DependentUpon>

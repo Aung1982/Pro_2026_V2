@@ -45,7 +45,6 @@ Partial Class FrmConversionItem
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtStName = New System.Windows.Forms.TextBox()
-        Me.txtQty = New System.Windows.Forms.TextBox()
         Me.cboUnit = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
@@ -62,6 +61,7 @@ Partial Class FrmConversionItem
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.txtQty = New System.Windows.Forms.TextBox()
         CType(Me.DGVStock, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
@@ -221,17 +221,6 @@ Partial Class FrmConversionItem
         Me.txtStName.Name = "txtStName"
         Me.txtStName.Size = New System.Drawing.Size(132, 33)
         Me.txtStName.TabIndex = 2
-        '
-        'txtQty
-        '
-        Me.txtQty.BackColor = System.Drawing.Color.White
-        Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtQty.ForeColor = System.Drawing.Color.Black
-        Me.txtQty.Location = New System.Drawing.Point(360, 154)
-        Me.txtQty.Name = "txtQty"
-        Me.txtQty.Size = New System.Drawing.Size(32, 33)
-        Me.txtQty.TabIndex = 4
         '
         'cboUnit
         '
@@ -439,6 +428,17 @@ Partial Class FrmConversionItem
         Me.Button4.Text = "OK"
         Me.Button4.UseVisualStyleBackColor = False
         '
+        'txtQty
+        '
+        Me.txtQty.BackColor = System.Drawing.Color.White
+        Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtQty.ForeColor = System.Drawing.Color.Black
+        Me.txtQty.Location = New System.Drawing.Point(360, 154)
+        Me.txtQty.Name = "txtQty"
+        Me.txtQty.Size = New System.Drawing.Size(32, 33)
+        Me.txtQty.TabIndex = 4
+        '
         'FrmConversionItem
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -483,7 +483,6 @@ Partial Class FrmConversionItem
     Friend WithEvents DGVStock As DataGridView
     Friend WithEvents Label1 As Label
     Friend WithEvents txtStName As TextBox
-    Friend WithEvents txtQty As TextBox
     Friend WithEvents cboUnit As ComboBox
     Friend WithEvents Label3 As Label
     Friend WithEvents Label4 As Label
@@ -512,4 +511,5 @@ Partial Class FrmConversionItem
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
     Friend WithEvents Button4 As Button
+    Friend WithEvents txtQty As TextBox
 End Class

@@ -99,7 +99,7 @@ Public Class UC_PDraft
         lblAmount.Text = ""
         Label2.Text = ""
         lblName.Text = ""
-
+        Label6.Text = ""
         If Currency_Rate > 0 Then
             If Std_Currency = "" Then
                 Dgv_Draft.Columns(8).Visible = False
@@ -267,6 +267,7 @@ Public Class UC_PDraft
 
         lblAmount.Text = "0"
         lblName.Text = ""
+        Label6.Text = ""
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -337,6 +338,7 @@ Public Class UC_PDraft
                 Next
                 Dgv_All.Columns(1).Visible = False
                 Dgv_All.Columns(2).Width = 280
+                Label6.Text = "ကျသင့်ငွေ"
                 lblAmount.Text = Tp(total)
                 lblName.Text = dt.Rows(0).Item("SName").ToString
 
