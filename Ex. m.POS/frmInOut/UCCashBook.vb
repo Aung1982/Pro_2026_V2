@@ -30,6 +30,7 @@ Public Class UCCashBook
         MstPlus.Hide()
         MstMinus.Hide()
         MstLedger.Hide()
+        MstOpening.Hide()
         If P_Acc_CB = 0 Then
             MsgBox("Not Allowed!")
             Button15.Enabled = False
@@ -282,7 +283,7 @@ Public Class UCCashBook
                 End If
             Next
             '#########################
-            Dim rw_l As Integer = 0
+            Dim rw_l As Integer = 1
             Dim Dr_r() As DataRow
             Dr_r = dt.Select("IOs = 1")
             For i As Integer = 0 To Dr_r.Length - 1
@@ -295,15 +296,21 @@ Public Class UCCashBook
                         DgvCB.Rows(rw_l).Cells(3).Value = ""
                         'rw += 1
                     End If
-
-                    DgvCB.Rows(rw_l).Cells(4).Value = Dr_r(i).Item("Description")
-                    DgvCB.Rows(rw_l).Cells(5).Value = Tp(Dr_r(i).Item("Amt")).ToString
-                    DgvCB.Rows(rw_l).Cells(6).Value = Tp(Dr_r(i).Item("Amt_b")).ToString
-                    DgvCB.Rows(rw_l).Cells(7).Value = Tp(Dr_r(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
                     If Dr_r(i).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
-                        DgvCB.Rows(rw_l).Cells(4).Style.ForeColor = Sl_Clr
-                        DgvCB.Rows(rw_l).Cells(5).Style.ForeColor = Sl_Clr
-                        DgvCB.Rows(rw_l).Cells(6).Style.ForeColor = Sl_Clr
+                        Dim closing_ As Integer = DgvCB.Rows.Count - 1
+                        DgvCB.Rows(closing_).Cells(4).Value = Dr_r(i).Item("Description")
+                        DgvCB.Rows(closing_).Cells(5).Value = Tp(Dr_r(i).Item("Amt")).ToString
+                        DgvCB.Rows(closing_).Cells(6).Value = Tp(Dr_r(i).Item("Amt_b")).ToString
+                        DgvCB.Rows(closing_).Cells(7).Value = Tp(Dr_r(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
+
+                        DgvCB.Rows(closing_).Cells(4).Style.ForeColor = Sl_Clr
+                        DgvCB.Rows(closing_).Cells(5).Style.ForeColor = Sl_Clr
+                        DgvCB.Rows(closing_).Cells(6).Style.ForeColor = Sl_Clr
+                    Else
+                        DgvCB.Rows(rw_l).Cells(4).Value = Dr_r(i).Item("Description")
+                        DgvCB.Rows(rw_l).Cells(5).Value = Tp(Dr_r(i).Item("Amt")).ToString
+                        DgvCB.Rows(rw_l).Cells(6).Value = Tp(Dr_r(i).Item("Amt_b")).ToString
+                        DgvCB.Rows(rw_l).Cells(7).Value = Tp(Dr_r(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
                     End If
                     OutAmt += Dr_r(i).Item("Amt")
                     OutAmt_b += Dr_r(i).Item("Amt_b")
@@ -311,16 +318,18 @@ Public Class UCCashBook
                 End If
             Next
             DgvCB.Rows.Add()
-            DgvCB.Rows(rw_l).Cells(0).Value = "စုစုပေါင်း"
-            DgvCB.Rows(rw_l).Cells(1).Value = Tp(InAmt)
-            DgvCB.Rows(rw_l).Cells(2).Value = Tp(InAmt_b)
-            DgvCB.Rows(rw_l).Cells(3).Value = Tp(InAmt + InAmt_b)
+            Dim ls_rw As Integer = DgvCB.Rows.Count - 1
 
-            DgvCB.Rows(rw_l).Cells(4).Value = "စုစုပေါင်း"
-            DgvCB.Rows(rw_l).Cells(5).Value = Tp(OutAmt)
-            DgvCB.Rows(rw_l).Cells(6).Value = Tp(OutAmt_b)
-            DgvCB.Rows(rw_l).Cells(7).Value = Tp(OutAmt + OutAmt_b)
-            DgvCB.Rows(rw_l).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
+            DgvCB.Rows(ls_rw).Cells(0).Value = "စုစုပေါင်း"
+            DgvCB.Rows(ls_rw).Cells(1).Value = Tp(InAmt)
+            DgvCB.Rows(ls_rw).Cells(2).Value = Tp(InAmt_b)
+            DgvCB.Rows(ls_rw).Cells(3).Value = Tp(InAmt + InAmt_b)
+
+            DgvCB.Rows(ls_rw).Cells(4).Value = "စုစုပေါင်း"
+            DgvCB.Rows(ls_rw).Cells(5).Value = Tp(OutAmt)
+            DgvCB.Rows(ls_rw).Cells(6).Value = Tp(OutAmt_b)
+            DgvCB.Rows(ls_rw).Cells(7).Value = Tp(OutAmt + OutAmt_b)
+            DgvCB.Rows(ls_rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
         End If
     End Sub
     Private Sub Prv_rcd_Search()
@@ -713,11 +722,37 @@ Public Class UCCashBook
         FrmPayYanShiPaid.ShowDialog()
     End Sub
 
-    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem26.Click
+    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub OtherPrePaidOpeningItem_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub ToolStripMenuItem32_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub CloseToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CloseToolStripMenuItem1.Click
+        MstOpening.Hide()
+    End Sub
+
+    Private Sub ToolStripMenuItem35_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem35.Click
+        FrmPrePaidIncomeOpening.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem36_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem36.Click
+        FrmKyoTinPayPrePaidExpnsOpening.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem37_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem37.Click
         FrmFixedOpening.ShowDialog()
     End Sub
 
-    Private Sub OtherPrePaidOpeningItem_Click(sender As Object, e As EventArgs) Handles OtherPrePaidOpeningItem.Click
-
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        MstOpening.Left = (Me.ClientSize.Width - MstOpening.Width) \ 2
+        MstOpening.Top = (Me.ClientSize.Height - MstOpening.Height) \ 2
+        MstOpening.Show()
     End Sub
 End Class

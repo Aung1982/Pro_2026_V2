@@ -3,8 +3,8 @@ Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmServicesSetting
-    Public Shared DGVCBName As DataGridView
-    Public Shared DGVCAName As DataGridView
+    'Public Shared DGVCBName As DataGridView
+    'Public Shared DGVCAName As DataGridView
     Public isActionService As Boolean
     Public Shared Srv_AID As Integer
 
@@ -34,7 +34,7 @@ Public Class FrmServicesSetting
         DesignDGV(DGV_SrvName)
         DesignDGV(DGV_SubSrvName)
 
-        DGVCAName = Me.DGV_SrvName
+        'DGVCAName = Me.DGV_SrvName
         LoadIni()
     End Sub
     Private Sub LoadUnit()
@@ -139,7 +139,7 @@ Public Class FrmServicesSetting
         Try
             Dim dt As New DataTable
             dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNew/" & DbName & "/" & RegKey)
-            With DGVCAName
+            With DGV_SrvName
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
@@ -198,7 +198,7 @@ Public Class FrmServicesSetting
                 .txtOName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
                 .txtName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
                 .cboUnit.Text = DGV_SrvName.CurrentRow.Cells(2).Value.ToString
-                .txtPrice.Text = DGV_SrvName.CurrentRow.Cells(4).Value
+                '.txtPrice.Text = DGV_SrvName.CurrentRow.Cells(4).Value
                 .AID.Text = DGV_SrvName.CurrentRow.Cells(3).Value
                 .ShowDialog()
             End With

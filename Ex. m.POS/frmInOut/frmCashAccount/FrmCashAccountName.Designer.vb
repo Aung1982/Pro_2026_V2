@@ -114,7 +114,7 @@ Partial Class FrmCashAccountName
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(266, 114)
+        Me.ClientSize = New System.Drawing.Size(559, 340)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.lblStore)
         Me.Controls.Add(Me.cboStore)
@@ -129,9 +129,10 @@ Partial Class FrmCashAccountName
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmCashAccountName"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Cash Account Name"
+        Me.Text = "Create Account"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

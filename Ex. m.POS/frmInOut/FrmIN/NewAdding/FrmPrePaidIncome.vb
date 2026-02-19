@@ -60,6 +60,7 @@ Public Class FrmPrePaidIncome
         OName = ""
         OAID = 0
         LoadAmount()
+        LoadAbt()
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
@@ -228,6 +229,7 @@ Public Class FrmPrePaidIncome
                     R("Abt") = abt
                     R("Type") = "PrePaidIncome"
                     ExpenseTitle_Table.Rows.InsertAt(R, 0)
+                    LoadAbt()
                 End If
                 txtClrs()
                 loadToday()

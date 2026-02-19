@@ -51,7 +51,7 @@ Public Class FrmAddAccount
                 txtOName.Text = ""
                 AID.Text = ""
                 OldAccount = ""
-                UCCashAccount.U.LoadCashBank(CA_AID)
+                UCCashAccount.U.LoadCashBank("Main Account")
                 Me.Close()
             End If
             MsgBox(responseDictnew("message").ToString)

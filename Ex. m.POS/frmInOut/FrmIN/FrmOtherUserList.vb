@@ -93,6 +93,12 @@ Public Class FrmOtherUserList
 
                 FrmBankLoneForPaid.OName = txtSCName.Text
                 FrmBankLoneForPaid.OAID = cAID
+
+                FrmPrePaidIncomeOpening.OName = txtSCName.Text
+                FrmPrePaidIncomeOpening.OAID = cAID
+
+                FrmKyoTinPayPrePaidExpnsOpening.OName = txtSCName.Text
+                FrmKyoTinPayPrePaidExpnsOpening.OAID = cAID
                 Me.Close()
             End If
 
@@ -149,6 +155,12 @@ Public Class FrmOtherUserList
 
                         FrmBankLoneForPaid.OName = txtSCName.Text
                         FrmBankLoneForPaid.OAID = cAID
+
+                        FrmPrePaidIncomeOpening.OName = txtSCName.Text
+                        FrmPrePaidIncomeOpening.OAID = cAID
+
+                        FrmKyoTinPayPrePaidExpnsOpening.OName = txtSCName.Text
+                        FrmKyoTinPayPrePaidExpnsOpening.OAID = cAID
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -210,6 +222,12 @@ Public Class FrmOtherUserList
 
                     FrmBankLoneForPaid.OName = txtSCName.Text
                     FrmBankLoneForPaid.OAID = cAID
+
+                    FrmPrePaidIncomeOpening.OName = txtSCName.Text
+                    FrmPrePaidIncomeOpening.OAID = cAID
+
+                    FrmKyoTinPayPrePaidExpnsOpening.OName = txtSCName.Text
+                    FrmKyoTinPayPrePaidExpnsOpening.OAID = cAID
                     Me.Close()
                 End If
         End Select

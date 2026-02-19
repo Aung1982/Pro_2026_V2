@@ -330,30 +330,6 @@
     <Compile Include="frmChat\FrmShopName.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.Designer.vb">
-      <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningDelivery.Designer.vb">
-      <DependentUpon>FrmOpeningDelivery.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningDelivery.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningOther.Designer.vb">
-      <DependentUpon>FrmOpeningOther.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningOther.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.Designer.vb">
-      <DependentUpon>FrmOpeningSupplier.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmInOut\FrmIN\frmUsingPlus\FrmCapitalIn.Designer.vb">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </Compile>
@@ -418,6 +394,24 @@
       <DependentUpon>FrmPayYanShiPaid.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\frmJournal\FrmPayYanShiPaid.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmCreditDebit\FrmOpeningProfile.Designer.vb">
+      <DependentUpon>FrmOpeningProfile.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmCreditDebit\FrmOpeningProfile.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmCreditDebit\UCDebitCredit.Designer.vb">
+      <DependentUpon>UCDebitCredit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmCreditDebit\UCDebitCredit.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmKyoTinPayPrePaidExpnsOpening.Designer.vb">
+      <DependentUpon>FrmKyoTinPayPrePaidExpnsOpening.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmOut\frmNewOut\FrmKyoTinPayPrePaidExpnsOpening.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.Designer.vb">
@@ -604,12 +598,6 @@
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\UCCashAccount.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmInOut\UCCreditAll.Designer.vb">
-      <DependentUpon>UCCreditAll.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmInOut\UCCreditAll.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\UCGenrealLedger.Designer.vb">
@@ -1501,18 +1489,6 @@
     <EmbeddedResource Include="frmChat\FrmShopName.resx">
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningCustomer.resx">
-      <DependentUpon>FrmOpeningCustomer.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningDelivery.resx">
-      <DependentUpon>FrmOpeningDelivery.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningOther.resx">
-      <DependentUpon>FrmOpeningOther.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCreditOpening\FrmOpeningSupplier.resx">
-      <DependentUpon>FrmOpeningSupplier.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\frmUsingPlus\FrmCapitalIn.resx">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </EmbeddedResource>
@@ -1545,6 +1521,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\frmJournal\FrmPayYanShiPaid.resx">
       <DependentUpon>FrmPayYanShiPaid.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmCreditDebit\FrmOpeningProfile.resx">
+      <DependentUpon>FrmOpeningProfile.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmCreditDebit\UCDebitCredit.resx">
+      <DependentUpon>UCDebitCredit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmOut\frmNewOut\FrmKyoTinPayPrePaidExpnsOpening.resx">
+      <DependentUpon>FrmKyoTinPayPrePaidExpnsOpening.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmBankLoneForPaid.resx">
       <DependentUpon>FrmBankLoneForPaid.vb</DependentUpon>
@@ -1638,9 +1623,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCCashAccount.resx">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\UCCreditAll.resx">
-      <DependentUpon>UCCreditAll.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCGenrealLedger.resx">
       <DependentUpon>UCGenrealLedger.vb</DependentUpon>
@@ -2247,6 +2229,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\Opening.png" />
+    <None Include="Resources\bg_org_ok.png" />
     <None Include="Resources\purchase_down_33.png" />
     <None Include="Resources\purchase_down.png" />
     <None Include="Resources\Stock_Adjust.png" />

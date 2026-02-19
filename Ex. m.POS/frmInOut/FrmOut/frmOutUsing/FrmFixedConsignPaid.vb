@@ -28,6 +28,7 @@ Public Class FrmFixedConsignPaid
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
         FixCgnAID = 0
+        txtAmount.Enabled = False
         txtCashAccount.Text = LoginCashAccount
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -41,7 +42,7 @@ Public Class FrmFixedConsignPaid
             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
             'Exit Sub
         End If
-
+        txtClrs()
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 

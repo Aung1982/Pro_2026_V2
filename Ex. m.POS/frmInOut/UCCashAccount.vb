@@ -19,22 +19,23 @@ Public Class UCCashAccount
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
         End With
     End Sub
 
@@ -73,10 +74,9 @@ Public Class UCCashAccount
         CA_AID = 0
         txtCA_Name.Text = ""
         'CboType.SelectedText = 1
-
+        pnlUpCA.Visible = True
         pnlCashAccount.Visible = False
         cboDate.SelectedIndex = 0
-        CboType.SelectedIndex = 0
         cboCashAccount.Visible = False
         cboCashBank.Visible = False
         pnlDate.Visible = False
@@ -98,6 +98,12 @@ Public Class UCCashAccount
             Dgv_CA.Columns(5).DefaultCellStyle.Format = "N0"
             Dgv_CA.Columns(6).DefaultCellStyle.Format = "N0"
         End If
+        btnCA.BackColor = Color.FromArgb(255, 102, 0)
+        btnCA.ForeColor = Color.White
+
+        BtnRcd.BackColor = Color.White
+        BtnRcd.ForeColor = Color.FromArgb(91, 91, 91)
+        LoadCashBank("Main Account")
     End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
         If Me.Visible = False AndAlso AddCtrlStd = True Then
@@ -124,31 +130,8 @@ Public Class UCCashAccount
         End If
     End Sub
 
-    Private Sub CboType_TextChanged(sender As Object, e As EventArgs) Handles CboType.TextChanged
-        If CboType.Text = "Cash Account" Then
-            pnlCashAccount.Visible = True
-
-            cboCashAccount.Visible = False
-            cboCashBank.Visible = False
-            pnlDate.Visible = False
-            Button4.Visible = False
-            Dgv_CA.Visible = False
-            LoadCashAcName()
-        Else
-            pnlCashAccount.Visible = False
-            cboCashAccount.Visible = True
-            cboCashBank.Visible = True
-            pnlDate.Visible = True
-            Button4.Visible = True
-            Dgv_CA.Visible = True
-        End If
-        '        Cash Account
-        'ငွေသွင်း/ ငွေထုတ် မှတ်တမ်း
-    End Sub
-
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button4.Click
         FrmCashAccountName.AID.Text = ""
-        'FrmCashAccountName.OldCashAccount = ""
         FrmCashAccountName.cboStore.Enabled = True
         FrmCashAccountName.ShowDialog()
     End Sub
@@ -203,6 +186,11 @@ Public Class UCCashAccount
     Private Sub Dele()
         MenuStrip1.Hide()
         Try
+            Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+            If c_ = "Main Account" Then
+                MsgBox("Main Account ကို ဖျက်မရပါ။")
+                Exit Sub
+            End If
             Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
                 Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
@@ -232,6 +220,11 @@ Public Class UCCashAccount
     Private Sub Edit_()
         MenuStrip1.Hide()
         Try
+            Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+            If c_ = "Main Account" Then
+                MsgBox("Main Account ကို ပြင်မရပါ။")
+                Exit Sub
+            End If
             Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
             If AID_ > 0 Then
                 With FrmCashAccountName
@@ -249,24 +242,24 @@ Public Class UCCashAccount
 
         End Try
     End Sub
-    Private Sub DGV_CAName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_CAName.CellDoubleClick
-        Try
-            Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
-            If AID_ > 0 Then
-                Me.Cursor = Cursors.WaitCursor
-                CA_AID = AID_
-                txtCA_Name.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
-                LoadCashBank(AID_)
-            End If
-            Me.Cursor = Cursors.Arrow
-        Catch ex As Exception
-            CA_AID = 0
-            txtCA_Name.Text = ""
-            Me.Cursor = Cursors.Arrow
-        End Try
+    'Private Sub DGV_CAName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_CAName.CellDoubleClick
+    '    Try
+    '        Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
+    '        If AID_ > 0 Then
+    '            Me.Cursor = Cursors.WaitCursor
+    '            CA_AID = AID_
+    '            txtCA_Name.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+    '            LoadCashBank(AID_)
+    '        End If
+    '        Me.Cursor = Cursors.Arrow
+    '    Catch ex As Exception
+    '        CA_AID = 0
+    '        txtCA_Name.Text = ""
+    '        Me.Cursor = Cursors.Arrow
+    '    End Try
 
-    End Sub
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    'End Sub
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button6.Click
         Dim x_ As Integer = CA_AID ' ChangeNumber(txtCA_AID.Text)
         If x_ > 0 Then
             With FrmAddAccount
@@ -279,22 +272,29 @@ Public Class UCCashAccount
             MsgBox("Select Cash Account!")
         End If
     End Sub
-    Public Sub LoadCashBank(ByVal id As Integer)
+    Public Sub LoadCashBank(ByVal ac As String)
         Dim dt As New DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashBank/" & DbName & "/" & RegKey & "/" & id)
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("ac") = ac
+        'jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/LoadCashBank_ByMainAccount", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashBank_ByMainAccount/" & DbName & "/" & RegKey & "/" & ac)
         With DGVCBName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 .AutoGenerateColumns = False
                 .ColumnCount = 8
-                .Columns(0).DataPropertyName = "Row"
-                .Columns(1).DataPropertyName = "Account"
-                .Columns(2).DataPropertyName = "CB"
-                .Columns(3).DataPropertyName = "isBank"
-                .Columns(4).DataPropertyName = "AID"
-                .Columns(5).DataPropertyName = "CA_AID"
-                .Columns(6).DataPropertyName = "LinkCA"
-                .Columns(7).DataPropertyName = "LinkCA_CB"
+                .Columns(0).DataPropertyName = "Account"
+                .Columns(1).DataPropertyName = "AID"
+                .Columns(2).DataPropertyName = "CA_AID"
                 .DataSource = dt
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
@@ -387,7 +387,7 @@ Public Class UCCashAccount
         End Try
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button7.Click
         'If isAppInRealWorkflow = True Then
         '    MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
         '    Exit Sub
@@ -402,7 +402,6 @@ Public Class UCCashAccount
 
     Private Sub cboCashAccount_TextChanged(sender As Object, e As EventArgs) Handles cboCashAccount.TextChanged
         If cboCashAccount.Text <> "" Then
-            'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginCashAccount") = LoginCashAccount
@@ -419,7 +418,7 @@ Public Class UCCashAccount
             cboCashBank.DisplayMember = "Account"
         End If
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button15.Click
 
         If cboCashAccount.Text = "" Then
             MsgBox("Cash Account ရွေးပါ။")
@@ -543,7 +542,6 @@ Public Class UCCashAccount
         End Try
 
         Me.Cursor = Cursors.Arrow
-        cboDate.SelectedIndex = 0
     End Sub
     Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
         If cboDate.Text = "Custom" Then
@@ -555,5 +553,48 @@ Public Class UCCashAccount
             txtEDate.Visible = False
             cboDate.Visible = True
         End If
+    End Sub
+
+    Private Sub btnCA_Click(sender As Object, e As EventArgs) Handles btnCA.Click
+        btnCA.BackColor = Color.FromArgb(255, 102, 0)
+        btnCA.ForeColor = Color.White
+
+        BtnRcd.BackColor = Color.White
+        BtnRcd.ForeColor = Color.FromArgb(91, 91, 91)
+
+        pnlCashAccount.Visible = True
+
+        cboCashAccount.Visible = False
+        cboCashBank.Visible = False
+        pnlDate.Visible = False
+        Button4.Visible = False
+        Dgv_CA.Visible = False
+        pnlUpCA.Visible = True
+        LoadCashAcName()
+
+    End Sub
+
+    Private Sub BtnRcd_Click(sender As Object, e As EventArgs) Handles BtnRcd.Click
+        btnCA.BackColor = Color.White
+        btnCA.ForeColor = Color.FromArgb(91, 91, 91)
+
+        BtnRcd.BackColor = Color.FromArgb(255, 102, 0)
+        BtnRcd.ForeColor = Color.White
+
+        pnlCashAccount.Visible = False
+        cboCashAccount.Visible = True
+        cboCashBank.Visible = True
+        pnlDate.Visible = True
+        Button4.Visible = True
+        Dgv_CA.Visible = True
+        pnlUpCA.Visible = False
+    End Sub
+
+    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
+        cboDate.SelectedIndex = 0
+    End Sub
+
+    Private Sub lblInfo_Click(sender As Object, e As EventArgs) Handles lblInfo.Click
+
     End Sub
 End Class

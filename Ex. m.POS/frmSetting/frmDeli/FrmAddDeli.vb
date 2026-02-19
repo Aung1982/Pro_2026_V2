@@ -32,6 +32,8 @@ Public Class FrmAddDeli
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("txtTown") = txtTown.Text
             jsonObjectnew("isOpening") = "0"
+            jsonObjectnew("cboDivision") = ""
+            jsonObjectnew("txtRemark") = ""
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Deli_Add", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then

@@ -9,10 +9,9 @@ Public Class UCStockBalance
     Dim U As UCStockBalance
     Private _toolTip As New ToolTip()
     Dim Dgv_1 As DataGridView
-    'Dim Dgv_StkAdj As DataGridView
-    'Dim Action As String
-    'Dim DgvEdit As Boolean
+
     Private AID_, bCode_, StName_, Store_, Catg_, Unit_, Qty_ As String
+    Private isConvertion As Integer
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -23,16 +22,7 @@ Public Class UCStockBalance
         'InitializeComponent()
         'U = Me
     End Sub
-    'Private Sub ToolTpLoad()
-    '    Dim Info1 As String = "ENTER (Search). အရေအတွက်ညှိရန်အတွက် ပြင်သည့် အရေအတွက် တွင် Enter နိပ်ရမည်။"
-    '    _toolTip.Active = True
-    '    _toolTip.AutoPopDelay = 5000
-    '    _toolTip.IsBalloon = True
-    '    _toolTip.InitialDelay = 100
-    '    _toolTip.ToolTipIcon = ToolTipIcon.Info
-    '    _toolTip.SetToolTip(CboSerch, Info1)
 
-    'End Sub
     Public Sub LoadIni()
         cboDate.SelectedIndex = 0
         CtrlAdd()
@@ -42,10 +32,8 @@ Public Class UCStockBalance
         Dgv_1.Visible = True
         cboBlcStore.Text = LoginStore
         BcodeSet()
-        'DgvEdit = False
-        'If x_VrInPoint = True Then
         Dgv_1.Columns(4).DefaultCellStyle.Format = "N2"
-            Dgv_1.Columns(5).DefaultCellStyle.Format = "N2"
+        Dgv_1.Columns(5).DefaultCellStyle.Format = "N2"
             Dgv_1.Columns(6).DefaultCellStyle.Format = "N2"
             Dgv_1.Columns(7).DefaultCellStyle.Format = "N2"
 
@@ -204,7 +192,7 @@ Public Class UCStockBalance
                     .Columns(22).DataPropertyName = "UName"
                     .Columns(23).DataPropertyName = "Qty"
                     .Columns(24).DataPropertyName = "Catg"
-                    '.Columns(25).DataPropertyName = "isNoStock"
+                    .Columns(25).DataPropertyName = "isConversion"
                     .DataSource = dt
                 End If
             End With
@@ -228,6 +216,7 @@ Public Class UCStockBalance
         lblTotalQty.Text = "0"
         lblTotalIn.Text = "0"
         lblTotalOut.Text = "0"
+        isConvertion = 0
     End Sub
     Private Sub DataGridView1_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
         Try
@@ -243,6 +232,7 @@ Public Class UCStockBalance
             lblTotalIn.Text = DataGridView1.CurrentRow.Cells(5).Value.ToString
             lblTotalOut.Text = DataGridView1.CurrentRow.Cells(6).Value.ToString
 
+            isConvertion = ChangeNumber(DataGridView1.CurrentRow.Cells(25).Value.ToString)
             lblStockName.Text = StName_
             DgvDetails.Rows.Clear()
 
@@ -401,34 +391,57 @@ Public Class UCStockBalance
         cboDate.SelectedIndex = 0
     End Sub
 
-    'Private Sub txt_TextChanged(sender As Object, e As EventArgs) ' Handles txtPackSize.TextChanged
-    '    Dim txt As TextBox = sender
-    '    Dim Ss As String = txt.Text
-    '    ' If Ss <> "" Then Edit_Qty(Ss)
-    'End Sub
-    'Private Sub TextBox_PreviewKeyDown(ByVal sender As Object, ByVal e As PreviewKeyDownEventArgs)
-    '    If e.KeyCode = Keys.Enter Or e.KeyCode = Keys.Return Then
-    '        ' txtBarCode.Focus()
-    '        DgvEdit = True
-    '        If Dgv_StkAdj.CurrentRow.Cells(1).Value.ToString <> "" Then
-    '            Dgv_StkAdj.CurrentRow.Cells(8).Value = "to Edit" 'Dgv_StkAdj.CurrentRow.Cells(1).Value
-    '            Dgv_StkAdj.CurrentRow.Cells(8).Style.SelectionForeColor = Color.Green
-    '            Dim currentRowIndex As Integer = Dgv_StkAdj.CurrentCell.RowIndex
-    '            Dim currentColumnIndex As Integer = Dgv_StkAdj.CurrentCell.ColumnIndex
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
 
-    '            If currentRowIndex < Dgv_StkAdj.Rows.Count - 1 Then
-    '                Dgv_StkAdj.CurrentCell = Dgv_StkAdj.Rows(currentRowIndex).Cells(currentColumnIndex)
-    '            End If
+        If AID_ = "" Or bCode_ = "" Or Store_ = "" Or Catg_ = "" Or StName_ = "" Then
+            MsgBox("Select data first")
+        End If
+        Try
+            'Dim isConvert As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(12).Value.ToString)
+            Dim Qty_ As Double = ChangeNumber(Qty_)
+            'If isConvertion = 0 Then
+            If Qty_ > 0.0001 Or Qty_ < 0 Then
+                    MsgBox("ဖျက်မရပါ၊ လက်ကျန်အရေအတွက်ရှိနေပါသည်။")
+                    Exit Sub
+                End If
+                'Else
+                '    MsgBox("လက်ဆောင်ခြင်းကိုဖျက်မရပါ")
+                '    Exit Sub
+                'End If
+                Dim rtn As String = ""
+            Dim jsonObject As New JObject()
+            jsonObject("Rkey") = RegKey
+            jsonObject("bcode") = bCode_
+            jsonObject("store") = Store_
+            jsonObject("user") = RegAcNo
+            jsonObject("isconver") = isConvertion
+            jsonObject("stkname") = StName_
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
+            If api.Success Then
+                rtn = api.val_1
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+            DataClrs()
+            If rtn = "Success" Then
+                MsgBox("Delete Complete!")
+                DataGridView1.Rows.Remove(DataGridView1.CurrentRow)
+            Else
+                MsgBox(rtn)
+            End If
 
-    '        Else
-    '            Dgv_StkAdj.CurrentRow.Cells(6).Value = 0
-    '        End If
-    '    End If
-    'End Sub
+        Catch Ex As Exception
+
+        End Try
+
+    End Sub
+
+
     Public Sub CtrlAdd()
         Dgv_1 = Me.DataGridView1
-
-        'AddHandler Dgv_StkAdj.EditingControlShowing, AddressOf DataGridView1_EditingControlShowing
     End Sub
     Public Sub CtrlRemove()
         'RemoveHandler Dgv_StkAdj.EditingControlShowing, AddressOf DataGridView1_EditingControlShowing
@@ -446,6 +459,11 @@ Public Class UCStockBalance
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+
+        If AID_ = "" Or bCode_ = "" Or Store_ = "" Or Catg_ = "" Or StName_ = "" Then
+            MsgBox("Select data first")
+            Exit Sub
+        End If
         Dim Qty As Double = ChangeNumber(lblTotalQty.Text)
         With FrmAdjustStock
             .txtQty.Text = Qty

@@ -356,6 +356,25 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+
+        If Chk_Db_Off("SELECT Town FROM TblOProfile Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblOProfile ADD Town TEXT DEFAULT '';" +
+              "ALTER TABLE TblOProfile ADD Division TEXT DEFAULT '';" +
+                "ALTER TABLE TblOProfile ADD Remark TEXT DEFAULT '';"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT Division FROM TblDProfile Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblDProfile ADD Division TEXT DEFAULT '';" +
+                "ALTER TABLE TblDProfile ADD Remark TEXT DEFAULT '';"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
         '  TblServicesSub AID, SrvAID, SubName, Price, rKey
         'Catg_1,Catg_2,Catg_3,C1Price,C2Price,C3Price
         '        If Chk_Db_Off("SELECT Catg_1 FROM TblServices Limit 1") = False Then
