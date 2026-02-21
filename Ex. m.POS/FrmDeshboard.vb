@@ -243,10 +243,10 @@ Public Class FrmDeshboard
         CreateDGV_2(8)
         CreateDGV(8)
 
-        If Intr_Condi = True Then
-            If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
-            If LoginStore = "" Then LoginStore = "Nothing"
-        End If
+        'If Intr_Condi = True Then
+        '    If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
+        '    If LoginStore = "" Then LoginStore = "Nothing"
+        'End If
         GetAppSetting_Off()
         VrLanCheck()
         AllStoreLoad()

@@ -1,4 +1,5 @@
-﻿Imports System.Threading
+﻿Imports System.Security.Cryptography
+Imports System.Threading
 Imports Newtonsoft.Json.Linq
 
 Public Class UCCashAccount
@@ -8,7 +9,7 @@ Public Class UCCashAccount
     Public Shared DGVCAName As DataGridView
 
     Dim AddCtrlStd As Boolean
-    Public Shared CA_AID As Integer
+    'Public Shared CA_AID As Integer
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -34,7 +35,7 @@ Public Class UCCashAccount
             .GridColor = Color.FromArgb(190, 190, 190)
             .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(190, 190, 190) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
@@ -44,6 +45,7 @@ Public Class UCCashAccount
 
         DesignDGV(DGV_CAName)
         DesignDGV(DGV_CBName)
+        DesignDGV(DgvDetails)
 
         DGVCAName = Me.DGV_CAName
         Dgv_CA = Me.DgvCA
@@ -53,34 +55,15 @@ Public Class UCCashAccount
         Dgv_CA.Height = 511
     End Sub
     Public Sub LoadIni()
-        CA_AID = 0
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
-
-        MenuStrip2.Font = Ft11
-        MenuStrip2.ForeColor = Color.White
-        MenuStrip2.Items.Clear()
-        MenuStrip2.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_Acc))
-        MenuStrip2.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele_Acc))
-        MenuStrip2.Hide()
-
-        'DesignDGV(DGV_CAName)
-        'DesignDGV(DGV_CBName)
-        'LoadCashAcName()
-        CA_AID = 0
-        txtCA_Name.Text = ""
+        'txtCA_Name.Text = ""
         'CboType.SelectedText = 1
         pnlUpCA.Visible = True
         pnlCashAccount.Visible = False
         cboDate.SelectedIndex = 0
         cboCashAccount.Visible = False
         cboCashBank.Visible = False
+        Button15.Visible = False
         pnlDate.Visible = False
-        Button4.Visible = False
         Dgv_CA.Visible = False
         pnlCashAccount.Visible = True
 
@@ -103,6 +86,7 @@ Public Class UCCashAccount
 
         BtnRcd.BackColor = Color.White
         BtnRcd.ForeColor = Color.FromArgb(91, 91, 91)
+        LoadCashAcName()
         LoadCashBank("Main Account")
     End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
@@ -135,35 +119,6 @@ Public Class UCCashAccount
         FrmCashAccountName.cboStore.Enabled = True
         FrmCashAccountName.ShowDialog()
     End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGV_CAName.MouseClick
-        Try
-            If DGV_CAName.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DGV_CAName.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DGV_CAName.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DGV_CAName.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 10)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox("Invalid Edit!")
-        End Try
-    End Sub
     Public Sub LoadCashAcName()
         Dim dt As New DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashAcName/" & DbName & "/" & RegKey)
@@ -183,42 +138,41 @@ Public Class UCCashAccount
             End If
         End With
     End Sub
-    Private Sub Dele()
-        MenuStrip1.Hide()
-        Try
-            Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
-            If c_ = "Main Account" Then
-                MsgBox("Main Account ကို ဖျက်မရပါ။")
-                Exit Sub
-            End If
-            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
-                Dim CashAccount As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+    'Private Sub Dele()
+    '    MenuStrip1.Hide()
+    '    Try
+    '        Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+    '        If c_ = "Main Account" Then
+    '            MsgBox("Main Account ကို ဖျက်မရပါ။")
+    '            Exit Sub
+    '        End If
+    '        Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
+    '            Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
+    '            Dim CashAccount As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
 
-                Dim orderListnew As New List(Of Dictionary(Of String, String))()
-                Dim jsonObjectnew As New JObject()
+    '            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+    '            Dim jsonObjectnew As New JObject()
 
-                jsonObjectnew("AID_") = AID_.ToString
-                jsonObjectnew("CashAccount") = CashAccount
-                jsonObjectnew("RegKey") = RegKey
+    '            jsonObjectnew("AID_") = AID_.ToString
+    '            jsonObjectnew("CashAccount") = CashAccount
+    '            jsonObjectnew("RegKey") = RegKey
 
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CashAccount", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        DGV_CAName.Rows.Remove(DGV_CAName.CurrentRow)
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
+    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CashAccount", jsonToSendnew)
+    '            If responseDictnew.ContainsKey("message") Then
+    '                If responseDictnew("std") = 0 Then
+    '                    DGV_CAName.Rows.Remove(DGV_CAName.CurrentRow)
+    '                End If
+    '                MsgBox(responseDictnew("message").ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
 
     Private Sub Edit_()
-        MenuStrip1.Hide()
         Try
             Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
             If c_ = "Main Account" Then
@@ -231,7 +185,6 @@ Public Class UCCashAccount
                     .cboStore.Enabled = False
                     .cboStore.Text = DGV_CAName.CurrentRow.Cells(1).Value.ToString
                     .txtOName.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
-                    '.OldCashAccount = DGV_CAName.CurrentRow.Cells(2).Value.ToString
                     .txtCashAcName.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
                     .AID.Text = DGV_CAName.CurrentRow.Cells(3).Value
                     .ShowDialog()
@@ -242,35 +195,31 @@ Public Class UCCashAccount
 
         End Try
     End Sub
-    'Private Sub DGV_CAName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_CAName.CellDoubleClick
-    '    Try
-    '        Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
-    '        If AID_ > 0 Then
-    '            Me.Cursor = Cursors.WaitCursor
-    '            CA_AID = AID_
-    '            txtCA_Name.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
-    '            LoadCashBank(AID_)
-    '        End If
-    '        Me.Cursor = Cursors.Arrow
-    '    Catch ex As Exception
-    '        CA_AID = 0
-    '        txtCA_Name.Text = ""
-    '        Me.Cursor = Cursors.Arrow
-    '    End Try
+    Private Sub DGV_CAName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_CAName.CellDoubleClick
+        Try
+            Edit_()
+            'Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
+            'If AID_ > 0 Then
+            '    Me.Cursor = Cursors.WaitCursor
+            '    CA_AID = AID_
+            '    txtCA_Name.Text = DGV_CAName.CurrentRow.Cells(2).Value.ToString
+            '    LoadCashBank(AID_)
+            'End If
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            'txtCA_Name.Text = ""
+            Me.Cursor = Cursors.Arrow
+        End Try
 
-    'End Sub
+    End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button6.Click
-        Dim x_ As Integer = CA_AID ' ChangeNumber(txtCA_AID.Text)
-        If x_ > 0 Then
-            With FrmAddAccount
-                .cboCashBank.Enabled = True
-                .txtCAName.Text = txtCA_Name.Text
-                .OldAccount = ""
-                .ShowDialog()
-            End With
-        Else
-            MsgBox("Select Cash Account!")
-        End If
+
+        With FrmAddAccount
+            .AID.Text = ""
+            .OldAccount = ""
+            .ShowDialog()
+        End With
+
     End Sub
     Public Sub LoadCashBank(ByVal ac As String)
         Dim dt As New DataTable
@@ -279,7 +228,7 @@ Public Class UCCashAccount
         jsonObject("ac") = ac
         'jsonObject("LoginStore") = LoginStore
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Shop/LoadCashBank_ByMainAccount", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadCashBank_ByMainAccount", jsonToSend)
         If api.Success Then
             dt = api.Table
         Else
@@ -291,7 +240,7 @@ Public Class UCCashAccount
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 .AutoGenerateColumns = False
-                .ColumnCount = 8
+                .ColumnCount = 3
                 .Columns(0).DataPropertyName = "Account"
                 .Columns(1).DataPropertyName = "AID"
                 .Columns(2).DataPropertyName = "CA_AID"
@@ -302,90 +251,75 @@ Public Class UCCashAccount
         End With
     End Sub
     'New Account
-    Private Sub Edit_Acc()
-        MenuStrip2.Hide()
-        Try
-            Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
-            If AID_ > 0 Then
-                With FrmAddAccount
-                    .txtCAName.Text = txtCA_Name.Text
-                    .txtOName.Text = DGV_CBName.CurrentRow.Cells(1).Value.ToString
-                    .txtAccount.Text = DGV_CBName.CurrentRow.Cells(1).Value.ToString
-                    Dim isB As Integer = DGV_CBName.CurrentRow.Cells(3).Value
-                    If isB = 1 Then
-                        .cboCashBank.SelectedIndex = 0
-                    Else
-                        .cboCashBank.SelectedIndex = 1
-                    End If
-                    .cboCashBank.Enabled = False
-                    .OldAccount = DGV_CBName.CurrentRow.Cells(1).Value.ToString
-                    CA_AID = DGV_CBName.CurrentRow.Cells(5).Value
-                    .AID.Text = DGV_CBName.CurrentRow.Cells(4).Value
+    'Private Sub Edit_Acc()
+    '    MenuStrip2.Hide()
+    '    Try
+    '        Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
+    '        If AID_ > 0 Then
+    '            With FrmAddAccount
+    '                '.txtCAName.Text = txtCA_Name.Text
+    '                .txtOName.Text = DGV_CBName.CurrentRow.Cells(1).Value.ToString
+    '                .txtAccount.Text = DGV_CBName.CurrentRow.Cells(1).Value.ToString
+    '                .OldAccount = DGV_CBName.CurrentRow.Cells(1).Value.ToString
+    '                CA_AID = DGV_CBName.CurrentRow.Cells(5).Value
+    '                .AID.Text = DGV_CBName.CurrentRow.Cells(4).Value
+    '                .ShowDialog()
+    '            End With
+    '        End If
 
-                    .cboLinkCA.SelectedItem = DGV_CBName.CurrentRow.Cells(6).Value.ToString
-                    .cboLinkBank.SelectedItem = DGV_CBName.CurrentRow.Cells(7).Value.ToString
-                    .ShowDialog()
-                End With
-            End If
+    '    Catch ex As Exception
 
-        Catch ex As Exception
+    '    End Try
+    'End Sub
+    'Private Sub Dele_Acc()
+    '    MenuStrip2.Hide()
+    '    Try
+    '        Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
+    '            Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
+    '            Dim BankName As String = DGV_CBName.CurrentRow.Cells(2).Value.ToString
+    '            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+    '            Dim jsonObjectnew As New JObject()
+    '            jsonObjectnew("AID_") = AID_.ToString
+    '            jsonObjectnew("BankName") = BankName
+    '            jsonObjectnew("RegKey") = RegKey
+    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_BankAccount", jsonToSendnew)
+    '            If responseDictnew.ContainsKey("message") Then
+    '                If responseDictnew("std") = 0 Then
+    '                    DGV_CBName.Rows.Remove(DGV_CBName.CurrentRow)
+    '                End If
+    '                MsgBox(responseDictnew("message").ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
-    Private Sub Dele_Acc()
-        MenuStrip2.Hide()
-        Try
-            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(4).Value
-                Dim BankName As String = DGV_CBName.CurrentRow.Cells(2).Value.ToString
-                Dim orderListnew As New List(Of Dictionary(Of String, String))()
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("AID_") = AID_.ToString
-                jsonObjectnew("BankName") = BankName
-                jsonObjectnew("RegKey") = RegKey
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_BankAccount", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        DGV_CBName.Rows.Remove(DGV_CBName.CurrentRow)
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
+    '    End Try
+    'End Sub
 
-        End Try
-    End Sub
-    Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.MouseLeave
-        MenuStrip2.Hide()
-    End Sub
-    Private Sub MenuStrip2_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip2.Paint
-        Form_Gradient(Me.MenuStrip2, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DGV_CBName_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGV_CBName.MouseClick
-        Try
-            If DGV_CBName.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DGV_CBName.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DGV_CBName.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DGV_CBName.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip2.Location = New Point(e.X + DGV_CAName.Width + 10, e.Y + 10)
-                        MenuStrip2.Show()
-                    End If
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox("Invalid Edit!")
-        End Try
-    End Sub
+    'Private Sub DGV_CBName_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGV_CBName.MouseClick
+    '    Try
+    '        If DGV_CBName.Rows.Count > 0 Then
+    '            Dim hitTestInfo As DataGridView.HitTestInfo
+    '            Dim RIndex As Integer = DGV_CBName.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+    '            Dim IndexRow As Integer
+    '            If RIndex > 0 Then
+    '                For i As Integer = 0 To RIndex - 1
+    '                    IndexRow = DGV_CBName.CurrentRow.Index
+    '                Next
+    '            End If
+    '            If (e.Button = Windows.Forms.MouseButtons.Right) Then
+    '                hitTestInfo = DGV_CBName.HitTest(e.X, e.Y)
+    '                If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+    '                    MenuStrip2.Location = New Point(e.X + DGV_CAName.Width + 10, e.Y + 10)
+    '                    MenuStrip2.Show()
+    '                End If
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox("Invalid Edit!")
+    '    End Try
+    'End Sub
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button7.Click
         'If isAppInRealWorkflow = True Then
@@ -395,7 +329,7 @@ Public Class UCCashAccount
         '    Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         '    If ARW = 0 Then isAppInRealWorkflow = True
         '    If isAppInRealWorkflow = False Then
-        FrmAddCAccount.ShowDialog()
+        Find_BankAmount()
         '    End If
         'End If
     End Sub
@@ -566,8 +500,8 @@ Public Class UCCashAccount
 
         cboCashAccount.Visible = False
         cboCashBank.Visible = False
+        Button15.Visible = False
         pnlDate.Visible = False
-        Button4.Visible = False
         Dgv_CA.Visible = False
         pnlUpCA.Visible = True
         LoadCashAcName()
@@ -584,8 +518,8 @@ Public Class UCCashAccount
         pnlCashAccount.Visible = False
         cboCashAccount.Visible = True
         cboCashBank.Visible = True
+        Button15.Visible = True
         pnlDate.Visible = True
-        Button4.Visible = True
         Dgv_CA.Visible = True
         pnlUpCA.Visible = False
     End Sub
@@ -594,7 +528,119 @@ Public Class UCCashAccount
         cboDate.SelectedIndex = 0
     End Sub
 
-    Private Sub lblInfo_Click(sender As Object, e As EventArgs) Handles lblInfo.Click
+    Private Sub Edit_Acc()
+        Try
+            Dim AID_ As Integer = DGV_CBName.CurrentRow.Cells(1).Value
+            If AID_ > 0 Then
+                With FrmAddAccount
+                    '.txtCAName.Text = txtCA_Name.Text
+                    .txtOName.Text = DGV_CBName.CurrentRow.Cells(0).Value.ToString
+                    .txtAccount.Text = DGV_CBName.CurrentRow.Cells(0).Value.ToString
+                    .OldAccount = DGV_CBName.CurrentRow.Cells(0).Value.ToString
+                    'CA_AID = DGV_CBName.CurrentRow.Cells(2).Value
+                    .AID.Text = DGV_CBName.CurrentRow.Cells(1).Value
+                    .ShowDialog()
+                End With
+            End If
 
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Private Sub DGV_CBName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_CBName.CellDoubleClick
+        Edit_Acc()
+    End Sub
+    Private Sub Find_BankAmount()
+        Try
+            DgvDetails.Rows.Clear()
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/CashBankOpeningList", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+            'CashName,Opening,AID,BalanceAID,CA_AID,Account,isBank,rKey
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    With DgvDetails
+                        .Rows.Add()
+                        .Rows(j).Cells(0).Value = j + 1
+                        If dt.Rows(j).Item("isBank") = 0 Then
+                            .Rows(j).Cells(1).Value = dt.Rows(j).Item("CashName")
+                        Else
+                            .Rows(j).Cells(1).Value = dt.Rows(j).Item("Account")
+                        End If
+                        .Rows(j).Cells(2).Value = dt.Rows(j).Item("Opening")
+                        .Rows(j).Cells(3).Value = "" 'dt.Rows(j).Item("AID")
+                        .Rows(j).Cells(4).Value = dt.Rows(j).Item("BalanceAID")
+                        .Rows(j).Cells(5).Value = "" ' dt.Rows(j).Item("CA_AID")
+                        .Rows(j).Cells(6).Value = dt.Rows(j).Item("isBank")
+                        .Rows(j).Cells(7).Value = dt.Rows(j).Item("CashAccount")
+                        .Rows(j).Height = 38
+                        .Rows(j).Cells(0).ReadOnly = True
+                        .Rows(j).Cells(1).ReadOnly = True
+                        .Rows(j).Cells(2).ReadOnly = False
+                        'If dt.Rows(j).Item("IDate").ToString <> "" Then
+                        '    Dim gDate As String = dt.Rows(j).Item("IDate").ToString
+                        '    Dim dateFormat As String = "yyyy-MM-dd" '"dd/MM/yyyy"
+                        '    Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
+                        '    If convertedDate <> LoginDate Then
+                        '        .Rows(j).Cells(1).ReadOnly = True
+                        '    Else
+                        '        .Rows(j).Cells(1).ReadOnly = False
+                        '    End If
+                        'Else
+                        '    .Rows(j).Cells(1).ReadOnly = False
+                        'End If
+                    End With
+                Next
+            Else
+                DgvDetails.Rows.Clear()
+            End If
+        Catch ex As Exception
+            MsgBox("Error : " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+        SaveUpdate()
+    End Sub
+    Private Sub SaveUpdate()
+        Dim orderListnew As New List(Of Dictionary(Of String, String))()
+        If DgvDetails.Rows.Count > 0 Then
+            For i As Integer = 0 To DgvDetails.Rows.Count - 1
+                'CashName,Opening,BalanceAID,AID,CA_AID,Account,isBank,rKey
+                Dim bAmt As Double = ChangeNumber(DgvDetails.Rows(i).Cells(2).Value.ToString)
+                If bAmt > 0 Then
+                    Dim map As New Dictionary(Of String, String)()
+                    map("CashName") = DgvDetails.Rows(i).Cells(1).Value.ToString
+                    map("Opening") = bAmt.ToString
+                    'map("AID") = DgvDetails.Rows(i).Cells(3).Value.ToString
+                    map("BalanceAID") = DgvDetails.Rows(i).Cells(4).Value.ToString
+                    map("CA_AID") = DgvDetails.Rows(i).Cells(5).Value.ToString
+                    map("isBank") = DgvDetails.Rows(i).Cells(6).Value.ToString
+                    map("CashAccount") = DgvDetails.Rows(i).Cells(7).Value.ToString
+                    orderListnew.Add(map)
+                End If
+            Next
+        End If
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("LoginStore") = LoginStore
+        jsonObjectnew("RegKey") = RegKey
+        jsonObjectnew("address") = JArray.FromObject(orderListnew)
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SaveandUpdateCashBankOpening", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+                DgvDetails.Rows.Clear()
+            End If
+            MsgBox(responseDictnew("message").ToString)
+        End If
     End Sub
 End Class

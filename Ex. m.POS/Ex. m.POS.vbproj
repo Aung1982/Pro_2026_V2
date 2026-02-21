@@ -1183,12 +1183,6 @@
     <Compile Include="frmShop\FrmCloseShopProgress.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmShop\FrmCPwd.Designer.vb">
-      <DependentUpon>FrmCPwd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\FrmCPwd.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmShop\FrmLogin.Designer.vb">
       <DependentUpon>FrmLogin.vb</DependentUpon>
     </Compile>
@@ -1924,9 +1918,6 @@
     <EmbeddedResource Include="frmShop\FrmCloseShopProgress.resx">
       <DependentUpon>FrmCloseShopProgress.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\FrmCPwd.resx">
-      <DependentUpon>FrmCPwd.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmLogin.my-MM.resx">
       <DependentUpon>FrmLogin.vb</DependentUpon>
     </EmbeddedResource>
@@ -2229,6 +2220,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\radio_yes.png" />
+    <None Include="Resources\radio_no.png" />
     <None Include="Resources\Opening.png" />
     <None Include="Resources\bg_org_ok.png" />
     <None Include="Resources\purchase_down_33.png" />

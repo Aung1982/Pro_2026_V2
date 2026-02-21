@@ -54,18 +54,10 @@ Public Class FrmAddCAccount
     Private Sub SaveUpdate()
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
 
-
         Dim sq As String = ""
         Dim Cash_ As Double = ChangeNumber(txtCash.Text)
         Dim isCash As Boolean = False
         If txtCash.Enabled = True Then isCash = True
-        '       If AID.Text = "" Then
-        '           sq = "INSERT INTO TblBalance (VNo,InAmt,Abt,rKey,Store,bankName,CashAccount) values (" &
-        '"N'Cash Account Opening','" & Cash_ & "',N'Cash Account Opening','" & RegKey & "',N'" & LoginStore & "','CASH',N'" & cboCAccount.Text & "');"
-        '       Else
-        '           If txtCash.Enabled = True Then isCash = True
-        '           'If txtCash.Enabled = True Then sq = "Update TblBalance Set InAmt = '" & Cash_ & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
-        '       End If
         If DgvRow.Rows.Count > 0 Then
             For i As Integer = 0 To DgvRow.Rows.Count - 1
                 Dim bAmt As Double = ChangeNumber(DgvRow.Rows(i).Cells(1).Value.ToString)
@@ -77,13 +69,6 @@ Public Class FrmAddCAccount
                     map("bAmt") = bAmt.ToString
                     map("bName") = bName
                     orderListnew.Add(map)
-
-                    '    If aid_ > 0 Then
-                    '        sq = sq & "Update TblBalance Set InAmt_b = '" & bAmt & "' Where AID = '" & aid_ & "' and rKey = '" & RegKey & "' and bankName = N'" & bName & "' and CashAccount = N'" & cboCAccount.Text & "';"
-                    '    Else
-                    '        sq = sq & "INSERT INTO TblBalance (VNo,InAmt_b,Abt,rKey,Store,bankName,CashAccount) values (" &
-                    '                 "N'Cash Account Opening','" & bAmt & "',N'Cash Account Opening','" & RegKey & "',N'" & LoginStore & "',N'" & bName & "',N'" & cboCAccount.Text & "');"
-                    '    End If
                 End If
             Next
         End If
@@ -106,30 +91,7 @@ Public Class FrmAddCAccount
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-        'VNo =  "N'Cash Account Opening' bankName  ='CASH'
-        'VNo =  "N'Cash Account Opening' bankName  <> 'CASH'
-        'If CreateTBL(sq) Then
-        '    DgvRow.Rows.Clear()
-        '    txtCash.Text = ""
-        '    AID.Text = ""
-        '    MsgBox("Complete!")
-        '    Me.Close()
-        'End If
-
     End Sub
-
-
-    '            Dim ds As New DataSet
-    '            ds = New DataSet()
-    '            Dim da As SqlDataAdapter
-    '            Dim Optmz As String = "SELECT S.Account,D.InAmt_b AS bAmt,D.AID AS AID,ISNULL(convert(varchar,IDate,103),'') AS IDate
-    'FROM TblCA_Account AS S OUTER APPLY (SELECT TOP (1) InAmt_b,AID,IDate  FROM TblBalance AS D   WHERE D.rKey = S.rKey 
-    '      AND D.bankName = S.Account AND D.Abt = N'Cash Account Opening' AND D.CashAccount = N'" & ca & "'  ORDER BY D.AID DESC) D
-    'WHERE S.rKey = '" & RegKey & "' AND S.isBank = 1  AND S.CA_AID = (SELECT TOP(1) AID FROM TblCashAccount    WHERE rKey = '" & RegKey & "' AND CashAccount = N'" & ca & "');"
-    '            da = New SqlDataAdapter(Optmz, conn)
-    '            da.Fill(ds, "A")
-    'Dim dt As DataTable
-    'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_BankAmount/" & DbName & "/" & RegKey & "/" & ca.Replace("/", "^"))
     Private Sub Find_BankAmount(ByVal ca As String)
         Try
             DgvRow.Rows.Clear()

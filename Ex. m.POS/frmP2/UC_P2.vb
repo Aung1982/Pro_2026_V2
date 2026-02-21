@@ -847,10 +847,10 @@ Public Class UC_P2
             Exit Sub
         End If
         Dim CaNo As String = ""
-        If LoginUser.Count > 1 Then
-            CaNo = LoginUser.Substring(0, 2)
+        If RegAcNo.Count > 1 Then
+            CaNo = RegAcNo.Substring(0, 2)
         Else
-            CaNo = LoginUser
+            CaNo = RegAcNo
         End If
         Dim isConsign As Integer = 0
         If FrmPurchaseOption.ChkConsig.Checked = True Then
@@ -1663,7 +1663,7 @@ Public Class UC_P2
             jsonObjectnew("CashType") = CashType
             jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
-            jsonObjectnew("LoginUser") = LoginUser
+            jsonObjectnew("LoginUser") = RegAcNo
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("isConsign") = isConsign
             jsonObjectnew("CashAmt") = CashAmt

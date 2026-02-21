@@ -668,91 +668,14 @@ Module SqLite_Function
         End If
         'End If
     End Sub
-    Public Function loadPermission_off(ByVal UName As String, ByVal Pwd As String) As Integer
-        Try
-            Dim da As SQLiteDataAdapter
-            Dim ds As New DataSet
-            Dim Sq_ As String = "Select AID,s_EdPrice  from TblLogin Where UserName = '" & UName & "'  and PWD = '" & Pwd & "'"
-            da = New SQLiteDataAdapter(Sq_, con_off)
-            da.Fill(ds, "E")
-            If ds.Tables("E").Rows().Count > 0 Then
-                P_s_EdPrice = ChangeNumber(ds.Tables("E").Rows(0).Item("s_EdPrice").ToString)
-                Return ds.Tables("E").Rows(0).Item("AID")
-            Else
-                P_s_EdPrice = 0
-                Return 0
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-            Return 0
-        End Try
-    End Function
+
 
     Public Sub Get_CloudPUnit()
         Dim dt As DataTable
         dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudPUnit/" & DbName & "/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblUnit", "TblUnit", dt)
     End Sub
-    'New ################
-    'Public Sub Get_CloudTblLogin()
-    '    'Dim qry As String = "Select AID,UserName,PWD,ps_EdSale From TblLogin Where rKey = '" + RegKey + "'"
-    '    Dim dt As DataTable
-    '    'Dim da As SqlDataAdapter
-    '    'Dim ds As New DataSet
-    '    'da = New SqlDataAdapter(qry, conn)
-    '    'da.Fill(ds, "E")
-    '    'dt = ds.Tables("E")
-    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblLogin/" & DbName & "/" & RegKey)
-    '    FillCopy_SqLite_Dt("Delete From TblLogin", "TblLogin", dt)
 
-    'End Sub
-    'Public Sub Get_CloudTblAccount()
-    '    Try
-    '        'Dim qry As String = "Select AID,UserName,Pwd,RegPhNo1,RegPhNo2,PrttStore as LoginType From TblAccount Where rKey = '" + RegKey + "'"
-    '        Dim dt As DataTable
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'da = New SqlDataAdapter(qry, conn)
-    '        'da.Fill(ds, "E")
-    '        'dt = ds.Tables("E")
-    '        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblAccount/" & DbName & "/" & RegKey)
-    '        FillCopy_SqLite_Dt("Delete From TblAccount", "TblAccount", dt)
-    '    Catch Ex As Exception
-
-    '    End Try
-    'End Sub
-    'Public Sub Get_CloudTblStore()
-    '    Try
-    '        'Dim qry As String = "Select AID,Store,StoreStd,StoreDate,StartVrNo,StartNum from TblStore As S Where rKey = '" + RegKey + "'"
-    '        Dim dt As DataTable
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'da = New SqlDataAdapter(qry, conn)
-    '        'da.Fill(ds, "E")
-    '        'dt = ds.Tables("E")
-    '        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblStore/" & DbName & "/" & RegKey)
-    '        FillCopy_SqLite_Dt("Delete From TblStore", "TblStore", dt)
-    '    Catch Ex As Exception
-
-    '    End Try
-    'End Sub
-    'Public Sub Get_CloudTblAppSett()
-    '    Try
-    '        'Dim qry As String = "Select Currency,NumSale,St_SaleInDis,St_SalePPrice,St_StockQtyNoSale," &
-    '        '    "St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed," &
-    '        '    "St_TaxInclude,get_TaxPer,IDate from TblAppSett As S Where rKey = '" + RegKey + "'"
-    '        Dim dt As DataTable
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'da = New SqlDataAdapter(qry, conn)
-    '        'da.Fill(ds, "E")
-    '        'dt = ds.Tables("E")
-    '        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblAppSett/" & DbName & "/" & RegKey)
-    '        FillCopy_SqLite_Dt("Delete From TblAppSett", "TblAppSett", dt)
-    '    Catch Ex As Exception
-
-    '    End Try
-    'End Sub
     Public Sub Get_CloudTblServicesNewAll()
         Try
             Dim dt As DataTable
@@ -845,8 +768,7 @@ Module SqLite_Function
             Dim dt_s As DataTable
             dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_SpleshData/" & DbName & "/" & RegKey)
             If dt_s.Rows.Count > 0 Then
-                Dim dl As String = "Delete From  TblLogin;" +
-                "Delete From   TblAccount;" +
+                Dim dl As String = "Delete From   TblAccount;" +
                 "Delete From   TblStore;" +
               "Delete From     TblAppSett;" +
                "Delete From    TblServices;" +

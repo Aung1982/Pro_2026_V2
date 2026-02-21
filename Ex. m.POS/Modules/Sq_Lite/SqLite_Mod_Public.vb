@@ -101,20 +101,6 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        'If Chk_Db_Off("SELECT  AID FROM TblStfProfile Limit 1") = False Then
-        '    Dim CrSql_ As String = "CREATE TABLE TblStfProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
-        '    If CreateTBL_Off(CrSql_) = False Then
-        '        MsgBox("Erorr")
-        '        End
-        '    End If
-        'End If
-        'If Chk_Db_Off("SELECT  AID FROM TblBnkProfile Limit 1") = False Then
-        '    Dim CrSql_ As String = "CREATE TABLE TblBnkProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
-        '    If CreateTBL_Off(CrSql_) = False Then
-        '        MsgBox("Erorr")
-        '        End
-        '    End If
-        'End If
         If Chk_Db_Off("SELECT  AID FROM TblSProfile Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblSProfile (AID INTEGER,SName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '',Town TEXT  DEFAULT '',Division TEXT  DEFAULT '',isConsign INTEGER DEFAULT 0)"
             'AID,SName, PhNo, Address, Town, isConsign, Division
@@ -132,12 +118,12 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        If Chk_Db_Off("SELECT AID FROM TblLogin LIMIT 1") = False Then
-            If CreateTBL_Off("CREATE TABLE TblLogin " + "(AID INTEGER,UserName TEXT,PWD TEXT,s_EdPrice INTEGER  DEFAULT 0,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
-                MsgBox("Erorr")
-                End
-            End If
-        End If
+        'If Chk_Db_Off("SELECT AID FROM TblLogin LIMIT 1") = False Then
+        '    If CreateTBL_Off("CREATE TABLE TblLogin " + "(AID INTEGER,UserName TEXT,PWD TEXT,s_EdPrice INTEGER  DEFAULT 0,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
+        '        MsgBox("Erorr")
+        '        End
+        '    End If
+        'End If
 
         If Chk_Db_Off("SELECT AID FROM TblCatg Limit 1") = False Then
             If CreateTBL_Off("CREATE TABLE TblCatg " + "(AID INTEGER,Catg TEXT DEFAULT '',PRIMARY KEY(AID AUTOINCREMENT))") = False Then
@@ -292,8 +278,8 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        If Chk_Db_Off("SELECT  s_EdPrice FROM TblLogin Limit 1") = False Then
-            Dim CrSql_ As String = "ALTER TABLE TblLogin ADD s_EdPrice INTEGER  DEFAULT 0;"
+        If Chk_Db_Off("SELECT  s_EdPrice FROM TblAccount Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAccount ADD s_EdPrice INTEGER  DEFAULT 0;"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End
@@ -371,6 +357,53 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             Dim CrSql_ As String = "ALTER TABLE TblDProfile ADD Division TEXT DEFAULT '';" +
                 "ALTER TABLE TblDProfile ADD Remark TEXT DEFAULT '';"
             If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+        If Chk_Db_Off("SELECT s_Sale FROM TblAccount Limit 1") = False Then
+            Dim ac = "ALTER TABLE TblAccount ADD COLUMN s_Sale        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_EdPrice     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_Tran        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_Used        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_Dmg         INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_RePrint     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_Refund      INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_EdCB        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_EdStaff     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_pikDeli     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN s_RemDeli     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN p_Purchase    INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN p_Return      INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN p_EdCB        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN p_EdStaff     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN stk_Stock     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN stk_Price     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN stk_Lgr       INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN stk_History   INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Acc_CB        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Acc_Lgr       INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Acc_Credit    INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Acc_CA        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Sett_Info     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Sett_Permit   INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Sett_Log      INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Sett_Ptr      INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Tri        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_PL         INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Balance    INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_CF         INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Sale       INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Purchase   INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Remain     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Refund     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Return     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Tran       INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Used       INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Dmg        INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_ExpStk     INTEGER DEFAULT 1;
+ALTER TABLE TblAccount ADD COLUMN Rpt_Deli       INTEGER DEFAULT 1;"
+            If CreateTBL_Off(ac) = False Then
                 MsgBox("Erorr")
                 End
             End If

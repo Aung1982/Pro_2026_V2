@@ -481,7 +481,7 @@ Public Class FrmCustomerIn
             V_lbl(2) = CPh ' txtPh.Text
             V_lbl(3) = "( - )" 'txtVr.Text
             V_lbl(4) = LoginDate & ": " & TimeOfDay()
-            V_lbl(5) = LoginUser
+            V_lbl(5) = RegAcNo
             V_lbl(6) = ""
             V_lbl(7) = "0"
             V_lbl(8) = ""

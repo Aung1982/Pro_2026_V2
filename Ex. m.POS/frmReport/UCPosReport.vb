@@ -302,12 +302,11 @@ Public Class UCPosReport
                         jsonObjectnew("K_Bcode") = K_Bcode.ToString
                         jsonObjectnew("LoginStore") = LoginStore
                         jsonObjectnew("K_Store") = K_Store
-
                         jsonObjectnew("RegKey") = RegKey
                         jsonObjectnew("DefQty") = DefQty.ToString
                         jsonObjectnew("K_PPrice") = K_PPrice.ToString
                         jsonObjectnew("K_exp") = K_exp.ToString
-                        jsonObjectnew("LoginUser") = LoginUser.ToString
+                        jsonObjectnew("LoginUser") = RegAcNo.ToString
                         jsonObjectnew("Del_Section") = Del_Section.ToString
                         jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
                         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString

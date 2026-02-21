@@ -1792,7 +1792,13 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             End If
         End If
         '############
-        Dim VID As String = LoginUser & ".Drf." & Now.Year & Now.Day & Now.Minute & Now.Second
+        Dim CaNo As String = ""
+        If LoginStore.Count > 1 Then
+            CaNo = LoginStore.Substring(0, 1)
+        Else
+            CaNo = LoginStore
+        End If
+        Dim VID As String = CaNo & ".Drf." & Now.Year & Now.Day & Now.Minute & Now.Second
         Dim off_m As String = ""
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonObject As New JObject()
@@ -2078,7 +2084,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
         jsonObjectnew("P_Std") = P_Std
         jsonObjectnew("VNo") = VNo
-        jsonObjectnew("LoginUser") = LoginUser
+        jsonObjectnew("LoginUser") = RegAcNo
         jsonObjectnew("address") = JArray.FromObject(orderListnew)
         jsonObjectnew("RegAcNo") = RegAcNo
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -2308,7 +2314,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("bankName") = bankName
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
-            jsonObjectnew("LoginUser") = LoginUser
+            jsonObjectnew("LoginUser") = RegAcNo
             jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
             jsonObjectnew("DliCashType") = DliCashType
             jsonObjectnew("LoginDate") = LoginDate

@@ -54,7 +54,7 @@ Public Class FrmLogin
     End Sub
     Private Sub offLogIn()
         'TblAccount (AID INTEGER ,UserName TEXT,Pwd TEXT,RegPhNo1 TEXT,RegPhNo2 TEXT,LoginType
-        Dim ESql As String = "Select  AID,UserName,Pwd,RegPhNo1,RegPhNo2,LoginType From TblAccount Where UserName = '" & txtUName.Text & "' and Pwd = '" & txtPwd.Text & "'"
+        Dim ESql As String = "Select  AID,UserName,Pwd,RegPhNo1,RegPhNo2,LoginType,s_EdPrice From TblAccount Where UserName = '" & txtUName.Text & "' and Pwd = '" & txtPwd.Text & "'"
         Dim ds As New DataSet
         Dim da As SQLiteDataAdapter
         da = New SQLiteDataAdapter(ESql, con_off)
@@ -63,6 +63,7 @@ Public Class FrmLogin
             RegAcNo = txtUName.Text
             RegPhNo = ds.Tables("E").Rows(0).Item("RegPhNo1").ToString
             RegPhNo2 = ds.Tables("E").Rows(0).Item("RegPhNo2").ToString
+            P_s_EdPrice = ChangeNumber(ds.Tables("E").Rows(0).Item("s_EdPrice").ToString)
             SaveUserNameAndpwd()
             txtPwd.Text = ""
             FrmDeshboard.Show()
@@ -95,6 +96,8 @@ Public Class FrmLogin
             MsgBox("Fill User Password!")
             Exit Sub
         End If
+        LoginStore = ""
+        LoginCashAccount = ""
         If Intr_Condi = False Then
             offLogIn()
             Exit Sub
@@ -109,8 +112,6 @@ Public Class FrmLogin
             End If
 
             Try
-                'Dim dt As System.Data.DataTable
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/getLogin_79_2/" & DbName & "/" & RegKey & "/" & uname & "/" & pwd & "/" & x_VrIn3inRemark)
                 Dim jsonObject As New JObject()
                 jsonObject("rkey") = RegKey
                 jsonObject("uname") = uname
@@ -125,7 +126,6 @@ Public Class FrmLogin
                     MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                     Exit Sub
                 End If
-
                 If dt.Rows.Count > 0 Then
                     Dim LoginAA As String = txtUName.Text.Substring(0, 2)
                     Store_AccLogin = dt.Rows(0).Item("PrttStore").ToString
@@ -161,7 +161,6 @@ Public Class FrmLogin
                         End
                     End If
                     Dim UpdMac As String = ",Mac = '" & GuidString & "'"
-
                     Dim LogAID As Integer = dt.Rows(0).Item("AID").ToString()
                     Dim jsonObjectnew As New JObject()
                     jsonObjectnew("RegKey") = RegKey
@@ -175,7 +174,7 @@ Public Class FrmLogin
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
                     If responseDictnew.ContainsKey("std") Then
                         If responseDictnew("std") = 0 Then
-                            'Oth_AccountNo_List = responseDictnew("accountList")
+                            loadPermission_Account(dt, txtUName.Text)
                             If Intr_Condi = True Then KillPrvExe()
                             SaveUserNameAndpwd()
                             RegAcNo = txtUName.Text
@@ -196,7 +195,138 @@ Public Class FrmLogin
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
+    Public Function loadPermission_Account(ByVal dt As DataTable, ByVal ac_ As String) As Integer
+        Try
+            'Dim dt As DataTable
 
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                If isOwnerAccount(ac_) Then
+                    P_s_Sale = 1
+                    P_s_EdPrice = 1
+                    P_s_Tran = 1
+                    P_s_Used = 1
+                    P_s_Dmg = 1
+                    P_s_RePrint = 1
+                    P_s_Refund = 1
+                    P_s_EdCB = 1
+                    P_s_EdStaff = 1
+                    P_s_pikDeli = 1
+                    P_s_RemDeli = 1
+
+                    'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
+                    P_p_Purchase = 1
+                    P_p_Return = 1
+                    P_p_EdCB = 1
+                    P_p_EdStaff = 1
+
+                    'Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
+                    P_stk_Stock = 1
+                    P_stk_Price = 1
+                    P_stk_Lgr = 1
+                    P_stk_History = 1
+
+                    'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
+                    P_Acc_CB = 1
+                    P_Acc_Lgr = 1
+                    P_Acc_Credit = 1
+                    P_Acc_CA = 1
+
+                    'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
+                    P_Sett_Info = 1
+                    P_Sett_Permit = 1
+                    P_Sett_Log = 1
+                    P_Sett_Ptr = 1
+
+                    'Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF,
+                    P_Rpt_Tri = 1
+                    P_Rpt_PL = 1
+                    P_Rpt_Balance = 1
+                    P_Rpt_CF = 1
+
+                    'P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return,
+                    P_Rpt_Sale = 1
+                    P_Rpt_Purchase = 1
+                    P_Rpt_Remain = 1
+                    P_Rpt_Refund = 1
+                    P_Rpt_Return = 1
+
+                    'P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
+                    P_Rpt_Tran = 1
+                    P_Rpt_Used = 1
+                    P_Rpt_Dmg = 1
+                    P_Rpt_ExpStk = 1
+                    P_Rpt_Deli = 1
+                Else
+                    'Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli As Integer
+                    P_s_Sale = dt.Rows(0).Item("s_Sale")
+                    P_s_EdPrice = dt.Rows(0).Item("s_EdPrice")
+                    P_s_Tran = dt.Rows(0).Item("s_Tran")
+                    P_s_Used = dt.Rows(0).Item("s_Used")
+                    P_s_Dmg = dt.Rows(0).Item("s_Dmg")
+                    P_s_RePrint = dt.Rows(0).Item("s_RePrint")
+                    P_s_Refund = dt.Rows(0).Item("s_Refund")
+                    P_s_EdCB = dt.Rows(0).Item("s_EdCB")
+                    P_s_EdStaff = dt.Rows(0).Item("s_EdStaff")
+                    P_s_pikDeli = dt.Rows(0).Item("s_pikDeli")
+                    P_s_RemDeli = dt.Rows(0).Item("s_RemDeli")
+
+                    'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
+                    P_p_Purchase = dt.Rows(0).Item("p_Purchase")
+                    P_p_Return = dt.Rows(0).Item("p_Return")
+                    P_p_EdCB = dt.Rows(0).Item("p_EdCB")
+                    P_p_EdStaff = dt.Rows(0).Item("p_EdStaff")
+
+                    'Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
+                    P_stk_Stock = dt.Rows(0).Item("stk_Stock")
+                    P_stk_Price = dt.Rows(0).Item("stk_Price")
+                    P_stk_Lgr = dt.Rows(0).Item("stk_Lgr")
+                    P_stk_History = dt.Rows(0).Item("stk_History")
+
+                    'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
+                    P_Acc_CB = dt.Rows(0).Item("Acc_CB")
+                    P_Acc_Lgr = dt.Rows(0).Item("Acc_Lgr")
+                    P_Acc_Credit = dt.Rows(0).Item("Acc_Credit")
+                    P_Acc_CA = dt.Rows(0).Item("Acc_CA")
+
+                    'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
+                    P_Sett_Info = dt.Rows(0).Item("Sett_Info")
+                    P_Sett_Permit = dt.Rows(0).Item("Sett_Permit")
+                    P_Sett_Log = dt.Rows(0).Item("Sett_Log")
+                    P_Sett_Ptr = dt.Rows(0).Item("Sett_Ptr")
+
+                    'Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF,
+                    P_Rpt_Tri = dt.Rows(0).Item("Rpt_Tri")
+                    P_Rpt_PL = dt.Rows(0).Item("Rpt_PL")
+                    P_Rpt_Balance = dt.Rows(0).Item("Rpt_Balance")
+                    P_Rpt_CF = dt.Rows(0).Item("Rpt_CF")
+
+                    'P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return,
+                    P_Rpt_Sale = dt.Rows(0).Item("Rpt_Sale")
+                    P_Rpt_Purchase = dt.Rows(0).Item("Rpt_Purchase")
+                    P_Rpt_Remain = dt.Rows(0).Item("Rpt_Remain")
+                    P_Rpt_Refund = dt.Rows(0).Item("Rpt_Refund")
+                    P_Rpt_Return = dt.Rows(0).Item("Rpt_Return")
+
+                    'P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
+                    P_Rpt_Tran = dt.Rows(0).Item("Rpt_Tran")
+                    P_Rpt_Used = dt.Rows(0).Item("Rpt_Used")
+                    P_Rpt_Dmg = dt.Rows(0).Item("Rpt_Dmg")
+                    P_Rpt_ExpStk = dt.Rows(0).Item("Rpt_ExpStk")
+                    P_Rpt_Deli = dt.Rows(0).Item("Rpt_Deli")
+                    'p_SC_IO = dt.Rows(0).Item("p_SC_IO")
+                    'pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
+                End If
+
+                'End If
+                Return dt.Rows(0).Item("AID")
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+            Return 0
+        End Try
+    End Function
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         LoginDo()
     End Sub

@@ -31,9 +31,11 @@ Partial Class UCSet_Printer
         Me.cboComBRate = New System.Windows.Forms.ComboBox()
         Me.cboComPort = New System.Windows.Forms.ComboBox()
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
         Me.PicA4 = New System.Windows.Forms.PictureBox()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.GroupBox4 = New System.Windows.Forms.GroupBox()
+        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
         Me.PicA5 = New System.Windows.Forms.PictureBox()
         Me.OpenFileDialog2 = New System.Windows.Forms.OpenFileDialog()
         Me.cboWeb = New System.Windows.Forms.ComboBox()
@@ -47,6 +49,7 @@ Partial Class UCSet_Printer
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         Me.chkOffUpd = New System.Windows.Forms.Button()
         Me.GroupBox5 = New System.Windows.Forms.GroupBox()
+        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.radSlipR = New System.Windows.Forms.RadioButton()
         Me.radSlipM = New System.Windows.Forms.RadioButton()
@@ -58,9 +61,6 @@ Partial Class UCSet_Printer
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         CType(Me.PicA4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -180,6 +180,16 @@ Partial Class UCSet_Printer
         Me.GroupBox3.TabStop = False
         Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.4 in x 1.75 in)"
         '
+        'LinkLabel2
+        '
+        Me.LinkLabel2.AutoSize = True
+        Me.LinkLabel2.Location = New System.Drawing.Point(681, 161)
+        Me.LinkLabel2.Name = "LinkLabel2"
+        Me.LinkLabel2.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel2.TabIndex = 3496
+        Me.LinkLabel2.TabStop = True
+        Me.LinkLabel2.Text = "Remove Logo"
+        '
         'PicA4
         '
         Me.PicA4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
@@ -205,6 +215,16 @@ Partial Class UCSet_Printer
         Me.GroupBox4.TabIndex = 3304
         Me.GroupBox4.TabStop = False
         Me.GroupBox4.Text = "for A5 voucher in Logo (Max Size 5.35 in x 1.5 in)"
+        '
+        'LinkLabel3
+        '
+        Me.LinkLabel3.AutoSize = True
+        Me.LinkLabel3.Location = New System.Drawing.Point(463, 153)
+        Me.LinkLabel3.Name = "LinkLabel3"
+        Me.LinkLabel3.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel3.TabIndex = 3496
+        Me.LinkLabel3.TabStop = True
+        Me.LinkLabel3.Text = "Remove Logo"
         '
         'PicA5
         '
@@ -345,6 +365,16 @@ Partial Class UCSet_Printer
         Me.GroupBox5.TabStop = False
         Me.GroupBox5.Text = "for 3in, 2in Slip"
         '
+        'LinkLabel1
+        '
+        Me.LinkLabel1.AutoSize = True
+        Me.LinkLabel1.Location = New System.Drawing.Point(123, 152)
+        Me.LinkLabel1.Name = "LinkLabel1"
+        Me.LinkLabel1.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel1.TabIndex = 3495
+        Me.LinkLabel1.TabStop = True
+        Me.LinkLabel1.Text = "Remove Logo"
+        '
         'Label6
         '
         Me.Label6.AutoSize = True
@@ -466,36 +496,6 @@ Partial Class UCSet_Printer
         Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox1.TabIndex = 3493
         Me.PictureBox1.TabStop = False
-        '
-        'LinkLabel1
-        '
-        Me.LinkLabel1.AutoSize = True
-        Me.LinkLabel1.Location = New System.Drawing.Point(123, 152)
-        Me.LinkLabel1.Name = "LinkLabel1"
-        Me.LinkLabel1.Size = New System.Drawing.Size(81, 21)
-        Me.LinkLabel1.TabIndex = 3495
-        Me.LinkLabel1.TabStop = True
-        Me.LinkLabel1.Text = "Remove Logo"
-        '
-        'LinkLabel2
-        '
-        Me.LinkLabel2.AutoSize = True
-        Me.LinkLabel2.Location = New System.Drawing.Point(681, 161)
-        Me.LinkLabel2.Name = "LinkLabel2"
-        Me.LinkLabel2.Size = New System.Drawing.Size(81, 21)
-        Me.LinkLabel2.TabIndex = 3496
-        Me.LinkLabel2.TabStop = True
-        Me.LinkLabel2.Text = "Remove Logo"
-        '
-        'LinkLabel3
-        '
-        Me.LinkLabel3.AutoSize = True
-        Me.LinkLabel3.Location = New System.Drawing.Point(463, 153)
-        Me.LinkLabel3.Name = "LinkLabel3"
-        Me.LinkLabel3.Size = New System.Drawing.Size(81, 21)
-        Me.LinkLabel3.TabIndex = 3496
-        Me.LinkLabel3.TabStop = True
-        Me.LinkLabel3.Text = "Remove Logo"
         '
         'UCSet_Printer
         '

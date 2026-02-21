@@ -316,10 +316,7 @@ Public Class UCSet_Permission
                         End If
                         MsgBox(responseDictnew("message").ToString)
                     End If
-                    'If CreateTBL("Delete From TblLogin Where AID = '" & Qty & "' and rKey = '" & RegKey & "'") = True Then
-                    '    DgvAcc.Rows.Remove(DgvAcc.CurrentRow)
-                    '    MsgBox("Delete Complete!")
-                    'End If
+
                 End If
             End If
         Catch ex As Exception
@@ -510,48 +507,7 @@ Public Class UCSet_Permission
             Return "0"
         End If
     End Function
-    '    Dim M_ As String = ""
-    '    If AID.Text = "" Then
 
-    '        M_ = M_ & "IF NOT EXISTS (SELECT Top(1) UserName FROM TblLogin"
-    '        M_ = M_ & " WHERE UserName = N'" & txtCName.Text & "' AND rKey= '" & RegKey & "') BEGIN INSERT INTO TblLogin (UserName,PWD,rKey,"
-    '        M_ = M_ & "s_Sale,s_EdPrice,s_Tran,s_Used,s_Dmg,s_RePrint,s_Refund,s_EdCB,s_EdStaff,s_pikDeli,s_RemDeli,"
-    '        M_ = M_ & "p_Purchase,p_Return,p_EdCB,p_EdStaff,"
-    '        M_ = M_ & "stk_Stock,stk_Price,stk_Lgr,stk_History,"
-    '        M_ = M_ & "Acc_CB,Acc_Lgr,Acc_Credit,Acc_CA,"
-    '        M_ = M_ & "Sett_Info,Sett_Permit,Sett_Log,Sett_Ptr"
-    '        M_ = M_ & "Rpt_Tri,Rpt_PL,Rpt_Balance,Rpt_CF,Rpt_Sale,Rpt_Purchase,Rpt_Remain,Rpt_Refund,Rpt_Return,Rpt_Tran,Rpt_Used,Rpt_Dmg,Rpt_ExpStk,Rpt_Deli) values (N'"
-    '        M_ = M_ & txtCName.Text & "',N'" & txtPwd.Text & "','" & RegKey & "','" & ChkSale_Sale.CheckState & "','" & ChkSale_EditSale.CheckState & "','" & ChkSale_Trans.CheckState & "','" & ChkSale_Used.CheckState & "','"
-    '        M_ = M_ & ChkSale_Dmage.CheckState & "','" & ChkSale_rePrint.CheckState & "','" & ChkSale_Refund.CheckState & "','" & ChkSale_EdCashBank.CheckState & "','" & ChkSale_EdStaff.CheckState & "','" & ChkSale_pDeli.CheckState & "','" & ChkSale_rmDeli.CheckState & "','"
-    '        M_ = M_ & chkRtn_Edit.CheckState & "','" & chkRtn_Rcd.CheckState & "','" & chkInOut.CheckState & "','" & chkInOut_In.CheckState & "','" & chkInOut_Out.CheckState & "','" & chkInOut_Fix.CheckState & "','"
-    '        M_ = M_ & chkReport.CheckState & "','" & chkBalance_SP.CheckState & "','" & chkBalance_CS.CheckState & "','" & chkBalance_IO.CheckState & "','" & chkBalance_PL.CheckState & "','"
-    '        M_ = M_ & chkSetting.CheckState & "','" & ChkSale_rePrint.CheckState & "','" & ChkSale_EditSale.CheckState & "','"
-    '        M_ = M_ & chkB_SP_S.CheckState & "','" & chkB_SP_P.CheckState & "','" & chkB_SP_St.CheckState & "','" & chkB_CS_C.CheckState & "','" & chkB_CS_S.CheckState & "','"
-    '        M_ = M_ & chkB_IO_In.CheckState & "','" & chkB_IO_Out.CheckState & "','" & chkB_PL_PL.CheckState & "','" & chkB_PL_BL.CheckState & "','"
-    '        M_ = M_ & chkSet_Info.CheckState & "','" & chkSet_Ac.CheckState & "','" & chkSet_Add.CheckState & "','" & chkSet_Ptr.CheckState & "','"
-    '        M_ = M_ & chkSet_Log.CheckState & "','" & chkSet_Log.CheckState & "','" & chkSet_Per.CheckState & "','" & ChkSCInOut.CheckState & "','" & chkB_SP_S_Prt.CheckState & "') End;"
-    '    Else
-    '        M_ = M_ & "Update TblLogin Set UserName = N'" & txtCName.Text & "',PWD = N'" & txtPwd.Text & "',p_Sale = '" & ChkSale.CheckState & "',ps_Sale = '" & ChkSale_Sale.CheckState & "',ps_Draft = '" & ChkSale_Draft.CheckState & "',ps_Transfer = '" & ChkSale_Trans.CheckState & "',"
-    '        M_ = M_ & "p_Purchase = '" & chkPurchase.CheckState & "',pp_Purchase = '" & chkPur_Purchase.CheckState & "',pp_Draft = '" & chkPur_Draft.CheckState & "',pp_Supplier = '" & chkPur_Sup.CheckState & "',p_Return = '" & chkRtn.CheckState & "',pr_Sale = '" & chkRtn_Sale.CheckState
-    '        M_ = M_ & "',pr_Purchase = '" & chkRtn_Pur.CheckState & "',pr_Edit = '" & chkRtn_Edit.CheckState & "',pr_Record = '" & chkRtn_Rcd.CheckState & "',"
-    '        M_ = M_ & "p_InOut = '" & chkInOut.CheckState & "',pio_In = '" & chkInOut_In.CheckState & "',pio_Out = '" & chkInOut_Out.CheckState & "',pio_Fix = '" & chkInOut_Fix.CheckState & "',p_Balance = '" & chkReport.CheckState & "',pb_SP = '" & chkBalance_SP.CheckState
-    '        M_ = M_ & "',pb_CS = '" & chkBalance_CS.CheckState & "',pb_IO = '" & chkBalance_IO.CheckState & "',pb_PL = '" & chkBalance_PL.CheckState & "',p_Setting = '" & chkSetting.CheckState & "',ps_rePrint = '" & ChkSale_rePrint.CheckState & "',"
-    '        M_ = M_ & "ps_EdSale = '" & ChkSale_EditSale.CheckState & "',pb_SP_S = '" & chkB_SP_S.CheckState & "',pb_SP_P = '" & chkB_SP_P.CheckState & "',pb_SP_St = '" & chkB_SP_St.CheckState & "',"
-    '        M_ = M_ & "pb_CS_C = '" & chkB_CS_C.CheckState & "',pb_CS_S = '" & chkB_CS_S.CheckState & "',pb_IO_In = '" & chkB_IO_In.CheckState & "',pb_IO_Out = '" & chkB_IO_Out.CheckState & "',"
-    '        M_ = M_ & "pb_PL_PL = '" & chkB_PL_PL.CheckState & "',pb_PL_BL = '" & chkB_PL_BL.CheckState & "',"
-    '        M_ = M_ & "p_Set_Info = '" & chkSet_Info.CheckState & "',p_Set_Ac = '" & chkSet_Ac.CheckState & "',p_Set_Add = '" & chkSet_Add.CheckState & "',p_Set_Ptr = '" & chkSet_Ptr.CheckState & "',"
-    '        M_ = M_ & "p_Set_Log = '" & chkSet_Log.CheckState & "',p_Set_Paid = '" & chkSet_Log.CheckState & "',p_Set_Per = '" & chkSet_Per.CheckState
-    '        M_ = M_ & "',p_SC_IO = '" & ChkSCInOut.CheckState & "',pb_SP_S_Prt = '" & chkB_SP_S_Prt.CheckState & "' Where AID = '" & AID.Text & "' and rKey = '" & RegKey & "';"
-    '    End If
-    '    If M_ <> "" Then
-    '        'If CreateTBL(M_) = True Then
-    '        '    loadUper()
-    '        '    txtClrs()
-    '        'Else
-    '        '    MsgBox("Fail!")
-    '        'End If
-    '    End If
-    'End Sub
     Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.MouseLeave
         MenuStrip2.Hide()
     End Sub

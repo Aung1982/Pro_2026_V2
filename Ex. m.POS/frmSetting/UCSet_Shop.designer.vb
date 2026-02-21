@@ -46,6 +46,16 @@ Partial Class UCSet_Shop
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Button1 = New System.Windows.Forms.Button()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.txtBgMonth = New System.Windows.Forms.TextBox()
+        Me.txtBgDay = New System.Windows.Forms.TextBox()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.btnChkDeli = New System.Windows.Forms.PictureBox()
         Me.btnDeli = New System.Windows.Forms.PictureBox()
@@ -53,14 +63,17 @@ Partial Class UCSet_Shop
         Me.PictureBox7 = New System.Windows.Forms.PictureBox()
         Me.btnServices = New System.Windows.Forms.PictureBox()
         Me.btnStore = New System.Windows.Forms.PictureBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.txtBgMonth = New System.Windows.Forms.TextBox()
-        Me.txtBgDay = New System.Windows.Forms.TextBox()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.Label12 = New System.Windows.Forms.Label()
+        Me.PictureBox8 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox9 = New System.Windows.Forms.PictureBox()
+        Me.Label13 = New System.Windows.Forms.Label()
+        Me.Panel1.SuspendLayout()
+        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnChkDeli, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnDeli, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -68,9 +81,9 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel1.SuspendLayout()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel2.SuspendLayout()
+        CType(Me.PictureBox8, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox9, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label4
@@ -78,24 +91,24 @@ Partial Class UCSet_Shop
         Me.Label4.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(235, 199)
+        Me.Label4.ForeColor = System.Drawing.Color.Black
+        Me.Label4.Location = New System.Drawing.Point(63, 42)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(161, 26)
+        Me.Label4.Size = New System.Drawing.Size(162, 26)
         Me.Label4.TabIndex = 3349
-        Me.Label4.Text = "ဆိုင်/ဆိုင်ခွဲ သတ်မှတ်ခြင်း"
+        Me.Label4.Text = "ဆိုင် / ဆိုင်ခွဲ သတ်မှတ်ရန်"
         '
         'Label8
         '
         Me.Label8.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(235, 246)
+        Me.Label8.ForeColor = System.Drawing.Color.Black
+        Me.Label8.Location = New System.Drawing.Point(63, 135)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(165, 26)
+        Me.Label8.Size = New System.Drawing.Size(180, 26)
         Me.Label8.TabIndex = 3357
-        Me.Label8.Text = "ဝန်ဆောင်မှု သတ်မှတ်ခြင်း"
+        Me.Label8.Text = "ဝန်ဆောင်မှုများ သတ်မှတ်ရန်"
         '
         'chkStockPM
         '
@@ -103,7 +116,7 @@ Partial Class UCSet_Shop
         Me.chkStockPM.AutoSize = True
         Me.chkStockPM.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStockPM.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkStockPM.Location = New System.Drawing.Point(531, 315)
+        Me.chkStockPM.Location = New System.Drawing.Point(711, 375)
         Me.chkStockPM.Name = "chkStockPM"
         Me.chkStockPM.Size = New System.Drawing.Size(337, 30)
         Me.chkStockPM.TabIndex = 3420
@@ -116,7 +129,7 @@ Partial Class UCSet_Shop
         Me.chkSalePPrice.AutoSize = True
         Me.chkSalePPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSalePPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkSalePPrice.Location = New System.Drawing.Point(532, 352)
+        Me.chkSalePPrice.Location = New System.Drawing.Point(712, 412)
         Me.chkSalePPrice.Name = "chkSalePPrice"
         Me.chkSalePPrice.Size = New System.Drawing.Size(302, 30)
         Me.chkSalePPrice.TabIndex = 3418
@@ -129,7 +142,7 @@ Partial Class UCSet_Shop
         Me.chkDis.AutoSize = True
         Me.chkDis.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDis.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDis.Location = New System.Drawing.Point(532, 278)
+        Me.chkDis.Location = New System.Drawing.Point(712, 338)
         Me.chkDis.Name = "chkDis"
         Me.chkDis.Size = New System.Drawing.Size(336, 30)
         Me.chkDis.TabIndex = 3413
@@ -145,9 +158,9 @@ Partial Class UCSet_Shop
         Me.cboSalePrice.ForeColor = System.Drawing.Color.Black
         Me.cboSalePrice.FormattingEnabled = True
         Me.cboSalePrice.Items.AddRange(New Object() {"လက်လီ", "လက်ကား ၁", "လက်ကား ၂"})
-        Me.cboSalePrice.Location = New System.Drawing.Point(742, 193)
+        Me.cboSalePrice.Location = New System.Drawing.Point(182, 430)
         Me.cboSalePrice.Name = "cboSalePrice"
-        Me.cboSalePrice.Size = New System.Drawing.Size(168, 34)
+        Me.cboSalePrice.Size = New System.Drawing.Size(101, 34)
         Me.cboSalePrice.TabIndex = 3412
         '
         'cboCurrency
@@ -159,9 +172,9 @@ Partial Class UCSet_Shop
         Me.cboCurrency.ForeColor = System.Drawing.Color.Black
         Me.cboCurrency.FormattingEnabled = True
         Me.cboCurrency.Items.AddRange(New Object() {"", "$", "Bath", "Yuan"})
-        Me.cboCurrency.Location = New System.Drawing.Point(742, 151)
+        Me.cboCurrency.Location = New System.Drawing.Point(182, 390)
         Me.cboCurrency.Name = "cboCurrency"
-        Me.cboCurrency.Size = New System.Drawing.Size(168, 34)
+        Me.cboCurrency.Size = New System.Drawing.Size(101, 34)
         Me.cboCurrency.TabIndex = 3411
         '
         'Label1
@@ -169,8 +182,8 @@ Partial Class UCSet_Shop
         Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(532, 194)
+        Me.Label1.ForeColor = System.Drawing.Color.Black
+        Me.Label1.Location = New System.Drawing.Point(22, 430)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(159, 26)
         Me.Label1.TabIndex = 3410
@@ -181,8 +194,8 @@ Partial Class UCSet_Shop
         Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(532, 152)
+        Me.Label2.ForeColor = System.Drawing.Color.Black
+        Me.Label2.Location = New System.Drawing.Point(33, 398)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(143, 26)
         Me.Label2.TabIndex = 3408
@@ -195,7 +208,7 @@ Partial Class UCSet_Shop
         Me.chkDeliUsed.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkDeliUsed.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDeliUsed.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDeliUsed.Location = New System.Drawing.Point(531, 392)
+        Me.chkDeliUsed.Location = New System.Drawing.Point(698, 455)
         Me.chkDeliUsed.Name = "chkDeliUsed"
         Me.chkDeliUsed.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDeliUsed.Size = New System.Drawing.Size(104, 30)
@@ -210,7 +223,7 @@ Partial Class UCSet_Shop
         Me.Label3.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(686, 394)
+        Me.Label3.Location = New System.Drawing.Point(866, 454)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(81, 26)
         Me.Label3.TabIndex = 3483
@@ -223,7 +236,7 @@ Partial Class UCSet_Shop
         Me.chkTax.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkTax.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkTax.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkTax.Location = New System.Drawing.Point(200, 289)
+        Me.chkTax.Location = New System.Drawing.Point(704, 67)
         Me.chkTax.Name = "chkTax"
         Me.chkTax.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkTax.Size = New System.Drawing.Size(211, 30)
@@ -237,7 +250,7 @@ Partial Class UCSet_Shop
         Me.txtTaxPer.BackColor = System.Drawing.Color.White
         Me.txtTaxPer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTaxPer.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtTaxPer.Location = New System.Drawing.Point(416, 286)
+        Me.txtTaxPer.Location = New System.Drawing.Point(920, 64)
         Me.txtTaxPer.Name = "txtTaxPer"
         Me.txtTaxPer.Size = New System.Drawing.Size(34, 33)
         Me.txtTaxPer.TabIndex = 3506
@@ -249,7 +262,7 @@ Partial Class UCSet_Shop
         Me.Label22.AutoSize = True
         Me.Label22.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label22.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label22.Location = New System.Drawing.Point(455, 289)
+        Me.Label22.Location = New System.Drawing.Point(959, 67)
         Me.Label22.Name = "Label22"
         Me.Label22.Size = New System.Drawing.Size(24, 26)
         Me.Label22.TabIndex = 3507
@@ -262,7 +275,7 @@ Partial Class UCSet_Shop
         Me.chkExpDate.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkExpDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkExpDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkExpDate.Location = New System.Drawing.Point(531, 432)
+        Me.chkExpDate.Location = New System.Drawing.Point(203, 226)
         Me.chkExpDate.Name = "chkExpDate"
         Me.chkExpDate.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkExpDate.Size = New System.Drawing.Size(187, 30)
@@ -277,7 +290,7 @@ Partial Class UCSet_Shop
         Me.chkIMEI.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkIMEI.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkIMEI.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkIMEI.Location = New System.Drawing.Point(531, 470)
+        Me.chkIMEI.Location = New System.Drawing.Point(256, 272)
         Me.chkIMEI.Name = "chkIMEI"
         Me.chkIMEI.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkIMEI.Size = New System.Drawing.Size(134, 30)
@@ -292,7 +305,7 @@ Partial Class UCSet_Shop
         Me.ChkConsign.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.ChkConsign.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkConsign.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkConsign.Location = New System.Drawing.Point(200, 443)
+        Me.ChkConsign.Location = New System.Drawing.Point(704, 221)
         Me.ChkConsign.Name = "ChkConsign"
         Me.ChkConsign.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.ChkConsign.Size = New System.Drawing.Size(225, 30)
@@ -307,7 +320,7 @@ Partial Class UCSet_Shop
         Me.chkDueDate.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.chkDueDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkDueDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.chkDueDate.Location = New System.Drawing.Point(200, 405)
+        Me.chkDueDate.Location = New System.Drawing.Point(704, 183)
         Me.chkDueDate.Name = "chkDueDate"
         Me.chkDueDate.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkDueDate.Size = New System.Drawing.Size(220, 30)
@@ -322,7 +335,7 @@ Partial Class UCSet_Shop
         Me.ChkFOC.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.ChkFOC.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkFOC.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkFOC.Location = New System.Drawing.Point(200, 328)
+        Me.ChkFOC.Location = New System.Drawing.Point(704, 106)
         Me.ChkFOC.Name = "ChkFOC"
         Me.ChkFOC.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.ChkFOC.Size = New System.Drawing.Size(189, 30)
@@ -337,7 +350,7 @@ Partial Class UCSet_Shop
         Me.ChkFOCPurchase.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.ChkFOCPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkFOCPurchase.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkFOCPurchase.Location = New System.Drawing.Point(200, 367)
+        Me.ChkFOCPurchase.Location = New System.Drawing.Point(704, 145)
         Me.ChkFOCPurchase.Name = "ChkFOCPurchase"
         Me.ChkFOCPurchase.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.ChkFOCPurchase.Size = New System.Drawing.Size(176, 30)
@@ -354,7 +367,7 @@ Partial Class UCSet_Shop
         Me.cboGPCalculate.ForeColor = System.Drawing.Color.Black
         Me.cboGPCalculate.FormattingEnabled = True
         Me.cboGPCalculate.Items.AddRange(New Object() {"Last Price", "Average", "FIFO", "LIFO"})
-        Me.cboGPCalculate.Location = New System.Drawing.Point(742, 234)
+        Me.cboGPCalculate.Location = New System.Drawing.Point(212, 470)
         Me.cboGPCalculate.Name = "cboGPCalculate"
         Me.cboGPCalculate.Size = New System.Drawing.Size(168, 34)
         Me.cboGPCalculate.TabIndex = 3516
@@ -365,7 +378,7 @@ Partial Class UCSet_Shop
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(532, 238)
+        Me.Label5.Location = New System.Drawing.Point(2, 474)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(207, 26)
         Me.Label5.TabIndex = 3515
@@ -376,12 +389,12 @@ Partial Class UCSet_Shop
         Me.Label6.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(235, 151)
+        Me.Label6.ForeColor = System.Drawing.Color.Black
+        Me.Label6.Location = New System.Drawing.Point(63, 91)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(111, 26)
+        Me.Label6.Size = New System.Drawing.Size(189, 26)
         Me.Label6.TabIndex = 3518
-        Me.Label6.Text = "အရောင်းဝန်ထမ်း"
+        Me.Label6.Text = "အရောင်းဝန်ထမ်း သတ်မှတ်ရန်"
         '
         'Button1
         '
@@ -394,90 +407,6 @@ Partial Class UCSet_Shop
         Me.Button1.UseVisualStyleBackColor = True
         Me.Button1.Visible = False
         '
-        'PictureBox1
-        '
-        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(199, 147)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox1.TabIndex = 3517
-        Me.PictureBox1.TabStop = False
-        '
-        'btnChkDeli
-        '
-        Me.btnChkDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnChkDeli.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
-        Me.btnChkDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnChkDeli.Location = New System.Drawing.Point(837, 576)
-        Me.btnChkDeli.Name = "btnChkDeli"
-        Me.btnChkDeli.Size = New System.Drawing.Size(36, 36)
-        Me.btnChkDeli.TabIndex = 3484
-        Me.btnChkDeli.TabStop = False
-        Me.btnChkDeli.Visible = False
-        '
-        'btnDeli
-        '
-        Me.btnDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnDeli.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.deli_img
-        Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnDeli.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnDeli.Location = New System.Drawing.Point(646, 389)
-        Me.btnDeli.Name = "btnDeli"
-        Me.btnDeli.Size = New System.Drawing.Size(36, 36)
-        Me.btnDeli.TabIndex = 3482
-        Me.btnDeli.TabStop = False
-        '
-        'PictureBox6
-        '
-        Me.PictureBox6.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox6.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
-        Me.PictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox6.Location = New System.Drawing.Point(937, 574)
-        Me.PictureBox6.Name = "PictureBox6"
-        Me.PictureBox6.Size = New System.Drawing.Size(36, 36)
-        Me.PictureBox6.TabIndex = 3409
-        Me.PictureBox6.TabStop = False
-        Me.PictureBox6.Visible = False
-        '
-        'PictureBox7
-        '
-        Me.PictureBox7.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox7.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Dollar
-        Me.PictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox7.Location = New System.Drawing.Point(989, 574)
-        Me.PictureBox7.Name = "PictureBox7"
-        Me.PictureBox7.Size = New System.Drawing.Size(36, 36)
-        Me.PictureBox7.TabIndex = 3407
-        Me.PictureBox7.TabStop = False
-        Me.PictureBox7.Visible = False
-        '
-        'btnServices
-        '
-        Me.btnServices.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnServices.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
-        Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnServices.Location = New System.Drawing.Point(199, 242)
-        Me.btnServices.Name = "btnServices"
-        Me.btnServices.Size = New System.Drawing.Size(30, 30)
-        Me.btnServices.TabIndex = 3356
-        Me.btnServices.TabStop = False
-        '
-        'btnStore
-        '
-        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
-        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnStore.Location = New System.Drawing.Point(199, 195)
-        Me.btnStore.Name = "btnStore"
-        Me.btnStore.Size = New System.Drawing.Size(30, 30)
-        Me.btnStore.TabIndex = 3348
-        Me.btnStore.TabStop = False
-        '
         'Panel1
         '
         Me.Panel1.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -487,21 +416,10 @@ Partial Class UCSet_Shop
         Me.Panel1.Controls.Add(Me.txtBgMonth)
         Me.Panel1.Controls.Add(Me.txtBgDay)
         Me.Panel1.Controls.Add(Me.Label7)
-        Me.Panel1.Location = New System.Drawing.Point(200, 478)
+        Me.Panel1.Location = New System.Drawing.Point(704, 256)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(245, 47)
         Me.Panel1.TabIndex = 3520
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(200, 2)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(43, 43)
-        Me.PictureBox2.TabIndex = 3548
-        Me.PictureBox2.TabStop = False
         '
         'Label10
         '
@@ -560,60 +478,261 @@ Partial Class UCSet_Shop
         Me.Label7.TabIndex = 3521
         Me.Label7.Text = "Budget Date"
         '
+        'PictureBox5
+        '
+        Me.PictureBox5.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_yes
+        Me.PictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox5.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox5.Location = New System.Drawing.Point(1018, 221)
+        Me.PictureBox5.Name = "PictureBox5"
+        Me.PictureBox5.Size = New System.Drawing.Size(30, 20)
+        Me.PictureBox5.TabIndex = 3523
+        Me.PictureBox5.TabStop = False
+        '
+        'PictureBox4
+        '
+        Me.PictureBox4.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox4.Location = New System.Drawing.Point(1018, 182)
+        Me.PictureBox4.Name = "PictureBox4"
+        Me.PictureBox4.Size = New System.Drawing.Size(30, 20)
+        Me.PictureBox4.TabIndex = 3522
+        Me.PictureBox4.TabStop = False
+        '
         'PictureBox3
         '
         Me.PictureBox3.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
         Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox3.Location = New System.Drawing.Point(416, 242)
+        Me.PictureBox3.Location = New System.Drawing.Point(920, 20)
         Me.PictureBox3.Name = "PictureBox3"
         Me.PictureBox3.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox3.TabIndex = 3521
         Me.PictureBox3.TabStop = False
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.enter_img
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(200, 2)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox2.TabIndex = 3548
+        Me.PictureBox2.TabStop = False
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(27, 87)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3517
+        Me.PictureBox1.TabStop = False
+        '
+        'btnChkDeli
+        '
+        Me.btnChkDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnChkDeli.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.calender
+        Me.btnChkDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnChkDeli.Location = New System.Drawing.Point(837, 576)
+        Me.btnChkDeli.Name = "btnChkDeli"
+        Me.btnChkDeli.Size = New System.Drawing.Size(36, 36)
+        Me.btnChkDeli.TabIndex = 3484
+        Me.btnChkDeli.TabStop = False
+        Me.btnChkDeli.Visible = False
+        '
+        'btnDeli
+        '
+        Me.btnDeli.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnDeli.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.deli_img
+        Me.btnDeli.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnDeli.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDeli.Location = New System.Drawing.Point(826, 449)
+        Me.btnDeli.Name = "btnDeli"
+        Me.btnDeli.Size = New System.Drawing.Size(36, 36)
+        Me.btnDeli.TabIndex = 3482
+        Me.btnDeli.TabStop = False
+        '
+        'PictureBox6
+        '
+        Me.PictureBox6.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox6.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
+        Me.PictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox6.Location = New System.Drawing.Point(937, 574)
+        Me.PictureBox6.Name = "PictureBox6"
+        Me.PictureBox6.Size = New System.Drawing.Size(36, 36)
+        Me.PictureBox6.TabIndex = 3409
+        Me.PictureBox6.TabStop = False
+        Me.PictureBox6.Visible = False
+        '
+        'PictureBox7
+        '
+        Me.PictureBox7.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox7.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Dollar
+        Me.PictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox7.Location = New System.Drawing.Point(989, 574)
+        Me.PictureBox7.Name = "PictureBox7"
+        Me.PictureBox7.Size = New System.Drawing.Size(36, 36)
+        Me.PictureBox7.TabIndex = 3407
+        Me.PictureBox7.TabStop = False
+        Me.PictureBox7.Visible = False
+        '
+        'btnServices
+        '
+        Me.btnServices.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnServices.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnServices.Location = New System.Drawing.Point(27, 131)
+        Me.btnServices.Name = "btnServices"
+        Me.btnServices.Size = New System.Drawing.Size(30, 30)
+        Me.btnServices.TabIndex = 3356
+        Me.btnServices.TabStop = False
+        '
+        'btnStore
+        '
+        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStore.Location = New System.Drawing.Point(27, 38)
+        Me.btnStore.Name = "btnStore"
+        Me.btnStore.Size = New System.Drawing.Size(30, 30)
+        Me.btnStore.TabIndex = 3348
+        Me.btnStore.TabStop = False
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.Panel2.Controls.Add(Me.Label13)
+        Me.Panel2.Controls.Add(Me.PictureBox8)
+        Me.Panel2.Controls.Add(Me.Label12)
+        Me.Panel2.Controls.Add(Me.PictureBox9)
+        Me.Panel2.Controls.Add(Me.Label11)
+        Me.Panel2.Controls.Add(Me.Label4)
+        Me.Panel2.Controls.Add(Me.btnStore)
+        Me.Panel2.Controls.Add(Me.cboGPCalculate)
+        Me.Panel2.Controls.Add(Me.Label5)
+        Me.Panel2.Controls.Add(Me.Label6)
+        Me.Panel2.Controls.Add(Me.PictureBox1)
+        Me.Panel2.Controls.Add(Me.Label8)
+        Me.Panel2.Controls.Add(Me.btnServices)
+        Me.Panel2.Controls.Add(Me.chkExpDate)
+        Me.Panel2.Controls.Add(Me.chkIMEI)
+        Me.Panel2.Controls.Add(Me.cboCurrency)
+        Me.Panel2.Controls.Add(Me.Label2)
+        Me.Panel2.Controls.Add(Me.cboSalePrice)
+        Me.Panel2.Controls.Add(Me.Label1)
+        Me.Panel2.Location = New System.Drawing.Point(103, 47)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(362, 543)
+        Me.Panel2.TabIndex = 3524
+        '
+        'Label11
+        '
+        Me.Label11.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label11.AutoSize = True
+        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.Black
+        Me.Label11.Location = New System.Drawing.Point(82, 227)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(115, 26)
+        Me.Label11.TabIndex = 3519
+        Me.Label11.Text = "IMEI အသုံးပြုမည်"
+        '
+        'Label12
+        '
+        Me.Label12.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label12.AutoSize = True
+        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label12.ForeColor = System.Drawing.Color.Black
+        Me.Label12.Location = New System.Drawing.Point(84, 268)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(168, 26)
+        Me.Label12.TabIndex = 3520
+        Me.Label12.Text = "Expired Date အသုံးပြုမည်"
+        '
+        'PictureBox8
+        '
+        Me.PictureBox8.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox8.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_yes
+        Me.PictureBox8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox8.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox8.Location = New System.Drawing.Point(46, 272)
+        Me.PictureBox8.Name = "PictureBox8"
+        Me.PictureBox8.Size = New System.Drawing.Size(30, 20)
+        Me.PictureBox8.TabIndex = 3526
+        Me.PictureBox8.TabStop = False
+        '
+        'PictureBox9
+        '
+        Me.PictureBox9.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox9.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.PictureBox9.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox9.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox9.Location = New System.Drawing.Point(46, 233)
+        Me.PictureBox9.Name = "PictureBox9"
+        Me.PictureBox9.Size = New System.Drawing.Size(30, 20)
+        Me.PictureBox9.TabIndex = 3525
+        Me.PictureBox9.TabStop = False
+        '
+        'Label13
+        '
+        Me.Label13.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label13.AutoSize = True
+        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label13.ForeColor = System.Drawing.Color.Black
+        Me.Label13.Location = New System.Drawing.Point(33, 321)
+        Me.Label13.Name = "Label13"
+        Me.Label13.Size = New System.Drawing.Size(190, 26)
+        Me.Label13.TabIndex = 3527
+        Me.Label13.Text = "နှစ်ချုပ်ချုပ်မည့်လသတ်မှတ်ရန်"
         '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.PictureBox5)
+        Me.Controls.Add(Me.PictureBox4)
         Me.Controls.Add(Me.PictureBox3)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.Label6)
-        Me.Controls.Add(Me.PictureBox1)
-        Me.Controls.Add(Me.cboGPCalculate)
-        Me.Controls.Add(Me.Label5)
+        Me.Controls.Add(Me.chkDeliUsed)
         Me.Controls.Add(Me.ChkFOCPurchase)
         Me.Controls.Add(Me.ChkFOC)
         Me.Controls.Add(Me.chkDueDate)
         Me.Controls.Add(Me.ChkConsign)
-        Me.Controls.Add(Me.chkIMEI)
-        Me.Controls.Add(Me.chkExpDate)
         Me.Controls.Add(Me.Label22)
         Me.Controls.Add(Me.txtTaxPer)
         Me.Controls.Add(Me.chkTax)
-        Me.Controls.Add(Me.chkDeliUsed)
         Me.Controls.Add(Me.btnChkDeli)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.btnDeli)
         Me.Controls.Add(Me.chkStockPM)
         Me.Controls.Add(Me.chkSalePPrice)
         Me.Controls.Add(Me.chkDis)
-        Me.Controls.Add(Me.cboSalePrice)
-        Me.Controls.Add(Me.cboCurrency)
-        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.PictureBox6)
-        Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.PictureBox7)
-        Me.Controls.Add(Me.Label8)
-        Me.Controls.Add(Me.btnServices)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.btnStore)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCSet_Shop"
         Me.Size = New System.Drawing.Size(1092, 612)
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
+        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnChkDeli, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnDeli, System.ComponentModel.ISupportInitialize).EndInit()
@@ -621,10 +740,10 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox7, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel1.ResumeLayout(False)
-        Me.Panel1.PerformLayout()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel2.ResumeLayout(False)
+        Me.Panel2.PerformLayout()
+        CType(Me.PictureBox8, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox9, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -668,4 +787,12 @@ Partial Class UCSet_Shop
     Friend WithEvents Label7 As Label
     Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents PictureBox3 As PictureBox
+    Friend WithEvents PictureBox4 As PictureBox
+    Friend WithEvents PictureBox5 As PictureBox
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents Label13 As Label
+    Friend WithEvents PictureBox8 As PictureBox
+    Friend WithEvents Label12 As Label
+    Friend WithEvents PictureBox9 As PictureBox
+    Friend WithEvents Label11 As Label
 End Class

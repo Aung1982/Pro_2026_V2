@@ -252,7 +252,7 @@ Partial Class UCItemSetPrice
         Me.DgvPrice.RowHeadersVisible = False
         Me.DgvPrice.RowHeadersWidth = 51
         Me.DgvPrice.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvPrice.Size = New System.Drawing.Size(462, 160)
+        Me.DgvPrice.Size = New System.Drawing.Size(462, 226)
         Me.DgvPrice.TabIndex = 3548
         '
         'DataGridViewTextBoxColumn1
@@ -296,7 +296,7 @@ Partial Class UCItemSetPrice
         Me.lblSaleUnit.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
         Me.lblSaleUnit.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblSaleUnit.Location = New System.Drawing.Point(626, 164)
+        Me.lblSaleUnit.Location = New System.Drawing.Point(633, 237)
         Me.lblSaleUnit.Name = "lblSaleUnit"
         Me.lblSaleUnit.Size = New System.Drawing.Size(314, 34)
         Me.lblSaleUnit.TabIndex = 3549
@@ -331,7 +331,7 @@ Partial Class UCItemSetPrice
         Me.pnlAllAction.Controls.Add(Me.txtPercent)
         Me.pnlAllAction.Location = New System.Drawing.Point(626, 2)
         Me.pnlAllAction.Name = "pnlAllAction"
-        Me.pnlAllAction.Size = New System.Drawing.Size(465, 274)
+        Me.pnlAllAction.Size = New System.Drawing.Size(465, 347)
         Me.pnlAllAction.TabIndex = 3550
         '
         'chkAmount
@@ -388,7 +388,7 @@ Partial Class UCItemSetPrice
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(18, 190)
+        Me.Label1.Location = New System.Drawing.Point(18, 263)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(174, 26)
         Me.Label1.TabIndex = 3
@@ -410,7 +410,7 @@ Partial Class UCItemSetPrice
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(18, 227)
+        Me.Label2.Location = New System.Drawing.Point(18, 300)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(170, 26)
         Me.Label2.TabIndex = 4

@@ -444,7 +444,7 @@ Public Class UCSet_Printer
                 If d2 = 6 Then
 
                     Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("LoginUser") = LoginUser
+                    jsonObjectnew("LoginUser") = RegAcNo
                     jsonObjectnew("RegKey") = RegKey
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/ReSetDb", jsonToSendnew)
@@ -623,5 +623,9 @@ Public Class UCSet_Printer
 
         End Try
         MsgBox("Complete!")
+    End Sub
+
+    Private Sub chkOffUpd_Click(sender As Object, e As EventArgs) Handles chkOffUpd.Click
+
     End Sub
 End Class
