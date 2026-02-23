@@ -1,6 +1,6 @@
 ﻿Public Class UCSettingOutLine
     Dim UC_Shop As UCSet_Shop = New UCSet_Shop
-    Dim uc_uSRpER As UCSet_Permission = New UCSet_Permission
+    Dim uc_uSRpER As UCPermission = New UCPermission
     Dim uc_ULog As UCSet_ULog = New UCSet_ULog
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
     Public Sub loadIni()

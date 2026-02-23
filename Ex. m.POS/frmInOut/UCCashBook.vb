@@ -85,6 +85,18 @@ Public Class UCCashBook
             'DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+        End If
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -369,7 +381,6 @@ Public Class UCCashBook
         MstPlus.Show()
         'DataSetFrom_(LoginStore)
     End Sub
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         'FrmOut.ShowDialog()
         'DataSetFrom_(LoginStore)

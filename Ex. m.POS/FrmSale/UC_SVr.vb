@@ -1003,8 +1003,6 @@ Public Class UC_SVr
                     Rpt_Print_Dgv = Dgv_Refund
                     .Columns(17).Visible = False
                     .Columns(33).Visible = False
-
-
                 End If
             End With
 
@@ -1420,7 +1418,6 @@ Public Class UC_SVr
             MsgBox(ex)
         End Try
     End Sub
-
     Private Sub GetRemoveDeli(ByVal v1 As String, ByVal DAID As String)
         Try
             Dim jsonObjectnew As New JObject()
@@ -1502,7 +1499,6 @@ Public Class UC_SVr
                 txtEDate.Visible = True
         End Select
     End Sub
-
     Private Sub DgvVr_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvVr.CellDoubleClick
         Try
             Dgv_Refund.Columns(31).Visible = False

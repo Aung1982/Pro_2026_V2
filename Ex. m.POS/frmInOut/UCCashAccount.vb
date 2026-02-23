@@ -88,6 +88,34 @@ Public Class UCCashAccount
         BtnRcd.ForeColor = Color.FromArgb(91, 91, 91)
         LoadCashAcName()
         LoadCashBank("Main Account")
+
+        Dim orgWdt As Integer = Me.Width - 1092
+        If is_Opening Then
+            btnOpening.Visible = True
+            lblOpening.Visible = True
+            PnlOpening.Visible = True
+            '333
+            DGVCAName.Width = 475 + orgWdt
+            DGVCBName.Location = New Point(478 + orgWdt, 0)
+
+            lblInfo.Location = New Point(4 + orgWdt, 3)
+            Button4.Location = New Point(64 + orgWdt, 2)
+
+            Label1.Location = New Point(225 + orgWdt, 3)
+            Button6.Location = New Point(274 + orgWdt, 2)
+        Else
+            lblInfo.Location = New Point(4 + PnlOpening.Width + orgWdt, 3)
+            Button4.Location = New Point(64 + PnlOpening.Width + orgWdt, 2)
+
+            Label1.Location = New Point(225 + PnlOpening.Width + orgWdt, 3)
+            Button6.Location = New Point(274 + PnlOpening.Width + orgWdt, 2)
+
+            DGVCAName.Width = 475 + PnlOpening.Width + orgWdt
+            DGVCBName.Location = New Point(478 + PnlOpening.Width + orgWdt, 0)
+            btnOpening.Visible = False
+            lblOpening.Visible = False
+            PnlOpening.Visible = False
+        End If
     End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
         If Me.Visible = False AndAlso AddCtrlStd = True Then
@@ -321,7 +349,7 @@ Public Class UCCashAccount
     '    End Try
     'End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button7.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnOpening.Click
         'If isAppInRealWorkflow = True Then
         '    MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
         '    Exit Sub

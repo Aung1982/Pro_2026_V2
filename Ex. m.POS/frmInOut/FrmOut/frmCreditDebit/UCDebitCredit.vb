@@ -1,4 +1,5 @@
-﻿Imports System.Data.SQLite
+﻿Imports System.Data.Entity.Migrations
+Imports System.Data.SQLite
 Imports System.IO
 Imports System.Security.Cryptography.X509Certificates
 Imports System.Security.Policy
@@ -137,6 +138,19 @@ Public Class UCDebitCredit
         DgvDetails.DataSource = Nothing
         lblVrNo.Text = ""
         LoadTextFiles()
+
+        If is_Opening Then
+            Label2.Visible = True
+            Button2.Visible = True
+        Else
+            Label2.Visible = False
+            Button2.Visible = False
+        End If
+
+        Dim orgWdt As Integer = Me.Width - 1115
+        DGV_AllProfile.Width = 705 + orgWdt + pnlVr.Width
+        DGV_DueDate.Width = 705 + orgWdt + pnlVr.Width
+        DGV_Point.Width = 705 + orgWdt + pnlVr.Width
     End Sub
     Private Sub SetCreditLoss()
         MenuStrip1.Hide()
@@ -340,6 +354,7 @@ Public Class UCDebitCredit
                 DGV_Point.Visible = False
                 Dgv_ByOne.Visible = False
                 LoadAllProfile()
+                pAID = 0
             Case "အမည်"
                 'တစ်ဦးချင်း
                 DGV_AllProfile.Visible = False
@@ -351,6 +366,7 @@ Public Class UCDebitCredit
                     Exit Sub
                 End If
                 Find_CustDeli_ByOne()
+                pAID = 0
             Case "Due Date"
                 If cboType.Text <> "Customer" Then
                     MsgBox("Customer ကိုသာလျင် due date ဖြင့် ရှာနိုင်သည်။")
@@ -365,6 +381,7 @@ Public Class UCDebitCredit
                 DGV_Point.Visible = False
                 Dgv_ByOne.Visible = False
                 FindByDueDate()
+                pAID = 0
             Case "Point History"
                 If cboType.Text <> "Customer" Then
                     MsgBox("Customer ကိုသာလျင် Point ကို ရှာနိုင်သည်။")
@@ -379,6 +396,7 @@ Public Class UCDebitCredit
                 DGV_Point.Visible = True
                 Dgv_ByOne.Visible = False
                 FindByPoint()
+                pAID = 0
         End Select
     End Sub
     Private Sub Find_CustDeli_ByOne()
@@ -776,19 +794,66 @@ Public Class UCDebitCredit
         End Try
     End Sub
 
-    Private Sub cboSearch_TextChanged(sender As Object, e As EventArgs) Handles cboSearch.TextChanged
-        If cboSearch.Text = "အမည်" Then
-            Button15.Visible = True
-            pnlDate.Visible = True
-            txtFind.Visible = True
+    Private Sub cboSearch_TextChanged(sender As Object, e As EventArgs) Handles cboSearch.TextChanged, cboType.TextChanged
+        ChangeUI()
+    End Sub
+    Private Sub ChangeUI()
+        pAID = 0
+        txtFind.Text = ""
+        DGV_AllProfile.DataSource = Nothing
+        Dgv_ByOne.DataSource = Nothing
+        DGV_Point.DataSource = Nothing
+        DGV_DueDate.DataSource = Nothing
 
-            btnAll.Visible = False
-        Else
+        Dim orgWdt As Integer = Me.Width - 1115
+        'DGV_AllProfile.Width = 705 + orgWdt + pnlVr.Width
+        'DGV_DueDate.Width = 705 + orgWdt + pnlVr.Width
+        'DGV_Point.Width = 705 + orgWdt + pnlVr.Width
+
+        If cboSearch.Text = "All" Then ' "အမည်" Then
             Button15.Visible = False
             pnlDate.Visible = False
             txtFind.Visible = False
-
             btnAll.Visible = True
+
+            pnlVr.Visible = False
+            DGV_DueDate.Visible = False
+            DGV_Point.Visible = False
+            Dgv_ByOne.Visible = False
+
+            DGV_AllProfile.Visible = True
+
+        Else
+            Button15.Visible = True
+            pnlDate.Visible = True
+            txtFind.Visible = True
+            btnAll.Visible = False
+
+            DGV_DueDate.Visible = False
+            DGV_Point.Visible = False
+            Dgv_ByOne.Visible = False
+
+            Select Case cboSearch.Text
+                Case "အမည်"
+                    Dgv_ByOne.Visible = True
+                Case "Due Date"
+                    DGV_DueDate.Visible = True
+                Case "Point History"
+                    DGV_Point.Visible = True
+            End Select
+
+            pnlVr.Visible = True
+            DGV_AllProfile.Visible = False
+            'DGV_AllProfile.Width = 705 + orgWdt
+
+            If cboType.Text = "Customer" Or cboType.Text = "Delivery" Or cboType.Text = "Supplier" Then
+                pnlVr.Visible = True
+                Dgv_ByOne.Width = 705 + orgWdt
+            Else
+                pnlVr.Visible = False
+                Dgv_ByOne.Width = 705 + orgWdt + pnlVr.Width
+            End If
+
         End If
     End Sub
 

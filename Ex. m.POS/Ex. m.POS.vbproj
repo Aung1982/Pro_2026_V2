@@ -1026,6 +1026,12 @@
     <Compile Include="frmInOut\frmCashAccount\FrmCashAccountName.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmSetting\FrmChangeAccountPwd.Designer.vb">
+      <DependentUpon>FrmChangeAccountPwd.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\FrmChangeAccountPwd.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\FrmCustomFontSelect.Designer.vb">
       <DependentUpon>FrmCustomFontSelect.vb</DependentUpon>
     </Compile>
@@ -1054,12 +1060,6 @@
       <DependentUpon>FrmJobAgient.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\FrmJobAgient.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmSetting\FrmNewUserAcc.Designer.vb">
-      <DependentUpon>FrmNewUserAcc.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\FrmNewUserAcc.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\frmSalePerson\FrmAddSalePerson.Designer.vb">
@@ -1144,6 +1144,12 @@
       <DependentUpon>UCBonus.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\UCBonus.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCPermission.Designer.vb">
+      <DependentUpon>UCPermission.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\UCPermission.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\UCSet_Printer.Designer.vb">
@@ -1289,12 +1295,6 @@
       <DependentUpon>UCSettingOutLine.vb</DependentUpon>
     </Compile>
     <Compile Include="frmSetting\UCSettingOutLine.vb">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmSetting\UCSet_Permission.Designer.vb">
-      <DependentUpon>UCSet_Permission.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\UCSet_Permission.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmSetting\UCSet_Shop.designer.vb">
@@ -1840,6 +1840,9 @@
     <EmbeddedResource Include="frmInOut\frmCashAccount\FrmCashAccountName.resx">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\FrmChangeAccountPwd.resx">
+      <DependentUpon>FrmChangeAccountPwd.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmCustomFontSelect.resx">
       <DependentUpon>FrmCustomFontSelect.vb</DependentUpon>
     </EmbeddedResource>
@@ -1854,9 +1857,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmJobAgient.resx">
       <DependentUpon>FrmJobAgient.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\FrmNewUserAcc.resx">
-      <DependentUpon>FrmNewUserAcc.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\frmSalePerson\FrmAddSalePerson.resx">
       <DependentUpon>FrmAddSalePerson.vb</DependentUpon>
@@ -1899,6 +1899,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCBonus.resx">
       <DependentUpon>UCBonus.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCPermission.resx">
+      <DependentUpon>UCPermission.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Printer.resx">
       <DependentUpon>UCSet_Printer.vb</DependentUpon>
@@ -1974,9 +1977,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSettingOutLine.resx">
       <DependentUpon>UCSettingOutLine.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\UCSet_Permission.resx">
-      <DependentUpon>UCSet_Permission.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCSet_Shop.resx">
       <DependentUpon>UCSet_Shop.vb</DependentUpon>
@@ -2220,6 +2220,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\Edit_Dgv.png" />
     <None Include="Resources\radio_yes.png" />
     <None Include="Resources\radio_no.png" />
     <None Include="Resources\Opening.png" />

@@ -28,22 +28,12 @@ Partial Class FrmSupplierIn
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSupplierIn))
-        Me.txtCashAccount = New System.Windows.Forms.TextBox()
         Me.cboCashBank = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtOBalance = New System.Windows.Forms.TextBox()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.lblCounter = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.txtCName = New System.Windows.Forms.TextBox()
-        Me.txtAmtIn = New System.Windows.Forms.TextBox()
-        Me.Label6 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
-        Me.lblgpName = New System.Windows.Forms.GroupBox()
-        Me.btnStore = New System.Windows.Forms.PictureBox()
-        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.cboAboutTitle = New System.Windows.Forms.ComboBox()
         Me.txtRemark = New System.Windows.Forms.TextBox()
@@ -53,23 +43,17 @@ Partial Class FrmSupplierIn
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.btnSave = New System.Windows.Forms.Button()
-        Me.GroupBox1.SuspendLayout()
-        Me.lblgpName.SuspendLayout()
-        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
-        '
-        'txtCashAccount
-        '
-        Me.txtCashAccount.BackColor = System.Drawing.Color.White
-        Me.txtCashAccount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtCashAccount.Enabled = False
-        Me.txtCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtCashAccount.Location = New System.Drawing.Point(138, 20)
-        Me.txtCashAccount.Name = "txtCashAccount"
-        Me.txtCashAccount.Size = New System.Drawing.Size(235, 33)
-        Me.txtCashAccount.TabIndex = 3500
         '
         'cboCashBank
         '
@@ -79,90 +63,41 @@ Partial Class FrmSupplierIn
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
         Me.cboCashBank.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.cboCashBank.Location = New System.Drawing.Point(138, 56)
+        Me.cboCashBank.Location = New System.Drawing.Point(206, 73)
         Me.cboCashBank.Name = "cboCashBank"
-        Me.cboCashBank.Size = New System.Drawing.Size(235, 34)
+        Me.cboCashBank.Size = New System.Drawing.Size(165, 34)
         Me.cboCashBank.TabIndex = 3497
         '
         'Label3
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(5, 58)
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label3.Location = New System.Drawing.Point(130, 76)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(63, 26)
+        Me.Label3.Size = New System.Drawing.Size(70, 26)
         Me.Label3.TabIndex = 3504
-        Me.Label3.Text = "Account"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(5, 98)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(63, 26)
-        Me.Label1.TabIndex = 3503
-        Me.Label1.Text = "Balance"
-        '
-        'txtOBalance
-        '
-        Me.txtOBalance.BackColor = System.Drawing.Color.White
-        Me.txtOBalance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtOBalance.Enabled = False
-        Me.txtOBalance.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtOBalance.Location = New System.Drawing.Point(138, 93)
-        Me.txtOBalance.Name = "txtOBalance"
-        Me.txtOBalance.Size = New System.Drawing.Size(235, 33)
-        Me.txtOBalance.TabIndex = 3502
-        Me.txtOBalance.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'GroupBox1
-        '
-        Me.GroupBox1.Controls.Add(Me.txtCashAccount)
-        Me.GroupBox1.Controls.Add(Me.cboCashBank)
-        Me.GroupBox1.Controls.Add(Me.Label3)
-        Me.GroupBox1.Controls.Add(Me.lblCounter)
-        Me.GroupBox1.Controls.Add(Me.Label1)
-        Me.GroupBox1.Controls.Add(Me.txtOBalance)
-        Me.GroupBox1.Location = New System.Drawing.Point(7, 114)
-        Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(380, 132)
-        Me.GroupBox1.TabIndex = 3545
-        Me.GroupBox1.TabStop = False
-        Me.GroupBox1.Text = "Your Account"
-        '
-        'lblCounter
-        '
-        Me.lblCounter.AutoSize = True
-        Me.lblCounter.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblCounter.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblCounter.Location = New System.Drawing.Point(5, 25)
-        Me.lblCounter.Name = "lblCounter"
-        Me.lblCounter.Size = New System.Drawing.Size(98, 26)
-        Me.lblCounter.TabIndex = 3501
-        Me.lblCounter.Text = "Cash Account"
+        Me.Label3.Text = "ငွေပေးပုံစံ"
         '
         'Label5
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(12, 328)
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label5.Location = New System.Drawing.Point(127, 200)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(61, 26)
+        Me.Label5.Size = New System.Drawing.Size(73, 26)
         Me.Label5.TabIndex = 3543
-        Me.Label5.Text = "Amount"
+        Me.Label5.Text = "ငွေပမာဏ"
         '
         'txtAmount
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmount.Location = New System.Drawing.Point(145, 325)
+        Me.txtAmount.Location = New System.Drawing.Point(206, 195)
         Me.txtAmount.Name = "txtAmount"
-        Me.txtAmount.Size = New System.Drawing.Size(235, 33)
+        Me.txtAmount.Size = New System.Drawing.Size(165, 33)
         Me.txtAmount.TabIndex = 3
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -172,90 +107,28 @@ Partial Class FrmSupplierIn
         Me.txtCName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCName.Enabled = False
         Me.txtCName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtCName.Location = New System.Drawing.Point(140, 21)
+        Me.txtCName.Location = New System.Drawing.Point(206, 33)
         Me.txtCName.Name = "txtCName"
-        Me.txtCName.Size = New System.Drawing.Size(197, 33)
+        Me.txtCName.Size = New System.Drawing.Size(165, 33)
         Me.txtCName.TabIndex = 3506
-        '
-        'txtAmtIn
-        '
-        Me.txtAmtIn.BackColor = System.Drawing.Color.White
-        Me.txtAmtIn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmtIn.Enabled = False
-        Me.txtAmtIn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmtIn.Location = New System.Drawing.Point(140, 58)
-        Me.txtAmtIn.Name = "txtAmtIn"
-        Me.txtAmtIn.Size = New System.Drawing.Size(233, 33)
-        Me.txtAmtIn.TabIndex = 3500
-        Me.txtAmtIn.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label6
-        '
-        Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(3, 61)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(131, 26)
-        Me.Label6.TabIndex = 3504
-        Me.Label6.Text = "စုစုပေါင်းပေးရန်ကျန်"
         '
         'Label7
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(3, 25)
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(150, 40)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(50, 26)
         Me.Label7.TabIndex = 3501
         Me.Label7.Text = "အမည်"
         '
-        'lblgpName
-        '
-        Me.lblgpName.Controls.Add(Me.txtCName)
-        Me.lblgpName.Controls.Add(Me.btnStore)
-        Me.lblgpName.Controls.Add(Me.txtAmtIn)
-        Me.lblgpName.Controls.Add(Me.Label6)
-        Me.lblgpName.Controls.Add(Me.Label7)
-        Me.lblgpName.Location = New System.Drawing.Point(5, 9)
-        Me.lblgpName.Name = "lblgpName"
-        Me.lblgpName.Size = New System.Drawing.Size(380, 99)
-        Me.lblgpName.TabIndex = 3546
-        Me.lblgpName.TabStop = False
-        Me.lblgpName.Text = "Supplier"
-        '
-        'btnStore
-        '
-        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
-        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnStore.Location = New System.Drawing.Point(343, 21)
-        Me.btnStore.Name = "btnStore"
-        Me.btnStore.Size = New System.Drawing.Size(30, 30)
-        Me.btnStore.TabIndex = 3505
-        Me.btnStore.TabStop = False
-        '
-        'MenuStrip1
-        '
-        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
-        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip1.Location = New System.Drawing.Point(17, 240)
-        Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip1.TabIndex = 3548
-        Me.MenuStrip1.Text = "ကက"
-        '
         'Label4
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(12, 294)
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label4.Location = New System.Drawing.Point(136, 161)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(64, 26)
         Me.Label4.TabIndex = 3540
@@ -269,9 +142,9 @@ Partial Class FrmSupplierIn
         Me.cboAboutTitle.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAboutTitle.ForeColor = System.Drawing.Color.Black
         Me.cboAboutTitle.FormattingEnabled = True
-        Me.cboAboutTitle.Location = New System.Drawing.Point(145, 252)
+        Me.cboAboutTitle.Location = New System.Drawing.Point(206, 113)
         Me.cboAboutTitle.Name = "cboAboutTitle"
-        Me.cboAboutTitle.Size = New System.Drawing.Size(235, 34)
+        Me.cboAboutTitle.Size = New System.Drawing.Size(165, 34)
         Me.cboAboutTitle.TabIndex = 1
         '
         'txtRemark
@@ -279,21 +152,21 @@ Partial Class FrmSupplierIn
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(145, 289)
+        Me.txtRemark.Location = New System.Drawing.Point(206, 154)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(235, 33)
+        Me.txtRemark.Size = New System.Drawing.Size(165, 33)
         Me.txtRemark.TabIndex = 2
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(12, 256)
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(96, 119)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(64, 26)
+        Me.Label2.Size = New System.Drawing.Size(104, 26)
         Me.Label2.TabIndex = 3541
-        Me.Label2.Text = "ခေါင်းစဉ်"
+        Me.Label2.Text = "အကြောင်းအရာ"
         '
         'DgvRow
         '
@@ -312,6 +185,7 @@ Partial Class FrmSupplierIn
         Me.DgvRow.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DgvRow.ColumnHeadersHeight = 30
         Me.DgvRow.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        Me.DgvRow.ColumnHeadersVisible = False
         Me.DgvRow.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn15, Me.Column2, Me.Column1})
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
@@ -324,7 +198,7 @@ Partial Class FrmSupplierIn
         Me.DgvRow.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRow.EnableHeadersVisualStyles = False
         Me.DgvRow.GridColor = System.Drawing.Color.White
-        Me.DgvRow.Location = New System.Drawing.Point(5, 396)
+        Me.DgvRow.Location = New System.Drawing.Point(25, 292)
         Me.DgvRow.Name = "DgvRow"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -337,7 +211,7 @@ Partial Class FrmSupplierIn
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvRow.Size = New System.Drawing.Size(382, 189)
+        Me.DgvRow.Size = New System.Drawing.Size(508, 100)
         Me.DgvRow.TabIndex = 3544
         '
         'DataGridViewTextBoxColumn6
@@ -362,6 +236,7 @@ Partial Class FrmSupplierIn
         Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
         Me.Column2.HeaderText = "BANK"
         Me.Column2.Name = "Column2"
+        Me.Column2.Visible = False
         Me.Column2.Width = 90
         '
         'Column1
@@ -370,33 +245,104 @@ Partial Class FrmSupplierIn
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
         '
-        'btnSave
+        'PictureBox1
         '
-        Me.btnSave.BackColor = System.Drawing.Color.White
-        Me.btnSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.btnSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(246, 360)
-        Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(134, 35)
-        Me.btnSave.TabIndex = 4
-        Me.btnSave.Text = "SAVE"
-        Me.btnSave.UseVisualStyleBackColor = False
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_customer
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(375, 36)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3549
+        Me.PictureBox1.TabStop = False
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label8.Location = New System.Drawing.Point(238, 261)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(107, 26)
+        Me.Label8.TabIndex = 3552
+        Me.Label8.Text = "တနေ့တာစာရင်း"
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel2.Location = New System.Drawing.Point(25, 256)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(508, 2)
+        Me.Panel2.TabIndex = 3551
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label6.Location = New System.Drawing.Point(375, 197)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(25, 26)
+        Me.Label6.TabIndex = 3550
+        Me.Label6.Text = "ks"
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.Button2)
+        Me.Panel1.Controls.Add(Me.Button1)
+        Me.Panel1.Location = New System.Drawing.Point(-1, 396)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(562, 72)
+        Me.Panel1.TabIndex = 3553
+        '
+        'Button2
+        '
+        Me.Button2.BackColor = System.Drawing.Color.Transparent
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.Black
+        Me.Button2.Location = New System.Drawing.Point(46, 19)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(189, 40)
+        Me.Button2.TabIndex = 8
+        Me.Button2.Text = "Cancel"
+        Me.Button2.UseVisualStyleBackColor = False
+        '
+        'Button1
+        '
+        Me.Button1.BackColor = System.Drawing.Color.Transparent
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button1.Location = New System.Drawing.Point(325, 19)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(189, 40)
+        Me.Button1.TabIndex = 7
+        Me.Button1.Text = "OK"
+        Me.Button1.UseVisualStyleBackColor = False
         '
         'FrmSupplierIn
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(392, 589)
-        Me.Controls.Add(Me.btnSave)
-        Me.Controls.Add(Me.GroupBox1)
+        Me.ClientSize = New System.Drawing.Size(559, 467)
+        Me.Controls.Add(Me.Panel1)
+        Me.Controls.Add(Me.Label8)
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Label6)
+        Me.Controls.Add(Me.PictureBox1)
+        Me.Controls.Add(Me.txtCName)
+        Me.Controls.Add(Me.cboCashBank)
+        Me.Controls.Add(Me.Label7)
+        Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.txtAmount)
-        Me.Controls.Add(Me.lblgpName)
-        Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.cboAboutTitle)
         Me.Controls.Add(Me.txtRemark)
@@ -409,41 +355,35 @@ Partial Class FrmSupplierIn
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSupplierIn"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Supplier စိုက်ငွေပြန်ရ"
-        Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
-        Me.lblgpName.ResumeLayout(False)
-        Me.lblgpName.PerformLayout()
-        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel1.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents txtCashAccount As TextBox
     Friend WithEvents cboCashBank As ComboBox
     Friend WithEvents Label3 As Label
-    Friend WithEvents Label1 As Label
-    Friend WithEvents txtOBalance As TextBox
-    Friend WithEvents btnSave As Button
-    Friend WithEvents GroupBox1 As GroupBox
-    Friend WithEvents lblCounter As Label
     Friend WithEvents Label5 As Label
     Friend WithEvents txtAmount As TextBox
     Friend WithEvents txtCName As TextBox
-    Friend WithEvents txtAmtIn As TextBox
-    Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
-    Friend WithEvents lblgpName As GroupBox
-    Friend WithEvents btnStore As PictureBox
-    Friend WithEvents MenuStrip1 As MenuStrip
     Friend WithEvents Label4 As Label
     Friend WithEvents cboAboutTitle As ComboBox
     Friend WithEvents txtRemark As TextBox
     Friend WithEvents Label2 As Label
     Friend WithEvents DgvRow As DataGridView
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents Label8 As Label
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents Label6 As Label
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button1 As Button
     Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn

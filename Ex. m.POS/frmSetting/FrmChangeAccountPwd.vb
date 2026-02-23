@@ -1,0 +1,42 @@
+﻿Imports Newtonsoft.Json.Linq
+
+Public Class FrmChangeAccountPwd
+    Dim UC_UsrAcc As UCPermission = New UCPermission
+    Private Sub Button16_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        If txtName.Text = "" Or txtPwd.Text = "" Then
+            MsgBox("Fill Data!")
+            Exit Sub
+        End If
+
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("AID") = AID.Text
+        'jsonObjectnew("txtName") = txtName.Text
+        jsonObjectnew("RegKey") = RegKey
+        jsonObjectnew("txtPwd") = txtPwd.Text
+        'jsonObjectnew("Machinetype") = "PC"
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Edit_Password_Account", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+                txtName.Text = ""
+                txtPwd.Text = ""
+                AID.Text = ""
+                'Offline User အတွက်သာလိုအပ်သည်
+                Me.Close()
+            End If
+            MsgBox(responseDictnew("message").ToString)
+        End If
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        FrmAccSetStore.ShowDialog()
+    End Sub
+
+    Private Sub FrmChangeAccountPwd_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        UC_UsrAcc.loadUper()
+    End Sub
+End Class

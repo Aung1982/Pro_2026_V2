@@ -136,9 +136,6 @@ Public Class FrmSupplierInList
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'LoadCustomer("")
-        'txtSCName.Text = ""
-        'cboSearchType.SelectedIndex = 0
 
         LoadCustomer("")
 
@@ -153,11 +150,9 @@ Public Class FrmSupplierInList
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
         LoadTextFiles()
+        DesignDGV(DGV_AllList)
     End Sub
 
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
-        Me.Close()
-    End Sub
     Private Sub LoadTextFiles()
         Dim fl As String = Application.StartupPath & "\Division.txt"
         If System.IO.File.Exists(fl) Then
@@ -273,9 +268,30 @@ Public Class FrmSupplierInList
             'MsgBox("Invalid Edit!")
         End Try
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         frmSupplierSub.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
     End Sub
 End Class

@@ -24,12 +24,9 @@ Public Class FrmBankHire
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
         OAID = 0
         OName = ""
         txtOName.Text = ""
-        'txtAmtIn.Text = ""
-        txtCashAccount.Text = LoginCashAccount
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("LoginCashAccount") = LoginCashAccount
@@ -48,15 +45,6 @@ Public Class FrmBankHire
 
         DgvDesign2(DgvRow)
         loadToday()
-
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        'MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit))
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
-
-        ' out - in
         If x_VrInPoint = True Then
             DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
@@ -64,12 +52,8 @@ Public Class FrmBankHire
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
-
-        LoadAmount()
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Dele()
-        MenuStrip1.Hide()
         Try
             Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
             If aid <> "" Then
@@ -118,17 +102,17 @@ Public Class FrmBankHire
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 4
+                    .ColumnCount = 2
                     .Columns(0).DataPropertyName = "bankName"
-                    .Columns(1).DataPropertyName = "InAmt"
-                    .Columns(2).DataPropertyName = "InAmt_b"
-                    .Columns(3).DataPropertyName = "AID"
+                    .Columns(1).DataPropertyName = "InTotal"
+                    '.Columns(2).DataPropertyName = "InAmt_b"
+                    '.Columns(3).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(InAmt)", "")
-                    Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "")
+                    Dim r1 As Double = dt.Compute("SUM(InTotal)", "")
+                    'Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "")
                     R("bankName") = "Total"
-                    R("InAmt") = r1
-                    R("InAmt_b") = r2
+                    R("InTotal") = r1
+                    'R("InAmt_b") = r2
                     dt.Rows.Add(R)
                     .DataSource = dt
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
@@ -142,27 +126,12 @@ Public Class FrmBankHire
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
-    Private Sub cboOAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCashBank.DropDownClosed
-        LoadAmount()
-    End Sub
-    Private Sub LoadAmount()
-        If cboCashBank.Text <> "" Then
-            Dim getBalance As Double = (From r In CashAccount_Table.AsEnumerable()
-                                        Where r.Field(Of String)("Account") = cboCashBank.Text
-                                        Select r.Field(Of Double)("Amt")).FirstOrDefault()
-            txtOBalance.Text = Tp(getBalance)
-        Else
-            txtOBalance.Text = "0"
-        End If
-    End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         DoAction()
     End Sub
     Private Sub DoAction()
-        If txtCashAccount.Text = "" Then
-            MsgBox("invalid your cash account!")
-            Exit Sub
-        End If
+
         If cboCashBank.Text = "" Then
             MsgBox("invalid account!")
             Exit Sub
@@ -181,7 +150,7 @@ Public Class FrmBankHire
         End If
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
         Dim jsonObjectnew As New JObject()
-        jsonObjectnew("txtCashAccount") = txtCashAccount.Text
+        jsonObjectnew("txtCashAccount") = LoginCashAccount
         jsonObjectnew("cboCashBank") = cboCashBank.Text
         jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("OAID") = OAID.ToString
@@ -208,21 +177,10 @@ Public Class FrmBankHire
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    'Private Function GetDoType() As String
-    '    Dim rtn As String = ""
-    '    Select Case Me.Text
-    '        Case "ဘဏ်ချေးငွေရ (Bank Loan)"
-    '            rtn = "OthInBnk"
-    '    End Select
-    '    Return rtn
-    'End Function
-
     Private Sub txtClrs()
         txtOName.Text = ""
-        'txtAmtIn.Text = ""
         txtRemark.Text = ""
         txtAmount.Text = ""
-        txtOBalance.Text = ""
         cboCashBank.SelectedIndex = 0
     End Sub
     Private Sub txtAmount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAmount.KeyDown
@@ -231,65 +189,16 @@ Public Class FrmBankHire
                 DoAction()
         End Select
     End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DGPurchase_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvRow.MouseClick
-        Try
-            If DgvRow.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DgvRow.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DgvRow.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DgvRow.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-        Catch ex As Exception
 
-        End Try
-    End Sub
-
-    Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
+    Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         OAID = 0
         OName = ""
         FrmOtherUserList.type = "Bank"
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
-        'If OAID > 0 Then
-        '    CalculateB()
-        'End If
     End Sub
-    'Private Sub CalculateB()
-    '    Dim Amt As Double = 0
-    '    Dim jsonObject As New JObject()
-    '    jsonObject("RegKey") = RegKey
-    '    jsonObject("OAID") = OAID.ToString
-    '    Dim jsonToSend As String = jsonObject.ToString()
-    '    Dim api As ApiResult = PostJsonToApi_DT("Cash/CalculateB_2", jsonToSend)
-    '    If api.Success Then
-    '        Amt = ChangeNumber(api.val_1)
-    '    Else
-    '        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-    '        Exit Sub
-    '    End If
-    '    If Amt > 0 Then
-    '        txtAmtIn.Text = Tp(Amt)
-    '        Label6.Text = "ဘဏ်မှရရန်ရှိ"
-    '    Else
-    '        txtAmtIn.Text = Tp((-1) * Amt)
-    '        Label6.Text = "ဘဏ်သို့ပေးရန်ရှိ"
-    '    End If
-    'End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
 End Class

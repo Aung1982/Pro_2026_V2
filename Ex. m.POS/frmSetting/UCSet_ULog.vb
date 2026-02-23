@@ -16,7 +16,7 @@ Public Class UCSet_ULog
         U = Me
     End Sub
     Public Sub LoadIni()
-        cboSearchType.SelectedIndex = 1
+
         Dgv_Topup.Visible = False
         Dgv_Log.Visible = True
         Try
@@ -36,6 +36,15 @@ Public Class UCSet_ULog
             Dgv_Topup.Columns(2).DefaultCellStyle.Format = "N0"
             Dgv_Topup.Columns(3).DefaultCellStyle.Format = "N0"
         End If
+
+        btnLog.BackColor = Color.FromArgb(255, 102, 0)
+        btnLog.ForeColor = Color.White
+
+        BtnSFee.BackColor = Color.White
+        BtnSFee.ForeColor = Color.FromArgb(91, 91, 91)
+
+        lblTotal.Visible = False
+        txtTotal.Visible = False
     End Sub
 
     Private Sub UCSet_ULog_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -55,56 +64,47 @@ Public Class UCSet_ULog
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(190, 190, 190) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
         End With
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        Select Case cboSearchType.Text
-            Case "မှတ်တမ်း"
-                'Dim sq_ As String = ""
-                'If CboAction.Text <> "" Then
-                '    sq_ = " and Action = N'" & CboAction.Text & "'"
-                'End If
-                'LoadLog(" Where Date BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "' and rKey = '" & RegKey & "'" & sq_)
-                LoadLog()
-            Case "Server Fee"
-                'LoadServerFee(" and IDate Between '" & txtSDate.Text & "'  and '" & txtEDate.Text & "'")
-                LoadServerFee()
-        End Select
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button15.Click
+        LoadLog()
+        'Select Case Color.FromArgb(255, 102, 0)
+        '    Case btnLog.BackColor
+        '        'Dim sq_ As String = ""
+        '        'If CboAction.Text <> "" Then
+        '        '    sq_ = " and Action = N'" & CboAction.Text & "'"
+        '        'End If
+        '        'LoadLog(" Where Date BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "' and rKey = '" & RegKey & "'" & sq_)
+        '        LoadLog()
+        '    Case BtnSFee.BackColor
+        '        'LoadServerFee(" and IDate Between '" & txtSDate.Text & "'  and '" & txtEDate.Text & "'")
+        '        LoadServerFee()
+        'End Select
     End Sub
 
-    'Dim da As SqlDataAdapter
-    'Dim ds As New DataSet
-    'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,Action,Date,DTime,Remark,Usr from TblLog " & v1 & " Order By AID DESC"
-    'da = New SqlDataAdapter(Sq_, conn)
-    'da.Fill(ds, "E")
-
-    'Dim SDate As String = ConvertandSplit(txtSDate.Text)
-    'Dim EDate As String = ConvertandSplit(txtEDate.Text)
     Public Sub LoadLog()
         Try
             Dim oaction As String = ""
             Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
             If CboAction.Text <> "" Then oaction = CboAction.Text
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadLog/" & DbName & "/" & oaction & "/" & SDate & "/" & EDate & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("CboAction") = oaction
@@ -145,41 +145,10 @@ Public Class UCSet_ULog
         End Try
     End Sub
 
-    Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
-        Select Case cboSearchType.Text
-            Case "Server Fee"
-                Dgv_Log.Visible = False
-                Dgv_Topup.Visible = True
-                CboAction.DataSource = Nothing
-
-            Case "မှတ်တမ်း"
-                CboAction.DataSource = LogActionTitle_Table
-                CboAction.DisplayMember = "Action"
-                Dgv_Log.Visible = True
-                Dgv_Topup.Visible = False
-        End Select
-    End Sub
-
-    'Dim da As SqlDataAdapter
-    'Dim ds As New DataSet
-    'Dim Sq_ As String = "Select ROW_NUMBER() OVER(ORDER BY AID DESC) AS Row,IDate,InAmt,OutAmt,AccNo,Remark,Abt,rKey from TblTopup" &
-    '    " Where rKey = '" & RegKey & "'" & sq & " and OutAmt > 0 Order By AID DESC"
-    'da = New SqlDataAdapter(Sq_, conn)
-    'da.Fill(ds, "E")
-    'Dim SDate As String = ConvertandSplit(txtSDate.Text)
-    'Dim EDate As String = ConvertandSplit(txtEDate.Text)
-
     Public Sub LoadServerFee()
         Try
-            Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
-            Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadServerFee/" & DbName & "/" & SDate & "/" & EDate & "/" & RegKey)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
-            jsonObject("txtSDate") = SDate
-            jsonObject("txtEDate") = EDate
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("Setting/LoadServerFee_2", jsonToSend)
@@ -195,6 +164,7 @@ Public Class UCSet_ULog
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
                     .ColumnCount = 7
+                    '  IDate, SUM(InAmt) AS InAmt, SUM(OutAmt) AS OutAmt, COUNT(AccNo) AS AccNo, MAX(Abt) AS Abt
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "IDate"
                     .Columns(2).DataPropertyName = "InAmt"
@@ -210,19 +180,17 @@ Public Class UCSet_ULog
                     R("OutAmt") = r2
                     dt.Rows.Add(R)
 
-                    'Dim Topup As Double = GetString_to_Double("Select (Sum(InAmt) - Sum(OutAmt)) As Blc from TblTopup Where rKey = '" & RegKey & "' Group By rKey")
-                    Dim Topup As Double = GetDataFromApi("http://" & ApiUrl & "/api/Setting/Topup_Amount/" & DbName & "/" & RegKey)
-                    Dim R1 As DataRow = dt.NewRow
-                    R1("AccNo") = "Total"
-                    R1("InAmt") = Topup
-
-                    dt.Rows.Add(R1)
+                    'Dim Topup As Double = GetDataFromApi("http://" & ApiUrl & "/api/Setting/Topup_Amount/" & DbName & "/" & RegKey)
+                    'Dim R1 As DataRow = dt.NewRow
+                    'R1("AccNo") = "Total"
+                    'R1("InAmt") = Topup
+                    'dt.Rows.Add(R1)
                     .DataSource = dt
 
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    'lblTotal.Text = Tp(r0 - r2)
+                    txtTotal.Text = Tp(r0 - r2)
                     Rpt_Print_Label = CboAction.Text
                     Rpt_Print_Dgv = Dgv_Topup
                 End If
@@ -230,5 +198,45 @@ Public Class UCSet_ULog
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub btnLog_Click(sender As Object, e As EventArgs) Handles btnLog.Click
+        btnLog.BackColor = Color.FromArgb(255, 102, 0)
+        btnLog.ForeColor = Color.White
+
+        BtnSFee.BackColor = Color.White
+        BtnSFee.ForeColor = Color.FromArgb(91, 91, 91)
+
+        CboAction.DataSource = LogActionTitle_Table
+        CboAction.DisplayMember = "Action"
+        Dgv_Log.Visible = True
+        Dgv_Topup.Visible = False
+
+        CboAction.Visible = True
+        pnlDate.Visible = True
+        Button15.Visible = True
+
+        lblTotal.Visible = False
+        txtTotal.Visible = False
+    End Sub
+
+    Private Sub BtnSFee_Click(sender As Object, e As EventArgs) Handles BtnSFee.Click
+        BtnSFee.BackColor = Color.FromArgb(255, 102, 0)
+        BtnSFee.ForeColor = Color.White
+
+        btnLog.BackColor = Color.White
+        btnLog.ForeColor = Color.FromArgb(91, 91, 91)
+
+        Dgv_Log.Visible = False
+        Dgv_Topup.Visible = True
+        CboAction.DataSource = Nothing
+
+        CboAction.Visible = False
+        pnlDate.Visible = False
+        Button15.Visible = False
+
+        lblTotal.Visible = True
+        txtTotal.Visible = True
+        LoadServerFee()
     End Sub
 End Class

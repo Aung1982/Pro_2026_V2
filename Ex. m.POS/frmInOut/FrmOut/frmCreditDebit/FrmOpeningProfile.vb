@@ -22,7 +22,7 @@ Public Class FrmOpeningProfile
                 lblLimit.Visible = True
                 txtLAmt.Visible = True
             Case "Supplier"
-                If Std_Currency <> "" Then pnlSCOpening.Visible = True
+                'If Std_Currency <> "" Then pnlSCOpening.Visible = True
                 ChkConsig.Visible = True
         End Select
     End Sub

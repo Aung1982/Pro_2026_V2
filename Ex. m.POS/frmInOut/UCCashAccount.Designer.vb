@@ -84,8 +84,8 @@ Partial Class UCCashAccount
         Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Button7 = New System.Windows.Forms.Button()
+        Me.lblOpening = New System.Windows.Forms.Label()
+        Me.btnOpening = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Button6 = New System.Windows.Forms.Button()
         Me.lblInfo = New System.Windows.Forms.Label()
@@ -628,41 +628,41 @@ Partial Class UCCashAccount
         Me.Column4.Name = "Column4"
         Me.Column4.Visible = False
         '
-        'Label4
+        'lblOpening
         '
-        Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(669, 3)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(65, 26)
-        Me.Label4.TabIndex = 3550
-        Me.Label4.Text = "Opening"
+        Me.lblOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblOpening.AutoSize = True
+        Me.lblOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblOpening.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.lblOpening.Location = New System.Drawing.Point(662, 3)
+        Me.lblOpening.Name = "lblOpening"
+        Me.lblOpening.Size = New System.Drawing.Size(65, 26)
+        Me.lblOpening.TabIndex = 3550
+        Me.lblOpening.Text = "Opening"
         '
-        'Button7
+        'btnOpening
         '
-        Me.Button7.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button7.BackColor = System.Drawing.Color.White
-        Me.Button7.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
-        Me.Button7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button7.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button7.ForeColor = System.Drawing.Color.White
-        Me.Button7.Location = New System.Drawing.Point(739, 1)
-        Me.Button7.Name = "Button7"
-        Me.Button7.Size = New System.Drawing.Size(30, 30)
-        Me.Button7.TabIndex = 3549
-        Me.Button7.UseVisualStyleBackColor = False
+        Me.btnOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnOpening.BackColor = System.Drawing.Color.White
+        Me.btnOpening.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
+        Me.btnOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOpening.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOpening.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.btnOpening.ForeColor = System.Drawing.Color.White
+        Me.btnOpening.Location = New System.Drawing.Point(732, 1)
+        Me.btnOpening.Name = "btnOpening"
+        Me.btnOpening.Size = New System.Drawing.Size(30, 30)
+        Me.btnOpening.TabIndex = 3549
+        Me.btnOpening.UseVisualStyleBackColor = False
         '
         'Label1
         '
-        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(225, 3)
+        Me.Label1.Location = New System.Drawing.Point(221, 3)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(44, 26)
         Me.Label1.TabIndex = 3539
@@ -670,14 +670,14 @@ Partial Class UCCashAccount
         '
         'Button6
         '
-        Me.Button6.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button6.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Button6.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.Button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button6.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button6.ForeColor = System.Drawing.Color.White
-        Me.Button6.Location = New System.Drawing.Point(274, 1)
+        Me.Button6.Location = New System.Drawing.Point(270, 1)
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(30, 30)
         Me.Button6.TabIndex = 3538
@@ -685,7 +685,7 @@ Partial Class UCCashAccount
         '
         'lblInfo
         '
-        Me.lblInfo.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblInfo.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.lblInfo.AutoSize = True
         Me.lblInfo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblInfo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
@@ -697,7 +697,7 @@ Partial Class UCCashAccount
         '
         'Button4
         '
-        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
@@ -755,16 +755,17 @@ Partial Class UCCashAccount
         '
         'pnlUpCA
         '
-        Me.pnlUpCA.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlUpCA.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlUpCA.Controls.Add(Me.Button4)
         Me.pnlUpCA.Controls.Add(Me.lblInfo)
-        Me.pnlUpCA.Controls.Add(Me.Label4)
+        Me.pnlUpCA.Controls.Add(Me.lblOpening)
         Me.pnlUpCA.Controls.Add(Me.Label1)
         Me.pnlUpCA.Controls.Add(Me.Button6)
-        Me.pnlUpCA.Controls.Add(Me.Button7)
-        Me.pnlUpCA.Location = New System.Drawing.Point(318, 60)
+        Me.pnlUpCA.Controls.Add(Me.btnOpening)
+        Me.pnlUpCA.Location = New System.Drawing.Point(325, 60)
         Me.pnlUpCA.Name = "pnlUpCA"
-        Me.pnlUpCA.Size = New System.Drawing.Size(772, 33)
+        Me.pnlUpCA.Size = New System.Drawing.Size(765, 33)
         Me.pnlUpCA.TabIndex = 3551
         '
         'UCCashAccount
@@ -772,7 +773,6 @@ Partial Class UCCashAccount
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.pnlUpCA)
         Me.Controls.Add(Me.Button15)
         Me.Controls.Add(Me.BtnRcd)
         Me.Controls.Add(Me.btnCA)
@@ -781,6 +781,7 @@ Partial Class UCCashAccount
         Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.pnlCashAccount)
         Me.Controls.Add(Me.DgvCA)
+        Me.Controls.Add(Me.pnlUpCA)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCCashAccount"
@@ -827,8 +828,8 @@ Partial Class UCCashAccount
     Friend WithEvents Button6 As Button
     Friend WithEvents lblInfo As Label
     Friend WithEvents Button4 As Button
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Button7 As Button
+    Friend WithEvents lblOpening As Label
+    Friend WithEvents btnOpening As Button
     Friend WithEvents PnlOpening As Panel
     Friend WithEvents pnlUpCA As Panel
     Friend WithEvents Panel3 As Panel

@@ -239,7 +239,7 @@ Public Class UCSet_Printer
         Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung", True)
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         Dim str As String = GetID_to_String_off("Select Title From TblConfig Where Title = 'x_A5LeftMergin' LIMIT 1")
         If str = "" Then
             Dim d As String = "Insert Into TblConfig (Title,Valx) values ('x_A5LeftMergin','0');"
