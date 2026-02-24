@@ -25,17 +25,15 @@ Module Global_Function
     Public RegAcNo As String
     Public RegMail As String
     Public RegisterShopName As String = ""
-
     Public Banner_Img As String
     Public Banner_Link As String
     Public Currency_Rate As Double
     Public Currency_AID As Integer
     Public PurchaseRtnOR_Sale As Boolean
-
-    Public LoginUser As String
+    'Public LoginUser As String
     Public LoginLevel As String
     Public LoginStore As String = ""
-    Public LoginCashAccount As String
+    Public LoginCashAccount As String = ""
     Public LoginDate As Date
     Public LoginStVrNo As String
     Public LoginBalance As Double = 0
@@ -111,6 +109,7 @@ Module Global_Function
     Public is_PurchaseFocUsed As Boolean
     Public is_SaleDueDate As Boolean
     Public is_ExpiredUsed As Boolean
+    Public is_Opening As Boolean
     Public is_Consigment As Boolean
     Public is_ImeiUsed As Boolean
     Public is_TaxInclude As Boolean
@@ -154,7 +153,14 @@ Module Global_Function
         rtn = rtn.Replace("^", "-")
         Return rtn
     End Function
-
+    Public Function isOwnerAccount(ByVal ac As String)
+        Try
+            Dim i As Integer = Convert.ToInt32(ac)
+            Return True
+        Catch ex As Exception
+            Return False
+        End Try
+    End Function
     Public Function MMWords(ByVal str As String) As String
         Dim A1 As String = "[\u1000-\u1021]\u103A"
         Dim A2 As String = "[\u1000-\u1021]\u103A\u1037"
@@ -449,54 +455,14 @@ Module Global_Function
             Return 0
         End If
     End Function
-    'Public Sub GetAppSetting_Off()
-    '    Dim dt As DataTable
-    '    Dim Qry_Login As String = "Select   Currency,NumSale,St_SaleInDis," &
-    '        "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_GpCalculationType From TblAppSett LIMIT 1"
-    '    Dim ds As New DataSet
-    '    Dim da As SQLiteDataAdapter
-    '    da = New SQLiteDataAdapter(Qry_Login, con_off)
-    '    da.Fill(ds, "E")
-    '    dt = ds.Tables("E")
-    '    If dt.Rows().Count > 0 Then
-    '        Std_Currency = dt.Rows(0).Item("Currency").ToString
-    '        St_NumSalePrice = dt.Rows(0).Item("NumSale")
-    '        is_SaleInDis = wr(dt.Rows(0).Item("St_SaleInDis"))
-    '        is_SalePPrice = wr(dt.Rows(0).Item("St_SalePPrice"))
-    '        is_StockQtyNoSale = wr(dt.Rows(0).Item("St_StockQtyNoSale"))
-    '        'St_StockAdj = wr(dt.Rows(0).Item("St_StockAdj"))
-    '        is_ExpiredUsed = wr(dt.Rows(0).Item("St_ExpiredUsed"))
-    '        is_ImeiUsed = wr(dt.Rows(0).Item("St_ImeiUsed"))
-    '        is_Consigment = wr(dt.Rows(0).Item("St_Consigment"))
-    '        is_Delivery = wr(dt.Rows(0).Item("St_Delivery"))
-    '        is_TaxInclude = wr(dt.Rows(0).Item("St_TaxInclude"))
-    '        is_SaleDueDate = wr(dt.Rows(0).Item("St_SaleDueDate"))
-    '        is_SaleFocUsed = wr(dt.Rows(0).Item("St_SaleFocUsed"))
-    '        get_TaxPer = dt.Rows(0).Item("get_TaxPer")
-    '        St_GpCalculationType = dt.Rows(0).Item("St_GpCalculationType")
-    '    Else
-    '        Std_Currency = ""
-    '        St_NumSalePrice = 2
-    '        is_SalePPrice = False
-    '        is_StockQtyNoSale = False
-    '        ' St_StockAdj = False
-    '        is_ExpiredUsed = False
-    '        is_ImeiUsed = False
-    '        is_Consigment = False
-    '        is_Delivery = False
-    '        is_TaxInclude = False
-    '        is_SaleDueDate = False
-    '        is_SaleFocUsed = False
-    '        get_TaxPer = 0
-    '        St_GpCalculationType = 0
-    '    End If
-    'End Sub
+
     Public Sub GetAppSetting_Off()
         Try
             'St_PurchaseFocUsed,
             Dim dt As DataTable
             Dim Qry_Login As String = "Select   Currency,NumSale,St_SaleInDis,IDate,St_PurchaseFocUsed," &
-            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_GpCalculationType From TblAppSett LIMIT 1"
+            "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed," &
+            "St_TaxInclude,get_TaxPer,St_GpCalculationType,st_Opening From TblAppSett LIMIT 1"
             Dim ds As New DataSet
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(Qry_Login, con_off)
@@ -519,13 +485,14 @@ Module Global_Function
                 get_TaxPer = dt.Rows(0).Item("get_TaxPer") 'St_AppRegDate
                 St_AppRegDate = Date.ParseExact(dt.Rows(0).Item("IDate").ToString(), "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
                 St_GpCalculationType = dt.Rows(0).Item("St_GpCalculationType")
+                is_Opening = dt.Rows(0).Item("st_Opening")
             Else
                 Std_Currency = ""
                 St_NumSalePrice = 2
                 is_SaleInDis = False
                 is_SalePPrice = False
                 is_StockQtyNoSale = False
-                'St_StockAdj = False
+                is_Opening = False
                 is_ExpiredUsed = False
                 is_ImeiUsed = False
                 is_Consigment = False
@@ -542,202 +509,12 @@ Module Global_Function
 
     End Sub
 
-    'Public Sub GetAppSetting()
-    '    Try
-    '        Dim dt As DataTable
-    '        dt = Api_DtTable("http://" & ApiUrl & "/api/Global/GetAppSetting/" & DbName & "/" & RegKey)
-    '        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-    '            Std_Currency = dt.Rows(0).Item("Currency").ToString
-    '            St_NumSalePrice = dt.Rows(0).Item("NumSale")
-    '            is_SaleInDis = wr(dt.Rows(0).Item("St_SaleInDis"))
-    '            is_SalePPrice = wr(dt.Rows(0).Item("St_SalePPrice"))
-    '            is_StockQtyNoSale = wr(dt.Rows(0).Item("St_StockQtyNoSale"))
-    '            is_ExpiredUsed = wr(dt.Rows(0).Item("St_ExpiredUsed"))
-    '            is_ImeiUsed = wr(dt.Rows(0).Item("St_ImeiUsed"))
-    '            is_Consigment = wr(dt.Rows(0).Item("St_Consigment"))
-    '            is_Delivery = wr(dt.Rows(0).Item("St_Delivery"))
-    '            is_TaxInclude = wr(dt.Rows(0).Item("St_TaxInclude"))
-    '            is_SaleDueDate = wr(dt.Rows(0).Item("St_SaleDueDate"))
-    '            is_SaleFocUsed = wr(dt.Rows(0).Item("St_SaleFocUsed"))
-    '            is_PurchaseFocUsed = wr(dt.Rows(0).Item("St_PurchaseFocUsed"))
-    '            get_TaxPer = dt.Rows(0).Item("get_TaxPer") 'TblAppSett
-    '            St_AppRegDate = Date.ParseExact(dt.Rows(0).Item("IDate").ToString(), "dd/MM/yyyy", Globalization.CultureInfo.InvariantCulture)
-    '            St_GpCalculationType = dt.Rows(0).Item("St_GpCalculationType")
-    '        Else
-    '            Std_Currency = ""
-    '            St_NumSalePrice = 2
-    '            is_SaleInDis = False
-    '            is_SalePPrice = False
-    '            is_StockQtyNoSale = False
-    '            'St_StockAdj = False
-    '            is_ExpiredUsed = False
-    '            is_ImeiUsed = False
-    '            is_Consigment = False
-    '            is_Delivery = False
-    '            is_TaxInclude = False
-    '            is_SaleDueDate = False
-    '            is_SaleFocUsed = False
-    '            get_TaxPer = 0
-    '            St_GpCalculationType = 0
-    '        End If
-    '    Catch ex As Exception
-
-    '    End Try
-
-    'End Sub
     Private Function wr(ByVal k As Boolean) As Integer
         If k Then
             Return 1
         Else
             Return 0
         End If
-    End Function
-
-    Public Function loadPermission(ByVal UName As String, ByVal Pwd As String) As Integer
-        Try
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & DbName & "/" & UName & "/" & Pwd & "/" & RegKey)
-            Dim jsonObject As New JObject()
-            jsonObject("RegKey") = RegKey
-            jsonObject("UName") = UName
-            jsonObject("Pwd") = Pwd
-            Dim jsonToSend As String = jsonObject.ToString()
-            Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Global/loadPermission_2", jsonToSend)
-            If api.Success Then
-                dt = api.Table
-            Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                Return 0
-            End If
-
-            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    If UName = "Admin" Then
-                        P_s_Sale = 1
-                        P_s_EdPrice = 1
-                        P_s_Tran = 1
-                        P_s_Used = 1
-                        P_s_Dmg = 1
-                        P_s_RePrint = 1
-                        P_s_Refund = 1
-                        P_s_EdCB = 1
-                        P_s_EdStaff = 1
-                        P_s_pikDeli = 1
-                        P_s_RemDeli = 1
-
-                        'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
-                        P_p_Purchase = 1
-                        P_p_Return = 1
-                        P_p_EdCB = 1
-                        P_p_EdStaff = 1
-
-                        'Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
-                        P_stk_Stock = 1
-                        P_stk_Price = 1
-                        P_stk_Lgr = 1
-                        P_stk_History = 1
-
-                        'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
-                        P_Acc_CB = 1
-                        P_Acc_Lgr = 1
-                        P_Acc_Credit = 1
-                        P_Acc_CA = 1
-
-                        'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
-                        P_Sett_Info = 1
-                        P_Sett_Permit = 1
-                        P_Sett_Log = 1
-                        P_Sett_Ptr = 1
-
-                        'Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF,
-                        P_Rpt_Tri = 1
-                        P_Rpt_PL = 1
-                        P_Rpt_Balance = 1
-                        P_Rpt_CF = 1
-
-                        'P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return,
-                        P_Rpt_Sale = 1
-                        P_Rpt_Purchase = 1
-                        P_Rpt_Remain = 1
-                        P_Rpt_Refund = 1
-                        P_Rpt_Return = 1
-
-                        'P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
-                        P_Rpt_Tran = 1
-                        P_Rpt_Used = 1
-                        P_Rpt_Dmg = 1
-                        P_Rpt_ExpStk = 1
-                        P_Rpt_Deli = 1
-                    Else
-                        'Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli As Integer
-                        P_s_Sale = dt.Rows(0).Item("s_Sale")
-                        P_s_EdPrice = dt.Rows(0).Item("s_EdPrice")
-                        P_s_Tran = dt.Rows(0).Item("s_Tran")
-                        P_s_Used = dt.Rows(0).Item("s_Used")
-                        P_s_Dmg = dt.Rows(0).Item("s_Dmg")
-                        P_s_RePrint = dt.Rows(0).Item("s_RePrint")
-                        P_s_Refund = dt.Rows(0).Item("s_Refund")
-                        P_s_EdCB = dt.Rows(0).Item("s_EdCB")
-                        P_s_EdStaff = dt.Rows(0).Item("s_EdStaff")
-                        P_s_pikDeli = dt.Rows(0).Item("s_pikDeli")
-                        P_s_RemDeli = dt.Rows(0).Item("s_RemDeli")
-
-                        'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
-                        P_p_Purchase = dt.Rows(0).Item("p_Purchase")
-                        P_p_Return = dt.Rows(0).Item("p_Return")
-                        P_p_EdCB = dt.Rows(0).Item("p_EdCB")
-                        P_p_EdStaff = dt.Rows(0).Item("p_EdStaff")
-
-                        'Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
-                        P_stk_Stock = dt.Rows(0).Item("stk_Stock")
-                        P_stk_Price = dt.Rows(0).Item("stk_Price")
-                        P_stk_Lgr = dt.Rows(0).Item("stk_Lgr")
-                        P_stk_History = dt.Rows(0).Item("stk_History")
-
-                        'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
-                        P_Acc_CB = dt.Rows(0).Item("Acc_CB")
-                        P_Acc_Lgr = dt.Rows(0).Item("Acc_Lgr")
-                        P_Acc_Credit = dt.Rows(0).Item("Acc_Credit")
-                        P_Acc_CA = dt.Rows(0).Item("Acc_CA")
-
-                        'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
-                        P_Sett_Info = dt.Rows(0).Item("Sett_Info")
-                        P_Sett_Permit = dt.Rows(0).Item("Sett_Permit")
-                        P_Sett_Log = dt.Rows(0).Item("Sett_Log")
-                        P_Sett_Ptr = dt.Rows(0).Item("Sett_Ptr")
-
-                        'Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF,
-                        P_Rpt_Tri = dt.Rows(0).Item("Rpt_Tri")
-                        P_Rpt_PL = dt.Rows(0).Item("Rpt_PL")
-                        P_Rpt_Balance = dt.Rows(0).Item("Rpt_Balance")
-                        P_Rpt_CF = dt.Rows(0).Item("Rpt_CF")
-
-                        'P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return,
-                        P_Rpt_Sale = dt.Rows(0).Item("Rpt_Sale")
-                        P_Rpt_Purchase = dt.Rows(0).Item("Rpt_Purchase")
-                        P_Rpt_Remain = dt.Rows(0).Item("Rpt_Remain")
-                        P_Rpt_Refund = dt.Rows(0).Item("Rpt_Refund")
-                        P_Rpt_Return = dt.Rows(0).Item("Rpt_Return")
-
-                        'P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
-                        P_Rpt_Tran = dt.Rows(0).Item("Rpt_Tran")
-                        P_Rpt_Used = dt.Rows(0).Item("Rpt_Used")
-                        P_Rpt_Dmg = dt.Rows(0).Item("Rpt_Dmg")
-                        P_Rpt_ExpStk = dt.Rows(0).Item("Rpt_ExpStk")
-                        P_Rpt_Deli = dt.Rows(0).Item("Rpt_Deli")
-                        'p_SC_IO = dt.Rows(0).Item("p_SC_IO")
-                        'pb_SP_S_Prt = dt.Rows(0).Item("pb_SP_S_Prt")
-                    End If
-
-                    'End If
-                    Return dt.Rows(0).Item("AID")
-                Else
-                    Return 0
-                End If
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-            Return 0
-        End Try
     End Function
 
     Public Function Cal_USaleUnit(ByVal pQty As Double, ByVal un1 As String, ByVal un2 As String, ByVal un3 As String, ByVal un4 As String, ByVal uq1 As Double,

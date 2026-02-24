@@ -5,7 +5,7 @@ Imports Spire.Xls.Core.Spreadsheet.ConditionalFormatting
 Public Class UCSet_Shop
     Dim U As UCSet_Shop
 
-    Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc As Boolean
+    Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc, is_Open As Boolean
     Dim St_NumSP, St_Gp As Integer
     Dim cury_ As String
 
@@ -17,7 +17,7 @@ Public Class UCSet_Shop
         FrmSalePerson.ShowDialog()
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs)
         MsgBox("အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံကို ဆိုင်စဖွင့်ချိန်တွင် တစ်ကြိမ်သာ သတ်မှတ်သင့်ပါသည်။ ဆိုင်ဖွင့်ပြီးနောက်ပိုင်း တွက်ချက်သည့်ပုံစံပြောင်းလျင် အကြမ်းအမြတ်မမှန်နိုင်ပါ။")
     End Sub
 
@@ -29,40 +29,16 @@ Public Class UCSet_Shop
         InitializeComponent()
         U = Me
     End Sub
-    Private Sub chkTax_CheckedChanged(sender As Object, e As EventArgs) Handles chkTax.CheckedChanged
-        txtTaxPer.Text = ""
-        txtTaxPer.Enabled = chkTax.Checked
-    End Sub
+    'Private Sub chkTax_CheckedChanged(sender As Object, e As EventArgs)
+    '    txtTaxPer.Text = ""
+    '    txtTaxPer.Enabled = chkTax.Checked
+    'End Sub
 
-    Private Sub Label3_Click(sender As Object, e As EventArgs) Handles Label3.Click
-        FrmDeli.ShowDialog()
-    End Sub
+    'Private Sub Label3_Click(sender As Object, e As EventArgs)
+    '    FrmDeli.ShowDialog()
+    'End Sub
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-        Dim jsonObjectnew As New JObject()
-        Dim NewDate As String = St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
-        Try
-            St_AppRegDate = Date.ParseExact(NewDate, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
-        Catch ex As Exception
-            MsgBox(ex.Message & " ရက်/လ ဂဏန်း ၂ လုံးဖြစ်ရမည်။")
-            Exit Sub
-        End Try
-        jsonObjectnew("NewDate") = NewDate
-        jsonObjectnew("RegKey") = RegKey
-        jsonObjectnew("RegAcNo") = RegAcNo
-        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/UpdAddingData_Bgd", jsonToSendnew)
-        If responseDictnew.ContainsKey("message") Then
-            'If responseDictnew("std") = 0 Then
 
-            'End If
-            MsgBox(responseDictnew("message").ToString)
-        End If
-    End Sub
-
-    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
-        frmServices.ShowDialog()
-    End Sub
 
     Public Sub LoadIni()
         St_NumSP = St_NumSalePrice
@@ -79,25 +55,122 @@ Public Class UCSet_Shop
         is_SaleDuDt = is_SaleDueDate
         is_SaleFoc = is_SaleFocUsed
         is_PurchaseFoc = is_PurchaseFocUsed
+        is_Open = is_Opening
 
-        chkDis.Checked = is_SaleInDis
-        chkSalePPrice.Checked = is_SalePPrice
-        chkStockPM.Checked = is_StockQtyNoSale
-
-        chkExpDate.Checked = is_ExpiredUsed
-        chkIMEI.Checked = is_ImeiUsed
-        ChkConsign.Checked = is_Consigment
-        chkDeliUsed.Checked = is_Delivery
-        chkTax.Checked = is_TaxInclude
-        If chkTax.Checked Then
-            txtTaxPer.Text = get_TaxPer
+        If is_Opening Then
+            RadOpening.BackgroundImage = My.Resources.radio_yes
+            RadOpening.Tag = "1"
+        Else
+            RadOpening.BackgroundImage = My.Resources.radio_no
+            RadOpening.Tag = "0"
         End If
-        chkDueDate.Checked = is_SaleDueDate
-        ChkFOC.Checked = is_SaleFocUsed
-        ChkFOCPurchase.Checked = is_PurchaseFocUsed
-        txtTaxPer.Enabled = is_TaxInclude
-        'New ############
 
+        If is_ImeiUsed Then
+            RadIMEI.BackgroundImage = My.Resources.radio_yes
+            RadIMEI.Tag = "1"
+        Else
+            RadIMEI.BackgroundImage = My.Resources.radio_no
+            RadIMEI.Tag = "0"
+        End If
+
+        If is_SaleInDis Then
+            RadDis.BackgroundImage = My.Resources.radio_yes
+            RadDis.Tag = "1"
+        Else
+            RadDis.BackgroundImage = My.Resources.radio_no
+            RadDis.Tag = "0"
+        End If
+
+        If is_SalePPrice Then
+            RadSalePPrice.BackgroundImage = My.Resources.radio_yes
+            RadSalePPrice.Tag = "1"
+        Else
+            RadSalePPrice.BackgroundImage = My.Resources.radio_no
+            RadSalePPrice.Tag = "0"
+        End If
+
+        If is_StockQtyNoSale Then
+            RadStockMinus.BackgroundImage = My.Resources.radio_yes
+            RadStockMinus.Tag = "1"
+        Else
+            RadStockMinus.BackgroundImage = My.Resources.radio_no
+            RadStockMinus.Tag = "0"
+        End If
+
+        If is_ExpiredUsed Then
+            RadExpDate.BackgroundImage = My.Resources.radio_yes
+            RadExpDate.Tag = "1"
+        Else
+            RadExpDate.BackgroundImage = My.Resources.radio_no
+            RadExpDate.Tag = "0"
+        End If
+
+        If is_Consigment Then
+            RadConsign.BackgroundImage = My.Resources.radio_yes
+            RadConsign.Tag = "1"
+        Else
+            RadConsign.BackgroundImage = My.Resources.radio_no
+            RadConsign.Tag = "0"
+        End If
+
+        BtnDelivery.Enabled = is_Delivery
+        If is_Delivery Then
+            RadDelivery.BackgroundImage = My.Resources.radio_yes
+            RadDelivery.Tag = "1"
+        Else
+            RadDelivery.BackgroundImage = My.Resources.radio_no
+            RadDelivery.Tag = "0"
+        End If
+
+        txtTaxPer.Enabled = is_TaxInclude
+        If is_TaxInclude Then
+            RadTax.BackgroundImage = My.Resources.radio_yes
+            RadTax.Tag = "1"
+            txtTaxPer.Text = get_TaxPer
+        Else
+            RadTax.BackgroundImage = My.Resources.radio_no
+            RadTax.Tag = "0"
+            txtTaxPer.Text = "0"
+        End If
+
+        If is_SaleDueDate Then
+            RadDueDate.BackgroundImage = My.Resources.radio_yes
+            RadDueDate.Tag = "1"
+        Else
+            RadDueDate.BackgroundImage = My.Resources.radio_no
+            RadDueDate.Tag = "0"
+        End If
+
+        If is_SaleFocUsed Then
+            RadSaleFOC.BackgroundImage = My.Resources.radio_yes
+            RadSaleFOC.Tag = "1"
+        Else
+            RadSaleFOC.BackgroundImage = My.Resources.radio_no
+            RadSaleFOC.Tag = "0"
+        End If
+
+        If is_PurchaseFocUsed Then
+            RadFOCPurchase.BackgroundImage = My.Resources.radio_yes
+            RadFOCPurchase.Tag = "1"
+        Else
+            RadFOCPurchase.BackgroundImage = My.Resources.radio_no
+            RadFOCPurchase.Tag = "0"
+        End If
+        'chkDis.Checked = is_SaleInDis
+        'chkSalePPrice.Checked = is_SalePPrice
+        'chkStockPM.Checked = is_StockQtyNoSale
+        'chkExpDate.Checked = is_ExpiredUsed
+        'chkIMEI.Checked = is_ImeiUsed
+        'ChkConsign.Checked = is_Consigment
+        'chkDeliUsed.Checked = is_Delivery
+        'chkTax.Checked = is_TaxInclude
+        'If chkTax.Checked Then
+        '    txtTaxPer.Text = get_TaxPer
+        'End If
+        'chkDueDate.Checked = is_SaleDueDate
+        'ChkFOC.Checked = is_SaleFocUsed
+        'ChkFOCPurchase.Checked = is_PurchaseFocUsed
+        'New ############
         Dim Path_ As String = Application.StartupPath & "\xData\xCurrency"
         cboCurrency.Items.Clear()
         cboCurrency.Items.Add("")
@@ -114,6 +187,7 @@ Public Class UCSet_Shop
         If St_NumSalePrice = 4 Then
             St_NumSalePrice = 3
         End If
+
         'Last Purchase Price 0
         'Average 1
         'FIFO 2
@@ -122,8 +196,9 @@ Public Class UCSet_Shop
         cboGPCalculate.SelectedIndex = St_GpCalculationType
         cboSalePrice.SelectedIndex = St_NumSalePrice - 1
 
-        txtBgDay.Text = St_AppRegDate.Day.ToString()
-        txtBgMonth.Text = St_AppRegDate.Month.ToString()
+        cboBgMonth.SelectedIndex = St_AppRegDate.Month - 1
+        'txtBgDay.Text = St_AppRegDate.Day.ToString()
+        'txtBgMonth.Text = St_AppRegDate.Month.ToString()
 
         'If St_GpCalculationType = 0 Then
         '    cboGPCalculate.Enabled = True
@@ -143,7 +218,6 @@ Public Class UCSet_Shop
         cboGPCalculate.Items.Add("Average")
         cboGPCalculate.Items.Add("FIFO")
         cboGPCalculate.Items.Add("LIFO")
-
         '    If St_GpCalculationType > 1 Then
     End Sub
 
@@ -170,71 +244,80 @@ Public Class UCSet_Shop
             End If
         End If
 
-        St_SaleD = chkDis.Checked
+        is_Open = sToB(RadOpening.Tag) ' chkDis.Checked
+        If is_Opening <> is_Open Then
+            If sToB(RadOpening.Tag) = True Then
+                lg = lg & "Opening စာရင်းဖွင် (On),"
+            Else
+                lg = lg & "Opening စာရင်းဖွင်(Off),"
+            End If
+        End If
+
+        St_SaleD = sToB(RadDis.Tag) ' chkDis.Checked
         If is_SaleInDis <> St_SaleD Then
-            If chkDis.Checked = True Then
+            If sToB(RadDis.Tag) = True Then
                 lg = lg & "အရောင်းတွင် Item တစ်ခုချင်းအား Discount ပေးမည် (On),"
             Else
                 lg = lg & "အရောင်းတွင် Item တစ်ခုချင်းအား Discount ပေးမည် (Off),"
             End If
         End If
-        SalePPrice = chkSalePPrice.Checked
+        SalePPrice = sToB(RadSalePPrice.Tag) ' chkSalePPrice.Checked
         If is_SalePPrice <> SalePPrice Then
-            If chkSalePPrice.Checked = True Then
+            If sToB(RadSalePPrice.Tag) = True Then
                 lg = lg & "အရောင်း ပစ္စည်းရှာခြင်းတွင် ဝယ်ဈေးဖေါ်ပြမည် (On),"
             Else
                 lg = lg & "အရောင်း ပစ္စည်းရှာခြင်းတွင် ဝယ်ဈေးဖေါ်ပြမည် (Off),"
             End If
         End If
 
-        StockPM = chkStockPM.Checked
+        StockPM = sToB(RadStockMinus.Tag) ' chkStockPM.Checked
         If StockPM <> is_StockQtyNoSale Then
-            If chkStockPM.Checked = True Then
+            If sToB(RadStockMinus.Tag) = True Then
                 lg = lg & "stock လက်ကျန်မရှိပဲ အနုတ် (-) ဖြင့်ရောင်းခွင့်ပြုမည် (On),"
             Else
                 lg = lg & "stock လက်ကျန်မရှိပဲ အနုတ် (-) ဖြင့်ရောင်းခွင့်ပြုမည် (Off),"
             End If
         End If
 
-        is_Expired = chkExpDate.Checked
+        is_Expired = sToB(RadExpDate.Tag) ' chkExpDate.Checked
         If is_Expired <> is_ExpiredUsed Then
-            If chkExpDate.Checked = True Then
+            If sToB(RadExpDate.Tag) = True Then
                 lg = lg & "Expired Date အသုံးပြုမည် (On),"
             Else
                 lg = lg & "Expired Date အသုံးပြုမည် (Off),"
             End If
         End If
 
-        is_Imei = chkIMEI.Checked
+        is_Imei = sToB(RadIMEI.Tag) ' chkIMEI.Checked
         If is_Imei <> is_ImeiUsed Then
-            If chkIMEI.Checked = True Then
+            If sToB(RadIMEI.Tag) = True Then
                 lg = lg & "IMEI အသုံးပြုမည် (On),"
             Else
                 lg = lg & "IMEI အသုံးပြုမည် (Off),"
             End If
         End If
 
-        is_Consig = ChkConsign.Checked
+        is_Consig = sToB(RadConsign.Tag) 'ChkConsign.Checked
         If is_Consig <> is_Consigment Then
-            If ChkConsign.Checked = True Then
+            If sToB(RadConsign.Tag) = True Then
                 lg = lg & "Consigment အဝယ် အသုံးပြုမည် (On),"
             Else
                 lg = lg & "Consigment အဝယ် အသုံးပြုမည် (Off),"
             End If
         End If
 
-        is_Deli = chkDeliUsed.Checked
+        is_Deli = sToB(RadDelivery.Tag) 'chkDeliUsed.Checked
         If is_Deli <> is_Delivery Then
-            If chkDeliUsed.Checked = True Then
+            If sToB(RadDelivery.Tag) = True Then
                 lg = lg & "Deli Setting (On),"
             Else
                 lg = lg & "Deli Setting (Off),"
             End If
         End If
 
-        is_Tax = chkTax.Checked
+        is_Tax = sToB(RadTax.Tag) ' chkTax.Checked
         If is_Tax <> is_TaxInclude Then
-            If chkTax.Checked = True Then
+            If sToB(RadTax.Tag) = True Then
                 lg = lg & "အရောင်းတွင် Tax အသုံးပြုမည် (On), "
                 lg = lg & "Tax(" & ChangeNumber(txtTaxPer.Text) & "),"
             Else
@@ -242,27 +325,27 @@ Public Class UCSet_Shop
             End If
         End If
 
-        is_SaleDuDt = chkDueDate.Checked
+        is_SaleDuDt = sToB(RadDueDate.Tag) ' chkDueDate.Checked
         If is_SaleDuDt <> is_SaleDueDate Then
-            If chkDueDate.Checked = True Then
+            If sToB(RadDueDate.Tag) = True Then
                 lg = lg & "အရောင်း Due Date အသုံးပြုမည် (On),"
             Else
                 lg = lg & "အရောင်း Due Date အသုံးပြုမည် (Off),"
             End If
         End If
 
-        is_SaleFoc = ChkFOC.Checked
+        is_SaleFoc = sToB(RadSaleFOC.Tag) ' ChkFOC.Checked
         If is_SaleFoc <> is_SaleFocUsed Then
-            If ChkFOC.Checked = True Then
+            If sToB(RadSaleFOC.Tag) = True Then
                 lg = lg & "အရောင်း FOC အသုံးပြုမည် (On),"
             Else
                 lg = lg & "အရောင်း FOC အသုံးပြုမည် (Off),"
             End If
         End If
 
-        is_PurchaseFoc = ChkFOCPurchase.Checked
+        is_PurchaseFoc = sToB(RadFOCPurchase.Tag)  'ChkFOCPurchase.Checked
         If is_PurchaseFoc <> is_PurchaseFocUsed Then
-            If ChkFOCPurchase.Checked = True Then
+            If sToB(RadFOCPurchase.Tag) = True Then
                 lg = lg & "အဝယ် FOC အသုံးပြုမည် (On),"
             Else
                 lg = lg & "အဝယ် FOC အသုံးပြုမည် (Off),"
@@ -281,19 +364,6 @@ Public Class UCSet_Shop
             lg = lg & StrGp & " သို့ ပြင်ခြင်း,"
         End If
 
-        'cury_ = Std_Currency
-        'St_NumSP = St_NumSalePrice
-        'St_SaleD = is_SaleInDis
-        'SalePPrice = is_SalePPrice
-        'StockPM = is_StockQtyNoSale
-        'St_StkAdj = St_StockAdj
-        'is_Expired = is_ExpiredUsed
-        'is_Imei = is_ImeiUsed
-        'is_Consig = is_Consigment
-        'is_Deli = is_Delivery
-        'is_Tax = is_TaxInclude
-        'is_SaleDuDt = is_SaleDueDate
-        'is_SaleFoc = is_SaleFocUsed
         Dim tx As Double = ChangeNumber(txtTaxPer.Text)
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("cboCurrency") = cboCurrency.Text
@@ -314,6 +384,18 @@ Public Class UCSet_Shop
         jsonObjectnew("St_Gp") = St_Gp
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("lg") = lg
+        jsonObjectnew("is_Opening") = rv(is_Open)
+
+        Dim NewDate As String = "" ' St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
+        Try
+            Dim endOfMonth As Date = DateSerial(St_AppRegDate.Year, cboBgMonth.SelectedIndex + 2, 0)
+            St_AppRegDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
+            NewDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture).ToString
+        Catch ex As Exception
+            MsgBox(ex.Message & " ရက်/လ ဂဏန်း ၂ လုံးဖြစ်ရမည်။")
+            Exit Sub
+        End Try
+        jsonObjectnew("NewDate") = NewDate
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/UpdAddingData", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -321,19 +403,18 @@ Public Class UCSet_Shop
                 St_GpCalculationType = St_Gp
                 Std_Currency = cboCurrency.Text
                 St_NumSalePrice = St_NumSP
-                is_SaleInDis = chkDis.Checked
-                is_SalePPrice = chkSalePPrice.Checked
-                is_StockQtyNoSale = chkStockPM.Checked
-
-                'St_TypeOfShop = TypeOfShop
-                is_ExpiredUsed = chkExpDate.Checked
-                is_ImeiUsed = chkIMEI.Checked
-                is_Consigment = ChkConsign.Checked
-                is_Delivery = chkDeliUsed.Checked
-                is_TaxInclude = chkTax.Checked
-                is_SaleDueDate = chkDueDate.Checked
-                is_SaleFocUsed = ChkFOC.Checked
-                is_PurchaseFocUsed = ChkFOCPurchase.Checked
+                is_SaleInDis = sToB(RadDis.Tag) ' chkDis.Checked
+                is_SalePPrice = sToB(RadSalePPrice.Tag) '  chkSalePPrice.Checked
+                is_StockQtyNoSale = sToB(RadStockMinus.Tag) ' chkStockPM.Checked
+                is_ExpiredUsed = sToB(RadExpDate.Tag) ' chkExpDate.Checked
+                is_ImeiUsed = sToB(RadIMEI.Tag) ' chkIMEI.Checked
+                is_Consigment = sToB(RadConsign.Tag) '  ChkConsign.Checked
+                is_Delivery = sToB(RadDelivery.Tag) ' chkDeliUsed.Checked
+                is_TaxInclude = sToB(RadTax.Tag) '  chkTax.Checked
+                is_SaleDueDate = sToB(RadDueDate.Tag) ' chkDueDate.Checked
+                is_SaleFocUsed = sToB(RadSaleFOC.Tag) ' ChkFOC.Checked
+                is_PurchaseFocUsed = sToB(RadFOCPurchase.Tag) ' ChkFOCPurchase.Checked
+                is_Opening = sToB(RadOpening.Tag)
                 get_TaxPer = 0
                 If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
             End If
@@ -341,42 +422,35 @@ Public Class UCSet_Shop
 
         End If
     End Sub
-    'Dim M_ As String = ""
-    'M_ = M_ & "IF NOT EXISTS (SELECT Top(1) AID FROM TblAppSett" &
-    '" WHERE  rKey= '" & RegKey & "') BEGIN INSERT INTO TblAppSett (Currency,NumSale,St_SaleInDis," &
-    '"St_SalePPrice,St_StockQtyNoSale,rKey,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate," &
-    '"St_SaleFocUsed,St_TaxInclude,get_TaxPer,St_PurchaseFocUsed,St_GpCalculationType) values (N'" & cboCurrency.Text & "','" & St_NumSP & "','" & rv(St_SaleD) & "','" &
-    'rv(SalePPrice) & "','" & rv(StockPM) & "','" & RegKey & "','" & rv(is_Deli) & "','" & rv(is_Expired) & "','" & rv(is_Imei) & "','" &
-    'rv(is_Consig) & "','" & rv(is_SaleDuDt) & "','" & rv(is_SaleFoc) & "','" & rv(is_Tax) & "','" & tx & "','" & rv(is_PurchaseFoc) & "','" & St_Gp &
-    '"') End ELSE Update TblAppSett Set Currency = N'" & cboCurrency.Text & "',NumSale = '" & St_NumSP & "',St_SaleInDis = '" & rv(St_SaleD) & "',St_SalePPrice = '" & rv(SalePPrice) &
-    '"',St_StockQtyNoSale = '" & rv(StockPM) & "',St_Delivery = '" & rv(is_Deli) & "',St_ExpiredUsed = '" & rv(is_Expired) &
-    '"',St_ImeiUsed = '" & rv(is_Imei) & "',St_Consigment = '" & rv(is_Consig) & "',St_SaleDueDate = '" & rv(is_SaleDuDt) & "',St_SaleFocUsed = '" & rv(is_SaleFoc) &
-    '"',St_TaxInclude = '" & rv(is_Tax) & "',get_TaxPer = '" & tx & "',St_PurchaseFocUsed = '" & rv(is_PurchaseFoc) & "',St_GpCalculationType = '" & St_Gp & "' Where rKey = '" & RegKey & "';"
+    'Private Sub PictureBox2_Click(sender As Object, e As EventArgs)
+    '    Dim jsonObjectnew As New JObject()
+    '    Dim NewDate As String = St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
+    '    Try
+    '        St_AppRegDate = Date.ParseExact(NewDate, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message & " ရက်/လ ဂဏန်း ၂ လုံးဖြစ်ရမည်။")
+    '        Exit Sub
+    '    End Try
+    '    jsonObjectnew("NewDate") = NewDate
+    '    jsonObjectnew("RegKey") = RegKey
+    '    jsonObjectnew("RegAcNo") = RegAcNo
+    '    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/UpdAddingData_Bgd", jsonToSendnew)
+    '    If responseDictnew.ContainsKey("message") Then
+    '        'If responseDictnew("std") = 0 Then
 
-    'Dim Act As String = "ဖြည့်စွတ်အသုံးပြုရန်"
-    'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'" & Act & "',N'" & LoginUser & "','" & RegKey & "',N'" & lg & "');"
+    '        'End If
+    '        MsgBox(responseDictnew("message").ToString)
+    '    End If
+    'End Sub
 
-    'If CreateTBL(M_) = True Then
-    '    St_GpCalculationType = St_Gp
-    '    Std_Currency = cboCurrency.Text
-    '    St_NumSalePrice = St_NumSP
-    '    is_SaleInDis = chkDis.Checked
-    '    is_SalePPrice = chkSalePPrice.Checked
-    '    is_StockQtyNoSale = chkStockPM.Checked
-
-    '    'St_TypeOfShop = TypeOfShop
-    '    is_ExpiredUsed = chkExpDate.Checked
-    '    is_ImeiUsed = chkIMEI.Checked
-    '    is_Consigment = ChkConsign.Checked
-    '    is_Delivery = chkDeliUsed.Checked
-    '    is_TaxInclude = chkTax.Checked
-    '    is_SaleDueDate = chkDueDate.Checked
-    '    is_SaleFocUsed = ChkFOC.Checked
-    '    is_PurchaseFocUsed = ChkFOCPurchase.Checked
-    '    get_TaxPer = 0
-    '    If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
-    '    'St_SaleInSP = StSaleInSP
-    'End If
+    Private Function sToB(ByVal ck As String) As Integer
+        If ck = "1" Then
+            Return True
+        Else
+            Return False
+        End If
+    End Function
 
     Private Function rv(ByVal ck As Boolean) As Integer
         If ck Then
@@ -386,11 +460,11 @@ Public Class UCSet_Shop
         End If
     End Function
 
-    Private Sub chkStockPM_MouseClick(sender As Object, e As MouseEventArgs) Handles chkStockPM.MouseClick
-        If chkStockPM.Checked = True Then
-            MsgBox("stock လက်ကျန်မရှိပဲ (-)အနုတ်ဖြင့်ရောင်းလျင် အရှုံးအမြတ်နှင့်စာရင်းချုပ် မမှန်နိုင်ပါ။")
-        End If
-    End Sub
+    'Private Sub chkStockPM_MouseClick(sender As Object, e As MouseEventArgs)
+    '    If chkStockPM.Checked = True Then
+    '        MsgBox("stock လက်ကျန်မရှိပဲ (-)အနုတ်ဖြင့်ရောင်းလျင် အရှုံးအမြတ်နှင့်စာရင်းချုပ် မမှန်နိုင်ပါ။")
+    '    End If
+    'End Sub
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         FrmStore.ShowDialog()
@@ -400,19 +474,151 @@ Public Class UCSet_Shop
         FrmServicesSetting.ShowDialog()
     End Sub
 
-    Private Sub btnDeli_Click(sender As Object, e As EventArgs) Handles btnDeli.Click
+    Private Sub btnDeli_Click(sender As Object, e As EventArgs) Handles BtnDelivery.Click
         FrmDeli.ShowDialog()
     End Sub
 
-    Private Sub chkExpDate_CheckedChanged(sender As Object, e As EventArgs) Handles chkExpDate.CheckedChanged
-        If chkExpDate.Checked Then
-            If chkIMEI.Checked Then chkIMEI.Checked = False
+    'Private Sub chkExpDate_CheckedChanged(sender As Object, e As EventArgs)
+    '    If chkExpDate.Checked Then
+    '        If chkIMEI.Checked Then chkIMEI.Checked = False
+    '    End If
+    'End Sub
+
+    'Private Sub chkIMEI_CheckedChanged(sender As Object, e As EventArgs)
+    '    If chkIMEI.Checked Then
+    '        If chkExpDate.Checked Then chkExpDate.Checked = False
+    '    End If
+    'End Sub
+
+    Private Sub RadIMEI_Click(sender As Object, e As EventArgs) Handles RadIMEI.Click
+        RadIMEI.Focus()
+        If RadIMEI.Tag Is Nothing OrElse RadIMEI.Tag.ToString() = "0" Then
+            RadIMEI.Tag = "1"
+            RadIMEI.BackgroundImage = My.Resources.radio_yes
+
+            RadExpDate.Tag = "0"
+            RadExpDate.BackgroundImage = My.Resources.radio_no
+        Else
+            RadIMEI.Tag = "0"
+            RadIMEI.BackgroundImage = My.Resources.radio_no
         End If
     End Sub
+    Private Sub RadExpDate_Click(sender As Object, e As EventArgs) Handles RadExpDate.Click
+        RadExpDate.Focus()
+        If RadExpDate.Tag Is Nothing OrElse RadExpDate.Tag.ToString() = "0" Then
+            RadExpDate.Tag = "1"
+            RadExpDate.BackgroundImage = My.Resources.radio_yes
 
-    Private Sub chkIMEI_CheckedChanged(sender As Object, e As EventArgs) Handles chkIMEI.CheckedChanged
-        If chkIMEI.Checked Then
-            If chkExpDate.Checked Then chkExpDate.Checked = False
+            RadIMEI.Tag = "0"
+            RadIMEI.BackgroundImage = My.Resources.radio_no
+        Else
+            RadExpDate.Tag = "0"
+            RadExpDate.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadTax_Click(sender As Object, e As EventArgs) Handles RadTax.Click
+        RadTax.Focus()
+        If RadTax.Tag Is Nothing OrElse RadTax.Tag.ToString() = "0" Then
+            RadTax.Tag = "1"
+            RadTax.BackgroundImage = My.Resources.radio_yes
+            txtTaxPer.Enabled = True
+        Else
+            txtTaxPer.Enabled = False
+            txtTaxPer.Text = 0
+            RadTax.Tag = "0"
+            RadTax.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadDis_Click(sender As Object, e As EventArgs) Handles RadDis.Click
+        RadDis.Focus()
+        If RadDis.Tag Is Nothing OrElse RadDis.Tag.ToString() = "0" Then
+            RadDis.Tag = "1"
+            RadDis.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadDis.Tag = "0"
+            RadDis.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadSaleFOC_Click(sender As Object, e As EventArgs) Handles RadSaleFOC.Click
+        RadSaleFOC.Focus()
+        If RadSaleFOC.Tag Is Nothing OrElse RadSaleFOC.Tag.ToString() = "0" Then
+            RadSaleFOC.Tag = "1"
+            RadSaleFOC.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadSaleFOC.Tag = "0"
+            RadSaleFOC.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadDueDate_Click(sender As Object, e As EventArgs) Handles RadDueDate.Click
+        RadDueDate.Focus()
+        If RadDueDate.Tag Is Nothing OrElse RadDueDate.Tag.ToString() = "0" Then
+            RadDueDate.Tag = "1"
+            RadDueDate.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadDueDate.Tag = "0"
+            RadDueDate.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadFOCPurchase_Click(sender As Object, e As EventArgs) Handles RadFOCPurchase.Click
+        RadFOCPurchase.Focus()
+        If RadFOCPurchase.Tag Is Nothing OrElse RadFOCPurchase.Tag.ToString() = "0" Then
+            RadFOCPurchase.Tag = "1"
+            RadFOCPurchase.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadFOCPurchase.Tag = "0"
+            RadFOCPurchase.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadConsign_Click(sender As Object, e As EventArgs) Handles RadConsign.Click
+        RadConsign.Focus()
+        If RadConsign.Tag Is Nothing OrElse RadConsign.Tag.ToString() = "0" Then
+            RadConsign.Tag = "1"
+            RadConsign.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadConsign.Tag = "0"
+            RadConsign.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadSalePPrice_Click(sender As Object, e As EventArgs) Handles RadSalePPrice.Click
+        RadSalePPrice.Focus()
+        If RadSalePPrice.Tag Is Nothing OrElse RadSalePPrice.Tag.ToString() = "0" Then
+            RadSalePPrice.Tag = "1"
+            RadSalePPrice.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadSalePPrice.Tag = "0"
+            RadSalePPrice.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadStockMinus_Click(sender As Object, e As EventArgs) Handles RadStockMinus.Click
+        RadStockMinus.Focus()
+        If RadStockMinus.Tag Is Nothing OrElse RadStockMinus.Tag.ToString() = "0" Then
+            RadStockMinus.Tag = "1"
+            RadStockMinus.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadStockMinus.Tag = "0"
+            RadStockMinus.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadOpening_Click(sender As Object, e As EventArgs) Handles RadOpening.Click
+        RadOpening.Focus()
+        If RadOpening.Tag Is Nothing OrElse RadOpening.Tag.ToString() = "0" Then
+            RadOpening.Tag = "1"
+            RadOpening.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadOpening.Tag = "0"
+            RadOpening.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadDelivery_Click(sender As Object, e As EventArgs) Handles RadDelivery.Click
+        RadDelivery.Focus()
+        If RadDelivery.Tag Is Nothing OrElse RadDelivery.Tag.ToString() = "0" Then
+            RadDelivery.Tag = "1"
+            RadDelivery.BackgroundImage = My.Resources.radio_yes
+            BtnDelivery.Enabled = True
+        Else
+            RadDelivery.Tag = "0"
+            RadDelivery.BackgroundImage = My.Resources.radio_no
+            BtnDelivery.Enabled = False
         End If
     End Sub
 End Class

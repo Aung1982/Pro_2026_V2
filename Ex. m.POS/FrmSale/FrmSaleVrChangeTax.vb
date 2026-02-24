@@ -50,26 +50,9 @@
             lblTax.Enabled = True
             txtTax.Enabled = True
 
-            'lblTotal.Location = New Point(6, 148)
-            'txtTotal.Location = New Point(188, 138)
-
-            'lblCash.Location = New Point(6, 212)
-            'txtCash.Location = New Point(188, 202)
-
-            'lblChange.Location = New Point(6, 278)
-            'txtChange.Location = New Point(188, 268)
         Else
             lblTax.Enabled = False
             txtTax.Enabled = False
-
-            'lblTotal.Location = New Point(6, 84)
-            'txtTotal.Location = New Point(188, 74)
-
-            'lblCash.Location = New Point(6, 155)
-            'txtCash.Location = New Point(188, 145)
-
-            'lblChange.Location = New Point(6, 226)
-            'txtChange.Location = New Point(188, 216)
 
         End If
     End Sub
@@ -108,8 +91,6 @@
     Private Sub txtDiscountLostFocus(sender As Object, e As EventArgs) Handles txtDiscount.LostFocus
         Dim dis As Double = ChangeNumber(txtDiscount.Text)
         Dim o_dis As Double = ChangeNumber(txtOrgDis.Text)
-        'If dis <> o_dis Then
-        'End If
         If dis > 0 Then
             DisKeyDown()
         End If
@@ -121,6 +102,7 @@
     End Sub
 
     Private Sub Button2_Click_1(sender As Object, e As EventArgs) Handles Button2.Click
+        SaleDone = False
         Me.Close()
     End Sub
 End Class

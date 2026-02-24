@@ -5,7 +5,7 @@ Public Class UCAccountOut
 
     Dim UC_Sale As UCSale = New UCSale
     Dim UC_CashAccount As UCCashAccount = New UCCashAccount
-    Dim UC_CreditAll As UCCreditAll = New UCCreditAll
+    Dim UC_CreditDebit As UCDebitCredit = New UCDebitCredit
     Dim UC_CashBook As UCCashBook = New UCCashBook
     Dim UC_GenrealLedger As UCGenrealLedger = New UCGenrealLedger
     Private _toolTip As New ToolTip()
@@ -98,8 +98,8 @@ Public Class UCAccountOut
         End If
 
         InClr()
-        FrmDeshboard.UCFormPanel(UC_CreditAll, FrmDeshboard.Panel_Main)
-        UC_CreditAll.LoadIni()
+        FrmDeshboard.UCFormPanel(UC_CreditDebit, FrmDeshboard.Panel_Main)
+        UC_CreditDebit.LoadIni()
 
         pnlCredit.BackColor = Sl_Clr
         lblCredit.ForeColor = Color.White

@@ -415,13 +415,12 @@ Public Class UCReportAccount
                     'If Dgv_Tri.Visible = True Then
                     If CboFromMonth.Text = "ယခုလအတွက်" Then
                         isMonthly = True
-                        'lblSearch.Text = "Tiral: " & CboFromMonth.Text
-                        Dim stMonth As String = New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
-                        Dim curDate As String = Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
+
                         Dim st = ""
                         If (cboStore.Text <> "") Then st = cboStore.Text
-                        Dim stDate As String = stMonth.Replace("/", "-")
-                        Dim edDate As String = curDate.Replace("/", "-")
+                        Dim stDate As String = New Date(Today.Year, Today.Month, 1).ToString("yyyy-MM-dd")
+                        Dim ed_Date As Date = DateSerial(Year(Today), Month(Today) + 1, 0)
+                        Dim edDate As String = ed_Date.ToString("yyyy-MM-dd")
 
                         Dim jsonObject As New JObject()
                         jsonObject("RegKey") = RegKey
@@ -466,10 +465,6 @@ Public Class UCReportAccount
                             Me.Cursor = Cursors.Arrow
                         End If
                     Else
-                        'If CboSearch.SelectedIndex < 0 Then
-                        '    MsgBox("Select Month again!")
-                        '    Exit Sub
-                        'End If
                         If CboFromMonth.Text = "" Then
                             MsgBox("Select Month!")
                             Exit Sub
@@ -495,18 +490,15 @@ Public Class UCReportAccount
                         Dim stMth_m As Date
                         Dim edMth_m As Date
                         If CboFromMonth.Text = "" Then 'Yearly Search
-                            'lblSearch.Text = "Tiral: " & cboYear.Text & " နှစ်အတွက်"
                             stMth_m = New Date(yr, 1, 1)
                             edMth_m = New Date(yr, 12, 31)
                         ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then
-                            'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " မှ " & cboMonth.Text & "/ " & cboYearTo.Text & " အထိ"
                             Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
                             stMth_m = New Date(yr, CboFromMonth.SelectedIndex - 1, 1)
                             Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
                             edMth_m = endM.AddMonths(1).AddDays(-1)
                         ElseIf CboFromMonth.Text <> "" Then
                             isMonthly = True
-                            'lblSearch.Text = "Tiral: " & CboFromMonth.Text & "/ " & cboYear.Text & " အတွက်"
                             Dim stMth As Date = New Date(yr, CboFromMonth.SelectedIndex - 1, 1)   ' လ current ရဲ့ 1ရက်
                             stMonth = stMth.AddMonths(1).AddDays(-1)
                         End If
@@ -1136,6 +1128,7 @@ Public Class UCReportAccount
             Dim jsonObject As New JObject()
             jsonObject("rKey") = RegKey
             jsonObject("Store") = cboStore.Text
+            ' EXEC sp_ProfitLossInsertMonthly @Store =@Store, @rKey = @RegKey,@isNow =0;		
             Dim rtn As String = ""
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable

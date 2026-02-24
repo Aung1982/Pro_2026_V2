@@ -26,8 +26,6 @@ Public Class FrmPurchaseOption
         End If
     End Sub
 
-
-
     Private Sub btnDiscount_Click(sender As Object, e As EventArgs) Handles btnDiscount.Click
         Me.Close()
         FrmPurchaseDiscount.ShowDialog()
@@ -184,6 +182,16 @@ Public Class FrmPurchaseOption
         '    btnClose.Width = 210
         '    chkOpening.Checked = False
         'End If
+
+        If is_Opening Then
+            chkOpening.Visible = True
+            btnClose.Width = 113
+            chkOpening.Checked = True
+        Else
+            chkOpening.Visible = False
+            btnClose.Width = 210
+            chkOpening.Checked = False
+        End If
 
         If is_Consigment = True And Std_Currency <> "" Then
             ChkConsig.Visible = True

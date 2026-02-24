@@ -23,17 +23,15 @@ Partial Class UCItemOut
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.lblItem = New System.Windows.Forms.Label()
-        Me.lblSH = New System.Windows.Forms.Label()
-        Me.lblSB = New System.Windows.Forms.Label()
-        Me.lblSalePrice = New System.Windows.Forms.Label()
-        Me.imgSalePrice = New System.Windows.Forms.PictureBox()
-        Me.imgSB = New System.Windows.Forms.PictureBox()
-        Me.imgItem = New System.Windows.Forms.PictureBox()
-        Me.imgSH = New System.Windows.Forms.PictureBox()
-        CType(Me.imgSalePrice, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgSB, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgItem, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgSH, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.lblHistory = New System.Windows.Forms.Label()
+        Me.lblStock = New System.Windows.Forms.Label()
+        Me.lblPrice = New System.Windows.Forms.Label()
+        Me.pnlPrice = New System.Windows.Forms.Panel()
+        Me.pnlStock = New System.Windows.Forms.Panel()
+        Me.pnlHistory = New System.Windows.Forms.Panel()
+        Me.pnlPrice.SuspendLayout()
+        Me.pnlStock.SuspendLayout()
+        Me.pnlHistory.SuspendLayout()
         Me.SuspendLayout()
         '
         'lblItem
@@ -43,129 +41,107 @@ Partial Class UCItemOut
         Me.lblItem.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblItem.ForeColor = System.Drawing.Color.Black
-        Me.lblItem.Location = New System.Drawing.Point(637, 12)
+        Me.lblItem.Location = New System.Drawing.Point(181, 13)
         Me.lblItem.Name = "lblItem"
         Me.lblItem.Size = New System.Drawing.Size(74, 26)
         Me.lblItem.TabIndex = 3313
         Me.lblItem.Text = "ကုန်ပစ္စည်း"
         Me.lblItem.Visible = False
         '
-        'lblSH
+        'lblHistory
         '
-        Me.lblSH.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblSH.AutoSize = True
-        Me.lblSH.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblSH.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSH.ForeColor = System.Drawing.Color.Black
-        Me.lblSH.Location = New System.Drawing.Point(1176, 13)
-        Me.lblSH.Name = "lblSH"
-        Me.lblSH.Size = New System.Drawing.Size(96, 26)
-        Me.lblSH.TabIndex = 3312
-        Me.lblSH.Text = "Stock History"
+        Me.lblHistory.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblHistory.AutoSize = True
+        Me.lblHistory.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblHistory.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblHistory.ForeColor = System.Drawing.Color.Black
+        Me.lblHistory.Location = New System.Drawing.Point(30, 6)
+        Me.lblHistory.Name = "lblHistory"
+        Me.lblHistory.Size = New System.Drawing.Size(57, 26)
+        Me.lblHistory.TabIndex = 3312
+        Me.lblHistory.Text = "History"
         '
-        'lblSB
+        'lblStock
         '
-        Me.lblSB.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblSB.AutoSize = True
-        Me.lblSB.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblSB.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSB.ForeColor = System.Drawing.Color.Black
-        Me.lblSB.Location = New System.Drawing.Point(1071, 13)
-        Me.lblSB.Name = "lblSB"
-        Me.lblSB.Size = New System.Drawing.Size(93, 26)
-        Me.lblSB.TabIndex = 3316
-        Me.lblSB.Text = "Stock Ledger"
+        Me.lblStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblStock.AutoSize = True
+        Me.lblStock.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblStock.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblStock.ForeColor = System.Drawing.Color.Black
+        Me.lblStock.Location = New System.Drawing.Point(8, 6)
+        Me.lblStock.Name = "lblStock"
+        Me.lblStock.Size = New System.Drawing.Size(98, 26)
+        Me.lblStock.TabIndex = 3316
+        Me.lblStock.Text = "ကုန်စာရင်းချုပ်"
         '
-        'lblSalePrice
+        'lblPrice
         '
-        Me.lblSalePrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblSalePrice.AutoSize = True
-        Me.lblSalePrice.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblSalePrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSalePrice.ForeColor = System.Drawing.Color.Black
-        Me.lblSalePrice.Location = New System.Drawing.Point(973, 13)
-        Me.lblSalePrice.Name = "lblSalePrice"
-        Me.lblSalePrice.Size = New System.Drawing.Size(74, 26)
-        Me.lblSalePrice.TabIndex = 3318
-        Me.lblSalePrice.Text = "ရောင်းဈေး"
+        Me.lblPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblPrice.AutoSize = True
+        Me.lblPrice.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPrice.ForeColor = System.Drawing.Color.Black
+        Me.lblPrice.Location = New System.Drawing.Point(1, 6)
+        Me.lblPrice.Name = "lblPrice"
+        Me.lblPrice.Size = New System.Drawing.Size(113, 26)
+        Me.lblPrice.TabIndex = 3318
+        Me.lblPrice.Text = "ရောင်းဈေးပြင်ရန်"
         '
-        'imgSalePrice
+        'pnlPrice
         '
-        Me.imgSalePrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgSalePrice.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgSalePrice.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgSalePrice.Location = New System.Drawing.Point(972, 43)
-        Me.imgSalePrice.Name = "imgSalePrice"
-        Me.imgSalePrice.Size = New System.Drawing.Size(75, 11)
-        Me.imgSalePrice.TabIndex = 3319
-        Me.imgSalePrice.TabStop = False
+        Me.pnlPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPrice.Controls.Add(Me.lblPrice)
+        Me.pnlPrice.Location = New System.Drawing.Point(916, 14)
+        Me.pnlPrice.Name = "pnlPrice"
+        Me.pnlPrice.Size = New System.Drawing.Size(115, 39)
+        Me.pnlPrice.TabIndex = 3435
         '
-        'imgSB
+        'pnlStock
         '
-        Me.imgSB.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgSB.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgSB.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgSB.Location = New System.Drawing.Point(1080, 43)
-        Me.imgSB.Name = "imgSB"
-        Me.imgSB.Size = New System.Drawing.Size(75, 11)
-        Me.imgSB.TabIndex = 3317
-        Me.imgSB.TabStop = False
+        Me.pnlStock.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlStock.Controls.Add(Me.lblStock)
+        Me.pnlStock.Location = New System.Drawing.Point(1035, 14)
+        Me.pnlStock.Name = "pnlStock"
+        Me.pnlStock.Size = New System.Drawing.Size(115, 39)
+        Me.pnlStock.TabIndex = 3436
         '
-        'imgItem
+        'pnlHistory
         '
-        Me.imgItem.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgItem.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select_empty
-        Me.imgItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgItem.Location = New System.Drawing.Point(633, 42)
-        Me.imgItem.Name = "imgItem"
-        Me.imgItem.Size = New System.Drawing.Size(75, 11)
-        Me.imgItem.TabIndex = 3315
-        Me.imgItem.TabStop = False
-        Me.imgItem.Visible = False
-        '
-        'imgSH
-        '
-        Me.imgSH.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgSH.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgSH.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgSH.Location = New System.Drawing.Point(1185, 43)
-        Me.imgSH.Name = "imgSH"
-        Me.imgSH.Size = New System.Drawing.Size(75, 11)
-        Me.imgSH.TabIndex = 3314
-        Me.imgSH.TabStop = False
+        Me.pnlHistory.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlHistory.Controls.Add(Me.lblHistory)
+        Me.pnlHistory.Location = New System.Drawing.Point(1154, 14)
+        Me.pnlHistory.Name = "pnlHistory"
+        Me.pnlHistory.Size = New System.Drawing.Size(115, 39)
+        Me.pnlHistory.TabIndex = 3437
         '
         'UCItemOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.imgSalePrice)
-        Me.Controls.Add(Me.lblSalePrice)
-        Me.Controls.Add(Me.imgSB)
-        Me.Controls.Add(Me.lblSB)
-        Me.Controls.Add(Me.imgItem)
-        Me.Controls.Add(Me.imgSH)
+        Me.Controls.Add(Me.pnlHistory)
+        Me.Controls.Add(Me.pnlStock)
+        Me.Controls.Add(Me.pnlPrice)
         Me.Controls.Add(Me.lblItem)
-        Me.Controls.Add(Me.lblSH)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCItemOut"
         Me.Size = New System.Drawing.Size(1280, 65)
-        CType(Me.imgSalePrice, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgSB, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgItem, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgSH, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlPrice.ResumeLayout(False)
+        Me.pnlPrice.PerformLayout()
+        Me.pnlStock.ResumeLayout(False)
+        Me.pnlStock.PerformLayout()
+        Me.pnlHistory.ResumeLayout(False)
+        Me.pnlHistory.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents imgItem As PictureBox
-    Friend WithEvents imgSH As PictureBox
     Friend WithEvents lblItem As Label
-    Friend WithEvents lblSH As Label
-    Friend WithEvents imgSB As PictureBox
-    Friend WithEvents lblSB As Label
-    Friend WithEvents imgSalePrice As PictureBox
-    Friend WithEvents lblSalePrice As Label
+    Friend WithEvents lblHistory As Label
+    Friend WithEvents lblStock As Label
+    Friend WithEvents lblPrice As Label
+    Friend WithEvents pnlPrice As Panel
+    Friend WithEvents pnlStock As Panel
+    Friend WithEvents pnlHistory As Panel
 End Class

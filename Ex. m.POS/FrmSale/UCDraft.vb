@@ -111,7 +111,6 @@ Public Class UCDraft
         End Try
     End Sub
     Private Sub Dgv_Purchase_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs)
-
         Dim senderGrid = DirectCast(sender, DataGridView)
         If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
         e.RowIndex >= 0 Then
@@ -363,6 +362,7 @@ Public Class UCDraft
             End If
         Catch ex As Exception
         End Try
+        d_vrNo = ""
     End Sub
     Private Sub UC_PDraft_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGV_AllList)
@@ -518,7 +518,7 @@ Public Class UCDraft
                 Exit For
             End If
         Next
-        If pos > 0 Then
+        If pos >= 0 Then
             'Dim VNo_ As String = Dgv_Draft.Rows(pos).Cells(1).Value.ToString
             Dim OdType As String = Dgv_Draft.Rows(pos).Cells(8).Value.ToString
             Dim CAID_ As String = Dgv_Draft.Rows(pos).Cells(7).Value.ToString
@@ -531,6 +531,7 @@ Public Class UCDraft
 
             FrmDeshboard.Option_Select = "Sale"
             FrmDeshboard.btnOption.Visible = True
+            d_vrNo = ""
         Else
             MsgBox("No voucher in DGV!")
             Exit Sub

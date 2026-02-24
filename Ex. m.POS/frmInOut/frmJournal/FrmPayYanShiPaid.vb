@@ -179,7 +179,7 @@ Public Class FrmPayYanShiPaid
                     .ColumnCount = 4
                     .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "InAmt"
-                    .Columns(2).DataPropertyName = "OutAmt_b"
+                    .Columns(2).DataPropertyName = "InAmt_b"
                     .Columns(3).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(InAmt)", "")

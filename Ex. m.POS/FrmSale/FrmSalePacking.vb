@@ -4,6 +4,7 @@
     Public Store As String
     Public dt_Expired As DataTable
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        Add_to_Sale()
     End Sub
     Private Sub Add_to_Sale()
         Dim u1 As Double = ChangeNumber(txt1Unit.Text)
@@ -20,7 +21,7 @@
             Exit Sub
         End If
         If u1 = 0 And u2 = 0 And u3 = 0 And u4 = 0 Then
-            MsgBox("Invalid Qty")
+            MsgBox("အရအတွက် ထည့်ပါ။")
             Exit Sub
         End If
         cboSuPrice.Text = ChangeNumber(cboSuPrice.Text)
@@ -74,10 +75,6 @@
     End Sub
 
     Private Sub FrmSalePacking_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'cboExpDate.SelectedIndex = cboExpDate.Items.Count - 1
-        'LoadUnit()
-        'cboExpDate.Focus()
-
         If is_ExpiredUsed = True Then
             'Me.Height = 265
             cboExpDate.Visible = True
@@ -93,8 +90,6 @@
         txt1Unit.Focus()
 
     End Sub
-
-
 
     Private Sub txt1Unit_KeyDown(sender As Object, e As KeyEventArgs) Handles txt1Unit.KeyDown
         Select Case e.KeyData
@@ -134,5 +129,9 @@
             Case Keys.Enter
                 Add_to_Sale()
         End Select
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Add_to_Sale()
     End Sub
 End Class

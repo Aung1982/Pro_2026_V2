@@ -416,7 +416,7 @@ Public Class FrmSupplierOutPaidConsign
         V_lbl(2) = b(0)
         V_lbl(3) = Me.Text ' "Supplier သို့ အကြွေးဆပ်"
         V_lbl(4) = LoginDate & ": " & TimeOfDay()
-        V_lbl(5) = LoginUser
+        V_lbl(5) = RegAcNo
         V_lbl(6) = ""
         V_lbl(7) = "0"
         V_lbl(8) = ""

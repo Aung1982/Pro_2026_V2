@@ -35,6 +35,8 @@ Partial Class FrmServicesSetting
         Me.DGV_SrvName = New System.Windows.Forms.DataGridView()
         Me.MenuStrip2 = New System.Windows.Forms.MenuStrip()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -45,15 +47,13 @@ Partial Class FrmServicesSetting
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
         CType(Me.DGV_SubSrvName, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGV_SrvName, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'txtSrv_Name
         '
-        Me.txtSrv_Name.Location = New System.Drawing.Point(595, 516)
+        Me.txtSrv_Name.Location = New System.Drawing.Point(592, 516)
         Me.txtSrv_Name.Name = "txtSrv_Name"
         Me.txtSrv_Name.Size = New System.Drawing.Size(19, 28)
         Me.txtSrv_Name.TabIndex = 3374
@@ -88,7 +88,7 @@ Partial Class FrmServicesSetting
         Me.DGV_SubSrvName.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGV_SubSrvName.EnableHeadersVisualStyles = False
         Me.DGV_SubSrvName.GridColor = System.Drawing.Color.White
-        Me.DGV_SubSrvName.Location = New System.Drawing.Point(359, 3)
+        Me.DGV_SubSrvName.Location = New System.Drawing.Point(185, 3)
         Me.DGV_SubSrvName.Name = "DGV_SubSrvName"
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -132,7 +132,7 @@ Partial Class FrmServicesSetting
         Me.DGV_SrvName.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGV_SrvName.EnableHeadersVisualStyles = False
         Me.DGV_SrvName.GridColor = System.Drawing.Color.White
-        Me.DGV_SrvName.Location = New System.Drawing.Point(6, 3)
+        Me.DGV_SrvName.Location = New System.Drawing.Point(2, 3)
         Me.DGV_SrvName.Name = "DGV_SrvName"
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -144,7 +144,7 @@ Partial Class FrmServicesSetting
         Me.DGV_SrvName.RowHeadersDefaultCellStyle = DataGridViewCellStyle7
         Me.DGV_SrvName.RowHeadersVisible = False
         Me.DGV_SrvName.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGV_SrvName.Size = New System.Drawing.Size(347, 496)
+        Me.DGV_SrvName.Size = New System.Drawing.Size(180, 496)
         Me.DGV_SrvName.TabIndex = 3371
         '
         'MenuStrip2
@@ -154,7 +154,7 @@ Partial Class FrmServicesSetting
         Me.MenuStrip2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.MenuStrip2.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.MenuStrip2.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip2.Location = New System.Drawing.Point(664, 306)
+        Me.MenuStrip2.Location = New System.Drawing.Point(661, 306)
         Me.MenuStrip2.Name = "MenuStrip2"
         Me.MenuStrip2.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip2.TabIndex = 3376
@@ -173,6 +173,36 @@ Partial Class FrmServicesSetting
         Me.MenuStrip1.TabIndex = 3375
         Me.MenuStrip1.Text = "ကက"
         '
+        'Button2
+        '
+        Me.Button2.BackColor = System.Drawing.Color.White
+        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.White
+        Me.Button2.Location = New System.Drawing.Point(185, 505)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(152, 38)
+        Me.Button2.TabIndex = 3372
+        Me.Button2.Text = "ဝန်ဆောင်မှု"
+        Me.Button2.UseVisualStyleBackColor = False
+        '
+        'Button1
+        '
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.White
+        Me.Button1.Location = New System.Drawing.Point(2, 505)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(170, 38)
+        Me.Button1.TabIndex = 3370
+        Me.Button1.Text = "အမျိုးအစား"
+        Me.Button1.UseVisualStyleBackColor = False
+        '
         'DataGridViewTextBoxColumn2
         '
         Me.DataGridViewTextBoxColumn2.HeaderText = "စဉ်"
@@ -181,15 +211,16 @@ Partial Class FrmServicesSetting
         '
         'DataGridViewTextBoxColumn3
         '
-        Me.DataGridViewTextBoxColumn3.HeaderText = "Services"
+        Me.DataGridViewTextBoxColumn3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn3.HeaderText = "အမျိုးအစား"
         Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Width = 120
         '
         'Column1
         '
         Me.Column1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
         Me.Column1.HeaderText = "Unit"
         Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
         '
         'Column4
         '
@@ -212,7 +243,7 @@ Partial Class FrmServicesSetting
         'DataGridViewTextBoxColumn5
         '
         Me.DataGridViewTextBoxColumn5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn5.HeaderText = "Sub Services"
+        Me.DataGridViewTextBoxColumn5.HeaderText = "ဝန်ဆောင်မှု"
         Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
         '
         'Column2
@@ -234,42 +265,12 @@ Partial Class FrmServicesSetting
         Me.Column5.Name = "Column5"
         Me.Column5.Visible = False
         '
-        'Button2
-        '
-        Me.Button2.BackColor = System.Drawing.Color.White
-        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button2.ForeColor = System.Drawing.Color.White
-        Me.Button2.Location = New System.Drawing.Point(359, 505)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(152, 38)
-        Me.Button2.TabIndex = 3372
-        Me.Button2.Text = "+ Sub Services"
-        Me.Button2.UseVisualStyleBackColor = False
-        '
-        'Button1
-        '
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(6, 505)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(170, 38)
-        Me.Button1.TabIndex = 3370
-        Me.Button1.Text = "+ Services"
-        Me.Button1.UseVisualStyleBackColor = False
-        '
         'FrmServicesSetting
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(802, 546)
+        Me.ClientSize = New System.Drawing.Size(621, 546)
         Me.Controls.Add(Me.MenuStrip2)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.Button2)
@@ -284,9 +285,10 @@ Partial Class FrmServicesSetting
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmServicesSetting"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "FrmServicesSetting"
+        Me.Text = "ဝန်ဆောင်မှုသတ်မှတ်ရန်"
         CType(Me.DGV_SubSrvName, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGV_SrvName, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
@@ -301,14 +303,14 @@ Partial Class FrmServicesSetting
     Friend WithEvents DGV_SrvName As DataGridView
     Friend WithEvents MenuStrip2 As MenuStrip
     Friend WithEvents MenuStrip1 As MenuStrip
-    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
-    Friend WithEvents Column1 As DataGridViewTextBoxColumn
-    Friend WithEvents Column4 As DataGridViewTextBoxColumn
-    Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
+    Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents Column4 As DataGridViewTextBoxColumn
+    Friend WithEvents Column6 As DataGridViewTextBoxColumn
 End Class

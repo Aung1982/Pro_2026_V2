@@ -109,8 +109,8 @@ Module Mod_Noti
         Try
             If connNoti.State = HubConnectionState.Connected Then
                 Await connNoti.InvokeCoreAsync("SendMessage", New Object() {RegKey, RegAcNo, msg, title})
-            Else
-                MsgBox("Not connected!")
+                'Else
+                '    MsgBox("Not connected!")
             End If
         Catch ex As Exception
 

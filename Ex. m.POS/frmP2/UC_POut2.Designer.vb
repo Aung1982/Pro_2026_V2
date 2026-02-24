@@ -28,14 +28,14 @@ Partial Class UC_POut2
         Me.DataGridView2 = New System.Windows.Forms.DataGridView()
         Me.lblDraft = New System.Windows.Forms.Label()
         Me.lblPurchase = New System.Windows.Forms.Label()
-        Me.lblReprint = New System.Windows.Forms.Label()
-        Me.imgVr = New System.Windows.Forms.PictureBox()
-        Me.btnDraft = New System.Windows.Forms.PictureBox()
-        Me.btnPurchase = New System.Windows.Forms.PictureBox()
+        Me.lblVou = New System.Windows.Forms.Label()
+        Me.pnlPurchase = New System.Windows.Forms.Panel()
+        Me.pnlDraft = New System.Windows.Forms.Panel()
+        Me.pnlVou = New System.Windows.Forms.Panel()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgVr, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlPurchase.SuspendLayout()
+        Me.pnlDraft.SuspendLayout()
+        Me.pnlVou.SuspendLayout()
         Me.SuspendLayout()
         '
         'lblSubTotal
@@ -43,9 +43,9 @@ Partial Class UC_POut2
         Me.lblSubTotal.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold)
         Me.lblSubTotal.ForeColor = System.Drawing.Color.White
-        Me.lblSubTotal.Location = New System.Drawing.Point(459, 10)
+        Me.lblSubTotal.Location = New System.Drawing.Point(110, 20)
         Me.lblSubTotal.Name = "lblSubTotal"
-        Me.lblSubTotal.Size = New System.Drawing.Size(123, 36)
+        Me.lblSubTotal.Size = New System.Drawing.Size(10, 36)
         Me.lblSubTotal.TabIndex = 3225
         Me.lblSubTotal.Text = "25000"
         Me.lblSubTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -79,7 +79,7 @@ Partial Class UC_POut2
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(1083, 13)
+        Me.lblDraft.Location = New System.Drawing.Point(8, 6)
         Me.lblDraft.Name = "lblDraft"
         Me.lblDraft.Size = New System.Drawing.Size(89, 26)
         Me.lblDraft.TabIndex = 3260
@@ -92,69 +92,60 @@ Partial Class UC_POut2
         Me.lblPurchase.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblPurchase.ForeColor = System.Drawing.Color.Black
-        Me.lblPurchase.Location = New System.Drawing.Point(1008, 13)
+        Me.lblPurchase.Location = New System.Drawing.Point(27, 7)
         Me.lblPurchase.Name = "lblPurchase"
         Me.lblPurchase.Size = New System.Drawing.Size(51, 26)
         Me.lblPurchase.TabIndex = 3265
         Me.lblPurchase.Text = "အဝယ်"
         '
-        'lblReprint
+        'lblVou
         '
-        Me.lblReprint.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblReprint.AutoSize = True
-        Me.lblReprint.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblReprint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblReprint.ForeColor = System.Drawing.Color.Black
-        Me.lblReprint.Location = New System.Drawing.Point(1186, 13)
-        Me.lblReprint.Name = "lblReprint"
-        Me.lblReprint.Size = New System.Drawing.Size(77, 26)
-        Me.lblReprint.TabIndex = 3323
-        Me.lblReprint.Text = "ဘောက်ချာ"
+        Me.lblVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblVou.AutoSize = True
+        Me.lblVou.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblVou.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblVou.ForeColor = System.Drawing.Color.Black
+        Me.lblVou.Location = New System.Drawing.Point(12, 6)
+        Me.lblVou.Name = "lblVou"
+        Me.lblVou.Size = New System.Drawing.Size(77, 26)
+        Me.lblVou.TabIndex = 3323
+        Me.lblVou.Text = "ဘောက်ချာ"
         '
-        'imgVr
+        'pnlPurchase
         '
-        Me.imgVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgVr.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgVr.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgVr.Location = New System.Drawing.Point(1185, 43)
-        Me.imgVr.Name = "imgVr"
-        Me.imgVr.Size = New System.Drawing.Size(75, 11)
-        Me.imgVr.TabIndex = 3324
-        Me.imgVr.TabStop = False
+        Me.pnlPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPurchase.Controls.Add(Me.lblPurchase)
+        Me.pnlPurchase.Location = New System.Drawing.Point(951, 14)
+        Me.pnlPurchase.Name = "pnlPurchase"
+        Me.pnlPurchase.Size = New System.Drawing.Size(104, 39)
+        Me.pnlPurchase.TabIndex = 3433
         '
-        'btnDraft
+        'pnlDraft
         '
-        Me.btnDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnDraft.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.btnDraft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnDraft.Location = New System.Drawing.Point(1091, 43)
-        Me.btnDraft.Name = "btnDraft"
-        Me.btnDraft.Size = New System.Drawing.Size(75, 11)
-        Me.btnDraft.TabIndex = 3321
-        Me.btnDraft.TabStop = False
+        Me.pnlDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlDraft.Controls.Add(Me.lblDraft)
+        Me.pnlDraft.Location = New System.Drawing.Point(1058, 14)
+        Me.pnlDraft.Name = "pnlDraft"
+        Me.pnlDraft.Size = New System.Drawing.Size(104, 39)
+        Me.pnlDraft.TabIndex = 3434
         '
-        'btnPurchase
+        'pnlVou
         '
-        Me.btnPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnPurchase.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.btnPurchase.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnPurchase.Location = New System.Drawing.Point(995, 43)
-        Me.btnPurchase.Name = "btnPurchase"
-        Me.btnPurchase.Size = New System.Drawing.Size(75, 11)
-        Me.btnPurchase.TabIndex = 3320
-        Me.btnPurchase.TabStop = False
+        Me.pnlVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlVou.Controls.Add(Me.lblVou)
+        Me.pnlVou.Location = New System.Drawing.Point(1165, 14)
+        Me.pnlVou.Name = "pnlVou"
+        Me.pnlVou.Size = New System.Drawing.Size(104, 39)
+        Me.pnlVou.TabIndex = 3434
         '
         'UC_POut2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.imgVr)
-        Me.Controls.Add(Me.lblReprint)
-        Me.Controls.Add(Me.btnDraft)
-        Me.Controls.Add(Me.btnPurchase)
-        Me.Controls.Add(Me.lblPurchase)
-        Me.Controls.Add(Me.lblDraft)
+        Me.Controls.Add(Me.pnlVou)
+        Me.Controls.Add(Me.pnlDraft)
+        Me.Controls.Add(Me.pnlPurchase)
         Me.Controls.Add(Me.DataGridView2)
         Me.Controls.Add(Me.lblSubTotal)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -162,11 +153,13 @@ Partial Class UC_POut2
         Me.Name = "UC_POut2"
         Me.Size = New System.Drawing.Size(1280, 65)
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgVr, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnDraft, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnPurchase, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlPurchase.ResumeLayout(False)
+        Me.pnlPurchase.PerformLayout()
+        Me.pnlDraft.ResumeLayout(False)
+        Me.pnlDraft.PerformLayout()
+        Me.pnlVou.ResumeLayout(False)
+        Me.pnlVou.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
     Friend WithEvents lblSubTotal As Label
@@ -174,8 +167,8 @@ Partial Class UC_POut2
     Friend WithEvents DataGridView2 As DataGridView
     Friend WithEvents lblDraft As Label
     Friend WithEvents lblPurchase As Label
-    Friend WithEvents btnPurchase As PictureBox
-    Friend WithEvents btnDraft As PictureBox
-    Friend WithEvents imgVr As PictureBox
-    Friend WithEvents lblReprint As Label
+    Friend WithEvents lblVou As Label
+    Friend WithEvents pnlPurchase As Panel
+    Friend WithEvents pnlDraft As Panel
+    Friend WithEvents pnlVou As Panel
 End Class

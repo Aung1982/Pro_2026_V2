@@ -93,6 +93,7 @@ Public Class FrmPayYanShiExpense
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_NoCashBook", jsonToSendnew)
                     If responseDictnew.ContainsKey("message") Then
                         If responseDictnew("std") = 0 Then
+                            loadNoCashBook()
                             txtClrs()
                         End If
                         MsgBox(responseDictnew("message").ToString)

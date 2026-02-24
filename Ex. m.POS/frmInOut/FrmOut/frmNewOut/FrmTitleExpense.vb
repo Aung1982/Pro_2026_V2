@@ -284,7 +284,7 @@ Public Class FrmTitleExpense
                 jsonObjectnew("AID_") = AID_.ToString
                 jsonObjectnew("RegKey") = RegKey
                 jsonObjectnew("AID") = AID_.ToString
-                jsonObjectnew("Name_") = DGVSubTitleName.CurrentRow.Cells(1).Value
+                jsonObjectnew("Name_") = DGVSubTitleName.CurrentRow.Cells(1).Value.ToString
                 jsonObjectnew("RegAcNo") = RegAcNo
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_ExpSubTitle", jsonToSendnew)

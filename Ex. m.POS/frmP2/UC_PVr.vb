@@ -12,6 +12,7 @@ Public Class UC_PVr
     Dim Lbl_P() As String
     Public Shared AddCtrlStd As Boolean
     Dim rtnType As String
+    Private isRefund As Boolean
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -21,28 +22,24 @@ Public Class UC_PVr
         U = Me
     End Sub
     Private Sub SRtn()
+        'GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
         MenuStrip1.Hide()
         If P_p_Return = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-        'Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
-        'Dim dateFormat As String = "yyyy-MM-dd"
-        'Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
-        'If convertedDate <> Today.Date Then
-        '    MsgBox("တနေ့တာအတွင်း ကျော်လွန်၍ ပြင်မရပါ။")
-        '    Exit Sub
-        'End If
 
         Try
             Dim SaleQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(4).Value.ToString)
             Dim RQty As Double = ChangeNumber(DgvVr.CurrentRow.Cells(10).Value.ToString)
             Dim Vno As String = (DgvVr.CurrentRow.Cells(2).Value)
             If SaleQty > RQty Then
-                Dgv_Refund.Visible = True
-                GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
+                'Dgv_Refund.Visible = True
+                'GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
+                isRefund = True
                 Button3.Visible = True
             Else
+                isRefund = False
                 MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
             End If
 
@@ -75,8 +72,6 @@ Public Class UC_PVr
             End If
             Dim d2 As Integer = MessageBox.Show(ChangeStd, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                'Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                'Dim rtn As String = BankCashChange(Sq & " and VNo = N'" & DgvVr.CurrentRow.Cells(2).Value.ToString & "'", toCh)
                 Dim rtn As String = BankCashChange(DgvVr.CurrentRow.Cells(2).Value.ToString, toCh)
                 MsgBox(rtn)
             End If
@@ -167,60 +162,7 @@ Public Class UC_PVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-    'Public Function CashierChange(ByVal v1 As String) As String
-    '    Try
-    '        'Dim M_ As String = ""
-    '        Dim CName As String = ""
-    '        'Dim AID_ As Integer = 0
-    '        'Dim da As SqlDataAdapter
-    '        'Dim ds As New DataSet
-    '        'Dim Sq_ As String = "Select Top(1) Staff,AID,VNo from TblPurchase As S " & v1 & " and isReturn = 0"
-    '        'Dim VNo As String = ""
-    '        'da = New SqlDataAdapter(Sq_, conn)
-    '        'da.Fill(ds, "E")
 
-    '        'If ds.Tables("E").Rows().Count > 0 Then
-    '        '    CName = ds.Tables("E").Rows(0).Item("Staff").ToString
-    '        '    VNo = ds.Tables("E").Rows(0).Item("VNo").ToString
-    '        '    AID_ = ds.Tables("E").Rows(0).Item("AID")
-    '        'End If
-
-    '        With FrmChangeStaffGetName
-    '            .ShowDialog()
-    '            CName = .cboBankName.Text
-    '        End With
-    '        'M_ = "Update TblPurchase Set Staff = N'" & CName & "' Where VNo = N'" &
-    '        '          VNo & "' and rKey = '" & RegKey & "';"
-    '        'M_ = M_ & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'ဝန်ထမ်းအမည်ပြောင်းခြင်း',N'" & RegAcNo & "','" & RegKey &
-    '        '        "',N'Vou. " & VNo & ", " & CName & " သို့ပြောင်းခြင်း');" '& CName & " သို့ပြောင်းခြင်း'
-
-    '        'If M_ <> "" Then
-    '        '    If CreateTBL(M_) = True Then
-    '        '        DgvVr.CurrentRow.Cells(9).Value = CName
-    '        '        Return "Change Complete!"
-    '        '    Else
-    '        '        Return "Error!"
-    '        '    End If
-    '        'Else
-    '        '    Return "Error!"
-    '        'End If
-    '        Dim jsonObjectnew As New JObject()
-    '        jsonObjectnew("Vno") = v1
-    '        jsonObjectnew("CName") = CName
-    '        jsonObjectnew("RegAcNo") = RegAcNo
-    '        jsonObjectnew("RegKey") = RegKey
-    '        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/ChangeCashier", jsonToSendnew)
-    '        If responseDictnew.ContainsKey("message") Then
-    '            If responseDictnew("std") = 0 Then
-    '                DgvVr.CurrentRow.Cells(9).Value = CName
-    '            End If
-    '            Return responseDictnew("message").ToString()
-    '        End If
-    '    Catch ex As Exception
-    '        Return ("Error: " & ex.Message)
-    '    End Try
-    'End Function
     Private Sub ChangeSalePrice()
         MenuStrip1.Hide()
         Try
@@ -255,16 +197,24 @@ Public Class UC_PVr
     End Sub
     Public Sub LoadIni()
         CtrlAdd()
+        isRefund = False
         rtnType = ""
         Button3.Visible = False
         Button2.Visible = False
         btnOk.Visible = False
+        DgvRefund.DataSource = Nothing
+
+        lblVrNo.Text = ""
+        lblName.Text = ""
+        lblAmount.Text = ""
+        Label8.Text = ""
+        Label5.Text = ""
+        Label3.Text = ""
+        Label6.Text = ""
 
         DgV_(DgvVr)
         DgV_(DgvRefund)
-
         RePrint = 0
-        Dgv_Refund.Visible = True
 
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
@@ -297,6 +247,34 @@ Public Class UC_PVr
         MenuStrip2.Items.Add("ဝယ်ဈေးပြင်ရန်", Nothing, New EventHandler(AddressOf ChangeSalePrice))
         If is_ExpiredUsed = True Then MenuStrip2.Items.Add("Expired Date ပြင်ရန်", Nothing, New EventHandler(AddressOf EditExpDate))
         MenuStrip2.Hide()
+
+        cboSearchType.SelectedIndex = 2
+    End Sub
+    Private Sub DgvVr_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvVr.CellDoubleClick
+        Try
+            GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub cboSearchType_TextChanged(sender As Object, e As EventArgs) Handles cboSearchType.TextChanged
+        Select Case cboSearchType.Text
+            Case "Voucher No."
+                txtVrNo.Visible = True
+                cboCustomer.Visible = False
+                txtSDate.Visible = False
+                txtEDate.Visible = False
+            Case "အမည်"
+                txtVrNo.Visible = False
+                cboCustomer.Visible = True
+                txtSDate.Visible = False
+                txtEDate.Visible = False
+            Case "Date"
+                txtVrNo.Visible = False
+                cboCustomer.Visible = False
+                txtSDate.Visible = True
+                txtEDate.Visible = True
+        End Select
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -355,10 +333,6 @@ Public Class UC_PVr
     Public Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String, ByVal pQty As String)
         Try
             Dim imei_ As String = ""
-            'Dim dt As DataTable
-            'Dim Vno As String = lblVrNo.Text.Replace("/", "^")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & DbName & "/" & RegKey & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & Vno)
-            'Dim qy As String = "Select IMEI From TblPurchaseIMEI Where rKey = '" & RegKey & "' and Barcode = N'" & bar_ & "' and Store = N'" & S_ & "' and VNo = N'" & lblVrNo.Text & "' and isReturn = '0'"
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VNo") = lblVrNo.Text
@@ -480,30 +454,30 @@ Public Class UC_PVr
     Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
         Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
     End Sub
-    Private Sub DGPurchase_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvVr.MouseClick
-        Try
-            If DgvVr.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DgvVr.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DgvVr.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DgvVr.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 100)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
+    'Private Sub DGPurchase_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvVr.MouseClick
+    '    Try
+    '        If DgvVr.Rows.Count > 0 Then
+    '            Dim hitTestInfo As DataGridView.HitTestInfo
+    '            Dim RIndex As Integer = DgvVr.Rows.GetRowCount(DataGridViewElementStates.Displayed)
+    '            Dim IndexRow As Integer
+    '            If RIndex > 0 Then
+    '                For i As Integer = 0 To RIndex - 1
+    '                    IndexRow = DgvVr.CurrentRow.Index
+    '                Next
+    '            End If
+    '            If (e.Button = Windows.Forms.MouseButtons.Right) Then
+    '                hitTestInfo = DgvVr.HitTest(e.X, e.Y)
+    '                If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
+    '                    MenuStrip1.Location = New Point(e.X, e.Y + 100)
+    '                    MenuStrip1.Show()
+    '                End If
+    '            End If
+    '        End If
+    '        '     End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
     Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.MouseLeave
         MenuStrip2.Hide()
     End Sub
@@ -512,7 +486,7 @@ Public Class UC_PVr
     End Sub
     Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
         Try
-            If Dgv_Refund.Rows.Count > 0 Then
+            If Dgv_Refund.Rows.Count > 0 And isRefund = True Then
                 'Dim Qty As Double = ChangeNumber(Dgv.CurrentRow.Cells(13).Value.ToString)
                 'If Qty = 0 Then
                 '    MsgBox("Invalid Edit!")
@@ -529,7 +503,7 @@ Public Class UC_PVr
                 If (e.Button = Windows.Forms.MouseButtons.Right) Then
                     hitTestInfo = Dgv_Refund.HitTest(e.X, e.Y)
                     If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip2.Location = New Point(MousePosition.X - 170, e.Y + 250)
+                        MenuStrip2.Location = New Point(MousePosition.X - 170, e.Y + 100)
                         MenuStrip2.Show()
                     End If
                 End If
@@ -566,7 +540,7 @@ Public Class UC_PVr
             .RowTemplate.Height = 38
         End With
     End Sub
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FindVrNo()
     End Sub
 
@@ -579,7 +553,6 @@ Public Class UC_PVr
         Dim vrNoParam As String = If(String.IsNullOrWhiteSpace(VrNo), "NULL", VrNo)
         Dim Std_CurrencyParam As String = If(String.IsNullOrWhiteSpace(Std_Currency), "NULL", Std_Currency)
         Dim customerParam As String = If(String.IsNullOrWhiteSpace(cboCustomer.Text), "NULL", cboCustomer.Text)
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/FindVrNo/" & DbName & "/" & Store & "/" & vrNoParam & "/" & customerParam & "/" & RegKey & "/" & dts & "/" & dte & "/" & Std_CurrencyParam)
 
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -718,7 +691,6 @@ Public Class UC_PVr
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
                     lblAmount.Text = Tp(r2 - r1)
                     lblName.Text = Dgv_Refund.Rows(0).Cells(11).Value.ToString
                     lblVrNo.Text = Dgv_Refund.Rows(0).Cells(7).Value.ToString
@@ -727,6 +699,11 @@ Public Class UC_PVr
 
                     Rpt_Print_Label = "အဝယ်ဘောက်ချာ (" & v1 & ")"
                     Rpt_Print_Dgv = Dgv_Refund
+
+                    Label8.Text = "Vou."
+                    Label5.Text = "အမည်"
+                    Label3.Text = "ကျသင့်ငွေ"
+                    Label6.Text = "ks"
 
                     Return True
                 Else
@@ -776,19 +753,16 @@ Public Class UC_PVr
                                     map("RegKey") = RegKey
                                     map("AID") = AID.ToString
                                     orderListnew.Add(map)
-                                    'dt.Rows.Add(K_BCode, Math.Round(DefQty, 5), K_Store, RegKey, AID, Math.Round(DefQty, 5))
                                 End If
                             End If
                         End With
                     Next
                     jsonObjectnew("RegKey") = RegKey
                     jsonObjectnew("address") = JArray.FromObject(orderListnew)
-
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/PVr_CheckPRtnInQty", jsonToSendnew)
                     Dim Str As String = ""
                     If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
-                    'If dt.Rows.Count > 0 Then Str = CheckPRtnInQty(dt)မ
                     If Str <> "" Then
                         MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
                         Exit Sub
@@ -806,6 +780,15 @@ Public Class UC_PVr
                 Else
                     Edit_Currency_Purchaseing(rmk)
                 End If
+                lblVrNo.Text = ""
+                lblName.Text = ""
+                lblAmount.Text = ""
+                Label8.Text = ""
+                Label5.Text = ""
+                Label3.Text = ""
+                Label6.Text = ""
+
+                isRefund = False
                 rtnType = ""
             Else
                 MsgBox("Offline mode ဖြင့် သုံးမရပါ")
@@ -833,8 +816,6 @@ Public Class UC_PVr
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
-            'Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
-            'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
             Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString() 'dt.ToString("yyyy-MM-dd")
 
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
@@ -987,7 +968,6 @@ Public Class UC_PVr
             jsonObjectnew("isCrdPurchase") = isCrdPurchase.ToString
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("LogType") = rtnType
-
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Edit_MMK_Purchaseing", jsonToSendnew)
@@ -1023,14 +1003,11 @@ Public Class UC_PVr
             dt_IMEI.Columns.Add("VNo", GetType(Double))
             dt_IMEI.Columns.Add("imeiList", GetType(String))
             dt_IMEI.Columns.Add("rKey", GetType(String))
-
             Dim DefAmtF As Double = 0
             Dim ExSq As String = ""
             Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString
             Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString
             Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value
-            'Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString("yyyy-MM-dd")
-            'Dim dt As DateTime = DateTime.Parse(Dgv_Refund.Rows(0).Cells(19).Value.ToString())
             Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString() ' dt.ToString("yyyy-MM-dd")
             Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value
             '---Pre Calculating
@@ -1052,7 +1029,6 @@ Public Class UC_PVr
             For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
                 With Dgv_Refund.Rows(i)
                     If .Cells(15).Value = "1" Then
-
                         Dim DefQty As Double = .Cells(16).Value - .Cells(2).Value
                         Dim K_Bcode As String = .Cells(8).Value
                         'Dim AID As Integer = .Cells(12).Value
@@ -1062,7 +1038,7 @@ Public Class UC_PVr
 
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-                                Dim g As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Purchase/sp_Purchase_Return_IMEI_PreCheck/" & DbName & "/" & K_Bcode & "/" & VrNo & "/" & .Cells(23).Value.ToString & "/" & RegKey)
+                                Dim g As String = ""
                                 Dim jsonObject As New JObject()
                                 jsonObject("RegKey") = RegKey
                                 jsonObject("K_Bcode") = K_Bcode
@@ -1094,7 +1070,6 @@ Public Class UC_PVr
             Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value
             If isCrdPurchase = 1 And b_SAID <> 0 Then
                 If ExSq <> "" Then
-                    'Dim CashAmt() As Double = GetData3valFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseCurrencyEditing3val/" & DbName & "/" & IDate & "/" & VrNo & "/" & b_SAID & "/" & RegKey)
                     Dim OutAmt As Double = 0 'CashAmt(0)
                     Dim Blc_AID As Integer = 0 ' CInt(CashAmt(2))
 
@@ -1154,12 +1129,11 @@ Public Class UC_PVr
                     End If
                 End With
             Next
+
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("Currency_Rate") = Currency_Rate.ToString
             jsonObjectnew("Rmk") = rmk
-
             jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
-
             jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("Store") = Store
@@ -1190,99 +1164,6 @@ Public Class UC_PVr
                 End If
                 MsgBox(responseDictnew("message").ToString())
             End If
-
-
-
-
-            'For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-            '    With Dgv_Refund.Rows(i)
-            '        If .Cells(15).Value = "1" Then
-            '            Dim DefQty As Double = .Cells(16).Value - .Cells(2).Value
-            '            Dim K_Bcode As String = .Cells(8).Value
-            '            Dim AID As Integer = .Cells(12).Value
-            '            Dim K_BPrice As Double = .Cells(4).Value
-            '            Dim K_OrgPrice As Double = .Cells(17).Value
-            '            Dim isFOc As Integer = .Cells(25).Value
-            '            If DefQty <> 0 Then
-
-            '                ExSq = ExSq & "INSERT INTO TblPurchase (IDate,VNo,Barcode,StockName,Catg,Qty,Price,Store,SID,rKey,Remark,AVrID,UName,FPrice,CuryRate,ExpDate," &
-            '                    "rRemark,bankName,SubCatg,BrdnName,isReturn,isCreditPurchase,Staff,Counter,Cashier,Device,isConsig,RQty,RDate,isFOC) SELECT Top(1) " &
-            '                    "IDate,VNo,Barcode,StockName,Catg,'0' as Qty,'0' as Price,Store,SID,rKey,Remark,AVrID,UName,''" & K_BPrice & "' as FPrice,'" & Currency_Rate & "' as CuryRate,ExpDate," &
-            '                    "N'" & rmk & "' & rRemark,N'CASH' as bankName,SubCatg,BrdnName,'1' as isReturn,isCreditPurchase,N'" & Selected_SalePerson &
-            '                    "' as Staff,Counter,Cashier,'Pc' as Device,isConsig,'" & DefQty & "' as RQty,'" & LoginDate &
-            '                    "' as RDate,isFOC FROM TblPurchase  WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
-
-            '                ExSq = ExSq & "Update TblStock Set Qty = Round(Qty - '" & DefQty & "',5) Where StockName = N'" & K_Bcode &
-            '                    "' and  Store = N'" & Store & "' and rKey = '" & RegKey & "';"
-
-            '                If isConsign_ = 1 Then
-            '                    ExSq = ExSq & "Update TblPurchase Set ConQty = ConQty + '" & DefQty & "',ConPaidQty = ConPaidQty + '" & DefQty & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
-            '                End If
-
-            '                'Expire item အတွက် ကျန်  / အရောင်းမှာ လဲ လုပ်ရန်ကျန်
-            '                Dim expDate As String = .Cells(18).Value.ToString
-            '                Dim isD As Boolean = isDateExp(expDate)
-
-            '                If isD And is_ExpiredUsed Then
-            '                    dt_Exp.Rows.Add(K_Bcode, DefQty, LoginStore, RegKey, expDate)
-            '                ElseIf is_ImeiUsed And .Cells(23).Value.ToString <> "" Then
-            '                    'New
-            '                    Dim dt As DataTable
-            '                    Dim Vno As String = ConvertandSplit(lblVrNo.Text)
-            '                    dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/ImeiClick_Return/" & RegKey & "/" & K_Bcode & "/" & LoginStore & "/" & Vno)
-            '                    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            '                        dt_IMEI.Rows.Add(K_Bcode, VrNo, .Cells(23).Value.ToString, RegKey)
-            '                    End If
-            '                End If
-            '            Else
-            '                ExSq = ExSq & "Update TblPurchase set FPrice = '" & K_BPrice & "' WHERE AID = N'" & AID & "' and rKey = '" & RegKey & "';"
-            '            End If
-            '        End If
-
-            '    End With
-            'Next
-
-            'If ReFundAmt > 0 Then
-            '    Dim Abt As String = "ကုန်ဝယ် ဘောက်ချာ " & VrNo & " အတွက် ပြန်အမ်းငွေ ရရှိခြင်း"
-            '    If ReFundAmt > 0 Then
-            '        Dim O_ As String = "INSERT INTO TblBalance (VNo,InAmtC,SAID,Abt,Store,Type,rKey,bankName,CashAccount,isCrdPurchase,CuryRate) values ("
-            '        O_ = O_ & "N'" & VrNo & "','" & ReFundAmt & "','" & b_SAID & "',N'" & Abt & "',N'" & LoginStore & "','PRA','" & RegKey & "',N'CASH" &
-            '                    "',N'" & LoginCashAccount & "','" & isCrdPurchase & "','" & Currency_Rate & "');"
-            '    End If
-            'End If
-            'ExSq = ExSq & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'အဝယ်ပြန်ပို့',N'" & RegAcNo & "','" & RegKey &
-            '    "',N'ဘောက်ချာနံပါတ်၊ " & VrNo & ", မှတ်ချက်၊ " & rmk & "');"
-            ''#######
-
-            ''#########
-            'If ExSq <> "" Then
-            '    Dim sale_Exp As Integer = 0
-            '    If dt_Exp.Rows.Count > 0 Then
-            '        sale_Exp = 1
-            '    End If
-
-            '    Dim p_imei As Integer = 0
-            '    If dt_IMEI.Rows.Count > 0 Then
-            '        p_imei = 1
-            '    End If
-
-            '    Dim std As String = CheckPRtnExpireReduce(ExSq, dt_Exp, sale_Exp, dt_IMEI, p_imei)
-            '    If std = "Success" Then
-            '        Try
-            '            DgvVr.Rows.Remove(DgvVr.CurrentRow)
-            '        Catch ex As Exception
-            '            DgvVr.Rows.Clear()
-            '        End Try
-
-            '        Dgv_Refund.DataSource = Nothing
-            '        MsgBox("အဝယ်ပြန်ပို့ ပြီးပါပြီ။")
-            '        btnOk.Visible = False
-            '        Button3.Visible = False
-            '    Else
-            '        MsgBox(std)
-            '    End If
-            '    End If
-
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
@@ -1296,6 +1177,17 @@ Public Class UC_PVr
             Return False
         End Try
     End Function
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        If DgvRefund.Rows.Count = 0 Then
+            MsgBox("အဝယ်ပြန်ကပို့လိုသည့် ဘောင်ချာအား ၂ ချက်နိပ်ပါ။")
+            Exit Sub
+        End If
+        MenuStrip1.Left = (Me.ClientSize.Width - MenuStrip1.Width) \ 2
+        MenuStrip1.Top = (Me.ClientSize.Height - MenuStrip1.Height) \ 2
+        MenuStrip1.Show()
+    End Sub
+
 
 End Class
 

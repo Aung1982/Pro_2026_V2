@@ -124,7 +124,7 @@ Partial Class FrmAddCustomer
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(128, 249)
+        Me.Label3.Location = New System.Drawing.Point(128, 206)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(98, 26)
         Me.Label3.TabIndex = 61
@@ -149,7 +149,7 @@ Partial Class FrmAddCustomer
         Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboDivision.ForeColor = System.Drawing.Color.Black
         Me.cboDivision.FormattingEnabled = True
-        Me.cboDivision.Location = New System.Drawing.Point(231, 245)
+        Me.cboDivision.Location = New System.Drawing.Point(231, 202)
         Me.cboDivision.Name = "cboDivision"
         Me.cboDivision.Size = New System.Drawing.Size(165, 34)
         Me.cboDivision.TabIndex = 5
@@ -159,7 +159,7 @@ Partial Class FrmAddCustomer
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(148, 206)
+        Me.Label2.Location = New System.Drawing.Point(148, 248)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(78, 26)
         Me.Label2.TabIndex = 59
@@ -185,7 +185,7 @@ Partial Class FrmAddCustomer
         Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboTown.ForeColor = System.Drawing.Color.Black
         Me.cboTown.FormattingEnabled = True
-        Me.cboTown.Location = New System.Drawing.Point(231, 202)
+        Me.cboTown.Location = New System.Drawing.Point(231, 244)
         Me.cboTown.Name = "cboTown"
         Me.cboTown.Size = New System.Drawing.Size(165, 34)
         Me.cboTown.TabIndex = 4

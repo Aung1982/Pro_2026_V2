@@ -117,8 +117,6 @@
                             If .SaleDone = False Then Exit Sub
                         End With
                     End If
-                    'UC_Sale.SaveToPurchase(True, v_Change, True, "", A_Cash, 0)
-                    'Dim V_Cash As String = Tpc(ChangeNumber(.txtCash.Text))
                     UC_Sale.SaveToPurchase(True, "CASH", "", V_Cash, A_Cash, 0, 0)
                     Me.Close()
                 End If

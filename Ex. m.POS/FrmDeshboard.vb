@@ -83,8 +83,9 @@ Public Class FrmDeshboard
         Option_Select = "Purchase"
         btnOption.Visible = True
         UC_PurchaseOut.IniLoad()
-        UC_PurchaseOut.btnPurchase.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
-        'UC_PurchaseOut.lblPurchase.ForeColor = Sl_Clr
+
+        UC_PurchaseOut.pnlPurchase.BackColor = Sl_Clr
+        UC_PurchaseOut.lblPurchase.ForeColor = Color.White
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnSale.Click, lblSale.Click, icoSale.Click
@@ -242,10 +243,10 @@ Public Class FrmDeshboard
         CreateDGV_2(8)
         CreateDGV(8)
 
-        If Intr_Condi = True Then
-            If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
-            If LoginStore = "" Then LoginStore = "Nothing"
-        End If
+        'If Intr_Condi = True Then
+        '    If LoginCashAccount = "" Then LoginCashAccount = "Nothing"
+        '    If LoginStore = "" Then LoginStore = "Nothing"
+        'End If
         GetAppSetting_Off()
         VrLanCheck()
         AllStoreLoad()
@@ -560,13 +561,12 @@ Public Class FrmDeshboard
         If ChkData_Sale() = False Then Exit Sub
         SetClr()
         btnItemReg.BackColor = Sl_MainLeft
-        'UCFormPanel(UC_ItemRegister, Panel_Main)
         UCFormPanel(UC_SalePrice, Panel_Main)
         UCFormPanel(UC_ItemOut, Panel_Out)
-        'UC_ItemRegister.LoadIni()
         UC_SalePrice.LoadIni()
         UC_ItemOut.InClr()
-        UC_ItemOut.imgSalePrice.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select2
+        UC_ItemOut.pnlPrice.BackColor = Sl_Clr
+        UC_ItemOut.lblPrice.ForeColor = Color.White
         Option_Select = "Report"
         btnOption.Visible = True
     End Sub
@@ -574,8 +574,6 @@ Public Class FrmDeshboard
 
     Public Sub Close_ShopFunction()
 
-        'Offline  အတွက် - နေ့စဉ် လစဉ် save ရမဲ့ အပိုင်းကျန် 
-        'Me.Cursor = Cursors.WaitCursor
 
         Try
             If IsConnectedToInternet() = False And Intr_Condi = True Then
@@ -736,6 +734,7 @@ Public Class FrmDeshboard
         FrmSetExRate.ShowDialog()
         lblExRate.Text = CStr(Currency_Rate) & " Ks"
     End Sub
+
 
     'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
     '    Dim d2 As Integer = MessageBox.Show("Software မှ ထွက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)

@@ -412,7 +412,7 @@ Partial Class FrmStockRegister
         Me.DgvRow.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRow.EnableHeadersVisualStyles = False
         Me.DgvRow.GridColor = System.Drawing.Color.White
-        Me.DgvRow.Location = New System.Drawing.Point(10, 129)
+        Me.DgvRow.Location = New System.Drawing.Point(10, 404)
         Me.DgvRow.Name = "DgvRow"
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -425,7 +425,7 @@ Partial Class FrmStockRegister
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvRow.Size = New System.Drawing.Size(1088, 439)
+        Me.DgvRow.Size = New System.Drawing.Size(1088, 164)
         Me.DgvRow.TabIndex = 3534
         '
         'DataGridViewTextBoxColumn8

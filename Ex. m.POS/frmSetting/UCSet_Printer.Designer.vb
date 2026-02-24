@@ -22,7 +22,6 @@ Partial Class UCSet_Printer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.cbocPort = New System.Windows.Forms.ComboBox()
         Me.Label7 = New System.Windows.Forms.Label()
@@ -31,9 +30,11 @@ Partial Class UCSet_Printer
         Me.cboComBRate = New System.Windows.Forms.ComboBox()
         Me.cboComPort = New System.Windows.Forms.ComboBox()
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
         Me.PicA4 = New System.Windows.Forms.PictureBox()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.GroupBox4 = New System.Windows.Forms.GroupBox()
+        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
         Me.PicA5 = New System.Windows.Forms.PictureBox()
         Me.OpenFileDialog2 = New System.Windows.Forms.OpenFileDialog()
         Me.cboWeb = New System.Windows.Forms.ComboBox()
@@ -47,6 +48,7 @@ Partial Class UCSet_Printer
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         Me.chkOffUpd = New System.Windows.Forms.Button()
         Me.GroupBox5 = New System.Windows.Forms.GroupBox()
+        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.radSlipR = New System.Windows.Forms.RadioButton()
         Me.radSlipM = New System.Windows.Forms.RadioButton()
@@ -58,9 +60,8 @@ Partial Class UCSet_Printer
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         CType(Me.PicA4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -71,23 +72,8 @@ Partial Class UCSet_Printer
         CType(Me.PicSlip, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
-        '
-        'Button4
-        '
-        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(149, 383)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(145, 35)
-        Me.Button4.TabIndex = 3298
-        Me.Button4.Text = "Print Preview"
-        Me.Button4.UseVisualStyleBackColor = False
         '
         'GroupBox1
         '
@@ -119,7 +105,7 @@ Partial Class UCSet_Printer
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label7.Location = New System.Drawing.Point(7, 96)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(76, 26)
@@ -130,7 +116,7 @@ Partial Class UCSet_Printer
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label4.Location = New System.Drawing.Point(7, 61)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(82, 26)
@@ -141,7 +127,7 @@ Partial Class UCSet_Printer
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(7, 26)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(43, 26)
@@ -180,6 +166,16 @@ Partial Class UCSet_Printer
         Me.GroupBox3.TabStop = False
         Me.GroupBox3.Text = "for A4 voucher in Logo (Max Size 7.4 in x 1.75 in)"
         '
+        'LinkLabel2
+        '
+        Me.LinkLabel2.AutoSize = True
+        Me.LinkLabel2.Location = New System.Drawing.Point(681, 161)
+        Me.LinkLabel2.Name = "LinkLabel2"
+        Me.LinkLabel2.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel2.TabIndex = 3496
+        Me.LinkLabel2.TabStop = True
+        Me.LinkLabel2.Text = "Remove Logo"
+        '
         'PicA4
         '
         Me.PicA4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
@@ -205,6 +201,16 @@ Partial Class UCSet_Printer
         Me.GroupBox4.TabIndex = 3304
         Me.GroupBox4.TabStop = False
         Me.GroupBox4.Text = "for A5 voucher in Logo (Max Size 5.35 in x 1.5 in)"
+        '
+        'LinkLabel3
+        '
+        Me.LinkLabel3.AutoSize = True
+        Me.LinkLabel3.Location = New System.Drawing.Point(463, 153)
+        Me.LinkLabel3.Name = "LinkLabel3"
+        Me.LinkLabel3.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel3.TabIndex = 3496
+        Me.LinkLabel3.TabStop = True
+        Me.LinkLabel3.Text = "Remove Logo"
         '
         'PicA5
         '
@@ -237,7 +243,7 @@ Partial Class UCSet_Printer
         Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(9, 102)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(79, 26)
@@ -345,6 +351,16 @@ Partial Class UCSet_Printer
         Me.GroupBox5.TabStop = False
         Me.GroupBox5.Text = "for 3in, 2in Slip"
         '
+        'LinkLabel1
+        '
+        Me.LinkLabel1.AutoSize = True
+        Me.LinkLabel1.Location = New System.Drawing.Point(123, 152)
+        Me.LinkLabel1.Name = "LinkLabel1"
+        Me.LinkLabel1.Size = New System.Drawing.Size(81, 21)
+        Me.LinkLabel1.TabIndex = 3495
+        Me.LinkLabel1.TabStop = True
+        Me.LinkLabel1.Text = "Remove Logo"
+        '
         'Label6
         '
         Me.Label6.AutoSize = True
@@ -360,7 +376,7 @@ Partial Class UCSet_Printer
         '
         Me.radSlipR.AutoSize = True
         Me.radSlipR.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.radSlipR.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.radSlipR.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.radSlipR.Location = New System.Drawing.Point(119, 110)
         Me.radSlipR.Name = "radSlipR"
         Me.radSlipR.Size = New System.Drawing.Size(64, 30)
@@ -372,7 +388,7 @@ Partial Class UCSet_Printer
         '
         Me.radSlipM.AutoSize = True
         Me.radSlipM.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.radSlipM.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.radSlipM.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.radSlipM.Location = New System.Drawing.Point(119, 75)
         Me.radSlipM.Name = "radSlipM"
         Me.radSlipM.Size = New System.Drawing.Size(72, 30)
@@ -385,7 +401,7 @@ Partial Class UCSet_Printer
         Me.radSlipL.AutoSize = True
         Me.radSlipL.Checked = True
         Me.radSlipL.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.radSlipL.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.radSlipL.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.radSlipL.Location = New System.Drawing.Point(119, 41)
         Me.radSlipL.Name = "radSlipL"
         Me.radSlipL.Size = New System.Drawing.Size(53, 30)
@@ -398,7 +414,7 @@ Partial Class UCSet_Printer
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label5.Location = New System.Drawing.Point(110, 16)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(99, 26)
@@ -424,7 +440,7 @@ Partial Class UCSet_Printer
         Me.Label8.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label8.Location = New System.Drawing.Point(3, 293)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(257, 26)
@@ -434,7 +450,7 @@ Partial Class UCSet_Printer
         'btnStore
         '
         Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnStore.Location = New System.Drawing.Point(266, 293)
@@ -448,7 +464,7 @@ Partial Class UCSet_Printer
         Me.Label11.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Label11.AutoSize = True
         Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.Label11.Location = New System.Drawing.Point(3, 331)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(217, 26)
@@ -458,7 +474,7 @@ Partial Class UCSet_Printer
         'PictureBox1
         '
         Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.plus
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.PictureBox1.Location = New System.Drawing.Point(266, 331)
@@ -467,41 +483,37 @@ Partial Class UCSet_Printer
         Me.PictureBox1.TabIndex = 3493
         Me.PictureBox1.TabStop = False
         '
-        'LinkLabel1
+        'Label3
         '
-        Me.LinkLabel1.AutoSize = True
-        Me.LinkLabel1.Location = New System.Drawing.Point(123, 152)
-        Me.LinkLabel1.Name = "LinkLabel1"
-        Me.LinkLabel1.Size = New System.Drawing.Size(81, 21)
-        Me.LinkLabel1.TabIndex = 3495
-        Me.LinkLabel1.TabStop = True
-        Me.LinkLabel1.Text = "Remove Logo"
+        Me.Label3.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label3.Location = New System.Drawing.Point(161, 445)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(97, 26)
+        Me.Label3.TabIndex = 3495
+        Me.Label3.Text = "Print Preview"
         '
-        'LinkLabel2
+        'PictureBox2
         '
-        Me.LinkLabel2.AutoSize = True
-        Me.LinkLabel2.Location = New System.Drawing.Point(681, 161)
-        Me.LinkLabel2.Name = "LinkLabel2"
-        Me.LinkLabel2.Size = New System.Drawing.Size(81, 21)
-        Me.LinkLabel2.TabIndex = 3496
-        Me.LinkLabel2.TabStop = True
-        Me.LinkLabel2.Text = "Remove Logo"
-        '
-        'LinkLabel3
-        '
-        Me.LinkLabel3.AutoSize = True
-        Me.LinkLabel3.Location = New System.Drawing.Point(463, 153)
-        Me.LinkLabel3.Name = "LinkLabel3"
-        Me.LinkLabel3.Size = New System.Drawing.Size(81, 21)
-        Me.LinkLabel3.TabIndex = 3496
-        Me.LinkLabel3.TabStop = True
-        Me.LinkLabel3.Text = "Remove Logo"
+        Me.PictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(264, 443)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox2.TabIndex = 3496
+        Me.PictureBox2.TabStop = False
         '
         'UCSet_Printer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox2)
+        Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Label11)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Label8)
@@ -514,7 +526,6 @@ Partial Class UCSet_Printer
         Me.Controls.Add(Me.GroupBox4)
         Me.Controls.Add(Me.GroupBox3)
         Me.Controls.Add(Me.GroupBox1)
-        Me.Controls.Add(Me.Button4)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCSet_Printer"
@@ -533,11 +544,11 @@ Partial Class UCSet_Printer
         CType(Me.PicSlip, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Button4 As Button
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents cboComBRate As ComboBox
     Friend WithEvents cboComPort As ComboBox
@@ -576,4 +587,6 @@ Partial Class UCSet_Printer
     Friend WithEvents LinkLabel1 As LinkLabel
     Friend WithEvents LinkLabel2 As LinkLabel
     Friend WithEvents LinkLabel3 As LinkLabel
+    Friend WithEvents Label3 As Label
+    Friend WithEvents PictureBox2 As PictureBox
 End Class

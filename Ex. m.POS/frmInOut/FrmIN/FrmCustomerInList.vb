@@ -167,12 +167,29 @@ Public Class FrmCustomerInList
         AddHandler DGV_AllList.MouseClick, AddressOf Dgv_MouseClick
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
+        DesignDGV(DGV_AllList)
     End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
-        Me.Close()
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
     End Sub
-    'Adding
 
     Private Sub LoadTextFiles()
         Dim fl As String = Application.StartupPath & "\Division.txt"
@@ -247,6 +264,7 @@ Public Class FrmCustomerInList
                         CreateTBL_Off("Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
                         SendNoti("", "Delete from TblCProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
                     End If
+                    LoadCustomer("")
                     MsgBox(responseDictnew("message").ToString)
                 End If
             End If
@@ -286,9 +304,7 @@ Public Class FrmCustomerInList
             'MsgBox("Invalid Edit!")
         End Try
     End Sub
-
-
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         With FrmAddCustomer
 
             .ShowDialog()

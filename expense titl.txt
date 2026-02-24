@@ -1,0 +1,31 @@
+
+ကုန်ကြွေး (ရ)            Account Receivable    >
+စရံ (ရ)                      Advance Received      >
+ပေးရန်ရှိစာရင်းသွင်း    Account Payable        >
+စရံပြန်အမ်းငွေ (ရ)      Refund of Advance    >
+ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)             >
+ဘဏ်ချေးငွေ (ရ)         Bank Loan                 >
+အထွေထွေရငွေ (ရ)     Other Income                            
+ပိုင်ရှင်အရင်းထည့်ငွေ    Capital                        
+ကြိုတင်ရဝင်ငွေ (ရ)     Prepaid Income        >
+ရရန်ရှိဝင်ငွေ (ရ)          Accrued Income        >
+Close                                                             
+
+
+ရရန်ရှိ (ပေး)                                  Account Payable     >
+စရံငွေပြန်အမ်း (ပေး)                      Refund of Advance   >
+ကုန်ကြွေးဆပ် (ပေး)                       Account Payable    >
+စရံပေး                                           Advance                 >
+ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)                          >
+Bank ချေးငွေဆပ် (ပေး)                  Bank Loan              >
+Consign Sale အတွက်ပေးငွေ (ပေး)                               >
+လုပ်ငန်းတွင်းလွှဲငွေ (အထွက်)                                           
+ပိုင်ရှင်ထုတ်ယူငွေ                            Owner Drawing       
+ပုံသေပိုင် (ဝယ်)                              Fixed Assets           >
+ပေးရန်ရှိအခွန် (ပေး)                       Payable Tax             
+ပေးရန်ရှိအသုံးစရိတ်ပေးစာရင်းသွင်း Accrued Expenses   > 
+ကြိုတင်ပေးအသုံးစာရိတ်                 Prepaid Expenses  >
+Close                                                                            
+အသုံးစရိတ်                                    Expenses                  
+
+Close

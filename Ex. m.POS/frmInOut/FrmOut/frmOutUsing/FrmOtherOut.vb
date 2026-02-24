@@ -148,7 +148,7 @@ Public Class FrmOtherOut
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
             jsonObject("LoginCashAccount") = LoginCashAccount
-            jsonObject("type") = "OthOutKyoAmt"
+            jsonObject("type") = "OthOutSitePay"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)

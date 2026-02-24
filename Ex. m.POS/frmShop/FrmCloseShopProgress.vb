@@ -35,7 +35,7 @@ Public Class FrmCloseShopProgress
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("LoginCashAccount") = LoginCashAccount
                 jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("LoginUser") = LoginUser
+                jsonObjectnew("LoginUser") = RegAcNo
                 jsonObjectnew("RegAcNo") = RegAcNo
                 jsonObjectnew("LoginStore") = LoginStore
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()

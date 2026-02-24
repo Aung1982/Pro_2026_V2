@@ -1,5 +1,6 @@
 ﻿Imports System.Security.Cryptography
 Imports System.Threading
+Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar
 Imports Newtonsoft.Json.Linq
 Public Class UCCashBook
     Public Shared U As UCCashBook
@@ -29,6 +30,7 @@ Public Class UCCashBook
         MstPlus.Hide()
         MstMinus.Hide()
         MstLedger.Hide()
+        MstOpening.Hide()
         If P_Acc_CB = 0 Then
             MsgBox("Not Allowed!")
             Button15.Enabled = False
@@ -83,6 +85,18 @@ Public Class UCCashBook
             'DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginCashAccount") = LoginCashAccount
+        jsonObject("LoginStore") = LoginStore
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        If api.Success Then
+            CashAccount_Table = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+        End If
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -106,112 +120,114 @@ Public Class UCCashBook
         End With
     End Sub
 
-    Private Sub LoadAll()
-        Dim in_c, in_b, in_t As Double
-        Dim out_c, out_b, out_t As Double
-        in_c = 0
-        in_b = 0
-        in_t = 0
+    '    Private Sub LoadAll()
+    '        Dim in_c, in_b, in_t As Double
+    '        Dim out_c, out_b, out_t As Double
+    '        in_c = 0
+    '        in_b = 0
+    '        in_t = 0
 
-        out_c = 0
-        out_b = 0
-        out_t = 0
-        Dim rc As Integer = dt_right.Rows().Count - 1
-        Dim lc As Integer = dt_left.Rows.Count - 1
-        Dim nf As Font = Ft11
-        DgvCB.Rows.Clear()
-        If rc > 0 Then
-            For i As Integer = 0 To rc
-                Dim outT As Double = ChangeNumber(dt_right.Rows(i).Item("Total").ToString)
-                If lc >= i Then
-                    If dt_left.Rows(i).Item("Title") = "ယနေ့စာရင်းဖွင့်ငွေ" Then
-                        nf = Ft11b
-                    Else
-                        nf = Ft11
-                    End If
-                    Dim inT As Double = ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
-                    If inT <> 0 Or outT <> 0 Then
-                        AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
-                                dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
-                                dt_left.Rows(i).Item("Key"), dt_right.Rows(i).Item("Key"))
-                    ElseIf inT <> 0 Then
-                        AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
-                               "", "", "", "", nf, Ft11,
-                               dt_left.Rows(i).Item("Key"), "")
-                    ElseIf outT <> 0 Then
-                        AssignToRow("", "", "", "",
-         dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
-       "", dt_right.Rows(i).Item("Key"))
-                    End If
-                    in_c += ChangeNumber(dt_left.Rows(i).Item("Cash").ToString)
-                    in_b += ChangeNumber(dt_left.Rows(i).Item("Bank").ToString)
-                    in_t += inT ' ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
-                Else
-                    If dt_right.Rows(i).Item("Title") = "ယနေ့စာရင်းပိတ်ငွေ" Then
-                        nf = Ft11
-                    Else
-                        nf = Ft11
-                    End If
-                    If outT <> 0 Then
-                        AssignToRow("", "", "", "",
-                              dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), Ft11, nf,
-"", dt_right.Rows(i).Item("Key"))
-                    End If
+    '        out_c = 0
+    '        out_b = 0
+    '        out_t = 0
+    '        Dim rc As Integer = dt_right.Rows().Count - 1
+    '        Dim lc As Integer = dt_left.Rows.Count - 1
+    '        Dim nf As Font = Ft11
+    '        DgvCB.Rows.Clear()
+    '        If rc > 0 Then
+    '            For i As Integer = 0 To rc
+    '                Dim outT As Double = ChangeNumber(dt_right.Rows(i).Item("Total").ToString)
+    '                If lc >= i Then
+    '                    If dt_left.Rows(i).Item("Title") = "ယနေ့စာရင်းဖွင့်ငွေ" Then
+    '                        nf = Ft11b
+    '                    Else
+    '                        nf = Ft11
+    '                    End If
+    '                    Dim inT As Double = ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
+    '                    If dt_left.Rows(i).Item("Key") = "TrIn" Then
+    '                        Dim a = 0
+    '                    End If
+    '                    If inT <> 0 Or outT <> 0 Then
+    '                        AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
+    '                                dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
+    '                                dt_left.Rows(i).Item("Key"), dt_right.Rows(i).Item("Key"))
+    '                    ElseIf inT <> 0 Then
+    '                        AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
+    '                               "", "", "", "", nf, Ft11,
+    '                               dt_left.Rows(i).Item("Key"), "")
+    '                    ElseIf outT <> 0 Then
+    '                        AssignToRow("", "", "", "",
+    '         dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
+    '       "", dt_right.Rows(i).Item("Key"))
+    '                    End If
+    '                    in_c += ChangeNumber(dt_left.Rows(i).Item("Cash").ToString)
+    '                    in_b += ChangeNumber(dt_left.Rows(i).Item("Bank").ToString)
+    '                    in_t += inT ' ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
+    '                Else
+    '                    If dt_right.Rows(i).Item("Title") = "ယနေ့စာရင်းပိတ်ငွေ" Then
+    '                        nf = Ft11
+    '                    Else
+    '                        nf = Ft11
+    '                    End If
+    '                    If outT <> 0 Then
+    '                        AssignToRow("", "", "", "",
+    '                              dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), Ft11, nf,
+    '"", dt_right.Rows(i).Item("Key"))
+    '                    End If
 
-                End If
-                out_c += ChangeNumber(dt_right.Rows(i).Item("Cash").ToString)
-                out_b += ChangeNumber(dt_right.Rows(i).Item("Bank").ToString)
-                out_t += outT ' ChangeNumber(dt_right.Rows(i).Item("Total").ToString)
-            Next
-            AssignToRow("စုစုပေါင်း", Tp(in_c), Tp(in_b), Tp(in_t),
-                              "စုစုပေါင်း", Tp(out_c), Tp(out_b), Tp(out_t), Ft11, Ft11, "", "")
+    '                End If
+    '                out_c += ChangeNumber(dt_right.Rows(i).Item("Cash").ToString)
+    '                out_b += ChangeNumber(dt_right.Rows(i).Item("Bank").ToString)
+    '                out_t += outT ' ChangeNumber(dt_right.Rows(i).Item("Total").ToString)
+    '            Next
+    '            AssignToRow("စုစုပေါင်း", Tp(in_c), Tp(in_b), Tp(in_t),
+    '                              "စုစုပေါင်း", Tp(out_c), Tp(out_b), Tp(out_t), Ft11, Ft11, "", "")
 
+    '        End If
+    '    End Sub
+    'Public Sub AssignToRow(ByVal t1 As String, ByVal cash1 As String, ByVal bank1 As String, ByVal total1 As String,
+    '                       ByVal t2 As String, ByVal cash2 As String, ByVal bank2 As String, ByVal total2 As String,
+    '                       ByVal f1 As Font, ByVal f2 As Font, ByVal k1 As String, ByVal k2 As String)
+    '    DgvCB.Rows.Add()
+    '    Dim rw As Integer = DgvCB.Rows.Count - 1
+    '    If ChangeNumber(total1) <> 0 Then
+    '        DgvCB.Rows(rw).Cells(0).Value = t1
+    '        DgvCB.Rows(rw).Cells(1).Value = cash1
+    '        DgvCB.Rows(rw).Cells(2).Value = bank1
+    '        DgvCB.Rows(rw).Cells(3).Value = total1
+    '    Else
+    '        DgvCB.Rows(rw).Cells(0).Value = ""
+    '        DgvCB.Rows(rw).Cells(1).Value = ""
+    '        DgvCB.Rows(rw).Cells(2).Value = ""
+    '        DgvCB.Rows(rw).Cells(3).Value = ""
+    '    End If
+    '    If ChangeNumber(total2) <> 0 Then
+    '        DgvCB.Rows(rw).Cells(4).Value = t2
+    '        DgvCB.Rows(rw).Cells(5).Value = cash2
+    '        DgvCB.Rows(rw).Cells(6).Value = bank2
+    '        DgvCB.Rows(rw).Cells(7).Value = total2
+    '    Else
+    '        DgvCB.Rows(rw).Cells(4).Value = ""
+    '        DgvCB.Rows(rw).Cells(5).Value = ""
+    '        DgvCB.Rows(rw).Cells(6).Value = ""
+    '        DgvCB.Rows(rw).Cells(7).Value = ""
+    '    End If
 
-        End If
-    End Sub
-    Public Sub AssignToRow(ByVal t1 As String, ByVal cash1 As String, ByVal bank1 As String, ByVal total1 As String,
-                           ByVal t2 As String, ByVal cash2 As String, ByVal bank2 As String, ByVal total2 As String,
-                           ByVal f1 As Font, ByVal f2 As Font, ByVal k1 As String, ByVal k2 As String)
-        DgvCB.Rows.Add()
-        Dim rw As Integer = DgvCB.Rows.Count - 1
-        If ChangeNumber(total1) <> 0 Then
-            DgvCB.Rows(rw).Cells(0).Value = t1
-            DgvCB.Rows(rw).Cells(1).Value = cash1
-            DgvCB.Rows(rw).Cells(2).Value = bank1
-            DgvCB.Rows(rw).Cells(3).Value = total1
-        Else
-            DgvCB.Rows(rw).Cells(0).Value = ""
-            DgvCB.Rows(rw).Cells(1).Value = ""
-            DgvCB.Rows(rw).Cells(2).Value = ""
-            DgvCB.Rows(rw).Cells(3).Value = ""
-        End If
-        If ChangeNumber(total2) <> 0 Then
-            DgvCB.Rows(rw).Cells(4).Value = t2
-            DgvCB.Rows(rw).Cells(5).Value = cash2
-            DgvCB.Rows(rw).Cells(6).Value = bank2
-            DgvCB.Rows(rw).Cells(7).Value = total2
-        Else
-            DgvCB.Rows(rw).Cells(4).Value = ""
-            DgvCB.Rows(rw).Cells(5).Value = ""
-            DgvCB.Rows(rw).Cells(6).Value = ""
-            DgvCB.Rows(rw).Cells(7).Value = ""
-        End If
-
-        DgvCB.Rows(rw).Cells(0).Style.Font = f1
-        DgvCB.Rows(rw).Cells(4).Style.Font = f2
-        DgvCB.Rows(rw).Cells(8).Value = k1
-        DgvCB.Rows(rw).Cells(9).Value = k2
-        If t2 = "ယနေ့စာရင်းပိတ်ငွေ" Then
-            DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Red
-        Else
-            DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Black
-        End If
-        If t2 = "စုစုပေါင်း" Then
-            DgvCB.Rows(rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
-        End If
-        'DgvRow.Rows(rw).DefaultCellStyle.BackColor = dgv_BClr
-    End Sub
-    'ဒီက စရန်
+    '    DgvCB.Rows(rw).Cells(0).Style.Font = f1
+    '    DgvCB.Rows(rw).Cells(4).Style.Font = f2
+    '    DgvCB.Rows(rw).Cells(8).Value = k1
+    '    DgvCB.Rows(rw).Cells(9).Value = k2
+    '    If t2 = "ယနေ့စာရင်းပိတ်ငွေ" Then
+    '        DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Red
+    '    Else
+    '        DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Black
+    '    End If
+    '    If t2 = "စုစုပေါင်း" Then
+    '        DgvCB.Rows(rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
+    '    End If
+    '    'DgvRow.Rows(rw).DefaultCellStyle.BackColor = dgv_BClr
+    'End Sub
+    ''ဒီက စရန်
     Private Sub DataSetFrom_(ByVal st As String)
         If st = "" Then
             lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ အားလုံး"
@@ -228,34 +244,105 @@ Public Class UCCashBook
         jsonObject("Store") = cboStore.Text
         jsonObject("IDate") = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim dt As DataTable
+        Dim dt_d As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
         If api.Success Then
-            dt = api.Table
+            dt_d = api.Table
         Else
             MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
+
         End If
         'New End
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            'If dt.Rows().Count > 0 Then
-            For i As Integer = 0 To dt.Rows().Count - 1
-                With dt.Rows(i)
-                    If .Item("IOs") = 0 Then
-                        dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
-                    ElseIf .Item("IOs") = 1 Then
-                        dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
-                    End If
-                End With 'dt.Rows(i).Item("Type")
-            Next
-        End If
-        LoadAll()
+        DGV_Insert(dt_d)
+        'LoadAll()
         Rpt_Print_Label = "Cash Book (Today)"
         Rpt_Print_Dgv = DgvCB
         'Catch ex As Exception
 
         'End Try
         Me.Cursor = Cursors.Arrow
+    End Sub
+    Private Sub DGV_Insert(ByVal dt As DataTable)
+        Dim InAmt As Double = 0
+        Dim InAmt_b As Double = 0
+        Dim OutAmt As Double = 0
+        Dim OutAmt_b As Double = 0
+        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            Dim rw As Integer = 0
+            Dim Dr() As DataRow
+            Dr = dt.Select("IOs = 0")
+            For i As Integer = 0 To Dr.Length - 1
+                If Dr(i).Item("Amt") > 0 Or Dr(i).Item("Amt_b") Then
+                    DgvCB.Rows.Add()
+                    DgvCB.Rows(rw).Cells(0).Value = Dr(i).Item("Description")
+                    DgvCB.Rows(rw).Cells(1).Value = Tp(Dr(i).Item("Amt")).ToString
+                    DgvCB.Rows(rw).Cells(2).Value = Tp(Dr(i).Item("Amt_b")).ToString
+                    DgvCB.Rows(rw).Cells(3).Value = Tp(Dr(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
+                    If Dr(i).Item("Description") = "ယနေ့စာရင်းဖွင့်ငွေ" Then
+                        DgvCB.Rows(rw).Cells(0).Style.ForeColor = Sl_Clr
+                        DgvCB.Rows(rw).Cells(1).Style.ForeColor = Sl_Clr
+                        DgvCB.Rows(rw).Cells(2).Style.ForeColor = Sl_Clr
+                    End If
+                    InAmt += Dr(i).Item("Amt")
+                    InAmt_b += Dr(i).Item("Amt_b")
+
+                    DgvCB.Rows(rw).Cells(4).Value = ""
+                    DgvCB.Rows(rw).Cells(5).Value = ""
+                    DgvCB.Rows(rw).Cells(6).Value = ""
+                    DgvCB.Rows(rw).Cells(7).Value = ""
+                    rw += 1
+                End If
+            Next
+            '#########################
+            Dim rw_l As Integer = 1
+            Dim Dr_r() As DataRow
+            Dr_r = dt.Select("IOs = 1")
+            For i As Integer = 0 To Dr_r.Length - 1
+                If Dr_r(i).Item("Amt") > 0 Or Dr_r(i).Item("Amt_b") Then
+                    If DgvCB.Rows.Count <= rw_l Then
+                        DgvCB.Rows.Add()
+                        DgvCB.Rows(rw_l).Cells(0).Value = ""
+                        DgvCB.Rows(rw_l).Cells(1).Value = ""
+                        DgvCB.Rows(rw_l).Cells(2).Value = ""
+                        DgvCB.Rows(rw_l).Cells(3).Value = ""
+                        'rw += 1
+                    End If
+                    If Dr_r(i).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
+                        Dim closing_ As Integer = DgvCB.Rows.Count - 1
+                        DgvCB.Rows(closing_).Cells(4).Value = Dr_r(i).Item("Description")
+                        DgvCB.Rows(closing_).Cells(5).Value = Tp(Dr_r(i).Item("Amt")).ToString
+                        DgvCB.Rows(closing_).Cells(6).Value = Tp(Dr_r(i).Item("Amt_b")).ToString
+                        DgvCB.Rows(closing_).Cells(7).Value = Tp(Dr_r(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
+
+                        DgvCB.Rows(closing_).Cells(4).Style.ForeColor = Sl_Clr
+                        DgvCB.Rows(closing_).Cells(5).Style.ForeColor = Sl_Clr
+                        DgvCB.Rows(closing_).Cells(6).Style.ForeColor = Sl_Clr
+                    Else
+                        DgvCB.Rows(rw_l).Cells(4).Value = Dr_r(i).Item("Description")
+                        DgvCB.Rows(rw_l).Cells(5).Value = Tp(Dr_r(i).Item("Amt")).ToString
+                        DgvCB.Rows(rw_l).Cells(6).Value = Tp(Dr_r(i).Item("Amt_b")).ToString
+                        DgvCB.Rows(rw_l).Cells(7).Value = Tp(Dr_r(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
+                    End If
+                    OutAmt += Dr_r(i).Item("Amt")
+                    OutAmt_b += Dr_r(i).Item("Amt_b")
+                    rw_l += 1
+                End If
+            Next
+            DgvCB.Rows.Add()
+            Dim ls_rw As Integer = DgvCB.Rows.Count - 1
+
+            DgvCB.Rows(ls_rw).Cells(0).Value = "စုစုပေါင်း"
+            DgvCB.Rows(ls_rw).Cells(1).Value = Tp(InAmt)
+            DgvCB.Rows(ls_rw).Cells(2).Value = Tp(InAmt_b)
+            DgvCB.Rows(ls_rw).Cells(3).Value = Tp(InAmt + InAmt_b)
+
+            DgvCB.Rows(ls_rw).Cells(4).Value = "စုစုပေါင်း"
+            DgvCB.Rows(ls_rw).Cells(5).Value = Tp(OutAmt)
+            DgvCB.Rows(ls_rw).Cells(6).Value = Tp(OutAmt_b)
+            DgvCB.Rows(ls_rw).Cells(7).Value = Tp(OutAmt + OutAmt_b)
+            DgvCB.Rows(ls_rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
+        End If
     End Sub
     Private Sub Prv_rcd_Search()
         DgvCB.Rows.Clear()
@@ -272,27 +359,16 @@ Public Class UCCashBook
         jsonObject("Store") = st
         jsonObject("stMonth") = stMonth
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim dt As DataTable
+        Dim dt_d As DataTable
         Dim api As ApiResult = PostJsonToApi_DT("Cash/Prv_rcd_Search_2", jsonToSend)
         If api.Success Then
-            dt = api.Table
+            dt_d = api.Table
         Else
             MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
         'New End
-        If dt.Rows().Count > 0 Then
-            For i As Integer = 0 To dt.Rows().Count - 1
-                With dt.Rows(i)
-                    If .Item("IOs") = 0 Then
-                        dt_left.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
-                    ElseIf .Item("IOs") = 1 Then
-                        dt_right.Rows.Add(New Object() { .Item("Description"), Tp(.Item("Amt")), Tp(.Item("Amt_b")), Tp(.Item("Amt") + .Item("Amt_b")), .Item("Type")})
-                    End If
-                End With
-            Next
-        End If
-        LoadAll()
+        DGV_Insert(dt_d)
         Rpt_Print_Label = "Cash Book (" & stMonth & ")"
         Rpt_Print_Dgv = DgvCB
         Me.Cursor = Cursors.Arrow
@@ -305,7 +381,6 @@ Public Class UCCashBook
         MstPlus.Show()
         'DataSetFrom_(LoginStore)
     End Sub
-
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         'FrmOut.ShowDialog()
         'DataSetFrom_(LoginStore)
@@ -614,7 +689,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem28_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem28.Click
-        FrmFixedConsignPaid.Text = ""
+        FrmFixedConsignPaid.Text = "ပုံသေပိုင်အရစ်ကျဆပ်"
         FrmFixedConsignPaid.ShowDialog()
     End Sub
 
@@ -658,8 +733,37 @@ Public Class UCCashBook
         FrmPayYanShiPaid.ShowDialog()
     End Sub
 
-    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem26.Click
+    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub OtherPrePaidOpeningItem_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub ToolStripMenuItem32_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub CloseToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CloseToolStripMenuItem1.Click
+        MstOpening.Hide()
+    End Sub
+
+    Private Sub ToolStripMenuItem35_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem35.Click
+        FrmPrePaidIncomeOpening.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem36_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem36.Click
+        FrmKyoTinPayPrePaidExpnsOpening.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem37_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem37.Click
         FrmFixedOpening.ShowDialog()
     End Sub
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        MstOpening.Left = (Me.ClientSize.Width - MstOpening.Width) \ 2
+        MstOpening.Top = (Me.ClientSize.Height - MstOpening.Height) \ 2
+        MstOpening.Show()
+    End Sub
 End Class

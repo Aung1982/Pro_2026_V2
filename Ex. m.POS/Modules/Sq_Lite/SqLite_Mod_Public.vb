@@ -101,20 +101,6 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        'If Chk_Db_Off("SELECT  AID FROM TblStfProfile Limit 1") = False Then
-        '    Dim CrSql_ As String = "CREATE TABLE TblStfProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
-        '    If CreateTBL_Off(CrSql_) = False Then
-        '        MsgBox("Erorr")
-        '        End
-        '    End If
-        'End If
-        'If Chk_Db_Off("SELECT  AID FROM TblBnkProfile Limit 1") = False Then
-        '    Dim CrSql_ As String = "CREATE TABLE TblBnkProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '')"
-        '    If CreateTBL_Off(CrSql_) = False Then
-        '        MsgBox("Erorr")
-        '        End
-        '    End If
-        'End If
         If Chk_Db_Off("SELECT  AID FROM TblSProfile Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblSProfile (AID INTEGER,SName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '',Town TEXT  DEFAULT '',Division TEXT  DEFAULT '',isConsign INTEGER DEFAULT 0)"
             'AID,SName, PhNo, Address, Town, isConsign, Division
@@ -132,12 +118,12 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        If Chk_Db_Off("SELECT AID FROM TblLogin LIMIT 1") = False Then
-            If CreateTBL_Off("CREATE TABLE TblLogin " + "(AID INTEGER,UserName TEXT,PWD TEXT,s_EdPrice INTEGER  DEFAULT 0,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
-                MsgBox("Erorr")
-                End
-            End If
-        End If
+        'If Chk_Db_Off("SELECT AID FROM TblLogin LIMIT 1") = False Then
+        '    If CreateTBL_Off("CREATE TABLE TblLogin " + "(AID INTEGER,UserName TEXT,PWD TEXT,s_EdPrice INTEGER  DEFAULT 0,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
+        '        MsgBox("Erorr")
+        '        End
+        '    End If
+        'End If
 
         If Chk_Db_Off("SELECT AID FROM TblCatg Limit 1") = False Then
             If CreateTBL_Off("CREATE TABLE TblCatg " + "(AID INTEGER,Catg TEXT DEFAULT '',PRIMARY KEY(AID AUTOINCREMENT))") = False Then
@@ -292,13 +278,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-        If Chk_Db_Off("SELECT  s_EdPrice FROM TblLogin Limit 1") = False Then
-            Dim CrSql_ As String = "ALTER TABLE TblLogin ADD s_EdPrice INTEGER  DEFAULT 0;"
-            If CreateTBL_Off(CrSql_) = False Then
-                MsgBox("Erorr")
-                End
-            End If
-        End If
+
 
         If Chk_Db_Off("SELECT SubCatg FROM TblCatg Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblCatg ADD SubCatg TEXT DEFAULT '';"
@@ -339,6 +319,7 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+
         If Chk_Db_Off("SELECT Type FROM TblOProfile Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblOProfile ADD Type TEXT DEFAULT '';"
             If CreateTBL_Off(CrSql_) = False Then
@@ -346,21 +327,51 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
-        '  TblServicesSub AID, SrvAID, SubName, Price, rKey
-        'Catg_1,Catg_2,Catg_3,C1Price,C2Price,C3Price
-        '        If Chk_Db_Off("SELECT Catg_1 FROM TblServices Limit 1") = False Then
-        '            Dim n_ As String = "ALTER TABLE TblServices ADD COLUMN Catg_1 TEXT DEFAULT '';
-        'ALTER TABLE TblServices ADD COLUMN Catg_2 TEXT DEFAULT '';
-        'ALTER TABLE TblServices ADD COLUMN Catg_3 TEXT DEFAULT '';
-        'ALTER TABLE TblServices ADD COLUMN C1Price REAL DEFAULT 0;
-        'ALTER TABLE TblServices ADD COLUMN C2Price REAL DEFAULT 0;
-        'ALTER TABLE TblServices ADD COLUMN C3Price REAL DEFAULT 0;"
-        '            'Dim CrSql_ As String = "ALTER TABLE TblServices ADD Catg_1 TEXT DEFAULT '',Catg_2 TEXT DEFAULT '',Catg_3 TEXT DEFAULT '',C1Price FLOAT DEFAULT 0,C2Price FLOAT DEFAULT 0,C3Price FLOAT DEFAULT 0;"
-        '            If CreateTBL_Off(n_) = False Then
-        '                MsgBox("Erorr")
-        '                End
-        '            End If
-        '        End If
+        'isNoStock,isNoTax
+        If Chk_Db_Off("SELECT isNoStock FROM TblStock Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblStock ADD isNoStock INTEGER DEFAULT 0;" +
+              "ALTER TABLE TblStock ADD isNoTax INTEGER DEFAULT 0;"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT Town FROM TblOProfile Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblOProfile ADD Town TEXT DEFAULT '';" +
+              "ALTER TABLE TblOProfile ADD Division TEXT DEFAULT '';" +
+                "ALTER TABLE TblOProfile ADD Remark TEXT DEFAULT '';"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT Division FROM TblDProfile Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblDProfile ADD Division TEXT DEFAULT '';" +
+                "ALTER TABLE TblDProfile ADD Remark TEXT DEFAULT '';"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT  s_EdPrice FROM TblAccount Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAccount ADD s_EdPrice INTEGER  DEFAULT 0;"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT  st_Opening FROM TblAppSett Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD st_Opening  INTEGER DEFAULT 1"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
 
     End Sub
     Private Sub SetIni()

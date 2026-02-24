@@ -14,8 +14,6 @@ Public Class FrmOwnerPwd
         Select Case e.KeyData
             Case Keys.Enter
                 If txtPwd.Text <> "" Then
-                    'Dim dt As DataTable
-                    'dt = Api_DtTable("http://" & ApiUrl & "/api/Global/loadPermission/" & DbName & "/Admin/" & txtPwd.Text)
 
                     Dim jsonObject As New JObject()
                     jsonObject("RegKey") = RegKey

@@ -24,16 +24,16 @@ Partial Class UCSettingOutLine
     Private Sub InitializeComponent()
         Me.lblShopDetails = New System.Windows.Forms.Label()
         Me.lblPermission = New System.Windows.Forms.Label()
-        Me.lblRcd = New System.Windows.Forms.Label()
+        Me.lblLog = New System.Windows.Forms.Label()
         Me.lblPrtVr = New System.Windows.Forms.Label()
-        Me.imgShop = New System.Windows.Forms.PictureBox()
-        Me.imgPermission = New System.Windows.Forms.PictureBox()
-        Me.imgRcd = New System.Windows.Forms.PictureBox()
-        Me.imgPtr = New System.Windows.Forms.PictureBox()
-        CType(Me.imgShop, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgPermission, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgRcd, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.imgPtr, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlShopDetails = New System.Windows.Forms.Panel()
+        Me.pnlPermission = New System.Windows.Forms.Panel()
+        Me.pnlLog = New System.Windows.Forms.Panel()
+        Me.pnlPrtVr = New System.Windows.Forms.Panel()
+        Me.pnlShopDetails.SuspendLayout()
+        Me.pnlPermission.SuspendLayout()
+        Me.pnlLog.SuspendLayout()
+        Me.pnlPrtVr.SuspendLayout()
         Me.SuspendLayout()
         '
         'lblShopDetails
@@ -43,7 +43,7 @@ Partial Class UCSettingOutLine
         Me.lblShopDetails.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblShopDetails.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblShopDetails.ForeColor = System.Drawing.Color.Black
-        Me.lblShopDetails.Location = New System.Drawing.Point(856, 14)
+        Me.lblShopDetails.Location = New System.Drawing.Point(2, 6)
         Me.lblShopDetails.Name = "lblShopDetails"
         Me.lblShopDetails.Size = New System.Drawing.Size(99, 26)
         Me.lblShopDetails.TabIndex = 3221
@@ -56,24 +56,24 @@ Partial Class UCSettingOutLine
         Me.lblPermission.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPermission.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPermission.ForeColor = System.Drawing.Color.Black
-        Me.lblPermission.Location = New System.Drawing.Point(971, 14)
+        Me.lblPermission.Location = New System.Drawing.Point(15, 6)
         Me.lblPermission.Name = "lblPermission"
         Me.lblPermission.Size = New System.Drawing.Size(73, 26)
         Me.lblPermission.TabIndex = 3241
         Me.lblPermission.Text = "လုပ်ပိုင်ခွင့်"
         '
-        'lblRcd
+        'lblLog
         '
-        Me.lblRcd.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblRcd.AutoSize = True
-        Me.lblRcd.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblRcd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRcd.ForeColor = System.Drawing.Color.Black
-        Me.lblRcd.Location = New System.Drawing.Point(1095, 14)
-        Me.lblRcd.Name = "lblRcd"
-        Me.lblRcd.Size = New System.Drawing.Size(35, 26)
-        Me.lblRcd.TabIndex = 3243
-        Me.lblRcd.Text = "Log"
+        Me.lblLog.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblLog.AutoSize = True
+        Me.lblLog.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblLog.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblLog.ForeColor = System.Drawing.Color.Black
+        Me.lblLog.Location = New System.Drawing.Point(9, 6)
+        Me.lblLog.Name = "lblLog"
+        Me.lblLog.Size = New System.Drawing.Size(86, 26)
+        Me.lblLog.TabIndex = 3243
+        Me.lblLog.Text = "Activity Log"
         '
         'lblPrtVr
         '
@@ -82,87 +82,78 @@ Partial Class UCSettingOutLine
         Me.lblPrtVr.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPrtVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPrtVr.ForeColor = System.Drawing.Color.Black
-        Me.lblPrtVr.Location = New System.Drawing.Point(1186, 14)
+        Me.lblPrtVr.Location = New System.Drawing.Point(23, 6)
         Me.lblPrtVr.Name = "lblPrtVr"
         Me.lblPrtVr.Size = New System.Drawing.Size(55, 26)
         Me.lblPrtVr.TabIndex = 3247
         Me.lblPrtVr.Text = "Printer"
         '
-        'imgShop
+        'pnlShopDetails
         '
-        Me.imgShop.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgShop.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgShop.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgShop.Location = New System.Drawing.Point(869, 43)
-        Me.imgShop.Name = "imgShop"
-        Me.imgShop.Size = New System.Drawing.Size(75, 11)
-        Me.imgShop.TabIndex = 3328
-        Me.imgShop.TabStop = False
+        Me.pnlShopDetails.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlShopDetails.Controls.Add(Me.lblShopDetails)
+        Me.pnlShopDetails.Location = New System.Drawing.Point(843, 14)
+        Me.pnlShopDetails.Name = "pnlShopDetails"
+        Me.pnlShopDetails.Size = New System.Drawing.Size(104, 39)
+        Me.pnlShopDetails.TabIndex = 3433
         '
-        'imgPermission
+        'pnlPermission
         '
-        Me.imgPermission.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgPermission.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgPermission.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgPermission.Location = New System.Drawing.Point(971, 43)
-        Me.imgPermission.Name = "imgPermission"
-        Me.imgPermission.Size = New System.Drawing.Size(75, 11)
-        Me.imgPermission.TabIndex = 3325
-        Me.imgPermission.TabStop = False
+        Me.pnlPermission.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPermission.Controls.Add(Me.lblPermission)
+        Me.pnlPermission.Location = New System.Drawing.Point(950, 14)
+        Me.pnlPermission.Name = "pnlPermission"
+        Me.pnlPermission.Size = New System.Drawing.Size(104, 39)
+        Me.pnlPermission.TabIndex = 3434
         '
-        'imgRcd
+        'pnlLog
         '
-        Me.imgRcd.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgRcd.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgRcd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgRcd.Location = New System.Drawing.Point(1075, 43)
-        Me.imgRcd.Name = "imgRcd"
-        Me.imgRcd.Size = New System.Drawing.Size(75, 11)
-        Me.imgRcd.TabIndex = 3324
-        Me.imgRcd.TabStop = False
+        Me.pnlLog.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlLog.Controls.Add(Me.lblLog)
+        Me.pnlLog.Location = New System.Drawing.Point(1057, 14)
+        Me.pnlLog.Name = "pnlLog"
+        Me.pnlLog.Size = New System.Drawing.Size(104, 39)
+        Me.pnlLog.TabIndex = 3435
         '
-        'imgPtr
+        'pnlPrtVr
         '
-        Me.imgPtr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.imgPtr.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_select2
-        Me.imgPtr.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.imgPtr.Location = New System.Drawing.Point(1178, 43)
-        Me.imgPtr.Name = "imgPtr"
-        Me.imgPtr.Size = New System.Drawing.Size(75, 11)
-        Me.imgPtr.TabIndex = 3323
-        Me.imgPtr.TabStop = False
+        Me.pnlPrtVr.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPrtVr.Controls.Add(Me.lblPrtVr)
+        Me.pnlPrtVr.Location = New System.Drawing.Point(1165, 14)
+        Me.pnlPrtVr.Name = "pnlPrtVr"
+        Me.pnlPrtVr.Size = New System.Drawing.Size(104, 39)
+        Me.pnlPrtVr.TabIndex = 3435
         '
         'UCSettingOutLine
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.imgShop)
-        Me.Controls.Add(Me.imgPermission)
-        Me.Controls.Add(Me.imgRcd)
-        Me.Controls.Add(Me.imgPtr)
-        Me.Controls.Add(Me.lblPrtVr)
-        Me.Controls.Add(Me.lblRcd)
-        Me.Controls.Add(Me.lblPermission)
-        Me.Controls.Add(Me.lblShopDetails)
+        Me.Controls.Add(Me.pnlPrtVr)
+        Me.Controls.Add(Me.pnlLog)
+        Me.Controls.Add(Me.pnlPermission)
+        Me.Controls.Add(Me.pnlShopDetails)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCSettingOutLine"
         Me.Size = New System.Drawing.Size(1280, 65)
-        CType(Me.imgShop, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgPermission, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgRcd, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.imgPtr, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlShopDetails.ResumeLayout(False)
+        Me.pnlShopDetails.PerformLayout()
+        Me.pnlPermission.ResumeLayout(False)
+        Me.pnlPermission.PerformLayout()
+        Me.pnlLog.ResumeLayout(False)
+        Me.pnlLog.PerformLayout()
+        Me.pnlPrtVr.ResumeLayout(False)
+        Me.pnlPrtVr.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
     Friend WithEvents lblShopDetails As Label
     Friend WithEvents lblPermission As Label
-    Friend WithEvents lblRcd As Label
+    Friend WithEvents lblLog As Label
     Friend WithEvents lblPrtVr As Label
-    Friend WithEvents imgPtr As PictureBox
-    Friend WithEvents imgRcd As PictureBox
-    Friend WithEvents imgPermission As PictureBox
-    Friend WithEvents imgShop As PictureBox
+    Friend WithEvents pnlShopDetails As Panel
+    Friend WithEvents pnlPermission As Panel
+    Friend WithEvents pnlLog As Panel
+    Friend WithEvents pnlPrtVr As Panel
 End Class

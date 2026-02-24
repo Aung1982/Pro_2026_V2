@@ -345,10 +345,10 @@ Public Class FrmCustomerInPaidByVouOnly
         Else
             If Me.Text = "COD" Then
                 FrmCustomerInList.isDeli = True
-                FrmCustomerInList.lblTile.Text = "Deli အမည်ရွေးချယ်ရန်"
+                'FrmCustomerInList.lblTile.Text = "Deli အမည်ရွေးချယ်ရန်"
             Else
                 FrmCustomerInList.isDeli = False
-                FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
+                'FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
             End If
             FrmCustomerInList.ShowDialog()
             txtCName.Text = CName

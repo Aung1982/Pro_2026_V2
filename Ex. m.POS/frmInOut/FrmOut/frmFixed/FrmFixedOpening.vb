@@ -36,7 +36,7 @@ Public Class FrmFixedOpening
         'txtAmtIn.Text = ""
         DgvDesign2(DgvRow)
         loadToday()
-
+        txtNetAmt.Enabled = False
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
@@ -326,13 +326,18 @@ Public Class FrmFixedOpening
         If amt > 0 And mth > 0 Then
             Dim dt As Date = pikEDate.Value
             Dim today As Date = Date.Today
-            Dim diffMonth As Integer = DateDiff(DateInterval.Month, dt, today)
+            Dim diffMonth As Integer = DateDiff(DateInterval.Day, dt, today)
+            'Double Net_Amt_Per = (Fix_Amt / PerMonth) / 30.41666;
+            Dim PerDay As Double = (amt / mth / 30.41666)
 
-            Dim PeMth As Double = amt / mth
-            Dim net As Double = (mth - diffMonth) * PeMth
-            txtNetAmt.Text = CInt(net)
+            Dim net As Double = amt - (PerDay * diffMonth)
+
             'MessageBox.Show("Month Difference = " & diffMonth)
-
+            If net > 0 Then
+                txtNetAmt.Text = CInt(net)
+            Else
+                txtNetAmt.Text = "0"
+            End If
         Else
             txtNetAmt.Text = "0"
         End If

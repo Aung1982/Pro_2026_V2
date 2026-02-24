@@ -1,7 +1,7 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmRefundCashBank
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button1.Click
         If cboBankName.Text <> "" Then
             Me.Close()
         Else
@@ -43,5 +43,9 @@ Public Class FrmRefundCashBank
         End Try
 
         'cboBankName.Text = "CASH"
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
     End Sub
 End Class
