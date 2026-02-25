@@ -1014,11 +1014,11 @@ Public Class UC_SVr
     Private Sub DataGridView1_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvRefund.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If DgvRefund.Columns(e.ColumnIndex).Name = "Column1" Then
-            e.Value = My.Resources.Resources.edit_in_dgv
+            e.Value = My.Resources.Resources.book_in_dgv
             e.FormattingApplied = True
 
         ElseIf DgvRefund.Columns(e.ColumnIndex).Name = "Column4" Then
-            e.Value = My.Resources.Resources.delete_in_dgv
+            e.Value = My.Resources.Resources.del_in_dgv
             e.FormattingApplied = True
         End If
     End Sub

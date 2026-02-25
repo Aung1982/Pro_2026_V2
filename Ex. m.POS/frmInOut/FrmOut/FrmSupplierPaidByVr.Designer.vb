@@ -43,15 +43,18 @@ Partial Class FrmSupplierPaidByVr
         Me.UiGroupBox1 = New System.Windows.Forms.GroupBox()
         Me.txtPh = New System.Windows.Forms.TextBox()
         Me.txtAddress = New System.Windows.Forms.TextBox()
-        Me.uiBtnAdd = New System.Windows.Forms.Button()
         Me.pnlPrinter = New System.Windows.Forms.Panel()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.chkPrint = New System.Windows.Forms.CheckBox()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.UiGroupBox1.SuspendLayout()
         Me.pnlPrinter.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'txtSDt
@@ -78,9 +81,9 @@ Partial Class FrmSupplierPaidByVr
         Me.cboBankName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBankName.ForeColor = System.Drawing.Color.Black
         Me.cboBankName.FormattingEnabled = True
-        Me.cboBankName.Location = New System.Drawing.Point(116, 159)
+        Me.cboBankName.Location = New System.Drawing.Point(222, 87)
         Me.cboBankName.Name = "cboBankName"
-        Me.cboBankName.Size = New System.Drawing.Size(236, 34)
+        Me.cboBankName.Size = New System.Drawing.Size(165, 34)
         Me.cboBankName.TabIndex = 3474
         '
         'lblBankName
@@ -88,19 +91,19 @@ Partial Class FrmSupplierPaidByVr
         Me.lblBankName.AutoSize = True
         Me.lblBankName.Enabled = False
         Me.lblBankName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblBankName.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblBankName.Location = New System.Drawing.Point(4, 163)
+        Me.lblBankName.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblBankName.Location = New System.Drawing.Point(146, 90)
         Me.lblBankName.Name = "lblBankName"
-        Me.lblBankName.Size = New System.Drawing.Size(96, 26)
+        Me.lblBankName.Size = New System.Drawing.Size(70, 26)
         Me.lblBankName.TabIndex = 3475
-        Me.lblBankName.Text = "CASH / BANK"
+        Me.lblBankName.Text = "ငွေပေးပုံစံ"
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(390, 125)
+        Me.Label2.Location = New System.Drawing.Point(33, 145)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(77, 26)
         Me.Label2.TabIndex = 3216
@@ -135,7 +138,7 @@ Partial Class FrmSupplierPaidByVr
         Me.txtVr.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtVr.Enabled = False
         Me.txtVr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtVr.Location = New System.Drawing.Point(395, 178)
+        Me.txtVr.Location = New System.Drawing.Point(116, 124)
         Me.txtVr.Name = "txtVr"
         Me.txtVr.Size = New System.Drawing.Size(236, 33)
         Me.txtVr.TabIndex = 3215
@@ -176,12 +179,12 @@ Partial Class FrmSupplierPaidByVr
         '
         Me.lblTotal.AutoSize = True
         Me.lblTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblTotal.Location = New System.Drawing.Point(4, 22)
+        Me.lblTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblTotal.Location = New System.Drawing.Point(144, 42)
         Me.lblTotal.Name = "lblTotal"
-        Me.lblTotal.Size = New System.Drawing.Size(54, 26)
+        Me.lblTotal.Size = New System.Drawing.Size(72, 26)
         Me.lblTotal.TabIndex = 3209
-        Me.lblTotal.Text = "သင့်ငွေ"
+        Me.lblTotal.Text = "ကျသင့်ငွေ"
         '
         'txtTotal
         '
@@ -189,9 +192,9 @@ Partial Class FrmSupplierPaidByVr
         Me.txtTotal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTotal.Enabled = False
         Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTotal.Location = New System.Drawing.Point(116, 16)
+        Me.txtTotal.Location = New System.Drawing.Point(222, 39)
         Me.txtTotal.Name = "txtTotal"
-        Me.txtTotal.Size = New System.Drawing.Size(236, 33)
+        Me.txtTotal.Size = New System.Drawing.Size(165, 33)
         Me.txtTotal.TabIndex = 3208
         Me.txtTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -221,8 +224,8 @@ Partial Class FrmSupplierPaidByVr
         '
         Me.lblCash.AutoSize = True
         Me.lblCash.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblCash.Location = New System.Drawing.Point(4, 130)
+        Me.lblCash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblCash.Location = New System.Drawing.Point(164, 144)
         Me.lblCash.Name = "lblCash"
         Me.lblCash.Size = New System.Drawing.Size(52, 26)
         Me.lblCash.TabIndex = 26
@@ -233,31 +236,28 @@ Partial Class FrmSupplierPaidByVr
         Me.txtCash.BackColor = System.Drawing.Color.White
         Me.txtCash.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCash.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCash.Location = New System.Drawing.Point(116, 124)
+        Me.txtCash.Location = New System.Drawing.Point(222, 137)
         Me.txtCash.Name = "txtCash"
-        Me.txtCash.Size = New System.Drawing.Size(236, 33)
+        Me.txtCash.Size = New System.Drawing.Size(165, 33)
         Me.txtCash.TabIndex = 1
         Me.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'UiGroupBox1
         '
-        Me.UiGroupBox1.Controls.Add(Me.cboBankName)
-        Me.UiGroupBox1.Controls.Add(Me.lblBankName)
         Me.UiGroupBox1.Controls.Add(Me.lblRAmt)
         Me.UiGroupBox1.Controls.Add(Me.txtRAmt)
         Me.UiGroupBox1.Controls.Add(Me.lblPaidAmt)
         Me.UiGroupBox1.Controls.Add(Me.txtPaidAmt)
-        Me.UiGroupBox1.Controls.Add(Me.lblTotal)
-        Me.UiGroupBox1.Controls.Add(Me.txtTotal)
         Me.UiGroupBox1.Controls.Add(Me.txtRemark)
         Me.UiGroupBox1.Controls.Add(Me.Label9)
-        Me.UiGroupBox1.Controls.Add(Me.lblCash)
-        Me.UiGroupBox1.Controls.Add(Me.txtCash)
-        Me.UiGroupBox1.Location = New System.Drawing.Point(7, 4)
+        Me.UiGroupBox1.Controls.Add(Me.txtVr)
+        Me.UiGroupBox1.Controls.Add(Me.Label2)
+        Me.UiGroupBox1.Location = New System.Drawing.Point(708, 251)
         Me.UiGroupBox1.Name = "UiGroupBox1"
-        Me.UiGroupBox1.Size = New System.Drawing.Size(358, 306)
+        Me.UiGroupBox1.Size = New System.Drawing.Size(104, 57)
         Me.UiGroupBox1.TabIndex = 3478
         Me.UiGroupBox1.TabStop = False
+        Me.UiGroupBox1.Visible = False
         '
         'txtPh
         '
@@ -275,28 +275,12 @@ Partial Class FrmSupplierPaidByVr
         Me.txtAddress.TabIndex = 3480
         Me.txtAddress.Visible = False
         '
-        'uiBtnAdd
-        '
-        Me.uiBtnAdd.BackColor = System.Drawing.Color.White
-        Me.uiBtnAdd.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.uiBtnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.uiBtnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.uiBtnAdd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.uiBtnAdd.ForeColor = System.Drawing.Color.White
-        Me.uiBtnAdd.Location = New System.Drawing.Point(231, 315)
-        Me.uiBtnAdd.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
-        Me.uiBtnAdd.Name = "uiBtnAdd"
-        Me.uiBtnAdd.Size = New System.Drawing.Size(134, 35)
-        Me.uiBtnAdd.TabIndex = 3477
-        Me.uiBtnAdd.Text = "ငွေချေရန်"
-        Me.uiBtnAdd.UseVisualStyleBackColor = False
-        '
         'pnlPrinter
         '
         Me.pnlPrinter.Controls.Add(Me.PictureBox2)
         Me.pnlPrinter.Controls.Add(Me.PictureBox3)
         Me.pnlPrinter.Controls.Add(Me.chkPrint)
-        Me.pnlPrinter.Location = New System.Drawing.Point(7, 315)
+        Me.pnlPrinter.Location = New System.Drawing.Point(0, 182)
         Me.pnlPrinter.Name = "pnlPrinter"
         Me.pnlPrinter.Size = New System.Drawing.Size(104, 34)
         Me.pnlPrinter.TabIndex = 3565
@@ -334,21 +318,64 @@ Partial Class FrmSupplierPaidByVr
         Me.chkPrint.Text = "      "
         Me.chkPrint.UseVisualStyleBackColor = False
         '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.Button2)
+        Me.Panel1.Controls.Add(Me.Button1)
+        Me.Panel1.Location = New System.Drawing.Point(-1, 218)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(562, 72)
+        Me.Panel1.TabIndex = 3566
+        '
+        'Button2
+        '
+        Me.Button2.BackColor = System.Drawing.Color.Transparent
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.Black
+        Me.Button2.Location = New System.Drawing.Point(46, 19)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(189, 40)
+        Me.Button2.TabIndex = 8
+        Me.Button2.Text = "Cancel"
+        Me.Button2.UseVisualStyleBackColor = False
+        '
+        'Button1
+        '
+        Me.Button1.BackColor = System.Drawing.Color.Transparent
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button1.Location = New System.Drawing.Point(325, 19)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(189, 40)
+        Me.Button1.TabIndex = 7
+        Me.Button1.Text = "OK"
+        Me.Button1.UseVisualStyleBackColor = False
+        '
         'FrmSupplierPaidByVr
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 22.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(370, 352)
+        Me.ClientSize = New System.Drawing.Size(559, 289)
+        Me.Controls.Add(Me.Panel1)
+        Me.Controls.Add(Me.cboBankName)
+        Me.Controls.Add(Me.lblBankName)
         Me.Controls.Add(Me.pnlPrinter)
         Me.Controls.Add(Me.txtPh)
+        Me.Controls.Add(Me.lblTotal)
         Me.Controls.Add(Me.txtAddress)
+        Me.Controls.Add(Me.lblCash)
+        Me.Controls.Add(Me.txtTotal)
+        Me.Controls.Add(Me.txtCash)
         Me.Controls.Add(Me.txtSDt)
         Me.Controls.Add(Me.txtCName)
         Me.Controls.Add(Me.UiGroupBox1)
-        Me.Controls.Add(Me.uiBtnAdd)
-        Me.Controls.Add(Me.txtVr)
-        Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.CAID)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
@@ -357,6 +384,7 @@ Partial Class FrmSupplierPaidByVr
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSupplierPaidByVr"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ဘောက်ချာလိုက်ငွေပေးချေရန်"
@@ -366,6 +394,7 @@ Partial Class FrmSupplierPaidByVr
         Me.pnlPrinter.PerformLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel1.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -389,11 +418,13 @@ Partial Class FrmSupplierPaidByVr
     Friend WithEvents lblCash As Label
     Friend WithEvents txtCash As TextBox
     Friend WithEvents UiGroupBox1 As GroupBox
-    Friend WithEvents uiBtnAdd As Button
     Friend WithEvents txtPh As TextBox
     Friend WithEvents txtAddress As TextBox
     Friend WithEvents pnlPrinter As Panel
     Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents PictureBox3 As PictureBox
     Friend WithEvents chkPrint As CheckBox
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button1 As Button
 End Class

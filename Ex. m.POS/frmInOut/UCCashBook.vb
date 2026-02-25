@@ -7,6 +7,7 @@ Public Class UCCashBook
     'Public isLoadType As Integer
     Public Shared dt_left As DataTable = New DataTable()
     Public Shared dt_right As DataTable = New DataTable()
+    Dim ClickType As String
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -17,7 +18,7 @@ Public Class UCCashBook
     End Sub
     Public Sub UCCashBook_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DgvCB)
-        'DesignDGV(DgvRow)
+        DesignDGV(DgvDetails)
 
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
@@ -26,6 +27,7 @@ Public Class UCCashBook
 
     End Sub
     Public Sub LoadIni()
+        ClickType = ""
         lblDate.Text = txtSDate.Value.ToString("yyyy-MM-ddd")
         MstPlus.Hide()
         MstMinus.Hide()
@@ -97,6 +99,8 @@ Public Class UCCashBook
         Else
             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
         End If
+
+        DgvDetails.DataSource = Nothing
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
@@ -284,6 +288,8 @@ Public Class UCCashBook
                         DgvCB.Rows(rw).Cells(1).Style.ForeColor = Sl_Clr
                         DgvCB.Rows(rw).Cells(2).Style.ForeColor = Sl_Clr
                     End If
+                    DgvCB.Rows(rw).Cells(8).Value = Dr(i).Item("Type").ToString
+                    'DgvCB.Rows(rw).Cells(9).Value = ""
                     InAmt += Dr(i).Item("Amt")
                     InAmt_b += Dr(i).Item("Amt_b")
 
@@ -298,34 +304,36 @@ Public Class UCCashBook
             Dim rw_l As Integer = 1
             Dim Dr_r() As DataRow
             Dr_r = dt.Select("IOs = 1")
-            For i As Integer = 0 To Dr_r.Length - 1
-                If Dr_r(i).Item("Amt") > 0 Or Dr_r(i).Item("Amt_b") Then
+            For k As Integer = 0 To Dr_r.Length - 1
+                If Dr_r(k).Item("Amt") > 0 Or Dr_r(k).Item("Amt_b") Then
                     If DgvCB.Rows.Count <= rw_l Then
                         DgvCB.Rows.Add()
                         DgvCB.Rows(rw_l).Cells(0).Value = ""
                         DgvCB.Rows(rw_l).Cells(1).Value = ""
                         DgvCB.Rows(rw_l).Cells(2).Value = ""
                         DgvCB.Rows(rw_l).Cells(3).Value = ""
-                        'rw += 1
+
                     End If
-                    If Dr_r(i).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
+                    If Dr_r(k).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
                         Dim closing_ As Integer = DgvCB.Rows.Count - 1
-                        DgvCB.Rows(closing_).Cells(4).Value = Dr_r(i).Item("Description")
-                        DgvCB.Rows(closing_).Cells(5).Value = Tp(Dr_r(i).Item("Amt")).ToString
-                        DgvCB.Rows(closing_).Cells(6).Value = Tp(Dr_r(i).Item("Amt_b")).ToString
-                        DgvCB.Rows(closing_).Cells(7).Value = Tp(Dr_r(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
+                        DgvCB.Rows(closing_).Cells(4).Value = Dr_r(k).Item("Description")
+                        DgvCB.Rows(closing_).Cells(5).Value = Tp(Dr_r(k).Item("Amt")).ToString
+                        DgvCB.Rows(closing_).Cells(6).Value = Tp(Dr_r(k).Item("Amt_b")).ToString
+                        DgvCB.Rows(closing_).Cells(7).Value = Tp(Dr_r(k).Item("Amt") + Dr(k).Item("Amt_b")).ToString
 
                         DgvCB.Rows(closing_).Cells(4).Style.ForeColor = Sl_Clr
                         DgvCB.Rows(closing_).Cells(5).Style.ForeColor = Sl_Clr
                         DgvCB.Rows(closing_).Cells(6).Style.ForeColor = Sl_Clr
                     Else
-                        DgvCB.Rows(rw_l).Cells(4).Value = Dr_r(i).Item("Description")
-                        DgvCB.Rows(rw_l).Cells(5).Value = Tp(Dr_r(i).Item("Amt")).ToString
-                        DgvCB.Rows(rw_l).Cells(6).Value = Tp(Dr_r(i).Item("Amt_b")).ToString
-                        DgvCB.Rows(rw_l).Cells(7).Value = Tp(Dr_r(i).Item("Amt") + Dr(i).Item("Amt_b")).ToString
+                        DgvCB.Rows(rw_l).Cells(4).Value = Dr_r(k).Item("Description")
+                        DgvCB.Rows(rw_l).Cells(5).Value = Tp(Dr_r(k).Item("Amt")).ToString
+                        DgvCB.Rows(rw_l).Cells(6).Value = Tp(Dr_r(k).Item("Amt_b")).ToString
+                        DgvCB.Rows(rw_l).Cells(7).Value = Tp(Dr_r(k).Item("Amt") + Dr(k).Item("Amt_b")).ToString
                     End If
-                    OutAmt += Dr_r(i).Item("Amt")
-                    OutAmt_b += Dr_r(i).Item("Amt_b")
+                    'DgvCB.Rows(rw_l).Cells(8).Value = ""
+                    DgvCB.Rows(rw_l).Cells(9).Value = Dr_r(k).Item("Type").ToString
+                    OutAmt += Dr_r(k).Item("Amt")
+                    OutAmt_b += Dr_r(k).Item("Amt_b")
                     rw_l += 1
                 End If
             Next
@@ -399,113 +407,6 @@ Public Class UCCashBook
         End If
         lblDate.Text = txtSDate.Value.ToString("yyyy-MM-dd")
     End Sub
-    'Private Sub DgvCB_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvCB.CellDoubleClick
-    '    Me.Cursor = Cursors.WaitCursor
-    '    Try
-    '        Dim senderGrid = DirectCast(sender, DataGridView)
-    '        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
-    '        e.RowIndex >= 0 Then
-    '            Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
-    '            If e.ColumnIndex = 0 Then
-    '                'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(0).Value.ToString
-    '                DetailClick(chk)
-    '                DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(0).Value.ToString
-    '            End If
-    '            Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
-    '            If e.ColumnIndex = 4 Then
-    '                'Label1.Text = "Details: " & DgvCB.CurrentRow.Cells(4).Value.ToString
-    '                DetailClick(chk2)
-    '                DgvRow.Columns(0).HeaderText = DgvCB.CurrentRow.Cells(4).Value.ToString
-    '            End If
-    '        End If
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '    End Try
-    '    Me.Cursor = Cursors.Arrow
-    'End Sub
-    'Private Sub DetailClick(ByVal cName As String)
-    '    Select Case cName
-    '        Case "CAOpening", "SLE", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "COutPayYanShiPay",
-    '             "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutSaYan", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "SRA", "Expense§", "VC§", "OutFxAsstConPaid", "PrepaidExp", "OutSyFixed",
-    '             "OutFxAsst", "PD§", "TrOut", "CAClosing", "SOutBankAmtAtoe", "OthOutPayForTax", "CapitalIn"
-    '            Exit Select
-    '        Case Else
-    '            MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
-    '            Exit Sub
-    '    End Select
-    '    'Dim st As String = ""
-    '    Dim st_d As String = ""
-
-    '    Dim st As String = "Nothing"
-    '    If cboStore.Text <> "" Then st = cboStore.Text
-    '    Dim dtime As Date = txtSDate.Value.ToString("yyyy-MM-dd")
-    '    Dim title As String = DgvCB.CurrentRow.Cells(4).Value.ToString
-    '    Dim jsonObject As New JObject()
-    '    jsonObject("RegKey") = RegKey
-    '    jsonObject("Store") = st
-    '    jsonObject("serDate") = dtime
-    '    jsonObject("cName") = cName
-    '    jsonObject("title") = title
-    '    Dim jsonToSend As String = jsonObject.ToString()
-    '    Dim dt As DataTable
-    '    Dim api As ApiResult = PostJsonToApi_DT("Cash/DetailClick_2", jsonToSend)
-    '    If api.Success Then
-    '        dt = api.Table
-    '    Else
-    '        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-    '        Exit Sub
-    '    End If
-    '    'New End
-    '    Try
-    '        DgvRow.Columns(2).Visible = True
-    '        Me.Cursor = Cursors.WaitCursor
-    '        With DgvRow
-    '            .DataSource = Nothing
-    '            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-    '                .AutoGenerateColumns = False
-    '                .ColumnCount = 3
-    '                .Columns(0).DataPropertyName = "VNo"
-    '                .Columns(1).DataPropertyName = "Amt"
-    '                .Columns(2).DataPropertyName = "Amt_b"
-
-    '                If cName = "CInByAmt" Then
-    '                    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
-    '                    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
-
-    '                    Dim Rw As DataRow = dt.NewRow
-    '                    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
-    '                    Rw("Amt") = rR1
-    '                    Rw("Amt_b") = rR2
-    '                    dt.Rows.Add(Rw)
-    '                End If
-
-    '                If cName = "SOutByAmt" Then 'd.InAmt AS Ad1,d.InAmt_b AS Ad2
-    '                    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
-    '                    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
-
-    '                    Dim Rw As DataRow = dt.NewRow
-    '                    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
-    '                    Rw("Amt") = rR1
-    '                    Rw("Amt_b") = rR2
-    '                    dt.Rows.Add(Rw)
-    '                End If
-
-    '                .DataSource = dt
-    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-
-    '            End If
-    '        End With
-    '    Catch Ex As Exception
-    '        MsgBox(Ex.Message)
-
-    '    End Try
-    '    Me.Cursor = Cursors.Arrow
-    'End Sub
-
-
-    'ဒီကနေပြန်စရန်
     Private Sub PaidCreditByAmount_Click(sender As Object, e As EventArgs) Handles PaidCreditByAmount.Click
         FrmCustomerIn.Text = "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
         FrmCustomerIn.ShowDialog()
@@ -516,7 +417,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CODMenuItem1.Click
-        FrmCustomerInPaidByVouOnly.Text = "COD" ' CODMenuItem1.Text
+        FrmCustomerInPaidByVouOnly.Text = "COD"
         FrmCustomerInPaidByVouOnly.ShowDialog()
     End Sub
 
@@ -604,7 +505,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem15_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem15.Click
-        FrmCustomerOut.Text = "ရရန်ရှိ (Account Receivable)"
+        FrmCustomerOut.Text = "ရရန်ရှိ (ပေး) Account Payable"
         FrmCustomerOut.ShowDialog()
     End Sub
 
@@ -614,7 +515,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem19_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem19.Click
-        FrmCustomerOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmCustomerOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
         FrmCustomerOut.ShowDialog()
     End Sub
 
@@ -635,17 +536,17 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem20_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem20.Click
-        FrmSupplierOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmSupplierOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
         FrmSupplierOut.ShowDialog()
     End Sub
 
     Private Sub ToolStripMenuItem22_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem22.Click
-        FrmOtherOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmOtherOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
         FrmOtherOut.ShowDialog()
     End Sub
 
     Private Sub ToolStripMenuItem21_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem21.Click
-        FrmStaffOut.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+        FrmStaffOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
         FrmStaffOut.ShowDialog()
     End Sub
 
@@ -674,10 +575,6 @@ Public Class UCCashBook
         FrmKyoTinPayPrePaidExpns.ShowDialog()
     End Sub
 
-    'Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs)
-    '    FrmKyoTinPayPrePaidExpns.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး"
-    '    FrmKyoTinPayPrePaidExpns.ShowDialog()
-    'End Sub
 
     Private Sub ToolStripMenuItem27_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem27.Click
         FrmFixedAssets.ShowDialog()
@@ -733,18 +630,6 @@ Public Class UCCashBook
         FrmPayYanShiPaid.ShowDialog()
     End Sub
 
-    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs)
-
-    End Sub
-
-    Private Sub OtherPrePaidOpeningItem_Click(sender As Object, e As EventArgs)
-
-    End Sub
-
-    Private Sub ToolStripMenuItem32_Click(sender As Object, e As EventArgs)
-
-    End Sub
-
     Private Sub CloseToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CloseToolStripMenuItem1.Click
         MstOpening.Hide()
     End Sub
@@ -766,4 +651,361 @@ Public Class UCCashBook
         MstOpening.Top = (Me.ClientSize.Height - MstOpening.Height) \ 2
         MstOpening.Show()
     End Sub
+
+    Private Sub DgvCB_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvCB.CellDoubleClick
+        ClickType = ""
+        Me.Cursor = Cursors.WaitCursor
+        Try
+            Dim senderGrid = DirectCast(sender, DataGridView)
+            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+            e.RowIndex >= 0 Then
+                Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
+                If e.ColumnIndex = 0 Then
+                    ClickType = chk
+                    FrmEditInCashAccount.InOutType = "InAmt"
+                    DetailClick(chk)
+                    lblAction.Text = DgvCB.CurrentRow.Cells(0).Value.ToString
+                    Exit Sub
+                End If
+                Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
+                If e.ColumnIndex = 4 Then
+                    ClickType = chk2
+                    FrmEditInCashAccount.InOutType = "OutAmt"
+                    DetailClick(chk2)
+                    lblAction.Text = DgvCB.CurrentRow.Cells(4).Value.ToString
+                End If
+            End If
+        Catch ex As Exception
+            'MsgBox(ex.Message)
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+    Private Sub DetailClick(ByVal cName As String)
+
+        Dim st_d As String = ""
+        Dim st As String = cboStore.Text
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("LoginStore") = st
+        jsonObject("cName") = cName
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_DetailClick_2", jsonToSend)
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        'New End
+        Try
+            'DgvRow.Columns(2).Visible = True
+            Me.Cursor = Cursors.WaitCursor
+            With DgvDetails
+                .DataSource = Nothing
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 8
+                    .Columns(0).DataPropertyName = "VNo"
+                    .Columns(1).DataPropertyName = "Amt"
+
+                    .Columns(4).DataPropertyName = "AID"
+                    .Columns(5).DataPropertyName = "isBank"
+                    .Columns(6).DataPropertyName = "isEdit"
+                    .Columns(7).DataPropertyName = "isDelete"
+                    'If cName = "CInByAmt" Then
+                    '    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
+                    '    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
+
+                    '    Dim Rw As DataRow = dt.NewRow
+                    '    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
+                    '    Rw("Amt") = rR1
+                    '    Rw("Amt_b") = rR2
+                    '    dt.Rows.Add(Rw)
+                    'End If
+
+                    'If cName = "SOutByAmt" Then 'd.InAmt AS Ad1,d.InAmt_b AS Ad2
+                    '    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
+                    '    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
+
+                    '    Dim Rw As DataRow = dt.NewRow
+                    '    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
+                    '    Rw("Amt") = rR1
+                    '    Rw("Amt_b") = rR2
+                    '    dt.Rows.Add(Rw)
+                    'End If
+
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+
+                End If
+            End With
+        Catch Ex As Exception
+            MsgBox("အသေးစိတ်ကြည့်ရန်ခွင့်ပြုမထားပါ။") 'Ex.Message)
+
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+    'Private Sub DgvDetails_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvDetails.CellFormatting
+
+    '    If e.RowIndex < 0 Then Exit Sub
+
+    '    If DgvDetails.Columns(e.ColumnIndex).Name = "Column1" Then
+    '        Dim isEdit As Integer = 0
+
+    '        Dim rawVal = DgvDetails.Rows(e.RowIndex).Cells("colIsEdit").Value
+    '        If rawVal IsNot Nothing Then
+    '            Integer.TryParse(rawVal.ToString(), isEdit)
+    '        End If
+
+    '        If isEdit = 1 Then
+    '            e.Value = My.Resources.Resources.edit_in_dgv
+    '        Else
+    '            e.Value = My.Resources.Resources.empty_in_dgv
+    '        End If
+
+    '        e.FormattingApplied = True
+    '    End If
+
+    'End Sub
+
+    'Private Sub DgvDetails_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvDetails.CellFormatting
+    '    If e.RowIndex < 0 Then Exit Sub
+    '    If DgvDetails.Columns(e.ColumnIndex).Name = "Column1" Then
+    '        e.Value = My.Resources.Resources.book_in_dgv
+    '        e.FormattingApplied = True
+    '        e.Value = My.Resources.Resources.empty_in_dgv
+    '    ElseIf DgvDetails.Columns(e.ColumnIndex).Name = "Column2" Then
+    '        e.Value = My.Resources.Resources.del_in_dgv
+    '        e.FormattingApplied = True
+    '    End If
+    'End Sub
+    Private Sub DgvDetails_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvDetails.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        ' ===== EDIT COLUMN =====
+        'If DgvDetails.Columns(e.ColumnIndex).Name = "Column1" Then
+        '    Dim isEdit As Integer = 0
+
+        '    Dim rawVal = DgvDetails.Rows(e.RowIndex).Cells(0).Value
+        '    If rawVal IsNot Nothing Then
+        '        Integer.TryParse(rawVal.ToString(), isEdit)
+        '    End If
+
+        '    If isEdit = 1 Then
+        '        e.Value = My.Resources.Resources.edit_in_dgv
+        '    Else
+        '        e.Value = My.Resources.Resources.empty_in_dgv
+        '    End If
+
+        '    e.FormattingApplied = True
+        'End If
+        If DgvDetails.Columns(e.ColumnIndex).Name = "Column1" Then
+            Dim isEdit As Integer = 0
+            If e.Value IsNot Nothing Then
+                Integer.TryParse(e.Value.ToString(), isEdit)
+            End If
+            'If isEdit = 1 Then
+            e.Value = My.Resources.Resources.book_in_dgv
+                'Else
+                '    e.Value = My.Resources.Resources.empty_in_dgv
+                'End If
+                e.FormattingApplied = True
+            Exit Sub
+        End If
+        ' ===== DELETE COLUMN =====
+        If DgvDetails.Columns(e.ColumnIndex).Name = "Column2" Then
+            Dim isDel As Integer = 0
+            If e.Value IsNot Nothing Then
+                Integer.TryParse(e.Value.ToString(), isDel)
+            End If
+            'If isDel = 1 Then
+            e.Value = My.Resources.Resources.del_in_dgv
+                'Else
+                '    e.Value = My.Resources.Resources.empty_in_dgv
+                'End If
+                e.FormattingApplied = True
+            Exit Sub
+        End If
+
+    End Sub
+    Private Sub DgvDetails_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDetails.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If DgvDetails.Columns(e.ColumnIndex).Name = "Column1" Then
+            If ClickType = "CInByVou" Or ClickType = "CInCODYa" Or ClickType = "SOutByVou" Then
+                If ClickType = "CInByVou" Or ClickType = "CInCODYa" Then
+                    EditVouQty()
+                ElseIf ClickType = "SOutByVou" Then
+                    EditVouQty_Supplier()
+                End If
+            Else
+                EditQty()
+            End If
+        ElseIf DgvDetails.Columns(e.ColumnIndex).Name = "Column2" Then
+            DelQty()
+        End If
+    End Sub
+    Private Sub EditQty()
+        Try
+            If DgvDetails.CurrentRow.Cells(6).Value.ToString = "1" Then
+                With FrmEditInCashAccount
+                    .aid = ChangeNumber(DgvDetails.CurrentRow.Cells(4).Value.ToString)
+                    .txtAmt.Text = Tp(ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString))
+                    If DgvDetails.CurrentRow.Cells(4).Value.ToString = "1" Then
+                        .isbank = True
+                    Else
+                        .isbank = False
+                    End If
+                    .ShowDialog()
+                End With
+
+            Else
+                MsgBox("ပြင်ဆင်ခွင့်မရှိပါ။")
+            End If
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
+    Private Sub EditVouQty()
+        Try
+            If DgvDetails.CurrentRow.Cells(6).Value.ToString = "1" Then
+                'New
+                Dim aid_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(4).Value.ToString)
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("LoginStore") = LoginStore
+                jsonObject("blc_AID") = aid_.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchercusp_Clean_ByVou", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    Me.Cursor = Cursors.Arrow
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+                'End
+                With FrmEditPaidedByVou
+                    .InOutType = "InAmt"
+                    Dim amt As Double = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
+                    .txtAmt.Text = Tp(amt)
+                    .txtOrgAmt.Text = amt
+                    .txtVouTotal.Text = dt.Rows(0).Item("Total")
+                    .txtPaidedVou.Text = dt.Rows(0).Item("paidAmt")
+                    .aid = aid_
+                    If DgvDetails.CurrentRow.Cells(4).Value.ToString = "1" Then
+                        .isbank = True
+                    Else
+                        .isbank = False
+                    End If
+                    .ShowDialog()
+                    If .isOK Then
+                        DetailClick(ClickType)
+                    End If
+                End With
+
+            Else
+                MsgBox("ပြင်ဆင်ခွင့်မရှိပါ။")
+            End If
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
+    Private Sub EditVouQty_Supplier()
+        Try
+            If DgvDetails.CurrentRow.Cells(6).Value.ToString = "1" Then
+                'New
+                Dim aid_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(4).Value.ToString)
+                Dim jsonObject As New JObject()
+                jsonObject("RegKey") = RegKey
+                jsonObject("LoginStore") = LoginStore
+                jsonObject("blc_AID") = aid_.ToString
+                Dim jsonToSend As String = jsonObject.ToString()
+                Dim dt As DataTable
+                Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchersupplier_Clean_ByVou", jsonToSend)
+                If api.Success Then
+                    dt = api.Table
+                Else
+                    Me.Cursor = Cursors.Arrow
+                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                    Exit Sub
+                End If
+                'End
+                With FrmEditPaidedByVou
+                    .InOutType = "OutAmt"
+                    Dim amt As Double = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
+                    .txtAmt.Text = Tp(amt)
+                    .txtOrgAmt.Text = amt
+                    .txtVouTotal.Text = dt.Rows(0).Item("Total")
+                    .txtPaidedVou.Text = dt.Rows(0).Item("paidAmt")
+                    .aid = aid_
+                    If DgvDetails.CurrentRow.Cells(4).Value.ToString = "1" Then
+                        .isbank = True
+                    Else
+                        .isbank = False
+                    End If
+                    .ShowDialog()
+                    If .isOK Then
+                        DetailClick(ClickType)
+                    End If
+                End With
+
+            Else
+                MsgBox("ပြင်ဆင်ခွင့်မရှိပါ။")
+            End If
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
+    Private Sub DelQty()
+        Try
+            If DgvDetails.CurrentRow.Cells(7).Value.ToString = "1" Then
+                Dele()
+            Else
+                MsgBox("ဖျက်ခွင့်မရှိပါ။")
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    Private Sub Dele()
+        Try
+            Dim aid As String = DgvDetails.CurrentRow.Cells(4).Value.ToString
+            If aid <> "" Then
+                Dim isBank As Int16 = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
+                Dim bank As Double = 0
+                Dim cash As Double = 0
+                If isBank = 1 Then
+                    bank = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
+                Else
+                    cash = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
+                End If
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("aid") = aid
+                jsonObjectnew("cash") = cash.ToString
+                jsonObjectnew("bank") = bank.ToString
+                jsonObjectnew("MeText") = Me.Text
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        DgvDetails.Rows.Remove(DgvDetails.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    'ဒီကနေပြန်စရန်
+    'ဘောက်ချာလိုက်ပြင်ရန်
+
+    'END
 End Class
