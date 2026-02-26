@@ -25,7 +25,7 @@ Public Class UCGenrealLedger
           })
         End If
         loadData()
-
+        lblDetailsTotal.Text = "0"
         cboDate.SelectedIndex = 0
         cboDate.Visible = True
 
@@ -163,6 +163,9 @@ Public Class UCGenrealLedger
             End If
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                Dim AmtIn As Double = dt.Compute("SUM(Amt_p)", "")
+                Dim AmtOut As Double = dt.Compute("SUM(Amt_m)", "")
+                lblDetailsTotal.Text = Tp(AmtIn - AmtOut)
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
                         If .Item("ft") = 0 Then

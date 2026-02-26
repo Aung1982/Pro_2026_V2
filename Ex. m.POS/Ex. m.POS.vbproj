@@ -624,6 +624,12 @@
     <Compile Include="frmReport\frmRptPrintRowSetting.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmReport\UCAccountReport.Designer.vb">
+      <DependentUpon>UCAccountReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\UCAccountReport.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmReport\UCPosReport.Designer.vb">
       <DependentUpon>UCPosReport.vb</DependentUpon>
     </Compile>
@@ -1605,6 +1611,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\frmRptPrintRowSetting.resx">
       <DependentUpon>frmRptPrintRowSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\UCAccountReport.resx">
+      <DependentUpon>UCAccountReport.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\UCPosReport.resx">
       <DependentUpon>UCPosReport.vb</DependentUpon>

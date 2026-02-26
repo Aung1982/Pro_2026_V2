@@ -314,7 +314,7 @@ Partial Class UCGenrealLedger
         Me.lblDetailsTotal.AutoSize = True
         Me.lblDetailsTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDetailsTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblDetailsTotal.Location = New System.Drawing.Point(1026, 60)
+        Me.lblDetailsTotal.Location = New System.Drawing.Point(978, 60)
         Me.lblDetailsTotal.Name = "lblDetailsTotal"
         Me.lblDetailsTotal.Size = New System.Drawing.Size(58, 26)
         Me.lblDetailsTotal.TabIndex = 3546

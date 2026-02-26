@@ -26,7 +26,33 @@ Public Class UCCashBook
         cboStore.Text = LoginStore
 
     End Sub
+    Private Sub ShowSplitView()
+        PnlOpening.Visible = True
+        PnlOpening.Dock = DockStyle.Right
+        PnlOpening.Width = 327   ' သင့် UI အလိုက်
+        pnlCashBook.Dock = DockStyle.Fill
+    End Sub
+    Private Sub ShowFillView()
+        PnlOpening.Visible = False   ' 🔥 အဓိက
+        PnlOpening.Dock = DockStyle.None
+
+        pnlCashBook.Dock = DockStyle.Fill   ' 🔥 Empty area ကို fill
+    End Sub
     Public Sub LoadIni()
+        If is_Opening Then
+            'PnlOpening.Visible = True
+            Label4.Visible = True
+            Button1.Visible = True
+            'ShowSplitView()
+            'pnlCashBook.Location = New Point(0, 98)
+            'pnlCashBook.Anchor = Anchor.Top.Bottom.Left.Right
+        Else
+            'PnlOpening.Visible = False
+            Label4.Visible = False
+            Button1.Visible = False
+
+            'pnlCashBook.Width = 785 + PnlOpening.Width 'New Point(0 + PnlOpening.Width, 98)
+        End If
         ClickType = ""
         lblDate.Text = txtSDate.Value.ToString("yyyy-MM-ddd")
         MstPlus.Hide()
