@@ -388,9 +388,10 @@ Public Class UCSet_Shop
 
         Dim NewDate As String = "" ' St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
         Try
-            Dim endOfMonth As Date = DateSerial(St_AppRegDate.Year, cboBgMonth.SelectedIndex + 2, 0)
-            St_AppRegDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
-            NewDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture).ToString
+            Dim endOfMonth As Date = DateSerial(Today.Year, cboBgMonth.SelectedIndex + 2, 0) '#1/31/2026 12:00:00 AM#
+            NewDate = endOfMonth.ToString("yyyy-MM-dd")
+            'St_AppRegDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
+            'NewDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture).ToString
         Catch ex As Exception
             MsgBox(ex.Message & " ရက်/လ ဂဏန်း ၂ လုံးဖြစ်ရမည်။")
             Exit Sub

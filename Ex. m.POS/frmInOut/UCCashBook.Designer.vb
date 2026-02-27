@@ -36,36 +36,11 @@ Partial Class UCCashBook
         Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.pnlCashBook = New System.Windows.Forms.Panel()
-        Me.MstPlus = New System.Windows.Forms.MenuStrip()
-        Me.CreditGetToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CustomerMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.PaidCreditByAmount = New System.Windows.Forms.ToolStripMenuItem()
-        Me.PaidCreditByVou = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CODMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AdvanceReceivedToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CustomerAdvRcdMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AccountPayableToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.APCustomerMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.APSupplierMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.APStaffMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.APOtherMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SaYanBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SaYanBackSupplierMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SaYanBackOtherMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SiteBackInMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CustomerSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SupplierSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.StaffSiteBackToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OtherSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BankLoanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BankToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OthIncomeToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CapitalToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.PrepaidIncomeToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OtherPrePaidMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripMenuItem33 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OtherToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CLoseToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.MstOpening = New System.Windows.Forms.MenuStrip()
+        Me.ToolStripMenuItem35 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem36 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem37 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CloseToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.MstMinus = New System.Windows.Forms.MenuStrip()
         Me.ToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem15 = New System.Windows.Forms.ToolStripMenuItem()
@@ -105,6 +80,36 @@ Partial Class UCCashBook
         Me.ToolStripMenuItem11 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem31 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem57 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.MstPlus = New System.Windows.Forms.MenuStrip()
+        Me.CreditGetToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CustomerMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PaidCreditByAmount = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PaidCreditByVou = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CODMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.AdvanceReceivedToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CustomerAdvRcdMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.AccountPayableToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.APCustomerMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.APSupplierMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.APStaffMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.APOtherMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SaYanBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SaYanBackSupplierMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SaYanBackOtherMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SiteBackInMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CustomerSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SupplierSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.StaffSiteBackToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.OtherSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BankLoanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BankToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.OthIncomeToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CapitalToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PrepaidIncomeToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.OtherPrePaidMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem33 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.OtherToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CLoseToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.lblDate = New System.Windows.Forms.Label()
         Me.DgvCB = New System.Windows.Forms.DataGridView()
@@ -126,17 +131,7 @@ Partial Class UCCashBook
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.MstOpening = New System.Windows.Forms.MenuStrip()
-        Me.ToolStripMenuItem35 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripMenuItem36 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripMenuItem37 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CloseToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.PnlOpening = New System.Windows.Forms.Panel()
-        Me.lblAction = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DgvDetails = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -146,19 +141,31 @@ Partial Class UCCashBook
         Me.Column11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button15 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.lblAction = New System.Windows.Forms.Label()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.BtnOut = New System.Windows.Forms.PictureBox()
+        Me.btnIn = New System.Windows.Forms.PictureBox()
+        Me.btnFind = New System.Windows.Forms.PictureBox()
+        Me.btnOpening = New System.Windows.Forms.PictureBox()
+        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.pnlCashBook.SuspendLayout()
-        Me.MstPlus.SuspendLayout()
+        Me.MstOpening.SuspendLayout()
         Me.MstMinus.SuspendLayout()
         Me.MstLedger.SuspendLayout()
+        Me.MstPlus.SuspendLayout()
         CType(Me.DgvCB, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.MstOpening.SuspendLayout()
         Me.PnlOpening.SuspendLayout()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'pnlCashBook
@@ -180,243 +187,47 @@ Partial Class UCCashBook
         Me.pnlCashBook.Size = New System.Drawing.Size(787, 567)
         Me.pnlCashBook.TabIndex = 3260
         '
-        'MstPlus
+        'MstOpening
         '
-        Me.MstPlus.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.MstPlus.BackColor = System.Drawing.SystemColors.Control
-        Me.MstPlus.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MstPlus.Dock = System.Windows.Forms.DockStyle.None
-        Me.MstPlus.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MstPlus.ImageScalingSize = New System.Drawing.Size(20, 20)
-        Me.MstPlus.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CreditGetToolStripMenuItem, Me.AdvanceReceivedToolStripMenuItem, Me.AccountPayableToolStripMenuItem, Me.SaYanBackMenuItem, Me.SiteBackInMenuItem, Me.BankLoanToolStripMenuItem, Me.OthIncomeToolStripMenuItem, Me.CapitalToolStripMenuItem, Me.PrepaidIncomeToolStripMenuItem, Me.ToolStripMenuItem33, Me.CLoseToolStripMenuItem})
-        Me.MstPlus.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
-        Me.MstPlus.Location = New System.Drawing.Point(21, 194)
-        Me.MstPlus.Name = "MstPlus"
-        Me.MstPlus.Size = New System.Drawing.Size(328, 366)
-        Me.MstPlus.TabIndex = 3542
+        Me.MstOpening.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.MstOpening.BackColor = System.Drawing.SystemColors.Control
+        Me.MstOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MstOpening.Dock = System.Windows.Forms.DockStyle.None
+        Me.MstOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MstOpening.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.MstOpening.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem35, Me.ToolStripMenuItem36, Me.ToolStripMenuItem37, Me.CloseToolStripMenuItem1})
+        Me.MstOpening.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
+        Me.MstOpening.Location = New System.Drawing.Point(34, 31)
+        Me.MstOpening.Name = "MstOpening"
+        Me.MstOpening.Size = New System.Drawing.Size(178, 126)
+        Me.MstOpening.TabIndex = 3549
         '
-        'CreditGetToolStripMenuItem
+        'ToolStripMenuItem35
         '
-        Me.CreditGetToolStripMenuItem.AutoSize = False
-        Me.CreditGetToolStripMenuItem.BackColor = System.Drawing.SystemColors.Control
-        Me.CreditGetToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CustomerMenuItem, Me.CODMenuItem1})
-        Me.CreditGetToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.CreditGetToolStripMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.CreditGetToolStripMenuItem.Name = "CreditGetToolStripMenuItem"
-        Me.CreditGetToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.CreditGetToolStripMenuItem.Text = "ကုန်ကြွေး (ရ)            Account Receivable    >"
+        Me.ToolStripMenuItem35.BackColor = System.Drawing.SystemColors.Control
+        Me.ToolStripMenuItem35.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ToolStripMenuItem35.ForeColor = System.Drawing.Color.Black
+        Me.ToolStripMenuItem35.Name = "ToolStripMenuItem35"
+        Me.ToolStripMenuItem35.Size = New System.Drawing.Size(171, 30)
+        Me.ToolStripMenuItem35.Text = "ကြိုတင်ရဝင်ငွေ              "
         '
-        'CustomerMenuItem
+        'ToolStripMenuItem36
         '
-        Me.CustomerMenuItem.BackColor = System.Drawing.SystemColors.Control
-        Me.CustomerMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PaidCreditByAmount, Me.PaidCreditByVou})
-        Me.CustomerMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.CustomerMenuItem.Name = "CustomerMenuItem"
-        Me.CustomerMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.CustomerMenuItem.Text = "Customer"
-        Me.CustomerMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.ToolStripMenuItem36.Name = "ToolStripMenuItem36"
+        Me.ToolStripMenuItem36.Size = New System.Drawing.Size(171, 30)
+        Me.ToolStripMenuItem36.Text = "ကြိုတင်ပေးအသုံးစာရိတ်"
         '
-        'PaidCreditByAmount
+        'ToolStripMenuItem37
         '
-        Me.PaidCreditByAmount.BackColor = System.Drawing.SystemColors.Control
-        Me.PaidCreditByAmount.ForeColor = System.Drawing.Color.Black
-        Me.PaidCreditByAmount.Name = "PaidCreditByAmount"
-        Me.PaidCreditByAmount.Size = New System.Drawing.Size(258, 30)
-        Me.PaidCreditByAmount.Text = "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
+        Me.ToolStripMenuItem37.Name = "ToolStripMenuItem37"
+        Me.ToolStripMenuItem37.Size = New System.Drawing.Size(171, 30)
+        Me.ToolStripMenuItem37.Text = "ပုံသေပိုင်                       "
         '
-        'PaidCreditByVou
+        'CloseToolStripMenuItem1
         '
-        Me.PaidCreditByVou.AutoSize = False
-        Me.PaidCreditByVou.BackColor = System.Drawing.SystemColors.Control
-        Me.PaidCreditByVou.ForeColor = System.Drawing.Color.Black
-        Me.PaidCreditByVou.Name = "PaidCreditByVou"
-        Me.PaidCreditByVou.Size = New System.Drawing.Size(258, 35)
-        Me.PaidCreditByVou.Text = "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
-        '
-        'CODMenuItem1
-        '
-        Me.CODMenuItem1.BackColor = System.Drawing.SystemColors.Control
-        Me.CODMenuItem1.ForeColor = System.Drawing.Color.Black
-        Me.CODMenuItem1.Name = "CODMenuItem1"
-        Me.CODMenuItem1.Size = New System.Drawing.Size(144, 30)
-        Me.CODMenuItem1.Text = "COD"
-        '
-        'AdvanceReceivedToolStripMenuItem
-        '
-        Me.AdvanceReceivedToolStripMenuItem.AutoSize = False
-        Me.AdvanceReceivedToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text
-        Me.AdvanceReceivedToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CustomerAdvRcdMenuItem})
-        Me.AdvanceReceivedToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.AdvanceReceivedToolStripMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.AdvanceReceivedToolStripMenuItem.Name = "AdvanceReceivedToolStripMenuItem"
-        Me.AdvanceReceivedToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.AdvanceReceivedToolStripMenuItem.Text = "စရံ (ရ)                      Advance Received      >"
-        '
-        'CustomerAdvRcdMenuItem
-        '
-        Me.CustomerAdvRcdMenuItem.Name = "CustomerAdvRcdMenuItem"
-        Me.CustomerAdvRcdMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.CustomerAdvRcdMenuItem.Text = "Customer"
-        '
-        'AccountPayableToolStripMenuItem
-        '
-        Me.AccountPayableToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.APCustomerMenuItem, Me.APSupplierMenuItem, Me.APStaffMenuItem, Me.APOtherMenuItem})
-        Me.AccountPayableToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.AccountPayableToolStripMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.AccountPayableToolStripMenuItem.Name = "AccountPayableToolStripMenuItem"
-        Me.AccountPayableToolStripMenuItem.Size = New System.Drawing.Size(321, 30)
-        Me.AccountPayableToolStripMenuItem.Text = "ပေးရန်ရှိစာရင်းသွင်း    Account Payable        >"
-        '
-        'APCustomerMenuItem
-        '
-        Me.APCustomerMenuItem.Name = "APCustomerMenuItem"
-        Me.APCustomerMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.APCustomerMenuItem.Text = "Customer"
-        '
-        'APSupplierMenuItem
-        '
-        Me.APSupplierMenuItem.Name = "APSupplierMenuItem"
-        Me.APSupplierMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.APSupplierMenuItem.Text = "Supplier"
-        '
-        'APStaffMenuItem
-        '
-        Me.APStaffMenuItem.Name = "APStaffMenuItem"
-        Me.APStaffMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.APStaffMenuItem.Text = "ဝန်ထမ်း"
-        '
-        'APOtherMenuItem
-        '
-        Me.APOtherMenuItem.Name = "APOtherMenuItem"
-        Me.APOtherMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.APOtherMenuItem.Text = "Other"
-        '
-        'SaYanBackMenuItem
-        '
-        Me.SaYanBackMenuItem.AutoSize = False
-        Me.SaYanBackMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SaYanBackSupplierMenuItem, Me.SaYanBackOtherMenuItem})
-        Me.SaYanBackMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.SaYanBackMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.SaYanBackMenuItem.Name = "SaYanBackMenuItem"
-        Me.SaYanBackMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.SaYanBackMenuItem.Text = "စရံပြန်အမ်းငွေ (ရ)      Refund of Advance    >"
-        '
-        'SaYanBackSupplierMenuItem
-        '
-        Me.SaYanBackSupplierMenuItem.Name = "SaYanBackSupplierMenuItem"
-        Me.SaYanBackSupplierMenuItem.Size = New System.Drawing.Size(136, 30)
-        Me.SaYanBackSupplierMenuItem.Text = "Supplier"
-        '
-        'SaYanBackOtherMenuItem
-        '
-        Me.SaYanBackOtherMenuItem.Name = "SaYanBackOtherMenuItem"
-        Me.SaYanBackOtherMenuItem.Size = New System.Drawing.Size(136, 30)
-        Me.SaYanBackOtherMenuItem.Text = "Other"
-        '
-        'SiteBackInMenuItem
-        '
-        Me.SiteBackInMenuItem.AutoSize = False
-        Me.SiteBackInMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CustomerSiteBackMenuItem, Me.SupplierSiteBackMenuItem, Me.StaffSiteBackToolStripMenuItem, Me.OtherSiteBackMenuItem})
-        Me.SiteBackInMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.SiteBackInMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.SiteBackInMenuItem.Name = "SiteBackInMenuItem"
-        Me.SiteBackInMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.SiteBackInMenuItem.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)             >"
-        '
-        'CustomerSiteBackMenuItem
-        '
-        Me.CustomerSiteBackMenuItem.Name = "CustomerSiteBackMenuItem"
-        Me.CustomerSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.CustomerSiteBackMenuItem.Text = "Customer"
-        '
-        'SupplierSiteBackMenuItem
-        '
-        Me.SupplierSiteBackMenuItem.Name = "SupplierSiteBackMenuItem"
-        Me.SupplierSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.SupplierSiteBackMenuItem.Text = "Supplier"
-        '
-        'StaffSiteBackToolStripMenuItem
-        '
-        Me.StaffSiteBackToolStripMenuItem.Name = "StaffSiteBackToolStripMenuItem"
-        Me.StaffSiteBackToolStripMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.StaffSiteBackToolStripMenuItem.Text = "ဝန်ထမ်း"
-        '
-        'OtherSiteBackMenuItem
-        '
-        Me.OtherSiteBackMenuItem.Name = "OtherSiteBackMenuItem"
-        Me.OtherSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
-        Me.OtherSiteBackMenuItem.Text = "Other"
-        '
-        'BankLoanToolStripMenuItem
-        '
-        Me.BankLoanToolStripMenuItem.AutoSize = False
-        Me.BankLoanToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.BankToolStripMenuItem})
-        Me.BankLoanToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.BankLoanToolStripMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.BankLoanToolStripMenuItem.Name = "BankLoanToolStripMenuItem"
-        Me.BankLoanToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.BankLoanToolStripMenuItem.Text = "ဘဏ်ချေးငွေ (ရ)         Bank Loan                 >"
-        '
-        'BankToolStripMenuItem
-        '
-        Me.BankToolStripMenuItem.Name = "BankToolStripMenuItem"
-        Me.BankToolStripMenuItem.Size = New System.Drawing.Size(116, 30)
-        Me.BankToolStripMenuItem.Text = "Bank"
-        '
-        'OthIncomeToolStripMenuItem
-        '
-        Me.OthIncomeToolStripMenuItem.AutoSize = False
-        Me.OthIncomeToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.OthIncomeToolStripMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.OthIncomeToolStripMenuItem.Name = "OthIncomeToolStripMenuItem"
-        Me.OthIncomeToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.OthIncomeToolStripMenuItem.Text = "အထွေထွေရငွေ (ရ)       Other Income              "
-        '
-        'CapitalToolStripMenuItem
-        '
-        Me.CapitalToolStripMenuItem.AutoSize = False
-        Me.CapitalToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.CapitalToolStripMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.CapitalToolStripMenuItem.Name = "CapitalToolStripMenuItem"
-        Me.CapitalToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.CapitalToolStripMenuItem.Text = "ပိုင်ရှင်အရင်းထည့်ငွေ    Capital                        "
-        '
-        'PrepaidIncomeToolStripMenuItem
-        '
-        Me.PrepaidIncomeToolStripMenuItem.AutoSize = False
-        Me.PrepaidIncomeToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.OtherPrePaidMenuItem})
-        Me.PrepaidIncomeToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.PrepaidIncomeToolStripMenuItem.ForeColor = System.Drawing.Color.Black
-        Me.PrepaidIncomeToolStripMenuItem.Name = "PrepaidIncomeToolStripMenuItem"
-        Me.PrepaidIncomeToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.PrepaidIncomeToolStripMenuItem.Text = "ကြိုတင်ရဝင်ငွေ (ရ)     Prepaid Income        >"
-        '
-        'OtherPrePaidMenuItem
-        '
-        Me.OtherPrePaidMenuItem.Name = "OtherPrePaidMenuItem"
-        Me.OtherPrePaidMenuItem.Size = New System.Drawing.Size(119, 30)
-        Me.OtherPrePaidMenuItem.Text = "Other"
-        '
-        'ToolStripMenuItem33
-        '
-        Me.ToolStripMenuItem33.AutoSize = False
-        Me.ToolStripMenuItem33.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.OtherToolStripMenuItem})
-        Me.ToolStripMenuItem33.Name = "ToolStripMenuItem33"
-        Me.ToolStripMenuItem33.Size = New System.Drawing.Size(322, 33)
-        Me.ToolStripMenuItem33.Text = "ရရန်ရှိဝင်ငွေ (ရ)          Accrued Income        >"
-        '
-        'OtherToolStripMenuItem
-        '
-        Me.OtherToolStripMenuItem.Name = "OtherToolStripMenuItem"
-        Me.OtherToolStripMenuItem.Size = New System.Drawing.Size(119, 30)
-        Me.OtherToolStripMenuItem.Text = "Other"
-        '
-        'CLoseToolStripMenuItem
-        '
-        Me.CLoseToolStripMenuItem.AutoSize = False
-        Me.CLoseToolStripMenuItem.Name = "CLoseToolStripMenuItem"
-        Me.CLoseToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
-        Me.CLoseToolStripMenuItem.Text = "Close                                                             "
+        Me.CloseToolStripMenuItem1.Name = "CloseToolStripMenuItem1"
+        Me.CloseToolStripMenuItem1.Size = New System.Drawing.Size(171, 30)
+        Me.CloseToolStripMenuItem1.Text = "Close                            "
         '
         'MstMinus
         '
@@ -701,6 +512,244 @@ Partial Class UCCashBook
         Me.ToolStripMenuItem57.Size = New System.Drawing.Size(153, 30)
         Me.ToolStripMenuItem57.Text = "Close                        "
         '
+        'MstPlus
+        '
+        Me.MstPlus.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.MstPlus.BackColor = System.Drawing.SystemColors.Control
+        Me.MstPlus.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.MstPlus.Dock = System.Windows.Forms.DockStyle.None
+        Me.MstPlus.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MstPlus.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.MstPlus.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CreditGetToolStripMenuItem, Me.AdvanceReceivedToolStripMenuItem, Me.AccountPayableToolStripMenuItem, Me.SaYanBackMenuItem, Me.SiteBackInMenuItem, Me.BankLoanToolStripMenuItem, Me.OthIncomeToolStripMenuItem, Me.CapitalToolStripMenuItem, Me.PrepaidIncomeToolStripMenuItem, Me.ToolStripMenuItem33, Me.CLoseToolStripMenuItem})
+        Me.MstPlus.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
+        Me.MstPlus.Location = New System.Drawing.Point(21, 194)
+        Me.MstPlus.Name = "MstPlus"
+        Me.MstPlus.Size = New System.Drawing.Size(328, 366)
+        Me.MstPlus.TabIndex = 3542
+        '
+        'CreditGetToolStripMenuItem
+        '
+        Me.CreditGetToolStripMenuItem.AutoSize = False
+        Me.CreditGetToolStripMenuItem.BackColor = System.Drawing.SystemColors.Control
+        Me.CreditGetToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CustomerMenuItem, Me.CODMenuItem1})
+        Me.CreditGetToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CreditGetToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.CreditGetToolStripMenuItem.Name = "CreditGetToolStripMenuItem"
+        Me.CreditGetToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.CreditGetToolStripMenuItem.Text = "ကုန်ကြွေး (ရ)            Account Receivable    >"
+        '
+        'CustomerMenuItem
+        '
+        Me.CustomerMenuItem.BackColor = System.Drawing.SystemColors.Control
+        Me.CustomerMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PaidCreditByAmount, Me.PaidCreditByVou})
+        Me.CustomerMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.CustomerMenuItem.Name = "CustomerMenuItem"
+        Me.CustomerMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.CustomerMenuItem.Text = "Customer"
+        Me.CustomerMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'PaidCreditByAmount
+        '
+        Me.PaidCreditByAmount.BackColor = System.Drawing.SystemColors.Control
+        Me.PaidCreditByAmount.ForeColor = System.Drawing.Color.Black
+        Me.PaidCreditByAmount.Name = "PaidCreditByAmount"
+        Me.PaidCreditByAmount.Size = New System.Drawing.Size(258, 30)
+        Me.PaidCreditByAmount.Text = "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
+        '
+        'PaidCreditByVou
+        '
+        Me.PaidCreditByVou.AutoSize = False
+        Me.PaidCreditByVou.BackColor = System.Drawing.SystemColors.Control
+        Me.PaidCreditByVou.ForeColor = System.Drawing.Color.Black
+        Me.PaidCreditByVou.Name = "PaidCreditByVou"
+        Me.PaidCreditByVou.Size = New System.Drawing.Size(258, 35)
+        Me.PaidCreditByVou.Text = "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
+        '
+        'CODMenuItem1
+        '
+        Me.CODMenuItem1.BackColor = System.Drawing.SystemColors.Control
+        Me.CODMenuItem1.ForeColor = System.Drawing.Color.Black
+        Me.CODMenuItem1.Name = "CODMenuItem1"
+        Me.CODMenuItem1.Size = New System.Drawing.Size(144, 30)
+        Me.CODMenuItem1.Text = "COD"
+        '
+        'AdvanceReceivedToolStripMenuItem
+        '
+        Me.AdvanceReceivedToolStripMenuItem.AutoSize = False
+        Me.AdvanceReceivedToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text
+        Me.AdvanceReceivedToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CustomerAdvRcdMenuItem})
+        Me.AdvanceReceivedToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.AdvanceReceivedToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.AdvanceReceivedToolStripMenuItem.Name = "AdvanceReceivedToolStripMenuItem"
+        Me.AdvanceReceivedToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.AdvanceReceivedToolStripMenuItem.Text = "စရံ (ရ)                      Advance Received      >"
+        '
+        'CustomerAdvRcdMenuItem
+        '
+        Me.CustomerAdvRcdMenuItem.Name = "CustomerAdvRcdMenuItem"
+        Me.CustomerAdvRcdMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.CustomerAdvRcdMenuItem.Text = "Customer"
+        '
+        'AccountPayableToolStripMenuItem
+        '
+        Me.AccountPayableToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.APCustomerMenuItem, Me.APSupplierMenuItem, Me.APStaffMenuItem, Me.APOtherMenuItem})
+        Me.AccountPayableToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.AccountPayableToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.AccountPayableToolStripMenuItem.Name = "AccountPayableToolStripMenuItem"
+        Me.AccountPayableToolStripMenuItem.Size = New System.Drawing.Size(321, 30)
+        Me.AccountPayableToolStripMenuItem.Text = "ပေးရန်ရှိစာရင်းသွင်း    Account Payable        >"
+        '
+        'APCustomerMenuItem
+        '
+        Me.APCustomerMenuItem.Name = "APCustomerMenuItem"
+        Me.APCustomerMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.APCustomerMenuItem.Text = "Customer"
+        '
+        'APSupplierMenuItem
+        '
+        Me.APSupplierMenuItem.Name = "APSupplierMenuItem"
+        Me.APSupplierMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.APSupplierMenuItem.Text = "Supplier"
+        '
+        'APStaffMenuItem
+        '
+        Me.APStaffMenuItem.Name = "APStaffMenuItem"
+        Me.APStaffMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.APStaffMenuItem.Text = "ဝန်ထမ်း"
+        '
+        'APOtherMenuItem
+        '
+        Me.APOtherMenuItem.Name = "APOtherMenuItem"
+        Me.APOtherMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.APOtherMenuItem.Text = "Other"
+        '
+        'SaYanBackMenuItem
+        '
+        Me.SaYanBackMenuItem.AutoSize = False
+        Me.SaYanBackMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SaYanBackSupplierMenuItem, Me.SaYanBackOtherMenuItem})
+        Me.SaYanBackMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.SaYanBackMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.SaYanBackMenuItem.Name = "SaYanBackMenuItem"
+        Me.SaYanBackMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.SaYanBackMenuItem.Text = "စရံပြန်အမ်းငွေ (ရ)      Refund of Advance    >"
+        '
+        'SaYanBackSupplierMenuItem
+        '
+        Me.SaYanBackSupplierMenuItem.Name = "SaYanBackSupplierMenuItem"
+        Me.SaYanBackSupplierMenuItem.Size = New System.Drawing.Size(136, 30)
+        Me.SaYanBackSupplierMenuItem.Text = "Supplier"
+        '
+        'SaYanBackOtherMenuItem
+        '
+        Me.SaYanBackOtherMenuItem.Name = "SaYanBackOtherMenuItem"
+        Me.SaYanBackOtherMenuItem.Size = New System.Drawing.Size(136, 30)
+        Me.SaYanBackOtherMenuItem.Text = "Other"
+        '
+        'SiteBackInMenuItem
+        '
+        Me.SiteBackInMenuItem.AutoSize = False
+        Me.SiteBackInMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CustomerSiteBackMenuItem, Me.SupplierSiteBackMenuItem, Me.StaffSiteBackToolStripMenuItem, Me.OtherSiteBackMenuItem})
+        Me.SiteBackInMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.SiteBackInMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.SiteBackInMenuItem.Name = "SiteBackInMenuItem"
+        Me.SiteBackInMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.SiteBackInMenuItem.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)             >"
+        '
+        'CustomerSiteBackMenuItem
+        '
+        Me.CustomerSiteBackMenuItem.Name = "CustomerSiteBackMenuItem"
+        Me.CustomerSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.CustomerSiteBackMenuItem.Text = "Customer"
+        '
+        'SupplierSiteBackMenuItem
+        '
+        Me.SupplierSiteBackMenuItem.Name = "SupplierSiteBackMenuItem"
+        Me.SupplierSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.SupplierSiteBackMenuItem.Text = "Supplier"
+        '
+        'StaffSiteBackToolStripMenuItem
+        '
+        Me.StaffSiteBackToolStripMenuItem.Name = "StaffSiteBackToolStripMenuItem"
+        Me.StaffSiteBackToolStripMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.StaffSiteBackToolStripMenuItem.Text = "ဝန်ထမ်း"
+        '
+        'OtherSiteBackMenuItem
+        '
+        Me.OtherSiteBackMenuItem.Name = "OtherSiteBackMenuItem"
+        Me.OtherSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
+        Me.OtherSiteBackMenuItem.Text = "Other"
+        '
+        'BankLoanToolStripMenuItem
+        '
+        Me.BankLoanToolStripMenuItem.AutoSize = False
+        Me.BankLoanToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.BankToolStripMenuItem})
+        Me.BankLoanToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.BankLoanToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.BankLoanToolStripMenuItem.Name = "BankLoanToolStripMenuItem"
+        Me.BankLoanToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.BankLoanToolStripMenuItem.Text = "ဘဏ်ချေးငွေ (ရ)         Bank Loan                 >"
+        '
+        'BankToolStripMenuItem
+        '
+        Me.BankToolStripMenuItem.Name = "BankToolStripMenuItem"
+        Me.BankToolStripMenuItem.Size = New System.Drawing.Size(116, 30)
+        Me.BankToolStripMenuItem.Text = "Bank"
+        '
+        'OthIncomeToolStripMenuItem
+        '
+        Me.OthIncomeToolStripMenuItem.AutoSize = False
+        Me.OthIncomeToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.OthIncomeToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.OthIncomeToolStripMenuItem.Name = "OthIncomeToolStripMenuItem"
+        Me.OthIncomeToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.OthIncomeToolStripMenuItem.Text = "အထွေထွေရငွေ (ရ)       Other Income              "
+        '
+        'CapitalToolStripMenuItem
+        '
+        Me.CapitalToolStripMenuItem.AutoSize = False
+        Me.CapitalToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.CapitalToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.CapitalToolStripMenuItem.Name = "CapitalToolStripMenuItem"
+        Me.CapitalToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.CapitalToolStripMenuItem.Text = "ပိုင်ရှင်အရင်းထည့်ငွေ    Capital                        "
+        '
+        'PrepaidIncomeToolStripMenuItem
+        '
+        Me.PrepaidIncomeToolStripMenuItem.AutoSize = False
+        Me.PrepaidIncomeToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.OtherPrePaidMenuItem})
+        Me.PrepaidIncomeToolStripMenuItem.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.PrepaidIncomeToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.PrepaidIncomeToolStripMenuItem.Name = "PrepaidIncomeToolStripMenuItem"
+        Me.PrepaidIncomeToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.PrepaidIncomeToolStripMenuItem.Text = "ကြိုတင်ရဝင်ငွေ (ရ)     Prepaid Income        >"
+        '
+        'OtherPrePaidMenuItem
+        '
+        Me.OtherPrePaidMenuItem.Name = "OtherPrePaidMenuItem"
+        Me.OtherPrePaidMenuItem.Size = New System.Drawing.Size(119, 30)
+        Me.OtherPrePaidMenuItem.Text = "Other"
+        '
+        'ToolStripMenuItem33
+        '
+        Me.ToolStripMenuItem33.AutoSize = False
+        Me.ToolStripMenuItem33.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.OtherToolStripMenuItem})
+        Me.ToolStripMenuItem33.Name = "ToolStripMenuItem33"
+        Me.ToolStripMenuItem33.Size = New System.Drawing.Size(322, 33)
+        Me.ToolStripMenuItem33.Text = "ရရန်ရှိဝင်ငွေ (ရ)          Accrued Income        >"
+        '
+        'OtherToolStripMenuItem
+        '
+        Me.OtherToolStripMenuItem.Name = "OtherToolStripMenuItem"
+        Me.OtherToolStripMenuItem.Size = New System.Drawing.Size(119, 30)
+        Me.OtherToolStripMenuItem.Text = "Other"
+        '
+        'CLoseToolStripMenuItem
+        '
+        Me.CLoseToolStripMenuItem.AutoSize = False
+        Me.CLoseToolStripMenuItem.Name = "CLoseToolStripMenuItem"
+        Me.CLoseToolStripMenuItem.Size = New System.Drawing.Size(322, 33)
+        Me.CLoseToolStripMenuItem.Text = "Close                                                             "
+        '
         'Label3
         '
         Me.Label3.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -933,48 +982,6 @@ Partial Class UCCashBook
         Me.Label4.TabIndex = 3548
         Me.Label4.Text = "Opening"
         '
-        'MstOpening
-        '
-        Me.MstOpening.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.MstOpening.BackColor = System.Drawing.SystemColors.Control
-        Me.MstOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MstOpening.Dock = System.Windows.Forms.DockStyle.None
-        Me.MstOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MstOpening.ImageScalingSize = New System.Drawing.Size(20, 20)
-        Me.MstOpening.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem35, Me.ToolStripMenuItem36, Me.ToolStripMenuItem37, Me.CloseToolStripMenuItem1})
-        Me.MstOpening.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
-        Me.MstOpening.Location = New System.Drawing.Point(34, 31)
-        Me.MstOpening.Name = "MstOpening"
-        Me.MstOpening.Size = New System.Drawing.Size(178, 126)
-        Me.MstOpening.TabIndex = 3549
-        '
-        'ToolStripMenuItem35
-        '
-        Me.ToolStripMenuItem35.BackColor = System.Drawing.SystemColors.Control
-        Me.ToolStripMenuItem35.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ToolStripMenuItem35.ForeColor = System.Drawing.Color.Black
-        Me.ToolStripMenuItem35.Name = "ToolStripMenuItem35"
-        Me.ToolStripMenuItem35.Size = New System.Drawing.Size(171, 30)
-        Me.ToolStripMenuItem35.Text = "ကြိုတင်ရဝင်ငွေ              "
-        '
-        'ToolStripMenuItem36
-        '
-        Me.ToolStripMenuItem36.Name = "ToolStripMenuItem36"
-        Me.ToolStripMenuItem36.Size = New System.Drawing.Size(171, 30)
-        Me.ToolStripMenuItem36.Text = "ကြိုတင်ပေးအသုံးစာရိတ်"
-        '
-        'ToolStripMenuItem37
-        '
-        Me.ToolStripMenuItem37.Name = "ToolStripMenuItem37"
-        Me.ToolStripMenuItem37.Size = New System.Drawing.Size(171, 30)
-        Me.ToolStripMenuItem37.Text = "ပုံသေပိုင်                       "
-        '
-        'CloseToolStripMenuItem1
-        '
-        Me.CloseToolStripMenuItem1.Name = "CloseToolStripMenuItem1"
-        Me.CloseToolStripMenuItem1.Size = New System.Drawing.Size(171, 30)
-        Me.CloseToolStripMenuItem1.Text = "Close                            "
-        '
         'PnlOpening
         '
         Me.PnlOpening.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
@@ -989,50 +996,6 @@ Partial Class UCCashBook
         Me.PnlOpening.Name = "PnlOpening"
         Me.PnlOpening.Size = New System.Drawing.Size(327, 567)
         Me.PnlOpening.TabIndex = 3552
-        '
-        'lblAction
-        '
-        Me.lblAction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblAction.AutoSize = True
-        Me.lblAction.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblAction.ForeColor = System.Drawing.Color.Black
-        Me.lblAction.Location = New System.Drawing.Point(73, 13)
-        Me.lblAction.Name = "lblAction"
-        Me.lblAction.Size = New System.Drawing.Size(149, 26)
-        Me.lblAction.TabIndex = 3540
-        Me.lblAction.Text = "Opening Cash && Bank"
-        '
-        'Panel3
-        '
-        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
-        Me.Panel3.Location = New System.Drawing.Point(324, 0)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(2, 44)
-        Me.Panel3.TabIndex = 3538
-        '
-        'Panel2
-        '
-        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
-        Me.Panel2.Location = New System.Drawing.Point(0, 0)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(2, 44)
-        Me.Panel2.TabIndex = 3537
-        '
-        'Panel4
-        '
-        Me.Panel4.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
-        Me.Panel4.Location = New System.Drawing.Point(0, 0)
-        Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(333, 2)
-        Me.Panel4.TabIndex = 3536
-        '
-        'Panel1
-        '
-        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
-        Me.Panel1.Location = New System.Drawing.Point(2, 42)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(328, 2)
-        Me.Panel1.TabIndex = 3537
         '
         'DgvDetails
         '
@@ -1130,96 +1093,143 @@ Partial Class UCCashBook
         Me.Column12.Name = "Column12"
         Me.Column12.Visible = False
         '
-        'Button1
+        'Panel1
         '
-        Me.Button1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(1068, 60)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(30, 30)
-        Me.Button1.TabIndex = 3547
-        Me.Button1.UseVisualStyleBackColor = False
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
+        Me.Panel1.Location = New System.Drawing.Point(2, 42)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(328, 2)
+        Me.Panel1.TabIndex = 3537
         '
-        'Button2
+        'lblAction
         '
-        Me.Button2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.journal
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button2.ForeColor = System.Drawing.Color.White
-        Me.Button2.Location = New System.Drawing.Point(915, 62)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(25, 30)
-        Me.Button2.TabIndex = 3542
-        Me.Button2.UseVisualStyleBackColor = True
+        Me.lblAction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblAction.AutoSize = True
+        Me.lblAction.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAction.ForeColor = System.Drawing.Color.Black
+        Me.lblAction.Location = New System.Drawing.Point(73, 13)
+        Me.lblAction.Name = "lblAction"
+        Me.lblAction.Size = New System.Drawing.Size(149, 26)
+        Me.lblAction.TabIndex = 3540
+        Me.lblAction.Text = "Opening Cash && Bank"
         '
-        'Button15
+        'Panel3
         '
-        Me.Button15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.Button15.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.Button15.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button15.ForeColor = System.Drawing.Color.White
-        Me.Button15.Location = New System.Drawing.Point(271, 62)
-        Me.Button15.Name = "Button15"
-        Me.Button15.Size = New System.Drawing.Size(30, 30)
-        Me.Button15.TabIndex = 3298
-        Me.Button15.UseVisualStyleBackColor = False
+        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
+        Me.Panel3.Location = New System.Drawing.Point(324, 0)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(2, 44)
+        Me.Panel3.TabIndex = 3538
         '
-        'Button4
+        'Panel2
         '
-        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_minus
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(679, 62)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(30, 30)
-        Me.Button4.TabIndex = 3297
-        Me.Button4.UseVisualStyleBackColor = True
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
+        Me.Panel2.Location = New System.Drawing.Point(0, 0)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(2, 44)
+        Me.Panel2.TabIndex = 3537
         '
-        'Button3
+        'Panel4
         '
-        Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(532, 62)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(30, 30)
-        Me.Button3.TabIndex = 3296
-        Me.Button3.UseVisualStyleBackColor = True
+        Me.Panel4.BackColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
+        Me.Panel4.Location = New System.Drawing.Point(0, 0)
+        Me.Panel4.Name = "Panel4"
+        Me.Panel4.Size = New System.Drawing.Size(333, 2)
+        Me.Panel4.TabIndex = 3536
+        '
+        'BtnOut
+        '
+        Me.BtnOut.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.BtnOut.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_minus
+        Me.BtnOut.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.BtnOut.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.BtnOut.Location = New System.Drawing.Point(679, 61)
+        Me.BtnOut.Name = "BtnOut"
+        Me.BtnOut.Size = New System.Drawing.Size(30, 30)
+        Me.BtnOut.TabIndex = 3553
+        Me.BtnOut.TabStop = False
+        '
+        'btnIn
+        '
+        Me.btnIn.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnIn.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnIn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnIn.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnIn.Location = New System.Drawing.Point(533, 60)
+        Me.btnIn.Name = "btnIn"
+        Me.btnIn.Size = New System.Drawing.Size(30, 30)
+        Me.btnIn.TabIndex = 3554
+        Me.btnIn.TabStop = False
+        '
+        'btnFind
+        '
+        Me.btnFind.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.btnFind.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.btnFind.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnFind.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnFind.Location = New System.Drawing.Point(274, 61)
+        Me.btnFind.Name = "btnFind"
+        Me.btnFind.Size = New System.Drawing.Size(30, 30)
+        Me.btnFind.TabIndex = 3555
+        Me.btnFind.TabStop = False
+        '
+        'btnOpening
+        '
+        Me.btnOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnOpening.BackColor = System.Drawing.Color.White
+        Me.btnOpening.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
+        Me.btnOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOpening.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOpening.Location = New System.Drawing.Point(1069, 58)
+        Me.btnOpening.Name = "btnOpening"
+        Me.btnOpening.Size = New System.Drawing.Size(30, 30)
+        Me.btnOpening.TabIndex = 3557
+        Me.btnOpening.TabStop = False
+        '
+        'PictureBox4
+        '
+        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox4.BackColor = System.Drawing.Color.White
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.journal
+        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox4.Location = New System.Drawing.Point(915, 58)
+        Me.PictureBox4.Name = "PictureBox4"
+        Me.PictureBox4.Size = New System.Drawing.Size(25, 30)
+        Me.PictureBox4.TabIndex = 3558
+        Me.PictureBox4.TabStop = False
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.BackColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(250, Byte), Integer))
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(374, 28)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3559
+        Me.PictureBox1.TabStop = False
         '
         'UCCashBook
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox1)
+        Me.Controls.Add(Me.PictureBox4)
+        Me.Controls.Add(Me.btnOpening)
+        Me.Controls.Add(Me.btnFind)
+        Me.Controls.Add(Me.btnIn)
+        Me.Controls.Add(Me.BtnOut)
         Me.Controls.Add(Me.PnlOpening)
         Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.lblStore)
         Me.Controls.Add(Me.txtSDate)
         Me.Controls.Add(Me.lblInfo)
         Me.Controls.Add(Me.cboStore)
-        Me.Controls.Add(Me.Button15)
-        Me.Controls.Add(Me.Button4)
-        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.pnlCashBook)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
@@ -1227,27 +1237,30 @@ Partial Class UCCashBook
         Me.Size = New System.Drawing.Size(1115, 665)
         Me.pnlCashBook.ResumeLayout(False)
         Me.pnlCashBook.PerformLayout()
-        Me.MstPlus.ResumeLayout(False)
-        Me.MstPlus.PerformLayout()
+        Me.MstOpening.ResumeLayout(False)
+        Me.MstOpening.PerformLayout()
         Me.MstMinus.ResumeLayout(False)
         Me.MstMinus.PerformLayout()
         Me.MstLedger.ResumeLayout(False)
         Me.MstLedger.PerformLayout()
+        Me.MstPlus.ResumeLayout(False)
+        Me.MstPlus.PerformLayout()
         CType(Me.DgvCB, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.MstOpening.ResumeLayout(False)
-        Me.MstOpening.PerformLayout()
         Me.PnlOpening.ResumeLayout(False)
         Me.PnlOpening.PerformLayout()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
     Friend WithEvents pnlCashBook As Panel
-    Friend WithEvents Button4 As Button
-    Friend WithEvents Button3 As Button
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
-    Friend WithEvents Button15 As Button
     Friend WithEvents DgvCB As DataGridView
     Friend WithEvents lblInfo As Label
     Friend WithEvents cboStore As ComboBox
@@ -1315,7 +1328,6 @@ Partial Class UCCashBook
     Friend WithEvents ToolStripMenuItem11 As ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem31 As ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem57 As ToolStripMenuItem
-    Friend WithEvents Button2 As Button
     Friend WithEvents ToolStripMenuItem34 As ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem33 As ToolStripMenuItem
     Friend WithEvents OtherToolStripMenuItem As ToolStripMenuItem
@@ -1332,7 +1344,6 @@ Partial Class UCCashBook
     Friend WithEvents ToolStripMenuItem36 As ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem37 As ToolStripMenuItem
     Friend WithEvents Label4 As Label
-    Friend WithEvents Button1 As Button
     Friend WithEvents CloseToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents PnlOpening As Panel
     Friend WithEvents lblAction As Label
@@ -1359,4 +1370,10 @@ Partial Class UCCashBook
     Friend WithEvents Column10 As DataGridViewTextBoxColumn
     Friend WithEvents Column12 As DataGridViewTextBoxColumn
     Friend WithEvents Panel1 As Panel
+    Friend WithEvents BtnOut As PictureBox
+    Friend WithEvents btnIn As PictureBox
+    Friend WithEvents btnFind As PictureBox
+    Friend WithEvents btnOpening As PictureBox
+    Friend WithEvents PictureBox4 As PictureBox
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

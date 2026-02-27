@@ -42,14 +42,14 @@ Public Class UCCashBook
         If is_Opening Then
             'PnlOpening.Visible = True
             Label4.Visible = True
-            Button1.Visible = True
+            btnOpening.Visible = True
             'ShowSplitView()
             'pnlCashBook.Location = New Point(0, 98)
             'pnlCashBook.Anchor = Anchor.Top.Bottom.Left.Right
         Else
             'PnlOpening.Visible = False
             Label4.Visible = False
-            Button1.Visible = False
+            btnOpening.Visible = False
 
             'pnlCashBook.Width = 785 + PnlOpening.Width 'New Point(0 + PnlOpening.Width, 98)
         End If
@@ -61,13 +61,13 @@ Public Class UCCashBook
         MstOpening.Hide()
         If P_Acc_CB = 0 Then
             MsgBox("Not Allowed!")
-            Button15.Enabled = False
-            Button3.Enabled = False
-            Button4.Enabled = False
+            btnFind.Enabled = False
+            btnIn.Enabled = False
+            BtnOut.Enabled = False
         Else
-            Button15.Enabled = True
-            Button3.Enabled = True
-            Button4.Enabled = True
+            btnFind.Enabled = True
+            btnIn.Enabled = True
+            BtnOut.Enabled = True
         End If
 
         'isUpdate = False
@@ -407,7 +407,7 @@ Public Class UCCashBook
         Rpt_Print_Dgv = DgvCB
         Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnIn.Click
         'FrmIn.ShowDialog()
 
         MstPlus.Left = (Me.ClientSize.Width - MstPlus.Width) \ 2
@@ -415,7 +415,7 @@ Public Class UCCashBook
         MstPlus.Show()
         'DataSetFrom_(LoginStore)
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles BtnOut.Click
         'FrmOut.ShowDialog()
         'DataSetFrom_(LoginStore)
         MstMinus.Left = (Me.ClientSize.Width - MstMinus.Width) \ 2
@@ -424,12 +424,12 @@ Public Class UCCashBook
         'DataSetFrom_(LoginStore)
     End Sub
 
-    Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
+    Private Sub Button15_Click(sender As Object, e As EventArgs) Handles btnFind.Click
         'isLoadType = 0
         If txtSDate.Value.Date = Today.Date Then
             DataSetFrom_(cboStore.Text)
         Else
-        Prv_rcd_Search()
+            Prv_rcd_Search()
         End If
         lblDate.Text = txtSDate.Value.ToString("yyyy-MM-dd")
     End Sub
@@ -625,7 +625,7 @@ Public Class UCCashBook
         MstMinus.Hide()
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         MstLedger.Left = (Me.ClientSize.Width - MstLedger.Width) \ 2
         MstLedger.Top = (Me.ClientSize.Height - MstLedger.Height) \ 2
         MstLedger.Show()
@@ -672,7 +672,7 @@ Public Class UCCashBook
         FrmFixedOpening.ShowDialog()
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnOpening.Click
         MstOpening.Left = (Me.ClientSize.Width - MstOpening.Width) \ 2
         MstOpening.Top = (Me.ClientSize.Height - MstOpening.Height) \ 2
         MstOpening.Show()
@@ -1029,6 +1029,10 @@ Public Class UCCashBook
         Catch ex As Exception
 
         End Try
+    End Sub
+
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
+
     End Sub
     'ဒီကနေပြန်စရန်
     'ဘောက်ချာလိုက်ပြင်ရန်
