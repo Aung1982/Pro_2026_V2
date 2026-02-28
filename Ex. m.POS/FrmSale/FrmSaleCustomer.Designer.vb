@@ -73,7 +73,7 @@ Partial Class FrmSaleCustomer
         '
         Me.lblTotalRemain.AutoSize = True
         Me.lblTotalRemain.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalRemain.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblTotalRemain.ForeColor = System.Drawing.Color.Black
         Me.lblTotalRemain.Location = New System.Drawing.Point(149, 254)
         Me.lblTotalRemain.Name = "lblTotalRemain"
         Me.lblTotalRemain.Size = New System.Drawing.Size(109, 26)
@@ -84,7 +84,7 @@ Partial Class FrmSaleCustomer
         '
         Me.lblRemain.AutoSize = True
         Me.lblRemain.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRemain.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblRemain.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.lblRemain.Location = New System.Drawing.Point(201, 174)
         Me.lblRemain.Name = "lblRemain"
         Me.lblRemain.Size = New System.Drawing.Size(57, 26)
@@ -107,7 +107,7 @@ Partial Class FrmSaleCustomer
         '
         Me.lblCash.AutoSize = True
         Me.lblCash.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblCash.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.lblCash.Location = New System.Drawing.Point(55, 107)
         Me.lblCash.Name = "lblCash"
         Me.lblCash.Size = New System.Drawing.Size(48, 26)
@@ -129,7 +129,7 @@ Partial Class FrmSaleCustomer
         '
         Me.lblSubTotal.AutoSize = True
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.lblSubTotal.Location = New System.Drawing.Point(299, 44)
         Me.lblSubTotal.Name = "lblSubTotal"
         Me.lblSubTotal.Size = New System.Drawing.Size(72, 26)
@@ -198,7 +198,7 @@ Partial Class FrmSaleCustomer
         '
         Me.lblPrvReamin.AutoSize = True
         Me.lblPrvReamin.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPrvReamin.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblPrvReamin.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.lblPrvReamin.Location = New System.Drawing.Point(167, 214)
         Me.lblPrvReamin.Name = "lblPrvReamin"
         Me.lblPrvReamin.Size = New System.Drawing.Size(91, 26)
@@ -320,12 +320,12 @@ Partial Class FrmSaleCustomer
         '
         Me.lblBankAcc.AutoSize = True
         Me.lblBankAcc.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBankAcc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblBankAcc.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.lblBankAcc.Location = New System.Drawing.Point(292, 107)
         Me.lblBankAcc.Name = "lblBankAcc"
-        Me.lblBankAcc.Size = New System.Drawing.Size(96, 26)
+        Me.lblBankAcc.Size = New System.Drawing.Size(68, 26)
         Me.lblBankAcc.TabIndex = 3459
-        Me.lblBankAcc.Text = "CASH / BANK"
+        Me.lblBankAcc.Text = "ငွေချေပုံစံ"
         '
         'lblTax
         '
@@ -377,7 +377,7 @@ Partial Class FrmSaleCustomer
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(47, 44)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(90, 26)
@@ -468,7 +468,7 @@ Partial Class FrmSaleCustomer
         '
         Me.chkPrvAmt.AutoSize = True
         Me.chkPrvAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrvAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkPrvAmt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.chkPrvAmt.Location = New System.Drawing.Point(176, 19)
         Me.chkPrvAmt.Name = "chkPrvAmt"
         Me.chkPrvAmt.Size = New System.Drawing.Size(121, 30)
@@ -482,7 +482,7 @@ Partial Class FrmSaleCustomer
         Me.txtDueDate.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtDueDate.Enabled = False
         Me.txtDueDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtDueDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.txtDueDate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.txtDueDate.Location = New System.Drawing.Point(304, 293)
         Me.txtDueDate.Name = "txtDueDate"
         Me.txtDueDate.Size = New System.Drawing.Size(87, 26)
@@ -494,7 +494,7 @@ Partial Class FrmSaleCustomer
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label2.ForeColor = System.Drawing.Color.Black
         Me.Label2.Location = New System.Drawing.Point(189, 293)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(69, 26)

@@ -764,7 +764,7 @@ Public Class UC_P2
                 ConsigID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                FrmAddSupplierList.ShowDialog()
+                FrmSupplierInList.ShowDialog()
                 If CustID <> 0 Then
                     lbl_CustomerName.Text = CustName
                     Btn_New.BackgroundImage = My.Resources.sale_customer_select '  img_Sale_CAdd
@@ -1947,7 +1947,7 @@ Public Class UC_P2
         ConsigID = 0
         lbl_CustomerName.Text = ""
         CustName = ""
-        FrmAddSupplierList.ShowDialog()
+        FrmSupplierInList.ShowDialog()
         If CustID <> 0 Then
             lbl_CustomerName.Text = CustName
             Btn_New.BackgroundImage = My.Resources.sale_customer_select ' img_Sale_CAdd

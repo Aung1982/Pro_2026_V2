@@ -13,7 +13,7 @@ Public Class frmSupplierSub
         ChkConsig.Checked = False
     End Sub
 
-    Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button3.Click
         txtName.Text = UnUsedRemove(txtName.Text)
         txtPhNo.Text = UnUsedRemove(txtPhNo.Text)
         txtAddress.Text = UnUsedRemove(txtAddress.Text)
@@ -92,4 +92,7 @@ Public Class frmSupplierSub
         End Try
     End Sub
 
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
 End Class

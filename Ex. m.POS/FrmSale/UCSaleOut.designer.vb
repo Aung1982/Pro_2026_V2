@@ -27,17 +27,12 @@ Partial Class UCSaleOut
         Me.lblSale = New System.Windows.Forms.Label()
         Me.lblVr = New System.Windows.Forms.Label()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
-        Me.lblSalerName = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
         Me.pnlSale = New System.Windows.Forms.Panel()
         Me.pnlDraft = New System.Windows.Forms.Panel()
         Me.pnlVou = New System.Windows.Forms.Panel()
-        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.pnlSale.SuspendLayout()
         Me.pnlDraft.SuspendLayout()
         Me.pnlVou.SuspendLayout()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'lblDraft
@@ -89,43 +84,6 @@ Partial Class UCSaleOut
         Me.PrintPreviewDialog1.Name = "PrintPreviewDialog1"
         Me.PrintPreviewDialog1.Visible = False
         '
-        'lblSalerName
-        '
-        Me.lblSalerName.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblSalerName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblSalerName.ForeColor = System.Drawing.Color.Black
-        Me.lblSalerName.Location = New System.Drawing.Point(170, 23)
-        Me.lblSalerName.Name = "lblSalerName"
-        Me.lblSalerName.Size = New System.Drawing.Size(175, 26)
-        Me.lblSalerName.TabIndex = 3428
-        Me.lblSalerName.Text = "ရောင်းသူ"
-        Me.lblSalerName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(23, 25)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(67, 26)
-        Me.Label1.TabIndex = 3429
-        Me.Label1.Text = "Discount"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.BackColor = System.Drawing.Color.White
-        Me.Label2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(86, 25)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(33, 26)
-        Me.Label2.TabIndex = 3430
-        Me.Label2.Text = "F11"
-        '
         'pnlSale
         '
         Me.pnlSale.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -153,18 +111,6 @@ Partial Class UCSaleOut
         Me.pnlVou.Size = New System.Drawing.Size(104, 39)
         Me.pnlVou.TabIndex = 3433
         '
-        'btnOption
-        '
-        Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(136, 21)
-        Me.btnOption.Name = "btnOption"
-        Me.btnOption.Size = New System.Drawing.Size(30, 30)
-        Me.btnOption.TabIndex = 3427
-        Me.btnOption.TabStop = False
-        '
         'UCSaleOut
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -173,10 +119,6 @@ Partial Class UCSaleOut
         Me.Controls.Add(Me.pnlVou)
         Me.Controls.Add(Me.pnlDraft)
         Me.Controls.Add(Me.pnlSale)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.btnOption)
-        Me.Controls.Add(Me.lblSalerName)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
         Me.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.Name = "UCSaleOut"
@@ -187,19 +129,13 @@ Partial Class UCSaleOut
         Me.pnlDraft.PerformLayout()
         Me.pnlVou.ResumeLayout(False)
         Me.pnlVou.PerformLayout()
-        CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
     Friend WithEvents lblDraft As Label
     Friend WithEvents lblSale As Label
     Friend WithEvents lblVr As Label
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
-    Friend WithEvents btnOption As PictureBox
-    Friend WithEvents lblSalerName As Label
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Label2 As Label
     Friend WithEvents pnlSale As Panel
     Friend WithEvents pnlDraft As Panel
     Friend WithEvents pnlVou As Panel

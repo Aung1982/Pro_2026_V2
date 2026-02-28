@@ -52,11 +52,7 @@ Public Class UCSaleOut
         'End If
         pnlSale.BackColor = Sl_Clr
         lblSale.ForeColor = Color.White
-        If Selected_SalePerson = "" Then
-            lblSalerName.Text = ""
-        Else
-            lblSalerName.Text = Selected_SalePerson
-        End If
+
     End Sub
     Private Sub btnsale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         If Intr_Condi = True Then
@@ -134,13 +130,5 @@ Public Class UCSaleOut
         lblVr.ForeColor = Color.White
     End Sub
 
-    Private Sub btnOption_Click_1(sender As Object, e As EventArgs) Handles btnOption.Click
-        FrmSelectSalePerson.ShowDialog()
-        If Selected_SalePerson = "" Then
-            lblSalerName.Text = ""
-        Else
-            lblSalerName.Text = Selected_SalePerson
-        End If
-    End Sub
 
 End Class

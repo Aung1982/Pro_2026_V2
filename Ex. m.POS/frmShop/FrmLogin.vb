@@ -385,4 +385,8 @@ Public Class FrmLogin
         End If
         FrmChangeAccPwd.ShowDialog()
     End Sub
+
+    Private Sub PictureBox6_Click(sender As Object, e As EventArgs) Handles PictureBox6.Click
+        Me.Close()
+    End Sub
 End Class

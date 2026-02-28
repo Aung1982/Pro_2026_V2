@@ -732,12 +732,6 @@
     <Compile Include="FrmSale\FrmSaleVrChangeTax.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmP2\FrmAddSupplierList.Designer.vb">
-      <DependentUpon>FrmAddSupplierList.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmP2\FrmAddSupplierList.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frmP2\FrmBarcodePrint.designer.vb">
       <DependentUpon>FrmBarcodePrint.vb</DependentUpon>
     </Compile>
@@ -1660,9 +1654,6 @@
     <EmbeddedResource Include="FrmSale\FrmSaleVrChangeTax.resx">
       <DependentUpon>FrmSaleVrChangeTax.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmP2\FrmAddSupplierList.resx">
-      <DependentUpon>FrmAddSupplierList.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmBarcodePrint.resx">
       <DependentUpon>FrmBarcodePrint.vb</DependentUpon>
     </EmbeddedResource>
@@ -2184,6 +2175,15 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\printer_pro.png" />
+    <None Include="Resources\login_pro_img.png" />
+    <None Include="Resources\login_pro1.png" />
+    <None Include="Resources\delete_in_dgv_white.png" />
+    <None Include="Resources\book_in_dgv_white.png" />
+    <None Include="Resources\gray_plus.png" />
+    <None Include="Resources\gray_customer.png" />
+    <None Include="Resources\pro_barcode.png" />
+    <None Include="Resources\close_btn.png" />
     <None Include="Resources\empty_in_dgv.png" />
     <None Include="Resources\book_in_dgv.png" />
     <None Include="Resources\del_in_dgv.png" />

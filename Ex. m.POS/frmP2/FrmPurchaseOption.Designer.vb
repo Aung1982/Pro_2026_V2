@@ -258,8 +258,8 @@ Partial Class FrmPurchaseOption
         'ChkConsig
         '
         Me.ChkConsig.AutoSize = True
-        Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.ChkConsig.Location = New System.Drawing.Point(5, 408)
         Me.ChkConsig.Name = "ChkConsig"
         Me.ChkConsig.Size = New System.Drawing.Size(114, 30)
@@ -270,8 +270,8 @@ Partial Class FrmPurchaseOption
         'ChkPurByCury
         '
         Me.ChkPurByCury.AutoSize = True
-        Me.ChkPurByCury.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkPurByCury.ForeColor = System.Drawing.Color.Green
+        Me.ChkPurByCury.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkPurByCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.ChkPurByCury.Location = New System.Drawing.Point(5, 445)
         Me.ChkPurByCury.Name = "ChkPurByCury"
         Me.ChkPurByCury.Size = New System.Drawing.Size(149, 30)
@@ -282,11 +282,11 @@ Partial Class FrmPurchaseOption
         'chkOpening
         '
         Me.chkOpening.AutoSize = True
-        Me.chkOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkOpening.ForeColor = System.Drawing.Color.Black
+        Me.chkOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkOpening.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
         Me.chkOpening.Location = New System.Drawing.Point(120, 486)
         Me.chkOpening.Name = "chkOpening"
-        Me.chkOpening.Size = New System.Drawing.Size(88, 30)
+        Me.chkOpening.Size = New System.Drawing.Size(87, 30)
         Me.chkOpening.TabIndex = 3349
         Me.chkOpening.Text = "စာရင်းဖွင့်"
         Me.chkOpening.UseVisualStyleBackColor = True

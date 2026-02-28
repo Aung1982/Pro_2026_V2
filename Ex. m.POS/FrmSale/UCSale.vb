@@ -10,7 +10,7 @@ Public Class UCSale
     Public Shared dt_TSUPrice As DataTable = New DataTable()
     Dim tmpDt_ExpDt As New DataTable
     Public Shared U As UCSale
-    Public Shared SDgv, Dgv_Upper As DataGridView
+    Public Shared SDgv As DataGridView
     Dim StockCur_Std As Integer
     Public Shared tx_Total As Label
     Public Shared Cbo_SType As ComboBox
@@ -18,15 +18,15 @@ Public Class UCSale
     Dim DgvEdit As Boolean
 
     Public Shared DoDisEnter As Boolean
-    Public Shared AddCtrlStd As Boolean
+    'Public Shared AddCtrlStd As Boolean
     Public Shared tx_Price As TextBox
-    Public Shared lbl_UShow As Label
-    Public Shared lbl_SaleInfo As Label
+    Public Shared lbl_UShow, lbl_ExpOrImei, lbl_SalerName As Label
+    'Public Shared lbl_SaleInfo As Label
     Public Shared tx_ExpDate As TextBox
     Public Shared tx_Barcode As TextBox
     Public Shared tx_ExpQty As TextBox
     Public Shared chk_EditItem As CheckBox
-    Public Shared Btn_New As Button
+    Public Shared Btn_New As PictureBox
     Public Shared CustName As String
     Public Shared CustID As Integer
     Public Shared lbl_Total, lbl_CustomerName, lbl_Qty As Label
@@ -45,7 +45,7 @@ Public Class UCSale
     Public Shared Sale_Dis_ As Double = 0
     Public Shared Sale_Tax_ As Double = 0
     Public Shared Sale_Foc_ As Double = 0
-
+    Dim CurrentSelectedRow As DataGridViewRow
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -200,7 +200,6 @@ Public Class UCSale
         _toolTip.SetToolTip(txtBarCode, "F1 (Sale Not Print),F2 (Sale and Print),F7 (Sale with Customer),F8 (Save Draft).")
         _toolTip.SetToolTip(txtItDiscount, "Discount % or amount, rate.")
     End Sub
-
     Private Sub LoadNewSrvName()
         Dim ds As New DataSet
         ds = New DataSet()
@@ -227,6 +226,8 @@ Public Class UCSale
         End If
     End Sub
     Public Sub LoadSaleSetting()
+        Me.TabStop = True
+        Me.Focus()
         CtrlAdd()
         DgvMoney()
         If Intr_Condi = True Then
@@ -240,45 +241,30 @@ Public Class UCSale
         LoadQtyChk()
         LoadNewSrvName()
         SDgv.Columns(10).Visible = False
-        Dgv_Upper.Columns(10).Visible = False
-
         txtItDiscount.Visible = is_SaleInDis
         If txtItDiscount.Visible = False Then
             txtItDiscount.Enabled = False
         End If
         SDgv.Columns(7).Visible = is_SaleInDis
-        Dgv_Upper.Columns(7).Visible = is_SaleInDis
 
         If is_ExpiredUsed = True Then
             SDgv.Columns(4).Visible = True
-            Dgv_Upper.Columns(4).Visible = True
-            cboExpDate.Visible = True
-            Dgv_Upper.Columns(4).HeaderText = "Expired Date"
+            'Dgv_Upper.Columns(4).HeaderText = "Expired Date"
+            lbl_ExpOrImei.Text = "Expired date"
+            OrgLocation()
         ElseIf is_ImeiUsed = True Then
-
             SDgv.Columns(4).Visible = True
-            Dgv_Upper.Columns(4).Visible = True
-            Dgv_Upper.Columns(4).HeaderText = "IMEI"
-            cboExpDate.Visible = True
-
+            'Dgv_Upper.Columns(4).Visible = True
+            'Dgv_Upper.Columns(4).HeaderText = "IMEI"
+            lbl_ExpOrImei.Text = "IMEI"
+            OrgLocation()
         Else
             SDgv.Columns(4).Visible = False
-            Dgv_Upper.Columns(4).Visible = False
             cboExpDate.Visible = False
-        End If
-        Dim StNameClmW As Integer = SDgv.Columns(2).Width - 1
 
-        txtStName.Width = StNameClmW
-        txtQty.Location = New Point(txtStName.Location.X + StNameClmW + 1, 1) '147)
-        cboExpDate.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 1) '47)
-        If is_ExpiredUsed = True Or is_ImeiUsed = True Then
-            cboSlaeType.Location = New Point(cboExpDate.Location.X + cboExpDate.Width + 1, 1) '47)
-        Else
-            cboSlaeType.Location = New Point(txtQty.Location.X + txtQty.Width + 1, 1) '47)
+            NewLocation()
         End If
-        tx_Price.Location = New Point(cboSlaeType.Location.X + cboSlaeType.Width + 1, 1) '47)
-        txtItDiscount.Location = New Point(tx_Price.Location.X + tx_Price.Width + 1, 1) '47)
-        'DoOther = False
+
         DgvEdit = False
         DoDisEnter = False
         ToolTpLoad()
@@ -329,7 +315,6 @@ Public Class UCSale
         End If
         'SrvAID, SrvisTitle,SrvStaff
         dt_Src.Rows.Clear()
-
         If dt_TSUPrice.Columns.Count = 0 Then
             dt_TSUPrice.Columns.AddRange(New DataColumn() {
           New DataColumn("SUnit", GetType(String)),
@@ -348,7 +333,6 @@ Public Class UCSale
            })
         End If
         FrmCustPointSet.UsedPoint = 0
-
         dt_TSUPrice.Rows.Clear()
         LoadSP()
         Panel3.Visible = False
@@ -360,438 +344,332 @@ Public Class UCSale
         isNoStock = 0
         isNoTax = 0
         SDgv.Rows.Clear()
-
         Cbo_SType.SelectedIndex = 0
         txtClrs_2()
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("စာရင်းအား ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-        MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
-        MenuStrip1.Hide()
-
-        Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+        'MenuStrip1.Font = Ft11
+        'MenuStrip1.ForeColor = Color.White
+        'MenuStrip1.Items.Clear()
+        'MenuStrip1.Items.Add("စာရင်းအား ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
+        'MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
+        'MenuStrip1.Hide()
         CustID = 0
         CustName = ""
         lbl_CustomerName.Text = ""
         sl_SubCatg = ""
         sl_BrdnName = ""
 
-        'If is_Delivery = 1 Then
-
-        'End If
+        If Selected_SalePerson = "" Then
+            lbl_SalerName.Text = ""
+        Else
+            lbl_SalerName.Text = Selected_SalePerson
+        End If
         txtBarCode.Focus()
+
+        btnDelete.Visible = False
+        btnEdit.Visible = False
+        BtnServiceList.Visible = False
     End Sub
-
-    Public Sub CtrlAdd()
-        AddCtrlStd = True
-        Cbo_SType = Me.cboSlaeType
-        tx_Total = Me.txtTotal
-        tx_ExpDate = Me.txtExpDate
-        tx_ExpQty = Me.txtExpQty
-
-        chk_EditItem = Me.chkEditItem
-        SDgv = Me.SaleDgv
-        Dgv_Upper = Me.DgvUpper
-        tx_Price = Me.txtPrice
-        lbl_UShow = Me.lblUShow
-        lbl_SaleInfo = Me.lblSaleInfo
-        lbl_CustomerName = Me.lblCustomerName
-        lbl_Qty = Me.lblTotalQty
-        Btn_New = Me.BtnNew
-        tx_Barcode = Me.txtBarCode
-
-        AddHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
-        AddHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
-        AddHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
-        AddHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
-        AddHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
-        AddHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
+    Private Sub BtnServiceList_Click(sender As Object, e As EventArgs) Handles BtnServiceList.Click
+        ServiceClick()
     End Sub
-    Public Sub CtrlRemove()
-        AddCtrlStd = False
-        RemoveHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
-        RemoveHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
-        RemoveHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
-        RemoveHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
-        RemoveHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
-        RemoveHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
-        Cbo_SType.Controls.Clear()
-        tx_Total.Controls.Clear()
-        tx_ExpDate.Controls.Clear()
-        tx_ExpQty.Controls.Clear()
-        chk_EditItem.Controls.Clear()
-        tx_Barcode.Controls.Clear()
-
-        SDgv.Controls.Clear()
-        tx_Price.Controls.Clear()
-        lbl_UShow.Controls.Clear()
-        lbl_SaleInfo.Controls.Clear()
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        DeleteStock()
     End Sub
-
-    Private Sub UCSale_Load(sender As Object, e As EventArgs) Handles Me.Load
-        DesignDGV(SaleDgv)
-        DgvDesign_Upper(DgvUpper)
+    Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        Edit_()
     End Sub
-
-    Private Sub DeleteStock()
-        MenuStrip1.Hide()
+    Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) ' Handles SaleDgv.CellDoubleClick
         Try
-            If SDgv.CurrentRow.Cells(1).Value.ToString = "" And SDgv.CurrentRow.Cells(2).Value.ToString = "" Then
-                MsgBox("Can't Delete!")
-                Exit Sub
-            End If
-            Dim d2 As Integer = MessageBox.Show("You want to Delete Stock?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim Dr() As DataRow
-                If SDgv.CurrentRow.Cells(1).Value.ToString <> "" Then
-                    Dr = dt_Src.Select("Bcode = '" & SDgv.CurrentRow.Cells(1).Value.ToString & "' and dQty = '" + SDgv.CurrentRow.Cells(3).Value.ToString + "'")
-                    For i As Integer = 0 To Dr.Length - 1
-                        If Dr(i).Item("Bcode") = SDgv.CurrentRow.Cells(1).Value.ToString Then
-                            dt_Src.Rows.Remove(Dr(i))
-                            Exit For
-                        End If
-                    Next
-                Else
+            CurrentSelectedRow = SDgv.CurrentRow
+            PreEdit_()
+        Catch ex As Exception
 
-                    Dim id As Integer = ChangeNumber(SDgv.CurrentRow.Cells(12).Value.ToString)
-                    'Dim isTitle As Integer = ChangeNumber(SDgv.CurrentRow.Cells(13).Value.ToString)
-                    If id > 0 Then
-                        Dr = dt_Src.Select(" SrvAID = '" & id.ToString & "'")
+        End Try
+    End Sub
+    Private Sub DeleteStock()
+        btnDelete.Visible = False
+        btnEdit.Visible = False
+        BtnServiceList.Visible = False
+        If CurrentSelectedRow IsNot Nothing Then
+            Try
+                If CurrentSelectedRow.Cells(1).Value.ToString = "" And CurrentSelectedRow.Cells(2).Value.ToString = "" Then
+                    MsgBox("Can't Delete!")
+                    Exit Sub
+                End If
+                Dim d2 As Integer = MessageBox.Show("You want to Delete Stock?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 = 6 Then
+                    Dim Dr() As DataRow
+                    If CurrentSelectedRow.Cells(1).Value.ToString <> "" Then
+                        Dr = dt_Src.Select("Bcode = '" & CurrentSelectedRow.Cells(1).Value.ToString & "' and dQty = '" + CurrentSelectedRow.Cells(3).Value.ToString + "'")
                         For i As Integer = 0 To Dr.Length - 1
-                            'If Dr(i).Item("StockName") = SDgv.CurrentRow.Cells(2).Value.ToString Then
-                            dt_Src.Rows.Remove(Dr(i))
-                            '    Exit For
-                            'End If
-                        Next
-                    Else
-
-                        Dr = dt_Src.Select("StockName = '" & SDgv.CurrentRow.Cells(2).Value.ToString & "' and dQty = '" + SDgv.CurrentRow.Cells(3).Value.ToString + "'")
-                        For i As Integer = 0 To Dr.Length - 1
-                            If Dr(i).Item("StockName") = SDgv.CurrentRow.Cells(2).Value.ToString Then
+                            If Dr(i).Item("Bcode") = CurrentSelectedRow.Cells(1).Value.ToString Then
                                 dt_Src.Rows.Remove(Dr(i))
                                 Exit For
                             End If
                         Next
-                    End If
-                End If
-
-                dt_Src.AcceptChanges()
-                AddingToDgv()
-            End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
-        Try
-            If SDgv.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = SDgv.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = SDgv.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = SDgv.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 140)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
-
-    Private Sub txtBarCode_MouseDown(sender As Object, e As KeyEventArgs) Handles txtBarCode.KeyDown
-        Select Case e.KeyData
-            Case Keys.Down
-                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
-                    DataGridView2.Focus()
-                    DataGridView2.Rows(0).Selected = True
-                End If
-
-            Case Keys.F12
-                With FrmSerchStockItem
-                    .StName = LoginStore
-                    .ShowDialog()
-                    txtBarCode.Text = .SelectBCode
-                    tx_Barcode.Text = .SelectBCode
-                End With
-
-            Case Keys.F3
-                Action_Sale(Keys.F3)
-            Case Keys.F2
-                Action_Sale(Keys.F2)
-            Case Keys.F1
-                Action_Sale(Keys.F1)
-            Case Keys.F6
-                If is_Delivery Then Action_Sale(Keys.F6)
-            Case Keys.F7
-                Action_Sale(Keys.F7)
-            Case Keys.Enter
-                If LoginStore = "" Then
-                    MsgBox("Select Store!")
-                    Exit Sub
-                End If
-                Panel3.Visible = False
-                BCodeKeyDown()
-
-            Case Keys.F8
-                Action_Sale(Keys.F8)
-            Case Keys.F9
-                Action_Sale(Keys.F9)
-            Case Keys.F11
-                FrmSaleDiscount.ShowDialog()
-
-            Case Keys.F10
-                Action_Sale(Keys.F10)
-            Case Keys.F5
-                If chk_EditItem.Checked = False Then
-                    chk_EditItem.Checked = True
-                Else
-                    chk_EditItem.Checked = False
-                End If
-            Case Keys.F4
-                FrmAddServices.ShowDialog()
-        End Select
-
-    End Sub
-    Public Sub Action_Sale(ByVal k As Keys)
-
-        Select Case k
-            Case Keys.F1
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-                    Exit Sub
-                End If
-                Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းသွင်းမည်, Without Print Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                If d2 = 6 Then
-                    Dim CashTp As String = "CASH"
-                    'Dim ch_ As Double = ChangeNumber(tx_Total.Text)
-                    SaveToPurchase(False, CashTp, "", "", Sale_NetTotal_, 0, 0)
-                End If
-            Case Keys.F2
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-                    Exit Sub
-                End If
-                Dim v_Change As String = ""
-                Dim V_Cash As String = ""
-                Dim SP_Chk As Boolean = False
-                Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းသွင်းမည်, With Print Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                If d2 = 6 Then
-                    Dim CashTp As String = "CASH"
-                    If x_VrInChange = True Then
-                        With FrmSaleVrChangeTax
-                            .txtTotal.Text = Sale_NetTotal_
-                            .txtCash.Text = Sale_NetTotal_
-                            .ShowDialog()
-                            v_Change = Tpc(ChangeNumber(.txtChange.Text))
-                            V_Cash = Tpc(ChangeNumber(.txtCash.Text))
-                            If .SaleDone = False Then Exit Sub
-                            SP_Chk = True
-                        End With
-                    End If
-                    '  Dim ch_ As Double = ChangeNumber(tx_Total.Text)
-                    SaveToPurchase(True, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
-                End If
-
-            Case Keys.F3
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-                    Exit Sub
-                End If
-                Dim v_Change As String = ""
-                Dim V_Cash As String = ""
-                Dim SP_Chk As Boolean = False
-                Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းသွင်းမည်, With Print Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                If d2 = 6 Then
-                    Dim CashTp As String = "CASH"
-                    If x_VrInChange = True Then
-                        With FrmSaleVrChangeTax
-                            .txtTotal.Text = Sale_NetTotal_
-                            '                            FOC နဲ့ Tax ကိုထည့်ထားတယ်
-                            'vou နဲ့ refund  ပိုင်းပြင်ရမယ်
-                            'Sale မှာ total amountပြောင်ထား - error က ဒီဟတွေ
-                            .txtCash.Text = Sale_NetTotal_ ' tx_Total.Text
-                            .ShowDialog()
-                            v_Change = Tpc(ChangeNumber(.txtChange.Text))
-                            V_Cash = Tpc(ChangeNumber(.txtCash.Text))
-                            If .SaleDone = False Then Exit Sub
-                            SP_Chk = True
-                        End With
-                    End If
-                    '  Dim ch_ As Double = ChangeNumber(tx_Total.Text)
-                    SaveToPurchase(False, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
-                End If
-
-            Case Keys.F4
-                FrmAddServices.ShowDialog()
-            Case Keys.F6
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-                    Exit Sub
-                End If
-                If is_Delivery Then
-                    If Intr_Condi = True Then
-                        If CustID = 0 Then
-                            Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
-                            CustID = 0
-                            CustName = ""
-                            lbl_CustomerName.Text = ""
-                            FrmCustomerList.ShowDialog()
-                            If CustID <> 0 Then
-                                lbl_CustomerName.Text = CustName
-                                Btn_New.BackgroundImage = My.Resources.sale_customer_select ' img_Sale_CAdd
-                            Else
-                                MsgBox("Select Customer!")
-                                Exit Sub
-                            End If
-                        End If
-                        DeliSale()
                     Else
-                        MsgBox("Deli Setting ပိတ်ထားသည်။")
-                    End If
-                Else
-                    MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့်ရောင်းမရပါ")
-                End If
-            Case Keys.F7
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-                    Exit Sub
-                End If
-                CustSale()
-            Case Keys.F8
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-                    Exit Sub
-                End If
-                If Intr_Condi = True Then
-                    Dim CName As String = ""
-                    If CustID <> 0 Then
-                        Dim ds As New DataSet
-                        Dim da As SQLiteDataAdapter
-                        da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
-                        da.Fill(ds, "E")
-                        If ds.Tables("E").Rows.Count > 0 Then
-                            CName = ds.Tables("E").Rows(0).Item("CName").ToString
-                        End If
-                    Else
-                        If CName = "" Then
-                            Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                            If d2 = 6 Then
-                                With FrmSaleSdraftCName
-                                    .ShowDialog()
-                                    CName = .txtSearch.Text
-                                End With
-                            End If
-                        End If
-                    End If
-                    SaveDraft(CName, 0, ChangeNumber(CustID))
-                Else
-                    MsgBox("Offline အရောင်းတွင် အော်ဒါကောက်မရပါ")
-                End If
 
-            Case Keys.F9
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-                    Exit Sub
-                End If
-                If Intr_Condi = True Then
-                    Dim CName As String = ""
-                    If CustID <> 0 Then
-                        Dim ds As New DataSet
-                        Dim da As SQLiteDataAdapter
-                        da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
-                        da.Fill(ds, "E")
-                        If ds.Tables("E").Rows.Count > 0 Then
-                            CName = ds.Tables("E").Rows(0).Item("CName").ToString
-                        End If
-                    Else
-                        Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
-                        CustID = 0
-                        CustName = ""
-                        lbl_CustomerName.Text = ""
-                        FrmCustomerList.ShowDialog()
-                        If CustID <> 0 Then
-                            lbl_CustomerName.Text = CustName
-                            Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
-                            CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
+                        Dim id As Integer = ChangeNumber(CurrentSelectedRow.Cells(12).Value.ToString)
+
+                        If id > 0 Then
+                            Dr = dt_Src.Select(" SrvAID = '" & id.ToString & "'")
+                            For i As Integer = 0 To Dr.Length - 1
+                                dt_Src.Rows.Remove(Dr(i))
+                            Next
                         Else
-                            MsgBox("ဝယ်သူမရွေးချယ်ထားပါ။")
+
+                            Dr = dt_Src.Select("StockName = '" & CurrentSelectedRow.Cells(2).Value.ToString & "' and dQty = '" + CurrentSelectedRow.Cells(3).Value.ToString + "'")
+                            For i As Integer = 0 To Dr.Length - 1
+                                If Dr(i).Item("StockName") = CurrentSelectedRow.Cells(2).Value.ToString Then
+                                    dt_Src.Rows.Remove(Dr(i))
+                                    Exit For
+                                End If
+                            Next
+                        End If
+                    End If
+                    CurrentSelectedRow = Nothing
+                    dt_Src.AcceptChanges()
+                    AddingToDgv()
+                    vClrs()
+                End If
+            Catch ex As Exception
+
+            End Try
+        Else
+            MsgBox("Select row!")
+        End If
+    End Sub
+    Private Sub ServiceClick()
+        btnDelete.Visible = False
+        btnEdit.Visible = False
+        BtnServiceList.Visible = False
+        If CurrentSelectedRow IsNot Nothing Then
+            Try
+                Dim catg As String = CurrentSelectedRow.Cells(11).Value.ToString
+                If catg = "§Special" Then
+                    Dim Dr() As DataRow
+                    If CurrentSelectedRow.Cells(2).Value.ToString <> "" Then
+                        Dr = dt_Src.Select("Catg = '" & catg & "'")
+                        Dim itm_ As String = Dr(0).Item("LinkItem")
+                        Dim qty_ As String = Dr(0).Item("LinkQty")
+                        Dim rmk_ As String = Dr(0).Item("LinkRemark")
+                        Dim stf As String = Dr(0).Item("LinkStaff")
+                        getServiceItem(itm_, qty_, rmk_, stf)
+                    End If
+                End If
+            Catch ex As Exception
+
+            End Try
+        Else
+            MsgBox("Select row!")
+        End If
+    End Sub
+    Private Sub PreEdit_()
+        Try
+            If CurrentSelectedRow.Cells(4).Value.ToString <> "0" And CurrentSelectedRow.Cells(4).Value.ToString <> "" Then
+                MsgBox("Expired date or IMEI ဖြင့်အရောင်းစာရင်းသွင်းထားလျင် ပြင်မရပါ။ ဖျက်ပြီး အရောင်းစာရင်းပြန်သွင်းပါ။")
+                Exit Sub
+            End If
+            If CurrentSelectedRow.Cells(1).Value.ToString = "" Then
+                Dim id As Integer = ChangeNumber(CurrentSelectedRow.Cells(12).Value.ToString)
+                Dim isTitle As Integer = ChangeNumber(CurrentSelectedRow.Cells(13).Value.ToString)
+                If id > 0 And isTitle = 1 Then
+                    Load_Edit_For_Service(id.ToString)
+                    Exit Sub
+                Else
+                    MsgBox("ပြင်မရပါ, Service ခေါင်းစဉ်ကိုသာပြင်ရပါသည်။")
+                    Exit Sub
+                End If
+            End If
+
+            Dim catg As String = CurrentSelectedRow.Cells(11).Value.ToString
+            If catg = "§Special" Then
+                BtnServiceList.Visible = True
+            Else
+                btnDelete.Visible = True
+                btnEdit.Visible = True
+            End If
+
+            txtBarCode.Text = CurrentSelectedRow.Cells(1).Value.ToString
+            txtStName.Text = CurrentSelectedRow.Cells(2).Value.ToString
+            txtBcodeEnt.Text = txtBarCode.Text
+            Panel3.Hide()
+            Dim SuP_Name As String = ""
+            Dim rows As DataRow() = dt_Src.Select(" BCode = '" & CurrentSelectedRow.Cells(1).Value.ToString & "'") '& "' and Station = '" & LoginStore 
+            If rows.Count > 0 Then
+                tx_Price.Text = rows(0).Item("DpyPrice").ToString
+                txtItDiscount.Text = rows(0).Item("Discount").ToString
+                'txtGTotal.Text = CurrentSelectedRow.Cells(8).Value.ToString
+                CalAmount()
+                cboExpDate.DataSource = Nothing
+                Dim Su_Qty() As String = rows(0).Item("SaveSuQty").ToString.Split("¢")
+                Dim Su_List() As String = rows(0).Item("SaveSuName").ToString.Split("¢")
+                lbl1Unit.Text = Su_List(0)
+                lbl2Unit.Text = Su_List(1)
+                lbl3Unit.Text = Su_List(2)
+                lbl4Unit.Text = Su_List(3)
+
+                txtQty.Text = Su_Qty(0)
+                lblUnit2.Text = Su_Qty(1)
+                lblUnit3.Text = Su_Qty(2)
+                lblUnit4.Text = Su_Qty(3)
+
+                If Su_List(1) <> "" Then
+                    lblUnit2.Visible = True
+                Else
+                    lblUnit2.Visible = False
+                End If
+                If Su_List(2) <> "" Then
+                    lblUnit3.Visible = True
+                Else
+                    lblUnit3.Visible = False
+                End If
+                If Su_List(3) <> "" Then
+                    lblUnit4.Visible = True
+                Else
+                    lblUnit4.Visible = False
+                End If
+                Dim SuPName As String = rows(0).Item("duPriceName").ToString
+                SuP_Name = SuPName.Replace(" ဈေး", "")
+                cboSuPrice.Items.Clear()
+                cboSuPrice.Items.Add(SuP_Name)
+                cboSuPrice.SelectedIndex = 0
+                cboSuPrice.Enabled = False
+                cboExpDate.Enabled = False
+                'Remove Row
+                'Dim Dr() As DataRow
+                'If CurrentSelectedRow.Cells(1).Value.ToString <> "" Then
+                '    Dr = dt_Src.Select("Bcode = '" & CurrentSelectedRow.Cells(1).Value.ToString & "' and dQty = '" + CurrentSelectedRow.Cells(3).Value.ToString + "'")
+                '    For i As Integer = 0 To Dr.Length - 1
+                '        If Dr(i).Item("Bcode") = CurrentSelectedRow.Cells(1).Value.ToString Then
+                '            dt_Src.Rows.Remove(Dr(i))
+                '            Exit For
+                '        End If
+                '    Next
+                'Else
+                '    Dim id As Integer = ChangeNumber(CurrentSelectedRow.Cells(12).Value.ToString)
+                '    If id > 0 Then
+                '        Dr = dt_Src.Select(" SrvAID = '" & id.ToString & "'")
+                '        For i As Integer = 0 To Dr.Length - 1
+                '            dt_Src.Rows.Remove(Dr(i))
+                '        Next
+                '    Else
+                '        Dr = dt_Src.Select("StockName = '" & CurrentSelectedRow.Cells(2).Value.ToString & "' and dQty = '" + CurrentSelectedRow.Cells(3).Value.ToString + "'")
+                '        For i As Integer = 0 To Dr.Length - 1
+                '            If Dr(i).Item("StockName") = CurrentSelectedRow.Cells(2).Value.ToString Then
+                '                dt_Src.Rows.Remove(Dr(i))
+                '                Exit For
+                '            End If
+                '        Next
+                '    End If
+                'End If
+                'CurrentSelectedRow = Nothing
+                'dt_Src.AcceptChanges()
+                'AddingToDgv()
+                'End Row
+            Else
+                MsgBox("ပြင်မရပါ")
+                Exit Sub
+            End If
+            'txtClrs_sUnit()
+        Catch ex As Exception
+            txtClrs_sUnit()
+            MsgBox("Error." & ex.Message)
+        End Try
+    End Sub
+    Private Sub Edit_()
+        btnDelete.Visible = False
+        btnEdit.Visible = False
+        BtnServiceList.Visible = False
+        If CurrentSelectedRow IsNot Nothing Then
+            Try
+                Dim SuP_Name As String = ""
+                Dim Num As Integer = ChangeNumber(CurrentSelectedRow.Cells(0).Value)
+                Dim gRow As DataRow() = dt_Src.Select(" No = '" & Num & "'")
+                If gRow.Count > 0 Then
+                    Dim Suq As String = txtQty.Text & "¢" & lblUnit2.Text & "¢" & lblUnit3.Text & "¢" & lblUnit4.Text
+                    'Dim Su_Qty() As String = Suq.Split("¢")
+                    Dim SuPName As String = gRow(0).Item("duPriceName").ToString
+                    SuP_Name = SuPName.Replace(" ဈေး", "")
+
+                    Dim Su_Name() As String = gRow(0).Item("SaveSuName").ToString.Split("¢")
+                    Dim Su_Flist() As String = gRow(0).Item("SaveSuQtyFList").ToString.Split("¢")
+                    Dim SuQtyOne_ As Double = 0
+                    For r As Integer = 0 To Su_Name.Length - 1
+                        If Su_Name(r) = SuP_Name Then
+                            SuQtyOne_ = r + 1 'Su_Flist(r)
+                            Exit For
+                        End If
+                    Next
+                    Dim dpy_Sprice As Double = ChangeNumber(tx_Price.Text)
+                    Dim t_sQty As Double = Cal_SaleTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3), SuQtyOne_)
+                    Dim pQty As Double = Cal_PurchaseTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3))
+                    Dim Dis_ As Double = 0
+                    Dim Dis_Rate As Double = 0
+                    Dis_Rate = ChangeNumber(txtItDiscount.Text)
+                    Dis_ = (dpy_Sprice * Dis_Rate) / 100
+                    Dim is_Foc As Integer = 0
+                    If Cbo_SType.Text = "လက်ဆောင်" Then is_Foc = 1
+                    If is_Foc = 1 Then Dis_ = 0
+
+
+                    Dim Q_Sp As Double = dpy_Sprice
+                        If t_sQty <= 0 Then
+                            RmRow()
+                            MsgBox("အရေအတွက်ပြင်မရပါ အရောင်းစာရင်ပြန်ထည့်ပါ")
+                            txtBarCode.Focus()
                             Exit Sub
                         End If
-                    End If
-                    SaveDraft(CName, 1, ChangeNumber(CustID))
-                Else
-                    MsgBox("Offline အရောင်းတွင် အော်ဒါကောက်မရပါ")
-                End If
-            Case Keys.F10
-                If dt_Src.Rows.Count = 0 Then
-                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                        Dim Get_Lst() As String = RtnSUnitLintl(gRow(0).Item("SaveSuName").ToString, Suq, gRow(0).Item("pUName").ToString)
+                        Dim dQty As String = Get_Lst(0)
+                        gRow(0).Item("dQty") = dQty
+                        gRow(0).Item("Total") = t_sQty * dpy_Sprice
+                        gRow(0).Item("pQty") = pQty
+                        gRow(0).Item("sQty") = t_sQty
+                        gRow(0).Item("SaveSuQty") = Suq
+                        gRow(0).Item("Discount") = Dis_
+                        gRow(0).Item("DpyPrice") = dpy_Sprice
+                    Else
+                        MsgBox("ပြင်မရပါ")
                     Exit Sub
                 End If
-                Dim BName As String = ""
-                With FrmSetBankAcc
-                    .txtTotal.Text = Sale_NetTotal_ ' tx_Total.Text
-                    .ShowDialog()
-                    If .SaleDone = False Then Exit Sub
-                    BName = .cboBankAcc.Text
-                    Dim CAmt As Double = ChangeNumber(.txtCash.Text)
-                    Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
-                    Dim V_Cash As String = Tpc(CAmt + BAmt)
-                    Dim v_Change As String = Tpc((CAmt + BAmt) - Sale_NetTotal_)
-                    SaveToPurchase(.chkPrint.Checked, BName, v_Change, V_Cash, CAmt, BAmt, 0)
-
-                End With
-            Case Keys.F11
-
-            Case Keys.F12
-                With FrmSerchStockItem
-                    .StName = LoginStore
-                    .ShowDialog()
-                    txtBarCode.Text = .SelectBCode
-                    tx_Barcode.Text = .SelectBCode
-                End With
-        End Select
-    End Sub
-    Public Sub DeliSale()
-        If dt_Src.Rows.Count = 0 Then
-            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
-            Exit Sub
+                CurrentSelectedRow = Nothing
+                dt_Src.AcceptChanges()
+                AddingToDgv()
+                txtClrs_sUnit()
+                vClrs()
+                MsgBox("Edit Complete!")
+            Catch ex As Exception
+                txtClrs_sUnit()
+                vClrs()
+                MsgBox("Error." & ex.Message)
+            End Try
+        Else
+            MsgBox("Select row!")
         End If
-        With FrmDeliSale
-            .txtVNo.Text = ""
-            .txtFoc.Text = Tp(Sale_Foc_)
-            ' .txtSubTotal.Text = Tp(Sale_SubTotal_) ' FrmSaleDiscount.lblSubTotal.Text
-            .txtDiscount.Text = Tp(Sale_Dis_) ' FrmSaleDiscount.txtDiscount.Text
-            .txtTotal.Text = Tp(Sale_NetTotal_) ' tx_Total.Text
-            .txtTax.Text = Tp(Sale_Tax_)
-
-            .txtDisP.Text = "0"
-            .txtCash.Text = "0"
-            .txtRemain.Text = "0"
-            .txtTotalRemain.Text = "0"
-
-            .txtDisP.Text = "0"
-            .txtCash.Text = "0"
-            .txtRemain.Text = "0"
-            .ShowDialog()
-        End With
     End Sub
-
+    Private Sub vClrs()
+        sl_SubCatg = ""
+        sl_BrdnName = ""
+        dt_TSUPrice.Rows.Clear()
+        txtBcodeEnt.Text = ""
+        tx_ExpDate.Text = ""
+        tx_ExpQty.Text = ""
+        gImei = 0
+        gExp = 0
+        StkQty = 0
+        isCong = 0
+        isNoStock = 0
+        isNoTax = 0
+        txtBarCode.Text = ""
+        txtStName.Text = ""
+        txtQty.Text = ""
+        tx_Price.Text = ""
+        txtItDiscount.Text = ""
+        txtGTotal.Text = ""
+        txtClrs_sUnit()
+        txtBarCode.Focus()
+    End Sub
     Private Sub BCodeKeyDown() 'ByVal pSizeStr As String)
         Try
             Dim sU1Qty As Double = 0
@@ -977,84 +855,73 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 End With
             Else
                 txtBcodeEnt.Text = ""
-                CkDownToSqLite()
+                'CkDownToSqLite()
                 txtBarCode.Focus()
                 Exit Sub
             End If
             txtItDiscount.Text = Dis_
             tx_Price.Text = Q_Sp
             txtoPrice.Text = Q_Sp
+
+            txtQty.Enabled = False
+            cboExpDate.DataSource = Nothing
+            'With FrmSalePacking
+            lbl1Unit.Text = lblu1
+            lbl2Unit.Text = lblu2
+            lbl3Unit.Text = lblu3
+            lbl4Unit.Text = lblu4
+            txtQty.Text = "0"
+            lblUnit2.Text = "0"
+            lblUnit3.Text = "0"
+            lblUnit4.Text = "0"
+            'txtQty.Visible = True
+            'If lblu1 <> "" Then
+            '    lblUnit1.Visible = True
+            '    '.txt1Unit.Enabled = True
+            'Else
+            '    lblUnit1.Enabled = False
+            '    '.txt1Unit.Enabled = False
+            'End If
             If sU2Qty > 0 Then
-                txtQty.Enabled = False
-                cboExpDate.DataSource = Nothing
-                With FrmSalePacking
-                    .lbl1Unit.Text = lblu1
-                    .lbl2Unit.Text = lblu2
-                    .lbl3Unit.Text = lblu3
-                    .lbl4Unit.Text = lblu4
-                    .txt1Unit.Text = "0"
-                    .txt2Unit.Text = "0"
-                    .txt3Unit.Text = "0"
-                    .txt4Unit.Text = "0"
-                    If lblu1 <> "" Then
-                        .lbl1Unit.Enabled = True
-                        .txt1Unit.Enabled = True
+                If lblu2 <> "" Then
+                    lblUnit2.Visible = True
+                Else
+                    lblUnit2.Visible = False
+                End If
+                If lblu3 <> "" Then
+                    lblUnit3.Visible = True
+                Else
+                    lblUnit3.Visible = False
+                End If
+                If lblu4 <> "" Then
+                    lblUnit4.Visible = True
+                Else
+                    lblUnit4.Visible = False
+                End If
+                cboSuPrice.Enabled = True
+                cboSuPrice.Items.Clear()
+                cboSuPrice.Items.Add(lblu1)
+                If lblu2 <> "" Then cboSuPrice.Items.Add(lblu2)
+                If lblu3 <> "" Then cboSuPrice.Items.Add(lblu3)
+                If lblu4 <> "" Then cboSuPrice.Items.Add(lblu4)
+                cboSuPrice.SelectedIndex = 0
+                'Set Expire Date
+                If sU2Qty > 0 Then
+                    cboExpDate.Enabled = True
+                    If gExp > 0 Then
+                        Exp_Select_ForPack() '.Item("exp"))
                     Else
-                        .lbl1Unit.Enabled = False
-                        .txt1Unit.Enabled = False
+                        cboExpDate.DataSource = Nothing
                     End If
-                    If lblu2 <> "" Then
-                        .lbl2Unit.Enabled = True
-                        .txt2Unit.Enabled = True
-                    Else
-                        .lbl2Unit.Enabled = False
-                        .txt2Unit.Enabled = False
-                    End If
-                    If lblu3 <> "" Then
-                        .lbl3Unit.Enabled = True
-                        .txt3Unit.Enabled = True
-                    Else
-                        .lbl3Unit.Enabled = False
-                        .txt3Unit.Enabled = False
-                    End If
-                    If lblu4 <> "" Then
-                        .lbl4Unit.Enabled = True
-                        .txt4Unit.Enabled = True
-                    Else
-                        .lbl4Unit.Enabled = False
-                        .txt4Unit.Enabled = False
-                    End If
-                    .cboSuPrice.Enabled = True
-                    .cboSuPrice.Items.Clear()
-                    .cboSuPrice.Items.Add(lblu1)
-                    If lblu2 <> "" Then .cboSuPrice.Items.Add(lblu2)
-                    If lblu3 <> "" Then .cboSuPrice.Items.Add(lblu3)
-                    If lblu4 <> "" Then .cboSuPrice.Items.Add(lblu4)
-                    .cboSuPrice.SelectedIndex = 0
-                    'Set Expire Date
-                    If sU2Qty > 0 Then
-                        .cboExpDate.Enabled = True
-                        If gExp > 0 Then
-                            Exp_Select_ForPack() '.Item("exp"))
-                        Else
-                            .cboExpDate.DataSource = Nothing
-                        End If
-                    Else
-                        .cboExpDate.Enabled = False
-                    End If
-                    'End Expire
-                    .ShowDialog()
-                    lblUnit1.Text = .txt1Unit.Text
-                    lblUnit2.Text = .txt2Unit.Text
-                    lblUnit3.Text = .txt3Unit.Text
-                    lblUnit4.Text = .txt4Unit.Text
-                    lblUShow.Text = .cboSuPrice.Text
-                End With
+                Else
+                    cboExpDate.Enabled = False
+                End If
+                lblUShow.Text = cboSuPrice.Text
             End If
 
-            If sU2Qty = 0 And txtQty.Enabled = False Then
+            If txtQty.Enabled = False Then 'sU2Qty = 0 And
                 txtQty.Text = "1"
-                lblUnit1.Text = "1"
+                txtQty.Text = "1"
                 txtQty.Enabled = True
                 lblUShow.Text = lblu1
                 If (gExp > 0 Or gImei > 0) Then
@@ -1070,9 +937,9 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                     Exit Sub
                 End If
             Else
-                If sU2Qty = 0 And txtQty.Enabled = True Then
+                If txtQty.Enabled = True Then 'sU2Qty = 0 And
                     txtQty.Text = "1"
-                    lblUnit1.Text = "1"
+                    txtQty.Text = "1"
                     lblUShow.Text = lblu1
                     txtQty.Focus()
                     txtQty.SelectAll()
@@ -1089,19 +956,411 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             Else
                 If txtBcodeEnt.Text <> "" And txtBarCode.Text <> "" Then AddToSell()
             End If
-            'Select Case True
-            '    Case tx_Price.Enabled
-            '        tx_Price.Focus()
-            '        tx_Price.SelectAll()
-            '    Case txtItDiscount.Enabled
-            '        txtItDiscount.Focus()
-            '        txtItDiscount.SelectAll()
-            '    Case Else
-            '        If txtBcodeEnt.Text <> "" And txtBarCode.Text <> "" Then AddToSell()
-            'End Select
+
         Catch ex As Exception
             MsgBox("message: " & ex.Message)
         End Try
+    End Sub
+    Private Sub txtBarCode_MouseDown(sender As Object, e As KeyEventArgs) Handles txtBarCode.KeyDown
+        Select Case e.KeyData
+            Case Keys.Down
+                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
+                    DataGridView2.Focus()
+                    DataGridView2.Rows(0).Selected = True
+                End If
+
+            Case Keys.F12
+                With FrmSerchStockItem
+                    .StName = LoginStore
+                    .ShowDialog()
+                    txtBarCode.Text = .SelectBCode
+                    tx_Barcode.Text = .SelectBCode
+                End With
+
+            Case Keys.F3
+                Action_Sale(Keys.F3)
+            Case Keys.F2
+                Action_Sale(Keys.F2)
+            Case Keys.F1
+                Action_Sale(Keys.F1)
+            Case Keys.F6
+                If is_Delivery Then Action_Sale(Keys.F6)
+            Case Keys.F7
+                Action_Sale(Keys.F7)
+            Case Keys.Enter
+                If LoginStore = "" Then
+                    MsgBox("Select Store!")
+                    Exit Sub
+                End If
+                Panel3.Visible = False
+                BCodeKeyDown()
+
+            Case Keys.F8
+                Action_Sale(Keys.F8)
+            Case Keys.F9
+                Action_Sale(Keys.F9)
+            Case Keys.F11
+                FrmSaleDiscount.ShowDialog()
+
+            Case Keys.F10
+                Action_Sale(Keys.F10)
+            Case Keys.F5
+                If chk_EditItem.Checked = False Then
+                    chk_EditItem.Checked = True
+                Else
+                    chk_EditItem.Checked = False
+                End If
+            Case Keys.F4
+                FrmAddServices.ShowDialog()
+        End Select
+
+    End Sub
+    Public Sub getServiceItem(ByVal itm As String, ByVal qty As String, ByVal r_ As String, ByVal AName As String)
+        Me.Cursor = Cursors.WaitCursor
+        Try
+            Dim q_ As Integer = 0
+            Dim imei_ As String = ""
+            If itm <> "" Then
+                With FrmViewServiceItem
+                    .SaleDgv.Rows.Clear()
+                    .lblAccept.Text = AName
+                    Dim Qty_() As String = qty.Split("§")
+                    Dim IMEI() As String = itm.Split("§")
+                    Dim rmk() As String = r_.Split("§")
+                    If IMEI.Count > 0 Then
+                        For j As Integer = 0 To IMEI.Count - 2
+                            If IMEI(j).ToString <> "" Then
+                                .SaleDgv.Rows.Add()
+                                .SaleDgv.Rows(j).Cells(0).Value = j + 1
+                                .SaleDgv.Rows(j).Cells(1).Value = IMEI(j).ToString
+                                .SaleDgv.Rows(j).Cells(2).Value = Qty_(j).ToString
+                                .SaleDgv.Rows(j).Cells(3).Value = rmk(j).ToString
+                            End If
+                        Next
+                    End If
+                    .ShowDialog()
+                End With
+            Else
+                MsgBox("Service ပစ္စည်းမရှိပါ")
+                Exit Sub
+            End If
+
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+    Private Sub OrgLocation()
+        cboExpDate.Visible = True
+        lbl_ExpOrImei.Visible = True
+
+        lblSlaeType.Location = New Point(87, 251)
+        cboSlaeType.Location = New Point(149, 248)
+
+        lblPrice.Location = New Point(83, 321)
+        txtPrice.Location = New Point(149, 319)
+
+        lblItDiscount.Location = New Point(77, 394)
+        txtItDiscount.Location = New Point(149, 392)
+
+        lblGTotal.Location = New Point(69, 471)
+        txtGTotal.Location = New Point(149, 471)
+    End Sub
+    Private Sub NewLocation()
+        lbl_ExpOrImei.Visible = False
+        cboExpDate.Visible = False
+
+        lblSlaeType.Location = lbl_ExpOrImei.Location
+        cboSlaeType.Location = cboExpDate.Location
+
+        lblPrice.Location = lblSlaeType.Location
+        txtPrice.Location = cboSlaeType.Location
+
+        lblItDiscount.Location = lblPrice.Location
+        txtItDiscount.Location = txtPrice.Location
+
+        lblGTotal.Location = lblItDiscount.Location
+        txtGTotal.Location = txtItDiscount.Location
+    End Sub
+    Public Sub CtrlAdd()
+        Cbo_SType = Me.cboSlaeType
+        tx_Total = Me.txtTotal
+        tx_ExpDate = Me.txtExpDate
+        tx_ExpQty = Me.txtExpQty
+        chk_EditItem = Me.chkEditItem
+        SDgv = Me.SaleDgv
+        lbl_ExpOrImei = Me.lblExpOrImei
+        tx_Price = Me.txtPrice
+        lbl_UShow = Me.lblUShow
+        lbl_CustomerName = Me.lblCustomerName
+        lbl_Qty = Me.lblTotalQty
+        Btn_New = Me.BtnNew
+        tx_Barcode = Me.txtBarCode
+        lbl_SalerName = Me.lblSalerName
+        If SDgv Is Nothing Then Exit Sub   ' 🔒 safety
+
+        RemoveHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
+        RemoveHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
+        RemoveHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
+        'RemoveHandler SDgv.MouseClick, AddressOf SaleDgv_CellDoubleClick
+        RemoveHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
+        RemoveHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
+
+        AddHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
+        AddHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
+        AddHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
+        'AddHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
+        AddHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
+        AddHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
+    End Sub
+    Public Sub CtrlRemove()
+        If SDgv Is Nothing Then Exit Sub
+        RemoveHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
+        RemoveHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
+        RemoveHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
+        'RemoveHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
+        RemoveHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
+        RemoveHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
+        'Cbo_SType.Controls.Clear()
+        'tx_Total.Controls.Clear()
+        'tx_ExpDate.Controls.Clear()
+        'tx_ExpQty.Controls.Clear()
+        'chk_EditItem.Controls.Clear()
+        'tx_Barcode.Controls.Clear()
+
+        'SDgv.Controls.Clear()
+        'tx_Price.Controls.Clear()
+        'lbl_UShow.Controls.Clear()
+        'lbl_SaleInfo.Controls.Clear()
+    End Sub
+
+    Private Sub UCSale_Load(sender As Object, e As EventArgs) Handles Me.Load
+        DesignDGV(SaleDgv)
+        DesignDGV(DataGridView2)
+    End Sub
+
+    Public Sub Action_Sale(ByVal k As Keys)
+
+        Select Case k
+            Case Keys.F1
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းသွင်းမည်, Without Print Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 = 6 Then
+                    Dim CashTp As String = "CASH"
+                    'Dim ch_ As Double = ChangeNumber(tx_Total.Text)
+                    SaveToPurchase(False, CashTp, "", "", Sale_NetTotal_, 0, 0)
+                End If
+            Case Keys.F2
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                Dim v_Change As String = ""
+                Dim V_Cash As String = ""
+                Dim SP_Chk As Boolean = False
+                Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းသွင်းမည်, With Print Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 = 6 Then
+                    Dim CashTp As String = "CASH"
+                    If x_VrInChange = True Then
+                        With FrmSaleVrChangeTax
+                            .txtTotal.Text = Sale_NetTotal_
+                            .txtCash.Text = Sale_NetTotal_
+                            .ShowDialog()
+                            v_Change = Tpc(ChangeNumber(.txtChange.Text))
+                            V_Cash = Tpc(ChangeNumber(.txtCash.Text))
+                            If .SaleDone = False Then Exit Sub
+                            SP_Chk = True
+                        End With
+                    End If
+                    '  Dim ch_ As Double = ChangeNumber(tx_Total.Text)
+                    SaveToPurchase(True, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
+                End If
+
+            Case Keys.F3
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                Dim v_Change As String = ""
+                Dim V_Cash As String = ""
+                Dim SP_Chk As Boolean = False
+                Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းသွင်းမည်, With Print Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 = 6 Then
+                    Dim CashTp As String = "CASH"
+                    If x_VrInChange = True Then
+                        With FrmSaleVrChangeTax
+                            .txtTotal.Text = Sale_NetTotal_
+                            '                            FOC နဲ့ Tax ကိုထည့်ထားတယ်
+                            'vou နဲ့ refund  ပိုင်းပြင်ရမယ်
+                            'Sale မှာ total amountပြောင်ထား - error က ဒီဟတွေ
+                            .txtCash.Text = Sale_NetTotal_ ' tx_Total.Text
+                            .ShowDialog()
+                            v_Change = Tpc(ChangeNumber(.txtChange.Text))
+                            V_Cash = Tpc(ChangeNumber(.txtCash.Text))
+                            If .SaleDone = False Then Exit Sub
+                            SP_Chk = True
+                        End With
+                    End If
+                    '  Dim ch_ As Double = ChangeNumber(tx_Total.Text)
+                    SaveToPurchase(False, CashTp, v_Change, V_Cash, Sale_NetTotal_, 0, 0)
+                End If
+
+            Case Keys.F4
+                FrmAddServices.ShowDialog()
+            Case Keys.F6
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                If is_Delivery Then
+                    If Intr_Condi = True Then
+                        If CustID = 0 Then
+                            'Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+                            CustID = 0
+                            CustName = ""
+                            lbl_CustomerName.Text = ""
+                            FrmCustomerList.ShowDialog()
+                            If CustID <> 0 Then
+                                lbl_CustomerName.Text = CustName
+                                'Btn_New.BackgroundImage = My.Resources.sale_customer_select ' img_Sale_CAdd
+                            Else
+                                MsgBox("Select Customer!")
+                                Exit Sub
+                            End If
+                        End If
+                        DeliSale()
+                    Else
+                        MsgBox("Deli Setting ပိတ်ထားသည်။")
+                    End If
+                Else
+                    MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့်ရောင်းမရပါ")
+                End If
+            Case Keys.F7
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                CustSale()
+            Case Keys.F8
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                If Intr_Condi = True Then
+                    Dim CName As String = ""
+                    If CustID <> 0 Then
+                        Dim ds As New DataSet
+                        Dim da As SQLiteDataAdapter
+                        da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
+                        da.Fill(ds, "E")
+                        If ds.Tables("E").Rows.Count > 0 Then
+                            CName = ds.Tables("E").Rows(0).Item("CName").ToString
+                        End If
+                    Else
+                        If CName = "" Then
+                            Dim d2 As Integer = MessageBox.Show("ဖေါက်သည်အမည် ထည့်မည်။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                            If d2 = 6 Then
+                                With FrmSaleSdraftCName
+                                    .ShowDialog()
+                                    CName = .txtSearch.Text
+                                End With
+                            End If
+                        End If
+                    End If
+                    SaveDraft(CName, 0, ChangeNumber(CustID))
+                Else
+                    MsgBox("Offline အရောင်းတွင် အော်ဒါကောက်မရပါ")
+                End If
+
+            Case Keys.F9
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                If Intr_Condi = True Then
+                    Dim CName As String = ""
+                    If CustID <> 0 Then
+                        Dim ds As New DataSet
+                        Dim da As SQLiteDataAdapter
+                        da = New SQLiteDataAdapter("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1", con_off)
+                        da.Fill(ds, "E")
+                        If ds.Tables("E").Rows.Count > 0 Then
+                            CName = ds.Tables("E").Rows(0).Item("CName").ToString
+                        End If
+                    Else
+                        'Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+                        CustID = 0
+                        CustName = ""
+                        lbl_CustomerName.Text = ""
+                        FrmCustomerList.ShowDialog()
+                        If CustID <> 0 Then
+                            lbl_CustomerName.Text = CustName
+                            'Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
+                            CName = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
+                        Else
+                            MsgBox("ဝယ်သူမရွေးချယ်ထားပါ။")
+                            Exit Sub
+                        End If
+                    End If
+                    SaveDraft(CName, 1, ChangeNumber(CustID))
+                Else
+                    MsgBox("Offline အရောင်းတွင် အော်ဒါကောက်မရပါ")
+                End If
+            Case Keys.F10
+                If dt_Src.Rows.Count = 0 Then
+                    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+                    Exit Sub
+                End If
+                Dim BName As String = ""
+                With FrmSetBankAcc
+                    .txtTotal.Text = Sale_NetTotal_ ' tx_Total.Text
+                    .ShowDialog()
+                    If .SaleDone = False Then Exit Sub
+                    BName = .cboBankAcc.Text
+                    Dim CAmt As Double = ChangeNumber(.txtCash.Text)
+                    Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
+                    Dim V_Cash As String = Tpc(CAmt + BAmt)
+                    Dim v_Change As String = Tpc((CAmt + BAmt) - Sale_NetTotal_)
+                    SaveToPurchase(.chkPrint.Checked, BName, v_Change, V_Cash, CAmt, BAmt, 0)
+
+                End With
+            Case Keys.F11
+
+            Case Keys.F12
+                With FrmSerchStockItem
+                    .StName = LoginStore
+                    .ShowDialog()
+                    txtBarCode.Text = .SelectBCode
+                    tx_Barcode.Text = .SelectBCode
+                End With
+        End Select
+    End Sub
+    Public Sub DeliSale()
+        If dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
+        With FrmDeliSale
+            .txtVNo.Text = ""
+            .txtFoc.Text = Tp(Sale_Foc_)
+            ' .txtSubTotal.Text = Tp(Sale_SubTotal_) ' FrmSaleDiscount.lblSubTotal.Text
+            .txtDiscount.Text = Tp(Sale_Dis_) ' FrmSaleDiscount.txtDiscount.Text
+            .txtTotal.Text = Tp(Sale_NetTotal_) ' tx_Total.Text
+            .txtTax.Text = Tp(Sale_Tax_)
+
+            .txtDisP.Text = "0"
+            .txtCash.Text = "0"
+            .txtRemain.Text = "0"
+            .txtTotalRemain.Text = "0"
+
+            .txtDisP.Text = "0"
+            .txtCash.Text = "0"
+            .txtRemain.Text = "0"
+            .ShowDialog()
+        End With
     End Sub
     Private Sub txtQty_KeyDown(sender As Object, e As KeyEventArgs) Handles txtQty.KeyDown
         Select Case e.KeyData
@@ -1116,8 +1375,216 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                     Exit Sub
                 End If
                 cboExpDate.DataSource = Nothing
-                'tmpDt_ExpDt.Rows.Clear()
-                lblUnit1.Text = txtQty.Text
+                If lblUnit2.Visible = True And lblUnit2.Enabled Then
+                    lblUnit2.Text = "0"
+                    lblUnit2.Focus()
+                    lblUnit2.SelectAll()
+                Else
+                    Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
+                    If u2Qty = 0 Then
+                        If (gExp > 0 Or gImei > 0) Then
+                            If (gExp > 0) Then
+                                Exp_Select()
+                            Else
+                                Imei_Select()
+                            End If
+                        End If
+                        txtU2QtyChk.Text = ""
+                    End If
+                    If cboExpDate.Enabled = True Then
+                        Dim isDropDown_ As Boolean = False
+                        Try
+                            If cboExpDate.Items.Count > 0 Then
+                                cboExpDate.Focus()
+                                cboExpDate.DroppedDown = True
+                                isDropDown_ = True
+                            End If
+                        Catch ex As Exception
+
+                        End Try
+                        If isDropDown_ = False Then
+                            'IMEI or  Expired Date မရှိရင်
+                            If Cbo_SType.Enabled = True Then
+                                Cbo_SType.Focus()
+                                Cbo_SType.DroppedDown = True
+                                'ElseIf tx_Price.Enabled = True Then
+                            ElseIf tx_Price.ReadOnly = False Then
+                                tx_Price.Focus()
+                                tx_Price.SelectAll()
+                            ElseIf txtItDiscount.Enabled = True Then
+                                txtItDiscount.Focus()
+                                txtItDiscount.SelectAll()
+                            Else
+                                If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                            End If
+                            '####
+                        End If
+
+                    ElseIf Cbo_SType.Enabled = True Then
+                        Cbo_SType.Focus()
+                        Cbo_SType.DroppedDown = True
+                        'ElseIf tx_Price.Enabled = True Then
+                    ElseIf tx_Price.ReadOnly = False Then
+                        tx_Price.Focus()
+                        tx_Price.SelectAll()
+                    ElseIf txtItDiscount.Enabled = True Then
+                        txtItDiscount.Focus()
+                        txtItDiscount.SelectAll()
+                    Else
+                        If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                    End If
+                End If
+        End Select
+    End Sub
+    Private Sub lblUnit2_KeyDown(sender As Object, e As KeyEventArgs) Handles lblUnit2.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If txtBcodeEnt.Text = "" Then
+                    MsgBox("Barcode ထည့်ပြီး Enter နိပ်ပါ။")
+                    txtBarCode.Focus()
+                    Exit Sub
+                End If
+                'cboExpDate.DataSource = Nothing
+                If lblUnit3.Visible = True And lblUnit3.Enabled Then
+                    lblUnit3.Text = "0"
+                    lblUnit3.Focus()
+                    lblUnit3.SelectAll()
+                Else
+                    Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
+                    If u2Qty = 0 Then
+                        If (gExp > 0 Or gImei > 0) Then
+                            If (gExp > 0) Then
+                                Exp_Select()
+                            Else
+                                Imei_Select()
+                            End If
+                        End If
+                        txtU2QtyChk.Text = ""
+                    End If
+                    If cboExpDate.Enabled = True Then
+                        Dim isDropDown_ As Boolean = False
+                        Try
+                            If cboExpDate.Items.Count > 0 Then
+                                cboExpDate.Focus()
+                                cboExpDate.DroppedDown = True
+                                isDropDown_ = True
+                            End If
+                        Catch ex As Exception
+
+                        End Try
+                        If isDropDown_ = False Then
+                            'IMEI or  Expired Date မရှိရင်
+                            If Cbo_SType.Enabled = True Then
+                                Cbo_SType.Focus()
+                                Cbo_SType.DroppedDown = True
+                                'ElseIf tx_Price.Enabled = True Then
+                            ElseIf tx_Price.ReadOnly = False Then
+                                tx_Price.Focus()
+                                tx_Price.SelectAll()
+                            ElseIf txtItDiscount.Enabled = True Then
+                                txtItDiscount.Focus()
+                                txtItDiscount.SelectAll()
+                            Else
+                                If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                            End If
+                            '####
+                        End If
+
+                    ElseIf Cbo_SType.Enabled = True Then
+                        Cbo_SType.Focus()
+                        Cbo_SType.DroppedDown = True
+                        'ElseIf tx_Price.Enabled = True Then
+                    ElseIf tx_Price.ReadOnly = False Then
+                        tx_Price.Focus()
+                        tx_Price.SelectAll()
+                    ElseIf txtItDiscount.Enabled = True Then
+                        txtItDiscount.Focus()
+                        txtItDiscount.SelectAll()
+                    Else
+                        If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                    End If
+                End If
+        End Select
+    End Sub
+    Private Sub lblUnit3_KeyDown(sender As Object, e As KeyEventArgs) Handles lblUnit3.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If txtBcodeEnt.Text = "" Then
+                    MsgBox("Barcode ထည့်ပြီး Enter နိပ်ပါ။")
+                    txtBarCode.Focus()
+                    Exit Sub
+                End If
+                'cboExpDate.DataSource = Nothing
+                If lblUnit4.Visible = True And lblUnit4.Enabled Then
+                    lblUnit4.Text = "0"
+                    lblUnit4.Focus()
+                    lblUnit4.SelectAll()
+                Else
+                    Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
+                    If u2Qty = 0 Then
+                        If (gExp > 0 Or gImei > 0) Then
+                            If (gExp > 0) Then
+                                Exp_Select()
+                            Else
+                                Imei_Select()
+                            End If
+                        End If
+                        txtU2QtyChk.Text = ""
+                    End If
+                    If cboExpDate.Enabled = True Then
+                        Dim isDropDown_ As Boolean = False
+                        Try
+                            If cboExpDate.Items.Count > 0 Then
+                                cboExpDate.Focus()
+                                cboExpDate.DroppedDown = True
+                                isDropDown_ = True
+                            End If
+                        Catch ex As Exception
+
+                        End Try
+                        If isDropDown_ = False Then
+                            'IMEI or  Expired Date မရှိရင်
+                            If Cbo_SType.Enabled = True Then
+                                Cbo_SType.Focus()
+                                Cbo_SType.DroppedDown = True
+                                'ElseIf tx_Price.Enabled = True Then
+                            ElseIf tx_Price.ReadOnly = False Then
+                                tx_Price.Focus()
+                                tx_Price.SelectAll()
+                            ElseIf txtItDiscount.Enabled = True Then
+                                txtItDiscount.Focus()
+                                txtItDiscount.SelectAll()
+                            Else
+                                If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                            End If
+                            '####
+                        End If
+
+                    ElseIf Cbo_SType.Enabled = True Then
+                        Cbo_SType.Focus()
+                        Cbo_SType.DroppedDown = True
+                        'ElseIf tx_Price.Enabled = True Then
+                    ElseIf tx_Price.ReadOnly = False Then
+                        tx_Price.Focus()
+                        tx_Price.SelectAll()
+                    ElseIf txtItDiscount.Enabled = True Then
+                        txtItDiscount.Focus()
+                        txtItDiscount.SelectAll()
+                    Else
+                        If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                    End If
+                End If
+        End Select
+    End Sub
+    Private Sub lblUnit4_KeyDown(sender As Object, e As KeyEventArgs) Handles lblUnit4.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                If txtBcodeEnt.Text = "" Then
+                    MsgBox("Barcode ထည့်ပြီး Enter နိပ်ပါ။")
+                    txtBarCode.Focus()
+                    Exit Sub
+                End If
+
                 Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
                 If u2Qty = 0 Then
                     If (gExp > 0 Or gImei > 0) Then
@@ -1171,7 +1638,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 Else
                     If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
                 End If
-
         End Select
     End Sub
     Private Sub cboExpDate_DropDownClosed(sender As Object, e As EventArgs) Handles cboExpDate.DropDownClosed
@@ -1224,7 +1690,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Try
             tx_ExpDate.Text = ""
             tx_ExpQty.Text = ""
-            FrmSalePacking.cboExpDate.DataSource = Nothing
+            cboExpDate.DataSource = Nothing
             Dim dt As DataTable
             If Intr_Condi = False Then
                 'Dim MyNew As String = "SELECT  COALESCE(strftime('%d/%m/%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
@@ -1255,42 +1721,40 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
 
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                With FrmSalePacking
-                    Dim tmpDt As New DataTable
-                    .cboExpDate.DataSource = Nothing
-                    tmpDt.Columns.AddRange(New DataColumn() {
+                'With FrmSalePacking
+                Dim tmpDt As New DataTable
+                cboExpDate.DataSource = Nothing
+                tmpDt.Columns.AddRange(New DataColumn() {
                           New DataColumn("ExpDate", GetType(String)),
                           New DataColumn("Qty", GetType(Double)),
                           New DataColumn("uSaleUnit", GetType(String)),
                            New DataColumn("sUName", GetType(String))
                            })
-                    'Empty Dt Add
-                    Dim R1 As DataRow = tmpDt.NewRow
-                    tmpDt.Rows.InsertAt(R1, 0)
-                    'End
-                    For k As Integer = 0 To dt.Rows.Count - 1
-                        Dim R As DataRow = tmpDt.NewRow
-                        R("ExpDate") = dt.Rows(k).Item("ExpDate")
-                        R("Qty") = dt.Rows(k).Item("Qty")
-                        Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
-                        'ဒီနေရာမှာလဲ ပြင်ရန်
-                        'Dim str As String = "Select Top(1) D.u1Name,D.u2Name,D.u3Name,D.u4Name,D.u1Qty,D.u2Qty,D.u3Qty,D.u4Qty From TblSaleUnit As D "
-                        'Dim strQuery As String = " Where sUName = N'" & s_UName & "'"
-                        R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
-                        R("sUName") = dt.Rows(k).Item("sUName").ToString
-                        tmpDt.Rows.InsertAt(R, 0)
-                    Next
-                    If tmpDt.Rows.Count > 0 Then
-                        .cboExpDate.Enabled = True
-                        .txtPrQty.Text = tmpDt.Rows(0).Item("Qty")
-                        .txtSlQty.Text = tmpDt.Rows(0).Item("uSaleUnit")
-                        .dt_Expired = tmpDt
-                        .cboExpDate.DataSource = tmpDt
-                        .cboExpDate.DisplayMember = "ExpDate"
-                        .cboExpDate.SelectedIndex = 0
-                        '.ShowDialog()
-                    End If
-                End With
+                Dim R1 As DataRow = tmpDt.NewRow
+                tmpDt.Rows.InsertAt(R1, 0)
+                'End
+                For k As Integer = 0 To dt.Rows.Count - 1
+                    Dim R As DataRow = tmpDt.NewRow
+                    R("ExpDate") = dt.Rows(k).Item("ExpDate")
+                    R("Qty") = dt.Rows(k).Item("Qty")
+                    Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
+                    'ဒီနေရာမှာလဲ ပြင်ရန်
+
+                    R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
+                    R("sUName") = dt.Rows(k).Item("sUName").ToString
+                    tmpDt.Rows.InsertAt(R, 0)
+                Next
+                If tmpDt.Rows.Count > 0 Then
+                    cboExpDate.Enabled = True
+                    'txtPrQty.Text = tmpDt.Rows(0).Item("Qty")
+                    'txtSlQty.Text = tmpDt.Rows(0).Item("uSaleUnit")
+                    'dt_Expired = tmpDt
+                    cboExpDate.DataSource = tmpDt
+                    cboExpDate.DisplayMember = "ExpDate"
+                    cboExpDate.SelectedIndex = 0
+                    '.ShowDialog()
+                End If
+                'End With
             End If
         Catch ex As Exception
             MsgBox("message: " & ex.Message)
@@ -1474,7 +1938,6 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
         Select Case e.KeyData
             Case Keys.Enter
                 If txtBcodeEnt.Text = "" Then
-                    'MsgBox("Barcode ထည့်ပြီး Enter နိပ်ပါ။")
                     txtBarCode.Focus()
                     Exit Sub
                 End If
@@ -2141,12 +2604,12 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
             If c_ > 0 Then
                 CustID = c_
                 lbl_CustomerName.Text = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
-                Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
+                'Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
             Else
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+                'Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
             End If
 
             AddingToDgv()
@@ -2407,7 +2870,7 @@ LEFT JOIN TblSaleUnit AS D   ON S.sUName = D.sUName " & strQuery & ";"
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                Btn_New.BackgroundImage = My.Resources.sale_customer
+                'Btn_New.BackgroundImage = My.Resources.sale_customer
                 'If SrvStd = True Then
                 '    LoadSrvName()
                 'End If
@@ -2537,7 +3000,7 @@ AA:         Dim qy As String = " AID > '0'"
         isCong = 0
         isNoStock = 0
         isNoTax = 0
-        txtQty.Text = "0"
+        'txtQty.Text = "0"
         txtGTotal.Text = "0"
         txtItDiscount.Text = "0"
         txtQty.Enabled = True
@@ -2633,14 +3096,14 @@ AA:         Dim qy As String = " AID > '0'"
                     .ShowDialog()
                 End With
             Else
-                Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+                'Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
                 FrmCustomerList.ShowDialog()
                 If CustID <> 0 Then
                     lbl_CustomerName.Text = CustName
-                    Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
+                    'Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
 
                     With FrmSaleCustomer
                         .txtVNo.Text = ""
@@ -2681,14 +3144,16 @@ AA:         Dim qy As String = " AID > '0'"
         If ckQty_ > 0 Then
             chk_EditItem.Checked = True
             tx_Price.ReadOnly = False
+            txtQty.Enabled = True
             'tx_Price.Enabled = True
         Else
+            txtQty.Enabled = False
             chk_EditItem.Checked = False
             'tx_Price.Enabled = False
             tx_Price.ReadOnly = True
         End If
     End Sub
-    Private Sub btnFresh_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles btnFresh.LinkClicked
+    Private Sub btnFresh_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs)
         'GetStockUpdateApi()
     End Sub
     Private Sub cboSlaeType_TabIndexChanged(sender As Object, e As EventArgs) 'Handles cboSlaeType.TabIndexChanged
@@ -2717,7 +3182,7 @@ AA:         Dim qy As String = " AID > '0'"
         ReDim Rtn(2)
         Dim Su_List() As String = SuList.Split("¢")
 
-        Dim u1Q As Double = ChangeNumber(lblUnit1.Text)
+        Dim u1Q As Double = ChangeNumber(txtQty.Text)
         Dim u2Q As Double = ChangeNumber(lblUnit2.Text)
         Dim u3Q As Double = ChangeNumber(lblUnit3.Text)
         Dim u4Q As Double = ChangeNumber(lblUnit4.Text)
@@ -2819,138 +3284,12 @@ AA:         Dim qy As String = " AID > '0'"
             FrmSetServiceForUpdate.ShowDialog()
         End If
     End Sub
-    Private Sub Edit_()
-        MenuStrip1.Hide()
-        Try
-            If SDgv.CurrentRow.Cells(1).Value.ToString = "" Then
-                Dim id As Integer = ChangeNumber(SDgv.CurrentRow.Cells(12).Value.ToString)
-                Dim isTitle As Integer = ChangeNumber(SDgv.CurrentRow.Cells(13).Value.ToString)
-                If id > 0 And isTitle = 1 Then
-                    Load_Edit_For_Service(id.ToString)
-                    Exit Sub
-                Else
-                    MsgBox("ပြင်မရပါ, Service ခေါင်းစဉ်ကိုသာပြင်ရပါသည်။")
-                    Exit Sub
-                End If
-                'Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")
-            End If
-            Dim SuP_Name As String = ""
-            Dim rows As DataRow() = dt_Src.Select(" BCode = '" & SDgv.CurrentRow.Cells(1).Value.ToString & "'") '& "' and Station = '" & LoginStore 
-            If rows.Count > 0 Then
-                With FrmSalePacking
-                    cboExpDate.DataSource = Nothing
-                    Dim Su_Qty() As String = rows(0).Item("SaveSuQty").ToString.Split("¢")
-                    Dim Su_List() As String = rows(0).Item("SaveSuName").ToString.Split("¢")
-                    .lbl1Unit.Text = Su_List(0)
-                    .lbl2Unit.Text = Su_List(1)
-                    .lbl3Unit.Text = Su_List(2)
-                    .lbl4Unit.Text = Su_List(3)
 
-                    .txt1Unit.Text = Su_Qty(0)
-                    .txt2Unit.Text = Su_Qty(1)
-                    .txt3Unit.Text = Su_Qty(2)
-                    .txt4Unit.Text = Su_Qty(3)
-                    If Su_List(0) <> "" Then
-                        .lbl1Unit.Enabled = True
-                        .txt1Unit.Enabled = True
-                    Else
-                        .lbl1Unit.Enabled = False
-                        .txt1Unit.Enabled = False
-                    End If
-                    If Su_List(1) <> "" Then
-                        .lbl2Unit.Enabled = True
-                        .txt2Unit.Enabled = True
-                    Else
-                        .lbl2Unit.Enabled = False
-                        .txt2Unit.Enabled = False
-                    End If
-                    If Su_List(2) <> "" Then
-                        .lbl3Unit.Enabled = True
-                        .txt3Unit.Enabled = True
-                    Else
-                        .lbl3Unit.Enabled = False
-                        .txt3Unit.Enabled = False
-                    End If
-                    If Su_List(3) <> "" Then
-                        .lbl4Unit.Enabled = True
-                        .txt4Unit.Enabled = True
-                    Else
-                        .lbl4Unit.Enabled = False
-                        .txt4Unit.Enabled = False
-                    End If
-                    Dim SuPName As String = rows(0).Item("duPriceName").ToString
-                    SuP_Name = SuPName.Replace(" ဈေး", "")
-                    .cboSuPrice.Items.Clear()
-                    .cboSuPrice.Items.Add(SuP_Name)
-                    .cboSuPrice.SelectedIndex = 0
-                    .cboSuPrice.Enabled = False
-                    .cboExpDate.Enabled = False
-                    .ShowDialog()
-                    lblUnit1.Text = .txt1Unit.Text
-                    lblUnit2.Text = .txt2Unit.Text
-                    lblUnit3.Text = .txt3Unit.Text
-                    lblUnit4.Text = .txt4Unit.Text
-                    lblUShow.Text = .cboSuPrice.Text
-                End With
-                Dim Num As Integer = ChangeNumber(SDgv.CurrentRow.Cells(0).Value)
-                Dim gRow As DataRow() = dt_Src.Select(" No = '" & Num & "'")
-                If gRow.Count > 0 Then
-                    Dim Suq As String = lblUnit1.Text & "¢" & lblUnit2.Text & "¢" & lblUnit3.Text & "¢" & lblUnit4.Text
-                    Dim Su_Qty() As String = Suq.Split("¢")
-                    Dim Su_Name() As String = gRow(0).Item("SaveSuName").ToString.Split("¢")
-                    Dim Su_Flist() As String = gRow(0).Item("SaveSuQtyFList").ToString.Split("¢")
-                    Dim SuQtyOne_ As Double = 0
-                    For r As Integer = 0 To Su_Name.Length - 1
-                        If Su_Name(r) = SuP_Name Then
-                            SuQtyOne_ = r + 1 'Su_Flist(r)
-                            Exit For
-                        End If
-                    Next
-                    Dim dpy_Sprice As Double = ChangeNumber(gRow(0).Item("DpyPrice").ToString)
-                    Dim t_sQty As Double = Cal_SaleTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3), SuQtyOne_)
-                    Dim pQty As Double = Cal_PurchaseTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3)) 'CalQty_Uint(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3))
-                    Dim Dis_ As Double = 0
-                    Dim Dis_Rate As Double = 0
-                    Dis_Rate = ChangeNumber(gRow(0).Item("Discount").ToString)
-                    Dis_ = (dpy_Sprice * Dis_Rate) / 100
-
-                    Dim Q_Sp As Double = dpy_Sprice
-                    If t_sQty <= 0 Then
-                        RmRow()
-                        MsgBox("အရေအတွက်ပြင်မရပါ အရောင်းစာရင်ပြန်ထည့်ပါ")
-                        txtBarCode.Focus()
-                        Exit Sub
-                    End If
-                    Dim Get_Lst() As String = RtnSUnitLintl(gRow(0).Item("SaveSuName").ToString, Suq, gRow(0).Item("pUName").ToString)
-                    Dim dQty As String = Get_Lst(0)
-
-                    gRow(0).Item("dQty") = dQty
-                    gRow(0).Item("Total") = t_sQty * dpy_Sprice
-                    gRow(0).Item("pQty") = pQty
-                    gRow(0).Item("sQty") = t_sQty
-                    gRow(0).Item("SaveSuQty") = Suq
-
-                Else
-                    MsgBox("ပြင်မရပါ")
-                    Exit Sub
-                End If
-                dt_Src.AcceptChanges()
-                AddingToDgv()
-            Else
-                MsgBox("ပြင်မရပါ")
-                Exit Sub
-            End If
-            txtClrs_sUnit()
-        Catch ex As Exception
-            txtClrs_sUnit()
-            MsgBox("Error." & ex.Message)
-        End Try
-    End Sub
     Private Sub RmRow()
         Dim Dr() As DataRow
-        Dr = dt_Src.Select("Barcode = '" & SDgv.CurrentRow.Cells(1).Value.ToString & "'")
+        Dr = dt_Src.Select("BCode = '" & CurrentSelectedRow.Cells(1).Value.ToString & "'")
         For i As Integer = 0 To Dr.Length - 1
-            If Dr(i).Item("Barcode") = SDgv.CurrentRow.Cells(1).Value.ToString Then
+            If Dr(i).Item("BCode") = CurrentSelectedRow.Cells(1).Value.ToString Then
                 dt_Src.Rows.Remove(Dr(i))
                 Exit For
             End If
@@ -3083,7 +3422,7 @@ AA:         Dim qy As String = " AID > '0'"
                 txtBarCode.Focus()
             Else
                 txtBcodeEnt.Text = ""
-                CkDownToSqLite()
+                'CkDownToSqLite()
                 txtBarCode.Focus()
                 Exit Sub
             End If
@@ -3202,7 +3541,7 @@ AA:         Dim qy As String = " AID > '0'"
     End Function
 
     Public Function Cal_PurchaseTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double) As Double ', ByVal Su_Qty As Double
-        Dim s1Q As Double = ChangeNumber(lblUnit1.Text)
+        Dim s1Q As Double = ChangeNumber(txtQty.Text)
         Dim s2Q As Double = ChangeNumber(lblUnit2.Text)
         Dim s3Q As Double = ChangeNumber(lblUnit3.Text)
         Dim s4Q As Double = ChangeNumber(lblUnit4.Text)
@@ -3218,7 +3557,7 @@ AA:         Dim qy As String = " AID > '0'"
     End Function
     '           Dim t_sQty As Double = Cal_SaleTotal(Su_Qty(0), Su_Qty(1), Su_Qty(2), Su_Qty(3), rows(0).Item("SuQtyOne"))
     Public Function Cal_SaleTotal(ByVal q1 As Double, ByVal q2 As Double, ByVal q3 As Double, ByVal q4 As Double, ByVal Su_Qty As Double) As Double
-        Dim u1Q As Double = ChangeNumber(lblUnit1.Text)
+        Dim u1Q As Double = ChangeNumber(txtQty.Text)
         Dim u2Q As Double = ChangeNumber(lblUnit2.Text)
         Dim u3Q As Double = ChangeNumber(lblUnit3.Text)
         Dim u4Q As Double = ChangeNumber(lblUnit4.Text)
@@ -3248,59 +3587,66 @@ AA:         Dim qy As String = " AID > '0'"
         Return Rtn
     End Function
 
-    Private Sub lblUShow_TextChanged(sender As Object, e As EventArgs) Handles lblUShow.TextChanged
-        If lblUShow.Text <> "" Then
-            lblSaleInfo.Text = lblUShow.Text & " - ရောင်းဈေးနှုန်းဖြစ်သည်။"
-        Else
-            lblSaleInfo.Text = ""
-        End If
-    End Sub
+    'Private Sub lblUShow_TextChanged(sender As Object, e As EventArgs) Handles lblUShow.TextChanged
+    '    If lblUShow.Text <> "" Then
+    '        lblSaleInfo.Text = lblUShow.Text & " - ရောင်းဈေးနှုန်းဖြစ်သည်။"
+    '    Else
+    '        lblSaleInfo.Text = ""
+    '    End If
+    'End Sub
 
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
-        Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+        'Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
         CustID = 0
         lbl_CustomerName.Text = ""
         CustName = ""
         FrmCustomerList.ShowDialog()
         If CustID <> 0 Then
             lbl_CustomerName.Text = CustName
-            Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
+            'Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
         End If
     End Sub
 
     Private Sub txtQty_TextChanged(sender As Object, e As EventArgs) Handles txtQty.TextChanged
         Dim qt As Double = ChangeNumber(txtQty.Text)
         If qt > 0 Then
-            lblUnit1.Text = qt
+            txtQty.Text = qt
         End If
     End Sub
     Private Sub txtClrs_sUnit()
-        lblUnit1.Text = ""
+        txtQty.Text = ""
         lblUnit2.Text = ""
         lblUnit3.Text = ""
         lblUnit4.Text = ""
         lblUShow.Text = ""
     End Sub
-    Private Sub CkDownToSqLite()
-        Dim pName As String = "Cloud_Sqlite_DefineStore"
-        Dim psList() As Process
-        Try
-            psList = Process.GetProcesses()
-            For Each p As Process In psList
-                If (pName = p.ProcessName) Then
-                    MsgBox("Cloud မှ Data များ Local Database အတွင်း Download လုပ်နေသောကြောင့် ခဏစောင့်ပေးပါ။")
-                    Exit Sub
-                End If
-            Next p
-        Catch ex As Exception
-        End Try
-        MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
+    'Private Sub CkDownToSqLite()
+    '    Dim pName As String = "Cloud_Sqlite_DefineStore"
+    '    Dim psList() As Process
+    '    Try
+    '        psList = Process.GetProcesses()
+    '        For Each p As Process In psList
+    '            If (pName = p.ProcessName) Then
+    '                MsgBox("Cloud မှ Data များ Local Database အတွင်း Download လုပ်နေသောကြောင့် ခဏစောင့်ပေးပါ။")
+    '                Exit Sub
+    '            End If
+    '        Next p
+    '    Catch ex As Exception
+    '    End Try
+    '    MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
+    'End Sub
+
+    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+        FrmSelectSalePerson.ShowDialog()
+        If Selected_SalePerson = "" Then
+            lblSalerName.Text = ""
+        Else
+            lblSalerName.Text = Selected_SalePerson
+        End If
     End Sub
 
     Private Sub UCSaleFuel_Enter(sender As Object, e As EventArgs) Handles Me.Enter
-        If AddCtrlStd = False Then
-            CtrlAdd()
-        End If
+        CtrlAdd()
     End Sub
 
     Private Sub chkEditItem_CheckedChanged(sender As Object, e As EventArgs) Handles chkEditItem.CheckedChanged
@@ -3323,58 +3669,63 @@ AA:         Dim qy As String = " AID > '0'"
         txtQty.Enabled = chk_EditItem.Checked
         Cbo_SType.Enabled = chk_EditItem.Checked
     End Sub
-    Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) ' Handles SaleDgv.CellDoubleClick
-        Try
-            Dim catg As String = SDgv.CurrentRow.Cells(11).Value.ToString
-            If catg = "§Special" Then
-                Dim Dr() As DataRow
-                If SDgv.CurrentRow.Cells(2).Value.ToString <> "" Then
-                    Dr = dt_Src.Select("Catg = '" & catg & "'")
-                    'For i As Integer = 0 To Dr.Length - 1
-                    Dim itm_ As String = Dr(0).Item("LinkItem")
-                    Dim qty_ As String = Dr(0).Item("LinkQty")
-                    Dim rmk_ As String = Dr(0).Item("LinkRemark")
-                    Dim stf As String = Dr(0).Item("LinkStaff")
-                    getServiceItem(itm_, qty_, rmk_, stf)
-                End If
-            End If
-        Catch ex As Exception
-
-        End Try
+    Private Sub txtQty_EnabledChanged(sender As Object, e As EventArgs) Handles txtQty.EnabledChanged
+        lblUnit2.Enabled = txtQty.Enabled
+        lblUnit3.Enabled = txtQty.Enabled
+        lblUnit4.Enabled = txtQty.Enabled
     End Sub
-    Public Sub getServiceItem(ByVal itm As String, ByVal qty As String, ByVal r_ As String, ByVal AName As String)
-        Me.Cursor = Cursors.WaitCursor
-        Try
-            Dim q_ As Integer = 0
-            Dim imei_ As String = ""
-            If itm <> "" Then
-                With FrmViewServiceItem
-                    .SaleDgv.Rows.Clear()
-                    .lblAccept.Text = AName
-                    Dim Qty_() As String = qty.Split("§")
-                    Dim IMEI() As String = itm.Split("§")
-                    Dim rmk() As String = r_.Split("§")
-                    If IMEI.Count > 0 Then
-                        For j As Integer = 0 To IMEI.Count - 2
-                            If IMEI(j).ToString <> "" Then
-                                .SaleDgv.Rows.Add()
-                                .SaleDgv.Rows(j).Cells(0).Value = j + 1
-                                .SaleDgv.Rows(j).Cells(1).Value = IMEI(j).ToString
-                                .SaleDgv.Rows(j).Cells(2).Value = Qty_(j).ToString
-                                .SaleDgv.Rows(j).Cells(3).Value = rmk(j).ToString
-                            End If
-                        Next
-                    End If
-                    .ShowDialog()
-                End With
-            Else
-                MsgBox("Service ပစ္စည်းမရှိပါ")
-                Exit Sub
-            End If
 
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-        Me.Cursor = Cursors.Arrow
+    Private Sub UCSale_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
+        Select Case e.KeyData
+            Case Keys.Down
+                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
+                    DataGridView2.Focus()
+                    DataGridView2.Rows(0).Selected = True
+                End If
+
+            Case Keys.F12
+                With FrmSerchStockItem
+                    .StName = LoginStore
+                    .ShowDialog()
+                    txtBarCode.Text = .SelectBCode
+                    tx_Barcode.Text = .SelectBCode
+                End With
+
+            Case Keys.F3
+                Action_Sale(Keys.F3)
+            Case Keys.F2
+                Action_Sale(Keys.F2)
+            Case Keys.F1
+                Action_Sale(Keys.F1)
+            Case Keys.F6
+                If is_Delivery Then Action_Sale(Keys.F6)
+            Case Keys.F7
+                Action_Sale(Keys.F7)
+            'Case Keys.Enter
+            '    If LoginStore = "" Then
+            '        MsgBox("Select Store!")
+            '        Exit Sub
+            '    End If
+            '    Panel3.Visible = False
+            '    BCodeKeyDown()
+
+            Case Keys.F8
+                Action_Sale(Keys.F8)
+            Case Keys.F9
+                Action_Sale(Keys.F9)
+            Case Keys.F11
+                FrmSaleDiscount.ShowDialog()
+            Case Keys.F10
+                Action_Sale(Keys.F10)
+            Case Keys.F5
+                If chk_EditItem.Checked = False Then
+                    chk_EditItem.Checked = True
+                Else
+                    chk_EditItem.Checked = False
+                End If
+            Case Keys.F4
+                FrmAddServices.ShowDialog()
+        End Select
+
     End Sub
 End Class

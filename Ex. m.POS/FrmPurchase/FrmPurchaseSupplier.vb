@@ -144,7 +144,7 @@ Public Class FrmPurchaseSupplier
         CashLabelStd()
     End Sub
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button4.Click
         If cboBankAcc.Text = "" Then
             MsgBox("Select Cash Type!")
             Exit Sub
@@ -331,7 +331,8 @@ Public Class FrmPurchaseSupplier
 
     End Sub
 
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Me.Close()
     End Sub
 End Class

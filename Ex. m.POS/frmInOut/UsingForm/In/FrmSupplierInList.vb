@@ -75,6 +75,9 @@ Public Class FrmSupplierInList
                 FrmSupplierOutPaidConsign.CName = txtSCName.Text
                 FrmSupplierOutPaidConsign.SAID = cAID
 
+                UC_P2.CustName = txtSCName.Text
+                UC_P2.CustID = cAID
+                UC_P2.ConsigID = DGV_AllList.CurrentRow.Cells(6).Value
                 Me.Close()
             End If
         Catch ex As Exception
@@ -100,6 +103,10 @@ Public Class FrmSupplierInList
 
                         FrmSupplierOutPaidConsign.CName = txtSCName.Text
                         FrmSupplierOutPaidConsign.SAID = cAID
+
+                        UC_P2.CustName = txtSCName.Text
+                        UC_P2.CustID = cAID
+                        UC_P2.ConsigID = DGV_AllList.CurrentRow.Cells(6).Value
                         Me.Close()
                     End If
                 Catch ex As Exception
@@ -132,6 +139,10 @@ Public Class FrmSupplierInList
 
                 FrmSupplierOutPaidConsign.CName = txtSCName.Text
                 FrmSupplierOutPaidConsign.SAID = cAID(0)
+
+                UC_P2.CustName = txtSCName.Text
+                UC_P2.CustID = cAID(0)
+                UC_P2.ConsigID = cAID(1)
                 Me.Close()
         End Select
     End Sub
