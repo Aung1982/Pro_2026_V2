@@ -814,7 +814,7 @@ Public Class UCPosReport
                 cboSearch.DisplayMember = "name"
             Case "FOC",
                    "Discount များ",
-             "Taxes များ", "ဘောက်ချာနံပါတ်"
+             "Taxes များ", "ဘောင်ချာနံပါတ်"
                 cboSearch.DataSource = Nothing
                 SaleRptType_Vr()
             Case "အရောင်းဝန်ထမ်း နှိုင်းယှဉ်ချက်"
@@ -922,7 +922,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("အမျိုးအစား")
         'cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
-        cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
+        cboDoType.Items.Add("ဘောင်ချာနံပါတ်")
         cboDoType.Items.Add("Cash Account အလိုက်")
         cboDoType.Items.Add("Customer Name")
         cboDoType.Items.Add("အရောင်းဝန်ထမ်း တစ်ဦးချင်း")
@@ -1057,9 +1057,7 @@ Public Class UCPosReport
             jsonObject("txtSDate") = dt1
             jsonObject("txtEDate") = dt2
             jsonObject("cboSubCatg") = cboSubCatg.Text
-            '               If cboSubCatg.Text <> "" Then
-            'p_ = "@SubCatg"
-            'End If
+
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportPurchase_2", jsonToSend)
@@ -1148,7 +1146,6 @@ Public Class UCPosReport
         End Try
 
     End Sub
-
     Private Sub SaleRpt()
         Dim Sdt As String = ""
         Dim Edt As String = ""
@@ -1223,7 +1220,7 @@ Public Class UCPosReport
             '    p_ = "@SubCatg"
             Case "Brand"
                 p_ = "@BrdnName"
-            Case "ဘောက်ချာနံပါတ်"
+            Case "ဘောင်ချာနံပါတ်"
                 p_ = "@VNo"
             Case "Cash Account အလိုက်"
                 p_ = "@Counter"
@@ -1999,7 +1996,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("အမျိုးအစား")
         'cboDoType.Items.Add("အမျိုးအစားခွဲ")
         cboDoType.Items.Add("Brand")
-        cboDoType.Items.Add("ဘောက်ချာနံပါတ်")
+        cboDoType.Items.Add("ဘောင်ချာနံပါတ်")
         cboDoType.Items.Add("Cash Account အလိုက်")
         cboDoType.Items.Add("Supplier Name")
         cboDoType.Items.Add("လက်ငင်းအဝယ်")

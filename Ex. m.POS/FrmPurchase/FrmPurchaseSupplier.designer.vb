@@ -299,7 +299,7 @@ Partial Class FrmPurchaseSupplier
         Me.chkPrvAmt.Name = "chkPrvAmt"
         Me.chkPrvAmt.Size = New System.Drawing.Size(266, 56)
         Me.chkPrvAmt.TabIndex = 3406
-        Me.chkPrvAmt.Text = "ဘောက်ချာတွင် ယခင်ကျန်ငွေကို သင့်ငွေ" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "တွင်ပေါင်းထည့်မည်"
+        Me.chkPrvAmt.Text = "ဘောင်ချာတွင် ယခင်ကျန်ငွေကို သင့်ငွေ" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "တွင်ပေါင်းထည့်မည်"
         Me.chkPrvAmt.UseVisualStyleBackColor = True
         Me.chkPrvAmt.Visible = False
         '

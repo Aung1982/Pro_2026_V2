@@ -117,7 +117,7 @@ Partial Class FrmPurchaseDiscount
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(467, 26)
         Me.Label5.TabIndex = 3267
-        Me.Label5.Text = "ဘောက်ချာတစ်ဆောင်လုံး၏ စုစုပေါင်းကျသင့်ငွေအပေါ်တွင် သက်ရောက်ပါမည်"
+        Me.Label5.Text = "ဘောင်ချာတစ်ဆောင်လုံး၏ စုစုပေါင်းကျသင့်ငွေအပေါ်တွင် သက်ရောက်ပါမည်"
         Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'Label6

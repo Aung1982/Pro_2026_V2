@@ -636,6 +636,12 @@
     <Compile Include="frmReport\UCPosReport.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="frmReport\UCPosRpt.Designer.vb">
+      <DependentUpon>UCPosRpt.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\UCPosRpt.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="frmReport\UCReportAccount.Designer.vb">
       <DependentUpon>UCReportAccount.vb</DependentUpon>
     </Compile>
@@ -1606,6 +1612,9 @@
     <EmbeddedResource Include="frmReport\UCPosReport.resx">
       <DependentUpon>UCPosReport.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\UCPosRpt.resx">
+      <DependentUpon>UCPosRpt.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmReport\UCReportAccount.resx">
       <DependentUpon>UCReportAccount.vb</DependentUpon>
     </EmbeddedResource>
@@ -2175,6 +2184,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\b_view_in_dgv_white.png" />
+    <None Include="Resources\SaleInOption.png" />
     <None Include="Resources\printer_pro.png" />
     <None Include="Resources\login_pro_img.png" />
     <None Include="Resources\login_pro1.png" />

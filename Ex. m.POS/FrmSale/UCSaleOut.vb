@@ -7,6 +7,7 @@ Public Class UCSaleOut
     Dim UC_SaleDraft As UCDraft = New UCDraft
     Dim UC_Reprint As UC_SVr = New UC_SVr
     Private _toolTip As New ToolTip()
+    Public Shared isFocSale As Boolean
     'Public Shared Sl_Type As String
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
@@ -38,21 +39,19 @@ Public Class UCSaleOut
         lblVr.ForeColor = Color.Black
     End Sub
     Public Sub LoadIni()
-        'If Std_Currency = "" Then
-        '    lblExRate.Visible = False
-        '    PicExLogo.Visible = False
-        'Else
-        '    lblExRate.Visible = True
-        '    PicExLogo.Visible = True
-        '    lblExRate.Text = CStr(Currency_Rate) & " Ks"
-        '    Dim Path_ As String = Application.StartupPath & "\xData\xCurrency\" & Std_Currency & ".png"
-        '    If File.Exists(Path_) Then
-        '        PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
-        '    End If
-        'End If
         pnlSale.BackColor = Sl_Clr
         lblSale.ForeColor = Color.White
 
+        chkSaleFoc.Checked = False
+        isFocSale = chkSaleFoc.Checked
+        If is_SaleFocUsed Then
+            chkSaleFoc.Visible = True
+        Else
+            chkSaleFoc.Visible = False
+        End If
+    End Sub
+    Private Sub chkSaleFoc_CheckedChanged(sender As Object, e As EventArgs) Handles chkSaleFoc.CheckedChanged
+        isFocSale = chkSaleFoc.Checked
     End Sub
     Private Sub btnsale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         If Intr_Condi = True Then

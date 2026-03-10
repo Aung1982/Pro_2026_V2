@@ -300,7 +300,7 @@ Partial Class UCCashBook
         '
         Me.ToolStripMenuItem30.Name = "ToolStripMenuItem30"
         Me.ToolStripMenuItem30.Size = New System.Drawing.Size(258, 30)
-        Me.ToolStripMenuItem30.Text = "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
+        Me.ToolStripMenuItem30.Text = "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
         '
         'ToolStripMenuItem4
         '
@@ -562,7 +562,7 @@ Partial Class UCCashBook
         Me.PaidCreditByVou.ForeColor = System.Drawing.Color.Black
         Me.PaidCreditByVou.Name = "PaidCreditByVou"
         Me.PaidCreditByVou.Size = New System.Drawing.Size(258, 35)
-        Me.PaidCreditByVou.Text = "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
+        Me.PaidCreditByVou.Text = "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
         '
         'CODMenuItem1
         '

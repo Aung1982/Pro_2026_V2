@@ -22,18 +22,18 @@ Partial Class UCSale
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle24 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.cboSlaeType = New System.Windows.Forms.ComboBox()
         Me.txtPrice = New System.Windows.Forms.TextBox()
         Me.txtBarCode = New System.Windows.Forms.TextBox()
@@ -62,7 +62,6 @@ Partial Class UCSale
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtItDiscount = New System.Windows.Forms.TextBox()
-        Me.lblUShow = New System.Windows.Forms.Label()
         Me.txtQty = New System.Windows.Forms.TextBox()
         Me.lblUnit2 = New System.Windows.Forms.TextBox()
         Me.lblUnit4 = New System.Windows.Forms.TextBox()
@@ -80,23 +79,22 @@ Partial Class UCSale
         Me.lblTotalQty = New System.Windows.Forms.Label()
         Me.lblCustomerName = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.lblActSave = New System.Windows.Forms.Label()
+        Me.btnActSave = New System.Windows.Forms.PictureBox()
         Me.BtnServiceList = New System.Windows.Forms.PictureBox()
-        Me.btnEdit = New System.Windows.Forms.PictureBox()
-        Me.cboSuPrice = New System.Windows.Forms.ComboBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label10 = New System.Windows.Forms.Label()
-        Me.btnDelete = New System.Windows.Forms.PictureBox()
+        Me.lbl4Unit = New System.Windows.Forms.Label()
         Me.lblGTotal = New System.Windows.Forms.Label()
+        Me.lbl3Unit = New System.Windows.Forms.Label()
         Me.lblPrice = New System.Windows.Forms.Label()
+        Me.lbl2Unit = New System.Windows.Forms.Label()
         Me.lblItDiscount = New System.Windows.Forms.Label()
+        Me.lbl1Unit = New System.Windows.Forms.Label()
         Me.lblSlaeType = New System.Windows.Forms.Label()
         Me.lblExpOrImei = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.lbl1Unit = New System.Windows.Forms.Label()
-        Me.lbl2Unit = New System.Windows.Forms.Label()
-        Me.lbl3Unit = New System.Windows.Forms.Label()
-        Me.lbl4Unit = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.BtnNew = New System.Windows.Forms.PictureBox()
@@ -108,17 +106,18 @@ Partial Class UCSale
         Me.Panel5 = New System.Windows.Forms.Panel()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.Label11 = New System.Windows.Forms.Label()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
+        CType(Me.btnActSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.BtnServiceList, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnEdit, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnDelete, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
         CType(Me.BtnNew, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -142,7 +141,7 @@ Partial Class UCSale
         Me.txtPrice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPrice.ForeColor = System.Drawing.Color.Black
-        Me.txtPrice.Location = New System.Drawing.Point(149, 319)
+        Me.txtPrice.Location = New System.Drawing.Point(149, 314)
         Me.txtPrice.Name = "txtPrice"
         Me.txtPrice.Size = New System.Drawing.Size(175, 33)
         Me.txtPrice.TabIndex = 9
@@ -162,12 +161,12 @@ Partial Class UCSale
         'txtTotal
         '
         Me.txtTotal.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtTotal.Font = New System.Drawing.Font("Pyidaungsu", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtTotal.ForeColor = System.Drawing.Color.Black
         Me.txtTotal.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.txtTotal.Location = New System.Drawing.Point(676, 35)
+        Me.txtTotal.Location = New System.Drawing.Point(624, 11)
         Me.txtTotal.Name = "txtTotal"
-        Me.txtTotal.Size = New System.Drawing.Size(164, 33)
+        Me.txtTotal.Size = New System.Drawing.Size(216, 57)
         Me.txtTotal.TabIndex = 3193
         Me.txtTotal.Text = "0"
         Me.txtTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -176,47 +175,47 @@ Partial Class UCSale
         '
         Me.SaleDgv.AllowUserToAddRows = False
         Me.SaleDgv.AllowUserToDeleteRows = False
-        DataGridViewCellStyle1.BackColor = System.Drawing.Color.WhiteSmoke
-        Me.SaleDgv.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
+        DataGridViewCellStyle13.BackColor = System.Drawing.Color.White
+        Me.SaleDgv.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle13
         Me.SaleDgv.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.SaleDgv.BackgroundColor = System.Drawing.Color.White
         Me.SaleDgv.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.SaleDgv.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        DataGridViewCellStyle2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
+        DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        DataGridViewCellStyle14.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle14.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        DataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
+        DataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle14
         Me.SaleDgv.ColumnHeadersHeight = 50
         Me.SaleDgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.SaleDgv.ColumnHeadersVisible = False
         Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ID, Me.Column5, Me.EmployeeID, Me.DgvQty, Me.Column10, Me.Column6, Me.Column2, Me.Column4, Me.Column1, Me.Column3, Me.Column8, Me.Column12, Me.Column13, Me.Column14})
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
-        DataGridViewCellStyle7.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        DataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
-        DataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.SaleDgv.DefaultCellStyle = DataGridViewCellStyle7
+        DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle19.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle19.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle19.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        DataGridViewCellStyle19.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        DataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.SaleDgv.DefaultCellStyle = DataGridViewCellStyle19
         Me.SaleDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.SaleDgv.EnableHeadersVisualStyles = False
         Me.SaleDgv.GridColor = System.Drawing.Color.White
         Me.SaleDgv.Location = New System.Drawing.Point(3, 65)
         Me.SaleDgv.Name = "SaleDgv"
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle8.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.SaleDgv.RowHeadersDefaultCellStyle = DataGridViewCellStyle8
+        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle20.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
+        DataGridViewCellStyle20.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle20.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.SaleDgv.RowHeadersDefaultCellStyle = DataGridViewCellStyle20
         Me.SaleDgv.RowHeadersVisible = False
         Me.SaleDgv.RowHeadersWidth = 51
         Me.SaleDgv.RowTemplate.Height = 28
@@ -226,8 +225,8 @@ Partial Class UCSale
         '
         'ID
         '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        Me.ID.DefaultCellStyle = DataGridViewCellStyle3
+        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        Me.ID.DefaultCellStyle = DataGridViewCellStyle15
         Me.ID.HeaderText = "စဉ်"
         Me.ID.MinimumWidth = 6
         Me.ID.Name = "ID"
@@ -268,8 +267,8 @@ Partial Class UCSale
         '
         'Column2
         '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle4
+        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle16
         Me.Column2.HeaderText = "ဈေးနှုန်း"
         Me.Column2.MinimumWidth = 6
         Me.Column2.Name = "Column2"
@@ -277,8 +276,8 @@ Partial Class UCSale
         '
         'Column4
         '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column4.DefaultCellStyle = DataGridViewCellStyle5
+        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column4.DefaultCellStyle = DataGridViewCellStyle17
         Me.Column4.HeaderText = "လျော့ငွေ"
         Me.Column4.MinimumWidth = 6
         Me.Column4.Name = "Column4"
@@ -287,8 +286,8 @@ Partial Class UCSale
         '
         'Column1
         '
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column1.DefaultCellStyle = DataGridViewCellStyle6
+        DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column1.DefaultCellStyle = DataGridViewCellStyle18
         Me.Column1.HeaderText = "ကျသင့်ငွေ"
         Me.Column1.MinimumWidth = 6
         Me.Column1.Name = "Column1"
@@ -332,7 +331,7 @@ Partial Class UCSale
         Me.Panel3.Controls.Add(Me.DataGridView2)
         Me.Panel3.Location = New System.Drawing.Point(56, 60)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(324, 405)
+        Me.Panel3.Size = New System.Drawing.Size(324, 91)
         Me.Panel3.TabIndex = 3234
         '
         'DataGridView2
@@ -342,26 +341,26 @@ Partial Class UCSale
         Me.DataGridView2.BackgroundColor = System.Drawing.Color.White
         Me.DataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.DataGridView2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle9.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle9.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView2.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle9
+        DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle21.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle21.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle21.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle21.SelectionBackColor = System.Drawing.Color.White
+        DataGridViewCellStyle21.SelectionForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView2.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle21
         Me.DataGridView2.ColumnHeadersHeight = 45
         Me.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         Me.DataGridView2.ColumnHeadersVisible = False
         Me.DataGridView2.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8, Me.DataGridViewTextBoxColumn9, Me.Column7, Me.Column9, Me.DataGridViewTextBoxColumn10})
-        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle12.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
-        DataGridViewCellStyle12.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        DataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(179, Byte), Integer), CType(CType(212, Byte), Integer), CType(CType(255, Byte), Integer))
-        DataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.Blue
-        DataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.DataGridView2.DefaultCellStyle = DataGridViewCellStyle12
+        DataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle24.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle24.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
+        DataGridViewCellStyle24.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        DataGridViewCellStyle24.SelectionBackColor = System.Drawing.Color.White
+        DataGridViewCellStyle24.SelectionForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DataGridView2.DefaultCellStyle = DataGridViewCellStyle24
         Me.DataGridView2.Dock = System.Windows.Forms.DockStyle.Fill
         Me.DataGridView2.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DataGridView2.EnableHeadersVisualStyles = False
@@ -371,7 +370,7 @@ Partial Class UCSale
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(324, 405)
+        Me.DataGridView2.Size = New System.Drawing.Size(324, 91)
         Me.DataGridView2.TabIndex = 4
         '
         'DataGridViewTextBoxColumn7
@@ -400,8 +399,8 @@ Partial Class UCSale
         '
         'Column7
         '
-        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column7.DefaultCellStyle = DataGridViewCellStyle10
+        DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column7.DefaultCellStyle = DataGridViewCellStyle22
         Me.Column7.HeaderText = "Qty"
         Me.Column7.MinimumWidth = 6
         Me.Column7.Name = "Column7"
@@ -410,8 +409,8 @@ Partial Class UCSale
         '
         'Column9
         '
-        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        Me.Column9.DefaultCellStyle = DataGridViewCellStyle11
+        DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        Me.Column9.DefaultCellStyle = DataGridViewCellStyle23
         Me.Column9.HeaderText = "Unit"
         Me.Column9.MinimumWidth = 6
         Me.Column9.Name = "Column9"
@@ -438,24 +437,11 @@ Partial Class UCSale
         Me.txtItDiscount.TabIndex = 10
         Me.txtItDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
-        'lblUShow
-        '
-        Me.lblUShow.AutoSize = True
-        Me.lblUShow.Font = New System.Drawing.Font("Pyidaungsu", 9.75!)
-        Me.lblUShow.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblUShow.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lblUShow.Location = New System.Drawing.Point(1042, 0)
-        Me.lblUShow.Name = "lblUShow"
-        Me.lblUShow.Size = New System.Drawing.Size(13, 22)
-        Me.lblUShow.TabIndex = 3413
-        Me.lblUShow.Text = "."
-        Me.lblUShow.Visible = False
-        '
         'txtQty
         '
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtQty.Location = New System.Drawing.Point(149, 108)
+        Me.txtQty.Location = New System.Drawing.Point(149, 109)
         Me.txtQty.Name = "txtQty"
         Me.txtQty.Size = New System.Drawing.Size(30, 33)
         Me.txtQty.TabIndex = 3
@@ -465,7 +451,7 @@ Partial Class UCSale
         '
         Me.lblUnit2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.lblUnit2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblUnit2.Location = New System.Drawing.Point(234, 108)
+        Me.lblUnit2.Location = New System.Drawing.Point(234, 109)
         Me.lblUnit2.Name = "lblUnit2"
         Me.lblUnit2.Size = New System.Drawing.Size(30, 33)
         Me.lblUnit2.TabIndex = 4
@@ -475,7 +461,7 @@ Partial Class UCSale
         '
         Me.lblUnit4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.lblUnit4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblUnit4.Location = New System.Drawing.Point(396, 108)
+        Me.lblUnit4.Location = New System.Drawing.Point(396, 109)
         Me.lblUnit4.Name = "lblUnit4"
         Me.lblUnit4.Size = New System.Drawing.Size(30, 33)
         Me.lblUnit4.TabIndex = 6
@@ -485,7 +471,7 @@ Partial Class UCSale
         '
         Me.lblUnit3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.lblUnit3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblUnit3.Location = New System.Drawing.Point(306, 108)
+        Me.lblUnit3.Location = New System.Drawing.Point(306, 109)
         Me.lblUnit3.Name = "lblUnit3"
         Me.lblUnit3.Size = New System.Drawing.Size(30, 33)
         Me.lblUnit3.TabIndex = 5
@@ -494,7 +480,7 @@ Partial Class UCSale
         'txtExpDate
         '
         Me.txtExpDate.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.txtExpDate.Location = New System.Drawing.Point(1007, 1)
+        Me.txtExpDate.Location = New System.Drawing.Point(982, -5)
         Me.txtExpDate.Name = "txtExpDate"
         Me.txtExpDate.Size = New System.Drawing.Size(20, 40)
         Me.txtExpDate.TabIndex = 3423
@@ -504,7 +490,7 @@ Partial Class UCSale
         'txtBcodeEnt
         '
         Me.txtBcodeEnt.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.txtBcodeEnt.Location = New System.Drawing.Point(1049, -4)
+        Me.txtBcodeEnt.Location = New System.Drawing.Point(1024, -10)
         Me.txtBcodeEnt.Name = "txtBcodeEnt"
         Me.txtBcodeEnt.Size = New System.Drawing.Size(28, 40)
         Me.txtBcodeEnt.TabIndex = 3424
@@ -513,7 +499,7 @@ Partial Class UCSale
         'txtExpQty
         '
         Me.txtExpQty.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
-        Me.txtExpQty.Location = New System.Drawing.Point(1080, 0)
+        Me.txtExpQty.Location = New System.Drawing.Point(1055, -6)
         Me.txtExpQty.Name = "txtExpQty"
         Me.txtExpQty.Size = New System.Drawing.Size(20, 40)
         Me.txtExpQty.TabIndex = 3425
@@ -525,7 +511,7 @@ Partial Class UCSale
         Me.txtoPrice.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtoPrice.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
         Me.txtoPrice.ForeColor = System.Drawing.Color.Black
-        Me.txtoPrice.Location = New System.Drawing.Point(1033, -4)
+        Me.txtoPrice.Location = New System.Drawing.Point(1008, 0)
         Me.txtoPrice.Name = "txtoPrice"
         Me.txtoPrice.Size = New System.Drawing.Size(10, 40)
         Me.txtoPrice.TabIndex = 3426
@@ -536,7 +522,7 @@ Partial Class UCSale
         '
         Me.txtU2QtyChk.Font = New System.Drawing.Font("Pyidaungsu", 14.25!, System.Drawing.FontStyle.Bold)
         Me.txtU2QtyChk.ForeColor = System.Drawing.Color.Red
-        Me.txtU2QtyChk.Location = New System.Drawing.Point(973, 3)
+        Me.txtU2QtyChk.Location = New System.Drawing.Point(948, -3)
         Me.txtU2QtyChk.Name = "txtU2QtyChk"
         Me.txtU2QtyChk.Size = New System.Drawing.Size(28, 40)
         Me.txtU2QtyChk.TabIndex = 3428
@@ -608,6 +594,7 @@ Partial Class UCSale
         Me.Label1.Size = New System.Drawing.Size(35, 27)
         Me.Label1.TabIndex = 3434
         Me.Label1.Text = "Qty"
+        Me.Label1.Visible = False
         '
         'lblTotalQty
         '
@@ -621,6 +608,7 @@ Partial Class UCSale
         Me.lblTotalQty.TabIndex = 3433
         Me.lblTotalQty.Text = "0"
         Me.lblTotalQty.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblTotalQty.Visible = False
         '
         'lblCustomerName
         '
@@ -637,77 +625,70 @@ Partial Class UCSale
         Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.lblActSave)
+        Me.Panel1.Controls.Add(Me.btnActSave)
+        Me.Panel1.Controls.Add(Me.txtItDiscount)
+        Me.Panel1.Controls.Add(Me.txtPrice)
+        Me.Panel1.Controls.Add(Me.cboExpDate)
+        Me.Panel1.Controls.Add(Me.cboSlaeType)
+        Me.Panel1.Controls.Add(Me.txtQty)
+        Me.Panel1.Controls.Add(Me.lblUnit2)
         Me.Panel1.Controls.Add(Me.BtnServiceList)
-        Me.Panel1.Controls.Add(Me.btnEdit)
-        Me.Panel1.Controls.Add(Me.cboSuPrice)
+        Me.Panel1.Controls.Add(Me.lblUnit3)
         Me.Panel1.Controls.Add(Me.Label4)
+        Me.Panel1.Controls.Add(Me.lblUnit4)
         Me.Panel1.Controls.Add(Me.Label10)
-        Me.Panel1.Controls.Add(Me.btnDelete)
+        Me.Panel1.Controls.Add(Me.lbl4Unit)
         Me.Panel1.Controls.Add(Me.lblGTotal)
+        Me.Panel1.Controls.Add(Me.lbl3Unit)
         Me.Panel1.Controls.Add(Me.lblPrice)
+        Me.Panel1.Controls.Add(Me.lbl2Unit)
         Me.Panel1.Controls.Add(Me.lblItDiscount)
+        Me.Panel1.Controls.Add(Me.lbl1Unit)
         Me.Panel1.Controls.Add(Me.lblSlaeType)
         Me.Panel1.Controls.Add(Me.lblExpOrImei)
         Me.Panel1.Controls.Add(Me.Label3)
         Me.Panel1.Controls.Add(Me.Label2)
         Me.Panel1.Controls.Add(Me.txtStName)
         Me.Panel1.Controls.Add(Me.txtGTotal)
-        Me.Panel1.Controls.Add(Me.cboExpDate)
-        Me.Panel1.Controls.Add(Me.cboSlaeType)
-        Me.Panel1.Controls.Add(Me.lblUnit4)
-        Me.Panel1.Controls.Add(Me.txtItDiscount)
-        Me.Panel1.Controls.Add(Me.lblUnit3)
-        Me.Panel1.Controls.Add(Me.txtPrice)
-        Me.Panel1.Controls.Add(Me.lblUnit2)
-        Me.Panel1.Controls.Add(Me.txtQty)
-        Me.Panel1.Controls.Add(Me.lbl1Unit)
-        Me.Panel1.Controls.Add(Me.lbl2Unit)
-        Me.Panel1.Controls.Add(Me.lbl3Unit)
-        Me.Panel1.Controls.Add(Me.lbl4Unit)
         Me.Panel1.Location = New System.Drawing.Point(14, 79)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(503, 586)
         Me.Panel1.TabIndex = 2
         '
+        'lblActSave
+        '
+        Me.lblActSave.AutoSize = True
+        Me.lblActSave.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblActSave.Location = New System.Drawing.Point(415, 541)
+        Me.lblActSave.Name = "lblActSave"
+        Me.lblActSave.Size = New System.Drawing.Size(42, 26)
+        Me.lblActSave.TabIndex = 3505
+        Me.lblActSave.Text = "Save"
+        '
+        'btnActSave
+        '
+        Me.btnActSave.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.btnActSave.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.btnActSave.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnActSave.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnActSave.Location = New System.Drawing.Point(461, 537)
+        Me.btnActSave.Name = "btnActSave"
+        Me.btnActSave.Size = New System.Drawing.Size(30, 30)
+        Me.btnActSave.TabIndex = 3504
+        Me.btnActSave.TabStop = False
+        '
         'BtnServiceList
         '
         Me.BtnServiceList.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnServiceList.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.book_in_dgv_white
+        Me.BtnServiceList.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.b_view_in_dgv_white
         Me.BtnServiceList.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.BtnServiceList.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.BtnServiceList.Location = New System.Drawing.Point(384, 537)
+        Me.BtnServiceList.Location = New System.Drawing.Point(356, 537)
         Me.BtnServiceList.Name = "BtnServiceList"
         Me.BtnServiceList.Size = New System.Drawing.Size(30, 30)
         Me.BtnServiceList.TabIndex = 3503
         Me.BtnServiceList.TabStop = False
-        '
-        'btnEdit
-        '
-        Me.btnEdit.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnEdit.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.book_in_dgv_white
-        Me.btnEdit.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnEdit.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnEdit.Location = New System.Drawing.Point(420, 537)
-        Me.btnEdit.Name = "btnEdit"
-        Me.btnEdit.Size = New System.Drawing.Size(30, 30)
-        Me.btnEdit.TabIndex = 3502
-        Me.btnEdit.TabStop = False
-        '
-        'cboSuPrice
-        '
-        Me.cboSuPrice.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cboSuPrice.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboSuPrice.BackColor = System.Drawing.Color.White
-        Me.cboSuPrice.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSuPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboSuPrice.ForeColor = System.Drawing.Color.Black
-        Me.cboSuPrice.FormattingEnabled = True
-        Me.cboSuPrice.Items.AddRange(New Object() {"Retails (F10)", "Wholesales 1", "Wholesales 2", "Wholesales 3"})
-        Me.cboSuPrice.Location = New System.Drawing.Point(23, 537)
-        Me.cboSuPrice.Name = "cboSuPrice"
-        Me.cboSuPrice.Size = New System.Drawing.Size(85, 34)
-        Me.cboSuPrice.TabIndex = 3501
-        Me.cboSuPrice.Visible = False
         '
         'Label4
         '
@@ -736,17 +717,17 @@ Partial Class UCSale
         Me.Label10.TabIndex = 3495
         Me.Label10.Text = "Discount"
         '
-        'btnDelete
+        'lbl4Unit
         '
-        Me.btnDelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnDelete.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.delete_in_dgv_white
-        Me.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnDelete.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnDelete.Location = New System.Drawing.Point(456, 537)
-        Me.btnDelete.Name = "btnDelete"
-        Me.btnDelete.Size = New System.Drawing.Size(30, 30)
-        Me.btnDelete.TabIndex = 3494
-        Me.btnDelete.TabStop = False
+        Me.lbl4Unit.AutoSize = True
+        Me.lbl4Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbl4Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lbl4Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.lbl4Unit.Location = New System.Drawing.Point(425, 112)
+        Me.lbl4Unit.Name = "lbl4Unit"
+        Me.lbl4Unit.Size = New System.Drawing.Size(35, 26)
+        Me.lbl4Unit.TabIndex = 3500
+        Me.lbl4Unit.Text = "ထွာ"
         '
         'lblGTotal
         '
@@ -758,6 +739,18 @@ Partial Class UCSale
         Me.lblGTotal.TabIndex = 3438
         Me.lblGTotal.Text = "ကျသင့်ငွေ"
         '
+        'lbl3Unit
+        '
+        Me.lbl3Unit.AutoSize = True
+        Me.lbl3Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbl3Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lbl3Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.lbl3Unit.Location = New System.Drawing.Point(333, 112)
+        Me.lbl3Unit.Name = "lbl3Unit"
+        Me.lbl3Unit.Size = New System.Drawing.Size(53, 26)
+        Me.lbl3Unit.TabIndex = 3499
+        Me.lbl3Unit.Text = "တောင်"
+        '
         'lblPrice
         '
         Me.lblPrice.AutoSize = True
@@ -768,15 +761,39 @@ Partial Class UCSale
         Me.lblPrice.TabIndex = 3437
         Me.lblPrice.Text = "ဈေးနှုန်း"
         '
+        'lbl2Unit
+        '
+        Me.lbl2Unit.AutoSize = True
+        Me.lbl2Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbl2Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lbl2Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.lbl2Unit.Location = New System.Drawing.Point(262, 112)
+        Me.lbl2Unit.Name = "lbl2Unit"
+        Me.lbl2Unit.Size = New System.Drawing.Size(30, 26)
+        Me.lbl2Unit.TabIndex = 3498
+        Me.lbl2Unit.Text = "ပေ"
+        '
         'lblItDiscount
         '
         Me.lblItDiscount.AutoSize = True
         Me.lblItDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblItDiscount.Location = New System.Drawing.Point(77, 394)
+        Me.lblItDiscount.Location = New System.Drawing.Point(61, 394)
         Me.lblItDiscount.Name = "lblItDiscount"
-        Me.lblItDiscount.Size = New System.Drawing.Size(64, 26)
+        Me.lblItDiscount.Size = New System.Drawing.Size(80, 26)
         Me.lblItDiscount.TabIndex = 3436
-        Me.lblItDiscount.Text = "လျှော့ငွေ"
+        Me.lblItDiscount.Text = "လျှော့ငွေ %"
+        '
+        'lbl1Unit
+        '
+        Me.lbl1Unit.AutoSize = True
+        Me.lbl1Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbl1Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lbl1Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.lbl1Unit.Location = New System.Drawing.Point(177, 112)
+        Me.lbl1Unit.Name = "lbl1Unit"
+        Me.lbl1Unit.Size = New System.Drawing.Size(44, 26)
+        Me.lbl1Unit.TabIndex = 3497
+        Me.lbl1Unit.Text = "ကိုက်"
         '
         'lblSlaeType
         '
@@ -790,13 +807,13 @@ Partial Class UCSale
         '
         'lblExpOrImei
         '
-        Me.lblExpOrImei.AutoSize = True
         Me.lblExpOrImei.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblExpOrImei.Location = New System.Drawing.Point(50, 183)
+        Me.lblExpOrImei.Location = New System.Drawing.Point(3, 183)
         Me.lblExpOrImei.Name = "lblExpOrImei"
-        Me.lblExpOrImei.Size = New System.Drawing.Size(91, 26)
+        Me.lblExpOrImei.Size = New System.Drawing.Size(138, 26)
         Me.lblExpOrImei.TabIndex = 3434
         Me.lblExpOrImei.Text = "Expired date"
+        Me.lblExpOrImei.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
         'Label3
         '
@@ -817,54 +834,6 @@ Partial Class UCSale
         Me.Label2.Size = New System.Drawing.Size(50, 26)
         Me.Label2.TabIndex = 3431
         Me.Label2.Text = "အမည်"
-        '
-        'lbl1Unit
-        '
-        Me.lbl1Unit.AutoSize = True
-        Me.lbl1Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl1Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lbl1Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lbl1Unit.Location = New System.Drawing.Point(177, 111)
-        Me.lbl1Unit.Name = "lbl1Unit"
-        Me.lbl1Unit.Size = New System.Drawing.Size(44, 26)
-        Me.lbl1Unit.TabIndex = 3497
-        Me.lbl1Unit.Text = "ကိုက်"
-        '
-        'lbl2Unit
-        '
-        Me.lbl2Unit.AutoSize = True
-        Me.lbl2Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl2Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lbl2Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lbl2Unit.Location = New System.Drawing.Point(262, 111)
-        Me.lbl2Unit.Name = "lbl2Unit"
-        Me.lbl2Unit.Size = New System.Drawing.Size(30, 26)
-        Me.lbl2Unit.TabIndex = 3498
-        Me.lbl2Unit.Text = "ပေ"
-        '
-        'lbl3Unit
-        '
-        Me.lbl3Unit.AutoSize = True
-        Me.lbl3Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl3Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lbl3Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lbl3Unit.Location = New System.Drawing.Point(333, 111)
-        Me.lbl3Unit.Name = "lbl3Unit"
-        Me.lbl3Unit.Size = New System.Drawing.Size(53, 26)
-        Me.lbl3Unit.TabIndex = 3499
-        Me.lbl3Unit.Text = "တောင်"
-        '
-        'lbl4Unit
-        '
-        Me.lbl4Unit.AutoSize = True
-        Me.lbl4Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl4Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lbl4Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.lbl4Unit.Location = New System.Drawing.Point(425, 111)
-        Me.lbl4Unit.Name = "lbl4Unit"
-        Me.lbl4Unit.Size = New System.Drawing.Size(35, 26)
-        Me.lbl4Unit.TabIndex = 3500
-        Me.lbl4Unit.Text = "ထွာ"
         '
         'Label9
         '
@@ -993,6 +962,18 @@ Partial Class UCSale
         Me.Label11.TabIndex = 3497
         Me.Label11.Text = "ks"
         '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.SaleInOption
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(1072, 41)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox2.TabIndex = 3496
+        Me.PictureBox2.TabStop = False
+        '
         'PictureBox1
         '
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.pro_barcode
@@ -1008,6 +989,7 @@ Partial Class UCSale
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Label11)
         Me.Controls.Add(Me.Panel2)
@@ -1022,7 +1004,6 @@ Partial Class UCSale
         Me.Controls.Add(Me.txtExpQty)
         Me.Controls.Add(Me.txtBcodeEnt)
         Me.Controls.Add(Me.txtExpDate)
-        Me.Controls.Add(Me.lblUShow)
         Me.Controls.Add(Me.txtTotal)
         Me.Controls.Add(Me.Label9)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!)
@@ -1035,13 +1016,13 @@ Partial Class UCSale
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        CType(Me.btnActSave, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BtnServiceList, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnEdit, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnDelete, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
         CType(Me.BtnNew, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -1056,7 +1037,6 @@ Partial Class UCSale
     Friend WithEvents Panel3 As Panel
     Friend WithEvents DataGridView2 As DataGridView
     Friend WithEvents txtItDiscount As TextBox
-    Friend WithEvents lblUShow As Label
     Friend WithEvents txtQty As TextBox
     Friend WithEvents lblUnit2 As TextBox
     Friend WithEvents lblUnit4 As TextBox
@@ -1092,14 +1072,12 @@ Partial Class UCSale
     Friend WithEvents btnOption As PictureBox
     Friend WithEvents lblSalerName As Label
     Friend WithEvents Label11 As Label
-    Friend WithEvents btnDelete As PictureBox
     Friend WithEvents Label4 As Label
     Friend WithEvents Label10 As Label
     Friend WithEvents lbl4Unit As Label
     Friend WithEvents lbl1Unit As Label
     Friend WithEvents lbl3Unit As Label
     Friend WithEvents lbl2Unit As Label
-    Friend WithEvents cboSuPrice As ComboBox
     Friend WithEvents BtnNew As PictureBox
     Friend WithEvents ID As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
@@ -1115,7 +1093,6 @@ Partial Class UCSale
     Friend WithEvents Column12 As DataGridViewTextBoxColumn
     Friend WithEvents Column13 As DataGridViewTextBoxColumn
     Friend WithEvents Column14 As DataGridViewTextBoxColumn
-    Friend WithEvents btnEdit As PictureBox
     Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
@@ -1123,4 +1100,7 @@ Partial Class UCSale
     Friend WithEvents Column9 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn10 As DataGridViewTextBoxColumn
     Friend WithEvents BtnServiceList As PictureBox
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents lblActSave As Label
+    Friend WithEvents btnActSave As PictureBox
 End Class

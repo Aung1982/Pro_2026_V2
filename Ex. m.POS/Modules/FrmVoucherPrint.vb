@@ -139,7 +139,7 @@ Public Class FrmVoucherPrint
         y += 15
         g.DrawString("အမည် : U Aung Aung", Ft10, Brushes.Black, leftX, y)
         g.DrawString("Ph. 09966668888", Ft10, Brushes.Black, leftX + 220, y)
-        g.DrawString("ဘောက်ချာနံပါတ် : No.1", Ft10, Brushes.Black, leftX + 500, y)
+        g.DrawString("ဘောင်ချာနံပါတ် : No.1", Ft10, Brushes.Black, leftX + 500, y)
         y += 25
         g.DrawString("လိပ်စာ : Pyin Oo Lwin", Ft10, Brushes.Black, leftX, y)
         g.DrawString("ရက်စွဲ : " & Now.ToString("yyyy-MM-dd HH:mm:ss"), Ft10, Brushes.Black, leftX + 400, y)

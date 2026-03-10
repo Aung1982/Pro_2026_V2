@@ -148,6 +148,9 @@
   <data name="empty_in_dgv" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\empty_in_dgv.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="SaleInOption" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\SaleInOption.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="add_customer" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\bin\Debug\xData\xAppImg\add_customer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -166,8 +169,8 @@
   <data name="purchase_down_33" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\purchase_down_33.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="log0_pos" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\log0_pos.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="des_setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\des_setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="db_purchase" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\db_purchase.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -289,9 +292,6 @@
   <data name="radio_yes" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\radio_yes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="des_setting" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\des_setting.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="des_cashbook" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\des_cashbook.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -397,6 +397,12 @@
   <data name="login_pro_img" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\login_pro_img.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="printer_pro" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\printer_pro.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="log0_pos" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\log0_pos.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="sale_printer" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\sale_printer.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -424,7 +430,7 @@
   <data name="+ -" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\+ -.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="printer_pro" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\printer_pro.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="b_view_in_dgv_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\b_view_in_dgv_white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

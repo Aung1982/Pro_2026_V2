@@ -103,7 +103,7 @@ Public Class FrmDeshboard
         UCFormPanel(UC_SaleOut, Panel_Out)
 
         Option_Select = "Sale"
-        btnOption.Visible = True
+        btnOption.Visible = False
 
         UC_SaleOut.LoadIni()
         UC_Sale.LoadSaleSetting()
@@ -430,17 +430,6 @@ Public Class FrmDeshboard
             Exit Sub
         End If
 
-        'Dim ChkInt As String = ChkLoginUserStd()
-        'If ChkInt <> "" Then
-        '    If ChkInt = "Internet connection မရပါ။" Then
-        '        MsgBox(ChkInt)
-        '        Exit Sub
-        '    Else
-        '        MsgBox(ChkInt)
-        '        End
-        '    End If
-        'End If
-
         If LoginStore = "" Then
             MessageBox.Show("အသုံးပြုရန်အတွက် (ဆိုင်) တွင်အချက်အလက်များဖြည့်သွင်းပြီး Save ကိုနိပ်ပါ", "Must do", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
@@ -511,6 +500,7 @@ Public Class FrmDeshboard
         UC_Shop.loadIni()
         UC_ShopOut.Ini()
     End Sub
+
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) 'Handles Timer1.Tick
         If IsConnectedToInternet() = True Then
@@ -720,8 +710,8 @@ Public Class FrmDeshboard
 
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
         Select Case Option_Select
-            Case "Sale"
-                FrmSsOption.ShowDialog()
+            'Case "Sale"
+            '    FrmSsOption.ShowDialog()
             Case "Report"
                 FrmRptOption.ShowDialog()
             Case "Purchase"

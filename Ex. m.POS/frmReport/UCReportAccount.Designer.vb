@@ -60,6 +60,12 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DgvBS = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button6 = New System.Windows.Forms.Button()
         Me.Button7 = New System.Windows.Forms.Button()
@@ -71,62 +77,56 @@ Partial Class UCReportAccount
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.pnlTri = New System.Windows.Forms.Panel()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.lblTriOutTotal = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.lblTriInTotal = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.lblTriClosing = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.lblTriOpening = New System.Windows.Forms.Label()
+        Me.pnlTotal_Tri = New System.Windows.Forms.Panel()
         Me.Label7 = New System.Windows.Forms.Label()
+        Me.Label13 = New System.Windows.Forms.Label()
+        Me.lblTriOpening = New System.Windows.Forms.Label()
+        Me.lblTriOutTotal = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.Label15 = New System.Windows.Forms.Label()
+        Me.Label12 = New System.Windows.Forms.Label()
+        Me.Label16 = New System.Windows.Forms.Label()
+        Me.lblTriClosing = New System.Windows.Forms.Label()
+        Me.lblTriInTotal = New System.Windows.Forms.Label()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.Label18 = New System.Windows.Forms.Label()
         Me.pnlPL = New System.Windows.Forms.Panel()
+        Me.pnlTotal_PL = New System.Windows.Forms.Panel()
         Me.Label26 = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label23 = New System.Windows.Forms.Label()
         Me.lblPLGp = New System.Windows.Forms.Label()
+        Me.lblPLCOGS = New System.Windows.Forms.Label()
         Me.Label27 = New System.Windows.Forms.Label()
+        Me.Label24 = New System.Windows.Forms.Label()
         Me.Label17 = New System.Windows.Forms.Label()
+        Me.lblPLExpenses = New System.Windows.Forms.Label()
         Me.Label20 = New System.Windows.Forms.Label()
+        Me.Label29 = New System.Windows.Forms.Label()
         Me.lblPLNetProfit = New System.Windows.Forms.Label()
+        Me.Label21 = New System.Windows.Forms.Label()
         Me.Label14 = New System.Windows.Forms.Label()
         Me.lblPLTotalSale = New System.Windows.Forms.Label()
-        Me.Label21 = New System.Windows.Forms.Label()
-        Me.Label29 = New System.Windows.Forms.Label()
-        Me.lblPLExpenses = New System.Windows.Forms.Label()
-        Me.Label24 = New System.Windows.Forms.Label()
-        Me.lblPLCOGS = New System.Windows.Forms.Label()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
         Me.pnlBalanceSheet = New System.Windows.Forms.Panel()
+        Me.pnlTotalBS = New System.Windows.Forms.Panel()
         Me.Label22 = New System.Windows.Forms.Label()
+        Me.Label19 = New System.Windows.Forms.Label()
         Me.lblBS_YaYanShi = New System.Windows.Forms.Label()
+        Me.lblBS_PrvProfit = New System.Windows.Forms.Label()
         Me.Label28 = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.Label30 = New System.Windows.Forms.Label()
+        Me.Label41 = New System.Windows.Forms.Label()
         Me.Label31 = New System.Windows.Forms.Label()
+        Me.Label40 = New System.Windows.Forms.Label()
         Me.lblBS_Fix = New System.Windows.Forms.Label()
+        Me.lblBS_Item = New System.Windows.Forms.Label()
         Me.Label33 = New System.Windows.Forms.Label()
+        Me.Label38 = New System.Windows.Forms.Label()
         Me.lblBS_Cash = New System.Windows.Forms.Label()
+        Me.lblBS_PaYanShi = New System.Windows.Forms.Label()
         Me.Label35 = New System.Windows.Forms.Label()
         Me.Label36 = New System.Windows.Forms.Label()
-        Me.lblBS_PaYanShi = New System.Windows.Forms.Label()
-        Me.Label38 = New System.Windows.Forms.Label()
-        Me.lblBS_Item = New System.Windows.Forms.Label()
-        Me.Label40 = New System.Windows.Forms.Label()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.lblBS_PrvProfit = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn11 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.pnlTotalBS = New System.Windows.Forms.Panel()
-        Me.pnlTotal_PL = New System.Windows.Forms.Panel()
-        Me.pnlTotal_Tri = New System.Windows.Forms.Panel()
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTriPs.SuspendLayout()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -135,11 +135,11 @@ Partial Class UCReportAccount
         Me.PnlBS.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTri.SuspendLayout()
+        Me.pnlTotal_Tri.SuspendLayout()
         Me.pnlPL.SuspendLayout()
+        Me.pnlTotal_PL.SuspendLayout()
         Me.pnlBalanceSheet.SuspendLayout()
         Me.pnlTotalBS.SuspendLayout()
-        Me.pnlTotal_PL.SuspendLayout()
-        Me.pnlTotal_Tri.SuspendLayout()
         Me.SuspendLayout()
         '
         'btnTrial
@@ -152,7 +152,7 @@ Partial Class UCReportAccount
         Me.btnTrial.Location = New System.Drawing.Point(4, 65)
         Me.btnTrial.Name = "btnTrial"
         Me.btnTrial.Size = New System.Drawing.Size(138, 33)
-        Me.btnTrial.TabIndex = 0
+        Me.btnTrial.TabIndex = 10
         Me.btnTrial.Text = "Trial Balance"
         Me.btnTrial.UseVisualStyleBackColor = False
         '
@@ -499,6 +499,48 @@ Partial Class UCReportAccount
         Me.DgvBS.Size = New System.Drawing.Size(821, 499)
         Me.DgvBS.TabIndex = 3539
         '
+        'DataGridViewTextBoxColumn9
+        '
+        Me.DataGridViewTextBoxColumn9.HeaderText = "Assets"
+        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
+        Me.DataGridViewTextBoxColumn9.Width = 245
+        '
+        'DataGridViewTextBoxColumn11
+        '
+        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle11
+        Me.DataGridViewTextBoxColumn11.HeaderText = ""
+        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
+        Me.DataGridViewTextBoxColumn11.Width = 155
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Owner Equity - Liabilities"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 245
+        '
+        'Column4
+        '
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column4.DefaultCellStyle = DataGridViewCellStyle12
+        Me.Column4.HeaderText = ""
+        Me.Column4.Name = "Column4"
+        Me.Column4.Width = 155
+        '
+        'DataGridViewTextBoxColumn12
+        '
+        Me.DataGridViewTextBoxColumn12.HeaderText = "inKey"
+        Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
+        Me.DataGridViewTextBoxColumn12.Visible = False
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "k2"
+        Me.Column5.Name = "Column5"
+        Me.Column5.Visible = False
+        '
         'Button5
         '
         Me.Button5.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -506,7 +548,7 @@ Partial Class UCReportAccount
         Me.Button5.Location = New System.Drawing.Point(616, 3)
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(151, 32)
-        Me.Button5.TabIndex = 3554
+        Me.Button5.TabIndex = 0
         Me.Button5.Text = "Profit / Loss (Calculate)"
         Me.Button5.UseVisualStyleBackColor = True
         '
@@ -632,148 +674,25 @@ Partial Class UCReportAccount
         Me.pnlTri.Size = New System.Drawing.Size(1086, 504)
         Me.pnlTri.TabIndex = 3561
         '
-        'Label13
+        'pnlTotal_Tri
         '
-        Me.Label13.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label13.AutoSize = True
-        Me.Label13.BackColor = System.Drawing.Color.White
-        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label13.ForeColor = System.Drawing.Color.Black
-        Me.Label13.Location = New System.Drawing.Point(181, 362)
-        Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(25, 26)
-        Me.Label13.TabIndex = 3571
-        Me.Label13.Text = "ks"
-        '
-        'lblTriOutTotal
-        '
-        Me.lblTriOutTotal.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblTriOutTotal.BackColor = System.Drawing.Color.White
-        Me.lblTriOutTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTriOutTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblTriOutTotal.Location = New System.Drawing.Point(51, 358)
-        Me.lblTriOutTotal.Name = "lblTriOutTotal"
-        Me.lblTriOutTotal.Size = New System.Drawing.Size(128, 35)
-        Me.lblTriOutTotal.TabIndex = 3570
-        Me.lblTriOutTotal.Text = "0"
-        Me.lblTriOutTotal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label15
-        '
-        Me.Label15.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label15.AutoSize = True
-        Me.Label15.BackColor = System.Drawing.Color.White
-        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label15.ForeColor = System.Drawing.Color.Black
-        Me.Label15.Location = New System.Drawing.Point(51, 331)
-        Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(114, 26)
-        Me.Label15.TabIndex = 3569
-        Me.Label15.Text = "ထွက်ငွေစုစုပေါင်း"
-        '
-        'Label16
-        '
-        Me.Label16.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label16.AutoSize = True
-        Me.Label16.BackColor = System.Drawing.Color.White
-        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.ForeColor = System.Drawing.Color.Black
-        Me.Label16.Location = New System.Drawing.Point(181, 259)
-        Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(25, 26)
-        Me.Label16.TabIndex = 3568
-        Me.Label16.Text = "ks"
-        '
-        'lblTriInTotal
-        '
-        Me.lblTriInTotal.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblTriInTotal.BackColor = System.Drawing.Color.White
-        Me.lblTriInTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTriInTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblTriInTotal.Location = New System.Drawing.Point(51, 255)
-        Me.lblTriInTotal.Name = "lblTriInTotal"
-        Me.lblTriInTotal.Size = New System.Drawing.Size(128, 35)
-        Me.lblTriInTotal.TabIndex = 3567
-        Me.lblTriInTotal.Text = "0"
-        Me.lblTriInTotal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label18
-        '
-        Me.Label18.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label18.AutoSize = True
-        Me.Label18.BackColor = System.Drawing.Color.White
-        Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label18.ForeColor = System.Drawing.Color.Black
-        Me.Label18.Location = New System.Drawing.Point(51, 228)
-        Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(100, 26)
-        Me.Label18.TabIndex = 3566
-        Me.Label18.Text = "ဝင်ငွေစုစုပေါင်း"
-        '
-        'Label10
-        '
-        Me.Label10.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label10.AutoSize = True
-        Me.Label10.BackColor = System.Drawing.Color.White
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(181, 155)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(25, 26)
-        Me.Label10.TabIndex = 3565
-        Me.Label10.Text = "ks"
-        '
-        'lblTriClosing
-        '
-        Me.lblTriClosing.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblTriClosing.BackColor = System.Drawing.Color.White
-        Me.lblTriClosing.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTriClosing.ForeColor = System.Drawing.Color.Black
-        Me.lblTriClosing.Location = New System.Drawing.Point(51, 151)
-        Me.lblTriClosing.Name = "lblTriClosing"
-        Me.lblTriClosing.Size = New System.Drawing.Size(128, 35)
-        Me.lblTriClosing.TabIndex = 3564
-        Me.lblTriClosing.Text = "0"
-        Me.lblTriClosing.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label12
-        '
-        Me.Label12.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label12.AutoSize = True
-        Me.Label12.BackColor = System.Drawing.Color.White
-        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.ForeColor = System.Drawing.Color.Black
-        Me.Label12.Location = New System.Drawing.Point(51, 124)
-        Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(134, 26)
-        Me.Label12.TabIndex = 3563
-        Me.Label12.Text = "စာရင်းပိတ်လက်ကျန်"
-        '
-        'Label9
-        '
-        Me.Label9.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label9.AutoSize = True
-        Me.Label9.BackColor = System.Drawing.Color.White
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.ForeColor = System.Drawing.Color.Black
-        Me.Label9.Location = New System.Drawing.Point(181, 52)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(25, 26)
-        Me.Label9.TabIndex = 3562
-        Me.Label9.Text = "ks"
-        '
-        'lblTriOpening
-        '
-        Me.lblTriOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblTriOpening.BackColor = System.Drawing.Color.White
-        Me.lblTriOpening.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTriOpening.ForeColor = System.Drawing.Color.Black
-        Me.lblTriOpening.Location = New System.Drawing.Point(51, 48)
-        Me.lblTriOpening.Name = "lblTriOpening"
-        Me.lblTriOpening.Size = New System.Drawing.Size(128, 35)
-        Me.lblTriOpening.TabIndex = 3561
-        Me.lblTriOpening.Text = "0"
-        Me.lblTriOpening.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.pnlTotal_Tri.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label7)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label13)
+        Me.pnlTotal_Tri.Controls.Add(Me.lblTriOpening)
+        Me.pnlTotal_Tri.Controls.Add(Me.lblTriOutTotal)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label9)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label15)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label12)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label16)
+        Me.pnlTotal_Tri.Controls.Add(Me.lblTriClosing)
+        Me.pnlTotal_Tri.Controls.Add(Me.lblTriInTotal)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label10)
+        Me.pnlTotal_Tri.Controls.Add(Me.Label18)
+        Me.pnlTotal_Tri.Location = New System.Drawing.Point(839, 1)
+        Me.pnlTotal_Tri.Name = "pnlTotal_Tri"
+        Me.pnlTotal_Tri.Size = New System.Drawing.Size(245, 498)
+        Me.pnlTotal_Tri.TabIndex = 3607
         '
         'Label7
         '
@@ -788,6 +707,149 @@ Partial Class UCReportAccount
         Me.Label7.TabIndex = 3560
         Me.Label7.Text = "စာရင်းဖွင့်"
         '
+        'Label13
+        '
+        Me.Label13.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label13.AutoSize = True
+        Me.Label13.BackColor = System.Drawing.Color.White
+        Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label13.ForeColor = System.Drawing.Color.Black
+        Me.Label13.Location = New System.Drawing.Point(181, 362)
+        Me.Label13.Name = "Label13"
+        Me.Label13.Size = New System.Drawing.Size(25, 26)
+        Me.Label13.TabIndex = 3571
+        Me.Label13.Text = "ks"
+        '
+        'lblTriOpening
+        '
+        Me.lblTriOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTriOpening.BackColor = System.Drawing.Color.White
+        Me.lblTriOpening.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTriOpening.ForeColor = System.Drawing.Color.Black
+        Me.lblTriOpening.Location = New System.Drawing.Point(51, 48)
+        Me.lblTriOpening.Name = "lblTriOpening"
+        Me.lblTriOpening.Size = New System.Drawing.Size(128, 35)
+        Me.lblTriOpening.TabIndex = 3561
+        Me.lblTriOpening.Text = "0"
+        Me.lblTriOpening.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lblTriOutTotal
+        '
+        Me.lblTriOutTotal.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTriOutTotal.BackColor = System.Drawing.Color.White
+        Me.lblTriOutTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTriOutTotal.ForeColor = System.Drawing.Color.Black
+        Me.lblTriOutTotal.Location = New System.Drawing.Point(51, 358)
+        Me.lblTriOutTotal.Name = "lblTriOutTotal"
+        Me.lblTriOutTotal.Size = New System.Drawing.Size(128, 35)
+        Me.lblTriOutTotal.TabIndex = 3570
+        Me.lblTriOutTotal.Text = "0"
+        Me.lblTriOutTotal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label9
+        '
+        Me.Label9.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label9.AutoSize = True
+        Me.Label9.BackColor = System.Drawing.Color.White
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.Black
+        Me.Label9.Location = New System.Drawing.Point(181, 52)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(25, 26)
+        Me.Label9.TabIndex = 3562
+        Me.Label9.Text = "ks"
+        '
+        'Label15
+        '
+        Me.Label15.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label15.AutoSize = True
+        Me.Label15.BackColor = System.Drawing.Color.White
+        Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.ForeColor = System.Drawing.Color.Black
+        Me.Label15.Location = New System.Drawing.Point(51, 331)
+        Me.Label15.Name = "Label15"
+        Me.Label15.Size = New System.Drawing.Size(114, 26)
+        Me.Label15.TabIndex = 3569
+        Me.Label15.Text = "ထွက်ငွေစုစုပေါင်း"
+        '
+        'Label12
+        '
+        Me.Label12.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label12.AutoSize = True
+        Me.Label12.BackColor = System.Drawing.Color.White
+        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label12.ForeColor = System.Drawing.Color.Black
+        Me.Label12.Location = New System.Drawing.Point(51, 124)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(134, 26)
+        Me.Label12.TabIndex = 3563
+        Me.Label12.Text = "စာရင်းပိတ်လက်ကျန်"
+        '
+        'Label16
+        '
+        Me.Label16.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label16.AutoSize = True
+        Me.Label16.BackColor = System.Drawing.Color.White
+        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label16.ForeColor = System.Drawing.Color.Black
+        Me.Label16.Location = New System.Drawing.Point(181, 259)
+        Me.Label16.Name = "Label16"
+        Me.Label16.Size = New System.Drawing.Size(25, 26)
+        Me.Label16.TabIndex = 3568
+        Me.Label16.Text = "ks"
+        '
+        'lblTriClosing
+        '
+        Me.lblTriClosing.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTriClosing.BackColor = System.Drawing.Color.White
+        Me.lblTriClosing.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTriClosing.ForeColor = System.Drawing.Color.Black
+        Me.lblTriClosing.Location = New System.Drawing.Point(51, 151)
+        Me.lblTriClosing.Name = "lblTriClosing"
+        Me.lblTriClosing.Size = New System.Drawing.Size(128, 35)
+        Me.lblTriClosing.TabIndex = 3564
+        Me.lblTriClosing.Text = "0"
+        Me.lblTriClosing.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lblTriInTotal
+        '
+        Me.lblTriInTotal.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTriInTotal.BackColor = System.Drawing.Color.White
+        Me.lblTriInTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTriInTotal.ForeColor = System.Drawing.Color.Black
+        Me.lblTriInTotal.Location = New System.Drawing.Point(51, 255)
+        Me.lblTriInTotal.Name = "lblTriInTotal"
+        Me.lblTriInTotal.Size = New System.Drawing.Size(128, 35)
+        Me.lblTriInTotal.TabIndex = 3567
+        Me.lblTriInTotal.Text = "0"
+        Me.lblTriInTotal.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label10
+        '
+        Me.Label10.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label10.AutoSize = True
+        Me.Label10.BackColor = System.Drawing.Color.White
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.Black
+        Me.Label10.Location = New System.Drawing.Point(181, 155)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(25, 26)
+        Me.Label10.TabIndex = 3565
+        Me.Label10.Text = "ks"
+        '
+        'Label18
+        '
+        Me.Label18.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label18.AutoSize = True
+        Me.Label18.BackColor = System.Drawing.Color.White
+        Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label18.ForeColor = System.Drawing.Color.Black
+        Me.Label18.Location = New System.Drawing.Point(51, 228)
+        Me.Label18.Name = "Label18"
+        Me.Label18.Size = New System.Drawing.Size(100, 26)
+        Me.Label18.TabIndex = 3566
+        Me.Label18.Text = "ဝင်ငွေစုစုပေါင်း"
+        '
         'pnlPL
         '
         Me.pnlPL.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
@@ -797,6 +859,29 @@ Partial Class UCReportAccount
         Me.pnlPL.Name = "pnlPL"
         Me.pnlPL.Size = New System.Drawing.Size(1086, 504)
         Me.pnlPL.TabIndex = 3562
+        '
+        'pnlTotal_PL
+        '
+        Me.pnlTotal_PL.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlTotal_PL.Controls.Add(Me.Label26)
+        Me.pnlTotal_PL.Controls.Add(Me.Label8)
+        Me.pnlTotal_PL.Controls.Add(Me.Label23)
+        Me.pnlTotal_PL.Controls.Add(Me.lblPLGp)
+        Me.pnlTotal_PL.Controls.Add(Me.lblPLCOGS)
+        Me.pnlTotal_PL.Controls.Add(Me.Label27)
+        Me.pnlTotal_PL.Controls.Add(Me.Label24)
+        Me.pnlTotal_PL.Controls.Add(Me.Label17)
+        Me.pnlTotal_PL.Controls.Add(Me.lblPLExpenses)
+        Me.pnlTotal_PL.Controls.Add(Me.Label20)
+        Me.pnlTotal_PL.Controls.Add(Me.Label29)
+        Me.pnlTotal_PL.Controls.Add(Me.lblPLNetProfit)
+        Me.pnlTotal_PL.Controls.Add(Me.Label21)
+        Me.pnlTotal_PL.Controls.Add(Me.Label14)
+        Me.pnlTotal_PL.Controls.Add(Me.lblPLTotalSale)
+        Me.pnlTotal_PL.Location = New System.Drawing.Point(839, 1)
+        Me.pnlTotal_PL.Name = "pnlTotal_PL"
+        Me.pnlTotal_PL.Size = New System.Drawing.Size(245, 498)
+        Me.pnlTotal_PL.TabIndex = 3606
         '
         'Label26
         '
@@ -811,6 +896,32 @@ Partial Class UCReportAccount
         Me.Label26.TabIndex = 3572
         Me.Label26.Text = "ရောင်းရငွေစုစုပေါင်း"
         '
+        'Label8
+        '
+        Me.Label8.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label8.AutoSize = True
+        Me.Label8.BackColor = System.Drawing.Color.White
+        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.ForeColor = System.Drawing.Color.Black
+        Me.Label8.Location = New System.Drawing.Point(175, 294)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(25, 26)
+        Me.Label8.TabIndex = 3583
+        Me.Label8.Text = "ks"
+        '
+        'Label23
+        '
+        Me.Label23.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label23.AutoSize = True
+        Me.Label23.BackColor = System.Drawing.Color.White
+        Me.Label23.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label23.ForeColor = System.Drawing.Color.Black
+        Me.Label23.Location = New System.Drawing.Point(45, 104)
+        Me.Label23.Name = "Label23"
+        Me.Label23.Size = New System.Drawing.Size(111, 26)
+        Me.Label23.TabIndex = 3575
+        Me.Label23.Text = "ကုန်အရင်းတန်ဖိုး"
+        '
         'lblPLGp
         '
         Me.lblPLGp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -823,6 +934,19 @@ Partial Class UCReportAccount
         Me.lblPLGp.TabIndex = 3579
         Me.lblPLGp.Text = "0"
         Me.lblPLGp.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lblPLCOGS
+        '
+        Me.lblPLCOGS.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblPLCOGS.BackColor = System.Drawing.Color.White
+        Me.lblPLCOGS.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPLCOGS.ForeColor = System.Drawing.Color.Black
+        Me.lblPLCOGS.Location = New System.Drawing.Point(45, 131)
+        Me.lblPLCOGS.Name = "lblPLCOGS"
+        Me.lblPLCOGS.Size = New System.Drawing.Size(128, 35)
+        Me.lblPLCOGS.TabIndex = 3576
+        Me.lblPLCOGS.Text = "0"
+        Me.lblPLCOGS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'Label27
         '
@@ -837,6 +961,19 @@ Partial Class UCReportAccount
         Me.Label27.TabIndex = 3586
         Me.Label27.Text = "ks"
         '
+        'Label24
+        '
+        Me.Label24.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label24.AutoSize = True
+        Me.Label24.BackColor = System.Drawing.Color.White
+        Me.Label24.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label24.ForeColor = System.Drawing.Color.Black
+        Me.Label24.Location = New System.Drawing.Point(175, 54)
+        Me.Label24.Name = "Label24"
+        Me.Label24.Size = New System.Drawing.Size(25, 26)
+        Me.Label24.TabIndex = 3574
+        Me.Label24.Text = "ks"
+        '
         'Label17
         '
         Me.Label17.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -849,6 +986,19 @@ Partial Class UCReportAccount
         Me.Label17.Size = New System.Drawing.Size(25, 26)
         Me.Label17.TabIndex = 3580
         Me.Label17.Text = "ks"
+        '
+        'lblPLExpenses
+        '
+        Me.lblPLExpenses.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblPLExpenses.BackColor = System.Drawing.Color.White
+        Me.lblPLExpenses.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPLExpenses.ForeColor = System.Drawing.Color.Black
+        Me.lblPLExpenses.Location = New System.Drawing.Point(45, 290)
+        Me.lblPLExpenses.Name = "lblPLExpenses"
+        Me.lblPLExpenses.Size = New System.Drawing.Size(128, 35)
+        Me.lblPLExpenses.TabIndex = 3582
+        Me.lblPLExpenses.Text = "0"
+        Me.lblPLExpenses.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'Label20
         '
@@ -863,6 +1013,19 @@ Partial Class UCReportAccount
         Me.Label20.TabIndex = 3578
         Me.Label20.Text = "အကြမ်းအမြတ်"
         '
+        'Label29
+        '
+        Me.Label29.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label29.AutoSize = True
+        Me.Label29.BackColor = System.Drawing.Color.White
+        Me.Label29.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label29.ForeColor = System.Drawing.Color.Black
+        Me.Label29.Location = New System.Drawing.Point(45, 345)
+        Me.Label29.Name = "Label29"
+        Me.Label29.Size = New System.Drawing.Size(119, 26)
+        Me.Label29.TabIndex = 3584
+        Me.Label29.Text = "အသားတင်အမြတ်"
+        '
         'lblPLNetProfit
         '
         Me.lblPLNetProfit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -875,6 +1038,19 @@ Partial Class UCReportAccount
         Me.lblPLNetProfit.TabIndex = 3585
         Me.lblPLNetProfit.Text = "0"
         Me.lblPLNetProfit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label21
+        '
+        Me.Label21.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label21.AutoSize = True
+        Me.Label21.BackColor = System.Drawing.Color.White
+        Me.Label21.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label21.ForeColor = System.Drawing.Color.Black
+        Me.Label21.Location = New System.Drawing.Point(175, 135)
+        Me.Label21.Name = "Label21"
+        Me.Label21.Size = New System.Drawing.Size(25, 26)
+        Me.Label21.TabIndex = 3577
+        Me.Label21.Text = "ks"
         '
         'Label14
         '
@@ -902,97 +1078,6 @@ Partial Class UCReportAccount
         Me.lblPLTotalSale.Text = "0"
         Me.lblPLTotalSale.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
-        'Label21
-        '
-        Me.Label21.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label21.AutoSize = True
-        Me.Label21.BackColor = System.Drawing.Color.White
-        Me.Label21.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label21.ForeColor = System.Drawing.Color.Black
-        Me.Label21.Location = New System.Drawing.Point(175, 135)
-        Me.Label21.Name = "Label21"
-        Me.Label21.Size = New System.Drawing.Size(25, 26)
-        Me.Label21.TabIndex = 3577
-        Me.Label21.Text = "ks"
-        '
-        'Label29
-        '
-        Me.Label29.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label29.AutoSize = True
-        Me.Label29.BackColor = System.Drawing.Color.White
-        Me.Label29.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label29.ForeColor = System.Drawing.Color.Black
-        Me.Label29.Location = New System.Drawing.Point(45, 345)
-        Me.Label29.Name = "Label29"
-        Me.Label29.Size = New System.Drawing.Size(119, 26)
-        Me.Label29.TabIndex = 3584
-        Me.Label29.Text = "အသားတင်အမြတ်"
-        '
-        'lblPLExpenses
-        '
-        Me.lblPLExpenses.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblPLExpenses.BackColor = System.Drawing.Color.White
-        Me.lblPLExpenses.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPLExpenses.ForeColor = System.Drawing.Color.Black
-        Me.lblPLExpenses.Location = New System.Drawing.Point(45, 290)
-        Me.lblPLExpenses.Name = "lblPLExpenses"
-        Me.lblPLExpenses.Size = New System.Drawing.Size(128, 35)
-        Me.lblPLExpenses.TabIndex = 3582
-        Me.lblPLExpenses.Text = "0"
-        Me.lblPLExpenses.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label24
-        '
-        Me.Label24.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label24.AutoSize = True
-        Me.Label24.BackColor = System.Drawing.Color.White
-        Me.Label24.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label24.ForeColor = System.Drawing.Color.Black
-        Me.Label24.Location = New System.Drawing.Point(175, 54)
-        Me.Label24.Name = "Label24"
-        Me.Label24.Size = New System.Drawing.Size(25, 26)
-        Me.Label24.TabIndex = 3574
-        Me.Label24.Text = "ks"
-        '
-        'lblPLCOGS
-        '
-        Me.lblPLCOGS.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblPLCOGS.BackColor = System.Drawing.Color.White
-        Me.lblPLCOGS.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPLCOGS.ForeColor = System.Drawing.Color.Black
-        Me.lblPLCOGS.Location = New System.Drawing.Point(45, 131)
-        Me.lblPLCOGS.Name = "lblPLCOGS"
-        Me.lblPLCOGS.Size = New System.Drawing.Size(128, 35)
-        Me.lblPLCOGS.TabIndex = 3576
-        Me.lblPLCOGS.Text = "0"
-        Me.lblPLCOGS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label23
-        '
-        Me.Label23.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label23.AutoSize = True
-        Me.Label23.BackColor = System.Drawing.Color.White
-        Me.Label23.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label23.ForeColor = System.Drawing.Color.Black
-        Me.Label23.Location = New System.Drawing.Point(45, 104)
-        Me.Label23.Name = "Label23"
-        Me.Label23.Size = New System.Drawing.Size(111, 26)
-        Me.Label23.TabIndex = 3575
-        Me.Label23.Text = "ကုန်အရင်းတန်ဖိုး"
-        '
-        'Label8
-        '
-        Me.Label8.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label8.AutoSize = True
-        Me.Label8.BackColor = System.Drawing.Color.White
-        Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.Color.Black
-        Me.Label8.Location = New System.Drawing.Point(175, 294)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(25, 26)
-        Me.Label8.TabIndex = 3583
-        Me.Label8.Text = "ks"
-        '
         'pnlBalanceSheet
         '
         Me.pnlBalanceSheet.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom), System.Windows.Forms.AnchorStyles)
@@ -1002,282 +1087,6 @@ Partial Class UCReportAccount
         Me.pnlBalanceSheet.Name = "pnlBalanceSheet"
         Me.pnlBalanceSheet.Size = New System.Drawing.Size(1086, 504)
         Me.pnlBalanceSheet.TabIndex = 3563
-        '
-        'Label22
-        '
-        Me.Label22.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label22.AutoSize = True
-        Me.Label22.BackColor = System.Drawing.Color.White
-        Me.Label22.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label22.ForeColor = System.Drawing.Color.Black
-        Me.Label22.Location = New System.Drawing.Point(61, 14)
-        Me.Label22.Name = "Label22"
-        Me.Label22.Size = New System.Drawing.Size(89, 26)
-        Me.Label22.TabIndex = 3590
-        Me.Label22.Text = "ငွေလက်ကျန်"
-        '
-        'lblBS_YaYanShi
-        '
-        Me.lblBS_YaYanShi.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBS_YaYanShi.BackColor = System.Drawing.Color.White
-        Me.lblBS_YaYanShi.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBS_YaYanShi.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_YaYanShi.Location = New System.Drawing.Point(61, 204)
-        Me.lblBS_YaYanShi.Name = "lblBS_YaYanShi"
-        Me.lblBS_YaYanShi.Size = New System.Drawing.Size(128, 35)
-        Me.lblBS_YaYanShi.TabIndex = 3597
-        Me.lblBS_YaYanShi.Text = "0"
-        Me.lblBS_YaYanShi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label28
-        '
-        Me.Label28.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label28.AutoSize = True
-        Me.Label28.BackColor = System.Drawing.Color.White
-        Me.Label28.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label28.ForeColor = System.Drawing.Color.Black
-        Me.Label28.Location = New System.Drawing.Point(191, 367)
-        Me.Label28.Name = "Label28"
-        Me.Label28.Size = New System.Drawing.Size(25, 26)
-        Me.Label28.TabIndex = 3604
-        Me.Label28.Text = "ks"
-        '
-        'Label30
-        '
-        Me.Label30.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label30.AutoSize = True
-        Me.Label30.BackColor = System.Drawing.Color.White
-        Me.Label30.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label30.ForeColor = System.Drawing.Color.Black
-        Me.Label30.Location = New System.Drawing.Point(191, 208)
-        Me.Label30.Name = "Label30"
-        Me.Label30.Size = New System.Drawing.Size(25, 26)
-        Me.Label30.TabIndex = 3598
-        Me.Label30.Text = "ks"
-        '
-        'Label31
-        '
-        Me.Label31.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label31.AutoSize = True
-        Me.Label31.BackColor = System.Drawing.Color.White
-        Me.Label31.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label31.ForeColor = System.Drawing.Color.Black
-        Me.Label31.Location = New System.Drawing.Point(61, 177)
-        Me.Label31.Name = "Label31"
-        Me.Label31.Size = New System.Drawing.Size(94, 26)
-        Me.Label31.TabIndex = 3596
-        Me.Label31.Text = "ရရန်ရှိအကြွေး"
-        '
-        'lblBS_Fix
-        '
-        Me.lblBS_Fix.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBS_Fix.BackColor = System.Drawing.Color.White
-        Me.lblBS_Fix.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBS_Fix.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_Fix.Location = New System.Drawing.Point(61, 363)
-        Me.lblBS_Fix.Name = "lblBS_Fix"
-        Me.lblBS_Fix.Size = New System.Drawing.Size(128, 35)
-        Me.lblBS_Fix.TabIndex = 3603
-        Me.lblBS_Fix.Text = "0"
-        Me.lblBS_Fix.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label33
-        '
-        Me.Label33.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label33.AutoSize = True
-        Me.Label33.BackColor = System.Drawing.Color.White
-        Me.Label33.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label33.ForeColor = System.Drawing.Color.Black
-        Me.Label33.Location = New System.Drawing.Point(61, 254)
-        Me.Label33.Name = "Label33"
-        Me.Label33.Size = New System.Drawing.Size(107, 26)
-        Me.Label33.TabIndex = 3599
-        Me.Label33.Text = "ပေးရန်ရှိအကြွေး"
-        '
-        'lblBS_Cash
-        '
-        Me.lblBS_Cash.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBS_Cash.BackColor = System.Drawing.Color.White
-        Me.lblBS_Cash.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBS_Cash.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_Cash.Location = New System.Drawing.Point(61, 41)
-        Me.lblBS_Cash.Name = "lblBS_Cash"
-        Me.lblBS_Cash.Size = New System.Drawing.Size(128, 35)
-        Me.lblBS_Cash.TabIndex = 3591
-        Me.lblBS_Cash.Text = "0"
-        Me.lblBS_Cash.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label35
-        '
-        Me.Label35.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label35.AutoSize = True
-        Me.Label35.BackColor = System.Drawing.Color.White
-        Me.Label35.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label35.ForeColor = System.Drawing.Color.Black
-        Me.Label35.Location = New System.Drawing.Point(191, 126)
-        Me.Label35.Name = "Label35"
-        Me.Label35.Size = New System.Drawing.Size(25, 26)
-        Me.Label35.TabIndex = 3595
-        Me.Label35.Text = "ks"
-        '
-        'Label36
-        '
-        Me.Label36.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label36.AutoSize = True
-        Me.Label36.BackColor = System.Drawing.Color.White
-        Me.Label36.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label36.ForeColor = System.Drawing.Color.Black
-        Me.Label36.Location = New System.Drawing.Point(61, 336)
-        Me.Label36.Name = "Label36"
-        Me.Label36.Size = New System.Drawing.Size(101, 26)
-        Me.Label36.TabIndex = 3602
-        Me.Label36.Text = "ပုံသေပိုင်တန်ဖိုး"
-        '
-        'lblBS_PaYanShi
-        '
-        Me.lblBS_PaYanShi.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBS_PaYanShi.BackColor = System.Drawing.Color.White
-        Me.lblBS_PaYanShi.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBS_PaYanShi.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_PaYanShi.Location = New System.Drawing.Point(61, 281)
-        Me.lblBS_PaYanShi.Name = "lblBS_PaYanShi"
-        Me.lblBS_PaYanShi.Size = New System.Drawing.Size(128, 35)
-        Me.lblBS_PaYanShi.TabIndex = 3600
-        Me.lblBS_PaYanShi.Text = "0"
-        Me.lblBS_PaYanShi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label38
-        '
-        Me.Label38.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label38.AutoSize = True
-        Me.Label38.BackColor = System.Drawing.Color.White
-        Me.Label38.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label38.ForeColor = System.Drawing.Color.Black
-        Me.Label38.Location = New System.Drawing.Point(191, 45)
-        Me.Label38.Name = "Label38"
-        Me.Label38.Size = New System.Drawing.Size(25, 26)
-        Me.Label38.TabIndex = 3592
-        Me.Label38.Text = "ks"
-        '
-        'lblBS_Item
-        '
-        Me.lblBS_Item.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBS_Item.BackColor = System.Drawing.Color.White
-        Me.lblBS_Item.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBS_Item.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_Item.Location = New System.Drawing.Point(61, 122)
-        Me.lblBS_Item.Name = "lblBS_Item"
-        Me.lblBS_Item.Size = New System.Drawing.Size(128, 35)
-        Me.lblBS_Item.TabIndex = 3594
-        Me.lblBS_Item.Text = "0"
-        Me.lblBS_Item.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label40
-        '
-        Me.Label40.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label40.AutoSize = True
-        Me.Label40.BackColor = System.Drawing.Color.White
-        Me.Label40.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label40.ForeColor = System.Drawing.Color.Black
-        Me.Label40.Location = New System.Drawing.Point(61, 95)
-        Me.Label40.Name = "Label40"
-        Me.Label40.Size = New System.Drawing.Size(140, 26)
-        Me.Label40.TabIndex = 3593
-        Me.Label40.Text = "ကုန်လက်ကျန်တန်ဘိုး"
-        '
-        'Label41
-        '
-        Me.Label41.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label41.AutoSize = True
-        Me.Label41.BackColor = System.Drawing.Color.White
-        Me.Label41.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label41.ForeColor = System.Drawing.Color.Black
-        Me.Label41.Location = New System.Drawing.Point(191, 285)
-        Me.Label41.Name = "Label41"
-        Me.Label41.Size = New System.Drawing.Size(25, 26)
-        Me.Label41.TabIndex = 3601
-        Me.Label41.Text = "ks"
-        '
-        'Label1
-        '
-        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label1.AutoSize = True
-        Me.Label1.BackColor = System.Drawing.Color.White
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(191, 449)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(25, 26)
-        Me.Label1.TabIndex = 3589
-        Me.Label1.Text = "ks"
-        '
-        'lblBS_PrvProfit
-        '
-        Me.lblBS_PrvProfit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblBS_PrvProfit.BackColor = System.Drawing.Color.White
-        Me.lblBS_PrvProfit.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBS_PrvProfit.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_PrvProfit.Location = New System.Drawing.Point(61, 445)
-        Me.lblBS_PrvProfit.Name = "lblBS_PrvProfit"
-        Me.lblBS_PrvProfit.Size = New System.Drawing.Size(128, 35)
-        Me.lblBS_PrvProfit.TabIndex = 3588
-        Me.lblBS_PrvProfit.Text = "0"
-        Me.lblBS_PrvProfit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label19
-        '
-        Me.Label19.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label19.AutoSize = True
-        Me.Label19.BackColor = System.Drawing.Color.White
-        Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label19.ForeColor = System.Drawing.Color.Black
-        Me.Label19.Location = New System.Drawing.Point(61, 418)
-        Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(149, 26)
-        Me.Label19.TabIndex = 3587
-        Me.Label19.Text = "ယခုနှစ်အမြတ်ငွေပေါင်း"
-        '
-        'DataGridViewTextBoxColumn9
-        '
-        Me.DataGridViewTextBoxColumn9.HeaderText = "Assets"
-        Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
-        Me.DataGridViewTextBoxColumn9.Width = 245
-        '
-        'DataGridViewTextBoxColumn11
-        '
-        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn11.DefaultCellStyle = DataGridViewCellStyle11
-        Me.DataGridViewTextBoxColumn11.HeaderText = ""
-        Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
-        Me.DataGridViewTextBoxColumn11.Width = 155
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "Owner Equity - Liabilities"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Width = 245
-        '
-        'Column4
-        '
-        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column4.DefaultCellStyle = DataGridViewCellStyle12
-        Me.Column4.HeaderText = ""
-        Me.Column4.Name = "Column4"
-        Me.Column4.Width = 155
-        '
-        'DataGridViewTextBoxColumn12
-        '
-        Me.DataGridViewTextBoxColumn12.HeaderText = "inKey"
-        Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
-        Me.DataGridViewTextBoxColumn12.Visible = False
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "k2"
-        Me.Column5.Name = "Column5"
-        Me.Column5.Visible = False
         '
         'pnlTotalBS
         '
@@ -1305,48 +1114,239 @@ Partial Class UCReportAccount
         Me.pnlTotalBS.Size = New System.Drawing.Size(245, 498)
         Me.pnlTotalBS.TabIndex = 3605
         '
-        'pnlTotal_PL
+        'Label22
         '
-        Me.pnlTotal_PL.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlTotal_PL.Controls.Add(Me.Label26)
-        Me.pnlTotal_PL.Controls.Add(Me.Label8)
-        Me.pnlTotal_PL.Controls.Add(Me.Label23)
-        Me.pnlTotal_PL.Controls.Add(Me.lblPLGp)
-        Me.pnlTotal_PL.Controls.Add(Me.lblPLCOGS)
-        Me.pnlTotal_PL.Controls.Add(Me.Label27)
-        Me.pnlTotal_PL.Controls.Add(Me.Label24)
-        Me.pnlTotal_PL.Controls.Add(Me.Label17)
-        Me.pnlTotal_PL.Controls.Add(Me.lblPLExpenses)
-        Me.pnlTotal_PL.Controls.Add(Me.Label20)
-        Me.pnlTotal_PL.Controls.Add(Me.Label29)
-        Me.pnlTotal_PL.Controls.Add(Me.lblPLNetProfit)
-        Me.pnlTotal_PL.Controls.Add(Me.Label21)
-        Me.pnlTotal_PL.Controls.Add(Me.Label14)
-        Me.pnlTotal_PL.Controls.Add(Me.lblPLTotalSale)
-        Me.pnlTotal_PL.Location = New System.Drawing.Point(839, 1)
-        Me.pnlTotal_PL.Name = "pnlTotal_PL"
-        Me.pnlTotal_PL.Size = New System.Drawing.Size(245, 498)
-        Me.pnlTotal_PL.TabIndex = 3606
+        Me.Label22.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label22.AutoSize = True
+        Me.Label22.BackColor = System.Drawing.Color.White
+        Me.Label22.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label22.ForeColor = System.Drawing.Color.Black
+        Me.Label22.Location = New System.Drawing.Point(61, 14)
+        Me.Label22.Name = "Label22"
+        Me.Label22.Size = New System.Drawing.Size(89, 26)
+        Me.Label22.TabIndex = 3590
+        Me.Label22.Text = "ငွေလက်ကျန်"
         '
-        'pnlTotal_Tri
+        'Label19
         '
-        Me.pnlTotal_Tri.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label7)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label13)
-        Me.pnlTotal_Tri.Controls.Add(Me.lblTriOpening)
-        Me.pnlTotal_Tri.Controls.Add(Me.lblTriOutTotal)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label9)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label15)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label12)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label16)
-        Me.pnlTotal_Tri.Controls.Add(Me.lblTriClosing)
-        Me.pnlTotal_Tri.Controls.Add(Me.lblTriInTotal)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label10)
-        Me.pnlTotal_Tri.Controls.Add(Me.Label18)
-        Me.pnlTotal_Tri.Location = New System.Drawing.Point(839, 1)
-        Me.pnlTotal_Tri.Name = "pnlTotal_Tri"
-        Me.pnlTotal_Tri.Size = New System.Drawing.Size(245, 498)
-        Me.pnlTotal_Tri.TabIndex = 3607
+        Me.Label19.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label19.AutoSize = True
+        Me.Label19.BackColor = System.Drawing.Color.White
+        Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label19.ForeColor = System.Drawing.Color.Black
+        Me.Label19.Location = New System.Drawing.Point(61, 418)
+        Me.Label19.Name = "Label19"
+        Me.Label19.Size = New System.Drawing.Size(149, 26)
+        Me.Label19.TabIndex = 3587
+        Me.Label19.Text = "ယခုနှစ်အမြတ်ငွေပေါင်း"
+        '
+        'lblBS_YaYanShi
+        '
+        Me.lblBS_YaYanShi.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblBS_YaYanShi.BackColor = System.Drawing.Color.White
+        Me.lblBS_YaYanShi.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBS_YaYanShi.ForeColor = System.Drawing.Color.Black
+        Me.lblBS_YaYanShi.Location = New System.Drawing.Point(61, 204)
+        Me.lblBS_YaYanShi.Name = "lblBS_YaYanShi"
+        Me.lblBS_YaYanShi.Size = New System.Drawing.Size(128, 35)
+        Me.lblBS_YaYanShi.TabIndex = 3597
+        Me.lblBS_YaYanShi.Text = "0"
+        Me.lblBS_YaYanShi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lblBS_PrvProfit
+        '
+        Me.lblBS_PrvProfit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblBS_PrvProfit.BackColor = System.Drawing.Color.White
+        Me.lblBS_PrvProfit.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBS_PrvProfit.ForeColor = System.Drawing.Color.Black
+        Me.lblBS_PrvProfit.Location = New System.Drawing.Point(61, 445)
+        Me.lblBS_PrvProfit.Name = "lblBS_PrvProfit"
+        Me.lblBS_PrvProfit.Size = New System.Drawing.Size(128, 35)
+        Me.lblBS_PrvProfit.TabIndex = 3588
+        Me.lblBS_PrvProfit.Text = "0"
+        Me.lblBS_PrvProfit.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label28
+        '
+        Me.Label28.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label28.AutoSize = True
+        Me.Label28.BackColor = System.Drawing.Color.White
+        Me.Label28.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label28.ForeColor = System.Drawing.Color.Black
+        Me.Label28.Location = New System.Drawing.Point(191, 367)
+        Me.Label28.Name = "Label28"
+        Me.Label28.Size = New System.Drawing.Size(25, 26)
+        Me.Label28.TabIndex = 3604
+        Me.Label28.Text = "ks"
+        '
+        'Label1
+        '
+        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.White
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.Black
+        Me.Label1.Location = New System.Drawing.Point(191, 449)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(25, 26)
+        Me.Label1.TabIndex = 3589
+        Me.Label1.Text = "ks"
+        '
+        'Label30
+        '
+        Me.Label30.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label30.AutoSize = True
+        Me.Label30.BackColor = System.Drawing.Color.White
+        Me.Label30.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label30.ForeColor = System.Drawing.Color.Black
+        Me.Label30.Location = New System.Drawing.Point(191, 208)
+        Me.Label30.Name = "Label30"
+        Me.Label30.Size = New System.Drawing.Size(25, 26)
+        Me.Label30.TabIndex = 3598
+        Me.Label30.Text = "ks"
+        '
+        'Label41
+        '
+        Me.Label41.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label41.AutoSize = True
+        Me.Label41.BackColor = System.Drawing.Color.White
+        Me.Label41.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label41.ForeColor = System.Drawing.Color.Black
+        Me.Label41.Location = New System.Drawing.Point(191, 285)
+        Me.Label41.Name = "Label41"
+        Me.Label41.Size = New System.Drawing.Size(25, 26)
+        Me.Label41.TabIndex = 3601
+        Me.Label41.Text = "ks"
+        '
+        'Label31
+        '
+        Me.Label31.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label31.AutoSize = True
+        Me.Label31.BackColor = System.Drawing.Color.White
+        Me.Label31.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label31.ForeColor = System.Drawing.Color.Black
+        Me.Label31.Location = New System.Drawing.Point(61, 177)
+        Me.Label31.Name = "Label31"
+        Me.Label31.Size = New System.Drawing.Size(94, 26)
+        Me.Label31.TabIndex = 3596
+        Me.Label31.Text = "ရရန်ရှိအကြွေး"
+        '
+        'Label40
+        '
+        Me.Label40.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label40.AutoSize = True
+        Me.Label40.BackColor = System.Drawing.Color.White
+        Me.Label40.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label40.ForeColor = System.Drawing.Color.Black
+        Me.Label40.Location = New System.Drawing.Point(61, 95)
+        Me.Label40.Name = "Label40"
+        Me.Label40.Size = New System.Drawing.Size(140, 26)
+        Me.Label40.TabIndex = 3593
+        Me.Label40.Text = "ကုန်လက်ကျန်တန်ဘိုး"
+        '
+        'lblBS_Fix
+        '
+        Me.lblBS_Fix.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblBS_Fix.BackColor = System.Drawing.Color.White
+        Me.lblBS_Fix.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBS_Fix.ForeColor = System.Drawing.Color.Black
+        Me.lblBS_Fix.Location = New System.Drawing.Point(61, 363)
+        Me.lblBS_Fix.Name = "lblBS_Fix"
+        Me.lblBS_Fix.Size = New System.Drawing.Size(128, 35)
+        Me.lblBS_Fix.TabIndex = 3603
+        Me.lblBS_Fix.Text = "0"
+        Me.lblBS_Fix.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lblBS_Item
+        '
+        Me.lblBS_Item.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblBS_Item.BackColor = System.Drawing.Color.White
+        Me.lblBS_Item.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBS_Item.ForeColor = System.Drawing.Color.Black
+        Me.lblBS_Item.Location = New System.Drawing.Point(61, 122)
+        Me.lblBS_Item.Name = "lblBS_Item"
+        Me.lblBS_Item.Size = New System.Drawing.Size(128, 35)
+        Me.lblBS_Item.TabIndex = 3594
+        Me.lblBS_Item.Text = "0"
+        Me.lblBS_Item.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label33
+        '
+        Me.Label33.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label33.AutoSize = True
+        Me.Label33.BackColor = System.Drawing.Color.White
+        Me.Label33.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label33.ForeColor = System.Drawing.Color.Black
+        Me.Label33.Location = New System.Drawing.Point(61, 254)
+        Me.Label33.Name = "Label33"
+        Me.Label33.Size = New System.Drawing.Size(107, 26)
+        Me.Label33.TabIndex = 3599
+        Me.Label33.Text = "ပေးရန်ရှိအကြွေး"
+        '
+        'Label38
+        '
+        Me.Label38.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label38.AutoSize = True
+        Me.Label38.BackColor = System.Drawing.Color.White
+        Me.Label38.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label38.ForeColor = System.Drawing.Color.Black
+        Me.Label38.Location = New System.Drawing.Point(191, 45)
+        Me.Label38.Name = "Label38"
+        Me.Label38.Size = New System.Drawing.Size(25, 26)
+        Me.Label38.TabIndex = 3592
+        Me.Label38.Text = "ks"
+        '
+        'lblBS_Cash
+        '
+        Me.lblBS_Cash.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblBS_Cash.BackColor = System.Drawing.Color.White
+        Me.lblBS_Cash.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBS_Cash.ForeColor = System.Drawing.Color.Black
+        Me.lblBS_Cash.Location = New System.Drawing.Point(61, 41)
+        Me.lblBS_Cash.Name = "lblBS_Cash"
+        Me.lblBS_Cash.Size = New System.Drawing.Size(128, 35)
+        Me.lblBS_Cash.TabIndex = 3591
+        Me.lblBS_Cash.Text = "0"
+        Me.lblBS_Cash.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lblBS_PaYanShi
+        '
+        Me.lblBS_PaYanShi.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblBS_PaYanShi.BackColor = System.Drawing.Color.White
+        Me.lblBS_PaYanShi.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBS_PaYanShi.ForeColor = System.Drawing.Color.Black
+        Me.lblBS_PaYanShi.Location = New System.Drawing.Point(61, 281)
+        Me.lblBS_PaYanShi.Name = "lblBS_PaYanShi"
+        Me.lblBS_PaYanShi.Size = New System.Drawing.Size(128, 35)
+        Me.lblBS_PaYanShi.TabIndex = 3600
+        Me.lblBS_PaYanShi.Text = "0"
+        Me.lblBS_PaYanShi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label35
+        '
+        Me.Label35.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label35.AutoSize = True
+        Me.Label35.BackColor = System.Drawing.Color.White
+        Me.Label35.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label35.ForeColor = System.Drawing.Color.Black
+        Me.Label35.Location = New System.Drawing.Point(191, 126)
+        Me.Label35.Name = "Label35"
+        Me.Label35.Size = New System.Drawing.Size(25, 26)
+        Me.Label35.TabIndex = 3595
+        Me.Label35.Text = "ks"
+        '
+        'Label36
+        '
+        Me.Label36.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label36.AutoSize = True
+        Me.Label36.BackColor = System.Drawing.Color.White
+        Me.Label36.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label36.ForeColor = System.Drawing.Color.Black
+        Me.Label36.Location = New System.Drawing.Point(61, 336)
+        Me.Label36.Name = "Label36"
+        Me.Label36.Size = New System.Drawing.Size(101, 26)
+        Me.Label36.TabIndex = 3602
+        Me.Label36.Text = "ပုံသေပိုင်တန်ဖိုး"
         '
         'UCReportAccount
         '
@@ -1380,14 +1380,14 @@ Partial Class UCReportAccount
         Me.PnlBS.ResumeLayout(False)
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlTri.ResumeLayout(False)
+        Me.pnlTotal_Tri.ResumeLayout(False)
+        Me.pnlTotal_Tri.PerformLayout()
         Me.pnlPL.ResumeLayout(False)
+        Me.pnlTotal_PL.ResumeLayout(False)
+        Me.pnlTotal_PL.PerformLayout()
         Me.pnlBalanceSheet.ResumeLayout(False)
         Me.pnlTotalBS.ResumeLayout(False)
         Me.pnlTotalBS.PerformLayout()
-        Me.pnlTotal_PL.ResumeLayout(False)
-        Me.pnlTotal_PL.PerformLayout()
-        Me.pnlTotal_Tri.ResumeLayout(False)
-        Me.pnlTotal_Tri.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

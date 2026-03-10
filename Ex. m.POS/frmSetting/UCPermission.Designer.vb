@@ -343,7 +343,7 @@ Partial Class UCPermission
         Me.chkSet_Ptr.Name = "chkSet_Ptr"
         Me.chkSet_Ptr.Size = New System.Drawing.Size(164, 30)
         Me.chkSet_Ptr.TabIndex = 3565
-        Me.chkSet_Ptr.Text = "ပရင်တာနှင့်ဘောက်ချာ"
+        Me.chkSet_Ptr.Text = "ပရင်တာနှင့်ဘောင်ချာ"
         Me.chkSet_Ptr.UseVisualStyleBackColor = True
         '
         'chkSet_Log
@@ -703,7 +703,7 @@ Partial Class UCPermission
         Me.ChkSale_rePrint.Name = "ChkSale_rePrint"
         Me.ChkSale_rePrint.Size = New System.Drawing.Size(167, 30)
         Me.ChkSale_rePrint.TabIndex = 3533
-        Me.ChkSale_rePrint.Text = "ဘောက်ချာပြန်ထုတ်ရန်"
+        Me.ChkSale_rePrint.Text = "ဘောင်ချာပြန်ထုတ်ရန်"
         Me.ChkSale_rePrint.UseVisualStyleBackColor = True
         '
         'ChkSale_EdCashBank

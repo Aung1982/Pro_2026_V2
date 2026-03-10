@@ -8,7 +8,7 @@ Public Class UCItemSetPrice
     Dim Dgv_Row As DataGridView
 
     Dim sAID As Integer
-    Dim EditInDgv As Boolean
+    Dim isByOne As Boolean
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -61,27 +61,32 @@ Public Class UCItemSetPrice
     End Sub
     Public Sub LoadIni()
         sAID = 0
-        EditInDgv = False
+        isByOne = False
         Dgv_Row = Me.DgvRow
         cboDoType.SelectedIndex = 0
+        DgvPrice.Visible = True
+        pnlAllAction.Visible = False
+        chkDoAction.Checked = True
         'AddHandler Dgv_Row.CellContentClick, AddressOf DataGridView1_CellContentClick
         'Visi_Std()
         If x_VrInPoint = True Then
             DgvPrice.Columns(1).DefaultCellStyle.Format = "N2"
             DgvPrice.Columns(2).DefaultCellStyle.Format = "N2"
             DgvPrice.Columns(3).DefaultCellStyle.Format = "N2"
+            DgvPrice.Columns(4).DefaultCellStyle.Format = "N2"
         Else
             DgvPrice.Columns(1).DefaultCellStyle.Format = "N0"
             DgvPrice.Columns(2).DefaultCellStyle.Format = "N0"
             DgvPrice.Columns(3).DefaultCellStyle.Format = "N0"
+            DgvPrice.Columns(4).DefaultCellStyle.Format = "N0"
         End If
 
         Select Case St_NumSalePrice
             Case 1
-                DgvPrice.Columns(2).Visible = False
                 DgvPrice.Columns(3).Visible = False
+                DgvPrice.Columns(4).Visible = False
             Case 2
-                DgvPrice.Columns(3).Visible = False
+                DgvPrice.Columns(4).Visible = False
         End Select
     End Sub
     'Public Sub Visi_Std()
@@ -128,9 +133,10 @@ Public Class UCItemSetPrice
     '    End With
     'End Sub
 
-
     Public Sub ReportSellByDate(ByVal cboDoType As String, ByVal CboSerch As String)
+        Me.Cursor = Cursors.WaitCursor
         Try
+            sAID = 0
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginStore") = LoginStore
@@ -158,74 +164,112 @@ Public Class UCItemSetPrice
                         .Cells(5).Value = dt.Rows(i).Item("SubCatg").ToString
                         .Cells(6).Value = dt.Rows(i).Item("AID")
                         .Cells(7).Value = dt.Rows(i).Item("CrStd")
+                        .Cells(8).Value = dt.Rows(i).Item("BrdnName").ToString
                         .Height = 38
 
                         Select Case cboDoType
                             Case "Barcode", "အမည်"
                                 sAID = dt.Rows(0).Item("AID")
-                                EditInDgv = False
+                                isByOne = True
                                 pnlAllAction.Visible = False
                                 DgvPrice.Visible = True
                                 Find_SaleUnit(dt.Rows(0).Item("sUName").ToString) 'sUName
+                                'lblPPrice.Text = "ဝယ်ဈေး၊ ( ၁ " & dt.Rows(0).Item("UName").ToString & ") " & Tp(dt.Rows(0).Item("PPrice")).ToString & " ks"
                                 Dim CrStd As Integer = dt.Rows(0).Item("CrStd")
                                 With DgvPrice 'FrmPurchaseInSalePriceShow.DgvRow
                                     If CrStd = 0 Then
-                                        .Columns(1).HeaderText = "လက်လီ Ks"
-                                        .Columns(2).HeaderText = "လက်ကား Ks"
+                                        .Columns(2).HeaderText = "လက်လီ Ks"
                                         .Columns(3).HeaderText = "လက်ကား Ks"
+                                        .Columns(4).HeaderText = "လက်ကား Ks"
 
-                                        .Rows(0).Cells(1).Value = dt.Rows(0).Item("D1")
-                                        .Rows(0).Cells(2).Value = dt.Rows(0).Item("D2")
-                                        .Rows(0).Cells(3).Value = dt.Rows(0).Item("D3")
+                                        .Rows(0).Cells(1).Value = ""
+                                        .Rows(0).Cells(2).Value = dt.Rows(0).Item("D1")
+                                        .Rows(0).Cells(3).Value = dt.Rows(0).Item("D2")
+                                        .Rows(0).Cells(4).Value = dt.Rows(0).Item("D3")
 
-                                        .Rows(1).Cells(1).Value = dt.Rows(0).Item("SPrice1")
-                                        .Rows(1).Cells(2).Value = dt.Rows(0).Item("SPrice2")
-                                        .Rows(1).Cells(3).Value = dt.Rows(0).Item("SPrice3")
+                                        .Rows(1).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(1).Cells(5).Value
+                                        .Rows(1).Cells(2).Value = dt.Rows(0).Item("SPrice1")
+                                        .Rows(1).Cells(3).Value = dt.Rows(0).Item("SPrice2")
+                                        .Rows(1).Cells(4).Value = dt.Rows(0).Item("SPrice3")
 
-                                        .Rows(2).Cells(1).Value = dt.Rows(0).Item("Su2Price1")
-                                        .Rows(2).Cells(2).Value = dt.Rows(0).Item("Su2Price2")
-                                        .Rows(2).Cells(3).Value = dt.Rows(0).Item("Su2Price3")
+                                        .Rows(2).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(2).Cells(5).Value
+                                        .Rows(2).Cells(2).Value = dt.Rows(0).Item("Su2Price1")
+                                        .Rows(2).Cells(3).Value = dt.Rows(0).Item("Su2Price2")
+                                        .Rows(2).Cells(4).Value = dt.Rows(0).Item("Su2Price3")
 
-                                        .Rows(3).Cells(1).Value = dt.Rows(0).Item("Su3Price1")
-                                        .Rows(3).Cells(2).Value = dt.Rows(0).Item("Su3Price2")
-                                        .Rows(3).Cells(3).Value = dt.Rows(0).Item("Su3Price3")
+                                        .Rows(3).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(3).Cells(5).Value
+                                        .Rows(3).Cells(2).Value = dt.Rows(0).Item("Su3Price1")
+                                        .Rows(3).Cells(3).Value = dt.Rows(0).Item("Su3Price2")
+                                        .Rows(3).Cells(4).Value = dt.Rows(0).Item("Su3Price3")
 
-                                        .Rows(4).Cells(1).Value = dt.Rows(0).Item("Su4Price1")
-                                        .Rows(4).Cells(2).Value = dt.Rows(0).Item("Su4Price2")
-                                        .Rows(4).Cells(3).Value = dt.Rows(0).Item("Su4Price3")
+                                        .Rows(4).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(4).Cells(5).Value
+                                        .Rows(4).Cells(2).Value = dt.Rows(0).Item("Su4Price1")
+                                        .Rows(4).Cells(3).Value = dt.Rows(0).Item("Su4Price2")
+                                        .Rows(4).Cells(4).Value = dt.Rows(0).Item("Su4Price3")
                                     Else
-                                        .Columns(1).HeaderText = "လက်လီ " & Std_Currency
-                                        .Columns(2).HeaderText = "လက်ကား " & Std_Currency
+                                        .Columns(2).HeaderText = "လက်လီ " & Std_Currency
                                         .Columns(3).HeaderText = "လက်ကား " & Std_Currency
+                                        .Columns(4).HeaderText = "လက်ကား " & Std_Currency
+                                        '.Rows(0).Cells(1).Value = dt.Rows(0).Item("PPrice")
+                                        '.Rows(0).Cells(2).Value = dt.Rows(0).Item("PPrice")
+                                        '.Rows(0).Cells(3).Value = dt.Rows(0).Item("PPrice")
+                                        .Rows(0).Cells(1).Value = ""
+                                        .Rows(0).Cells(2).Value = dt.Rows(0).Item("D1")
+                                        .Rows(0).Cells(3).Value = dt.Rows(0).Item("D2")
+                                        .Rows(0).Cells(4).Value = dt.Rows(0).Item("D3")
 
-                                        .Rows(0).Cells(1).Value = dt.Rows(0).Item("D1")
-                                        .Rows(0).Cells(2).Value = dt.Rows(0).Item("D2")
-                                        .Rows(0).Cells(3).Value = dt.Rows(0).Item("D3")
+                                        .Rows(1).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(1).Cells(5).Value
+                                        .Rows(1).Cells(2).Value = dt.Rows(0).Item("FSPrice1")
+                                        .Rows(1).Cells(3).Value = dt.Rows(0).Item("FSPrice2")
+                                        .Rows(1).Cells(4).Value = dt.Rows(0).Item("FSPrice3")
 
-                                        .Rows(1).Cells(1).Value = dt.Rows(0).Item("FSPrice1")
-                                        .Rows(1).Cells(2).Value = dt.Rows(0).Item("FSPrice2")
-                                        .Rows(1).Cells(3).Value = dt.Rows(0).Item("FSPrice3")
+                                        .Rows(2).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(2).Cells(5).Value
+                                        .Rows(2).Cells(2).Value = dt.Rows(0).Item("FSu2Price1")
+                                        .Rows(2).Cells(3).Value = dt.Rows(0).Item("FSu2Price2")
+                                        .Rows(2).Cells(4).Value = dt.Rows(0).Item("FSu2Price3")
 
-                                        .Rows(2).Cells(1).Value = dt.Rows(0).Item("FSu2Price1")
-                                        .Rows(2).Cells(2).Value = dt.Rows(0).Item("FSu2Price2")
-                                        .Rows(2).Cells(3).Value = dt.Rows(0).Item("FSu2Price3")
+                                        .Rows(3).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(3).Cells(5).Value
+                                        .Rows(3).Cells(2).Value = dt.Rows(0).Item("FSu3Price1")
+                                        .Rows(3).Cells(3).Value = dt.Rows(0).Item("FSu3Price2")
+                                        .Rows(3).Cells(4).Value = dt.Rows(0).Item("FSu3Price3")
 
-                                        .Rows(3).Cells(1).Value = dt.Rows(0).Item("FSu3Price1")
-                                        .Rows(3).Cells(2).Value = dt.Rows(0).Item("FSu3Price2")
-                                        .Rows(3).Cells(3).Value = dt.Rows(0).Item("FSu3Price3")
-
-                                        .Rows(4).Cells(1).Value = dt.Rows(0).Item("FSu4Price1")
-                                        .Rows(4).Cells(2).Value = dt.Rows(0).Item("FSu4Price2")
-                                        .Rows(4).Cells(3).Value = dt.Rows(0).Item("FSu4Price3")
+                                        .Rows(4).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(4).Cells(5).Value
+                                        .Rows(4).Cells(2).Value = dt.Rows(0).Item("FSu4Price1")
+                                        .Rows(4).Cells(3).Value = dt.Rows(0).Item("FSu4Price2")
+                                        .Rows(4).Cells(4).Value = dt.Rows(0).Item("FSu4Price3")
                                     End If
                                     'If FrmPurchaseInSalePriceShow.chkSaleCury.Checked Then ရောင်းဈေး သတ်မှတ်တဲ့ နေရာ - အဝယ်မဟုတ်
                                     '    .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
                                     'End If
                                 End With
                             Case Else
+                                isByOne = False
+                                'sAID = dt.Rows(0).Item("AID")
+                                Find_SaleUnit_PPrice(dt.Rows(0).Item("sUName").ToString) 'sUName
+                                With DgvPriceByPer
+                                    .Rows(0).Cells(1).Value = "0"
+                                    .Rows(0).Cells(2).Value = "0"
+                                    .Rows(0).Cells(3).Value = "0"
+                                    .Rows(0).Cells(4).Value = "%"
+
+                                    .Rows(1).Cells(1).Value = "0"
+                                    .Rows(1).Cells(2).Value = "0"
+                                    .Rows(1).Cells(3).Value = "0"
+                                    .Rows(1).Cells(4).Value = "%"
+
+                                    .Rows(2).Cells(1).Value = "0"
+                                    .Rows(2).Cells(2).Value = "0"
+                                    .Rows(2).Cells(3).Value = "0"
+                                    .Rows(2).Cells(4).Value = "%"
+
+                                    .Rows(3).Cells(1).Value = "0"
+                                    .Rows(3).Cells(2).Value = "0"
+                                    .Rows(3).Cells(3).Value = "0"
+                                    .Rows(3).Cells(4).Value = "%"
+                                End With
                                 DgvPrice.Visible = False
-                                sAID = 0
-                                EditInDgv = True
+                                'sAID = 0
+                                'EditInDgv = True
                                 pnlAllAction.Visible = True
                         End Select
                     End With
@@ -234,9 +278,10 @@ Public Class UCItemSetPrice
                 Rpt_Print_Dgv = Dgv_Row
             End If
         Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
+
             MsgBox("Error: " & ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     '    Private Sub DataGridView1_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) ' Handles DataGridView1.CellContentClick
     '        Dim senderGrid = DirectCast(sender, DataGridView)
@@ -302,6 +347,7 @@ Public Class UCItemSetPrice
     Private Sub UCItemSetPrice_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(DgvRow)
         DgvDesign(DgvPrice)
+        DgvDesign(DgvPriceByPer)
     End Sub
     Private Sub cboDoType_TextChanged(sender As Object, e As EventArgs) Handles cboDoType.TextChanged
         Select Case cboDoType.Text
@@ -382,11 +428,71 @@ Public Class UCItemSetPrice
                         Case "အမည်"
                             Sq = Sq & " and StockName = N'" & CboSerch.Text & "'" & Sc_
                     End Select
+                    sAID = 0
                     ReportSellByDate(cboDoType.Text, CboSerch.Text)
                 End If
         End Select
     End Sub
+    Private Sub Find_SaleUnit_PPrice(ByVal v1 As String)
+        Try
+            DgvPriceByPer.Rows.Clear()
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where sUName = '" & v1 & "' LIMIT 1", con_off)
+            da.Fill(ds, "A")
+            If ds.Tables("A").Rows().Count > 0 Then
+                With ds.Tables("A").Rows(0)
+                    With DgvPriceByPer
+                        .Rows.Add()
+                        .Rows(0).Cells(0).Value = ds.Tables("A").Rows(0).Item("u1Name")
+                        .Rows(0).Height = 38
+                        .Rows(0).Cells(0).ReadOnly = True
+                        .Rows(0).Cells(1).ReadOnly = False
+                        .Rows(0).Cells(2).ReadOnly = False
+                        .Rows(0).Cells(3).ReadOnly = False
+                        .Rows(0).Cells(4).ReadOnly = True
 
+                        .Rows.Add()
+                        .Rows(1).Cells(0).Value = ds.Tables("A").Rows(0).Item("u2Name")
+                        .Rows(1).Height = 38
+                        .Rows(1).Cells(0).ReadOnly = True
+                        .Rows(1).Cells(1).ReadOnly = False
+                        .Rows(1).Cells(2).ReadOnly = False
+                        .Rows(1).Cells(3).ReadOnly = False
+                        .Rows(1).Cells(4).ReadOnly = True
+                        If ds.Tables("A").Rows(0).Item("u2Name").ToString = "" Then .Rows(1).Visible = False
+
+                        .Rows.Add()
+                        .Rows(2).Cells(0).Value = ds.Tables("A").Rows(0).Item("u3Name")
+                        .Rows(2).Height = 38
+                        .Rows(2).Cells(0).ReadOnly = True
+                        .Rows(2).Cells(1).ReadOnly = False
+                        .Rows(2).Cells(2).ReadOnly = False
+                        .Rows(2).Cells(3).ReadOnly = False
+                        .Rows(2).Cells(4).ReadOnly = True
+                        If ds.Tables("A").Rows(0).Item("u3Name").ToString = "" Then .Rows(2).Visible = False
+
+                        .Rows.Add()
+                        .Rows(3).Cells(0).Value = ds.Tables("A").Rows(0).Item("u4Name")
+                        .Rows(3).Height = 38
+                        .Rows(3).Cells(0).ReadOnly = True
+                        .Rows(3).Cells(1).ReadOnly = False
+                        .Rows(3).Cells(2).ReadOnly = False
+                        .Rows(3).Cells(3).ReadOnly = False
+                        .Rows(3).Cells(4).ReadOnly = True
+                        If ds.Tables("A").Rows(0).Item("u4Name").ToString = "" Then .Rows(3).Visible = False
+                    End With
+                End With
+
+            Else
+                DgvPriceByPer.Rows.Clear()
+            End If
+
+        Catch ex As Exception
+            MsgBox("Error : " & ex.Message)
+        End Try
+    End Sub
     Private Sub Find_SaleUnit(ByVal v1 As String)
         Try
             DgvPrice.Rows.Clear()
@@ -397,58 +503,75 @@ Public Class UCItemSetPrice
             da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 With ds.Tables("A").Rows(0)
-                    Dim s_ As String = .Item("u1Qty") & " - " & .Item("u1Name")
-                    If .Item("u2Name") <> "" Then s_ = s_ & ", " & .Item("u2Qty") & " - " & .Item("u2Name")
-                    If .Item("u3Name") <> "" Then s_ = s_ & ", " & .Item("u3Qty") & " - " & .Item("u3Name")
-                    If .Item("u4Name") <> "" Then s_ = s_ & ", " & .Item("u4Qty") & " - " & .Item("u4Name")
+                    'Dim s_ As String = .Item("u1Qty") & " - " & .Item("u1Name")
+                    'If .Item("u2Name") <> "" Then s_ = s_ & ", " & .Item("u2Qty") & " - " & .Item("u2Name")
+                    'If .Item("u3Name") <> "" Then s_ = s_ & ", " & .Item("u3Qty") & " - " & .Item("u3Name")
+                    'If .Item("u4Name") <> "" Then s_ = s_ & ", " & .Item("u4Qty") & " - " & .Item("u4Name")
                     'sUAID.Text = .Item("sUName").ToString
                     With DgvPrice
                         'For Discount
+                        '.Rows.Add()
+                        '.Rows(0).Cells(0).Value = "ဝယ်ဈေး"
+                        '.Rows(0).Height = 38
+                        '.Rows(0).Cells(0).ReadOnly = True
+                        '.Rows(0).Cells(1).ReadOnly = True
+                        '.Rows(0).Cells(2).ReadOnly = True
+                        '.Rows(0).Cells(3).ReadOnly = True
+
                         .Rows.Add()
                         .Rows(0).Cells(0).Value = "Discount %"
                         .Rows(0).Height = 38
                         .Rows(0).Cells(0).ReadOnly = True
-                        .Rows(0).Cells(1).ReadOnly = False
+                        .Rows(0).Cells(1).ReadOnly = True
                         .Rows(0).Cells(2).ReadOnly = False
                         .Rows(0).Cells(3).ReadOnly = False
+                        .Rows(0).Cells(4).ReadOnly = False
 
                         .Rows.Add()
                         .Rows(1).Cells(0).Value = ds.Tables("A").Rows(0).Item("u1Name")
                         .Rows(1).Height = 38
                         .Rows(1).Cells(0).ReadOnly = True
-                        .Rows(1).Cells(1).ReadOnly = False
+                        .Rows(1).Cells(1).ReadOnly = True
                         .Rows(1).Cells(2).ReadOnly = False
                         .Rows(1).Cells(3).ReadOnly = False
+                        .Rows(1).Cells(4).ReadOnly = False
+                        .Rows(1).Cells(5).Value = ds.Tables("A").Rows(0).Item("u1Qty")
 
                         .Rows.Add()
                         .Rows(2).Cells(0).Value = ds.Tables("A").Rows(0).Item("u2Name")
                         .Rows(2).Height = 38
                         .Rows(2).Cells(0).ReadOnly = True
-                        .Rows(2).Cells(1).ReadOnly = False
+                        .Rows(2).Cells(1).ReadOnly = True
                         .Rows(2).Cells(2).ReadOnly = False
                         .Rows(2).Cells(3).ReadOnly = False
+                        .Rows(2).Cells(4).ReadOnly = False
+                        .Rows(2).Cells(5).Value = ds.Tables("A").Rows(0).Item("u2Qty")
                         If ds.Tables("A").Rows(0).Item("u2Name").ToString = "" Then .Rows(2).Visible = False
 
                         .Rows.Add()
                         .Rows(3).Cells(0).Value = ds.Tables("A").Rows(0).Item("u3Name")
                         .Rows(3).Height = 38
                         .Rows(3).Cells(0).ReadOnly = True
-                        .Rows(3).Cells(1).ReadOnly = False
+                        .Rows(3).Cells(1).ReadOnly = True
                         .Rows(3).Cells(2).ReadOnly = False
                         .Rows(3).Cells(3).ReadOnly = False
+                        .Rows(3).Cells(4).ReadOnly = False
+                        .Rows(3).Cells(5).Value = ds.Tables("A").Rows(0).Item("u3Qty")
                         If ds.Tables("A").Rows(0).Item("u3Name").ToString = "" Then .Rows(3).Visible = False
 
                         .Rows.Add()
                         .Rows(4).Cells(0).Value = ds.Tables("A").Rows(0).Item("u4Name")
                         .Rows(4).Height = 38
                         .Rows(4).Cells(0).ReadOnly = True
-                        .Rows(4).Cells(1).ReadOnly = False
+                        .Rows(4).Cells(1).ReadOnly = True
                         .Rows(4).Cells(2).ReadOnly = False
                         .Rows(4).Cells(3).ReadOnly = False
+                        .Rows(4).Cells(4).ReadOnly = False
+                        .Rows(4).Cells(5).Value = ds.Tables("A").Rows(0).Item("u4Qty")
                         If ds.Tables("A").Rows(0).Item("u4Name").ToString = "" Then .Rows(4).Visible = False
                     End With
 
-                    lblSaleUnit.Text = "အရောင်း Unit (" & s_ & ")"
+                    'lblSaleUnit.Text = "အရောင်း Unit (" & s_ & ")"
                     'lblU1Sale.Text = .Item("u1Name")
                     'lblU2Sale.Text = .Item("u2Name")
                     'lblU3Sale.Text = .Item("u3Name")
@@ -468,11 +591,15 @@ Public Class UCItemSetPrice
         End Try
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If EditInDgv = False And sAID > 0 Then
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        If isByOne And sAID > 0 Then
             EditByOne()
-        ElseIf EditInDgv = True And sAID = 0 Then
-            EditByAll()
+        Else
+            If chkDoAction.Checked Then
+                EditByAll()
+            Else
+                EditByAllPercent()
+            End If
         End If
     End Sub
     Private Sub EditByOne()
@@ -492,25 +619,25 @@ Public Class UCItemSetPrice
 
         'jsonObjectnew("Reorder") = .Cells(20 + 1).Value.ToString
         With DgvPrice
-            jsonObjectnew("D1") = ChangeNumber(.Rows(0).Cells(1).Value.ToString).ToString
-            jsonObjectnew("D2") = ChangeNumber(.Rows(0).Cells(2).Value.ToString).ToString
-            jsonObjectnew("D3") = ChangeNumber(.Rows(0).Cells(3).Value.ToString).ToString
+            jsonObjectnew("D1") = ChangeNumber(.Rows(0).Cells(2).Value.ToString).ToString
+            jsonObjectnew("D2") = ChangeNumber(.Rows(0).Cells(3).Value.ToString).ToString
+            jsonObjectnew("D3") = ChangeNumber(.Rows(0).Cells(4).Value.ToString).ToString
 
-            jsonObjectnew("SPrice1") = ChangeNumber(.Rows(1).Cells(1).Value.ToString).ToString
-            jsonObjectnew("SPrice2") = ChangeNumber(.Rows(1).Cells(2).Value.ToString).ToString
-            jsonObjectnew("SPrice3") = ChangeNumber(.Rows(1).Cells(3).Value.ToString).ToString
+            jsonObjectnew("SPrice1") = ChangeNumber(.Rows(1).Cells(2).Value.ToString).ToString
+            jsonObjectnew("SPrice2") = ChangeNumber(.Rows(1).Cells(3).Value.ToString).ToString
+            jsonObjectnew("SPrice3") = ChangeNumber(.Rows(1).Cells(4).Value.ToString).ToString
 
-            jsonObjectnew("Su2Price1") = ChangeNumber(.Rows(2).Cells(1).Value.ToString).ToString
-            jsonObjectnew("Su2Price2") = ChangeNumber(.Rows(2).Cells(2).Value.ToString).ToString
-            jsonObjectnew("Su2Price3") = ChangeNumber(.Rows(2).Cells(3).Value.ToString).ToString
+            jsonObjectnew("Su2Price1") = ChangeNumber(.Rows(2).Cells(2).Value.ToString).ToString
+            jsonObjectnew("Su2Price2") = ChangeNumber(.Rows(2).Cells(3).Value.ToString).ToString
+            jsonObjectnew("Su2Price3") = ChangeNumber(.Rows(2).Cells(4).Value.ToString).ToString
 
-            jsonObjectnew("Su3Price1") = ChangeNumber(.Rows(3).Cells(1).Value.ToString).ToString
-            jsonObjectnew("Su3Price2") = ChangeNumber(.Rows(3).Cells(2).Value.ToString).ToString
-            jsonObjectnew("Su3Price3") = ChangeNumber(.Rows(3).Cells(3).Value.ToString).ToString
+            jsonObjectnew("Su3Price1") = ChangeNumber(.Rows(3).Cells(2).Value.ToString).ToString
+            jsonObjectnew("Su3Price2") = ChangeNumber(.Rows(3).Cells(3).Value.ToString).ToString
+            jsonObjectnew("Su3Price3") = ChangeNumber(.Rows(3).Cells(4).Value.ToString).ToString
 
-            jsonObjectnew("Su4Price1") = ChangeNumber(.Rows(4).Cells(1).Value.ToString).ToString
-            jsonObjectnew("Su4Price2") = ChangeNumber(.Rows(4).Cells(2).Value.ToString).ToString
-            jsonObjectnew("Su4Price3") = ChangeNumber(.Rows(4).Cells(3).Value.ToString).ToString
+            jsonObjectnew("Su4Price1") = ChangeNumber(.Rows(4).Cells(2).Value.ToString).ToString
+            jsonObjectnew("Su4Price2") = ChangeNumber(.Rows(4).Cells(3).Value.ToString).ToString
+            jsonObjectnew("Su4Price3") = ChangeNumber(.Rows(4).Cells(4).Value.ToString).ToString
         End With
 
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
@@ -527,14 +654,62 @@ Public Class UCItemSetPrice
         DgvPrice.Rows.Clear()
         DgvPrice.Visible = True
         sAID = 0
-        EditInDgv = False
+        isByOne = False
     End Sub
 
-    Private Sub EditByAll()
-        If EditInDgv = False Then
-            MsgBox("Select Data First!")
+    Private Sub EditByAllPercent()
+
+        If chkDoActionByPPrice.Checked = False Then
+            MsgBox("Check      ရာခိုင်နှုန်းဖြင့် သတ်မှတ်မည်!")
             Exit Sub
         End If
+        If cboDoType.Text = "" Or CboSerch.Text = "" Then
+            MsgBox("ရှာဖွေပုံစံမရှိပါ, ပြန်လည်ရှာဖွေပါ။")
+            Exit Sub
+        End If
+
+        Dim upd As String = ""
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("rkey") = RegKey
+        jsonObjectnew("DoType") = cboDoType.Text
+        jsonObjectnew("CboSerch") = CboSerch.Text
+        jsonObjectnew("RegAcNo") = RegAcNo
+        With DgvPriceByPer
+            jsonObjectnew("SPrice1") = ChangeNumber(.Rows(0).Cells(1).Value.ToString).ToString
+            jsonObjectnew("SPrice2") = ChangeNumber(.Rows(0).Cells(2).Value.ToString).ToString
+            jsonObjectnew("SPrice3") = ChangeNumber(.Rows(0).Cells(3).Value.ToString).ToString
+
+            jsonObjectnew("Su2Price1") = ChangeNumber(.Rows(1).Cells(1).Value.ToString).ToString
+            jsonObjectnew("Su2Price2") = ChangeNumber(.Rows(1).Cells(2).Value.ToString).ToString
+            jsonObjectnew("Su2Price3") = ChangeNumber(.Rows(1).Cells(3).Value.ToString).ToString
+
+            jsonObjectnew("Su3Price1") = ChangeNumber(.Rows(2).Cells(1).Value.ToString).ToString
+            jsonObjectnew("Su3Price2") = ChangeNumber(.Rows(2).Cells(2).Value.ToString).ToString
+            jsonObjectnew("Su3Price3") = ChangeNumber(.Rows(2).Cells(3).Value.ToString).ToString
+
+            jsonObjectnew("Su4Price1") = ChangeNumber(.Rows(3).Cells(1).Value.ToString).ToString
+            jsonObjectnew("Su4Price2") = ChangeNumber(.Rows(3).Cells(2).Value.ToString).ToString
+            jsonObjectnew("Su4Price3") = ChangeNumber(.Rows(3).Cells(3).Value.ToString).ToString
+        End With
+
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdatePricePurchaseListByPer", jsonToSendnew)
+        If responseDictnew.ContainsKey("message") Then
+            If responseDictnew("std") = 0 Then
+                'Dim upd_SLite As String = responseDictnew("upd_SLite").ToString
+                'CreateTBL_Off(upd_SLite)
+            End If
+            MsgBox(responseDictnew("message").ToString)
+        End If
+
+        Dgv_Row.Rows.Clear()
+        DgvPrice.Rows.Clear()
+        DgvPriceByPer.Rows.Clear()
+        'DgvPrice.Visible = True
+        sAID = 0
+        isByOne = False
+    End Sub
+    Private Sub EditByAll()
         If chkDoAction.Checked = False Then
             MsgBox("Check confirm!")
             Exit Sub
@@ -543,13 +718,18 @@ Public Class UCItemSetPrice
             MsgBox("ရှာဖွေပုံစံမရှိပါ, ပြန်လည်ရှာဖွေပါ။")
             Exit Sub
         End If
+        Dim UpDownAmt As Double = ChangeNumber(txtAmount.Text).ToString()
+        If UpDownAmt = 0 Then
+            MsgBox("Empty Amount!")
+            Exit Sub
+        End If
         Dim upd As String = ""
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
-        Dim Act As String = "%"
-        If chkAmount.Checked Then Act = "Amt"
+        Dim Act As String = "Amt"
+        If ChkPercent.Checked Then Act = "%"
         jsonObjectnew("Action") = Act
-        jsonObjectnew("Percent") = ChangeNumber(txtPercent.Text).ToString
+        'jsonObjectnew("Percent") = ChangeNumber(txtPercent.Text).ToString
         jsonObjectnew("Amount") = ChangeNumber(txtAmount.Text).ToString
         'jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("DoType") = cboDoType.Text
@@ -563,12 +743,13 @@ Public Class UCItemSetPrice
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-        txtPercent.Text = "0"
+        'txtPercent.Text = "0"
+        ChkPercent.Checked = False
         txtAmount.Text = "0"
         Dgv_Row.Rows.Clear()
         DgvPrice.Rows.Clear()
         DgvPrice.Visible = True
         sAID = 0
-        EditInDgv = False
+        isByOne = False
     End Sub
 End Class

@@ -125,7 +125,7 @@ Public Class UC_SVr
                 lblAmount.Text = "0"
 
             Else
-                MsgBox("အရောင်း ဘောက်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
+                MsgBox("အရောင်း ဘောင်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
             End If
         Catch ex As Exception
         End Try
@@ -162,7 +162,7 @@ Public Class UC_SVr
         '    If SaleQty > RtnQty Then
         '        GetRefund(Vno)
         '    Else
-        '        MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
+        '        MsgBox("ငွေပြန်အမ်းပြီးသား ဘောင်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
         '    End If
 
         'Catch ex As Exception
@@ -323,7 +323,7 @@ Public Class UC_SVr
                 Return "Invalid Voucher!"
             End If
             If ChPrice_CAmt > 0 And ChPrice_BAmt > 0 Then
-                Return "Bank နှင့် Cash ပေးချေထားသော ဘောက်ချာကို ပြင်မရပါ။"
+                Return "Bank နှင့် Cash ပေးချေထားသော ဘောင်ချာကို ပြင်မရပါ။"
             End If
             If CAID_ > 0 Then
                 Return "အကြွေးရောင်းထားသော ပစ္စည်းကို ဈေးနှုန်း ပြင်မရပါ။"
@@ -388,7 +388,7 @@ Public Class UC_SVr
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("ဘောက်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf ReprintVr))
+        MenuStrip1.Items.Add("ဘောင်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf ReprintVr))
         MenuStrip1.Items.Add("ငွေပြန်အမ်းရန်", Nothing, New EventHandler(AddressOf SavedVr)) 'SRtn))
         'MenuStrip1.Items.Add("ငွေပြန်အမ်းရန် (ဘောင်ချာတစ်စောင်လုံး)", Nothing, New EventHandler(AddressOf DeleteWholeVr))
         MenuStrip1.Items.Add("CASH / BANK ပြင်ရန်", Nothing, New EventHandler(AddressOf ChangeCashBank))
@@ -479,7 +479,7 @@ Public Class UC_SVr
                 lblRtnAmt.Visible = True
                 lblRtn.Visible = True
             Else
-                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
+                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောင်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
             End If
 
         Catch ex As Exception
@@ -501,7 +501,7 @@ Public Class UC_SVr
                         .Cells(30).Value = "0¢0¢0¢0"  ' to update SaveSuQty
                     End With
                 Next
-                rtnType = "အရောင်းဘောက်ချာ တစ်စောင်လုံးဖျက်ခြင်း"
+                rtnType = "အရောင်းဘောင်ချာ တစ်စောင်လုံးဖျက်ခြင်း"
                 Edit_Purchaseing(True, .txtRmk.Text)
             End With
 
@@ -915,7 +915,7 @@ Public Class UC_SVr
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
-                Rpt_Print_Label = "အရောင်းဘောက်ချာ Find Data"
+                Rpt_Print_Label = "အရောင်းဘောင်ချာ Find Data"
                 Rpt_Print_Dgv = DgvVr
             End If
         End With
@@ -1146,7 +1146,7 @@ Public Class UC_SVr
                         Blc_Upd = CashTypeAmt
                     End If
                     If Blc_Upd > 0 Then
-                        Dim d2 As Integer = MessageBox.Show("အရောင်းဘောက်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
+                        Dim d2 As Integer = MessageBox.Show("အရောင်းဘောင်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
                                                                 " ရှိသည်၊ ယခု Cancel အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                         If d2 = 6 Then
                             'ReFundAmt = Blc_Upd - ReFundTaxAmt
@@ -1408,7 +1408,7 @@ Public Class UC_SVr
             End If
 
             If RtnQty > 0 Then
-                MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောက်ချာ ဖြစ်ပါသည်။ Deli pick သုံးမရပါ။")
+                MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောင်ချာ ဖြစ်ပါသည်။ Deli pick သုံးမရပါ။")
                 Exit Sub
             End If
 
@@ -1466,7 +1466,7 @@ Public Class UC_SVr
             End If
 
             If RtnQty > 0 Then
-                MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောက်ချာ ဖြစ်ပါသည်။ Remove Deli သုံးမရပါ။")
+                MsgBox("ငွေပြန်အမ်းပြီးထားသော ဘောင်ချာ ဖြစ်ပါသည်။ Remove Deli သုံးမရပါ။")
                 Exit Sub
             End If
 

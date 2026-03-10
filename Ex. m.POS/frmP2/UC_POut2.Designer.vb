@@ -79,7 +79,7 @@ Partial Class UC_POut2
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(8, 6)
+        Me.lblDraft.Location = New System.Drawing.Point(19, 6)
         Me.lblDraft.Name = "lblDraft"
         Me.lblDraft.Size = New System.Drawing.Size(89, 26)
         Me.lblDraft.TabIndex = 3260
@@ -92,7 +92,7 @@ Partial Class UC_POut2
         Me.lblPurchase.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblPurchase.ForeColor = System.Drawing.Color.Black
-        Me.lblPurchase.Location = New System.Drawing.Point(27, 7)
+        Me.lblPurchase.Location = New System.Drawing.Point(39, 7)
         Me.lblPurchase.Name = "lblPurchase"
         Me.lblPurchase.Size = New System.Drawing.Size(51, 26)
         Me.lblPurchase.TabIndex = 3265
@@ -105,37 +105,37 @@ Partial Class UC_POut2
         Me.lblVou.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblVou.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblVou.ForeColor = System.Drawing.Color.Black
-        Me.lblVou.Location = New System.Drawing.Point(12, 6)
+        Me.lblVou.Location = New System.Drawing.Point(6, 6)
         Me.lblVou.Name = "lblVou"
-        Me.lblVou.Size = New System.Drawing.Size(77, 26)
+        Me.lblVou.Size = New System.Drawing.Size(109, 26)
         Me.lblVou.TabIndex = 3323
-        Me.lblVou.Text = "ဘောက်ချာ"
+        Me.lblVou.Text = "အဝယ်ဘောင်ချာ"
         '
         'pnlPurchase
         '
         Me.pnlPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPurchase.Controls.Add(Me.lblPurchase)
-        Me.pnlPurchase.Location = New System.Drawing.Point(951, 14)
+        Me.pnlPurchase.Location = New System.Drawing.Point(894, 14)
         Me.pnlPurchase.Name = "pnlPurchase"
-        Me.pnlPurchase.Size = New System.Drawing.Size(104, 39)
+        Me.pnlPurchase.Size = New System.Drawing.Size(122, 39)
         Me.pnlPurchase.TabIndex = 3433
         '
         'pnlDraft
         '
         Me.pnlDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlDraft.Controls.Add(Me.lblDraft)
-        Me.pnlDraft.Location = New System.Drawing.Point(1058, 14)
+        Me.pnlDraft.Location = New System.Drawing.Point(1021, 14)
         Me.pnlDraft.Name = "pnlDraft"
-        Me.pnlDraft.Size = New System.Drawing.Size(104, 39)
+        Me.pnlDraft.Size = New System.Drawing.Size(122, 39)
         Me.pnlDraft.TabIndex = 3434
         '
         'pnlVou
         '
         Me.pnlVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlVou.Controls.Add(Me.lblVou)
-        Me.pnlVou.Location = New System.Drawing.Point(1165, 14)
+        Me.pnlVou.Location = New System.Drawing.Point(1148, 14)
         Me.pnlVou.Name = "pnlVou"
-        Me.pnlVou.Size = New System.Drawing.Size(104, 39)
+        Me.pnlVou.Size = New System.Drawing.Size(122, 39)
         Me.pnlVou.TabIndex = 3434
         '
         'UC_POut2

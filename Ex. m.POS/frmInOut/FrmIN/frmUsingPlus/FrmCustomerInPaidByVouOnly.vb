@@ -163,7 +163,7 @@ Public Class FrmCustomerInPaidByVouOnly
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "အကြွေးရငွေ (ဘောက်ချာဖြင့်)"
+            Case "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
                 rtn = "CInByVou"
             Case "COD"
                 rtn = "CInCODYa"

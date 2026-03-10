@@ -107,7 +107,7 @@ Partial Class FrmSupplierPaidByVr
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(77, 26)
         Me.Label2.TabIndex = 3216
-        Me.Label2.Text = "ဘောက်ချာ"
+        Me.Label2.Text = "ဘောင်ချာ"
         '
         'lblRAmt
         '
@@ -387,7 +387,7 @@ Partial Class FrmSupplierPaidByVr
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ဘောက်ချာလိုက်ငွေပေးချေရန်"
+        Me.Text = "ဘောင်ချာလိုက်ငွေပေးချေရန်"
         Me.UiGroupBox1.ResumeLayout(False)
         Me.UiGroupBox1.PerformLayout()
         Me.pnlPrinter.ResumeLayout(False)

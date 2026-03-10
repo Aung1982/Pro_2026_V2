@@ -301,7 +301,7 @@ Public Class FrmSupplierPaidByVouOnly
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "အကြွေးဆပ် (ဘောက်ချာဖြင့်)"
+            Case "အကြွေးဆပ် (ဘောင်ချာဖြင့်)"
                 rtn = "SOutByVou"
             Case "Consigment ပေးငွေ"
                 rtn = "SOutConsg"

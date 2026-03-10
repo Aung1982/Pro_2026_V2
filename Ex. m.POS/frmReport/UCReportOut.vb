@@ -3,7 +3,8 @@
 Public Class UCReportOut
     Dim U As UCReportOut
     Dim UC_ReportAccount As UCReportAccount = New UCReportAccount
-    Dim UCRptPS As UCPosReport = New UCPosReport
+    'Dim UCRptPS As UCPosReport = New UCPosReport
+    Dim UCPos_Rpt As UCPosRpt = New UCPosRpt
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -36,9 +37,9 @@ Public Class UCReportOut
 
     Private Sub Label1_Click(sender As Object, e As EventArgs) Handles lblPOS.Click
         InClr()
-        FrmDeshboard.UCFormPanel(UCRptPS, FrmDeshboard.Panel_Main)
-        UCRptPS.DGVSaleByItem.Visible = True
-        UCRptPS.LoadIni()
+        FrmDeshboard.UCFormPanel(UCPos_Rpt, FrmDeshboard.Panel_Main)
+        'UCRptPS.DGVSaleByItem.Visible = True
+        UCPos_Rpt.LoadIni()
         pnlPOS.BackColor = Sl_Clr
         lblPOS.ForeColor = Color.White
     End Sub

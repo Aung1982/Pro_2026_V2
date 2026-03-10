@@ -31,6 +31,7 @@ Public Class UCReportAccount
     End Sub
     Public Sub LoadIni()
         UIColor()
+
         btnTrial.BackColor = Color.FromArgb(125, 125, 125)
         btnTrial.ForeColor = Color.White
 

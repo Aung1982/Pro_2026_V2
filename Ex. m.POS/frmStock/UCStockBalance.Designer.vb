@@ -25,10 +25,6 @@ Partial Class UCStockBalance
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -44,30 +40,11 @@ Partial Class UCStockBalance
         Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
-        Me.txtEDate = New System.Windows.Forms.DateTimePicker()
-        Me.txtSDate = New System.Windows.Forms.DateTimePicker()
-        Me.pNlDate = New System.Windows.Forms.Panel()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.cboDate = New System.Windows.Forms.ComboBox()
-        Me.cboBlcStore = New System.Windows.Forms.ComboBox()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.CboBlcSerch = New System.Windows.Forms.ComboBox()
-        Me.cboBlcType = New System.Windows.Forms.ComboBox()
-        Me.DgvDetails = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.lblStockName = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.lblTotalIn = New System.Windows.Forms.Label()
-        Me.lblTotalOut = New System.Windows.Forms.Label()
-        Me.lblTotalQty = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
         Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column24 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -94,6 +71,29 @@ Partial Class UCStockBalance
         Me.Column18 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column19 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column20 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.txtEDate = New System.Windows.Forms.DateTimePicker()
+        Me.txtSDate = New System.Windows.Forms.DateTimePicker()
+        Me.pNlDate = New System.Windows.Forms.Panel()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.cboDate = New System.Windows.Forms.ComboBox()
+        Me.cboBlcStore = New System.Windows.Forms.ComboBox()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.CboBlcSerch = New System.Windows.Forms.ComboBox()
+        Me.cboBlcType = New System.Windows.Forms.ComboBox()
+        Me.DgvDetails = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.lblStockName = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.lblTotalIn = New System.Windows.Forms.Label()
+        Me.lblTotalOut = New System.Windows.Forms.Label()
+        Me.lblTotalQty = New System.Windows.Forms.Label()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button3 = New System.Windows.Forms.Button()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pNlDate.SuspendLayout()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -146,6 +146,209 @@ Partial Class UCStockBalance
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DataGridView1.Size = New System.Drawing.Size(754, 514)
         Me.DataGridView1.TabIndex = 3401
+        '
+        'ID
+        '
+        Me.ID.HeaderText = "စဉ်"
+        Me.ID.MinimumWidth = 6
+        Me.ID.Name = "ID"
+        Me.ID.Width = 50
+        '
+        'Column24
+        '
+        Me.Column24.HeaderText = "Barcode"
+        Me.Column24.MinimumWidth = 6
+        Me.Column24.Name = "Column24"
+        Me.Column24.Width = 120
+        '
+        'EmployeeID
+        '
+        Me.EmployeeID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.EmployeeID.HeaderText = "အမည်"
+        Me.EmployeeID.MinimumWidth = 6
+        Me.EmployeeID.Name = "EmployeeID"
+        '
+        'Position
+        '
+        Me.Position.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
+        Me.Position.MinimumWidth = 6
+        Me.Position.Name = "Position"
+        '
+        'Dept
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Dept.DefaultCellStyle = DataGridViewCellStyle2
+        Me.Dept.HeaderText = "စာရင်းဖွင့်"
+        Me.Dept.MinimumWidth = 6
+        Me.Dept.Name = "Dept"
+        Me.Dept.Width = 90
+        '
+        'Column15
+        '
+        Me.Column15.HeaderText = "အဝင်"
+        Me.Column15.Name = "Column15"
+        '
+        'Column16
+        '
+        Me.Column16.HeaderText = "အထွက်"
+        Me.Column16.Name = "Column16"
+        '
+        'Column7
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column7.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Column7.HeaderText = "စာရင်းပိတ်"
+        Me.Column7.Name = "Column7"
+        Me.Column7.Width = 90
+        '
+        'Column17
+        '
+        Me.Column17.HeaderText = "AID"
+        Me.Column17.Name = "Column17"
+        Me.Column17.Visible = False
+        '
+        'Column4
+        '
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column4.DefaultCellStyle = DataGridViewCellStyle4
+        Me.Column4.HeaderText = "အဝယ်"
+        Me.Column4.MinimumWidth = 6
+        Me.Column4.Name = "Column4"
+        Me.Column4.Visible = False
+        Me.Column4.Width = 90
+        '
+        'Column1
+        '
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column1.DefaultCellStyle = DataGridViewCellStyle5
+        Me.Column1.HeaderText = "Conv. Create"
+        Me.Column1.MinimumWidth = 6
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        Me.Column1.Width = 90
+        '
+        'Column2
+        '
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle6
+        Me.Column2.HeaderText = "Transfer In"
+        Me.Column2.MinimumWidth = 6
+        Me.Column2.Name = "Column2"
+        Me.Column2.Visible = False
+        Me.Column2.Width = 90
+        '
+        'Column9
+        '
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column9.DefaultCellStyle = DataGridViewCellStyle7
+        Me.Column9.HeaderText = "Sale Refund In"
+        Me.Column9.Name = "Column9"
+        Me.Column9.Visible = False
+        '
+        'Column13
+        '
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column13.DefaultCellStyle = DataGridViewCellStyle8
+        Me.Column13.HeaderText = "အရေအတွက်ညှိ (+)"
+        Me.Column13.Name = "Column13"
+        Me.Column13.Visible = False
+        '
+        'Column27
+        '
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column27.DefaultCellStyle = DataGridViewCellStyle9
+        Me.Column27.HeaderText = "Sale"
+        Me.Column27.Name = "Column27"
+        Me.Column27.Visible = False
+        Me.Column27.Width = 90
+        '
+        'Column3
+        '
+        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column3.DefaultCellStyle = DataGridViewCellStyle10
+        Me.Column3.HeaderText = "Transfer Out"
+        Me.Column3.MinimumWidth = 6
+        Me.Column3.Name = "Column3"
+        Me.Column3.Visible = False
+        Me.Column3.Width = 90
+        '
+        'Column5
+        '
+        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column5.DefaultCellStyle = DataGridViewCellStyle11
+        Me.Column5.HeaderText = "ပျက်စီးဆုံးရှုံး"
+        Me.Column5.MinimumWidth = 6
+        Me.Column5.Name = "Column5"
+        Me.Column5.Visible = False
+        Me.Column5.Width = 90
+        '
+        'Column6
+        '
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column6.DefaultCellStyle = DataGridViewCellStyle12
+        Me.Column6.HeaderText = "ဆိုင်သုံး"
+        Me.Column6.MinimumWidth = 6
+        Me.Column6.Name = "Column6"
+        Me.Column6.Visible = False
+        Me.Column6.Width = 90
+        '
+        'Column11
+        '
+        DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column11.DefaultCellStyle = DataGridViewCellStyle13
+        Me.Column11.HeaderText = "Conv. Create"
+        Me.Column11.MinimumWidth = 6
+        Me.Column11.Name = "Column11"
+        Me.Column11.Visible = False
+        Me.Column11.Width = 90
+        '
+        'Column10
+        '
+        DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column10.DefaultCellStyle = DataGridViewCellStyle14
+        Me.Column10.HeaderText = "Purchase Return Out"
+        Me.Column10.Name = "Column10"
+        Me.Column10.Visible = False
+        '
+        'Column12
+        '
+        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column12.DefaultCellStyle = DataGridViewCellStyle15
+        Me.Column12.HeaderText = "Order Out"
+        Me.Column12.Name = "Column12"
+        Me.Column12.Visible = False
+        '
+        'Column14
+        '
+        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column14.DefaultCellStyle = DataGridViewCellStyle16
+        Me.Column14.HeaderText = "အရေအတွက်ညှိ (-)"
+        Me.Column14.Name = "Column14"
+        Me.Column14.Visible = False
+        '
+        'Column8
+        '
+        Me.Column8.HeaderText = "Purchase Unit"
+        Me.Column8.Name = "Column8"
+        Me.Column8.Visible = False
+        '
+        'Column18
+        '
+        Me.Column18.HeaderText = "CurrentQty"
+        Me.Column18.Name = "Column18"
+        Me.Column18.Visible = False
+        '
+        'Column19
+        '
+        Me.Column19.HeaderText = "Catg"
+        Me.Column19.Name = "Column19"
+        Me.Column19.Visible = False
+        '
+        'Column20
+        '
+        Me.Column20.HeaderText = "isConvertion"
+        Me.Column20.Name = "Column20"
+        Me.Column20.Visible = False
         '
         'txtEDate
         '
@@ -209,7 +412,7 @@ Partial Class UCStockBalance
         Me.cboBlcStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboBlcStore.ForeColor = System.Drawing.Color.Black
         Me.cboBlcStore.FormattingEnabled = True
-        Me.cboBlcStore.Items.AddRange(New Object() {"ဘောက်ချာနံပါတ်"})
+        Me.cboBlcStore.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
         Me.cboBlcStore.Location = New System.Drawing.Point(5, 3)
         Me.cboBlcStore.Name = "cboBlcStore"
         Me.cboBlcStore.Size = New System.Drawing.Size(135, 34)
@@ -443,209 +646,6 @@ Partial Class UCStockBalance
         Me.Button3.Size = New System.Drawing.Size(31, 31)
         Me.Button3.TabIndex = 3546
         Me.Button3.UseVisualStyleBackColor = False
-        '
-        'ID
-        '
-        Me.ID.HeaderText = "စဉ်"
-        Me.ID.MinimumWidth = 6
-        Me.ID.Name = "ID"
-        Me.ID.Width = 50
-        '
-        'Column24
-        '
-        Me.Column24.HeaderText = "Barcode"
-        Me.Column24.MinimumWidth = 6
-        Me.Column24.Name = "Column24"
-        Me.Column24.Width = 120
-        '
-        'EmployeeID
-        '
-        Me.EmployeeID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.EmployeeID.HeaderText = "အမည်"
-        Me.EmployeeID.MinimumWidth = 6
-        Me.EmployeeID.Name = "EmployeeID"
-        '
-        'Position
-        '
-        Me.Position.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
-        Me.Position.MinimumWidth = 6
-        Me.Position.Name = "Position"
-        '
-        'Dept
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Dept.DefaultCellStyle = DataGridViewCellStyle2
-        Me.Dept.HeaderText = "စာရင်းဖွင့်"
-        Me.Dept.MinimumWidth = 6
-        Me.Dept.Name = "Dept"
-        Me.Dept.Width = 90
-        '
-        'Column15
-        '
-        Me.Column15.HeaderText = "အဝင်"
-        Me.Column15.Name = "Column15"
-        '
-        'Column16
-        '
-        Me.Column16.HeaderText = "အထွက်"
-        Me.Column16.Name = "Column16"
-        '
-        'Column7
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column7.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Column7.HeaderText = "စာရင်းပိတ်"
-        Me.Column7.Name = "Column7"
-        Me.Column7.Width = 90
-        '
-        'Column17
-        '
-        Me.Column17.HeaderText = "AID"
-        Me.Column17.Name = "Column17"
-        Me.Column17.Visible = False
-        '
-        'Column4
-        '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column4.DefaultCellStyle = DataGridViewCellStyle4
-        Me.Column4.HeaderText = "အဝယ်"
-        Me.Column4.MinimumWidth = 6
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
-        Me.Column4.Width = 90
-        '
-        'Column1
-        '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column1.DefaultCellStyle = DataGridViewCellStyle5
-        Me.Column1.HeaderText = "Conv. Create"
-        Me.Column1.MinimumWidth = 6
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
-        Me.Column1.Width = 90
-        '
-        'Column2
-        '
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle6
-        Me.Column2.HeaderText = "Transfer In"
-        Me.Column2.MinimumWidth = 6
-        Me.Column2.Name = "Column2"
-        Me.Column2.Visible = False
-        Me.Column2.Width = 90
-        '
-        'Column9
-        '
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column9.DefaultCellStyle = DataGridViewCellStyle7
-        Me.Column9.HeaderText = "Sale Refund In"
-        Me.Column9.Name = "Column9"
-        Me.Column9.Visible = False
-        '
-        'Column13
-        '
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column13.DefaultCellStyle = DataGridViewCellStyle8
-        Me.Column13.HeaderText = "အရေအတွက်ညှိ (+)"
-        Me.Column13.Name = "Column13"
-        Me.Column13.Visible = False
-        '
-        'Column27
-        '
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column27.DefaultCellStyle = DataGridViewCellStyle9
-        Me.Column27.HeaderText = "Sale"
-        Me.Column27.Name = "Column27"
-        Me.Column27.Visible = False
-        Me.Column27.Width = 90
-        '
-        'Column3
-        '
-        DataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column3.DefaultCellStyle = DataGridViewCellStyle10
-        Me.Column3.HeaderText = "Transfer Out"
-        Me.Column3.MinimumWidth = 6
-        Me.Column3.Name = "Column3"
-        Me.Column3.Visible = False
-        Me.Column3.Width = 90
-        '
-        'Column5
-        '
-        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column5.DefaultCellStyle = DataGridViewCellStyle11
-        Me.Column5.HeaderText = "ပျက်စီးဆုံးရှုံး"
-        Me.Column5.MinimumWidth = 6
-        Me.Column5.Name = "Column5"
-        Me.Column5.Visible = False
-        Me.Column5.Width = 90
-        '
-        'Column6
-        '
-        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column6.DefaultCellStyle = DataGridViewCellStyle12
-        Me.Column6.HeaderText = "ဆိုင်သုံး"
-        Me.Column6.MinimumWidth = 6
-        Me.Column6.Name = "Column6"
-        Me.Column6.Visible = False
-        Me.Column6.Width = 90
-        '
-        'Column11
-        '
-        DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column11.DefaultCellStyle = DataGridViewCellStyle13
-        Me.Column11.HeaderText = "Conv. Create"
-        Me.Column11.MinimumWidth = 6
-        Me.Column11.Name = "Column11"
-        Me.Column11.Visible = False
-        Me.Column11.Width = 90
-        '
-        'Column10
-        '
-        DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column10.DefaultCellStyle = DataGridViewCellStyle14
-        Me.Column10.HeaderText = "Purchase Return Out"
-        Me.Column10.Name = "Column10"
-        Me.Column10.Visible = False
-        '
-        'Column12
-        '
-        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column12.DefaultCellStyle = DataGridViewCellStyle15
-        Me.Column12.HeaderText = "Order Out"
-        Me.Column12.Name = "Column12"
-        Me.Column12.Visible = False
-        '
-        'Column14
-        '
-        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column14.DefaultCellStyle = DataGridViewCellStyle16
-        Me.Column14.HeaderText = "အရေအတွက်ညှိ (-)"
-        Me.Column14.Name = "Column14"
-        Me.Column14.Visible = False
-        '
-        'Column8
-        '
-        Me.Column8.HeaderText = "Purchase Unit"
-        Me.Column8.Name = "Column8"
-        Me.Column8.Visible = False
-        '
-        'Column18
-        '
-        Me.Column18.HeaderText = "CurrentQty"
-        Me.Column18.Name = "Column18"
-        Me.Column18.Visible = False
-        '
-        'Column19
-        '
-        Me.Column19.HeaderText = "Catg"
-        Me.Column19.Name = "Column19"
-        Me.Column19.Visible = False
-        '
-        'Column20
-        '
-        Me.Column20.HeaderText = "isConvertion"
-        Me.Column20.Name = "Column20"
-        Me.Column20.Visible = False
         '
         'UCStockBalance
         '

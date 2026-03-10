@@ -652,7 +652,7 @@ Public Class UCDebitCredit
         Try
             Dim vNo As String = DgvByOne.CurrentRow.Cells(8).Value.ToString
             If vNo = "" Then
-                MsgBox("အရောင်းအဝယ် ဘောက်ချာများကိုသာ အသေးစိတ်ကြည့်လို့ရနိုင်သည်။")
+                MsgBox("အရောင်းအဝယ် ဘောင်ချာများကိုသာ အသေးစိတ်ကြည့်လို့ရနိုင်သည်။")
                 Exit Sub
             End If
             If cboType.Text = "Other" Or cboType.Text = "ဝန်ထမ်း" Or cboType.Text = "Bank" Then

@@ -208,7 +208,7 @@ Partial Class FrmSetShopData
         Me.Name = "FrmSetShopData"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ဘောက်ချာပိုင်း အချက်အလက်များထည့်ရန်"
+        Me.Text = "ဘောင်ချာပိုင်း အချက်အလက်များထည့်ရန်"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

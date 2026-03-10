@@ -40,7 +40,7 @@ Public Class UC_PVr
                 Button3.Visible = True
             Else
                 isRefund = False
-                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောက်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
+                MsgBox("ငွေပြန်အမ်းပြီးသား ဘောင်ချာ ဖြစ်ပါသည်။ ထပ်မံ၍ ငွေပြန်အမ်းမရပါ။")
             End If
 
         Catch ex As Exception
@@ -219,7 +219,7 @@ Public Class UC_PVr
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
-        'MenuStrip1.Items.Add("ဘောက်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf Dele))
+        'MenuStrip1.Items.Add("ဘောင်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Items.Add("အဝယ်ပြန်ပို့ရန်", Nothing, New EventHandler(AddressOf SRtn)) 'IMEI များ အဝယ် ပြန်ပို့ အတွက် ကျန်
         MenuStrip1.Items.Add("CASH / BANK ပြင်ရန်", Nothing, New EventHandler(AddressOf ChangeCashBank))
         MenuStrip1.Items.Add("ဝန်ထမ်းအမည်ပြောင်းထည့်ရန်", Nothing, New EventHandler(AddressOf ChangeCashier))
@@ -592,7 +592,7 @@ Public Class UC_PVr
                 .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
-                Rpt_Print_Label = "အဝယ်ဘောက်ချာ Find Data"
+                Rpt_Print_Label = "အဝယ်ဘောင်ချာ Find Data"
                 Rpt_Print_Dgv = DgvVr
             End If
         End With
@@ -614,7 +614,7 @@ Public Class UC_PVr
                     .Cells(23).Value = "All"
                 End With
             Next
-            rtnType = " အဝယ်ဘောက်ချာတစ်စောင် လုံးဖျက်ခြင်း"
+            rtnType = " အဝယ်ဘောင်ချာတစ်စောင် လုံးဖျက်ခြင်း"
             Edit_Purchaseing(.txtRmk.Text)
         End With
         'End If
@@ -697,7 +697,7 @@ Public Class UC_PVr
                     .Columns(21).Visible = is_ImeiUsed
                     .Columns(25).Visible = False
 
-                    Rpt_Print_Label = "အဝယ်ဘောက်ချာ (" & v1 & ")"
+                    Rpt_Print_Label = "အဝယ်ဘောင်ချာ (" & v1 & ")"
                     Rpt_Print_Dgv = Dgv_Refund
 
                     Label8.Text = "Vou."
@@ -913,9 +913,9 @@ Public Class UC_PVr
                     Blc_Upd = OutAmt
                 End If
                 If isPaidedBank = 0 Then
-                    StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+                    StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
                 Else
-                    StrMsg = "ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+                    StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
                 End If
                 If Blc_Upd > 0 Then
                     Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
@@ -1097,7 +1097,7 @@ Public Class UC_PVr
                         Blc_Upd = OutAmt
                     End If
                     If Blc_Upd > 0 Then
-                        Dim d2 As Integer = MessageBox.Show("ဒီဘောက်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " (" & Std_Currency & ") ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " (" & Std_Currency & ") ကိုနုတ်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                        Dim d2 As Integer = MessageBox.Show("ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " (" & Std_Currency & ") ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " (" & Std_Currency & ") ကိုနုတ်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                         If d2 = 6 Then
                             ReFundAmt = Blc_Upd
                             isCrdPurchase = 1

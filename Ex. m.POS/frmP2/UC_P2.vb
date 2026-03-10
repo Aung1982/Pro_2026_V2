@@ -48,7 +48,7 @@ Public Class UC_P2
             .GridColor = Color.FromArgb(190, 190, 190)
             .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
@@ -76,8 +76,11 @@ Public Class UC_P2
     End Sub
     Private Sub UC_P2_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign(DGVSell)
-        DgvDesign(DgvColumn)
+        DgvDesign(DgvHeader)
         DgvDesign_White(DgvPrice)
+
+        DgvDesign(DataGridView2)
+        DgvDesign(DataGridView1)
     End Sub
     Private Sub DgvMoneyColumn()
         If x_VrInPoint = True Then
@@ -174,8 +177,6 @@ Public Class UC_P2
         MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
         MenuStrip1.Hide()
 
-        Sf_Design()
-
         'AddHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
         Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
         CustID = 0
@@ -187,6 +188,21 @@ Public Class UC_P2
         LoadForStockRegister()
 
         lblCurSign.Text = "Ks"
+        Sf_Design()
+        chkSaleCury.Checked = False
+        If Std_Currency <> "" Then
+            chkSaleCury.Visible = True
+        Else
+            chkSaleCury.Visible = False
+        End If
+
+        chkConsig.Checked = False
+        If is_Consigment Then
+            chkConsig.Visible = True
+        Else
+            chkConsig.Visible = False
+        End If
+
     End Sub
 
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs)
@@ -204,29 +220,28 @@ Public Class UC_P2
         End Try
     End Sub
     Private Sub Sf_Design()
+        DgvHeader.Columns(5).Visible = False   ' Expire or Imei
+
+        Dgv.Columns(5).Visible = False 'Expire
+        Dgv.Columns(6).Visible = False 'IMEI
+
+        pnlExpDate.Visible = False
+
+        btnImei.Visible = False
+
         If is_ExpiredUsed = True Then
             pnlExpDate.Visible = True
+
+            DgvHeader.Columns(5).Visible = True
+            DgvHeader.Columns(5).HeaderText = "Expired Date"
+
             Dgv.Columns(5).Visible = True
-            DgvColumn.Columns(5).Visible = True
-            DgvColumn.Columns(5).HeaderText = "Expired Date"
-            Dgv.Columns(5).Visible = True
-            Dgv.Columns(6).Visible = False
-            btnImei.Visible = False
         Else
-            pnlExpDate.Visible = False
-
-            Dgv.Columns(5).Visible = False
-            DgvColumn.Columns(5).Visible = False
-
             If is_ImeiUsed = True Then
-                DgvColumn.Columns(6).HeaderText = "IMEI"
-                Dgv.Columns(5).Visible = False
+                DgvHeader.Columns(5).Visible = True
+                DgvHeader.Columns(5).HeaderText = "IMEI"
                 Dgv.Columns(6).Visible = True
                 btnImei.Visible = True
-            Else
-                Dgv.Columns(5).Visible = False
-                Dgv.Columns(6).Visible = False
-                btnImei.Visible = False
             End If
         End If
 
@@ -235,18 +250,24 @@ Public Class UC_P2
         pnlQty.Location = New Point(cboItemName.Location.X + StNameClmW + 1, 1)
 
         If is_PurchaseFocUsed Then
-            DgvColumn.Columns(4).HeaderText = "(FOC)ဝယ်ဈေး"
+            DgvHeader.Columns(4).HeaderText = "(FOC)ဝယ်ဈေး"
             chkFoc.Visible = True
         Else
-            DgvColumn.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
+            DgvHeader.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
             chkFoc.Visible = False
         End If
+
         pnlPPrice.Location = New Point(pnlQty.Location.X + pnlQty.Width + 1, 1)
 
         If is_ExpiredUsed = True Then
             pnlExpDate.Location = New Point(pnlPPrice.Location.X + pnlPPrice.Width + 1, 1)
 
             txtDiscountDgv.Location = New Point(pnlExpDate.Location.X + pnlExpDate.Width + 1, 1)
+            txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 1)
+        ElseIf is_ImeiUsed = True Then
+            btnImei.Location = New Point(pnlPPrice.Location.X + pnlPPrice.Width + 1, 1)
+
+            txtDiscountDgv.Location = New Point(btnImei.Location.X + btnImei.Width + 1, 1)
             txtTotalDgv.Location = New Point(txtDiscountDgv.Location.X + txtDiscountDgv.Width + 1, 1)
         Else
             txtDiscountDgv.Location = New Point(pnlPPrice.Location.X + pnlPPrice.Width + 1, 1)
@@ -1069,9 +1090,17 @@ Public Class UC_P2
             Dim Cv As String = ""
             If FrmPurchaseOption.ChkConsig.Checked Then
                 Cv = " and isConsign = '1'"
+            Else
+                Cv = " and isConsign = '0'"
+
+            End If
+            If FrmPurchaseOption.ChkPurByCury.Checked Then
+                Cv = Cv & " and CrStd = '1'"
+            Else
+                Cv = Cv & " and CrStd = '0'"
             End If
             Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
-                   "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion != '1'" & Cv & " order by Barcode")
+                   "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion <> '1'" & Cv & " order by Barcode")
         Else
             Panel3.Visible = False
         End If
@@ -1159,7 +1188,7 @@ Public Class UC_P2
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
                     Exit Sub
                 End If
-                Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောက်ချာထုတ်မည် Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောင်ချာထုတ်မည် Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
                     CashSave(True, "CASH", PayAmt, 0)
@@ -1169,7 +1198,7 @@ Public Class UC_P2
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
                     Exit Sub
                 End If
-                Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောက်ချာမထုတ်ပါ Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောင်ချာမထုတ်ပါ Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
                     CashSave(False, "CASH", PayAmt, 0)
@@ -2744,10 +2773,11 @@ Public Class UC_P2
                 StockSerachForRegUpdate()
         End Select
     End Sub
+
     Private Sub txtBarcode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarcode.TextChanged
         If txtBarcode.Text <> "" Then
             pnlStockHints.Visible = True
-            Find_List_ForReg("UPPER(Barcode) like UPPER('" & txtBarcode.Text & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+            Find_List_ForReg("UPPER(Barcode) like UPPER('" & txtBarcode.Text.Trim & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
         Else
             pnlStockHints.Visible = False
         End If

@@ -41,7 +41,7 @@
     End Sub
 
     Private Sub cboSuPrice_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboSuPrice.SelectedValueChanged
-        UC_Sale.getSPrice(cboSuPrice.Text, UC_Sale.Cbo_SType.Text)
+        'UC_Sale.getSPrice(cboSuPrice.Text, UC_Sale.Cbo_SType.Text)
     End Sub
 
     Private Sub cboSuPrice_GotFocus(sender As Object, e As EventArgs) Handles cboSuPrice.GotFocus

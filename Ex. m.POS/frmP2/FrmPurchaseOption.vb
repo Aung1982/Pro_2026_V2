@@ -36,10 +36,6 @@ Public Class FrmPurchaseOption
             MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
             Exit Sub
         End If
-        'If isAppInRealWorkflow = False And chkOpening.Checked = True Then
-        '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
-        '    Exit Sub
-        'End If
         Me.Close()
         If UC_P2.dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
@@ -94,28 +90,7 @@ Public Class FrmPurchaseOption
     Private Sub Button10_Click(sender As Object, e As EventArgs) Handles btnFindStock.Click
         Me.Close()
         Try
-            'If Intr_Condi = True Then
-            '    With FrmSerchStockItem
-            '        .lblAll.Visible = True
-            '        .lblF1.Visible = True
-            '    End With
-            'Else
-            '    With FrmSerchStockItem
-            '        .lblAll.Visible = False
-            '        .lblF1.Visible = False
-            '    End With
-            'End If
-            'Dim pName As String = "Cloud_Sqlite_DefineStore"
-            'Dim psList() As Process
-            'psList = Process.GetProcesses()
-            'For Each p As Process In psList
-            '    If (pName = p.ProcessName) Then
-            '        With FrmSerchStockItem
-            '            .lblAll.Visible = False
-            '            .lblF1.Visible = False
-            '        End With
-            '    End If
-            'Next p
+
         Catch ex As Exception
         End Try
         'Panel3.Visible = False
@@ -150,74 +125,47 @@ Public Class FrmPurchaseOption
             ChkPurByCury.Checked = False
         End If
     End Sub
-    '    Select Case ChkConsig.CheckState
-    '        Case CheckState.Checked
-    '            If UC_P2.dt_Src.Rows.Count > 0 Then
-    '                MsgBox("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ စာရင်းများရှင်းပြီးမှ ပြောင်းနိုင်ပါသည်")
-    '                ChkConsig.Checked = False
-    '            End If
-    '            'MessageBox.Show("ChkConsig is now Checked.")
-    '        Case CheckState.Unchecked
-    '            'MessageBox.Show("ChkConsig is now Unchecked.")
-    '            If UC_P2.dt_Src.Rows.Count > 0 Then
-    '                MsgBox("အဝယ်တွင် စာရင်းသွင်းရန် Data များရှိနေပါသည်။ စာရင်းများရှင်းပြီးမှ ပြောင်းနိုင်ပါသည်")
-    '                ChkConsig.Checked = True
-    '            End If
-    '            'Case CheckState.Indeterminate
-    '            '    MessageBox.Show("ChkConsig is now Indeterminate.")
-    '    End Select
-
 
     Private Sub FrmPurchaseOption_Load(sender As Object, e As EventArgs) Handles Me.Load
         chkOpening.Visible = True
-        btnClose.Width = 113
+        'btnClose.Width = 113
         chkOpening.Checked = False
-
-        'If isAppInRealWorkflow = False Then
-        '    chkOpening.Visible = True
-        '    btnClose.Width = 113
-        '    chkOpening.Checked = True
-        'Else
-        '    chkOpening.Visible = False
-        '    btnClose.Width = 210
-        '    chkOpening.Checked = False
-        'End If
 
         If is_Opening Then
             chkOpening.Visible = True
-            btnClose.Width = 113
+            'btnClose.Width = 113
             chkOpening.Checked = True
         Else
             chkOpening.Visible = False
-            btnClose.Width = 210
+            'btnClose.Width = 210
             chkOpening.Checked = False
         End If
 
         If is_Consigment = True And Std_Currency <> "" Then
             ChkConsig.Visible = True
             ChkPurByCury.Visible = True
-            Me.Height = 522
-            btnClose.Location = New Point(1, 479)
-            chkOpening.Location = New Point(120, 479 + 7)
+            'Me.Height = 522
+            'btnClose.Location = New Point(1, 479)
+            'chkOpening.Location = New Point(120, 479 + 7)
         ElseIf is_Consigment = True And Std_Currency = "" Then
             ChkConsig.Visible = True
             ChkPurByCury.Visible = False
-            Me.Height = 483
-            btnClose.Location = New Point(1, 441)
-            chkOpening.Location = New Point(120, 441 + 7)
+            'Me.Height = 483
+            'btnClose.Location = New Point(1, 441)
+            'chkOpening.Location = New Point(120, 441 + 7)
         ElseIf is_Consigment = False And Std_Currency <> "" Then
             ChkConsig.Visible = False
             ChkPurByCury.Visible = True
-            Me.Height = 483
-            ChkPurByCury.Location = New Point(13, 408)
-            btnClose.Location = New Point(1, 441)
-            chkOpening.Location = New Point(120, 441 + 7)
+            'Me.Height = 483
+            'ChkPurByCury.Location = New Point(13, 408)
+            'btnClose.Location = New Point(1, 441)
+            'chkOpening.Location = New Point(120, 441 + 7)
         ElseIf is_Consigment = False And Std_Currency = "" Then
             ChkConsig.Visible = False
             ChkPurByCury.Visible = False
-            Me.Height = 450
-            btnClose.Location = New Point(1, 406)
-            chkOpening.Location = New Point(120, 406 + 7)
+            'Me.Height = 450
+            'btnClose.Location = New Point(1, 406)
+            'chkOpening.Location = New Point(120, 406 + 7)
         End If
 
         If UC_P2.dt_Src.Rows.Count > 0 Then
@@ -228,15 +176,6 @@ Public Class FrmPurchaseOption
             ChkPurByCury.Enabled = True
         End If
 
-        'If is_Consigment = True Then
-        '    ChkConsig.Visible = True
-        '    Me.Height = 483
-        '    btnClose.Location = New Point(1, 441)
-        'Else
-        '    ChkConsig.Visible = False
-        '    Me.Height = 450
-        '    btnClose.Location = New Point(1, 405)
-        'End If
         btnClose.Focus()
     End Sub
     Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs) Handles btnClose.KeyDown
@@ -245,7 +184,7 @@ Public Class FrmPurchaseOption
         End If
     End Sub
     Private Sub ChkPurByCury_CheckedChanged(sender As Object, e As EventArgs) Handles ChkPurByCury.CheckedChanged
-        'chkSaleCury.Visible = Chk_PurByCury.Checked
+
         If ChkPurByCury.Checked = True Then
             ChkConsig.Checked = False
             UC_P2.SelectedCurrency = Std_Currency
@@ -267,7 +206,6 @@ Public Class FrmPurchaseOption
     Private Sub btnTras_Click(sender As Object, e As EventArgs) Handles btnIptExcel.Click
         Me.Close()
         If UC_Out.ChkData_Purchase() = False Then Exit Sub
-        'FrmSelectBarcode.ShowDialog()
         Dim OpenFileDialog1 As New OpenFileDialog
         If OpenFileDialog1.ShowDialog = Windows.Forms.DialogResult.OK Then
             Dim FileName As String = OpenFileDialog1.FileName.ToUpper

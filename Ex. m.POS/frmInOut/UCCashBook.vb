@@ -438,7 +438,7 @@ Public Class UCCashBook
         FrmCustomerIn.ShowDialog()
     End Sub
     Private Sub PaidCreditByVou_Click(sender As Object, e As EventArgs) Handles PaidCreditByVou.Click
-        FrmCustomerInPaidByVouOnly.Text = "အကြွေးရငွေ (ဘောက်ချာဖြင့်)" ' PaidCreditByVou.Text
+        FrmCustomerInPaidByVouOnly.Text = "အကြွေးရငွေ (ဘောင်ချာဖြင့်)" ' PaidCreditByVou.Text
         FrmCustomerInPaidByVouOnly.ShowDialog()
     End Sub
 
@@ -552,7 +552,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem30_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem30.Click
-        FrmSupplierPaidByVouOnly.Text = "အကြွေးဆပ် (ဘောက်ချာဖြင့်)"
+        FrmSupplierPaidByVouOnly.Text = "အကြွေးဆပ် (ဘောင်ချာဖြင့်)"
         FrmSupplierPaidByVouOnly.ShowDialog()
     End Sub
 
@@ -1035,7 +1035,7 @@ Public Class UCCashBook
 
     End Sub
     'ဒီကနေပြန်စရန်
-    'ဘောက်ချာလိုက်ပြင်ရန်
+    'ဘောင်ချာလိုက်ပြင်ရန်
 
     'END
 End Class
