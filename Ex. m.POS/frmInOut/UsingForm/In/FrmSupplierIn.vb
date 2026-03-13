@@ -8,7 +8,9 @@ Public Class FrmSupplierIn
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         SAID = 0
         CName = ""
+        FrmSupplierInList.filter = "0"
         FrmSupplierInList.ShowDialog()
+        FrmSupplierInList.filter = ""
         txtCName.Text = CName
     End Sub
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
@@ -189,7 +191,6 @@ Public Class FrmSupplierIn
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = LoginCashAccount
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-        'jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("OutAmt") = OutAmt.ToString
         jsonObjectnew("SAID") = SAID.ToString
         jsonObjectnew("abt") = abt

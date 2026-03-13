@@ -7,7 +7,8 @@ Public Class UCSaleOut
     Dim UC_SaleDraft As UCDraft = New UCDraft
     Dim UC_Reprint As UC_SVr = New UC_SVr
     Private _toolTip As New ToolTip()
-    Public Shared isFocSale As Boolean
+    'Public Shared isFocSale As Boolean
+    Public Shared chk_SaleFoc As CheckBox
     'Public Shared Sl_Type As String
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
@@ -42,17 +43,19 @@ Public Class UCSaleOut
         pnlSale.BackColor = Sl_Clr
         lblSale.ForeColor = Color.White
 
+        chk_SaleFoc = Me.chkSaleFoc
+        chk_SaleFoc.Checked = False
         chkSaleFoc.Checked = False
-        isFocSale = chkSaleFoc.Checked
+        'isFocSale = chkSaleFoc.Checked
         If is_SaleFocUsed Then
             chkSaleFoc.Visible = True
         Else
             chkSaleFoc.Visible = False
         End If
     End Sub
-    Private Sub chkSaleFoc_CheckedChanged(sender As Object, e As EventArgs) Handles chkSaleFoc.CheckedChanged
-        isFocSale = chkSaleFoc.Checked
-    End Sub
+    'Private Sub chkSaleFoc_CheckedChanged(sender As Object, e As EventArgs) Handles chkSaleFoc.CheckedChanged
+    '    isFocSale = chkSaleFoc.Checked
+    'End Sub
     Private Sub btnsale_Click(sender As Object, e As EventArgs) Handles lblSale.Click
         If Intr_Condi = True Then
             If P_s_Sale = 0 Then
@@ -129,5 +132,7 @@ Public Class UCSaleOut
         lblVr.ForeColor = Color.White
     End Sub
 
-
+    Private Sub Label4_Click(sender As Object, e As EventArgs) Handles Label4.Click, Label10.Click
+        FrmSaleDiscount.ShowDialog()
+    End Sub
 End Class

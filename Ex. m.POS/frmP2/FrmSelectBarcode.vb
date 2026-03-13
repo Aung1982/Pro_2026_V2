@@ -2,12 +2,13 @@
 Imports System.Data.SQLite
 
 Public Class FrmSelectBarcode
-    Private Sub Button16_Click(sender As Object, e As EventArgs) Handles Button16.Click
+    Dim UCPOut2 As UC_POut2 = New UC_POut2
+    Private Sub Button16_Click(sender As Object, e As EventArgs) Handles btnHome.Click
         FrmRegisterBCode.ShowDialog()
         Me.Close()
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Dim OpenFileDialog1 As New OpenFileDialog
         If OpenFileDialog1.ShowDialog = Windows.Forms.DialogResult.OK Then
             Dim FileName As String = OpenFileDialog1.FileName.ToUpper
@@ -53,7 +54,7 @@ Public Class FrmSelectBarcode
     End Function
     Private Sub AddDGV()
         Dim Qury As String = ""
-        Dim PCur As Boolean = FrmPurchaseOption.ChkPurByCury.Checked
+        Dim PCur As Boolean = UCPOut2.U.Chk_PurByCury.Checked
         For i As Integer = 1 To DataGridView2.RowCount - 2
             If DataGridView2.Rows(i).Cells(0).Value.ToString <> "" Then 'And DataGridView2.Rows(i).Cells(1).Value.ToString <> "" And DataGridView2.Rows(i).Cells(2).Value.ToString <> "" Then
                 With DataGridView2.Rows(i)
@@ -242,5 +243,9 @@ Public Class FrmSelectBarcode
             UC_P2.U.Cal_Total()
         End If
         Me.Close()
+    End Sub
+
+    Private Sub btnHome_Click(sender As Object, e As EventArgs) Handles btnHome.Click
+
     End Sub
 End Class

@@ -279,8 +279,8 @@ Public Class UCPosRpt
 
                 With dgv.Columns
                     .Item("colNo").FillWeight = 6
-                    .Item("colBarcode").FillWeight = 20
                     .Item("colName").FillWeight = 20
+                    .Item("colCatg").FillWeight = 20
                     .Item("colQty").FillWeight = 34
                     .Item("colTotal").FillWeight = 20
                 End With
@@ -1452,6 +1452,7 @@ Public Class UCPosRpt
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSaleSearch.DataSource = ds.Tables("A")
                 cboSaleSearch.DisplayMember = "StockName"
+
             Case "အမျိုးအစား"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -1554,6 +1555,17 @@ Public Class UCPosRpt
                 cboSaleSearch.DataSource = Store_Table
                 cboSaleSearch.DisplayMember = "Store"
 
+            Case "Supplier တစ်ဦးချင်း"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select SName From TblSProfile", con_off)
+                da.Fill(ds, "E")
+                Dim R As DataRow = ds.Tables("E").NewRow
+                R("SName") = ""
+                ds.Tables("E").Rows.InsertAt(R, 0)
+                cboSaleSearch.DataSource = ds.Tables("E")
+                cboSaleSearch.DisplayMember = "SName"
                 'Case "ပျက်စီးစာရင်း", "ဆိုင်သုံးစာရင်း", "အရေအတွက်ညှိမှတ်တမ်း"
                 '    cboSaleDate.Enabled = True
         End Select

@@ -121,7 +121,7 @@ Partial Class UCSaleOut
         Me.Label4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(92, 20)
+        Me.Label4.Location = New System.Drawing.Point(93, 20)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(33, 26)
         Me.Label4.TabIndex = 3498
@@ -133,7 +133,7 @@ Partial Class UCSaleOut
         Me.Label10.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(19, 20)
+        Me.Label10.Location = New System.Drawing.Point(20, 20)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(67, 26)
         Me.Label10.TabIndex = 3497
@@ -143,7 +143,7 @@ Partial Class UCSaleOut
         '
         Me.chkSaleFoc.AutoSize = True
         Me.chkSaleFoc.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.chkSaleFoc.Location = New System.Drawing.Point(173, 18)
+        Me.chkSaleFoc.Location = New System.Drawing.Point(174, 18)
         Me.chkSaleFoc.Name = "chkSaleFoc"
         Me.chkSaleFoc.Size = New System.Drawing.Size(57, 30)
         Me.chkSaleFoc.TabIndex = 3499

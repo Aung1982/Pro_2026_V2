@@ -5,7 +5,9 @@ Imports System.Net
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmSupplierInList
+    Public filter As String
     Private Sub LoadCustomer(ByVal v1 As String)
+
         DGV_AllList.Rows.Clear()
         Dim dt As DataTable
         Dim ds As New DataSet
@@ -49,9 +51,13 @@ Public Class FrmSupplierInList
                     Case "မြို့"
                         fit = "Town"
                 End Select
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  order by SName")
+                Dim x As String = ""
+                If filter <> "" Then x = " and isConsign = '" & filter & "'"
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & x & " order by SName")
             Else
-                LoadCustomer("")
+                Dim x As String = ""
+                If filter <> "" Then x = " Where isConsign = '" & filter & "'"
+                LoadCustomer(x)
             End If
         End If
     End Sub
@@ -74,6 +80,9 @@ Public Class FrmSupplierInList
 
                 FrmSupplierOutPaidConsign.CName = txtSCName.Text
                 FrmSupplierOutPaidConsign.SAID = cAID
+
+                FrmConsignPaid.CName = txtSCName.Text
+                FrmConsignPaid.SAID = cAID
 
                 UC_P2.CustName = txtSCName.Text
                 UC_P2.CustID = cAID
@@ -103,6 +112,9 @@ Public Class FrmSupplierInList
 
                         FrmSupplierOutPaidConsign.CName = txtSCName.Text
                         FrmSupplierOutPaidConsign.SAID = cAID
+
+                        FrmConsignPaid.CName = txtSCName.Text
+                        FrmConsignPaid.SAID = cAID
 
                         UC_P2.CustName = txtSCName.Text
                         UC_P2.CustID = cAID
@@ -140,6 +152,9 @@ Public Class FrmSupplierInList
                 FrmSupplierOutPaidConsign.CName = txtSCName.Text
                 FrmSupplierOutPaidConsign.SAID = cAID(0)
 
+                FrmConsignPaid.CName = txtSCName.Text
+                FrmConsignPaid.SAID = cAID(0)
+
                 UC_P2.CustName = txtSCName.Text
                 UC_P2.CustID = cAID(0)
                 UC_P2.ConsigID = cAID(1)
@@ -147,9 +162,9 @@ Public Class FrmSupplierInList
         End Select
     End Sub
     Private Sub FrmAddCustomerList_Load(sender As Object, e As EventArgs) Handles Me.Load
-
-        LoadCustomer("")
-
+        Dim x As String = ""
+        If filter <> "" Then x = " Where isConsign = '" & filter & "'"
+        LoadCustomer(x)
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()
@@ -161,6 +176,11 @@ Public Class FrmSupplierInList
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
         LoadTextFiles()
+        If is_Consigment Then
+            DGV_AllList.Columns(5).Visible = True
+        Else
+            DGV_AllList.Columns(5).Visible = False
+        End If
         DesignDGV(DGV_AllList)
     End Sub
 
@@ -193,7 +213,6 @@ Public Class FrmSupplierInList
                     MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                     Exit Sub
                 End If
-
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     frmSupplierSub.ChkConsig.Enabled = False
                     CName_ = dt.Rows(0).Item("SName").ToString
@@ -208,12 +227,12 @@ Public Class FrmSupplierInList
                     Else
                         frmSupplierSub.ChkConsig.Checked = True
                     End If
-                    'Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
-                    'Dim Amt_f As Double = dt.Rows(0).Item("FAmt")
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .txtRemark.Text = dt.Rows(0).Item("Remark").ToString
                     .ShowDialog()
-                    LoadCustomer("")
+                    Dim x As String = ""
+                    If filter <> "" Then x = " Where isConsign = '" & filter & "'"
+                    LoadCustomer(x)
                     Exit Sub
                 End If
             End With

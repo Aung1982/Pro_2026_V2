@@ -2,6 +2,7 @@
 Public Class FrmPurchaseSupplier
     Private _toolTip As New ToolTip()
     Dim UC_Purchase As UC_P2 = New UC_P2
+    Dim UCPOut2 As UC_POut2 = New UC_POut2
     Private isDisKDownAmt As Double
     Private isDiscountKDownAmt As Double
 
@@ -89,7 +90,7 @@ Public Class FrmPurchaseSupplier
         LoadCustomer()
         CashLabelStd()
 
-        If FrmPurchaseOption.ChkConsig.Checked And is_Consigment = True Then
+        If UCPOut2.U.Chk_Consig.Checked And is_Consigment = True Then
             txtCash.Enabled = False
         Else
             txtCash.Enabled = True
@@ -182,7 +183,7 @@ Public Class FrmPurchaseSupplier
         '   Dim CrdCheck As Integer = ChangeNumber(UC_Purchase.U.CustID)
         Dim InAmt As Double = PayAmt_
 
-        Dim PCur As Boolean = FrmPurchaseOption.ChkPurByCury.Checked
+        Dim PCur As Boolean = UCPOut2.U.Chk_PurByCury.Checked
         Dim S_Total As Double = ChangeNumber(txtSubTotal.Text)
 
         Dim foc_ As Double = ChangeNumber(txtFOC.Text)

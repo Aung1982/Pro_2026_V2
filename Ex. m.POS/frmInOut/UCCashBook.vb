@@ -582,8 +582,9 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem24_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem24.Click
-        FrmSupplierOutPaidConsign.Text = "Consignment အတွက် ပေးငွေ"
-        FrmSupplierOutPaidConsign.ShowDialog()
+        FrmConsignPaid.ShowDialog()
+        'FrmSupplierOutPaidConsign.Text = "Consignment အတွက် ပေးငွေ"
+        'FrmSupplierOutPaidConsign.ShowDialog()
     End Sub
 
     Private Sub ToolStripMenuItem8_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem8.Click

@@ -336,6 +336,12 @@
     <Compile Include="frmInOut\FrmEditPaidedByVou.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\UsingForm\ConsignKyan\FrmConsignPaid.Designer.vb">
+      <DependentUpon>FrmConsignPaid.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UsingForm\ConsignKyan\FrmConsignPaid.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\UsingForm\In\FrmCapitalIn.Designer.vb">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </Compile>
@@ -1462,6 +1468,9 @@
     <EmbeddedResource Include="frmInOut\FrmEditPaidedByVou.resx">
       <DependentUpon>FrmEditPaidedByVou.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UsingForm\ConsignKyan\FrmConsignPaid.resx">
+      <DependentUpon>FrmConsignPaid.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\In\FrmCapitalIn.resx">
       <DependentUpon>FrmCapitalIn.vb</DependentUpon>
     </EmbeddedResource>
@@ -2184,6 +2193,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\CreditLoss.png" />
     <None Include="Resources\b_view_in_dgv_white.png" />
     <None Include="Resources\SaleInOption.png" />
     <None Include="Resources\printer_pro.png" />

@@ -76,7 +76,9 @@ Public Class FrmSupplierPaidByVouOnly
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         SAID = 0
         CName = ""
+        FrmSupplierInList.filter = "0"
         FrmSupplierInList.ShowDialog()
+        FrmSupplierInList.filter = ""
         txtCName.Text = CName
         'If SAID > 0 Then
         '    cboName_TextChanged()

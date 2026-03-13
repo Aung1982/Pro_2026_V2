@@ -178,19 +178,19 @@ Public Class UCSale
         Select Case St_NumSalePrice
             Case 1
                 Cbo_SType.Items.Add("လက်လီ")
-                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
+                'If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
             Case 2
                 Cbo_SType.Items.Add("လက်လီ")
                 Cbo_SType.Items.Add("လက်ကား ၁")
-                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
+                'If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
             Case 3
                 Cbo_SType.Items.Add("လက်လီ")
                 Cbo_SType.Items.Add("လက်ကား ၁")
                 Cbo_SType.Items.Add("လက်ကား ၂")
-                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
+                'If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
             Case Else
                 Cbo_SType.Items.Add("လက်လီ")
-                If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
+                'If is_SaleFocUsed Then Cbo_SType.Items.Add("လက်ဆောင်")
         End Select
     End Sub
     Private Sub ToolTpLoad()
@@ -604,28 +604,28 @@ Public Class UCSale
                     Dis_Rate = ChangeNumber(txtItDiscount.Text)
                     Dis_ = (dpy_Sprice * Dis_Rate) / 100
                     Dim is_Foc As Integer = 0
-                    If Cbo_SType.Text = "လက်ဆောင်" Then is_Foc = 1
-                    If is_Foc = 1 Then Dis_ = 0
 
-
-                    Dim Q_Sp As Double = dpy_Sprice
-                    If t_sQty <= 0 Then
-                        RmRow()
-                        MsgBox("အရေအတွက်ပြင်မရပါ အရောင်းစာရင်ပြန်ထည့်ပါ")
-                        txtBarCode.Focus()
-                        Exit Sub
-                    End If
-                    Dim Get_Lst() As String = RtnSUnitLintl(gRow(0).Item("SaveSuName").ToString, Suq, gRow(0).Item("pUName").ToString)
-                    Dim dQty As String = Get_Lst(0)
-                    gRow(0).Item("dQty") = dQty
-                    gRow(0).Item("Total") = t_sQty * dpy_Sprice
-                    gRow(0).Item("pQty") = pQty
-                    gRow(0).Item("sQty") = t_sQty
-                    gRow(0).Item("SaveSuQty") = Suq
-                    gRow(0).Item("Discount") = Dis_
-                    gRow(0).Item("DpyPrice") = dpy_Sprice
-                Else
-                    MsgBox("ပြင်မရပါ")
+                    If UCSaleOut.chk_SaleFoc.Checked Then is_Foc = 1
+                        'If Cbo_SType.Text = "လက်ဆောင်" Then is_Foc = 1
+                        If is_Foc = 1 Then Dis_ = 0
+                        Dim Q_Sp As Double = dpy_Sprice
+                        If t_sQty <= 0 Then
+                            RmRow()
+                            MsgBox("အရေအတွက်ပြင်မရပါ အရောင်းစာရင်ပြန်ထည့်ပါ")
+                            txtBarCode.Focus()
+                            Exit Sub
+                        End If
+                        Dim Get_Lst() As String = RtnSUnitLintl(gRow(0).Item("SaveSuName").ToString, Suq, gRow(0).Item("pUName").ToString)
+                        Dim dQty As String = Get_Lst(0)
+                        gRow(0).Item("dQty") = dQty
+                        gRow(0).Item("Total") = t_sQty * dpy_Sprice
+                        gRow(0).Item("pQty") = pQty
+                        gRow(0).Item("sQty") = t_sQty
+                        gRow(0).Item("SaveSuQty") = Suq
+                        gRow(0).Item("Discount") = Dis_
+                        gRow(0).Item("DpyPrice") = dpy_Sprice
+                    Else
+                        MsgBox("ပြင်မရပါ")
                     Exit Sub
                 End If
                 CurrentSelectedRow = Nothing
@@ -765,7 +765,6 @@ Public Class UCSale
                             dt_TSUPrice.Rows.Add(New Object() {lblu1, "လက်ကား ၁", 1, ChangeNumber(.Item("D2").ToString), .Item("FSPrice2") * Currency_Rate, SuQty, .Item("StockName"), .Item("Barcode"), .Item("Catg"), .Item("UName"), 1, SuList, .Item("sUName")})
                             dt_TSUPrice.Rows.Add(New Object() {lblu1, "လက်ကား ၂", 1, ChangeNumber(.Item("D3").ToString), .Item("FSPrice3") * Currency_Rate, SuQty, .Item("StockName"), .Item("Barcode"), .Item("Catg"), .Item("UName"), 1, SuList, .Item("sUName")})
                             dt_TSUPrice.Rows.Add(New Object() {lblu1, "လက်ဆောင်", 1, 0, 0, SuQty, .Item("StockName"), .Item("Barcode"), .Item("Catg"), .Item("UName"), 1, SuList, .Item("sUName")})
-                            '"လက်ဆောင်"
                         Else
                             dt_TSUPrice.Rows.Add(New Object() {lblu1, "လက်လီ", 0, ChangeNumber(.Item("D1").ToString), .Item("SPrice1"), SuQty, .Item("StockName"), .Item("Barcode"), .Item("Catg"), .Item("UName"), 1, SuList, .Item("sUName")})
                             dt_TSUPrice.Rows.Add(New Object() {lblu1, "လက်ကား ၁", 0, ChangeNumber(.Item("D2").ToString), .Item("SPrice2"), SuQty, .Item("StockName"), .Item("Barcode"), .Item("Catg"), .Item("UName"), 1, SuList, .Item("sUName")})
@@ -812,7 +811,8 @@ Public Class UCSale
                             dt_TSUPrice.Rows.Add(New Object() {lblu4, "လက်ဆောင်", 0, 0, 0, SuQty, .Item("StockName"), .Item("Barcode"), .Item("Catg"), .Item("UName"), 4, SuList, .Item("sUName")})
                         End If
                     End If
-                    If UCSaleOut.isFocSale Then
+                    'If UCSaleOut.isFocSale Then
+                    If UCSaleOut.chk_SaleFoc.Checked Then
                         'If Cbo_SType.Text = "လက်ဆောင်" Then
                         Q_Sp = .Item("SPrice1")
                         Dis_ = 0
@@ -1428,7 +1428,8 @@ Public Class UCSale
                         End Try
                         If isDropDown_ = False Then
                             'IMEI or  Expired Date မရှိရင်
-                            If Cbo_SType.Enabled = True Then
+                            'If UCSaleOut.chk_SaleFoc.Checked = False Then
+                            If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                                 Cbo_SType.Focus()
                                 Cbo_SType.DroppedDown = True
                                 'ElseIf tx_Price.Enabled = True Then
@@ -1444,7 +1445,7 @@ Public Class UCSale
                             '####
                         End If
 
-                    ElseIf Cbo_SType.Enabled = True Then
+                    ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                         Cbo_SType.Focus()
                         Cbo_SType.DroppedDown = True
                         'ElseIf tx_Price.Enabled = True Then
@@ -1517,7 +1518,7 @@ Public Class UCSale
                         End Try
                         If isDropDown_ = False Then
                             'IMEI or  Expired Date မရှိရင်
-                            If Cbo_SType.Enabled = True Then
+                            If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                                 Cbo_SType.Focus()
                                 Cbo_SType.DroppedDown = True
                                 'ElseIf tx_Price.Enabled = True Then
@@ -1530,13 +1531,11 @@ Public Class UCSale
                             Else
                                 If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
                             End If
-                            '####
                         End If
 
-                    ElseIf Cbo_SType.Enabled = True Then
+                    ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                         Cbo_SType.Focus()
                         Cbo_SType.DroppedDown = True
-                        'ElseIf tx_Price.Enabled = True Then
                     ElseIf tx_Price.ReadOnly = False Then
                         tx_Price.Focus()
                         tx_Price.SelectAll()
@@ -1613,10 +1612,9 @@ Public Class UCSale
                         End Try
                         If isDropDown_ = False Then
                             'IMEI or  Expired Date မရှိရင်
-                            If Cbo_SType.Enabled = True Then
+                            If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                                 Cbo_SType.Focus()
                                 Cbo_SType.DroppedDown = True
-                                'ElseIf tx_Price.Enabled = True Then
                             ElseIf tx_Price.ReadOnly = False Then
                                 tx_Price.Focus()
                                 tx_Price.SelectAll()
@@ -1629,10 +1627,9 @@ Public Class UCSale
                             '####
                         End If
 
-                    ElseIf Cbo_SType.Enabled = True Then
+                    ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                         Cbo_SType.Focus()
                         Cbo_SType.DroppedDown = True
-                        'ElseIf tx_Price.Enabled = True Then
                     ElseIf tx_Price.ReadOnly = False Then
                         tx_Price.Focus()
                         tx_Price.SelectAll()
@@ -1695,7 +1692,7 @@ Public Class UCSale
                     End Try
                     If isDropDown_ = False Then
                         'IMEI or  Expired Date မရှိရင်
-                        If Cbo_SType.Enabled = True Then
+                        If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                             Cbo_SType.Focus()
                             Cbo_SType.DroppedDown = True
                             'ElseIf tx_Price.Enabled = True Then
@@ -1711,10 +1708,9 @@ Public Class UCSale
                         '####
                     End If
 
-                ElseIf Cbo_SType.Enabled = True Then
+                ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
                     Cbo_SType.Focus()
                     Cbo_SType.DroppedDown = True
-                    'ElseIf tx_Price.Enabled = True Then
                 ElseIf tx_Price.ReadOnly = False Then
                     tx_Price.Focus()
                     tx_Price.SelectAll()
@@ -1746,7 +1742,7 @@ Public Class UCSale
             End If
         End If
 
-        If Cbo_SType.Enabled = True Then
+        If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
             Cbo_SType.Focus()
             Cbo_SType.DroppedDown = True
             'ElseIf tx_Price.Enabled = True Then
@@ -2936,11 +2932,7 @@ Public Class UCSale
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
-                'Btn_New.BackgroundImage = My.Resources.sale_customer
-                'If SrvStd = True Then
-                '    LoadSrvName()
-                'End If
-
+                If is_SaleFocUsed Then UCSaleOut.chk_SaleFoc.Checked = False
             Else
                 MsgBox("Sale not complete!")
             End If
@@ -3027,20 +3019,20 @@ AA:         Dim qy As String = " AID > '0'"
     End Function
     Public Sub SetServices(ByVal Qty As Double, ByVal SvName As String, ByVal Sprice As Double, ByVal Uit As String, ByVal D_ As Double,
                            ByVal Srv_AID As Integer, ByVal Srv_isTitle As Integer, ByVal Srv_Staff As String)
-        'asdasdasd    If UCSaleOut.isFocSale Then
         Dim is_Foc As Integer = 0
-        Dim Sale_Type As String = "လက်လီ"
-        Select Case Cbo_SType.Text
-            Case "လက်ကား ၁"
-                Sale_Type = "လက်ကား ၁"
-            Case "လက်ကား ၂"
-                Sale_Type = "လက်ကား ၂"
-            'Case "လက်ကား ၃"
-            '    Sale_Type = "လက်ကား ၃"
-            Case "လက်ဆောင်"
-                Sale_Type = "လက်ဆောင်"
-                is_Foc = 1
-        End Select
+        If UCSaleOut.chk_SaleFoc.Checked Then is_Foc = 1
+        Dim Sale_Type As String = Cbo_SType.Text ' "လက်လီ"
+        'Select Case Cbo_SType.Text
+        '    Case "လက်ကား ၁"
+        '        Sale_Type = "လက်ကား ၁"
+        '    Case "လက်ကား ၂"
+        '        Sale_Type = "လက်ကား ၂"
+        '    'Case "လက်ကား ၃"
+        '    '    Sale_Type = "လက်ကား ၃"
+        '    Case "လက်ဆောင်"
+        '        Sale_Type = "လက်ဆောင်"
+        '        is_Foc = 1
+        'End Select
         txtoPrice.Text = Sprice
         Dim Tax_ As Double = 0
         If is_TaxInclude And get_TaxPer > 0 And is_Foc = 0 Then
@@ -3218,7 +3210,9 @@ AA:         Dim qy As String = " AID > '0'"
         'GetStockUpdateApi()
     End Sub
     Private Sub cboSlaeType_TabIndexChanged(sender As Object, e As EventArgs) 'Handles cboSlaeType.TabIndexChanged
-        If Cbo_SType.Text = "လက်ဆောင်" Then
+        'If UCSaleOut.isFocSale Then
+        If UCSaleOut.chk_SaleFoc.Checked Then
+            'If Cbo_SType.Text = "လက်ဆောင်" Then
             tx_Price.Text = 0
         Else
             getSPrice(Cbo_SType.Text)
@@ -3432,7 +3426,6 @@ AA:         Dim qy As String = " AID > '0'"
 
         End Try
     End Sub
-
     Public Function GetSingleQty(qty() As Double) As Double
         Dim count As Integer = 0
         Dim amount As Double = 0
@@ -3498,7 +3491,6 @@ AA:         Dim qy As String = " AID > '0'"
             txtGTotal.Text = Tp(t_ - dAmt_)
         End If
     End Sub
-
     Public Function GetLastUnitPosition(ParamArray qty() As Double) As Boolean
         If qty(0) > 0 And qty(1) = 0 And qty(2) = 0 And qty(3) = 0 Then
             Return True
@@ -3689,43 +3681,43 @@ AA:         Dim qy As String = " AID > '0'"
                         txtBarCode.Focus()
                         Return False
                     End If
-
-                    Dim Sale_Type As String = "လက်လီ"
-                    Select Case Cbo_SType.Text
-                        Case "လက်ကား ၁"
-                            Sale_Type = "လက်ကား ၁"
-                        Case "လက်ကား ၂"
-                            Sale_Type = "လက်ကား ၂"
-                        Case "လက်ကား ၃"
-                            Sale_Type = "လက်ကား ၃"
-                        Case "လက်ဆောင်"
-                            Sale_Type = "လက်ဆောင်"
-                            is_Foc = 1
-                    End Select
+                    If UCSaleOut.chk_SaleFoc.Checked Then is_Foc = 1
+                    Dim Sale_Type As String = Cbo_SType.Text '"လက်လီ"
+                    'Select Case Cbo_SType.Text
+                    '        Case "လက်ကား ၁"
+                    '            Sale_Type = "လက်ကား ၁"
+                    '        Case "လက်ကား ၂"
+                    '            Sale_Type = "လက်ကား ၂"
+                    '        Case "လက်ကား ၃"
+                    '            Sale_Type = "လက်ကား ၃"
+                    '        Case "လက်ဆောင်"
+                    '            Sale_Type = "လက်ဆောင်"
+                    '            is_Foc = 1
+                    '    End Select
 
                     Dim Dis_Rate As Double = ChangeNumber(txtItDiscount.Text)
-                    Dim Dis_ As Double = 0
-                    If is_Foc = 0 Then Dis_ = Dis_Rate
-                    Dim Tax_ As Double = 0
-                    If is_TaxInclude And get_TaxPer > 0 And is_Foc = 0 And isNoTax = 0 Then
-                        Tax_ = (dpy_Sprice * get_TaxPer) / 100
-                    End If
+                        Dim Dis_ As Double = 0
+                        If is_Foc = 0 Then Dis_ = Dis_Rate
+                        Dim Tax_ As Double = 0
+                        If is_TaxInclude And get_TaxPer > 0 And is_Foc = 0 And isNoTax = 0 Then
+                            Tax_ = (dpy_Sprice * get_TaxPer) / 100
+                        End If
 
-                    Dim Get_Lst() As String = RtnSUnitLintl_2(rows(0).Item("SuList").ToString, rows(0).Item("SuQty").ToString, rows(0).Item("UName").ToString, u_qty)
-                    Dim dQty As String = Get_Lst(0)
-                    Dim SaveSuName As String = rows(0).Item("SuList").ToString
-                    Dim SaveSuQtyFList As String = rows(0).Item("SuQty").ToString
-                    Dim SaveSuQty As String = Get_Lst(1)
-                    Dim u_Formula As String = Get_Lst(2)
+                        Dim Get_Lst() As String = RtnSUnitLintl_2(rows(0).Item("SuList").ToString, rows(0).Item("SuQty").ToString, rows(0).Item("UName").ToString, u_qty)
+                        Dim dQty As String = Get_Lst(0)
+                        Dim SaveSuName As String = rows(0).Item("SuList").ToString
+                        Dim SaveSuQtyFList As String = rows(0).Item("SuQty").ToString
+                        Dim SaveSuQty As String = Get_Lst(1)
+                        Dim u_Formula As String = Get_Lst(2)
 
-                    With rows(0)
-                        SaveToDt(.Item("StockName").ToString, dQty, .Item("Barcode").ToString, .Item("Catg").ToString, Dis_, dpy_Sprice,
+                        With rows(0)
+                            SaveToDt(.Item("StockName").ToString, dQty, .Item("Barcode").ToString, .Item("Catg").ToString, Dis_, dpy_Sprice,
                                  u_Formula, Sale_Type, "0", .Item("CrStd"), .Item("UName").ToString, .Item("SaveSunit").ToString,
                             pQty, t_sQty, SaveSuName, SaveSuQtyFList, SaveSuQty, Tax_, is_Foc, 0, 0, "")
-                    End With
+                        End With
 
-                Else
-                    txtBcodeEnt.Text = ""
+                    Else
+                        txtBcodeEnt.Text = ""
                     txtBarCode.Focus()
                     MsgBox("Enter in Barcode Textbox again!")
                     Return False
@@ -3738,64 +3730,6 @@ AA:         Dim qy As String = " AID > '0'"
         Return True
     End Function
 
-    'Private Sub AddtoSell_OneRow(ByVal u_ As String)
-    '    If txtBcodeEnt.Text <> "" Then
-    '        Dim rows As DataRow() = dt_TSUPrice.Select(" SUnit = '" & u_ & "' and Stype = '" & Cbo_SType.Text & "'")
-    '        'Dim rows As DataRow() = dt_TSUPrice.Select(" SUnit = '" & lblUShow.Text & "' and Stype = '" & Cbo_SType.Text & "'")
-    '        If rows.Count > 0 Then
-    '            Dim Su_Qty() As String = rows(0).Item("SuQty").ToString.Split("¢")
-    '            Dim dpy_Sprice As Double = ChangeNumber(tx_Price.Text)
-    '            Dim pQty As Double = Cal_PurchaseTotal(Su_Qty(0), Su_Qty(1), Su_Qty(2), Su_Qty(3))
-    '            Dim is_Foc As Integer = 0
-    '            Dim t_sQty As Double = Cal_SaleTotal(Su_Qty(0), Su_Qty(1), Su_Qty(2), Su_Qty(3), rows(0).Item("SuQtyOne"))
-    '            Dim Q_Sp As Double = dpy_Sprice
-    '            If pQty <= 0 Then
-    '                MsgBox("Invalid Qty!")
-    '                txtBarCode.Focus()
-    '                Exit Sub
-    '            End If
-
-    '            Dim Sale_Type As String = "လက်လီ"
-    '            Select Case Cbo_SType.Text
-    '                Case "လက်ကား ၁"
-    '                    Sale_Type = "လက်ကား ၁"
-    '                Case "လက်ကား ၂"
-    '                    Sale_Type = "လက်ကား ၂"
-    '                Case "လက်ကား ၃"
-    '                    Sale_Type = "လက်ကား ၃"
-    '                Case "လက်ဆောင်"
-    '                    Sale_Type = "လက်ဆောင်"
-    '                    is_Foc = 1
-    '            End Select
-
-    '            Dim Dis_Rate As Double = ChangeNumber(txtItDiscount.Text)
-    '            Dim Dis_ As Double = 0
-    '            If is_Foc = 0 Then Dis_ = Dis_Rate
-    '            Dim Tax_ As Double = 0
-    '            If is_TaxInclude And get_TaxPer > 0 And is_Foc = 0 And isNoTax = 0 Then
-    '                Tax_ = (dpy_Sprice * get_TaxPer) / 100
-    '            End If
-
-    '            Dim Get_Lst() As String = RtnSUnitLintl(rows(0).Item("SuList").ToString, rows(0).Item("SuQty").ToString, rows(0).Item("UName").ToString)
-    '            Dim dQty As String = Get_Lst(0)
-    '            Dim SaveSuName As String = rows(0).Item("SuList").ToString
-    '            Dim SaveSuQtyFList As String = rows(0).Item("SuQty").ToString
-    '            Dim SaveSuQty As String = Get_Lst(1)
-    '            Dim u_Formula As String = Get_Lst(2)
-
-    '            With rows(0)
-    '                SaveToDt(.Item("StockName").ToString, dQty, .Item("Barcode").ToString, .Item("Catg").ToString, Dis_, dpy_Sprice,
-    '                         u_Formula, Sale_Type, "0", .Item("CrStd"), .Item("UName").ToString, .Item("SaveSunit").ToString,
-    '                    pQty, t_sQty, SaveSuName, SaveSuQtyFList, SaveSuQty, Tax_, is_Foc, 0, 0, "")
-    '            End With
-    '            AddToSellClrs()
-    '        Else
-    '            txtBcodeEnt.Text = ""
-    '            txtBarCode.Focus()
-    '            Exit Sub
-    '        End If
-    '    End If
-    'End Sub
     Private Sub AddToSellClrs()
         sl_SubCatg = ""
         sl_BrdnName = ""
@@ -3818,7 +3752,8 @@ AA:         Dim qy As String = " AID > '0'"
         txtClrs_sUnit()
         txtBarCode.Focus()
     End Sub
-    Private Sub SaveToDt(ByVal StName As String, ByVal dQty As String, ByVal BCode As String, ByVal StCatg As String, ByVal Dis As Double, ByVal DpyPrice As Double, ByVal uFormula As String, ByVal SType As String, ByVal SrvStd As String,
+    Private Sub SaveToDt(ByVal StName As String, ByVal dQty As String, ByVal BCode As String, ByVal StCatg As String, ByVal Dis As Double,
+                         ByVal DpyPrice As Double, ByVal uFormula As String, ByVal SType As String, ByVal SrvStd As String,
                  ByVal CStd As Integer, ByVal pUnit As String, ByVal sUnit As String, ByVal pQty As Double, ByVal sQty As Double,
                  ByVal SaveSuName As String, ByVal SaveSuQtyFList As String, ByVal SaveSuQty As String, ByVal Tax_Rate As Double, ByVal isFOC As Integer,
                          ByVal SrvAID As Integer, ByVal SrvisTitle As Integer, ByVal SrvStaff As String) 'SrvAID, SrvisTitle,SrvStaff)

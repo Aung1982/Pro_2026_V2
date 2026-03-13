@@ -37,10 +37,10 @@ Public Class FrmPayYanShiPaid
         LoadAbt()
         If x_VrInPoint = True Then
             DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
+            'DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
+            'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
 
     End Sub
@@ -150,11 +150,9 @@ Public Class FrmPayYanShiPaid
                     .ColumnCount = 2
                     .Columns(0).DataPropertyName = "Name_"
                     .Columns(1).DataPropertyName = "InTotal"
-                    '.Columns(2).DataPropertyName = "InAmt_b"
-                    '.Columns(3).DataPropertyName = "AID"
                     Dim R As DataRow = dt.NewRow
                     Dim r1 As Double = dt.Compute("SUM(InTotal)", "")
-                    'Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "")
+
                     R("Name_") = "Total"
                     R("InTotal") = r1
                     'R("InAmt_b") = r2

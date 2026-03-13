@@ -199,7 +199,7 @@ Public Class FrmCustomerOut
             MsgBox("Set the Amount!")
             Exit Sub
         End If
-
+        Dim t As String = GetDoType()
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = LoginCashAccount
         jsonObjectnew("cboCashBank") = cboCashBank.Text
@@ -212,12 +212,12 @@ Public Class FrmCustomerOut
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
+        jsonObjectnew("t") = t
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmCustomerOut_DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Dim t As String = GetDoType()
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow

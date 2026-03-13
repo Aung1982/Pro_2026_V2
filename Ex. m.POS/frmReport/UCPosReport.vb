@@ -746,8 +746,6 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "BrdnName"
-                'cboSType.Items.Clear()
-                'cboSType.Items.Add("By item")
             Case "ဆိုင်-ဆိုင်ခွဲ သို့"
                 cboSearch.DataSource = Store_Table
                 cboSearch.DisplayMember = "Store"
@@ -763,8 +761,7 @@ Public Class UCPosReport
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSearch.DataSource = ds.Tables("A")
                 cboSearch.DisplayMember = "CashAccount"
-                'cboSType.Items.Clear()
-                'cboSType.Items.Add("By item")
+
             Case "Customer Name"
                 SaleRptType_Vr()
                 Dim ds As New DataSet

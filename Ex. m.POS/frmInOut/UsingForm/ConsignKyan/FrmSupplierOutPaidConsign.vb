@@ -216,7 +216,6 @@ Public Class FrmSupplierOutPaidConsign
         If chkAllConsign.Checked Then cons = True
 
         Try
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("SAID") = SAID.ToString

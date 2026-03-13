@@ -276,7 +276,6 @@ Partial Class FrmFixedAssets
         '
         Me.txtNetAmt.BackColor = System.Drawing.Color.White
         Me.txtNetAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtNetAmt.Enabled = False
         Me.txtNetAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.txtNetAmt.Location = New System.Drawing.Point(221, 234)
         Me.txtNetAmt.Name = "txtNetAmt"

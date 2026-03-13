@@ -1,11 +1,14 @@
 ﻿Imports System.Data.SQLite
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
+Imports Spire.Pdf.HtmlConverter
 
 Public Class UC_P2
+    Public Shared U As UC_P2
     Private GridPrinter As DataGridPrinter
     Public Shared dt_Src As DataTable = New DataTable()
-    Public Shared U As UC_P2
+
+
     Public Shared SelectedCurrency As String
     Public Shared Dgv As DataGridView
     Public Shared lbl_Total, lbl_CustomerName, lbl_Qty, lbl_CurySign As Label
@@ -23,6 +26,9 @@ Public Class UC_P2
     Public PurchasedIMEI As String
     Public Shared AddCtrlStd As Boolean
     Private isSaleUnitInsert As Boolean
+    Dim DgvEdit As Boolean
+
+    'Dim UCPOut2 As UC_POut2 = New UC_POut2
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -31,6 +37,145 @@ Public Class UC_P2
         InitializeComponent()
         U = Me
     End Sub
+    'Edit Delete Qty
+    Private Sub DataGridView1_EditingControlShowing(sender As System.Object, e As DataGridViewEditingControlShowingEventArgs) 'Handles SDgv.EditingControlShowing
+        If DgvEdit = False Then
+            Dim tb As TextBox = CType(e.Control, TextBox)
+            AddHandler tb.PreviewKeyDown, AddressOf TextBox_PreviewKeyDown
+            AddHandler tb.TextChanged, AddressOf txt_TextChanged
+            DgvEdit = True
+        End If
+    End Sub
+    Private Sub txt_TextChanged(sender As Object, e As EventArgs) ' Handles txtPackSize.TextChanged
+        Dim txt As TextBox = sender
+        Dim Ss As String = txt.Text
+        If Ss <> "" Then Edit_Qty(Ss)
+    End Sub
+    Private Sub TextBox_PreviewKeyDown(ByVal sender As Object, ByVal e As PreviewKeyDownEventArgs)
+        If e.KeyCode = Keys.Enter Or e.KeyCode = Keys.Return Then
+            txtBarcode.Focus()
+        End If
+    End Sub
+    Private Sub Edit_(ByVal edQty As Double)
+        Try
+            If Dgv.CurrentRow.Cells(1).Value.ToString = "" Then
+                MsgBox("Can't Edit!")
+                Exit Sub
+            End If
+            'Dim isFoc_ As Integer = 0
+            'If chkFoc.Checked Then isFoc_ = 1
+            'Dim qy As String = " Barcode = '" & txtBCode.Text.Trim & "' and Store = '" & LoginStore & "' and isFOC = '" & isFoc_ & "'"
+            'If is_ExpiredUsed = True Then qy = " Barcode = '" & txtBCode.Text.Trim & "' and Store = '" & LoginStore & "' and ExpDate = '" & St_Dt & "' and isFOC = '" & isFoc_ & "'"
+
+            Dim rows As DataRow() = dt_Src.Select(" Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
+            If rows.Count > 0 Then
+                Dim BPrice As Double = rows(0).Item("BPrice")
+                Dim BDis As Double = rows(0).Item("BDis")
+                rows(0).Item("Qty") = edQty
+                rows(0).Item("Total") = (BPrice - BDis) * edQty
+                BCodeEnter = True
+                Panel3.Visible = False
+                dt_Src.AcceptChanges()
+                AddingToDgv()
+                txtBCode.Focus()
+            Else
+                MsgBox("ပြင်မရပါ")
+                Exit Sub
+            End If
+
+        Catch ex As Exception
+            'MsgBox(ex.Message)
+        End Try
+    End Sub
+    Private Sub Edit_Qty(ByVal q As String)
+        Try
+            Dim RtQt As Double = ChangeNumber(q)
+            If RtQt > 0 Then
+                Edit_(RtQt)
+                'EditSaleDgv(bCode, RtQt, cPrc, pSize)
+            Else
+                DeleteStock() '     DelSaleDgv(bCode, cPrc, pSize)
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    'Private Sub EditSaleDgv(ByVal b_Code As String, ByVal EQt As Double, ByVal Price As Double, ByVal pz As Double)
+    '    If LoginStore = "" Then
+    '        MsgBox("Select Store!")
+    '        Exit Sub
+    '    End If
+
+    '    Dim qy As String = " BCode = '" & b_Code & "' and DpyPrice = '" & Price & "' and pSize = '" & pz & "'"
+    '    If b_Code = "" Then qy = " StockName = '" & SDgv.CurrentRow.Cells(2).Value.ToString & "' and DpyPrice = '" & Price & "'"
+    '    Dim DpyUnit As String = ""
+    '    Dim rows As DataRow() = dt_Src.Select(qy)
+    '    If rows.Count > 0 Then
+    '        Dim OQty As Double = 0
+    '        Dim Pk As Double = rows(0).Item("pSize")
+    '        If Pk > 0 Then
+    '            OQty = EQt * Pk
+    '        Else
+    '            OQty = EQt
+    '        End If
+    '        rows(0).Item("DpyQty") = EQt
+    '        rows(0).Item("Qty") = OQty
+    '        rows(0).Item("Total") = EQt * rows(0).Item("DpyPrice")
+
+    '        With SDgv.CurrentRow
+    '            .Cells(3).Value = EQt
+    '            .Cells(9).Value = OQty
+    '            .Cells(7).Value = EQt * rows(0).Item("DpyPrice")
+    '            Dim DRate As Double = ((rows(0).Item("Price") * ChangeNumber(rows(0).Item("Discount").ToString)) / 100) 'Item("Discount")
+    '            .Cells(11).Value = (EQt * rows(0).Item("DpyPrice")) - (DRate * OQty)
+    '        End With
+    '        'SDgv.Update()
+    '        'AddingToDgv()
+    '        GetTota()
+    '    Else
+    '        MsgBox("ပြင်မရပါ")
+    '        Exit Sub
+    '    End If
+    '    'AddingToDgv_CellEdit()
+    'End Sub
+    'Private Sub DelSaleDgv(ByVal b_Code As String, ByVal Price As Double, ByVal pz As Double)
+    '    For Each row As DataRow In dt_Src.Rows
+    '        If row.Item("BCode") = b_Code And row.Item("DpyPrice") = Price And row.Item("pSize") = pz Then
+    '            dt_Src.Rows.Remove(row)
+    '            SDgv.Rows.Remove(SDgv.CurrentRow)
+    '            'AddingToDgv()
+    '            For i As Integer = 0 To SDgv.Rows.Count - 1
+    '                SDgv.Rows(i).Cells(0).Value = i + 1
+    '            Next
+    '            Exit Sub
+    '        End If
+    '    Next
+    'End Sub
+    Private Sub DeleteStock()
+        'MenuStrip1.Hide()
+        Try
+            If Dgv.CurrentRow.Cells(1).Value.ToString = "" Then
+                MsgBox("Can't Delete!")
+                Exit Sub
+            End If
+            Dim Dr() As DataRow
+            Dr = dt_Src.Select("Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
+            For i As Integer = 0 To Dr.Length - 1
+                If Dr(i).Item("Barcode") = Dgv.CurrentRow.Cells(1).Value.ToString Then
+                    dt_Src.Rows.Remove(Dr(i))
+                    Dgv.Rows.Remove(Dgv.CurrentRow)
+                    Exit For
+                End If
+            Next
+            dt_Src.AcceptChanges()
+            AddingToDgv()
+            'End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+    End Sub
+    'End
     Private Sub DgvDesign(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
@@ -52,7 +197,6 @@ Public Class UC_P2
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-
     Private Sub DgvDesign_White(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
@@ -116,10 +260,10 @@ Public Class UC_P2
             txtBCode.Enabled = True
         End If
         BCodeEnter = False
+        DgvEdit = False
         Panel3.Visible = False
         CtrlAdd()
         txtClrs_SUnit()
-        'UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
 
         If Std_Currency <> "" Then
             chkSaleCury.Visible = True
@@ -170,13 +314,6 @@ Public Class UC_P2
         ToolTpLoad()
         txtClrs_1()
 
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("စာရင်းအား ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-        MenuStrip1.Items.Add("စာရင်းအား ဖျက်ရန်", Nothing, New EventHandler(AddressOf DeleteStock))
-        MenuStrip1.Hide()
-
         'AddHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
         Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
         CustID = 0
@@ -203,21 +340,6 @@ Public Class UC_P2
             chkConsig.Visible = False
         End If
 
-    End Sub
-
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs)
-        Try
-            DeleteStock()
-        Catch ex As Exception
-
-        End Try
-    End Sub
-    Private Sub DGVSell_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) 'Handles DGVSell.CellDoubleClick
-        Try
-            'Edit_()
-        Catch ex As Exception
-
-        End Try
     End Sub
     Private Sub Sf_Design()
         DgvHeader.Columns(5).Visible = False   ' Expire or Imei
@@ -250,11 +372,13 @@ Public Class UC_P2
         pnlQty.Location = New Point(cboItemName.Location.X + StNameClmW + 1, 1)
 
         If is_PurchaseFocUsed Then
-            DgvHeader.Columns(4).HeaderText = "(FOC)ဝယ်ဈေး"
+            'DgvHeader.Columns(4).HeaderText = "(FOC)ဝယ်ဈေး"
             chkFoc.Visible = True
+            Label10.Visible = True
         Else
-            DgvHeader.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
+            'DgvHeader.Columns(4).HeaderText = "ဝယ်ဈေးနှုန်း"
             chkFoc.Visible = False
+            Label10.Visible = False
         End If
 
         pnlPPrice.Location = New Point(pnlQty.Location.X + pnlQty.Width + 1, 1)
@@ -288,6 +412,7 @@ Public Class UC_P2
                 DgvPrice.Columns(3).Visible = False
         End Select
     End Sub
+
     Public Sub CtrlAdd()
         AddCtrlStd = True
         Dgv = Me.DGVSell
@@ -297,27 +422,46 @@ Public Class UC_P2
         lbl_Qty = Me.lblQty
         Btn_New = Me.BtnNew
         txt_Barcode = Me.txtBCode
-        AddHandler Dgv.CellDoubleClick, AddressOf DGVSell_CellDoubleClick
+        If Dgv Is Nothing Then Exit Sub
+
+        'RemoveHandler Dgv.CellDoubleClick, AddressOf DGVSell_CellDoubleClick
+        RemoveHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
+        'RemoveHandler dt_Src.DefaultView.ListChanged, AddressOf Dt_ListChanged
+        RemoveHandler Dgv.EditingControlShowing, AddressOf DataGridView1_EditingControlShowing
+
+        'AddHandler Dgv.CellDoubleClick, AddressOf DGVSell_CellDoubleClick
         AddHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
+        'AddHandler dt_Src.DefaultView.ListChanged, AddressOf Dt_ListChanged
+        AddHandler Dgv.EditingControlShowing, AddressOf DataGridView1_EditingControlShowing
     End Sub
+
+    'Private Sub Dt_RowChanged(sender As Object, e As DataRowChangeEventArgs)
+    '    If dt_Src.Rows.Count > 0 Then
+    '        UC_POut2.Chk_Consig.Enabled = False
+    '        UC_POut2.Chk_PurByCury.Enabled = False
+    '    Else
+    '        UC_POut2.Chk_Consig.Enabled = True
+    '        UC_POut2.Chk_PurByCury.Enabled = True
+    '    End If
+    'End Sub
     Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
         If AddCtrlStd = False Then
             CtrlAdd()
         End If
     End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-        If Me.Visible = False AndAlso AddCtrlStd = True Then
-            CtrlRemove()
-        End If
+        'If Me.Visible = False AndAlso AddCtrlStd = True Then
+        '    CtrlRemove()
+        'End If
     End Sub
     Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        If AddCtrlStd = True Then
-            CtrlRemove()
-        End If
+        'If AddCtrlStd = True Then
+        '    CtrlRemove()
+        'End If
     End Sub
     Public Sub CtrlRemove()
         AddCtrlStd = False
-        RemoveHandler Dgv.CellDoubleClick, AddressOf DGVSell_CellDoubleClick
+        'RemoveHandler Dgv.CellDoubleClick, AddressOf DGVSell_CellDoubleClick
         RemoveHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
         Dgv.Controls.Clear()
         lbl_Total.Controls.Clear()
@@ -365,7 +509,6 @@ Public Class UC_P2
         End If
     End Sub
     Private Sub DataGridView1_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) ' Handles DataGridView1.CellContentClick
-
         Dim senderGrid = DirectCast(sender, DataGridView)
         If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
         e.RowIndex >= 0 Then
@@ -445,160 +588,13 @@ Public Class UC_P2
         End If
 
     End Sub
-    Private Sub Edit_()
-        'ဒီနေရာကစရန်
-        MenuStrip1.Hide()
-        Try
-            If Dgv.CurrentRow.Cells(1).Value.ToString = "" Then
-                MsgBox("Can't Edit!")
-                Exit Sub
-            End If
-            Dim rows As DataRow() = dt_Src.Select(" Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
-            If rows.Count > 0 Then
-                txt_Barcode.Text = rows(0).Item("Barcode").ToString
-                cboItemName.Text = rows(0).Item("StockName").ToString
-                txtPPrice.Text = rows(0).Item("BPrice").ToString
-                txtQty.Text = rows(0).Item("Qty").ToString
-                If is_ExpiredUsed = True Then
-                    Dim St_Dt As String = rows(0).Item("ExpDate").ToString
-                    If St_Dt <> "" Then
-                        Try
-                            Dim StDt As Date = St_Dt
-                            txtExpDay.Text = StDt.Day
-                            txtExpMonth.Text = StDt.Month
-                            txtExpYear.Text = StDt.Year
-                        Catch ex As Exception
-
-                        End Try
-                    End If
-                End If
-
-                If is_ImeiUsed = True Then
-                    PurchasedIMEI = rows(0).Item("IMEI_List").ToString
-                Else
-                    PurchasedIMEI = ""
-                End If
-
-                _PUnit = rows(0).Item("UName").ToString
-                _SUnit = rows(0).Item("sUName").ToString
-                isImei_ = rows(0).Item("isIMEI")
-                txtBCode.Enabled = False
-                Find_SaleUnit(rows(0).Item("sUName").ToString)
-
-                Dim CrStd As Integer = ChangeNumber(rows(0).Item("CrStd").ToString)
-                With FrmPurchaseInSalePriceShow.DgvRow
-                    If CrStd = 0 Then
-                        .Columns(1).HeaderText = "လက်လီ Ks"
-                        .Columns(2).HeaderText = "လက်ကား Ks"
-                        .Columns(3).HeaderText = "လက်ကား Ks"
-                    Else
-                        .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
-                        .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
-                        .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
-                    End If
-                    .Rows(0).Cells(1).Value = rows(0).Item("SPrice1")
-                    .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
-                    .Rows(0).Cells(3).Value = rows(0).Item("SPrice3")
-
-                    .Rows(1).Cells(1).Value = rows(0).Item("Su2Price1")
-                    .Rows(1).Cells(2).Value = rows(0).Item("Su2Price2")
-                    .Rows(1).Cells(3).Value = rows(0).Item("Su2Price3")
-
-                    .Rows(2).Cells(1).Value = rows(0).Item("Su3Price1")
-                    .Rows(2).Cells(2).Value = rows(0).Item("Su3Price2")
-                    .Rows(2).Cells(3).Value = rows(0).Item("Su3Price3")
-
-                    .Rows(3).Cells(1).Value = rows(0).Item("Su4Price1")
-                    .Rows(3).Cells(2).Value = rows(0).Item("Su4Price2")
-                    .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
-                End With
-
-                BCodeEnter = True
-                Panel3.Visible = False
-                txtQty.Focus()
-
-                Dim Dr() As DataRow
-                Dr = dt_Src.Select("Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
-                For i As Integer = 0 To Dr.Length - 1
-                    If Dr(i).Item("Barcode") = Dgv.CurrentRow.Cells(1).Value.ToString Then
-                        dt_Src.Rows.Remove(Dr(i))
-                        Exit For
-                    End If
-                Next
-                dt_Src.AcceptChanges()
-                AddingToDgv()
-            Else
-                txtBCode.Enabled = True
-            End If
-
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
-    Private Sub DeleteStock()
-        MenuStrip1.Hide()
-        Try
-            If Dgv.CurrentRow.Cells(1).Value.ToString = "" Then
-                MsgBox("Can't Delete!")
-                Exit Sub
-            End If
-            Dim d2 As Integer = MessageBox.Show("You want to Delete Stock?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim Dr() As DataRow
-                Dr = dt_Src.Select("Barcode = '" & Dgv.CurrentRow.Cells(1).Value.ToString & "'")
-                For i As Integer = 0 To Dr.Length - 1
-                    If Dr(i).Item("Barcode") = Dgv.CurrentRow.Cells(1).Value.ToString Then
-                        dt_Src.Rows.Remove(Dr(i))
-                        Exit For
-                    End If
-                Next
-                dt_Src.AcceptChanges()
-                AddingToDgv()
-            End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
-        Try
-            If Dgv.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = Dgv.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = Dgv.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = Dgv.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 110)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
     Private Sub ToolTpLoad()
-
         Dim Info1 As String = "F1 (ADD Stock),F2 (CASH),F7 (CASH By Supplier),F8 (SAVE DRAFT)."
-
         _toolTip.Active = True
         _toolTip.AutoPopDelay = 5000
         _toolTip.IsBalloon = True
         _toolTip.InitialDelay = 100
         _toolTip.ToolTipIcon = ToolTipIcon.Info
-
         _toolTip.SetToolTip(txtBCode, "F1 (Purchase Not Print),F2 (Purchase and Print),F3 (FIND STOCK),F6 (Purchase By C. Rate),F7 (CASH By Supplier),F8 (SAVE DRAFT),F10 (SET DISCOUNT).")
     End Sub
     Private Function SaveToDt(ByVal Qty As Double) As Boolean
@@ -768,6 +764,21 @@ Public Class UC_P2
 
         If Intr_Condi = True Then
             If CustID <> 0 Then
+                If ConsigID <> 0 Then
+                    MsgBox("Consigment Supplier ဖြစ်နေသည် အကြွေးဖြင့်စာရင်းသွင်းမရပါ။")
+                    Exit Sub
+                End If
+                If UC_POut2.Chk_Consig.Checked Then
+                    MsgBox("Consigment ပစ္စည်းများ ဖြစ်နေသည် အကြွေးဖြင့်စာရင်းသွင်းမရပါ။")
+                    Exit Sub
+                End If
+
+                'If ConsigID <> 0 And UC_POut2.Chk_Consig.Checked Then
+                '    MsgBox("Consigment ဖြင့် သွင်းထားသော ပစ္စည်းများဖြစ်သည် အကြွေးဖြင့်စာ")
+                '    'Consigment Item
+                '    'Consigment Supplier
+                'End If
+
                 With FrmPurchaseSupplier
                     .txtRemKs.Text = "0"
                     .txtRemC.Text = "0"
@@ -787,6 +798,15 @@ Public Class UC_P2
                 lbl_CustomerName.Text = ""
                 FrmSupplierInList.ShowDialog()
                 If CustID <> 0 Then
+                    If ConsigID <> 0 Then
+                        MsgBox("Consigment Supplier ဖြစ်နေသည် အကြွေးဖြင့်စာရင်းသွင်းမရပါ။")
+                        Exit Sub
+                    End If
+                    If UC_POut2.Chk_Consig.Checked Then
+                        MsgBox("Consigment ပစ္စည်းများ ဖြစ်နေသည် အကြွေးဖြင့်စာရင်းသွင်းမရပါ။")
+                        Exit Sub
+                    End If
+
                     lbl_CustomerName.Text = CustName
                     Btn_New.BackgroundImage = My.Resources.sale_customer_select '  img_Sale_CAdd
                     With FrmPurchaseSupplier
@@ -874,7 +894,7 @@ Public Class UC_P2
             CaNo = RegAcNo
         End If
         Dim isConsign As Integer = 0
-        If FrmPurchaseOption.ChkConsig.Checked = True Then
+        If UC_POut2.Chk_Consig.Checked = True Then
             isConsign = 1
         End If
         Dim SID_ As Integer = ChangeNumber(CustID)
@@ -934,7 +954,7 @@ Public Class UC_P2
             Dim std As Boolean = responseDictnew("std")
             If std = True Then
                 MsgBox("Save Complete!")
-                FrmPurchaseOption.ChkConsig.Checked = False
+                UC_POut2.Chk_Consig.Checked = False
                 dt_Src.Rows.Clear()
                 Dgv.Rows.Clear()
                 txtClrs()
@@ -1038,21 +1058,20 @@ Public Class UC_P2
                 Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
             End If
             If Purchase_Consign > 0 And is_Consigment = True Then
-                FrmPurchaseOption.ChkConsig.Checked = True
+                UC_POut2.Chk_Consig.Checked = True
             Else
-                FrmPurchaseOption.ChkConsig.Checked = False
+                UC_POut2.Chk_Consig.Checked = False
             End If
             AddingToDgv()
             txtClrs()
             If Cury_Std <> "Ks" And Std_Currency <> "" Then
                 SelectedCurrency = Std_Currency
                 lbl_CurySign.Text = SelectedCurrency
-                FrmPurchaseOption.ChkPurByCury.Checked = True
+                UC_POut2.Chk_PurByCury.Checked = True
             Else
                 SelectedCurrency = ""
                 lbl_CurySign.Text = "Ks"
-                FrmPurchaseOption.ChkPurByCury.Checked = False
-                'Chk_PurByCury.Enabled = False
+                UC_POut2.Chk_PurByCury.Checked = False
             End If
             txtBCode.Text = ""
             txtBCode.Focus()
@@ -1080,6 +1099,16 @@ Public Class UC_P2
                 Dim i_count() As String = i_.Split("£")
                 Dgv.Rows(j).Cells(6).Value = CStr(i_count.Count - 1)
                 Dgv.Rows(j).Height = 38
+
+                Dgv.Rows(j).Cells(3).Style.BackColor = Color.FromArgb(218, 218, 218)
+                Dgv.Rows(j).Cells(0).ReadOnly = True
+                Dgv.Rows(j).Cells(1).ReadOnly = True
+                Dgv.Rows(j).Cells(2).ReadOnly = True
+                Dgv.Rows(j).Cells(3).ReadOnly = False
+                Dgv.Rows(j).Cells(4).ReadOnly = True
+                Dgv.Rows(j).Cells(5).ReadOnly = True
+                Dgv.Rows(j).Cells(6).ReadOnly = True
+
             End With
         Next
         Cal_Total()
@@ -1088,13 +1117,13 @@ Public Class UC_P2
         If txtBCode.Text <> "" Then
             Panel3.Visible = True
             Dim Cv As String = ""
-            If FrmPurchaseOption.ChkConsig.Checked Then
+            If UC_POut2.Chk_Consig.Checked Then
                 Cv = " and isConsign = '1'"
             Else
                 Cv = " and isConsign = '0'"
 
             End If
-            If FrmPurchaseOption.ChkPurByCury.Checked Then
+            If UC_POut2.Chk_PurByCury.Checked Then
                 Cv = Cv & " and CrStd = '1'"
             Else
                 Cv = Cv & " and CrStd = '0'"
@@ -1191,7 +1220,7 @@ Public Class UC_P2
                 Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောင်ချာထုတ်မည် Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
-                    CashSave(True, "CASH", PayAmt, 0)
+                    CashSave(True, "CASH", PayAmt, 0, False)
                 End If
             Case Keys.F1
                 If dt_Src.Rows.Count = 0 Then
@@ -1201,17 +1230,17 @@ Public Class UC_P2
                 Dim d2 As Integer = MessageBox.Show("အဝယ်စာရင်းသွင်းမည် / အဝယ်ဘောင်ချာမထုတ်ပါ Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then
                     Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
-                    CashSave(False, "CASH", PayAmt, 0)
+                    CashSave(False, "CASH", PayAmt, 0, False)
                 End If
             Case Keys.F7
                 If dt_Src.Rows.Count = 0 Then
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
                     Exit Sub
                 End If
-                If FrmPurchaseOption.chkOpening.Checked = True Then
-                    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
-                    Exit Sub
-                End If
+                'If FrmPurchaseOption.chkOpening.Checked = True Then
+                '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+                '    Exit Sub
+                'End If
                 'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
                 '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
                 '    Exit Sub
@@ -1232,9 +1261,9 @@ Public Class UC_P2
                 End If
             Case Keys.F6
 
-            Case Keys.F10
-                FrmPurchaseDiscount.ShowDialog()
             Case Keys.F11
+                FrmPurchaseDiscount.ShowDialog()
+            Case Keys.F10
                 If dt_Src.Rows.Count = 0 Then
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
                     Exit Sub
@@ -1499,15 +1528,34 @@ Public Class UC_P2
             Pt_ = .chkPrint.CheckState
         End With
         'End If
-        CashSave(Pt_, CashTp_, CAmt_, BAmt_)
+        CashSave(Pt_, CashTp_, CAmt_, BAmt_, False)
     End Sub
-    Public Sub CashSave(ByVal Prt_ As Boolean, ByVal CashTp As String, ByVal CAmt As Double, ByVal BAmt As Double)
+    Public Sub CashSave(ByVal Prt_ As Boolean, ByVal CashTp As String, ByVal CAmt As Double, ByVal BAmt As Double, ByVal isOpeningStock As Boolean)
         If dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
-        Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
+        If isOpeningStock Then
+            lbl_CustomerName.Text = ""
+            CustName = ""
+            CustID = 0
+            ConsigID = 0
+        End If
+        'ဒီနေရာမှာ စစ်ရန်
 
+        If UC_POut2.Chk_Consig.Checked Then
+            If ConsigID = 0 Or CustID = 0 Then
+                MsgBox("Consigment ပစ္စည်းများ စာရင်းသွင်းရန်အတွက် Consigment supplier ရွေးချယ်ပါ။")
+                Exit Sub
+            End If
+        Else
+            If ConsigID <> 0 Then
+                MsgBox("Consigment supplier ရွေးချယ်ထားသဖြင့် စာရင်းသွင်းမရပါ။")
+                Exit Sub
+            End If
+        End If
+
+        Dim PayAmt As Double = ChangeNumber(lbl_Total.Text)
         Dim pName As String = lbl_CustomerName.Text
         Dim supDta() As String = VrInSupData()
         Dim pAdd As String = supDta(1)
@@ -1565,7 +1613,7 @@ Public Class UC_P2
         V_lbl(10) = ""
         'End
         Dim isPurchacing As Boolean = True
-        If FrmPurchaseOption.chkOpening.Checked = True Then
+        If isOpeningStock Then
             isPurchacing = False
         End If
         'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
@@ -1574,7 +1622,7 @@ Public Class UC_P2
         SaveToPurchase(0, CashTp, Prt_, Lbl_P, Lbl_Dta, V_lbl, CAmt, BAmt, isPurchacing, 0)
     End Sub
 
-    Public Function GetVrNo()
+    Public Function GetVrNo(ByVal p As Boolean)
         Dim rtn() As String
         ReDim rtn(1)
         Dim CaNo As String = ""
@@ -1598,7 +1646,7 @@ Public Class UC_P2
 
         End Try
         Dim pre As String = "p." & LoginDate.ToString("yyyy-MM-dd")
-        If FrmPurchaseOption.chkOpening.Checked = True Then
+        If p = False Then
             pre = "Opening - "
         End If
         rtn(0) = pre & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
@@ -1607,18 +1655,17 @@ Public Class UC_P2
     End Function
     Public Sub SaveToPurchase(ByVal isCreditPurchase As Integer, ByVal CashType As String,
                               ByVal Prt As Boolean, ByVal P_lbl() As String, ByVal P_Dta() As String,
-                              ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double, ByVal isAppInRW As Boolean, ByVal _NetCrdPurchaseAmt As Double)
-
-        Me.Cursor = Cursors.WaitCursor
+                              ByVal P_Vr() As String, ByVal CashAmt As Double, ByVal BankAmt As Double,
+                              ByVal isAppInRW As Boolean, ByVal _NetCrdPurchaseAmt As Double)
         Try
             Dim isConsign As Integer = 0
-            If FrmPurchaseOption.ChkConsig.Checked = True And is_Consigment = True Then
-                If isCreditPurchase = 0 Or ConsigID = 0 Then
-                    MsgBox("Consigment Supplier ရွေးချယ်ပါ။")
-                    Me.Cursor = Cursors.Arrow
-                    Exit Sub
-                Else
+            If UC_POut2.Chk_Consig.Checked = True And is_Consigment = True Then
+                If isCreditPurchase = 0 And ConsigID = 1 Then
                     isConsign = 1
+                Else
+                    MsgBox("Consigment Supplier ရွေးချယ်ပါ။")
+                    OpenSupplier()
+                    Exit Sub
                 End If
             End If
 
@@ -1642,7 +1689,7 @@ Public Class UC_P2
                 Next
             End If
 
-            Dim g() As String = GetVrNo()
+            Dim g() As String = GetVrNo(isAppInRW)
             P_Vr(3) = g(0)
             Dim VrAID As Integer = ChangeNumber(g(1))
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
@@ -1726,6 +1773,7 @@ Public Class UC_P2
             jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Me.Cursor = Cursors.WaitCursor
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/SaveToPurchase_2", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
@@ -1736,14 +1784,14 @@ Public Class UC_P2
                     Me.Cursor = Cursors.Arrow
                     Dgv.Rows.Clear()
                     dt_Src.Rows.Clear()
-                    FrmPurchaseOption.ChkConsig.Checked = False
-                    FrmPurchaseOption.ChkPurByCury.Checked = False
                     lblCurSign.Text = "Ks"
                     txtClrs_1()
                     CustID = 0
                     ConsigID = 0
                     CustName = ""
                     lbl_CustomerName.Text = ""
+                    If is_Consigment Then UC_POut2.Chk_Consig.Checked = False
+                    If Std_Currency <> "" Then UC_POut2.Chk_PurByCury.Checked = False
 
                 End If
                 Btn_New.BackgroundImage = My.Resources.sale_customer
@@ -1756,7 +1804,6 @@ Public Class UC_P2
     End Sub
 
     Private Sub AddToVrDGV()
-
         Prt_Vr_DGV_2.Rows.Clear()
         'For j = 0 To Dgv.RowCount - 1
         Dim j As Integer = 0
@@ -1962,15 +2009,18 @@ Public Class UC_P2
         ' MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
     End Function
     Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
-        If FrmPurchaseOption.chkOpening.Checked = True Then
-            MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
-            Exit Sub
-        End If
+        OpenSupplier()
+        'If FrmPurchaseOption.chkOpening.Checked = True Then
+        '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
+        '    Exit Sub
+        'End If
 
         'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
         '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
         '    Exit Sub
         'End If
+    End Sub
+    Private Sub OpenSupplier()
         Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
         CustID = 0
         ConsigID = 0
@@ -3125,5 +3175,7 @@ Public Class UC_P2
         End Select
     End Sub
 #End Region
+
+
 End Class
 

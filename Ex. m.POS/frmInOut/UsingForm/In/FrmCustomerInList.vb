@@ -157,6 +157,11 @@ Public Class FrmCustomerInList
         LoadTextFiles()
         LoadCustomer("")
 
+        If isDeli Then
+            Button1.Visible = False
+        Else
+            Button1.Visible = True
+        End If
         MenuStrip1.Font = Ft11
         MenuStrip1.ForeColor = Color.White
         MenuStrip1.Items.Clear()

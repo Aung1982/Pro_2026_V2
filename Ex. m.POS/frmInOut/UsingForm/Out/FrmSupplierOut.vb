@@ -9,7 +9,9 @@ Public Class FrmSupplierOut
         CName = ""
         CPh = ""
         CAddress = ""
+        FrmSupplierInList.filter = "0"
         FrmSupplierInList.ShowDialog()
+        FrmSupplierInList.filter = ""
         txtCName.Text = CName
     End Sub
     '///////////New Here
@@ -65,10 +67,10 @@ Public Class FrmSupplierOut
 
         If x_VrInPoint = True Then
             DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
+            'DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
-            DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
+            'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
 
     End Sub
