@@ -2,12 +2,12 @@
 
 Public Class FrmSupplierPaidByVr
     Public isCurrency As Boolean
-    Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles uiBtnAdd.Click
+    Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button1.Click
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
 
         Dim caid_ As Integer = ChangeNumber(CAID.Text)
         If caid_ = 0 Then
-            MsgBox("Invalid Customer!")
+            MsgBox("Invalid Supplier!")
             Exit Sub
         End If
 
@@ -32,7 +32,7 @@ Public Class FrmSupplierPaidByVr
             jsonObjectnew("Amt") = Amt.ToString
             jsonObjectnew("txtCName") = txtCName.Text
             jsonObjectnew("txtRemark") = txtRemark.Text
-            jsonObjectnew("txtSDt") = txtSDt.Text
+            'jsonObjectnew("txtSDt") = txtSDt.Text
             jsonObjectnew("VNo") = VNo
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("LoginCashAccount") = LoginCashAccount
@@ -41,7 +41,7 @@ Public Class FrmSupplierPaidByVr
             jsonObjectnew("isCurrency") = isCurrency.ToString
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SupplierPaidByVr_Add", jsonToSendnew)
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SupplierPaidByVr_Clean", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     If chkPrint.Checked = True Then
@@ -96,7 +96,7 @@ Public Class FrmSupplierPaidByVr
                     End If
                     Dim dte1 As String = FrmSupplierPaidByVouOnly.txtSDate.Text
                     Dim dte2 As String = FrmSupplierPaidByVouOnly.txtEDate.Text
-                    FrmSupplierPaidByVouOnly.PaidByVoucher(dte1, dte2, caid_, "")
+                    FrmSupplierPaidByVouOnly.PaidByVoucher(dte1, dte2, caid_)
                 End If
                 Me.Cursor = Cursors.WaitCursor
                 MsgBox(responseDictnew("message").ToString)
@@ -126,19 +126,19 @@ Public Class FrmSupplierPaidByVr
         'Next
     End Sub
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
-        Dim jsonObject As New JObject()
-        jsonObject("RegKey") = RegKey
-        jsonObject("LoginCashAccount") = LoginCashAccount
-        jsonObject("LoginStore") = LoginStore
-        Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
-        If api.Success Then
-            CashAccount_Table = api.Table
-        Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-            'Exit Sub
-        End If
+        'Me.Cursor = Cursors.WaitCursor
+        'Dim jsonObject As New JObject()
+        'jsonObject("RegKey") = RegKey
+        'jsonObject("LoginCashAccount") = LoginCashAccount
+        'jsonObject("LoginStore") = LoginStore
+        'Dim jsonToSend As String = jsonObject.ToString()
+        'Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        'If api.Success Then
+        '    CashAccount_Table = api.Table
+        'Else
+        '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+        '    'Exit Sub
+        'End If
         cboBankName.DataSource = CashAccount_Table
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
@@ -156,7 +156,7 @@ Public Class FrmSupplierPaidByVr
             lblRAmt.Text = "ကျန်ငွေ"
             cboBankName.Enabled = True
         End If
-        Me.Cursor = Cursors.Arrow
+        'Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub txtClrs()
         txtCash.Text = ""
@@ -174,5 +174,9 @@ Public Class FrmSupplierPaidByVr
 
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         FrmSelectVrSetup.ShowDialog()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
     End Sub
 End Class

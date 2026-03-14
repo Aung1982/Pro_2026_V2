@@ -133,7 +133,7 @@ Partial Class FrmCustomFontSelect
         Me.Name = "FrmCustomFontSelect"
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ဘောက်ချာအတွက် Fonts ရွေးချယ်ခြင်း"
+        Me.Text = "ဘောင်ချာအတွက် Fonts ရွေးချယ်ခြင်း"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

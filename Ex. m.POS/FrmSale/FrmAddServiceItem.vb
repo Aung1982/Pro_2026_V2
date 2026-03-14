@@ -15,7 +15,7 @@ Public Class FrmAddServiceItem
         CAddress = ""
 
         FrmCustomerInList.isDeli = False
-        FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
+        'FrmCustomerInList.lblTile.Text = "ဝယ်သူ အမည်ရွေးချယ်ရန်"
 
         FrmCustomerInList.ShowDialog()
         txtCName.Text = CName

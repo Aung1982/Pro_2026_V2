@@ -32,6 +32,10 @@ Partial Class UC_POut2
         Me.pnlPurchase = New System.Windows.Forms.Panel()
         Me.pnlDraft = New System.Windows.Forms.Panel()
         Me.pnlVou = New System.Windows.Forms.Panel()
+        Me.ChkConsig = New System.Windows.Forms.CheckBox()
+        Me.ChkPurByCury = New System.Windows.Forms.CheckBox()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label10 = New System.Windows.Forms.Label()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlPurchase.SuspendLayout()
         Me.pnlDraft.SuspendLayout()
@@ -43,7 +47,7 @@ Partial Class UC_POut2
         Me.lblSubTotal.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold)
         Me.lblSubTotal.ForeColor = System.Drawing.Color.White
-        Me.lblSubTotal.Location = New System.Drawing.Point(110, 20)
+        Me.lblSubTotal.Location = New System.Drawing.Point(747, 26)
         Me.lblSubTotal.Name = "lblSubTotal"
         Me.lblSubTotal.Size = New System.Drawing.Size(10, 36)
         Me.lblSubTotal.TabIndex = 3225
@@ -65,7 +69,7 @@ Partial Class UC_POut2
         '
         Me.DataGridView2.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView2.Location = New System.Drawing.Point(316, 26)
+        Me.DataGridView2.Location = New System.Drawing.Point(696, 26)
         Me.DataGridView2.Name = "DataGridView2"
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.Size = New System.Drawing.Size(10, 24)
@@ -79,7 +83,7 @@ Partial Class UC_POut2
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(8, 6)
+        Me.lblDraft.Location = New System.Drawing.Point(19, 6)
         Me.lblDraft.Name = "lblDraft"
         Me.lblDraft.Size = New System.Drawing.Size(89, 26)
         Me.lblDraft.TabIndex = 3260
@@ -92,7 +96,7 @@ Partial Class UC_POut2
         Me.lblPurchase.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPurchase.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblPurchase.ForeColor = System.Drawing.Color.Black
-        Me.lblPurchase.Location = New System.Drawing.Point(27, 7)
+        Me.lblPurchase.Location = New System.Drawing.Point(39, 7)
         Me.lblPurchase.Name = "lblPurchase"
         Me.lblPurchase.Size = New System.Drawing.Size(51, 26)
         Me.lblPurchase.TabIndex = 3265
@@ -105,44 +109,95 @@ Partial Class UC_POut2
         Me.lblVou.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblVou.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblVou.ForeColor = System.Drawing.Color.Black
-        Me.lblVou.Location = New System.Drawing.Point(12, 6)
+        Me.lblVou.Location = New System.Drawing.Point(6, 6)
         Me.lblVou.Name = "lblVou"
-        Me.lblVou.Size = New System.Drawing.Size(77, 26)
+        Me.lblVou.Size = New System.Drawing.Size(109, 26)
         Me.lblVou.TabIndex = 3323
-        Me.lblVou.Text = "ဘောက်ချာ"
+        Me.lblVou.Text = "အဝယ်ဘောင်ချာ"
         '
         'pnlPurchase
         '
         Me.pnlPurchase.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPurchase.Controls.Add(Me.lblPurchase)
-        Me.pnlPurchase.Location = New System.Drawing.Point(951, 14)
+        Me.pnlPurchase.Location = New System.Drawing.Point(894, 14)
         Me.pnlPurchase.Name = "pnlPurchase"
-        Me.pnlPurchase.Size = New System.Drawing.Size(104, 39)
+        Me.pnlPurchase.Size = New System.Drawing.Size(122, 39)
         Me.pnlPurchase.TabIndex = 3433
         '
         'pnlDraft
         '
         Me.pnlDraft.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlDraft.Controls.Add(Me.lblDraft)
-        Me.pnlDraft.Location = New System.Drawing.Point(1058, 14)
+        Me.pnlDraft.Location = New System.Drawing.Point(1021, 14)
         Me.pnlDraft.Name = "pnlDraft"
-        Me.pnlDraft.Size = New System.Drawing.Size(104, 39)
+        Me.pnlDraft.Size = New System.Drawing.Size(122, 39)
         Me.pnlDraft.TabIndex = 3434
         '
         'pnlVou
         '
         Me.pnlVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlVou.Controls.Add(Me.lblVou)
-        Me.pnlVou.Location = New System.Drawing.Point(1165, 14)
+        Me.pnlVou.Location = New System.Drawing.Point(1148, 14)
         Me.pnlVou.Name = "pnlVou"
-        Me.pnlVou.Size = New System.Drawing.Size(104, 39)
+        Me.pnlVou.Size = New System.Drawing.Size(122, 39)
         Me.pnlVou.TabIndex = 3434
+        '
+        'ChkConsig
+        '
+        Me.ChkConsig.AutoSize = True
+        Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.ChkConsig.Location = New System.Drawing.Point(159, 18)
+        Me.ChkConsig.Name = "ChkConsig"
+        Me.ChkConsig.Size = New System.Drawing.Size(82, 30)
+        Me.ChkConsig.TabIndex = 3500
+        Me.ChkConsig.Text = "Consign"
+        Me.ChkConsig.UseVisualStyleBackColor = True
+        '
+        'ChkPurByCury
+        '
+        Me.ChkPurByCury.AutoSize = True
+        Me.ChkPurByCury.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.ChkPurByCury.Location = New System.Drawing.Point(280, 18)
+        Me.ChkPurByCury.Name = "ChkPurByCury"
+        Me.ChkPurByCury.Size = New System.Drawing.Size(87, 30)
+        Me.ChkPurByCury.TabIndex = 3501
+        Me.ChkPurByCury.Text = "Currency"
+        Me.ChkPurByCury.UseVisualStyleBackColor = True
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.BackColor = System.Drawing.Color.Transparent
+        Me.Label4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Label4.Location = New System.Drawing.Point(93, 20)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(33, 26)
+        Me.Label4.TabIndex = 3503
+        Me.Label4.Text = "F11"
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label10.ForeColor = System.Drawing.Color.Black
+        Me.Label10.Location = New System.Drawing.Point(20, 20)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(67, 26)
+        Me.Label10.TabIndex = 3502
+        Me.Label10.Text = "Discount"
         '
         'UC_POut2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Label4)
+        Me.Controls.Add(Me.Label10)
+        Me.Controls.Add(Me.ChkPurByCury)
+        Me.Controls.Add(Me.ChkConsig)
         Me.Controls.Add(Me.pnlVou)
         Me.Controls.Add(Me.pnlDraft)
         Me.Controls.Add(Me.pnlPurchase)
@@ -160,6 +215,7 @@ Partial Class UC_POut2
         Me.pnlVou.ResumeLayout(False)
         Me.pnlVou.PerformLayout()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
     Friend WithEvents lblSubTotal As Label
@@ -171,4 +227,8 @@ Partial Class UC_POut2
     Friend WithEvents pnlPurchase As Panel
     Friend WithEvents pnlDraft As Panel
     Friend WithEvents pnlVou As Panel
+    Friend WithEvents ChkConsig As CheckBox
+    Friend WithEvents ChkPurByCury As CheckBox
+    Friend WithEvents Label4 As Label
+    Friend WithEvents Label10 As Label
 End Class

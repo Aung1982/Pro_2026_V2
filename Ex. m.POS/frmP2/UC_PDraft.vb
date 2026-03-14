@@ -2,8 +2,9 @@
 Imports Newtonsoft.Json.Linq
 
 Public Class UC_PDraft
-    Public Shared U As UC_PDraft
     Dim UC_Purchase As UC_P2 = New UC_P2
+    Public Shared U As UC_PDraft
+
     Public Shared Dgv_Draft As DataGridView
     Public Shared Dgv_All As DataGridView
     Public Shared Dgv_Item As DataGridView
@@ -198,15 +199,15 @@ Public Class UC_PDraft
         End If
         'If DGV_AllList.CurrentRow.Cells(1).Value.ToString <> "" Then
         FrmDeshboard.UCFormPanel(UC_Purchase, FrmDeshboard.Panel_Main)
-            UC_Purchase.LoadIni()
-            UC_Purchase.CallSaveDraft(d_vrNo, DGV_AllList.CurrentRow.Cells(8).Value.ToString)
+        UC_Purchase.LoadIni()
+        UC_Purchase.CallSaveDraft(d_vrNo, DGV_AllList.CurrentRow.Cells(8).Value.ToString)
         UC_POut2.pnl_Purchase.BackColor = Sl_Clr
         UC_POut2.lbl_Purchase.ForeColor = Color.White
 
-            UC_POut2.U.InClr()
-            UC_POut2.U.IniLoad()
-            FrmDeshboard.Option_Select = "Purchase"
-            FrmDeshboard.btnOption.Visible = True
+        UC_POut2.U.InClr()
+        UC_POut2.U.IniLoad()
+        FrmDeshboard.Option_Select = "Purchase"
+        FrmDeshboard.btnOption.Visible = True
         'Else
         '    MsgBox("Not aviliable!")
         'End If

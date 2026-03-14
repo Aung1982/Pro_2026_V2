@@ -166,7 +166,7 @@ Module Mdu_Print
             Vr_Titlte_Slip2 = "ပစ္စည်းအမည်                          သင့်ငွေ" & Fr_Ft
             Vr_Banner_Name = "အမည်" & Fr_Ft
             Vr_Banner_Addr = "လိပ်စာ" & Fr_Ft
-            Vr_Banner_Vr = "ဘောက်ချာ" & Fr_Ft
+            Vr_Banner_Vr = "ဘောင်ချာ" & Fr_Ft
             Vr_Banner_Date = "ရက်စွဲ" & Fr_Ft
             Vr_Banner_Cashier = "ဝန်ထမ်း" & Fr_Ft
 

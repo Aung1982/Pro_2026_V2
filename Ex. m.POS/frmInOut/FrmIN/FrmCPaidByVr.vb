@@ -1,7 +1,7 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmCPaidByVr
-    Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles uiBtnAdd.Click
+    Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button1.Click
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
 
         Dim caid_ As Integer = ChangeNumber(CAID.Text)
@@ -9,10 +9,6 @@ Public Class FrmCPaidByVr
             MsgBox("Invalid Customer!")
             Exit Sub
         End If
-        'If cboStation.Text = "" Then
-        '    MsgBox("Select Store!")
-        '    Exit Sub
-        'End If
         Dim bankName As String = cboBankName.Text
         If bankName = "" Then
             MsgBox("Select CASH / BANK !")
@@ -50,7 +46,7 @@ Public Class FrmCPaidByVr
             jsonObjectnew("Amt") = Amt.ToString
             jsonObjectnew("txtCName") = txtCName.Text
             jsonObjectnew("txtRemark") = txtRemark.Text
-            jsonObjectnew("txtSDt") = txtSDt.Text
+            'jsonObjectnew("txtSDt") = txtSDt.Text
             jsonObjectnew("VNo") = VNo
             jsonObjectnew("MeText") = Me.Text
             jsonObjectnew("LoginStore") = LoginStore
@@ -63,20 +59,18 @@ Public Class FrmCPaidByVr
             Else
                 jsonObjectnew("Type") = "CInByVou"
             End If
-
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/CPaidByVr_Add", jsonToSendnew)
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/CPaidByVr_Add_clean", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     Print()
                     Dim isdli As Boolean = False
-                    'If FrmCustomerInPaidByVouOnly.Text = "Deli COD ရငွေ" Then
                     If FrmCustomerInPaidByVouOnly.Text = "COD" Then
                         isdli = True
                     End If
                     FrmCustomerInPaidByVouOnly.PaidByVouchercusp(FrmCustomerInPaidByVouOnly.txtSDate.Value.ToString("yyyy-MM-dd"), FrmCustomerInPaidByVouOnly.txtEDate.Value.ToString("yyyy-MM-dd"),
-                                                                 FrmCustomerInPaidByVouOnly.CAID, "CustomerIn", FrmCustomerInPaidByVouOnly.Text, isdli)
+                                                                 FrmCustomerInPaidByVouOnly.CAID, isdli)
                 End If
                 Me.Cursor = Cursors.Arrow
                 MsgBox(responseDictnew("message").ToString)
@@ -182,5 +176,9 @@ Public Class FrmCPaidByVr
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmSelectVrSetup.ShowDialog()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
     End Sub
 End Class

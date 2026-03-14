@@ -262,7 +262,7 @@ Partial Class FrmSelectVrSetup
         Me.ChkVrMyanmar.Name = "ChkVrMyanmar"
         Me.ChkVrMyanmar.Size = New System.Drawing.Size(218, 30)
         Me.ChkVrMyanmar.TabIndex = 51
-        Me.ChkVrMyanmar.Text = "ဘောက်ချာကို မြန်မာဘာသာဖြင့်"
+        Me.ChkVrMyanmar.Text = "ဘောင်ချာကို မြန်မာဘာသာဖြင့်"
         Me.ChkVrMyanmar.UseVisualStyleBackColor = True
         '
         'Label1

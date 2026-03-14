@@ -445,7 +445,7 @@ Partial Class UCSet_Printer
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(257, 26)
         Me.Label8.TabIndex = 3492
-        Me.Label8.Text = "ဘောက်ချာပိုင်းအချက်အလက်များထည့်ရန်"
+        Me.Label8.Text = "ဘောင်ချာပိုင်းအချက်အလက်များထည့်ရန်"
         '
         'btnStore
         '

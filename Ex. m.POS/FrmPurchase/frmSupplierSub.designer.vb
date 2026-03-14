@@ -30,7 +30,6 @@ Partial Class frmSupplierSub
         Me.Label3 = New System.Windows.Forms.Label()
         Me.txtAddress = New System.Windows.Forms.TextBox()
         Me.AID = New System.Windows.Forms.TextBox()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.ChkConsig = New System.Windows.Forms.CheckBox()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
@@ -38,9 +37,11 @@ Partial Class frmSupplierSub
         Me.cboDivision = New System.Windows.Forms.ComboBox()
         Me.txtRemark = New System.Windows.Forms.TextBox()
         Me.Label6 = New System.Windows.Forms.Label()
-        Me.Button1 = New System.Windows.Forms.Button()
         Me.txtOrgName = New System.Windows.Forms.TextBox()
-        Me.GroupBox1.SuspendLayout()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button3 = New System.Windows.Forms.Button()
+        Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'txtPhNo
@@ -48,9 +49,9 @@ Partial Class frmSupplierSub
         Me.txtPhNo.BackColor = System.Drawing.Color.White
         Me.txtPhNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPhNo.Location = New System.Drawing.Point(143, 53)
+        Me.txtPhNo.Location = New System.Drawing.Point(218, 113)
         Me.txtPhNo.Name = "txtPhNo"
-        Me.txtPhNo.Size = New System.Drawing.Size(283, 33)
+        Me.txtPhNo.Size = New System.Drawing.Size(165, 33)
         Me.txtPhNo.TabIndex = 2
         '
         'txtName
@@ -58,9 +59,9 @@ Partial Class frmSupplierSub
         Me.txtName.BackColor = System.Drawing.Color.White
         Me.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtName.Location = New System.Drawing.Point(143, 18)
+        Me.txtName.Location = New System.Drawing.Point(218, 58)
         Me.txtName.Name = "txtName"
-        Me.txtName.Size = New System.Drawing.Size(283, 33)
+        Me.txtName.Size = New System.Drawing.Size(165, 33)
         Me.txtName.TabIndex = 1
         '
         'Label1
@@ -68,7 +69,7 @@ Partial Class frmSupplierSub
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(5, 21)
+        Me.Label1.Location = New System.Drawing.Point(162, 61)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(50, 26)
         Me.Label1.TabIndex = 32
@@ -79,7 +80,7 @@ Partial Class frmSupplierSub
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(5, 56)
+        Me.Label2.Location = New System.Drawing.Point(141, 116)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(71, 26)
         Me.Label2.TabIndex = 35
@@ -90,7 +91,7 @@ Partial Class frmSupplierSub
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(5, 91)
+        Me.Label3.Location = New System.Drawing.Point(159, 169)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(53, 26)
         Me.Label3.TabIndex = 37
@@ -101,48 +102,26 @@ Partial Class frmSupplierSub
         Me.txtAddress.BackColor = System.Drawing.Color.White
         Me.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtAddress.Location = New System.Drawing.Point(143, 88)
+        Me.txtAddress.Location = New System.Drawing.Point(218, 166)
         Me.txtAddress.Multiline = True
         Me.txtAddress.Name = "txtAddress"
-        Me.txtAddress.Size = New System.Drawing.Size(283, 47)
+        Me.txtAddress.Size = New System.Drawing.Size(165, 33)
         Me.txtAddress.TabIndex = 3
         '
         'AID
         '
-        Me.AID.Location = New System.Drawing.Point(68, 56)
+        Me.AID.Location = New System.Drawing.Point(36, 339)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(30, 28)
         Me.AID.TabIndex = 47
         Me.AID.Visible = False
         '
-        'GroupBox1
-        '
-        Me.GroupBox1.Controls.Add(Me.ChkConsig)
-        Me.GroupBox1.Controls.Add(Me.Label10)
-        Me.GroupBox1.Controls.Add(Me.Label9)
-        Me.GroupBox1.Controls.Add(Me.cboTown)
-        Me.GroupBox1.Controls.Add(Me.cboDivision)
-        Me.GroupBox1.Controls.Add(Me.txtRemark)
-        Me.GroupBox1.Controls.Add(Me.Label6)
-        Me.GroupBox1.Controls.Add(Me.txtName)
-        Me.GroupBox1.Controls.Add(Me.AID)
-        Me.GroupBox1.Controls.Add(Me.txtPhNo)
-        Me.GroupBox1.Controls.Add(Me.Label1)
-        Me.GroupBox1.Controls.Add(Me.txtAddress)
-        Me.GroupBox1.Controls.Add(Me.Label2)
-        Me.GroupBox1.Controls.Add(Me.Label3)
-        Me.GroupBox1.Location = New System.Drawing.Point(5, 6)
-        Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(431, 296)
-        Me.GroupBox1.TabIndex = 50
-        Me.GroupBox1.TabStop = False
-        '
         'ChkConsig
         '
         Me.ChkConsig.AutoSize = True
-        Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.ChkConsig.Location = New System.Drawing.Point(143, 258)
+        Me.ChkConsig.Location = New System.Drawing.Point(218, 374)
         Me.ChkConsig.Name = "ChkConsig"
         Me.ChkConsig.Size = New System.Drawing.Size(184, 30)
         Me.ChkConsig.TabIndex = 10
@@ -154,7 +133,7 @@ Partial Class frmSupplierSub
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(5, 176)
+        Me.Label10.Location = New System.Drawing.Point(182, 282)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(30, 26)
         Me.Label10.TabIndex = 64
@@ -165,7 +144,7 @@ Partial Class frmSupplierSub
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(5, 137)
+        Me.Label9.Location = New System.Drawing.Point(114, 226)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(98, 26)
         Me.Label9.TabIndex = 65
@@ -178,10 +157,10 @@ Partial Class frmSupplierSub
         Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
         Me.cboTown.ForeColor = System.Drawing.Color.Black
         Me.cboTown.FormattingEnabled = True
-        Me.cboTown.Location = New System.Drawing.Point(143, 173)
+        Me.cboTown.Location = New System.Drawing.Point(218, 278)
         Me.cboTown.Name = "cboTown"
-        Me.cboTown.Size = New System.Drawing.Size(283, 34)
-        Me.cboTown.TabIndex = 63
+        Me.cboTown.Size = New System.Drawing.Size(165, 34)
+        Me.cboTown.TabIndex = 5
         '
         'cboDivision
         '
@@ -190,64 +169,101 @@ Partial Class frmSupplierSub
         Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
         Me.cboDivision.ForeColor = System.Drawing.Color.Black
         Me.cboDivision.FormattingEnabled = True
-        Me.cboDivision.Location = New System.Drawing.Point(143, 137)
+        Me.cboDivision.Location = New System.Drawing.Point(218, 222)
         Me.cboDivision.Name = "cboDivision"
-        Me.cboDivision.Size = New System.Drawing.Size(283, 34)
-        Me.cboDivision.TabIndex = 62
+        Me.cboDivision.Size = New System.Drawing.Size(165, 34)
+        Me.cboDivision.TabIndex = 4
         '
         'txtRemark
         '
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtRemark.Location = New System.Drawing.Point(143, 209)
+        Me.txtRemark.Location = New System.Drawing.Point(218, 334)
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(283, 33)
-        Me.txtRemark.TabIndex = 5
+        Me.txtRemark.Size = New System.Drawing.Size(165, 33)
+        Me.txtRemark.TabIndex = 6
         '
         'Label6
         '
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(5, 212)
+        Me.Label6.Location = New System.Drawing.Point(148, 337)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(64, 26)
         Me.Label6.TabIndex = 51
         Me.Label6.Text = "မှတ်ချက်"
         '
-        'Button1
-        '
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(305, 308)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(131, 35)
-        Me.Button1.TabIndex = 11
-        Me.Button1.Text = "Ok"
-        Me.Button1.UseVisualStyleBackColor = False
-        '
         'txtOrgName
         '
-        Me.txtOrgName.Location = New System.Drawing.Point(5, 398)
+        Me.txtOrgName.Location = New System.Drawing.Point(57, 384)
         Me.txtOrgName.Name = "txtOrgName"
         Me.txtOrgName.Size = New System.Drawing.Size(30, 28)
         Me.txtOrgName.TabIndex = 52
         Me.txtOrgName.Visible = False
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.Button2)
+        Me.Panel1.Controls.Add(Me.Button3)
+        Me.Panel1.Location = New System.Drawing.Point(-1, 441)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(562, 72)
+        Me.Panel1.TabIndex = 3419
+        '
+        'Button2
+        '
+        Me.Button2.BackColor = System.Drawing.Color.Transparent
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.Black
+        Me.Button2.Location = New System.Drawing.Point(46, 19)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(189, 40)
+        Me.Button2.TabIndex = 8
+        Me.Button2.Text = "Cancel"
+        Me.Button2.UseVisualStyleBackColor = False
+        '
+        'Button3
+        '
+        Me.Button3.BackColor = System.Drawing.Color.Transparent
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button3.Location = New System.Drawing.Point(325, 19)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(189, 40)
+        Me.Button3.TabIndex = 7
+        Me.Button3.Text = "OK"
+        Me.Button3.UseVisualStyleBackColor = False
         '
         'frmSupplierSub
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(442, 345)
+        Me.ClientSize = New System.Drawing.Size(559, 512)
+        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.txtOrgName)
-        Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.GroupBox1)
+        Me.Controls.Add(Me.ChkConsig)
+        Me.Controls.Add(Me.Label10)
+        Me.Controls.Add(Me.txtRemark)
+        Me.Controls.Add(Me.Label9)
+        Me.Controls.Add(Me.Label3)
+        Me.Controls.Add(Me.cboTown)
+        Me.Controls.Add(Me.Label2)
+        Me.Controls.Add(Me.cboDivision)
+        Me.Controls.Add(Me.txtAddress)
+        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.Label6)
+        Me.Controls.Add(Me.txtPhNo)
+        Me.Controls.Add(Me.txtName)
+        Me.Controls.Add(Me.AID)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
@@ -255,11 +271,11 @@ Partial Class frmSupplierSub
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "frmSupplierSub"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Supplier"
-        Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
+        Me.Text = "Supplier အသစ်သတ်မှတ်ရန်"
+        Me.Panel1.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -271,8 +287,6 @@ Partial Class frmSupplierSub
     Friend WithEvents Label3 As Label
     Friend WithEvents txtAddress As TextBox
     Friend WithEvents AID As TextBox
-    Friend WithEvents GroupBox1 As GroupBox
-    Friend WithEvents Button1 As Button
     Friend WithEvents txtRemark As TextBox
     Friend WithEvents Label6 As Label
     Friend WithEvents txtOrgName As TextBox
@@ -281,4 +295,7 @@ Partial Class frmSupplierSub
     Friend WithEvents Label9 As Label
     Friend WithEvents cboTown As ComboBox
     Friend WithEvents cboDivision As ComboBox
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button3 As Button
 End Class

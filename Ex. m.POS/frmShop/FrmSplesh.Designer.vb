@@ -140,7 +140,7 @@ Partial Class FrmSplesh
         '
         Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Splesh_since_2009
         Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Location = New System.Drawing.Point(854, 23)
+        Me.PictureBox2.Location = New System.Drawing.Point(836, 37)
         Me.PictureBox2.Name = "PictureBox2"
         Me.PictureBox2.Size = New System.Drawing.Size(120, 15)
         Me.PictureBox2.TabIndex = 3406
@@ -150,7 +150,7 @@ Partial Class FrmSplesh
         '
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Splesh_Excellent_POS
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Location = New System.Drawing.Point(37, 34)
+        Me.PictureBox1.Location = New System.Drawing.Point(366, 179)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(256, 30)
         Me.PictureBox1.TabIndex = 3405

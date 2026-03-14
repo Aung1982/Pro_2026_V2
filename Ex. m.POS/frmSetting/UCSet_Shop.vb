@@ -5,7 +5,7 @@ Imports Spire.Xls.Core.Spreadsheet.ConditionalFormatting
 Public Class UCSet_Shop
     Dim U As UCSet_Shop
 
-    Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc, is_Open As Boolean
+    Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc, is_Open, is_SaleGp As Boolean
     Dim St_NumSP, St_Gp As Integer
     Dim cury_ As String
 
@@ -56,6 +56,14 @@ Public Class UCSet_Shop
         is_SaleFoc = is_SaleFocUsed
         is_PurchaseFoc = is_PurchaseFocUsed
         is_Open = is_Opening
+        is_SaleGp = is_SaleRptInGp
+        If is_SaleRptInGp Then
+            RadSaleRptGp.BackgroundImage = My.Resources.radio_yes
+            RadSaleRptGp.Tag = "1"
+        Else
+            RadSaleRptGp.BackgroundImage = My.Resources.radio_no
+            RadSaleRptGp.Tag = "0"
+        End If
 
         If is_Opening Then
             RadOpening.BackgroundImage = My.Resources.radio_yes
@@ -244,12 +252,21 @@ Public Class UCSet_Shop
             End If
         End If
 
-        is_Open = sToB(RadOpening.Tag) ' chkDis.Checked
+        is_SaleGp = sToB(RadSaleRptGp.Tag) ' chkDis.Checked
+        If is_SaleRptInGp <> is_SaleGp Then
+            If sToB(RadSaleRptGp.Tag) = True Then
+                lg = lg & Label9.Text & "  (On),"
+            Else
+                lg = lg & Label9.Text & " (Off),"
+            End If
+        End If
+
+        is_Open = sToB(RadOpening.Tag)
         If is_Opening <> is_Open Then
             If sToB(RadOpening.Tag) = True Then
-                lg = lg & "Opening စာရင်းဖွင် (On),"
+                lg = lg & Label23.Text & "  (On),"
             Else
-                lg = lg & "Opening စာရင်းဖွင်(Off),"
+                lg = lg & Label23.Text & " (Off),"
             End If
         End If
 
@@ -385,12 +402,13 @@ Public Class UCSet_Shop
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("lg") = lg
         jsonObjectnew("is_Opening") = rv(is_Open)
-
+        jsonObjectnew("is_SaleRptInGp") = rv(is_SaleGp)
         Dim NewDate As String = "" ' St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
         Try
-            Dim endOfMonth As Date = DateSerial(St_AppRegDate.Year, cboBgMonth.SelectedIndex + 2, 0)
-            St_AppRegDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
-            NewDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture).ToString
+            Dim endOfMonth As Date = DateSerial(Today.Year, cboBgMonth.SelectedIndex + 2, 0) '#1/31/2026 12:00:00 AM#
+            NewDate = endOfMonth.ToString("yyyy-MM-dd")
+            'St_AppRegDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
+            'NewDate = Date.ParseExact(endOfMonth, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture).ToString
         Catch ex As Exception
             MsgBox(ex.Message & " ရက်/လ ဂဏန်း ၂ လုံးဖြစ်ရမည်။")
             Exit Sub
@@ -415,6 +433,7 @@ Public Class UCSet_Shop
                 is_SaleFocUsed = sToB(RadSaleFOC.Tag) ' ChkFOC.Checked
                 is_PurchaseFocUsed = sToB(RadFOCPurchase.Tag) ' ChkFOCPurchase.Checked
                 is_Opening = sToB(RadOpening.Tag)
+                is_SaleRptInGp = sToB(RadSaleRptGp.Tag)
                 get_TaxPer = 0
                 If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
             End If
@@ -609,6 +628,17 @@ Public Class UCSet_Shop
             RadOpening.BackgroundImage = My.Resources.radio_no
         End If
     End Sub
+    Private Sub RadSaleRptGp_Click(sender As Object, e As EventArgs) Handles RadSaleRptGp.Click
+        RadSaleRptGp.Focus()
+        If RadSaleRptGp.Tag Is Nothing OrElse RadSaleRptGp.Tag.ToString() = "0" Then
+            RadSaleRptGp.Tag = "1"
+            RadSaleRptGp.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadSaleRptGp.Tag = "0"
+            RadSaleRptGp.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+
     Private Sub RadDelivery_Click(sender As Object, e As EventArgs) Handles RadDelivery.Click
         RadDelivery.Focus()
         If RadDelivery.Tag Is Nothing OrElse RadDelivery.Tag.ToString() = "0" Then

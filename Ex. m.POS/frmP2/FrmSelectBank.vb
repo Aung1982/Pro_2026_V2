@@ -35,7 +35,7 @@ Public Class FrmSelectBank
     Private Sub txtCash_TextChanged(sender As Object, e As EventArgs) Handles txtCash.TextChanged
         txtBankAmt.Text = ChangeNumber(txtTotal.Text) - ChangeNumber(txtCash.Text)
     End Sub
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
         Dim CAmt As Double = ChangeNumber(txtCash.Text)
         Dim BAmt As Double = ChangeNumber(txtBankAmt.Text)
@@ -59,7 +59,7 @@ Public Class FrmSelectBank
 
     End Sub
 
-    Private Sub Label6_Click(sender As Object, e As EventArgs) Handles Label6.Click
+    Private Sub Label6_Click(sender As Object, e As EventArgs)
         SaleDone = False
         Me.Close()
     End Sub

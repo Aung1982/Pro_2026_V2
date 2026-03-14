@@ -2,14 +2,14 @@
 Imports System.Threading
 Public Class UC_POut2
     Dim UC_Draft As UC_PDraft = New UC_PDraft
+    Public Shared U As UC_POut2
     Dim UC_Pr2 As UC_P2 = New UC_P2
     Dim UCPVr As UC_PVr = New UC_PVr
-    Public Shared U As UC_POut2
     Public Shared lbl_SubTotal As Label
-    'Public Shared Sl_Type As String
-    'Public Shared btn_Purchase, btn_Draft, img_Vr As PictureBox
     Public Shared pnl_Purchase As Panel
     Public Shared lbl_Purchase As Label
+    Public Shared Chk_Consig As CheckBox
+    Public Shared Chk_PurByCury As CheckBox
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -34,23 +34,69 @@ Public Class UC_POut2
         lblVou.ForeColor = Color.Black
     End Sub
     Public Sub IniLoad()
-        'If Std_Currency = "" Then
-        '    lblExRate.Visible = False
-        '    PicExLogo.Visible = False
-        'Else
-        '    lblExRate.Visible = True
-        '    PicExLogo.Visible = True
-        '    lblExRate.Text = CStr(Currency_Rate) & " Ks"
-        '    Dim Path_ As String = Application.StartupPath & "\xData\xCurrency\" & Std_Currency & ".png"
-        '    If File.Exists(Path_) Then
-        '        PicExLogo.BackgroundImage = System.Drawing.Image.FromFile(Path_)
-        '    End If
-        'End If
+        Chk_Consig = Me.ChkConsig
+        Chk_PurByCury = Me.ChkPurByCury
+        '++++++++++++++
+        If is_Consigment = True And Std_Currency <> "" Then
+            Chk_Consig.Visible = True
+            Chk_PurByCury.Visible = True
 
+        ElseIf is_Consigment = True And Std_Currency = "" Then
+            Chk_Consig.Visible = True
+            Chk_PurByCury.Visible = False
+
+        ElseIf is_Consigment = False And Std_Currency <> "" Then
+            Chk_Consig.Visible = False
+            Chk_PurByCury.Visible = True
+        ElseIf is_Consigment = False And Std_Currency = "" Then
+            Chk_Consig.Visible = False
+            Chk_PurByCury.Visible = False
+        End If
+
+        'If UC_P2.dt_Src.Rows.Count > 0 Then
+        '    Chk_Consig.Enabled = False
+        '    Chk_PurByCury.Enabled = False
+        'Else
+        '    Chk_Consig.Enabled = True
+        '    Chk_PurByCury.Enabled = True
+        'End If
+        '++++++++++++++
         pnlPurchase.BackColor = Sl_Clr
         lblPurchase.ForeColor = Color.White
-    End Sub
+        RemoveHandler Chk_PurByCury.CheckedChanged, AddressOf ChkPurByCury_CheckedChanged
+        RemoveHandler Chk_Consig.CheckedChanged, AddressOf ChkConsig_CheckedChanged
+        RemoveHandler UC_P2.dt_Src.DefaultView.ListChanged, AddressOf Dt_ListChanged
 
+        AddHandler Chk_PurByCury.CheckedChanged, AddressOf ChkPurByCury_CheckedChanged
+        AddHandler Chk_Consig.CheckedChanged, AddressOf ChkConsig_CheckedChanged
+        AddHandler UC_P2.dt_Src.DefaultView.ListChanged, AddressOf Dt_ListChanged
+    End Sub
+    Private Sub Dt_ListChanged(sender As Object, e As ComponentModel.ListChangedEventArgs)
+        'If UCPOut2 IsNot Nothing Then
+        If UC_P2.dt_Src.Rows.Count > 0 Then
+            Chk_Consig.Enabled = False
+            Chk_PurByCury.Enabled = False
+        Else
+            Chk_Consig.Enabled = True
+            Chk_PurByCury.Enabled = True
+        End If
+        'End If
+    End Sub
+    Private Sub ChkConsig_CheckedChanged(sender As Object, e As EventArgs)
+        If ChkConsig.Checked = True Then
+            ChkPurByCury.Checked = False
+        End If
+    End Sub
+    Private Sub ChkPurByCury_CheckedChanged(sender As Object, e As EventArgs) 'Handles ChkPurByCury.CheckedChanged
+        If ChkPurByCury.Checked = True Then
+            ChkConsig.Checked = False
+            UC_P2.SelectedCurrency = Std_Currency
+            UC_P2.lbl_CurySign.Text = Std_Currency
+        Else
+            UC_P2.SelectedCurrency = ""
+            UC_P2.lbl_CurySign.Text = "Ks"
+        End If
+    End Sub
     Private Sub btnDraft_Click(sender As Object, e As EventArgs) Handles lblDraft.Click
         If ChkData_Purchase() = False Then Exit Sub
         InClr()
@@ -62,10 +108,8 @@ Public Class UC_POut2
         UC_Draft.Dgv_Draft.Visible = True
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
-
         'OthClick(False)
     End Sub
-
 
     Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles lblPurchase.Click
         If ChkData_Purchase() = False Then Exit Sub
@@ -131,4 +175,6 @@ Public Class UC_POut2
         FrmDeshboard.btnOption.Visible = True
         UCPVr.LoadIni()
     End Sub
+
+
 End Class
