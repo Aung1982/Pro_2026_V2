@@ -372,7 +372,13 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
-
+        If Chk_Db_Off("SELECT  is_SaleRptInGp FROM TblAppSett Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD is_SaleRptInGp  INTEGER DEFAULT 1"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
     End Sub
     Private Sub SetIni()
         RegKey = ""

@@ -110,6 +110,7 @@ Module Global_Function
     Public is_SaleDueDate As Boolean
     Public is_ExpiredUsed As Boolean
     Public is_Opening As Boolean
+    Public is_SaleRptInGp As Boolean
     Public is_Consigment As Boolean
     Public is_ImeiUsed As Boolean
     Public is_TaxInclude As Boolean
@@ -462,7 +463,7 @@ Module Global_Function
             Dim dt As DataTable
             Dim Qry_Login As String = "Select   Currency,NumSale,St_SaleInDis,IDate,St_PurchaseFocUsed," &
             "St_SalePPrice,St_StockQtyNoSale,St_StockAdj,St_Delivery,St_ExpiredUsed,St_ImeiUsed,St_Consigment,St_SaleDueDate,St_SaleFocUsed," &
-            "St_TaxInclude,get_TaxPer,St_GpCalculationType,st_Opening From TblAppSett LIMIT 1"
+            "St_TaxInclude,get_TaxPer,St_GpCalculationType,st_Opening,is_SaleRptInGp From TblAppSett LIMIT 1"
             Dim ds As New DataSet
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(Qry_Login, con_off)
@@ -486,6 +487,7 @@ Module Global_Function
                 St_AppRegDate = Date.ParseExact(dt.Rows(0).Item("IDate").ToString(), "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
                 St_GpCalculationType = dt.Rows(0).Item("St_GpCalculationType")
                 is_Opening = dt.Rows(0).Item("st_Opening")
+                is_SaleRptInGp = dt.Rows(0).Item("is_SaleRptInGp")
             Else
                 Std_Currency = ""
                 St_NumSalePrice = 2
@@ -493,6 +495,7 @@ Module Global_Function
                 is_SalePPrice = False
                 is_StockQtyNoSale = False
                 is_Opening = False
+                is_SaleRptInGp = False
                 is_ExpiredUsed = False
                 is_ImeiUsed = False
                 is_Consigment = False

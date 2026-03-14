@@ -35,38 +35,46 @@ Partial Class UCSet_Shop
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label15 = New System.Windows.Forms.Label()
+        Me.BtnDelivery = New System.Windows.Forms.PictureBox()
         Me.cboBgMonth = New System.Windows.Forms.ComboBox()
         Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.Label21 = New System.Windows.Forms.Label()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.RadOpening = New System.Windows.Forms.PictureBox()
-        Me.RadDelivery = New System.Windows.Forms.PictureBox()
-        Me.RadStockMinus = New System.Windows.Forms.PictureBox()
-        Me.RadSalePPrice = New System.Windows.Forms.PictureBox()
-        Me.RadConsign = New System.Windows.Forms.PictureBox()
-        Me.RadFOCPurchase = New System.Windows.Forms.PictureBox()
-        Me.RadDueDate = New System.Windows.Forms.PictureBox()
-        Me.RadSaleFOC = New System.Windows.Forms.PictureBox()
-        Me.RadDis = New System.Windows.Forms.PictureBox()
-        Me.RadTax = New System.Windows.Forms.PictureBox()
-        Me.BtnDelivery = New System.Windows.Forms.PictureBox()
         Me.RadExpDate = New System.Windows.Forms.PictureBox()
+        Me.Label12 = New System.Windows.Forms.Label()
         Me.RadIMEI = New System.Windows.Forms.PictureBox()
+        Me.Label11 = New System.Windows.Forms.Label()
         Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.btnServices = New System.Windows.Forms.PictureBox()
+        Me.Label14 = New System.Windows.Forms.Label()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Label23 = New System.Windows.Forms.Label()
+        Me.RadOpening = New System.Windows.Forms.PictureBox()
+        Me.RadDelivery = New System.Windows.Forms.PictureBox()
+        Me.Label21 = New System.Windows.Forms.Label()
+        Me.RadStockMinus = New System.Windows.Forms.PictureBox()
+        Me.Label20 = New System.Windows.Forms.Label()
+        Me.RadSalePPrice = New System.Windows.Forms.PictureBox()
+        Me.Label19 = New System.Windows.Forms.Label()
+        Me.RadConsign = New System.Windows.Forms.PictureBox()
+        Me.Label18 = New System.Windows.Forms.Label()
+        Me.RadFOCPurchase = New System.Windows.Forms.PictureBox()
+        Me.Label17 = New System.Windows.Forms.Label()
+        Me.RadDueDate = New System.Windows.Forms.PictureBox()
+        Me.Label16 = New System.Windows.Forms.Label()
+        Me.RadSaleFOC = New System.Windows.Forms.PictureBox()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.RadDis = New System.Windows.Forms.PictureBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.RadTax = New System.Windows.Forms.PictureBox()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.RadSaleRptGp = New System.Windows.Forms.PictureBox()
         Me.Panel2.SuspendLayout()
+        CType(Me.BtnDelivery, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadIMEI, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
         CType(Me.RadOpening, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadDelivery, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -78,12 +86,7 @@ Partial Class UCSet_Shop
         CType(Me.RadSaleFOC, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadDis, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadTax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.BtnDelivery, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadIMEI, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label4
@@ -208,9 +211,9 @@ Partial Class UCSet_Shop
         Me.Label5.ForeColor = System.Drawing.Color.Black
         Me.Label5.Location = New System.Drawing.Point(113, 504)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(207, 26)
+        Me.Label5.Size = New System.Drawing.Size(129, 26)
         Me.Label5.TabIndex = 3515
-        Me.Label5.Text = "အကြမ်းအမြတ်တွက်ချက်သည့်ပုံစံ"
+        Me.Label5.Text = "ကုန်အရင်းတန်ဖိုးပုံစံ"
         '
         'Label6
         '
@@ -265,6 +268,18 @@ Partial Class UCSet_Shop
         Me.Label15.TabIndex = 3532
         Me.Label15.Text = "Delivery စာရင်းသွင်းရန်"
         '
+        'BtnDelivery
+        '
+        Me.BtnDelivery.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.BtnDelivery.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.BtnDelivery.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.BtnDelivery.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.BtnDelivery.Location = New System.Drawing.Point(113, 176)
+        Me.BtnDelivery.Name = "BtnDelivery"
+        Me.BtnDelivery.Size = New System.Drawing.Size(30, 30)
+        Me.BtnDelivery.TabIndex = 3531
+        Me.BtnDelivery.TabStop = False
+        '
         'cboBgMonth
         '
         Me.cboBgMonth.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -291,313 +306,6 @@ Partial Class UCSet_Shop
         Me.Label13.TabIndex = 3527
         Me.Label13.Text = "နှစ်ချုပ်ချုပ်မည့်လသတ်မှတ်ရန်"
         '
-        'Label12
-        '
-        Me.Label12.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label12.AutoSize = True
-        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.ForeColor = System.Drawing.Color.Black
-        Me.Label12.Location = New System.Drawing.Point(149, 278)
-        Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(168, 26)
-        Me.Label12.TabIndex = 3520
-        Me.Label12.Text = "Expired Date အသုံးပြုမည်"
-        '
-        'Label11
-        '
-        Me.Label11.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label11.AutoSize = True
-        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.ForeColor = System.Drawing.Color.Black
-        Me.Label11.Location = New System.Drawing.Point(149, 234)
-        Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(115, 26)
-        Me.Label11.TabIndex = 3519
-        Me.Label11.Text = "IMEI အသုံးပြုမည်"
-        '
-        'Label14
-        '
-        Me.Label14.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label14.AutoSize = True
-        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label14.ForeColor = System.Drawing.Color.Black
-        Me.Label14.Location = New System.Drawing.Point(96, 511)
-        Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(138, 26)
-        Me.Label14.TabIndex = 3529
-        Me.Label14.Text = "Delivery အသုံးပြုမည်"
-        '
-        'Panel3
-        '
-        Me.Panel3.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
-        Me.Panel3.Controls.Add(Me.Label23)
-        Me.Panel3.Controls.Add(Me.RadOpening)
-        Me.Panel3.Controls.Add(Me.RadDelivery)
-        Me.Panel3.Controls.Add(Me.Label21)
-        Me.Panel3.Controls.Add(Me.Label14)
-        Me.Panel3.Controls.Add(Me.RadStockMinus)
-        Me.Panel3.Controls.Add(Me.Label20)
-        Me.Panel3.Controls.Add(Me.RadSalePPrice)
-        Me.Panel3.Controls.Add(Me.Label19)
-        Me.Panel3.Controls.Add(Me.RadConsign)
-        Me.Panel3.Controls.Add(Me.Label18)
-        Me.Panel3.Controls.Add(Me.RadFOCPurchase)
-        Me.Panel3.Controls.Add(Me.Label17)
-        Me.Panel3.Controls.Add(Me.RadDueDate)
-        Me.Panel3.Controls.Add(Me.Label16)
-        Me.Panel3.Controls.Add(Me.RadSaleFOC)
-        Me.Panel3.Controls.Add(Me.Label7)
-        Me.Panel3.Controls.Add(Me.RadDis)
-        Me.Panel3.Controls.Add(Me.Label3)
-        Me.Panel3.Controls.Add(Me.RadTax)
-        Me.Panel3.Controls.Add(Me.txtTaxPer)
-        Me.Panel3.Controls.Add(Me.Label22)
-        Me.Panel3.Location = New System.Drawing.Point(551, 54)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(533, 555)
-        Me.Panel3.TabIndex = 3525
-        '
-        'Label23
-        '
-        Me.Label23.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label23.AutoSize = True
-        Me.Label23.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label23.ForeColor = System.Drawing.Color.Black
-        Me.Label23.Location = New System.Drawing.Point(96, 455)
-        Me.Label23.Name = "Label23"
-        Me.Label23.Size = New System.Drawing.Size(125, 26)
-        Me.Label23.TabIndex = 3549
-        Me.Label23.Text = "Opening စာရင်းဖွင်"
-        '
-        'Label21
-        '
-        Me.Label21.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label21.AutoSize = True
-        Me.Label21.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label21.ForeColor = System.Drawing.Color.Black
-        Me.Label21.Location = New System.Drawing.Point(96, 405)
-        Me.Label21.Name = "Label21"
-        Me.Label21.Size = New System.Drawing.Size(229, 26)
-        Me.Label21.TabIndex = 3547
-        Me.Label21.Text = "ကုန်လက်ကျန်မရှိလဲ ရောင်းဖွင့်ပြုမည်"
-        '
-        'Label20
-        '
-        Me.Label20.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label20.AutoSize = True
-        Me.Label20.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label20.ForeColor = System.Drawing.Color.Black
-        Me.Label20.Location = New System.Drawing.Point(96, 348)
-        Me.Label20.Name = "Label20"
-        Me.Label20.Size = New System.Drawing.Size(267, 26)
-        Me.Label20.TabIndex = 3545
-        Me.Label20.Text = "ကုန်လက်ကျန်ရှာရာတွင် ဝယ်ဈေးဖော်ပြမည်"
-        '
-        'Label19
-        '
-        Me.Label19.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label19.AutoSize = True
-        Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label19.ForeColor = System.Drawing.Color.Black
-        Me.Label19.Location = New System.Drawing.Point(95, 292)
-        Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(184, 26)
-        Me.Label19.TabIndex = 3543
-        Me.Label19.Text = "Consigment Sale ရောင်းမည်"
-        '
-        'Label18
-        '
-        Me.Label18.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label18.AutoSize = True
-        Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label18.ForeColor = System.Drawing.Color.Black
-        Me.Label18.Location = New System.Drawing.Point(96, 237)
-        Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(157, 26)
-        Me.Label18.TabIndex = 3541
-        Me.Label18.Text = "အဝယ် FOC အသုံးပြုမည်"
-        '
-        'Label17
-        '
-        Me.Label17.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label17.AutoSize = True
-        Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label17.ForeColor = System.Drawing.Color.Black
-        Me.Label17.Location = New System.Drawing.Point(96, 184)
-        Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(201, 26)
-        Me.Label17.TabIndex = 3539
-        Me.Label17.Text = "အရောင်း Due Date အသုံးပြုမည်"
-        '
-        'Label16
-        '
-        Me.Label16.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label16.AutoSize = True
-        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.ForeColor = System.Drawing.Color.Black
-        Me.Label16.Location = New System.Drawing.Point(96, 133)
-        Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(195, 26)
-        Me.Label16.TabIndex = 3537
-        Me.Label16.Text = "အရောင်းတွင် FOC အသုံးပြုမည်"
-        '
-        'Label7
-        '
-        Me.Label7.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.ForeColor = System.Drawing.Color.Black
-        Me.Label7.Location = New System.Drawing.Point(96, 78)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(317, 26)
-        Me.Label7.TabIndex = 3535
-        Me.Label7.Text = "အရောင်းတွင် Item တစ်ခုချင်းအား Discount ပေးမည်"
-        '
-        'Label3
-        '
-        Me.Label3.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.ForeColor = System.Drawing.Color.Black
-        Me.Label3.Location = New System.Drawing.Point(96, 25)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(207, 26)
-        Me.Label3.TabIndex = 3533
-        Me.Label3.Text = "အရောင်းတွင် Tax ထည့်တွက်မည်"
-        '
-        'RadOpening
-        '
-        Me.RadOpening.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadOpening.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadOpening.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadOpening.Location = New System.Drawing.Point(62, 458)
-        Me.RadOpening.Name = "RadOpening"
-        Me.RadOpening.Size = New System.Drawing.Size(30, 20)
-        Me.RadOpening.TabIndex = 3548
-        Me.RadOpening.TabStop = False
-        '
-        'RadDelivery
-        '
-        Me.RadDelivery.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadDelivery.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadDelivery.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadDelivery.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadDelivery.Location = New System.Drawing.Point(62, 512)
-        Me.RadDelivery.Name = "RadDelivery"
-        Me.RadDelivery.Size = New System.Drawing.Size(30, 20)
-        Me.RadDelivery.TabIndex = 3530
-        Me.RadDelivery.TabStop = False
-        '
-        'RadStockMinus
-        '
-        Me.RadStockMinus.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadStockMinus.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadStockMinus.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadStockMinus.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadStockMinus.Location = New System.Drawing.Point(62, 407)
-        Me.RadStockMinus.Name = "RadStockMinus"
-        Me.RadStockMinus.Size = New System.Drawing.Size(30, 20)
-        Me.RadStockMinus.TabIndex = 3546
-        Me.RadStockMinus.TabStop = False
-        '
-        'RadSalePPrice
-        '
-        Me.RadSalePPrice.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadSalePPrice.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadSalePPrice.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadSalePPrice.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadSalePPrice.Location = New System.Drawing.Point(62, 351)
-        Me.RadSalePPrice.Name = "RadSalePPrice"
-        Me.RadSalePPrice.Size = New System.Drawing.Size(30, 20)
-        Me.RadSalePPrice.TabIndex = 3544
-        Me.RadSalePPrice.TabStop = False
-        '
-        'RadConsign
-        '
-        Me.RadConsign.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadConsign.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadConsign.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadConsign.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadConsign.Location = New System.Drawing.Point(61, 293)
-        Me.RadConsign.Name = "RadConsign"
-        Me.RadConsign.Size = New System.Drawing.Size(30, 20)
-        Me.RadConsign.TabIndex = 3542
-        Me.RadConsign.TabStop = False
-        '
-        'RadFOCPurchase
-        '
-        Me.RadFOCPurchase.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadFOCPurchase.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadFOCPurchase.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadFOCPurchase.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadFOCPurchase.Location = New System.Drawing.Point(62, 238)
-        Me.RadFOCPurchase.Name = "RadFOCPurchase"
-        Me.RadFOCPurchase.Size = New System.Drawing.Size(30, 20)
-        Me.RadFOCPurchase.TabIndex = 3540
-        Me.RadFOCPurchase.TabStop = False
-        '
-        'RadDueDate
-        '
-        Me.RadDueDate.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadDueDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadDueDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadDueDate.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadDueDate.Location = New System.Drawing.Point(62, 186)
-        Me.RadDueDate.Name = "RadDueDate"
-        Me.RadDueDate.Size = New System.Drawing.Size(30, 20)
-        Me.RadDueDate.TabIndex = 3538
-        Me.RadDueDate.TabStop = False
-        '
-        'RadSaleFOC
-        '
-        Me.RadSaleFOC.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadSaleFOC.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadSaleFOC.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadSaleFOC.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadSaleFOC.Location = New System.Drawing.Point(62, 134)
-        Me.RadSaleFOC.Name = "RadSaleFOC"
-        Me.RadSaleFOC.Size = New System.Drawing.Size(30, 20)
-        Me.RadSaleFOC.TabIndex = 3536
-        Me.RadSaleFOC.TabStop = False
-        '
-        'RadDis
-        '
-        Me.RadDis.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadDis.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadDis.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadDis.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadDis.Location = New System.Drawing.Point(62, 80)
-        Me.RadDis.Name = "RadDis"
-        Me.RadDis.Size = New System.Drawing.Size(30, 20)
-        Me.RadDis.TabIndex = 3534
-        Me.RadDis.TabStop = False
-        '
-        'RadTax
-        '
-        Me.RadTax.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadTax.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadTax.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadTax.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadTax.Location = New System.Drawing.Point(62, 27)
-        Me.RadTax.Name = "RadTax"
-        Me.RadTax.Size = New System.Drawing.Size(30, 20)
-        Me.RadTax.TabIndex = 3522
-        Me.RadTax.TabStop = False
-        '
-        'BtnDelivery
-        '
-        Me.BtnDelivery.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.BtnDelivery.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.BtnDelivery.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.BtnDelivery.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.BtnDelivery.Location = New System.Drawing.Point(113, 176)
-        Me.BtnDelivery.Name = "BtnDelivery"
-        Me.BtnDelivery.Size = New System.Drawing.Size(30, 30)
-        Me.BtnDelivery.TabIndex = 3531
-        Me.BtnDelivery.TabStop = False
-        '
         'RadExpDate
         '
         Me.RadExpDate.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -610,6 +318,18 @@ Partial Class UCSet_Shop
         Me.RadExpDate.TabIndex = 3526
         Me.RadExpDate.TabStop = False
         '
+        'Label12
+        '
+        Me.Label12.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label12.AutoSize = True
+        Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label12.ForeColor = System.Drawing.Color.Black
+        Me.Label12.Location = New System.Drawing.Point(149, 278)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(168, 26)
+        Me.Label12.TabIndex = 3520
+        Me.Label12.Text = "Expired Date အသုံးပြုမည်"
+        '
         'RadIMEI
         '
         Me.RadIMEI.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -621,6 +341,18 @@ Partial Class UCSet_Shop
         Me.RadIMEI.Size = New System.Drawing.Size(30, 20)
         Me.RadIMEI.TabIndex = 3525
         Me.RadIMEI.TabStop = False
+        '
+        'Label11
+        '
+        Me.Label11.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label11.AutoSize = True
+        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.Black
+        Me.Label11.Location = New System.Drawing.Point(149, 234)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(115, 26)
+        Me.Label11.TabIndex = 3519
+        Me.Label11.Text = "IMEI အသုံးပြုမည်"
         '
         'btnStore
         '
@@ -658,6 +390,303 @@ Partial Class UCSet_Shop
         Me.btnServices.TabIndex = 3356
         Me.btnServices.TabStop = False
         '
+        'Label14
+        '
+        Me.Label14.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label14.AutoSize = True
+        Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label14.ForeColor = System.Drawing.Color.Black
+        Me.Label14.Location = New System.Drawing.Point(96, 453)
+        Me.Label14.Name = "Label14"
+        Me.Label14.Size = New System.Drawing.Size(138, 26)
+        Me.Label14.TabIndex = 3529
+        Me.Label14.Text = "Delivery အသုံးပြုမည်"
+        '
+        'Panel3
+        '
+        Me.Panel3.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.Panel3.Controls.Add(Me.Label9)
+        Me.Panel3.Controls.Add(Me.RadSaleRptGp)
+        Me.Panel3.Controls.Add(Me.Label23)
+        Me.Panel3.Controls.Add(Me.RadOpening)
+        Me.Panel3.Controls.Add(Me.RadDelivery)
+        Me.Panel3.Controls.Add(Me.Label21)
+        Me.Panel3.Controls.Add(Me.Label14)
+        Me.Panel3.Controls.Add(Me.RadStockMinus)
+        Me.Panel3.Controls.Add(Me.Label20)
+        Me.Panel3.Controls.Add(Me.RadSalePPrice)
+        Me.Panel3.Controls.Add(Me.Label19)
+        Me.Panel3.Controls.Add(Me.RadConsign)
+        Me.Panel3.Controls.Add(Me.Label18)
+        Me.Panel3.Controls.Add(Me.RadFOCPurchase)
+        Me.Panel3.Controls.Add(Me.Label17)
+        Me.Panel3.Controls.Add(Me.RadDueDate)
+        Me.Panel3.Controls.Add(Me.Label16)
+        Me.Panel3.Controls.Add(Me.RadSaleFOC)
+        Me.Panel3.Controls.Add(Me.Label7)
+        Me.Panel3.Controls.Add(Me.RadDis)
+        Me.Panel3.Controls.Add(Me.Label3)
+        Me.Panel3.Controls.Add(Me.RadTax)
+        Me.Panel3.Controls.Add(Me.txtTaxPer)
+        Me.Panel3.Controls.Add(Me.Label22)
+        Me.Panel3.Location = New System.Drawing.Point(551, 54)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(533, 555)
+        Me.Panel3.TabIndex = 3525
+        '
+        'Label23
+        '
+        Me.Label23.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label23.AutoSize = True
+        Me.Label23.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label23.ForeColor = System.Drawing.Color.Black
+        Me.Label23.Location = New System.Drawing.Point(96, 499)
+        Me.Label23.Name = "Label23"
+        Me.Label23.Size = New System.Drawing.Size(125, 26)
+        Me.Label23.TabIndex = 3549
+        Me.Label23.Text = "Opening စာရင်းဖွင့်"
+        '
+        'RadOpening
+        '
+        Me.RadOpening.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadOpening.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadOpening.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadOpening.Location = New System.Drawing.Point(62, 502)
+        Me.RadOpening.Name = "RadOpening"
+        Me.RadOpening.Size = New System.Drawing.Size(30, 20)
+        Me.RadOpening.TabIndex = 3548
+        Me.RadOpening.TabStop = False
+        '
+        'RadDelivery
+        '
+        Me.RadDelivery.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadDelivery.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadDelivery.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadDelivery.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadDelivery.Location = New System.Drawing.Point(62, 454)
+        Me.RadDelivery.Name = "RadDelivery"
+        Me.RadDelivery.Size = New System.Drawing.Size(30, 20)
+        Me.RadDelivery.TabIndex = 3530
+        Me.RadDelivery.TabStop = False
+        '
+        'Label21
+        '
+        Me.Label21.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label21.AutoSize = True
+        Me.Label21.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label21.ForeColor = System.Drawing.Color.Black
+        Me.Label21.Location = New System.Drawing.Point(96, 357)
+        Me.Label21.Name = "Label21"
+        Me.Label21.Size = New System.Drawing.Size(229, 26)
+        Me.Label21.TabIndex = 3547
+        Me.Label21.Text = "ကုန်လက်ကျန်မရှိလဲ ရောင်းခွင့်ပြုမည်"
+        '
+        'RadStockMinus
+        '
+        Me.RadStockMinus.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadStockMinus.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadStockMinus.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadStockMinus.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadStockMinus.Location = New System.Drawing.Point(62, 359)
+        Me.RadStockMinus.Name = "RadStockMinus"
+        Me.RadStockMinus.Size = New System.Drawing.Size(30, 20)
+        Me.RadStockMinus.TabIndex = 3546
+        Me.RadStockMinus.TabStop = False
+        '
+        'Label20
+        '
+        Me.Label20.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label20.AutoSize = True
+        Me.Label20.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label20.ForeColor = System.Drawing.Color.Black
+        Me.Label20.Location = New System.Drawing.Point(96, 310)
+        Me.Label20.Name = "Label20"
+        Me.Label20.Size = New System.Drawing.Size(267, 26)
+        Me.Label20.TabIndex = 3545
+        Me.Label20.Text = "ကုန်လက်ကျန်ရှာရာတွင် ဝယ်ဈေးဖော်ပြမည်"
+        '
+        'RadSalePPrice
+        '
+        Me.RadSalePPrice.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadSalePPrice.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadSalePPrice.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadSalePPrice.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadSalePPrice.Location = New System.Drawing.Point(62, 313)
+        Me.RadSalePPrice.Name = "RadSalePPrice"
+        Me.RadSalePPrice.Size = New System.Drawing.Size(30, 20)
+        Me.RadSalePPrice.TabIndex = 3544
+        Me.RadSalePPrice.TabStop = False
+        '
+        'Label19
+        '
+        Me.Label19.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label19.AutoSize = True
+        Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label19.ForeColor = System.Drawing.Color.Black
+        Me.Label19.Location = New System.Drawing.Point(95, 264)
+        Me.Label19.Name = "Label19"
+        Me.Label19.Size = New System.Drawing.Size(184, 26)
+        Me.Label19.TabIndex = 3543
+        Me.Label19.Text = "Consigment Sale ရောင်းမည်"
+        '
+        'RadConsign
+        '
+        Me.RadConsign.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadConsign.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadConsign.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadConsign.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadConsign.Location = New System.Drawing.Point(61, 265)
+        Me.RadConsign.Name = "RadConsign"
+        Me.RadConsign.Size = New System.Drawing.Size(30, 20)
+        Me.RadConsign.TabIndex = 3542
+        Me.RadConsign.TabStop = False
+        '
+        'Label18
+        '
+        Me.Label18.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label18.AutoSize = True
+        Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label18.ForeColor = System.Drawing.Color.Black
+        Me.Label18.Location = New System.Drawing.Point(96, 216)
+        Me.Label18.Name = "Label18"
+        Me.Label18.Size = New System.Drawing.Size(157, 26)
+        Me.Label18.TabIndex = 3541
+        Me.Label18.Text = "အဝယ် FOC အသုံးပြုမည်"
+        '
+        'RadFOCPurchase
+        '
+        Me.RadFOCPurchase.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadFOCPurchase.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadFOCPurchase.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadFOCPurchase.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadFOCPurchase.Location = New System.Drawing.Point(62, 217)
+        Me.RadFOCPurchase.Name = "RadFOCPurchase"
+        Me.RadFOCPurchase.Size = New System.Drawing.Size(30, 20)
+        Me.RadFOCPurchase.TabIndex = 3540
+        Me.RadFOCPurchase.TabStop = False
+        '
+        'Label17
+        '
+        Me.Label17.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label17.AutoSize = True
+        Me.Label17.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label17.ForeColor = System.Drawing.Color.Black
+        Me.Label17.Location = New System.Drawing.Point(96, 168)
+        Me.Label17.Name = "Label17"
+        Me.Label17.Size = New System.Drawing.Size(201, 26)
+        Me.Label17.TabIndex = 3539
+        Me.Label17.Text = "အရောင်း Due Date အသုံးပြုမည်"
+        '
+        'RadDueDate
+        '
+        Me.RadDueDate.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadDueDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadDueDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadDueDate.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadDueDate.Location = New System.Drawing.Point(62, 170)
+        Me.RadDueDate.Name = "RadDueDate"
+        Me.RadDueDate.Size = New System.Drawing.Size(30, 20)
+        Me.RadDueDate.TabIndex = 3538
+        Me.RadDueDate.TabStop = False
+        '
+        'Label16
+        '
+        Me.Label16.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label16.AutoSize = True
+        Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label16.ForeColor = System.Drawing.Color.Black
+        Me.Label16.Location = New System.Drawing.Point(96, 122)
+        Me.Label16.Name = "Label16"
+        Me.Label16.Size = New System.Drawing.Size(195, 26)
+        Me.Label16.TabIndex = 3537
+        Me.Label16.Text = "အရောင်းတွင် FOC အသုံးပြုမည်"
+        '
+        'RadSaleFOC
+        '
+        Me.RadSaleFOC.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadSaleFOC.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadSaleFOC.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadSaleFOC.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadSaleFOC.Location = New System.Drawing.Point(62, 123)
+        Me.RadSaleFOC.Name = "RadSaleFOC"
+        Me.RadSaleFOC.Size = New System.Drawing.Size(30, 20)
+        Me.RadSaleFOC.TabIndex = 3536
+        Me.RadSaleFOC.TabStop = False
+        '
+        'Label7
+        '
+        Me.Label7.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.Color.Black
+        Me.Label7.Location = New System.Drawing.Point(96, 72)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(317, 26)
+        Me.Label7.TabIndex = 3535
+        Me.Label7.Text = "အရောင်းတွင် Item တစ်ခုချင်းအား Discount ပေးမည်"
+        '
+        'RadDis
+        '
+        Me.RadDis.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadDis.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadDis.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadDis.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadDis.Location = New System.Drawing.Point(62, 74)
+        Me.RadDis.Name = "RadDis"
+        Me.RadDis.Size = New System.Drawing.Size(30, 20)
+        Me.RadDis.TabIndex = 3534
+        Me.RadDis.TabStop = False
+        '
+        'Label3
+        '
+        Me.Label3.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.Black
+        Me.Label3.Location = New System.Drawing.Point(96, 25)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(207, 26)
+        Me.Label3.TabIndex = 3533
+        Me.Label3.Text = "အရောင်းတွင် Tax ထည့်တွက်မည်"
+        '
+        'RadTax
+        '
+        Me.RadTax.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadTax.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadTax.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadTax.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadTax.Location = New System.Drawing.Point(62, 27)
+        Me.RadTax.Name = "RadTax"
+        Me.RadTax.Size = New System.Drawing.Size(30, 20)
+        Me.RadTax.TabIndex = 3522
+        Me.RadTax.TabStop = False
+        '
+        'Label9
+        '
+        Me.Label9.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.Black
+        Me.Label9.Location = New System.Drawing.Point(95, 404)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(242, 26)
+        Me.Label9.TabIndex = 3551
+        Me.Label9.Text = "Sale Report တွင် အကြမ်းအမြတ်ပြမည်"
+        '
+        'RadSaleRptGp
+        '
+        Me.RadSaleRptGp.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadSaleRptGp.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadSaleRptGp.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadSaleRptGp.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadSaleRptGp.Location = New System.Drawing.Point(61, 406)
+        Me.RadSaleRptGp.Name = "RadSaleRptGp"
+        Me.RadSaleRptGp.Size = New System.Drawing.Size(30, 20)
+        Me.RadSaleRptGp.TabIndex = 3550
+        Me.RadSaleRptGp.TabStop = False
+        '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -671,6 +700,12 @@ Partial Class UCSet_Shop
         Me.Size = New System.Drawing.Size(1092, 612)
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
+        CType(Me.BtnDelivery, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadIMEI, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel3.ResumeLayout(False)
         Me.Panel3.PerformLayout()
         CType(Me.RadOpening, System.ComponentModel.ISupportInitialize).EndInit()
@@ -683,12 +718,7 @@ Partial Class UCSet_Shop
         CType(Me.RadSaleFOC, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadDis, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadTax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.BtnDelivery, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadIMEI, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -736,4 +766,6 @@ Partial Class UCSet_Shop
     Friend WithEvents RadConsign As PictureBox
     Friend WithEvents Label18 As Label
     Friend WithEvents RadFOCPurchase As PictureBox
+    Friend WithEvents Label9 As Label
+    Friend WithEvents RadSaleRptGp As PictureBox
 End Class

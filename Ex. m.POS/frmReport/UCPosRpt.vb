@@ -103,6 +103,11 @@ Public Class UCPosRpt
 
         BtnDel.Visible = False
         lblDelItem.Visible = False
+        'If is_SaleRptInGp Then
+        lblSaleGpName.Visible = is_SaleRptInGp
+            lblSaleGp.Visible = is_SaleRptInGp
+            lblSaleGpKs.Visible = is_SaleRptInGp
+        'End If
     End Sub
 
     Private Sub btnSale_Click(sender As Object, e As EventArgs) Handles btnSale.Click
@@ -656,10 +661,15 @@ Public Class UCPosRpt
         Dim p_ As String = "" ' "@VNo"
         Dim v_ As String = ""
         If cboSaleSearch.Text <> "" Then v_ = cboSaleSearch.Text
+
         lblSaleGpName.Text = "Gross Profit"
-        lblSaleGpName.Visible = True
-        lblSaleGp.Visible = True
-        lblSaleGpKs.Visible = True
+        'lblSaleGpName.Visible = True
+        'lblSaleGp.Visible = True
+        'lblSaleGpKs.Visible = True
+
+        lblSaleGpName.Visible = is_SaleRptInGp
+        lblSaleGp.Visible = is_SaleRptInGp
+        lblSaleGpKs.Visible = is_SaleRptInGp
 
         Select Case cboSaleType.Text
             Case "All"
@@ -824,7 +834,9 @@ Public Class UCPosRpt
                         GetBySaleFocTaxDis(Sdt, Edt, "sp_RptSaleBy_FocDisTax", "Tax", 0)
                     End If
                 End If
-
+                lblSaleGpName.Visible = True
+                lblSaleGp.Visible = True
+                lblSaleGpKs.Visible = True
             Case "အရောင်းငွေပြန်အမ်း"
                 If P_Rpt_Refund = 0 Then
                     MsgBox("Not Allowed!")
