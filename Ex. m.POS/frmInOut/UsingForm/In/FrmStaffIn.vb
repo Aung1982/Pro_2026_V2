@@ -184,7 +184,8 @@ Public Class FrmStaffIn
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = LoginCashAccount
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-        jsonObjectnew("Type") = GetDoType()
+        Dim t As String = GetDoType()
+        jsonObjectnew("Type") = t
         jsonObjectnew("TranAmt") = TranAmt.ToString
         jsonObjectnew("OAID") = OAID.ToString
         jsonObjectnew("abt") = abt
@@ -198,7 +199,6 @@ Public Class FrmStaffIn
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoActionStaff", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Dim t As String = GetDoType()
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -224,7 +224,7 @@ Public Class FrmStaffIn
         Select Case Me.Text
             Case "ပေးရန်ရှိစာရင်းသွင်းရန်" ' ဒါက အသစ်ပါ
                 rtn = "StaffInPayYanShiNote"
-            Case "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
                 rtn = "StfInSiteBack"
         End Select
         Return rtn

@@ -330,7 +330,6 @@ Public Class FrmSerchStockItem
                 End If
         End Select
     End Sub
-
     Private Sub DataGridView1_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DGVStock.CellDoubleClick
         Try
             SelectBCode = DGVStock.CurrentRow.Cells(1).Value.ToString
@@ -497,7 +496,6 @@ Public Class FrmSerchStockItem
             'SqlCopyRun = True
         End If
     End Sub
-
     Private Sub chkStockQty_CheckedChanged(sender As Object, e As EventArgs) Handles chkStockQty.CheckedChanged
         If chkStockQty.Checked Then
             DGVStock.Columns(5).Visible = True
@@ -509,7 +507,6 @@ Public Class FrmSerchStockItem
             DGVStock.Columns(7).Visible = False
         End If
     End Sub
-
     Private Sub chkPrice1_CheckedChanged(sender As Object, e As EventArgs) Handles chkPrice1.CheckedChanged
         If chkPrice1.Checked Then
             DGVStock.Columns(10).Visible = True

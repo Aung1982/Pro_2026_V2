@@ -141,9 +141,6 @@ Public Class FrmPurchaseSupplier
         End If
     End Sub
 
-    Private Sub sID_TextChanged(sender As Object, e As EventArgs)
-        CashLabelStd()
-    End Sub
 
     Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button4.Click
         If cboBankAcc.Text = "" Then
@@ -189,7 +186,7 @@ Public Class FrmPurchaseSupplier
         Dim foc_ As Double = ChangeNumber(txtFOC.Text)
         Dim Srv_Amt As Double = 0 'ChangeNumber(txtServices.Text)
         Dim Prv_Amt As Double = ChangeNumber(txtRemKs.Text)
-        Dim Prv_AmtF As Double = ChangeNumber(txtRemC.Text)
+        'Dim Prv_AmtF As Double = ChangeNumber(txtRemC.Text)
         Dim TotalRemain As Double = ChangeNumber(txtTotalRemain.Text)
 
         Dim Lbl_P() As String
@@ -223,13 +220,13 @@ Public Class FrmPurchaseSupplier
         Lbl_Dta(5) = Tpc(PayAmt_)
         Lbl_Dta(6) = Tpc(RemainAmt)
         If chkPrvAmt.Checked = True Then
-            If Prv_AmtF > 0 Then
-                Lbl_Dta(7) = Tpc(Prv_Amt) & " Ks, " & Tpc(Prv_AmtF) & " " & txtCurStd.Text
-                VouFooterList.Add(Tuple.Create("ယခင်ကျန်ငွေ" & " ", Tpc(Prv_Amt) & " Ks, " & Tpc(Prv_AmtF) & " " & txtCurStd.Text, False))
-            Else
-                Lbl_Dta(7) = Tpc(Prv_Amt) & " Ks"
+            'If Prv_AmtF > 0 Then
+            '    Lbl_Dta(7) = Tpc(Prv_Amt) & " Ks, " & Tpc(Prv_AmtF) & " " & txtCurStd.Text
+            '    VouFooterList.Add(Tuple.Create("ယခင်ကျန်ငွေ" & " ", Tpc(Prv_Amt) & " Ks, " & Tpc(Prv_AmtF) & " " & txtCurStd.Text, False))
+            'Else
+            Lbl_Dta(7) = Tpc(Prv_Amt) & " Ks"
                 VouFooterList.Add(Tuple.Create("ယခင်ကျန်ငွေ" & " ", Tpc(Prv_Amt) & " Ks", False))
-            End If
+            'End If
         Else
             Lbl_Dta(7) = "0"
         End If

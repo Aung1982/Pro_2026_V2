@@ -63,8 +63,8 @@ Public Class FrmCashAccountName
 
         Try
             Dim c_ As String = txtOName.Text
-            If c_ = "Main Account" Then
-                MsgBox("Main Account ကို ဖျက်မရပါ။")
+            If c_ = "Owner Account" Then
+                MsgBox("Owner Account ကို ဖျက်မရပါ။")
                 Exit Sub
             End If
             Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)

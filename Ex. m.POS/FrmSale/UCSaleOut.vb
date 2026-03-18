@@ -71,6 +71,14 @@ Public Class UCSaleOut
         UC_Sale.LoadSaleSetting()
         pnlSale.BackColor = Sl_Clr
         lblSale.ForeColor = Color.White
+
+        Label10.Visible = True
+        Label4.Visible = True
+        If is_SaleFocUsed Then
+            chkSaleFoc.Visible = True
+        Else
+            chkSaleFoc.Visible = False
+        End If
     End Sub
 
     Private Function ChkData_Sale() As Boolean
@@ -114,6 +122,10 @@ Public Class UCSaleOut
         UC_SaleDraft.LoadIni()
         pnlDraft.BackColor = Sl_Clr
         lblDraft.ForeColor = Color.White
+
+        Label10.Visible = False
+        Label4.Visible = False
+        chk_SaleFoc.Visible = False
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles lblVr.Click
@@ -130,6 +142,10 @@ Public Class UCSaleOut
         UC_Reprint.LoadIni()
         pnlVou.BackColor = Sl_Clr
         lblVr.ForeColor = Color.White
+
+        Label10.Visible = False
+        Label4.Visible = False
+        chk_SaleFoc.Visible = False
     End Sub
 
     Private Sub Label4_Click(sender As Object, e As EventArgs) Handles Label4.Click, Label10.Click

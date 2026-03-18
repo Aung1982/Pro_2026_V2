@@ -199,12 +199,14 @@ Public Class FrmSupplierIn
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
+        Dim t As String = GetDoType()
+        jsonObjectnew("t") = t
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoActionSupplier", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Dim t As String = GetDoType()
+
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -234,7 +236,7 @@ Public Class FrmSupplierIn
                 rtn = "SInSaYanBack"
             Case "ပေးရန်ရှိစာရင်းသွင်းရန်" '"ရရန်ရှိစာရင်းသွင်းရန်"
                 rtn = "SOutPayYanShiNote" '"SInYanYanShoNote"
-            Case "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
                 rtn = "SInSiteBack"
         End Select
         Return rtn

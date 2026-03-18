@@ -606,6 +606,12 @@
     <Compile Include="frmInOut\UsingForm\Out\FrmSupplierOut.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmPurchase\frmFindStockNew.Designer.vb">
+      <DependentUpon>frmFindStockNew.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPurchase\frmFindStockNew.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmPurchase\FrmSerchStockItem.Designer.vb">
       <DependentUpon>FrmSerchStockItem.vb</DependentUpon>
     </Compile>
@@ -714,10 +720,22 @@
     <Compile Include="FrmSale\FrmIMEIEditPurchase.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmSaleCancel.Designer.vb">
+      <DependentUpon>FrmSaleCancel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmSaleCancel.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmSale\frmSaleInNew\FrmIsRePrintYesNo.Designer.vb">
       <DependentUpon>FrmIsRePrintYesNo.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\frmSaleInNew\FrmIsRePrintYesNo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\frmSaleInNew\FrmIsSaleCancelYesNo.Designer.vb">
+      <DependentUpon>FrmIsSaleCancelYesNo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\frmSaleInNew\FrmIsSaleCancelYesNo.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\frmSaleInNew\FrmPickDeli.Designer.vb">
@@ -1603,6 +1621,9 @@
     <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmSupplierOut.resx">
       <DependentUpon>FrmSupplierOut.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmPurchase\frmFindStockNew.resx">
+      <DependentUpon>frmFindStockNew.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\FrmSerchStockItem.resx">
       <DependentUpon>FrmSerchStockItem.vb</DependentUpon>
     </EmbeddedResource>
@@ -1657,8 +1678,14 @@
     <EmbeddedResource Include="FrmSale\FrmIMEIEditPurchase.resx">
       <DependentUpon>FrmIMEIEditPurchase.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmSaleCancel.resx">
+      <DependentUpon>FrmSaleCancel.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\frmSaleInNew\FrmIsRePrintYesNo.resx">
       <DependentUpon>FrmIsRePrintYesNo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\frmSaleInNew\FrmIsSaleCancelYesNo.resx">
+      <DependentUpon>FrmIsSaleCancelYesNo.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\frmSaleInNew\FrmPickDeli.resx">
       <DependentUpon>FrmPickDeli.vb</DependentUpon>
@@ -2193,6 +2220,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <None Include="Resources\imei_in_dgv.png" />
+    <None Include="Resources\save_btn.png" />
     <None Include="Resources\CreditLoss.png" />
     <None Include="Resources\b_view_in_dgv_white.png" />
     <None Include="Resources\SaleInOption.png" />

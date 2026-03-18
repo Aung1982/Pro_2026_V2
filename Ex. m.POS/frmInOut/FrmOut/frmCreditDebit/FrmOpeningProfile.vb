@@ -18,26 +18,41 @@ Public Class FrmOpeningProfile
         txtLAmt.Visible = False
         ChkConsig.Visible = False
 
-        txtAddress.Enabled = False
-        cboDivision.Enabled = False
-        cboTown.Enabled = False
-        txtRemark.Enabled = False
+        txtAddress.Visible = False
+        cboDivision.Visible = False
+        cboTown.Visible = False
+        txtRemark.Visible = False
+
+        Label15.Visible = False
+        Label3.Visible = False
+        Label2.Visible = False
+        Label6.Visible = False
         Select Case cboProfile.Text
             Case "Customer"
                 lblLimit.Visible = True
                 txtLAmt.Visible = True
 
-                txtAddress.Enabled = True
-                cboDivision.Enabled = True
-                cboTown.Enabled = True
-                txtRemark.Enabled = True
+                txtAddress.Visible = True
+                cboDivision.Visible = True
+                cboTown.Visible = True
+                txtRemark.Visible = True
+
+                Label15.Visible = True
+                Label3.Visible = True
+                Label2.Visible = True
+                Label6.Visible = True
             Case "Supplier"
                 ChkConsig.Visible = True
 
-                txtAddress.Enabled = True
-                cboDivision.Enabled = True
-                cboTown.Enabled = True
-                txtRemark.Enabled = True
+                txtAddress.Visible = True
+                cboDivision.Visible = True
+                cboTown.Visible = True
+                txtRemark.Visible = True
+
+                Label15.Visible = True
+                Label3.Visible = True
+                Label2.Visible = True
+                Label6.Visible = True
         End Select
     End Sub
     Public Sub txtClrs()
@@ -474,7 +489,8 @@ Public Class FrmOpeningProfile
                 Else
                     txtPayAmt.Text = Tp(-1 * OAmt)
                 End If
-                'Else
+            Else
+                txtClrs()
                 '    MsgBox("Customer not registed!")
 
             End If

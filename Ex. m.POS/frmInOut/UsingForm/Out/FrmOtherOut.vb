@@ -226,7 +226,7 @@ Public Class FrmOtherOut
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
                 rtn = "OthOutSitePay"
         End Select
         Return rtn

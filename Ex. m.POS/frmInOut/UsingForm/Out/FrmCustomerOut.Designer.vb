@@ -216,7 +216,6 @@ Partial Class FrmCustomerOut
         Me.cboCashBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
-        Me.cboCashBank.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
         Me.cboCashBank.Location = New System.Drawing.Point(210, 70)
         Me.cboCashBank.Name = "cboCashBank"
         Me.cboCashBank.Size = New System.Drawing.Size(165, 34)

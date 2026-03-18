@@ -57,7 +57,7 @@ Partial Class FrmNewUsing
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(98, 26)
         Me.Label3.TabIndex = 46
-        Me.Label3.Text = "Main Account"
+        Me.Label3.Text = "Owner Account"
         '
         'Label2
         '

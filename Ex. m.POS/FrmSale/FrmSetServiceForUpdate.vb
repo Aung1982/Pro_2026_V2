@@ -179,11 +179,16 @@ Public Class FrmSetServiceForUpdate
         DGV_SubSrv.Rows(num).Cells(6).Value = ChangeNumber(txtAmount.Text)
     End Sub
     Private Sub GetAmt()
-        Dim amt As Double = 0
-        For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
-            amt += ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString) * ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString)
-        Next
-        txtTotalAmt.Text = Tp(amt)
+        Try
+            Dim amt As Double = 0
+            For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
+                amt += ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString) * ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString)
+            Next
+            txtTotalAmt.Text = Tp(amt)
+        Catch ex As Exception
+
+        End Try
+
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim id_ As Integer = ChangeNumber(SrvAID.Text)

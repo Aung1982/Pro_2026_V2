@@ -1,7 +1,7 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmSelectBank
-    Public SaleDone As Boolean
+    Public BankName As String
     Private Sub CB()
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -17,20 +17,25 @@ Public Class FrmSelectBank
         End If
     End Sub
     Private Sub FrmSelectBank_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Try
-            If CashAccount_Table.Rows.Count = 0 Then
-                CB()
-                'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
-            End If
-        Catch ex As Exception
-            CB()
-            'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
-        End Try
-
-        cboBankName.DataSource = CashAccount_Table 'Get_BankCADataTable(1, LoginCashAccount, False)
+        'Try
+        '    If CashAccount_Table.Rows.Count = 0 Then
+        '        CB()
+        '        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        '    End If
+        'Catch ex As Exception
+        '    CB()
+        '    'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey & "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
+        'End Try
+        'cboBankName.DataSource = CashAccount_Table 'Get_BankCADataTable(1, LoginCashAccount, False)
+        'cboBankName.DisplayMember = "Account"
+        Dim rows = CashAccount_Table.Select("Account <> 'CASH'")
+        Dim newDt As DataTable = CashAccount_Table.Clone()
+        For Each r In rows
+            newDt.ImportRow(r)
+        Next
+        cboBankName.DataSource = newDt
         cboBankName.DisplayMember = "Account"
-
-        SaleDone = False
+        BankName = ""
     End Sub
     Private Sub txtCash_TextChanged(sender As Object, e As EventArgs) Handles txtCash.TextChanged
         txtBankAmt.Text = ChangeNumber(txtTotal.Text) - ChangeNumber(txtCash.Text)
@@ -53,14 +58,14 @@ Public Class FrmSelectBank
                 Exit Sub
             End If
 
-            SaleDone = True
+            BankName = cboBankName.Text
             Me.Close()
         End If
 
     End Sub
 
-    Private Sub Label6_Click(sender As Object, e As EventArgs)
-        SaleDone = False
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        BankName = ""
         Me.Close()
     End Sub
 End Class

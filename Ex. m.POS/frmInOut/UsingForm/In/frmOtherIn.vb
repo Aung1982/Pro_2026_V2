@@ -180,7 +180,8 @@ Public Class frmOtherIn
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = LoginCashAccount
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-        jsonObjectnew("Type") = GetDoType()
+        Dim t As String = GetDoType()
+        jsonObjectnew("Type") = t
         jsonObjectnew("TranAmt") = TranAmt.ToString
         jsonObjectnew("OAID") = OAID.ToString
         jsonObjectnew("abt") = abt
@@ -194,7 +195,6 @@ Public Class frmOtherIn
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoActionOther", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Dim t As String = GetDoType()
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -215,7 +215,6 @@ Public Class frmOtherIn
         Me.Cursor = Cursors.Arrow
     End Sub
 
-
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
@@ -223,7 +222,7 @@ Public Class frmOtherIn
                 rtn = "OthInPayYanShiNote"
             Case "စရံပြန်အမ်းငွေရ"
                 rtn = "OthInSaYanBack"
-            Case "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
                 rtn = "OthInSiteBack"
         End Select
         Return rtn

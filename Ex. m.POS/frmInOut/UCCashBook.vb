@@ -409,18 +409,29 @@ Public Class UCCashBook
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnIn.Click
         'FrmIn.ShowDialog()
-
-        MstPlus.Left = (Me.ClientSize.Width - MstPlus.Width) \ 2
-        MstPlus.Top = (Me.ClientSize.Height - MstPlus.Height) \ 2
+        Dim x_ As Integer = btnIn.Location.X
+        Dim y_ As Integer = btnIn.Location.Y
+        MstPlus.Left = x_ - MstPlus.Width
+        MstPlus.Top = y_
         MstPlus.Show()
+
+        'MstPlus.Left = (Me.ClientSize.Width - MstPlus.Width) \ 2
+        'MstPlus.Top = (Me.ClientSize.Height - MstPlus.Height) \ 2
+        'MstPlus.Show()
         'DataSetFrom_(LoginStore)
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles BtnOut.Click
         'FrmOut.ShowDialog()
         'DataSetFrom_(LoginStore)
-        MstMinus.Left = (Me.ClientSize.Width - MstMinus.Width) \ 2
-        MstMinus.Top = (Me.ClientSize.Height - MstMinus.Height) \ 2
+        Dim x_ As Integer = BtnOut.Location.X
+        Dim y_ As Integer = BtnOut.Location.Y
+        MstMinus.Left = x_ - MstMinus.Width
+        MstMinus.Top = y_
         MstMinus.Show()
+
+        'MstMinus.Left = (Me.ClientSize.Width - MstMinus.Width) \ 2
+        'MstMinus.Top = (Me.ClientSize.Height - MstMinus.Height) \ 2
+        'MstMinus.Show()
         'DataSetFrom_(LoginStore)
     End Sub
 
@@ -483,22 +494,22 @@ Public Class UCCashBook
     End Sub
 
     Private Sub CustomerSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerSiteBackMenuItem.Click
-        FrmCustomerIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        FrmCustomerIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
         FrmCustomerIn.ShowDialog()
     End Sub
 
     Private Sub SupplierSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles SupplierSiteBackMenuItem.Click
-        FrmSupplierIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        FrmSupplierIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
         FrmSupplierIn.ShowDialog()
     End Sub
 
     Private Sub StaffSiteBackToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles StaffSiteBackToolStripMenuItem.Click
-        FrmStaffIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        FrmStaffIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
         FrmStaffIn.ShowDialog()
     End Sub
 
     Private Sub OtherSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles OtherSiteBackMenuItem.Click
-        frmOtherIn.Text = "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+        frmOtherIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
         frmOtherIn.ShowDialog()
     End Sub
 
@@ -520,10 +531,6 @@ Public Class UCCashBook
         FrmPrePaidIncome.ShowDialog()
     End Sub
 
-    'Private Sub YaYanIncomeOtherMenuItem_Click(sender As Object, e As EventArgs)
-    '    frmOtherIn.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
-    '    frmOtherIn.ShowDialog()
-    'End Sub
 
     Private Sub CLoseToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CLoseToolStripMenuItem.Click
         DataSetFrom_(cboStore.Text)
@@ -627,9 +634,15 @@ Public Class UCCashBook
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
-        MstLedger.Left = (Me.ClientSize.Width - MstLedger.Width) \ 2
-        MstLedger.Top = (Me.ClientSize.Height - MstLedger.Height) \ 2
+        Dim x_ As Integer = PictureBox4.Location.X
+        Dim y_ As Integer = PictureBox4.Location.Y
+        MstLedger.Left = x_ - MstLedger.Width
+        MstLedger.Top = y_
         MstLedger.Show()
+
+        'MstLedger.Left = (Me.ClientSize.Width - MstLedger.Width) \ 2
+        'MstLedger.Top = (Me.ClientSize.Height - MstLedger.Height) \ 2
+        'MstLedger.Show()
     End Sub
 
     Private Sub ToolStripMenuItem57_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem57.Click
@@ -674,9 +687,15 @@ Public Class UCCashBook
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnOpening.Click
-        MstOpening.Left = (Me.ClientSize.Width - MstOpening.Width) \ 2
-        MstOpening.Top = (Me.ClientSize.Height - MstOpening.Height) \ 2
+        Dim x_ As Integer = btnOpening.Location.X
+        Dim y_ As Integer = btnOpening.Location.Y
+        MstOpening.Left = x_ - MstOpening.Width
+        MstOpening.Top = y_
         MstOpening.Show()
+
+        'MstOpening.Left = (Me.ClientSize.Width - MstOpening.Width) \ 2
+        'MstOpening.Top = (Me.ClientSize.Height - MstOpening.Height) \ 2
+        'MstOpening.Show()
     End Sub
 
     Private Sub DgvCB_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvCB.CellDoubleClick

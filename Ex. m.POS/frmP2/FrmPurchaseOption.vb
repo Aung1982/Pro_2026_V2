@@ -396,11 +396,7 @@ Public Class FrmPurchaseOption
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         Me.Close()
-        Try
-
-        Catch ex As Exception
-        End Try
-        With FrmSerchStockItem
+        With frmFindStockNew
             .StName = LoginStore
             .ShowDialog()
             UCP2.txt_Barcode.Text = .SelectBCode

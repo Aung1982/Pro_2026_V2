@@ -21,8 +21,8 @@
                 Dim BName As String = ""
                 With FrmSetBankAcc
                     .ShowDialog()
-                    If .SaleDone = False Then Exit Sub
-                    BName = .cboBankAcc.Text
+                    If .BankName = "" Then Exit Sub
+                    BName = .BankName
                     Dim CAmt As Double = ChangeNumber(.txtCash.Text)
                     Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
                     Dim V_Cash As String = Tpc(CAmt + BAmt)
@@ -91,8 +91,8 @@
                 Dim BName As String = ""
                 With FrmSetBankAcc
                     .ShowDialog()
-                    If .SaleDone = False Then Exit Sub
-                    BName = .cboBankAcc.Text
+                    If .BankName = "" Then Exit Sub
+                    BName = .BankName
                     Dim CAmt As Double = ChangeNumber(.txtCash.Text)
                     Dim BAmt As Double = ChangeNumber(.txtBankAmt.Text)
                     Dim V_Cash As String = Tpc(CAmt + BAmt)
