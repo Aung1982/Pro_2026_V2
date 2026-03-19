@@ -25,6 +25,9 @@ Partial Class UC_PVr
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -33,13 +36,19 @@ Partial Class UC_PVr
         Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.DgvRefund = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Dept = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewImageColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewImageColumn()
+        Me.Column5 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.lblName = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
@@ -71,22 +80,6 @@ Partial Class UC_PVr
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.DgvRefundedItem = New System.Windows.Forms.DataGridView()
-        Me.lblRtn = New System.Windows.Forms.Label()
-        Me.lblRtnAmt = New System.Windows.Forms.Label()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.btnDeleteVou = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Dept = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn12 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewImageColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewImageColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -94,6 +87,13 @@ Partial Class UC_PVr
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn16 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewImageColumn2 = New System.Windows.Forms.DataGridViewImageColumn()
+        Me.lblRtn = New System.Windows.Forms.Label()
+        Me.lblRtnAmt = New System.Windows.Forms.Label()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.btnDeleteVou = New System.Windows.Forms.Button()
+        Me.Button2 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.DgvRefund, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvRefundedItem, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -147,6 +147,69 @@ Partial Class UC_PVr
         Me.DgvRefund.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DgvRefund.Size = New System.Drawing.Size(518, 157)
         Me.DgvRefund.TabIndex = 3518
+        '
+        'DataGridViewTextBoxColumn4
+        '
+        Me.DataGridViewTextBoxColumn4.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn4.HeaderText = "အမည်"
+        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
+        '
+        'Dept
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        Me.Dept.DefaultCellStyle = DataGridViewCellStyle2
+        Me.Dept.HeaderText = "Qty"
+        Me.Dept.Name = "Dept"
+        Me.Dept.Width = 120
+        '
+        'DataGridViewTextBoxColumn7
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn7.DefaultCellStyle = DataGridViewCellStyle3
+        Me.DataGridViewTextBoxColumn7.HeaderText = "နှုန်း"
+        Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
+        Me.DataGridViewTextBoxColumn7.Width = 80
+        '
+        'DataGridViewTextBoxColumn12
+        '
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.DataGridViewTextBoxColumn12.DefaultCellStyle = DataGridViewCellStyle4
+        Me.DataGridViewTextBoxColumn12.HeaderText = "ကျသင့်ငွေ"
+        Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
+        Me.DataGridViewTextBoxColumn12.Width = 85
+        '
+        'Column2
+        '
+        Me.Column2.HeaderText = "$"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 30
+        '
+        'Column9
+        '
+        Me.Column9.HeaderText = "AID"
+        Me.Column9.Name = "Column9"
+        Me.Column9.Visible = False
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "Edit"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        Me.Column1.Width = 32
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "Delete"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Visible = False
+        Me.Column4.Width = 32
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "imei"
+        Me.Column5.Name = "Column5"
+        Me.Column5.Visible = False
+        Me.Column5.Width = 30
         '
         'Panel1
         '
@@ -515,157 +578,6 @@ Partial Class UC_PVr
         Me.DgvRefundedItem.Size = New System.Drawing.Size(518, 200)
         Me.DgvRefundedItem.TabIndex = 3537
         '
-        'lblRtn
-        '
-        Me.lblRtn.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblRtn.AutoSize = True
-        Me.lblRtn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRtn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblRtn.Location = New System.Drawing.Point(805, 333)
-        Me.lblRtn.Name = "lblRtn"
-        Me.lblRtn.Size = New System.Drawing.Size(113, 26)
-        Me.lblRtn.TabIndex = 3539
-        Me.lblRtn.Text = "အဝယ်ပြန်အမ်ငွေ"
-        '
-        'lblRtnAmt
-        '
-        Me.lblRtnAmt.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblRtnAmt.AutoSize = True
-        Me.lblRtnAmt.BackColor = System.Drawing.Color.White
-        Me.lblRtnAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblRtnAmt.Location = New System.Drawing.Point(924, 333)
-        Me.lblRtnAmt.Name = "lblRtnAmt"
-        Me.lblRtnAmt.Size = New System.Drawing.Size(19, 26)
-        Me.lblRtnAmt.TabIndex = 3538
-        Me.lblRtnAmt.Text = "0"
-        Me.lblRtnAmt.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        '
-        'Panel2
-        '
-        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.Panel2.Location = New System.Drawing.Point(574, 319)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(518, 10)
-        Me.Panel2.TabIndex = 3540
-        '
-        'btnDeleteVou
-        '
-        Me.btnDeleteVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnDeleteVou.BackColor = System.Drawing.SystemColors.ControlDark
-        Me.btnDeleteVou.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnDeleteVou.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnDeleteVou.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
-        Me.btnDeleteVou.ForeColor = System.Drawing.Color.White
-        Me.btnDeleteVou.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.btnDeleteVou.Location = New System.Drawing.Point(573, 562)
-        Me.btnDeleteVou.Name = "btnDeleteVou"
-        Me.btnDeleteVou.Size = New System.Drawing.Size(230, 39)
-        Me.btnDeleteVou.TabIndex = 3542
-        Me.btnDeleteVou.Text = "Delete Voucher"
-        Me.btnDeleteVou.UseVisualStyleBackColor = False
-        Me.btnDeleteVou.Visible = False
-        '
-        'Button2
-        '
-        Me.Button2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.save_btn
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button2.Location = New System.Drawing.Point(994, 561)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(98, 39)
-        Me.Button2.TabIndex = 3541
-        Me.Button2.TabStop = False
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox2.BackColor = System.Drawing.Color.White
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_menu
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(1057, 68)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(24, 18)
-        Me.PictureBox2.TabIndex = 3528
-        Me.PictureBox2.TabStop = False
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(527, 62)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox1.TabIndex = 3526
-        Me.PictureBox1.TabStop = False
-        '
-        'DataGridViewTextBoxColumn4
-        '
-        Me.DataGridViewTextBoxColumn4.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn4.HeaderText = "အမည်"
-        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
-        '
-        'Dept
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        Me.Dept.DefaultCellStyle = DataGridViewCellStyle2
-        Me.Dept.HeaderText = "Qty"
-        Me.Dept.Name = "Dept"
-        Me.Dept.Width = 120
-        '
-        'DataGridViewTextBoxColumn7
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn7.DefaultCellStyle = DataGridViewCellStyle3
-        Me.DataGridViewTextBoxColumn7.HeaderText = "နှုန်း"
-        Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
-        Me.DataGridViewTextBoxColumn7.Width = 80
-        '
-        'DataGridViewTextBoxColumn12
-        '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn12.DefaultCellStyle = DataGridViewCellStyle4
-        Me.DataGridViewTextBoxColumn12.HeaderText = "ကျသင့်ငွေ"
-        Me.DataGridViewTextBoxColumn12.Name = "DataGridViewTextBoxColumn12"
-        Me.DataGridViewTextBoxColumn12.Width = 85
-        '
-        'Column2
-        '
-        Me.Column2.HeaderText = "$"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 30
-        '
-        'Column9
-        '
-        Me.Column9.HeaderText = "AID"
-        Me.Column9.Name = "Column9"
-        Me.Column9.Visible = False
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "Edit"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
-        Me.Column1.Width = 32
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "Delete"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
-        Me.Column4.Width = 32
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "imei"
-        Me.Column5.Name = "Column5"
-        Me.Column5.Visible = False
-        Me.Column5.Width = 30
-        '
         'DataGridViewTextBoxColumn1
         '
         Me.DataGridViewTextBoxColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
@@ -713,6 +625,94 @@ Partial Class UC_PVr
         Me.DataGridViewImageColumn2.HeaderText = "Delete"
         Me.DataGridViewImageColumn2.Name = "DataGridViewImageColumn2"
         Me.DataGridViewImageColumn2.Width = 32
+        '
+        'lblRtn
+        '
+        Me.lblRtn.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblRtn.AutoSize = True
+        Me.lblRtn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblRtn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblRtn.Location = New System.Drawing.Point(805, 333)
+        Me.lblRtn.Name = "lblRtn"
+        Me.lblRtn.Size = New System.Drawing.Size(113, 26)
+        Me.lblRtn.TabIndex = 3539
+        Me.lblRtn.Text = "အဝယ်ပြန်အမ်ငွေ"
+        '
+        'lblRtnAmt
+        '
+        Me.lblRtnAmt.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblRtnAmt.AutoSize = True
+        Me.lblRtnAmt.BackColor = System.Drawing.Color.White
+        Me.lblRtnAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblRtnAmt.Location = New System.Drawing.Point(924, 333)
+        Me.lblRtnAmt.Name = "lblRtnAmt"
+        Me.lblRtnAmt.Size = New System.Drawing.Size(19, 26)
+        Me.lblRtnAmt.TabIndex = 3538
+        Me.lblRtnAmt.Text = "0"
+        Me.lblRtnAmt.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'Panel2
+        '
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel2.Location = New System.Drawing.Point(574, 319)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(518, 10)
+        Me.Panel2.TabIndex = 3540
+        '
+        'btnDeleteVou
+        '
+        Me.btnDeleteVou.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnDeleteVou.BackColor = System.Drawing.SystemColors.ControlDark
+        Me.btnDeleteVou.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnDeleteVou.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnDeleteVou.Font = New System.Drawing.Font("Pyidaungsu", 12.0!)
+        Me.btnDeleteVou.ForeColor = System.Drawing.Color.White
+        Me.btnDeleteVou.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.btnDeleteVou.Location = New System.Drawing.Point(573, 562)
+        Me.btnDeleteVou.Name = "btnDeleteVou"
+        Me.btnDeleteVou.Size = New System.Drawing.Size(139, 39)
+        Me.btnDeleteVou.TabIndex = 3542
+        Me.btnDeleteVou.Text = "Delete Voucher"
+        Me.btnDeleteVou.UseVisualStyleBackColor = False
+        Me.btnDeleteVou.Visible = False
+        '
+        'Button2
+        '
+        Me.Button2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.save_btn
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button2.Location = New System.Drawing.Point(994, 561)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(98, 39)
+        Me.Button2.TabIndex = 3541
+        Me.Button2.TabStop = False
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox2.BackColor = System.Drawing.Color.White
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_menu
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(1057, 68)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(24, 18)
+        Me.PictureBox2.TabIndex = 3528
+        Me.PictureBox2.TabStop = False
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(527, 62)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3526
+        Me.PictureBox1.TabStop = False
         '
         'UC_PVr
         '

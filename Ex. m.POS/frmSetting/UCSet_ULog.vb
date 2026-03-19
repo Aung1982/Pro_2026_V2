@@ -83,7 +83,7 @@ Public Class UCSet_ULog
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button15.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         LoadLog()
         'Select Case Color.FromArgb(255, 102, 0)
         '    Case btnLog.BackColor
@@ -214,7 +214,7 @@ Public Class UCSet_ULog
 
         CboAction.Visible = True
         pnlDate.Visible = True
-        Button15.Visible = True
+        PictureBox4.Visible = True
 
         lblTotal.Visible = False
         txtTotal.Visible = False
@@ -233,7 +233,7 @@ Public Class UCSet_ULog
 
         CboAction.Visible = False
         pnlDate.Visible = False
-        Button15.Visible = False
+        PictureBox4.Visible = False
 
         lblTotal.Visible = True
         txtTotal.Visible = True

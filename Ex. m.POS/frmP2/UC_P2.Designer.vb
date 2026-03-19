@@ -79,6 +79,7 @@ Partial Class UC_P2
         Me.lblCurSign = New System.Windows.Forms.Label()
         Me.chkFoc = New System.Windows.Forms.CheckBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.pnlStockHints = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn13 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -97,9 +98,9 @@ Partial Class UC_P2
         Me.chkNoTax = New System.Windows.Forms.CheckBox()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.chkNoQty = New System.Windows.Forms.CheckBox()
-        Me.Button1 = New System.Windows.Forms.Button()
         Me.chkConsig = New System.Windows.Forms.CheckBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.lblPU1 = New System.Windows.Forms.Label()
         Me.txt1Unit = New System.Windows.Forms.TextBox()
         Me.cbo1Unit = New System.Windows.Forms.ComboBox()
@@ -115,7 +116,6 @@ Partial Class UC_P2
         Me.txt2Unit = New System.Windows.Forms.TextBox()
         Me.lblPU2 = New System.Windows.Forms.Label()
         Me.cboPUnit = New System.Windows.Forms.ComboBox()
-        Me.Button3 = New System.Windows.Forms.Button()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
@@ -129,15 +129,10 @@ Partial Class UC_P2
         Me.pnlPPrice = New System.Windows.Forms.Panel()
         Me.pnlQty = New System.Windows.Forms.Panel()
         Me.btnQtyDetails = New System.Windows.Forms.Button()
-        Me.BtnNew = New System.Windows.Forms.Button()
         Me.pnlMain = New System.Windows.Forms.Panel()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.DGVSell = New System.Windows.Forms.DataGridView()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Panel6 = New System.Windows.Forms.Panel()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -147,19 +142,27 @@ Partial Class UC_P2
         Me.Column13 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Panel5 = New System.Windows.Forms.Panel()
+        Me.Panel6 = New System.Windows.Forms.Panel()
+        Me.Panel7 = New System.Windows.Forms.Panel()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.btnIn = New System.Windows.Forms.PictureBox()
         Me.Panel3.SuspendLayout()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvHeader, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlStockHints.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvPrice, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlExpDate.SuspendLayout()
         Me.pnlPPrice.SuspendLayout()
         Me.pnlQty.SuspendLayout()
         Me.pnlMain.SuspendLayout()
         CType(Me.DGVSell, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel3
@@ -573,6 +576,7 @@ Partial Class UC_P2
         '
         Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Panel1.Controls.Add(Me.PictureBox1)
         Me.Panel1.Controls.Add(Me.pnlStockHints)
         Me.Panel1.Controls.Add(Me.chkSaleCury)
         Me.Panel1.Controls.Add(Me.txtReorder)
@@ -584,7 +588,6 @@ Partial Class UC_P2
         Me.Panel1.Controls.Add(Me.chkNoTax)
         Me.Panel1.Controls.Add(Me.Label9)
         Me.Panel1.Controls.Add(Me.chkNoQty)
-        Me.Panel1.Controls.Add(Me.Button1)
         Me.Panel1.Controls.Add(Me.chkConsig)
         Me.Panel1.Controls.Add(Me.Panel2)
         Me.Panel1.Controls.Add(Me.Label6)
@@ -599,6 +602,18 @@ Partial Class UC_P2
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(432, 592)
         Me.Panel1.TabIndex = 3493
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(388, 4)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3564
+        Me.PictureBox1.TabStop = False
         '
         'pnlStockHints
         '
@@ -838,7 +853,7 @@ Partial Class UC_P2
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(314, 5)
+        Me.Label9.Location = New System.Drawing.Point(314, 6)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(71, 26)
         Me.Label9.TabIndex = 3554
@@ -857,20 +872,6 @@ Partial Class UC_P2
         Me.chkNoQty.Text = "လက်ကျန်မလို"
         Me.chkNoQty.UseVisualStyleBackColor = True
         '
-        'Button1
-        '
-        Me.Button1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(389, 3)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(30, 30)
-        Me.Button1.TabIndex = 20
-        Me.Button1.UseVisualStyleBackColor = True
-        '
         'chkConsig
         '
         Me.chkConsig.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -888,6 +889,7 @@ Partial Class UC_P2
         '
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.Panel2.Controls.Add(Me.PictureBox2)
         Me.Panel2.Controls.Add(Me.lblPU1)
         Me.Panel2.Controls.Add(Me.txt1Unit)
         Me.Panel2.Controls.Add(Me.cbo1Unit)
@@ -903,13 +905,23 @@ Partial Class UC_P2
         Me.Panel2.Controls.Add(Me.txt2Unit)
         Me.Panel2.Controls.Add(Me.lblPU2)
         Me.Panel2.Controls.Add(Me.cboPUnit)
-        Me.Panel2.Controls.Add(Me.Button3)
         Me.Panel2.Controls.Add(Me.Label8)
         Me.Panel2.Controls.Add(Me.Label7)
         Me.Panel2.Location = New System.Drawing.Point(26, 187)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(380, 192)
         Me.Panel2.TabIndex = 7
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(323, 18)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox2.TabIndex = 3565
+        Me.PictureBox2.TabStop = False
         '
         'lblPU1
         '
@@ -1093,20 +1105,6 @@ Partial Class UC_P2
         Me.cboPUnit.Size = New System.Drawing.Size(221, 34)
         Me.cboPUnit.TabIndex = 8
         '
-        'Button3
-        '
-        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(225, Byte), Integer), CType(CType(225, Byte), Integer), CType(CType(225, Byte), Integer))
-        Me.Button3.Location = New System.Drawing.Point(326, 18)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(30, 30)
-        Me.Button3.TabIndex = 9
-        Me.Button3.TabStop = False
-        Me.Button3.UseVisualStyleBackColor = True
-        '
         'Label8
         '
         Me.Label8.AutoSize = True
@@ -1261,22 +1259,6 @@ Partial Class UC_P2
         Me.btnQtyDetails.Text = "."
         Me.btnQtyDetails.UseVisualStyleBackColor = False
         '
-        'BtnNew
-        '
-        Me.BtnNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnNew.BackColor = System.Drawing.Color.White
-        Me.BtnNew.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_customer
-        Me.BtnNew.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.BtnNew.FlatAppearance.BorderColor = System.Drawing.Color.White
-        Me.BtnNew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.BtnNew.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.BtnNew.ForeColor = System.Drawing.Color.Black
-        Me.BtnNew.Location = New System.Drawing.Point(650, 62)
-        Me.BtnNew.Name = "BtnNew"
-        Me.BtnNew.Size = New System.Drawing.Size(30, 30)
-        Me.BtnNew.TabIndex = 3489
-        Me.BtnNew.UseVisualStyleBackColor = False
-        '
         'pnlMain
         '
         Me.pnlMain.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
@@ -1371,46 +1353,6 @@ Partial Class UC_P2
         Me.DGVSell.Size = New System.Drawing.Size(679, 483)
         Me.DGVSell.TabIndex = 3249
         '
-        'Panel5
-        '
-        Me.Panel5.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel5.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
-        Me.Panel5.Location = New System.Drawing.Point(677, 655)
-        Me.Panel5.Name = "Panel5"
-        Me.Panel5.Size = New System.Drawing.Size(438, 10)
-        Me.Panel5.TabIndex = 3557
-        '
-        'Panel6
-        '
-        Me.Panel6.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel6.BackColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Panel6.Location = New System.Drawing.Point(678, 654)
-        Me.Panel6.Name = "Panel6"
-        Me.Panel6.Size = New System.Drawing.Size(438, 1)
-        Me.Panel6.TabIndex = 3558
-        '
-        'Panel7
-        '
-        Me.Panel7.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel7.BackColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Panel7.Location = New System.Drawing.Point(678, 99)
-        Me.Panel7.Name = "Panel7"
-        Me.Panel7.Size = New System.Drawing.Size(1, 556)
-        Me.Panel7.TabIndex = 3559
-        '
-        'Button4
-        '
-        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button4.AutoSize = True
-        Me.Button4.Location = New System.Drawing.Point(877, 10)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(89, 33)
-        Me.Button4.TabIndex = 3562
-        Me.Button4.Text = "Register"
-        Me.Button4.UseVisualStyleBackColor = True
-        Me.Button4.Visible = False
-        '
         'ID
         '
         Me.ID.HeaderText = "စဉ်"
@@ -1477,11 +1419,64 @@ Partial Class UC_P2
         Me.Column1.MinimumWidth = 6
         Me.Column1.Name = "Column1"
         '
+        'Panel5
+        '
+        Me.Panel5.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Panel5.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.Panel5.Location = New System.Drawing.Point(677, 655)
+        Me.Panel5.Name = "Panel5"
+        Me.Panel5.Size = New System.Drawing.Size(438, 10)
+        Me.Panel5.TabIndex = 3557
+        '
+        'Panel6
+        '
+        Me.Panel6.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Panel6.BackColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Panel6.Location = New System.Drawing.Point(678, 654)
+        Me.Panel6.Name = "Panel6"
+        Me.Panel6.Size = New System.Drawing.Size(438, 1)
+        Me.Panel6.TabIndex = 3558
+        '
+        'Panel7
+        '
+        Me.Panel7.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Panel7.BackColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Panel7.Location = New System.Drawing.Point(678, 99)
+        Me.Panel7.Name = "Panel7"
+        Me.Panel7.Size = New System.Drawing.Size(1, 556)
+        Me.Panel7.TabIndex = 3559
+        '
+        'Button4
+        '
+        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button4.AutoSize = True
+        Me.Button4.Location = New System.Drawing.Point(877, 10)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(89, 33)
+        Me.Button4.TabIndex = 3562
+        Me.Button4.Text = "Register"
+        Me.Button4.UseVisualStyleBackColor = True
+        Me.Button4.Visible = False
+        '
+        'btnIn
+        '
+        Me.btnIn.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnIn.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_customer
+        Me.btnIn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnIn.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnIn.Location = New System.Drawing.Point(650, 64)
+        Me.btnIn.Name = "btnIn"
+        Me.btnIn.Size = New System.Drawing.Size(30, 30)
+        Me.btnIn.TabIndex = 3563
+        Me.btnIn.TabStop = False
+        '
         'UC_P2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.btnIn)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Panel7)
@@ -1492,7 +1487,6 @@ Partial Class UC_P2
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.lblCurSign)
         Me.Controls.Add(Me.lblCustomerName)
-        Me.Controls.Add(Me.BtnNew)
         Me.Controls.Add(Me.lblQty)
         Me.Controls.Add(Me.btnShowPrice)
         Me.Controls.Add(Me.DgvHeader)
@@ -1509,11 +1503,13 @@ Partial Class UC_P2
         CType(Me.DgvHeader, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlStockHints.ResumeLayout(False)
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvPrice, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlExpDate.ResumeLayout(False)
         Me.pnlExpDate.PerformLayout()
         Me.pnlPPrice.ResumeLayout(False)
@@ -1523,6 +1519,7 @@ Partial Class UC_P2
         Me.pnlMain.ResumeLayout(False)
         Me.pnlMain.PerformLayout()
         CType(Me.DGVSell, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1549,7 +1546,6 @@ Partial Class UC_P2
     Friend WithEvents btnImei As Button
     Friend WithEvents lblQty As Label
     Friend WithEvents lblCustomerName As Label
-    Friend WithEvents BtnNew As Button
     Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
@@ -1568,7 +1564,6 @@ Partial Class UC_P2
     Friend WithEvents Label3 As Label
     Friend WithEvents Label8 As Label
     Friend WithEvents Label7 As Label
-    Friend WithEvents Button3 As Button
     Friend WithEvents cboPUnit As ComboBox
     Friend WithEvents cboSUnit As ComboBox
     Friend WithEvents cbo4Unit As ComboBox
@@ -1595,7 +1590,6 @@ Partial Class UC_P2
     Friend WithEvents pnlPPrice As Panel
     Friend WithEvents pnlQty As Panel
     Friend WithEvents pnlMain As Panel
-    Friend WithEvents Button1 As Button
     Friend WithEvents Label9 As Label
     Friend WithEvents Panel4 As Panel
     Friend WithEvents DGVSell As DataGridView
@@ -1632,4 +1626,7 @@ Partial Class UC_P2
     Friend WithEvents Column13 As DataGridViewButtonColumn
     Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents btnIn As PictureBox
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents PictureBox2 As PictureBox
 End Class

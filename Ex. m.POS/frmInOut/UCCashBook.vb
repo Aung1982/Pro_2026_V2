@@ -1051,9 +1051,7 @@ Public Class UCCashBook
         End Try
     End Sub
 
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
 
-    End Sub
     'ဒီကနေပြန်စရန်
     'ဘောင်ချာလိုက်ပြင်ရန်
 

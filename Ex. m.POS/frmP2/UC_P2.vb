@@ -19,7 +19,7 @@ Public Class UC_P2
     Public Shared CustID As Integer
     Public Shared ConsigID As Integer
 
-    Public Shared Btn_New As Button
+    Public Shared Btn_New As PictureBox
     Public Shared txt_Barcode As TextBox
     Public PurchasedIMEI As String
     Public Shared AddCtrlStd As Boolean
@@ -418,7 +418,7 @@ Public Class UC_P2
         lbl_CurySign = Me.lblCurSign
         lbl_CustomerName = Me.lblCustomerName
         lbl_Qty = Me.lblQty
-        Btn_New = Me.BtnNew
+        Btn_New = Me.btnIn
         txt_Barcode = Me.txtBCode
         If Dgv Is Nothing Then Exit Sub
 
@@ -1802,13 +1802,13 @@ Public Class UC_P2
                     lbl_CustomerName.Text = ""
                     If is_Consigment Then UC_POut2.Chk_Consig.Checked = False
                     If Std_Currency <> "" Then UC_POut2.Chk_PurByCury.Checked = False
-
                 End If
                 Btn_New.BackgroundImage = My.Resources.sale_customer
-                MsgBox(responseDictnew("message").ToString())
+                FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                'MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
+            'Me.Cursor = Cursors.Arrow
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
@@ -2018,7 +2018,7 @@ Public Class UC_P2
         Return ""
         ' MsgBox("Barcode အား Register ထည့်သွင်းထားခြင်းမရှိပါ သို့မဟုတ် Refesh ကိုနိပ်ပါ!")
     End Function
-    Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles BtnNew.Click
+    Private Sub BtnNew_Click(sender As Object, e As EventArgs) Handles btnIn.Click
         OpenSupplier()
         'If FrmPurchaseOption.chkOpening.Checked = True Then
         '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
@@ -2183,7 +2183,7 @@ Public Class UC_P2
         cboSUnit.DataSource = ds.Tables("A")
         cboSUnit.DisplayMember = "sUName"
     End Sub
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         FrmAddPUnit.ShowDialog()
         LoadUnit()
     End Sub
@@ -2469,7 +2469,7 @@ Public Class UC_P2
 
 
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles PictureBox1.Click
         DoSU()
     End Sub
     Private Sub DoSU()

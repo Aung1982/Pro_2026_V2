@@ -101,7 +101,7 @@ Public Class UCPosRpt
         lblSaleQtyPcs.Visible = False
         cboSaleType.SelectedIndex = 0
 
-        BtnDel.Visible = False
+        PictureBox2.Visible = False
         lblDelItem.Visible = False
         'If is_SaleRptInGp Then
         lblSaleGpName.Visible = is_SaleRptInGp
@@ -392,7 +392,7 @@ Public Class UCPosRpt
                 dgv.Columns.Add("colVou", "ဘောင်ချာ")
                 dgv.Columns.Add("ColQty", "အရေအတွက်")
                 dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
-                dgv.Columns.Add("colSup", "Supplier အမည်")
+                dgv.Columns.Add("colCust", "Supplier အမည်")
 
                 With dgv.Columns
                     .Item("colNo").FillWeight = 6
@@ -400,7 +400,7 @@ Public Class UCPosRpt
                     .Item("colVou").FillWeight = 20
                     .Item("ColQty").FillWeight = 20
                     .Item("colTotal").FillWeight = 20
-                    .Item("colSup").FillWeight = 22
+                    .Item("colCust").FillWeight = 22
                 End With
                 dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 dgv.Columns("colNo").Width = 50
@@ -2041,8 +2041,8 @@ Public Class UCPosRpt
         cboSaleDate.Enabled = False
     End Sub
 
-    Private Sub BtnDel_Click(sender As Object, e As EventArgs) Handles BtnDel.Click
-        BtnDel.Visible = False
+    Private Sub BtnDel_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        PictureBox2.Visible = False
         lblDelItem.Visible = False
         Dele_Dmg_Usage()
     End Sub
@@ -2050,7 +2050,7 @@ Public Class UCPosRpt
         Try
             Dim std As Double = ChangeNumber(Dgv_Stock.CurrentRow.Cells(10).Value.ToString)
             If std = 1 Or std = 2 Then
-                BtnDel.Visible = True
+                PictureBox2.Visible = True
                 lblDelItem.Visible = True
             End If
         Catch ex As Exception

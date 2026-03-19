@@ -10,6 +10,11 @@ Public Class UC_POut2
     Public Shared lbl_Purchase As Label
     Public Shared Chk_Consig As CheckBox
     Public Shared Chk_PurByCury As CheckBox
+    Public Shared lbl_Discount, lbl_F11 As Label
+
+    Public Shared pnl_Draft As Panel
+    Public Shared lbl_Draft As Label
+
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -23,6 +28,9 @@ Public Class UC_POut2
 
         pnl_Purchase = Me.pnlPurchase
         lbl_Purchase = Me.lblPurchase
+        pnl_Draft = Me.pnlDraft
+        lbl_Draft = Me.lblDraft
+
     End Sub
     Public Sub InClr()
         pnlPurchase.BackColor = Color.White
@@ -36,7 +44,8 @@ Public Class UC_POut2
     Public Sub IniLoad()
         Chk_Consig = Me.ChkConsig
         Chk_PurByCury = Me.ChkPurByCury
-
+        lbl_Discount = Me.lblDiscount
+        lbl_F11 = Me.lblF11
         '++++++++++++++
         If is_Consigment = True And Std_Currency <> "" Then
             Chk_Consig.Visible = True
@@ -53,7 +62,8 @@ Public Class UC_POut2
             Chk_Consig.Visible = False
             Chk_PurByCury.Visible = False
         End If
-
+        lbl_F11.Visible = True
+        lbl_F11.Visible = False
         'If UC_P2.dt_Src.Rows.Count > 0 Then
         '    Chk_Consig.Enabled = False
         '    Chk_PurByCury.Enabled = False
@@ -62,6 +72,7 @@ Public Class UC_POut2
         '    Chk_PurByCury.Enabled = True
         'End If
         '++++++++++++++
+        InClr()
         pnlPurchase.BackColor = Sl_Clr
         lblPurchase.ForeColor = Color.White
         RemoveHandler Chk_PurByCury.CheckedChanged, AddressOf ChkPurByCury_CheckedChanged
@@ -111,6 +122,8 @@ Public Class UC_POut2
         FrmDeshboard.btnOption.Visible = True
         Chk_Consig.Visible = False
         Chk_PurByCury.Visible = False
+        lbl_F11.Visible = False
+        lbl_Discount.Visible = False
         'OthClick(False)
     End Sub
 
@@ -126,8 +139,8 @@ Public Class UC_POut2
         FrmDeshboard.Option_Select = "Purchase"
         FrmDeshboard.btnOption.Visible = True
         IniLoad()
-        Label4.Visible = True
-        Label10.Visible = True
+        lbl_F11.Visible = True
+        lbl_Discount.Visible = True
     End Sub
 
     Public Function ChkData_Purchase() As Boolean
@@ -181,15 +194,15 @@ Public Class UC_POut2
         UCPVr.LoadIni()
         Chk_Consig.Visible = False
         Chk_PurByCury.Visible = False
-        Label4.Visible = False
-        Label10.Visible = False
+        lblF11.Visible = False
+        lblDiscount.Visible = False
     End Sub
 
-    Private Sub Label4_Click(sender As Object, e As EventArgs) Handles Label4.Click
+    Private Sub Label4_Click(sender As Object, e As EventArgs) Handles lblF11.Click
         FrmPurchaseDiscount.ShowDialog()
     End Sub
 
-    Private Sub Label10_Click(sender As Object, e As EventArgs) Handles Label10.Click
+    Private Sub Label10_Click(sender As Object, e As EventArgs) Handles lblDiscount.Click
         FrmPurchaseDiscount.ShowDialog()
     End Sub
 End Class

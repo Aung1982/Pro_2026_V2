@@ -543,7 +543,7 @@ Public Class UCDebitCredit
                         Case "Supplier"
                             '.Columns(3).Visible = True
                             .Columns(4).Visible = True
-                            .Columns(5).Visible = True
+                            '.Columns(5).Visible = True
                             '.Columns(5).Visible = True
                             'Case "Delivery"
                             'Case "Other", "ဝန်ထမ်း", "Bank"

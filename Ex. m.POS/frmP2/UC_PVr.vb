@@ -1195,7 +1195,8 @@ Public Class UC_PVr
                     btnOk.Visible = False
                     btnDeleteVou.Visible = False
                 End If
-                MsgBox(responseDictnew("message").ToString())
+                FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                'MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -1335,7 +1336,8 @@ Public Class UC_PVr
                     btnOk.Visible = False
                     btnDeleteVou.Visible = False
                 End If
-                MsgBox(responseDictnew("message").ToString())
+                FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                'MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
             MsgBox(ex.Message)

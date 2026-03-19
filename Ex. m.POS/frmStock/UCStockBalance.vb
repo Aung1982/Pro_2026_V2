@@ -393,7 +393,7 @@ Public Class UCStockBalance
         cboDate.SelectedIndex = 0
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
 
         If AID_ = "" Or bCode_ = "" Or Store_ = "" Or Catg_ = "" Or StName_ = "" Then
             MsgBox("Select data first")
@@ -403,14 +403,14 @@ Public Class UCStockBalance
             Dim Qty_ As Double = ChangeNumber(Qty_)
             'If isConvertion = 0 Then
             If Qty_ > 0.0001 Or Qty_ < 0 Then
-                    MsgBox("ဖျက်မရပါ၊ လက်ကျန်အရေအတွက်ရှိနေပါသည်။")
-                    Exit Sub
-                End If
-                'Else
-                '    MsgBox("လက်ဆောင်ခြင်းကိုဖျက်မရပါ")
-                '    Exit Sub
-                'End If
-                Dim rtn As String = ""
+                MsgBox("ဖျက်မရပါ၊ လက်ကျန်အရေအတွက်ရှိနေပါသည်။")
+                Exit Sub
+            End If
+            'Else
+            '    MsgBox("လက်ဆောင်ခြင်းကိုဖျက်မရပါ")
+            '    Exit Sub
+            'End If
+            Dim rtn As String = ""
             Dim jsonObject As New JObject()
             jsonObject("Rkey") = RegKey
             jsonObject("bcode") = bCode_
@@ -454,13 +454,13 @@ Public Class UCStockBalance
         CtrlRemove()
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         Me.Cursor = Cursors.WaitCursor
         StockBalance()
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
 
         If AID_ = "" Or bCode_ = "" Or Store_ = "" Or Catg_ = "" Or StName_ = "" Then
             MsgBox("Select data first")
@@ -485,39 +485,39 @@ Public Class UCStockBalance
         'If (DgvEdit = True) Then
         '    DgvEdit = False
         Dim ins_ajd As String = ""
-            Dim exq_c As String = ""
-            'Dim exq_l As String = ""
-            Dim orderList As New List(Of Dictionary(Of String, String))()
-            'For i As Integer = 0 To Dgv_StkAdj.Rows.Count - 1
-            '    With Dgv_StkAdj.Rows(i)
-            'If .Cells(8).Value.ToString <> "" Then
-            Dim map As New Dictionary(Of String, String)()
-            map("oQty") = ChangeNumber(Qty_)
-            map("eQty") = eQty
-            map("b_") = bCode_ 'Barcode
-            map("st_") = StName_ 'StockName
-            map("ctg_") = Catg_ 'Catg
-            map("u_") = Unit_ 'Unit
-            map("s_") = Store_ 'Store
-            map("AID") = AID_ 'Store
-            orderList.Add(map)
+        Dim exq_c As String = ""
+        'Dim exq_l As String = ""
+        Dim orderList As New List(Of Dictionary(Of String, String))()
+        'For i As Integer = 0 To Dgv_StkAdj.Rows.Count - 1
+        '    With Dgv_StkAdj.Rows(i)
+        'If .Cells(8).Value.ToString <> "" Then
+        Dim map As New Dictionary(Of String, String)()
+        map("oQty") = ChangeNumber(Qty_)
+        map("eQty") = eQty
+        map("b_") = bCode_ 'Barcode
+        map("st_") = StName_ 'StockName
+        map("ctg_") = Catg_ 'Catg
+        map("u_") = Unit_ 'Unit
+        map("s_") = Store_ 'Store
+        map("AID") = AID_ 'Store
+        orderList.Add(map)
         'End If
         '    End With
         'Next
 
         Dim imei As Integer = 0
-            If is_ImeiUsed Then imei = 1
-            Dim exp As Integer = 0
-            If is_ExpiredUsed Then exp = 1
-            Dim jsonObjectnew As New JObject()
-            jsonObjectnew("rkey") = RegKey
-            jsonObjectnew("RegAcNo") = RegAcNo
-            jsonObjectnew("is_ExpireUsed") = exp
-            jsonObjectnew("isIMEIUsed") = imei
-            jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
-            jsonObjectnew("address") = JArray.FromObject(orderList)
-            Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DoStkAdj", jsonToSendnew)
+        If is_ImeiUsed Then imei = 1
+        Dim exp As Integer = 0
+        If is_ExpiredUsed Then exp = 1
+        Dim jsonObjectnew As New JObject()
+        jsonObjectnew("rkey") = RegKey
+        jsonObjectnew("RegAcNo") = RegAcNo
+        jsonObjectnew("is_ExpireUsed") = exp
+        jsonObjectnew("isIMEIUsed") = imei
+        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+        jsonObjectnew("address") = JArray.FromObject(orderList)
+        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DoStkAdj", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 'exq_l = responseDictnew("exq_l").ToString
@@ -532,7 +532,17 @@ Public Class UCStockBalance
             'Else
             '    MsgBox("ပြင်ဆင်မည့် အရေအတွက် သတ်မှတ်ထားခြင်းမရှိပါ။")
         End If
-
+    End Sub
+    Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
+        If cboDate.Text = "Custom" Then
+            txtSDate.Visible = True
+            txtEDate.Visible = True
+            cboDate.Visible = False
+        Else
+            txtSDate.Visible = False
+            txtEDate.Visible = False
+            cboDate.Visible = True
+        End If
     End Sub
 End Class
 

@@ -48,13 +48,14 @@ Partial Class UCGenrealLedger
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Button15 = New System.Windows.Forms.Button()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.lblDetailsTotal = New System.Windows.Forms.Label()
+        Me.btnFind = New System.Windows.Forms.PictureBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
+        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DgvRow
@@ -282,20 +283,6 @@ Partial Class UCGenrealLedger
         Me.Panel2.Size = New System.Drawing.Size(1115, 567)
         Me.Panel2.TabIndex = 3541
         '
-        'Button15
-        '
-        Me.Button15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.Button15.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.Button15.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button15.ForeColor = System.Drawing.Color.White
-        Me.Button15.Location = New System.Drawing.Point(367, 58)
-        Me.Button15.Name = "Button15"
-        Me.Button15.Size = New System.Drawing.Size(30, 30)
-        Me.Button15.TabIndex = 3542
-        Me.Button15.UseVisualStyleBackColor = False
-        '
         'Label2
         '
         Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -320,14 +307,26 @@ Partial Class UCGenrealLedger
         Me.lblDetailsTotal.TabIndex = 3546
         Me.lblDetailsTotal.Text = "300,000"
         '
+        'btnFind
+        '
+        Me.btnFind.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.btnFind.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.btnFind.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnFind.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnFind.Location = New System.Drawing.Point(367, 59)
+        Me.btnFind.Name = "btnFind"
+        Me.btnFind.Size = New System.Drawing.Size(30, 30)
+        Me.btnFind.TabIndex = 3556
+        Me.btnFind.TabStop = False
+        '
         'UCGenrealLedger
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.btnFind)
         Me.Controls.Add(Me.lblDetailsTotal)
         Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.Button15)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.cboStore)
@@ -339,6 +338,7 @@ Partial Class UCGenrealLedger
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel2.ResumeLayout(False)
+        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -360,8 +360,8 @@ Partial Class UCGenrealLedger
     Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
-    Friend WithEvents Button15 As Button
     Friend WithEvents Button1 As Button
     Friend WithEvents Label2 As Label
     Friend WithEvents lblDetailsTotal As Label
+    Friend WithEvents btnFind As PictureBox
 End Class
