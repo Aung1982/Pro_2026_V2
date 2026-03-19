@@ -6,23 +6,28 @@ Public Class FrmSetServices
     Dim Cls As UCSale = New UCSale
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
+            .RowTemplate.Height = 38
+
+            .RowHeadersVisible = False
+            .AllowUserToAddRows = False
+            .SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         End With
     End Sub
     Private Sub cboService_DropDownClosed(sender As Object, e As EventArgs) Handles cboService.DropDownClosed

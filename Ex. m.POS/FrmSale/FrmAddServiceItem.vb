@@ -140,20 +140,23 @@ Public Class FrmAddServiceItem
     Private Sub txtRemark_KeyDown(sender As Object, e As KeyEventArgs) Handles txtRemark.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
-                txtItem.Text = UnUsedRemove(txtItem.Text)
-                txtQty.Text = UnUsedRemove(txtQty.Text)
-                txtRemark.Text = UnUsedRemove(txtRemark.Text)
-                If txtItem.Text = "" And txtQty.Text = "" Then
-                    MsgBox("အမည် နှင့်  အရေအတွက်ထည့်ပါ ထည့်ပါ။")
-                    Exit Sub
-                Else
-                    Load_DGV()
-                    txtItem.Text = ""
-                    txtQty.Text = ""
-                    txtRemark.Text = ""
-                    txtItem.Focus()
-                End If
+                Add_to_Sale()
         End Select
+    End Sub
+    Private Sub Add_to_Sale()
+        txtItem.Text = UnUsedRemove(txtItem.Text)
+        txtQty.Text = UnUsedRemove(txtQty.Text)
+        txtRemark.Text = UnUsedRemove(txtRemark.Text)
+        If txtItem.Text = "" And txtQty.Text = "" Then
+            MsgBox("အမည် နှင့်  အရေအတွက်ထည့်ပါ ထည့်ပါ။")
+            Exit Sub
+        Else
+            Load_DGV()
+            txtItem.Text = ""
+            txtQty.Text = ""
+            txtRemark.Text = ""
+            txtItem.Focus()
+        End If
     End Sub
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim rw As Integer = SaleDgv.Rows.Count
@@ -168,9 +171,6 @@ Public Class FrmAddServiceItem
         SaveDraft()
     End Sub
     Public Sub SaveDraft()
-
-        'off_m = off_m + "INSERT INTO TblSSaveDraft (VrNo,StockName,Store,CID,rKey) values (N'";
-        '            off_m = off_m + VID + "',N'§Special',N'" + LoginStore + "','" + CID + "','" + rkey + "');";
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonObject As New JObject()
         For j As Integer = 0 To SaleDgv.Rows.Count - 1
@@ -239,6 +239,11 @@ Public Class FrmAddServiceItem
         End Try
 
     End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        Add_to_Sale()
+    End Sub
+
     Private Sub Print()
         If chkPrint.Checked = True Then
             AddToVrDGV()

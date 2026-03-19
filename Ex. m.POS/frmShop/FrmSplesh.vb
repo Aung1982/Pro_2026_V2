@@ -258,8 +258,9 @@ Public Class FrmSplesh
         End Try
     End Sub
 
-
     Private Sub FrmSplesh_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        'Dim g As Double = SaleQtyToPurchaseQty("card¢lone¢¢", "12¢8¢0¢0", 2, "lone")
+        '0.0208333333333334
         Try
             isOfflineUser = False
             System.Threading.Thread.CurrentThread.CurrentCulture = New System.Globalization.CultureInfo("")

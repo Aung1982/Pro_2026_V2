@@ -341,6 +341,7 @@ Partial Class FrmAddServiceItem
         Me.Button1.BackColor = System.Drawing.Color.White
         Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_add_data
         Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.White
@@ -380,6 +381,7 @@ Partial Class FrmAddServiceItem
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmAddServiceItem"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ဆားဗစ်ပစ္စည်းလက်ခံ"

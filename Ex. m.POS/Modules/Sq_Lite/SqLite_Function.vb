@@ -193,6 +193,31 @@ Module SqLite_Function
             Return 0
         End Try
     End Function
+    Public Function GetString_to_ID_off3Val(ByVal v1 As String) As Array
+        Dim rtn() As Integer
+        ReDim rtn(3)
+        Try
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                rtn(0) = ChangeNumber(ds.Tables("E").Rows(0).Item(0).ToString)
+                rtn(1) = ChangeNumber(ds.Tables("E").Rows(0).Item(1).ToString)
+                rtn(2) = ChangeNumber(ds.Tables("E").Rows(0).Item(2).ToString)
+            Else
+                rtn(0) = 0
+                rtn(1) = 0
+                rtn(2) = 0
+            End If
+            Return rtn
+        Catch ex As Exception
+            rtn(0) = 0
+            rtn(1) = 0
+            rtn(2) = 0
+        End Try
+        Return rtn
+    End Function
     Public Function GetString_to_ID_off2Val(ByVal v1 As String) As Array
         Dim rtn() As Integer
         ReDim rtn(2)

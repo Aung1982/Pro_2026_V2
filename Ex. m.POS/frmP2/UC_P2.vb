@@ -7,8 +7,6 @@ Public Class UC_P2
     Public Shared U As UC_P2
     Private GridPrinter As DataGridPrinter
     Public Shared dt_Src As DataTable = New DataTable()
-
-
     Public Shared SelectedCurrency As String
     Public Shared Dgv As DataGridView
     Public Shared lbl_Total, lbl_CustomerName, lbl_Qty, lbl_CurySign As Label
@@ -761,6 +759,10 @@ Public Class UC_P2
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
+        If UC_POut2.Chk_PurByCury.Checked Then
+            MsgBox("Currency ဖြင့် အဝယ်ပစ္စည်းများကို အကြွေးဖြင့်စာရင်းသွင်းမရပါ။")
+            Exit Sub
+        End If
 
         If Intr_Condi = True Then
             If CustID <> 0 Then
@@ -833,8 +835,7 @@ Public Class UC_P2
         If Std_Currency = "" Then
             Return ""
         End If
-        Dim ChkAID As Integer = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/Chk_MMKCur/" & DbName & "/" & txtBCode.Text & "/" & LoginStore & "/" & RegKey)
-
+        Dim ChkAID As Integer = 0
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("txtBCode") = txtBCode.Text
@@ -937,8 +938,8 @@ Public Class UC_P2
             map("BrdnName") = row("BrdnName").ToString()
             map("isIMEI") = row("isIMEI").ToString()
             orderListnew.Add(map)
-
         Next
+
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
         jsonObjectnew("SID_") = SID_.ToString
@@ -1247,12 +1248,11 @@ Public Class UC_P2
                 'End If
                 toCash()
             Case Keys.F3
-                Try
-
-                Catch ex As Exception
-                End Try
-                Panel3.Visible = False
-
+                With frmFindStockNew
+                    .StName = LoginStore
+                    .ShowDialog()
+                    txt_Barcode.Text = .SelectBCode
+                End With
                 Panel3.Hide()
             Case Keys.Down
                 If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
@@ -1269,11 +1269,6 @@ Public Class UC_P2
                     Exit Sub
                 End If
                 CashByBank(True)
-                'If UC_POut2.SetBank = True And St_BankCash = 1 Then
-                '    UC_POut2.U.chkBankSale.Checked = False
-                'Else
-                '    UC_POut2.U.chkBankSale.Checked = True
-                'End If
         End Select
     End Sub
     Private Sub NoItmBCode_BEnter()
@@ -1378,17 +1373,32 @@ Public Class UC_P2
                     isImei_ = .Item("isIMEI")
                     _SubCatg = .Item("SubCatg").ToString
                     _BrdName = .Item("BrdnName").ToString
-
-                    txtQty.Enabled = True
-                    If txtBCode.Text <> "" Then
-                        txtQty.Focus()
+                    'asdasd
+                    If .Item("isNoStock") = 1 Then
+                        txtQty.Text = "0"
+                        If txtPPrice.Enabled = True Then
+                            txtPPrice.SelectAll()
+                            txtPPrice.Focus()
+                        ElseIf txtExpDay.Visible = True Then
+                            txtExpDay.Focus()
+                        ElseIf txtDiscountDgv.Enabled = True Then
+                            txtDiscountDgv.SelectAll()
+                            txtDiscountDgv.Focus()
+                        Else
+                            AddingtoPList()
+                        End If
+                    Else
+                        txtQty.Enabled = True
+                        If txtBCode.Text <> "" Then
+                            txtQty.Focus()
+                        End If
                     End If
                 End With
             Else
                 txtClrs()
                 MsgBox("ကုန်ပစ္စည်းစာရင်းသွင်းထားခြင်းမရှိပါ။")
                 txtBCode.Text = ""
-                FrmStockRegister.ShowDialog()
+                'FrmStockRegister.ShowDialog()
                 'txtBCode.Focus()
             End If
         Else
@@ -1519,10 +1529,10 @@ Public Class UC_P2
             .txtTotal.Text = PayAmt
             .txtBankAmt.Text = PayAmt
             .ShowDialog()
-            If .SaleDone = False Then
+            If .BankName = "" Then
                 Exit Sub
             End If
-            CashTp_ = .cboBankName.Text
+            CashTp_ = .BankName
             CAmt_ = ChangeNumber(.txtCash.Text)
             BAmt_ = ChangeNumber(.txtBankAmt.Text)
             Pt_ = .chkPrint.CheckState

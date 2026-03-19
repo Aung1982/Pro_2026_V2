@@ -11,6 +11,11 @@ Public Class UCDraft
     Public Shared Dgv_Item As DataGridView
     Public Shared AddCtrlStd As Boolean
     Private d_vrNo As String
+    Dim V_lbl() As String
+    Dim Lbl_Dta() As String
+    Dim Lbl_P() As String
+    Dim Rp_SubTotal As Double = 0
+    Dim Rp_Discount As Double = 0
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -182,36 +187,6 @@ Public Class UCDraft
             FrmAddServiceItem.CAddress = ds.Tables("A").Rows(0).Item("Address").ToString
         End If
     End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub Dgv_Draft_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DGV_AllList.MouseClick
-        Try
-            If Dgv_Draft.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = Dgv_Draft.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = Dgv_Draft.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = Dgv_Draft.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 0)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
             Dgv_Draft.Columns(5).DefaultCellStyle.Format = "N2"
@@ -237,13 +212,7 @@ Public Class UCDraft
 
         cboSearchType.SelectedIndex = 0
         CallDraft("0")
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("အရောင်းစာရင်းသွင်းရန်", Nothing, New EventHandler(AddressOf SetToSale))
-        MenuStrip1.Items.Add("အသေးစိတ် ကြည့်ရန်", Nothing, New EventHandler(AddressOf ViewDetails))
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
+
         Dgv_All.Rows.Clear()
         lblAmount.Text = ""
         Label2.Text = ""
@@ -270,7 +239,7 @@ Public Class UCDraft
         cboSearchType.Items.Add("အော်ဒါကောက် စာရင်းများ")
         cboSearchType.SelectedIndex = 0
 
-        AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
+        'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
         DgvMoney()
     End Sub
     Public Sub CtrlAdd()
@@ -278,33 +247,34 @@ Public Class UCDraft
         Dgv_Draft = Me.DGV_AllList
         Dgv_All = Me.DetailsDgv
         Dgv_Item = Me.DGVStock
-
-        AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
+        If Dgv_Draft Is Nothing Then Exit Sub   ' 🔒 safety
+        'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
+        RemoveHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
         AddHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
     End Sub
-    Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
-        If AddCtrlStd = False Then
-            CtrlAdd()
-        End If
-    End Sub
-    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-        If Me.Visible = False AndAlso AddCtrlStd = True Then
-            CtrlRemove()
-        End If
-    End Sub
-    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        If AddCtrlStd = True Then
-            CtrlRemove()
-        End If
-    End Sub
-    Public Sub CtrlRemove()
-        AddCtrlStd = False
-        RemoveHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
-        RemoveHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
-        Dgv_Draft.Controls.Clear()
-        Dgv_All.Controls.Clear()
-        Dgv_Item.Controls.Clear()
-    End Sub
+    'Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
+    '    If AddCtrlStd = False Then
+    '        CtrlAdd()
+    '    End If
+    'End Sub
+    'Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+    '    If Me.Visible = False AndAlso AddCtrlStd = True Then
+    '        CtrlRemove()
+    '    End If
+    'End Sub
+    'Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+    '    If AddCtrlStd = True Then
+    '        CtrlRemove()
+    '    End If
+    'End Sub
+    'Public Sub CtrlRemove()
+    '    AddCtrlStd = False
+    '    'RemoveHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
+    '    RemoveHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
+    '    Dgv_Draft.Controls.Clear()
+    '    Dgv_All.Controls.Clear()
+    '    Dgv_Item.Controls.Clear()
+    'End Sub
     Private Sub SetToSale()
         If Dgv_Draft.CurrentRow.Cells(1).Value.ToString <> "" Then
             Dim rDix As Integer = Dgv_Draft.CurrentRow.Index
@@ -326,7 +296,7 @@ Public Class UCDraft
     End Sub
 
     Private Sub ViewDetails()
-        MenuStrip1.Hide()
+
         Try
             LoadAllDraft(Dgv_Draft.CurrentRow.Cells(1).Value.ToString)
         Catch ex As Exception
@@ -334,7 +304,6 @@ Public Class UCDraft
         End Try
     End Sub
     Private Sub Dele()
-        'MenuStrip1.Hide()
         If d_vrNo = "" Then
             MsgBox("Select voucher first!")
             Exit Sub
@@ -342,7 +311,6 @@ Public Class UCDraft
         Try
             Dim d2 As Integer = MessageBox.Show("You want to delete Draft?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             If d2 = 6 Then
-                'Dim vno As String = Dgv_Draft.CurrentRow.Cells(1).Value.ToString
                 Dim rtn As String = ""
                 Dim Val As String = Dgv_Draft.CurrentRow.Cells(8).Value.ToString
                 Dim jsonObjectnew As New JObject()
@@ -374,55 +342,7 @@ Public Class UCDraft
         lblName.Text = ""
     End Sub
 
-    Public Sub LoadAllDraft(ByVal nSq As String)
-        Try
-            Label2.Text = "အမည်"
-            Label3.Visible = True
-            Dim jsonObject As New JObject()
-            jsonObject("RegKey") = RegKey
-            jsonObject("VrNo") = nSq
-            Dim jsonToSend As String = jsonObject.ToString()
-            Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/LoadAllDraft_2", jsonToSend)
-            If api.Success Then
-                dt = api.Table
-            Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                Exit Sub
-            End If
-            Dim total As Double = 0
-            Dgv_All.Rows.Clear()
-            If dt.Rows().Count > 0 Then
-                For j = 0 To dt.Rows.Count - 1
-                    'BCode,StockName,Qty,
-                    Dgv_All.Rows.Add()
-                    Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
-                    Dgv_All.Rows(j).Cells(0).Value = j + 1
-                    Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("BCode").ToString
-                    Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
-                    Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("dQty").ToString
-                    Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("dQty").ToString & " x " & dt.Rows(j).Item("DpyPrice").ToString
-                    Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("DpyPrice").ToString
 
-                    Dim DRate As Double = ((dt.Rows(j).Item("DpyPrice") * ChangeNumber(dt.Rows(j).Item("Discount").ToString)) / 100) 'Item("Discount")
-                    Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("sQty")
-                    Dgv_All.Rows(j).Cells(7).Value = CStr(dt.Rows(j).Item("Total") - (DRate * dt.Rows(j).Item("sQty"))) & " ks"
-                    Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("CName").ToString
-                    Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("ExpDate").ToString '
-                    Dgv_All.Rows(j).Height = 40
-                    total += dt.Rows(j).Item("Total")
-                Next
-                Dgv_All.Columns(1).Visible = False
-                Dgv_All.Columns(2).Width = 280
-                lblAmount.Text = Tp(total)
-                lblName.Text = dt.Rows(0).Item("CName").ToString
-
-                Rpt_Print_Label = nSq 'cboSearchType.Text
-                Rpt_Print_Dgv = Dgv_All
-            End If
-        Catch ex As Exception
-        End Try
-    End Sub
 
     Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
         Select Case cboSearchType.Text
@@ -470,7 +390,6 @@ Public Class UCDraft
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
             With Dgv_Item
                 .DataSource = Nothing
                 If dt.Rows().Count > 0 Then
@@ -536,13 +455,153 @@ Public Class UCDraft
             MsgBox("No voucher in DGV!")
             Exit Sub
         End If
-        'Dim rDix As Integer = Dgv_Draft.CurrentRow.Index
-
-
     End Sub
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click, Label1.Click
         SetToSale_By_VrNo()
+    End Sub
+
+
+    Public Sub LoadAllDraft(ByVal nSq As String)
+        Try
+            Label2.Text = "အမည်"
+            Label3.Visible = True
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("VrNo") = nSq
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Sale/LoadAllDraft_2", jsonToSend)
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+            Rp_SubTotal = 0
+            Rp_Discount = 0
+            Dim total As Double = 0
+            Dgv_All.Rows.Clear()
+            If dt.Rows().Count > 0 Then
+                For j = 0 To dt.Rows.Count - 1
+                    'BCode,StockName,Qty,
+                    Dgv_All.Rows.Add()
+                    Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
+                    Dgv_All.Rows(j).Cells(0).Value = j + 1
+                    Dgv_All.Rows(j).Cells(1).Value = dt.Rows(j).Item("BCode").ToString
+                    Dgv_All.Rows(j).Cells(2).Value = dt.Rows(j).Item("StockName").ToString
+                    Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("dQty").ToString
+                    Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("dQty").ToString & " x " & dt.Rows(j).Item("DpyPrice").ToString
+                    Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("DpyPrice").ToString
+
+                    Dim DRate As Double = ((dt.Rows(j).Item("DpyPrice") * ChangeNumber(dt.Rows(j).Item("Discount").ToString)) / 100) 'Item("Discount")
+                    Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("sQty")
+                    Dgv_All.Rows(j).Cells(7).Value = CStr(dt.Rows(j).Item("Total") - (DRate * dt.Rows(j).Item("sQty"))) '& " ks"
+                    Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("CName").ToString
+                    Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("ExpDate").ToString '
+                    Dgv_All.Rows(j).Height = 40
+                    total += dt.Rows(j).Item("Total")
+                    Rp_Discount += DRate * dt.Rows(j).Item("sQty")
+                    Rp_SubTotal += dt.Rows(j).Item("Total")
+                Next
+                Dgv_All.Columns(1).Visible = False
+                Dgv_All.Columns(2).Width = 280
+                lblAmount.Text = Tp(total)
+                lblName.Text = dt.Rows(0).Item("CName").ToString
+
+                Rpt_Print_Label = nSq 'cboSearchType.Text
+                Rpt_Print_Dgv = Dgv_All
+            End If
+        Catch ex As Exception
+        End Try
+    End Sub
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        If d_vrNo = "" Then
+            MsgBox("Select voucher first!")
+            Exit Sub
+        End If
+        If Dgv_All.Rows().Count > 0 Then
+            Prt_Vr_DGV_2.Rows.Clear()
+            'If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            '#############
+            For j = 0 To Dgv_All.Rows.Count - 1
+                Prt_Vr_DGV_2.Rows.Add()
+                Prt_Vr_DGV_2.Rows(j).Cells(0).Value = Dgv_All.Rows(j).Cells(0).Value.ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(1).Value = Dgv_All.Rows(j).Cells(2).Value.ToString ' Dgv_All.Rows(j).Item("Description").ToString & dt.Rows(j).Item("foc").ToString
+                'If dt.Rows(j).Item("Description").ToString = "ယခင်ကျန်ငွေ" Then
+                '    Prt_Vr_DGV_2.Rows(j).Cells(2).Value = ""
+                '    Prt_Vr_DGV_2.Rows(j).Cells(3).Value = ""
+                '    Prt_Vr_DGV_2.Rows(j).Cells(5).Value = ""
+                'Else
+                Prt_Vr_DGV_2.Rows(j).Cells(2).Value = Dgv_All.Rows(j).Cells(4).Value.ToString '  dt.Rows(j).Item("Qty").ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(3).Value = Tp(Dgv_All.Rows(j).Cells(5).Value.ToString) 'Tp2(dt.Rows(j).Item("Price"))
+                Prt_Vr_DGV_2.Rows(j).Cells(4).Value = Tp(Dgv_All.Rows(j).Cells(7).Value.ToString) ' Tp2(dt.Rows(j).Item("Amount"))
+                Prt_Vr_DGV_2.Rows(j).Cells(5).Value = Tp(Dgv_All.Rows(j).Cells(6).Value.ToString) ' Tp2(dt.Rows(j).Item("Discount"))
+                'End If
+                Prt_Vr_DGV_2.Rows(j).Cells(6).Value = "" 'dt.Rows(j).Item("duPriceName").ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(7).Value = "" 'dt.Rows(j).Item("foc").ToString
+            Next
+            'lblAmount.Text = Tp(total)
+
+            ReDim Lbl_P(9)
+            Lbl_P(0) = "Sub Total" ' dt.Rows(0).Item("L_SubTotal").ToString
+            Lbl_P(1) = "Discount" 'dt.Rows(0).Item("L_Discount").ToString
+            Lbl_P(2) = "" ' dt.Rows(0).Item("L_FOC").ToString
+            Lbl_P(3) = "" ' dt.Rows(0).Item("L_Tax").ToString
+            Lbl_P(4) = "Total" ' dt.Rows(0).Item("L_Total").ToString
+            Lbl_P(5) = "" ' dt.Rows(0).Item("L_Cash").ToString
+            Lbl_P(6) = "" ' dt.Rows(0).Item("L_Change").ToString
+            Lbl_P(7) = "" 'dt.Rows(0).Item("L_PrvAmt").ToString
+            Lbl_P(8) = "" 'dt.Rows(0).Item("L_TotalRemain").ToString
+            Lbl_P(9) = ""
+
+                VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+            VouFooterList.Add(Tuple.Create("Sub Total", Tp(Rp_SubTotal), False))
+            VouFooterList.Add(Tuple.Create("Discount", Tp(Rp_Discount), False))
+            VouFooterList.Add(Tuple.Create("Total", Tp(Rp_SubTotal - Rp_Discount), False))
+            'If dt.Rows(0).Item("L_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
+            '    If dt.Rows(0).Item("L_Total").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Total").ToString, dt.Rows(0).Item("D_Total").ToString, True))
+            '    If dt.Rows(0).Item("L_Cash").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Cash").ToString, dt.Rows(0).Item("D_Cash").ToString, False))
+            '    If dt.Rows(0).Item("L_Change").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Change").ToString, dt.Rows(0).Item("D_Change").ToString, False))
+            '    If dt.Rows(0).Item("L_PrvAmt").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_PrvAmt").ToString, dt.Rows(0).Item("D_PrvAmt").ToString, False))
+            '    If dt.Rows(0).Item("L_TotalRemain").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_TotalRemain").ToString, dt.Rows(0).Item("D_TotalRemain").ToString, False))
+            ReDim Lbl_Dta(9)
+            Lbl_Dta(0) = Tp(Rp_SubTotal)
+            Lbl_Dta(1) = Tp(Rp_Discount) ' dt.Rows(0).Item("D_Discount").ToString
+            Lbl_Dta(2) = "" ' dt.Rows(0).Item("D_FOC").ToString '"" PrvAmt
+            Lbl_Dta(3) = "" ' dt.Rows(0).Item("D_Tax").ToString
+            Lbl_Dta(4) = Tp(Rp_SubTotal - Rp_Discount) ' dt.Rows(0).Item("D_Total").ToString
+            Lbl_Dta(5) = "" 'dt.Rows(0).Item("D_Cash").ToString
+            Lbl_Dta(6) = "" 'dt.Rows(0).Item("D_Change").ToString
+            Lbl_Dta(7) = "" 'dt.Rows(0).Item("D_PrvAmt").ToString
+            Lbl_Dta(8) = "" ' dt.Rows(0).Item("D_TotalRemain").ToString
+            Lbl_Dta(9) = ""
+                'L_SubTotal, L_Discount, L_FOC, L_Tax, L_Total, L_Cash, L_Change, L_PrvAmt, L_TotalRemain, D_SubTotal, D_Discount, D_FOC, D_Tax, D_Total, D_Cash, D_Change,
+                '             D_PrvAmt, D_TotalRemain
+                ReDim V_lbl(8)
+
+            V_lbl(0) = lblName.Text ' dt.Rows(0).Item("CName").ToString
+            V_lbl(1) = "" ' dt.Rows(0).Item("CAddress").ToString
+            V_lbl(2) = "" 'dt.Rows(0).Item("CPh").ToString
+            V_lbl(3) = "Pre_Print" ' dt.Rows(0).Item("VrNo").ToString
+            V_lbl(4) = Today.Date.ToString '& " : " &  dt.Rows(0).Item("DTime").ToString
+            V_lbl(5) = RegAcNo ' LoginCashAccount ' dt.Rows(0).Item("Cashier").ToString
+            V_lbl(6) = "" 'Tp(ChangeNumber(txtTotalQty.Text))
+            V_lbl(7) = "0"
+            V_lbl(8) = ""
+            'lblName.Text = dt.Rows(0).Item("CName").ToString
+            'lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0), True)
+            Prt_Vr_DGV_2.Rows.Clear()
+            lblName.Text = ""
+            'lblVrNo.Text = ""
+            lblAmount.Text = "0"
+
+            'Else
+            '    MsgBox("အရောင်း ဘောင်ချာမရှိပါ ( " & v1 & " )  reprint ထုတ်လို့မရပါ။")
+        End If
+        'End If
     End Sub
 End Class
 

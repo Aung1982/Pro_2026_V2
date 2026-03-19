@@ -37,7 +37,7 @@ Public Class FrmAddAccount
                 txtOName.Text = ""
                 AID.Text = ""
                 OldAccount = ""
-                UCCashAccount.U.LoadCashBank("Main Account")
+                UCCashAccount.U.LoadCashBank("Owner Account")
                 Me.Close()
             End If
             MsgBox(responseDictnew("message").ToString)
@@ -88,7 +88,7 @@ Public Class FrmAddAccount
                         txtOName.Text = ""
                         AID.Text = ""
                         OldAccount = ""
-                        UCCashAccount.U.LoadCashBank("Main Account")
+                        UCCashAccount.U.LoadCashBank("Owner Account")
                         Me.Close()
                     End If
                     MsgBox(responseDictnew("message").ToString)

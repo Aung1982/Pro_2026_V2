@@ -11,8 +11,8 @@ Module ConnModules
     'Public conn As New SqlConnection()
     'Public connDeclare As String = ""
     'Public LoginConn As New SqlConnection() 'connDeclare)
-    Public Color1 As Color = Color.FromArgb(204, 204, 204) 'Color.White
-    Public Color2 As Color = Color.FromArgb(204, 204, 204) '(191, 219, 255)
+    Public Color1 As Color = Color.FromArgb(91, 91, 91) 'Color.White
+    Public Color2 As Color = Color.FromArgb(91, 91, 91) '(191, 219, 255)
     Public Function load_msg_count(ByVal sdr As String, ByVal rec As String) As Integer
         Try
             Dim rtn As Integer = 0

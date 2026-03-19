@@ -36,6 +36,7 @@ Public Class UC_POut2
     Public Sub IniLoad()
         Chk_Consig = Me.ChkConsig
         Chk_PurByCury = Me.ChkPurByCury
+
         '++++++++++++++
         If is_Consigment = True And Std_Currency <> "" Then
             Chk_Consig.Visible = True
@@ -108,6 +109,8 @@ Public Class UC_POut2
         UC_Draft.Dgv_Draft.Visible = True
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
+        Chk_Consig.Visible = False
+        Chk_PurByCury.Visible = False
         'OthClick(False)
     End Sub
 
@@ -123,6 +126,8 @@ Public Class UC_POut2
         FrmDeshboard.Option_Select = "Purchase"
         FrmDeshboard.btnOption.Visible = True
         IniLoad()
+        Label4.Visible = True
+        Label10.Visible = True
     End Sub
 
     Public Function ChkData_Purchase() As Boolean
@@ -174,7 +179,17 @@ Public Class UC_POut2
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
         UCPVr.LoadIni()
+        Chk_Consig.Visible = False
+        Chk_PurByCury.Visible = False
+        Label4.Visible = False
+        Label10.Visible = False
     End Sub
 
+    Private Sub Label4_Click(sender As Object, e As EventArgs) Handles Label4.Click
+        FrmPurchaseDiscount.ShowDialog()
+    End Sub
 
+    Private Sub Label10_Click(sender As Object, e As EventArgs) Handles Label10.Click
+        FrmPurchaseDiscount.ShowDialog()
+    End Sub
 End Class

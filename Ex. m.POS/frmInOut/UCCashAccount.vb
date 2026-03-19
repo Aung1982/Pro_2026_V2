@@ -87,7 +87,7 @@ Public Class UCCashAccount
         BtnRcd.BackColor = Color.White
         BtnRcd.ForeColor = Color.FromArgb(91, 91, 91)
         LoadCashAcName()
-        LoadCashBank("Main Account")
+        LoadCashBank("Owner Account")
 
         Dim orgWdt As Integer = Me.Width - 1092
         If is_Opening Then
@@ -170,8 +170,8 @@ Public Class UCCashAccount
     '    MenuStrip1.Hide()
     '    Try
     '        Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
-    '        If c_ = "Main Account" Then
-    '            MsgBox("Main Account ကို ဖျက်မရပါ။")
+    '        If c_ = "Owner Account" Then
+    '            MsgBox("Owner Account ကို ဖျက်မရပါ။")
     '            Exit Sub
     '        End If
     '        Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
@@ -203,8 +203,8 @@ Public Class UCCashAccount
     Private Sub Edit_()
         Try
             Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
-            If c_ = "Main Account" Then
-                MsgBox("Main Account ကို ပြင်မရပါ။")
+            If c_ = "Owner Account" Then
+                MsgBox("Owner Account ကို ပြင်မရပါ။")
                 Exit Sub
             End If
             Dim AID_ As Integer = DGV_CAName.CurrentRow.Cells(3).Value
@@ -471,11 +471,11 @@ Public Class UCCashAccount
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "IDate"
                     .Columns(2).DataPropertyName = "sTime"
-                    .Columns(3).DataPropertyName = "inA"
-                    .Columns(4).DataPropertyName = "outA"
-                    .Columns(5).DataPropertyName = "InAmtC"
-                    .Columns(6).DataPropertyName = "OutAmtC"
-                    .Columns(7).DataPropertyName = "VNo"
+                    .Columns(3).DataPropertyName = "VNo"
+                    .Columns(4).DataPropertyName = "inA"
+                    .Columns(5).DataPropertyName = "outA"
+                    .Columns(6).DataPropertyName = "InAmtC"
+                    .Columns(7).DataPropertyName = "OutAmtC"
                     .Columns(8).DataPropertyName = "Abt"
                     .Columns(9).DataPropertyName = "Remark"
                     Dim R As DataRow = dt.NewRow
@@ -494,6 +494,9 @@ Public Class UCCashAccount
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+
+                    Dgv_CA.Columns(5).Visible = False
+                    Dgv_CA.Columns(6).Visible = False
 
                     Rpt_Print_Label = "Cash Account (ငွေသွင်း/ငွေထုတ် မှတ်တမ်း) " & stDate & " to " & edDate
                     Rpt_Print_Dgv = Dgv_CA

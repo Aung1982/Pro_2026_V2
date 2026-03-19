@@ -87,6 +87,7 @@ Partial Class FrmSetServices
         Me.txtUnit.Name = "txtUnit"
         Me.txtUnit.Size = New System.Drawing.Size(22, 33)
         Me.txtUnit.TabIndex = 61
+        Me.txtUnit.Visible = False
         '
         'Label10
         '

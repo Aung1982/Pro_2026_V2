@@ -603,6 +603,16 @@ Namespace My.Resources
         '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
+        Friend ReadOnly Property imei_in_dgv() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("imei_in_dgv", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized resource of type System.Drawing.Bitmap.
+        '''</summary>
         Friend ReadOnly Property isConnected() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("isConnected", resourceCulture)
@@ -1016,6 +1026,16 @@ Namespace My.Resources
         Friend ReadOnly Property SaleInOption() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("SaleInOption", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized resource of type System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property save_btn() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("save_btn", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property

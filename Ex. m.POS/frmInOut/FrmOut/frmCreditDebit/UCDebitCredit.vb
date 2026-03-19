@@ -81,7 +81,17 @@ Public Class UCDebitCredit
         cboType.Items.Add("ဝန်ထမ်း")
         cboType.Items.Add("Bank")
     End Sub
-
+    Private Sub ForCustomer()
+        cboSearch.Items.Clear()
+        cboSearch.Items.Add("All")
+        cboSearch.Items.Add("အမည်")
+        cboSearch.Items.Add("Due Date")
+    End Sub
+    Private Sub ForNotCustomer()
+        cboSearch.Items.Clear()
+        cboSearch.Items.Add("All")
+        cboSearch.Items.Add("အမည်")
+    End Sub
     Private Sub LoadTextFiles()
         Dim fl As String = Application.StartupPath & "\Division.txt"
         If System.IO.File.Exists(fl) Then
@@ -285,6 +295,17 @@ Public Class UCDebitCredit
             MsgBox("Error : " & ex.Message)
         End Try
     End Sub
+    Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
+        If cboDate.Text = "Custom" Then
+            txtSDate.Visible = True
+            txtEDate.Visible = True
+            cboDate.Visible = False
+        Else
+            txtSDate.Visible = False
+            txtEDate.Visible = False
+            cboDate.Visible = True
+        End If
+    End Sub
     Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click, btnAll.Click
         lblCrdLoss.Visible = False
         btnCrdLoss.Visible = False
@@ -356,8 +377,8 @@ Public Class UCDebitCredit
                     Exit Sub
                 End If
                 Find_CustDeli_ByOne(stDate, edDate)
-                pAID = 0
-                txtFind.Text = ""
+                'pAID = 0
+                'txtFind.Text = ""
             Case "Due Date"
                 If cboType.Text <> "Customer" Then
                     MsgBox("Customer ကိုသာလျင် due date ဖြင့် ရှာနိုင်သည်။")
@@ -372,8 +393,8 @@ Public Class UCDebitCredit
                 DGV_Point.Visible = False
                 Dgv_ByOne.Visible = False
                 FindByDueDate(stDate, edDate)
-                pAID = 0
-                txtFind.Text = ""
+                'pAID = 0
+                'txtFind.Text = ""
             Case "Point History"
                 If cboType.Text <> "Customer" Then
                     MsgBox("Customer ကိုသာလျင် Point ကို ရှာနိုင်သည်။")
@@ -388,8 +409,8 @@ Public Class UCDebitCredit
                 DGV_Point.Visible = True
                 Dgv_ByOne.Visible = False
                 FindByPoint()
-                pAID = 0
-                txtFind.Text = ""
+                'pAID = 0
+                'txtFind.Text = ""
         End Select
     End Sub
     Private Sub Find_CustDeli_ByOne(ByVal d1 As String, ByVal d2 As String)
@@ -426,24 +447,36 @@ Public Class UCDebitCredit
                     .Columns(4).DataPropertyName = "Credit"
                     .Columns(5).DataPropertyName = "Paid"
                     .Columns(6).DataPropertyName = "VNo"
-                    .Columns(7).DataPropertyName = "pAID"
-                    .DataSource = dt
+                    .Columns(7).DataPropertyName = "p_AID"
+
+                    Dim Rw As DataRow = dt.NewRow
+                    Dim r1 As Double = dt.Compute("SUM(Credit)", " VNo <> 'Hide'")
+                    Dim r2 As Double = dt.Compute("SUM(Paid)", " VNo <> 'Hide'")
+                    Rw("Title") = "စုစုပေါင်း"
+                    Rw("Credit") = Math.Round(r1, 2)
+                    Rw("Paid") = Math.Round(r2, 2)
+                    Rw("AID") = dt.Rows.Count
+                    Rw("VNo") = ""
+                    dt.Rows.Add(Rw)
+
+                    Dim dv As New DataView(dt)
+                    dv.RowFilter = "VNo <> 'Hide'"
+                    .DataSource = dv
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
-                    Dim r0 As Double = 0
-                    Dim r3 As Double = 0
+                    Dim r01 As Double = dt.AsEnumerable().
+    Where(Function(r) r("Title").ToString() = "စုစုပေါင်းရရန်ရှိ").
+    Sum(Function(r) If(IsDBNull(r("Paid")), 0, CDbl(r("Paid"))))
+                    'VNo = 'Hide'
+                    Dim r31 As Double = dt.AsEnumerable().
+    Where(Function(r) r("Title").ToString().Contains("စုစုပေါင်းပေးရန်ရှိ")).
+    Sum(Function(r) If(IsDBNull(r("Credit")), 0, CDbl(r("Credit"))))
 
-                    Dim obj1 = dt.Compute("SUM(Credit)", "Title = 'စုစုပေါင်းရရန်ရှိ'")
-                    Dim obj2 = dt.Compute("SUM(Credit)", "Title = 'စုစုပေါင်းပေးရန်ရှိ'")
-
-                    If Not IsDBNull(obj1) Then r0 = CDbl(obj1)
-                    If Not IsDBNull(obj2) Then r3 = CDbl(obj2)
-
-                    lblAmount.Text = Tp(r0 - r3)
+                    lblAmount.Text = Tp(r01 - r31)
                 End If
             End With
-            pnlOutBar.Width = Dgv_ByOne.Width
+            'pnlOutBar.Width = Dgv_ByOne.Width
             Rpt_Print_Label = cboType.Text & " တစ်ဦးချင်း " & txtFind.Text
             Rpt_Print_Dgv = Dgv_ByOne
         Catch Ex As Exception
@@ -500,14 +533,15 @@ Public Class UCDebitCredit
                     .Columns(5).Visible = False
 
                     .Columns(9).Visible = False
+                    .Columns(10).Visible = False
                     Select Case cboType.Text
                         Case "Customer"
-                            .Columns(3).Visible = True
+                            '.Columns(3).Visible = True
                             .Columns(4).Visible = True
                             .Columns(5).Visible = True
                             .Columns(9).Visible = True
                         Case "Supplier"
-                            .Columns(3).Visible = True
+                            '.Columns(3).Visible = True
                             .Columns(4).Visible = True
                             .Columns(5).Visible = True
                             '.Columns(5).Visible = True
@@ -520,7 +554,7 @@ Public Class UCDebitCredit
                     End Select
                 End If
             End With
-            pnlOutBar.Width = DGV_AllProfile.Width
+            'pnlOutBar.Width = DGV_AllProfile.Width
             Rpt_Print_Label = cboType.Text & " အားလုံး"
             Rpt_Print_Dgv = DGV_AllProfile
         Catch ex As Exception
@@ -600,7 +634,7 @@ Public Class UCDebitCredit
 
         lblVrNo.Text = ""
         Try
-            Dim vNo As String = DgvByOne.CurrentRow.Cells(8).Value.ToString
+            Dim vNo As String = DgvByOne.CurrentRow.Cells(6).Value.ToString
             If vNo = "" Then
                 MsgBox("အရောင်းအဝယ် ဘောင်ချာများကိုသာ အသေးစိတ်ကြည့်လို့ရနိုင်သည်။")
                 Exit Sub
@@ -609,7 +643,7 @@ Public Class UCDebitCredit
                 MsgBox(" အသေးစိတ်ကြည့်မရနိုင်ပါ။")
                 Exit Sub
             End If
-            Dim CID As Integer = ChangeNumber(DGV_DueDate.CurrentRow.Cells(6).Value.ToString)
+            Dim CID As Integer = ChangeNumber(DgvByOne.CurrentRow.Cells(7).Value.ToString)
             lblVrNo.Text = vNo
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -699,7 +733,7 @@ Public Class UCDebitCredit
                     Next
                 End If
             End With
-            pnlOutBar.Width = DGV_DueDate.Width
+            'pnlOutBar.Width = DGV_DueDate.Width
             Rpt_Print_Label = "Customer Sale Due Date (" & txtFind.Text & ")"
             Rpt_Print_Dgv = DGV_DueDate
             Me.Cursor = Cursors.Arrow
@@ -791,7 +825,7 @@ Public Class UCDebitCredit
             End With
             Dim r0 As Double = 0
             Dim r3 As Double = 0
-            pnlOutBar.Width = DGV_Point.Width
+            'pnlOutBar.Width = DGV_Point.Width
             'Dim obj1 = dt.Compute("SUM(Credit)", "Title = 'စုစုပေါင်းရရန်ရှိ'")
             'Dim obj2 = dt.Compute("SUM(Credit)", "Title = 'စုစုပေါင်းပေးရန်ရှိ'")
             'If Not IsDBNull(obj1) Then r0 = CDbl(obj1)
@@ -805,7 +839,13 @@ Public Class UCDebitCredit
             MsgBox("Error: " & Ex.Message)
         End Try
     End Sub
-
+    Private Sub cboType_TextChanged(sender As Object, e As EventArgs) Handles cboType.TextChanged
+        If cboType.Text = "Customer" Then
+            ForCustomer()
+        Else
+            ForNotCustomer()
+        End If
+    End Sub
     Private Sub cboSearch_TextChanged(sender As Object, e As EventArgs) Handles cboSearch.TextChanged, cboType.TextChanged
         ChangeUI()
     End Sub
@@ -855,7 +895,6 @@ Public Class UCDebitCredit
                     pnlVr.Visible = False
             End Select
 
-
             DGV_AllProfile.Visible = False
             'DGV_AllProfile.Width = 705 + orgWdt
 
@@ -889,10 +928,10 @@ Public Class UCDebitCredit
             End If
             'Dim aid As String = DGVAllProfile.CurrentRow.Cells(10).Value.ToString
             If pAID > 0 Then
-                Dim Amt_Ya As Double = ChangeNumber(DGVAllProfile.CurrentRow.Cells(10).Value.ToString)
+                Dim Amt_Ya As Double = ChangeNumber(lblAmount.Text) ' Dgv_ByOne.CurrentRow.Cells(5).Value.ToString)
                 If Amt_Ya > 0 Then
                     Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("aid") = pAID
+                    jsonObjectnew("aid") = pAID.ToString
                     'jsonObjectnew("Amt_Ya") = Amt_Ya.ToString
                     jsonObjectnew("MeText") = "အကြွေးဆုံးသတ်မှတ်ခြင်း"
                     jsonObjectnew("RegAcNo") = RegAcNo
@@ -903,7 +942,6 @@ Public Class UCDebitCredit
                     If responseDictnew.ContainsKey("message") Then
                         'If responseDictnew("std") = 0 Then
                         'End If
-
                         MsgBox(responseDictnew("message").ToString)
                     End If
                 Else
@@ -912,7 +950,7 @@ Public Class UCDebitCredit
             End If
 
         Catch ex As Exception
-
+            MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles btnCrdLoss.Click

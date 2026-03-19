@@ -198,8 +198,6 @@ Public Class FrmCustomerIn
             MsgBox("invalid account!")
             Exit Sub
         End If
-
-        'Dim Amt As Double = ChangeNumber(txtOBalance.Text)
         Dim TranAmt As Double = ChangeNumber(txtAmount.Text)
         If TranAmt <= 0 Then
             MsgBox("Invalid amount")
@@ -222,7 +220,6 @@ Public Class FrmCustomerIn
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtCashAccount") = LoginCashAccount
         jsonObjectnew("cboCashBank") = cboCashBank.Text
-        'jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("TranAmt") = TranAmt.ToString
         jsonObjectnew("Disc") = Disc.ToString
         jsonObjectnew("CAID") = CAID.ToString
@@ -233,6 +230,7 @@ Public Class FrmCustomerIn
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
         Dim t As String = GetDoType()
+        jsonObjectnew("t") = t
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -268,7 +266,7 @@ Public Class FrmCustomerIn
                 rtn = "CInSaYan"
             Case "ပေးရန်ရှိစာရင်းသွင်းရန်"
                 rtn = "CInPayYanShiNote"
-            Case "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)" ' "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
                 rtn = "CInSiteBack"
         End Select
         Return rtn

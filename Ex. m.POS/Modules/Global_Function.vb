@@ -590,7 +590,7 @@ Module Global_Function
                     Dim r1 As String = ""
                     Dim g1Q As Double = pQty * uq1
                     Dim p1Q As Integer = Decimal.Truncate(g1Q)
-                    If uq1 > 0 Then r1 = r1 & (p1Q) & " " & un1
+                    If uq1 > 0 And p1Q > 0 Then r1 = r1 & (p1Q) & " " & un1
                     Dim g2Q As Double = 0
                     Dim p2Q As Integer = 0
                     Dim g3Q As Double = 0
@@ -605,7 +605,13 @@ Module Global_Function
                         Else
                             p2Q = (g2Q)
                         End If
-                        r1 = r1 & ", " & p2Q & " " & un2
+                        If p2Q > 0 Then
+                            If r1 <> "" Then
+                                r1 = r1 & ", " & p2Q & " " & un2
+                            Else
+                                r1 = r1 & p2Q & " " & un2
+                            End If
+                        End If
                     End If
 
                     If un3 = "" Then Return r1
@@ -616,13 +622,25 @@ Module Global_Function
                         Else
                             p3Q = (g3Q)
                         End If
-                        r1 = r1 & ", " & p3Q & " " & un3
+                        If p3Q > 0 Then
+                            If r1 <> "" Then
+                                r1 = r1 & ", " & p3Q & " " & un3
+                            Else
+                                r1 = r1 & p3Q & " " & un3
+                            End If
+                        End If
                     End If
 
                     If un4 = "" Then Return r1
                     If (g3Q - p3Q) > 0 Then
                         g4Q = (g3Q - p3Q) * uq4
-                        r1 = r1 & ", " & g4Q & " " & un4
+                        If g4Q > 0 Then
+                            If r1 <> "" Then
+                                r1 = r1 & ", " & g4Q & " " & un4
+                            Else
+                                r1 = r1 & g4Q & " " & un4
+                            End If
+                        End If
                     End If
 
                     'If un2 = "" Then Return r1

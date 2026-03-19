@@ -357,4 +357,9 @@ Public Class FrmSsOption
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
+
+    Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
+        Me.Close()
+        FrmSaleCancel.ShowDialog()
+    End Sub
 End Class

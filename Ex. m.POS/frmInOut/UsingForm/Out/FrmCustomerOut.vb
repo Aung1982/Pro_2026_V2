@@ -12,8 +12,6 @@ Public Class FrmCustomerOut
 
         txtCName.Text = CName
     End Sub
-
-
     '///////////New Here
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
@@ -34,7 +32,6 @@ Public Class FrmCustomerOut
         End With
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-
         CAID = 0
         CName = ""
         txtCName.Text = ""
@@ -85,7 +82,6 @@ Public Class FrmCustomerOut
         End Try
     End Sub
     Private Sub Edit()
-
         Try
             Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
             Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
@@ -241,10 +237,10 @@ Public Class FrmCustomerOut
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "ရရန်ရှိ (ပေး) Account Payable" ' "ရရန်ရှိ (Account Receivable)"
+            Case "ရရန်ရှိ (ပေး) Account Payable" '"ရရန်ရှိ (ပေး) Account Payable"
                 rtn = "CInYaYanShiNote"
 
-            Case "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
                 rtn = "COutSitePay"
 
             Case "စရံငွေပြန်အမ်း"

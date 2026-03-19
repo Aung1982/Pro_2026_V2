@@ -80,21 +80,21 @@ Public Class UCStockBalance
     Private Sub DesignDGV_Bw(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
-            .BorderStyle = BorderStyle.None
+            .BorderStyle = BorderStyle.Fixed3D
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            '.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            '.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            '.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            '.ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
             .AlternatingRowsDefaultCellStyle.BackColor = Color.White '  Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
             .GridColor = Color.FromArgb(190, 190, 190)
             .DefaultCellStyle.BackColor = Color.White '  Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247)  ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
@@ -166,7 +166,7 @@ Public Class UCStockBalance
             With Dgv_1
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 25
+                    .ColumnCount = 26
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "Barcode"
                     .Columns(2).DataPropertyName = "StockName"
@@ -193,6 +193,7 @@ Public Class UCStockBalance
                     .Columns(23).DataPropertyName = "Qty"
                     .Columns(24).DataPropertyName = "Catg"
                     .Columns(25).DataPropertyName = "isConversion"
+                    .Columns(25).Visible = False
                     .DataSource = dt
                 End If
             End With
@@ -203,6 +204,7 @@ Public Class UCStockBalance
             Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub DataClrs()
         Qty_ = ""
@@ -467,14 +469,14 @@ Public Class UCStockBalance
         Dim Qty As Double = ChangeNumber(lblTotalQty.Text)
         With FrmAdjustStock
             .txtQty.Text = Qty
-            .lblUnit.Text = DataGridView1.CurrentRow.Cells(23).Value.ToString
+            .lblUnit.Text = DataGridView1.CurrentRow.Cells(22).Value.ToString
             .ShowDialog()
             Qty = ChangeNumber(.txtQty.Text)
         End With
         If AID_ <> "" And bCode_ <> "" And FrmAdjustStock.isOk Then
             AdjQty(Qty)
         Else
-            MsgBox("Select data first!")
+            MsgBox("Update cancel!")
         End If
     End Sub
     'Private Sub btnDoStkAdj_Click(sender As Object, e As EventArgs) Handles btnDoStkAdj.Click
