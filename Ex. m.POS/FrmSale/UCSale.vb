@@ -1049,10 +1049,26 @@ Public Class UCSale
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub FirstLoadHide(ByVal v As Boolean)
-        cboExpDate.Visible = v
+        If txtItDiscount.Visible = False Then
+            txtItDiscount.Visible = False
+            lblItDiscount.Visible = False
+        Else
+            lblItDiscount.Visible = True
+            txtItDiscount.Visible = v
+        End If
+        If is_ExpiredUsed = False And is_ImeiUsed = False Then
+            lblExpOrImei.Visible = False
+            lbl_ExpOrImei.Visible = False
+            cboExpDate.Visible = False
+        Else
+            lblExpOrImei.Visible = True
+            lbl_ExpOrImei.Visible = True
+            cboExpDate.Visible = v
+        End If
+
         cboSlaeType.Visible = v
         txtPrice.Visible = v
-        txtItDiscount.Visible = v
+
         txtGTotal.Visible = v
 
         txtQty.Visible = v
@@ -1063,6 +1079,7 @@ Public Class UCSale
         lbl3Unit.Visible = v
         lblUnit4.Visible = v
         lbl4Unit.Visible = v
+
     End Sub
     Private Sub OrgLocation()
         cboExpDate.Visible = True
@@ -1092,27 +1109,27 @@ Public Class UCSale
         lbl_ExpOrImei.Visible = False
         cboExpDate.Visible = False
 
-        lblSlaeType.Location = lbl_ExpOrImei.Location
-        cboSlaeType.Location = cboExpDate.Location
+        lblSlaeType.Location = New Point(43, 183) '  lbl_ExpOrImei.Location
+        cboSlaeType.Location = New Point(149, 180) ' cboExpDate.Location
 
-        lblPrice.Location = lblSlaeType.Location
-        txtPrice.Location = cboSlaeType.Location
+        lblPrice.Location = New Point(43, 251) '  lblSlaeType.Location
+        txtPrice.Location = New Point(149, 248) '  cboSlaeType.Location
 
         If txtItDiscount.Visible = True Then
-            lblItDiscount.Location = lblPrice.Location
-            txtItDiscount.Location = txtPrice.Location
 
-            lblGTotal.Location = lblItDiscount.Location
-            txtGTotal.Location = txtItDiscount.Location
+            lblItDiscount.Location = New Point(43, 321) '  lblPrice.Location
+            txtItDiscount.Location = New Point(149, 314) '  txtPrice.Location
+
+            lblGTotal.Location = New Point(43, 394) ' lblItDiscount.Location
+            txtGTotal.Location = New Point(149, 392) ' txtItDiscount.Location
+
         Else
-            lblItDiscount.Location = lblPrice.Location
-            txtItDiscount.Location = txtPrice.Location
-
-            lblGTotal.Location = lblPrice.Location
-            txtGTotal.Location = txtPrice.Location
+            txtItDiscount.Visible = False
+            lblGTotal.Location = New Point(43, 321) ' lblPrice.Location
+            txtGTotal.Location = New Point(149, 314) '  txtPrice.Location
+            'lblItDiscount.Location = New Point(0, 0) '  lblPrice.Location
+            'txtItDiscount.Location = New Point(0, 0) '  txtPrice.Location
         End If
-
-
     End Sub
     Public Sub CtrlAdd()
         Cbo_SType = Me.cboSlaeType

@@ -67,7 +67,7 @@ Partial Class FrmSShortcut
         Me.Label25.ForeColor = System.Drawing.Color.Black
         Me.Label25.Location = New System.Drawing.Point(357, 228)
         Me.Label25.Name = "Label25"
-        Me.Label25.Size = New System.Drawing.Size(39, 27)
+        Me.Label25.Size = New System.Drawing.Size(36, 27)
         Me.Label25.TabIndex = 3330
         Me.Label25.Text = "F12"
         '
@@ -89,7 +89,7 @@ Partial Class FrmSShortcut
         Me.Label23.ForeColor = System.Drawing.Color.Black
         Me.Label23.Location = New System.Drawing.Point(357, 175)
         Me.Label23.Name = "Label23"
-        Me.Label23.Size = New System.Drawing.Size(39, 27)
+        Me.Label23.Size = New System.Drawing.Size(36, 27)
         Me.Label23.TabIndex = 3328
         Me.Label23.Text = "F11"
         '
@@ -111,7 +111,7 @@ Partial Class FrmSShortcut
         Me.Label21.ForeColor = System.Drawing.Color.Black
         Me.Label21.Location = New System.Drawing.Point(357, 122)
         Me.Label21.Name = "Label21"
-        Me.Label21.Size = New System.Drawing.Size(39, 27)
+        Me.Label21.Size = New System.Drawing.Size(36, 27)
         Me.Label21.TabIndex = 3326
         Me.Label21.Text = "F10"
         '
@@ -122,7 +122,7 @@ Partial Class FrmSShortcut
         Me.Label18.ForeColor = System.Drawing.Color.Blue
         Me.Label18.Location = New System.Drawing.Point(730, 122)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(187, 27)
+        Me.Label18.Size = New System.Drawing.Size(165, 27)
         Me.Label18.TabIndex = 3325
         Me.Label18.Text = "Sale by packing check."
         Me.Label18.Visible = False
@@ -134,7 +134,7 @@ Partial Class FrmSShortcut
         Me.Label19.ForeColor = System.Drawing.Color.Black
         Me.Label19.Location = New System.Drawing.Point(684, 116)
         Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(35, 33)
+        Me.Label19.Size = New System.Drawing.Size(33, 33)
         Me.Label19.TabIndex = 3324
         Me.Label19.Text = "F9"
         Me.Label19.Visible = False
@@ -157,7 +157,7 @@ Partial Class FrmSShortcut
         Me.Label17.ForeColor = System.Drawing.Color.Black
         Me.Label17.Location = New System.Drawing.Point(357, 69)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(30, 27)
+        Me.Label17.Size = New System.Drawing.Size(28, 27)
         Me.Label17.TabIndex = 3322
         Me.Label17.Text = "F8"
         '
@@ -179,7 +179,7 @@ Partial Class FrmSShortcut
         Me.Label15.ForeColor = System.Drawing.Color.Black
         Me.Label15.Location = New System.Drawing.Point(357, 16)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(30, 27)
+        Me.Label15.Size = New System.Drawing.Size(28, 27)
         Me.Label15.TabIndex = 3320
         Me.Label15.Text = "F7"
         '
@@ -201,7 +201,7 @@ Partial Class FrmSShortcut
         Me.Label13.ForeColor = System.Drawing.Color.Black
         Me.Label13.Location = New System.Drawing.Point(12, 229)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(30, 27)
+        Me.Label13.Size = New System.Drawing.Size(28, 27)
         Me.Label13.TabIndex = 3318
         Me.Label13.Text = "F6"
         '
@@ -223,7 +223,7 @@ Partial Class FrmSShortcut
         Me.Label11.ForeColor = System.Drawing.Color.Black
         Me.Label11.Location = New System.Drawing.Point(12, 176)
         Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(30, 27)
+        Me.Label11.Size = New System.Drawing.Size(28, 27)
         Me.Label11.TabIndex = 3316
         Me.Label11.Text = "F5"
         '
@@ -234,7 +234,7 @@ Partial Class FrmSShortcut
         Me.Label8.ForeColor = System.Drawing.Color.Blue
         Me.Label8.Location = New System.Drawing.Point(747, 181)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(109, 27)
+        Me.Label8.Size = New System.Drawing.Size(97, 27)
         Me.Label8.TabIndex = 3315
         Me.Label8.Text = "Sale by One."
         Me.Label8.Visible = False
@@ -246,7 +246,7 @@ Partial Class FrmSShortcut
         Me.Label9.ForeColor = System.Drawing.Color.Black
         Me.Label9.Location = New System.Drawing.Point(706, 175)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(35, 33)
+        Me.Label9.Size = New System.Drawing.Size(33, 33)
         Me.Label9.TabIndex = 3314
         Me.Label9.Text = "F4"
         Me.Label9.Visible = False
@@ -269,7 +269,7 @@ Partial Class FrmSShortcut
         Me.Label7.ForeColor = System.Drawing.Color.Black
         Me.Label7.Location = New System.Drawing.Point(12, 122)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(30, 27)
+        Me.Label7.Size = New System.Drawing.Size(28, 27)
         Me.Label7.TabIndex = 3312
         Me.Label7.Text = "F3"
         '
@@ -291,7 +291,7 @@ Partial Class FrmSShortcut
         Me.Label5.ForeColor = System.Drawing.Color.Black
         Me.Label5.Location = New System.Drawing.Point(12, 69)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(30, 27)
+        Me.Label5.Size = New System.Drawing.Size(28, 27)
         Me.Label5.TabIndex = 3310
         Me.Label5.Text = "F2"
         '
@@ -313,7 +313,7 @@ Partial Class FrmSShortcut
         Me.Label1.ForeColor = System.Drawing.Color.Black
         Me.Label1.Location = New System.Drawing.Point(12, 16)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(30, 27)
+        Me.Label1.Size = New System.Drawing.Size(28, 27)
         Me.Label1.TabIndex = 3308
         Me.Label1.Text = "F1"
         '

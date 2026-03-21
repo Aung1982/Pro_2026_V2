@@ -262,7 +262,7 @@ Partial Class FrmBarcodePrint
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.Location = New System.Drawing.Point(228, 100)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(14, 22)
+        Me.Label10.Size = New System.Drawing.Size(13, 22)
         Me.Label10.TabIndex = 11
         Me.Label10.Text = ":"
         '
@@ -293,7 +293,7 @@ Partial Class FrmBarcodePrint
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.Location = New System.Drawing.Point(87, 100)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(14, 22)
+        Me.Label8.Size = New System.Drawing.Size(13, 22)
         Me.Label8.TabIndex = 8
         Me.Label8.Text = ":"
         '
@@ -323,7 +323,7 @@ Partial Class FrmBarcodePrint
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.Location = New System.Drawing.Point(87, 63)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(14, 22)
+        Me.Label5.Size = New System.Drawing.Size(13, 22)
         Me.Label5.TabIndex = 5
         Me.Label5.Text = ":"
         '
@@ -353,7 +353,7 @@ Partial Class FrmBarcodePrint
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.Location = New System.Drawing.Point(87, 24)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(14, 22)
+        Me.Label4.Size = New System.Drawing.Size(13, 22)
         Me.Label4.TabIndex = 2
         Me.Label4.Text = ":"
         '
@@ -702,7 +702,7 @@ Partial Class FrmBarcodePrint
         Me.Label29.ForeColor = System.Drawing.Color.Blue
         Me.Label29.Location = New System.Drawing.Point(169, 298)
         Me.Label29.Name = "Label29"
-        Me.Label29.Size = New System.Drawing.Size(29, 22)
+        Me.Label29.Size = New System.Drawing.Size(26, 22)
         Me.Label29.TabIndex = 8
         Me.Label29.Text = "(7)"
         '
@@ -713,7 +713,7 @@ Partial Class FrmBarcodePrint
         Me.Label28.ForeColor = System.Drawing.Color.Blue
         Me.Label28.Location = New System.Drawing.Point(487, 187)
         Me.Label28.Name = "Label28"
-        Me.Label28.Size = New System.Drawing.Size(29, 22)
+        Me.Label28.Size = New System.Drawing.Size(26, 22)
         Me.Label28.TabIndex = 7
         Me.Label28.Text = "(8)"
         '
@@ -724,7 +724,7 @@ Partial Class FrmBarcodePrint
         Me.Label27.ForeColor = System.Drawing.Color.Blue
         Me.Label27.Location = New System.Drawing.Point(15, 298)
         Me.Label27.Name = "Label27"
-        Me.Label27.Size = New System.Drawing.Size(29, 22)
+        Me.Label27.Size = New System.Drawing.Size(26, 22)
         Me.Label27.TabIndex = 6
         Me.Label27.Text = "(6)"
         '
@@ -735,7 +735,7 @@ Partial Class FrmBarcodePrint
         Me.Label26.ForeColor = System.Drawing.Color.Blue
         Me.Label26.Location = New System.Drawing.Point(487, 98)
         Me.Label26.Name = "Label26"
-        Me.Label26.Size = New System.Drawing.Size(29, 22)
+        Me.Label26.Size = New System.Drawing.Size(26, 22)
         Me.Label26.TabIndex = 5
         Me.Label26.Text = "(5)"
         '
@@ -746,7 +746,7 @@ Partial Class FrmBarcodePrint
         Me.Label25.ForeColor = System.Drawing.Color.Blue
         Me.Label25.Location = New System.Drawing.Point(488, 148)
         Me.Label25.Name = "Label25"
-        Me.Label25.Size = New System.Drawing.Size(29, 22)
+        Me.Label25.Size = New System.Drawing.Size(26, 22)
         Me.Label25.TabIndex = 4
         Me.Label25.Text = "(4)"
         '
@@ -757,7 +757,7 @@ Partial Class FrmBarcodePrint
         Me.Label24.ForeColor = System.Drawing.Color.Blue
         Me.Label24.Location = New System.Drawing.Point(88, 60)
         Me.Label24.Name = "Label24"
-        Me.Label24.Size = New System.Drawing.Size(29, 22)
+        Me.Label24.Size = New System.Drawing.Size(26, 22)
         Me.Label24.TabIndex = 3
         Me.Label24.Text = "(3)"
         '
@@ -768,7 +768,7 @@ Partial Class FrmBarcodePrint
         Me.Label23.ForeColor = System.Drawing.Color.Blue
         Me.Label23.Location = New System.Drawing.Point(243, 72)
         Me.Label23.Name = "Label23"
-        Me.Label23.Size = New System.Drawing.Size(29, 22)
+        Me.Label23.Size = New System.Drawing.Size(26, 22)
         Me.Label23.TabIndex = 2
         Me.Label23.Text = "(2)"
         '
@@ -779,7 +779,7 @@ Partial Class FrmBarcodePrint
         Me.Label22.ForeColor = System.Drawing.Color.Blue
         Me.Label22.Location = New System.Drawing.Point(243, 9)
         Me.Label22.Name = "Label22"
-        Me.Label22.Size = New System.Drawing.Size(29, 22)
+        Me.Label22.Size = New System.Drawing.Size(26, 22)
         Me.Label22.TabIndex = 1
         Me.Label22.Text = "(1)"
         '
@@ -968,7 +968,7 @@ Partial Class FrmBarcodePrint
         Me.Label32.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold)
         Me.Label32.Location = New System.Drawing.Point(98, 21)
         Me.Label32.Name = "Label32"
-        Me.Label32.Size = New System.Drawing.Size(14, 21)
+        Me.Label32.Size = New System.Drawing.Size(13, 21)
         Me.Label32.TabIndex = 63
         Me.Label32.Text = ":"
         '
@@ -1092,7 +1092,7 @@ Partial Class FrmBarcodePrint
         Me.Label42.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold)
         Me.Label42.Location = New System.Drawing.Point(600, 221)
         Me.Label42.Name = "Label42"
-        Me.Label42.Size = New System.Drawing.Size(14, 21)
+        Me.Label42.Size = New System.Drawing.Size(13, 21)
         Me.Label42.TabIndex = 1364
         Me.Label42.Text = ":"
         '
@@ -1132,7 +1132,7 @@ Partial Class FrmBarcodePrint
         Me.Label39.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold)
         Me.Label39.Location = New System.Drawing.Point(600, 185)
         Me.Label39.Name = "Label39"
-        Me.Label39.Size = New System.Drawing.Size(14, 21)
+        Me.Label39.Size = New System.Drawing.Size(13, 21)
         Me.Label39.TabIndex = 1360
         Me.Label39.Text = ":"
         '
@@ -1162,7 +1162,7 @@ Partial Class FrmBarcodePrint
         Me.Label37.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold)
         Me.Label37.Location = New System.Drawing.Point(600, 257)
         Me.Label37.Name = "Label37"
-        Me.Label37.Size = New System.Drawing.Size(14, 21)
+        Me.Label37.Size = New System.Drawing.Size(13, 21)
         Me.Label37.TabIndex = 1357
         Me.Label37.Text = ":"
         '
@@ -1253,7 +1253,7 @@ Partial Class FrmBarcodePrint
         Me.Label31.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold)
         Me.Label31.Location = New System.Drawing.Point(95, 56)
         Me.Label31.Name = "Label31"
-        Me.Label31.Size = New System.Drawing.Size(14, 21)
+        Me.Label31.Size = New System.Drawing.Size(13, 21)
         Me.Label31.TabIndex = 66
         Me.Label31.Text = ":"
         '
@@ -1286,7 +1286,7 @@ Partial Class FrmBarcodePrint
         Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Bold)
         Me.Label12.Location = New System.Drawing.Point(98, 26)
         Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(14, 21)
+        Me.Label12.Size = New System.Drawing.Size(13, 21)
         Me.Label12.TabIndex = 63
         Me.Label12.Text = ":"
         '
@@ -1332,6 +1332,7 @@ Partial Class FrmBarcodePrint
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmBarcodePrint"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Barcode label print"

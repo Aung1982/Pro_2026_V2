@@ -55,7 +55,7 @@ Partial Class FrmNewUsing
         Me.Label3.ForeColor = System.Drawing.Color.Black
         Me.Label3.Location = New System.Drawing.Point(280, 120)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(98, 26)
+        Me.Label3.Size = New System.Drawing.Size(108, 26)
         Me.Label3.TabIndex = 46
         Me.Label3.Text = "Owner Account"
         '

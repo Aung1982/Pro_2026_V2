@@ -146,6 +146,7 @@ Partial Class FrmViewServiceItem
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmViewServiceItem"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "လက်ခံပစ္စည်းများ"

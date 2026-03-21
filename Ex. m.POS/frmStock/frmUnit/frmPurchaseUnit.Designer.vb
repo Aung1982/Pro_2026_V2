@@ -157,6 +157,7 @@ Partial Class frmPurchaseUnit
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "frmPurchaseUnit"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Main Unit"

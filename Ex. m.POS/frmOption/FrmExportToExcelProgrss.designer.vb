@@ -34,33 +34,31 @@ Partial Class FrmExportToExcelProgrss
         '
         'ProgressBar1
         '
-        Me.ProgressBar1.Location = New System.Drawing.Point(0, 2)
-        Me.ProgressBar1.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.ProgressBar1.Location = New System.Drawing.Point(0, 1)
         Me.ProgressBar1.Name = "ProgressBar1"
-        Me.ProgressBar1.Size = New System.Drawing.Size(506, 31)
+        Me.ProgressBar1.Size = New System.Drawing.Size(337, 20)
         Me.ProgressBar1.TabIndex = 0
         '
         'lblProgrssStd
         '
         Me.lblProgrssStd.AutoSize = True
         Me.lblProgrssStd.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblProgrssStd.Location = New System.Drawing.Point(8, 37)
-        Me.lblProgrssStd.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lblProgrssStd.Location = New System.Drawing.Point(5, 24)
         Me.lblProgrssStd.Name = "lblProgrssStd"
         Me.lblProgrssStd.Size = New System.Drawing.Size(0, 16)
         Me.lblProgrssStd.TabIndex = 1
         '
         'FrmExportToExcelProgrss
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(506, 75)
+        Me.ClientSize = New System.Drawing.Size(337, 49)
         Me.Controls.Add(Me.lblProgrssStd)
         Me.Controls.Add(Me.ProgressBar1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Name = "FrmExportToExcelProgrss"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "FrmExportToExcelProgrss"

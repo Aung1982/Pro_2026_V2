@@ -150,115 +150,7 @@ Public Class UCCashBook
         End With
     End Sub
 
-    '    Private Sub LoadAll()
-    '        Dim in_c, in_b, in_t As Double
-    '        Dim out_c, out_b, out_t As Double
-    '        in_c = 0
-    '        in_b = 0
-    '        in_t = 0
-
-    '        out_c = 0
-    '        out_b = 0
-    '        out_t = 0
-    '        Dim rc As Integer = dt_right.Rows().Count - 1
-    '        Dim lc As Integer = dt_left.Rows.Count - 1
-    '        Dim nf As Font = Ft11
-    '        DgvCB.Rows.Clear()
-    '        If rc > 0 Then
-    '            For i As Integer = 0 To rc
-    '                Dim outT As Double = ChangeNumber(dt_right.Rows(i).Item("Total").ToString)
-    '                If lc >= i Then
-    '                    If dt_left.Rows(i).Item("Title") = "ယနေ့စာရင်းဖွင့်ငွေ" Then
-    '                        nf = Ft11b
-    '                    Else
-    '                        nf = Ft11
-    '                    End If
-    '                    Dim inT As Double = ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
-    '                    If dt_left.Rows(i).Item("Key") = "TrIn" Then
-    '                        Dim a = 0
-    '                    End If
-    '                    If inT <> 0 Or outT <> 0 Then
-    '                        AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
-    '                                dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
-    '                                dt_left.Rows(i).Item("Key"), dt_right.Rows(i).Item("Key"))
-    '                    ElseIf inT <> 0 Then
-    '                        AssignToRow(dt_left.Rows(i).Item("Title"), dt_left.Rows(i).Item("Cash"), dt_left.Rows(i).Item("Bank"), dt_left.Rows(i).Item("Total"),
-    '                               "", "", "", "", nf, Ft11,
-    '                               dt_left.Rows(i).Item("Key"), "")
-    '                    ElseIf outT <> 0 Then
-    '                        AssignToRow("", "", "", "",
-    '         dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), nf, Ft11,
-    '       "", dt_right.Rows(i).Item("Key"))
-    '                    End If
-    '                    in_c += ChangeNumber(dt_left.Rows(i).Item("Cash").ToString)
-    '                    in_b += ChangeNumber(dt_left.Rows(i).Item("Bank").ToString)
-    '                    in_t += inT ' ChangeNumber(dt_left.Rows(i).Item("Total").ToString)
-    '                Else
-    '                    If dt_right.Rows(i).Item("Title") = "ယနေ့စာရင်းပိတ်ငွေ" Then
-    '                        nf = Ft11
-    '                    Else
-    '                        nf = Ft11
-    '                    End If
-    '                    If outT <> 0 Then
-    '                        AssignToRow("", "", "", "",
-    '                              dt_right.Rows(i).Item("Title"), dt_right.Rows(i).Item("Cash"), dt_right.Rows(i).Item("Bank"), dt_right.Rows(i).Item("Total"), Ft11, nf,
-    '"", dt_right.Rows(i).Item("Key"))
-    '                    End If
-
-    '                End If
-    '                out_c += ChangeNumber(dt_right.Rows(i).Item("Cash").ToString)
-    '                out_b += ChangeNumber(dt_right.Rows(i).Item("Bank").ToString)
-    '                out_t += outT ' ChangeNumber(dt_right.Rows(i).Item("Total").ToString)
-    '            Next
-    '            AssignToRow("စုစုပေါင်း", Tp(in_c), Tp(in_b), Tp(in_t),
-    '                              "စုစုပေါင်း", Tp(out_c), Tp(out_b), Tp(out_t), Ft11, Ft11, "", "")
-
-    '        End If
-    '    End Sub
-    'Public Sub AssignToRow(ByVal t1 As String, ByVal cash1 As String, ByVal bank1 As String, ByVal total1 As String,
-    '                       ByVal t2 As String, ByVal cash2 As String, ByVal bank2 As String, ByVal total2 As String,
-    '                       ByVal f1 As Font, ByVal f2 As Font, ByVal k1 As String, ByVal k2 As String)
-    '    DgvCB.Rows.Add()
-    '    Dim rw As Integer = DgvCB.Rows.Count - 1
-    '    If ChangeNumber(total1) <> 0 Then
-    '        DgvCB.Rows(rw).Cells(0).Value = t1
-    '        DgvCB.Rows(rw).Cells(1).Value = cash1
-    '        DgvCB.Rows(rw).Cells(2).Value = bank1
-    '        DgvCB.Rows(rw).Cells(3).Value = total1
-    '    Else
-    '        DgvCB.Rows(rw).Cells(0).Value = ""
-    '        DgvCB.Rows(rw).Cells(1).Value = ""
-    '        DgvCB.Rows(rw).Cells(2).Value = ""
-    '        DgvCB.Rows(rw).Cells(3).Value = ""
-    '    End If
-    '    If ChangeNumber(total2) <> 0 Then
-    '        DgvCB.Rows(rw).Cells(4).Value = t2
-    '        DgvCB.Rows(rw).Cells(5).Value = cash2
-    '        DgvCB.Rows(rw).Cells(6).Value = bank2
-    '        DgvCB.Rows(rw).Cells(7).Value = total2
-    '    Else
-    '        DgvCB.Rows(rw).Cells(4).Value = ""
-    '        DgvCB.Rows(rw).Cells(5).Value = ""
-    '        DgvCB.Rows(rw).Cells(6).Value = ""
-    '        DgvCB.Rows(rw).Cells(7).Value = ""
-    '    End If
-
-    '    DgvCB.Rows(rw).Cells(0).Style.Font = f1
-    '    DgvCB.Rows(rw).Cells(4).Style.Font = f2
-    '    DgvCB.Rows(rw).Cells(8).Value = k1
-    '    DgvCB.Rows(rw).Cells(9).Value = k2
-    '    If t2 = "ယနေ့စာရင်းပိတ်ငွေ" Then
-    '        DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Red
-    '    Else
-    '        DgvCB.Rows(rw).Cells(4).Style.ForeColor = Color.Black
-    '    End If
-    '    If t2 = "စုစုပေါင်း" Then
-    '        DgvCB.Rows(rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
-    '    End If
-    '    'DgvRow.Rows(rw).DefaultCellStyle.BackColor = dgv_BClr
-    'End Sub
-    ''ဒီက စရန်
-    Private Sub DataSetFrom_(ByVal st As String)
+    Private Sub DataSetFrom_2(ByVal st As String)
         If st = "" Then
             lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ အားလုံး"
         Else
@@ -303,7 +195,7 @@ Public Class UCCashBook
             Dim Dr() As DataRow
             Dr = dt.Select("IOs = 0")
             For i As Integer = 0 To Dr.Length - 1
-                If Dr(i).Item("Amt") > 0 Or Dr(i).Item("Amt_b") Then
+                If (Dr(i).Item("Amt") > 0 Or Dr(i).Item("Amt_b")) Then 'Or Dr(i).Item("Description") = "ယနေ့စာရင်းဖွင့်ငွေ" Then
                     DgvCB.Rows.Add()
                     DgvCB.Rows(rw).Cells(0).Value = Dr(i).Item("Description")
                     DgvCB.Rows(rw).Cells(1).Value = Tp(Dr(i).Item("Amt")).ToString
@@ -319,10 +211,10 @@ Public Class UCCashBook
                     InAmt += Dr(i).Item("Amt")
                     InAmt_b += Dr(i).Item("Amt_b")
 
-                    DgvCB.Rows(rw).Cells(4).Value = ""
-                    DgvCB.Rows(rw).Cells(5).Value = ""
-                    DgvCB.Rows(rw).Cells(6).Value = ""
-                    DgvCB.Rows(rw).Cells(7).Value = ""
+                    'DgvCB.Rows(rw).Cells(4).Value = ""
+                    'DgvCB.Rows(rw).Cells(5).Value = ""
+                    'DgvCB.Rows(rw).Cells(6).Value = ""
+                    'DgvCB.Rows(rw).Cells(7).Value = ""
                     rw += 1
                 End If
             Next
@@ -331,15 +223,24 @@ Public Class UCCashBook
             Dim Dr_r() As DataRow
             Dr_r = dt.Select("IOs = 1")
             For k As Integer = 0 To Dr_r.Length - 1
-                If Dr_r(k).Item("Amt") > 0 Or Dr_r(k).Item("Amt_b") Then
+                'If Dr_r(k).Item("Amt") > 0 Or Dr_r(k).Item("Amt_b") Then
+                'If DgvCB.Rows.Count <= rw_l Then
+                '    DgvCB.Rows.Add()
+                '    DgvCB.Rows(rw_l).Cells(0).Value = ""
+                '    DgvCB.Rows(rw_l).Cells(1).Value = ""
+                '    DgvCB.Rows(rw_l).Cells(2).Value = ""
+                '    DgvCB.Rows(rw_l).Cells(3).Value = ""
+                'End If
+                If (Val(Dr_r(k).Item("Amt")) > 0 OrElse Val(Dr_r(k).Item("Amt_b")) > 0) Then 'Or Dr_r(k).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
                     If DgvCB.Rows.Count <= rw_l Then
                         DgvCB.Rows.Add()
-                        DgvCB.Rows(rw_l).Cells(0).Value = ""
-                        DgvCB.Rows(rw_l).Cells(1).Value = ""
-                        DgvCB.Rows(rw_l).Cells(2).Value = ""
-                        DgvCB.Rows(rw_l).Cells(3).Value = ""
-
                     End If
+                    'DgvCB.Rows(rw_l).Cells(0).Value = ""
+                    'DgvCB.Rows(rw_l).Cells(1).Value = ""
+                    'DgvCB.Rows(rw_l).Cells(2).Value = ""
+                    'DgvCB.Rows(rw_l).Cells(3).Value = ""
+                    'rw_l += 1
+                    'End If
                     If Dr_r(k).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
                         Dim closing_ As Integer = DgvCB.Rows.Count - 1
                         DgvCB.Rows(closing_).Cells(4).Value = Dr_r(k).Item("Description")
@@ -378,6 +279,7 @@ Public Class UCCashBook
             DgvCB.Rows(ls_rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
         End If
     End Sub
+
     Private Sub Prv_rcd_Search()
         DgvCB.Rows.Clear()
         dt_right.Rows.Clear()
@@ -702,19 +604,21 @@ Public Class UCCashBook
         ClickType = ""
         Me.Cursor = Cursors.WaitCursor
         Try
+
             Dim senderGrid = DirectCast(sender, DataGridView)
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
             e.RowIndex >= 0 Then
-                Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
                 If e.ColumnIndex = 0 Then
+                    Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
                     ClickType = chk
                     FrmEditInCashAccount.InOutType = "InAmt"
                     DetailClick(chk)
                     lblAction.Text = DgvCB.CurrentRow.Cells(0).Value.ToString
                     Exit Sub
                 End If
-                Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
+
                 If e.ColumnIndex = 4 Then
+                    Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
                     ClickType = chk2
                     FrmEditInCashAccount.InOutType = "OutAmt"
                     DetailClick(chk2)
@@ -853,10 +757,10 @@ Public Class UCCashBook
             End If
             'If isEdit = 1 Then
             e.Value = My.Resources.Resources.book_in_dgv
-                'Else
-                '    e.Value = My.Resources.Resources.empty_in_dgv
-                'End If
-                e.FormattingApplied = True
+            'Else
+            '    e.Value = My.Resources.Resources.empty_in_dgv
+            'End If
+            e.FormattingApplied = True
             Exit Sub
         End If
         ' ===== DELETE COLUMN =====
@@ -867,10 +771,10 @@ Public Class UCCashBook
             End If
             'If isDel = 1 Then
             e.Value = My.Resources.Resources.del_in_dgv
-                'Else
-                '    e.Value = My.Resources.Resources.empty_in_dgv
-                'End If
-                e.FormattingApplied = True
+            'Else
+            '    e.Value = My.Resources.Resources.empty_in_dgv
+            'End If
+            e.FormattingApplied = True
             Exit Sub
         End If
 
@@ -1054,6 +958,314 @@ Public Class UCCashBook
 
     'ဒီကနေပြန်စရန်
     'ဘောင်ချာလိုက်ပြင်ရန်
+    Private Sub DataSetFrom_(ByVal st As String)
+        If st = "" Then
+            lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ အားလုံး"
+        Else
+            lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ " & st
+        End If
 
+        Me.Cursor = Cursors.WaitCursor
+
+        Try
+            SetupCashBookGrid()
+
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("Store") = cboStore.Text
+            jsonObject("IDate") = txtSDate.Value.ToString("yyyy-MM-dd")
+
+            Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonObject.ToString())
+
+            If Not api.Success Then
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+
+            BuildCashBookGrid(api.Table)
+
+            Rpt_Print_Label = "Cash Book (Today)"
+            Rpt_Print_Dgv = DgvCB
+
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        Finally
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Sub BuildCashBookGrid(ByVal dt As DataTable)
+        DgvCB.Rows.Clear()
+        If dt Is Nothing OrElse dt.Rows.Count = 0 Then Exit Sub
+        Dim leftItems As List(Of CashBookItem) = GetCashBookItems(dt, 0)
+        Dim rightItems As List(Of CashBookItem) = GetCashBookItems(dt, 1)
+
+        Dim leftOpening As CashBookItem = leftItems.FirstOrDefault(Function(x) x.IsOpening)
+        Dim rightClosing As CashBookItem = rightItems.FirstOrDefault(Function(x) x.IsClosing)
+
+        Dim leftNormal As List(Of CashBookItem) =
+        leftItems.Where(Function(x) Not x.IsOpening).ToList()
+
+        Dim rightNormal As List(Of CashBookItem) =
+        rightItems.Where(Function(x) Not x.IsClosing).ToList()
+
+        Dim inAmt As Double = leftItems.Sum(Function(x) x.Cash)
+        Dim inAmt_b As Double = leftItems.Sum(Function(x) x.Bank)
+
+        Dim outAmt As Double = rightItems.Sum(Function(x) x.Cash)
+        Dim outAmt_b As Double = rightItems.Sum(Function(x) x.Bank)
+
+        ' (1) Opening row => left only
+        If leftOpening IsNot Nothing Then
+            Dim r As Integer = DgvCB.Rows.Add()
+            ResetCashBookRow(DgvCB.Rows(r))
+            FillCashBookLeft(DgvCB.Rows(r), leftOpening)
+        End If
+
+        ' (2) Normal rows => pair left / right
+        Dim maxRows As Integer = Math.Max(leftNormal.Count, rightNormal.Count)
+
+        For i As Integer = 0 To maxRows - 1
+            Dim r As Integer = DgvCB.Rows.Add()
+            ResetCashBookRow(DgvCB.Rows(r))
+
+            If i < leftNormal.Count Then
+                FillCashBookLeft(DgvCB.Rows(r), leftNormal(i))
+            End If
+
+            If i < rightNormal.Count Then
+                FillCashBookRight(DgvCB.Rows(r), rightNormal(i))
+            End If
+        Next
+
+        ' (3) Closing row => right only
+        If rightClosing IsNot Nothing Then
+            Dim r As Integer = DgvCB.Rows.Add()
+            ResetCashBookRow(DgvCB.Rows(r))
+            FillCashBookRight(DgvCB.Rows(r), rightClosing)
+        End If
+
+        ' (4) Total row
+        Dim totalRow As Integer = DgvCB.Rows.Add()
+        ResetCashBookRow(DgvCB.Rows(totalRow))
+
+        With DgvCB.Rows(totalRow)
+            .Cells("LDesc").Value = "စုစုပေါင်း"
+            .Cells("LCash").Value = inAmt
+            .Cells("LBank").Value = inAmt_b
+            .Cells("LTotal").Value = inAmt + inAmt_b
+
+            .Cells("RDesc").Value = "စုစုပေါင်း"
+            .Cells("RCash").Value = outAmt
+            .Cells("RBank").Value = outAmt_b
+            .Cells("RTotal").Value = outAmt + outAmt_b
+
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
+            .DefaultCellStyle.Font = Ft13b
+        End With
+    End Sub
+    Private Sub SetupCashBookGrid()
+        'With DgvCB
+        '    '.Columns.Clear()
+        '    .Rows.Clear()
+
+        '    .AllowUserToAddRows = False
+        '    .AllowUserToDeleteRows = False
+        '    .AllowUserToResizeRows = False
+        '    .ReadOnly = True
+        '    .RowHeadersVisible = False
+        '    .MultiSelect = False
+        '    .SelectionMode = DataGridViewSelectionMode.FullRowSelect
+
+        '    .BackgroundColor = Color.White
+        '    .BorderStyle = BorderStyle.None
+        '    .CellBorderStyle = DataGridViewCellBorderStyle.Single
+        '    .GridColor = Color.FromArgb(210, 210, 210)
+
+        '    .EnableHeadersVisualStyles = False
+        '    .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
+        '    .ColumnHeadersHeight = 46
+        '    .ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+
+        '    .DefaultCellStyle.BackColor = Color.White
+        '    .DefaultCellStyle.ForeColor = Color.Black
+        '    .DefaultCellStyle.SelectionBackColor = Color.FromArgb(240, 240, 240)
+        '    .DefaultCellStyle.SelectionForeColor = Color.Black
+        '    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+        '    .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+        '    .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+        '    .ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+        '    .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+        '    .DefaultCellStyle.Font = Ft11
+        '    .RowsDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+        '    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+        'End With
+
+        AddCashBookColumns()
+    End Sub
+    Private Sub AddCashBookColumns()
+        'With DgvCB.Columns
+        '    .Add("LDesc", "Description")
+        '    .Add("LCash", "CASH")
+        '    .Add("LBank", "BANK")
+        '    .Add("LTotal", "TOTAL")
+
+        '    .Add("RDesc", "Description")
+        '    .Add("RCash", "CASH")
+        '    .Add("RBank", "BANK")
+        '    .Add("RTotal", "TOTAL")
+
+        '    .Add("LType", "LType")
+        '    .Add("RType", "RType")
+        'End With
+
+        DgvCB.Columns("LDesc").Width = 360
+        DgvCB.Columns("LCash").Width = 110
+        DgvCB.Columns("LBank").Width = 90
+        DgvCB.Columns("LTotal").Width = 110
+
+        DgvCB.Columns("RDesc").Width = 360
+        DgvCB.Columns("RCash").Width = 110
+        DgvCB.Columns("RBank").Width = 90
+        DgvCB.Columns("RTotal").Width = 110
+
+        'DgvCB.Columns("LCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("LBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("LTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        'DgvCB.Columns("RCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("RBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("RTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        'DgvCB.Columns("LType").Visible = False
+        'DgvCB.Columns("RType").Visible = False
+
+        DgvCB.Columns("LDesc").SortMode = DataGridViewColumnSortMode.NotSortable
+        DgvCB.Columns("LCash").SortMode = DataGridViewColumnSortMode.NotSortable
+        DgvCB.Columns("LBank").SortMode = DataGridViewColumnSortMode.NotSortable
+        DgvCB.Columns("LTotal").SortMode = DataGridViewColumnSortMode.NotSortable
+        DgvCB.Columns("RDesc").SortMode = DataGridViewColumnSortMode.NotSortable
+        DgvCB.Columns("RCash").SortMode = DataGridViewColumnSortMode.NotSortable
+        DgvCB.Columns("RBank").SortMode = DataGridViewColumnSortMode.NotSortable
+        DgvCB.Columns("RTotal").SortMode = DataGridViewColumnSortMode.NotSortable
+
+        'ဋဋဋဋဋဋဋဋဋဋဋဋ
+        'DgvCB.Columns("LCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("LBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("LTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        'DgvCB.Columns("RCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("RBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvCB.Columns("RTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        DgvCB.Columns("LCash").DefaultCellStyle.Format = "#,##0.##"
+        DgvCB.Columns("LBank").DefaultCellStyle.Format = "#,##0.##"
+        DgvCB.Columns("LTotal").DefaultCellStyle.Format = "#,##0.##"
+
+        DgvCB.Columns("RCash").DefaultCellStyle.Format = "#,##0.##"
+        DgvCB.Columns("RBank").DefaultCellStyle.Format = "#,##0.##"
+        DgvCB.Columns("RTotal").DefaultCellStyle.Format = "#,##0.##"
+
+        DgvCB.Columns("LCash").ValueType = GetType(Double)
+        DgvCB.Columns("LBank").ValueType = GetType(Double)
+        DgvCB.Columns("LTotal").ValueType = GetType(Double)
+
+        DgvCB.Columns("RCash").ValueType = GetType(Double)
+        DgvCB.Columns("RBank").ValueType = GetType(Double)
+        DgvCB.Columns("RTotal").ValueType = GetType(Double)
+    End Sub
+    Private Function GetCashBookItems(ByVal dt As DataTable, ByVal iosValue As Integer) As List(Of CashBookItem)
+
+        Dim lst As New List(Of CashBookItem)
+
+        If dt Is Nothing OrElse dt.Rows.Count = 0 Then Return lst
+
+        Dim rows() As DataRow = dt.Select("IOs = " & iosValue.ToString())
+
+        For Each dr As DataRow In rows
+            Dim desc As String = dr("Description").ToString().Trim()
+            Dim amt As Double = Val(dr("Amt"))
+            Dim amt_b As Double = Val(dr("Amt_b"))
+            Dim typ As String = dr("Type").ToString()
+
+            Dim isOpening As Boolean = (desc = "ယနေ့စာရင်းဖွင့်ငွေ" OrElse typ = "CAOpening")
+            Dim isClosing As Boolean = (desc = "ယနေ့စာရင်းပိတ်ငွေ" OrElse typ = "CAClosing")
+
+            If amt = 0 AndAlso amt_b = 0 AndAlso Not isOpening AndAlso Not isClosing Then
+                Continue For
+            End If
+
+            Dim x As New CashBookItem With {
+            .Description = desc,
+            .Cash = amt,
+            .Bank = amt_b,
+            .Total = amt + amt_b,
+            .Type = typ,
+            .IsOpening = isOpening,
+            .IsClosing = isClosing
+        }
+
+            lst.Add(x)
+        Next
+
+        Return lst
+    End Function
+    Private Sub ResetCashBookRow(ByVal row As DataGridViewRow)
+        For i As Integer = 0 To DgvCB.Columns.Count - 1
+            row.Cells(i).Value = ""
+            row.Cells(i).Style.ForeColor = Color.Black
+            row.Cells(i).Style.BackColor = Color.White
+            row.Cells(i).Style.Font = Ft13
+        Next
+    End Sub
+    Private Sub FillCashBookLeft(ByVal row As DataGridViewRow, ByVal item As CashBookItem)
+
+        row.Cells("LDesc").Value = item.Description
+        row.Cells("LCash").Value = item.Cash
+        row.Cells("LBank").Value = item.Bank
+        row.Cells("LTotal").Value = item.Total
+        row.Cells("LType").Value = item.Type
+
+        If item.IsOpening Then
+            row.Cells("LDesc").Style.ForeColor = Sl_Clr
+            row.Cells("LCash").Style.ForeColor = Sl_Clr
+            row.Cells("LBank").Style.ForeColor = Sl_Clr
+            row.Cells("LTotal").Style.ForeColor = Sl_Clr
+        End If
+
+        If item.Cash < 0 Then row.Cells("LCash").Style.ForeColor = Sl_Clr
+        If item.Bank < 0 Then row.Cells("LBank").Style.ForeColor = Sl_Clr
+        If item.Total < 0 Then row.Cells("LTotal").Style.ForeColor = Sl_Clr
+    End Sub
+
+    Private Sub FillCashBookRight(ByVal row As DataGridViewRow, ByVal item As CashBookItem)
+        row.Cells("RDesc").Value = item.Description
+        row.Cells("RCash").Value = item.Cash
+        row.Cells("RBank").Value = item.Bank
+        row.Cells("RTotal").Value = item.Total
+        row.Cells("RType").Value = item.Type
+
+        If item.IsClosing Then
+            row.Cells("RDesc").Style.ForeColor = Sl_Clr
+            row.Cells("RCash").Style.ForeColor = Sl_Clr
+            row.Cells("RBank").Style.ForeColor = Sl_Clr
+            row.Cells("RTotal").Style.ForeColor = Sl_Clr
+        End If
+
+        If item.Cash < 0 Then row.Cells("RCash").Style.ForeColor = Sl_Clr
+        If item.Bank < 0 Then row.Cells("RBank").Style.ForeColor = Sl_Clr
+        If item.Total < 0 Then row.Cells("RTotal").Style.ForeColor = Sl_Clr
+    End Sub
+    Private Class CashBookItem
+        Public Property Description As String = ""
+        Public Property Cash As Double = 0
+        Public Property Bank As Double = 0
+        Public Property Total As Double = 0
+        Public Property Type As String = ""
+        Public Property IsOpening As Boolean = False
+        Public Property IsClosing As Boolean = False
+    End Class
     'END
 End Class
+

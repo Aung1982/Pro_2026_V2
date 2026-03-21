@@ -4,45 +4,31 @@ Public Class FrmPurchaseIMEI
     Public PurchasedIMEI As String
     Public isEditType As Integer
     Public PRtnIMEI As String
-    Private Sub DgvDesign(ByVal dgv As DataGridView)
-        With dgv
-            .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft10
-            .ColumnHeadersDefaultCellStyle.Font = Ft10
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke
-            .DefaultCellStyle.BackColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
-        End With
-    End Sub
+
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White ' Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
     Private Sub FrmPurchaseIMEI_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(SaleDgv)
-        DgvDesign(DgvUpper)
+
         txtIMEI.Focus()
         Load_DGV()
 

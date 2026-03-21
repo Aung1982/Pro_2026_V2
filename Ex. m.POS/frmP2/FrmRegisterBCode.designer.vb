@@ -26,20 +26,20 @@ Partial Class FrmRegisterBCode
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmRegisterBCode))
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmRegisterBCode))
         Me.DGVSell = New System.Windows.Forms.DataGridView()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
-        Me.DataGridView2 = New System.Windows.Forms.DataGridView()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.ChkPurByCury = New System.Windows.Forms.CheckBox()
         Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.EmployeeID = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.EmployeeName = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
+        Me.DataGridView2 = New System.Windows.Forms.DataGridView()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.ChkPurByCury = New System.Windows.Forms.CheckBox()
         CType(Me.DGVSell, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -94,6 +94,52 @@ Partial Class FrmRegisterBCode
         Me.DGVSell.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DGVSell.Size = New System.Drawing.Size(1220, 657)
         Me.DGVSell.TabIndex = 3250
+        '
+        'ID
+        '
+        Me.ID.HeaderText = "စဉ်"
+        Me.ID.MinimumWidth = 6
+        Me.ID.Name = "ID"
+        Me.ID.Width = 60
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "Barcode"
+        Me.Column5.MinimumWidth = 6
+        Me.Column5.Name = "Column5"
+        Me.Column5.Width = 120
+        '
+        'EmployeeID
+        '
+        Me.EmployeeID.HeaderText = "အမည်"
+        Me.EmployeeID.MinimumWidth = 6
+        Me.EmployeeID.Name = "EmployeeID"
+        Me.EmployeeID.Width = 150
+        '
+        'EmployeeName
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.EmployeeName.DefaultCellStyle = DataGridViewCellStyle3
+        Me.EmployeeName.HeaderText = "အမျိုးအစား"
+        Me.EmployeeName.MinimumWidth = 6
+        Me.EmployeeName.Name = "EmployeeName"
+        Me.EmployeeName.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.EmployeeName.Width = 120
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "အမျိုးအစားခွဲ"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Column1.Width = 120
+        '
+        'Column2
+        '
+        Me.Column2.HeaderText = "Brand Name"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Column2.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
+        Me.Column2.Width = 120
         '
         'Button1
         '
@@ -159,52 +205,6 @@ Partial Class FrmRegisterBCode
         Me.ChkPurByCury.Text = "Currency ဖြင့်အရောင်းစာရင်း သတ်မှတ်မည်"
         Me.ChkPurByCury.UseVisualStyleBackColor = True
         '
-        'ID
-        '
-        Me.ID.HeaderText = "စဉ်"
-        Me.ID.MinimumWidth = 6
-        Me.ID.Name = "ID"
-        Me.ID.Width = 60
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "Barcode"
-        Me.Column5.MinimumWidth = 6
-        Me.Column5.Name = "Column5"
-        Me.Column5.Width = 120
-        '
-        'EmployeeID
-        '
-        Me.EmployeeID.HeaderText = "အမည်"
-        Me.EmployeeID.MinimumWidth = 6
-        Me.EmployeeID.Name = "EmployeeID"
-        Me.EmployeeID.Width = 150
-        '
-        'EmployeeName
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.EmployeeName.DefaultCellStyle = DataGridViewCellStyle3
-        Me.EmployeeName.HeaderText = "အမျိုးအစား"
-        Me.EmployeeName.MinimumWidth = 6
-        Me.EmployeeName.Name = "EmployeeName"
-        Me.EmployeeName.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.EmployeeName.Width = 120
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "အမျိုးအစားခွဲ"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Column1.Width = 120
-        '
-        'Column2
-        '
-        Me.Column2.HeaderText = "Brand Name"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Column2.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
-        Me.Column2.Width = 120
-        '
         'FrmRegisterBCode
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
@@ -223,6 +223,7 @@ Partial Class FrmRegisterBCode
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmRegisterBCode"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Stock Register"

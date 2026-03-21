@@ -32,7 +32,7 @@ Public Class FrmChangeAccountPwd
         Me.Close()
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmAccSetStore.ShowDialog()
     End Sub
 

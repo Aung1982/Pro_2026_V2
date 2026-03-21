@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmAccSetStore
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class FrmAccSetStore
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -34,10 +34,12 @@ Partial Class FrmAccSetStore
         Me.cboStore = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.txtAcc = New System.Windows.Forms.TextBox()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.Label2 = New System.Windows.Forms.Label()
+        Me.btnStore = New System.Windows.Forms.PictureBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.DgvCust, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DgvCust
@@ -128,7 +130,7 @@ Partial Class FrmAccSetStore
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
         Me.cboStore.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
-        Me.cboStore.Location = New System.Drawing.Point(200, 4)
+        Me.cboStore.Location = New System.Drawing.Point(198, 4)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(161, 34)
         Me.cboStore.TabIndex = 3326
@@ -152,34 +154,6 @@ Partial Class FrmAccSetStore
         Me.txtAcc.TabIndex = 3355
         Me.txtAcc.Visible = False
         '
-        'Button1
-        '
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(517, 477)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(30, 30)
-        Me.Button1.TabIndex = 3334
-        Me.Button1.UseVisualStyleBackColor = False
-        '
-        'Button4
-        '
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_add_data
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(365, 5)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(33, 33)
-        Me.Button4.TabIndex = 3333
-        Me.Button4.UseVisualStyleBackColor = False
-        '
         'Label2
         '
         Me.Label2.AutoSize = True
@@ -191,18 +165,42 @@ Partial Class FrmAccSetStore
         Me.Label2.TabIndex = 3356
         Me.Label2.Text = "Save"
         '
+        'btnStore
+        '
+        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_add_data
+        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStore.Location = New System.Drawing.Point(363, 6)
+        Me.btnStore.Name = "btnStore"
+        Me.btnStore.Size = New System.Drawing.Size(30, 30)
+        Me.btnStore.TabIndex = 3357
+        Me.btnStore.TabStop = False
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(517, 475)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3358
+        Me.PictureBox1.TabStop = False
+        '
         'FrmAccSetStore
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 512)
+        Me.Controls.Add(Me.PictureBox1)
+        Me.Controls.Add(Me.btnStore)
         Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.cboStore)
-        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.DgvCust)
         Me.Controls.Add(Me.txtAcc)
         Me.Controls.Add(Me.Label1)
@@ -213,10 +211,13 @@ Partial Class FrmAccSetStore
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmAccSetStore"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ခွင့်ပြု ဆိုင်/ဂိုထောင် သတ်မှတ်ရန်"
         CType(Me.DgvCust, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -228,9 +229,9 @@ Partial Class FrmAccSetStore
     Friend WithEvents MenuStrip1 As MenuStrip
     Friend WithEvents cboStore As ComboBox
     Friend WithEvents Label5 As Label
-    Friend WithEvents Button4 As Button
     Friend WithEvents Label1 As Label
     Friend WithEvents txtAcc As TextBox
-    Friend WithEvents Button1 As Button
     Friend WithEvents Label2 As Label
+    Friend WithEvents btnStore As PictureBox
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

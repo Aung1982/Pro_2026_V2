@@ -684,7 +684,7 @@ Partial Class UC_P2
         Me.chkSaleCury.AutoSize = True
         Me.chkSaleCury.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSaleCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkSaleCury.Location = New System.Drawing.Point(14, 399)
+        Me.chkSaleCury.Location = New System.Drawing.Point(14, 368)
         Me.chkSaleCury.Name = "chkSaleCury"
         Me.chkSaleCury.Size = New System.Drawing.Size(89, 30)
         Me.chkSaleCury.TabIndex = 15
@@ -785,7 +785,7 @@ Partial Class UC_P2
         Me.DgvPrice.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter
         Me.DgvPrice.EnableHeadersVisualStyles = False
         Me.DgvPrice.GridColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
-        Me.DgvPrice.Location = New System.Drawing.Point(14, 442)
+        Me.DgvPrice.Location = New System.Drawing.Point(14, 411)
         Me.DgvPrice.Name = "DgvPrice"
         DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -798,7 +798,7 @@ Partial Class UC_P2
         Me.DgvPrice.RowHeadersVisible = False
         Me.DgvPrice.RowHeadersWidth = 51
         Me.DgvPrice.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvPrice.Size = New System.Drawing.Size(402, 147)
+        Me.DgvPrice.Size = New System.Drawing.Size(402, 175)
         Me.DgvPrice.TabIndex = 19
         '
         'DataGridViewTextBoxColumn5
@@ -840,7 +840,7 @@ Partial Class UC_P2
         Me.chkNoTax.AutoSize = True
         Me.chkNoTax.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkNoTax.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkNoTax.Location = New System.Drawing.Point(314, 399)
+        Me.chkNoTax.Location = New System.Drawing.Point(314, 368)
         Me.chkNoTax.Name = "chkNoTax"
         Me.chkNoTax.Size = New System.Drawing.Size(104, 30)
         Me.chkNoTax.TabIndex = 18
@@ -865,7 +865,7 @@ Partial Class UC_P2
         Me.chkNoQty.AutoSize = True
         Me.chkNoQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkNoQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkNoQty.Location = New System.Drawing.Point(195, 399)
+        Me.chkNoQty.Location = New System.Drawing.Point(195, 368)
         Me.chkNoQty.Name = "chkNoQty"
         Me.chkNoQty.Size = New System.Drawing.Size(115, 30)
         Me.chkNoQty.TabIndex = 17
@@ -878,7 +878,7 @@ Partial Class UC_P2
         Me.chkConsig.AutoSize = True
         Me.chkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkConsig.Location = New System.Drawing.Point(108, 399)
+        Me.chkConsig.Location = New System.Drawing.Point(108, 368)
         Me.chkConsig.Name = "chkConsig"
         Me.chkConsig.Size = New System.Drawing.Size(82, 30)
         Me.chkConsig.TabIndex = 16
@@ -909,7 +909,7 @@ Partial Class UC_P2
         Me.Panel2.Controls.Add(Me.Label7)
         Me.Panel2.Location = New System.Drawing.Point(26, 187)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(380, 192)
+        Me.Panel2.Size = New System.Drawing.Size(380, 159)
         Me.Panel2.TabIndex = 7
         '
         'PictureBox2
@@ -980,10 +980,11 @@ Partial Class UC_P2
         Me.cbo4Unit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cbo4Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cbo4Unit.FormattingEnabled = True
-        Me.cbo4Unit.Location = New System.Drawing.Point(236, 146)
+        Me.cbo4Unit.Location = New System.Drawing.Point(79, 101)
         Me.cbo4Unit.Name = "cbo4Unit"
-        Me.cbo4Unit.Size = New System.Drawing.Size(120, 34)
+        Me.cbo4Unit.Size = New System.Drawing.Size(20, 34)
         Me.cbo4Unit.TabIndex = 14
+        Me.cbo4Unit.Visible = False
         '
         'txt4Unit
         '
@@ -991,19 +992,20 @@ Partial Class UC_P2
         Me.txt4Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt4Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txt4Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.txt4Unit.Location = New System.Drawing.Point(178, 147)
+        Me.txt4Unit.Location = New System.Drawing.Point(57, 100)
         Me.txt4Unit.Name = "txt4Unit"
-        Me.txt4Unit.Size = New System.Drawing.Size(54, 33)
+        Me.txt4Unit.Size = New System.Drawing.Size(16, 33)
         Me.txt4Unit.TabIndex = 13
         Me.txt4Unit.Text = "0"
         Me.txt4Unit.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.txt4Unit.Visible = False
         '
         'txtSaleUName
         '
         Me.txtSaleUName.BackColor = System.Drawing.Color.White
         Me.txtSaleUName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtSaleUName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSaleUName.Location = New System.Drawing.Point(3, 148)
+        Me.txtSaleUName.Location = New System.Drawing.Point(11, 65)
         Me.txtSaleUName.Name = "txtSaleUName"
         Me.txtSaleUName.Size = New System.Drawing.Size(18, 33)
         Me.txtSaleUName.TabIndex = 3543
@@ -1013,12 +1015,13 @@ Partial Class UC_P2
         '
         Me.lblPU4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPU4.ForeColor = System.Drawing.Color.Black
-        Me.lblPU4.Location = New System.Drawing.Point(23, 151)
+        Me.lblPU4.Location = New System.Drawing.Point(41, 104)
         Me.lblPU4.Name = "lblPU4"
-        Me.lblPU4.Size = New System.Drawing.Size(149, 26)
+        Me.lblPU4.Size = New System.Drawing.Size(10, 26)
         Me.lblPU4.TabIndex = 3549
         Me.lblPU4.Text = "၁ တောင့် ="
         Me.lblPU4.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblPU4.Visible = False
         '
         'cbo3Unit
         '
@@ -1027,7 +1030,7 @@ Partial Class UC_P2
         Me.cbo3Unit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cbo3Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cbo3Unit.FormattingEnabled = True
-        Me.cbo3Unit.Location = New System.Drawing.Point(236, 108)
+        Me.cbo3Unit.Location = New System.Drawing.Point(236, 112)
         Me.cbo3Unit.Name = "cbo3Unit"
         Me.cbo3Unit.Size = New System.Drawing.Size(120, 34)
         Me.cbo3Unit.TabIndex = 12
@@ -1038,7 +1041,7 @@ Partial Class UC_P2
         Me.txt3Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt3Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txt3Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.txt3Unit.Location = New System.Drawing.Point(178, 109)
+        Me.txt3Unit.Location = New System.Drawing.Point(178, 113)
         Me.txt3Unit.Name = "txt3Unit"
         Me.txt3Unit.Size = New System.Drawing.Size(54, 33)
         Me.txt3Unit.TabIndex = 11
@@ -1049,7 +1052,7 @@ Partial Class UC_P2
         '
         Me.lblPU3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPU3.ForeColor = System.Drawing.Color.Black
-        Me.lblPU3.Location = New System.Drawing.Point(23, 113)
+        Me.lblPU3.Location = New System.Drawing.Point(23, 116)
         Me.lblPU3.Name = "lblPU3"
         Me.lblPU3.Size = New System.Drawing.Size(149, 26)
         Me.lblPU3.TabIndex = 3547
@@ -1063,7 +1066,7 @@ Partial Class UC_P2
         Me.cbo2Unit.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.cbo2Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cbo2Unit.FormattingEnabled = True
-        Me.cbo2Unit.Location = New System.Drawing.Point(236, 71)
+        Me.cbo2Unit.Location = New System.Drawing.Point(236, 68)
         Me.cbo2Unit.Name = "cbo2Unit"
         Me.cbo2Unit.Size = New System.Drawing.Size(120, 34)
         Me.cbo2Unit.TabIndex = 10
@@ -1074,7 +1077,7 @@ Partial Class UC_P2
         Me.txt2Unit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt2Unit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txt2Unit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.txt2Unit.Location = New System.Drawing.Point(178, 73)
+        Me.txt2Unit.Location = New System.Drawing.Point(178, 69)
         Me.txt2Unit.Name = "txt2Unit"
         Me.txt2Unit.Size = New System.Drawing.Size(54, 33)
         Me.txt2Unit.TabIndex = 9
@@ -1085,7 +1088,7 @@ Partial Class UC_P2
         '
         Me.lblPU2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPU2.ForeColor = System.Drawing.Color.Black
-        Me.lblPU2.Location = New System.Drawing.Point(23, 76)
+        Me.lblPU2.Location = New System.Drawing.Point(23, 72)
         Me.lblPU2.Name = "lblPU2"
         Me.lblPU2.Size = New System.Drawing.Size(149, 26)
         Me.lblPU2.TabIndex = 3545

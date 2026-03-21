@@ -470,6 +470,7 @@ Partial Class FrmConversionItem
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmConversionItem"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Gift Set လက်ဆောင်ခြင်း"

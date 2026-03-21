@@ -107,6 +107,7 @@ Partial Class FrmOTP
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmOTP"
+        Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "O T P"
         Me.ResumeLayout(False)

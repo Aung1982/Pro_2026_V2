@@ -130,6 +130,7 @@ Partial Class FrmChangeAccPwd
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmChangeAccPwd"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အကောင့်လျှို့ဝှက်နံပါတ်ပြောင်းရန်"

@@ -32,6 +32,7 @@ Partial Class FrmServicesNewAdd
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button3 = New System.Windows.Forms.Button()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -41,15 +42,15 @@ Partial Class FrmServicesNewAdd
         Me.cboUnit.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboUnit.FormattingEnabled = True
-        Me.cboUnit.Location = New System.Drawing.Point(323, 12)
+        Me.cboUnit.Location = New System.Drawing.Point(501, 17)
         Me.cboUnit.Name = "cboUnit"
-        Me.cboUnit.Size = New System.Drawing.Size(175, 34)
+        Me.cboUnit.Size = New System.Drawing.Size(35, 34)
         Me.cboUnit.TabIndex = 56
         Me.cboUnit.Visible = False
         '
         'txtOName
         '
-        Me.txtOName.Location = New System.Drawing.Point(517, 117)
+        Me.txtOName.Location = New System.Drawing.Point(386, 12)
         Me.txtOName.Name = "txtOName"
         Me.txtOName.Size = New System.Drawing.Size(30, 28)
         Me.txtOName.TabIndex = 63
@@ -60,7 +61,7 @@ Partial Class FrmServicesNewAdd
         Me.txtName.BackColor = System.Drawing.Color.White
         Me.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtName.Location = New System.Drawing.Point(207, 115)
+        Me.txtName.Location = New System.Drawing.Point(207, 114)
         Me.txtName.Name = "txtName"
         Me.txtName.Size = New System.Drawing.Size(175, 33)
         Me.txtName.TabIndex = 1
@@ -70,7 +71,7 @@ Partial Class FrmServicesNewAdd
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(136, 120)
+        Me.Label10.Location = New System.Drawing.Point(136, 117)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(63, 26)
         Me.Label10.TabIndex = 59
@@ -81,7 +82,7 @@ Partial Class FrmServicesNewAdd
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label14.Location = New System.Drawing.Point(252, 17)
+        Me.Label14.Location = New System.Drawing.Point(329, 12)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(39, 26)
         Me.Label14.TabIndex = 60
@@ -90,7 +91,7 @@ Partial Class FrmServicesNewAdd
         '
         'AID
         '
-        Me.AID.Location = New System.Drawing.Point(517, 84)
+        Me.AID.Location = New System.Drawing.Point(447, 17)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(30, 28)
         Me.AID.TabIndex = 62
@@ -135,12 +136,29 @@ Partial Class FrmServicesNewAdd
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
         '
+        'Button3
+        '
+        Me.Button3.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button3.BackColor = System.Drawing.Color.White
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.draft_delete
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.White
+        Me.Button3.Location = New System.Drawing.Point(385, 115)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(31, 31)
+        Me.Button3.TabIndex = 3571
+        Me.Button3.UseVisualStyleBackColor = False
+        '
         'FrmServicesNewAdd
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 340)
+        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.cboUnit)
         Me.Controls.Add(Me.txtOName)
@@ -174,4 +192,5 @@ Partial Class FrmServicesNewAdd
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button
+    Friend WithEvents Button3 As Button
 End Class

@@ -7,7 +7,7 @@ Public Class UCCashAccount
     Public Shared Dgv_CA As DataGridView
     Public Shared DGVCBName As DataGridView
     Public Shared DGVCAName As DataGridView
-
+    Public Shared isProcessed As Boolean = False
     Dim AddCtrlStd As Boolean
     'Public Shared CA_AID As Integer
     Public Sub New()
@@ -55,6 +55,7 @@ Public Class UCCashAccount
         Dgv_CA.Height = 511
     End Sub
     Public Sub LoadIni()
+        isProcessed = False
         'txtCA_Name.Text = ""
         'CboType.SelectedText = 1
         pnlUpCA.Visible = True
@@ -117,31 +118,23 @@ Public Class UCCashAccount
             PnlOpening.Visible = False
         End If
     End Sub
+    'Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
+    '    isProcessed = False
+    'End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-        If Me.Visible = False AndAlso AddCtrlStd = True Then
+        If isProcessed Then
             Try
-                Me.Cursor = Cursors.WaitCursor
-                Get_CA_Account()
-                Get_CashAccount()
-                Me.Cursor = Cursors.Arrow
-            Catch ex As Exception
-                Me.Cursor = Cursors.Arrow
-            End Try
-        End If
-    End Sub
-    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        If AddCtrlStd = True Then
-            Try
-                Me.Cursor = Cursors.WaitCursor
-                Get_CA_Account()
-                Get_CashAccount()
-                Me.Cursor = Cursors.Arrow
-            Catch ex As Exception
-                Me.Cursor = Cursors.Arrow
-            End Try
-        End If
-    End Sub
+                isProcessed = False
 
+                Me.Cursor = Cursors.WaitCursor
+                Get_CA_Account()
+                Get_CashAccount()
+
+            Finally
+                Me.Cursor = Cursors.Arrow
+            End Try
+        End If
+    End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmCashAccountName.AID.Text = ""
         FrmCashAccountName.cboStore.Enabled = True
@@ -435,16 +428,16 @@ Public Class UCCashAccount
         Dim isC As Integer = 0
         If cboCashBank.Text = "CASH" Then
             isC = 1
-            'in_ = "(InAmt - DisAmt) as inA,"
-            'out_ = "(OutAmt - DisAmt) as outA,"
-            If Std_Currency <> "" Then
-                Dgv_CA.Columns(5).Visible = True
-                Dgv_CA.Columns(6).Visible = True
-            End If
-        Else
-            Dgv_CA.Columns(5).Visible = False
-            Dgv_CA.Columns(6).Visible = False
+            'If Std_Currency <> "" Then
+            '    Dgv_CA.Columns(5).Visible = True
+            '    Dgv_CA.Columns(6).Visible = True
+            'End If
+            'Else
+            '    Dgv_CA.Columns(5).Visible = False
+            '    Dgv_CA.Columns(6).Visible = False
         End If
+        Dgv_CA.Columns(7).Visible = False
+        Dgv_CA.Columns(6).Visible = False
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -495,8 +488,8 @@ Public Class UCCashAccount
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
 
-                    Dgv_CA.Columns(5).Visible = False
-                    Dgv_CA.Columns(6).Visible = False
+                    Dgv_CA.Columns(5).Visible = True
+                    'Dgv_CA.Columns(6).Visible = False
 
                     Rpt_Print_Label = "Cash Account (ငွေသွင်း/ငွေထုတ် မှတ်တမ်း) " & stDate & " to " & edDate
                     Rpt_Print_Dgv = Dgv_CA

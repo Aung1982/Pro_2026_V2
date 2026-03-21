@@ -25,6 +25,7 @@ Public Class UC_P2
     Public Shared AddCtrlStd As Boolean
     Private isSaleUnitInsert As Boolean
     Dim DgvEdit As Boolean
+    Dim isStockIsNew As Boolean
 
     'Dim UCPOut2 As UC_POut2 = New UC_POut2
     Public Sub New()
@@ -244,6 +245,7 @@ Public Class UC_P2
         End If
     End Sub
     Public Sub LoadIni()
+        isStockIsNew = True
         SelectedCurrency = ""
         isImei_ = 0
         _PUnit = ""
@@ -502,7 +504,7 @@ Public Class UC_P2
                 FrmPurchaseIMEI.ShowDialog()
                 rows(0).Item("IMEI_List") = FrmPurchaseIMEI.PurchasedIMEI
                 Dim i_count() As String = FrmPurchaseIMEI.PurchasedIMEI.Split("£")
-                Dgv.CurrentRow.Cells(13).Value = CStr(i_count.Count - 1)
+                Dgv.CurrentRow.Cells(6).Value = CStr(i_count.Count - 1)
             End If
         End If
     End Sub
@@ -514,70 +516,6 @@ Public Class UC_P2
             Try
                 If e.ColumnIndex = 6 And b_ <> "" Then
                     ImeiClick(b_)
-                Else
-                    If e.ColumnIndex = 12 And b_ <> "" Then 'ဒီ‌ေနရာပြန်စစ်ရန်
-                        Dim rows As DataRow() = dt_Src.Select(" Barcode = '" & b_ & "'")
-                        If rows.Count > 0 Then
-                            '//////////////////////
-                            Find_SaleUnit(rows(0).Item("sUName"))
-                            Dim CrStd As Integer = ChangeNumber(rows(0).Item("CrStd").ToString)
-                            With FrmPurchaseInSalePriceShow.DgvRow
-                                If CrStd = 0 Then
-                                    .Columns(1).HeaderText = "လက်လီ Ks"
-                                    .Columns(2).HeaderText = "လက်ကား Ks"
-                                    .Columns(3).HeaderText = "လက်ကား Ks"
-                                Else
-                                    .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
-                                    .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
-                                    .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
-                                End If
-                                .Rows(0).Cells(1).Value = rows(0).Item("SPrice1")
-                                .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
-                                .Rows(0).Cells(3).Value = rows(0).Item("SPrice3")
-
-                                .Rows(1).Cells(1).Value = rows(0).Item("Su2Price1")
-                                .Rows(1).Cells(2).Value = rows(0).Item("Su2Price2")
-                                .Rows(1).Cells(3).Value = rows(0).Item("Su2Price3")
-
-                                .Rows(2).Cells(1).Value = rows(0).Item("Su3Price1")
-                                .Rows(2).Cells(2).Value = rows(0).Item("Su3Price2")
-                                .Rows(2).Cells(3).Value = rows(0).Item("Su3Price3")
-
-                                .Rows(3).Cells(1).Value = rows(0).Item("Su4Price1")
-                                .Rows(3).Cells(2).Value = rows(0).Item("Su4Price2")
-                                .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
-                                'If FrmPurchaseInSalePriceShow.chkSaleCury.Checked Then ရောင်းဈေး သတ်မှတ်တဲ့ နေရာ - အဝယ်မဟုတ်
-                                '    .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
-                                'End If
-
-                            End With
-                            FrmPurchaseInSalePriceShow.ShowDialog()
-                            With FrmPurchaseInSalePriceShow.DgvRow
-                                For Each row As DataRow In dt_Src.Rows
-                                    If row("Barcode") = b_ Then
-                                        row("SPrice1") = ChangeNumber(.Rows(0).Cells(1).Value.ToString)
-                                        row("SPrice2") = ChangeNumber(.Rows(0).Cells(2).Value.ToString)
-                                        row("SPrice3") = ChangeNumber(.Rows(0).Cells(3).Value.ToString)
-
-                                        row("Su2Price1") = ChangeNumber(.Rows(1).Cells(1).Value.ToString)
-                                        row("Su2Price2") = ChangeNumber(.Rows(1).Cells(2).Value.ToString)
-                                        row("Su2Price3") = ChangeNumber(.Rows(1).Cells(3).Value.ToString)
-
-                                        row("Su3Price1") = ChangeNumber(.Rows(2).Cells(1).Value.ToString)
-                                        row("Su3Price2") = ChangeNumber(.Rows(2).Cells(2).Value.ToString)
-                                        row("Su3Price3") = ChangeNumber(.Rows(2).Cells(3).Value.ToString)
-
-                                        row("Su4Price1") = ChangeNumber(.Rows(3).Cells(1).Value.ToString)
-                                        row("Su4Price2") = ChangeNumber(.Rows(3).Cells(2).Value.ToString)
-                                        row("Su4Price3") = ChangeNumber(.Rows(3).Cells(3).Value.ToString)
-                                        Exit For
-                                    End If
-                                Next
-                            End With
-                            dt_Src.AcceptChanges()
-                            '/////////////////////
-                        End If
-                    End If
                 End If
             Catch ex As Exception
                 Me.Cursor = Cursors.Arrow
@@ -586,6 +524,71 @@ Public Class UC_P2
         End If
 
     End Sub
+    'Else
+    '    If e.ColumnIndex = 12 And b_ <> "" Then 'ဒီ‌ေနရာပြန်စစ်ရန်
+    '        Dim rows As DataRow() = dt_Src.Select(" Barcode = '" & b_ & "'")
+    '        If rows.Count > 0 Then
+    '            '//////////////////////
+    '            Find_SaleUnit(rows(0).Item("sUName"))
+    '            Dim CrStd As Integer = ChangeNumber(rows(0).Item("CrStd").ToString)
+    '            With FrmPurchaseInSalePriceShow.DgvRow
+    '                If CrStd = 0 Then
+    '                    .Columns(1).HeaderText = "လက်လီ Ks"
+    '                    .Columns(2).HeaderText = "လက်ကား Ks"
+    '                    .Columns(3).HeaderText = "လက်ကား Ks"
+    '                Else
+    '                    .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
+    '                    .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
+    '                    .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
+    '                End If
+    '                .Rows(0).Cells(1).Value = rows(0).Item("SPrice1")
+    '                .Rows(0).Cells(2).Value = rows(0).Item("SPrice2")
+    '                .Rows(0).Cells(3).Value = rows(0).Item("SPrice3")
+
+    '                .Rows(1).Cells(1).Value = rows(0).Item("Su2Price1")
+    '                .Rows(1).Cells(2).Value = rows(0).Item("Su2Price2")
+    '                .Rows(1).Cells(3).Value = rows(0).Item("Su2Price3")
+
+    '                .Rows(2).Cells(1).Value = rows(0).Item("Su3Price1")
+    '                .Rows(2).Cells(2).Value = rows(0).Item("Su3Price2")
+    '                .Rows(2).Cells(3).Value = rows(0).Item("Su3Price3")
+
+    '                .Rows(3).Cells(1).Value = rows(0).Item("Su4Price1")
+    '                .Rows(3).Cells(2).Value = rows(0).Item("Su4Price2")
+    '                .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
+    '                'If FrmPurchaseInSalePriceShow.chkSaleCury.Checked Then ရောင်းဈေး သတ်မှတ်တဲ့ နေရာ - အဝယ်မဟုတ်
+    '                '    .Rows(3).Cells(3).Value = rows(0).Item("Su4Price3")
+    '                'End If
+
+    '            End With
+    '            FrmPurchaseInSalePriceShow.ShowDialog()
+    '            With FrmPurchaseInSalePriceShow.DgvRow
+    '                For Each row As DataRow In dt_Src.Rows
+    '                    If row("Barcode") = b_ Then
+    '                        row("SPrice1") = ChangeNumber(.Rows(0).Cells(1).Value.ToString)
+    '                        row("SPrice2") = ChangeNumber(.Rows(0).Cells(2).Value.ToString)
+    '                        row("SPrice3") = ChangeNumber(.Rows(0).Cells(3).Value.ToString)
+
+    '                        row("Su2Price1") = ChangeNumber(.Rows(1).Cells(1).Value.ToString)
+    '                        row("Su2Price2") = ChangeNumber(.Rows(1).Cells(2).Value.ToString)
+    '                        row("Su2Price3") = ChangeNumber(.Rows(1).Cells(3).Value.ToString)
+
+    '                        row("Su3Price1") = ChangeNumber(.Rows(2).Cells(1).Value.ToString)
+    '                        row("Su3Price2") = ChangeNumber(.Rows(2).Cells(2).Value.ToString)
+    '                        row("Su3Price3") = ChangeNumber(.Rows(2).Cells(3).Value.ToString)
+
+    '                        row("Su4Price1") = ChangeNumber(.Rows(3).Cells(1).Value.ToString)
+    '                        row("Su4Price2") = ChangeNumber(.Rows(3).Cells(2).Value.ToString)
+    '                        row("Su4Price3") = ChangeNumber(.Rows(3).Cells(3).Value.ToString)
+    '                        Exit For
+    '                    End If
+    '                Next
+    '            End With
+    '            dt_Src.AcceptChanges()
+    '            '/////////////////////
+    '        End If
+    '    End If
+
     Private Sub ToolTpLoad()
         Dim Info1 As String = "F1 (ADD Stock),F2 (CASH),F7 (CASH By Supplier),F8 (SAVE DRAFT)."
         _toolTip.Active = True
@@ -855,18 +858,18 @@ Public Class UC_P2
         If SelectedCurrency = "" Then
             FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ Ks"
             FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား Ks"
-            FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား Ks"
+            FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား ၂ Ks"
             Return ""
         Else
             If ChkAID = 1 Then
                 FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
                 FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
-                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား ၂" & SelectedCurrency
                 Return ""
             ElseIf ChkAID = 0 Then
                 FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ Ks"
                 FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား Ks"
-                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား Ks"
+                FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား ၂ Ks"
                 Return ""
             End If
         End If
@@ -2257,6 +2260,7 @@ Public Class UC_P2
         lblPU4.Text = ""
     End Sub
     Private Sub txtClrs_SUnit()
+        isStockIsNew = True
         txtSaleUName.Text = ""
         cbo1Unit.Text = ""
         cbo2Unit.Text = ""
@@ -2723,6 +2727,7 @@ Public Class UC_P2
                 End If
                 txtClrs_SUnit()
                 'txtAID.Text = ""
+                isStockIsNew = False
                 txtBarcode.Text = ""
                 txtStName.Text = ""
                 txtReorder.Text = "0"
@@ -2778,16 +2783,17 @@ Public Class UC_P2
     End Sub
 
     Private Sub SalePrice()
+        If isStockIsNew = False Then Exit Sub
         With DgvPrice
             .Rows.Clear()
             If chkSaleCury.Checked = False Then
                 .Columns(1).HeaderText = "လက်လီ Ks"
                 .Columns(2).HeaderText = "လက်ကား Ks"
-                .Columns(3).HeaderText = "လက်ကား Ks"
+                .Columns(3).HeaderText = "လက်ကား ၂ Ks"
             Else
                 .Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
                 .Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
-                .Columns(3).HeaderText = "လက်ကား " & SelectedCurrency
+                .Columns(3).HeaderText = "လက်ကား ၂ " & SelectedCurrency
             End If
             If cbo1Unit.Text <> "" And cbo1Unit.Text <> "System.Data.DataRowView" Then
                 .Rows.Add()
@@ -2917,26 +2923,26 @@ Public Class UC_P2
                             If cbo1Unit.Text <> "" Then
                                 If .Rows.Count = 0 Then
                                     DgvPrice.Rows.Add()
-                                    .Rows(0).Cells(0).Value = cbo1Unit.Text
                                     .Rows(0).Height = 38
                                     .Rows(0).Cells(0).ReadOnly = True
                                     .Rows(0).Cells(1).ReadOnly = False
                                     .Rows(0).Cells(2).ReadOnly = False
                                     .Rows(0).Cells(3).ReadOnly = False
                                 End If
+                                .Rows(0).Cells(0).Value = cbo1Unit.Text
                                 .Rows(0).Cells(1).Value = dt.Rows(0).Item("SPrice1")
                                 .Rows(0).Cells(2).Value = dt.Rows(0).Item("SPrice2")
                                 .Rows(0).Cells(3).Value = dt.Rows(0).Item("SPrice3")
                                 If cbo2Unit.Text <> "" Then
                                     If .Rows.Count = 1 Then
                                         DgvPrice.Rows.Add()
-                                        .Rows(1).Cells(0).Value = cbo2Unit.Text
                                         .Rows(1).Height = 38
                                         .Rows(1).Cells(0).ReadOnly = True
                                         .Rows(1).Cells(1).ReadOnly = False
                                         .Rows(1).Cells(2).ReadOnly = False
                                         .Rows(1).Cells(3).ReadOnly = False
                                     End If
+                                    .Rows(1).Cells(0).Value = cbo2Unit.Text
                                     .Rows(1).Cells(1).Value = dt.Rows(0).Item("Su2Price1")
                                     .Rows(1).Cells(2).Value = dt.Rows(0).Item("Su2Price2")
                                     .Rows(1).Cells(3).Value = dt.Rows(0).Item("Su2Price3")
@@ -2945,13 +2951,13 @@ Public Class UC_P2
                                 If cbo3Unit.Text <> "" Then
                                     If .Rows.Count = 2 Then
                                         DgvPrice.Rows.Add()
-                                        .Rows(2).Cells(0).Value = cbo3Unit.Text
                                         .Rows(2).Height = 38
                                         .Rows(2).Cells(0).ReadOnly = True
                                         .Rows(2).Cells(1).ReadOnly = False
                                         .Rows(2).Cells(2).ReadOnly = False
                                         .Rows(2).Cells(3).ReadOnly = False
                                     End If
+                                    .Rows(2).Cells(0).Value = cbo3Unit.Text
                                     .Rows(2).Cells(1).Value = dt.Rows(0).Item("Su3Price1")
                                     .Rows(2).Cells(2).Value = dt.Rows(0).Item("Su3Price2")
                                     .Rows(2).Cells(3).Value = dt.Rows(0).Item("Su3Price3")
@@ -2960,13 +2966,13 @@ Public Class UC_P2
                                 If cbo4Unit.Text <> "" Then
                                     If .Rows.Count = 3 Then
                                         DgvPrice.Rows.Add()
-                                        .Rows(3).Cells(0).Value = cbo4Unit.Text
                                         .Rows(3).Height = 38
                                         .Rows(3).Cells(0).ReadOnly = True
                                         .Rows(3).Cells(1).ReadOnly = False
                                         .Rows(3).Cells(2).ReadOnly = False
                                         .Rows(3).Cells(3).ReadOnly = False
                                     End If
+                                    .Rows(3).Cells(0).Value = cbo4Unit.Text
                                     .Rows(3).Cells(1).Value = dt.Rows(0).Item("Su4Price1")
                                     .Rows(3).Cells(2).Value = dt.Rows(0).Item("Su4Price2")
                                     .Rows(3).Cells(3).Value = dt.Rows(0).Item("Su4Price3")
@@ -2984,26 +2990,26 @@ Public Class UC_P2
                             If cbo1Unit.Text <> "" Then
                                 If .Rows.Count = 0 Then
                                     DgvPrice.Rows.Add()
-                                    .Rows(0).Cells(0).Value = cbo1Unit.Text
                                     .Rows(0).Height = 38
                                     .Rows(0).Cells(0).ReadOnly = True
                                     .Rows(0).Cells(1).ReadOnly = False
                                     .Rows(0).Cells(2).ReadOnly = False
                                     .Rows(0).Cells(3).ReadOnly = False
                                 End If
+                                .Rows(0).Cells(0).Value = cbo1Unit.Text
                                 .Rows(0).Cells(1).Value = dt.Rows(0).Item("FSPrice1")
                                 .Rows(0).Cells(2).Value = dt.Rows(0).Item("FSPrice2")
                                 .Rows(0).Cells(3).Value = dt.Rows(0).Item("FSPrice3")
                                 If cbo2Unit.Text <> "" Then
                                     If .Rows.Count = 1 Then
                                         DgvPrice.Rows.Add()
-                                        .Rows(1).Cells(0).Value = cbo2Unit.Text
                                         .Rows(1).Height = 38
                                         .Rows(1).Cells(0).ReadOnly = True
                                         .Rows(1).Cells(1).ReadOnly = False
                                         .Rows(1).Cells(2).ReadOnly = False
                                         .Rows(1).Cells(3).ReadOnly = False
                                     End If
+                                    .Rows(1).Cells(0).Value = cbo2Unit.Text
                                     .Rows(1).Cells(1).Value = dt.Rows(0).Item("FSu2Price1")
                                     .Rows(1).Cells(2).Value = dt.Rows(0).Item("FSu2Price2")
                                     .Rows(1).Cells(3).Value = dt.Rows(0).Item("FSu2Price3")
@@ -3012,13 +3018,13 @@ Public Class UC_P2
                                 If cbo3Unit.Text <> "" Then
                                     If .Rows.Count = 2 Then
                                         DgvPrice.Rows.Add()
-                                        .Rows(2).Cells(0).Value = cbo3Unit.Text
                                         .Rows(2).Height = 38
                                         .Rows(2).Cells(0).ReadOnly = True
                                         .Rows(2).Cells(1).ReadOnly = False
                                         .Rows(2).Cells(2).ReadOnly = False
                                         .Rows(2).Cells(3).ReadOnly = False
                                     End If
+                                    .Rows(2).Cells(0).Value = cbo3Unit.Text
                                     .Rows(2).Cells(1).Value = dt.Rows(0).Item("FSu3Price1")
                                     .Rows(2).Cells(2).Value = dt.Rows(0).Item("FSu3Price2")
                                     .Rows(2).Cells(3).Value = dt.Rows(0).Item("FSu3Price3")
@@ -3027,13 +3033,13 @@ Public Class UC_P2
                                 If cbo4Unit.Text <> "" Then
                                     If .Rows.Count = 3 Then
                                         DgvPrice.Rows.Add()
-                                        .Rows(3).Cells(0).Value = cbo4Unit.Text
                                         .Rows(3).Height = 38
                                         .Rows(3).Cells(0).ReadOnly = True
                                         .Rows(3).Cells(1).ReadOnly = False
                                         .Rows(3).Cells(2).ReadOnly = False
                                         .Rows(3).Cells(3).ReadOnly = False
                                     End If
+                                    .Rows(3).Cells(0).Value = cbo4Unit.Text
                                     .Rows(3).Cells(1).Value = dt.Rows(0).Item("FSu4Price1")
                                     .Rows(3).Cells(2).Value = dt.Rows(0).Item("FSu4Price2")
                                     .Rows(3).Cells(3).Value = dt.Rows(0).Item("FSu4Price3")
@@ -3048,7 +3054,7 @@ Public Class UC_P2
                     'isImei_ = .Item("isIMEI")
                     cboSubCatg.Text = .Item("SubCatg").ToString
                     cboBrdName.Text = .Item("BrdnName").ToString
-
+                    DgvPrice.Refresh()
                     If .Item("isConversion") = 1 Then
                         chkSaleCury.Enabled = False
                         chkConsig.Enabled = False
@@ -3080,12 +3086,15 @@ Public Class UC_P2
                         chkNoTax.Checked = True
                     End If
                 End With
+                isStockIsNew = False
             Else
                 txtClrs_SUnit()
                 txtStName.Focus()
 
             End If
+
         Else
+
             txtClrs_SUnit()
             txtStName.Focus()
             'txtClrs()

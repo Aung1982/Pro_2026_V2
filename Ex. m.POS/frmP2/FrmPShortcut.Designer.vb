@@ -59,7 +59,7 @@ Partial Class FrmPShortcut
         Me.Label18.ForeColor = System.Drawing.Color.Black
         Me.Label18.Location = New System.Drawing.Point(331, 158)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(45, 33)
+        Me.Label18.Size = New System.Drawing.Size(42, 33)
         Me.Label18.TabIndex = 3303
         Me.Label18.Text = "F11"
         '
@@ -81,7 +81,7 @@ Partial Class FrmPShortcut
         Me.Label16.ForeColor = System.Drawing.Color.Black
         Me.Label16.Location = New System.Drawing.Point(331, 108)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(45, 33)
+        Me.Label16.Size = New System.Drawing.Size(42, 33)
         Me.Label16.TabIndex = 3301
         Me.Label16.Text = "F10"
         '
@@ -103,7 +103,7 @@ Partial Class FrmPShortcut
         Me.Label15.ForeColor = System.Drawing.Color.Black
         Me.Label15.Location = New System.Drawing.Point(331, 63)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(35, 33)
+        Me.Label15.Size = New System.Drawing.Size(33, 33)
         Me.Label15.TabIndex = 3299
         Me.Label15.Text = "F8"
         '
@@ -125,7 +125,7 @@ Partial Class FrmPShortcut
         Me.Label13.ForeColor = System.Drawing.Color.Black
         Me.Label13.Location = New System.Drawing.Point(331, 15)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(35, 33)
+        Me.Label13.Size = New System.Drawing.Size(33, 33)
         Me.Label13.TabIndex = 3297
         Me.Label13.Text = "F7"
         '
@@ -147,7 +147,7 @@ Partial Class FrmPShortcut
         Me.Label11.ForeColor = System.Drawing.Color.Black
         Me.Label11.Location = New System.Drawing.Point(7, 204)
         Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(35, 33)
+        Me.Label11.Size = New System.Drawing.Size(33, 33)
         Me.Label11.TabIndex = 3295
         Me.Label11.Text = "F6"
         '
@@ -169,7 +169,7 @@ Partial Class FrmPShortcut
         Me.Label7.ForeColor = System.Drawing.Color.Black
         Me.Label7.Location = New System.Drawing.Point(5, 155)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(35, 33)
+        Me.Label7.Size = New System.Drawing.Size(33, 33)
         Me.Label7.TabIndex = 3291
         Me.Label7.Text = "F3"
         '
@@ -191,7 +191,7 @@ Partial Class FrmPShortcut
         Me.Label5.ForeColor = System.Drawing.Color.Black
         Me.Label5.Location = New System.Drawing.Point(5, 106)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(35, 33)
+        Me.Label5.Size = New System.Drawing.Size(33, 33)
         Me.Label5.TabIndex = 3289
         Me.Label5.Text = "F2"
         '
@@ -213,7 +213,7 @@ Partial Class FrmPShortcut
         Me.Label1.ForeColor = System.Drawing.Color.Black
         Me.Label1.Location = New System.Drawing.Point(5, 15)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(35, 33)
+        Me.Label1.Size = New System.Drawing.Size(33, 33)
         Me.Label1.TabIndex = 3287
         Me.Label1.Text = "F1"
         '
@@ -246,6 +246,7 @@ Partial Class FrmPShortcut
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmPShortcut"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Shortcut Key"

@@ -13,7 +13,7 @@ Public Class FrmAddDeli
     Private Sub FrmAddDeli_Load(sender As Object, e As EventArgs) Handles Me.Load
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         txtName.Text = UnUsedRemove(txtName.Text)
         txtPhNo.Text = UnUsedRemove(txtPhNo.Text)
         txtAddress.Text = UnUsedRemove(txtAddress.Text)
@@ -68,5 +68,42 @@ Public Class FrmAddDeli
             SendNoti("Deli", "")
         End If
         txtClrs()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
+    Private Sub Del_Profile()
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+            Exit Sub
+        End If
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to deli profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("title") = txtOrgName.Text ' DgvDeli.CurrentRow.Cells(1).Value.ToString
+                jsonObjectnew("AID") = AID.Text ' DgvDeli.CurrentRow.Cells(6).Value.ToString
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Profile", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblDProfile Where AID = '" & AID.Text & "';" &
+                                      "Delete from TblDMenProfile Where DAID = '" & AID.Text & "';")
+                        FrmDeli.DgvDeli.Rows.Remove(FrmDeli.DgvDeli.CurrentRow)
+                        FrmDeli.DgvMen.DataSource = Nothing
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        Del_Profile()
     End Sub
 End Class

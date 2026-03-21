@@ -46,5 +46,41 @@ Public Class FrmServicesNewAdd
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        Dele()
+    End Sub
+    Private Sub Dele()
+
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim StSDrt As String = ""
+                Dim AID_ As Integer = ChangeNumber(AID.Text)
+                Dim Name_ As String = txtOName.Text ' DGV_SrvName.CurrentRow.Cells(1).Value.ToString
+                If AID_ > 0 Then ' check all Store in table
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("AID") = AID_.ToString
+                    jsonObjectnew("Name_") = Name_
+                    jsonObjectnew("RegKey") = RegKey
+                    jsonObjectnew("RegAcNo") = RegAcNo
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString() ' Sqlite ထဲက data ဖျက်ရန်ကျန်
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_ServiceNew", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            FrmServicesSetting.isActionService = True
+                            'SendNoti("Services", "")
+                            FrmServicesSetting.DGV_SrvName.Rows.Remove(FrmServicesSetting.DGV_SrvName.CurrentRow)
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+
 End Class
 

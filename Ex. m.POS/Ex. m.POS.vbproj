@@ -73,7 +73,7 @@
     <OptionInfer>On</OptionInfer>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>Excellent POS logo.ico</ApplicationIcon>
+    <ApplicationIcon>pro_icon.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <ManifestCertificateThumbprint>8158DE8B05BCF44E6F59EA8A82A7F47D640685CE</ManifestCertificateThumbprint>
@@ -328,6 +328,12 @@
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </Compile>
     <Compile Include="frmChat\FrmShopName.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\FrmDeperationRecord.Designer.vb">
+      <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmDeperationRecord.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmEditPaidedByVou.Designer.vb">
@@ -1489,6 +1495,9 @@
     <EmbeddedResource Include="frmChat\FrmShopName.resx">
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmDeperationRecord.resx">
+      <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmEditPaidedByVou.resx">
       <DependentUpon>FrmEditPaidedByVou.vb</DependentUpon>
     </EmbeddedResource>
@@ -2229,6 +2238,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="adminicon.ico" />
+    <Content Include="pro_icon.ico" />
+    <None Include="Resources\sale_add_data_white_small.png" />
+    <None Include="Resources\sale_add_data_white.png" />
     <None Include="Resources\close_btn_black.png" />
     <None Include="Resources\ok.png" />
     <None Include="Resources\imei_in_dgv.png" />

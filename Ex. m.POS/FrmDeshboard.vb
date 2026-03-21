@@ -240,6 +240,7 @@ Public Class FrmDeshboard
         GetConfig()
         ReadXmlPSetUp("PageSetup")
         GetPrinters(FrmSelectVrSetup.cboPrinterName)
+        GetPrinters(FrmSalePrinterSetting.cboPrinterName)
         CreateDGV_2(8)
         CreateDGV(8)
 

@@ -53,7 +53,7 @@ Public Class FrmAddAccount
 
 
     Private Sub FrmAddAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        UCCashAccount.isProcessed = True
     End Sub
 
     Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click

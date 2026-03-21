@@ -51,6 +51,7 @@ Partial Class UCGenrealLedger
         Me.Label2 = New System.Windows.Forms.Label()
         Me.lblDetailsTotal = New System.Windows.Forms.Label()
         Me.btnFind = New System.Windows.Forms.PictureBox()
+        Me.Button2 = New System.Windows.Forms.Button()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -319,11 +320,21 @@ Partial Class UCGenrealLedger
         Me.btnFind.TabIndex = 3556
         Me.btnFind.TabStop = False
         '
+        'Button2
+        '
+        Me.Button2.Location = New System.Drawing.Point(403, 60)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(123, 32)
+        Me.Button2.TabIndex = 3557
+        Me.Button2.Text = "Depecration Record"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
         'UCGenrealLedger
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.btnFind)
         Me.Controls.Add(Me.lblDetailsTotal)
         Me.Controls.Add(Me.Label2)
@@ -364,4 +375,5 @@ Partial Class UCGenrealLedger
     Friend WithEvents Label2 As Label
     Friend WithEvents lblDetailsTotal As Label
     Friend WithEvents btnFind As PictureBox
+    Friend WithEvents Button2 As Button
 End Class

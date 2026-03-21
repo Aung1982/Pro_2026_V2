@@ -513,7 +513,7 @@ Public Class UCPosRpt
                 dgv.Columns.Add("oQty", "အရေအတွက်မှ")
                 dgv.Columns.Add("eQty", "အရေအတွက်သို့")
                 dgv.Columns.Add("Unit", "Unit")
-
+                'OVER(ORDER BY AID ASC) AS Row, CONVERT(VARCHAR(10), IDate, 23) AS IDate,Barcode,StockName,Catg,Store,Unit, oQty, eQty
                 With dgv.Columns
                     .Item("Row").FillWeight = 6
                     .Item("IDate").FillWeight = 12
@@ -1093,14 +1093,14 @@ Public Class UCPosRpt
         Dgv_Sale.Columns.Clear()
         Dgv_Sale.Rows.Clear()
         Dgv_Sale.AllowUserToAddRows = False
-
+        Dgv_Sale.AutoGenerateColumns = False
         ' Define columns
-        Dgv_Sale.Columns.Add("No.", "Row")
-        Dgv_Sale.Columns.Add("Barcode", "cBarcode")
-        Dgv_Sale.Columns.Add("ပစ္စည်းအမည်", "cName")
-        Dgv_Sale.Columns.Add("ဆိုင်/ဆိုင်ခွဲ", "Store")
-        Dgv_Sale.Columns.Add("အရေအတွက်", "Qty")
-        Dgv_Sale.Columns.Add("Unit", "unit")
+        Dgv_Sale.Columns.Add("Row", "No.")
+        Dgv_Sale.Columns.Add("cBarcode", "Barcode")
+        Dgv_Sale.Columns.Add("cName", "ပစ္စည်းအမည်")
+        Dgv_Sale.Columns.Add("Store", "ဆိုင်/ဆိုင်ခွဲ")
+        Dgv_Sale.Columns.Add("Qty", "အရေအတွက်")
+        Dgv_Sale.Columns.Add("unit", "Unit")
 
         With Dgv_Sale.Columns
             .Item("Row").FillWeight = 6
@@ -1564,7 +1564,8 @@ Public Class UCPosRpt
 
             Case "အပြောင်းအရွှေ့စာရင်း"
                 cboSaleDate.Enabled = True
-                cboSaleSearch.DataSource = Store_Table
+                Dim dtSt As DataTable = Store_Table.Copy()
+                cboSaleSearch.DataSource = dtSt ' Store_Table
                 cboSaleSearch.DisplayMember = "Store"
 
             Case "Supplier တစ်ဦးချင်း"
@@ -1959,7 +1960,10 @@ Public Class UCPosRpt
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Columns.Count - 1
-                    dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
+                    If dt.Columns(j).ColumnName <> "Store" And dt.Columns(j).ColumnName <> "Catg" Then
+                        'OVER(ORDER BY AID ASC) AS Row, CONVERT(VARCHAR(10), IDate, 23) AS IDate,Barcode,StockName,Catg,Store,Unit, oQty, eQty
+                        dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
+                    End If
                 Next
                 dgv.DataSource = dt
             End If

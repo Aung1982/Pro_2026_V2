@@ -262,6 +262,8 @@ Partial Class FrmPQtyBySQty
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmPQtyBySQty"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အရေအတွက်"
         Me.grpQty.ResumeLayout(False)

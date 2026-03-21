@@ -30,12 +30,12 @@ Partial Class FrmRegOffline
         Me.cboDrive = New System.Windows.Forms.ComboBox()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.Label5 = New System.Windows.Forms.Label()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.txtApiUrl = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
-        Me.Label5 = New System.Windows.Forms.Label()
         Me.GroupBox2.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -128,6 +128,16 @@ Partial Class FrmRegOffline
         Me.GroupBox2.TabIndex = 69
         Me.GroupBox2.TabStop = False
         '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Location = New System.Drawing.Point(334, 65)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(94, 22)
+        Me.Label5.TabIndex = 3328
+        Me.Label5.Text = "192.168.0.3:7070"
+        '
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.White
@@ -177,16 +187,6 @@ Partial Class FrmRegOffline
         '
         Me.BackgroundWorker1.WorkerReportsProgress = True
         '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(334, 65)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(94, 22)
-        Me.Label5.TabIndex = 3328
-        Me.Label5.Text = "192.168.0.3:7070"
-        '
         'FrmRegOffline
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -202,6 +202,7 @@ Partial Class FrmRegOffline
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmRegOffline"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "FrmRegOffline"

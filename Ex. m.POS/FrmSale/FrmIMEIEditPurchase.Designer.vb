@@ -48,6 +48,8 @@ Partial Class FrmIMEIEditPurchase
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmIMEIEditPurchase"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "IMEI ပြင်ရန်"
         Me.ResumeLayout(False)

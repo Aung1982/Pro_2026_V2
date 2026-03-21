@@ -25,30 +25,20 @@ Partial Class UCCashBook
         Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle25 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle26 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle24 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle25 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle26 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle24 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.pnlCashBook = New System.Windows.Forms.Panel()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.lblDate = New System.Windows.Forms.Label()
         Me.DgvCB = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.MstOpening = New System.Windows.Forms.MenuStrip()
         Me.ToolStripMenuItem35 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem36 = New System.Windows.Forms.ToolStripMenuItem()
@@ -151,6 +141,16 @@ Partial Class UCCashBook
         Me.btnFind = New System.Windows.Forms.PictureBox()
         Me.btnOpening = New System.Windows.Forms.PictureBox()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
+        Me.LDesc = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.LCash = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.LBank = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.LTotal = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.RDesc = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.RCash = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.RBank = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.RTotal = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.LType = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.RType = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlCashBook.SuspendLayout()
         CType(Me.DgvCB, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MstOpening.SuspendLayout()
@@ -225,7 +225,7 @@ Partial Class UCCashBook
         Me.DgvCB.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle14
         Me.DgvCB.ColumnHeadersHeight = 50
         Me.DgvCB.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvCB.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.Column7, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.DataGridViewTextBoxColumn4, Me.Column8})
+        Me.DgvCB.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.LDesc, Me.LCash, Me.LBank, Me.LTotal, Me.RDesc, Me.RCash, Me.RBank, Me.RTotal, Me.LType, Me.RType})
         DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle21.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle21.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -252,80 +252,6 @@ Partial Class UCCashBook
         Me.DgvCB.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DgvCB.Size = New System.Drawing.Size(785, 522)
         Me.DgvCB.TabIndex = 3531
-        '
-        'DataGridViewTextBoxColumn1
-        '
-        Me.DataGridViewTextBoxColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn1.HeaderText = "Description"
-        Me.DataGridViewTextBoxColumn1.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
-        '
-        'DataGridViewTextBoxColumn2
-        '
-        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn2.DefaultCellStyle = DataGridViewCellStyle15
-        Me.DataGridViewTextBoxColumn2.HeaderText = "CASH"
-        Me.DataGridViewTextBoxColumn2.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        Me.DataGridViewTextBoxColumn2.Width = 120
-        '
-        'DataGridViewTextBoxColumn3
-        '
-        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.DataGridViewTextBoxColumn3.DefaultCellStyle = DataGridViewCellStyle16
-        Me.DataGridViewTextBoxColumn3.HeaderText = "BANK"
-        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Width = 120
-        '
-        'Column7
-        '
-        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column7.DefaultCellStyle = DataGridViewCellStyle17
-        Me.Column7.HeaderText = "TOTAL"
-        Me.Column7.Name = "Column7"
-        Me.Column7.Visible = False
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "Description"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Width = 160
-        '
-        'Column4
-        '
-        DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column4.DefaultCellStyle = DataGridViewCellStyle18
-        Me.Column4.HeaderText = "CASH"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Width = 120
-        '
-        'Column5
-        '
-        DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column5.DefaultCellStyle = DataGridViewCellStyle19
-        Me.Column5.HeaderText = "BANK"
-        Me.Column5.Name = "Column5"
-        Me.Column5.Width = 120
-        '
-        'Column6
-        '
-        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column6.DefaultCellStyle = DataGridViewCellStyle20
-        Me.Column6.HeaderText = "TOTAL"
-        Me.Column6.Name = "Column6"
-        Me.Column6.Visible = False
-        '
-        'DataGridViewTextBoxColumn4
-        '
-        Me.DataGridViewTextBoxColumn4.HeaderText = "inKey"
-        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
-        Me.DataGridViewTextBoxColumn4.Visible = False
-        '
-        'Column8
-        '
-        Me.Column8.HeaderText = "outKey"
-        Me.Column8.Name = "Column8"
-        Me.Column8.Visible = False
         '
         'MstOpening
         '
@@ -1048,6 +974,7 @@ Partial Class UCCashBook
         Me.DataGridViewTextBoxColumn8.DefaultCellStyle = DataGridViewCellStyle24
         Me.DataGridViewTextBoxColumn8.HeaderText = "Amount"
         Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
+        Me.DataGridViewTextBoxColumn8.Width = 90
         '
         'Column1
         '
@@ -1191,6 +1118,80 @@ Partial Class UCCashBook
         Me.PictureBox4.TabIndex = 3558
         Me.PictureBox4.TabStop = False
         '
+        'LDesc
+        '
+        Me.LDesc.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.LDesc.HeaderText = "Description"
+        Me.LDesc.MinimumWidth = 6
+        Me.LDesc.Name = "LDesc"
+        '
+        'LCash
+        '
+        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.LCash.DefaultCellStyle = DataGridViewCellStyle15
+        Me.LCash.HeaderText = "CASH"
+        Me.LCash.MinimumWidth = 6
+        Me.LCash.Name = "LCash"
+        Me.LCash.Width = 120
+        '
+        'LBank
+        '
+        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.LBank.DefaultCellStyle = DataGridViewCellStyle16
+        Me.LBank.HeaderText = "BANK"
+        Me.LBank.Name = "LBank"
+        Me.LBank.Width = 120
+        '
+        'LTotal
+        '
+        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.LTotal.DefaultCellStyle = DataGridViewCellStyle17
+        Me.LTotal.HeaderText = "TOTAL"
+        Me.LTotal.Name = "LTotal"
+        Me.LTotal.Visible = False
+        '
+        'RDesc
+        '
+        Me.RDesc.HeaderText = "Description"
+        Me.RDesc.Name = "RDesc"
+        Me.RDesc.Width = 160
+        '
+        'RCash
+        '
+        DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.RCash.DefaultCellStyle = DataGridViewCellStyle18
+        Me.RCash.HeaderText = "CASH"
+        Me.RCash.Name = "RCash"
+        Me.RCash.Width = 120
+        '
+        'RBank
+        '
+        DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.RBank.DefaultCellStyle = DataGridViewCellStyle19
+        Me.RBank.HeaderText = "BANK"
+        Me.RBank.Name = "RBank"
+        Me.RBank.Width = 120
+        '
+        'RTotal
+        '
+        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.RTotal.DefaultCellStyle = DataGridViewCellStyle20
+        Me.RTotal.HeaderText = "TOTAL"
+        Me.RTotal.Name = "RTotal"
+        Me.RTotal.Visible = False
+        '
+        'LType
+        '
+        Me.LType.HeaderText = "inKey"
+        Me.LType.Name = "LType"
+        Me.LType.Visible = False
+        '
+        'RType
+        '
+        Me.RType.HeaderText = "outKey"
+        Me.RType.Name = "RType"
+        Me.RType.Visible = False
+        '
         'UCCashBook
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -1333,16 +1334,12 @@ Partial Class UCCashBook
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Panel4 As Panel
     Friend WithEvents DgvDetails As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
-    Friend WithEvents Column7 As DataGridViewTextBoxColumn
-    Friend WithEvents Column3 As DataGridViewTextBoxColumn
-    Friend WithEvents Column4 As DataGridViewTextBoxColumn
-    Friend WithEvents Column5 As DataGridViewTextBoxColumn
-    Friend WithEvents Column6 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
-    Friend WithEvents Column8 As DataGridViewTextBoxColumn
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents BtnOut As PictureBox
+    Friend WithEvents btnIn As PictureBox
+    Friend WithEvents btnFind As PictureBox
+    Friend WithEvents btnOpening As PictureBox
+    Friend WithEvents PictureBox4 As PictureBox
     Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewImageColumn
@@ -1351,10 +1348,14 @@ Partial Class UCCashBook
     Friend WithEvents Column11 As DataGridViewTextBoxColumn
     Friend WithEvents Column10 As DataGridViewTextBoxColumn
     Friend WithEvents Column12 As DataGridViewTextBoxColumn
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents BtnOut As PictureBox
-    Friend WithEvents btnIn As PictureBox
-    Friend WithEvents btnFind As PictureBox
-    Friend WithEvents btnOpening As PictureBox
-    Friend WithEvents PictureBox4 As PictureBox
+    Friend WithEvents LDesc As DataGridViewTextBoxColumn
+    Friend WithEvents LCash As DataGridViewTextBoxColumn
+    Friend WithEvents LBank As DataGridViewTextBoxColumn
+    Friend WithEvents LTotal As DataGridViewTextBoxColumn
+    Friend WithEvents RDesc As DataGridViewTextBoxColumn
+    Friend WithEvents RCash As DataGridViewTextBoxColumn
+    Friend WithEvents RBank As DataGridViewTextBoxColumn
+    Friend WithEvents RTotal As DataGridViewTextBoxColumn
+    Friend WithEvents LType As DataGridViewTextBoxColumn
+    Friend WithEvents RType As DataGridViewTextBoxColumn
 End Class

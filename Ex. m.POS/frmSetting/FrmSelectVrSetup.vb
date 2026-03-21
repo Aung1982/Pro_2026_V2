@@ -89,7 +89,7 @@ Public Class FrmSelectVrSetup
         Load_Xml()
     End Sub
 
-    Private Sub UiButton1_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub UiButton1_Click(sender As Object, e As EventArgs) Handles Button3.Click
         x_SRemark = txtVSRmk.Text
 
         x_VrInPoint = ChkVrInPoint.Checked
@@ -147,7 +147,9 @@ Public Class FrmSelectVrSetup
         lblFonts.Font = VouFont
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        Close()
+
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
     End Sub
 End Class

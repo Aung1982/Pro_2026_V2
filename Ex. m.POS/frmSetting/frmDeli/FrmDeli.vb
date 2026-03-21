@@ -4,23 +4,23 @@ Imports Newtonsoft.Json.Linq
 Public Class FrmDeli
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
-            .BorderStyle = BorderStyle.FixedSingle
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White ' Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
-            .RowTemplate.Height = 38
         End With
     End Sub
     Private Sub FrmDeli_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -31,22 +31,9 @@ Public Class FrmDeli
         DesignDGV(DgvDeli)
         DesignDGV(DgvMen)
 
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("Deli ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_Profile))
-        MenuStrip1.Items.Add("Deli ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_Profile))
-        MenuStrip1.Hide()
-
-        MenuStrip2.Font = Ft11
-        MenuStrip2.ForeColor = Color.White
-        MenuStrip2.Items.Clear()
-        MenuStrip2.Items.Add("Delivery Men ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_DMen))
-        MenuStrip2.Items.Add("Delivery Men ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_DMen))
-        MenuStrip2.Hide()
     End Sub
-    Private Sub Edit_DMen()
-        MenuStrip2.Hide()
+
+    Private Sub DgvMen_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvMen.CellDoubleClick
         If Intr_Condi = False Then
             MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
             Exit Sub
@@ -73,45 +60,13 @@ Public Class FrmDeli
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-    Private Sub Del_DMen()
-        MenuStrip2.Hide()
-        If Intr_Condi = False Then
-            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
-            Exit Sub
-        End If
-        Try
-            Dim d2 As Integer = MessageBox.Show("You want to delivery men profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("RegAcNo") = RegAcNo
-                jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("title") = DgvMen.CurrentRow.Cells(2).Value.ToString
-                jsonObjectnew("AID") = DgvMen.CurrentRow.Cells(5).Value.ToString
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_DMen", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        CreateTBL_Off("Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value.ToString & "';")
-                        SendNoti("", "Delete from TblDMenProfile Where AID = '" & DgvMen.CurrentRow.Cells(5).Value.ToString & "'«")
-                        DgvMen.Rows.Remove(DgvMen.CurrentRow)
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
 
-    End Sub
-
-    Private Sub Edit_Profile()
-        MenuStrip1.Hide()
+    Private Sub DgvDeli_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDeli.CellDoubleClick
         If Intr_Condi = False Then
             MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
             Exit Sub
         End If
         Try
-
             With FrmAddDeli
                 Dim dt As DataTable
                 dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
@@ -121,8 +76,6 @@ Public Class FrmDeli
                     .txtAddress.Text = dt.Rows(0).Item("Address").ToString
                     .txtOrgName.Text = dt.Rows(0).Item("DName").ToString
                     .txtTown.Text = dt.Rows(0).Item("Town").ToString
-                    'Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
-                    '.txtYaAmt.Text = Amt_
                     .AID.Text = dt.Rows(0).Item("AID").ToString
                     .ShowDialog()
                     LoadDeli()
@@ -133,105 +86,74 @@ Public Class FrmDeli
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-    Private Sub Del_Profile()
-        MenuStrip1.Hide()
-        If Intr_Condi = False Then
-            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
-            Exit Sub
-        End If
-        Try
-            Dim d2 As Integer = MessageBox.Show("You want to deli profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("RegAcNo") = RegAcNo
-                jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("title") = DgvDeli.CurrentRow.Cells(1).Value.ToString
-                jsonObjectnew("AID") = DgvDeli.CurrentRow.Cells(6).Value.ToString
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Profile", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        CreateTBL_Off("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value.ToString() & "';" &
-                                      "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value.ToString() & "';")
-                        DgvDeli.Rows.Remove(DgvDeli.CurrentRow)
-                        DgvMen.DataSource = Nothing
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
-    End Sub
+    'Private Sub Edit_Profile()
+    '    MenuStrip1.Hide()
+    '    If Intr_Condi = False Then
+    '        MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
+    '        Exit Sub
+    '    End If
+    '    Try
+    '        With FrmAddDeli
+    '            Dim dt As DataTable
+    '            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
+    '            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+    '                .txtName.Text = dt.Rows(0).Item("DName").ToString
+    '                .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
+    '                .txtAddress.Text = dt.Rows(0).Item("Address").ToString
+    '                .txtOrgName.Text = dt.Rows(0).Item("DName").ToString
+    '                .txtTown.Text = dt.Rows(0).Item("Town").ToString
+    '                'Dim Amt_ As Double = dt.Rows(0).Item("OAmt")
+    '                '.txtYaAmt.Text = Amt_
+    '                .AID.Text = dt.Rows(0).Item("AID").ToString
+    '                .ShowDialog()
+    '                LoadDeli()
+    '                Exit Sub
+    '            End If
+    '        End With
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    'End Sub
+    'Private Sub Del_Profile()
+    '    MenuStrip1.Hide()
+    '    If Intr_Condi = False Then
+    '        MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+    '        Exit Sub
+    '    End If
+    '    Try
+    '        Dim d2 As Integer = MessageBox.Show("You want to deli profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
+    '            Dim jsonObjectnew As New JObject()
+    '            jsonObjectnew("RegAcNo") = RegAcNo
+    '            jsonObjectnew("RegKey") = RegKey
+    '            jsonObjectnew("title") = DgvDeli.CurrentRow.Cells(1).Value.ToString
+    '            jsonObjectnew("AID") = DgvDeli.CurrentRow.Cells(6).Value.ToString
+    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Profile", jsonToSendnew)
+    '            If responseDictnew.ContainsKey("message") Then
+    '                If responseDictnew("std") = 0 Then
+    '                    CreateTBL_Off("Delete from TblDProfile Where AID = '" & DgvDeli.CurrentRow.Cells(6).Value.ToString() & "';" &
+    '                                  "Delete from TblDMenProfile Where DAID = '" & DgvDeli.CurrentRow.Cells(6).Value.ToString() & "';")
+    '                    DgvDeli.Rows.Remove(DgvDeli.CurrentRow)
+    '                    DgvMen.DataSource = Nothing
+    '                End If
+    '                MsgBox(responseDictnew("message").ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox("Error: " & ex.Message)
+    '    End Try
+    'End Sub
 
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
+
+
+    'Private Sub DataGridView1_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDeli.CellDoubleClick
     Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvDeli.MouseClick
         Try
-            If DgvDeli.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DgvDeli.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DgvDeli.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DgvDeli.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X - 10, e.Y + 30)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
-    End Sub
-
-    Private Sub MenuStrip2_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip2.MouseLeave
-        MenuStrip2.Hide()
-    End Sub
-    Private Sub MenuStrip2_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip2.Paint
-        Form_Gradient(Me.MenuStrip2, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DgvMen_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvMen.MouseClick
-        Try
-            If DgvMen.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DgvMen.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DgvMen.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DgvMen.HitTest(e.X - 10, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip2.Location = New Point(e.X + 300, e.Y + 30)
-                        MenuStrip2.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
-    End Sub
-
-    Private Sub DataGridView1_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDeli.CellDoubleClick
-        Try
-            If e.RowIndex >= 0 AndAlso e.ColumnIndex >= 0 Then
-                Dim clickedCellValue As String = DgvDeli.Rows(e.RowIndex).Cells(6).Value.ToString
-                LoadDeliMen(clickedCellValue)
-            End If
+            'If e.RowIndex >= 0 AndAlso e.ColumnIndex >= 0 Then
+            Dim clickedCellValue As String = DgvDeli.CurrentRow.Cells(6).Value.ToString
+            LoadDeliMen(clickedCellValue)
+            'End If
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
         End Try

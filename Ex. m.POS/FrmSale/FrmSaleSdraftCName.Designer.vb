@@ -48,6 +48,7 @@ Partial Class FrmSaleSdraftCName
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSaleSdraftCName"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ဖောက်သည်အမည်ထည့်ရန်"
