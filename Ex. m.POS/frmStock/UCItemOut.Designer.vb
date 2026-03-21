@@ -81,11 +81,11 @@ Partial Class UCItemOut
         Me.lblPrice.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblPrice.ForeColor = System.Drawing.Color.Black
-        Me.lblPrice.Location = New System.Drawing.Point(1, 6)
+        Me.lblPrice.Location = New System.Drawing.Point(22, 6)
         Me.lblPrice.Name = "lblPrice"
-        Me.lblPrice.Size = New System.Drawing.Size(113, 26)
+        Me.lblPrice.Size = New System.Drawing.Size(74, 26)
         Me.lblPrice.TabIndex = 3318
-        Me.lblPrice.Text = "ရောင်းဈေးပြင်ရန်"
+        Me.lblPrice.Text = "ရောင်းဈေး"
         '
         'pnlPrice
         '

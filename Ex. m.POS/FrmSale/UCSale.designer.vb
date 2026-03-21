@@ -329,7 +329,7 @@ Partial Class UCSale
         Me.Panel3.Controls.Add(Me.DataGridView2)
         Me.Panel3.Location = New System.Drawing.Point(56, 60)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(324, 200)
+        Me.Panel3.Size = New System.Drawing.Size(324, 65)
         Me.Panel3.TabIndex = 3234
         '
         'DataGridView2
@@ -368,7 +368,7 @@ Partial Class UCSale
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(324, 200)
+        Me.DataGridView2.Size = New System.Drawing.Size(324, 65)
         Me.DataGridView2.TabIndex = 4
         '
         'DataGridViewTextBoxColumn7
@@ -703,7 +703,7 @@ Partial Class UCSale
         '
         Me.lblGTotal.AutoSize = True
         Me.lblGTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblGTotal.Location = New System.Drawing.Point(69, 471)
+        Me.lblGTotal.Location = New System.Drawing.Point(43, 471)
         Me.lblGTotal.Name = "lblGTotal"
         Me.lblGTotal.Size = New System.Drawing.Size(72, 26)
         Me.lblGTotal.TabIndex = 3438
@@ -725,7 +725,7 @@ Partial Class UCSale
         '
         Me.lblPrice.AutoSize = True
         Me.lblPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPrice.Location = New System.Drawing.Point(83, 321)
+        Me.lblPrice.Location = New System.Drawing.Point(43, 321)
         Me.lblPrice.Name = "lblPrice"
         Me.lblPrice.Size = New System.Drawing.Size(58, 26)
         Me.lblPrice.TabIndex = 3437
@@ -747,7 +747,7 @@ Partial Class UCSale
         '
         Me.lblItDiscount.AutoSize = True
         Me.lblItDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblItDiscount.Location = New System.Drawing.Point(61, 394)
+        Me.lblItDiscount.Location = New System.Drawing.Point(43, 394)
         Me.lblItDiscount.Name = "lblItDiscount"
         Me.lblItDiscount.Size = New System.Drawing.Size(80, 26)
         Me.lblItDiscount.TabIndex = 3436
@@ -769,7 +769,7 @@ Partial Class UCSale
         '
         Me.lblSlaeType.AutoSize = True
         Me.lblSlaeType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSlaeType.Location = New System.Drawing.Point(87, 251)
+        Me.lblSlaeType.Location = New System.Drawing.Point(43, 251)
         Me.lblSlaeType.Name = "lblSlaeType"
         Me.lblSlaeType.Size = New System.Drawing.Size(54, 26)
         Me.lblSlaeType.TabIndex = 3435
@@ -777,10 +777,11 @@ Partial Class UCSale
         '
         'lblExpOrImei
         '
+        Me.lblExpOrImei.AutoSize = True
         Me.lblExpOrImei.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblExpOrImei.Location = New System.Drawing.Point(3, 183)
+        Me.lblExpOrImei.Location = New System.Drawing.Point(43, 183)
         Me.lblExpOrImei.Name = "lblExpOrImei"
-        Me.lblExpOrImei.Size = New System.Drawing.Size(138, 26)
+        Me.lblExpOrImei.Size = New System.Drawing.Size(91, 26)
         Me.lblExpOrImei.TabIndex = 3434
         Me.lblExpOrImei.Text = "Expired date"
         Me.lblExpOrImei.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -789,7 +790,7 @@ Partial Class UCSale
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(51, 111)
+        Me.Label3.Location = New System.Drawing.Point(43, 111)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(90, 26)
         Me.Label3.TabIndex = 3433
@@ -799,7 +800,7 @@ Partial Class UCSale
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(91, 35)
+        Me.Label2.Location = New System.Drawing.Point(43, 35)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(50, 26)
         Me.Label2.TabIndex = 3431

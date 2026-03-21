@@ -83,11 +83,8 @@ Public Class UC_PDraft
         Dgv_Draft.Visible = True
         Dgv_All.Visible = True
         Dgv_Item.Visible = False
-
         cboSearchType.SelectedIndex = 0
-
         CallDraft()
-
         'MenuStrip1.Font = Ft11
         'MenuStrip1.ForeColor = Color.White
         'MenuStrip1.Items.Clear()
@@ -135,24 +132,29 @@ Public Class UC_PDraft
         Dgv_Draft = Me.DGV_AllList
         Dgv_All = Me.DetailsDgv
         Dgv_Item = Me.DGVStock
+        If Dgv_Draft Is Nothing Then Exit Sub
+
+        RemoveHandler Dgv_All.CellContentClick, AddressOf Dgv_All_CellContentClick
+        RemoveHandler Dgv_Draft.CellDoubleClick, AddressOf Dgv_Draft_CellDoubleClick
 
         AddHandler Dgv_All.CellContentClick, AddressOf Dgv_All_CellContentClick
+        AddHandler Dgv_Draft.CellDoubleClick, AddressOf Dgv_Draft_CellDoubleClick
     End Sub
-    Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
-        If AddCtrlStd = False Then
-            CtrlAdd()
-        End If
-    End Sub
-    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-        If Me.Visible = False AndAlso AddCtrlStd = True Then
-            CtrlRemove()
-        End If
-    End Sub
-    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        If AddCtrlStd = True Then
-            CtrlRemove()
-        End If
-    End Sub
+    'Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
+    '    If AddCtrlStd = False Then
+    '        CtrlAdd()
+    '    End If
+    'End Sub
+    'Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+    '    If Me.Visible = False AndAlso AddCtrlStd = True Then
+    '        CtrlRemove()
+    '    End If
+    'End Sub
+    'Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+    '    If AddCtrlStd = True Then
+    '        CtrlRemove()
+    '    End If
+    'End Sub
     Public Sub CtrlRemove()
         AddCtrlStd = False
         RemoveHandler Dgv_All.CellContentClick, AddressOf Dgv_All_CellContentClick
@@ -201,19 +203,21 @@ Public Class UC_PDraft
         FrmDeshboard.UCFormPanel(UC_Purchase, FrmDeshboard.Panel_Main)
         UC_Purchase.LoadIni()
         UC_Purchase.CallSaveDraft(d_vrNo, DGV_AllList.CurrentRow.Cells(8).Value.ToString)
-        UC_POut2.pnl_Purchase.BackColor = Sl_Clr
-        UC_POut2.lbl_Purchase.ForeColor = Color.White
 
         UC_POut2.U.InClr()
         UC_POut2.U.IniLoad()
         FrmDeshboard.Option_Select = "Purchase"
         FrmDeshboard.btnOption.Visible = True
+        UC_POut2.pnl_Purchase.BackColor = Sl_Clr
+        UC_POut2.lbl_Purchase.ForeColor = Color.White
+
+        UC_POut2.pnl_Draft.BackColor = Color.White
+        UC_POut2.lbl_Draft.ForeColor = Color.Black
         'Else
         '    MsgBox("Not aviliable!")
         'End If
     End Sub
     Private Sub ViewDetails()
-
         Try
             LoadAllDraft(RegKey, Dgv_Draft.CurrentRow.Cells(1).Value.ToString)
         Catch ex As Exception
@@ -403,7 +407,7 @@ Public Class UC_PDraft
         End Try
     End Sub
 
-    Private Sub DGVStock_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGVStock.CellDoubleClick
+    Private Sub Dgv_Draft_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) 'Handles DgvDraft.CellDoubleClick
         Try
             d_vrNo = Dgv_Draft.CurrentRow.Cells(1).Value.ToString
             LoadAllDraft(RegKey, d_vrNo)

@@ -219,6 +219,7 @@ Partial Class FrmAddCAccount
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmAddCAccount"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Cash Account Set Opening"

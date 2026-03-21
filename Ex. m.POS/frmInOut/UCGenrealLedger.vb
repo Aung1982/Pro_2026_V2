@@ -196,7 +196,7 @@ Public Class UCGenrealLedger
     End Sub
 
 
-    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles Button15.Click
+    Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles btnFind.Click
         DataSetFrom_()
     End Sub
     Private Sub DgvRow_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
@@ -306,5 +306,9 @@ Public Class UCGenrealLedger
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         cboDate.SelectedIndex = 0
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        FrmDeperationRecord.ShowDialog()
     End Sub
 End Class

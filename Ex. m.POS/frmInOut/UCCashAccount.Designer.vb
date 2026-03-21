@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class UCCashAccount
     Inherits System.Windows.Forms.UserControl
 
     'UserControl overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class UCCashAccount
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -60,8 +60,8 @@ Partial Class UCCashAccount
         Me.DataGridViewTextBoxColumn21 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlCashAccount = New System.Windows.Forms.Panel()
         Me.PnlOpening = New System.Windows.Forms.Panel()
+        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.Button1 = New System.Windows.Forms.Button()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -85,23 +85,28 @@ Partial Class UCCashAccount
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.lblOpening = New System.Windows.Forms.Label()
-        Me.btnOpening = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.Button6 = New System.Windows.Forms.Button()
         Me.lblInfo = New System.Windows.Forms.Label()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.btnCA = New System.Windows.Forms.Button()
         Me.BtnRcd = New System.Windows.Forms.Button()
-        Me.Button15 = New System.Windows.Forms.Button()
         Me.pnlUpCA = New System.Windows.Forms.Panel()
+        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.pnlDate.SuspendLayout()
         CType(Me.DgvCA, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlCashAccount.SuspendLayout()
         Me.PnlOpening.SuspendLayout()
+        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGV_CBName, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGV_CAName, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlUpCA.SuspendLayout()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'cboCashAccount
@@ -322,8 +327,8 @@ Partial Class UCCashAccount
         '
         Me.PnlOpening.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PnlOpening.Controls.Add(Me.PictureBox5)
         Me.PnlOpening.Controls.Add(Me.Label3)
-        Me.PnlOpening.Controls.Add(Me.Button1)
         Me.PnlOpening.Controls.Add(Me.Label2)
         Me.PnlOpening.Controls.Add(Me.Panel3)
         Me.PnlOpening.Controls.Add(Me.Panel2)
@@ -333,6 +338,18 @@ Partial Class UCCashAccount
         Me.PnlOpening.Name = "PnlOpening"
         Me.PnlOpening.Size = New System.Drawing.Size(333, 508)
         Me.PnlOpening.TabIndex = 3551
+        '
+        'PictureBox5
+        '
+        Me.PictureBox5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.PictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox5.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox5.Location = New System.Drawing.Point(296, 10)
+        Me.PictureBox5.Name = "PictureBox5"
+        Me.PictureBox5.Size = New System.Drawing.Size(25, 25)
+        Me.PictureBox5.TabIndex = 3553
+        Me.PictureBox5.TabStop = False
         '
         'Label3
         '
@@ -345,21 +362,6 @@ Partial Class UCCashAccount
         Me.Label3.Size = New System.Drawing.Size(42, 26)
         Me.Label3.TabIndex = 3542
         Me.Label3.Text = "Save"
-        '
-        'Button1
-        '
-        Me.Button1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(298, 13)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(25, 25)
-        Me.Button1.TabIndex = 3541
-        Me.Button1.UseVisualStyleBackColor = True
         '
         'Label2
         '
@@ -640,22 +642,6 @@ Partial Class UCCashAccount
         Me.lblOpening.TabIndex = 3550
         Me.lblOpening.Text = "Opening"
         '
-        'btnOpening
-        '
-        Me.btnOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnOpening.BackColor = System.Drawing.Color.White
-        Me.btnOpening.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
-        Me.btnOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOpening.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOpening.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnOpening.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.btnOpening.ForeColor = System.Drawing.Color.White
-        Me.btnOpening.Location = New System.Drawing.Point(732, 1)
-        Me.btnOpening.Name = "btnOpening"
-        Me.btnOpening.Size = New System.Drawing.Size(30, 30)
-        Me.btnOpening.TabIndex = 3549
-        Me.btnOpening.UseVisualStyleBackColor = False
-        '
         'Label1
         '
         Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -668,21 +654,6 @@ Partial Class UCCashAccount
         Me.Label1.TabIndex = 3539
         Me.Label1.Text = "Bank"
         '
-        'Button6
-        '
-        Me.Button6.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Button6.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.Button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button6.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button6.ForeColor = System.Drawing.Color.White
-        Me.Button6.Location = New System.Drawing.Point(270, 1)
-        Me.Button6.Name = "Button6"
-        Me.Button6.Size = New System.Drawing.Size(30, 30)
-        Me.Button6.TabIndex = 3538
-        Me.Button6.UseVisualStyleBackColor = True
-        '
         'lblInfo
         '
         Me.lblInfo.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -694,21 +665,6 @@ Partial Class UCCashAccount
         Me.lblInfo.Size = New System.Drawing.Size(63, 26)
         Me.lblInfo.TabIndex = 3537
         Me.lblInfo.Text = "Account"
-        '
-        'Button4
-        '
-        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(64, 2)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(30, 30)
-        Me.Button4.TabIndex = 3536
-        Me.Button4.UseVisualStyleBackColor = True
         '
         'btnCA
         '
@@ -737,43 +693,74 @@ Partial Class UCCashAccount
         Me.BtnRcd.Text = "ငွေသွင်း/ငွေထုတ် မှတ်တမ်း"
         Me.BtnRcd.UseVisualStyleBackColor = False
         '
-        'Button15
-        '
-        Me.Button15.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.Button15.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.Button15.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button15.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button15.ForeColor = System.Drawing.Color.White
-        Me.Button15.Location = New System.Drawing.Point(1059, 58)
-        Me.Button15.Name = "Button15"
-        Me.Button15.Size = New System.Drawing.Size(30, 30)
-        Me.Button15.TabIndex = 3543
-        Me.Button15.UseVisualStyleBackColor = False
-        '
         'pnlUpCA
         '
         Me.pnlUpCA.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlUpCA.Controls.Add(Me.Button4)
+        Me.pnlUpCA.Controls.Add(Me.PictureBox3)
+        Me.pnlUpCA.Controls.Add(Me.PictureBox2)
         Me.pnlUpCA.Controls.Add(Me.lblInfo)
+        Me.pnlUpCA.Controls.Add(Me.PictureBox1)
         Me.pnlUpCA.Controls.Add(Me.lblOpening)
         Me.pnlUpCA.Controls.Add(Me.Label1)
-        Me.pnlUpCA.Controls.Add(Me.Button6)
-        Me.pnlUpCA.Controls.Add(Me.btnOpening)
         Me.pnlUpCA.Location = New System.Drawing.Point(325, 60)
         Me.pnlUpCA.Name = "pnlUpCA"
         Me.pnlUpCA.Size = New System.Drawing.Size(765, 33)
         Me.pnlUpCA.TabIndex = 3551
+        '
+        'PictureBox3
+        '
+        Me.PictureBox3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
+        Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox3.Location = New System.Drawing.Point(732, 1)
+        Me.PictureBox3.Name = "PictureBox3"
+        Me.PictureBox3.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox3.TabIndex = 3554
+        Me.PictureBox3.TabStop = False
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(271, 1)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox2.TabIndex = 3553
+        Me.PictureBox2.TabStop = False
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(73, 1)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3552
+        Me.PictureBox1.TabStop = False
+        '
+        'PictureBox4
+        '
+        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox4.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox4.Location = New System.Drawing.Point(1058, 62)
+        Me.PictureBox4.Name = "PictureBox4"
+        Me.PictureBox4.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox4.TabIndex = 3553
+        Me.PictureBox4.TabStop = False
         '
         'UCCashAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.Button15)
+        Me.Controls.Add(Me.PictureBox4)
         Me.Controls.Add(Me.BtnRcd)
         Me.Controls.Add(Me.btnCA)
         Me.Controls.Add(Me.cboCashBank)
@@ -791,11 +778,16 @@ Partial Class UCCashAccount
         Me.pnlCashAccount.ResumeLayout(False)
         Me.PnlOpening.ResumeLayout(False)
         Me.PnlOpening.PerformLayout()
+        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGV_CBName, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGV_CAName, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlUpCA.ResumeLayout(False)
         Me.pnlUpCA.PerformLayout()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -822,14 +814,10 @@ Partial Class UCCashAccount
     Friend WithEvents btnCA As Button
     Friend WithEvents BtnRcd As Button
     Friend WithEvents Button5 As Button
-    Friend WithEvents Button15 As Button
     Friend WithEvents DgvDetails As DataGridView
     Friend WithEvents Label1 As Label
-    Friend WithEvents Button6 As Button
     Friend WithEvents lblInfo As Label
-    Friend WithEvents Button4 As Button
     Friend WithEvents lblOpening As Label
-    Friend WithEvents btnOpening As Button
     Friend WithEvents PnlOpening As Panel
     Friend WithEvents pnlUpCA As Panel
     Friend WithEvents Panel3 As Panel
@@ -844,7 +832,6 @@ Partial Class UCCashAccount
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Label3 As Label
-    Friend WithEvents Button1 As Button
     Friend WithEvents DataGridViewTextBoxColumn4 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
@@ -853,4 +840,9 @@ Partial Class UCCashAccount
     Friend WithEvents Column10 As DataGridViewTextBoxColumn
     Friend WithEvents Column11 As DataGridViewTextBoxColumn
     Friend WithEvents Column12 As DataGridViewTextBoxColumn
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents PictureBox3 As PictureBox
+    Friend WithEvents PictureBox4 As PictureBox
+    Friend WithEvents PictureBox5 As PictureBox
 End Class

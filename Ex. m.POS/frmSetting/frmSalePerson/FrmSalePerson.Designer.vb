@@ -28,10 +28,10 @@ Partial Class FrmSalePerson
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSalePerson))
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.DgvEdit = New System.Windows.Forms.DataGridView()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
         Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button4 = New System.Windows.Forms.Button()
         CType(Me.DgvEdit, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -91,6 +91,19 @@ Partial Class FrmSalePerson
         Me.DgvEdit.Size = New System.Drawing.Size(410, 382)
         Me.DgvEdit.TabIndex = 3354
         '
+        'DataGridViewTextBoxColumn3
+        '
+        Me.DataGridViewTextBoxColumn3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn3.HeaderText = "အရောင်းဝန်ထမ်း"
+        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
+        '
+        'DataGridViewTextBoxColumn2
+        '
+        Me.DataGridViewTextBoxColumn2.HeaderText = "AID"
+        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
+        Me.DataGridViewTextBoxColumn2.Visible = False
+        Me.DataGridViewTextBoxColumn2.Width = 50
+        '
         'Button1
         '
         Me.Button1.BackColor = System.Drawing.Color.White
@@ -121,19 +134,6 @@ Partial Class FrmSalePerson
         Me.Button4.Text = "Close"
         Me.Button4.UseVisualStyleBackColor = False
         '
-        'DataGridViewTextBoxColumn3
-        '
-        Me.DataGridViewTextBoxColumn3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn3.HeaderText = "အရောင်းဝန်ထမ်း"
-        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        '
-        'DataGridViewTextBoxColumn2
-        '
-        Me.DataGridViewTextBoxColumn2.HeaderText = "AID"
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        Me.DataGridViewTextBoxColumn2.Visible = False
-        Me.DataGridViewTextBoxColumn2.Width = 50
-        '
         'FrmSalePerson
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -150,6 +150,8 @@ Partial Class FrmSalePerson
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSalePerson"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အရောင်းဝန်ထမ်း"
         CType(Me.DgvEdit, System.ComponentModel.ISupportInitialize).EndInit()

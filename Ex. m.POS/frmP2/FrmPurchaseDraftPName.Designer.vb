@@ -48,6 +48,7 @@ Partial Class FrmPurchaseDraftPName
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmPurchaseDraftPName"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ကုန်သွင်းသူအမည်ထည့်ရန်"

@@ -1049,10 +1049,26 @@ Public Class UCSale
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub FirstLoadHide(ByVal v As Boolean)
-        cboExpDate.Visible = v
+        If txtItDiscount.Visible = False Then
+            txtItDiscount.Visible = False
+            lblItDiscount.Visible = False
+        Else
+            lblItDiscount.Visible = True
+            txtItDiscount.Visible = v
+        End If
+        If is_ExpiredUsed = False And is_ImeiUsed = False Then
+            lblExpOrImei.Visible = False
+            lbl_ExpOrImei.Visible = False
+            cboExpDate.Visible = False
+        Else
+            lblExpOrImei.Visible = True
+            lbl_ExpOrImei.Visible = True
+            cboExpDate.Visible = v
+        End If
+
         cboSlaeType.Visible = v
         txtPrice.Visible = v
-        txtItDiscount.Visible = v
+
         txtGTotal.Visible = v
 
         txtQty.Visible = v
@@ -1063,6 +1079,7 @@ Public Class UCSale
         lbl3Unit.Visible = v
         lblUnit4.Visible = v
         lbl4Unit.Visible = v
+
     End Sub
     Private Sub OrgLocation()
         cboExpDate.Visible = True
@@ -1092,27 +1109,27 @@ Public Class UCSale
         lbl_ExpOrImei.Visible = False
         cboExpDate.Visible = False
 
-        lblSlaeType.Location = lbl_ExpOrImei.Location
-        cboSlaeType.Location = cboExpDate.Location
+        lblSlaeType.Location = New Point(43, 183) '  lbl_ExpOrImei.Location
+        cboSlaeType.Location = New Point(149, 180) ' cboExpDate.Location
 
-        lblPrice.Location = lblSlaeType.Location
-        txtPrice.Location = cboSlaeType.Location
+        lblPrice.Location = New Point(43, 251) '  lblSlaeType.Location
+        txtPrice.Location = New Point(149, 248) '  cboSlaeType.Location
 
         If txtItDiscount.Visible = True Then
-            lblItDiscount.Location = lblPrice.Location
-            txtItDiscount.Location = txtPrice.Location
 
-            lblGTotal.Location = lblItDiscount.Location
-            txtGTotal.Location = txtItDiscount.Location
+            lblItDiscount.Location = New Point(43, 321) '  lblPrice.Location
+            txtItDiscount.Location = New Point(149, 314) '  txtPrice.Location
+
+            lblGTotal.Location = New Point(43, 394) ' lblItDiscount.Location
+            txtGTotal.Location = New Point(149, 392) ' txtItDiscount.Location
+
         Else
-            lblItDiscount.Location = lblPrice.Location
-            txtItDiscount.Location = txtPrice.Location
-
-            lblGTotal.Location = lblPrice.Location
-            txtGTotal.Location = txtPrice.Location
+            txtItDiscount.Visible = False
+            lblGTotal.Location = New Point(43, 321) ' lblPrice.Location
+            txtGTotal.Location = New Point(149, 314) '  txtPrice.Location
+            'lblItDiscount.Location = New Point(0, 0) '  lblPrice.Location
+            'txtItDiscount.Location = New Point(0, 0) '  txtPrice.Location
         End If
-
-
     End Sub
     Public Sub CtrlAdd()
         Cbo_SType = Me.cboSlaeType
@@ -1155,19 +1172,19 @@ Public Class UCSale
         AddHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
 
     End Sub
-    Public Sub CtrlRemove()
-        If SDgv Is Nothing Then Exit Sub
-        RemoveHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
-        RemoveHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
-        RemoveHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
+    'Public Sub CtrlRemove()
+    '    If SDgv Is Nothing Then Exit Sub
+    '    RemoveHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
+    '    RemoveHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
+    '    RemoveHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
 
-        RemoveHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
-        RemoveHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
-        RemoveHandler lbl_Unit2.TextChanged, AddressOf lbl2Unit_TextChanged
-        RemoveHandler lbl_Unit2.KeyDown, AddressOf lblUnit2_KeyDown
-        RemoveHandler lbl_2Unit.TextChanged, AddressOf lbl2Unit_TextChanged
-        RemoveHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
-    End Sub
+    '    RemoveHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
+    '    RemoveHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
+    '    RemoveHandler lbl_Unit2.TextChanged, AddressOf lbl2Unit_TextChanged
+    '    RemoveHandler lbl_Unit2.KeyDown, AddressOf lblUnit2_KeyDown
+    '    RemoveHandler lbl_2Unit.TextChanged, AddressOf lbl2Unit_TextChanged
+    '    RemoveHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
+    'End Sub
     Private Sub UCSale_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(SaleDgv)
         DesignDGV(DataGridView2)
@@ -3053,7 +3070,8 @@ Public Class UCSale
                     Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), True) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
                 End If
                 Me.Cursor = Cursors.Arrow
-                MsgBox("Sale Complete!")
+                FrmSaleComplete.ShowToast("Saved Successfully", "Save")
+                'MsgBox("Sale Complete!")
                 SDgv.Rows.Clear()
                 dt_Src.Rows.Clear()
                 dt_TSUPrice.Rows.Clear()
@@ -3335,7 +3353,7 @@ AA:         Dim qy As String = " AID > '0'"
         'If chkEditPrice.Checked = True Then e_ = 1
         Dim q_ As String = "Update TblConfig Set Valx = '" & p_ & "' Where Title = 'SaleChkQty';Update TblConfig Set Valx = '" & e_ & "' Where Title = 'SaleChkPrice';"
         CreateTBL_Off(q_)
-        CtrlRemove()
+        'CtrlRemove()
     End Sub
     Private Sub LoadQtyChk()
         Dim ckQty_ As Integer = GetString_to_ID_off("Select Valx From TblConfig Where Title = 'SaleChkQty' LIMIT 1")
@@ -4097,9 +4115,9 @@ AA:         Dim qy As String = " AID > '0'"
         End If
     End Sub
 
-    Private Sub UCSaleFuel_Enter(sender As Object, e As EventArgs) Handles Me.Enter
-        CtrlAdd()
-    End Sub
+    'Private Sub UCSaleFuel_Enter(sender As Object, e As EventArgs) Handles Me.Enter
+    '    CtrlAdd()
+    'End Sub
 
     Private Sub chkEditItem_CheckedChanged(sender As Object, e As EventArgs) Handles chkEditItem.CheckedChanged
         If chk_EditItem.Checked Then

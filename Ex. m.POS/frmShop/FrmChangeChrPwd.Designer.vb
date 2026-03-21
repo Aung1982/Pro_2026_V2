@@ -105,6 +105,7 @@ Partial Class FrmChangeChrPwd
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmChangeChrPwd"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "လျှို့ဝှက်နံပါတ်ပြောင်းရန်"

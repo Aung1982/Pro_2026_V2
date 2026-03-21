@@ -130,7 +130,7 @@ Partial Class FrmCPaidByVr
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(42, 117)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(77, 26)
+        Me.Label2.Size = New System.Drawing.Size(70, 26)
         Me.Label2.TabIndex = 3216
         Me.Label2.Text = "ဘောင်ချာ"
         Me.Label2.Visible = False

@@ -74,6 +74,7 @@ Partial Class FrmStartAppUsing
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmStartAppUsing"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "လုပ်ငန်းစတင်လည်ပါတ်ပါမည်"

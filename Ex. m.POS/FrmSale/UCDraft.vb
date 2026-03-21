@@ -288,6 +288,13 @@ Public Class UCDraft
             UCSaleOut.U.InClr()
             UCSaleOut.U.LoadIni()
 
+            UC_POut2.pnl_Draft.BackColor = Color.White
+            UC_POut2.lbl_Draft.ForeColor = Color.Black
+
+            UCSaleOut.U.chk_SaleFoc.Visible = True
+            UCSaleOut.U.lbl_Discount.Visible = True
+            UCSaleOut.U.lbl_F11.Visible = True
+
             FrmDeshboard.Option_Select = "Sale"
             FrmDeshboard.btnOption.Visible = True
         Else
@@ -341,8 +348,6 @@ Public Class UCDraft
         lblAmount.Text = "0"
         lblName.Text = ""
     End Sub
-
-
 
     Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
         Select Case cboSearchType.Text
@@ -448,6 +453,13 @@ Public Class UCDraft
             UCSaleOut.U.InClr()
             UCSaleOut.U.LoadIni()
 
+            'UC_POut2.pnl_Draft.BackColor = Color.White
+            'UC_POut2.lbl_Draft.ForeColor = Color.Black
+
+            UCSaleOut.U.chk_SaleFoc.Visible = True
+            UCSaleOut.U.lbl_Discount.Visible = True
+            UCSaleOut.U.lbl_F11.Visible = True
+
             FrmDeshboard.Option_Select = "Sale"
             FrmDeshboard.btnOption.Visible = True
             d_vrNo = ""
@@ -460,7 +472,6 @@ Public Class UCDraft
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click, Label1.Click
         SetToSale_By_VrNo()
     End Sub
-
 
     Public Sub LoadAllDraft(ByVal nSq As String)
         Try

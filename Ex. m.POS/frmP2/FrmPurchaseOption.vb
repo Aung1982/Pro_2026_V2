@@ -377,10 +377,26 @@ Public Class FrmPurchaseOption
             Exit Sub
         End If
 
-        Dim Total_ As Double = 0
-        For i As Integer = 0 To UC_P2.Dgv.Rows.Count - 1
-            Total_ += UC_P2.Dgv.Rows(i).Cells(5).Value
-        Next
+        'Dim Total_ As Double = 0
+        'Dim Dis_ As Double = 0
+        'Dim Qty_ As Double = 0
+        'Dim Foc_ As Double = 0
+        'For j As Integer = 0 To UC_P2.dt_Src.Rows.Count - 1
+        '    With UC_P2.dt_Src.Rows(j)
+        '        If .Item("isFOC") = 1 Then
+        '            Foc_ += .Item("Qty") * .Item("BPrice")
+        '        Else
+        '            Total_ += .Item("Qty") * .Item("BPrice")
+        '            Dis_ += .Item("Qty") * .Item("BDis")
+        '        End If
+        '        Qty_ += .Item("Qty")
+        '    End With
+        'Next
+        'lbl_Total.Text = Tp(Total_ - Dis_)
+        'Dim Total_ As Double = 0
+        'For i As Integer = 0 To UC_P2.Dgv.Rows.Count - 1
+        '    Total_ += UC_P2.Dgv.Rows(i).Cells(5).Value
+        'Next
         UC_P2.U.toCash()
     End Sub
 

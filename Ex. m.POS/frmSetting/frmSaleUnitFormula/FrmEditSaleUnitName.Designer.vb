@@ -87,6 +87,7 @@ Partial Class FrmEditSaleUnitName
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmEditSaleUnitName"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ပြင်ရန်"

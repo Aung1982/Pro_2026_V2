@@ -180,7 +180,7 @@ Public Class UCItemHistory
     '    Next
     'End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         If cboDoTypeHistory.Text = "" Then
             MsgBox("Select barcode!")
             Exit Sub

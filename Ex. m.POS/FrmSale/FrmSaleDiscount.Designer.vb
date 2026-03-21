@@ -56,7 +56,7 @@ Partial Class FrmSaleDiscount
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(40, 218)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(467, 26)
+        Me.Label2.Size = New System.Drawing.Size(460, 26)
         Me.Label2.TabIndex = 3260
         Me.Label2.Text = "ဘောင်ချာတစ်ဆောင်လုံး၏ စုစုပေါင်းကျသင့်ငွေအပေါ်တွင် သက်ရောက်ပါမည်"
         Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight

@@ -26,32 +26,37 @@ Partial Class FrmPurchaseIMEI
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPurchaseIMEI))
-        Me.DgvUpper = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtIMEI = New System.Windows.Forms.TextBox()
         Me.SaleDgv = New System.Windows.Forms.DataGridView()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.lblIMEI = New System.Windows.Forms.Label()
         Me.lblQty = New System.Windows.Forms.Label()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
-        CType(Me.DgvUpper, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Label1 = New System.Windows.Forms.Label()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
-        'DgvUpper
+        'txtIMEI
         '
-        Me.DgvUpper.AllowUserToAddRows = False
-        Me.DgvUpper.AllowUserToDeleteRows = False
+        Me.txtIMEI.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtIMEI.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtIMEI.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtIMEI.ForeColor = System.Drawing.Color.Black
+        Me.txtIMEI.Location = New System.Drawing.Point(3, 36)
+        Me.txtIMEI.Name = "txtIMEI"
+        Me.txtIMEI.Size = New System.Drawing.Size(240, 26)
+        Me.txtIMEI.TabIndex = 3431
+        '
+        'SaleDgv
+        '
+        Me.SaleDgv.AllowUserToAddRows = False
+        Me.SaleDgv.AllowUserToDeleteRows = False
         DataGridViewCellStyle1.BackColor = System.Drawing.Color.WhiteSmoke
-        Me.DgvUpper.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
-        Me.DgvUpper.BackgroundColor = System.Drawing.Color.White
-        Me.DgvUpper.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.DgvUpper.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
+        Me.SaleDgv.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
+        Me.SaleDgv.BackgroundColor = System.Drawing.Color.White
+        Me.SaleDgv.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.SaleDgv.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         DataGridViewCellStyle2.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -59,10 +64,11 @@ Partial Class FrmPurchaseIMEI
         DataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         DataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
         DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DgvUpper.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
-        Me.DgvUpper.ColumnHeadersHeight = 50
-        Me.DgvUpper.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvUpper.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn2})
+        Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
+        Me.SaleDgv.ColumnHeadersHeight = 50
+        Me.SaleDgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        Me.SaleDgv.ColumnHeadersVisible = False
+        Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column5})
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -70,12 +76,12 @@ Partial Class FrmPurchaseIMEI
         DataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
         DataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.Black
         DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.DgvUpper.DefaultCellStyle = DataGridViewCellStyle3
-        Me.DgvUpper.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
-        Me.DgvUpper.EnableHeadersVisualStyles = False
-        Me.DgvUpper.GridColor = System.Drawing.Color.White
-        Me.DgvUpper.Location = New System.Drawing.Point(2, 1)
-        Me.DgvUpper.Name = "DgvUpper"
+        Me.SaleDgv.DefaultCellStyle = DataGridViewCellStyle3
+        Me.SaleDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
+        Me.SaleDgv.EnableHeadersVisualStyles = False
+        Me.SaleDgv.GridColor = System.Drawing.Color.White
+        Me.SaleDgv.Location = New System.Drawing.Point(3, 65)
+        Me.SaleDgv.Name = "SaleDgv"
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
         DataGridViewCellStyle4.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -83,79 +89,12 @@ Partial Class FrmPurchaseIMEI
         DataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight
         DataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText
         DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DgvUpper.RowHeadersDefaultCellStyle = DataGridViewCellStyle4
-        Me.DgvUpper.RowHeadersVisible = False
-        Me.DgvUpper.RowHeadersWidth = 51
-        Me.DgvUpper.RowTemplate.Height = 28
-        Me.DgvUpper.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvUpper.Size = New System.Drawing.Size(242, 48)
-        Me.DgvUpper.TabIndex = 3430
-        '
-        'DataGridViewTextBoxColumn2
-        '
-        Me.DataGridViewTextBoxColumn2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn2.HeaderText = "IMEI"
-        Me.DataGridViewTextBoxColumn2.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        '
-        'txtIMEI
-        '
-        Me.txtIMEI.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
-        Me.txtIMEI.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtIMEI.Font = New System.Drawing.Font("Pyidaungsu", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtIMEI.ForeColor = System.Drawing.Color.Black
-        Me.txtIMEI.Location = New System.Drawing.Point(3, 50)
-        Me.txtIMEI.Name = "txtIMEI"
-        Me.txtIMEI.Size = New System.Drawing.Size(240, 42)
-        Me.txtIMEI.TabIndex = 3431
-        '
-        'SaleDgv
-        '
-        Me.SaleDgv.AllowUserToAddRows = False
-        Me.SaleDgv.AllowUserToDeleteRows = False
-        DataGridViewCellStyle5.BackColor = System.Drawing.Color.WhiteSmoke
-        Me.SaleDgv.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle5
-        Me.SaleDgv.BackgroundColor = System.Drawing.Color.White
-        Me.SaleDgv.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.SaleDgv.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        DataGridViewCellStyle6.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle6.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        DataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        DataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle6
-        Me.SaleDgv.ColumnHeadersHeight = 50
-        Me.SaleDgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.SaleDgv.ColumnHeadersVisible = False
-        Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column5})
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
-        DataGridViewCellStyle7.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle7.ForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(243, Byte), Integer))
-        DataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.Black
-        DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.SaleDgv.DefaultCellStyle = DataGridViewCellStyle7
-        Me.SaleDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
-        Me.SaleDgv.EnableHeadersVisualStyles = False
-        Me.SaleDgv.GridColor = System.Drawing.Color.White
-        Me.SaleDgv.Location = New System.Drawing.Point(4, 94)
-        Me.SaleDgv.Name = "SaleDgv"
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
-        DataGridViewCellStyle8.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.SaleDgv.RowHeadersDefaultCellStyle = DataGridViewCellStyle8
+        Me.SaleDgv.RowHeadersDefaultCellStyle = DataGridViewCellStyle4
         Me.SaleDgv.RowHeadersVisible = False
         Me.SaleDgv.RowHeadersWidth = 51
         Me.SaleDgv.RowTemplate.Height = 28
         Me.SaleDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.SaleDgv.Size = New System.Drawing.Size(240, 358)
+        Me.SaleDgv.Size = New System.Drawing.Size(240, 389)
         Me.SaleDgv.TabIndex = 3432
         '
         'Column5
@@ -193,9 +132,20 @@ Partial Class FrmPurchaseIMEI
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
         Me.MenuStrip1.Location = New System.Drawing.Point(9, 110)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(126, 23)
+        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
         Me.MenuStrip1.TabIndex = 3435
         Me.MenuStrip1.Text = "ကက"
+        '
+        'Label1
+        '
+        Me.Label1.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Label1.ForeColor = System.Drawing.Color.White
+        Me.Label1.Location = New System.Drawing.Point(3, 1)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(240, 33)
+        Me.Label1.TabIndex = 3436
+        Me.Label1.Text = "IMEI"
+        Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'FrmPurchaseIMEI
         '
@@ -203,12 +153,12 @@ Partial Class FrmPurchaseIMEI
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(245, 481)
+        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.lblQty)
         Me.Controls.Add(Me.lblIMEI)
         Me.Controls.Add(Me.SaleDgv)
         Me.Controls.Add(Me.txtIMEI)
-        Me.Controls.Add(Me.DgvUpper)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
@@ -216,21 +166,20 @@ Partial Class FrmPurchaseIMEI
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmPurchaseIMEI"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "IMEI"
-        CType(Me.DgvUpper, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
-
-    Friend WithEvents DgvUpper As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
     Friend WithEvents txtIMEI As TextBox
     Friend WithEvents SaleDgv As DataGridView
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents lblIMEI As Label
     Friend WithEvents lblQty As Label
     Friend WithEvents MenuStrip1 As MenuStrip
+    Friend WithEvents Label1 As Label
 End Class

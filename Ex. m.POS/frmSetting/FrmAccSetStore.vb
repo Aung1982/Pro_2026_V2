@@ -75,7 +75,7 @@ Public Class FrmAccSetStore
             MsgBox("Invalid Edit!")
         End Try
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnStore.Click
         If cboStore.Text <> "" Then
             For i As Integer = 0 To DgvCust.Rows.Count - 2
                 If cboStore.Text = DgvCust.Rows(i).Cells(1).Value.ToString Then
@@ -90,7 +90,7 @@ Public Class FrmAccSetStore
         End If
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         If txtAcc.Text <> "" Then
             Dim sq As String = ""
             For i As Integer = 0 To DgvCust.Rows.Count - 2
@@ -120,4 +120,6 @@ Public Class FrmAccSetStore
             MsgBox("Error aid!")
         End If
     End Sub
+
+
 End Class

@@ -703,7 +703,7 @@ Partial Class UC_SVr
         Me.btnDeleteVou.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.btnDeleteVou.Location = New System.Drawing.Point(616, 562)
         Me.btnDeleteVou.Name = "btnDeleteVou"
-        Me.btnDeleteVou.Size = New System.Drawing.Size(230, 39)
+        Me.btnDeleteVou.Size = New System.Drawing.Size(139, 39)
         Me.btnDeleteVou.TabIndex = 3537
         Me.btnDeleteVou.Text = "Delete Voucher"
         Me.btnDeleteVou.UseVisualStyleBackColor = False

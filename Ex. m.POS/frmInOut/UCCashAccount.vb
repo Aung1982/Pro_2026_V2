@@ -7,7 +7,7 @@ Public Class UCCashAccount
     Public Shared Dgv_CA As DataGridView
     Public Shared DGVCBName As DataGridView
     Public Shared DGVCAName As DataGridView
-
+    Public Shared isProcessed As Boolean = False
     Dim AddCtrlStd As Boolean
     'Public Shared CA_AID As Integer
     Public Sub New()
@@ -55,6 +55,7 @@ Public Class UCCashAccount
         Dgv_CA.Height = 511
     End Sub
     Public Sub LoadIni()
+        isProcessed = False
         'txtCA_Name.Text = ""
         'CboType.SelectedText = 1
         pnlUpCA.Visible = True
@@ -62,7 +63,7 @@ Public Class UCCashAccount
         cboDate.SelectedIndex = 0
         cboCashAccount.Visible = False
         cboCashBank.Visible = False
-        Button15.Visible = False
+        PictureBox4.Visible = False
         pnlDate.Visible = False
         Dgv_CA.Visible = False
         pnlCashAccount.Visible = True
@@ -91,7 +92,7 @@ Public Class UCCashAccount
 
         Dim orgWdt As Integer = Me.Width - 1092
         If is_Opening Then
-            btnOpening.Visible = True
+            PictureBox3.Visible = True
             lblOpening.Visible = True
             PnlOpening.Visible = True
             '333
@@ -99,50 +100,42 @@ Public Class UCCashAccount
             DGVCBName.Location = New Point(478 + orgWdt, 0)
 
             lblInfo.Location = New Point(4 + orgWdt, 3)
-            Button4.Location = New Point(64 + orgWdt, 2)
+            PictureBox1.Location = New Point(64 + orgWdt, 2)
 
             Label1.Location = New Point(225 + orgWdt, 3)
-            Button6.Location = New Point(274 + orgWdt, 2)
+            PictureBox2.Location = New Point(274 + orgWdt, 2)
         Else
             lblInfo.Location = New Point(4 + PnlOpening.Width + orgWdt, 3)
-            Button4.Location = New Point(64 + PnlOpening.Width + orgWdt, 2)
+            PictureBox1.Location = New Point(64 + PnlOpening.Width + orgWdt, 2)
 
             Label1.Location = New Point(225 + PnlOpening.Width + orgWdt, 3)
-            Button6.Location = New Point(274 + PnlOpening.Width + orgWdt, 2)
+            PictureBox2.Location = New Point(274 + PnlOpening.Width + orgWdt, 2)
 
             DGVCAName.Width = 475 + PnlOpening.Width + orgWdt
             DGVCBName.Location = New Point(478 + PnlOpening.Width + orgWdt, 0)
-            btnOpening.Visible = False
+            PictureBox3.Visible = False
             lblOpening.Visible = False
             PnlOpening.Visible = False
         End If
     End Sub
+    'Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
+    '    isProcessed = False
+    'End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-        If Me.Visible = False AndAlso AddCtrlStd = True Then
+        If isProcessed Then
             Try
-                Me.Cursor = Cursors.WaitCursor
-                Get_CA_Account()
-                Get_CashAccount()
-                Me.Cursor = Cursors.Arrow
-            Catch ex As Exception
-                Me.Cursor = Cursors.Arrow
-            End Try
-        End If
-    End Sub
-    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        If AddCtrlStd = True Then
-            Try
-                Me.Cursor = Cursors.WaitCursor
-                Get_CA_Account()
-                Get_CashAccount()
-                Me.Cursor = Cursors.Arrow
-            Catch ex As Exception
-                Me.Cursor = Cursors.Arrow
-            End Try
-        End If
-    End Sub
+                isProcessed = False
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button4.Click
+                Me.Cursor = Cursors.WaitCursor
+                Get_CA_Account()
+                Get_CashAccount()
+
+            Finally
+                Me.Cursor = Cursors.Arrow
+            End Try
+        End If
+    End Sub
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmCashAccountName.AID.Text = ""
         FrmCashAccountName.cboStore.Enabled = True
         FrmCashAccountName.ShowDialog()
@@ -240,7 +233,7 @@ Public Class UCCashAccount
         End Try
 
     End Sub
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button6.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
 
         With FrmAddAccount
             .AID.Text = ""
@@ -349,7 +342,7 @@ Public Class UCCashAccount
     '    End Try
     'End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnOpening.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
         'If isAppInRealWorkflow = True Then
         '    MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
         '    Exit Sub
@@ -380,7 +373,7 @@ Public Class UCCashAccount
             cboCashBank.DisplayMember = "Account"
         End If
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button15.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
 
         If cboCashAccount.Text = "" Then
             MsgBox("Cash Account ရွေးပါ။")
@@ -435,16 +428,16 @@ Public Class UCCashAccount
         Dim isC As Integer = 0
         If cboCashBank.Text = "CASH" Then
             isC = 1
-            'in_ = "(InAmt - DisAmt) as inA,"
-            'out_ = "(OutAmt - DisAmt) as outA,"
-            If Std_Currency <> "" Then
-                Dgv_CA.Columns(5).Visible = True
-                Dgv_CA.Columns(6).Visible = True
-            End If
-        Else
-            Dgv_CA.Columns(5).Visible = False
-            Dgv_CA.Columns(6).Visible = False
+            'If Std_Currency <> "" Then
+            '    Dgv_CA.Columns(5).Visible = True
+            '    Dgv_CA.Columns(6).Visible = True
+            'End If
+            'Else
+            '    Dgv_CA.Columns(5).Visible = False
+            '    Dgv_CA.Columns(6).Visible = False
         End If
+        Dgv_CA.Columns(7).Visible = False
+        Dgv_CA.Columns(6).Visible = False
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -495,8 +488,8 @@ Public Class UCCashAccount
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                     If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
 
-                    Dgv_CA.Columns(5).Visible = False
-                    Dgv_CA.Columns(6).Visible = False
+                    Dgv_CA.Columns(5).Visible = True
+                    'Dgv_CA.Columns(6).Visible = False
 
                     Rpt_Print_Label = "Cash Account (ငွေသွင်း/ငွေထုတ် မှတ်တမ်း) " & stDate & " to " & edDate
                     Rpt_Print_Dgv = Dgv_CA
@@ -531,7 +524,7 @@ Public Class UCCashAccount
 
         cboCashAccount.Visible = False
         cboCashBank.Visible = False
-        Button15.Visible = False
+        PictureBox4.Visible = False
         pnlDate.Visible = False
         Dgv_CA.Visible = False
         pnlUpCA.Visible = True
@@ -549,7 +542,7 @@ Public Class UCCashAccount
         pnlCashAccount.Visible = False
         cboCashAccount.Visible = True
         cboCashBank.Visible = True
-        Button15.Visible = True
+        PictureBox4.Visible = True
         pnlDate.Visible = True
         Dgv_CA.Visible = True
         pnlUpCA.Visible = False
@@ -639,7 +632,7 @@ Public Class UCCashAccount
         End Try
     End Sub
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles PictureBox5.Click
         SaveUpdate()
     End Sub
     Private Sub SaveUpdate()
@@ -673,5 +666,21 @@ Public Class UCCashAccount
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
+    End Sub
+
+    Private Sub Button6_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+
+    End Sub
+
+    Private Sub Button15_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub PictureBox5_Click(sender As Object, e As EventArgs) Handles PictureBox5.Click
+
     End Sub
 End Class

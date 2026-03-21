@@ -783,6 +783,7 @@ Partial Class FrmSerchStockItem
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSerchStockItem"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ကုန်ပစ္စည်းရှာရန်"

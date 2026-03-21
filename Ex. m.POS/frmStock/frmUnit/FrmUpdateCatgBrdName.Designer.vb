@@ -79,6 +79,7 @@ Partial Class FrmUpdateCatgBrdName
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmUpdateCatgBrdName"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ပြင်ရန်"

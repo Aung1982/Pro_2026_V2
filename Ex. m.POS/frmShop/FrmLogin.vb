@@ -389,4 +389,8 @@ Public Class FrmLogin
     Private Sub PictureBox6_Click(sender As Object, e As EventArgs) Handles PictureBox6.Click
         Me.Close()
     End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs)
+        FrmSaleComplete.ShowToast("Saved Successfully", "Save")
+    End Sub
 End Class

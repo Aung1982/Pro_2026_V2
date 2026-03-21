@@ -182,7 +182,7 @@ Public Class FrmSetServices
         End If
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
         If cboSubServices.Text = "" Then
             MsgBox("Select SubService Name!")
             Exit Sub
@@ -240,5 +240,9 @@ Public Class FrmSetServices
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmServicesSetting.ShowDialog()
         LoadUnit()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
     End Sub
 End Class

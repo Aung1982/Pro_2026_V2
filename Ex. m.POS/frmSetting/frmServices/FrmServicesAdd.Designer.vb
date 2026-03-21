@@ -152,6 +152,8 @@ Partial Class FrmServicesAdd
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmServicesAdd"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ဝန်ဆောင်မှု"
         Me.ResumeLayout(False)

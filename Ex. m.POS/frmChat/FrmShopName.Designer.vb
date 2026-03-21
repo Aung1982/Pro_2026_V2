@@ -58,6 +58,8 @@ Partial Class FrmShopName
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmShopName"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ဆိုင်အမည်ထည့်ရန်"
         Me.ResumeLayout(False)

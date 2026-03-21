@@ -218,6 +218,7 @@ Partial Class FrmSaleUnitFormula
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSaleUnitFormula"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အရောင်းအတွက် Unit Formula List"

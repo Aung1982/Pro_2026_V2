@@ -368,6 +368,7 @@ Partial Class FrmSaleUnitFormulaADD
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSaleUnitFormulaADD"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Unit Formula သတ်မှတ်ရန်"

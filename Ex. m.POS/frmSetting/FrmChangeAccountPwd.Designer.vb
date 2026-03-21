@@ -32,8 +32,9 @@ Partial Class FrmChangeAccountPwd
         Me.Label14 = New System.Windows.Forms.Label()
         Me.AID = New System.Windows.Forms.TextBox()
         Me.Label7 = New System.Windows.Forms.Label()
-        Me.Button4 = New System.Windows.Forms.Button()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel1.SuspendLayout()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -141,20 +142,17 @@ Partial Class FrmChangeAccountPwd
         Me.Label7.TabIndex = 3462
         Me.Label7.Text = "ခွင့်ပြု ဆိုင် / ဆိုင်ခွဲသတ်မှတ်ရန်"
         '
-        'Button4
+        'PictureBox1
         '
-        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Edit_Dgv
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(340, 159)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(30, 30)
-        Me.Button4.TabIndex = 3461
-        Me.Button4.UseVisualStyleBackColor = False
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Edit_Dgv
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(340, 159)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3538
+        Me.PictureBox1.TabStop = False
         '
         'FrmChangeAccountPwd
         '
@@ -162,8 +160,8 @@ Partial Class FrmChangeAccountPwd
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 286)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Label7)
-        Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.txtName)
         Me.Controls.Add(Me.txtPwd)
         Me.Controls.Add(Me.Label10)
@@ -182,6 +180,7 @@ Partial Class FrmChangeAccountPwd
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Edit Account"
         Me.Panel1.ResumeLayout(False)
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -196,5 +195,5 @@ Partial Class FrmChangeAccountPwd
     Friend WithEvents Label14 As Label
     Friend WithEvents AID As TextBox
     Friend WithEvents Label7 As Label
-    Friend WithEvents Button4 As Button
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

@@ -180,6 +180,7 @@ Partial Class FrmSale_Tran_Usg_Dmg
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSale_Tran_Usg_Dmg"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ပြောင်းရွှေ့ရန်"

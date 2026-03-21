@@ -4,26 +4,47 @@ Imports System.Security.Cryptography
 Public Class UCPermission
     Dim uName As String
     Dim aid As String
-    Dim Dgv_Acc As DataGridView
+    Public Shared Dgv_Acc As DataGridView
     Public Sub LoadIni()
         uName = ""
         aid = ""
         Dgv_Acc = Me.DgvDetails
         loadUper()
     End Sub
+    Private Sub DgvDesign_White(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.White '  Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White '  Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(91, 91, 91) ' Color.White ' Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(91, 91, 91) ' Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(247, 247, 247) ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
     Private Sub UCPermission_Load(sender As Object, e As EventArgs) Handles Me.Load
         'uName = ""
         'aid = ""
         'loadUper()
 
-        DesignDGV(DgvDetails)
+        DgvDesign_White(DgvDetails)
 
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         'txtCName.Text = UnUsedRemove(txtCName.Text)
         'txtPwd.Text = UnUsedRemove(txtPwd.Text)
         If uName = "" Then
-            MsgBox("Fill user name!")
+            MsgBox("Select Account!")
             Exit Sub
         End If
         'If txtPwd.Text = "" Then
@@ -229,25 +250,28 @@ Public Class UCPermission
         End If
     End Sub
     Private Sub DgvDetails_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDetails.CellClick
-        If e.RowIndex < 0 Then Exit Sub
-        If DgvDetails.Columns(e.ColumnIndex).Name = "Column3" Then
-
-            If isOwnerAccount(DgvDetails.CurrentRow.Cells(1).Value.ToString) Then
-                MsgBox("Owner account ကို ပြင်မရပါ။")
-                Exit Sub
+        Try
+            If e.RowIndex < 0 Then Exit Sub
+            If DgvDetails.Columns(e.ColumnIndex).Name = "Column3" Then
+                If isOwnerAccount(DgvDetails.CurrentRow.Cells(1).Value.ToString) Then
+                    MsgBox("Owner account ကို ပြင်မရပါ။")
+                    Exit Sub
+                End If
+                Dim a_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
+                If a_ > 0 Then
+                    With FrmChangeAccountPwd
+                        .AID.Text = a_
+                        .txtName.Text = DgvDetails.CurrentRow.Cells(1).Value.ToString
+                        .txtPwd.Text = DgvDetails.CurrentRow.Cells(2).Value.ToString
+                        .ShowDialog()
+                    End With
+                Else
+                    MsgBox("Invalid!")
+                End If
             End If
-            Dim a_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
-            If a_ > 0 Then
-                With FrmChangeAccountPwd
-                    .AID.Text = a_
-                    .txtName.Text = DgvDetails.CurrentRow.Cells(1).Value.ToString
-                    .txtPwd.Text = DgvDetails.CurrentRow.Cells(2).Value.ToString
-                    .ShowDialog()
-                End With
-            Else
-                MsgBox("Invalid!")
-            End If
-        End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
     Private Sub EdPerm()
         Try

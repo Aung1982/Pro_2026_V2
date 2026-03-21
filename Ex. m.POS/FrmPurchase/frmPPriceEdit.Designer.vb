@@ -251,6 +251,8 @@ Partial Class frmPPriceEdit
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "frmPPriceEdit"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အဝယ်ပြင်ရန် (ဝယ်ဈေး)"
         Me.ResumeLayout(False)

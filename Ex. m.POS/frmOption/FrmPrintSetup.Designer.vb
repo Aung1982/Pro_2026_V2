@@ -225,6 +225,7 @@ Partial Class FrmPrintSetup
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmPrintSetup"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Print Setup"

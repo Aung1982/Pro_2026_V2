@@ -95,4 +95,8 @@ Public Class FrmCashAccountName
 
         End Try
     End Sub
+
+    Private Sub FrmCashAccountName_Load(sender As Object, e As EventArgs) Handles Me.Load
+        UCCashAccount.isProcessed = True
+    End Sub
 End Class

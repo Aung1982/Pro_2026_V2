@@ -693,6 +693,7 @@ Partial Class FrmStockRegister
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmStockRegister"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "FrmStockRegister"

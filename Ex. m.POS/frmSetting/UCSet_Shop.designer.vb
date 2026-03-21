@@ -47,6 +47,8 @@ Partial Class UCSet_Shop
         Me.btnServices = New System.Windows.Forms.PictureBox()
         Me.Label14 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.RadSaleRptGp = New System.Windows.Forms.PictureBox()
         Me.Label23 = New System.Windows.Forms.Label()
         Me.RadOpening = New System.Windows.Forms.PictureBox()
         Me.RadDelivery = New System.Windows.Forms.PictureBox()
@@ -66,8 +68,6 @@ Partial Class UCSet_Shop
         Me.RadDis = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.RadTax = New System.Windows.Forms.PictureBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.RadSaleRptGp = New System.Windows.Forms.PictureBox()
         Me.Panel2.SuspendLayout()
         CType(Me.BtnDelivery, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -76,6 +76,7 @@ Partial Class UCSet_Shop
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
+        CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadOpening, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadDelivery, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadStockMinus, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -86,7 +87,6 @@ Partial Class UCSet_Shop
         CType(Me.RadSaleFOC, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadDis, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadTax, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label4
@@ -107,7 +107,7 @@ Partial Class UCSet_Shop
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.Black
-        Me.Label8.Location = New System.Drawing.Point(149, 131)
+        Me.Label8.Location = New System.Drawing.Point(149, 75)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(180, 26)
         Me.Label8.TabIndex = 3357
@@ -122,7 +122,7 @@ Partial Class UCSet_Shop
         Me.cboSalePrice.ForeColor = System.Drawing.Color.Black
         Me.cboSalePrice.FormattingEnabled = True
         Me.cboSalePrice.Items.AddRange(New Object() {"လက်လီ", "လက်ကား ၁", "လက်ကား ၂"})
-        Me.cboSalePrice.Location = New System.Drawing.Point(318, 450)
+        Me.cboSalePrice.Location = New System.Drawing.Point(318, 394)
         Me.cboSalePrice.Name = "cboSalePrice"
         Me.cboSalePrice.Size = New System.Drawing.Size(101, 34)
         Me.cboSalePrice.TabIndex = 3412
@@ -136,7 +136,7 @@ Partial Class UCSet_Shop
         Me.cboCurrency.ForeColor = System.Drawing.Color.Black
         Me.cboCurrency.FormattingEnabled = True
         Me.cboCurrency.Items.AddRange(New Object() {"", "$", "Bath", "Yuan"})
-        Me.cboCurrency.Location = New System.Drawing.Point(318, 399)
+        Me.cboCurrency.Location = New System.Drawing.Point(318, 343)
         Me.cboCurrency.Name = "cboCurrency"
         Me.cboCurrency.Size = New System.Drawing.Size(101, 34)
         Me.cboCurrency.TabIndex = 3411
@@ -147,7 +147,7 @@ Partial Class UCSet_Shop
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(113, 453)
+        Me.Label1.Location = New System.Drawing.Point(113, 397)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(159, 26)
         Me.Label1.TabIndex = 3410
@@ -159,7 +159,7 @@ Partial Class UCSet_Shop
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.Black
-        Me.Label2.Location = New System.Drawing.Point(113, 402)
+        Me.Label2.Location = New System.Drawing.Point(113, 346)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(143, 26)
         Me.Label2.TabIndex = 3408
@@ -198,7 +198,7 @@ Partial Class UCSet_Shop
         Me.cboGPCalculate.ForeColor = System.Drawing.Color.Black
         Me.cboGPCalculate.FormattingEnabled = True
         Me.cboGPCalculate.Items.AddRange(New Object() {"Last Price", "Average", "FIFO", "LIFO"})
-        Me.cboGPCalculate.Location = New System.Drawing.Point(318, 501)
+        Me.cboGPCalculate.Location = New System.Drawing.Point(318, 445)
         Me.cboGPCalculate.Name = "cboGPCalculate"
         Me.cboGPCalculate.Size = New System.Drawing.Size(101, 34)
         Me.cboGPCalculate.TabIndex = 3516
@@ -209,7 +209,7 @@ Partial Class UCSet_Shop
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.Black
-        Me.Label5.Location = New System.Drawing.Point(113, 504)
+        Me.Label5.Location = New System.Drawing.Point(113, 448)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(129, 26)
         Me.Label5.TabIndex = 3515
@@ -221,11 +221,12 @@ Partial Class UCSet_Shop
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.Black
-        Me.Label6.Location = New System.Drawing.Point(149, 79)
+        Me.Label6.Location = New System.Drawing.Point(177, 15)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(189, 26)
         Me.Label6.TabIndex = 3518
         Me.Label6.Text = "အရောင်းဝန်ထမ်း သတ်မှတ်ရန်"
+        Me.Label6.Visible = False
         '
         'Panel2
         '
@@ -243,8 +244,6 @@ Partial Class UCSet_Shop
         Me.Panel2.Controls.Add(Me.btnStore)
         Me.Panel2.Controls.Add(Me.cboGPCalculate)
         Me.Panel2.Controls.Add(Me.Label5)
-        Me.Panel2.Controls.Add(Me.Label6)
-        Me.Panel2.Controls.Add(Me.PictureBox1)
         Me.Panel2.Controls.Add(Me.Label8)
         Me.Panel2.Controls.Add(Me.btnServices)
         Me.Panel2.Controls.Add(Me.cboCurrency)
@@ -262,7 +261,7 @@ Partial Class UCSet_Shop
         Me.Label15.AutoSize = True
         Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.Color.Black
-        Me.Label15.Location = New System.Drawing.Point(149, 178)
+        Me.Label15.Location = New System.Drawing.Point(149, 122)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(150, 26)
         Me.Label15.TabIndex = 3532
@@ -274,7 +273,7 @@ Partial Class UCSet_Shop
         Me.BtnDelivery.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.BtnDelivery.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.BtnDelivery.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.BtnDelivery.Location = New System.Drawing.Point(113, 176)
+        Me.BtnDelivery.Location = New System.Drawing.Point(113, 120)
         Me.BtnDelivery.Name = "BtnDelivery"
         Me.BtnDelivery.Size = New System.Drawing.Size(30, 30)
         Me.BtnDelivery.TabIndex = 3531
@@ -289,7 +288,7 @@ Partial Class UCSet_Shop
         Me.cboBgMonth.ForeColor = System.Drawing.Color.Black
         Me.cboBgMonth.FormattingEnabled = True
         Me.cboBgMonth.Items.AddRange(New Object() {"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"})
-        Me.cboBgMonth.Location = New System.Drawing.Point(318, 350)
+        Me.cboBgMonth.Location = New System.Drawing.Point(318, 294)
         Me.cboBgMonth.Name = "cboBgMonth"
         Me.cboBgMonth.Size = New System.Drawing.Size(101, 34)
         Me.cboBgMonth.TabIndex = 3528
@@ -300,7 +299,7 @@ Partial Class UCSet_Shop
         Me.Label13.AutoSize = True
         Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.Color.Black
-        Me.Label13.Location = New System.Drawing.Point(113, 353)
+        Me.Label13.Location = New System.Drawing.Point(113, 297)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(190, 26)
         Me.Label13.TabIndex = 3527
@@ -312,7 +311,7 @@ Partial Class UCSet_Shop
         Me.RadExpDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_yes
         Me.RadExpDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.RadExpDate.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadExpDate.Location = New System.Drawing.Point(113, 281)
+        Me.RadExpDate.Location = New System.Drawing.Point(113, 225)
         Me.RadExpDate.Name = "RadExpDate"
         Me.RadExpDate.Size = New System.Drawing.Size(30, 20)
         Me.RadExpDate.TabIndex = 3526
@@ -324,7 +323,7 @@ Partial Class UCSet_Shop
         Me.Label12.AutoSize = True
         Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.Color.Black
-        Me.Label12.Location = New System.Drawing.Point(149, 278)
+        Me.Label12.Location = New System.Drawing.Point(149, 222)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(168, 26)
         Me.Label12.TabIndex = 3520
@@ -336,7 +335,7 @@ Partial Class UCSet_Shop
         Me.RadIMEI.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
         Me.RadIMEI.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.RadIMEI.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadIMEI.Location = New System.Drawing.Point(113, 237)
+        Me.RadIMEI.Location = New System.Drawing.Point(113, 181)
         Me.RadIMEI.Name = "RadIMEI"
         Me.RadIMEI.Size = New System.Drawing.Size(30, 20)
         Me.RadIMEI.TabIndex = 3525
@@ -348,7 +347,7 @@ Partial Class UCSet_Shop
         Me.Label11.AutoSize = True
         Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label11.ForeColor = System.Drawing.Color.Black
-        Me.Label11.Location = New System.Drawing.Point(149, 234)
+        Me.Label11.Location = New System.Drawing.Point(149, 178)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(115, 26)
         Me.Label11.TabIndex = 3519
@@ -372,11 +371,12 @@ Partial Class UCSet_Shop
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(113, 77)
+        Me.PictureBox1.Location = New System.Drawing.Point(141, 13)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox1.TabIndex = 3517
         Me.PictureBox1.TabStop = False
+        Me.PictureBox1.Visible = False
         '
         'btnServices
         '
@@ -384,7 +384,7 @@ Partial Class UCSet_Shop
         Me.btnServices.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnServices.Location = New System.Drawing.Point(113, 129)
+        Me.btnServices.Location = New System.Drawing.Point(113, 73)
         Me.btnServices.Name = "btnServices"
         Me.btnServices.Size = New System.Drawing.Size(30, 30)
         Me.btnServices.TabIndex = 3356
@@ -434,6 +434,30 @@ Partial Class UCSet_Shop
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(533, 555)
         Me.Panel3.TabIndex = 3525
+        '
+        'Label9
+        '
+        Me.Label9.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label9.AutoSize = True
+        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.Black
+        Me.Label9.Location = New System.Drawing.Point(95, 404)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(242, 26)
+        Me.Label9.TabIndex = 3551
+        Me.Label9.Text = "Sale Report တွင် အကြမ်းအမြတ်ပြမည်"
+        '
+        'RadSaleRptGp
+        '
+        Me.RadSaleRptGp.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadSaleRptGp.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadSaleRptGp.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadSaleRptGp.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadSaleRptGp.Location = New System.Drawing.Point(61, 406)
+        Me.RadSaleRptGp.Name = "RadSaleRptGp"
+        Me.RadSaleRptGp.Size = New System.Drawing.Size(30, 20)
+        Me.RadSaleRptGp.TabIndex = 3550
+        Me.RadSaleRptGp.TabStop = False
         '
         'Label23
         '
@@ -663,30 +687,6 @@ Partial Class UCSet_Shop
         Me.RadTax.TabIndex = 3522
         Me.RadTax.TabStop = False
         '
-        'Label9
-        '
-        Me.Label9.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.ForeColor = System.Drawing.Color.Black
-        Me.Label9.Location = New System.Drawing.Point(95, 404)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(242, 26)
-        Me.Label9.TabIndex = 3551
-        Me.Label9.Text = "Sale Report တွင် အကြမ်းအမြတ်ပြမည်"
-        '
-        'RadSaleRptGp
-        '
-        Me.RadSaleRptGp.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.RadSaleRptGp.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
-        Me.RadSaleRptGp.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.RadSaleRptGp.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadSaleRptGp.Location = New System.Drawing.Point(61, 406)
-        Me.RadSaleRptGp.Name = "RadSaleRptGp"
-        Me.RadSaleRptGp.Size = New System.Drawing.Size(30, 20)
-        Me.RadSaleRptGp.TabIndex = 3550
-        Me.RadSaleRptGp.TabStop = False
-        '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -694,6 +694,8 @@ Partial Class UCSet_Shop
         Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Label6)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCSet_Shop"
@@ -708,6 +710,7 @@ Partial Class UCSet_Shop
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel3.ResumeLayout(False)
         Me.Panel3.PerformLayout()
+        CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadOpening, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadDelivery, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadStockMinus, System.ComponentModel.ISupportInitialize).EndInit()
@@ -718,8 +721,8 @@ Partial Class UCSet_Shop
         CType(Me.RadSaleFOC, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadDis, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadTax, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
     Friend WithEvents btnStore As PictureBox

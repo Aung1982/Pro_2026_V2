@@ -96,6 +96,7 @@ Partial Class FrmSetDueDate
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSetDueDate"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Due Date"

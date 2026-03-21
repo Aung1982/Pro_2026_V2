@@ -173,7 +173,7 @@ Partial Class FrmSaleEdit
         Me.Label3.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.Label3.Location = New System.Drawing.Point(2, 187)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(74, 22)
+        Me.Label3.Size = New System.Drawing.Size(64, 22)
         Me.Label3.TabIndex = 3414
         Me.Label3.Text = "ရောင်းဈေး"
         '
@@ -199,7 +199,7 @@ Partial Class FrmSaleEdit
         Me.lbl4Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl4Unit.Location = New System.Drawing.Point(7, 142)
         Me.lbl4Unit.Name = "lbl4Unit"
-        Me.lbl4Unit.Size = New System.Drawing.Size(32, 22)
+        Me.lbl4Unit.Size = New System.Drawing.Size(30, 22)
         Me.lbl4Unit.TabIndex = 3412
         Me.lbl4Unit.Text = "ထွာ"
         '
@@ -220,7 +220,7 @@ Partial Class FrmSaleEdit
         Me.lbl3Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl3Unit.Location = New System.Drawing.Point(7, 102)
         Me.lbl3Unit.Name = "lbl3Unit"
-        Me.lbl3Unit.Size = New System.Drawing.Size(50, 22)
+        Me.lbl3Unit.Size = New System.Drawing.Size(45, 22)
         Me.lbl3Unit.TabIndex = 3410
         Me.lbl3Unit.Text = "တောင်"
         '
@@ -241,7 +241,7 @@ Partial Class FrmSaleEdit
         Me.lbl2Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl2Unit.Location = New System.Drawing.Point(7, 62)
         Me.lbl2Unit.Name = "lbl2Unit"
-        Me.lbl2Unit.Size = New System.Drawing.Size(28, 22)
+        Me.lbl2Unit.Size = New System.Drawing.Size(25, 22)
         Me.lbl2Unit.TabIndex = 3408
         Me.lbl2Unit.Text = "ပေ"
         '
@@ -262,7 +262,7 @@ Partial Class FrmSaleEdit
         Me.lbl1Unit.ImeMode = System.Windows.Forms.ImeMode.NoControl
         Me.lbl1Unit.Location = New System.Drawing.Point(7, 22)
         Me.lbl1Unit.Name = "lbl1Unit"
-        Me.lbl1Unit.Size = New System.Drawing.Size(40, 22)
+        Me.lbl1Unit.Size = New System.Drawing.Size(38, 22)
         Me.lbl1Unit.TabIndex = 3406
         Me.lbl1Unit.Text = "ကိုက်"
         '
@@ -292,6 +292,7 @@ Partial Class FrmSaleEdit
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmSaleEdit"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အရောင်းပြင်ရန်"

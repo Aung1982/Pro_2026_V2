@@ -1096,7 +1096,8 @@ Public Class UC_SVr
                         DgvRefundedItem.Rows.Clear()
                         empty()
                     End If
-                    MsgBox(responseDictnew("message").ToString())
+                    FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                    'MsgBox(responseDictnew("message").ToString())
                 End If
             Else
                 MsgBox("Offline mode ဖြင့် သုံးမရပါ")

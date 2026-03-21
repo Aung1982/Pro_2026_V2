@@ -174,6 +174,8 @@ Partial Class FrmLiveChatClient
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "FrmLiveChatClient"
+        Me.ShowIcon = False
+        Me.ShowInTaskbar = False
         Me.Text = "Live Chat - Client"
         Me.ResumeLayout(False)
         Me.PerformLayout()

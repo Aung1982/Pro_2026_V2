@@ -9,6 +9,7 @@ Public Class UCSaleOut
     Private _toolTip As New ToolTip()
     'Public Shared isFocSale As Boolean
     Public Shared chk_SaleFoc As CheckBox
+    Public Shared lbl_Discount, lbl_F11 As Label
     'Public Shared Sl_Type As String
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
@@ -44,6 +45,9 @@ Public Class UCSaleOut
         lblSale.ForeColor = Color.White
 
         chk_SaleFoc = Me.chkSaleFoc
+        lbl_Discount = Me.lblDiscount
+        lbl_F11 = Me.lblF11
+
         chk_SaleFoc.Checked = False
         chkSaleFoc.Checked = False
         'isFocSale = chkSaleFoc.Checked
@@ -72,8 +76,8 @@ Public Class UCSaleOut
         pnlSale.BackColor = Sl_Clr
         lblSale.ForeColor = Color.White
 
-        Label10.Visible = True
-        Label4.Visible = True
+        lblDiscount.Visible = True
+        lblF11.Visible = True
         If is_SaleFocUsed Then
             chkSaleFoc.Visible = True
         Else
@@ -123,8 +127,8 @@ Public Class UCSaleOut
         pnlDraft.BackColor = Sl_Clr
         lblDraft.ForeColor = Color.White
 
-        Label10.Visible = False
-        Label4.Visible = False
+        lblDiscount.Visible = False
+        lblF11.Visible = False
         chk_SaleFoc.Visible = False
     End Sub
 
@@ -143,12 +147,12 @@ Public Class UCSaleOut
         pnlVou.BackColor = Sl_Clr
         lblVr.ForeColor = Color.White
 
-        Label10.Visible = False
-        Label4.Visible = False
+        lblDiscount.Visible = False
+        lblF11.Visible = False
         chk_SaleFoc.Visible = False
     End Sub
 
-    Private Sub Label4_Click(sender As Object, e As EventArgs) Handles Label4.Click, Label10.Click
+    Private Sub Label4_Click(sender As Object, e As EventArgs) Handles lblF11.Click, lblDiscount.Click
         FrmSaleDiscount.ShowDialog()
     End Sub
 End Class

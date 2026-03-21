@@ -90,7 +90,7 @@ Partial Class UCPermission
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column3 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Button4 = New System.Windows.Forms.Button()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel1.SuspendLayout()
         CType(Me.RadPosReport, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCBReport, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -100,6 +100,7 @@ Partial Class UCPermission
         CType(Me.RadPurchase, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadSale, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -341,7 +342,7 @@ Partial Class UCPermission
         Me.chkSet_Ptr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.chkSet_Ptr.Location = New System.Drawing.Point(241, 571)
         Me.chkSet_Ptr.Name = "chkSet_Ptr"
-        Me.chkSet_Ptr.Size = New System.Drawing.Size(164, 30)
+        Me.chkSet_Ptr.Size = New System.Drawing.Size(157, 30)
         Me.chkSet_Ptr.TabIndex = 3565
         Me.chkSet_Ptr.Text = "ပရင်တာနှင့်ဘောင်ချာ"
         Me.chkSet_Ptr.UseVisualStyleBackColor = True
@@ -701,7 +702,7 @@ Partial Class UCPermission
         Me.ChkSale_rePrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
         Me.ChkSale_rePrint.Location = New System.Drawing.Point(33, 214)
         Me.ChkSale_rePrint.Name = "ChkSale_rePrint"
-        Me.ChkSale_rePrint.Size = New System.Drawing.Size(167, 30)
+        Me.ChkSale_rePrint.Size = New System.Drawing.Size(160, 30)
         Me.ChkSale_rePrint.TabIndex = 3533
         Me.ChkSale_rePrint.Text = "ဘောင်ချာပြန်ထုတ်ရန်"
         Me.ChkSale_rePrint.UseVisualStyleBackColor = True
@@ -908,29 +909,26 @@ Partial Class UCPermission
         Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
         Me.DataGridViewTextBoxColumn7.Visible = False
         '
-        'Button4
+        'PictureBox1
         '
-        Me.Button4.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.Button4.BackColor = System.Drawing.Color.White
-        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(1082, 632)
-        Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(30, 30)
-        Me.Button4.TabIndex = 3459
-        Me.Button4.UseVisualStyleBackColor = False
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(1082, 630)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3537
+        Me.PictureBox1.TabStop = False
         '
         'UCPermission
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.DgvDetails)
         Me.Controls.Add(Me.Label7)
-        Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Panel1)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
@@ -946,6 +944,7 @@ Partial Class UCPermission
         CType(Me.RadPurchase, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadSale, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1007,7 +1006,6 @@ Partial Class UCPermission
     Friend WithEvents chkRpt_Pos_Return As CheckBox
     Friend WithEvents chkRpt_Pos_Deli As CheckBox
     Friend WithEvents chkRpt_Pos_ExpSt As CheckBox
-    Friend WithEvents Button4 As Button
     Friend WithEvents Label7 As Label
     Friend WithEvents DgvDetails As DataGridView
     Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
@@ -1016,4 +1014,5 @@ Partial Class UCPermission
     Friend WithEvents Column9 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewImageColumn
     Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

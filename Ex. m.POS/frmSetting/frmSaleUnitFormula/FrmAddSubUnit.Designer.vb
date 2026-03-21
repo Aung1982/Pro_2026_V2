@@ -87,6 +87,7 @@ Partial Class FrmAddSubUnit
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmAddSubUnit"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Unit"

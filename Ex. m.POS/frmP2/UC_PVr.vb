@@ -197,7 +197,7 @@ Public Class UC_PVr
         'MenuStrip1.Items.Add("ဘောင်ချာပြန်ထုတ်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Items.Add("အဝယ်ပြန်ပို့ရန်", Nothing, New EventHandler(AddressOf SRtn)) 'IMEI များ အဝယ် ပြန်ပို့ အတွက် ကျန်
         MenuStrip1.Items.Add("CASH / BANK ပြင်ရန်", Nothing, New EventHandler(AddressOf ChangeCashBank))
-        MenuStrip1.Items.Add("ဝန်ထမ်းအမည်ပြောင်းထည့်ရန်", Nothing, New EventHandler(AddressOf ChangeCashier))
+        'MenuStrip1.Items.Add("ဝန်ထမ်းအမည်ပြောင်းထည့်ရန်", Nothing, New EventHandler(AddressOf ChangeCashier))
         MenuStrip1.Hide()
         DgvVr.DataSource = Nothing
 
@@ -537,8 +537,17 @@ Public Class UC_PVr
                 .PurchasedIMEI = ""
                 .PurchasedIMEI = imei_
                 .ShowDialog()
-                Dgv_Refund.CurrentRow.Cells(23).Value = .PRtnIMEI '"del_IMEI"
-                Dgv_Refund.CurrentRow.Cells(24).Value = .PurchasedIMEI ' "Org_IMEI"
+                Dim AID As Integer = ChangeNumber(Dgv_Refund.CurrentRow.Cells(5).Value.ToString)
+                If AID > 0 Then
+                    Dim rows As DataRow() = dt_Refund.Select(" AID = '" & AID & "'") '& "' and Station = '" & LoginStore 
+                    If rows.Count > 0 Then
+                        rows(0).Item("del_IMEI") = .PRtnIMEI
+                        rows(0).Item("Org_IMEI") = .PurchasedIMEI
+                    End If
+                End If
+
+                'Dgv_Refund.CurrentRow.Cells(23).Value = .PRtnIMEI '"del_IMEI"
+                'Dgv_Refund.CurrentRow.Cells(24).Value = .PurchasedIMEI ' "Org_IMEI"
             End With
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -1195,7 +1204,8 @@ Public Class UC_PVr
                     btnOk.Visible = False
                     btnDeleteVou.Visible = False
                 End If
-                MsgBox(responseDictnew("message").ToString())
+                FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                'MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -1335,7 +1345,8 @@ Public Class UC_PVr
                     btnOk.Visible = False
                     btnDeleteVou.Visible = False
                 End If
-                MsgBox(responseDictnew("message").ToString())
+                FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                'MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
             MsgBox(ex.Message)

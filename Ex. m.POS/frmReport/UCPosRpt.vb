@@ -101,7 +101,7 @@ Public Class UCPosRpt
         lblSaleQtyPcs.Visible = False
         cboSaleType.SelectedIndex = 0
 
-        BtnDel.Visible = False
+        PictureBox2.Visible = False
         lblDelItem.Visible = False
         'If is_SaleRptInGp Then
         lblSaleGpName.Visible = is_SaleRptInGp
@@ -392,7 +392,7 @@ Public Class UCPosRpt
                 dgv.Columns.Add("colVou", "ဘောင်ချာ")
                 dgv.Columns.Add("ColQty", "အရေအတွက်")
                 dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
-                dgv.Columns.Add("colSup", "Supplier အမည်")
+                dgv.Columns.Add("colCust", "Supplier အမည်")
 
                 With dgv.Columns
                     .Item("colNo").FillWeight = 6
@@ -400,7 +400,7 @@ Public Class UCPosRpt
                     .Item("colVou").FillWeight = 20
                     .Item("ColQty").FillWeight = 20
                     .Item("colTotal").FillWeight = 20
-                    .Item("colSup").FillWeight = 22
+                    .Item("colCust").FillWeight = 22
                 End With
                 dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 dgv.Columns("colNo").Width = 50
@@ -513,7 +513,7 @@ Public Class UCPosRpt
                 dgv.Columns.Add("oQty", "အရေအတွက်မှ")
                 dgv.Columns.Add("eQty", "အရေအတွက်သို့")
                 dgv.Columns.Add("Unit", "Unit")
-
+                'OVER(ORDER BY AID ASC) AS Row, CONVERT(VARCHAR(10), IDate, 23) AS IDate,Barcode,StockName,Catg,Store,Unit, oQty, eQty
                 With dgv.Columns
                     .Item("Row").FillWeight = 6
                     .Item("IDate").FillWeight = 12
@@ -1093,14 +1093,14 @@ Public Class UCPosRpt
         Dgv_Sale.Columns.Clear()
         Dgv_Sale.Rows.Clear()
         Dgv_Sale.AllowUserToAddRows = False
-
+        Dgv_Sale.AutoGenerateColumns = False
         ' Define columns
-        Dgv_Sale.Columns.Add("No.", "Row")
-        Dgv_Sale.Columns.Add("Barcode", "cBarcode")
-        Dgv_Sale.Columns.Add("ပစ္စည်းအမည်", "cName")
-        Dgv_Sale.Columns.Add("ဆိုင်/ဆိုင်ခွဲ", "Store")
-        Dgv_Sale.Columns.Add("အရေအတွက်", "Qty")
-        Dgv_Sale.Columns.Add("Unit", "unit")
+        Dgv_Sale.Columns.Add("Row", "No.")
+        Dgv_Sale.Columns.Add("cBarcode", "Barcode")
+        Dgv_Sale.Columns.Add("cName", "ပစ္စည်းအမည်")
+        Dgv_Sale.Columns.Add("Store", "ဆိုင်/ဆိုင်ခွဲ")
+        Dgv_Sale.Columns.Add("Qty", "အရေအတွက်")
+        Dgv_Sale.Columns.Add("unit", "Unit")
 
         With Dgv_Sale.Columns
             .Item("Row").FillWeight = 6
@@ -1564,7 +1564,8 @@ Public Class UCPosRpt
 
             Case "အပြောင်းအရွှေ့စာရင်း"
                 cboSaleDate.Enabled = True
-                cboSaleSearch.DataSource = Store_Table
+                Dim dtSt As DataTable = Store_Table.Copy()
+                cboSaleSearch.DataSource = dtSt ' Store_Table
                 cboSaleSearch.DisplayMember = "Store"
 
             Case "Supplier တစ်ဦးချင်း"
@@ -1959,7 +1960,10 @@ Public Class UCPosRpt
             End If
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Columns.Count - 1
-                    dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
+                    If dt.Columns(j).ColumnName <> "Store" And dt.Columns(j).ColumnName <> "Catg" Then
+                        'OVER(ORDER BY AID ASC) AS Row, CONVERT(VARCHAR(10), IDate, 23) AS IDate,Barcode,StockName,Catg,Store,Unit, oQty, eQty
+                        dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
+                    End If
                 Next
                 dgv.DataSource = dt
             End If
@@ -2041,8 +2045,8 @@ Public Class UCPosRpt
         cboSaleDate.Enabled = False
     End Sub
 
-    Private Sub BtnDel_Click(sender As Object, e As EventArgs) Handles BtnDel.Click
-        BtnDel.Visible = False
+    Private Sub BtnDel_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        PictureBox2.Visible = False
         lblDelItem.Visible = False
         Dele_Dmg_Usage()
     End Sub
@@ -2050,7 +2054,7 @@ Public Class UCPosRpt
         Try
             Dim std As Double = ChangeNumber(Dgv_Stock.CurrentRow.Cells(10).Value.ToString)
             If std = 1 Or std = 2 Then
-                BtnDel.Visible = True
+                PictureBox2.Visible = True
                 lblDelItem.Visible = True
             End If
         Catch ex As Exception

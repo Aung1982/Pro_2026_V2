@@ -30,8 +30,8 @@ Partial Class UCSaleOut
         Me.pnlSale = New System.Windows.Forms.Panel()
         Me.pnlDraft = New System.Windows.Forms.Panel()
         Me.pnlVou = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
+        Me.lblF11 = New System.Windows.Forms.Label()
+        Me.lblDiscount = New System.Windows.Forms.Label()
         Me.chkSaleFoc = New System.Windows.Forms.CheckBox()
         Me.pnlSale.SuspendLayout()
         Me.pnlDraft.SuspendLayout()
@@ -45,7 +45,7 @@ Partial Class UCSaleOut
         Me.lblDraft.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.lblDraft.ForeColor = System.Drawing.Color.Black
-        Me.lblDraft.Location = New System.Drawing.Point(3, 8)
+        Me.lblDraft.Location = New System.Drawing.Point(11, 8)
         Me.lblDraft.Name = "lblDraft"
         Me.lblDraft.Size = New System.Drawing.Size(102, 26)
         Me.lblDraft.TabIndex = 3245
@@ -58,7 +58,7 @@ Partial Class UCSaleOut
         Me.lblSale.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSale.ForeColor = System.Drawing.Color.Black
-        Me.lblSale.Location = New System.Drawing.Point(23, 8)
+        Me.lblSale.Location = New System.Drawing.Point(29, 8)
         Me.lblSale.Name = "lblSale"
         Me.lblSale.Size = New System.Drawing.Size(64, 26)
         Me.lblSale.TabIndex = 3248
@@ -114,30 +114,30 @@ Partial Class UCSaleOut
         Me.pnlVou.Size = New System.Drawing.Size(122, 39)
         Me.pnlVou.TabIndex = 3433
         '
-        'Label4
+        'lblF11
         '
-        Me.Label4.AutoSize = True
-        Me.Label4.BackColor = System.Drawing.Color.Transparent
-        Me.Label4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(93, 20)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(33, 26)
-        Me.Label4.TabIndex = 3498
-        Me.Label4.Text = "F11"
+        Me.lblF11.AutoSize = True
+        Me.lblF11.BackColor = System.Drawing.Color.Transparent
+        Me.lblF11.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblF11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblF11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.lblF11.Location = New System.Drawing.Point(93, 20)
+        Me.lblF11.Name = "lblF11"
+        Me.lblF11.Size = New System.Drawing.Size(33, 26)
+        Me.lblF11.TabIndex = 3498
+        Me.lblF11.Text = "F11"
         '
-        'Label10
+        'lblDiscount
         '
-        Me.Label10.AutoSize = True
-        Me.Label10.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(20, 20)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(67, 26)
-        Me.Label10.TabIndex = 3497
-        Me.Label10.Text = "Discount"
+        Me.lblDiscount.AutoSize = True
+        Me.lblDiscount.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.lblDiscount.ForeColor = System.Drawing.Color.Black
+        Me.lblDiscount.Location = New System.Drawing.Point(20, 20)
+        Me.lblDiscount.Name = "lblDiscount"
+        Me.lblDiscount.Size = New System.Drawing.Size(67, 26)
+        Me.lblDiscount.TabIndex = 3497
+        Me.lblDiscount.Text = "Discount"
         '
         'chkSaleFoc
         '
@@ -156,8 +156,8 @@ Partial Class UCSaleOut
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.chkSaleFoc)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Label10)
+        Me.Controls.Add(Me.lblF11)
+        Me.Controls.Add(Me.lblDiscount)
         Me.Controls.Add(Me.pnlVou)
         Me.Controls.Add(Me.pnlDraft)
         Me.Controls.Add(Me.pnlSale)
@@ -182,7 +182,7 @@ Partial Class UCSaleOut
     Friend WithEvents pnlSale As Panel
     Friend WithEvents pnlDraft As Panel
     Friend WithEvents pnlVou As Panel
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Label10 As Label
+    Friend WithEvents lblF11 As Label
+    Friend WithEvents lblDiscount As Label
     Friend WithEvents chkSaleFoc As CheckBox
 End Class

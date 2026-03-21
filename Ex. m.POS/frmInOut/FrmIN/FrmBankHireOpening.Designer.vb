@@ -251,6 +251,7 @@ Partial Class FrmBankHireOpening
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmBankHireOpening"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "စာရင်းဖွင့် ဘဏ်ချေးငွေ"
