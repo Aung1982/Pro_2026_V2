@@ -41,6 +41,7 @@ Partial Class frmSupplierSub
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -48,7 +49,7 @@ Partial Class frmSupplierSub
         '
         Me.txtPhNo.BackColor = System.Drawing.Color.White
         Me.txtPhNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPhNo.Location = New System.Drawing.Point(218, 113)
         Me.txtPhNo.Name = "txtPhNo"
         Me.txtPhNo.Size = New System.Drawing.Size(165, 33)
@@ -58,7 +59,7 @@ Partial Class frmSupplierSub
         '
         Me.txtName.BackColor = System.Drawing.Color.White
         Me.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtName.Location = New System.Drawing.Point(218, 58)
         Me.txtName.Name = "txtName"
         Me.txtName.Size = New System.Drawing.Size(165, 33)
@@ -101,7 +102,7 @@ Partial Class frmSupplierSub
         '
         Me.txtAddress.BackColor = System.Drawing.Color.White
         Me.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtAddress.Location = New System.Drawing.Point(218, 166)
         Me.txtAddress.Multiline = True
         Me.txtAddress.Name = "txtAddress"
@@ -154,7 +155,7 @@ Partial Class frmSupplierSub
         '
         Me.cboTown.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboTown.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
+        Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboTown.ForeColor = System.Drawing.Color.Black
         Me.cboTown.FormattingEnabled = True
         Me.cboTown.Location = New System.Drawing.Point(218, 278)
@@ -166,7 +167,7 @@ Partial Class frmSupplierSub
         '
         Me.cboDivision.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboDivision.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold)
+        Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboDivision.ForeColor = System.Drawing.Color.Black
         Me.cboDivision.FormattingEnabled = True
         Me.cboDivision.Location = New System.Drawing.Point(218, 222)
@@ -178,7 +179,7 @@ Partial Class frmSupplierSub
         '
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.Location = New System.Drawing.Point(218, 334)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(165, 33)
@@ -242,12 +243,28 @@ Partial Class frmSupplierSub
         Me.Button3.Text = "OK"
         Me.Button3.UseVisualStyleBackColor = False
         '
+        'Button1
+        '
+        Me.Button1.BackColor = System.Drawing.Color.White
+        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.draft_delete
+        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.White
+        Me.Button1.Location = New System.Drawing.Point(385, 59)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(31, 31)
+        Me.Button1.TabIndex = 3575
+        Me.Button1.UseVisualStyleBackColor = False
+        '
         'frmSupplierSub
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 512)
+        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.txtOrgName)
         Me.Controls.Add(Me.ChkConsig)
@@ -298,4 +315,5 @@ Partial Class frmSupplierSub
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
     Friend WithEvents Button3 As Button
+    Friend WithEvents Button1 As Button
 End Class

@@ -149,6 +149,7 @@ Public Class FrmSsOption
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         Me.Close()
         'FrmAddServices2.ShowDialog()
+        FrmSetServices.DGV_SubSrv.Rows.Clear()
         FrmSetServices.ShowDialog()
     End Sub
 

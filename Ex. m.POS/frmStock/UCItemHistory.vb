@@ -63,14 +63,9 @@ Public Class UCItemHistory
 
     Public Sub LoadIni()
         Dgv_history = Me.DgvHistory
-
         LoadShop()
-
-        pnlItemHistory.Visible = False
         CboHistoryStore.Text = LoginStore
-
         AddComboNormal()
-
     End Sub
 
 
@@ -238,8 +233,9 @@ Public Class UCItemHistory
         Me.Cursor = Cursors.Arrow
     End Sub
     Public Sub StockHistory(ByVal bcode As String, ByVal store As String)
-        Me.Cursor = Cursors.WaitCursor
+
         Try
+            Dgv_history.Rows.Clear()
             Dim InQty As Double = 0
             Dim OutQty As Double = 0
             Dim jsonObject As New JObject()
@@ -248,6 +244,7 @@ Public Class UCItemHistory
             jsonObject("Barcode") = bcode
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
+            Me.Cursor = Cursors.WaitCursor
             Dim api As ApiResult = PostJsonToApi_DT("Stock/StockHistory_2", jsonToSend)
             If api.Success Then
                 dt = api.Table

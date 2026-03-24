@@ -97,7 +97,7 @@ Partial Class FrmPurchaseOption
         Me.btnHome.Name = "btnHome"
         Me.btnHome.Size = New System.Drawing.Size(255, 40)
         Me.btnHome.TabIndex = 3351
-        Me.btnHome.Text = "Cash                                                   F1"
+        Me.btnHome.Text = "   Cash                                               F1"
         Me.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnHome.UseVisualStyleBackColor = False
         '
@@ -115,7 +115,7 @@ Partial Class FrmPurchaseOption
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(255, 40)
         Me.Button1.TabIndex = 3352
-        Me.Button1.Text = "Cash && Print                                       F2"
+        Me.Button1.Text = "   Cash && Print                                  F2"
         Me.Button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button1.UseVisualStyleBackColor = False
         '
@@ -133,7 +133,7 @@ Partial Class FrmPurchaseOption
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(255, 40)
         Me.Button2.TabIndex = 3354
-        Me.Button2.Text = "ဘဏ်ဖြင့်ငွေချေ                                  F10"
+        Me.Button2.Text = "   ဘဏ်ဖြင့်ငွေချေ                               F10"
         Me.Button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button2.UseVisualStyleBackColor = False
         '
@@ -151,7 +151,7 @@ Partial Class FrmPurchaseOption
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(255, 40)
         Me.Button3.TabIndex = 3353
-        Me.Button3.Text = "အကြွေးဝယ်                                         F7"
+        Me.Button3.Text = "   အကြွေးဝယ်                                     F7"
         Me.Button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button3.UseVisualStyleBackColor = False
         '
@@ -169,7 +169,7 @@ Partial Class FrmPurchaseOption
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(255, 40)
         Me.Button4.TabIndex = 3356
-        Me.Button4.Text = "အဝယ်ဆိုင်းငံ့                                      F8"
+        Me.Button4.Text = "   အဝယ်ဆိုင်းငံ့                                   F8"
         Me.Button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -187,7 +187,7 @@ Partial Class FrmPurchaseOption
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(255, 40)
         Me.Button5.TabIndex = 3355
-        Me.Button5.Text = "ကုန်ပစ္စည်းရှာရန်                                 F3"
+        Me.Button5.Text = "   ကုန်ပစ္စည်းရှာရန်                              F3"
         Me.Button5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button5.UseVisualStyleBackColor = False
         '
@@ -205,7 +205,7 @@ Partial Class FrmPurchaseOption
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(255, 40)
         Me.Button6.TabIndex = 3358
-        Me.Button6.Text = "Barcode label print"
+        Me.Button6.Text = "   Barcode label print"
         Me.Button6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button6.UseVisualStyleBackColor = False
         '
@@ -223,7 +223,7 @@ Partial Class FrmPurchaseOption
         Me.Button7.Name = "Button7"
         Me.Button7.Size = New System.Drawing.Size(255, 40)
         Me.Button7.TabIndex = 3357
-        Me.Button7.Text = "Import from excel"
+        Me.Button7.Text = "   Import from excel"
         Me.Button7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button7.UseVisualStyleBackColor = False
         '

@@ -54,10 +54,11 @@ Partial Class FrmCustomerInPaidByVouOnly
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Button15 = New System.Windows.Forms.Button()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.DGVVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DGVVr
@@ -290,20 +291,6 @@ Partial Class FrmCustomerInPaidByVouOnly
         Me.Panel2.Size = New System.Drawing.Size(508, 2)
         Me.Panel2.TabIndex = 3546
         '
-        'Button15
-        '
-        Me.Button15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.Button15.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.Button15.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.Button15.ForeColor = System.Drawing.Color.White
-        Me.Button15.Location = New System.Drawing.Point(379, 78)
-        Me.Button15.Name = "Button15"
-        Me.Button15.Size = New System.Drawing.Size(30, 30)
-        Me.Button15.TabIndex = 3543
-        Me.Button15.UseVisualStyleBackColor = False
-        '
         'PictureBox2
         '
         Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_customer
@@ -315,16 +302,28 @@ Partial Class FrmCustomerInPaidByVouOnly
         Me.PictureBox2.TabIndex = 3542
         Me.PictureBox2.TabStop = False
         '
+        'PictureBox1
+        '
+        Me.PictureBox1.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(379, 79)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3547
+        Me.PictureBox1.TabStop = False
+        '
         'FrmCustomerInPaidByVouOnly
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 380)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.DGVVr)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.Button15)
         Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.txtCName)
         Me.Controls.Add(Me.txtEDate)
@@ -344,6 +343,7 @@ Partial Class FrmCustomerInPaidByVouOnly
         Me.Text = "FrmCustomerInPaidByVouOnly"
         CType(Me.DGVVr, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -356,7 +356,6 @@ Partial Class FrmCustomerInPaidByVouOnly
     Friend WithEvents txtSDate As DateTimePicker
     Friend WithEvents Label1 As Label
     Friend WithEvents PictureBox2 As PictureBox
-    Friend WithEvents Button15 As Button
     Friend WithEvents Label3 As Label
     Friend WithEvents Panel2 As Panel
     Friend WithEvents DataGridViewTextBoxColumn69 As DataGridViewTextBoxColumn
@@ -374,4 +373,5 @@ Partial Class FrmCustomerInPaidByVouOnly
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

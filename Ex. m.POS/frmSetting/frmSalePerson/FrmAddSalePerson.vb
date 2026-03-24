@@ -6,7 +6,7 @@ Public Class FrmAddSalePerson
         AID.Text = ""
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         DoStaff()
     End Sub
     Private Sub DoStaff()
@@ -51,5 +51,48 @@ Public Class FrmAddSalePerson
             Case Keys.Enter
                 DoStaff()
         End Select
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
+    Private Sub Dele()
+
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+            Exit Sub
+        End If
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to delivery men profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("Staff") = txtOrgName.Text ' DgvEdit.CurrentRow.Cells(0).Value.ToString
+                jsonObjectnew("AID") = AID.Text ' DgvEdit.CurrentRow.Cells(1).Value.ToString
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Del_Staff", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblStaff Where Staff = '" & txtOrgName.Text & "';")
+                        SendNoti("", "Delete from TblStaff Where Staff = '" & txtOrgName.Text & "'«")
+                        FrmSalePerson.DgvEdit.Rows.Remove(FrmSalePerson.DgvEdit.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+        End Try
+
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        If txtOrgName.Text <> "" And AID.Text <> "" Then
+            Dele()
+        Else
+            MsgBox("Invalid data!")
+        End If
     End Sub
 End Class

@@ -283,7 +283,7 @@ Partial Class FrmExpense
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Panel1.Controls.Add(Me.Button2)
         Me.Panel1.Controls.Add(Me.Button3)
-        Me.Panel1.Location = New System.Drawing.Point(-1, 279)
+        Me.Panel1.Location = New System.Drawing.Point(-2, 280)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(562, 72)
         Me.Panel1.TabIndex = 3558

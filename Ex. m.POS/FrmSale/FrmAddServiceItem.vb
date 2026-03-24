@@ -46,76 +46,8 @@ Public Class FrmAddServiceItem
 
     Private Sub FrmAddServiceItem_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(SaleDgv)
-        'SaleDgv.Rows.Clear()
-
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
 
         load_()
-    End Sub
-
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DGPurchase_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles SaleDgv.MouseClick
-        Try
-            If SaleDgv.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = SaleDgv.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = SaleDgv.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = SaleDgv.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 370)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
-
-    Private Sub Dele()
-        MenuStrip1.Hide()
-        Try
-            SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
-            'Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-            'If aid <> "" Then
-            '    Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-            '    Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-
-            '    Dim jsonObjectnew As New JObject()
-            '    jsonObjectnew("aid") = aid
-            '    jsonObjectnew("cash") = cash.ToString
-            '    jsonObjectnew("bank") = bank.ToString
-            '    jsonObjectnew("MeText") = Me.Text
-            '    jsonObjectnew("RegAcNo") = RegAcNo
-            '    jsonObjectnew("RegKey") = RegKey
-
-            '    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            '    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
-            '    If responseDictnew.ContainsKey("message") Then
-            '        If responseDictnew("std") = 0 Then
-            '            loadToday()
-            '        End If
-            '        MsgBox(responseDictnew("message").ToString)
-            '    End If
-            'End If
-        Catch ex As Exception
-
-        End Try
     End Sub
 
     Private Sub txtItem_KeyDown(sender As Object, e As KeyEventArgs) Handles txtItem.KeyDown
@@ -240,7 +172,7 @@ Public Class FrmAddServiceItem
 
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
         Add_to_Sale()
     End Sub
 
@@ -249,7 +181,7 @@ Public Class FrmAddServiceItem
             AddToVrDGV()
             Dim Lbl_P() As String
             ReDim Lbl_P(9)
-            Lbl_P(0) = Label6.Text
+            Lbl_P(0) = "" ' Label6.Text
             Lbl_P(1) = "" ' "ပေးငွေ"
             Lbl_P(2) = ""
             Lbl_P(3) = ""
@@ -300,6 +232,8 @@ Public Class FrmAddServiceItem
             Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, False)
         End If
     End Sub
+
+
     Private Sub AddToVrDGV()
         'Dim Amt As Double = ChangeNumber(txtAmount.Text)
         'Dim Dis As Double = ChangeNumber(txtDiscount.Text)
@@ -324,4 +258,22 @@ Public Class FrmAddServiceItem
     End Sub
 
 
+    Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles SaleDgv.CellDoubleClick
+        Try
+            Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+            Select Case result
+                Case DialogResult.Cancel
+
+                Case DialogResult.Yes
+                    Try
+                        SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
+                    Catch ex As Exception
+
+                    End Try
+            End Select
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
 End Class

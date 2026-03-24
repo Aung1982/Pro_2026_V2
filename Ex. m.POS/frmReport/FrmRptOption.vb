@@ -263,12 +263,12 @@ Public Class FrmRptOption
     ''exam_DGV_1(DGV_AllList)
     '
 
-    Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs) Handles btnClose.KeyDown
+    Private Sub btnClose_KeyDown(sender As Object, e As KeyEventArgs)
         If e.KeyCode = Keys.Escape Then
             Me.Close()
         End If
     End Sub
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs)
         Me.Close()
     End Sub
 
@@ -277,6 +277,6 @@ Public Class FrmRptOption
     End Sub
 
     Private Sub FrmRptOption_Load(sender As Object, e As EventArgs) Handles Me.Load
-        btnClose.Focus()
+        DataGridView7.Focus()
     End Sub
 End Class

@@ -294,7 +294,7 @@ Partial Class UCReportAccount
         Me.pnlTriPs.Controls.Add(Me.cboYear)
         Me.pnlTriPs.Controls.Add(Me.CboFromMonth)
         Me.pnlTriPs.Controls.Add(Me.cboStore)
-        Me.pnlTriPs.Location = New System.Drawing.Point(508, 60)
+        Me.pnlTriPs.Location = New System.Drawing.Point(508, 30)
         Me.pnlTriPs.Name = "pnlTriPs"
         Me.pnlTriPs.Size = New System.Drawing.Size(582, 40)
         Me.pnlTriPs.TabIndex = 3534

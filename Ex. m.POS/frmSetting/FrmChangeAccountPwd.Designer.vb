@@ -33,6 +33,7 @@ Partial Class FrmChangeAccountPwd
         Me.AID = New System.Windows.Forms.TextBox()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.txtStoreList = New System.Windows.Forms.TextBox()
         Me.Panel1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -124,7 +125,7 @@ Partial Class FrmChangeAccountPwd
         Me.AID.BackColor = System.Drawing.Color.White
         Me.AID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.AID.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.AID.Location = New System.Drawing.Point(73, 161)
+        Me.AID.Location = New System.Drawing.Point(28, 90)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(26, 30)
         Me.AID.TabIndex = 3419
@@ -154,12 +155,24 @@ Partial Class FrmChangeAccountPwd
         Me.PictureBox1.TabIndex = 3538
         Me.PictureBox1.TabStop = False
         '
+        'txtStoreList
+        '
+        Me.txtStoreList.BackColor = System.Drawing.Color.White
+        Me.txtStoreList.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtStoreList.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtStoreList.Location = New System.Drawing.Point(60, 90)
+        Me.txtStoreList.Name = "txtStoreList"
+        Me.txtStoreList.Size = New System.Drawing.Size(26, 30)
+        Me.txtStoreList.TabIndex = 3539
+        Me.txtStoreList.Visible = False
+        '
         'FrmChangeAccountPwd
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 286)
+        Me.Controls.Add(Me.txtStoreList)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Label7)
         Me.Controls.Add(Me.txtName)
@@ -196,4 +209,5 @@ Partial Class FrmChangeAccountPwd
     Friend WithEvents AID As TextBox
     Friend WithEvents Label7 As Label
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents txtStoreList As TextBox
 End Class

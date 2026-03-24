@@ -85,8 +85,8 @@ Public Class FrmLogin
 
     End Function
 
-    Private Sub LoginDo()
-        Me.Cursor = Cursors.WaitCursor
+    Private Async Sub LoginDo()
+        'Me.Cursor = Cursors.WaitCursor
         lblFocus.Focus()
         If txtUName.Text = "" Or txtUName.Text = "User name" Then
             MsgBox("Fill User Name!")
@@ -119,7 +119,9 @@ Public Class FrmLogin
                 jsonObject("IsDeliRmk") = x_VrIn3inRemark
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
+                'Dim api As ApiResult = PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
+                Me.Cursor = Cursors.WaitCursor
+                Dim api As ApiResult = Await PostJsonToApi_DT_Async("Splesh/getLogin_79_22", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -171,7 +173,9 @@ Public Class FrmLogin
                     jsonObjectnew("txtUName") = txtUName.Text
                     jsonObjectnew("RegAcNo") = RegAcNo
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
+                    Dim responseDictnew As Dictionary(Of String, Object) = Await PostJsonToApi_Async("Splesh/getAccount", jsonToSendnew)
+                    Me.Cursor = Cursors.Arrow
+                    'Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
                     If responseDictnew.ContainsKey("std") Then
                         If responseDictnew("std") = 0 Then
                             loadPermission_Account(dt, txtUName.Text)

@@ -33,12 +33,12 @@ Public Class FrmPurchaseIMEI
         Load_DGV()
 
         If isEditType = 1 Or isEditType = 2 Then
-            MenuStrip1.Font = Ft11
-            MenuStrip1.ForeColor = Color.White
-            MenuStrip1.Items.Clear()
-            If isEditType = 2 Then MenuStrip1.Items.Add("Edit IMEI, ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-            MenuStrip1.Items.Add("IMEI ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_Profile))
-            MenuStrip1.Hide()
+            'MenuStrip1.Font = Ft11
+            'MenuStrip1.ForeColor = Color.White
+            'MenuStrip1.Items.Clear()
+            'If isEditType = 2 Then MenuStrip1.Items.Add("Edit IMEI, ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
+            'MenuStrip1.Items.Add("IMEI ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_Profile))
+            'MenuStrip1.Hide()
         End If
 
         If isEditType = 2 Or isEditType = 3 Then
@@ -48,8 +48,29 @@ Public Class FrmPurchaseIMEI
         End If
         PRtnIMEI = ""
     End Sub
+    Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles SaleDgv.CellDoubleClick
+        Try
+            If isEditType = 1 Or isEditType = 2 Then
+                With FrmImeiEditOrDelete
+                    If isEditType = 2 Then
+                        .btnEdit.Enabled = True
+                    Else
+                        .btnEdit.Enabled = False
+                    End If
+                    .ShowDialog()
+                    Select Case .Action
+                        Case 1 ' edit
+                            Edit_()
+                        Case 2
+                            Del_Profile()
+                    End Select
+                End With
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
     Private Sub Edit_()
-        MenuStrip1.Hide()
         Try
             If SaleDgv.CurrentRow.Cells(0).Value.ToString = "" Then
                 MsgBox("invalid imei")
@@ -66,7 +87,6 @@ Public Class FrmPurchaseIMEI
         End Try
     End Sub
     Private Sub Del_Profile()
-        MenuStrip1.Hide()
         Try
             PRtnIMEI = PRtnIMEI & SaleDgv.CurrentRow.Cells(0).Value.ToString & "£"
             SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
@@ -75,36 +95,7 @@ Public Class FrmPurchaseIMEI
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles SaleDgv.MouseClick
-        Try
-            If SaleDgv.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = SaleDgv.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = SaleDgv.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = SaleDgv.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X - 10, e.Y + 60)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
-    End Sub
+
     Private Sub txtIMEI_KeyDown(sender As Object, e As KeyEventArgs) Handles txtIMEI.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
@@ -115,8 +106,8 @@ Public Class FrmPurchaseIMEI
                 End If
                 'txtIMEI.Text = Un
                 Try
-                    ' string Sq = "Select Top(1)  VNo From TblPurchaseIMEI Where rKey = '" + RegKey + "' and IMEI = N'" + txtIMEI + "' and isReturn = '0'";
-                    Dim haveIMEI As String = "" ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseIMEIKeyDown/" & DbName & "/" & RegKey & "/" & txtIMEI.Text)
+
+                    Dim haveIMEI As String = ""
                     Dim jsonObject As New JObject()
                     jsonObject("RegKey") = RegKey
                     jsonObject("txtBarcode") = txtIMEI.Text
@@ -201,5 +192,9 @@ Public Class FrmPurchaseIMEI
                 PurchasedIMEI = PurchasedIMEI & SaleDgv.Rows(i).Cells(0).Value.ToString & "£"
             End If
         Next
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        Me.Close()
     End Sub
 End Class

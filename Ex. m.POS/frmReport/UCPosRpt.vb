@@ -88,14 +88,10 @@ Public Class UCPosRpt
 
         'AddComboStock()
         AddComboSale()
-
         cboSaleStore.DataSource = Store_Table
         cboSaleStore.DisplayMember = "Store"
-
         cboSaleDate.SelectedIndex = 0
-
         pnlByVou.Visible = False
-
         lblSaleQtyName.Visible = False
         lblSaleQty.Visible = False
         lblSaleQtyPcs.Visible = False
@@ -111,7 +107,6 @@ Public Class UCPosRpt
     End Sub
 
     Private Sub btnSale_Click(sender As Object, e As EventArgs) Handles btnSale.Click
-
         UIColor()
         pnlSaleDgv.Visible = True
         Dgv_Stock.Visible = False
@@ -1785,7 +1780,7 @@ Public Class UCPosRpt
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
-                SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByExpired)
+                SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByTransfer)
                 getTranser(Sdt, Edt, Dgv_Stock)
         End Select
     End Sub
@@ -1900,6 +1895,7 @@ Public Class UCPosRpt
                 Next
                 dgv.DataSource = dt
             End If
+
             Rpt_Print_Label = cboSaleType.Text
             Rpt_Print_Dgv = dgv
         Catch ex As Exception

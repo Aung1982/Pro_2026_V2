@@ -434,28 +434,7 @@ Public Class FrmOpeningProfile
         cboName.DisplayMember = "CName"
     End Sub
 
-    Private Sub cboName_DropDownClosed(sender As Object, e As EventArgs) Handles cboName.DropDownClosed
-        If cboName.Text <> "" Then
-            Select Case cboProfile.Text
-                Case "Customer"
-                    GetCustomer()
-                Case "Supplier"
-                    GetSupplier()
-                Case "Delivery"
-                    GetDelivery()
-                Case "Other"
-                    GetOther("Other")
-                Case "ဝန်ထမ်း"
-                    GetOther("Staff")
-                Case "Bank"
-                    GetOther("Bank")
-                Case "ပေးရန်ရှိအသုံးစားရိတ်"
-                    GetOther("PaYanShiExpense")
-                Case "ရရန်ရှိဝင်ငွေ"
-                    GetOther("YaYanShiIncome")
-            End Select
-        End If
-    End Sub
+
     Private Sub GetCustomer()
         Try
             Dim jsonObject As New JObject()
@@ -620,5 +599,60 @@ Public Class FrmOpeningProfile
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
+    End Sub
+
+    'Private Sub cboName_DropDownClosed(sender As Object, e As EventArgs) Handles cboName.DropDownClosed
+    '    If cboName.Text <> "" Then
+    '        Select Case cboProfile.Text
+    '            Case "Customer"
+    '                GetCustomer()
+    '            Case "Supplier"
+    '                GetSupplier()
+    '            Case "Delivery"
+    '                GetDelivery()
+    '            Case "Other"
+    '                GetOther("Other")
+    '            Case "ဝန်ထမ်း"
+    '                GetOther("Staff")
+    '            Case "Bank"
+    '                GetOther("Bank")
+    '            Case "ပေးရန်ရှိအသုံးစားရိတ်"
+    '                GetOther("PaYanShiExpense")
+    '            Case "ရရန်ရှိဝင်ငွေ"
+    '                GetOther("YaYanShiIncome")
+    '        End Select
+    '    End If
+    'End Sub
+
+    Private Sub cboName_KeyDown(sender As Object, e As KeyEventArgs) Handles cboName.KeyDown
+        Select Case e.KeyData
+            Case Keys.Enter
+                Try
+                    If cboName.Text <> "" Then
+                        Me.Cursor = Cursors.WaitCursor
+                        Select Case cboProfile.Text
+                            Case "Customer"
+                                GetCustomer()
+                            Case "Supplier"
+                                GetSupplier()
+                            Case "Delivery"
+                                GetDelivery()
+                            Case "Other"
+                                GetOther("Other")
+                            Case "ဝန်ထမ်း"
+                                GetOther("Staff")
+                            Case "Bank"
+                                GetOther("Bank")
+                            Case "ပေးရန်ရှိအသုံးစားရိတ်"
+                                GetOther("PaYanShiExpense")
+                            Case "ရရန်ရှိဝင်ငွေ"
+                                GetOther("YaYanShiIncome")
+                        End Select
+                    End If
+                Catch ex As Exception
+                    MsgBox(ex.Message)
+                End Try
+        End Select
+        Me.Cursor = Cursors.Arrow
     End Sub
 End Class

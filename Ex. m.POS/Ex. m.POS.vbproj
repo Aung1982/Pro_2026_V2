@@ -612,6 +612,12 @@
     <Compile Include="frmInOut\UsingForm\Out\FrmSupplierOut.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmP2\FrmImeiEditOrDelete.Designer.vb">
+      <DependentUpon>FrmImeiEditOrDelete.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmImeiEditOrDelete.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmPurchase\frmFindStockNew.Designer.vb">
       <DependentUpon>frmFindStockNew.vb</DependentUpon>
     </Compile>
@@ -1636,6 +1642,9 @@
     <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmSupplierOut.resx">
       <DependentUpon>FrmSupplierOut.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmImeiEditOrDelete.resx">
+      <DependentUpon>FrmImeiEditOrDelete.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\frmFindStockNew.resx">
       <DependentUpon>frmFindStockNew.vb</DependentUpon>
     </EmbeddedResource>
@@ -2239,6 +2248,7 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\dgv_in_select.png" />
     <None Include="Resources\sale_add_data_white_small.png" />
     <None Include="Resources\sale_add_data_white.png" />
     <None Include="Resources\close_btn_black.png" />

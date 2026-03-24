@@ -29,12 +29,13 @@ Partial Class FrmTitleExpenseAdd
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button3 = New System.Windows.Forms.Button()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'txtOName
         '
-        Me.txtOName.Location = New System.Drawing.Point(139, 55)
+        Me.txtOName.Location = New System.Drawing.Point(12, 57)
         Me.txtOName.Name = "txtOName"
         Me.txtOName.Size = New System.Drawing.Size(30, 28)
         Me.txtOName.TabIndex = 72
@@ -52,7 +53,7 @@ Partial Class FrmTitleExpenseAdd
         '
         'AID
         '
-        Me.AID.Location = New System.Drawing.Point(85, 55)
+        Me.AID.Location = New System.Drawing.Point(12, 23)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(30, 28)
         Me.AID.TabIndex = 71
@@ -97,12 +98,28 @@ Partial Class FrmTitleExpenseAdd
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
         '
+        'Button3
+        '
+        Me.Button3.BackColor = System.Drawing.Color.White
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.draft_delete
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.White
+        Me.Button3.Location = New System.Drawing.Point(369, 32)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(31, 31)
+        Me.Button3.TabIndex = 3632
+        Me.Button3.UseVisualStyleBackColor = False
+        '
         'FrmTitleExpenseAdd
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 162)
+        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.txtOName)
         Me.Controls.Add(Me.txtName)
@@ -130,4 +147,5 @@ Partial Class FrmTitleExpenseAdd
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button
+    Friend WithEvents Button3 As Button
 End Class

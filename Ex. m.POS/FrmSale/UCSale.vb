@@ -247,10 +247,10 @@ Public Class UCSale
 
         txtItDiscount.Visible = is_SaleInDis
         lblItDiscount.Visible = is_SaleInDis
-        If txtItDiscount.Visible = False Then
-            txtItDiscount.Enabled = False
-        End If
-        SDgv.Columns(7).Visible = is_SaleInDis
+
+        txtItDiscount.Enabled = txtItDiscount.Visible
+
+            SDgv.Columns(7).Visible = is_SaleInDis
 
         If is_ExpiredUsed = True Then
             SDgv.Columns(4).Visible = True
@@ -367,8 +367,8 @@ Public Class UCSale
         btnActSave.Visible = False
         BtnServiceList.Visible = False
         FirstLoadHide(False)
-        tx_Price.BackColor = Color.FromArgb(238, 238, 238)
-        tx_Price.BorderStyle = BorderStyle.None
+        'tx_Price.BackColor = Color.FromArgb(238, 238, 238)
+        'tx_Price.BorderStyle = BorderStyle.None
     End Sub
     Private Sub BtnServiceList_Click(sender As Object, e As EventArgs) Handles BtnServiceList.Click
         ServiceClick()
@@ -471,6 +471,41 @@ Public Class UCSale
             MsgBox("Select row!")
         End If
     End Sub
+    Private Sub Edit_For_Service()
+        Try
+            Dim rw As Integer = 0
+            FrmSetServices.DGV_SubSrv.Rows.Clear()
+            Dim rows As DataRow() = dt_Src.Select(" SrvAID > '0' and BCode = '' and Services = '1'")
+            If rows.Count > 0 Then
+                For i As Integer = 0 To rows.Length - 1
+                    With FrmSetServices
+                        .DGV_SubSrv.Rows.Add()
+                        .DGV_SubSrv.Rows(rw).Cells(0).Value = rw + 1
+                        .DGV_SubSrv.Rows(rw).Cells(1).Value = rows(i).Item("StockName").ToString '.Replace(" - ", "")
+                        .DGV_SubSrv.Rows(rw).Cells(2).Value = rows(i).Item("pQty").ToString
+                        .DGV_SubSrv.Rows(rw).Cells(3).Value = rows(i).Item("pUName").ToString
+                        .DGV_SubSrv.Rows(rw).Cells(4).Value = rows(i).Item("pQty") * rows(i).Item("DpyPrice")
+                        .DGV_SubSrv.Rows(rw).Cells(5).Value = rows(i).Item("SrvStaff").ToString ' cboStaffName.Text dQty
+                        .DGV_SubSrv.Rows(rw).Cells(6).Value = rows(i).Item("DpyPrice")
+                        rw += 1
+                    End With
+                Next
+
+                'Delete From Old
+                Dim Dr() As DataRow
+                Dr = dt_Src.Select(" SrvAID > '0' and BCode = '' and Services = '1'")
+                For i As Integer = 0 To Dr.Length - 1
+                    dt_Src.Rows.Remove(Dr(i))
+                Next
+                dt_Src.AcceptChanges()
+                AddingToDgv()
+                'End
+                FrmSetServices.ShowDialog()
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
     Private Sub PreEdit_()
         Try
             If CurrentSelectedRow.Cells(4).Value.ToString <> "0" And CurrentSelectedRow.Cells(4).Value.ToString <> "" Then
@@ -480,8 +515,10 @@ Public Class UCSale
             If CurrentSelectedRow.Cells(1).Value.ToString = "" Then
                 Dim id As Integer = ChangeNumber(CurrentSelectedRow.Cells(12).Value.ToString)
                 Dim isTitle As Integer = ChangeNumber(CurrentSelectedRow.Cells(13).Value.ToString)
-                If id > 0 And isTitle = 1 Then
-                    Load_Edit_For_Service(id.ToString)
+                If id > 0 And isTitle = 0 Then
+                    Edit_For_Service()
+                    'If id > 0 And isTitle = 1 Then
+                    'Load_Edit_For_Service(id.ToString)
                     Exit Sub
                 Else
                     MsgBox("ပြင်မရပါ, Service ခေါင်းစဉ်ကိုသာပြင်ရပါသည်။")
@@ -503,12 +540,10 @@ Public Class UCSale
             Panel3.Hide()
             Dim SuP_Name As String = ""
             Dim Num As Integer = ChangeNumber(CurrentSelectedRow.Cells(0).Value)
-            Dim rows As DataRow() = dt_Src.Select(" BCode = '" & CurrentSelectedRow.Cells(1).Value.ToString & "' and No = '" & Num & "'") '& "' and Station = '" & LoginStore 
+            Dim rows As DataRow() = dt_Src.Select(" BCode = '" & CurrentSelectedRow.Cells(1).Value.ToString & "' and No = '" & Num & "'")
             If rows.Count > 0 Then
                 tx_Price.Text = rows(0).Item("DpyPrice").ToString
                 txtItDiscount.Text = rows(0).Item("Discount").ToString
-                'txtGTotal.Text = CurrentSelectedRow.Cells(8).Value.ToString
-
                 cboExpDate.DataSource = Nothing
                 Dim Su_Qty() As String = rows(0).Item("SaveSuQty").ToString.Split("¢")
                 Dim Su_List() As String = rows(0).Item("SaveSuName").ToString.Split("¢")
@@ -1049,12 +1084,16 @@ Public Class UCSale
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub FirstLoadHide(ByVal v As Boolean)
-        If txtItDiscount.Visible = False Then
-            txtItDiscount.Visible = False
-            lblItDiscount.Visible = False
+        lblItDiscount.Visible = is_SaleInDis
+        'If is_SaleInDis Then
+        '    lblItDiscount.Visible = tr
+        'Else
+        '    lblItDiscount.Visible = True
+        'End If
+        If v And is_SaleInDis Then
+            txtItDiscount.Visible = True
         Else
-            lblItDiscount.Visible = True
-            txtItDiscount.Visible = v
+            txtItDiscount.Visible = False
         End If
         If is_ExpiredUsed = False And is_ImeiUsed = False Then
             lblExpOrImei.Visible = False
@@ -1085,24 +1124,24 @@ Public Class UCSale
         cboExpDate.Visible = True
         lbl_ExpOrImei.Visible = True
 
-        lblSlaeType.Location = New Point(87, 251)
+        lblSlaeType.Location = New Point(43, 251)
         cboSlaeType.Location = New Point(149, 248)
 
-        lblPrice.Location = New Point(83, 321)
+        lblPrice.Location = New Point(43, 321)
         txtPrice.Location = New Point(149, 319)
 
         If txtItDiscount.Visible = True Then
-            lblItDiscount.Location = New Point(61, 394)
+            lblItDiscount.Location = New Point(43, 394)
             txtItDiscount.Location = New Point(149, 392)
 
-            lblGTotal.Location = New Point(69, 471)
+            lblGTotal.Location = New Point(43, 471)
             txtGTotal.Location = New Point(149, 471)
         Else
-            lblItDiscount.Location = New Point(61, 394)
-            txtItDiscount.Location = New Point(149, 392)
+            'lblItDiscount.Location = New Point(43, 394)
+            'txtItDiscount.Location = New Point(149, 392)
 
-            lblGTotal.Location = New Point(83, 321)
-            txtGTotal.Location = New Point(149, 319)
+            lblGTotal.Location = New Point(43, 394)
+            txtGTotal.Location = New Point(149, 392)
         End If
     End Sub
     Private Sub NewLocation()
@@ -1155,10 +1194,10 @@ Public Class UCSale
         'RemoveHandler SDgv.MouseClick, AddressOf SaleDgv_CellDoubleClick
         RemoveHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
         RemoveHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
-        RemoveHandler lbl_Unit2.TextChanged, AddressOf lbl2Unit_TextChanged
+        'RemoveHandler lbl_Unit2.TextChanged, AddressOf lbl2Unit_TextChanged
         RemoveHandler lbl_Unit2.KeyDown, AddressOf lblUnit2_KeyDown
-        RemoveHandler lbl_2Unit.TextChanged, AddressOf lbl2Unit_TextChanged
-        RemoveHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
+        'RemoveHandler lbl_2Unit.TextChanged, AddressOf lbl2Unit_TextChanged
+        'RemoveHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
 
         AddHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
         AddHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
@@ -1166,10 +1205,10 @@ Public Class UCSale
         'AddHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
         AddHandler chk_EditItem.CheckedChanged, AddressOf chkEditItem_CheckedChanged
         AddHandler SDgv.CellDoubleClick, AddressOf SaleDgv_CellDoubleClick
-        AddHandler lbl_Unit2.TextChanged, AddressOf lbl2Unit_TextChanged
+        'AddHandler lbl_Unit2.TextChanged, AddressOf lbl2Unit_TextChanged
         AddHandler lbl_Unit2.KeyDown, AddressOf lblUnit2_KeyDown
-        AddHandler lbl_2Unit.TextChanged, AddressOf lbl2Unit_TextChanged
-        AddHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
+        'AddHandler lbl_2Unit.TextChanged, AddressOf lbl2Unit_TextChanged
+        'AddHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
 
     End Sub
     'Public Sub CtrlRemove()
@@ -1503,10 +1542,16 @@ Public Class UCSale
                 Try
                     Dim prv_q1 As Double = ChangeNumber(txtQty.Text)
                     Dim u2_qty As Double = ChangeNumber(lbl_Unit2.Text)
-                    If u2_qty > 0 And prv_q1 = 0 Then
-                        Dim a_ As Double = getSPriceByUnit(lbl2Unit.Text)
-                        tx_Price.Text = a_
-                        txtoPrice.Text = a_
+                    'If u2_qty > 0 And prv_q1 = 0 Then
+                    If lbl_Unit2.Visible Then
+                        If u2_qty > 0 Then
+                            Dim a_ As Double = getSPriceByUnit(lbl2Unit.Text)
+                            tx_Price.Text = a_
+                            txtoPrice.Text = a_
+                            '    tx_Price.ReadOnly = False
+                            'Else
+                            '    tx_Price.ReadOnly = True
+                        End If
                         tx_Price.ReadOnly = False
                     Else
                         tx_Price.ReadOnly = True
@@ -1584,6 +1629,13 @@ Public Class UCSale
         End If
         Return 0
     End Function
+    Public Function CheckValues(val1 As Double, val2 As Double, val3 As Double) As Boolean
+        If val1 > 0 OrElse val2 > 0 OrElse val3 > 0 Then
+            Return False
+        Else
+            Return True
+        End If
+    End Function
     Private Sub lblUnit3_KeyDown(sender As Object, e As KeyEventArgs) Handles lblUnit3.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
@@ -1596,13 +1648,15 @@ Public Class UCSale
                     Dim prv_q1 As Double = ChangeNumber(txtQty.Text)
                     Dim u2_qty As Double = ChangeNumber(lbl_Unit2.Text)
                     Dim u3_qty As Double = ChangeNumber(lblUnit3.Text)
-                    If u3_qty > 0 And prv_q1 = 0 And u2_qty = 0 Then
+                    tx_Price.ReadOnly = CheckValues(prv_q1, u2_qty, u3_qty)
+                    'If u3_qty > 0 And prv_q1 = 0 And u2_qty = 0 Then
+                    If u3_qty > 0 Then
                         Dim a_ As Double = getSPriceByUnit(lbl3Unit.Text)
                         tx_Price.Text = a_
                         txtoPrice.Text = a_
-                        tx_Price.ReadOnly = False
-                    Else
-                        tx_Price.ReadOnly = True
+                        '    tx_Price.ReadOnly = False
+                        'Else
+                        '    tx_Price.ReadOnly = True
                     End If
                 Catch ex As Exception
 
@@ -2093,9 +2147,6 @@ Public Class UCSale
                                 Prt_Vr_DGV_2.Rows(num).Cells(5).Value = "0"
                                 Prt_Vr_DGV_2.Rows(num).Cells(6).Value = ""
                                 Prt_Vr_DGV_2.Rows(num).Cells(7).Value = ""
-
-                                '       DT_.Rows.Add(New Object() {num + 1, Itm(g).ToString,
-                                'Qty_(g).ToString, "", "0", "0", "", ""})
                                 num += 1
                             End If
                         Next
@@ -3090,8 +3141,8 @@ Public Class UCSale
                 txtGTotal.Text = "0"
                 txtItDiscount.Text = "0"
                 txtQty.Enabled = True
-                tx_Price.BackColor = Color.FromArgb(238, 238, 238)
-                tx_Price.BorderStyle = BorderStyle.None
+                'tx_Price.BackColor = Color.FromArgb(238, 238, 238)
+                'tx_Price.BorderStyle = BorderStyle.None
                 'FirstLoadHide(False)
                 txtClrs_sUnit()
                 CustID = 0
@@ -3205,7 +3256,7 @@ AA:         Dim qy As String = " AID > '0'"
         End If
         sl_SubCatg = "Services"
         sl_BrdnName = "Services"
-        SaveToDt(SvName, Qty & Uit, "", "Services", D_, Sprice, "", Sale_Type, "1", 0, Uit, "", Qty, Qty, "", "", "", Tax_, is_Foc, Srv_AID, Srv_isTitle, Srv_Staff, Uit)
+        SaveToDt(SvName, Qty & " " & Uit, "", "Services", D_, Sprice, "", Sale_Type, "1", 0, Uit, "", Qty, Qty, "", "", "", Tax_, is_Foc, Srv_AID, Srv_isTitle, Srv_Staff, Uit)
 
         txtoPrice.Text = "0"
         txtBcodeEnt.Text = ""
@@ -3918,8 +3969,8 @@ AA:         Dim qy As String = " AID > '0'"
         txtItDiscount.Text = ""
         txtGTotal.Text = ""
         txtClrs_sUnit()
-        tx_Price.BackColor = Color.FromArgb(238, 238, 238)
-        tx_Price.BorderStyle = BorderStyle.None
+        'tx_Price.BackColor = Color.FromArgb(238, 238, 238)
+        'tx_Price.BorderStyle = BorderStyle.None
         txtBarCode.Focus()
     End Sub
     Private Sub SaveToDt(ByVal StName As String, ByVal dQty As String, ByVal BCode As String, ByVal StCatg As String, ByVal Dis As Double,
@@ -4199,24 +4250,24 @@ AA:         Dim qy As String = " AID > '0'"
 
     End Sub
 
-    Private Sub lbl2Unit_TextChanged(sender As Object, e As EventArgs) 'Handles lbl2Unit.TextChanged
+    'Private Sub lbl2Unit_TextChanged(sender As Object, e As EventArgs) 'Handles lbl2Unit.TextChanged
 
-    End Sub
-    Private Sub txtPrice_ReadOnlyChanged(sender As Object, e As EventArgs) 'Handles txtPrice.ReadOnlyChanged
-        Dim txt As TextBox = CType(sender, TextBox)
-        If txt.ReadOnly Then
-            txt.BackColor = Color.FromArgb(238, 238, 238)
-            txt.BorderStyle = BorderStyle.None
-        Else
-            txt.BackColor = Color.White
-            txt.BorderStyle = BorderStyle.FixedSingle
-        End If
-        'If tx_Price.ReadOnly Then
-        '    txtPrice.BackColor = Color.FromArgb(238, 238, 238)
-        '    txtPrice.BorderStyle = BorderStyle.None
-        'Else
-        '    txtPrice.BackColor = Color.White
-        '    txtPrice.BorderStyle = BorderStyle.FixedSingle
-        'End If
-    End Sub
+    'End Sub
+    'Private Sub txtPrice_ReadOnlyChanged(sender As Object, e As EventArgs) 'Handles txtPrice.ReadOnlyChanged
+    '    Dim txt As TextBox = CType(sender, TextBox)
+    '    If txt.ReadOnly Then
+    '        txt.BackColor = Color.FromArgb(238, 238, 238)
+    '        txt.BorderStyle = BorderStyle.None
+    '    Else
+    '        txt.BackColor = Color.White
+    '        txt.BorderStyle = BorderStyle.FixedSingle
+    '    End If
+    '    'If tx_Price.ReadOnly Then
+    '    '    txtPrice.BackColor = Color.FromArgb(238, 238, 238)
+    '    '    txtPrice.BorderStyle = BorderStyle.None
+    '    'Else
+    '    '    txtPrice.BackColor = Color.White
+    '    '    txtPrice.BorderStyle = BorderStyle.FixedSingle
+    '    'End If
+    'End Sub
 End Class

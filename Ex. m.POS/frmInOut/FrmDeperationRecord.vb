@@ -14,7 +14,17 @@ Public Class FrmDeperationRecord
         End If
 
     End Sub
-
+    Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
+        If cboDate.Text = "Custom" Then
+            txtSDate.Visible = True
+            txtEDate.Visible = True
+            cboDate.Visible = False
+        Else
+            txtSDate.Visible = False
+            txtEDate.Visible = False
+            cboDate.Visible = True
+        End If
+    End Sub
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         cboDate.SelectedIndex = 0
     End Sub

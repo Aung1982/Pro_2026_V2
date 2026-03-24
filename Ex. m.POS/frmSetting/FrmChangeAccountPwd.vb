@@ -10,10 +10,8 @@ Public Class FrmChangeAccountPwd
 
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("AID") = AID.Text
-        'jsonObjectnew("txtName") = txtName.Text
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("txtPwd") = txtPwd.Text
-        'jsonObjectnew("Machinetype") = "PC"
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Edit_Password_Account", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -33,6 +31,16 @@ Public Class FrmChangeAccountPwd
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmAccSetStore.txtAcc.Text = AID.Text
+        FrmAccSetStore.DgvCust.Rows.Clear()
+        If txtStoreList.Text <> "" Then
+            Dim st() As String = txtStoreList.Text.Split(" , ")
+            For i As Integer = 0 To st.Count - 1
+                FrmAccSetStore.DgvCust.Rows.Add()
+                FrmAccSetStore.DgvCust.Rows(i).Cells(0).Value = i + 1
+                FrmAccSetStore.DgvCust.Rows(i).Cells(1).Value = st(i)
+            Next
+        End If
         FrmAccSetStore.ShowDialog()
     End Sub
 

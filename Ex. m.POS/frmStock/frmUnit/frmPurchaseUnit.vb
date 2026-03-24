@@ -27,17 +27,10 @@ Public Class frmPurchaseUnit
         End With
     End Sub
     Private Sub FrmStore_Load(sender As Object, e As EventArgs) Handles Me.Load
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
         loadDGV()
         DesignDGV(DgvEdit)
     End Sub
     Private Sub Edit_()
-        MenuStrip1.Hide()
         Try
             With FrmAddPUnit
                 .txtUnit.Text = DgvEdit.CurrentRow.Cells(1).Value
@@ -50,40 +43,10 @@ Public Class frmPurchaseUnit
 
         End Try
     End Sub
-    Private Sub Dele()
-        MenuStrip1.Hide()
-        Try
-            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-
-                Dim AID_ As Integer = DgvEdit.CurrentRow.Cells(2).Value
-                Dim Name_ As String = DgvEdit.CurrentRow.Cells(1).Value.ToString
-                Dim AID_SqLite As Integer = 0
-                If AID_ > 0 Then ' check all Store in table
-                    Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("Name_") = Name_
-                    jsonObjectnew("RegKey") = RegKey
-                    jsonObjectnew("AID_") = AID_.ToString
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/Dele_Stock_PurchaseUnit_Chk_AID", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
-                            AID_SqLite = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & Name_ & "' LIMIT 1")
-                            If AID_SqLite > 0 Then CreateTBL_Off("Delete From TblUnit where AID = '" & AID_SqLite & "'")
-                            SendNoti("PurchaseUnit", "")
-                            DgvEdit.Rows.Remove(DgvEdit.CurrentRow)
-                        End If
-                        MsgBox(responseDictnew("message").ToString)
-                    End If
-                Else
-                    MsgBox("Invalid Delete!")
-                End If
-            End If
-        Catch ex As Exception
-
-        End Try
+    Private Sub DgvEdit_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvEdit.CellDoubleClick
+        Edit_()
     End Sub
+
 
     Public Sub loadDGV()
         Try
@@ -109,41 +72,12 @@ Public Class frmPurchaseUnit
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DgvEdit.MouseClick
-        Try
-            If DgvEdit.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DgvEdit.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DgvEdit.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DgvEdit.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 10)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-            MsgBox("Invalid Edit!")
-        End Try
-    End Sub
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button3.Click
         FrmAddPUnit.ShowDialog()
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
 

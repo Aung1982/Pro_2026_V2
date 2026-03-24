@@ -117,7 +117,7 @@ Partial Class UCCashAccount
         Me.cboCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashAccount.ForeColor = System.Drawing.Color.Black
         Me.cboCashAccount.FormattingEnabled = True
-        Me.cboCashAccount.Location = New System.Drawing.Point(541, 56)
+        Me.cboCashAccount.Location = New System.Drawing.Point(538, 59)
         Me.cboCashAccount.Name = "cboCashAccount"
         Me.cboCashAccount.Size = New System.Drawing.Size(146, 34)
         Me.cboCashAccount.TabIndex = 3493
@@ -129,7 +129,7 @@ Partial Class UCCashAccount
         Me.pnlDate.Controls.Add(Me.cboDate)
         Me.pnlDate.Controls.Add(Me.txtSDate)
         Me.pnlDate.Controls.Add(Me.txtEDate)
-        Me.pnlDate.Location = New System.Drawing.Point(839, 53)
+        Me.pnlDate.Location = New System.Drawing.Point(836, 56)
         Me.pnlDate.Name = "pnlDate"
         Me.pnlDate.Size = New System.Drawing.Size(218, 40)
         Me.pnlDate.TabIndex = 3498
@@ -182,7 +182,7 @@ Partial Class UCCashAccount
         Me.cboCashBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
-        Me.cboCashBank.Location = New System.Drawing.Point(689, 56)
+        Me.cboCashBank.Location = New System.Drawing.Point(688, 59)
         Me.cboCashBank.Name = "cboCashBank"
         Me.cboCashBank.Size = New System.Drawing.Size(146, 34)
         Me.cboCashBank.TabIndex = 3503
@@ -341,11 +341,11 @@ Partial Class UCCashAccount
         '
         'PictureBox5
         '
-        Me.PictureBox5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox5.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
         Me.PictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox5.Location = New System.Drawing.Point(296, 10)
+        Me.PictureBox5.Location = New System.Drawing.Point(303, 478)
         Me.PictureBox5.Name = "PictureBox5"
         Me.PictureBox5.Size = New System.Drawing.Size(25, 25)
         Me.PictureBox5.TabIndex = 3553
@@ -353,11 +353,11 @@ Partial Class UCCashAccount
         '
         'Label3
         '
-        Me.Label3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label3.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(249, 12)
+        Me.Label3.Location = New System.Drawing.Point(256, 477)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(42, 26)
         Me.Label3.TabIndex = 3542
@@ -442,7 +442,7 @@ Partial Class UCCashAccount
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(333, 458)
+        Me.DgvDetails.Size = New System.Drawing.Size(333, 424)
         Me.DgvDetails.TabIndex = 3535
         '
         'DataGridViewTextBoxColumn4
@@ -502,7 +502,7 @@ Partial Class UCCashAccount
         Me.DGV_CBName.AllowUserToDeleteRows = False
         Me.DGV_CBName.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.DGV_CBName.BackgroundColor = System.Drawing.Color.White
+        Me.DGV_CBName.BackgroundColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.DGV_CBName.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.DGV_CBName.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None
         DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
@@ -527,7 +527,7 @@ Partial Class UCCashAccount
         Me.DGV_CBName.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGV_CBName.EnableHeadersVisualStyles = False
         Me.DGV_CBName.GridColor = System.Drawing.Color.White
-        Me.DGV_CBName.Location = New System.Drawing.Point(478, 0)
+        Me.DGV_CBName.Location = New System.Drawing.Point(477, 0)
         Me.DGV_CBName.Name = "DGV_CBName"
         DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -660,11 +660,11 @@ Partial Class UCCashAccount
         Me.lblInfo.AutoSize = True
         Me.lblInfo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblInfo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblInfo.Location = New System.Drawing.Point(4, 3)
+        Me.lblInfo.Location = New System.Drawing.Point(19, 3)
         Me.lblInfo.Name = "lblInfo"
-        Me.lblInfo.Size = New System.Drawing.Size(63, 26)
+        Me.lblInfo.Size = New System.Drawing.Size(43, 26)
         Me.lblInfo.TabIndex = 3537
-        Me.lblInfo.Text = "Account"
+        Me.lblInfo.Text = "Cash"
         '
         'btnCA
         '

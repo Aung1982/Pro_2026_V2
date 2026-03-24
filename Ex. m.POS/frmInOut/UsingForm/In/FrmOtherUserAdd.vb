@@ -87,4 +87,39 @@ Public Class FrmOtherUserAdd
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        Del_Profile()
+    End Sub
+    Private Sub Del_Profile()
+        If AID.Text = "" Or txtOrgName.Text = "" Then
+            MsgBox("No Data!")
+            Exit Sub
+        End If
+        If Intr_Condi = False Then
+            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
+            Exit Sub
+        End If
+        Try
+            Dim d2 As Integer = MessageBox.Show("You want to other customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = AID.Text ' DGV_AllList.CurrentRow.Cells(3).Value.ToString
+                jsonObjectnew("RegKey") = RegKey
+
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Del_Profile_otherUser", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        CreateTBL_Off("Delete from TblOProfile Where AID = '" & AID.Text & "';")
+                        SendNoti("", "Delete from TblOProfile Where AID = '" & AID.Text & "'«")
+                        FrmOtherUserList.DGV_AllList.Rows.Remove(FrmOtherUserList.DGV_AllList.CurrentRow)
+                    End If
+                    MsgBox(responseDictnew("message").ToString)
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
 End Class

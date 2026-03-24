@@ -414,6 +414,14 @@ Public Class UCDebitCredit
         End Select
     End Sub
     Private Sub Find_CustDeli_ByOne(ByVal d1 As String, ByVal d2 As String)
+        If cboType.Text = "Customer" Or cboType.Text = "Delivery" Then
+            lblCrdLoss.Visible = True
+            btnCrdLoss.Visible = True
+        Else
+            lblCrdLoss.Visible = False
+            btnCrdLoss.Visible = False
+        End If
+
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("pAID") = pAID
@@ -435,8 +443,7 @@ Public Class UCDebitCredit
                 .DataSource = Nothing
 
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    lblCrdLoss.Visible = True
-                    btnCrdLoss.Visible = True
+
                     .AutoGenerateColumns = False
                     .ColumnCount = 8
                     'IDate, Title, About, Credit, Paid, VNo, pAID, CreditF, PaidF
@@ -449,16 +456,19 @@ Public Class UCDebitCredit
                     .Columns(6).DataPropertyName = "VNo"
                     .Columns(7).DataPropertyName = "p_AID"
 
-                    Dim Rw As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(Credit)", " VNo <> 'Hide'")
-                    Dim r2 As Double = dt.Compute("SUM(Paid)", " VNo <> 'Hide'")
-                    Rw("Title") = "စုစုပေါင်း"
-                    Rw("Credit") = Math.Round(r1, 2)
-                    Rw("Paid") = Math.Round(r2, 2)
-                    Rw("AID") = dt.Rows.Count
-                    Rw("VNo") = ""
-                    dt.Rows.Add(Rw)
+                    Try
+                        Dim Rw As DataRow = dt.NewRow
+                        Dim r1 As Double = dt.Compute("SUM(Credit)", " VNo <> 'Hide'")
+                        Dim r2 As Double = dt.Compute("SUM(Paid)", " VNo <> 'Hide'")
+                        Rw("Title") = "စုစုပေါင်း"
+                        Rw("Credit") = Math.Round(r1, 2)
+                        Rw("Paid") = Math.Round(r2, 2)
+                        Rw("AID") = dt.Rows.Count
+                        Rw("VNo") = ""
+                        dt.Rows.Add(Rw)
+                    Catch ex As Exception
 
+                    End Try
                     Dim dv As New DataView(dt)
                     dv.RowFilter = "VNo <> 'Hide'"
                     .DataSource = dv

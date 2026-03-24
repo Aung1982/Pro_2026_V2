@@ -29,23 +29,25 @@ Partial Class FrmPurchaseIMEI
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPurchaseIMEI))
         Me.txtIMEI = New System.Windows.Forms.TextBox()
         Me.SaleDgv = New System.Windows.Forms.DataGridView()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.lblIMEI = New System.Windows.Forms.Label()
         Me.lblQty = New System.Windows.Forms.Label()
-        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button3 = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'txtIMEI
         '
-        Me.txtIMEI.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.txtIMEI.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.txtIMEI.BackColor = System.Drawing.Color.White
+        Me.txtIMEI.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtIMEI.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtIMEI.ForeColor = System.Drawing.Color.Black
-        Me.txtIMEI.Location = New System.Drawing.Point(3, 36)
+        Me.txtIMEI.Location = New System.Drawing.Point(150, 26)
         Me.txtIMEI.Name = "txtIMEI"
-        Me.txtIMEI.Size = New System.Drawing.Size(240, 26)
+        Me.txtIMEI.Size = New System.Drawing.Size(234, 33)
         Me.txtIMEI.TabIndex = 3431
         '
         'SaleDgv
@@ -67,7 +69,6 @@ Partial Class FrmPurchaseIMEI
         Me.SaleDgv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
         Me.SaleDgv.ColumnHeadersHeight = 50
         Me.SaleDgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.SaleDgv.ColumnHeadersVisible = False
         Me.SaleDgv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column5})
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
@@ -80,7 +81,7 @@ Partial Class FrmPurchaseIMEI
         Me.SaleDgv.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.SaleDgv.EnableHeadersVisualStyles = False
         Me.SaleDgv.GridColor = System.Drawing.Color.White
-        Me.SaleDgv.Location = New System.Drawing.Point(3, 65)
+        Me.SaleDgv.Location = New System.Drawing.Point(-1, 65)
         Me.SaleDgv.Name = "SaleDgv"
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -94,69 +95,83 @@ Partial Class FrmPurchaseIMEI
         Me.SaleDgv.RowHeadersWidth = 51
         Me.SaleDgv.RowTemplate.Height = 28
         Me.SaleDgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.SaleDgv.Size = New System.Drawing.Size(240, 389)
+        Me.SaleDgv.Size = New System.Drawing.Size(560, 262)
         Me.SaleDgv.TabIndex = 3432
-        '
-        'Column5
-        '
-        Me.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.Column5.HeaderText = "Barcode"
-        Me.Column5.MinimumWidth = 6
-        Me.Column5.Name = "Column5"
         '
         'lblIMEI
         '
         Me.lblIMEI.AutoSize = True
-        Me.lblIMEI.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblIMEI.Location = New System.Drawing.Point(3, 457)
+        Me.lblIMEI.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblIMEI.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblIMEI.Location = New System.Drawing.Point(13, 10)
         Me.lblIMEI.Name = "lblIMEI"
-        Me.lblIMEI.Size = New System.Drawing.Size(36, 21)
+        Me.lblIMEI.Size = New System.Drawing.Size(44, 26)
         Me.lblIMEI.TabIndex = 3433
         Me.lblIMEI.Text = "8 pcs"
         '
         'lblQty
         '
         Me.lblQty.AutoSize = True
-        Me.lblQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.lblQty.Location = New System.Drawing.Point(153, 457)
+        Me.lblQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblQty.Location = New System.Drawing.Point(13, 39)
         Me.lblQty.Name = "lblQty"
-        Me.lblQty.Size = New System.Drawing.Size(36, 21)
+        Me.lblQty.Size = New System.Drawing.Size(44, 26)
         Me.lblQty.TabIndex = 3434
         Me.lblQty.Text = "8 pcs"
         '
-        'MenuStrip1
+        'Column5
         '
-        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip1.Location = New System.Drawing.Point(9, 110)
-        Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip1.TabIndex = 3435
-        Me.MenuStrip1.Text = "ကက"
+        Me.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.Column5.HeaderText = "IMEI"
+        Me.Column5.MinimumWidth = 6
+        Me.Column5.Name = "Column5"
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.Button3)
+        Me.Panel1.Controls.Add(Me.lblQty)
+        Me.Panel1.Controls.Add(Me.lblIMEI)
+        Me.Panel1.Location = New System.Drawing.Point(-1, 331)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(562, 72)
+        Me.Panel1.TabIndex = 3435
+        '
+        'Button3
+        '
+        Me.Button3.BackColor = System.Drawing.Color.Transparent
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button3.Location = New System.Drawing.Point(325, 19)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(189, 40)
+        Me.Button3.TabIndex = 7
+        Me.Button3.Text = "Clost"
+        Me.Button3.UseVisualStyleBackColor = False
         '
         'Label1
         '
-        Me.Label1.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.Label1.ForeColor = System.Drawing.Color.White
-        Me.Label1.Location = New System.Drawing.Point(3, 1)
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(105, 29)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(240, 33)
-        Me.Label1.TabIndex = 3436
+        Me.Label1.Size = New System.Drawing.Size(39, 26)
+        Me.Label1.TabIndex = 3435
         Me.Label1.Text = "IMEI"
-        Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'FrmPurchaseIMEI
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(245, 481)
+        Me.ClientSize = New System.Drawing.Size(559, 402)
         Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.MenuStrip1)
-        Me.Controls.Add(Me.lblQty)
-        Me.Controls.Add(Me.lblIMEI)
+        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.SaleDgv)
         Me.Controls.Add(Me.txtIMEI)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -171,15 +186,18 @@ Partial Class FrmPurchaseIMEI
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "IMEI"
         CType(Me.SaleDgv, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
     Friend WithEvents txtIMEI As TextBox
     Friend WithEvents SaleDgv As DataGridView
-    Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents lblIMEI As Label
     Friend WithEvents lblQty As Label
-    Friend WithEvents MenuStrip1 As MenuStrip
+    Friend WithEvents Column5 As DataGridViewTextBoxColumn
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Button3 As Button
     Friend WithEvents Label1 As Label
 End Class
