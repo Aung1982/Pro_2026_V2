@@ -34,13 +34,6 @@ Partial Class FrmSetServiceForUpdate
         Me.txtTotalAmt = New System.Windows.Forms.TextBox()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.DGV_SubSrv = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.cboSubServices = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -56,6 +49,13 @@ Partial Class FrmSetServiceForUpdate
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGV_SubSrv, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -96,7 +96,7 @@ Partial Class FrmSetServiceForUpdate
         Me.cboStaffName.Location = New System.Drawing.Point(210, 145)
         Me.cboStaffName.Name = "cboStaffName"
         Me.cboStaffName.Size = New System.Drawing.Size(175, 34)
-        Me.cboStaffName.TabIndex = 3394
+        Me.cboStaffName.TabIndex = 3
         '
         'Label3
         '
@@ -152,7 +152,7 @@ Partial Class FrmSetServiceForUpdate
         Me.DGV_SubSrv.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DGV_SubSrv.ColumnHeadersHeight = 50
         Me.DGV_SubSrv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DGV_SubSrv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn5, Me.Column1, Me.Column2, Me.Column3, Me.Column5, Me.Column4})
+        Me.DGV_SubSrv.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn5, Me.Column1, Me.Column3, Me.Column2, Me.Column5, Me.Column4})
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -179,49 +179,6 @@ Partial Class FrmSetServiceForUpdate
         Me.DGV_SubSrv.Size = New System.Drawing.Size(556, 341)
         Me.DGV_SubSrv.TabIndex = 3390
         '
-        'DataGridViewTextBoxColumn1
-        '
-        Me.DataGridViewTextBoxColumn1.HeaderText = "စဉ်"
-        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
-        Me.DataGridViewTextBoxColumn1.Width = 50
-        '
-        'DataGridViewTextBoxColumn5
-        '
-        Me.DataGridViewTextBoxColumn5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn5.HeaderText = "ဝန်ဆောင်မှု"
-        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "Qty"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Width = 50
-        '
-        'Column2
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle2
-        Me.Column2.HeaderText = "ကျသင့်ငွေ"
-        Me.Column2.Name = "Column2"
-        '
-        'Column3
-        '
-        Me.Column3.HeaderText = "Unit"
-        Me.Column3.Name = "Column3"
-        Me.Column3.Visible = False
-        '
-        'Column5
-        '
-        Me.Column5.HeaderText = "ဝန်ထမ်း"
-        Me.Column5.Name = "Column5"
-        Me.Column5.Width = 150
-        '
-        'Column4
-        '
-        Me.Column4.HeaderText = "Price"
-        Me.Column4.Name = "Column4"
-        Me.Column4.Visible = False
-        '
         'txtAmount
         '
         Me.txtAmount.BackColor = System.Drawing.Color.White
@@ -230,7 +187,7 @@ Partial Class FrmSetServiceForUpdate
         Me.txtAmount.Location = New System.Drawing.Point(210, 186)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(98, 33)
-        Me.txtAmount.TabIndex = 3386
+        Me.txtAmount.TabIndex = 4
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'cboSubServices
@@ -243,7 +200,7 @@ Partial Class FrmSetServiceForUpdate
         Me.cboSubServices.Location = New System.Drawing.Point(210, 103)
         Me.cboSubServices.Name = "cboSubServices"
         Me.cboSubServices.Size = New System.Drawing.Size(175, 34)
-        Me.cboSubServices.TabIndex = 3385
+        Me.cboSubServices.TabIndex = 2
         '
         'Label1
         '
@@ -287,7 +244,7 @@ Partial Class FrmSetServiceForUpdate
         Me.cboService.Location = New System.Drawing.Point(210, 61)
         Me.cboService.Name = "cboService"
         Me.cboService.Size = New System.Drawing.Size(175, 33)
-        Me.cboService.TabIndex = 3400
+        Me.cboService.TabIndex = 1
         '
         'cboUnit
         '
@@ -310,7 +267,7 @@ Partial Class FrmSetServiceForUpdate
         Me.txtQty.Location = New System.Drawing.Point(357, 186)
         Me.txtQty.Name = "txtQty"
         Me.txtQty.Size = New System.Drawing.Size(28, 33)
-        Me.txtQty.TabIndex = 3401
+        Me.txtQty.TabIndex = 5
         Me.txtQty.Text = "1"
         '
         'Label4
@@ -391,11 +348,53 @@ Partial Class FrmSetServiceForUpdate
         Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_add_data_white
         Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox2.Location = New System.Drawing.Point(388, 190)
+        Me.PictureBox2.Location = New System.Drawing.Point(388, 187)
         Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(25, 25)
+        Me.PictureBox2.Size = New System.Drawing.Size(34, 30)
         Me.PictureBox2.TabIndex = 3467
         Me.PictureBox2.TabStop = False
+        '
+        'DataGridViewTextBoxColumn1
+        '
+        Me.DataGridViewTextBoxColumn1.HeaderText = "စဉ်"
+        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
+        Me.DataGridViewTextBoxColumn1.Width = 50
+        '
+        'DataGridViewTextBoxColumn5
+        '
+        Me.DataGridViewTextBoxColumn5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn5.HeaderText = "ဝန်ဆောင်မှု"
+        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "Qty"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Width = 50
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Unit"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 80
+        '
+        'Column2
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle2
+        Me.Column2.HeaderText = "ကျသင့်ငွေ"
+        Me.Column2.Name = "Column2"
+        '
+        'Column5
+        '
+        Me.Column5.HeaderText = "ဝန်ထမ်း"
+        Me.Column5.Name = "Column5"
+        '
+        'Column4
+        '
+        Me.Column4.HeaderText = "Price"
+        Me.Column4.Name = "Column4"
+        Me.Column4.Visible = False
         '
         'FrmSetServiceForUpdate
         '
@@ -464,13 +463,13 @@ Partial Class FrmSetServiceForUpdate
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
     Friend WithEvents Button4 As Button
+    Friend WithEvents Label2 As Label
+    Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn5 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
-    Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
     Friend WithEvents Column4 As DataGridViewTextBoxColumn
-    Friend WithEvents Label2 As Label
-    Friend WithEvents PictureBox2 As PictureBox
 End Class

@@ -83,7 +83,7 @@ Partial Class FrmSsOption
         Me.Button10.Name = "Button10"
         Me.Button10.Size = New System.Drawing.Size(255, 40)
         Me.Button10.TabIndex = 3335
-        Me.Button10.Text = "Cash without Print                            F3"
+        Me.Button10.Text = "   Cash without Print                         F3"
         Me.Button10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button10.UseVisualStyleBackColor = False
         '
@@ -101,7 +101,7 @@ Partial Class FrmSsOption
         Me.btnDraft.Name = "btnDraft"
         Me.btnDraft.Size = New System.Drawing.Size(255, 40)
         Me.btnDraft.TabIndex = 3334
-        Me.btnDraft.Text = "အရောင်းဆိုင်းငံ့ / Preorder                   F8"
+        Me.btnDraft.Text = "   အရောင်းဆိုင်းငံ့ / Preorder               F8"
         Me.btnDraft.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDraft.UseVisualStyleBackColor = False
         '
@@ -119,7 +119,7 @@ Partial Class FrmSsOption
         Me.Button8.Name = "Button8"
         Me.Button8.Size = New System.Drawing.Size(255, 40)
         Me.Button8.TabIndex = 3333
-        Me.Button8.Text = "Cash && Print                                      F2"
+        Me.Button8.Text = "   Cash && Print                                   F2"
         Me.Button8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button8.UseVisualStyleBackColor = False
         '
@@ -137,7 +137,7 @@ Partial Class FrmSsOption
         Me.btnPrint.Name = "btnPrint"
         Me.btnPrint.Size = New System.Drawing.Size(255, 40)
         Me.btnPrint.TabIndex = 3332
-        Me.btnPrint.Text = "Print Setting"
+        Me.btnPrint.Text = "   Print Setting"
         Me.btnPrint.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnPrint.UseVisualStyleBackColor = False
         '
@@ -155,7 +155,7 @@ Partial Class FrmSsOption
         Me.btnCrdSale.Name = "btnCrdSale"
         Me.btnCrdSale.Size = New System.Drawing.Size(255, 40)
         Me.btnCrdSale.TabIndex = 3328
-        Me.btnCrdSale.Text = "အကြွေးရောင်းရန်                                 F7"
+        Me.btnCrdSale.Text = "   အကြွေးရောင်းရန်                             F7"
         Me.btnCrdSale.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnCrdSale.UseVisualStyleBackColor = False
         '
@@ -173,7 +173,7 @@ Partial Class FrmSsOption
         Me.btnBank.Name = "btnBank"
         Me.btnBank.Size = New System.Drawing.Size(255, 40)
         Me.btnBank.TabIndex = 3327
-        Me.btnBank.Text = "ဘဏ်ဖြင့်ငွေချေရန်                             F10"
+        Me.btnBank.Text = "   ဘဏ်ဖြင့်ငွေချေရန်                         F10"
         Me.btnBank.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnBank.UseVisualStyleBackColor = False
         '
@@ -210,7 +210,7 @@ Partial Class FrmSsOption
         Me.btnHome.Name = "btnHome"
         Me.btnHome.Size = New System.Drawing.Size(255, 40)
         Me.btnHome.TabIndex = 3325
-        Me.btnHome.Text = "Cash                                                   F1"
+        Me.btnHome.Text = "   Cash                                               F1"
         Me.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnHome.UseVisualStyleBackColor = False
         '
@@ -238,7 +238,7 @@ Partial Class FrmSsOption
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(255, 40)
         Me.Button1.TabIndex = 3339
-        Me.Button1.Text = "ဝန်ဆောင်ခထည့်ရန်                             F4"
+        Me.Button1.Text = "   ဝန်ဆောင်ခထည့်ရန်                         F4"
         Me.Button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button1.UseVisualStyleBackColor = False
         '
@@ -256,7 +256,7 @@ Partial Class FrmSsOption
         Me.btnDmg.Name = "btnDmg"
         Me.btnDmg.Size = New System.Drawing.Size(255, 40)
         Me.btnDmg.TabIndex = 3342
-        Me.btnDmg.Text = "အပျက်စာရင်းသွင်းရန် "
+        Me.btnDmg.Text = "   အပျက်စာရင်းသွင်းရန် "
         Me.btnDmg.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDmg.UseVisualStyleBackColor = False
         '
@@ -274,7 +274,7 @@ Partial Class FrmSsOption
         Me.btnUsed.Name = "btnUsed"
         Me.btnUsed.Size = New System.Drawing.Size(255, 40)
         Me.btnUsed.TabIndex = 3341
-        Me.btnUsed.Text = "အသုံးစာရင်းသွင်းရန်"
+        Me.btnUsed.Text = "   အသုံးစာရင်းသွင်းရန်"
         Me.btnUsed.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnUsed.UseVisualStyleBackColor = False
         '
@@ -292,7 +292,7 @@ Partial Class FrmSsOption
         Me.btnTras.Name = "btnTras"
         Me.btnTras.Size = New System.Drawing.Size(255, 40)
         Me.btnTras.TabIndex = 3340
-        Me.btnTras.Text = "ပြောင်းရွှေ့ရန်"
+        Me.btnTras.Text = "   ပြောင်းရွှေ့ရန်"
         Me.btnTras.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnTras.UseVisualStyleBackColor = False
         '
@@ -310,7 +310,7 @@ Partial Class FrmSsOption
         Me.btnOrder.Name = "btnOrder"
         Me.btnOrder.Size = New System.Drawing.Size(255, 40)
         Me.btnOrder.TabIndex = 3343
-        Me.btnOrder.Text = "အော်ဒါကောက်ရန်                               F9"
+        Me.btnOrder.Text = "   အော်ဒါကောက်ရန်                            F9"
         Me.btnOrder.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnOrder.UseVisualStyleBackColor = False
         '
@@ -328,7 +328,7 @@ Partial Class FrmSsOption
         Me.btnConv.Name = "btnConv"
         Me.btnConv.Size = New System.Drawing.Size(255, 40)
         Me.btnConv.TabIndex = 3344
-        Me.btnConv.Text = "Gift Set ပြုလုပ်ရန်"
+        Me.btnConv.Text = "   Gift Set ပြုလုပ်ရန်"
         Me.btnConv.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnConv.UseVisualStyleBackColor = False
         '
@@ -346,7 +346,7 @@ Partial Class FrmSsOption
         Me.btnDeli.Name = "btnDeli"
         Me.btnDeli.Size = New System.Drawing.Size(255, 40)
         Me.btnDeli.TabIndex = 3345
-        Me.btnDeli.Text = "COD                                                   F6"
+        Me.btnDeli.Text = "   COD                                               F6"
         Me.btnDeli.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnDeli.UseVisualStyleBackColor = False
         '
@@ -364,7 +364,7 @@ Partial Class FrmSsOption
         Me.btnFind.Name = "btnFind"
         Me.btnFind.Size = New System.Drawing.Size(255, 40)
         Me.btnFind.TabIndex = 3346
-        Me.btnFind.Text = "ကုန်ပစ္စည်းရှာရန်                                F12"
+        Me.btnFind.Text = "   ကုန်ပစ္စည်းရှာရန်                            F12"
         Me.btnFind.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.btnFind.UseVisualStyleBackColor = False
         '
@@ -382,7 +382,7 @@ Partial Class FrmSsOption
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(255, 40)
         Me.Button2.TabIndex = 3347
-        Me.Button2.Text = "Service ပစ္စည်း လက်ခံရန်             "
+        Me.Button2.Text = "   Service ပစ္စည်း လက်ခံရန်             "
         Me.Button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button2.UseVisualStyleBackColor = False
         '
@@ -400,7 +400,7 @@ Partial Class FrmSsOption
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(255, 40)
         Me.Button3.TabIndex = 3348
-        Me.Button3.Text = "Sale Cancel"
+        Me.Button3.Text = "   Sale Cancel"
         Me.Button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button3.UseVisualStyleBackColor = False
         '

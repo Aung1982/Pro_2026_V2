@@ -159,7 +159,6 @@ Public Class UC_SVr
             End If
 
             Dim getStd As String = DgvVr.CurrentRow.Cells(6).Value.ToString
-
             Dim ChangeStd As String = "BANK ဖြင့် ပေးငွေသို့ ပြောင်းမည်?"
             Dim toCh As String = "BANK"
             If getStd <> "CASH" Then
@@ -185,11 +184,12 @@ Public Class UC_SVr
                     .ShowDialog()
                     BName = .cboBankName.Text
                 End With
+                If BName = "" Then
+                    MsgBox("Bank Name is empty!")
+                    Exit Function
+                End If
             End If
-            If BName = "" Then
-                MsgBox("Bank Name is empty!")
-                Exit Function
-            End If
+
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("Vno") = v1
             jsonObjectnew("toChange") = toChange

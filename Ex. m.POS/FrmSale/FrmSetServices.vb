@@ -27,7 +27,7 @@ Public Class FrmSetServices
             .RowHeadersVisible = False
             .AllowUserToAddRows = False
             .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            '.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         End With
     End Sub
     Private Sub cboService_DropDownClosed(sender As Object, e As EventArgs) Handles cboService.DropDownClosed
@@ -58,17 +58,31 @@ Public Class FrmSetServices
         txtUnit.Text = ""
         load_()
         LoadUnit()
-
+        Me.ControlBox = False
         cboStaffName.SelectedIndex = 0
         DesignDGV(DGV_SubSrv)
-
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        MenuStrip1.Hide()
+        cboService.SelectedIndex = 0
+        'cboSubServices.SelectedIndex = 0
+        'cboStaffName.SelectedIndex = 0
     End Sub
+    Private Sub SaleDgv_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SubSrv.CellClick
+        Try
+            Dim result As DialogResult = MessageBox.Show("ဖျက်မည် Press(Yes)!", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
+            Select Case result
+                Case DialogResult.Cancel
 
+                Case DialogResult.Yes
+                    Try
+                        DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
+                    Catch ex As Exception
+
+                    End Try
+            End Select
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
     Private Sub LoadUnit()
         Dim ds As New DataSet
         ds = New DataSet()
@@ -81,52 +95,12 @@ Public Class FrmSetServices
         cboUnit.DataSource = ds.Tables("A")
         cboUnit.DisplayMember = "UName"
     End Sub
-    Private Sub Dele()
-        MenuStrip1.Hide()
-        Try
-            Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
-                GetAmt()
-            End If
-        Catch ex As Exception
 
-        End Try
-    End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGV_SubSrv.MouseClick
-        Try
-            If DGV_SubSrv.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DGV_SubSrv.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DGV_SubSrv.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DGV_SubSrv.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 200)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-            MsgBox("Invalid Edit!")
-        End Try
-    End Sub
+
     Private Sub SrvAID_TextChanged(sender As Object, e As EventArgs) Handles SrvAID.TextChanged
         txtAmount.Text = ""
         txtTotalAmt.Text = ""
-        DGV_SubSrv.Rows.Clear()
+        'DGV_SubSrv.Rows.Clear()
         cboStaffName.SelectedIndex = 0
     End Sub
     Private Sub load_SubServices(ByVal id As Integer)
@@ -173,8 +147,6 @@ Public Class FrmSetServices
         load_()
     End Sub
     Private Sub cboSubServices_DropDownClosed(sender As Object, e As EventArgs) Handles cboSubServices.DropDownClosed
-        '        Select Case Top(200) AID, SrvAID, SubName, Price, rKey
-        'From TblServicesSub
         If cboSubServices.Text <> "" Then
             txtAmount.Text = GetString_to_Double_off("Select Price From TblServicesSub Where SubName = '" & cboSubServices.Text & "' LIMIT 1")
         Else
@@ -189,6 +161,10 @@ Public Class FrmSetServices
         End If
         If cboService.Text = "" Then
             MsgBox("Select Service Name!")
+            Exit Sub
+        End If
+        If cboUnit.Text = "" Then
+            MsgBox("Select Unit Name!")
             Exit Sub
         End If
         Dim qty As Double = ChangeNumber(txtQty.Text)
@@ -207,8 +183,8 @@ Public Class FrmSetServices
         DGV_SubSrv.Rows(num).Cells(0).Value = num + 1
         DGV_SubSrv.Rows(num).Cells(1).Value = cboSubServices.Text
         DGV_SubSrv.Rows(num).Cells(2).Value = ChangeNumber(txtQty.Text)
-        DGV_SubSrv.Rows(num).Cells(3).Value = ChangeNumber(txtQty.Text) * ChangeNumber(txtAmount.Text)
-        DGV_SubSrv.Rows(num).Cells(4).Value = "" ' cboUnit.Text
+        DGV_SubSrv.Rows(num).Cells(3).Value = cboUnit.Text
+        DGV_SubSrv.Rows(num).Cells(4).Value = ChangeNumber(txtQty.Text) * ChangeNumber(txtAmount.Text)
         DGV_SubSrv.Rows(num).Cells(5).Value = cboStaffName.Text
         DGV_SubSrv.Rows(num).Cells(6).Value = ChangeNumber(txtAmount.Text)
     End Sub
@@ -222,14 +198,15 @@ Public Class FrmSetServices
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim id_ As Integer = ChangeNumber(SrvAID.Text)
         If cboService.Text <> "" Then
-            Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")
+            'Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")  " - " &
             For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
-                Cls.SetServices(ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), " - " & DGV_SubSrv.Rows(i).Cells(1).Value.ToString,
-                                ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString), DGV_SubSrv.Rows(i).Cells(4).Value.ToString, 0, id_, 0, DGV_SubSrv.Rows(i).Cells(5).Value.ToString)
+                Cls.SetServices(ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), DGV_SubSrv.Rows(i).Cells(1).Value.ToString,
+                                ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString), DGV_SubSrv.Rows(i).Cells(3).Value.ToString, 0, id_, 0, DGV_SubSrv.Rows(i).Cells(5).Value.ToString)
             Next
-            '  Cls.SetServices(Qt, CboName.Text, Prc, cboUnit.Text, D_p, 0, 0, "")
-            'Me.Close()
+            'SetServices(ByVal Qty As Double, ByVal SvName As String, ByVal Sprice As Double, ByVal Uit As String, ByVal D_ As Double,
+            '                  ByVal Srv_AID As Integer, ByVal Srv_isTitle As Integer, ByVal Srv_Staff As String)
         End If
+        Me.Close()
     End Sub
 
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
@@ -243,6 +220,49 @@ Public Class FrmSetServices
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Me.Close()
+        If DGV_SubSrv.Rows.Count > 0 Then
+            MsgBox("Data များရှိနေပါသည် ပိတ်မရပါ။")
+            Exit Sub
+        Else
+            Me.Close()
+        End If
+
     End Sub
+
+    Private Sub DGV_SubSrv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SubSrv.CellDoubleClick
+
+        Try
+            Dim d2 As Integer = MessageBox.Show("ဖျက်မည်? Press(Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                DGV_SubSrv.Rows.Remove(DGV_SubSrv.CurrentRow)
+                GetAmt()
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    'Private Sub FrmDeshboard_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+
+    'End Sub
+    'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+    '    Dim Row As Integer = DGV_SubSrv.Rows.Count
+    '    If Row > 0 Then
+
+    '        Dim d2 As DialogResult = MessageBox.Show("Software မှ ထွက်မည်?",
+    '                                         "Warning",
+    '                                         MessageBoxButtons.YesNo,
+    '                                         MessageBoxIcon.Exclamation)
+
+    '    If d2 = DialogResult.Yes Then
+    '            ' Purchase check fail => Form မပိတ်
+
+    '            e.Cancel = False
+    '        Else
+    '        ' User No ⇒ Form မပိတ်
+    '        e.Cancel = True
+    '    End If
+
+    '    End If
+    'End Sub
 End Class

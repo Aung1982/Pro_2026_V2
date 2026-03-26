@@ -1188,7 +1188,7 @@ Public Class UC_P2
                 End Try
                 Panel3.Visible = False
             Case Keys.Up
-                If Panel3.Visible = True And DataGridView2.RowCount > 1 And DataGridView2.CurrentRow.Index = 0 Then
+                If Panel3.Visible = True And DataGridView2.RowCount > 0 And DataGridView2.CurrentRow.Index = 0 Then
                     txtBCode.Focus()
                 End If
         End Select
@@ -1258,7 +1258,7 @@ Public Class UC_P2
                 End With
                 Panel3.Hide()
             Case Keys.Down
-                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
+                If Panel3.Visible = True And DataGridView2.RowCount > 0 Then
                     DataGridView2.Focus()
                     DataGridView2.Rows(0).Selected = True
                 End If
@@ -2123,7 +2123,7 @@ Public Class UC_P2
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select Catg From TblCatg", con_off) 'Group By Catg
+        da = New SQLiteDataAdapter("Select Catg From TblCatg Group By Catg", con_off) 'Group By Catg
         da.Fill(ds, "A")
 
         Dim R As DataRow = ds.Tables("A").NewRow
@@ -2137,7 +2137,7 @@ Public Class UC_P2
             Dim ds As New DataSet
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select SubCatg From TblCatg Where Catg = '" & cboCatg.Text & "'", con_off) 'Group By Catg
+            da = New SQLiteDataAdapter("Select SubCatg From TblCatg Where Catg = '" & cboCatg.Text & "' Group By SubCatg", con_off) 'Group By Catg
             da.Fill(ds, "A")
 
             Dim R As DataRow = ds.Tables("A").NewRow
@@ -2154,7 +2154,7 @@ Public Class UC_P2
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select BrdnName From TblBrdnName", con_off) 'Group By Catg
+        da = New SQLiteDataAdapter("Select BrdnName From TblBrdnName Group By BrdnName", con_off) 'Group By Catg
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("BrdnName") = ""
@@ -2166,7 +2166,7 @@ Public Class UC_P2
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select UName From TblUnit", con_off)
+        da = New SQLiteDataAdapter("Select UName From TblUnit Group By UName", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("UName") = ""
@@ -2178,7 +2178,7 @@ Public Class UC_P2
         Dim ds As New DataSet
         ds = New DataSet()
         Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter("Select sUName From TblSaleUnit", con_off)
+        da = New SQLiteDataAdapter("Select sUName From TblSaleUnit Group By sUName", con_off)
         da.Fill(ds, "A")
         Dim R As DataRow = ds.Tables("A").NewRow
         R("sUName") = ""
@@ -2830,7 +2830,7 @@ Public Class UC_P2
     Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
         Select Case e.KeyData
             Case Keys.Down
-                If pnlStockHints.Visible = True And DataGridView1.RowCount > 1 Then
+                If pnlStockHints.Visible = True And DataGridView1.RowCount > 0 Then
                     DataGridView1.Focus()
                     DataGridView1.Rows(0).Selected = True
                 End If
@@ -2891,7 +2891,7 @@ Public Class UC_P2
                 End Try
                 pnlStockHints.Visible = False
             Case Keys.Up
-                If pnlStockHints.Visible = True And DataGridView1.RowCount > 1 And DataGridView1.CurrentRow.Index = 0 Then
+                If pnlStockHints.Visible = True And DataGridView1.RowCount > 0 And DataGridView1.CurrentRow.Index = 0 Then
                     txtBarcode.Focus()
                 End If
         End Select
@@ -3092,9 +3092,7 @@ Public Class UC_P2
                 txtStName.Focus()
 
             End If
-
         Else
-
             txtClrs_SUnit()
             txtStName.Focus()
             'txtClrs()
@@ -3192,6 +3190,27 @@ Public Class UC_P2
             Case Keys.F1
                 DoSU()
         End Select
+    End Sub
+
+    Private Sub chkSaleCury_CheckedChanged(sender As Object, e As EventArgs) Handles chkSaleCury.CheckedChanged
+        'If chkSaleCury.Checked Then
+        '    FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
+        '    FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
+        '    FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား ၂" & SelectedCurrency
+        'Else
+        '    FrmPurchaseInSalePriceShow.DgvRow.Columns(1).HeaderText = "လက်လီ Ks"
+        '    FrmPurchaseInSalePriceShow.DgvRow.Columns(2).HeaderText = "လက်ကား Ks"
+        '    FrmPurchaseInSalePriceShow.DgvRow.Columns(3).HeaderText = "လက်ကား ၂ Ks"
+        'End If
+        If chkSaleCury.Checked = False Then
+            DgvPrice.Columns(1).HeaderText = "လက်လီ Ks"
+            DgvPrice.Columns(2).HeaderText = "လက်ကား Ks"
+            DgvPrice.Columns(3).HeaderText = "လက်ကား ၂ Ks"
+        Else
+            DgvPrice.Columns(1).HeaderText = "လက်လီ " & SelectedCurrency
+            DgvPrice.Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
+            DgvPrice.Columns(3).HeaderText = "လက်ကား ၂ " & SelectedCurrency
+        End If
     End Sub
 #End Region
 

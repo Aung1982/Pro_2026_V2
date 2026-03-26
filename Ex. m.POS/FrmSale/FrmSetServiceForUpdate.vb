@@ -131,7 +131,6 @@ Public Class FrmSetServiceForUpdate
         Catch ex As Exception
 
         End Try
-
     End Sub
 
     Private Sub btnServices_Click(sender As Object, e As EventArgs) Handles btnServices.Click
@@ -188,14 +187,13 @@ Public Class FrmSetServiceForUpdate
         Catch ex As Exception
 
         End Try
-
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim id_ As Integer = ChangeNumber(SrvAID.Text)
         If cboService.Text <> "" Then
-            Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")
+            'Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "") " - " &
             For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
-                Cls.SetServices(ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), " - " & DGV_SubSrv.Rows(i).Cells(1).Value.ToString,
+                Cls.SetServices(ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), DGV_SubSrv.Rows(i).Cells(1).Value.ToString,
                                 ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString), DGV_SubSrv.Rows(i).Cells(4).Value.ToString, 0, id_, 0,
                                 DGV_SubSrv.Rows(i).Cells(5).Value.ToString)
             Next

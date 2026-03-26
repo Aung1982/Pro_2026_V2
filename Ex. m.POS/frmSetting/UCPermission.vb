@@ -263,6 +263,7 @@ Public Class UCPermission
                         .AID.Text = a_
                         .txtName.Text = DgvDetails.CurrentRow.Cells(1).Value.ToString
                         .txtPwd.Text = DgvDetails.CurrentRow.Cells(2).Value.ToString
+                        .txtStoreList.Text = DgvDetails.CurrentRow.Cells(3).Value.ToString
                         .ShowDialog()
                     End With
                 Else

@@ -60,7 +60,6 @@ Partial Class FrmBarcodePrint
         Me.OtherValue = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.label3 = New System.Windows.Forms.Label()
         Me.cboEncodeType = New System.Windows.Forms.ComboBox()
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
@@ -511,7 +510,6 @@ Partial Class FrmBarcodePrint
         '
         Me.GroupBox1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.GroupBox1.Controls.Add(Me.MenuStrip1)
         Me.GroupBox1.Controls.Add(Me.dgvHeader)
         Me.GroupBox1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.Location = New System.Drawing.Point(7, 151)
@@ -519,18 +517,6 @@ Partial Class FrmBarcodePrint
         Me.GroupBox1.Size = New System.Drawing.Size(389, 524)
         Me.GroupBox1.TabIndex = 1326
         Me.GroupBox1.TabStop = False
-        '
-        'MenuStrip1
-        '
-        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip1.Location = New System.Drawing.Point(191, 232)
-        Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip1.TabIndex = 1337
-        Me.MenuStrip1.Text = "ကက"
         '
         'label3
         '
@@ -1344,7 +1330,6 @@ Partial Class FrmBarcodePrint
         Me.GroupBox6.PerformLayout()
         CType(Me.dgvHeader, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
         Me.GroupBox3.ResumeLayout(False)
         Me.GroupBox3.PerformLayout()
         CType(Me.PicBarcode, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1390,7 +1375,6 @@ Partial Class FrmBarcodePrint
     Friend WithEvents PrintDocument1 As Printing.PrintDocument
     Friend WithEvents dgvHeader As DataGridView
     Friend WithEvents GroupBox1 As GroupBox
-    Friend WithEvents MenuStrip1 As MenuStrip
     Private WithEvents label3 As Label
     Private WithEvents cboEncodeType As ComboBox
     Friend WithEvents GroupBox3 As GroupBox

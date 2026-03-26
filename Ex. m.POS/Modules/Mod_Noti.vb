@@ -41,7 +41,8 @@ Module Mod_Noti
     Public Sub RcvMsgAction(ByVal Title As String, ByVal msg As String)
         Select Case Title
             Case ""
-                If msg <> "" Then CreateTBL_OffNonRtn(msg.Replace("«", ";")) 'Android တွင် သတိထားရန်  String[] queries = qry.split(";");
+                If msg <> "" Then CreateTBL_OffNonRtn(msg.Replace("«", ";"))
+                'Android တွင် သတိထားရန်  String[] queries = qry.split(";");
             '    For (String query : queries) {
             '    db.execSQL(query);
             '} 
@@ -131,26 +132,24 @@ Module Mod_Noti
             If con_off.State = ConnectionState.Open Then con_off.Close()
             Return False
         End Try
-
-        'Try
-        '    If con_off.State = ConnectionState.Closed Then con_off.Open()
-        '    Dim queries() As String = v1.Split("«"c)
-        '    For Each query As String In queries
-        '        Dim sql As String = query.Trim()
-        '        If sql <> "" Then
-        '            Using cmd As New SQLiteCommand(sql, con_off)
-        '                cmd.ExecuteNonQuery()
-        '            End Using
-        '        End If
-        '    Next
-        '    Return True
-        'Catch ex As Exception
-        '    Return False
-        'Finally
-        '    If con_off.State = ConnectionState.Open Then con_off.Close()
-        'End Try
     End Function
-
+    'Try
+    '    If con_off.State = ConnectionState.Closed Then con_off.Open()
+    '    Dim queries() As String = v1.Split("«"c)
+    '    For Each query As String In queries
+    '        Dim sql As String = query.Trim()
+    '        If sql <> "" Then
+    '            Using cmd As New SQLiteCommand(sql, con_off)
+    '                cmd.ExecuteNonQuery()
+    '            End Using
+    '        End If
+    '    Next
+    '    Return True
+    'Catch ex As Exception
+    '    Return False
+    'Finally
+    '    If con_off.State = ConnectionState.Open Then con_off.Close()
+    'End Try
     Private Async Function StartConn() As Task
         Try
             Await connNoti.StartAsync()

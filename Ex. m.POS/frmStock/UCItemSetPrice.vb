@@ -67,8 +67,7 @@ Public Class UCItemSetPrice
         DgvPrice.Visible = True
         pnlAllAction.Visible = False
         chkDoAction.Checked = True
-        'AddHandler Dgv_Row.CellContentClick, AddressOf DataGridView1_CellContentClick
-        'Visi_Std()
+        CatgSet_byStore()
         If x_VrInPoint = True Then
             DgvPrice.Columns(1).DefaultCellStyle.Format = "N2"
             DgvPrice.Columns(2).DefaultCellStyle.Format = "N2"
@@ -89,6 +88,20 @@ Public Class UCItemSetPrice
                 DgvPrice.Columns(4).Visible = False
         End Select
     End Sub
+    Private Sub CatgSet_byStore()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Catg From TblStock Where Store = '" & LoginStore & "' Group by Catg", con_off)
+        da.Fill(ds, "A")
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("Catg") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+
+        cboStoreByCatg.DataSource = ds.Tables("A")
+        cboStoreByCatg.DisplayMember = "Catg"
+    End Sub
+
     'Public Sub Visi_Std()
     '    With DgvRow
     '        .Columns(7).Visible = True
@@ -350,6 +363,9 @@ Public Class UCItemSetPrice
         DgvDesign(DgvPriceByPer)
     End Sub
     Private Sub cboDoType_TextChanged(sender As Object, e As EventArgs) Handles cboDoType.TextChanged
+        cboStoreByCatg.Visible = False
+        btnFind.Visible = False
+        btnSerch.Visible = True
         Select Case cboDoType.Text
             Case "Barcode"
                 BcodeSet()
@@ -365,6 +381,10 @@ Public Class UCItemSetPrice
                 dt = ds.Tables("A")
                 CboSerch.DataSource = ds.Tables("A")
                 CboSerch.DisplayMember = "Store"
+
+                cboStoreByCatg.Visible = True
+                btnFind.Visible = True
+                btnSerch.Visible = False
             Case "အမည်"
                 StoreSet()
         End Select
@@ -395,6 +415,9 @@ Public Class UCItemSetPrice
         ds.Tables("A").Rows.InsertAt(R, 0)
         CboSerch.DataSource = ds.Tables("A")
         CboSerch.DisplayMember = "Catg"
+
+        cboStoreByCatg.DataSource = ds.Tables("A")
+        cboStoreByCatg.DisplayMember = "Catg"
     End Sub
     Private Sub StoreSet()
         Dim ds As New DataSet
@@ -413,24 +436,7 @@ Public Class UCItemSetPrice
     Private Sub CboSerch_KeyDown(sender As Object, e As KeyEventArgs) Handles CboSerch.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
-                If CboSerch.Text <> "" Then 'And cboDoType.Text = "Barcode" Then
-                    Dim Sq As String = " Where rKey = '" & RegKey & "'"
-                    Dim Sc_ As String = " and Store = N'" & LoginStore & "'"
-                    Select Case cboDoType.Text
-                        Case "Barcode"
-                            Sq = Sq & " and Barcode = N'" & CboSerch.Text & "'" & Sc_
-                        Case "အမျိုးအစား"
-                            Sq = Sq & " and Catg = N'" & CboSerch.Text & "'" & Sc_
-                        Case " အမျိုးအစားခွဲ"
-                            Sq = Sq & " and SubCatg = N'" & CboSerch.Text & "'" & Sc_
-                        Case "ဆိုင် / ဆိုင်ခွဲ"
-                            Sq = Sq & " and Store = N'" & CboSerch.Text & "'"
-                        Case "အမည်"
-                            Sq = Sq & " and StockName = N'" & CboSerch.Text & "'" & Sc_
-                    End Select
-                    sAID = 0
-                    ReportSellByDate(cboDoType.Text, CboSerch.Text)
-                End If
+                Serch_data()
         End Select
     End Sub
     Private Sub Find_SaleUnit_PPrice(ByVal v1 As String)
@@ -656,7 +662,6 @@ Public Class UCItemSetPrice
         sAID = 0
         isByOne = False
     End Sub
-
     Private Sub EditByAllPercent()
 
         If chkDoActionByPPrice.Checked = False Then
@@ -752,4 +757,153 @@ Public Class UCItemSetPrice
         sAID = 0
         isByOne = False
     End Sub
+
+    Private Sub DeleteStock()
+        Try
+            Dim b_ As String = Dgv_Row.Rows(0).Cells(2).Value.ToString
+            Dim s_ As String = Dgv_Row.Rows(0).Cells(3).Value.ToString
+
+            Dim d2 As Integer = MessageBox.Show("Barcode: " & b_ & ", Stock Name: " & s_ & " ကိုဖျက်မည်", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 <> 6 Then
+                Exit Sub
+            End If
+
+            'Dim isConvert As Integer = ChangeNumber(Dgv_Row.Rows(0).Cells(12).Value.ToString)
+            'Dim Qty_ As Double = ChangeNumber(Dgv_Row.Rows(0).Cells(13).Value)
+            ''If isConvert = 0 Then
+            'If Qty_ > 0.0001 Or Qty_ < 0 Then
+            '    MsgBox("ဖျက်မရပါ၊ လက်ကျန်အရေအတွက်ရှိနေပါသည်။")
+            '    Exit Sub
+            'End If
+            'End If
+            Dim rtn As String = ""
+            Dim jsonObject As New JObject()
+            jsonObject("Rkey") = RegKey
+            jsonObject("bcode") = b_
+            jsonObject("store") = Dgv_Row.Rows(0).Cells(1).Value.ToString
+            jsonObject("user") = RegAcNo
+            'jsonObject("isconver") = isConvert
+            jsonObject("stkname") = s_
+            Dim jsonToSend As String = jsonObject.ToString()
+            'Dim dt As DataTable
+            Dim api As ApiResult = PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
+            If api.Success Then
+                rtn = api.val_1
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+            If rtn = "Success" Then
+                MsgBox("Delete Complete!")
+                Dgv_Row.Rows.Remove(Dgv_Row.CurrentRow)
+            Else
+                MsgBox(rtn)
+            End If
+        Catch Ex As Exception
+            MsgBox(Ex.Message)
+        End Try
+    End Sub
+
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        DeleteStock()
+    End Sub
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles btnSerch.Click
+        Serch_data()
+    End Sub
+    Private Sub Serch_data()
+        lblDelStock.Visible = False
+        btnDelete.Visible = False
+        If CboSerch.Text <> "" Then 'And cboDoType.Text = "Barcode" Then
+            Dim Sq As String = " Where rKey = '" & RegKey & "'"
+            Dim Sc_ As String = " and Store = N'" & LoginStore & "'"
+            Select Case cboDoType.Text
+                Case "Barcode"
+                    lblDelStock.Visible = True
+                    btnDelete.Visible = True
+                    Sq = Sq & " and Barcode = N'" & CboSerch.Text & "'" & Sc_
+                Case "အမျိုးအစား"
+                    Sq = Sq & " and Catg = N'" & CboSerch.Text & "'" & Sc_
+                Case " အမျိုးအစားခွဲ"
+                    Sq = Sq & " and SubCatg = N'" & CboSerch.Text & "'" & Sc_
+                'Case "ဆိုင် / ဆိုင်ခွဲ"
+                '    Sq = Sq & " and Store = N'" & CboSerch.Text & "'"
+                Case "အမည်"
+                    lblDelStock.Visible = True
+                    btnDelete.Visible = True
+                    Sq = Sq & " and StockName = N'" & CboSerch.Text & "'" & Sc_
+            End Select
+            sAID = 0
+            ReportSellByDate(cboDoType.Text, CboSerch.Text)
+        End If
+    End Sub
+
+    Private Sub btnFind_Click(sender As Object, e As EventArgs) Handles btnFind.Click
+        If CboSerch.Text <> "" Then
+            Dim Sq As String = " Where rKey = '" & RegKey & "'"
+            Dim Sc_ As String = " and Store = N'" & CboSerch.Text & "'"
+            If cboStoreByCatg.Text <> "" Then
+                Sc_ = Sc_ & " and Catg = N'" & cboStoreByCatg.Text & "'"
+            End If
+        Else
+            MsgBox("ဆိုင်အမည် ရွေးချယ်ပါ!")
+            Exit Sub
+        End If
+        sAID = 0
+        lblDelStock.Visible = False
+        btnDelete.Visible = False
+        ReportSellByDate(cboDoType.Text, CboSerch.Text)
+    End Sub
+
+    Private Sub DgvPrice_EditingControlShowing(sender As Object, e As DataGridViewEditingControlShowingEventArgs) Handles DgvPrice.EditingControlShowing
+        Dim tb As TextBox = TryCast(e.Control, TextBox)
+        If tb Is Nothing Then Exit Sub
+        ' duplicate handler မဖြစ်အောင်
+        RemoveHandler tb.TextChanged, AddressOf PriceTextChanged
+        AddHandler tb.TextChanged, AddressOf PriceTextChanged
+    End Sub
+
+    Private Sub PriceTextChanged(sender As Object, e As EventArgs)
+        If Not DgvPrice.IsCurrentCellInEditMode Then Exit Sub
+        Dim tb As TextBox = CType(sender, TextBox)
+        Dim rowIndex As Integer = DgvPrice.CurrentCell.RowIndex
+        Dim colIndex As Integer = DgvPrice.CurrentCell.ColumnIndex
+        Dim val As Decimal = 0
+        Decimal.TryParse(tb.Text, val)
+        DgvPrice.Rows(rowIndex).Cells(colIndex).Value = val
+    End Sub
+    Private Sub DgvPrice_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles DgvPrice.CellEndEdit
+        Dim cell = DgvPrice.Rows(e.RowIndex).Cells(e.ColumnIndex)
+        If cell.Value Is Nothing OrElse cell.Value.ToString.Trim = "" Then
+            cell.Value = 0
+        End If
+        'RecalcRow(e.RowIndex)
+    End Sub
+    'By Group
+
+    Private Sub DgvPriceByPer_EditingControlShowing(sender As Object, e As DataGridViewEditingControlShowingEventArgs) Handles DgvPriceByPer.EditingControlShowing
+        Dim tb As TextBox = TryCast(e.Control, TextBox)
+        If tb Is Nothing Then Exit Sub
+        ' duplicate handler မဖြစ်အောင်
+        RemoveHandler tb.TextChanged, AddressOf PriceTextChangedDgvPriceByPer
+        AddHandler tb.TextChanged, AddressOf PriceTextChangedDgvPriceByPer
+    End Sub
+
+    Private Sub PriceTextChangedDgvPriceByPer(sender As Object, e As EventArgs)
+        If Not DgvPriceByPer.IsCurrentCellInEditMode Then Exit Sub
+        Dim tb As TextBox = CType(sender, TextBox)
+        Dim rowIndex As Integer = DgvPriceByPer.CurrentCell.RowIndex
+        Dim colIndex As Integer = DgvPriceByPer.CurrentCell.ColumnIndex
+        Dim val As Decimal = 0
+        Decimal.TryParse(tb.Text, val)
+        DgvPriceByPer.Rows(rowIndex).Cells(colIndex).Value = val
+    End Sub
+    Private Sub DgvPriceByPer_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles DgvPriceByPer.CellEndEdit
+        Dim cell = DgvPriceByPer.Rows(e.RowIndex).Cells(e.ColumnIndex)
+        If cell.Value Is Nothing OrElse cell.Value.ToString.Trim = "" Then
+            cell.Value = 0
+        End If
+        'RecalcRow(e.RowIndex)
+    End Sub
+
 End Class

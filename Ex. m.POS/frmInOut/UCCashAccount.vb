@@ -668,19 +668,45 @@ Public Class UCCashAccount
         End If
     End Sub
 
-    Private Sub Button6_Click(sender As Object, e As EventArgs)
+    Private Sub DgvPrice_EditingControlShowing(sender As Object, e As DataGridViewEditingControlShowingEventArgs) Handles DgvDetails.EditingControlShowing
+        Dim tb As TextBox = TryCast(e.Control, TextBox)
+        If tb Is Nothing Then Exit Sub
+        ' duplicate handler မဖြစ်အောင်
+        RemoveHandler tb.TextChanged, AddressOf PriceTextChanged
+        AddHandler tb.TextChanged, AddressOf PriceTextChanged
 
+        'RemoveHandler tb.KeyDown, AddressOf Editing_KeyDown
+        'AddHandler tb.KeyDown, AddressOf Editing_KeyDown
     End Sub
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-
+    Private Sub PriceTextChanged(sender As Object, e As EventArgs)
+        If Not DgvDetails.IsCurrentCellInEditMode Then Exit Sub
+        Dim tb As TextBox = CType(sender, TextBox)
+        Dim rowIndex As Integer = DgvDetails.CurrentCell.RowIndex
+        Dim colIndex As Integer = DgvDetails.CurrentCell.ColumnIndex
+        Dim val As Decimal = 0
+        Decimal.TryParse(tb.Text, val)
+        DgvDetails.Rows(rowIndex).Cells(colIndex).Value = val
     End Sub
-
-    Private Sub Button15_Click(sender As Object, e As EventArgs)
-
+    Private Sub DgvPrice_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDetails.CellEndEdit
+        Dim cell = DgvDetails.Rows(e.RowIndex).Cells(e.ColumnIndex)
+        If cell.Value Is Nothing OrElse cell.Value.ToString.Trim = "" Then
+            cell.Value = 0
+        End If
     End Sub
-
-    Private Sub PictureBox5_Click(sender As Object, e As EventArgs) Handles PictureBox5.Click
-
-    End Sub
+    'Private Sub DgvPrice_KeyDown(sender As Object, e As KeyEventArgs) Handles DgvDetails.KeyDown
+    '    If e.KeyCode = Keys.F1 Then
+    '        e.Handled = True
+    '        e.SuppressKeyPress = True   ' system help မထွက်အောင်
+    '        'DoSU()
+    '    End If
+    'End Sub
+    'Private Sub Editing_KeyDown(sender As Object, e As KeyEventArgs)
+    '    If e.KeyCode = Keys.F1 Then
+    '        e.Handled = True
+    '        e.SuppressKeyPress = True
+    '        DgvPrice.EndEdit()   ' value commit
+    '        DoSU()
+    '    End If
+    'End Sub
 End Class

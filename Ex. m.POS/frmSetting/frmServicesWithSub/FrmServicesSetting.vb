@@ -28,7 +28,7 @@ Public Class FrmServicesSetting
         End With
     End Sub
 
-    Private Sub UCCashAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
+    Private Sub UCCashAccount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         isActionService = False
         DesignDGV(DGV_SrvName)
         DesignDGV(DGV_SubSrvName)
@@ -48,20 +48,6 @@ Public Class FrmServicesSetting
         FrmServicesNewAdd.cboUnit.DataSource = ds.Tables("A")
         FrmServicesNewAdd.cboUnit.DisplayMember = "UName"
     End Sub
-
-    'MenuStrip1.Font = Ft11
-    'MenuStrip1.ForeColor = Color.White
-    'MenuStrip1.Items.Clear()
-    'MenuStrip1.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-    'MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-    'MenuStrip1.Hide()
-
-    'MenuStrip2.Font = Ft11
-    'MenuStrip2.ForeColor = Color.White
-    'MenuStrip2.Items.Clear()
-    'MenuStrip2.Items.Add("ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_Acc))
-    'MenuStrip2.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele_Acc))
-    'MenuStrip2.Hide()
     Public Sub LoadIni()
         Srv_AID = 0
         LoadUnit()
@@ -75,202 +61,75 @@ Public Class FrmServicesSetting
         End If
         LoadServicesName()
     End Sub
-    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-        If Me.Visible = False AndAlso isActionService = True Then
-            Try
-                Me.Cursor = Cursors.WaitCursor
-                SendNoti("ServicesNew", "")
-                Get_CloudTblServicesNewAll()
-                Get_CloudTblServicesSub()
-                Me.Cursor = Cursors.Arrow
-            Catch ex As Exception
-                Me.Cursor = Cursors.Arrow
-            End Try
-        End If
-    End Sub
-    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-        If isActionService = True Then
-            Try
-                Me.Cursor = Cursors.WaitCursor
-                SendNoti("ServicesNew", "")
-                Get_CloudTblServicesNewAll()
-                Get_CloudTblServicesSub()
-                Me.Cursor = Cursors.Arrow
-            Catch ex As Exception
-                Me.Cursor = Cursors.Arrow
-            End Try
-        End If
-    End Sub
-    'Private Sub Button1_Click(sender As Object, e As EventArgs)
-    '    BtnDelivery.AID.Text = ""
-    '    BtnDelivery.ShowDialog()
-    'End Sub
-    'Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs)
-    '    MenuStrip1.Hide()
-    'End Sub
-    'Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs)
-    '    Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    'End Sub
-    'Private Sub DataGridView1_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGV_SrvName.MouseClick
-    '    Try
-    '        If DGV_SrvName.Rows.Count > 0 Then
-    '            Dim hitTestInfo As DataGridView.HitTestInfo
-    '            Dim RIndex As Integer = DGV_SrvName.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-    '            Dim IndexRow As Integer
-    '            If RIndex > 0 Then
-    '                For i As Integer = 0 To RIndex - 1
-    '                    IndexRow = DGV_SrvName.CurrentRow.Index
-    '                Next
-    '            End If
-    '            If (e.Button = Windows.Forms.MouseButtons.Right) Then
-    '                hitTestInfo = DGV_SrvName.HitTest(e.X, e.Y)
-    '                If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-    '                    MenuStrip1.Location = New Point(e.X, e.Y + 10)
-    '                    MenuStrip1.Show()
-    '                End If
-    '            End If
-    '        End If
-    '    Catch ex As Exception
-    '        MsgBox("Invalid Edit!")
-    '    End Try
-    'End Sub
     Public Sub LoadServicesName()
         Try
             Dim dt As New DataTable
+            Me.Cursor = Cursors.WaitCursor
             dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNew/" & DbName & "/" & RegKey)
-            With DGV_SrvName
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 5
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "SName"
-                    .Columns(2).DataPropertyName = "UName"
-                    .Columns(3).DataPropertyName = "AID"
-                    .Columns(4).DataPropertyName = "Price"
-                    .Columns(4).Visible = False
-                    .Columns(3).Visible = False
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
-    'Private Sub Dele()
-    '    MenuStrip1.Hide()
-    '    Try
-    '        Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-    '        If d2 = 6 Then
-    '            Dim StSDrt As String = ""
-    '            Dim AID_ As Integer = DGV_SrvName.CurrentRow.Cells(3).Value
-    '            Dim Name_ As String = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
-    '            If AID_ > 0 Then ' check all Store in table
-    '                Dim jsonObjectnew As New JObject()
-    '                jsonObjectnew("AID") = AID_.ToString
-    '                jsonObjectnew("Name_") = Name_
-    '                jsonObjectnew("RegKey") = RegKey
-    '                jsonObjectnew("RegAcNo") = RegAcNo
-    '                Dim jsonToSendnew As String = jsonObjectnew.ToString() ' Sqlite ထဲက data ဖျက်ရန်ကျန်
-    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_ServiceNew", jsonToSendnew)
-    '                If responseDictnew.ContainsKey("message") Then
-    '                    If responseDictnew("std") = 0 Then
-    '                        isActionService = True
-    '                        'SendNoti("Services", "")
-    '                        DGV_SrvName.Rows.Remove(DGV_SrvName.CurrentRow)
-    '                    End If
-    '                    MsgBox(responseDictnew("message").ToString)
-    '                End If
-    '            End If
-    '        End If
-    '    Catch ex As Exception
-
-    '    End Try
-    'End Sub
-    Private Sub DgvVr_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SrvName.CellDoubleClick
-        Try
-            With FrmServicesNewAdd
-                .txtOName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
-                .txtName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
-                .cboUnit.Text = DGV_SrvName.CurrentRow.Cells(2).Value.ToString
-                '.txtPrice.Text = DGV_SrvName.CurrentRow.Cells(4).Value
-                .AID.Text = DGV_SrvName.CurrentRow.Cells(3).Value
-                .ShowDialog()
-            End With
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
-    'Private Sub Edit_()
-    '    MenuStrip1.Hide()
-    '    Try
-    '        With FrmServicesNewAdd
-    '            .txtOName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
-    '            .txtName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
-    '            .cboUnit.Text = DGV_SrvName.CurrentRow.Cells(2).Value.ToString
-    '            '.txtPrice.Text = DGV_SrvName.CurrentRow.Cells(4).Value
-    '            .AID.Text = DGV_SrvName.CurrentRow.Cells(3).Value
-    '            .ShowDialog()
-    '        End With
-
-    '    Catch ex As Exception
-
-    '    End Try
-    'End Sub
-
-    Private Sub DGV_SrvName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SrvName.CellDoubleClick
-        Try
-            Dim AID_ As Integer = DGV_SrvName.CurrentRow.Cells(3).Value
-            If AID_ > 0 Then
-                Me.Cursor = Cursors.WaitCursor
-                Srv_AID = AID_
-                txtSrv_Name.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
-                LoadSubServices(AID_)
-            End If
             Me.Cursor = Cursors.Arrow
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    DGV_SrvName.Rows.Add()
+                    With dt.Rows(j)
+                        DGV_SrvName.Rows(j).Cells(0).Value = .Item("Row").ToString
+                        DGV_SrvName.Rows(j).Cells(1).Value = .Item("SName").ToString
+                        DGV_SrvName.Rows(j).Cells(2).Value = .Item("UName").ToString
+                        DGV_SrvName.Rows(j).Cells(3).Value = .Item("AID").ToString
+                        DGV_SrvName.Rows(j).Cells(4).Value = .Item("Price").ToString
+                    End With
+                Next
+                DGV_SrvName.Columns(4).Visible = False
+                DGV_SrvName.Columns(3).Visible = False
+                DGV_SrvName.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                DGV_SrvName.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+
+    Private Sub DGV_SrvName_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles DGV_SrvName.MouseClick
+        Try
+            If DGV_SrvName.CurrentCell.ColumnIndex <> 5 Then
+                Dim AID_ As Integer = DGV_SrvName.CurrentRow.Cells(3).Value
+                If AID_ > 0 Then
+                    Srv_AID = AID_
+                    txtSrv_Name.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
+                    LoadSubServices(AID_)
+                End If
+            End If
         Catch ex As Exception
             Srv_AID = 0
             txtSrv_Name.Text = ""
-            Me.Cursor = Cursors.Arrow
         End Try
-
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs)
-        'Dim x_ As Integer = Srv_AID ' ChangeNumber(txtCA_AID.Text)
-        If Srv_AID > 0 Then
-            With FrmSubServicesAdd
-                .txtSrvName.Text = txtSrv_Name.Text
-                .OldAccount = ""
-                .ShowDialog()
-            End With
-        Else
-            MsgBox("Select Cash Account!")
-        End If
+
     End Sub
     Public Sub LoadSubServices(ByVal id As Integer)
-        '        Select Case Top(200) AID, SrvAID, SubName, Price, rKey
-        'From TblServicesSub
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service/" & DbName & "/" & RegKey)
-        Dim dt As New DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubService/" & DbName & "/" & RegKey & "/" & id)
-        With DGV_SubSrvName
-            .DataSource = Nothing
+        Try
+            Dim dt As New DataTable
+            Me.Cursor = Cursors.WaitCursor
+            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubService/" & DbName & "/" & RegKey & "/" & id)
+            Me.Cursor = Cursors.Arrow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                .AutoGenerateColumns = False
-                .ColumnCount = 5
-                'Row,SubName,Price,SrvAID,AID From TblServicesSub
-                .Columns(0).DataPropertyName = "Row"
-                .Columns(1).DataPropertyName = "SubName"
-                .Columns(2).DataPropertyName = "Price"
-                .Columns(3).DataPropertyName = "AID"
-                .Columns(4).DataPropertyName = "SrvAID"
-                .DataSource = dt
-                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    DGV_SubSrvName.Rows.Add()
+                    With dt.Rows(j)
+                        DGV_SubSrvName.Rows(j).Cells(0).Value = .Item("Row").ToString
+                        DGV_SubSrvName.Rows(j).Cells(1).Value = .Item("SubName").ToString
+                        DGV_SubSrvName.Rows(j).Cells(2).Value = .Item("Price").ToString
+                        DGV_SubSrvName.Rows(j).Cells(3).Value = .Item("AID").ToString
+                        DGV_SubSrvName.Rows(j).Cells(4).Value = .Item("SrvAID").ToString
+                    End With
+                Next
+                DGV_SubSrvName.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                DGV_SubSrvName.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             End If
-        End With
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
     'New Account
     'Private Sub Edit_Acc()
@@ -292,24 +151,7 @@ Public Class FrmServicesSetting
 
     '    End Try
     'End Sub
-    Private Sub DGV_SubSrvName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SubSrvName.CellDoubleClick
-        Try
-            Dim AID_ As Integer = DGV_SubSrvName.CurrentRow.Cells(3).Value
-            If AID_ > 0 Then
-                With FrmSubServicesAdd
-                    .txtSrvName.Text = txtSrv_Name.Text
-                    .txtAmount.Text = DGV_SubSrvName.CurrentRow.Cells(1).Value.ToString
-                    .OldAccount = DGV_SubSrvName.CurrentRow.Cells(1).Value.ToString
-                    Srv_AID = DGV_SubSrvName.CurrentRow.Cells(4).Value
-                    .AID.Text = DGV_SubSrvName.CurrentRow.Cells(3).Value
-                    .ShowDialog()
-                End With
-            End If
 
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
     'Private Sub Dele_Acc()
     '    MenuStrip2.Hide()
     '    Try
@@ -364,12 +206,12 @@ Public Class FrmServicesSetting
     '    End Try
     'End Sub
 
-    Private Sub BtnDelivery_Click(sender As Object, e As EventArgs) Handles BtnDelivery.Click
+    Private Sub BtnDelivery_Click(sender As Object, e As EventArgs) Handles Button2.Click
         FrmServicesNewAdd.AID.Text = ""
         FrmServicesNewAdd.ShowDialog()
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles Button3.Click
         If Srv_AID > 0 Then
             With FrmSubServicesAdd
                 .txtSrvName.Text = txtSrv_Name.Text
@@ -378,6 +220,75 @@ Public Class FrmServicesSetting
             End With
         Else
             MsgBox("Select Cash Account!")
+        End If
+    End Sub
+
+    Private Sub DGV_SrvName_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DGV_SrvName.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        If DGV_SrvName.Columns(e.ColumnIndex).Name = "Column7" Then
+            e.Value = My.Resources.Resources.book_in_dgv
+            e.FormattingApplied = True
+        End If
+    End Sub
+    Private Sub DGV_SrvName_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SrvName.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If DGV_SrvName.Columns(e.ColumnIndex).Name = "Column7" Then
+            Try
+                With FrmServicesNewAdd
+                    .txtOName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
+                    .txtName.Text = DGV_SrvName.CurrentRow.Cells(1).Value.ToString
+                    .cboUnit.Text = DGV_SrvName.CurrentRow.Cells(2).Value.ToString
+                    '.txtPrice.Text = DGV_SrvName.CurrentRow.Cells(4).Value
+                    .AID.Text = DGV_SrvName.CurrentRow.Cells(3).Value
+                    .ShowDialog()
+                End With
+            Catch ex As Exception
+                MsgBox(ex.Message)
+            End Try
+        End If
+    End Sub
+    'Sub
+
+    Private Sub DGV_SubSrvName_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DGV_SubSrvName.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        If DGV_SubSrvName.Columns(e.ColumnIndex).Name = "Column8" Then
+            e.Value = My.Resources.Resources.book_in_dgv
+            e.FormattingApplied = True
+        End If
+    End Sub
+    Private Sub DGV_SubSrvName_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SubSrvName.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If DGV_SubSrvName.Columns(e.ColumnIndex).Name = "Column8" Then
+            Try
+                Dim AID_ As Integer = DGV_SubSrvName.CurrentRow.Cells(3).Value
+                If AID_ > 0 Then
+                    With FrmSubServicesAdd
+                        .txtSrvName.Text = txtSrv_Name.Text
+                        .txtAmount.Text = DGV_SubSrvName.CurrentRow.Cells(1).Value.ToString
+                        .OldAccount = DGV_SubSrvName.CurrentRow.Cells(1).Value.ToString
+                        Srv_AID = DGV_SubSrvName.CurrentRow.Cells(4).Value
+                        .AID.Text = DGV_SubSrvName.CurrentRow.Cells(3).Value
+                        .ShowDialog()
+                    End With
+                End If
+
+            Catch ex As Exception
+                MsgBox(ex.Message)
+            End Try
+        End If
+    End Sub
+
+    Private Sub FrmServicesSetting_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        If isActionService = True Then
+            Try
+                Me.Cursor = Cursors.WaitCursor
+                SendNoti("ServicesNew", "")
+                Get_CloudTblServicesNewAll()
+                Get_CloudTblServicesSub()
+                Me.Cursor = Cursors.Arrow
+            Catch ex As Exception
+                Me.Cursor = Cursors.Arrow
+            End Try
         End If
     End Sub
 End Class

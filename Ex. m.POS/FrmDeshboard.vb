@@ -207,18 +207,11 @@ Public Class FrmDeshboard
                     'UCSale.SDgv.DataSource = Nothing
                     Return True
                 End If
-                '    Case Else
-                '        Return True
-                'End Select
-                'For Expire
 
             Else
-                'UCSale.dt_Src.Rows.Clear()
-                'UCSale.SDgv.DataSource = Nothing
                 Return True
             End If
         Catch ex As Exception
-
         End Try
     End Function
 
@@ -235,7 +228,6 @@ Public Class FrmDeshboard
         Option_Select = ""
         btnOption.Visible = False
         Me.Cursor = Cursors.WaitCursor
-
         SetClr()
         GetConfig()
         ReadXmlPSetUp("PageSetup")
@@ -272,9 +264,6 @@ Public Class FrmDeshboard
 
         'UC_POut2.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
         'UCSaleOut.U.lblExRate.Text = CStr(Currency_Rate) & " Ks"
-
-
-
         UCFormPanel(UC_Shop, Panel_Main)
         UCFormPanel(UC_ShopOut, Panel_Out)
         UC_Shop.loadIni()
@@ -316,38 +305,24 @@ Public Class FrmDeshboard
         AddHandler chkDownTimer_2.Tick, AddressOf Timer1_Tick
         chkDownTimer_2.Start()
 
-        If Intr_Condi = True Then
-            If FrmLiveChatClient.u_chat_to = "" Then
-                FrmLiveChatClient.LoadRegXml()
-                FrmLiveChatClient.load_user()
-            End If
-            Dim isChat As Integer = is_chat_client(RegPhNo) 'Chat ဘူးတဲ့ record ရှိမှ timer run မယ်
-            If isChat > 0 Then
-                Timer2.Start()
-                Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
-                If m_ct > 0 Then
-                    lblChatPlus.Text = m_ct
-                Else
-                    lblChatPlus.Text = ""
-                End If
-            End If
-        End If
+        'If Intr_Condi = True Then
+        '    If FrmLiveChatClient.u_chat_to = "" Then
+        '        FrmLiveChatClient.LoadRegXml()
+        '        FrmLiveChatClient.load_user()
+        '    End If
+        '    Dim isChat As Integer = is_chat_client(RegPhNo) 'Chat ဘူးတဲ့ record ရှိမှ timer run မယ်
+        '    If isChat > 0 Then
+        '        Timer2.Start()
+        '        Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
+        '        If m_ct > 0 Then
+        '            lblChatPlus.Text = m_ct
+        '        Else
+        '            lblChatPlus.Text = ""
+        '        End If
+        '    End If
+        'End If
         Await InitSignalR()
 
-        'LoadFontsToComboBox()
-        'If x_VrLabelFonts <> "" Then
-        '    'Dim key As String = cboFonts.SelectedItem.ToString()
-        '    If Not FontPathMap.ContainsKey(x_VrLabelFonts) Then Exit Sub
-        '    ' old font dispose
-        '    If VouFont IsNot Nothing Then VouFont.Dispose()
-        '    If previewPfc IsNot Nothing Then previewPfc.Dispose()
-        '    ' 🔑 keep PFC alive for label
-        '    previewPfc = New PrivateFontCollection()
-        '    previewPfc.AddFontFile(FontPathMap(x_VrLabelFonts))
-        '    VouFont = New Font(previewPfc.Families(0), 14.0F, FontStyle.Bold)
-        '    'lblFonts.AutoSize = False
-        '    'lblFonts.Font = VouFont
-        'End If
         If Std_Currency = "" Then
             lblExRate.Visible = False
             lblCurrency.Visible = False
@@ -399,8 +374,6 @@ Public Class FrmDeshboard
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
-
-
         'Dim ChkInt As String = ChkLoginUserStd()
         'If ChkInt <> "" Then
         '    If ChkInt = "Internet connection မရပါ။" Then
@@ -561,11 +534,7 @@ Public Class FrmDeshboard
         Option_Select = "Report"
         btnOption.Visible = True
     End Sub
-
-
     Public Sub Close_ShopFunction()
-
-
         Try
             If IsConnectedToInternet() = False And Intr_Condi = True Then
                 Intr_Condi = False
@@ -591,8 +560,6 @@ Public Class FrmDeshboard
         End Try
         'Me.Cursor = Cursors.Arrow
     End Sub
-
-
     'Private Sub CkDownToLocal()
     '    Dim dwn_ As Boolean = True
     '    Try
@@ -619,7 +586,6 @@ Public Class FrmDeshboard
     '    '    End If
     '    'End If
     'End Sub
-
     Private Sub btnBonus_Click(sender As Object, e As EventArgs) Handles btnBonus.Click
         If Intr_Condi = False Then
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
@@ -711,8 +677,6 @@ Public Class FrmDeshboard
 
     Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
         Select Case Option_Select
-            'Case "Sale"
-            '    FrmSsOption.ShowDialog()
             Case "Report"
                 FrmRptOption.ShowDialog()
             Case "Purchase"
@@ -725,8 +689,6 @@ Public Class FrmDeshboard
         FrmSetExRate.ShowDialog()
         lblExRate.Text = CStr(Currency_Rate) & " Ks"
     End Sub
-
-
     'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
     '    Dim d2 As Integer = MessageBox.Show("Software မှ ထွက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
     '    If d2 = 6 Then

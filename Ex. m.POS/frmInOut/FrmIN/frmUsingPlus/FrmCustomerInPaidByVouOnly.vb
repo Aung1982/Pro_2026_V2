@@ -2,9 +2,9 @@
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerInPaidByVouOnly
-
     Public CAID As Integer
     Public CName As String
+
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
@@ -27,13 +27,11 @@ Public Class FrmCustomerInPaidByVouOnly
         End With
     End Sub
     Private Sub FrmCustomerInPaidByVr_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
         CAID = 0
         CName = ""
         txtCName.Text = ""
         DgvDesign2(DGVVr)
         DGVVr.DataSource = Nothing
-
     End Sub
 
     Private Function Find_CustData(ByVal aid As Integer) As Array
@@ -62,7 +60,6 @@ Public Class FrmCustomerInPaidByVouOnly
         Return Rtn
     End Function
     Public Sub PaidByVouchercusp(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer, ByVal isDeli As Boolean)
-        Me.Cursor = Cursors.WaitCursor
         Try
             If isDeli = False Then
                 DGVVr.Columns(11).Visible = False
@@ -80,6 +77,7 @@ Public Class FrmCustomerInPaidByVouOnly
             jsonObject("isDeli") = isDeli
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
+            Me.Cursor = Cursors.WaitCursor
             Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchercusp_Clean", jsonToSend)
             If api.Success Then
                 dt = api.Table
@@ -118,7 +116,6 @@ Public Class FrmCustomerInPaidByVouOnly
             Me.Cursor = Cursors.Arrow
         Catch ex As Exception
             MsgBox("Error: " & ex.Message)
-            Me.Cursor = Cursors.Arrow
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
@@ -142,7 +139,7 @@ Public Class FrmCustomerInPaidByVouOnly
             'End If
         End If
     End Sub
-    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles Button15.Click
+    Private Sub PictureBox3_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         If CAID = 0 Then
             MsgBox("အမည် ရွေးချယ်ပါ။")
             Exit Sub
@@ -158,8 +155,6 @@ Public Class FrmCustomerInPaidByVouOnly
         End If
         PaidByVouchercusp(dte1, dte2, CAID, isdli)
     End Sub
-
-
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
@@ -259,7 +254,7 @@ Public Class FrmCustomerInPaidByVouOnly
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = Vno
-            jsonObject("CAID_") = CAID_.ToString
+            jsonObject("CAID_") = CAID_.ToString '
             Dim jsonToSend As String = jsonObject.ToString()
             Dim api As ApiResult = PostJsonToApi_DT("Cash/Cash_RtnQty_2", jsonToSend)
             If api.Success Then
@@ -276,9 +271,10 @@ Public Class FrmCustomerInPaidByVouOnly
             End If
 
             If CAID_ = 0 Then
-                MsgBox("Invalid Customer!")
+                MsgBox("Invalid Delivery!")
                 Exit Sub
             End If
+
             If DGVVr.CurrentRow.Cells(2).Value.ToString = "" Then
                 MsgBox("Invalid Vr No.!")
                 Exit Sub

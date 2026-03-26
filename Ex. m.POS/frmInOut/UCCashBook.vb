@@ -10,7 +10,6 @@ Public Class UCCashBook
     Dim ClickType As String
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
-            'Throw New Exception("UCRegisterItem must be created on STA thread")
             Exit Sub
         End If
         InitializeComponent()
@@ -24,7 +23,6 @@ Public Class UCCashBook
         cboStore.DisplayMember = "Store"
 
         cboStore.Text = LoginStore
-
     End Sub
     Private Sub ShowSplitView()
         PnlOpening.Visible = True
@@ -36,7 +34,7 @@ Public Class UCCashBook
         PnlOpening.Visible = False   ' 🔥 အဓိက
         PnlOpening.Dock = DockStyle.None
 
-        pnlCashBook.Dock = DockStyle.Fill   ' 🔥 Empty area ကို fill
+        pnlCashBook.Dock = DockStyle.Fill
     End Sub
     Public Sub LoadIni()
         If is_Opening Then
@@ -90,6 +88,79 @@ Public Class UCCashBook
             New DataColumn("Key", GetType(String))
           })
         End If
+
+        DgvCB.Columns.Clear()
+        DgvCB.AutoGenerateColumns = False
+        DgvCB.Columns.Add("LDesc", "DESCRIPTION")
+        DgvCB.Columns.Add("LCash", "CASH")
+        DgvCB.Columns.Add("LBank", "BANK")
+        DgvCB.Columns.Add("LTotal", "TOTAL")
+
+        DgvCB.Columns.Add("RDesc", "DESCRIPTION")
+        DgvCB.Columns.Add("RCash", "CASH")
+        DgvCB.Columns.Add("RBank", "BANK")
+        DgvCB.Columns.Add("RTotal", "Total")
+
+        DgvCB.Columns.Add("LType", "-")
+        DgvCB.Columns.Add("RType", "-")
+        With DgvCB.Columns
+            .Item("LDesc").FillWeight = 28
+            .Item("LCash").FillWeight = 11
+            .Item("LBank").FillWeight = 11
+
+            .Item("RDesc").FillWeight = 28
+            .Item("RCash").FillWeight = 11
+            .Item("RBank").FillWeight = 11
+
+        End With
+        DgvCB.Columns("LDesc").DisplayIndex = 0
+        DgvCB.Columns("LCash").DisplayIndex = 1
+        DgvCB.Columns("LBank").DisplayIndex = 2
+
+        DgvCB.Columns("RDesc").DisplayIndex = 3
+        DgvCB.Columns("RCash").DisplayIndex = 4
+        DgvCB.Columns("RBank").DisplayIndex = 5
+        'DgvCB.Columns("RBank").Width = 150
+        DgvCB.DefaultCellStyle.Padding = New Padding(0)
+
+        DgvCB.Columns.Item("LTotal").Visible = False
+        DgvCB.Columns.Item("RTotal").Visible = False
+        DgvCB.Columns.Item("LType").Visible = False
+        DgvCB.Columns.Item("RType").Visible = False
+
+        DgvCB.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+
+        DgvCB.Columns("LTotal").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DgvCB.Columns("RTotal").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DgvCB.Columns("LType").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DgvCB.Columns("RType").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+
+        DgvCB.Columns("LTotal").Width = 1
+        DgvCB.Columns("RTotal").Width = 1
+        DgvCB.Columns("LType").Width = 1
+        DgvCB.Columns("RType").Width = 1
+
+        DgvCB.Columns.Item("LTotal").FillWeight = 1
+        DgvCB.Columns.Item("RTotal").FillWeight = 1
+        DgvCB.Columns.Item("LType").FillWeight = 1
+        DgvCB.Columns.Item("RType").FillWeight = 1
+
+        DgvCB.Columns("LCash").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DgvCB.Columns("LBank").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DgvCB.Columns("RCash").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DgvCB.Columns("RBank").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+        DgvCB.Columns("LCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DgvCB.Columns("LBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DgvCB.Columns("RCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DgvCB.Columns("RBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        DgvCB.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        DgvCB.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+        'DgvCB.Columns("LDesc").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        'DgvCB.Columns("RDesc").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
         DataSetFrom_(LoginStore)
 
         If x_VrInPoint = True Then
@@ -99,9 +170,6 @@ Public Class UCCashBook
             DgvCB.Columns(5).DefaultCellStyle.Format = "N2"
             DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
             DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
-
-            'DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
-            'DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
@@ -109,9 +177,6 @@ Public Class UCCashBook
             DgvCB.Columns(5).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(6).DefaultCellStyle.Format = "N0"
             DgvCB.Columns(7).DefaultCellStyle.Format = "N0"
-
-            'DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
-            'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
 
         Dim jsonObject As New JObject()
@@ -125,9 +190,11 @@ Public Class UCCashBook
         Else
             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
         End If
-
         DgvDetails.DataSource = Nothing
+        'DgvCB.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        'DgvCB.Columns("colNo").Width = 50
     End Sub
+
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
@@ -359,22 +426,18 @@ Public Class UCCashBook
         FrmCustomerInPaidByVouOnly.Text = "COD"
         FrmCustomerInPaidByVouOnly.ShowDialog()
     End Sub
-
     Private Sub CustomerAdvRcdMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerAdvRcdMenuItem.Click
         FrmCustomerIn.Text = "စရံရ (Advance received)" ' AdvanceReceivedToolStripMenuItem.Text
         FrmCustomerIn.ShowDialog()
     End Sub
-
     Private Sub APCustomerMenuItem_Click(sender As Object, e As EventArgs) Handles APCustomerMenuItem.Click
         FrmCustomerIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
         FrmCustomerIn.ShowDialog()
     End Sub
-
     Private Sub APSupplierMenuItem_Click(sender As Object, e As EventArgs) Handles APSupplierMenuItem.Click
         FrmSupplierIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
         FrmSupplierIn.ShowDialog()
     End Sub
-
     Private Sub APOtherMenuItem_Click(sender As Object, e As EventArgs) Handles APOtherMenuItem.Click
         frmOtherIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
         frmOtherIn.ShowDialog()
@@ -968,8 +1031,8 @@ Public Class UCCashBook
         Me.Cursor = Cursors.WaitCursor
 
         Try
-            SetupCashBookGrid()
-
+            'SetupCashBookGrid()
+            AddCashBookColumns()
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("Store") = cboStore.Text
@@ -1063,83 +1126,19 @@ Public Class UCCashBook
             .DefaultCellStyle.Font = Ft13b
         End With
     End Sub
-    Private Sub SetupCashBookGrid()
-        'With DgvCB
-        '    '.Columns.Clear()
-        '    .Rows.Clear()
 
-        '    .AllowUserToAddRows = False
-        '    .AllowUserToDeleteRows = False
-        '    .AllowUserToResizeRows = False
-        '    .ReadOnly = True
-        '    .RowHeadersVisible = False
-        '    .MultiSelect = False
-        '    .SelectionMode = DataGridViewSelectionMode.FullRowSelect
-
-        '    .BackgroundColor = Color.White
-        '    .BorderStyle = BorderStyle.None
-        '    .CellBorderStyle = DataGridViewCellBorderStyle.Single
-        '    .GridColor = Color.FromArgb(210, 210, 210)
-
-        '    .EnableHeadersVisualStyles = False
-        '    .ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single
-        '    .ColumnHeadersHeight = 46
-        '    .ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-
-        '    .DefaultCellStyle.BackColor = Color.White
-        '    .DefaultCellStyle.ForeColor = Color.Black
-        '    .DefaultCellStyle.SelectionBackColor = Color.FromArgb(240, 240, 240)
-        '    .DefaultCellStyle.SelectionForeColor = Color.Black
-        '    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-
-        '    .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-        '    .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-        '    .ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
-        '    .ColumnHeadersDefaultCellStyle.Font = Ft11
-
-        '    .DefaultCellStyle.Font = Ft11
-        '    .RowsDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
-        '    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-        'End With
-
-        AddCashBookColumns()
-    End Sub
     Private Sub AddCashBookColumns()
-        'With DgvCB.Columns
-        '    .Add("LDesc", "Description")
-        '    .Add("LCash", "CASH")
-        '    .Add("LBank", "BANK")
-        '    .Add("LTotal", "TOTAL")
 
-        '    .Add("RDesc", "Description")
-        '    .Add("RCash", "CASH")
-        '    .Add("RBank", "BANK")
-        '    .Add("RTotal", "TOTAL")
+        'DgvCB.Columns("LDesc").Width = 360
+        'DgvCB.Columns("LCash").Width = 110
+        'DgvCB.Columns("LBank").Width = 90
+        'DgvCB.Columns("LTotal").Width = 110
 
-        '    .Add("LType", "LType")
-        '    .Add("RType", "RType")
-        'End With
+        'DgvCB.Columns("RDesc").Width = 360
+        'DgvCB.Columns("RCash").Width = 110
+        'DgvCB.Columns("RBank").Width = 90
+        'DgvCB.Columns("RTotal").Width = 110
 
-        DgvCB.Columns("LDesc").Width = 360
-        DgvCB.Columns("LCash").Width = 110
-        DgvCB.Columns("LBank").Width = 90
-        DgvCB.Columns("LTotal").Width = 110
-
-        DgvCB.Columns("RDesc").Width = 360
-        DgvCB.Columns("RCash").Width = 110
-        DgvCB.Columns("RBank").Width = 90
-        DgvCB.Columns("RTotal").Width = 110
-
-        'DgvCB.Columns("LCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("LBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("LTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-
-        'DgvCB.Columns("RCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("RBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("RTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-
-        'DgvCB.Columns("LType").Visible = False
-        'DgvCB.Columns("RType").Visible = False
 
         DgvCB.Columns("LDesc").SortMode = DataGridViewColumnSortMode.NotSortable
         DgvCB.Columns("LCash").SortMode = DataGridViewColumnSortMode.NotSortable
@@ -1149,15 +1148,6 @@ Public Class UCCashBook
         DgvCB.Columns("RCash").SortMode = DataGridViewColumnSortMode.NotSortable
         DgvCB.Columns("RBank").SortMode = DataGridViewColumnSortMode.NotSortable
         DgvCB.Columns("RTotal").SortMode = DataGridViewColumnSortMode.NotSortable
-
-        'ဋဋဋဋဋဋဋဋဋဋဋဋ
-        'DgvCB.Columns("LCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("LBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("LTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-
-        'DgvCB.Columns("RCash").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("RBank").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-        'DgvCB.Columns("RTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
 
         DgvCB.Columns("LCash").DefaultCellStyle.Format = "#,##0.##"
         DgvCB.Columns("LBank").DefaultCellStyle.Format = "#,##0.##"

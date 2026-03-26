@@ -61,7 +61,8 @@ Public Class FrmSupplierInList
             End If
         End If
     End Sub
-    Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
+
+    Private Sub SelectData()
         Try
             txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
             txtSCName.Focus()
@@ -165,14 +166,6 @@ Public Class FrmSupplierInList
         Dim x As String = ""
         If filter <> "" Then x = " Where isConsign = '" & filter & "'"
         LoadCustomer(x)
-        MenuStrip1.Font = Ft11
-        MenuStrip1.ForeColor = Color.White
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("Profile ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_Profile))
-        MenuStrip1.Items.Add("Profile ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_Profile))
-        MenuStrip1.Hide()
-
-        AddHandler DGV_AllList.MouseClick, AddressOf Dgv_MouseClick
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
         LoadTextFiles()
@@ -192,8 +185,36 @@ Public Class FrmSupplierInList
             frmSupplierSub.cboDivision.Items.AddRange(lines)
         End If
     End Sub
+
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        frmSupplierSub.ShowDialog()
+        Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")
+        txtSCName.Text = cAID
+    End Sub
+    Private Sub DesignDGV(ByVal dgv As DataGridView)
+        With dgv
+            .RowTemplate.Height = 38
+            .BorderStyle = BorderStyle.None
+            .DefaultCellStyle.Font = Ft11
+            .ColumnHeadersDefaultCellStyle.Font = Ft11
+
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
+
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
+            .DefaultCellStyle.ForeColor = Color.Black
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionForeColor = Color.Black
+        End With
+    End Sub
+
     Private Sub Edit_Profile()
-        MenuStrip1.Hide()
         If Intr_Condi = False Then
             MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
             Exit Sub
@@ -240,88 +261,27 @@ Public Class FrmSupplierInList
 
         End Try
     End Sub
-    Private Sub Del_Profile()
-        MenuStrip1.Hide()
-        If Intr_Condi = False Then
-            MsgBox("Offline mode ဖြင့် ဖျက်မရပါ")
-            Exit Sub
+    Private Sub DataGridView1_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DGV_AllList.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        If DGV_AllList.Columns(e.ColumnIndex).Name = "Column5" Then
+            e.Value = My.Resources.Resources.dgv_in_select
+            e.FormattingApplied = True
+
+        ElseIf DGV_AllList.Columns(e.ColumnIndex).Name = "Column6" Then
+            e.Value = My.Resources.Resources.book_in_dgv
+            e.FormattingApplied = True
         End If
-        Try
-            Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
-                jsonObjectnew("RegKey") = RegKey
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Del_Profile_Supplier", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        CreateTBL_Off("Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "';")
-                        SendNoti("", "Delete from TblSProfile Where AID = '" & DGV_AllList.CurrentRow.Cells(3).Value & "'«")
-                        DGV_AllList.Rows.Remove(DGV_AllList.CurrentRow)
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
-            MsgBox("Error: " & ex.Message)
-        End Try
     End Sub
+    Private Sub DataGridView1_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If DGV_AllList.Columns(e.ColumnIndex).Name = "Column5" Then
+            SelectData()
+        ElseIf DGV_AllList.Columns(e.ColumnIndex).Name = "Column6" Then
+            Try
+                Edit_Profile()
+            Catch ex As Exception
 
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
-        Try
-            If DGV_AllList.Rows.Count > 0 Then
-                Dim hitTestInfo As DataGridView.HitTestInfo
-                Dim RIndex As Integer = DGV_AllList.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-                Dim IndexRow As Integer
-                If RIndex > 0 Then
-                    For i As Integer = 0 To RIndex - 1
-                        IndexRow = DGV_AllList.CurrentRow.Index
-                    Next
-                End If
-                If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                    hitTestInfo = DGV_AllList.HitTest(e.X, e.Y)
-                    If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                        MenuStrip1.Location = New Point(e.X, e.Y + 90)
-                        MenuStrip1.Show()
-                    End If
-                End If
-            End If
-            '     End If
-        Catch ex As Exception
-            'MsgBox("Invalid Edit!")
-        End Try
-    End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        frmSupplierSub.ShowDialog()
-        Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")
-        txtSCName.Text = cAID
-    End Sub
-    Private Sub DesignDGV(ByVal dgv As DataGridView)
-        With dgv
-            .RowTemplate.Height = 38
-            .BorderStyle = BorderStyle.None
-            .DefaultCellStyle.Font = Ft11
-            .ColumnHeadersDefaultCellStyle.Font = Ft11
-
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
-            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
-
-            .GridColor = Color.FromArgb(190, 190, 190)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
-            .DefaultCellStyle.SelectionForeColor = Color.Black
-        End With
+            End Try
+        End If
     End Sub
 End Class

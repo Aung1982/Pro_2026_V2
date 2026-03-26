@@ -44,10 +44,6 @@ Public Class FrmBarcodePrint
         'ReadFromDLL("JustifyPrinter.dll"))
         txtCry.Text = JfyPtr
 
-        MenuStrip1.Items.Clear()
-        MenuStrip1.Items.Add("DELETE (ဖျက်ရန်)", Nothing, New EventHandler(AddressOf DeleteRItem))
-        MenuStrip1.Hide()
-
         GetConfig()
         'ReadUnit()
         cboBRow.SelectedIndex = 2
@@ -99,48 +95,6 @@ Public Class FrmBarcodePrint
               "Update TblConfig Set  Valx = '" & x_ComPort & "' where Title = 'x_ComPort';" &
                   "Update TblConfig Set  Valx = '" & x_BuadRate & "' where Title = 'x_BuadRate';"
         CreateTBL_Off(q_)
-
-
-    End Sub
-    Private Sub DeleteRItem()
-        MenuStrip1.Hide()
-        Try
-            If dgvHeader.CurrentRow.Cells(0).Value.ToString <> "" Then
-                Dim d2 As Integer = MessageBox.Show("Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                If d2 = 6 Then
-                    dgvHeader.Rows.Remove(dgvHeader.CurrentRow)
-                End If
-            End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
-    Private Sub MenuStrip1_MouseLeave(ByVal sender As Object, ByVal e As System.EventArgs) Handles MenuStrip1.MouseLeave
-        MenuStrip1.Hide()
-    End Sub
-    Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
-        Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
-    End Sub
-    Private Sub dgvHeader_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) Handles dgvHeader.MouseClick
-        Try
-            Dim hitTestInfo As DataGridView.HitTestInfo
-            Dim RIndex As Integer = dgvHeader.Rows.GetRowCount(DataGridViewElementStates.Displayed)
-            Dim IndexRow As Integer
-            If RIndex > 0 Then
-                For i As Integer = 0 To RIndex - 1
-                    IndexRow = dgvHeader.CurrentRow.Index
-                Next
-            End If
-            If (e.Button = Windows.Forms.MouseButtons.Right) Then
-                hitTestInfo = dgvHeader.HitTest(e.X, e.Y)
-                If (hitTestInfo.Type = DataGridViewHitTestType.Cell And hitTestInfo.RowIndex = IndexRow) Then
-                    MenuStrip1.Location = New Point(e.X, e.Y + 10)
-                    MenuStrip1.Show()
-                End If
-            End If
-        Catch ex As Exception
-
-        End Try
     End Sub
 
 
@@ -503,11 +457,6 @@ Public Class FrmBarcodePrint
         JfyPtr = ChangeNumber(txtCry.Text)
         Config_JustifyPrinter = JfyPtr
         ConfigUpdate()
-        'GrantAccess(Application.StartupPath & "\Config.ini")
-        'Dim IniFileConfig As New IniFile
-        'IniFileConfig.Load(Application.StartupPath & "\Config.ini")
-        'IniFileConfig.SetKeyValue("CONFIG", "JustifyPrinter", Config_JustifyPrinter)
-        'IniFileConfig.Save(Application.StartupPath & "\Config.ini")
         MsgBox("Update Complete")
     End Sub
     Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
@@ -543,27 +492,7 @@ Public Class FrmBarcodePrint
                 End If
         End Select
     End Sub
-    'Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
-    '    Select Case e.KeyData
-    '        Case Keys.Enter
 
-    '            'Dim sql As String = "SELECT StockName,SPrice1,Qty FROM TblStock WHERE Barcode = N'" & txtBarcode.Text & "' and rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
-    '            'Dim da As SqlDataAdapter
-    '            'Dim ds As New DataSet
-    '            'da = New SqlDataAdapter(sql, conn)
-    '            'da.Fill(ds, "E")
-    '            'If ds.Tables("E").Rows().Count > 0 Then
-    '            '    txtName.Text = ds.Tables("E").Rows(0).Item("StockName").ToString
-    '            '    txtQty.Text = ds.Tables("E").Rows(0).Item("Qty").ToString
-    '            '    txtPrice.Text = ds.Tables("E").Rows(0).Item("SPrice1").ToString
-    '            'Else
-    '            '    txtName.Text = ""
-    '            '    txtQty.Text = ""
-    '            '    txtPrice.Text = ""
-    '            '    txtBarcode.Text = ""
-    '            'End If
-    '    End Select
-    'End Sub
     Private Sub ADD_DGV()
         Dim j As Integer = dgvHeader.RowCount - 1
         dgvHeader.Rows.Add()
@@ -808,78 +737,11 @@ Public Class FrmBarcodePrint
         T = BarcodeLib.TYPE.CODE39
     End Sub
 
-    'Private Sub ReadUnit()
 
-    '    Chk_NewLine_ini("bC_NumRwBcode", "Config.ini", "3")
-    '    Chk_NewLine_ini("bC_LblPWidth", "Config.ini", "405")
-
-    '    Chk_NewLine_ini("bC_bWidth", "Config.ini", "126")
-    '    Chk_NewLine_ini("bC_bHeight", "Config.ini", "75")
-
-    '    Chk_NewLine_ini("bC_tMrgn", "Config.ini", "15")
-    '    Chk_NewLine_ini("bC_lMrgn", "Config.ini", "8")
-
-    '    Chk_NewLine_ini("bC_hMrgn", "Config.ini", "3")
-    '    Chk_NewLine_ini("bC_vMrgn", "Config.ini", "8.3")
-
-    '    Chk_NewLine_ini("bT_bWidth", "Config.ini", "126")
-    '    Chk_NewLine_ini("bT_MxBc", "Config.ini", "9")
-
-    '    Dim IniFileConfig As New IniFile
-    '    IniFileConfig.Load(Application.StartupPath & "\Config.ini")
-    '    bC_LblPWidth = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_LblPWidth ").Value)
-    '    bC_NumRwBcode = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_NumRwBcode").Value)
-
-    '    bC_bWidth = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_bWidth ").Value)
-    '    bC_bHeight = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_bHeight ").Value)
-
-    '    bC_tMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_tMrgn ").Value)
-    '    bC_lMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_lMrgn ").Value)
-
-    '    bC_hMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_hMrgn ").Value)
-    '    bC_vMrgn = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bC_vMrgn ").Value)
-
-    '    bT_bWidth = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bT_bWidth ").Value)
-    '    bT_MxBc = ChangeNumber(IniFileConfig.GetSection("CONFIG").GetKey("bT_MxBc ").Value)
-
-    '    txtPWidth.Text = bC_LblPWidth
-    '    txtNumBcode.Text = bC_NumRwBcode
-    '    txtBWidth.Text = bC_bWidth
-    '    txtBHeight.Text = bC_bHeight
-    '    txtPTopMgrn.Text = bC_tMrgn
-    '    txtPLMgrn.Text = bC_lMrgn
-    '    txtHSpc.Text = bC_hMrgn
-    '    txtVSpc.Text = bC_vMrgn
-
-    '    txtBbWidth.Text = bT_bWidth
-    '    txtMaxBc.Text = bT_MxBc
-    'End Sub
 
     Private Sub FrmBarcodePrint_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         ConfigUpdate()
-        'bC_LblPWidth = ChangeNumber(txtPWidth.Text)
-        'bC_NumRwBcode = ChangeNumber(txtNumBcode.Text)
-        'bC_bWidth = ChangeNumber(txtBWidth.Text)
-        'bC_bHeight = ChangeNumber(txtBHeight.Text)
-        'bC_tMrgn = ChangeNumber(txtPTopMgrn.Text)
-        'bC_lMrgn = ChangeNumber(txtPLMgrn.Text)
-        'bC_hMrgn = ChangeNumber(txtHSpc.Text)
-        'bC_vMrgn = ChangeNumber(txtVSpc.Text)
-        'bT_bWidth = ChangeNumber(txtBbWidth.Text)
-        'bT_MxBc = ChangeNumber(txtMaxBc.Text)
-        'Dim IniFileConfig As New IniFile
-        'IniFileConfig.Load(Application.StartupPath & "\Config.ini")
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_LblPWidth", bC_LblPWidth)
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_NumRwBcode", bC_NumRwBcode)
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_bWidth", bC_bWidth)
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_bHeight", bC_bHeight)
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_tMrgn", bC_tMrgn)
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_lMrgn", bC_lMrgn)
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_hMrgn", bC_hMrgn)
-        'IniFileConfig.SetKeyValue("CONFIG", "bC_vMrgn", bC_vMrgn)
-        'IniFileConfig.SetKeyValue("CONFIG", "bT_bWidth", bT_bWidth)
-        'IniFileConfig.SetKeyValue("CONFIG", "bT_MxBc", bT_MxBc)
-        'IniFileConfig.Save(Application.StartupPath & "\Config.ini")
+
     End Sub
     Private Function MeasureStringLgn(ByVal Str As String, ByVal StrSize As Integer, ByVal stringFont As Font) As String
         If StrSize <= 0 Then
@@ -1003,5 +865,19 @@ Public Class FrmBarcodePrint
         End If
     End Sub
 
+    Private Sub dgvHeader_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvHeader.CellDoubleClick
+        DeleteRItem()
+    End Sub
+    Private Sub DeleteRItem()
+        Try
+            If dgvHeader.CurrentRow.Cells(0).Value.ToString <> "" Then
+                Dim d2 As Integer = MessageBox.Show("Delete Item?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 = 6 Then
+                    dgvHeader.Rows.Remove(dgvHeader.CurrentRow)
+                End If
+            End If
+        Catch ex As Exception
 
+        End Try
+    End Sub
 End Class

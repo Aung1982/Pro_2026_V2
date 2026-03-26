@@ -34,9 +34,10 @@ Partial Class FrmCustomerInList
         Me.DataGridViewTextBoxColumn38 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn39 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewImageColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.txtSCName = New System.Windows.Forms.TextBox()
         Me.cboSearchType = New System.Windows.Forms.ComboBox()
-        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.lblSubTotal = New System.Windows.Forms.Label()
         Me.Button1 = New System.Windows.Forms.Button()
         CType(Me.DGV_AllList, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -61,7 +62,8 @@ Partial Class FrmCustomerInList
         Me.DGV_AllList.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DGV_AllList.ColumnHeadersHeight = 45
         Me.DGV_AllList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DGV_AllList.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.DataGridViewTextBoxColumn39, Me.Column1})
+        Me.DGV_AllList.ColumnHeadersVisible = False
+        Me.DGV_AllList.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.DataGridViewTextBoxColumn39, Me.Column1, Me.Column2, Me.Column3})
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.White
         DataGridViewCellStyle5.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -124,6 +126,18 @@ Partial Class FrmCustomerInList
         Me.Column1.Name = "Column1"
         Me.Column1.Visible = False
         '
+        'Column2
+        '
+        Me.Column2.HeaderText = "Select"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 32
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Edit"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Width = 32
+        '
         'txtSCName
         '
         Me.txtSCName.BackColor = System.Drawing.Color.White
@@ -145,18 +159,6 @@ Partial Class FrmCustomerInList
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(112, 34)
         Me.cboSearchType.TabIndex = 1
-        '
-        'MenuStrip1
-        '
-        Me.MenuStrip1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.None
-        Me.MenuStrip1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.Table
-        Me.MenuStrip1.Location = New System.Drawing.Point(361, 367)
-        Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(6, 4)
-        Me.MenuStrip1.TabIndex = 3438
-        Me.MenuStrip1.Text = "ကက"
         '
         'lblSubTotal
         '
@@ -194,7 +196,6 @@ Partial Class FrmCustomerInList
         Me.ClientSize = New System.Drawing.Size(622, 511)
         Me.Controls.Add(Me.lblSubTotal)
         Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.DGV_AllList)
         Me.Controls.Add(Me.txtSCName)
         Me.Controls.Add(Me.cboSearchType)
@@ -219,7 +220,6 @@ Partial Class FrmCustomerInList
     Friend WithEvents DGV_AllList As DataGridView
     Friend WithEvents txtSCName As TextBox
     Friend WithEvents cboSearchType As ComboBox
-    Friend WithEvents MenuStrip1 As MenuStrip
     Friend WithEvents lblSubTotal As Label
     Friend WithEvents Button1 As Button
     Friend WithEvents DataGridViewTextBoxColumn36 As DataGridViewTextBoxColumn
@@ -227,4 +227,6 @@ Partial Class FrmCustomerInList
     Friend WithEvents DataGridViewTextBoxColumn38 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn39 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewImageColumn
+    Friend WithEvents Column3 As DataGridViewImageColumn
 End Class

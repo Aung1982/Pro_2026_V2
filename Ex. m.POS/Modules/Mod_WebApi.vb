@@ -10,8 +10,6 @@ Module Mod_WebApi
         Dim imgCon As New ImageConverter()
         Return DirectCast(imgCon.ConvertTo(inImg, GetType(Byte())), Byte())
     End Function
-
-
     Public Function Api_TrueFalse(ByVal apiUrl As String) As Boolean
         Try
             Using client As New HttpClient()
@@ -38,8 +36,6 @@ Module Mod_WebApi
             Return False
         End Try
     End Function
-
-
     Public Function GetDataFromApi(ByVal mPosCode As String) As String
         Dim responseText As String = String.Empty
         Try
@@ -75,7 +71,6 @@ Module Mod_WebApi
 
         Return responseText
     End Function
-
     Public Function GetData2valFromApi(ByVal url As String) As String()
         Dim responseText As String = String.Empty
         Dim result() As String = {"0", "0"} ' default return
@@ -117,13 +112,11 @@ Module Mod_WebApi
 
         Return result
     End Function
-
     Public Function Api_DtTable(ByVal url As String) As DataTable
         Try
             ServicePointManager.Expect100Continue = True
             ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
             Dim tClient As WebClient = New WebClient
-            'tClient.DownloadDataAsync()
             Dim Str = tClient.DownloadData(url)
             Dim get_ As String = Encoding.UTF8.GetString(Str)
             Dim dt As DataTable = CType(JsonConvert.DeserializeObject(get_, (GetType(DataTable))), DataTable)
@@ -132,7 +125,31 @@ Module Mod_WebApi
             Return Nothing
         End Try
     End Function
+    'Dim dt As DataTable = Await Api_DtTable_Async("http://your-api-url")
+    Public Async Function Api_DtTable_Async(ByVal url As String) As Task(Of DataTable)
+        Try
+            Using client As New HttpClient()
+                ' ⏱ Timeout (IMPORTANT)
+                client.Timeout = TimeSpan.FromSeconds(30)
+                ' ✅ Async GET
+                Dim response As HttpResponseMessage = Await client.GetAsync(url)
+                If Not response.IsSuccessStatusCode Then
+                    Return Nothing
+                End If
+                Dim json As String = Await response.Content.ReadAsStringAsync()
+                Dim dt As DataTable = JsonConvert.DeserializeObject(Of DataTable)(json)
+                Return dt
+            End Using
 
+        Catch ex As TaskCanceledException
+            ' Timeout
+            Return Nothing
+
+        Catch ex As Exception
+            Return Nothing
+        End Try
+
+    End Function
     Public Function PostJsonToApi_DT(subUrl As String, jsonString As String) As ApiResult
         Dim result As New ApiResult()
         result.Table = New DataTable()
@@ -182,11 +199,50 @@ Module Mod_WebApi
             result.Message = "Internet connection problem, Message: " & ex.Message
             result.ErrorCode = -1
         End Try
-
         Return result
     End Function
-
-
+    Public Async Function PostJsonToApi_DT_Async(subUrl As String, jsonString As String) As Task(Of ApiResult)
+        Dim result As New ApiResult()
+        result.Table = New DataTable()
+        Try
+            Using client As New HttpClient()
+                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+                ' ⏱ Timeout (IMPORTANT)
+                client.Timeout = TimeSpan.FromSeconds(30)
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+                ' ✅ Await instead of .Result
+                Dim response As HttpResponseMessage = Await client.PostAsync(subUrl & "/" & DbName, content)
+                Dim responseString As String = Await response.Content.ReadAsStringAsync()
+                If response.IsSuccessStatusCode Then
+                    Dim clean As String = JsonConvert.DeserializeObject(Of String)(responseString)
+                    result.Table = JsonConvert.DeserializeObject(Of DataTable)(clean)
+                    result.Success = True
+                    result.Message = "Success"
+                    If result.Table.Rows.Count > 0 Then
+                        result.val_1 = result.Table.Rows(0)(0).ToString
+                        If result.Table.Columns.Count > 1 Then result.val_2 = result.Table.Rows(0)(1).ToString
+                        If result.Table.Columns.Count > 2 Then result.val_3 = result.Table.Rows(0)(2).ToString
+                    End If
+                Else
+                    result.Success = False
+                    result.Message = "HTTP Error: " & CInt(response.StatusCode)
+                    result.ErrorCode = CInt(response.StatusCode)
+                End If
+            End Using
+        Catch ex As TaskCanceledException
+            result.Success = False
+            result.Message = "Request Timeout"
+            result.ErrorCode = -2
+        Catch ex As Exception
+            result.Success = False
+            result.Message = ex.Message
+            result.ErrorCode = -1
+        End Try
+        Return result
+    End Function
     Public Function PostJsonToApi(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()
         Try
@@ -210,7 +266,40 @@ Module Mod_WebApi
         End Try
         Return result
     End Function
-    '######
+    Public Async Function PostJsonToApi_Async(subUrl As String, jsonString As String) As Task(Of Dictionary(Of String, Object))
+        Dim result As New Dictionary(Of String, Object)
+        Try
+            Using client As New HttpClient()
+                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+                ' ⏱ Timeout (important)
+                client.Timeout = TimeSpan.FromSeconds(30)
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+                ' ✅ Async call
+                Dim response As HttpResponseMessage =
+                Await client.PostAsync(subUrl & "/" & DbName, content)
+                Dim responseString As String =
+                Await response.Content.ReadAsStringAsync()
+                If response.IsSuccessStatusCode Then
+                    Dim jsonObject As JObject = JObject.Parse(responseString)
+                    result = JsonToDictionary(jsonObject)
+                Else
+                    result("Error") = "HTTP Error: " & CInt(response.StatusCode)
+                    result("Message") = response.ReasonPhrase
+                    result("Detail") = responseString
+                End If
+            End Using
+        Catch ex As TaskCanceledException
+            result("Error") = "Timeout"
+            result("Message") = "Request took too long"
+        Catch ex As Exception
+            result("Error") = "Exception"
+            result("Message") = ex.Message
+        End Try
+        Return result
+    End Function
     Public Function PostToApiNoDb(subUrl As String, jsonString As String) As Dictionary(Of String, Object)
         Dim result As New Dictionary(Of String, Object)()
         Try

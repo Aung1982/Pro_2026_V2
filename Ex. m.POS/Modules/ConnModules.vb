@@ -43,27 +43,27 @@ Module ConnModules
             Return Nothing
         End Try
     End Function
-    Public Function ReadConn(ByVal v1 As String) As String
-        Dim fileLoc As String = Application.StartupPath & "\" & v1
-        Dim fs As FileStream = Nothing
-        If File.Exists(fileLoc) Then
-            Dim strContents As String
-            Dim objReader As StreamReader
-            Try
-                objReader = New StreamReader(fileLoc)
-                strContents = objReader.ReadToEnd()
-                objReader.Close()
-                Return DeCer(strContents)
-            Catch Ex As Exception
-                MsgBox("Error_" & Ex.Message)
-                Return ""
-            End Try
-        Else
-            MsgBox("Connection is Missing!")
-            End
-            Return ""
-        End If
-    End Function
+    'Public Function ReadConn(ByVal v1 As String) As String
+    '    Dim fileLoc As String = Application.StartupPath & "\" & v1
+    '    Dim fs As FileStream = Nothing
+    '    If File.Exists(fileLoc) Then
+    '        Dim strContents As String
+    '        Dim objReader As StreamReader
+    '        Try
+    '            objReader = New StreamReader(fileLoc)
+    '            strContents = objReader.ReadToEnd()
+    '            objReader.Close()
+    '            Return DeCer(strContents)
+    '        Catch Ex As Exception
+    '            MsgBox("Error_" & Ex.Message)
+    '            Return ""
+    '        End Try
+    '    Else
+    '        MsgBox("Connection is Missing!")
+    '        End
+    '        Return ""
+    '    End If
+    'End Function
 
     'Public Function ChangeNumberToMyanDate(ByVal k As String) As String
     '    Try
@@ -1069,9 +1069,6 @@ Module ConnModules
     '        Return 0
     '    End Try
     'End Function
-
-
-
     Public Sub ReadXmlPSetUp(ByVal FName As String)
         Dim fileLoc As String = Application.StartupPath & "\" & FName & ".xml"
         If File.Exists(fileLoc) = True Then

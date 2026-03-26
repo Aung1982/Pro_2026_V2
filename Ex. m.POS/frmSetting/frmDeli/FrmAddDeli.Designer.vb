@@ -45,7 +45,7 @@ Partial Class FrmAddDeli
         Me.txtTown.BackColor = System.Drawing.Color.White
         Me.txtTown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTown.Location = New System.Drawing.Point(198, 201)
+        Me.txtTown.Location = New System.Drawing.Point(198, 189)
         Me.txtTown.Name = "txtTown"
         Me.txtTown.Size = New System.Drawing.Size(165, 33)
         Me.txtTown.TabIndex = 4
@@ -56,7 +56,7 @@ Partial Class FrmAddDeli
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(162, 203)
+        Me.Label2.Location = New System.Drawing.Point(162, 191)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(30, 26)
         Me.Label2.TabIndex = 50
@@ -68,7 +68,7 @@ Partial Class FrmAddDeli
         Me.txtName.BackColor = System.Drawing.Color.White
         Me.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtName.Location = New System.Drawing.Point(198, 81)
+        Me.txtName.Location = New System.Drawing.Point(198, 69)
         Me.txtName.Name = "txtName"
         Me.txtName.Size = New System.Drawing.Size(165, 33)
         Me.txtName.TabIndex = 1
@@ -78,7 +78,7 @@ Partial Class FrmAddDeli
         Me.txtPhNo.BackColor = System.Drawing.Color.White
         Me.txtPhNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPhNo.Location = New System.Drawing.Point(198, 120)
+        Me.txtPhNo.Location = New System.Drawing.Point(198, 108)
         Me.txtPhNo.Name = "txtPhNo"
         Me.txtPhNo.Size = New System.Drawing.Size(165, 33)
         Me.txtPhNo.TabIndex = 2
@@ -88,7 +88,7 @@ Partial Class FrmAddDeli
         Me.txtAddress.BackColor = System.Drawing.Color.White
         Me.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtAddress.Location = New System.Drawing.Point(198, 160)
+        Me.txtAddress.Location = New System.Drawing.Point(198, 148)
         Me.txtAddress.Name = "txtAddress"
         Me.txtAddress.Size = New System.Drawing.Size(165, 33)
         Me.txtAddress.TabIndex = 3
@@ -99,7 +99,7 @@ Partial Class FrmAddDeli
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(142, 81)
+        Me.Label10.Location = New System.Drawing.Point(142, 69)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(50, 26)
         Me.Label10.TabIndex = 34
@@ -110,7 +110,7 @@ Partial Class FrmAddDeli
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label14.Location = New System.Drawing.Point(121, 121)
+        Me.Label14.Location = New System.Drawing.Point(121, 109)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(71, 26)
         Me.Label14.TabIndex = 37
@@ -121,7 +121,7 @@ Partial Class FrmAddDeli
         Me.Label15.AutoSize = True
         Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label15.Location = New System.Drawing.Point(139, 161)
+        Me.Label15.Location = New System.Drawing.Point(139, 149)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(53, 26)
         Me.Label15.TabIndex = 39
@@ -200,7 +200,7 @@ Partial Class FrmAddDeli
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(366, 81)
+        Me.Button3.Location = New System.Drawing.Point(366, 69)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(31, 31)
         Me.Button3.TabIndex = 3572

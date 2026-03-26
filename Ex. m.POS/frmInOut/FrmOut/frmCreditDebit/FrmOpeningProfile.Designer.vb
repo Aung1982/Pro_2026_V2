@@ -22,6 +22,7 @@ Partial Class FrmOpeningProfile
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmOpeningProfile))
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
@@ -49,6 +50,7 @@ Partial Class FrmOpeningProfile
         Me.Label7 = New System.Windows.Forms.Label()
         Me.txtPayAmt = New System.Windows.Forms.TextBox()
         Me.cboName = New System.Windows.Forms.ComboBox()
+        Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -297,7 +299,7 @@ Partial Class FrmOpeningProfile
         '
         Me.txtYaAmt.BackColor = System.Drawing.Color.White
         Me.txtYaAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtYaAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtYaAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtYaAmt.Location = New System.Drawing.Point(244, 416)
         Me.txtYaAmt.Name = "txtYaAmt"
         Me.txtYaAmt.Size = New System.Drawing.Size(165, 33)
@@ -330,7 +332,7 @@ Partial Class FrmOpeningProfile
         '
         Me.txtPayAmt.BackColor = System.Drawing.Color.White
         Me.txtPayAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtPayAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPayAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPayAmt.Location = New System.Drawing.Point(244, 374)
         Me.txtPayAmt.Name = "txtPayAmt"
         Me.txtPayAmt.Size = New System.Drawing.Size(165, 33)
@@ -349,6 +351,11 @@ Partial Class FrmOpeningProfile
         Me.cboName.Name = "cboName"
         Me.cboName.Size = New System.Drawing.Size(165, 34)
         Me.cboName.TabIndex = 3445
+        Me.ToolTip1.SetToolTip(Me.cboName, "Press Enter")
+        '
+        'ToolTip1
+        '
+        Me.ToolTip1.ToolTipTitle = "Press Enter"
         '
         'FrmOpeningProfile
         '
@@ -422,4 +429,5 @@ Partial Class FrmOpeningProfile
     Friend WithEvents Label7 As Label
     Friend WithEvents txtPayAmt As TextBox
     Friend WithEvents cboName As ComboBox
+    Friend WithEvents ToolTip1 As ToolTip
 End Class
