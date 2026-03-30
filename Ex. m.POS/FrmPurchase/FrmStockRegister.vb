@@ -146,7 +146,7 @@ Public Class FrmStockRegister
         End Try
     End Sub
 
-    Private Sub DeleteStock() 'DEL()
+    Private Async Sub DeleteStock() 'DEL()
         MenuStrip1.Hide()
         Try
             Dim isConvert As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(12).Value.ToString)
@@ -167,7 +167,7 @@ Public Class FrmStockRegister
             jsonObject("stkname") = Dgv_Row.CurrentRow.Cells(3).Value.ToString
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
             If api.Success Then
                 rtn = api.val_1
             Else
@@ -550,7 +550,7 @@ Public Class FrmStockRegister
         FrmFindStockItem.ShowDialog()
     End Sub
 
-    Public Sub ReportSellByDateItemRegister(ByVal cboDoType As String, ByVal CboSerch As String)
+    Public Async Sub ReportSellByDateItemRegister(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -559,7 +559,7 @@ Public Class FrmStockRegister
             jsonObject("CboBlcSerch") = CboSerch
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/ReportSellByDateItemRegister_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/ReportSellByDateItemRegister_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

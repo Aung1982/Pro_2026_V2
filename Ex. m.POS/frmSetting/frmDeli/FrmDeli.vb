@@ -25,8 +25,6 @@ Public Class FrmDeli
     End Sub
     Private Sub FrmDeli_Load(sender As Object, e As EventArgs) Handles Me.Load
         LoadDeli()
-        'btnDeli.BackgroundImage = img_plus
-        'btnMen.BackgroundImage = img_plus
 
         DesignDGV(DgvDeli)
         DesignDGV(DgvMen)
@@ -128,29 +126,12 @@ Public Class FrmDeli
             MsgBox("Select Deli!")
         End Try
     End Sub
-    Public Sub LoadDeli()
+    Public Async Sub LoadDeli()
         Try
-            'With DgvDeli
-            '    .DataSource = Nothing
-            '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            '        .AutoGenerateColumns = False
-            '        .ColumnCount = 7
-            '        .Columns(0).DataPropertyName = "Row"
-            '        .Columns(1).DataPropertyName = "DName"
-            '        .Columns(2).DataPropertyName = "PhNo"
-            '        .Columns(3).DataPropertyName = "Address"
-            '        .Columns(4).DataPropertyName = "Town"
-            '        .Columns(5).DataPropertyName = "OAmt"
-            '        .Columns(6).DataPropertyName = "AID"
-            '        .DataSource = dt
-            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-            '    End If
-            'End With
             DgvDeli.Rows.Clear()
             Me.Cursor = Cursors.WaitCursor
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeli/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeli/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -173,29 +154,12 @@ Public Class FrmDeli
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub LoadDeliMen(ByVal DAID As Integer)
+    Public Async Sub LoadDeliMen(ByVal DAID As Integer)
         Try
-            Me.Cursor = Cursors.WaitCursor
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeliMen/" & DbName & "/" & RegKey & "/" & DAID)
+            Me.Cursor = Cursors.WaitCursor
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeliMen/" & DbName & "/" & RegKey & "/" & DAID)
             Me.Cursor = Cursors.Arrow
-            'With DgvMen
-            '    .DataSource = Nothing
-            '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            '        .AutoGenerateColumns = False
-            '        .ColumnCount = 7
-            '        .Columns(0).DataPropertyName = "Row"
-            '        .Columns(1).DataPropertyName = "IDNo"
-            '        .Columns(2).DataPropertyName = "MName"
-            '        .Columns(3).DataPropertyName = "PhNo"
-            '        .Columns(4).DataPropertyName = "Town"
-            '        .Columns(5).DataPropertyName = "AID"
-            '        .Columns(6).DataPropertyName = "DAID"
-            '        .DataSource = dt
-            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-            '    End If
-            'End With
             DgvMen.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -214,9 +178,9 @@ Public Class FrmDeli
                 DgvMen.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             End If
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
     'Public Sub LoadDeli()
     '    Try
@@ -284,7 +248,7 @@ Public Class FrmDeli
             e.FormattingApplied = True
         End If
     End Sub
-    Private Sub DgvDeli_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDeli.CellClick
+    Private Async Sub DgvDeli_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDeli.CellClick
         If e.RowIndex < 0 Then Exit Sub
         If DgvDeli.Columns(e.ColumnIndex).Name = "Column8" Then
             If Intr_Condi = False Then
@@ -294,7 +258,9 @@ Public Class FrmDeli
             Try
                 With FrmAddDeli
                     Dim dt As DataTable
-                    dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
+                    Me.Cursor = Cursors.WaitCursor
+                    dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
+                    Me.Cursor = Cursors.Arrow
                     If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                         .txtName.Text = dt.Rows(0).Item("DName").ToString
                         .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -308,6 +274,7 @@ Public Class FrmDeli
                     End If
                 End With
             Catch ex As Exception
+                Me.Cursor = Cursors.Arrow
                 MsgBox("Error: " & ex.Message)
             End Try
         End If
@@ -321,7 +288,7 @@ Public Class FrmDeli
             e.FormattingApplied = True
         End If
     End Sub
-    Private Sub DgvMen_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvMen.CellClick
+    Private Async Sub DgvMen_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvMen.CellClick
         If e.RowIndex < 0 Then Exit Sub
         If DgvMen.Columns(e.ColumnIndex).Name = "Column9" Then
             If Intr_Condi = False Then
@@ -332,7 +299,9 @@ Public Class FrmDeli
                 'Row,AID,DAID,IDNo,MName,PhNo,Town
                 With FrmAddDeliMen
                     Dim dt As DataTable
-                    dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_DMen/" & DbName & "/" & DgvMen.CurrentRow.Cells(5).Value & "/" & RegKey)
+                    Me.Cursor = Cursors.WaitCursor
+                    dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_DMen/" & DbName & "/" & DgvMen.CurrentRow.Cells(5).Value & "/" & RegKey)
+                    Me.Cursor = Cursors.Arrow
                     If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                         .txtName.Text = dt.Rows(0).Item("MName").ToString
                         .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -347,6 +316,7 @@ Public Class FrmDeli
                     End If
                 End With
             Catch ex As Exception
+                Me.Cursor = Cursors.Arrow
                 MsgBox("Error: " & ex.Message)
             End Try
         End If

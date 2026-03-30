@@ -66,7 +66,7 @@ Public Class UCDraft
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Public Sub CallDraft(ByVal val As String)
+    Public Async Sub CallDraft(ByVal val As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -74,7 +74,9 @@ Public Class UCDraft
             jsonObject("LoginStore") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/CallDraft_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/CallDraft_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -113,7 +115,9 @@ Public Class UCDraft
             End If
 
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
         End Try
+
     End Sub
     Private Sub Dgv_Purchase_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs)
         Dim senderGrid = DirectCast(sender, DataGridView)
@@ -380,7 +384,7 @@ Public Class UCDraft
         End Select
     End Sub
 
-    Public Sub CallDraftByItem(ByVal val As String)
+    Public Async Sub CallDraftByItem(ByVal val As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -388,7 +392,9 @@ Public Class UCDraft
             jsonObject("LoginStore") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/CallDraftByItem_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/CallDraftByItem_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -414,7 +420,9 @@ Public Class UCDraft
                 End If
             End With
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
         End Try
+
     End Sub
 
     Private Sub DGV_AllList_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
@@ -473,7 +481,7 @@ Public Class UCDraft
         SetToSale_By_VrNo()
     End Sub
 
-    Public Sub LoadAllDraft(ByVal nSq As String)
+    Public Async Sub LoadAllDraft(ByVal nSq As String)
         Try
             Label2.Text = "အမည်"
             Label3.Visible = True
@@ -482,7 +490,9 @@ Public Class UCDraft
             jsonObject("VrNo") = nSq
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/LoadAllDraft_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/LoadAllDraft_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -524,7 +534,9 @@ Public Class UCDraft
                 Rpt_Print_Dgv = Dgv_All
             End If
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
         End Try
+
     End Sub
 
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click

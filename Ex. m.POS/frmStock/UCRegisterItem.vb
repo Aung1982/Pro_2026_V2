@@ -236,7 +236,7 @@ Public Class UCRegisterItem
 
     'Del_Srv = Del_Srv & "INSERT INTO TblLog (Action,Usr,rKey,Remark) values (N'Delete Stock',N'" &
     'RegAcNo & "','" & RegKey & "',N'Stock Name: " & Dgv_Row.CurrentRow.Cells(2).Value.ToString & "');"
-    Private Sub DeleteStock() 'DEL()
+    Private Async Sub DeleteStock() 'DEL()
         MenuStrip1.Hide()
         Try
             Dim isConvert As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(12).Value.ToString)
@@ -259,7 +259,7 @@ Public Class UCRegisterItem
             jsonObject("stkname") = Dgv_Row.CurrentRow.Cells(3).Value.ToString
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
             If api.Success Then
                 rtn = api.val_1
             Else
@@ -706,7 +706,7 @@ Public Class UCRegisterItem
     '        MsgBox("Error: " & ex.Message)
     '    End Try
     'End Sub
-    Public Sub ReportSellByDateItemRegister(ByVal cboDoType As String, ByVal CboSerch As String)
+    Public Async Sub ReportSellByDateItemRegister(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -715,7 +715,7 @@ Public Class UCRegisterItem
             jsonObject("CboBlcSerch") = CboSerch
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/ReportSellByDateItemRegister_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/ReportSellByDateItemRegister_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

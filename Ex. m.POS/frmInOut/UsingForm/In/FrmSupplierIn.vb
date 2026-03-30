@@ -46,7 +46,6 @@ Public Class FrmSupplierIn
         LoadAbt()
     End Sub
     Private Sub Dele()
-
         Try
             Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
             If aid <> "" Then
@@ -73,7 +72,6 @@ Public Class FrmSupplierIn
         End Try
     End Sub
     Private Sub Edit()
-
         Try
             Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
             Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
@@ -114,7 +112,7 @@ Public Class FrmSupplierIn
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -124,7 +122,9 @@ Public Class FrmSupplierIn
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forSupplierIn", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_forSupplierIn", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -243,15 +243,13 @@ Public Class FrmSupplierIn
     End Function
     Private Sub LoadAbt()
         Try
-
             Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & GetDoType() & "'")
-        Dim New_Dt As DataTable
+            Dim New_Dt As DataTable
             If rows.Length > 0 Then
                 New_Dt = rows.CopyToDataTable()
                 cboAboutTitle.DataSource = New_Dt
                 cboAboutTitle.DisplayMember = "Abt"
             End If
-
         Catch ex As Exception
 
         End Try

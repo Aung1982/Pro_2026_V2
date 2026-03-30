@@ -2,7 +2,7 @@
 
 Public Class FrmSaleCancel
     Dim UC_Sale As UCSale = New UCSale
-    Private Sub FindVrNo()
+    Private Async Sub FindVrNo()
         Me.Cursor = Cursors.WaitCursor
         Try
             Dim jsonObject As New JObject()
@@ -10,7 +10,7 @@ Public Class FrmSaleCancel
             jsonObject("Store") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/FindAllVrNo_ForSaleCancel", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/FindAllVrNo_ForSaleCancel", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

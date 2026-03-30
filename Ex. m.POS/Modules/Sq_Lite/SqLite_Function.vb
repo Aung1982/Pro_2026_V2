@@ -284,6 +284,7 @@ Module SqLite_Function
                 Return ""
             End If
         Catch ex As Exception
+            Return ""
         End Try
     End Function
     Public Sub LoadCombox_Off(ByVal v1 As ComboBox, ByVal v2 As String)
@@ -306,18 +307,16 @@ Module SqLite_Function
         Try
             'Dim qry As String = "Select AID,CName,PhNo,Address,limitAmt from TblCProfile Where rKey = '" & RegKey & "' Order By AID DESC"
             Dim dt_s As DataTable
-            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Customer/" & DbName & "/" & RegKey)
+            dt_s = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Splesh/Get_Customer/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblCProfile", "TblCProfile", dt_s)
         Catch ex As Exception
 
         End Try
     End Sub
     Public Sub Get_OtherName()
-        'TblOProfile (AID,CName,PhNo,Address,isFixed 
         Try
-            'Dim qry As String = "Select AID,CName,PhNo,Address,isFixed from TblOProfile Where rKey = '" & RegKey & "' Order By AID DESC"
             Dim dt_s As DataTable
-            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_OtherName/" & DbName & "/" & RegKey)
+            dt_s = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Splesh/Get_OtherName/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblOProfile", "TblOProfile", dt_s)
         Catch ex As Exception
 
@@ -346,18 +345,18 @@ Module SqLite_Function
             Dim aid_ As Integer = GetString_to_ID_off("Select AID From tbltownship LIMIT 1")
             If aid_ = 0 Then
                 Dim dt_s As DataTable
-                dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Township/" & DbName)
+                dt_s = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Splesh/Get_Township/" & DbName)
                 FillCopy_SqLite_Dt("Delete From tbltownship", "tbltownship", dt_s)
             End If
         Catch ex As Exception
 
         End Try
     End Sub
-    Public Sub Get_LogTitle()
+    Public Async Sub Get_LogTitle()
         Try
-            'Dim qry As String = "Select DISTINCT Action From TblLog Where  rKey = '" + RegKey + "' and Action <>''"
+
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_LogTitle/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_LogTitle/" & DbName & "/" & RegKey)
             If dt.Rows.Count = 0 Then
                 Dim dt_temp As DataTable = New DataTable()
                 dt_temp.Columns.AddRange(New DataColumn() {
@@ -372,13 +371,13 @@ Module SqLite_Function
         Catch ex As Exception
 
         End Try
-        'FillCopy_SqLite_Dt("Delete From TbFixedAccess", "TbFixedAccess", dt)
+
     End Sub
     Public Sub Get_BS_SaveDate_Table()
         Try
             'Dim qry As String = "Select DISTINCT Action From TblLog Where  rKey = '" + RegKey + "' and Action <>''"
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/BalanceSheetGet_dt_BgyDate/" & DbName & "/" & RegKey)
+            dt = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/RptPro/BalanceSheetGet_dt_BgyDate/" & DbName & "/" & RegKey)
             If dt.Rows.Count = 0 Then
                 Dim dt_temp As DataTable = New DataTable()
                 dt_temp.Columns.AddRange(New DataColumn() {
@@ -524,31 +523,27 @@ Module SqLite_Function
     Public Sub Get_SupplierCloudToOff()
         Try
             'Dim qry As String = "SELECT  AID,SName,PhNo,Address,Town,isConsign,Division From TblSProfile Where  rKey = '" + RegKey + "'"
-            Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_SupplierCloudToOff/" & DbName & "/" & RegKey)
+            Dim dt As DataTable = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Splesh/Get_SupplierCloudToOff/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblSProfile", "TblSProfile", dt)
         Catch ex As Exception
 
         End Try
     End Sub
 
-    Public Sub Get_CA_Account()
-        'Dim qry As String = "Select AID,CA_AID,Account,isBank From TblCA_Account Where  rKey = '" + RegKey + "'"
+    Public Async Sub Get_CA_Account()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CA_Account/" & DbName & "/" & RegKey)
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CA_Account/" & DbName & "/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblCA_Account", "TblCA_Account", dt)
     End Sub
     'CashAccount From TblCashAccount
-    Public Sub Get_CashAccount()
-        'Dim qry As String = "Select AID,Store,CashAccount From TblCashAccount Where  rKey = '" + RegKey + "'"
+    Public Async Sub Get_CashAccount()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CashAccount/" & DbName & "/" & RegKey)
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CashAccount/" & DbName & "/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblCashAccount", "TblCashAccount", dt)
     End Sub
-    Public Sub Get_StaffName()
-        'Dim qry As String = "Select DISTINCT Staff From TblSale Where  rKey = '" + RegKey + "' and Staff <>''"
+    Public Async Sub Get_StaffName()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_StaffName/" & DbName & "/" & RegKey)
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_StaffName/" & DbName & "/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblStaff", "TblStaff", dt)
     End Sub
     Public Function Get_BankCADataTable(ByVal isBank As Integer, ByVal CashAccount As String, ByVal isIncludeCash As Boolean) As DataTable
@@ -574,10 +569,8 @@ Module SqLite_Function
     End Function
     Public Function Get_CashAccountDataTable(ByVal Store As String) As DataTable
         Try
-            Dim st As String = ""
             Dim st_off As String = ""
             If Store <> "" Then
-                st = " and Store = N'" & Store & "'"
                 st_off = " where Store = '" & Store & "'"
             End If
             Dim dt As DataTable
@@ -587,7 +580,31 @@ Module SqLite_Function
             da = New SQLiteDataAdapter(qry, con_off)
             da.Fill(ds, "E")
             dt = ds.Tables("E")
-
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function Get_CashAccountDataTable_Filter(ByVal Store As String, ByVal Acc As String) As DataTable
+        Try
+            Dim st_off As String = ""
+            If Store <> "" Then
+                st_off = " where Store = '" & Store & "'"
+            End If
+            If isOwnerAccount(Acc) = False Then
+                If st_off = "" Then
+                    st_off = " where CashAccount <> 'Owner Account'"
+                Else
+                    st_off = st_off & " and CashAccount <> 'Owner Account'"
+                End If
+            End If
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
             Return dt
         Catch ex As Exception
             Return Nothing
@@ -611,10 +628,10 @@ Module SqLite_Function
             Return Nothing
         End Try
     End Function
-    Public Sub FillCopy_SqLite_JsonAsp(ByVal TblName As String, ByVal Qry As String)
+    Public Async Sub FillCopy_SqLite_JsonAsp(ByVal TblName As String, ByVal Qry As String)
         If CreateTBL_Off("Delete From " & TblName) = True Then
             Try
-                Dim dt As DataTable = Api_DtTable(Qry)
+                Dim dt As DataTable = Await Api_DtTable(Qry)
                 If dt.Rows.Count > 0 Then
                     Dim ClmName As String = ""
                     Dim Clm_Count As Integer = dt.Columns.Count - 1
@@ -695,103 +712,87 @@ Module SqLite_Function
     End Sub
 
 
-    Public Sub Get_CloudPUnit()
+    Public Async Sub Get_CloudPUnit()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudPUnit/" & DbName & "/" & RegKey)
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudPUnit/" & DbName & "/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblUnit", "TblUnit", dt)
     End Sub
 
-    Public Sub Get_CloudTblServicesNewAll()
+    Public Async Sub Get_CloudTblServicesNewAll()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNewAll/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNewAll/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblServicesNew", "TblServicesNew", dt)
         Catch Ex As Exception
 
         End Try
     End Sub
-    Public Sub Get_CloudTblServicesSub()
+    Public Async Sub Get_CloudTblServicesSub()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubServiceAll/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubServiceAll/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblServicesSub", "TblServicesSub", dt)
         Catch Ex As Exception
 
         End Try
     End Sub
     '        'TblExpTitle AID,tName,rKey
-    Public Sub getExpenseTitle()
+    Public Async Sub getExpenseTitle()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/getExpenseTitle/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/getExpenseTitle/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblExpTitle", "TblExpTitle", dt)
         Catch Ex As Exception
 
         End Try
     End Sub
-    Public Sub getExpenseSubTitle()
+    Public Async Sub getExpenseSubTitle()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/getExpenseSubTitle/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/getExpenseSubTitle/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblExpSubTitle", "TblExpSubTitle", dt)
         Catch Ex As Exception
 
         End Try
     End Sub
-    Public Sub Get_CloudTblServices2()
+    Public Async Sub Get_CloudTblServices2()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service2/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service2/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblServices", "TblServices", dt)
         Catch Ex As Exception
 
         End Try
     End Sub
-    'Public Sub Get_CloudTblCurrency()
-    '    'Dim qry As String = "Select Top(1) AID,Amt From TblCurrency Where rKey = '" + RegKey + "' Order By AID DESC"
-    '    Dim dt As DataTable
-    '    'Dim da As SqlDataAdapter
-    '    'Dim ds As New DataSet
-    '    'da = New SqlDataAdapter(qry, conn)
-    '    'da.Fill(ds, "E")
-    '    'dt = ds.Tables("E")
-    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblCurrency/" & RegKey)
-    '    FillCopy_SqLite_Dt("Delete From TblCurrency", "TblCurrency", dt)
-    'End Sub
-    Public Sub Get_CloudTblSaleUnit()
+
+    Public Async Sub Get_CloudTblSaleUnit()
         Try
             'Dim qry As String = "Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where rKey = '" + RegKey + "'"
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblSaleUnit/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_CloudTblSaleUnit/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblSaleUnit", "TblSaleUnit", dt)
         Catch Ex As Exception
 
         End Try
     End Sub
-    Public Sub Get_DeliMen()
+    Public Async Sub Get_DeliMen()
         Try
-            'TblDMenProfile (IDNo,MName,PhNo,rKey,Town,DAID)
-            'Dim qry As String = "Select  AID,IDNo,MName,PhNo,Town,DAID from TblDMenProfile  Where rKey = '" &
-            '    RegKey & "' Order By AID DESC"
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_DeliMen/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_DeliMen/" & DbName & "/" & RegKey)
             FillCopy_SqLite_Dt("Delete From TblDMenProfile", "TblDMenProfile", dt)
         Catch ex As Exception
 
         End Try
     End Sub
-    Public Sub Get_Deli()
-        'TblDProfile (DName,PhNo,Address,OAmt,rKey,Town
-        'Dim qry As String = "Select  AID,DName,PhNo,Address,OAmt,Town from TblDProfile  Where rKey = '" &
-        '    RegKey & "' Order By AID DESC"
+    Public Async Sub Get_Deli()
         Dim dt_s As DataTable
-        dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Deli/" & DbName & "/" & RegKey)
+        dt_s = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_Deli/" & DbName & "/" & RegKey)
         FillCopy_SqLite_Dt("Delete From TblDProfile", "TblDProfile", dt_s)
     End Sub
     Public Sub Get_SpleshData()
         Try
             Dim dt_s As DataTable
-            dt_s = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_SpleshData/" & DbName & "/" & RegKey)
+            dt_s = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Splesh/Get_SpleshData/" & DbName & "/" & RegKey)
             If dt_s.Rows.Count > 0 Then
                 Dim dl As String = "Delete From   TblAccount;" +
                 "Delete From   TblStore;" +

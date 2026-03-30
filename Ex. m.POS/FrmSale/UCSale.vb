@@ -244,13 +244,10 @@ Public Class UCSale
         LoadQtyChk()
         LoadNewSrvName()
         SDgv.Columns(10).Visible = False
-
         txtItDiscount.Visible = is_SaleInDis
         lblItDiscount.Visible = is_SaleInDis
-
         txtItDiscount.Enabled = txtItDiscount.Visible
-
-            SDgv.Columns(7).Visible = is_SaleInDis
+        SDgv.Columns(7).Visible = is_SaleInDis
 
         If is_ExpiredUsed = True Then
             SDgv.Columns(4).Visible = True
@@ -509,7 +506,17 @@ Public Class UCSale
     Private Sub PreEdit_()
         Try
             If CurrentSelectedRow.Cells(4).Value.ToString <> "0" And CurrentSelectedRow.Cells(4).Value.ToString <> "" Then
-                MsgBox("Expired date or IMEI ဖြင့်အရောင်းစာရင်းသွင်းထားလျင် ပြင်မရပါ။ ဖျက်ပြီး အရောင်းစာရင်းပြန်သွင်းပါ။")
+                Dim result As DialogResult = MessageBox.Show("Expired date or IMEI ဖြင့်အရောင်းစာရင်းသွင်းထားလျင် ပြင်မရပါ။ ဖျက်မည် Press(Yes)။", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Select Case result
+                    Case DialogResult.Yes
+                        'Intr_Condi = False
+                        'End
+                        DeleteStock()
+                    Case DialogResult.No
+                        Exit Sub
+                End Select
+                'MsgBox("Expired date or IMEI ဖြင့်အရောင်းစာရင်းသွင်းထားလျင် ပြင်မရပါ။ ဖျက်ပြီး အရောင်းစာရင်းပြန်သွင်းပါ။")
+                'asdsa
                 Exit Sub
             End If
             If CurrentSelectedRow.Cells(1).Value.ToString = "" Then
@@ -699,7 +706,7 @@ Public Class UCSale
         txtClrs_sUnit()
         txtBarCode.Focus()
     End Sub
-    Private Sub BCodeKeyDown() 'ByVal pSizeStr As String)
+    Private Async Sub BCodeKeyDown() 'ByVal pSizeStr As String)
         Try
             Dim sU1Qty As Double = 0
             Dim sU2Qty As Double = 0
@@ -757,7 +764,7 @@ Public Class UCSale
                 jsonObject("is_ImeiUsed") = is_ImeiUsed
                 Dim jsonToSend As String = jsonObject.ToString()
                 'Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Sale/BarCode_KeyDown_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Sale/BarCode_KeyDown_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -960,8 +967,10 @@ Public Class UCSale
                 If (gExp > 0 Or gImei > 0) Then
                     If gExp > 0 Then
                         Exp_Select()
+                        Exit Sub
                     Else
                         Imei_Select()
+                        Exit Sub
                     End If
                 End If
                 If txtQty.Enabled = True Then
@@ -997,7 +1006,8 @@ Public Class UCSale
     Private Sub txtBarCode_MouseDown(sender As Object, e As KeyEventArgs) Handles txtBarCode.KeyDown
         Select Case e.KeyData
             Case Keys.Down
-                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
+
+                If Panel3.Visible = True And DataGridView2.RowCount > 0 Then
                     DataGridView2.Focus()
                     DataGridView2.Rows(0).Selected = True
                 End If
@@ -1188,7 +1198,7 @@ Public Class UCSale
         lbl_2Unit = Me.lbl2Unit
         If SDgv Is Nothing Then Exit Sub   ' 🔒 safety
 
-        RemoveHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
+        RemoveHandler Cbo_SType.TextChanged, AddressOf cboSlaeType_TabIndexChanged
         RemoveHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
         RemoveHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
         'RemoveHandler SDgv.MouseClick, AddressOf SaleDgv_CellDoubleClick
@@ -1199,7 +1209,7 @@ Public Class UCSale
         'RemoveHandler lbl_2Unit.TextChanged, AddressOf lbl2Unit_TextChanged
         'RemoveHandler tx_Price.ReadOnlyChanged, AddressOf txtPrice_ReadOnlyChanged
 
-        AddHandler Cbo_SType.TabIndexChanged, AddressOf cboSlaeType_TabIndexChanged
+        AddHandler Cbo_SType.TextChanged, AddressOf cboSlaeType_TabIndexChanged
         AddHandler Cbo_SType.DropDownClosed, AddressOf cboSlaeType_DropDownClosed
         AddHandler tx_Price.KeyDown, AddressOf txtPrice_KeyDown
         'AddHandler SDgv.MouseClick, AddressOf DataGridView1_MouseClick
@@ -1474,8 +1484,10 @@ Public Class UCSale
                         If (gExp > 0 Or gImei > 0) Then
                             If (gExp > 0) Then
                                 Exp_Select()
+                                Exit Sub
                             Else
                                 Imei_Select()
+                                Exit Sub
                             End If
                         End If
                         txtU2QtyChk.Text = ""
@@ -1848,80 +1860,80 @@ Public Class UCSale
             If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
         End If
     End Sub
-    Private Sub Exp_Select_ForPack() 'byval isExp As Integer)
-        Try
-            tx_ExpDate.Text = ""
-            tx_ExpQty.Text = ""
-            cboExpDate.DataSource = Nothing
-            Dim dt As DataTable
-            If Intr_Condi = False Then
-                'Dim MyNew As String = "SELECT  COALESCE(strftime('%d/%m/%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
-                Dim MyNew As String = "SELECT  COALESCE(strftime('%Y-%m-%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
-                "MAX(D.sUName) AS sUName,'' AS uSaleUnit FROM TblPurchasePrice AS S LEFT JOIN TblStock AS D " &
-                "On S.SName = D.Barcode  AND S.Store = D.Store WHERE  S.SName = '" & txtBcodeEnt.Text & "'  AND S.Store = '" & LoginStore & "'" &
-                "GROUP BY S.ExpDate, S.SName;"
-                Dim dsExp As DataSet = New DataSet()
-                Dim da As SQLiteDataAdapter
-                da = New SQLiteDataAdapter(MyNew, con_off)
-                da.Fill(dsExp, "A")
-                dt = dsExp.Tables("A")
-            Else
+    'Private Async Sub Exp_Select_ForPack() 'byval isExp As Integer)
+    '    Try
+    '        tx_ExpDate.Text = ""
+    '        tx_ExpQty.Text = ""
+    '        cboExpDate.DataSource = Nothing
+    '        Dim dt As DataTable
+    '        If Intr_Condi = False Then
+    '            'Dim MyNew As String = "SELECT  COALESCE(strftime('%d/%m/%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
+    '            Dim MyNew As String = "SELECT  COALESCE(strftime('%Y-%m-%Y', S.ExpDate), '') AS expDate,SUM(S.Qty) AS Qty," &
+    '            "MAX(D.sUName) AS sUName,'' AS uSaleUnit FROM TblPurchasePrice AS S LEFT JOIN TblStock AS D " &
+    '            "On S.SName = D.Barcode  AND S.Store = D.Store WHERE  S.SName = '" & txtBcodeEnt.Text & "'  AND S.Store = '" & LoginStore & "'" &
+    '            "GROUP BY S.ExpDate, S.SName;"
+    '            Dim dsExp As DataSet = New DataSet()
+    '            Dim da As SQLiteDataAdapter
+    '            da = New SQLiteDataAdapter(MyNew, con_off)
+    '            da.Fill(dsExp, "A")
+    '            dt = dsExp.Tables("A")
+    '        Else
 
-                Dim jsonObject As New JObject()
-                jsonObject("RegKey") = RegKey
-                jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
-                jsonObject("LoginStore") = LoginStore
-                Dim jsonToSend As String = jsonObject.ToString()
-                'Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Sale/Exp_Select_ForPack_2", jsonToSend)
-                If api.Success Then
-                    dt = api.Table
-                Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                    Exit Sub
-                End If
+    '            Dim jsonObject As New JObject()
+    '            jsonObject("RegKey") = RegKey
+    '            jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
+    '            jsonObject("LoginStore") = LoginStore
+    '            Dim jsonToSend As String = jsonObject.ToString()
+    '            'Dim dt As DataTable
+    '            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/Exp_Select_ForPack_2", jsonToSend)
+    '            If api.Success Then
+    '                dt = api.Table
+    '            Else
+    '                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+    '                Exit Sub
+    '            End If
 
-            End If
-            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                'With FrmSalePacking
-                Dim tmpDt As New DataTable
-                cboExpDate.DataSource = Nothing
-                tmpDt.Columns.AddRange(New DataColumn() {
-                          New DataColumn("ExpDate", GetType(String)),
-                          New DataColumn("Qty", GetType(Double)),
-                          New DataColumn("uSaleUnit", GetType(String)),
-                           New DataColumn("sUName", GetType(String))
-                           })
-                Dim R1 As DataRow = tmpDt.NewRow
-                tmpDt.Rows.InsertAt(R1, 0)
-                'End
-                For k As Integer = 0 To dt.Rows.Count - 1
-                    Dim R As DataRow = tmpDt.NewRow
-                    R("ExpDate") = dt.Rows(k).Item("ExpDate")
-                    R("Qty") = dt.Rows(k).Item("Qty")
-                    Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
-                    'ဒီနေရာမှာလဲ ပြင်ရန်
+    '        End If
+    '        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+    '            'With FrmSalePacking
+    '            Dim tmpDt As New DataTable
+    '            cboExpDate.DataSource = Nothing
+    '            tmpDt.Columns.AddRange(New DataColumn() {
+    '                      New DataColumn("ExpDate", GetType(String)),
+    '                      New DataColumn("Qty", GetType(Double)),
+    '                      New DataColumn("uSaleUnit", GetType(String)),
+    '                       New DataColumn("sUName", GetType(String))
+    '                       })
+    '            Dim R1 As DataRow = tmpDt.NewRow
+    '            tmpDt.Rows.InsertAt(R1, 0)
+    '            'End
+    '            For k As Integer = 0 To dt.Rows.Count - 1
+    '                Dim R As DataRow = tmpDt.NewRow
+    '                R("ExpDate") = dt.Rows(k).Item("ExpDate")
+    '                R("Qty") = dt.Rows(k).Item("Qty")
+    '                Dim saleQty As Double = ChangeNumber(dt_Src.Compute("Sum(pQty)", " BCode = '" & txtBcodeEnt.Text & "' and Store = '" & LoginStore & "'").ToString)
+    '                'ဒီနေရာမှာလဲ ပြင်ရန်
 
-                    R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
-                    R("sUName") = dt.Rows(k).Item("sUName").ToString
-                    tmpDt.Rows.InsertAt(R, 0)
-                Next
-                If tmpDt.Rows.Count > 0 Then
-                    cboExpDate.Enabled = True
-                    'txtPrQty.Text = tmpDt.Rows(0).Item("Qty")
-                    'txtSlQty.Text = tmpDt.Rows(0).Item("uSaleUnit")
-                    'dt_Expired = tmpDt
-                    cboExpDate.DataSource = tmpDt
-                    cboExpDate.DisplayMember = "ExpDate"
-                    cboExpDate.SelectedIndex = 0
-                    '.ShowDialog()
-                End If
-                'End With
-            End If
-        Catch ex As Exception
-            MsgBox("message: " & ex.Message)
-        End Try
-    End Sub
+    '                R("uSaleUnit") = Cal_USaleUnit_Sqlite(dt.Rows(k).Item("Qty") - saleQty, dt.Rows(k).Item("sUName"))
+    '                R("sUName") = dt.Rows(k).Item("sUName").ToString
+    '                tmpDt.Rows.InsertAt(R, 0)
+    '            Next
+    '            If tmpDt.Rows.Count > 0 Then
+    '                cboExpDate.Enabled = True
+    '                'txtPrQty.Text = tmpDt.Rows(0).Item("Qty")
+    '                'txtSlQty.Text = tmpDt.Rows(0).Item("uSaleUnit")
+    '                'dt_Expired = tmpDt
+    '                cboExpDate.DataSource = tmpDt
+    '                cboExpDate.DisplayMember = "ExpDate"
+    '                cboExpDate.SelectedIndex = 0
+    '                '.ShowDialog()
+    '            End If
+    '            'End With
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox("message: " & ex.Message)
+    '    End Try
+    'End Sub
     Private Sub Exp_Select()
         tx_ExpDate.Text = ""
         tx_ExpQty.Text = ""
@@ -1942,7 +1954,14 @@ Public Class UCSale
             jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
             jsonObject("LoginStore") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/Exp_Select_2", jsonToSend)
+            Dim api As ApiResult = Nothing '= Await PostJsonToApi_DT("Sale/Exp_Select_2", jsonToSend)
+            Try
+                Me.Cursor = Cursors.WaitCursor
+                api = PostJsonToApi_DT_No_Anyc("Sale/Exp_Select_2", jsonToSend)
+                Me.Cursor = Cursors.Arrow
+            Catch ex As Exception
+                Me.Cursor = Cursors.Arrow
+            End Try
             If api.Success Then
                 dt = api.Table
             Else
@@ -1978,6 +1997,7 @@ Public Class UCSale
             Next
 
             If tmpDt_ExpDt.Rows.Count > 0 Then
+                cboExpDate.Focus()
                 cboExpDate.DataSource = tmpDt_ExpDt
                 cboExpDate.DisplayMember = "ExpDate"
                 cboExpDate.SelectedIndex = 0
@@ -2019,8 +2039,15 @@ Public Class UCSale
                 jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
                 jsonObject("LoginStore") = LoginStore
                 Dim jsonToSend As String = jsonObject.ToString()
-                'Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Sale/Imei_Select_2", jsonToSend)
+
+                Dim api As ApiResult = Nothing ' Await PostJsonToApi_DT("Sale/Imei_Select_2", jsonToSend)
+                Try
+                    Me.Cursor = Cursors.WaitCursor
+                    api = PostJsonToApi_DT_No_Anyc("Sale/Imei_Select_2", jsonToSend)
+                    Me.Cursor = Cursors.Arrow
+                Catch ex As Exception
+                    Me.Cursor = Cursors.Arrow
+                End Try
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -2052,8 +2079,10 @@ Public Class UCSale
             R("ExpDate") = ""
             dt.Rows.InsertAt(R, 0)
             cboExpDate.DataSource = dt 'tmpDt_ExpDt
+
             cboExpDate.DisplayMember = "ExpDate"
             cboExpDate.SelectedIndex = 0
+            cboExpDate.Focus()
             cboExpDate.DroppedDown = True
         Catch ex As Exception
             MsgBox("message: " & ex.Message)
@@ -2706,7 +2735,7 @@ Public Class UCSale
         End If
 
     End Sub
-    Public Sub CallSaveDraft(ByVal val As String, ByVal OdType As String, ByVal CAID As String)
+    Public Async Sub CallSaveDraft(ByVal val As String, ByVal OdType As String, ByVal CAID As String)
         dt_Src.Rows.Clear()
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -2714,7 +2743,7 @@ Public Class UCSale
         jsonObject("OdType") = OdType
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Sale/CallSaveDraft_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Sale/CallSaveDraft_2", jsonToSend)
         If api.Success Then
             dt = api.Table
         Else
@@ -2755,7 +2784,7 @@ Public Class UCSale
         End If
     End Sub
 
-    Public Sub CallCancelSale(ByVal val As String)
+    Public Async Sub CallCancelSale(ByVal val As String)
         Try
             dt_Src.Rows.Clear()
             Dim jsonObject As New JObject()
@@ -2763,7 +2792,7 @@ Public Class UCSale
             jsonObject("VNo") = val
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/FindOneVrNo_ForSaleCancel", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/FindOneVrNo_ForSaleCancel", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -2893,7 +2922,7 @@ Public Class UCSale
             Return (ex.Message)
         End Try
     End Function
-    Public Function GetVrNo(ByVal i_Std As Integer)
+    Public Async Function GetVrNo(ByVal i_Std As Integer) As Task(Of String)
         Dim CaNo As String = ""
         If LoginStore.Count > 1 Then
             CaNo = LoginStore.Substring(0, 1)
@@ -2919,7 +2948,7 @@ Public Class UCSale
                 jsonObject("RegKey") = RegKey
                 jsonObject("LoginStore") = LoginStore
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = PostJsonToApi_DT("Sale/GetVrNo_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetVrNo_2", jsonToSend)
                 If api.Success Then
                     g1 = ChangeNumber(api.val_1)
                     g2 = api.val_2
@@ -2937,7 +2966,7 @@ Public Class UCSale
         Return Pre_ & LoginDate.ToString("yyyy-MM-dd") & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
     End Function
 
-    Public Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
+    Public Async Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
                         ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String, ByVal _NetCrdSaleAmt As Double)
         Try
@@ -2972,7 +3001,7 @@ Public Class UCSale
             Prt_Vr_DGV.Rows.Clear()
             Dim SaleType As Integer = 1
             If Intr_Condi = False Then SaleType = 2
-            P_Vr(3) = GetVrNo(SaleType)
+            P_Vr(3) = Await GetVrNo(SaleType)
 
             Dim T_Per As Double = 0
             Dim Di As Double = ChangeNumber(P_Dta(1))
@@ -3121,8 +3150,8 @@ Public Class UCSale
                     Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), True) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
                 End If
                 Me.Cursor = Cursors.Arrow
-                FrmSaleComplete.ShowToast("Saved Successfully", "Save")
-                'MsgBox("Sale Complete!")
+                'FrmSaleComplete.ShowToast("Saved Successfully", "Save")
+                MsgBox("Sale Complete!")
                 SDgv.Rows.Clear()
                 dt_Src.Rows.Clear()
                 dt_TSUPrice.Rows.Clear()
@@ -3338,7 +3367,7 @@ AA:         Dim qy As String = " AID > '0'"
                 End Try
                 Panel3.Visible = False
             Case Keys.Up
-                If Panel3.Visible = True And DataGridView2.RowCount > 1 And DataGridView2.CurrentRow.Index = 0 Then
+                If Panel3.Visible = True And DataGridView2.RowCount > 0 And DataGridView2.CurrentRow.Index = 0 Then
                     txtBarCode.Focus()
                 End If
         End Select
@@ -3420,9 +3449,10 @@ AA:         Dim qy As String = " AID > '0'"
             tx_Price.ReadOnly = True
         End If
     End Sub
-    Private Sub btnFresh_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs)
-        'GetStockUpdateApi()
-    End Sub
+
+    'Private Sub txtStName_TextChanged(sender As Object, e As EventArgs) Handles txtStName.TextChanged
+
+    'End Sub
     Private Sub cboSlaeType_TabIndexChanged(sender As Object, e As EventArgs) 'Handles cboSlaeType.TabIndexChanged
         'If UCSaleOut.isFocSale Then
         If UCSaleOut.chk_SaleFoc.Checked Then
@@ -4199,7 +4229,7 @@ AA:         Dim qy As String = " AID > '0'"
     Private Sub UCSale_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
         Select Case e.KeyData
             Case Keys.Down
-                If Panel3.Visible = True And DataGridView2.RowCount > 1 Then
+                If Panel3.Visible = True And DataGridView2.RowCount > 0 Then
                     DataGridView2.Focus()
                     DataGridView2.Rows(0).Selected = True
                 End If
@@ -4250,24 +4280,4 @@ AA:         Dim qy As String = " AID > '0'"
 
     End Sub
 
-    'Private Sub lbl2Unit_TextChanged(sender As Object, e As EventArgs) 'Handles lbl2Unit.TextChanged
-
-    'End Sub
-    'Private Sub txtPrice_ReadOnlyChanged(sender As Object, e As EventArgs) 'Handles txtPrice.ReadOnlyChanged
-    '    Dim txt As TextBox = CType(sender, TextBox)
-    '    If txt.ReadOnly Then
-    '        txt.BackColor = Color.FromArgb(238, 238, 238)
-    '        txt.BorderStyle = BorderStyle.None
-    '    Else
-    '        txt.BackColor = Color.White
-    '        txt.BorderStyle = BorderStyle.FixedSingle
-    '    End If
-    '    'If tx_Price.ReadOnly Then
-    '    '    txtPrice.BackColor = Color.FromArgb(238, 238, 238)
-    '    '    txtPrice.BorderStyle = BorderStyle.None
-    '    'Else
-    '    '    txtPrice.BackColor = Color.White
-    '    '    txtPrice.BorderStyle = BorderStyle.FixedSingle
-    '    'End If
-    'End Sub
 End Class

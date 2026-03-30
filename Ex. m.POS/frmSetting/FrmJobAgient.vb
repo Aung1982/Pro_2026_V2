@@ -29,16 +29,11 @@ Public Class FrmJobAgient
     '    End If
     'End Sub
 
-    Private Sub LoadLogs()
+    Private Async Sub LoadLogs()
         Try
-            ' //GetLogsJob
             Dim dt As New DataTable()
-            dt = Api_DtTable("http://" & ApiUrl & "/api/OffReg/GetLogsJob/" & cmbJobType.Text)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/OffReg/GetLogsJob/" & cmbJobType.Text)
             DgvLog.DataSource = dt
-            'If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-
-            'End If
-            ' Row color by status
             For Each row As DataGridViewRow In DgvLog.Rows
                 Dim status As String = row.Cells("Status").Value.ToString()
                 If status = "Error" Then

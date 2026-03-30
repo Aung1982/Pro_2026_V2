@@ -46,6 +46,10 @@ Public Class FrmPayYanShiExpense
         Try
             Dim aid As String = DgvRow.CurrentRow.Cells(4).Value.ToString
             If aid <> "" Then
+                Dim d2 As Integer = MessageBox.Show("ဖျက်မည် " & DgvRow.CurrentRow.Cells(0).Value.ToString & " ?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 <> 6 Then
+                    Exit Sub
+                End If
                 Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
                 Dim jsonObjectnew As New JObject()
                 jsonObjectnew("aid") = aid
@@ -96,14 +100,17 @@ Public Class FrmPayYanShiExpense
 
         End Try
     End Sub
-    Private Sub loadNoCashBook()
+    Private Async Sub loadNoCashBook()
         Try
+            DgvRow.Rows.Clear()
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("type") = GetDoType()
+            Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
+            jsonObject("LoginDate") = LDate
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadNoCashBook", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadNoCashBook", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -111,27 +118,38 @@ Public Class FrmPayYanShiExpense
                 Exit Sub
             End If
 
-            With DgvRow
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 5
-                    .Columns(0).DataPropertyName = "Name_"
-                    .Columns(1).DataPropertyName = "IDate"
-                    .Columns(2).DataPropertyName = "Amt"
-                    .Columns(3).DataPropertyName = "Remark"
-                    .Columns(4).DataPropertyName = "AID"
-                    Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(Amt)", "")
-                    R("Name_") = "Total"
-                    R("Amt") = r1
-                    dt.Rows.Add(R)
-                    .DataSource = dt
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
+            'With DgvRow
+            '    .DataSource = Nothing
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    DgvRow.Rows.Add()
+                    With dt.Rows(j)
+                        DgvRow.Rows(j).Cells(0).Value = .Item("Name_").ToString
+                        DgvRow.Rows(j).Cells(1).Value = .Item("IDate").ToString
+                        DgvRow.Rows(j).Cells(2).Value = .Item("Amt")
+                        DgvRow.Rows(j).Cells(3).Value = .Item("Remark").ToString
+                        DgvRow.Rows(j).Cells(4).Value = .Item("AID")
+                    End With
+                Next
+
+                '.AutoGenerateColumns = False
+                '.ColumnCount = 7
+                '.Columns(0).DataPropertyName = "Name_"
+                '.Columns(1).DataPropertyName = "IDate"
+                '.Columns(2).DataPropertyName = "Amt"
+                '.Columns(3).DataPropertyName = "Remark"
+                '.Columns(4).DataPropertyName = "AID"
+                'Dim R As DataRow = dt.NewRow
+                'Dim r1 As Double = dt.Compute("SUM(Amt)", "")
+                'R("Name_") = "Total"
+                'R("Amt") = r1
+                'dt.Rows.Add(R)
+                '.DataSource = dt
+                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+                DgvRow.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                DgvRow.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            End If
+            'End With
 
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
@@ -216,6 +234,34 @@ Public Class FrmPayYanShiExpense
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
+    End Sub
+
+    Private Sub DgvRow_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvRow.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        If DgvRow.Columns(e.ColumnIndex).Name = "Column4" Then
+            e.Value = My.Resources.Resources.book_in_dgv
+            e.FormattingApplied = True
+
+        ElseIf DgvRow.Columns(e.ColumnIndex).Name = "Column5" Then
+            e.Value = My.Resources.Resources.del_in_dgv
+            e.FormattingApplied = True
+        End If
+    End Sub
+    Private Sub DgvRow_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRow.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If DgvRow.Columns(e.ColumnIndex).Name = "Column4" Then
+            Try
+                Edit()
+            Catch ex As Exception
+
+            End Try
+        ElseIf DgvRow.Columns(e.ColumnIndex).Name = "Column5" Then
+            Try
+                Dele()
+            Catch ex As Exception
+
+            End Try
+        End If
     End Sub
 End Class
 

@@ -214,7 +214,7 @@ Public Class FrmSupplierInList
         End With
     End Sub
 
-    Private Sub Edit_Profile()
+    Private Async Sub Edit_Profile()
         If Intr_Condi = False Then
             MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
             Exit Sub
@@ -227,7 +227,7 @@ Public Class FrmSupplierInList
                 jsonObject("AID") = DGV_AllList.CurrentRow.Cells(3).Value.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Purchase/Edit_Profile_Supplier_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/Edit_Profile_Supplier_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else

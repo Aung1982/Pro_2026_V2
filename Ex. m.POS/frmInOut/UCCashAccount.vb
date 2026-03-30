@@ -82,7 +82,7 @@ Public Class UCCashAccount
             Dgv_CA.Columns(5).DefaultCellStyle.Format = "N0"
             Dgv_CA.Columns(6).DefaultCellStyle.Format = "N0"
         End If
-        btnCA.BackColor = Color.FromArgb(255, 102, 0)
+        btnCA.BackColor = Color.FromArgb(125, 125, 125)
         btnCA.ForeColor = Color.White
 
         BtnRcd.BackColor = Color.White
@@ -125,7 +125,6 @@ Public Class UCCashAccount
         If isProcessed Then
             Try
                 isProcessed = False
-
                 Me.Cursor = Cursors.WaitCursor
                 Get_CA_Account()
                 Get_CashAccount()
@@ -140,9 +139,9 @@ Public Class UCCashAccount
         FrmCashAccountName.cboStore.Enabled = True
         FrmCashAccountName.ShowDialog()
     End Sub
-    Public Sub LoadCashAcName()
+    Public Async Sub LoadCashAcName()
         Dim dt As New DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashAcName/" & DbName & "/" & RegKey)
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashAcName/" & DbName & "/" & RegKey)
         With DGVCAName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -242,14 +241,16 @@ Public Class UCCashAccount
         End With
 
     End Sub
-    Public Sub LoadCashBank(ByVal ac As String)
+    Public Async Sub LoadCashBank(ByVal ac As String)
         Dim dt As New DataTable
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("ac") = ac
         'jsonObject("LoginStore") = LoginStore
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadCashBank_ByMainAccount", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/LoadCashBank_ByMainAccount", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
         Else
@@ -355,14 +356,14 @@ Public Class UCCashAccount
         'End If
     End Sub
 
-    Private Sub cboCashAccount_TextChanged(sender As Object, e As EventArgs) Handles cboCashAccount.TextChanged
+    Private Async Sub cboCashAccount_TextChanged(sender As Object, e As EventArgs) Handles cboCashAccount.TextChanged
         If cboCashAccount.Text <> "" Then
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginCashAccount") = LoginCashAccount
             jsonObject("LoginStore") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
             If api.Success Then
                 CashAccount_Table = api.Table
             Else
@@ -373,7 +374,7 @@ Public Class UCCashAccount
             cboCashBank.DisplayMember = "Account"
         End If
     End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
+    Private Async Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
 
         If cboCashAccount.Text = "" Then
             MsgBox("Cash Account ရွေးပါ။")
@@ -383,7 +384,6 @@ Public Class UCCashAccount
             MsgBox("Cash / Bank ရွေးပါ။")
             Exit Sub
         End If
-        Me.Cursor = Cursors.WaitCursor
         Dim stDate As String = "All" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
         Dim edDate As String = "All" 'Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
         Select Case cboDate.Text
@@ -422,8 +422,8 @@ Public Class UCCashAccount
                 Dim sth As Date = New Date(2010, Today.Month, 1)
                 stDate = sth.ToString("yyyy-MM-dd")
 
-                Dim mth As Date = New Date(Today.Year, Today.Month, 1)
-                edDate = mth.ToString("yyyy-MM-dd")
+                'Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                edDate = Today.Date.ToString("yyyy-MM-dd")
         End Select
         Dim isC As Integer = 0
         If cboCashBank.Text = "CASH" Then
@@ -448,7 +448,9 @@ Public Class UCCashAccount
             jsonObject("isCash") = isC
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/sp_ReportCashAccountHistory_dt_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/sp_ReportCashAccountHistory_dt_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -496,10 +498,9 @@ Public Class UCCashAccount
                 End If
             End With
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
         If cboDate.Text = "Custom" Then
@@ -514,7 +515,7 @@ Public Class UCCashAccount
     End Sub
 
     Private Sub btnCA_Click(sender As Object, e As EventArgs) Handles btnCA.Click
-        btnCA.BackColor = Color.FromArgb(255, 102, 0)
+        btnCA.BackColor = Color.FromArgb(125, 125, 125)
         btnCA.ForeColor = Color.White
 
         BtnRcd.BackColor = Color.White
@@ -536,7 +537,7 @@ Public Class UCCashAccount
         btnCA.BackColor = Color.White
         btnCA.ForeColor = Color.FromArgb(91, 91, 91)
 
-        BtnRcd.BackColor = Color.FromArgb(255, 102, 0)
+        BtnRcd.BackColor = Color.FromArgb(125, 125, 125)
         BtnRcd.ForeColor = Color.White
 
         pnlCashAccount.Visible = False
@@ -566,7 +567,6 @@ Public Class UCCashAccount
                     .ShowDialog()
                 End With
             End If
-
         Catch ex As Exception
 
         End Try
@@ -575,14 +575,16 @@ Public Class UCCashAccount
     Private Sub DGV_CBName_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_CBName.CellDoubleClick
         Edit_Acc()
     End Sub
-    Private Sub Find_BankAmount()
+    Private Async Sub Find_BankAmount()
         Try
             DgvDetails.Rows.Clear()
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/CashBankOpeningList", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/CashBankOpeningList", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -628,6 +630,7 @@ Public Class UCCashAccount
                 DgvDetails.Rows.Clear()
             End If
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error : " & ex.Message)
         End Try
     End Sub

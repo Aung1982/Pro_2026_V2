@@ -79,7 +79,7 @@ Public Class FrmKyoTinPayPrePaidExpns
     End Sub
 
 
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -89,7 +89,7 @@ Public Class FrmKyoTinPayPrePaidExpns
             jsonObject("type") = "PrePaidExpense"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_PrePaidExpense", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_PrePaidExpense", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

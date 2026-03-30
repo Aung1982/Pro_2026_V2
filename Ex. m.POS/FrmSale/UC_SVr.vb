@@ -26,14 +26,14 @@ Public Class UC_SVr
         U = Me
     End Sub
 
-    Public Sub ReportSellByDate(ByVal v1 As String)
+    Public Async Sub ReportSellByDate(ByVal v1 As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = v1
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/ReportSellByDate_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/ReportSellByDate_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -269,7 +269,7 @@ Public Class UC_SVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-    Public Function SalePriceChange(ByVal v1 As String) As String
+    Public Async Function SalePriceChange(ByVal v1 As String) As Task(Of String)
         Try
 
             Dim CAID_ As Integer = 0
@@ -278,7 +278,7 @@ Public Class UC_SVr
             jsonObject("Vno") = v1
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/SalePriceChange_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/SalePriceChange_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -579,7 +579,7 @@ Public Class UC_SVr
         FindVrNo()
     End Sub
 
-    Private Sub FindVrNo()
+    Private Async Sub FindVrNo()
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
         If Store = "" Then
@@ -600,7 +600,9 @@ Public Class UC_SVr
         jsonObject("SerType") = cboSearchType.Text
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Sale/FindVrNo_2", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Sale/FindVrNo_2", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
         Else
@@ -647,7 +649,7 @@ Public Class UC_SVr
         lblAmount.Text = "0"
     End Sub
 
-    Public Function GetRefund() As Boolean
+    Public Async Function GetRefund() As Task(Of Boolean)
         Dim v1 As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
 
         Try
@@ -661,7 +663,9 @@ Public Class UC_SVr
             Dim jsonToSend As String = jsonObject.ToString()
             'Dim dt As DataTable
             dt_Refund.Rows.Clear()
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/GetRefund_3", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetRefund_3", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt_Refund = api.Table
             Else
@@ -674,6 +678,7 @@ Public Class UC_SVr
             UpdateDgv()
             Return True
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
             Return False
         End Try
@@ -943,7 +948,7 @@ Public Class UC_SVr
     '        MsgBox(ex.Message)
     '    End Try
     'End Sub
-    Public Sub Edit_Purchaseing(ByVal DelStd As Boolean, ByVal rmk As String)
+    Public Async Sub Edit_Purchaseing(ByVal DelStd As Boolean, ByVal rmk As String)
         Try
             If SelectedVouNo = "" Then
                 MsgBox("Select vou no.!")
@@ -982,7 +987,7 @@ Public Class UC_SVr
                     jsonObject("VrNo") = SelectedVouNo
                     jsonObject("b_SAID") = CID_.ToString()
                     Dim jsonToSend As String = jsonObject.ToString()
-                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseRefund3val_2", jsonToSend)
+                    Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/PurchaseRefund3val_2", jsonToSend)
                     If api.Success Then
                         InAmt = ChangeNumber(api.val_1)
                         InAmt_b = ChangeNumber(api.val_2)
@@ -1096,8 +1101,8 @@ Public Class UC_SVr
                         DgvRefundedItem.Rows.Clear()
                         empty()
                     End If
-                    FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
-                    'MsgBox(responseDictnew("message").ToString())
+                    'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                    MsgBox(responseDictnew("message").ToString())
                 End If
             Else
                 MsgBox("Offline mode ဖြင့် သုံးမရပါ")
@@ -1106,7 +1111,7 @@ Public Class UC_SVr
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Sub GetDeliPick(ByVal v1 As String) 'As Boolean
+    Public Async Sub GetDeliPick(ByVal v1 As String) 'As Boolean
         Try
             Dim r2 As Double = 0
             Dim jsonObject As New JObject()
@@ -1114,7 +1119,9 @@ Public Class UC_SVr
             jsonObject("VrNo") = v1
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/GetDeliPick_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetDeliPick_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1196,8 +1203,8 @@ Public Class UC_SVr
             End With
 
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
-
         End Try
     End Sub
     'Private Sub DoDeliPick()
@@ -1258,7 +1265,7 @@ Public Class UC_SVr
     '        MsgBox(ex.Message)
     '    End Try
     'End Sub
-    Private Sub DeliPick()
+    Private Async Sub DeliPick()
         MenuStrip1.Hide()
         If P_s_pikDeli = 0 Then
             MsgBox("Not Allowed!")
@@ -1273,7 +1280,7 @@ Public Class UC_SVr
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = Vno
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/SRtn_RtnQty_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/SRtn_RtnQty_2", jsonToSend)
             If api.Success Then
                 RtnQty = ChangeNumber(api.val_1)
             Else
@@ -1317,7 +1324,7 @@ Public Class UC_SVr
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub RemoveDeli()
+    Private Async Sub RemoveDeli()
         MenuStrip1.Hide()
         If P_s_RemDeli = 0 Then
             MsgBox("Not Allowed!")
@@ -1332,7 +1339,8 @@ Public Class UC_SVr
             jsonObject("RegKey") = RegKey
             jsonObject("VrNo") = Vno
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/SRtn_RtnQty_2", jsonToSend)
+
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/SRtn_RtnQty_2", jsonToSend)
             If api.Success Then
                 RtnQty = ChangeNumber(api.val_1)
             Else

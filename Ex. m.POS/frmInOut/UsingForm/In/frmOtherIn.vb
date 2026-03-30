@@ -109,7 +109,7 @@ Public Class frmOtherIn
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -119,7 +119,9 @@ Public Class frmOtherIn
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forOtherIn", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_forOtherIn", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else

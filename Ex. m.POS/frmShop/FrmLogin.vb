@@ -121,7 +121,7 @@ Public Class FrmLogin
                 Dim dt As DataTable
                 'Dim api As ApiResult = PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
                 Me.Cursor = Cursors.WaitCursor
-                Dim api As ApiResult = Await PostJsonToApi_DT_Async("Splesh/getLogin_79_22", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -392,9 +392,5 @@ Public Class FrmLogin
 
     Private Sub PictureBox6_Click(sender As Object, e As EventArgs) Handles PictureBox6.Click
         Me.Close()
-    End Sub
-
-    Private Sub Button3_Click(sender As Object, e As EventArgs)
-        FrmSaleComplete.ShowToast("Saved Successfully", "Save")
     End Sub
 End Class

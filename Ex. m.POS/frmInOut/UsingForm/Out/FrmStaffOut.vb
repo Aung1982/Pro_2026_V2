@@ -25,7 +25,6 @@ Public Class FrmStaffOut
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
         OAID = 0
         OName = ""
         txtOName.Text = ""
@@ -112,7 +111,7 @@ Public Class FrmStaffOut
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -122,7 +121,9 @@ Public Class FrmStaffOut
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else

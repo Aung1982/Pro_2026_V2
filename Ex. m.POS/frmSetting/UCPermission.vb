@@ -125,26 +125,42 @@ Public Class UCPermission
             Return "0"
         End If
     End Function
-    Public Sub loadUper()
+    Public Async Sub loadUper()
         Try
+            Dgv_Acc.Rows.Clear()
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/load_Permission/" & DbName & "/" & RegKey)
-            With Dgv_Acc
-                .DataSource = Nothing
-                If dt.Rows().Count > 0 Then
-                    .AutoGenerateColumns = False
-                    .ColumnCount = 6
-                    .Columns(0).DataPropertyName = "Row"
-                    .Columns(1).DataPropertyName = "UserName"
-                    .Columns(2).DataPropertyName = "Pwd"
-                    .Columns(3).DataPropertyName = "PrttStore"
-                    .Columns(5).DataPropertyName = "AID"
-                    .DataSource = dt
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
+            Me.Cursor = Cursors.WaitCursor
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/load_Permission/" & DbName & "/" & RegKey)
+            Me.Cursor = Cursors.Arrow
+            Dim k As Integer = 0
+            If dt.Rows().Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    If isOwnerAccount(dt.Rows(j).Item("UserName").ToString) = False Then
+                        Dgv_Acc.Rows.Add()
+                        With dt.Rows(j)
+                            Dgv_Acc.Rows(k).Cells(0).Value = .Item("Row").ToString
+                            Dgv_Acc.Rows(k).Cells(1).Value = .Item("UserName").ToString
+                            Dgv_Acc.Rows(k).Cells(2).Value = .Item("Pwd").ToString
+                            Dgv_Acc.Rows(k).Cells(3).Value = .Item("PrttStore").ToString
+                            Dgv_Acc.Rows(k).Cells(5).Value = .Item("AID").ToString
+                        End With
+                        k += 1
+                    End If
+                Next
+                '.AutoGenerateColumns = False
+                '.ColumnCount = 6
+                '.Columns(0).DataPropertyName = "Row"
+                '.Columns(1).DataPropertyName = "UserName"
+                '.Columns(2).DataPropertyName = "Pwd"
+                '.Columns(3).DataPropertyName = "PrttStore"
+                '.Columns(5).DataPropertyName = "AID"
+                '.DataSource = dt
+                Dgv_Acc.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                Dgv_Acc.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            End If
+            'End With
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
@@ -274,7 +290,7 @@ Public Class UCPermission
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub EdPerm()
+    Private Async Sub EdPerm()
         Try
             If isOwnerAccount(DgvDetails.CurrentRow.Cells(1).Value.ToString) Then
                 MsgBox("Owner account ကို ပြင်မရပါ။")
@@ -285,13 +301,12 @@ Public Class UCPermission
             Dim a_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
             If a_ > 0 Then
                 Dim dt As DataTable
-                dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Permission/" & DbName & "/" & RegKey & "/" & a_)
+                Me.Cursor = Cursors.WaitCursor
+                dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Permission/" & DbName & "/" & RegKey & "/" & a_)
+                Me.Cursor = Cursors.Arrow
                 If dt.Rows().Count > 0 Then
-                    'UserName,PWD,rKey
                     uName = dt.Rows(0).Item("UserName")
-                    'txtPwd.Text = dt.Rows(0).Item("PWD")
                     aid = a_
-                    '"s_Sale,s_EdPrice,s_Tran,s_Used,s_Dmg,s_RePrint,s_Refund,s_EdCB,s_EdStaff,s_pikDeli,s_RemDeli,"
                     ChkSale_Sale.Checked = dt.Rows(0).Item("s_Sale")
                     ChkSale_EditSale.Checked = dt.Rows(0).Item("s_EdPrice")
                     ChkSale_Trans.Checked = dt.Rows(0).Item("s_Tran")
@@ -347,6 +362,7 @@ Public Class UCPermission
                 MsgBox("Invalid!")
             End If
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
     End Sub

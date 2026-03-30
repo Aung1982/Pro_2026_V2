@@ -42,9 +42,9 @@ Public Class FrmSaYanForFixed
         End With
     End Sub
 
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSayanForFixed_loadToday/" & DbName & "/" & RegKey & "/" & FrmFixedAssets.OAID)
+            Dim dt As DataTable = Await Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSayanForFixed_loadToday/" & DbName & "/" & RegKey & "/" & FrmFixedAssets.OAID)
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

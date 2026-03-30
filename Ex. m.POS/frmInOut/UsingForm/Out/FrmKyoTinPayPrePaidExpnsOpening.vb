@@ -67,7 +67,7 @@ Public Class FrmKyoTinPayPrePaidExpnsOpening
         End Try
     End Sub
 
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -76,7 +76,7 @@ Public Class FrmKyoTinPayPrePaidExpnsOpening
             jsonObject("VNo") = "စာရင်းဖွင့် ကြိုတင်ပေးအသုံးစာရိတ်"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_PrepaidOpening", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_PrepaidOpening", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

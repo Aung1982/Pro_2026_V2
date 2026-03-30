@@ -350,13 +350,18 @@ Public Class UC_PVr
                         'For Expired Date
                         If is_ExpiredUsed Then
                             Dim expDate As String = rows(0).Item("ExpDate").ToString 'Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
+                            Try
+                                expDate = Convert.ToDateTime(rows(0).Item("ExpDate")).ToString("yyyy-MM-dd")
+                            Catch ex As Exception
+
+                            End Try
                             Dim isD As Boolean = isDateExp(expDate)
                             Dim pQty As Double = rows(0).Item("OrgQty") 'ChangeNumber(Dgv_Refund.CurrentRow.Cells(16).Value.ToString) 'Purchase Qty '"OrgQty"
                             'If pQty > 0 Then
                             If isD And pQty > 0 Then
                                 rtnType = "Expired Date ပြင်ခြင်း"
                                 .txt_StockQty = rows(0).Item("StockQty") 'Dgv_Refund.CurrentRow.Cells(20).Value '"StockQty"
-                                .txtOrgExpDate.Text = rows(0).Item("ExpDate").ToString 'Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
+                                .txtOrgExpDate.Text = expDate 'rows(0).Item("ExpDate").ToString 'Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
                                 .txt_Price = rows(0).Item("bPrice") 'Dgv_Refund.CurrentRow.Cells(4).Value ' "bPrice"
                                 .AID_ = rows(0).Item("AID") 'Dgv_Refund.CurrentRow.Cells(12).Value ' "AID"
                                 .txt_Barcode = rows(0).Item("Barcode").ToString 'Dgv_Refund.CurrentRow.Cells(8).Value ' "Barcode"
@@ -506,7 +511,7 @@ Public Class UC_PVr
         End Try
 
     End Sub
-    Public Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String, ByVal pQty As String)
+    Public Async Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String, ByVal pQty As String)
         Try
             Dim imei_ As String = ""
             Dim jsonObject As New JObject()
@@ -516,7 +521,7 @@ Public Class UC_PVr
             jsonObject("S_") = S_
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Purchase/ImeiClick_Return_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/ImeiClick_Return_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -619,7 +624,7 @@ Public Class UC_PVr
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FindVrNo()
     End Sub
-    Private Sub FindVrNo()
+    Private Async Sub FindVrNo()
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
         'Dim dt As DataTable
@@ -639,7 +644,9 @@ Public Class UC_PVr
         jsonObject("Std_Currency") = Std_CurrencyParam
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Purchase/FindVrNo_2", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/FindVrNo_2", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
         Else
@@ -783,7 +790,7 @@ Public Class UC_PVr
     'Return False
     'End If
     'End With
-    Public Function GetRefund(ByVal v1 As String) As Boolean
+    Public Async Function GetRefund(ByVal v1 As String) As Task(Of Boolean)
         Try
             Dgv_Refund.Columns(7).Visible = False
             Dgv_Refund.Columns(8).Visible = False
@@ -796,7 +803,9 @@ Public Class UC_PVr
             jsonObject("is_ImeiUsed") = is_ImeiUsed
             jsonObject("is_PurchaseFocUsed") = is_PurchaseFocUsed
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("Purchase/GetRefund_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/GetRefund_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt_Refund = api.Table
             Else
@@ -824,6 +833,7 @@ Public Class UC_PVr
             'StockName,UName,bPrice,CSign,VNo,Barcode,Store,SID,SName,isCreditPurchase
             'isCurrencyPurchase,Edit,OrgQty,OrgPrice,ExpDate,IDate,StockQty,IMEI,isConsig,del_IMEI,isFOC
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
             Return False
         End Try
@@ -1011,7 +1021,7 @@ Public Class UC_PVr
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Sub Edit_MMK_Purchaseing(ByVal rmk As String) ', ByVal DelStd_ As Boolean)
+    Public Async Sub Edit_MMK_Purchaseing(ByVal rmk As String) ', ByVal DelStd_ As Boolean)
         Try
             Dim dt_Exp As New DataTable()
             dt_Exp.Columns.Add("Barcode", GetType(String))
@@ -1078,7 +1088,7 @@ Public Class UC_PVr
                                 jsonObject("VrNo") = VrNo
                                 jsonObject("cell23") = .Item("del_IMEI").ToString ' .Cells(23).Value.ToString '"del_IMEI"
                                 Dim jsonToSend As String = jsonObject.ToString()
-                                Dim api As ApiResult = PostJsonToApi_DT("Purchase/sp_Purchase_Return_IMEI_PreCheck_2", jsonToSend)
+                                Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/sp_Purchase_Return_IMEI_PreCheck_2", jsonToSend)
                                 If api.Success Then
                                     g = api.val_1
                                 Else
@@ -1110,7 +1120,7 @@ Public Class UC_PVr
                 jsonObject("VrNo") = VrNo
                 jsonObject("b_SAID") = b_SAID.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseMMkEditing3val_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/PurchaseMMkEditing3val_2", jsonToSend)
                 If api.Success Then
                     OutAmt = ChangeNumber(api.val_1)
                     OutAmt_b = ChangeNumber(api.val_2)
@@ -1204,14 +1214,14 @@ Public Class UC_PVr
                     btnOk.Visible = False
                     btnDeleteVou.Visible = False
                 End If
-                FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
-                'MsgBox(responseDictnew("message").ToString())
+                'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Sub Edit_Currency_Purchaseing(ByVal rmk As String)
+    Public Async Sub Edit_Currency_Purchaseing(ByVal rmk As String)
         Try
             Dim dt_Exp As New DataTable()
             dt_Exp.Columns.Add("Barcode", GetType(String))
@@ -1269,7 +1279,7 @@ Public Class UC_PVr
                                 jsonObject("VrNo") = VrNo
                                 jsonObject("cell23") = .Item("del_IMEI").ToString '  .Cells(23).Value.ToString ' "del_IMEI"
                                 Dim jsonToSend As String = jsonObject.ToString()
-                                Dim api As ApiResult = PostJsonToApi_DT("Purchase/sp_Purchase_Return_IMEI_PreCheck_2", jsonToSend)
+                                Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/sp_Purchase_Return_IMEI_PreCheck_2", jsonToSend)
                                 If api.Success Then
                                     g = api.val_1
                                 Else
@@ -1345,8 +1355,8 @@ Public Class UC_PVr
                     btnOk.Visible = False
                     btnDeleteVou.Visible = False
                 End If
-                FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
-                'MsgBox(responseDictnew("message").ToString())
+                'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                MsgBox(responseDictnew("message").ToString())
             End If
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -1553,7 +1563,6 @@ Public Class UC_PVr
         'MenuStrip1.Top = (Me.ClientSize.Height - MenuStrip1.Height) \ 2
         'MenuStrip1.Show()
     End Sub
-
 
 End Class
 

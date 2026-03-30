@@ -187,7 +187,7 @@ Public Class UCItemHistory
         StockHistoryForFind()
     End Sub
 
-    Public Sub StockHistoryForFind()
+    Public Async Sub StockHistoryForFind()
         Me.Cursor = Cursors.WaitCursor
         Try
             DgvHis2.Rows.Clear()
@@ -201,7 +201,9 @@ Public Class UCItemHistory
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/SearchStk_For_History", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/SearchStk_For_History", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -227,12 +229,11 @@ Public Class UCItemHistory
                 End With
             End If
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub StockHistory(ByVal bcode As String, ByVal store As String)
+    Public Async Sub StockHistory(ByVal bcode As String, ByVal store As String)
 
         Try
             Dgv_history.Rows.Clear()
@@ -245,7 +246,8 @@ Public Class UCItemHistory
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/StockHistory_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/StockHistory_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -286,7 +288,7 @@ Public Class UCItemHistory
                         jsonObj("Store") = store
                         jsonObj("Barcode") = bcode
                         Dim jsonSend As String = jsonObj.ToString()
-                        Dim ai As ApiResult = PostJsonToApi_DT("Stock/StockHistoryGetQty_2", jsonSend)
+                        Dim ai As ApiResult = Await PostJsonToApi_DT("Stock/StockHistoryGetQty_2", jsonSend)
                         If ai.Success Then
                             rQty = ChangeNumber(ai.val_1)
                         Else
@@ -307,10 +309,9 @@ Public Class UCItemHistory
                 End With
             End If
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub DgvHis2_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvHis2.CellDoubleClick
@@ -325,7 +326,4 @@ Public Class UCItemHistory
 
         End Try
     End Sub
-
-
-
 End Class

@@ -36,7 +36,7 @@ Public Class UCCashBook
 
         pnlCashBook.Dock = DockStyle.Fill
     End Sub
-    Public Sub LoadIni()
+    Public Async Sub LoadIni()
         If is_Opening Then
             'PnlOpening.Visible = True
             Label4.Visible = True
@@ -184,7 +184,7 @@ Public Class UCCashBook
         jsonObject("LoginCashAccount") = LoginCashAccount
         jsonObject("LoginStore") = LoginStore
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
         If api.Success Then
             CashAccount_Table = api.Table
         Else
@@ -217,13 +217,13 @@ Public Class UCCashBook
         End With
     End Sub
 
-    Private Sub DataSetFrom_2(ByVal st As String)
+    Private Async Sub DataSetFrom_2(ByVal st As String)
         If st = "" Then
             lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ အားလုံး"
         Else
             lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ " & st
         End If
-        Me.Cursor = Cursors.WaitCursor
+
         dt_right.Rows.Clear()
         dt_left.Rows.Clear()
         DgvCB.Rows.Clear()
@@ -234,7 +234,9 @@ Public Class UCCashBook
         jsonObject("IDate") = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt_d As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt_d = api.Table
         Else
@@ -250,7 +252,6 @@ Public Class UCCashBook
         'Catch ex As Exception
 
         'End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub DGV_Insert(ByVal dt As DataTable)
         Dim InAmt As Double = 0
@@ -347,13 +348,10 @@ Public Class UCCashBook
         End If
     End Sub
 
-    Private Sub Prv_rcd_Search()
+    Private Async Sub Prv_rcd_Search()
         DgvCB.Rows.Clear()
         dt_right.Rows.Clear()
         dt_left.Rows.Clear()
-        'DgvRow.DataSource = Nothing
-        Me.Cursor = Cursors.WaitCursor
-        '	EXEC sp_InsertDailyCashBook @Store = @Store,@rKey = @RegKey, @LgDate = @LoginDate,@isNow=0;
         Dim stMonth As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim st As String = "Nothing"
         If cboStore.Text <> "" Then st = cboStore.Text
@@ -363,7 +361,9 @@ Public Class UCCashBook
         jsonObject("stMonth") = stMonth
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt_d As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/Prv_rcd_Search_2", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Prv_rcd_Search_2", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt_d = api.Table
         Else
@@ -371,10 +371,10 @@ Public Class UCCashBook
             Exit Sub
         End If
         'New End
-        DGV_Insert(dt_d)
+        BuildCashBookGrid(dt_d)
+        'DGV_Insert(dt_d)
         Rpt_Print_Label = "Cash Book (" & stMonth & ")"
         Rpt_Print_Dgv = DgvCB
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnIn.Click
         'FrmIn.ShowDialog()
@@ -617,11 +617,13 @@ Public Class UCCashBook
     Private Sub ToolStripMenuItem11_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem11.Click
         FrmPayYanShiExpense.Text = "ပေးရန်ရှိအသုံးစားရိတ်"
         FrmPayYanShiExpense.ShowDialog()
+        MstLedger.Hide()
     End Sub
 
     Private Sub ToolStripMenuItem31_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem31.Click
         FrmPayYanShiExpense.Text = "ရရန်ရှိဝင်ငွေ"
         FrmPayYanShiExpense.ShowDialog()
+        MstLedger.Hide()
     End Sub
 
 
@@ -641,14 +643,17 @@ Public Class UCCashBook
 
     Private Sub ToolStripMenuItem35_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem35.Click
         FrmPrePaidIncomeOpening.ShowDialog()
+        MstOpening.Hide()
     End Sub
 
     Private Sub ToolStripMenuItem36_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem36.Click
         FrmKyoTinPayPrePaidExpnsOpening.ShowDialog()
+        MstOpening.Hide()
     End Sub
 
     Private Sub ToolStripMenuItem37_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem37.Click
         FrmFixedOpening.ShowDialog()
+        MstOpening.Hide()
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnOpening.Click
@@ -689,11 +694,12 @@ Public Class UCCashBook
                 End If
             End If
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             'MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
+
     End Sub
-    Private Sub DetailClick(ByVal cName As String)
+    Private Async Sub DetailClick(ByVal cName As String)
 
         Dim st_d As String = ""
         Dim st As String = cboStore.Text
@@ -703,7 +709,8 @@ Public Class UCCashBook
         jsonObject("cName") = cName
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_DetailClick_2", jsonToSend)
+
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/getCashBook_DetailClick_2", jsonToSend)
         If api.Success Then
             dt = api.Table
         Else
@@ -880,7 +887,7 @@ Public Class UCCashBook
         End Try
 
     End Sub
-    Private Sub EditVouQty()
+    Private Async Sub EditVouQty()
         Try
             If DgvDetails.CurrentRow.Cells(6).Value.ToString = "1" Then
                 'New
@@ -891,7 +898,7 @@ Public Class UCCashBook
                 jsonObject("blc_AID") = aid_.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchercusp_Clean_ByVou", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Cash/PaidByVouchercusp_Clean_ByVou", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -927,7 +934,7 @@ Public Class UCCashBook
         End Try
 
     End Sub
-    Private Sub EditVouQty_Supplier()
+    Private Async Sub EditVouQty_Supplier()
         Try
             If DgvDetails.CurrentRow.Cells(6).Value.ToString = "1" Then
                 'New
@@ -938,7 +945,7 @@ Public Class UCCashBook
                 jsonObject("blc_AID") = aid_.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchersupplier_Clean_ByVou", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Cash/PaidByVouchersupplier_Clean_ByVou", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -989,30 +996,34 @@ Public Class UCCashBook
         Try
             Dim aid As String = DgvDetails.CurrentRow.Cells(4).Value.ToString
             If aid <> "" Then
+                Dim d2 As Integer = MessageBox.Show("ဖျက်မည် " & DgvDetails.CurrentRow.Cells(0).Value.ToString & " ?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                If d2 <> 6 Then
+                    Exit Sub
+                End If
                 Dim isBank As Int16 = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
-                Dim bank As Double = 0
-                Dim cash As Double = 0
-                If isBank = 1 Then
-                    bank = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
-                Else
-                    cash = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
-                End If
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("aid") = aid
-                jsonObjectnew("cash") = cash.ToString
-                jsonObjectnew("bank") = bank.ToString
-                jsonObjectnew("MeText") = Me.Text
-                jsonObjectnew("RegAcNo") = RegAcNo
-                jsonObjectnew("RegKey") = RegKey
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        DgvDetails.Rows.Remove(DgvDetails.CurrentRow)
+                    Dim bank As Double = 0
+                    Dim cash As Double = 0
+                    If isBank = 1 Then
+                        bank = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
+                    Else
+                        cash = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
                     End If
-                    MsgBox(responseDictnew("message").ToString)
+                    Dim jsonObjectnew As New JObject()
+                    jsonObjectnew("aid") = aid
+                    jsonObjectnew("cash") = cash.ToString
+                    jsonObjectnew("bank") = bank.ToString
+                    jsonObjectnew("MeText") = Me.Text
+                    jsonObjectnew("RegAcNo") = RegAcNo
+                    jsonObjectnew("RegKey") = RegKey
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            DgvDetails.Rows.Remove(DgvDetails.CurrentRow)
+                        End If
+                        MsgBox(responseDictnew("message").ToString)
+                    End If
                 End If
-            End If
         Catch ex As Exception
 
         End Try
@@ -1021,7 +1032,7 @@ Public Class UCCashBook
 
     'ဒီကနေပြန်စရန်
     'ဘောင်ချာလိုက်ပြင်ရန်
-    Private Sub DataSetFrom_(ByVal st As String)
+    Private Async Sub DataSetFrom_(ByVal st As String)
         If st = "" Then
             lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ အားလုံး"
         Else
@@ -1038,7 +1049,7 @@ Public Class UCCashBook
             jsonObject("Store") = cboStore.Text
             jsonObject("IDate") = txtSDate.Value.ToString("yyyy-MM-dd")
 
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonObject.ToString())
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/getCashBook_SP_dt_2", jsonObject.ToString())
 
             If Not api.Success Then
                 MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")

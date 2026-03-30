@@ -61,11 +61,11 @@ Public Class FrmServicesSetting
         End If
         LoadServicesName()
     End Sub
-    Public Sub LoadServicesName()
+    Public Async Sub LoadServicesName()
         Try
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNew/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNew/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -107,11 +107,11 @@ Public Class FrmServicesSetting
     Private Sub Button2_Click(sender As Object, e As EventArgs)
 
     End Sub
-    Public Sub LoadSubServices(ByVal id As Integer)
+    Public Async Sub LoadSubServices(ByVal id As Integer)
         Try
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubService/" & DbName & "/" & RegKey & "/" & id)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubService/" & DbName & "/" & RegKey & "/" & id)
             Me.Cursor = Cursors.Arrow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1

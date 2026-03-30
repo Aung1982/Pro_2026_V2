@@ -152,7 +152,7 @@ Public Class FrmFixedOpening
 
     '    End Try
     'End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             'Dim LDate = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -160,7 +160,7 @@ Public Class FrmFixedOpening
             jsonObject("Store") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_FixedOpening", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("UCFix/loadToday_FixedOpening", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

@@ -226,7 +226,7 @@ Partial Class UCReportAccount
         Me.DgvTri.RowHeadersVisible = False
         Me.DgvTri.RowHeadersWidth = 51
         Me.DgvTri.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvTri.Size = New System.Drawing.Size(821, 499)
+        Me.DgvTri.Size = New System.Drawing.Size(821, 506)
         Me.DgvTri.TabIndex = 3532
         '
         'Column6
@@ -294,7 +294,7 @@ Partial Class UCReportAccount
         Me.pnlTriPs.Controls.Add(Me.cboYear)
         Me.pnlTriPs.Controls.Add(Me.CboFromMonth)
         Me.pnlTriPs.Controls.Add(Me.cboStore)
-        Me.pnlTriPs.Location = New System.Drawing.Point(508, 30)
+        Me.pnlTriPs.Location = New System.Drawing.Point(508, 60)
         Me.pnlTriPs.Name = "pnlTriPs"
         Me.pnlTriPs.Size = New System.Drawing.Size(582, 40)
         Me.pnlTriPs.TabIndex = 3534
@@ -671,7 +671,7 @@ Partial Class UCReportAccount
         Me.pnlTri.Controls.Add(Me.DgvTri)
         Me.pnlTri.Location = New System.Drawing.Point(4, 104)
         Me.pnlTri.Name = "pnlTri"
-        Me.pnlTri.Size = New System.Drawing.Size(1086, 504)
+        Me.pnlTri.Size = New System.Drawing.Size(1086, 508)
         Me.pnlTri.TabIndex = 3561
         '
         'pnlTotal_Tri
@@ -691,7 +691,7 @@ Partial Class UCReportAccount
         Me.pnlTotal_Tri.Controls.Add(Me.Label18)
         Me.pnlTotal_Tri.Location = New System.Drawing.Point(839, 1)
         Me.pnlTotal_Tri.Name = "pnlTotal_Tri"
-        Me.pnlTotal_Tri.Size = New System.Drawing.Size(245, 498)
+        Me.pnlTotal_Tri.Size = New System.Drawing.Size(245, 507)
         Me.pnlTotal_Tri.TabIndex = 3607
         '
         'Label7
@@ -714,7 +714,7 @@ Partial Class UCReportAccount
         Me.Label13.BackColor = System.Drawing.Color.White
         Me.Label13.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.Color.Black
-        Me.Label13.Location = New System.Drawing.Point(181, 362)
+        Me.Label13.Location = New System.Drawing.Point(181, 439)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(25, 26)
         Me.Label13.TabIndex = 3571
@@ -739,7 +739,7 @@ Partial Class UCReportAccount
         Me.lblTriOutTotal.BackColor = System.Drawing.Color.White
         Me.lblTriOutTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTriOutTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblTriOutTotal.Location = New System.Drawing.Point(51, 358)
+        Me.lblTriOutTotal.Location = New System.Drawing.Point(51, 435)
         Me.lblTriOutTotal.Name = "lblTriOutTotal"
         Me.lblTriOutTotal.Size = New System.Drawing.Size(128, 35)
         Me.lblTriOutTotal.TabIndex = 3570
@@ -766,7 +766,7 @@ Partial Class UCReportAccount
         Me.Label15.BackColor = System.Drawing.Color.White
         Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.Color.Black
-        Me.Label15.Location = New System.Drawing.Point(51, 331)
+        Me.Label15.Location = New System.Drawing.Point(51, 408)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(114, 26)
         Me.Label15.TabIndex = 3569
@@ -779,7 +779,7 @@ Partial Class UCReportAccount
         Me.Label12.BackColor = System.Drawing.Color.White
         Me.Label12.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.Color.Black
-        Me.Label12.Location = New System.Drawing.Point(51, 124)
+        Me.Label12.Location = New System.Drawing.Point(51, 149)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(134, 26)
         Me.Label12.TabIndex = 3563
@@ -792,7 +792,7 @@ Partial Class UCReportAccount
         Me.Label16.BackColor = System.Drawing.Color.White
         Me.Label16.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label16.ForeColor = System.Drawing.Color.Black
-        Me.Label16.Location = New System.Drawing.Point(181, 259)
+        Me.Label16.Location = New System.Drawing.Point(181, 310)
         Me.Label16.Name = "Label16"
         Me.Label16.Size = New System.Drawing.Size(25, 26)
         Me.Label16.TabIndex = 3568
@@ -804,7 +804,7 @@ Partial Class UCReportAccount
         Me.lblTriClosing.BackColor = System.Drawing.Color.White
         Me.lblTriClosing.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTriClosing.ForeColor = System.Drawing.Color.Black
-        Me.lblTriClosing.Location = New System.Drawing.Point(51, 151)
+        Me.lblTriClosing.Location = New System.Drawing.Point(51, 176)
         Me.lblTriClosing.Name = "lblTriClosing"
         Me.lblTriClosing.Size = New System.Drawing.Size(128, 35)
         Me.lblTriClosing.TabIndex = 3564
@@ -817,7 +817,7 @@ Partial Class UCReportAccount
         Me.lblTriInTotal.BackColor = System.Drawing.Color.White
         Me.lblTriInTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTriInTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblTriInTotal.Location = New System.Drawing.Point(51, 255)
+        Me.lblTriInTotal.Location = New System.Drawing.Point(51, 306)
         Me.lblTriInTotal.Name = "lblTriInTotal"
         Me.lblTriInTotal.Size = New System.Drawing.Size(128, 35)
         Me.lblTriInTotal.TabIndex = 3567
@@ -831,7 +831,7 @@ Partial Class UCReportAccount
         Me.Label10.BackColor = System.Drawing.Color.White
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(181, 155)
+        Me.Label10.Location = New System.Drawing.Point(181, 180)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(25, 26)
         Me.Label10.TabIndex = 3565
@@ -844,7 +844,7 @@ Partial Class UCReportAccount
         Me.Label18.BackColor = System.Drawing.Color.White
         Me.Label18.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.ForeColor = System.Drawing.Color.Black
-        Me.Label18.Location = New System.Drawing.Point(51, 228)
+        Me.Label18.Location = New System.Drawing.Point(51, 279)
         Me.Label18.Name = "Label18"
         Me.Label18.Size = New System.Drawing.Size(100, 26)
         Me.Label18.TabIndex = 3566

@@ -115,7 +115,7 @@ Public Class FrmBankLoneForPaid
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -125,7 +125,7 @@ Public Class FrmBankLoneForPaid
             jsonObject("type") = "SOutBankAmt"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -261,13 +261,13 @@ Public Class FrmBankLoneForPaid
             CalculateB()
         End If
     End Sub
-    Private Sub CalculateB()
+    Private Async Sub CalculateB()
         Dim Amt As Double = 0
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("OAID") = OAID.ToString
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/Calculate_BankBalance", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Calculate_BankBalance", jsonToSend)
         If api.Success Then
             Amt = ChangeNumber(api.val_1)
         Else

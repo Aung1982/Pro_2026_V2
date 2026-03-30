@@ -156,8 +156,11 @@ Module Global_Function
     End Function
     Public Function isOwnerAccount(ByVal ac As String)
         Try
-            Dim i As Integer = Convert.ToInt32(ac)
-            Return True
+            Return Not String.IsNullOrEmpty(ac) AndAlso ac.All(AddressOf Char.IsDigit)
+            'Dim result As Integer
+            'Return Integer.TryParse(ac, result)
+            'Dim i As Integer = Convert.ToInt32(ac)
+            'Return True
         Catch ex As Exception
             Return False
         End Try

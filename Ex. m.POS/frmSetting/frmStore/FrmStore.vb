@@ -28,25 +28,11 @@ Public Class FrmStore
         DesignDGV(DgvEdit)
     End Sub
 
-    Public Sub loadDGV()
+    Public Async Sub loadDGV()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Store/" & DbName & "/" & RegKey)
-            'With DgvEdit
-            '    .DataSource = Nothing
-            '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            '        .AutoGenerateColumns = False
-            '        .ColumnCount = 4
-            '        .Columns(0).DataPropertyName = "Row"
-            '        .Columns(1).DataPropertyName = "Store"
-            '        .Columns(2).DataPropertyName = "AID"
-            '        .Columns(2).Visible = False
-            '        .DataSource = dt
-            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Store/" & DbName & "/" & RegKey)
 
-            '    End If
-            'End With
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
                     DgvEdit.Rows.Add()

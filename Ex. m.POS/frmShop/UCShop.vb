@@ -87,11 +87,12 @@ Public Class UCShop
             cbo_CashAc.Text = LoginCashAccount
 
             Button3.Visible = False
-            pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
+            pnlLogInSuccess.BackgroundImage = My.Resources.succcess
             pnlLogInSuccess.Enabled = False
             cboCashAccount.Enabled = False
             cboStore.Enabled = False
         End If
+
     End Sub
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
@@ -109,9 +110,9 @@ Public Class UCShop
         'FrmDeshboard.lblNet.Text = ""
         Me.Cursor = Cursors.Arrow
     End Sub
-    Private Function Prv_ClosingAmt() As DataTable
+    Private Async Function Prv_ClosingAmt() As Task(Of DataTable)
         If Intr_Condi = True Then
-            Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getLoginAllCashAccountAmount/" & DbName & "/" & RegKey)
+            Dim dt As DataTable = Await Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getLoginAllCashAccountAmount/" & DbName & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 FillCopy_SqLite_Dt("Delete From TblCashAccount", "TblCashAccount", dt)
                 Return dt
@@ -158,7 +159,12 @@ Public Class UCShop
 
     End Sub
 
-    Private Sub OnlineCLoginNotOpening()
+    Private Sub btnOption_Click(sender As Object, e As EventArgs) Handles btnOption.Click
+        Dim frm As New FrmAiChatBot()
+        frm.Show()
+    End Sub
+
+    Private Async Sub OnlineCLoginNotOpening()
         isStockAdjFinish = False
         Dim SrvDate As String = ""
         Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
@@ -169,7 +175,7 @@ Public Class UCShop
         jsonObject("CashAccount") = cbo_CashAc.Text
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_ShopData_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_ShopData_2", jsonToSend)
         If api.Success Then
             dt = api.Table
         Else
@@ -327,8 +333,6 @@ Public Class UCShop
     '        '@@@@@@@@@@@@@@@@@
     '    End With
     'End Sub
-
-
     Private Sub OfflineCLogin()
         'Dim OAmt As Double = ChangeNumber(txtOpAmt.Text)
         Dim St_Sql As String = "Select StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
@@ -371,8 +375,8 @@ Public Class UCShop
         FrmLiveChatClient.ShowDialog()
     End Sub
 
-    Private Sub UCShop_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Ctr_Closing = Prv_ClosingAmt()
+    Private Async Sub UCShop_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Ctr_Closing = Await Prv_ClosingAmt()
         lblRegPhNo.Text = Ln_PhNo
     End Sub
     Private Sub btnStarting_Click(sender As Object, e As EventArgs) Handles btnStarting.Click
@@ -393,14 +397,16 @@ Public Class UCShop
         If Ctr_Closing Is Nothing = False Then
             For i As Integer = 0 To Ctr_Closing.Rows.Count - 1
                 With Ctr_Closing.Rows(i)
-                    'sp_getLoginAllCashAccountAmount
-                    '            CashAccount NVARCHAR(50),
-                    'Store NVARCHAR(50),	
-                    'Cash FLOAT,
-                    'Bank FLOAT
                     If .Item("CashAccount").ToString = cbo_CashAc.Text Then
                         If Intr_Condi = True Then
                             txtOpAmt.Text = Tp(.Item("Cash"))
+                            If .Item("CashAccount").ToString = "Owner Account" Then
+                                txtOpAmtB.Visible = True
+                                Label3.Visible = True
+                            Else
+                                txtOpAmtB.Visible = False
+                                Label3.Visible = False
+                            End If
                             txtOpAmtB.Text = Tp(.Item("Bank"))
                         Else
                             txtOpAmt.Text = "Offline"
@@ -438,9 +444,9 @@ Public Class UCShop
     End Sub
     Private Sub cboStore_DropDownClosed(sender As Object, e As EventArgs) Handles cboStore.DropDownClosed
         If cboStore.Text <> "" Then
-
-            cbo_CashAc.DataSource = Get_CashAccountDataTable(cboStore.Text)
+            cbo_CashAc.DataSource = Get_CashAccountDataTable_Filter(cboStore.Text, lblAcNo.Text)
             cbo_CashAc.DisplayMember = "CashAccount"
+
         Else
             cbo_CashAc.DataSource = Nothing
         End If

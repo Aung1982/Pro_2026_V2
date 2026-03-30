@@ -88,7 +88,7 @@ Public Class FrmSerchStockItem
         'End If
 
     End Sub
-    Private Sub LoadDGV_Cloud(ByVal b_ As String, ByVal s_ As String, ByVal c_ As String)
+    Private Async Sub LoadDGV_Cloud(ByVal b_ As String, ByVal s_ As String, ByVal c_ As String)
         Try
             Me.Cursor = Cursors.WaitCursor
             Dim jsonObject As New JObject()
@@ -98,8 +98,9 @@ Public Class FrmSerchStockItem
             jsonObject("StockName") = s_
             jsonObject("Catg") = c_
             Dim jsonToSend As String = jsonObject.ToString()
-            'Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/SearchStockItem_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/SearchStockItem_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -200,50 +201,9 @@ Public Class FrmSerchStockItem
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
         End Try
-        Me.Cursor = Cursors.Arrow
-    End Sub
-    Private Sub ChkVisi(ByVal Std As Boolean)
-        With DGVStock
-            For i = 13 + 1 To 35 + 1
-                .Columns(i).Visible = Std
-            Next
-        End With
-    End Sub
-    Public Sub Visi_Std()
-        With DGVStock
-            Select Case St_NumSalePrice
-                Case 2
-                    ' .Columns(1).Visible = False
-                    .Columns(15 + 1).Visible = False
 
-                    .Columns(20 + 1).Visible = False
-                    .Columns(21 + 1).Visible = False
-                    .Columns(22 + 1).Visible = False
-                    .Columns(23 + 1).Visible = False
-                Case 1
-                    For i = 14 + 1 To 23 + 1
-                        .Columns(i).Visible = False
-                    Next
-            End Select
-
-            If Std_Currency <> "" Then
-                Select Case St_NumSalePrice
-                    Case 2
-                        For r As Integer = 32 + 1 To 35 + 1
-                            .Columns(r).Visible = False
-                        Next
-                    Case 1
-                        For r As Integer = 28 + 1 To 35 + 1
-                            .Columns(r).Visible = False
-                        Next
-                End Select
-            Else
-                For r As Integer = 24 + 1 To 35 + 1
-                    .Columns(r).Visible = False
-                Next
-            End If
-        End With
     End Sub
+
     Private Sub TxtName_KeyDown(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles TxtName.KeyDown
         Try
             Select Case e.KeyData

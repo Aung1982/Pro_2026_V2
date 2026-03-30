@@ -101,6 +101,8 @@ Public Class UCDebitCredit
         End If
     End Sub
     Public Sub LoadIni()
+        DgvDesignForAll()
+        DgvDesignByOne()
         ByOneCrdLossKey = ""
         pnlAllSC.Visible = False
         AddTitle()
@@ -316,6 +318,8 @@ Public Class UCDebitCredit
             MsgBox("Select Profile!")
             Exit Sub
         End If
+        lblAmount.Text = ""
+        Label4.Text = ""
         Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
         Dim edDate As String = "" 'Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
         Select Case cboDate.Text
@@ -413,7 +417,7 @@ Public Class UCDebitCredit
                 'txtFind.Text = ""
         End Select
     End Sub
-    Private Sub Find_CustDeli_ByOne(ByVal d1 As String, ByVal d2 As String)
+    Private Async Sub Find_CustDeli_ByOne(ByVal d1 As String, ByVal d2 As String)
         If cboType.Text = "Customer" Or cboType.Text = "Delivery" Then
             lblCrdLoss.Visible = True
             btnCrdLoss.Visible = True
@@ -430,20 +434,19 @@ Public Class UCDebitCredit
         jsonObject("cboRptType") = cboType.Text
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_Profile_Details", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Find_Profile_Details", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
         Else
             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
-
         Try
             With Dgv_ByOne
                 .DataSource = Nothing
-
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-
                     .AutoGenerateColumns = False
                     .ColumnCount = 8
                     'IDate, Title, About, Credit, Paid, VNo, pAID, CreditF, PaidF
@@ -456,15 +459,32 @@ Public Class UCDebitCredit
                     .Columns(6).DataPropertyName = "VNo"
                     .Columns(7).DataPropertyName = "p_AID"
 
+                    Dim TYa As Double = 0
+                    Dim TPay As Double = 0
+                    Dim rows As DataRow() = dt.Select(" Title = 'TYa'")
+                    If rows.Count > 0 Then
+                        TYa = rows(0).Item("Credit")
+                    End If
+
+                    Dim rows2 As DataRow() = dt.Select(" Title = 'TPay'")
+                    If rows2.Count > 0 Then
+                        TPay = rows2(0).Item("Credit")
+                    End If
+
+                    'Dim r3 As Double = dt.Compute("SUM(Paid)", " VNo = 'TYa'")
                     Try
                         Dim Rw As DataRow = dt.NewRow
                         Dim r1 As Double = dt.Compute("SUM(Credit)", " VNo <> 'Hide'")
                         Dim r2 As Double = dt.Compute("SUM(Paid)", " VNo <> 'Hide'")
+
                         Rw("Title") = "စုစုပေါင်း"
                         Rw("Credit") = Math.Round(r1, 2)
                         Rw("Paid") = Math.Round(r2, 2)
                         Rw("AID") = dt.Rows.Count
                         Rw("VNo") = ""
+                        Rw("IDate") = Today.Date.ToString("yyyy-MM-dd")
+                        Rw("About") = ""
+                        Rw("p_AID") = 0
                         dt.Rows.Add(Rw)
                     Catch ex As Exception
 
@@ -475,32 +495,45 @@ Public Class UCDebitCredit
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
-                    Dim r01 As Double = dt.AsEnumerable().
-    Where(Function(r) r("Title").ToString() = "စုစုပေါင်းရရန်ရှိ").
-    Sum(Function(r) If(IsDBNull(r("Paid")), 0, CDbl(r("Paid"))))
-                    'VNo = 'Hide'
-                    Dim r31 As Double = dt.AsEnumerable().
-    Where(Function(r) r("Title").ToString().Contains("စုစုပေါင်းပေးရန်ရှိ")).
-    Sum(Function(r) If(IsDBNull(r("Credit")), 0, CDbl(r("Credit"))))
+                    'Dim r01 As Double = dt.Compute("SUM(Credit)", " VNo = 'TPay'")
+                    'Dim r31 As Double = dt.Compute("SUM(Paid)", " VNo = 'TYa'")
 
-                    lblAmount.Text = Tp(r01 - r31)
+                    '                Dim r01 As Double = dt.AsEnumerable().
+                    'Where(Function(r) r("Title").ToString() = "TPay").
+                    'Sum(Function(r) If(IsDBNull(r("Paid")), 0, CDbl(r("Paid"))))
+                    '                'VNo = 'Hide'
+                    '                Dim r31 As Double = dt.AsEnumerable().
+                    'Where(Function(r) r("Title").ToString().Contains("TPay")).
+                    'Sum(Function(r) If(IsDBNull(r("Credit")), 0, CDbl(r("Credit"))))
+
+                    If TYa > 0 Then
+                        Label4.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
+                        lblAmount.Text = Tp(TYa)
+                    End If
+                    If TPay > 0 Then
+                        Label4.Text = "စုစုပေါင်းပေးရန်ကျန်ငွေ"
+                        lblAmount.Text = Tp(TPay)
+                    End If
                 End If
             End With
             'pnlOutBar.Width = Dgv_ByOne.Width
             Rpt_Print_Label = cboType.Text & " တစ်ဦးချင်း " & txtFind.Text
             Rpt_Print_Dgv = Dgv_ByOne
         Catch Ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & Ex.Message)
         End Try
     End Sub
-    Public Sub LoadAllProfile()
+    Public Async Sub LoadAllProfile()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboRptType") = cboType.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadAllProfile", jsonToSend) 'U_Type
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/LoadAllProfile", jsonToSend) 'U_Type
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -544,6 +577,16 @@ Public Class UCDebitCredit
 
                     .Columns(9).Visible = False
                     .Columns(10).Visible = False
+
+                    If (r0 - r3) > 0 Then
+                        Label4.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
+                        lblAmount.Text = Tp((r0 - r3))
+                    End If
+                    If (r0 - r3) < 0 Then
+                        Label4.Text = "စုစုပေါင်းပေးရန်ကျန်ငွေ"
+                        lblAmount.Text = Tp(-1 * (r0 - r3))
+                    End If
+
                     Select Case cboType.Text
                         Case "Customer"
                             '.Columns(3).Visible = True
@@ -561,13 +604,25 @@ Public Class UCDebitCredit
                             'Case 
                             '    '.Columns(8).Visible = True
                             '    '.Columns(9).Visible = True
+
+                            If (r0 - r3) > 0 Then
+                                Label4.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
+                                lblAmount.Text = Tp((r0 - r3))
+                            End If
+                            If (r0 - r3) < 0 Then
+                                Label4.Text = "စုစုပေါင်းပေးရန်ကျန်ငွေ"
+                                lblAmount.Text = Tp(-1 * (r0 - r3))
+                            End If
                     End Select
                 End If
             End With
-            'pnlOutBar.Width = DGV_AllProfile.Width
+
+
+
             Rpt_Print_Label = cboType.Text & " အားလုံး"
             Rpt_Print_Dgv = DGV_AllProfile
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
@@ -595,6 +650,8 @@ Public Class UCDebitCredit
         DgvByOne.Width = 705
         DgvByOne.Height = 527
 
+        'DgvDesignForAll()
+
         DGV_AllProfile = Me.DGVAllProfile
         DGV_DueDate = Me.DGVDueDate
         DGV_Point = Me.DGVPoint
@@ -606,16 +663,11 @@ Public Class UCDebitCredit
             DgvByOne.Columns(6).DefaultCellStyle.Format = "N2"
             DgvByOne.Columns(7).DefaultCellStyle.Format = "N2"
 
-            'DGVDueDate.Columns(5).DefaultCellStyle.Format = "N2"
-            'DGVDueDate.Columns(6).DefaultCellStyle.Format = "N2"
-            'DGVDueDate.Columns(7).DefaultCellStyle.Format = "N2"
-            'DGVDueDate.Columns(8).DefaultCellStyle.Format = "N2"
-
-            DGVAllProfile.Columns(5).DefaultCellStyle.Format = "N2"
-            DGVAllProfile.Columns(6).DefaultCellStyle.Format = "N2"
-            DGVAllProfile.Columns(7).DefaultCellStyle.Format = "N2"
-            DGVAllProfile.Columns(8).DefaultCellStyle.Format = "N2"
-            DGVAllProfile.Columns(9).DefaultCellStyle.Format = "N2"
+            'DGVAllProfile.Columns(5).DefaultCellStyle.Format = "N2"
+            'DGVAllProfile.Columns(6).DefaultCellStyle.Format = "N2"
+            'DGVAllProfile.Columns(7).DefaultCellStyle.Format = "N2"
+            'DGVAllProfile.Columns(8).DefaultCellStyle.Format = "N2"
+            'DGVAllProfile.Columns(9).DefaultCellStyle.Format = "N2"
 
             DgvDetails.Columns(4).DefaultCellStyle.Format = "N2"
         Else
@@ -624,23 +676,18 @@ Public Class UCDebitCredit
             DgvByOne.Columns(6).DefaultCellStyle.Format = "N0"
             DgvByOne.Columns(7).DefaultCellStyle.Format = "N0"
 
-            'DGVDueDate.Columns(5).DefaultCellStyle.Format = "N0"
-            'DGVDueDate.Columns(6).DefaultCellStyle.Format = "N0"
-            'DGVDueDate.Columns(7).DefaultCellStyle.Format = "N0"
-            'DGVDueDate.Columns(8).DefaultCellStyle.Format = "N0"
-
-            DGVAllProfile.Columns(5).DefaultCellStyle.Format = "N0"
-            DGVAllProfile.Columns(6).DefaultCellStyle.Format = "N0"
-            DGVAllProfile.Columns(7).DefaultCellStyle.Format = "N0"
-            DGVAllProfile.Columns(8).DefaultCellStyle.Format = "N0"
-            DGVAllProfile.Columns(9).DefaultCellStyle.Format = "N0"
+            'DGVAllProfile.Columns(5).DefaultCellStyle.Format = "N0"
+            'DGVAllProfile.Columns(6).DefaultCellStyle.Format = "N0"
+            'DGVAllProfile.Columns(7).DefaultCellStyle.Format = "N0"
+            'DGVAllProfile.Columns(8).DefaultCellStyle.Format = "N0"
+            'DGVAllProfile.Columns(9).DefaultCellStyle.Format = "N0"
 
             DgvDetails.Columns(4).DefaultCellStyle.Format = "N0"
         End If
 
     End Sub
 
-    Private Sub DgvByOne_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvByOne.CellDoubleClick
+    Private Async Sub DgvByOne_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvByOne.CellDoubleClick
 
         lblVrNo.Text = ""
         Try
@@ -662,7 +709,9 @@ Public Class UCDebitCredit
             jsonObject("cboRptType") = cboType.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/Get_CreditLedger_VrDetails", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Get_CreditLedger_VrDetails", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -689,11 +738,11 @@ Public Class UCDebitCredit
             Rpt_Print_Dgv = Dgv_ByOne
 
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
 
-    Private Sub FindByDueDate(ByVal d1 As String, ByVal d2 As String)
+    Private Async Sub FindByDueDate(ByVal d1 As String, ByVal d2 As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -702,7 +751,9 @@ Public Class UCDebitCredit
             jsonObject("EndDate") = d2
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FindByDueDate_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FindByDueDate_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -734,11 +785,21 @@ Public Class UCDebitCredit
                     '.Columns(5).Visible = False
 
                     lblAmount.Text = Tp(r5)
-                    For i As Integer = 0 To DGV_DueDate.Rows.Count - 1
-                        If DGV_DueDate.Rows(i).Cells(7).Value.ToString = "1" And DGV_DueDate.Rows(i).Cells(6).Value.ToString <> "0 days" Then
-                            DGV_DueDate.Rows(i).Cells(6).Style.BackColor = Color.Red
+                    For i As Integer = 0 To DGV_DueDate.Rows.Count - 1 ' DGV_DueDate.Rows.Count - 1
+                        If DGV_DueDate.Rows(i).Cells(7).Value.ToString = "1" And DGV_DueDate.Rows(i).Cells(5).Value.ToString <> "0 days" Then
+                            DGV_DueDate.Rows(i).Cells(5).Style.BackColor = Color.Red
+                            DGV_DueDate.Rows(i).Cells(5).Style.ForeColor = Color.White
+                            If DGV_DueDate.Rows(i).Cells(5).Value >= 0 Then
+                                DGV_DueDate.Rows(i).Cells(5).Value = DGV_DueDate.Rows(i).Cells(5).Value.ToString & " days over"
+                            Else
+                                DGV_DueDate.Rows(i).Cells(5).Value = CStr(-1 * DGV_DueDate.Rows(i).Cells(5).Value) & " days left"
+                            End If
+                            'Else
+                            '                          --	THEN CAST(DATEDIFF(DAY,dD,GETDATE()) AS NVARCHAR) + ' days'
+                            '--	ELSE CAST(DATEDIFF(DAY,ID,GETDATE()) AS NVARCHAR) + ' days ago'
+                            '    DGV_DueDate.Rows(i).Cells(5).Style.ForeColor = Color.FromArgb(247, 247, 247)
                         Else
-                            DGV_DueDate.Rows(i).Cells(6).Style.ForeColor = Color.FromArgb(247, 247, 247)
+                                DGV_DueDate.Rows(i).Cells(5).Value = DGV_DueDate.Rows(i).Cells(5).Value.ToString & " days ago"
                         End If
                     Next
                 End If
@@ -753,7 +814,7 @@ Public Class UCDebitCredit
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Private Sub DGV_DueDate_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGVDueDate.CellDoubleClick
+    Private Async Sub DGV_DueDate_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGVDueDate.CellDoubleClick
         lblVrNo.Text = ""
         Try
             Dim vNo As String = DGV_DueDate.CurrentRow.Cells(2).Value.ToString
@@ -774,7 +835,9 @@ Public Class UCDebitCredit
             jsonObject("cboRptType") = cboType.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/Get_CreditLedger_VrDetails", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Get_CreditLedger_VrDetails", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -801,16 +864,18 @@ Public Class UCDebitCredit
             Rpt_Print_Dgv = Dgv_ByOne
 
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Private Sub FindByPoint()
+    Private Async Sub FindByPoint()
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("pAID") = pAID
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_Cust_Point_History", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Find_Cust_Point_History", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
         Else
@@ -846,6 +911,7 @@ Public Class UCDebitCredit
             Rpt_Print_Dgv = DGV_Point
 
         Catch Ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & Ex.Message)
         End Try
     End Sub
@@ -855,6 +921,9 @@ Public Class UCDebitCredit
         Else
             ForNotCustomer()
         End If
+        cboSearch.SelectedIndex = 0
+        lblAmount.Text = ""
+        Label4.Text = ""
     End Sub
     Private Sub cboSearch_TextChanged(sender As Object, e As EventArgs) Handles cboSearch.TextChanged, cboType.TextChanged
         ChangeUI()
@@ -940,6 +1009,11 @@ Public Class UCDebitCredit
             If pAID > 0 Then
                 Dim Amt_Ya As Double = ChangeNumber(lblAmount.Text) ' Dgv_ByOne.CurrentRow.Cells(5).Value.ToString)
                 If Amt_Ya > 0 Then
+                    Dim result As DialogResult = MessageBox.Show("အကြွေးဆုံးသတ်မှတ်မည်!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                    If result <> DialogResult.Yes Then
+                        Exit Sub
+                    End If
+
                     Dim jsonObjectnew As New JObject()
                     jsonObjectnew("aid") = pAID.ToString
                     'jsonObjectnew("Amt_Ya") = Amt_Ya.ToString
@@ -948,7 +1022,9 @@ Public Class UCDebitCredit
                     jsonObjectnew("RegKey") = RegKey
                     jsonObjectnew("LoginStore") = LoginStore
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Me.Cursor = Cursors.WaitCursor
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SetCreditLoss", jsonToSendnew)
+                    Me.Cursor = Cursors.Arrow
                     If responseDictnew.ContainsKey("message") Then
                         'If responseDictnew("std") = 0 Then
                         'End If
@@ -960,10 +1036,130 @@ Public Class UCDebitCredit
             End If
 
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
     End Sub
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles btnCrdLoss.Click
         SetCreditLoss()
+    End Sub
+    Private Sub DgvDesignForAll()
+        DGVAllProfile.Columns.Clear()
+        DGVAllProfile.AutoGenerateColumns = False
+        DGVAllProfile.Columns.Add("ColNo", "စဉ်")
+        DGVAllProfile.Columns.Add("ColName", "အမည်")
+        DGVAllProfile.Columns.Add("ColPhNo", "ဖုန်းနံပါတ်")
+        DGVAllProfile.Columns.Add("ColAddress", "လိပ်စာ")
+        DGVAllProfile.Columns.Add("ColDivi", "မြို့ ၊ တိုင်း/ပြည်နယ်")
+        DGVAllProfile.Columns.Add("ColLimit", "Limit")
+        DGVAllProfile.Columns.Add("ColYaAmt", "ရရန်ရှိ")
+        DGVAllProfile.Columns.Add("ColPayAmt", "ပေးရန်ရှိ")
+        DGVAllProfile.Columns.Add("ColAID", "AID")
+        DGVAllProfile.Columns.Add("ColPoint", "Point")
+        DGVAllProfile.Columns.Add("ColRemark", "မှတ်ချက်")
+        DGVAllProfile.Columns.Add("ColType", "Type")
+        DGVAllProfile.Columns.Add("ColOpening", "Opening")
+        DGVAllProfile.Columns.Add("ColProfile", "Profile")
+
+        With DGVAllProfile.Columns
+            .Item("ColNo").FillWeight = 3
+            .Item("ColName").FillWeight = 20
+            .Item("ColPhNo").FillWeight = 10
+            .Item("ColAddress").FillWeight = 10
+            .Item("ColDivi").FillWeight = 10
+            .Item("ColLimit").FillWeight = 8
+            .Item("ColYaAmt").FillWeight = 12
+            .Item("ColPayAmt").FillWeight = 10
+            .Item("ColPoint").FillWeight = 8
+            .Item("ColRemark").FillWeight = 10
+        End With
+
+        DGVAllProfile.Columns.Item("ColAID").Visible = False
+        DGVAllProfile.Columns.Item("ColType").Visible = False
+        DGVAllProfile.Columns.Item("ColOpening").Visible = False
+        DGVAllProfile.Columns.Item("ColProfile").Visible = False
+
+        DGVAllProfile.Columns("ColNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DGVAllProfile.Columns("ColNo").Width = 40
+
+        DGVAllProfile.Columns("ColNo").DisplayIndex = 0
+        DGVAllProfile.Columns("ColName").DisplayIndex = 1
+        DGVAllProfile.Columns("ColPhNo").DisplayIndex = 2
+        DGVAllProfile.Columns("ColAddress").DisplayIndex = 3
+        DGVAllProfile.Columns("ColDivi").DisplayIndex = 4
+        DGVAllProfile.Columns("ColLimit").DisplayIndex = 5
+        DGVAllProfile.Columns("ColYaAmt").DisplayIndex = 6
+        DGVAllProfile.Columns("ColPayAmt").DisplayIndex = 7
+        DGVAllProfile.Columns("ColPoint").DisplayIndex = 8
+        DGVAllProfile.Columns("ColRemark").DisplayIndex = 9
+
+        DGVAllProfile.DefaultCellStyle.Padding = New Padding(0)
+        DGVAllProfile.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+
+        DGVAllProfile.Columns("ColLimit").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DGVAllProfile.Columns("ColYaAmt").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DGVAllProfile.Columns("ColPayAmt").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DGVAllProfile.Columns("ColPoint").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+        DGVAllProfile.Columns("ColLimit").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DGVAllProfile.Columns("ColYaAmt").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DGVAllProfile.Columns("ColPayAmt").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DGVAllProfile.Columns("ColPoint").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        DGVAllProfile.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        DGVAllProfile.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+    End Sub
+
+
+    Private Sub DgvDesignByOne()
+        DgvByOne.Columns.Clear()
+        DgvByOne.AutoGenerateColumns = False
+        DgvByOne.Columns.Add("ColNo", "စဉ်")
+        DgvByOne.Columns.Add("ColDate", "ရက်စွဲ")
+        DgvByOne.Columns.Add("ColTitle", "ခေါင်းစဉ်")
+        DgvByOne.Columns.Add("ColAbout", "အကြောင်းအရာ")
+        DgvByOne.Columns.Add("ColCredit", "အကြွေး")
+        DgvByOne.Columns.Add("ColPaid", "ပေးငွေ")
+        DgvByOne.Columns.Add("ColVNo", "VNo")
+        DgvByOne.Columns.Add("ColAID", "pAID")
+
+        With DgvByOne.Columns
+            .Item("ColNo").FillWeight = 5
+            .Item("ColDate").FillWeight = 20
+            .Item("ColTitle").FillWeight = 20
+            .Item("ColAbout").FillWeight = 25
+            .Item("ColCredit").FillWeight = 15
+            .Item("ColPaid").FillWeight = 15
+            '.Item("ColVNo").FillWeight = 1
+            '.Item("ColAID").FillWeight = 1
+
+        End With
+
+        DgvByOne.Columns.Item("ColVNo").Visible = False
+        DgvByOne.Columns.Item("ColAID").Visible = False
+
+        DgvByOne.Columns("ColNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DgvByOne.Columns("ColNo").Width = 40
+
+        DgvByOne.Columns("ColNo").DisplayIndex = 0
+        DgvByOne.Columns("ColDate").DisplayIndex = 1
+        DgvByOne.Columns("ColTitle").DisplayIndex = 2
+        DgvByOne.Columns("ColAbout").DisplayIndex = 3
+        DgvByOne.Columns("ColCredit").DisplayIndex = 4
+        DgvByOne.Columns("ColPaid").DisplayIndex = 5
+        DgvByOne.Columns("ColVNo").DisplayIndex = 6
+        DgvByOne.Columns("ColAID").DisplayIndex = 7
+
+        DgvByOne.DefaultCellStyle.Padding = New Padding(0)
+        DgvByOne.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+
+        DgvByOne.Columns("ColCredit").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DgvByOne.Columns("ColPaid").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+        DgvByOne.Columns("ColCredit").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DgvByOne.Columns("ColPaid").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        DgvByOne.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        DgvByOne.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
     End Sub
 End Class

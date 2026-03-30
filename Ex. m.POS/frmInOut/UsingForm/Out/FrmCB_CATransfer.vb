@@ -51,14 +51,21 @@ Public Class FrmCB_CATransfer
     Private Sub txtToCAccount_DropDownClosed(sender As Object, e As EventArgs) Handles txtToCAccount.DropDownClosed
         If txtToCAccount.Text <> "" Then
             Dim bTable As DataTable = Get_BankCADataTable(1, txtToCAccount.Text, True)
+            Dim rows As DataRow() = bTable.Select(" Account = 'CASH'")
+            If rows.Count = 0 Then
+                Dim ca As DataRow = bTable.NewRow
+                ca("Account") = "CASH"
+                bTable.Rows.InsertAt(ca, 0)
+            End If
+
             Dim R As DataRow = bTable.NewRow
             R("Account") = ""
-            bTable.Rows.InsertAt(R, 0)
+                bTable.Rows.InsertAt(R, 0)
 
-            txtToAccount.DataSource = bTable
-            txtToAccount.DisplayMember = "Account"
-        Else
-            txtToAccount.DataSource = Nothing
+                txtToAccount.DataSource = bTable
+                txtToAccount.DisplayMember = "Account"
+            Else
+                txtToAccount.DataSource = Nothing
         End If
     End Sub
 
@@ -108,7 +115,7 @@ Public Class FrmCB_CATransfer
         Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -117,7 +124,7 @@ Public Class FrmCB_CATransfer
             jsonObject("LoginCashAccount") = LoginCashAccount
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmCB_CATransfer_loadToday_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmCB_CATransfer_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

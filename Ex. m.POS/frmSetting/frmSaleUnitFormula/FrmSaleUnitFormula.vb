@@ -7,16 +7,10 @@ Public Class FrmSaleUnitFormula
         FrmSaleUnitFormulaADD.txtSaleUName.Enabled = True
         FrmSaleUnitFormulaADD.ShowDialog()
     End Sub
-    Public Sub LoadDgv()
+    Public Async Sub LoadDgv()
         Try
-            'pUName,sUName
-            'Dim Sq As String = "Select ROW_NUMBER() OVER(ORDER BY AID ASC) AS Row,pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty,rKey,AID From TblSaleUnit Where rKey = '" & RegKey & "'"
-            'Dim da As SqlDataAdapter
-            'Dim ds As New DataSet
-            'da = New SqlDataAdapter(Sq, conn)
-            'da.Fill(ds, "E")
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/LoadDgv_Sale_UnitFormula/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Stock/LoadDgv_Sale_UnitFormula/" & DbName & "/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

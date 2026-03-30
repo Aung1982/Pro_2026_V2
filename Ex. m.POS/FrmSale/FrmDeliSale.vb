@@ -1,4 +1,5 @@
 ﻿Imports System.Data.SqlClient
+Imports Newtonsoft.Json.Linq
 Public Class FrmDeliSale
     Private _toolTip As New ToolTip()
     Dim UC_Sale As UCSale = New UCSale
@@ -15,10 +16,10 @@ Public Class FrmDeliSale
         _toolTip.SetToolTip(txtDisP, "ENTER (Set Discount).")
         _toolTip.SetToolTip(txtSCName, "ENTER (Set Customer).")
     End Sub
-    Private Sub LoadCustomer()
+    Private Async Sub LoadCustomer()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_Deli_Sale/" & DbName & "/" & UCSale.CustID & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_Deli_Sale/" & DbName & "/" & UCSale.CustID & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 txtSCName.Text = dt.Rows(0).Item("CName").ToString
                 txtAddress.Text = dt.Rows(0).Item("Address").ToString
@@ -67,17 +68,17 @@ Public Class FrmDeliSale
         Dim CrdSaleStd As Integer = 1
         'If is_Delivery Then
         If cboDeli.Text <> "" Then
-                DeliRmk = txtDeliRemark.Text
-                'If cboDeliCashType.Text <> "" Then
-                CrdSaleStd = 0
-                    DCashTyp = "COD"
-                    DCashTypVr = "COD (Cash On Delivery)"
-                    'End If
-                    If chkPickDeli.Checked Then DPickDeli = 1
+            DeliRmk = txtDeliRemark.Text
+            'If cboDeliCashType.Text <> "" Then
+            CrdSaleStd = 0
+            DCashTyp = "COD"
+            DCashTypVr = "COD (Cash On Delivery)"
+            'End If
+            If chkPickDeli.Checked Then DPickDeli = 1
 
-                DeliAID = GetString_to_ID_off("Select AID From TblDProfile Where DName = '" & cboDeli.Text & "' LIMIT 1")
-                If cboDeliMen.Text <> "" Then DMenAid = GetString_to_ID_off("Select AID From TblDMenProfile Where MName = '" & cboDeliMen.Text & "' LIMIT 1")
-            End If
+            DeliAID = GetString_to_ID_off("Select AID From TblDProfile Where DName = '" & cboDeli.Text & "' LIMIT 1")
+            If cboDeliMen.Text <> "" Then DMenAid = GetString_to_ID_off("Select AID From TblDMenProfile Where MName = '" & cboDeliMen.Text & "' LIMIT 1")
+        End If
         'End If
         Dim dueDate As String = ""
         'If CrdSaleStd = 1 And chkDueDate.Checked = True Then
@@ -89,7 +90,52 @@ Public Class FrmDeliSale
         '        Exit Sub
         '    End Try
         'End If
+        'Addding New From Cust Sale
 
+        If Intr_Condi = True Then
+            Dim dt As New DataTable()
+            dt.Columns.Add("Barcode", GetType(String))
+            dt.Columns.Add("Qty", GetType(Double))
+            dt.Columns.Add("Store", GetType(String))
+            dt.Columns.Add("rKey", GetType(String))
+            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+            Dim jsonObjectnew As New JObject()
+
+            Dim fruitGroups = UCSale.dt_Src.AsEnumerable().GroupBy(Function(row) New With {Key .BCode = row.Field(Of String)("BCode")})
+            For Each grp In fruitGroups
+                If grp.First().Field(Of String)("BCode").ToString <> "" Then
+                    dt.Rows.Add(grp.First().Field(Of String)("BCode").ToString, Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5), LoginStore, RegKey)
+                    Dim map As New Dictionary(Of String, String)()
+                    map("BCode") = grp.First().Field(Of String)("BCode").ToString
+                    map("pQty") = Math.Round(grp.Sum(Function(row) row.Field(Of Double)("pQty")), 5).ToString
+                    map("LoginStore") = LoginStore
+                    map("RegKey") = RegKey
+                    orderListnew.Add(map)
+                End If
+            Next
+            If orderListnew.Count > 0 Then
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("address") = JArray.FromObject(orderListnew)
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveDraft_CheckQty", jsonToSendnew)
+                Dim Str As String = ""
+                If responseDictnew.ContainsKey("message") Then Str = responseDictnew("message").ToString()
+                If Str <> "" Then
+                    If is_StockQtyNoSale = False Then
+                        MsgBox("အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
+                        Exit Sub
+                    Else
+                        Dim result As DialogResult = MessageBox.Show("stock လက်ကျန်မရှိပဲ အနုတ် (-)ဖြင့်ရောင်းလျင် စာရင်းချုပ်နှင့် အရှုံးအမြတ် မမှန်နိုင်ပါ။ ရောင်းမည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                        Select Case result
+                            Case DialogResult.Yes
+                            Case DialogResult.No
+                                Exit Sub
+                        End Select
+                    End If
+                End If
+            End If
+        End If
+        ''End
         Dim D_Amt As Double = ChangeNumber(txtDiscount.Text)
         Dim Dp_Amt As Double = ChangeNumber(txtDisP.Text)
 

@@ -53,12 +53,12 @@ Public Class UCBonus
             MsgBox("Banner image download error. " & ex.Message)
         End Try
     End Sub
-    Private Sub LoadPreData()
+    Private Async Sub LoadPreData()
         Try
 
             Dim dt As DataTable
             Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getBonusLink"
-            dt = Api_DtTable(Qry_Login)
+            dt = Await Api_DtTable(Qry_Login)
             If dt.Rows().Count > 0 Then
                 ReDim gUrl(dt.Rows().Count - 1)
                 ReDim gTitle(dt.Rows().Count - 1)

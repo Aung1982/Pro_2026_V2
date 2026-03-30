@@ -28,7 +28,6 @@
     Private Sub isDate()
         Try
             Dim gDate As Date = DateSerial(CInt(ChangeNumber(txtYear.Text)), CInt(ChangeNumber(txtMonth.Text)), CInt(ChangeNumber(txtDay.Text)))
-            'dueDate = ",'" & gDate.ToString("yyyy-MM-dd") & "'"
             FrmSaleCustomer.txtDueDate.Text = gDate.ToString("yyyy-MM-dd")
             FrmSaleCustomer.isDueDate = True
             Me.Close()
@@ -38,5 +37,14 @@
                 Exit Sub
             End Try
 
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        FrmSaleCustomer.isDueDate = False
+        Me.Close()
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        isDate()
     End Sub
 End Class

@@ -112,7 +112,7 @@ Module Mod_WebApi
 
         Return result
     End Function
-    Public Function Api_DtTable(ByVal url As String) As DataTable
+    Public Function Api_DtTable_no_Anyc(ByVal url As String) As DataTable
         Try
             ServicePointManager.Expect100Continue = True
             ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
@@ -125,8 +125,8 @@ Module Mod_WebApi
             Return Nothing
         End Try
     End Function
-    'Dim dt As DataTable = Await Api_DtTable_Async("http://your-api-url")
-    Public Async Function Api_DtTable_Async(ByVal url As String) As Task(Of DataTable)
+
+    Public Async Function Api_DtTable(ByVal url As String) As Task(Of DataTable)
         Try
             Using client As New HttpClient()
                 ' ⏱ Timeout (IMPORTANT)
@@ -140,17 +140,15 @@ Module Mod_WebApi
                 Dim dt As DataTable = JsonConvert.DeserializeObject(Of DataTable)(json)
                 Return dt
             End Using
-
         Catch ex As TaskCanceledException
             ' Timeout
             Return Nothing
-
         Catch ex As Exception
             Return Nothing
         End Try
 
     End Function
-    Public Function PostJsonToApi_DT(subUrl As String, jsonString As String) As ApiResult
+    Public Function PostJsonToApi_DT_No_Anyc(subUrl As String, jsonString As String) As ApiResult
         Dim result As New ApiResult()
         result.Table = New DataTable()
         result.Message = ""
@@ -201,7 +199,7 @@ Module Mod_WebApi
         End Try
         Return result
     End Function
-    Public Async Function PostJsonToApi_DT_Async(subUrl As String, jsonString As String) As Task(Of ApiResult)
+    Public Async Function PostJsonToApi_DT(subUrl As String, jsonString As String) As Task(Of ApiResult)
         Dim result As New ApiResult()
         result.Table = New DataTable()
         Try

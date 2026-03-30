@@ -396,10 +396,10 @@ Public Class FrmSaleCustomer
         End If
     End Sub
 
-    Private Sub LoadCust()
+    Private Async Sub LoadCust()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_SaleCustomer/" & DbName & "/" & UC_Sale.U.CustID & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_SaleCustomer/" & DbName & "/" & UC_Sale.U.CustID & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 txtSCName.Text = dt.Rows(0).Item("CName").ToString
                 txtAddress.Text = dt.Rows(0).Item("Address").ToString

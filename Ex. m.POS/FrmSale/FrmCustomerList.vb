@@ -112,7 +112,7 @@ Public Class FrmCustomerList
         cboSearchType.SelectedIndex = 0
     End Sub
 
-    Private Sub Edit_Profile()
+    Private Async Sub Edit_Profile()
         If Intr_Condi = False Then
             MsgBox("Offline mode ဖြင့် ပြင်မရပါ")
             Exit Sub
@@ -125,7 +125,7 @@ Public Class FrmCustomerList
                 jsonObject("AID") = DGV_AllList.CurrentRow.Cells(4).Value.ToString
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Sale/Edit_Profile_Customer_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Sale/Edit_Profile_Customer_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -159,20 +159,7 @@ Public Class FrmCustomerList
         Dim cAID As String = GetID_to_String_off("Select CName From TblCProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
     End Sub
-    'Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
-    '    Try
-    '        Dim senderGrid = DirectCast(sender, DataGridView)
-    '        If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso
-    '        e.RowIndex >= 0 Then
-    '            If e.ColumnIndex <> 8 And e.ColumnIndex <> 7 Then
-    '                Edit_Profile()
-    '            End If
-    '        End If
-    '    Catch ex As Exception
 
-    '    End Try
-
-    'End Sub
     Private Sub Dgv_Refund_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellContentClick
         Try
             Dim senderGrid = DirectCast(sender, DataGridView)
@@ -190,7 +177,7 @@ Public Class FrmCustomerList
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub GetCredit(ByVal id As Integer)
+    Private Async Sub GetCredit(ByVal id As Integer)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -199,7 +186,7 @@ Public Class FrmCustomerList
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/cboName_TextChanged_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/cboName_TextChanged_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -214,7 +201,7 @@ Public Class FrmCustomerList
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub GetPoint(ByVal id As Integer)
+    Private Async Sub GetPoint(ByVal id As Integer)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -222,7 +209,7 @@ Public Class FrmCustomerList
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/GetCustPoint", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/GetCustPoint", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -266,7 +253,6 @@ Public Class FrmCustomerList
             Next
         End If
     End Sub
-
     Private Sub DataGridView1_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DGV_AllList.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If DGV_AllList.Columns(e.ColumnIndex).Name = "Column6" Then

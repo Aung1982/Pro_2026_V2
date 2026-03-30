@@ -77,14 +77,14 @@ Public Class FrmBankHireOpening
         End Try
     End Sub
 
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("isBankLone") = "1"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/loadToday_BankLone", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("UCFix/loadToday_BankLone", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

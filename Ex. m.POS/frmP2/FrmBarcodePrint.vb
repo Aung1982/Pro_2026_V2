@@ -459,7 +459,7 @@ Public Class FrmBarcodePrint
         ConfigUpdate()
         MsgBox("Update Complete")
     End Sub
-    Private Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
+    Private Async Sub txtBarcode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBarcode.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
 
@@ -472,7 +472,7 @@ Public Class FrmBarcodePrint
                 jsonObject("LoginStore") = LoginStore
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Purchase/BarcodePrint_KeyDown_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/BarcodePrint_KeyDown_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else

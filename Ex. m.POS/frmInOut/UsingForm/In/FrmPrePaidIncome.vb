@@ -24,7 +24,7 @@ Public Class FrmPrePaidIncome
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+    Private Async Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
         OAID = 0
         OName = ""
@@ -35,7 +35,7 @@ Public Class FrmPrePaidIncome
         jsonObject("LoginCashAccount") = LoginCashAccount
         jsonObject("LoginStore") = LoginStore
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
         If api.Success Then
             CashAccount_Table = api.Table
         Else
@@ -95,7 +95,7 @@ Public Class FrmPrePaidIncome
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -105,7 +105,7 @@ Public Class FrmPrePaidIncome
             jsonObject("type") = "PrePaidIncome"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_PrePaidIncome", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_PrePaidIncome", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

@@ -19,14 +19,16 @@ Public Class UC_PDraft
         InitializeComponent()
         U = Me
     End Sub
-    Public Sub CallDraft()
+    Public Async Sub CallDraft()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginStore") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Purchase/CallDraft_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/CallDraft_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -58,6 +60,7 @@ Public Class UC_PDraft
             Rpt_Print_Label = cboSearchType.Text
             Rpt_Print_Dgv = Dgv_Draft
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
 
@@ -85,13 +88,7 @@ Public Class UC_PDraft
         Dgv_Item.Visible = False
         cboSearchType.SelectedIndex = 0
         CallDraft()
-        'MenuStrip1.Font = Ft11
-        'MenuStrip1.ForeColor = Color.White
-        'MenuStrip1.Items.Clear()
-        'MenuStrip1.Items.Add("အဝယ်စာရင်းသွင်းရန်", Nothing, New EventHandler(AddressOf SetToSale))
-        'MenuStrip1.Items.Add("အသေးစိတ် ကြည့်ရန်", Nothing, New EventHandler(AddressOf ViewDetails))
-        'MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
-        'MenuStrip1.Hide()
+
         Dgv_All.Rows.Clear()
 
         lblAmount.Text = ""
@@ -140,21 +137,7 @@ Public Class UC_PDraft
         AddHandler Dgv_All.CellContentClick, AddressOf Dgv_All_CellContentClick
         AddHandler Dgv_Draft.CellDoubleClick, AddressOf Dgv_Draft_CellDoubleClick
     End Sub
-    'Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
-    '    If AddCtrlStd = False Then
-    '        CtrlAdd()
-    '    End If
-    'End Sub
-    'Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-    '    If Me.Visible = False AndAlso AddCtrlStd = True Then
-    '        CtrlRemove()
-    '    End If
-    'End Sub
-    'Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-    '    If AddCtrlStd = True Then
-    '        CtrlRemove()
-    '    End If
-    'End Sub
+
     Public Sub CtrlRemove()
         AddCtrlStd = False
         RemoveHandler Dgv_All.CellContentClick, AddressOf Dgv_All_CellContentClick
@@ -213,9 +196,7 @@ Public Class UC_PDraft
 
         UC_POut2.pnl_Draft.BackColor = Color.White
         UC_POut2.lbl_Draft.ForeColor = Color.Black
-        'Else
-        '    MsgBox("Not aviliable!")
-        'End If
+
     End Sub
     Private Sub ViewDetails()
         Try
@@ -224,7 +205,7 @@ Public Class UC_PDraft
 
         End Try
     End Sub
-    Private Sub Dele()
+    Private Async Sub Dele()
         Try
             If d_vrNo = "" Then
                 MsgBox("Select voucher first!")
@@ -238,7 +219,9 @@ Public Class UC_PDraft
                 jsonObject("RegKey") = RegKey
                 jsonObject("vrNo") = d_vrNo 'Vno
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = PostJsonToApi_DT("Purchase/DeleteCallSaveDraft_2", jsonToSend)
+                Me.Cursor = Cursors.WaitCursor
+                Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/DeleteCallSaveDraft_2", jsonToSend)
+                Me.Cursor = Cursors.Arrow
                 If api.Success Then
                     If api.val_1 = "0" Then
                         std = True
@@ -261,7 +244,7 @@ Public Class UC_PDraft
                 Exit Sub
             End If
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
         d_vrNo = ""
     End Sub
@@ -295,7 +278,7 @@ Public Class UC_PDraft
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Public Sub LoadAllDraft(ByVal rkey As String, ByVal Vno As String)
+    Public Async Sub LoadAllDraft(ByVal rkey As String, ByVal Vno As String)
         Try
             Label2.Text = "အမည်"
             Dim jsonObject As New JObject()
@@ -303,7 +286,9 @@ Public Class UC_PDraft
             jsonObject("Vno") = Vno
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Purchase/LoadAllDraft_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/LoadAllDraft_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -351,6 +336,7 @@ Public Class UC_PDraft
             Rpt_Print_Label = cboSearchType.Text
             Rpt_Print_Dgv = Dgv_All
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
     Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
@@ -370,14 +356,16 @@ Public Class UC_PDraft
                 'FrmPDraftOption.Do_Dgv = "Details"
         End Select
     End Sub
-    Public Sub CallDraftByItem()
+    Public Async Sub CallDraftByItem()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("LoginStore") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Purchase/CallDraftByItem_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/CallDraftByItem_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -404,6 +392,7 @@ Public Class UC_PDraft
             Rpt_Print_Label = cboSearchType.Text
             Rpt_Print_Dgv = Dgv_Item
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
 

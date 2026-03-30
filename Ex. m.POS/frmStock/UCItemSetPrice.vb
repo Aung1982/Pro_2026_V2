@@ -146,8 +146,7 @@ Public Class UCItemSetPrice
     '    End With
     'End Sub
 
-    Public Sub ReportSellByDate(ByVal cboDoType As String, ByVal CboSerch As String)
-        Me.Cursor = Cursors.WaitCursor
+    Public Async Sub ReportSellByDate(ByVal cboDoType As String, ByVal CboSerch As String)
         Try
             sAID = 0
             Dim jsonObject As New JObject()
@@ -157,7 +156,9 @@ Public Class UCItemSetPrice
             jsonObject("CboBlcSerch") = CboSerch
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/ReportSellByDateSetPrice_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/ReportSellByDateSetPrice_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -291,10 +292,10 @@ Public Class UCItemSetPrice
                 Rpt_Print_Dgv = Dgv_Row
             End If
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
+
     End Sub
     '    Private Sub DataGridView1_CellContentClick(sender As System.Object, e As DataGridViewCellEventArgs) ' Handles DataGridView1.CellContentClick
     '        Dim senderGrid = DirectCast(sender, DataGridView)
@@ -758,7 +759,7 @@ Public Class UCItemSetPrice
         isByOne = False
     End Sub
 
-    Private Sub DeleteStock()
+    Private Async Sub DeleteStock()
         Try
             Dim b_ As String = Dgv_Row.Rows(0).Cells(2).Value.ToString
             Dim s_ As String = Dgv_Row.Rows(0).Cells(3).Value.ToString
@@ -786,7 +787,7 @@ Public Class UCItemSetPrice
             jsonObject("stkname") = s_
             Dim jsonToSend As String = jsonObject.ToString()
             'Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
             If api.Success Then
                 rtn = api.val_1
             Else

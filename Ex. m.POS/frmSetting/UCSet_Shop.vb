@@ -202,6 +202,7 @@ Public Class UCSet_Shop
         AddComboRptType()
         St_Gp = St_GpCalculationType
         cboGPCalculate.SelectedIndex = St_GpCalculationType
+
         cboSalePrice.SelectedIndex = St_NumSalePrice - 1
 
         cboBgMonth.SelectedIndex = St_AppRegDate.Month - 1

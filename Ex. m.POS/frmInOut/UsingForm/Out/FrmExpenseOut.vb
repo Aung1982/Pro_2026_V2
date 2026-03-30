@@ -113,7 +113,7 @@ Public Class FrmExpenseOut
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
 
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
@@ -124,14 +124,15 @@ Public Class FrmExpenseOut
             jsonObject("type") = "PD§"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
             With DgvRow
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

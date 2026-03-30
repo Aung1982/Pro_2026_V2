@@ -37,7 +37,7 @@ Public Class UCSet_ULog
             Dgv_Topup.Columns(3).DefaultCellStyle.Format = "N0"
         End If
 
-        btnLog.BackColor = Color.FromArgb(255, 102, 0)
+        btnLog.BackColor = Color.FromArgb(125, 125, 125)
         btnLog.ForeColor = Color.White
 
         BtnSFee.BackColor = Color.White
@@ -85,34 +85,57 @@ Public Class UCSet_ULog
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
         LoadLog()
-        'Select Case Color.FromArgb(255, 102, 0)
-        '    Case btnLog.BackColor
-        '        'Dim sq_ As String = ""
-        '        'If CboAction.Text <> "" Then
-        '        '    sq_ = " and Action = N'" & CboAction.Text & "'"
-        '        'End If
-        '        'LoadLog(" Where Date BETWEEN '" & txtSDate.Text & "' AND '" & txtEDate.Text & "' and rKey = '" & RegKey & "'" & sq_)
-        '        LoadLog()
-        '    Case BtnSFee.BackColor
-        '        'LoadServerFee(" and IDate Between '" & txtSDate.Text & "'  and '" & txtEDate.Text & "'")
-        '        LoadServerFee()
-        'End Select
     End Sub
 
-    Public Sub LoadLog()
+    Public Async Sub LoadLog()
         Try
+            Dim Sdt As String = ""
+            Dim Edt As String = ""
+            Select Case cboDate.Text
+                Case "Today"
+                    Sdt = Today.ToString("yyyy-MM-dd")
+                    Edt = Today.ToString("yyyy-MM-dd")
+                Case "This Week"
+                    Dim today As Date = Date.Today
+                    ' Sunday = 0, Monday = 1, ... Saturday = 6
+                    Dim dow As Integer = CInt(today.DayOfWeek)
+                    Dim offset As Integer = If(dow = 0, -6, (1 - dow))
+                    Dim startOfWeek As Date = today.AddDays(offset)
+                    Dim endOfWeek As Date = startOfWeek.AddDays(6)
+                    ' ဒီလထဲမှာ Clamp လုပ်ချင်ရင်
+                    Dim firstDayOfMonth As Date = New Date(today.Year, today.Month, 1)
+                    Dim lastDayOfMonth As Date = firstDayOfMonth.AddMonths(1).AddDays(-1)
+                    If startOfWeek < firstDayOfMonth Then
+                        startOfWeek = firstDayOfMonth
+                    End If
+                    If endOfWeek > lastDayOfMonth Then
+                        endOfWeek = lastDayOfMonth
+                    End If
+                    Sdt = startOfWeek.ToString("yyyy-MM-dd")
+                    Edt = endOfWeek.ToString("yyyy-MM-dd")
+                Case "This Month"
+                    Dim mth As Date = New Date(Today.Year, Today.Month, 1)
+                    Sdt = mth.ToString("yyyy-MM-dd")
+                    Edt = mth.AddMonths(1).AddDays(-1).ToString("yyyy-MM-dd")
+                Case "Custom"
+                    Sdt = txtSDate.Value.ToString("yyyy-MM-dd")
+                    Edt = txtEDate.Value.ToString("yyyy-MM-dd")
+            End Select
+
             Dim oaction As String = ""
-            Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
-            Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            'Dim SDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
+            'Dim EDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
             If CboAction.Text <> "" Then oaction = CboAction.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("CboAction") = oaction
-            jsonObject("txtSDate") = SDate
-            jsonObject("txtEDate") = EDate
+            jsonObject("txtSDate") = Sdt
+            jsonObject("txtEDate") = Edt
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Setting/LoadLog_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Setting/LoadLog_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -141,17 +164,20 @@ Public Class UCSet_ULog
                 End If
             End With
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
 
-    Public Sub LoadServerFee()
+    Public Async Sub LoadServerFee()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Setting/LoadServerFee_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Setting/LoadServerFee_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -196,12 +222,13 @@ Public Class UCSet_ULog
                 End If
             End With
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
 
     Private Sub btnLog_Click(sender As Object, e As EventArgs) Handles btnLog.Click
-        btnLog.BackColor = Color.FromArgb(255, 102, 0)
+        btnLog.BackColor = Color.FromArgb(125, 125, 125)
         btnLog.ForeColor = Color.White
 
         BtnSFee.BackColor = Color.White
@@ -221,7 +248,7 @@ Public Class UCSet_ULog
     End Sub
 
     Private Sub BtnSFee_Click(sender As Object, e As EventArgs) Handles BtnSFee.Click
-        BtnSFee.BackColor = Color.FromArgb(255, 102, 0)
+        BtnSFee.BackColor = Color.FromArgb(125, 125, 125)
         BtnSFee.ForeColor = Color.White
 
         btnLog.BackColor = Color.White
@@ -238,5 +265,20 @@ Public Class UCSet_ULog
         lblTotal.Visible = True
         txtTotal.Visible = True
         LoadServerFee()
+    End Sub
+
+    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
+        cboDate.SelectedIndex = 0
+    End Sub
+    Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged
+        If cboDate.Text = "Custom" Then
+            txtSDate.Visible = True
+            txtEDate.Visible = True
+            cboDate.Visible = False
+        Else
+            txtSDate.Visible = False
+            txtEDate.Visible = False
+            cboDate.Visible = True
+        End If
     End Sub
 End Class
