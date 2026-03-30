@@ -64,7 +64,6 @@ Public Class FrmAddAccount
         Dele_Acc()
     End Sub
     Private Sub Dele_Acc()
-
         Try
             If AID.Text <> "" And OldAccount = "" Then
                 MsgBox("Invalid Account!")

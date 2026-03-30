@@ -38,7 +38,6 @@ Public Class FrmFixedCogsnItemSelect
         End Try
     End Sub
     Private Sub FrmFixedCogsnItemSelect_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
         If x_VrInPoint = True Then
             DgvRow.Columns(5).DefaultCellStyle.Format = "N2"
             DgvRow.Columns(6).DefaultCellStyle.Format = "N2"
@@ -51,10 +50,9 @@ Public Class FrmFixedCogsnItemSelect
 
         DgvDesign2(DgvRow)
         loadToday()
-        Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Me.Cursor = Cursors.WaitCursor
         Try
             Dim dt As DataTable
@@ -62,7 +60,9 @@ Public Class FrmFixedCogsnItemSelect
             jsonObject("RegKey") = RegKey
             jsonObject("isBankLone") = "0"
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("UCFix/getFixedConsignItem", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("UCFix/getFixedConsignItem", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -107,6 +107,5 @@ Public Class FrmFixedCogsnItemSelect
             Me.Cursor = Cursors.Arrow
             MsgBox("message: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
 End Class

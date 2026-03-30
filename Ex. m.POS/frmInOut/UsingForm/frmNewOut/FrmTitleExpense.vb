@@ -42,19 +42,19 @@ Public Class FrmTitleExpense
 
         LoadTitleName()
     End Sub
-    Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-        If Me.Visible = False AndAlso isActionService = True Then
-            Try
-                Me.Cursor = Cursors.WaitCursor
-                SendNoti("ExpenseTitle", "")
-                getExpenseTitle()
-                getExpenseSubTitle()
-                Me.Cursor = Cursors.Arrow
-            Catch ex As Exception
-                Me.Cursor = Cursors.Arrow
-            End Try
-        End If
-    End Sub
+    'Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
+    '    If Me.Visible = False AndAlso isActionService = True Then
+    '        Try
+    '            Me.Cursor = Cursors.WaitCursor
+    '            SendNoti("ExpenseTitle", "")
+    '            getExpenseTitle()
+    '            getExpenseSubTitle()
+    '            Me.Cursor = Cursors.Arrow
+    '        Catch ex As Exception
+    '            Me.Cursor = Cursors.Arrow
+    '        End Try
+    '    End If
+    'End Sub
     Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
         If isActionService = True Then
             Try
@@ -73,12 +73,12 @@ Public Class FrmTitleExpense
         FrmTitleExpenseAdd.ShowDialog()
     End Sub
 
-    Public Sub LoadTitleName()
+    Public Async Sub LoadTitleName()
         Try
-            'TblExpTitle AID,tName,rKey
-            'TblExpSubTitle AID,tAID,SubName,rKey
             Dim dt As New DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ExpTitle/" & DbName & "/" & RegKey)
+            Me.Cursor = Cursors.WaitCursor
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ExpTitle/" & DbName & "/" & RegKey)
+            Me.Cursor = Cursors.Arrow
             With DGVTitleName
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -94,6 +94,7 @@ Public Class FrmTitleExpense
                 End If
             End With
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
     End Sub
@@ -110,11 +111,13 @@ Public Class FrmTitleExpense
             MsgBox("Select Cash Account!")
         End If
     End Sub
-    Public Sub LoadSubServices(ByVal id As Integer)
+    Public Async Sub LoadSubServices(ByVal id As Integer)
         'TblExpTitle AID,tName,rKey
         'TblExpSubTitle AID,tAID,SubName,rKey
         Dim dt As New DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ExpSubTitle/" & DbName & "/" & RegKey & "/" & id)
+        Me.Cursor = Cursors.WaitCursor
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ExpSubTitle/" & DbName & "/" & RegKey & "/" & id)
+        Me.Cursor = Cursors.Arrow
         With DGVSubTitleName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

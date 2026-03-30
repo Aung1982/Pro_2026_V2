@@ -29,9 +29,9 @@ Partial Class FrmPurchaseIMEI
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmPurchaseIMEI))
         Me.txtIMEI = New System.Windows.Forms.TextBox()
         Me.SaleDgv = New System.Windows.Forms.DataGridView()
+        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.lblIMEI = New System.Windows.Forms.Label()
         Me.lblQty = New System.Windows.Forms.Label()
-        Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -98,6 +98,13 @@ Partial Class FrmPurchaseIMEI
         Me.SaleDgv.Size = New System.Drawing.Size(560, 262)
         Me.SaleDgv.TabIndex = 3432
         '
+        'Column5
+        '
+        Me.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.Column5.HeaderText = "IMEI"
+        Me.Column5.MinimumWidth = 6
+        Me.Column5.Name = "Column5"
+        '
         'lblIMEI
         '
         Me.lblIMEI.AutoSize = True
@@ -119,13 +126,6 @@ Partial Class FrmPurchaseIMEI
         Me.lblQty.Size = New System.Drawing.Size(44, 26)
         Me.lblQty.TabIndex = 3434
         Me.lblQty.Text = "8 pcs"
-        '
-        'Column5
-        '
-        Me.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.Column5.HeaderText = "IMEI"
-        Me.Column5.MinimumWidth = 6
-        Me.Column5.Name = "Column5"
         '
         'Panel1
         '
@@ -150,7 +150,7 @@ Partial Class FrmPurchaseIMEI
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(189, 40)
         Me.Button3.TabIndex = 7
-        Me.Button3.Text = "Clost"
+        Me.Button3.Text = "Close"
         Me.Button3.UseVisualStyleBackColor = False
         '
         'Label1

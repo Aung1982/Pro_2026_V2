@@ -173,7 +173,6 @@ Public Class FrmConversionItem
                 Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE Catg = '" & cboCatg.Text & "' AND SubCatg = '" & cboCatg.Text & "' LIMIT 1")
                 If StdCatg = "" Then
                     ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg,SubCatg) values ('" & cboCatg.Text & "','" & cboCatg.Text & "')«"
-                    '"INSERT INTO TblCatg (Catg) values ('" & cboCatg.Text & "')«"
                 End If
                 Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboUnit.Text & "' LIMIT 1")
                 If StdUnit = "" Then

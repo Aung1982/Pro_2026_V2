@@ -81,6 +81,7 @@ Partial Class UCPosRpt
         Me.cboSaleType = New System.Windows.Forms.ComboBox()
         Me.cboSaleSearch = New System.Windows.Forms.ComboBox()
         Me.DGVStock = New System.Windows.Forms.DataGridView()
+        Me.BtnRemVal = New System.Windows.Forms.Button()
         Me.pnlSaleDgv.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.pnlByVou.SuspendLayout()
@@ -758,11 +759,23 @@ Partial Class UCPosRpt
         Me.DGVStock.Size = New System.Drawing.Size(857, 243)
         Me.DGVStock.TabIndex = 3609
         '
+        'BtnRemVal
+        '
+        Me.BtnRemVal.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.BtnRemVal.Location = New System.Drawing.Point(201, 20)
+        Me.BtnRemVal.Name = "BtnRemVal"
+        Me.BtnRemVal.Size = New System.Drawing.Size(222, 33)
+        Me.BtnRemVal.TabIndex = 3610
+        Me.BtnRemVal.Text = "ကုန်လက်ကျန်တန်ဘိုး (for Check)"
+        Me.BtnRemVal.UseVisualStyleBackColor = True
+        Me.BtnRemVal.Visible = False
+        '
         'UCPosRpt
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.BtnRemVal)
         Me.Controls.Add(Me.DGVStock)
         Me.Controls.Add(Me.pnlSale)
         Me.Controls.Add(Me.btnStock)
@@ -837,4 +850,5 @@ Partial Class UCPosRpt
     Friend WithEvents DGVStock As DataGridView
     Friend WithEvents lblDelItem As Label
     Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents BtnRemVal As Button
 End Class

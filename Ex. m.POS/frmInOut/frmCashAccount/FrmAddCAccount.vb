@@ -12,7 +12,7 @@ Public Class FrmAddCAccount
 
         If cboCAccount.Text <> "" Then
             Find_BankAmount(cboCAccount.Text)
-            Find_CashAmount(cboCAccount.Text)
+            Find_CashAmountAsync(cboCAccount.Text)
         Else
             DgvRow.Rows.Clear()
             txtCash.Text = ""
@@ -72,6 +72,7 @@ Public Class FrmAddCAccount
                 End If
             Next
         End If
+
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("AID") = AID.Text
         jsonObjectnew("Cash_") = Cash_.ToString
@@ -92,7 +93,7 @@ Public Class FrmAddCAccount
             MsgBox(responseDictnew("message").ToString)
         End If
     End Sub
-    Private Sub Find_BankAmount(ByVal ca As String)
+    Private Async Sub Find_BankAmount(ByVal ca As String)
         Try
             DgvRow.Rows.Clear()
             Dim jsonObject As New JObject()
@@ -100,7 +101,7 @@ Public Class FrmAddCAccount
             jsonObject("ca") = ca
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_BankAmount_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Find_BankAmount_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -141,25 +142,14 @@ Public Class FrmAddCAccount
         End Try
     End Sub
 
-    Private Sub Find_CashAmount(ByVal ca As String)
+    Private Async Sub Find_CashAmountAsync(ByVal ca As String)
         Try
-            'Dim ds As New DataSet
-            'ds = New DataSet()
-            'Dim da As SqlDataAdapter
-            'Dim sq As String = "SELECT TOP (1) InAmt as amt,AID,convert(varchar,IDate,103) as IDate FROM TblBalance  WHERE  rKey = '" & RegKey & "' AND CashAccount = N'" & ca & "'" &
-            '    " AND Abt = N'Cash Account Opening'  Order By AID DESC"
-            'da = New SqlDataAdapter(sq, conn)
-            'da.Fill(ds, "A")
-            'If ds.Tables("A").Rows().Count > 0 Then
-            'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/Find_CashAmount/" & DbName & "/" & RegKey & "/" & ca.Replace("/", "^"))
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("ca") = ca
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/Find_CashAmount_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Find_CashAmount_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -195,7 +185,7 @@ Public Class FrmAddCAccount
     Private Sub cboCAccount_DropDownClosed(sender As Object, e As EventArgs) Handles cboCAccount.DropDownClosed
         If cboCAccount.Text <> "" Then
             Find_BankAmount(cboCAccount.Text)
-            Find_CashAmount(cboCAccount.Text)
+            Find_CashAmountAsync(cboCAccount.Text)
         Else
             DgvRow.Rows.Clear()
             txtCash.Text = ""

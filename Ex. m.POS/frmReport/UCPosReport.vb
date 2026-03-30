@@ -457,7 +457,7 @@ Public Class UCPosReport
         End If
     End Sub
 
-    Public Sub ImeiClickPurchase(ByVal bar_ As String, ByVal S_ As String, ByVal vno As String)
+    Public Async Sub ImeiClickPurchase(ByVal bar_ As String, ByVal S_ As String, ByVal vno As String)
         Me.Cursor = Cursors.WaitCursor
         Try
             Dim q_ As Integer = 0
@@ -469,7 +469,7 @@ Public Class UCPosReport
             jsonObject("vno") = vno
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ImeiClickPurchase_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ImeiClickPurchase_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -527,7 +527,7 @@ Public Class UCPosReport
             End Try
         End If
     End Sub
-    Public Sub ExpClick(ByVal bar_ As String, ByVal S_ As String)
+    Public Async Sub ExpClick(ByVal bar_ As String, ByVal S_ As String)
         Try
             Dim q_ As Integer = 0
             Dim imei_ As String = ""
@@ -545,7 +545,7 @@ Public Class UCPosReport
             jsonObject("S_") = S_
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ExpClick_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ExpClick_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -570,7 +570,7 @@ Public Class UCPosReport
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String)
+    Public Async Sub ImeiClick(ByVal bar_ As String, ByVal S_ As String)
         Try
             Dim q_ As Integer = 0
             Dim imei_ As String = ""
@@ -589,7 +589,7 @@ Public Class UCPosReport
             jsonObject("S_") = S_
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ImeiClick_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ImeiClick_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -969,7 +969,7 @@ Public Class UCPosReport
                 getReportOther()
         End Select
     End Sub
-    Public Sub ReportExpired()
+    Public Async Sub ReportExpired()
         Try
 
             Dim Sq As String = ""
@@ -988,7 +988,7 @@ Public Class UCPosReport
             jsonObject("cboStore") = Sq
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportExpired_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportExpired_dt_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -1035,7 +1035,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Private Sub PurchaseRpt()
+    Private Async Sub PurchaseRpt()
         Try
             Dim dt1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
             Dim dt2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
@@ -1057,7 +1057,7 @@ Public Class UCPosReport
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportPurchase_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportPurchase_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -1301,7 +1301,7 @@ Public Class UCPosReport
                 ReportSell_ByTotal(p_, v_, Sdt, Edt)
         End Select
     End Sub
-    Public Sub ReportSell_ByItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+    Public Async Sub ReportSell_ByItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
@@ -1315,7 +1315,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByItem_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSaleByItem_dt_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -1376,7 +1376,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Public Sub ReportSell_ByItem_FocTax_Dis(ByVal para As String, ByVal d1 As String, ByVal d2 As String)
+    Public Async Sub ReportSell_ByItem_FocTax_Dis(ByVal para As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dim Sq As String = ""
             Dim Store As String = ""
@@ -1390,7 +1390,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByItem_FocDisTax_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSaleByItem_FocDisTax_dt_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -1435,7 +1435,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Public Sub ReportSell_BSelItm(ByVal d1 As String, ByVal d2 As String, ByVal Ord As String, ByVal pPrice As Integer)
+    Public Async Sub ReportSell_BSelItm(ByVal d1 As String, ByVal d2 As String, ByVal Ord As String, ByVal pPrice As Integer)
         Try
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
@@ -1448,7 +1448,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleBsetSelling_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSaleBsetSelling_dt_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -1502,7 +1502,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Public Sub ReportSell_ByVoucher(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+    Public Async Sub ReportSell_ByVoucher(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dgv_Sale2.Columns(2).Visible = True
             Dgv_Sale2.Columns(8).Visible = True
@@ -1525,7 +1525,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByVoucher_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSaleByVoucher_dt_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -1589,7 +1589,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Public Sub ReportSell_ByDate(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+    Public Async Sub ReportSell_ByDate(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dgv_Sale2.Columns(2).Visible = False
             Dgv_Sale2.Columns(8).Visible = False
@@ -1610,7 +1610,7 @@ Public Class UCPosReport
                 jsonObject("d2") = d2
                 jsonObject("Store") = Store
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByDateStaff_dt_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSaleByDateStaff_dt_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -1631,7 +1631,7 @@ Public Class UCPosReport
                 jsonObject("vlue") = vlue
                 jsonObject("Store") = Store
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByDate_dt_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSaleByDate_dt_2", jsonToSend)
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -1698,7 +1698,7 @@ Public Class UCPosReport
         End Try
     End Sub
 
-    Public Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
+    Public Async Sub ReportSell_ByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String)
         Try
             Dim Store As String = ""
             If cboStore.Text <> "" Then Store = cboStore.Text
@@ -1712,7 +1712,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSaleByTotal_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSaleByTotal_dt_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -1792,7 +1792,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Public Sub ReportSell_ByDelivery(ByVal d1 As String, ByVal d2 As String)
+    Public Async Sub ReportSell_ByDelivery(ByVal d1 As String, ByVal d2 As String)
         Try
             Dim DelidoType As String = ""
             Dim DeliSearch As String = ""
@@ -1810,7 +1810,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportSell_ByDelivery_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportSell_ByDelivery_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -2017,7 +2017,7 @@ Public Class UCPosReport
         cboDoType.Items.Add("လက်ကျန်မရှိသောစာရင်း")
         cboDoType.Items.Add("Discount %")
     End Sub
-    Public Sub ReportStock()
+    Public Async Sub ReportStock()
         Try
             Dim p_ As String = ""
             Dim v_ As String = ""
@@ -2043,7 +2043,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportStock_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportStock_dt_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -2287,7 +2287,7 @@ Public Class UCPosReport
         End Select
 
     End Sub
-    Private Sub getTranser(ByVal d1 As String, ByVal d2 As String)
+    Private Async Sub getTranser(ByVal d1 As String, ByVal d2 As String)
         Dim St As String = ""
         Dim Search As String = ""
         Dim DoType As String = ""
@@ -2318,7 +2318,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/getTranser_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/getTranser_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -2364,7 +2364,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Private Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer)
+    Private Async Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer)
         Try
             Dim St As String = ""
             Dim Search As String = ""
@@ -2394,7 +2394,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/GetDmgOrUsaged_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/GetDmgOrUsaged_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -2443,7 +2443,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Private Sub getRefund(ByVal d1 As String, ByVal d2 As String)
+    Private Async Sub getRefund(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
         Dim St As String = ""
         Dim Search As String = ""
@@ -2475,7 +2475,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/getRefund_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/getRefund_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -2522,7 +2522,7 @@ Public Class UCPosReport
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Private Sub getReturn(ByVal d1 As String, ByVal d2 As String)
+    Private Async Sub getReturn(ByVal d1 As String, ByVal d2 As String)
         Dim Sq As String = ""
         Dim St As String = ""
         Dim Search As String = ""
@@ -2560,7 +2560,7 @@ Public Class UCPosReport
             jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/getReturn_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/getReturn_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

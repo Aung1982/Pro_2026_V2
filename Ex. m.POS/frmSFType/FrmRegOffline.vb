@@ -40,7 +40,8 @@ Public Class FrmRegOffline
         End If
         CreateTBL_Off(s_)
         ApiUrl = txtApiUrl.Text
-        If RegisterCheck() = True Then
+        Dim std As Boolean = RegisterCheck()
+        If std Then
             RegKey = ""
             Intr_Condi = False
             FrmLogin.Show()

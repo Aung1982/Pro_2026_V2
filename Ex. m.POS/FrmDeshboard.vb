@@ -499,27 +499,7 @@ Public Class FrmDeshboard
             MsgBox("Offline ဖြင့်ဝင်ထားသည် အသုံးပြုမရပါ။")
             Exit Sub
         End If
-        'If IsConnectedToInternet() = False Then
-        '    Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းသုံးမည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-        '    Select Case result
-        '        Case DialogResult.Yes
-        '            Intr_Condi = False
-        '            UC_ShopClose.Close_ShopFunction()
-        '        Case DialogResult.No
-        '            Exit Sub
-        '    End Select
-        'End If
 
-        'Dim ChkInt As String = ChkLoginUserStd()
-        'If ChkInt <> "" Then
-        '    If ChkInt = "Internet connection မရပါ။" Then
-        '        MsgBox(ChkInt)
-        '        Exit Sub
-        '    Else
-        '        MsgBox(ChkInt)
-        '        End
-        '    End If
-        'End If
 
         If ChkData_Purchase() = False Then Exit Sub
         If ChkData_Sale() = False Then Exit Sub

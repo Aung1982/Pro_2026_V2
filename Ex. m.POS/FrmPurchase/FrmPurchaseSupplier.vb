@@ -17,7 +17,7 @@ Public Class FrmPurchaseSupplier
         _toolTip.SetToolTip(txtCash, "F1 (Purchase Not Print),F2 (Purchase and Print),")
         _toolTip.SetToolTip(txtSCName, "ENTER (Set Supplier).")
     End Sub
-    Private Sub LoadCustomer()
+    Private Async Sub LoadCustomer()
         'Dim Q1 As String = "(( (Select  Sum(D.Price * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID  and D.isFOC = 0 Group By D.SID) + S.OAmt) "
         'Q1 = Q1 & " -  (Select Sum((OutAmt + DisAmt + OutAmt_b) - (InAmt + InAmt_b)) from TblBalance As D1 where D1.SAID = S.AID   Group By D1.SAID)) As Amt,"
         'Q1 = Q1 & "(((Select  Sum(D.FPrice * D.Qty) As Amt from TblPurchase As D where D.SID = S.AID and D.isFOC = 0  Group By D.SID) + S.FAmt) "
@@ -32,7 +32,7 @@ Public Class FrmPurchaseSupplier
         Try
 
             Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadCustomer/" & DbName & "/" & RegKey & "/" & UC_Purchase.U.CustID)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadCustomer/" & DbName & "/" & RegKey & "/" & UC_Purchase.U.CustID)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 txtSCName.Text = dt.Rows(0).Item("SName").ToString
                 txtRemKs.Text = dt.Rows(0).Item("Amt").ToString

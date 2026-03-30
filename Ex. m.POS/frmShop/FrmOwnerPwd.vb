@@ -10,7 +10,7 @@ Public Class FrmOwnerPwd
         txtPwd.Text = ""
         txtPwd.Focus()
     End Sub
-    Private Sub txtPwd_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPwd.KeyDown
+    Private Async Sub txtPwd_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPwd.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
                 If txtPwd.Text <> "" Then
@@ -21,7 +21,7 @@ Public Class FrmOwnerPwd
                     jsonObject("Pwd") = txtPwd.Text
                     Dim jsonToSend As String = jsonObject.ToString()
                     Dim dt As DataTable
-                    Dim api As ApiResult = PostJsonToApi_DT("Global/loadPermission_2", jsonToSend)
+                    Dim api As ApiResult = Await PostJsonToApi_DT("Global/loadPermission_2", jsonToSend)
                     If api.Success Then
                         dt = api.Table
                     Else

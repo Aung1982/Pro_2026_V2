@@ -100,8 +100,7 @@ Public Class UCGenrealLedger
         DgvRow.Rows(rw).Cells(4).Value = dte
         DgvRow.Rows(rw).Cells(0).Style.Font = f1
     End Sub
-    Private Sub DataSetFrom_()
-        Me.Cursor = Cursors.WaitCursor
+    Private Async Sub DataSetFrom_()
         Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
         Dim edDate As String = "" 'Today.ToString("yyyy-MM-dd")         ' လက်ရှိ Date အပြည့်
         Select Case cboDate.Text
@@ -152,9 +151,11 @@ Public Class UCGenrealLedger
             jsonObject("isLedger") = 1
             jsonObject("txtSDate") = stDate
             jsonObject("txtEDate") = edDate
+            Me.Cursor = Cursors.WaitCursor
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/getLedger_SP_dt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/getLedger_SP_dt_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -180,9 +181,8 @@ Public Class UCGenrealLedger
             Rpt_Print_Label = "Ledger (" & stDate & " to " & edDate & ")"
             Rpt_Print_Dgv = DgvRow
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadToDgv(ByVal d As String)
 
@@ -200,7 +200,6 @@ Public Class UCGenrealLedger
         DataSetFrom_()
     End Sub
     Private Sub DgvRow_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
-        Me.Cursor = Cursors.WaitCursor
         Try
             Dim senderGrid = DirectCast(sender, DataGridView)
             If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
@@ -213,78 +212,69 @@ Public Class UCGenrealLedger
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
 
-    Private Sub DetailClick(ByVal cName As String, ByVal get_d As String, ByVal title_ As String)
+    Private Async Sub DetailClick(ByVal cName As String, ByVal get_d As String, ByVal title_ As String)
         Try
-            'Select Case cName
-            '    Case "SLE", "CrdSale", "CInByAmt", "CInSaYan", "CInCODYa", "CInYaYanShiYa", "SInSaYanBack", "SInYaYanShiYa", "OthInKyoYa", "OthInBnk", "OthInGenYa", "PrepaidRecv", "TrIn", "PRA", "PUR", "CrdPUR",
-            '          "COutPayYanShiPay", "COutSaYanBack", "SOutByAmt", "SOutSaYanPay", "SOutPayYanShiPay", "SOutConsg", "OthOutKyoAmt", "SOutBankAmt", "Refund", "VCost", "OutSyFixed", "OutFxAsst", "PD§",
-            '          "TrOut", "OutFxAsstConPaid", "PrepaidExp", "Expense§", "SOutBankAmtAtoe", "OthOutPayForTax", "VC§", "SRA", "CapitalIn"
-            '        Exit Select
-            '    Case Else
-            '        MsgBox("ဒီခေါင်းစဉ်ကို အသေးစိတ်ကြည့်မရပါ")
-            '        Exit Sub
-            'End Select
 
             Dim stDate As String = txtSDate.Value.ToString("yyyy-MM-dd")
-                Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
-                Dim jsonObject As New JObject()
-                jsonObject("RegKey") = RegKey
-                jsonObject("cboDate") = get_d
+            Dim edDate As String = txtEDate.Value.ToString("yyyy-MM-dd")
+            Dim jsonObject As New JObject()
+            jsonObject("RegKey") = RegKey
+            jsonObject("cboDate") = get_d
             jsonObject("cName") = cName
             jsonObject("Title") = DgvRow.CurrentRow.Cells(0).Value.ToString
-                jsonObject("txtSDate") = stDate
-                jsonObject("txtEDate") = edDate
-                jsonObject("LoginStore") = LoginStore
-                Dim jsonToSend As String = jsonObject.ToString()
-                Dim dt As DataTable
-                Dim api As ApiResult = PostJsonToApi_DT("Cash/getLedger_DetailClick_2", jsonToSend)
-                If api.Success Then
-                    dt = api.Table
-                Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                    Exit Sub
-                End If
+            jsonObject("txtSDate") = stDate
+            jsonObject("txtEDate") = edDate
+            jsonObject("LoginStore") = LoginStore
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/getLedger_DetailClick_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
 
-                With DgvDetails
-                    .DataSource = Nothing
-                    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                        .AutoGenerateColumns = False
-                        .ColumnCount = 3
-                        .Columns(0).DataPropertyName = "IDate"
-                        .Columns(1).DataPropertyName = "VNo"
-                        .Columns(2).DataPropertyName = "Amt"
+            With DgvDetails
+                .DataSource = Nothing
+                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                    .AutoGenerateColumns = False
+                    .ColumnCount = 3
+                    .Columns(0).DataPropertyName = "IDate"
+                    .Columns(1).DataPropertyName = "VNo"
+                    .Columns(2).DataPropertyName = "Amt"
 
-                        If cName = "CInByAmt" Then
-                            Dim rR1 As Double = dt.Compute("SUM(Amt2)", "")
-                            Dim Rw As DataRow = dt.NewRow
-                            Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
-                            Rw("Amt") = rR1
-                            dt.Rows.Add(Rw)
-                        End If
-
-                        If cName = "SOutByAmt" Then  '(d.OutAmt + d.OutAmt_b) AS Amt2
-                            Dim rR1 As Double = dt.Compute("SUM(Amt2)", "")
-                            Dim Rw As DataRow = dt.NewRow
-                            Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
-                            Rw("Amt") = rR1
-                            dt.Rows.Add(Rw)
-                        End If
-
-                        .DataSource = dt
-                        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                        .Columns(1).HeaderText = title_
+                    If cName = "CInByAmt" Then
+                        Dim rR1 As Double = dt.Compute("SUM(Amt2)", "")
+                        Dim Rw As DataRow = dt.NewRow
+                        Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
+                        Rw("Amt") = rR1
+                        dt.Rows.Add(Rw)
                     End If
-                End With
+
+                    If cName = "SOutByAmt" Then  '(d.OutAmt + d.OutAmt_b) AS Amt2
+                        Dim rR1 As Double = dt.Compute("SUM(Amt2)", "")
+                        Dim Rw As DataRow = dt.NewRow
+                        Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
+                        Rw("Amt") = rR1
+                        dt.Rows.Add(Rw)
+                    End If
+
+                    .DataSource = dt
+                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                    .Columns(1).HeaderText = title_
+                End If
+            End With
 
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
-
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub UCGenrealLedger_Load(sender As Object, e As EventArgs) Handles Me.Load
         cboStore.DataSource = Store_Table

@@ -42,13 +42,13 @@ Public Class FrmPaidForTax
 
     End Sub
 
-    Private Sub GetPayeAbleTax()
+    Private Async Sub GetPayeAbleTax()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             Dim jsonToSend As String = jsonObject.ToString()
             Dim v1 As Double = 0
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmTaxPaidForTaxAmount", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmTaxPaidForTaxAmount", jsonToSend)
             If api.Success Then
                 v1 = api.val_1
             Else
@@ -133,7 +133,7 @@ Public Class FrmPaidForTax
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -143,7 +143,9 @@ Public Class FrmPaidForTax
             jsonObject("type") = "OthOutPayForTax"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmCustomerOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmCustomerOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else

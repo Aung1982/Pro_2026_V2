@@ -25,7 +25,7 @@ Public Class FrmSaYanForFixedAst
         End With
     End Sub
 
-    Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+    Private Async Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.Cursor = Cursors.WaitCursor
         OAID = 0
         OName = ""
@@ -40,7 +40,7 @@ Public Class FrmSaYanForFixedAst
         jsonObject("LoginCashAccount") = LoginCashAccount
         jsonObject("LoginStore") = LoginStore
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
         If api.Success Then
             CashAccount_Table = api.Table
         Else
@@ -161,7 +161,7 @@ Public Class FrmSaYanForFixedAst
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -170,7 +170,7 @@ Public Class FrmSaYanForFixedAst
             jsonObject("LoginCashAccount") = LoginCashAccount
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmSayanforfixedast_loadToday_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmSayanforfixedast_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -353,14 +353,14 @@ Public Class FrmSaYanForFixedAst
             CalculateB()
         End If
     End Sub
-    Private Sub CalculateB()
+    Private Async Sub CalculateB()
 
         Dim Amt As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("OAID") = OAID.ToString
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Cash/CalculateB_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Cash/CalculateB_2", jsonToSend)
         If api.Success Then
             Amt = ChangeNumber(api.val_1)
         Else

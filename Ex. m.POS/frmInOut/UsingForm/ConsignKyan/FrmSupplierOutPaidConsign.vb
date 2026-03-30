@@ -15,9 +15,9 @@ Public Class FrmSupplierOutPaidConsign
         End If
     End Sub
 
-    Private Sub cboName_TextChanged()
+    Private Async Sub cboName_TextChanged()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then
@@ -204,7 +204,7 @@ Public Class FrmSupplierOutPaidConsign
         FindConsign()
     End Sub
 
-    Public Sub FindConsign()
+    Public Async Sub FindConsign()
         Dim dte1 As String = txtSDate.Value.ToString("yyyy-MM-dd")
         Dim dte2 As String = txtEDate.Value.ToString("yyyy-MM-dd")
 
@@ -225,7 +225,7 @@ Public Class FrmSupplierOutPaidConsign
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("UCOthOut/FindConsign_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("UCOthOut/FindConsign_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

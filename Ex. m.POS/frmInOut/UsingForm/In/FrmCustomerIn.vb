@@ -138,7 +138,7 @@ Public Class FrmCustomerIn
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -148,7 +148,9 @@ Public Class FrmCustomerIn
             jsonObject("isDeli") = "0"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forPaidByVouAndDeli", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_forPaidByVouAndDeli", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else

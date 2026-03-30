@@ -87,7 +87,7 @@ Public Class FrmOTP
             Dim dt As DataTable
             Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/RegStdReport_V3/" & otp &
                 "/" & regPhNo & "/" & mail & "/" & t
-            dt = Api_DtTable(Qry_Login)
+            dt = Api_DtTable_no_Anyc(Qry_Login)
             If dt.Rows().Count > 0 Then
                 Dim Amt As Integer = dt.Rows(0).Item("AID")
                 Return Amt
@@ -125,7 +125,7 @@ Public Class FrmOTP
             Dim dt As DataTable
             Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/ConfirmOtpReport_V3/" &
                 otp & "/" & mail & "/" & regPNo_
-            dt = Api_DtTable(Qry_Login)
+            dt = Api_DtTable_no_Anyc(Qry_Login)
             If dt.Rows().Count > 0 Then
                 Dim Amt As Integer = dt.Rows(0).Item("AID")
                 Select Case Amt

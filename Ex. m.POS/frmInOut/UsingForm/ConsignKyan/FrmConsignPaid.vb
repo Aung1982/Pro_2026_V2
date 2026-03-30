@@ -133,9 +133,9 @@ Public Class FrmConsignPaid
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
-    Private Sub cboName_TextChanged()
+    Private Async Sub cboName_TextChanged()
         Dim dt As DataTable
-        dt = Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/SupplierConsignBalance/" & DbName & "/" & RegKey & "/" & SAID)
+        dt = Await Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/SupplierConsignBalance/" & DbName & "/" & RegKey & "/" & SAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             txtBalance.Text = Tp(dt.Rows(0).Item("Amt"))
         Else

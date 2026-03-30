@@ -27,6 +27,7 @@ Public Class FrmOpeningProfile
         Label3.Visible = False
         Label2.Visible = False
         Label6.Visible = False
+        txtClrs()
         Select Case cboProfile.Text
             Case "Customer"
                 lblLimit.Visible = True
@@ -67,7 +68,18 @@ Public Class FrmOpeningProfile
         cboDivision.Text = ""
         ChkConsig.Checked = False
     End Sub
-
+    Public Sub txtClrsOther()
+        txtAddress.Text = ""
+        'cboName.Text = ""
+        txtPhNo.Text = ""
+        AID.Text = ""
+        txtRemark.Text = ""
+        txtOrgName.Text = ""
+        txtLAmt.Text = ""
+        cboTown.Text = ""
+        cboDivision.Text = ""
+        ChkConsig.Checked = False
+    End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
@@ -435,7 +447,7 @@ Public Class FrmOpeningProfile
     End Sub
 
 
-    Private Sub GetCustomer()
+    Private Async Sub GetCustomer()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -444,7 +456,7 @@ Public Class FrmOpeningProfile
             jsonObject("t") = ""
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -477,7 +489,7 @@ Public Class FrmOpeningProfile
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub GetSupplier()
+    Private Async Sub GetSupplier()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -486,7 +498,7 @@ Public Class FrmOpeningProfile
             jsonObject("t") = ""
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -522,7 +534,7 @@ Public Class FrmOpeningProfile
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub GetDelivery()
+    Private Async Sub GetDelivery()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -531,7 +543,7 @@ Public Class FrmOpeningProfile
             jsonObject("t") = ""
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -561,7 +573,7 @@ Public Class FrmOpeningProfile
             MsgBox(ex.Message)
         End Try
     End Sub
-    Private Sub GetOther(ByVal t As String)
+    Private Async Sub GetOther(ByVal t As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -570,7 +582,7 @@ Public Class FrmOpeningProfile
             jsonObject("t") = t
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/GetOpeningProfile", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -629,6 +641,7 @@ Public Class FrmOpeningProfile
             Case Keys.Enter
                 Try
                     If cboName.Text <> "" Then
+                        txtClrsOther()
                         Me.Cursor = Cursors.WaitCursor
                         Select Case cboProfile.Text
                             Case "Customer"

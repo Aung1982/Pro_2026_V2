@@ -42,10 +42,12 @@ Public Class FrmSalePerson
     End Sub
 
 
-    Public Sub loadDGV()
+    Public Async Sub loadDGV()
         Try
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_StaffName/" & DbName & "/" & RegKey)
+            Me.Cursor = Cursors.WaitCursor
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_StaffName/" & DbName & "/" & RegKey)
+            Me.Cursor = Cursors.Arrow
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

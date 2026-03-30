@@ -38,7 +38,7 @@ Module Mod_Noti
             End Sub)
         Await StartConn()
     End Function
-    Public Sub RcvMsgAction(ByVal Title As String, ByVal msg As String)
+    Public Async Sub RcvMsgAction(ByVal Title As String, ByVal msg As String)
         Select Case Title
             Case ""
                 If msg <> "" Then CreateTBL_OffNonRtn(msg.Replace("«", ";"))
@@ -74,7 +74,7 @@ Module Mod_Noti
                 jsonObject("RegKey") = RegKey
                 jsonObject("RegAcNo") = RegAcNo
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = PostJsonToApi_DT("Global/ChkLoginUserStd_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Global/ChkLoginUserStd_2", jsonToSend)
                 If api.Success Then
                     Std = api.val_1
                 End If

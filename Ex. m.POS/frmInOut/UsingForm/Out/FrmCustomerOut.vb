@@ -41,10 +41,7 @@ Public Class FrmCustomerOut
 
         DgvDesign2(DgvRow)
         loadToday()
-
         LoadAbt()
-
-
         If x_VrInPoint = True Then
             DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
@@ -55,7 +52,6 @@ Public Class FrmCustomerOut
 
     End Sub
     Private Sub Dele()
-
         Try
             Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
             If aid <> "" Then
@@ -121,7 +117,7 @@ Public Class FrmCustomerOut
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -131,7 +127,9 @@ Public Class FrmCustomerOut
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmCustomerOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmCustomerOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -212,6 +210,7 @@ Public Class FrmCustomerOut
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmCustomerOut_DoAction", jsonToSendnew)
+        Me.Cursor = Cursors.Arrow
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
@@ -231,7 +230,6 @@ Public Class FrmCustomerOut
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Function GetDoType() As String

@@ -2,7 +2,7 @@
 
 Public Class FrmIMEIEditPurchase
     Dim UCPVr As UC_PVr = New UC_PVr
-    Private Sub txtImei_KeyDown(sender As Object, e As KeyEventArgs) Handles txtImei.KeyDown
+    Private Async Sub txtImei_KeyDown(sender As Object, e As KeyEventArgs) Handles txtImei.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
                 If txtImei.Text <> "" Then
@@ -12,7 +12,7 @@ Public Class FrmIMEIEditPurchase
                     jsonObject("RegKey") = RegKey
                     jsonObject("txtBarcode") = txtImei.Text
                     Dim jsonToSend As String = jsonObject.ToString()
-                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseIMEIKeyDown_2", jsonToSend)
+                    Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/PurchaseIMEIKeyDown_2", jsonToSend)
                     If api.Success Then
                         haveIMEI = api.val_1
                     Else

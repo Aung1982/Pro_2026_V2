@@ -504,7 +504,7 @@ Partial Class UCStockBalance
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(335, 329)
+        Me.DgvDetails.Size = New System.Drawing.Size(335, 349)
         Me.DgvDetails.TabIndex = 3535
         '
         'DataGridViewTextBoxColumn8
@@ -544,44 +544,48 @@ Partial Class UCStockBalance
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(799, 482)
+        Me.Label1.Location = New System.Drawing.Point(799, 498)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(64, 26)
         Me.Label1.TabIndex = 3537
         Me.Label1.Text = "စုစုပေါင်း"
+        Me.Label1.Visible = False
         '
         'lblTotalIn
         '
         Me.lblTotalIn.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblTotalIn.AutoSize = True
         Me.lblTotalIn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalIn.Location = New System.Drawing.Point(975, 482)
+        Me.lblTotalIn.Location = New System.Drawing.Point(975, 498)
         Me.lblTotalIn.Name = "lblTotalIn"
         Me.lblTotalIn.Size = New System.Drawing.Size(26, 26)
         Me.lblTotalIn.TabIndex = 3538
         Me.lblTotalIn.Text = "20"
+        Me.lblTotalIn.Visible = False
         '
         'lblTotalOut
         '
         Me.lblTotalOut.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblTotalOut.AutoSize = True
         Me.lblTotalOut.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalOut.Location = New System.Drawing.Point(1056, 482)
+        Me.lblTotalOut.Location = New System.Drawing.Point(1056, 498)
         Me.lblTotalOut.Name = "lblTotalOut"
         Me.lblTotalOut.Size = New System.Drawing.Size(26, 26)
         Me.lblTotalOut.TabIndex = 3539
         Me.lblTotalOut.Text = "30"
+        Me.lblTotalOut.Visible = False
         '
         'lblTotalQty
         '
         Me.lblTotalQty.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblTotalQty.AutoSize = True
         Me.lblTotalQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalQty.Location = New System.Drawing.Point(975, 521)
+        Me.lblTotalQty.Location = New System.Drawing.Point(975, 531)
         Me.lblTotalQty.Name = "lblTotalQty"
         Me.lblTotalQty.Size = New System.Drawing.Size(26, 26)
         Me.lblTotalQty.TabIndex = 3542
         Me.lblTotalQty.Text = "30"
+        Me.lblTotalQty.Visible = False
         '
         'Label6
         '
@@ -589,11 +593,12 @@ Partial Class UCStockBalance
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(799, 521)
+        Me.Label6.Location = New System.Drawing.Point(799, 531)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(174, 26)
         Me.Label6.TabIndex = 3540
         Me.Label6.Text = "ဆိုင်လက်ကျန်အရေအတွက်"
+        Me.Label6.Visible = False
         '
         'Label2
         '

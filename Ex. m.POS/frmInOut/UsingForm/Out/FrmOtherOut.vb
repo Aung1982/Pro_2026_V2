@@ -43,7 +43,6 @@ Public Class FrmOtherOut
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
 
-
     End Sub
     Private Sub Dele()
         Try
@@ -113,7 +112,7 @@ Public Class FrmOtherOut
 
         End Try
     End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -123,7 +122,9 @@ Public Class FrmOtherOut
             jsonObject("type") = "OthOutSitePay"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else

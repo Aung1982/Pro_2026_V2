@@ -131,7 +131,7 @@ Public Class FrmSplesh
         RegisterShopName = ""
         Try
             Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getLoginCtrlData_Pro2026/" & RegKey 'Android မှာ ပြင်ရန်
-            Dim dt As DataTable = Api_DtTable(Qry_Login)
+            Dim dt As DataTable = Api_DtTable_no_Anyc(Qry_Login)
             If dt.Rows.Count > 0 Then
                 With dt
                     For i As Integer = 0 To .Rows.Count - 1
@@ -226,11 +226,6 @@ Public Class FrmSplesh
             MsgBox("Openfilelocation ကို full permission ပေးဖို့လိုပါသည်။ Excellent ကို ဆက်သွယ်ပါ။")
         End Try
         Try
-            'Dim g_3Val() As String = GetString_to_LogIn3Val("Select Top(1) InfoImgPro,pwd,ISNULL(linkPro,'') As linkPro from TblServer Where server = '" & SrvAddress.Trim & "'")
-            'Dim g_3Val() As String = GetData3stringFromApi("http://" & ApiUrl & "/api/Splesh/GetInfoBanner/" & DbName & "/" & SrvAddress.Trim)
-            'Banner_Img = g_3Val(0)
-            'Dim pwd As String = g_3Val(1)
-            'Banner_img_android = g_3Val(2) ဒါက Android အတွက်
             Dim host As String = "ftp://" & SrvAddress.Trim & ":21/" & Banner_Img
             If Not File.Exists(Path_ & "\" & Banner_Img) Then
                 'Download
@@ -289,7 +284,8 @@ Public Class FrmSplesh
                     End If
                     Dim isTblCreate As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/isServerAndDbOk")
                     If isTblCreate Then
-                        If RegisterCheck() = False Then
+                        Dim std As Boolean = RegisterCheck()
+                        If std = False Then
                             MsgBox("Register လုပ်ရန်လိုအပ်သည်။")
                             FrmSFType.ShowDialog()
                         Else

@@ -48,11 +48,11 @@ Public Class frmPurchaseUnit
     End Sub
 
 
-    Public Sub loadDGV()
+    Public Async Sub loadDGV()
         Try
 
             Dim dt As DataTable
-            dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & DbName & "/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

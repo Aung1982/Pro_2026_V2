@@ -123,7 +123,7 @@ Public Class FrmSupplierPaidByVouOnly
         PaidByVoucher(txtSDate.Value.ToString("yyyy-MM-dd"), txtEDate.Value.ToString("yyyy-MM-dd"), SAID)
     End Sub
 
-    Public Sub PaidByVoucher(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer)
+    Public Async Sub PaidByVoucher(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer)
         Try
             Me.Cursor = Cursors.WaitCursor
             Dim Currency As String = ""
@@ -145,7 +145,7 @@ Public Class FrmSupplierPaidByVouOnly
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchersupplier_Clean", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/PaidByVouchersupplier_Clean", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

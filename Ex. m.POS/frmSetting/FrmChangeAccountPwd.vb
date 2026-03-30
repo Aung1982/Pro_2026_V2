@@ -34,7 +34,7 @@ Public Class FrmChangeAccountPwd
         FrmAccSetStore.txtAcc.Text = AID.Text
         FrmAccSetStore.DgvCust.Rows.Clear()
         If txtStoreList.Text <> "" Then
-            Dim st() As String = txtStoreList.Text.Split(" , ")
+            Dim st() As String = txtStoreList.Text.Split(New String() {" , "}, StringSplitOptions.None) ' txtStoreList.Text.Split(" , ")
             For i As Integer = 0 To st.Count - 1
                 FrmAccSetStore.DgvCust.Rows.Add()
                 FrmAccSetStore.DgvCust.Rows(i).Cells(0).Value = i + 1

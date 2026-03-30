@@ -84,7 +84,7 @@ Public Class frmFindStockNew
         'End If
 
     End Sub
-    Private Sub LoadDGV_Cloud(ByVal b_ As String, ByVal s_ As String, ByVal c_ As String)
+    Private Async Sub LoadDGV_Cloud(ByVal b_ As String, ByVal s_ As String, ByVal c_ As String)
         Try
             Me.Cursor = Cursors.WaitCursor
             Dim jsonObject As New JObject()
@@ -95,7 +95,7 @@ Public Class frmFindStockNew
             jsonObject("Catg") = c_
             Dim jsonToSend As String = jsonObject.ToString()
             'Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Sale/SearchStockItem_New", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Sale/SearchStockItem_New", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

@@ -339,9 +339,9 @@ Partial Class UCSet_ULog
         '
         Me.pnlDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlDate.Controls.Add(Me.Button5)
+        Me.pnlDate.Controls.Add(Me.cboDate)
         Me.pnlDate.Controls.Add(Me.txtEDate)
         Me.pnlDate.Controls.Add(Me.txtSDate)
-        Me.pnlDate.Controls.Add(Me.cboDate)
         Me.pnlDate.Location = New System.Drawing.Point(833, 58)
         Me.pnlDate.Name = "pnlDate"
         Me.pnlDate.Size = New System.Drawing.Size(218, 40)
@@ -363,7 +363,7 @@ Partial Class UCSet_ULog
         Me.cboDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboDate.ForeColor = System.Drawing.Color.Black
         Me.cboDate.FormattingEnabled = True
-        Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "All Record", "Custom"})
+        Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "Custom"})
         Me.cboDate.Location = New System.Drawing.Point(4, 3)
         Me.cboDate.Name = "cboDate"
         Me.cboDate.Size = New System.Drawing.Size(183, 34)

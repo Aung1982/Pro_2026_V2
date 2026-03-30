@@ -3,6 +3,7 @@ Imports System.IO
 Imports System.Management
 Imports System.Threading
 Imports Newtonsoft.Json.Linq
+Imports Spire.Pdf.HtmlConverter
 
 Public Class UCPosRpt
     Dim U As UCPosRpt
@@ -101,16 +102,18 @@ Public Class UCPosRpt
         lblDelItem.Visible = False
         'If is_SaleRptInGp Then
         lblSaleGpName.Visible = is_SaleRptInGp
-            lblSaleGp.Visible = is_SaleRptInGp
-            lblSaleGpKs.Visible = is_SaleRptInGp
+        lblSaleGp.Visible = is_SaleRptInGp
+        lblSaleGpKs.Visible = is_SaleRptInGp
         'End If
     End Sub
 
     Private Sub btnSale_Click(sender As Object, e As EventArgs) Handles btnSale.Click
+        BtnRemVal.Visible = False
         UIColor()
         pnlSaleDgv.Visible = True
         Dgv_Stock.Visible = False
 
+        Dgv_Sale.DataSource = Nothing
         btnSale.BackColor = Color.FromArgb(125, 125, 125)
         btnSale.ForeColor = Color.White
 
@@ -173,14 +176,84 @@ Public Class UCPosRpt
         ByIMEI_History
         ByExpired
         ByTransfer
+        ByItemPurchase
+        ByCatgItemPurchase
+        ByFocTaxDisPurchase
+        ByStockByRemainingValue
+        ByStockPurchasePrice
+        ByStockByRemainingValueByItem
     End Enum
     Public Sub SetupSaleReportGrid(dgv As DataGridView, rptType As SaleReportType)
         dgv.Columns.Clear()
         dgv.AutoGenerateColumns = False
         Select Case rptType
         '==============================
-        ' BY ITEM REPORT
-        '==============================
+            ' BY ITEM REPORT
+            '==============================
+               'ByStockPurchasePrice [sp_RptPurchasePrice] colNo,colDate,colBarcode,colStockName,colPrice,colFPrice
+            Case SaleReportType.ByStockPurchasePrice
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colBarcode", "Barcode")
+                dgv.Columns.Add("colStockName", "အမည်")
+                dgv.Columns.Add("colPrice", "ဝယ်ဈေး")
+                dgv.Columns.Add("colFPrice", "ဝယ်ဈေး")
+
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 6
+                    .Item("colDate").FillWeight = 40
+                    .Item("colBarcode").FillWeight = 24
+                    .Item("colStockName").FillWeight = 30
+                    .Item("colPrice").FillWeight = 30
+                    .Item("colFPrice").FillWeight = 30
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+                dgv.Columns("colPrice").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colPrice").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+                dgv.Columns("colFPrice").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colFPrice").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                If Std_Currency = "" Then
+                    dgv.Columns("colFPrice").Visible = False
+                End If
+            Case SaleReportType.ByStockByRemainingValue
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colCatg", "အမျိုးအစား")
+                dgv.Columns.Add("colStore", "ဆိုင်/ဆိုင်ခွဲး")
+                dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 6
+                    .Item("colCatg").FillWeight = 40
+                    .Item("colStore").FillWeight = 24
+                    .Item("colTotal").FillWeight = 30
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+            Case SaleReportType.ByStockByRemainingValueByItem
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colBarcode", "Barcode")
+                dgv.Columns.Add("colName", "အမည်")
+                dgv.Columns.Add("colQty", "အရေအတွက်")
+                dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 6
+                    .Item("colDate").FillWeight = 15
+                    .Item("colBarcode").FillWeight = 15
+                    .Item("colName").FillWeight = 25
+                    .Item("colQty").FillWeight = 24
+                    .Item("colTotal").FillWeight = 15
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
             Case SaleReportType.ByStockItem
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colBarcode", "Barcode")
@@ -222,6 +295,36 @@ Public Class UCPosRpt
                 dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
 
                 dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+            Case SaleReportType.ByItemPurchase
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colBarcode", "Barcode")
+                dgv.Columns.Add("colName", "အမည်")
+                dgv.Columns.Add("colQty", "အရေအတွက်")
+                dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colTotalF", "ကျသင့်ငွေ")
+
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 6
+                    .Item("colDate").FillWeight = 10
+                    .Item("colBarcode").FillWeight = 18
+                    .Item("colName").FillWeight = 23
+                    .Item("colQty").FillWeight = 23
+                    .Item("colTotal").FillWeight = 10
+                    .Item("colTotalF").FillWeight = 10
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+
+                dgv.Columns("colQty").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotalF").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                dgv.Columns("colTotalF").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                If Std_Currency = "" Then
+                    dgv.Columns("colTotal").Visible = False
+                End If
         '==============================
         ' BY TOTAL REPORT
         '==============================
@@ -270,6 +373,35 @@ Public Class UCPosRpt
 
                 dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
 
+            Case SaleReportType.ByCatgItemPurchase
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colName", "အမည်")
+                dgv.Columns.Add("colCatg", cboSaleType.Text)
+                dgv.Columns.Add("colQty", "အရေအတွက်")
+                dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colTotalF", "ကျသင့်ငွေ")
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 6
+                    .Item("colDate").FillWeight = 10
+                    .Item("colName").FillWeight = 22
+                    .Item("colCatg").FillWeight = 15
+                    .Item("colQty").FillWeight = 27
+                    .Item("colTotal").FillWeight = 10
+                    .Item("colTotalF").FillWeight = 10
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+
+                dgv.Columns("colQty").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotalF").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                dgv.Columns("colTotalF").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                If Std_Currency = "" Then
+                    dgv.Columns("colTotal").Visible = False
+                End If
             Case SaleReportType.ByCatgItemTotal
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colName", "အမည်")
@@ -360,6 +492,37 @@ Public Class UCPosRpt
                 dgv.Columns("Gp").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
                 dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
 
+            Case SaleReportType.ByFocTaxDisPurchase
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colName", "အမည်")
+                dgv.Columns.Add("colQty", "အရေအတွက်")
+                dgv.Columns.Add("Gp", cboSaleType.Text)
+                dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colTotalF", "ကျသင့်ငွေ")
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 6
+                    .Item("colDate").FillWeight = 10
+                    .Item("colName").FillWeight = 20
+                    .Item("colQty").FillWeight = 25
+                    .Item("Gp").FillWeight = 15
+                    .Item("colTotal").FillWeight = 12
+                    .Item("colTotalF").FillWeight = 12
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+
+                dgv.Columns("colQty").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                dgv.Columns("Gp").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotalF").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+                dgv.Columns("Gp").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                dgv.Columns("colTotalF").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                If Std_Currency = "" Then
+                    dgv.Columns("colTotal").Visible = False
+                End If
             Case SaleReportType.ByVou
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colDate", "ရက်စွဲ")
@@ -387,6 +550,7 @@ Public Class UCPosRpt
                 dgv.Columns.Add("colVou", "ဘောင်ချာ")
                 dgv.Columns.Add("ColQty", "အရေအတွက်")
                 dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colTotalF", "ကျသင့်ငွေ")
                 dgv.Columns.Add("colCust", "Supplier အမည်")
 
                 With dgv.Columns
@@ -394,8 +558,9 @@ Public Class UCPosRpt
                     .Item("colDate").FillWeight = 12
                     .Item("colVou").FillWeight = 20
                     .Item("ColQty").FillWeight = 20
-                    .Item("colTotal").FillWeight = 20
-                    .Item("colCust").FillWeight = 22
+                    .Item("colTotal").FillWeight = 12
+                    .Item("colTotalF").FillWeight = 12
+                    .Item("colCust").FillWeight = 18
                 End With
                 dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 dgv.Columns("colNo").Width = 50
@@ -403,8 +568,14 @@ Public Class UCPosRpt
                 dgv.Columns("ColQty").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
                 dgv.Columns("colVou").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
                 dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                dgv.Columns("colTotalF").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
 
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                dgv.Columns("colTotalF").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+                If Std_Currency = "" Then
+                    dgv.Columns("colTotal").Visible = False
+                End If
             Case SaleReportType.ByStaffCompair
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colStaff", "ဝန်ထမ်းအမည်")
@@ -552,17 +723,20 @@ Public Class UCPosRpt
                 dgv.Columns.Add("Qty", "အရေအတွက်")
                 dgv.Columns.Add("UName", "Unit")
                 dgv.Columns.Add("ExpDate", "သက်တမ်းကုန်ရက်")
+                dgv.Columns.Add("ovDate", "Status")
                 With dgv.Columns
                     .Item("Row").FillWeight = 6
-                    .Item("SName").FillWeight = 18
-                    .Item("StockName").FillWeight = 30
-                    .Item("Qty").FillWeight = 14
+                    .Item("SName").FillWeight = 16
+                    .Item("StockName").FillWeight = 25
+                    .Item("Qty").FillWeight = 13
                     .Item("UName").FillWeight = 20
-                    .Item("ExpDate").FillWeight = 12
+                    .Item("ExpDate").FillWeight = 10
+                    .Item("ovDate").FillWeight = 10 '6
                 End With
                 dgv.Columns("Row").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 dgv.Columns("Row").Width = 50
                 dgv.Columns("Qty").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                dgv.Columns("ovDate").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
 
             Case SaleReportType.ByTransfer
                 '   'Row, Convert(VARCHAR(10), IDate, 23) As IDate, VNo, Barcode, StockName,  dQty As Qty, " +     "Remark
@@ -588,7 +762,6 @@ Public Class UCPosRpt
         End Select
 
     End Sub
-
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         cboSaleDate.SelectedIndex = 0
     End Sub
@@ -613,9 +786,9 @@ Public Class UCPosRpt
                 End If
                 StockRpt()
         End Select
-
     End Sub
     Private Sub SaleRpt()
+        Dgv_Sale.DataSource = Nothing
         Dim Sdt As String = ""
         Dim Edt As String = ""
         Select Case cboSaleDate.Text
@@ -647,12 +820,10 @@ Public Class UCPosRpt
                 Edt = txtSaleEDate.Value.ToString("yyyy-MM-dd")
         End Select
 
-        Me.Cursor = Cursors.WaitCursor
         Dim Sq As String = " and S.rKey = '" & RegKey & "'"
         If cboSaleStore.Text <> "" Then
             Sq = Sq & " and S.Store = N'" & cboSaleStore.Text & "'"
         End If
-        Dgv_Sale.DataSource = Nothing
         Dim p_ As String = "" ' "@VNo"
         Dim v_ As String = ""
         If cboSaleSearch.Text <> "" Then v_ = cboSaleSearch.Text
@@ -699,7 +870,7 @@ Public Class UCPosRpt
                 End If
                 If cboSaleType.Text = "အမျိုးအစား" Then p_ = "@Catg"
                 If cboSaleType.Text = "အမျိုးအစားခွဲ" Then p_ = "@SubCatg"
-                If cboSaleType.Text = "Brand" Then p_ = p_ = "@BrdnName"
+                If cboSaleType.Text = "Brand" Then p_ = "@BrdnName"
                 If RadByItem.Checked Then
                     SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByCatgItem)
                     GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByItemCatg", Dgv_Sale)
@@ -849,6 +1020,7 @@ Public Class UCPosRpt
         End Select
     End Sub
     Private Sub PurchaseRpt()
+        Dgv_Sale.DataSource = Nothing
         Dim Sdt As String = ""
         Dim Edt As String = ""
         Select Case cboSaleDate.Text
@@ -880,13 +1052,11 @@ Public Class UCPosRpt
                 Edt = txtSaleEDate.Value.ToString("yyyy-MM-dd")
         End Select
 
-        Me.Cursor = Cursors.WaitCursor
         Dim Sq As String = " and S.rKey = '" & RegKey & "'"
         If cboSaleStore.Text <> "" Then
             Sq = Sq & " and S.Store = N'" & cboSaleStore.Text & "'"
         End If
-        Dgv_Sale.DataSource = Nothing
-        Dim p_ As String = "" ' "@VNo"
+        Dim p_ As String = ""
         Dim v_ As String = ""
         If cboSaleSearch.Text <> "" Then v_ = cboSaleSearch.Text
 
@@ -905,7 +1075,7 @@ Public Class UCPosRpt
         lblSaleQtyName.Visible = True
         Select Case cboSaleType.Text
             Case "All"
-                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                 If RadByItem.Checked Then
                     GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchaseByItem", Dgv_Sale, 1)
                 Else
@@ -914,7 +1084,6 @@ Public Class UCPosRpt
                 End If
 
             Case "Barcode", "ကုန်ပစ္စည်းအမည်", "စာရင်းဖွင့်ကုန်ပစ္စည်း", "Consign ကုန်ပစ္စည်း"
-
                 If cboSaleType.Text = "Barcode" Or cboSaleType.Text = "ကုန်ပစ္စည်းအမည်" Then
                     If v_ = "" Then
                         MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
@@ -934,7 +1103,7 @@ Public Class UCPosRpt
                 If cboSaleType.Text = "ကုန်ပစ္စည်းအမည်" Then p_ = "@StockName"
                 If cboSaleType.Text = "Barcode" Then p_ = "@Barcode"
 
-                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                 If RadByItem.Checked Then
                     GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchaseByItem", Dgv_Sale, 1)
                 Else
@@ -949,8 +1118,8 @@ Public Class UCPosRpt
                 End If
                 If cboSaleType.Text = "အမျိုးအစား" Then p_ = "@Catg"
                 If cboSaleType.Text = "အမျိုးအစားခွဲ" Then p_ = "@SubCatg"
-                If cboSaleType.Text = "Brand" Then p_ = p_ = "@BrdnName"
-                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByCatgItem)
+                If cboSaleType.Text = "Brand" Then p_ = "@BrdnName"
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByCatgItemPurchase)
                 If RadByItem.Checked Then
                     GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchseByCatg", Dgv_Sale, 1)
                 Else
@@ -966,11 +1135,11 @@ Public Class UCPosRpt
 
                 If cboSaleType.Text = "Cash Account အလိုက်" Then p_ = "@Counter"
                 If RadByItem.Checked Then
-                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
+                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                     Dgv_Sale.Columns("colBarcode").Visible = False
                     GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchaseByItem", Dgv_Sale, 1)
                 Else
-                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
+                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                     Dgv_Sale.Columns("colBarcode").Visible = False
                     Dgv_Sale.Columns("colDate").Visible = False
                     GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchaseByItem", Dgv_Sale, 0)
@@ -987,11 +1156,11 @@ Public Class UCPosRpt
                 End If
 
                 If RadByItem.Checked Then
-                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
+                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                     Dgv_Sale.Columns("colBarcode").Visible = False
                     GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchaseByItem", Dgv_Sale, 1)
                 Else
-                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
+                    SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                     Dgv_Sale.Columns("colBarcode").Visible = False
                     Dgv_Sale.Columns("colDate").Visible = False
                     GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchaseByItem", Dgv_Sale, 0)
@@ -1014,7 +1183,7 @@ Public Class UCPosRpt
 
             Case "Discount များ", "FOC"
                 'FOC အဝယ်မှာက ဝယ်ဈေး
-                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByFocTaxDis) 'colDate
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByFocTaxDisPurchase) 'colDate
                 If cboSaleType.Text = "FOC" Then
                     Dgv_Sale.Columns("Gp").Visible = False
                     If RadByItem.Checked Then
@@ -1041,7 +1210,7 @@ Public Class UCPosRpt
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
-                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                 Dgv_Sale.Columns("colBarcode").Visible = False
                 GetByPurchaseItem("", "", Sdt, Edt, "sp_RptPurchaseByReturn", Dgv_Sale, 1)
 
@@ -1050,10 +1219,14 @@ Public Class UCPosRpt
                 RptConv(Sdt, Edt)
 
                 ' "IMEI ရာဇဝင်ကြည့်ရန်"
+            Case "ဝယ်ဈေး"
+                'ByStockPurchasePrice [sp_RptPurchasePrice] colNo,colDate,colBarcode,colStockName,colPrice,colFPrice
+                p_ = "@StkName"
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByStockPurchasePrice)
+                GetByPurchaseItem(p_, v_, Sdt, Edt, "sp_RptPurchasePrice", Dgv_Sale, 0)
         End Select
     End Sub
-    Public Sub RptConv(ByVal d1 As String, ByVal d2 As String)
-        Me.Cursor = Cursors.WaitCursor
+    Public Async Sub RptConv(ByVal d1 As String, ByVal d2 As String)
         Try
 
             Dim Store As String = ""
@@ -1065,7 +1238,9 @@ Public Class UCPosRpt
             jsonObject("Store") = Store
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/RptConv_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/RptConv_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1080,9 +1255,9 @@ Public Class UCPosRpt
             Rpt_Print_Label = cboSaleType.Text
             Rpt_Print_Dgv = Dgv_Sale
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub BuildTreeGrid(dt As DataTable)
         Dgv_Sale.Columns.Clear()
@@ -1150,9 +1325,8 @@ Public Class UCPosRpt
             Next
         Next
     End Sub
-    Public Sub GetByPurchaseFocDis(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As String, ByVal ByDate As Integer) 'As DataTable
+    Public Async Sub GetByPurchaseFocDis(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As String, ByVal ByDate As Integer) 'As DataTable
         Try
-            Me.Cursor = Cursors.WaitCursor
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
@@ -1166,7 +1340,9 @@ Public Class UCPosRpt
             jsonObject("Std_Currency") = Std_Currency
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptPurchaseFocDis", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptPurchaseFocDis", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1193,13 +1369,12 @@ Public Class UCPosRpt
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
             Rpt_Print_Dgv = Dgv_Sale
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub GetByPurchaseItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal dgv As DataGridView, ByVal ByDate As Integer) 'As DataTable
+    Public Async Sub GetByPurchaseItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal dgv As DataGridView, ByVal ByDate As Integer) 'As DataTable
         Try
-            Me.Cursor = Cursors.WaitCursor
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
@@ -1215,7 +1390,9 @@ Public Class UCPosRpt
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptPurchaseByItem_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptPurchaseByItem_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1229,25 +1406,36 @@ Public Class UCPosRpt
                         dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
                     End If
                 Next
-
                 dgv.DataSource = dt
-                Dim total As Double = dt.Compute("SUM(SumTotal)", "")
-                Dim totalf As Double = dt.Compute("SUM(SumFTotal)", "")
-                Dim Qty As Double = dt.Compute("SUM(Qty)", "")
 
-                lblSaleGp.Text = Tp(Qty)
-                lblSaleTotal.Text = Tp(total)
-                lblSaleQty.Text = Tp(totalf)
+                If sp <> "sp_RptPurchasePrice" Then
+                    Dim total As Double = dt.Compute("SUM(SumTotal)", "")
+                    Dim totalf As Double = dt.Compute("SUM(SumFTotal)", "")
+                    Dim Qty As Double = dt.Compute("SUM(Qty)", "")
+
+                    lblSaleGp.Text = Tp(Qty)
+                    lblSaleTotal.Text = Tp(total)
+                    lblSaleQty.Text = Tp(totalf)
+                    Panel2.Visible = True
+                Else
+                    Panel2.Visible = False
+                    'lblSaleGp.Visible = False
+                    'lblSaleTotal.Visible = False
+                    'lblSaleQty.Visible = False
+
+                    'lblSaleGpKs.Visible = False
+                    'Label3.Visible = False
+                End If
+
             End If
-
-            Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
+                Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
             Rpt_Print_Dgv = dgv
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub DgvByVou_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvByVou.CellDoubleClick
+    Private Async Sub DgvByVou_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvByVou.CellDoubleClick
 
         lblVrNo.Text = ""
         Try
@@ -1259,7 +1447,9 @@ Public Class UCPosRpt
             jsonObject("cboRptType") = "Customer"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/Get_Report_VrDetails", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/Get_Report_VrDetails", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1285,12 +1475,11 @@ Public Class UCPosRpt
             Rpt_Print_Label = cboSaleType.Text '& " Vou No. " & vNo
             Rpt_Print_Dgv = DgvByVou
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
-    Public Sub GetByItemByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal dgv As DataGridView) 'As DataTable
+    Public Async Sub GetByItemByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal dgv As DataGridView) 'As DataTable
         Try
-            Me.Cursor = Cursors.WaitCursor
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
@@ -1304,7 +1493,9 @@ Public Class UCPosRpt
             jsonObject("GpType") = St_GpCalculationType
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptSaleByItem_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptSaleByItem_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1328,13 +1519,12 @@ Public Class UCPosRpt
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
             Rpt_Print_Dgv = dgv
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub GetBySaleQtyAndPrice(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As Integer) 'As DataTable
+    Public Async Sub GetBySaleQtyAndPrice(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As Integer) 'As DataTable
         Try
-            Me.Cursor = Cursors.WaitCursor
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
@@ -1347,7 +1537,9 @@ Public Class UCPosRpt
             jsonObject("GpType") = St_GpCalculationType
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptSaleQtyAndPrice", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptSaleQtyAndPrice", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1371,11 +1563,11 @@ Public Class UCPosRpt
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
             Rpt_Print_Dgv = Dgv_Sale
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub GetBySaleFocTaxDis(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As String, ByVal ByDate As Integer) 'As DataTable
+    Public Async Sub GetBySaleFocTaxDis(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As String, ByVal ByDate As Integer) 'As DataTable
         Try
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
@@ -1389,8 +1581,9 @@ Public Class UCPosRpt
             jsonObject("ByDate") = ByDate
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSend As String = jsonObject.ToString()
+            Me.Cursor = Cursors.Arrow
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptSaleFocTaxDis", jsonToSend) 'RptSaleByItem_dt
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptSaleFocTaxDis", jsonToSend) 'RptSaleByItem_dt
             If api.Success Then
                 dt = api.Table
             Else
@@ -1414,12 +1607,11 @@ Public Class UCPosRpt
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
             Rpt_Print_Dgv = Dgv_Sale
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub cboSaleType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSaleType.DropDownClosed
-
         If btnStock.BackColor = Color.FromArgb(125, 125, 125) Then
             cboSaleDate.SelectedIndex = 0
             cboSaleDate.Enabled = False
@@ -1444,7 +1636,7 @@ Public Class UCPosRpt
                 cboSaleSearch.DataSource = ds.Tables("A")
                 cboSaleSearch.DisplayMember = "Barcode"
 
-            Case "ကုန်ပစ္စည်းအမည်", "ပျက်စီးစာရင်း", "ဆိုင်သုံးစာရင်း", "အရေအတွက်ညှိမှတ်တမ်း"
+            Case "ကုန်ပစ္စည်းအမည်", "ပျက်စီးစာရင်း", "ဆိုင်သုံးစာရင်း", "အရေအတွက်ညှိမှတ်တမ်း", "ကုန်လက်ကျန်တန်ဘိုး"
                 If cboSaleType.Text = "ပျက်စီးစာရင်း" Or cboSaleType.Text = "ဆိုင်သုံးစာရင်း" Or cboSaleType.Text = "အရေအတွက်ညှိမှတ်တမ်း" Then
                     cboSaleDate.Enabled = True
                 End If
@@ -1576,6 +1768,20 @@ Public Class UCPosRpt
                 cboSaleSearch.DisplayMember = "SName"
                 'Case "ပျက်စီးစာရင်း", "ဆိုင်သုံးစာရင်း", "အရေအတွက်ညှိမှတ်တမ်း"
                 '    cboSaleDate.Enabled = True
+            Case "Expired"
+                Dim dt_Exp As DataTable = New DataTable()
+                dt_Exp.Rows.Clear()
+
+                dt_Exp.Columns.AddRange(New DataColumn() {
+                  New DataColumn("Title", GetType(String))
+                   })
+                dt_Exp.Rows.Add(New Object() {"သက်တမ်းကုန်"})
+                dt_Exp.Rows.Add(New Object() {"၇ ရက်"})
+                dt_Exp.Rows.Add(New Object() {"၁၅ ရက်"})
+                dt_Exp.Rows.Add(New Object() {"၁ လ"})
+                dt_Exp.Rows.Add(New Object() {"၂ လ"})
+                cboSaleSearch.DataSource = dt_Exp
+                cboSaleSearch.DisplayMember = "Title"
         End Select
 
     End Sub
@@ -1626,9 +1832,10 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("Consign ကုန်ပစ္စည်း")
         cboSaleType.Items.Add("Gift Set Record")
         cboSaleType.Items.Add("စာရင်းဖွင့်ကုန်ပစ္စည်း")
+        cboSaleType.Items.Add("ဝယ်ဈေး")
     End Sub
-
     Private Sub StockRpt()
+        Dgv_Stock.DataSource = Nothing
         Dim Sdt As String = ""
         Dim Edt As String = ""
         Select Case cboSaleDate.Text
@@ -1659,8 +1866,6 @@ Public Class UCPosRpt
                 Sdt = txtSaleSDate.Value.ToString("yyyy-MM-dd")
                 Edt = txtSaleEDate.Value.ToString("yyyy-MM-dd")
         End Select
-
-        Me.Cursor = Cursors.WaitCursor
         Dim Sq As String = " and S.rKey = '" & RegKey & "'"
         If cboSaleStore.Text <> "" Then
             Sq = Sq & " and S.Store = N'" & cboSaleStore.Text & "'"
@@ -1669,7 +1874,6 @@ Public Class UCPosRpt
         Dim p_ As String = "" ' "@VNo"
         Dim v_ As String = ""
         If cboSaleSearch.Text <> "" Then v_ = cboSaleSearch.Text
-
         Select Case cboSaleType.Text
             Case "All"
                 SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockItem)
@@ -1696,7 +1900,7 @@ Public Class UCPosRpt
                 Dgv_Stock.Columns("colCatg").HeaderText = cboSaleType.Text
                 If cboSaleType.Text = "အမျိုးအစား" Then p_ = "@Catg"
                 If cboSaleType.Text = "အမျိုးအစားခွဲ" Then p_ = "@SubCatg"
-                If cboSaleType.Text = "Brand" Then p_ = p_ = "@BrdnName"
+                If cboSaleType.Text = "Brand" Then p_ = "@BrdnName"
                 SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockItem)
                 GetByStockItem(p_, v_, "sp_RptStockByItem", Dgv_Stock)
 
@@ -1726,7 +1930,6 @@ Public Class UCPosRpt
                 GetByStockItem(p_, v_, "sp_RptStockByItem", Dgv_Stock)
 
             Case "ပျက်စီးစာရင်း", "ဆိုင်သုံးစာရင်း" 'အမည်ဖြင့်ရှာတာထည့်ပြီး
-
                 p_ = ""
                 If cboSaleType.Text = "ပျက်စီးစာရင်း" Then
                     If P_Rpt_Dmg = 0 Then
@@ -1773,6 +1976,7 @@ Public Class UCPosRpt
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
+
                 SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByExpired)
                 ReportExpired(Dgv_Stock) 'မတိုင်ခင်ရက် ထည့်ထား
             Case "အပြောင်းအရွှေ့စာရင်း"
@@ -1782,9 +1986,13 @@ Public Class UCPosRpt
                 End If
                 SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByTransfer)
                 getTranser(Sdt, Edt, Dgv_Stock)
+                'Case "ကုန်လက်ကျန်တန်ဘိုး"
+                '    p_ = "@StkName"
+                '    SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockByRemainingValue)
+                '    GetByStockItem(p_, v_, "sp_RptStockByRemaingValue", Dgv_Stock)
+
         End Select
     End Sub
-
     Public Sub AddComboStock()
         cboSaleType.Items.Clear()
         cboSaleType.Items.Add("All")
@@ -1804,29 +2012,33 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("ဆိုင်သုံးစာရင်း")
         cboSaleType.Items.Add("အရေအတွက်ညှိမှတ်တမ်း")
         If is_ImeiUsed Then cboSaleType.Items.Add("IMEI အဝင်အထွက်မှတ်တမ်း")
+        'cboSaleType.Items.Add("ကုန်လက်ကျန်တန်ဘိုး")
     End Sub
-    Public Sub ReportExpired(ByVal dgv As DataGridView)
-        Me.Cursor = Cursors.WaitCursor
+    Public Async Sub ReportExpired(ByVal dgv As DataGridView)
         Try
+
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
             Dim val As String = ""
-            Dim bDay As Integer = ChangeNumber(cboSaleSearch.Text)
-            If bDay = 0 Then
-                MsgBox("သက်တမ်းကုန်ရန်ရက်ထည့်ပါ") 'သက်တမ်းကုန်ရန်
+            Dim bDay As String = (cboSaleSearch.Text)
+            If bDay = "" Then
+                MsgBox("ရှာဖွေမည့်ပုံစံ ထည့်ပါ") 'သက်တမ်းကုန်ရန်
                 Exit Sub
             End If
-            If bDay > 0 Then
-                Dim chkDt As Date = Today.AddDays(bDay)
-                val = chkDt.ToString("yyyy-MM-dd")
-            End If
+            'If bDay > 0 Then
+            '    Dim chkDt As Date = Today.AddDays(bDay)
+            '    val = chkDt.ToString("yyyy-MM-dd")
+            'End If
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
-            jsonObject("cboSearch") = val
+            'jsonObject("cboSearch") = val
             jsonObject("cboStore") = Store
+            jsonObject("Peroid") = Store
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/ReportExpired_dt_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/ReportExpired_dt_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1837,30 +2049,29 @@ Public Class UCPosRpt
                 For j As Integer = 0 To dt.Columns.Count - 1
                     dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
                 Next
-
                 dgv.DataSource = dt
+
+                For i As Integer = 0 To dgv.Rows.Count - 1
+                    If dgv.Rows(i).Cells(6).Value >= 0 Then
+                        dgv.Rows(i).Cells(6).Style.BackColor = Color.Red
+                        dgv.Rows(i).Cells(6).Style.ForeColor = Color.White
+                        dgv.Rows(i).Cells(6).Value = dgv.Rows(i).Cells(6).Value.ToString & " days over"
+                    Else
+                        dgv.Rows(i).Cells(6).Value = CStr(-1 * dgv.Rows(i).Cells(6).Value) & " days left"
+                    End If
+                Next
             End If
 
             Rpt_Print_Label = cboSaleType.Text
             Rpt_Print_Dgv = dgv
 
-            '    Row, S.SName,
-            'ROUND(S.Qty, 5) As Qty,
-            'ROUND(S.Price * ROUND(S.Qty, 5), 2) As Amt,
-            'S.Store,
-            'D.StockName,
-            'D.UName,
-            'CASE 
-            '    WHEN S.ExpDate Is NULL THEN '' 
-            '    Else CONVERT(VARCHAR(10), S.ExpDate, 23) 
-            'End As ExpDate
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
-
         End Try
-        Me.Cursor = Cursors.Arrow
+
     End Sub
-    Private Sub getTranser(ByVal d1 As String, ByVal d2 As String, ByVal dgv As DataGridView)
+    Private Async Sub getTranser(ByVal d1 As String, ByVal d2 As String, ByVal dgv As DataGridView)
         Me.Cursor = Cursors.WaitCursor
         If cboSaleStore.Text = "" Then
             MsgBox("ရွေးချယ်ပါ ဆိုင်မှ")
@@ -1881,7 +2092,9 @@ Public Class UCPosRpt
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/getTranser_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/getTranser_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1899,11 +2112,11 @@ Public Class UCPosRpt
             Rpt_Print_Label = cboSaleType.Text
             Rpt_Print_Dgv = dgv
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub IMEI_History(ByVal bcode As String, ByVal store As String, ByVal dgv As DataGridView)
+    Public Async Sub IMEI_History(ByVal bcode As String, ByVal store As String, ByVal dgv As DataGridView)
         Me.Cursor = Cursors.WaitCursor
         Try
             Dim jsonObject As New JObject()
@@ -1912,7 +2125,9 @@ Public Class UCPosRpt
             jsonObject("Barcode") = bcode
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/IMEI_History_2", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/IMEI_History_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1932,12 +2147,12 @@ Public Class UCPosRpt
             Rpt_Print_Dgv = dgv
 
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
+
     End Sub
-    Public Sub GetByStockAdjust(ByVal d1 As String, ByVal d2 As String, ByVal dgv As DataGridView)
+    Public Async Sub GetByStockAdjust(ByVal d1 As String, ByVal d2 As String, ByVal dgv As DataGridView)
         Try
             Me.Cursor = Cursors.WaitCursor
             Dim jsonObject As New JObject()
@@ -1947,7 +2162,9 @@ Public Class UCPosRpt
             jsonObject("vlue") = cboSaleSearch.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptStockAdjust_dt", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptStockAdjust_dt", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1963,17 +2180,14 @@ Public Class UCPosRpt
                 Next
                 dgv.DataSource = dt
             End If
-
             Rpt_Print_Label = cboSaleType.Text
             Rpt_Print_Dgv = dgv
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Public Sub GetByStockItem(ByVal para As String, ByVal vlue As String, ByVal sp As String, ByVal dgv As DataGridView) 'As DataTable
+    Public Async Sub GetByStockItem(ByVal para As String, ByVal vlue As String, ByVal sp As String, ByVal dgv As DataGridView) 'As DataTable
         Try
-            Me.Cursor = Cursors.WaitCursor
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
@@ -1982,10 +2196,11 @@ Public Class UCPosRpt
             jsonObject("vlue") = vlue
             jsonObject("Store") = Store
             jsonObject("Sp") = sp
-
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptStockByItem_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptStockByItem_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -1997,23 +2212,22 @@ Public Class UCPosRpt
                 For j As Integer = 0 To dt.Columns.Count - 1
                     dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
                 Next
-
                 dgv.DataSource = dt
             End If
 
             Rpt_Print_Label = "ကုန်လက်ကျန် (" & cboSaleType.Text & ")"
             Rpt_Print_Dgv = dgv
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-
     Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles btnPurchase.Click
-
+        BtnRemVal.Visible = False
         UIColor()
         pnlSaleDgv.Visible = True
         Dgv_Stock.Visible = False
+        Dgv_Sale.DataSource = Nothing
 
         btnPurchase.BackColor = Color.FromArgb(125, 125, 125)
         btnPurchase.ForeColor = Color.White
@@ -2024,9 +2238,8 @@ Public Class UCPosRpt
         cboSaleDate.SelectedIndex = 0
         cboSaleDate.Enabled = True
     End Sub
-
     Private Sub btnStock_Click(sender As Object, e As EventArgs) Handles btnStock.Click
-
+        BtnRemVal.Visible = True
         UIColor()
         pnlSaleDgv.Visible = False
         Dgv_Stock.Visible = True
@@ -2040,7 +2253,6 @@ Public Class UCPosRpt
         cboSaleDate.SelectedIndex = 0
         cboSaleDate.Enabled = False
     End Sub
-
     Private Sub BtnDel_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         PictureBox2.Visible = False
         lblDelItem.Visible = False
@@ -2057,7 +2269,6 @@ Public Class UCPosRpt
 
         End Try
     End Sub
-
     Private Sub Dele_Dmg_Usage()
         Try
             Dim str As String = ""
@@ -2127,7 +2338,7 @@ Public Class UCPosRpt
             MsgBox(ex.Message)
         End Try
     End Sub
-    Public Sub GetByUsgDmg(ByVal d1 As String, ByVal d2 As String, ByVal U_Std As String, ByVal dgv As DataGridView) 'As DataTable
+    Public Async Sub GetByUsgDmg(ByVal d1 As String, ByVal d2 As String, ByVal U_Std As String, ByVal dgv As DataGridView) 'As DataTable
         Try
             Me.Cursor = Cursors.WaitCursor
             Dim Store As String = ""
@@ -2143,7 +2354,9 @@ Public Class UCPosRpt
 
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/RptUsgDmg_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/RptUsgDmg_dt", jsonToSend) 'RptSaleByItem_dt
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -2161,11 +2374,11 @@ Public Class UCPosRpt
             Rpt_Print_Label = cboSaleType.Text
             Rpt_Print_Dgv = dgv
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
-    Private Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer, ByVal dgv As DataGridView)
+    Private Async Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer, ByVal dgv As DataGridView)
         Try
             Dim Store As String = ""
             If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
@@ -2180,7 +2393,9 @@ Public Class UCPosRpt
             'jsonObject("cboSubCatg") = cboSubCatg.Text
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/GetDmgOrUsaged_3", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/GetDmgOrUsaged_3", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -2195,10 +2410,18 @@ Public Class UCPosRpt
             End If
             Rpt_Print_Label = cboSaleType.Text
             Rpt_Print_Dgv = Dgv_Stock
-            Me.Cursor = Cursors.Arrow
         Catch Ex As Exception
-            MsgBox(Ex.Message)
             Me.Cursor = Cursors.Arrow
+            MsgBox(Ex.Message)
         End Try
+    End Sub
+
+    Private Sub BtnRemVal_Click(sender As Object, e As EventArgs) Handles BtnRemVal.Click
+        Dim p_ As String = "@StkName"
+        Dim v_ As String = ""
+        If cboSaleSearch.Text <> "" Then v_ = cboSaleSearch.Text
+        SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockByRemainingValueByItem)
+        GetByStockItem(p_, v_, "sp_RptStockByRemaingValueByItem", Dgv_Stock)
+        'GetByStockItem(p_, v_, "sp_RptStockByRemaingValue", Dgv_Stock)
     End Sub
 End Class

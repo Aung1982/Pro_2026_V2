@@ -98,7 +98,7 @@ Public Class UCStockBalance
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Public Sub StockBalance()
+    Public Async Sub StockBalance()
         DgvDetails.Rows.Clear()
         DataClrs()
         Dim dts As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
@@ -154,7 +154,9 @@ Public Class UCStockBalance
         jsonObject("dte") = dte
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = PostJsonToApi_DT("Stock/StockBalance_2", jsonToSend)
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("Stock/StockBalance_2", jsonToSend)
+        Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
         Else
@@ -204,7 +206,6 @@ Public Class UCStockBalance
             Me.Cursor = Cursors.Arrow
             MsgBox("Error: " & ex.Message)
         End Try
-        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub DataClrs()
         Qty_ = ""
@@ -393,7 +394,7 @@ Public Class UCStockBalance
         cboDate.SelectedIndex = 0
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+    Private Async Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
 
         If AID_ = "" Or bCode_ = "" Or Store_ = "" Or Catg_ = "" Or StName_ = "" Then
             MsgBox("Select data first")
@@ -420,7 +421,7 @@ Public Class UCStockBalance
             jsonObject("stkname") = StName_
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/sp_DeleteConversionItemdt_2", jsonToSend)
             If api.Success Then
                 rtn = api.val_1
             Else
@@ -455,9 +456,8 @@ Public Class UCStockBalance
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox4.Click
-        Me.Cursor = Cursors.WaitCursor
         StockBalance()
-        Me.Cursor = Cursors.Arrow
+
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
@@ -479,18 +479,11 @@ Public Class UCStockBalance
             MsgBox("Update cancel!")
         End If
     End Sub
-    'Private Sub btnDoStkAdj_Click(sender As Object, e As EventArgs) Handles btnDoStkAdj.Click
     Private Sub AdjQty(ByVal eQty As Double)
         Me.Cursor = Cursors.Hand
-        'If (DgvEdit = True) Then
-        '    DgvEdit = False
         Dim ins_ajd As String = ""
         Dim exq_c As String = ""
-        'Dim exq_l As String = ""
         Dim orderList As New List(Of Dictionary(Of String, String))()
-        'For i As Integer = 0 To Dgv_StkAdj.Rows.Count - 1
-        '    With Dgv_StkAdj.Rows(i)
-        'If .Cells(8).Value.ToString <> "" Then
         Dim map As New Dictionary(Of String, String)()
         map("oQty") = ChangeNumber(Qty_)
         map("eQty") = eQty
@@ -501,9 +494,6 @@ Public Class UCStockBalance
         map("s_") = Store_ 'Store
         map("AID") = AID_ 'Store
         orderList.Add(map)
-        'End If
-        '    End With
-        'Next
 
         Dim imei As Integer = 0
         If is_ImeiUsed Then imei = 1
@@ -520,17 +510,11 @@ Public Class UCStockBalance
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DoStkAdj", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                'exq_l = responseDictnew("exq_l").ToString
-                'CreateTBL_Off(exq_l)
-                'Dgv_StkAdj.DataSource = Nothing
                 Dgv_1.Rows.Remove(Dgv_1.CurrentRow)
                 Me.Cursor = Cursors.Arrow
                 DataClrs()
             End If
             MsgBox(responseDictnew("message").ToString)
-            'End If
-            'Else
-            '    MsgBox("ပြင်ဆင်မည့် အရေအတွက် သတ်မှတ်ထားခြင်းမရှိပါ။")
         End If
     End Sub
     Private Sub cboDate_TextChanged(sender As Object, e As EventArgs) Handles cboDate.TextChanged

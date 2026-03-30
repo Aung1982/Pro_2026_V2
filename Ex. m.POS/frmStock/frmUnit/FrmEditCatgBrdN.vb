@@ -65,7 +65,7 @@ Public Class FrmEditCatgBrdN
         'End Select
         Load_data(cboType.Text)
     End Sub
-    Public Sub Load_data(ByVal v1 As String)
+    Public Async Sub Load_data(ByVal v1 As String)
         Try
             'Dim dt As DataTable
             'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1 & "/" & RegKey)
@@ -75,7 +75,7 @@ Public Class FrmEditCatgBrdN
             jsonObject("cbotype") = v1
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Stock/Load_data_EditCatgBrdN_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Stock/Load_data_EditCatgBrdN_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

@@ -126,7 +126,7 @@ Public Class FrmPayYanShiPaid
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
-    Private Sub Plus()
+    Private Async Sub Plus()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -136,7 +136,7 @@ Public Class FrmPayYanShiPaid
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/loadToday_forOtherIn", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_forOtherIn", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -169,7 +169,7 @@ Public Class FrmPayYanShiPaid
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
-    Private Sub Minus()
+    Private Async Sub Minus()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
             Dim jsonObject As New JObject()
@@ -179,7 +179,7 @@ Public Class FrmPayYanShiPaid
             jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/FrmOthOut_loadToday_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -311,12 +311,20 @@ Public Class FrmPayYanShiPaid
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         OAID = 0
         OName = ""
-        FrmOtherUserList.type = GetDoType()
+        FrmOtherUserList.type = GetDoType_Cust()
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
-
     End Sub
-
+    Private Function GetDoType_Cust() As String
+        Dim rtn As String = ""
+        Select Case Me.Text
+            Case "ရရန်ရှိဝင်ငွေ (ရ)"
+                rtn = "YaYanShiIncome"
+            Case "ပေးရန်ရှိအသုံးစရိတ်ပေး"
+                rtn = "PaYanShiExpense"
+        End Select
+        Return rtn
+    End Function
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub

@@ -130,7 +130,7 @@ Public Class frmCF_Inflow
 
     '    End Try
     'End Sub
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             If Me.Text = "Inflow" Then
                 DgvRow.Columns(1).Visible = True
@@ -157,7 +157,7 @@ Public Class frmCF_Inflow
             jsonObject("InsYear") = InsYear.ToString
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("RptPro/loadToday_InFlow_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/loadToday_InFlow_2", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else

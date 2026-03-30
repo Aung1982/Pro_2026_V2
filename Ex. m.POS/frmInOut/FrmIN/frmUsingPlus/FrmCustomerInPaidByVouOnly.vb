@@ -59,7 +59,7 @@ Public Class FrmCustomerInPaidByVouOnly
         End Try
         Return Rtn
     End Function
-    Public Sub PaidByVouchercusp(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer, ByVal isDeli As Boolean)
+    Public Async Sub PaidByVouchercusp(ByVal sdt As String, ByVal edt As String, ByVal ID As Integer, ByVal isDeli As Boolean)
         Try
             If isDeli = False Then
                 DGVVr.Columns(11).Visible = False
@@ -78,7 +78,7 @@ Public Class FrmCustomerInPaidByVouOnly
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/PaidByVouchercusp_Clean", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/PaidByVouchercusp_Clean", jsonToSend)
             If api.Success Then
                 dt = api.Table
             Else
@@ -245,7 +245,7 @@ Public Class FrmCustomerInPaidByVouOnly
 
         End Try
     End Sub
-    Private Sub PaidByVr()
+    Private Async Sub PaidByVr()
         Try
             Dim CAID_ As Integer = ChangeNumber(DGVVr.CurrentRow.Cells(10).Value.ToString)
             Dim pQty As Double = ChangeNumber(DGVVr.CurrentRow.Cells(14).Value.ToString)
@@ -256,7 +256,7 @@ Public Class FrmCustomerInPaidByVouOnly
             jsonObject("VrNo") = Vno
             jsonObject("CAID_") = CAID_.ToString '
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/Cash_RtnQty_2", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/Cash_RtnQty_2", jsonToSend)
             If api.Success Then
                 RtnQty = ChangeNumber(api.val_1)
             Else

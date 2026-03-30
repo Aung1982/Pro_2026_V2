@@ -258,7 +258,7 @@ Public Class FrmSsOption
         UC_Sale.Action_Sale(Keys.F10)
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnConv.Click
+    Private Async Sub Button4_Click(sender As Object, e As EventArgs) Handles btnConv.Click
         If UC_Sale.dt_Src.Rows.Count = 0 Then
             MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
@@ -297,7 +297,7 @@ Public Class FrmSsOption
                     jsonObject("Store") = .Item("Store").ToString
                     Dim jsonToSend As String = jsonObject.ToString()
                     'Dim dt As DataTable
-                    Dim api As ApiResult = PostJsonToApi_DT("Sale/GetP_Price_For_Conversion_2", jsonToSend)
+                    Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetP_Price_For_Conversion_2", jsonToSend)
                     If api.Success Then
                         gPPrice = ChangeNumber(api.val_1)
                     End If
@@ -355,9 +355,7 @@ Public Class FrmSsOption
         FrmAddServiceItem.ShowDialog()
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs)
-        Me.Close()
-    End Sub
+
 
     Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
         Me.Close()

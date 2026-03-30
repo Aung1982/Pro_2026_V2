@@ -96,7 +96,7 @@ Public Class FrmPurchaseIMEI
         End Try
     End Sub
 
-    Private Sub txtIMEI_KeyDown(sender As Object, e As KeyEventArgs) Handles txtIMEI.KeyDown
+    Private Async Sub txtIMEI_KeyDown(sender As Object, e As KeyEventArgs) Handles txtIMEI.KeyDown
         Select Case e.KeyData
             Case Keys.Enter
                 txtIMEI.Text = UnUsedRemove(txtIMEI.Text)
@@ -112,7 +112,7 @@ Public Class FrmPurchaseIMEI
                     jsonObject("RegKey") = RegKey
                     jsonObject("txtBarcode") = txtIMEI.Text
                     Dim jsonToSend As String = jsonObject.ToString()
-                    Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseIMEIKeyDown_2", jsonToSend)
+                    Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/PurchaseIMEIKeyDown_2", jsonToSend)
                     If api.Success Then
                         haveIMEI = api.val_1
                     Else

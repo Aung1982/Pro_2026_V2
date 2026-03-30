@@ -41,7 +41,8 @@ Public Class FrmPurchaseEdit
             End If
             Dim n_D As Date = New Date(txtExpYear.Text, txtExpMonth.Text, txtExpDay.Text)
             St_Dt = New Date(txtExpYear.Text, txtExpMonth.Text, txtExpDay.Text)
-            If n_D.ToString("yyyy-MM-dd") <> txtOrgExpDate.Text Then
+            If n_D.ToString("yyyy-MM-dd") = txtOrgExpDate.Text Then
+                MsgBox("Expired date တူနေသည်။")
                 Exit Sub
             End If
 
@@ -63,8 +64,9 @@ Public Class FrmPurchaseEdit
                         If SqLite <> "" Then CreateTBL_Off(SqLite)
                         'Me.Close()
                     End If
-                    MsgBox(responseDictnew("message").ToString())
-                End If
+                MsgBox(responseDictnew("message").ToString())
+                'Me.Close()
+            End If
             End If
     End Sub
     Private Sub EditQty()
@@ -105,6 +107,8 @@ Public Class FrmPurchaseEdit
                             MsgBox("နုတ်မည့် အရေအတွက် မလုံလောက်ပါ Barcode " & Str)
                             isEdit = 0
                             Exit Sub
+                            'Else
+                            '    Me.Close()
                         End If
                     End If
                 End If
@@ -192,4 +196,59 @@ Public Class FrmPurchaseEdit
         Return Rtn
     End Function
 
+    Private Sub txtClrs()
+        txtBarcode.Text = ""
+        txtExpDay.Text = ""
+        txtExpMonth.Text = ""
+        txtExpYear.Text = ""
+        txtOrgExpDate.Text = ""
+        txtpAID.Text = ""
+        txtpOrgPrice.Text = ""
+        txtPOrgQty.Text = ""
+        txtPPrice.Text = ""
+        txtQty.Text = ""
+        txtStockQty.Text = ""
+        txtStore.Text = ""
+        txt_StockQty = ""
+        txt_Price = ""
+        AID_ = ""
+        txt_Barcode = ""
+        txt_Store = ""
+        txt_PQty = ""
+    End Sub
+
+    Private Sub FrmPurchaseEdit_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        txtClrs()
+    End Sub
+    Private Sub txtExpDay_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpDay.MouseDown
+        If txtExpDay.Text = "ရက်" Then
+            txtExpDay.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpMonth_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpMonth.MouseDown
+        If txtExpMonth.Text = "လ" Then
+            txtExpMonth.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpYear_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpYear.MouseDown
+        If txtExpYear.Text = "နှစ်" Then
+            txtExpYear.Text = ""
+        End If
+    End Sub
+
+    Private Sub txtExpDay_GotFocus(sender As Object, e As EventArgs) Handles txtExpDay.GotFocus
+        If txtExpDay.Text = "ရက်" Then
+            txtExpDay.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpMonth_GotFocus(sender As Object, e As EventArgs) Handles txtExpMonth.GotFocus
+        If txtExpMonth.Text = "လ" Then
+            txtExpMonth.Text = ""
+        End If
+    End Sub
+    Private Sub txtExpYear_GotFocus(sender As Object, e As EventArgs) Handles txtExpYear.GotFocus
+        If txtExpYear.Text = "နှစ်" Then
+            txtExpYear.Text = ""
+        End If
+    End Sub
 End Class

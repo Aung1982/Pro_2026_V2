@@ -23,7 +23,7 @@ Public Class FrmBankHire
         End With
     End Sub
 
-    Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+    Private Async Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         OAID = 0
         OName = ""
         txtOName.Text = ""
@@ -32,7 +32,7 @@ Public Class FrmBankHire
         jsonObject("LoginCashAccount") = LoginCashAccount
         jsonObject("LoginStore") = LoginStore
         Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
         If api.Success Then
             CashAccount_Table = api.Table
         Else
@@ -82,7 +82,7 @@ Public Class FrmBankHire
         End Try
     End Sub
 
-    Private Sub loadToday()
+    Private Async Sub loadToday()
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -90,7 +90,9 @@ Public Class FrmBankHire
             jsonObject("type") = "OthInBnk"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
-            Dim api As ApiResult = PostJsonToApi_DT("Cash/LoadBankLone", jsonToSend)
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/LoadBankLone", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
