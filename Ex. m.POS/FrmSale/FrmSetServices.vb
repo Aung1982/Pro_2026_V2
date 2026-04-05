@@ -183,7 +183,7 @@ Public Class FrmSetServices
         DGV_SubSrv.Rows(num).Cells(0).Value = num + 1
         DGV_SubSrv.Rows(num).Cells(1).Value = cboSubServices.Text
         DGV_SubSrv.Rows(num).Cells(2).Value = ChangeNumber(txtQty.Text)
-        DGV_SubSrv.Rows(num).Cells(3).Value = cboUnit.Text
+        DGV_SubSrv.Rows(num).Cells(3).Value = "" ' cboUnit.Text
         DGV_SubSrv.Rows(num).Cells(4).Value = ChangeNumber(txtQty.Text) * ChangeNumber(txtAmount.Text)
         DGV_SubSrv.Rows(num).Cells(5).Value = cboStaffName.Text
         DGV_SubSrv.Rows(num).Cells(6).Value = ChangeNumber(txtAmount.Text)
@@ -201,7 +201,7 @@ Public Class FrmSetServices
             'Cls.SetServices(1, cboService.Text, 0, txtUnit.Text, 0, id_, 1, "")  " - " &
             For i As Integer = 0 To DGV_SubSrv.Rows.Count - 1
                 Cls.SetServices(ChangeNumber(DGV_SubSrv.Rows(i).Cells(2).Value.ToString), DGV_SubSrv.Rows(i).Cells(1).Value.ToString,
-                                ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString), DGV_SubSrv.Rows(i).Cells(3).Value.ToString, 0, id_, 0, DGV_SubSrv.Rows(i).Cells(5).Value.ToString)
+                                ChangeNumber(DGV_SubSrv.Rows(i).Cells(6).Value.ToString), "", 0, id_, 0, DGV_SubSrv.Rows(i).Cells(5).Value.ToString)
             Next
             'SetServices(ByVal Qty As Double, ByVal SvName As String, ByVal Sprice As Double, ByVal Uit As String, ByVal D_ As Double,
             '                  ByVal Srv_AID As Integer, ByVal Srv_isTitle As Integer, ByVal Srv_Staff As String)
@@ -210,7 +210,8 @@ Public Class FrmSetServices
     End Sub
 
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-        FrmServicesNewAdd.ShowDialog()
+        FrmServicesSetting.ShowDialog()
+        'FrmServicesNewAdd.ShowDialog()
         LoadUnit()
     End Sub
 

@@ -1,9 +1,8 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmEditInCashAccount
-    Public aid As Integer ' = DgvRow.CurrentRow.Cells(3).Value.ToString
-    'Public cash As Double '= ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-    Public isbank As Boolean '= ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+    Public aid As Integer
+    Public isbank As Boolean
     Public InOutType As String
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Edit()

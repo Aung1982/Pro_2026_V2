@@ -61,6 +61,12 @@ Public Class UC_PVr
             Exit Sub
         End If
         Try
+            '         Dgv_Refund.Rows(j).Cells(4).Value = .Item("CSign").ToString
+            Dim CStd As String = DgvVr.CurrentRow.Cells(7).Value.ToString
+            If CStd <> "Ks" Then
+                MsgBox("Currency ဖြင့်အဝယ်ထားသဖြင့် CASH/BANK ပြောင်းမရပါ။")
+                Exit Sub
+            End If
             Dim gDate As String = DgvVr.CurrentRow.Cells(1).Value.ToString
             Dim dateFormat As String = "yyyy-MM-dd" ' "dd/MM/yyyy"
             Dim convertedDate As DateTime = DateTime.ParseExact(gDate, dateFormat, System.Globalization.CultureInfo.InvariantCulture)
@@ -169,8 +175,6 @@ Public Class UC_PVr
             Return ("Error: " & ex.Message)
         End Try
     End Function
-
-
     Public Sub LoadIni()
         CtrlAdd()
         isRefund = False
@@ -397,6 +401,7 @@ Public Class UC_PVr
                                 rows(0).Item("MinusQty") = OrgQty - eQty
                                 rows(0).Item("Edit") = 1
                             End If
+                            .txtQty.Text = ""
                         End If
 
                         If .isEdit = 2 Then
@@ -404,6 +409,7 @@ Public Class UC_PVr
                             rows(0).Item("bPrice") = ed_SRate
                             rtnType = rtnType & "ဝယ်ဈေးပြင်ခြင်း"
                             rows(0).Item("Edit") = 1
+                            .txtPPrice.Text = ""
                         End If
                         UpdateDgv()
                     End With
@@ -536,8 +542,8 @@ Public Class UC_PVr
                     End If
                 Next
             End If
-            With FrmPurchaseIMEI
-                .isEditType = 2
+            With FrmPurchaseIMEI_Edit
+                '.isEditType = 2
                 .lblQty.Text = "Qty: " & pQty
                 .PurchasedIMEI = ""
                 .PurchasedIMEI = imei_
@@ -813,6 +819,7 @@ Public Class UC_PVr
                 Return False
             End If
             If dt_Refund IsNot Nothing AndAlso dt_Refund.Rows.Count > 0 Then
+
                 Dim r2 As Double = dt_Refund.Compute("SUM(Total)", "")
                 Dim r1 As Double = dt_Refund.Compute("SUM(FOC)", "")
                 lblAmount.Text = Tp(r2 - r1)
@@ -825,7 +832,7 @@ Public Class UC_PVr
                 Label8.Text = "Vou."
                 Label5.Text = "အမည်"
                 Label3.Text = "ကျသင့်ငွေ"
-                Label6.Text = "ks"
+                Label6.Text = dt_Refund.Rows(0).Item("CSign").ToString
                 SelectedVouNo = v1
                 UpdateDgv()
             End If
@@ -1563,6 +1570,7 @@ Public Class UC_PVr
         'MenuStrip1.Top = (Me.ClientSize.Height - MenuStrip1.Height) \ 2
         'MenuStrip1.Show()
     End Sub
+
 
 End Class
 

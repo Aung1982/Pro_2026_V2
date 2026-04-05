@@ -35,18 +35,18 @@ Public Class FrmSaYanForFixedAst
         OName = ""
         OAID = 0
         txtCashAccount.Text = LoginCashAccount
-        Dim jsonObject As New JObject()
-        jsonObject("RegKey") = RegKey
-        jsonObject("LoginCashAccount") = LoginCashAccount
-        jsonObject("LoginStore") = LoginStore
-        Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
-        If api.Success Then
-            CashAccount_Table = api.Table
-        Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-            'Exit Sub
-        End If
+        'Dim jsonObject As New JObject()
+        'jsonObject("RegKey") = RegKey
+        'jsonObject("LoginCashAccount") = LoginCashAccount
+        'jsonObject("LoginStore") = LoginStore
+        'Dim jsonToSend As String = jsonObject.ToString()
+        'Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        'If api.Success Then
+        '    CashAccount_Table = api.Table
+        'Else
+        '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+        '    'Exit Sub
+        'End If
         cboCashBank.DataSource = CashAccount_Table
         cboCashBank.DisplayMember = "Account"
 

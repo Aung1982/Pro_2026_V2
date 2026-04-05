@@ -29,69 +29,81 @@ Public Class FrmFixedOpening
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
         OAID = 0
         OName = ""
         txtOName.Text = ""
 
         DgvDesign2(DgvRow)
-        loadToday()
+        'loadToday()
         txtNetAmt.Enabled = False
         OName = ""
         OAID = 0
-        Me.Cursor = Cursors.Arrow
+        LoadAbt()
     End Sub
-    Private Sub Dep_Stop()
+    Private Sub LoadAbt()
         Try
-            Dim d2 As Integer = MessageBox.Show("Depreciation တွက်ချက်မှုရပ်တန့်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-                If aid <> "" Then
-                    Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("aid") = aid
-                    jsonObjectnew("MeText") = Me.Text
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    jsonObjectnew("RegKey") = RegKey
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/StopDepreciation", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
-                            loadToday()
-                        End If
-                        MsgBox(responseDictnew("message").ToString)
-                    End If
-                End If
+            Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = 'OutFxAsst'")
+            Dim New_Dt As DataTable
+            If rows.Length > 0 Then
+                New_Dt = rows.CopyToDataTable()
+                cboAboutTitle.DataSource = New_Dt
+                cboAboutTitle.DisplayMember = "Abt"
             End If
         Catch ex As Exception
 
         End Try
     End Sub
-    Private Sub Dele()
-        Try
-            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-            If aid <> "" Then
-                Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("aid") = aid
-                jsonObjectnew("cash") = cash.ToString
-                jsonObjectnew("bank") = "0"
-                jsonObjectnew("S_AID") = ""
-                jsonObjectnew("MeText") = Me.Text
-                jsonObjectnew("RegAcNo") = RegAcNo
-                jsonObjectnew("RegKey") = RegKey
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_FixedAssets", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        loadToday()
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
+    'Private Sub Dep_Stop()
+    '    Try
+    '        Dim d2 As Integer = MessageBox.Show("Depreciation တွက်ချက်မှုရပ်တန့်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        If d2 = 6 Then
+    '            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+    '            If aid <> "" Then
+    '                Dim jsonObjectnew As New JObject()
+    '                jsonObjectnew("aid") = aid
+    '                jsonObjectnew("MeText") = Me.Text
+    '                jsonObjectnew("RegAcNo") = RegAcNo
+    '                jsonObjectnew("RegKey") = RegKey
+    '                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/StopDepreciation", jsonToSendnew)
+    '                If responseDictnew.ContainsKey("message") Then
+    '                    If responseDictnew("std") = 0 Then
+    '                        loadToday()
+    '                    End If
+    '                    MsgBox(responseDictnew("message").ToString)
+    '                End If
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
+    'Private Sub Dele()
+    '    Try
+    '        Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+    '        If aid <> "" Then
+    '            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+    '            Dim jsonObjectnew As New JObject()
+    '            jsonObjectnew("aid") = aid
+    '            jsonObjectnew("cash") = cash.ToString
+    '            jsonObjectnew("bank") = "0"
+    '            jsonObjectnew("S_AID") = ""
+    '            jsonObjectnew("MeText") = Me.Text
+    '            jsonObjectnew("RegAcNo") = RegAcNo
+    '            jsonObjectnew("RegKey") = RegKey
+    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_FixedAssets", jsonToSendnew)
+    '            If responseDictnew.ContainsKey("message") Then
+    '                If responseDictnew("std") = 0 Then
+    '                    loadToday()
+    '                End If
+    '                MsgBox(responseDictnew("message").ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+
+    '    End Try
+    'End Sub
     'Dim dAmt As Double = cash
     'Dim cb As String = "CASH"
     'If bank > 0 Then
@@ -152,51 +164,51 @@ Public Class FrmFixedOpening
 
     '    End Try
     'End Sub
-    Private Async Sub loadToday()
-        Try
-            'Dim LDate = LoginDate.ToString("yyyy-MM-dd")
-            Dim jsonObject As New JObject()
-            jsonObject("RegKey") = RegKey
-            jsonObject("Store") = LoginStore
-            Dim jsonToSend As String = jsonObject.ToString()
-            Dim dt As DataTable
-            Dim api As ApiResult = Await PostJsonToApi_DT("UCFix/loadToday_FixedOpening", jsonToSend)
-            If api.Success Then
-                dt = api.Table
-            Else
-                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                Exit Sub
-            End If
-            With DgvRow
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False ' "N'စားရင်းဖွင့် ပုံသေပိုင်'
-                    .ColumnCount = 4
-                    ' Abt,FixAmount,FixNetAmount,AID
-                    .Columns(0).DataPropertyName = "Abt"
-                    .Columns(1).DataPropertyName = "FixAmount"
-                    .Columns(2).DataPropertyName = "FixNetAmount"
-                    .Columns(3).DataPropertyName = "AID"
+    'Private Async Sub loadToday()
+    '    Try
+    '        'Dim LDate = LoginDate.ToString("yyyy-MM-dd")
+    '        Dim jsonObject As New JObject()
+    '        jsonObject("RegKey") = RegKey
+    '        jsonObject("Store") = LoginStore
+    '        Dim jsonToSend As String = jsonObject.ToString()
+    '        Dim dt As DataTable
+    '        Dim api As ApiResult = Await PostJsonToApi_DT("UCFix/loadToday_FixedOpening", jsonToSend)
+    '        If api.Success Then
+    '            dt = api.Table
+    '        Else
+    '            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+    '            Exit Sub
+    '        End If
+    '        With DgvRow
+    '            .DataSource = Nothing
+    '            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+    '                .AutoGenerateColumns = False ' "N'စားရင်းဖွင့် ပုံသေပိုင်'
+    '                .ColumnCount = 4
+    '                ' Abt,FixAmount,FixNetAmount,AID
+    '                .Columns(0).DataPropertyName = "Abt"
+    '                .Columns(1).DataPropertyName = "FixAmount"
+    '                .Columns(2).DataPropertyName = "FixNetAmount"
+    '                .Columns(3).DataPropertyName = "AID"
 
-                    Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(FixAmount)", "")
-                    Dim r2 As Double = dt.Compute("SUM(FixNetAmount)", "")
-                    R("Abt") = "Total"
-                    R("FixAmount") = r1
-                    R("FixNetAmount") = r2
-                    dt.Rows.Add(R)
-                    .DataSource = dt
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
+    '                Dim R As DataRow = dt.NewRow
+    '                Dim r1 As Double = dt.Compute("SUM(FixAmount)", "")
+    '                Dim r2 As Double = dt.Compute("SUM(FixNetAmount)", "")
+    '                R("Abt") = "Total"
+    '                R("FixAmount") = r1
+    '                R("FixNetAmount") = r2
+    '                dt.Rows.Add(R)
+    '                .DataSource = dt
+    '                If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+    '                .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+    '                .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+    '            End If
+    '        End With
 
-        Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
-            MsgBox("message: " & ex.Message)
-        End Try
-    End Sub
+    '    Catch ex As Exception
+    '        Me.Cursor = Cursors.Arrow
+    '        MsgBox("message: " & ex.Message)
+    '    End Try
+    'End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         DoAction()
     End Sub
@@ -220,6 +232,7 @@ Public Class FrmFixedOpening
 
         Dim abt As String = UnUsedRemove(cboAbout.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
+        Dim AbtTitle As String = UnUsedRemove(cboAboutTitle.Text)
 
         Dim PerMonth As Integer = ChangeNumber(txtFixedMonth.Text)
         If PerMonth <= 0 Then
@@ -242,13 +255,23 @@ Public Class FrmFixedOpening
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("isCondsign") = ChkIsConsign.Checked
         jsonObjectnew("OAID") = OAID.ToString
+        jsonObjectnew("AbtTitle") = AbtTitle
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FixedOpening", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
+                Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = 'OutFxAsst'")
+                If Dr.Length = 0 Then
+                    Dim R As DataRow = ExpenseTitle_Table.NewRow
+                    R("Abt") = abt
+                    R("Type") = "OutFxAsst"
+                    ExpenseTitle_Table.Rows.InsertAt(R, 0)
+                End If
+                LoadAbt()
+
                 txtClrs()
-                loadToday()
+                'loadToday()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If

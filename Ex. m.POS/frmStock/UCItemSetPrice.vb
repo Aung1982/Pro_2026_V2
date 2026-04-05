@@ -388,6 +388,17 @@ Public Class UCItemSetPrice
                 btnSerch.Visible = False
             Case "အမည်"
                 StoreSet()
+            Case "အမျိုးအစားခွဲ"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select SubCatg From TblCatg Group By SubCatg", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("SubCatg") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                CboSerch.DataSource = ds.Tables("A")
+                CboSerch.DisplayMember = "SubCatg"
         End Select
 
     End Sub

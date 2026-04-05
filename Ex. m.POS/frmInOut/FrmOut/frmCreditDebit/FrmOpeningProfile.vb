@@ -27,6 +27,18 @@ Public Class FrmOpeningProfile
         Label3.Visible = False
         Label2.Visible = False
         Label6.Visible = False
+
+        txtPayAmt.Visible = True
+        Label7.Visible = True
+
+        If cboProfile.Text = "Bank" Then
+            txtYaAmt.Visible = False
+            Label5.Visible = False
+        Else
+            txtYaAmt.Visible = True
+            Label5.Visible = True
+        End If
+
         txtClrs()
         Select Case cboProfile.Text
             Case "Customer"
@@ -67,6 +79,8 @@ Public Class FrmOpeningProfile
         cboTown.Text = ""
         cboDivision.Text = ""
         ChkConsig.Checked = False
+        txtPayAmt.Text = ""
+        txtYaAmt.Text = ""
     End Sub
     Public Sub txtClrsOther()
         txtAddress.Text = ""
@@ -578,7 +592,7 @@ Public Class FrmOpeningProfile
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("Name") = cboName.Text
-            jsonObject("Type") = "Delivery"
+            jsonObject("Type") = "Other"
             jsonObject("t") = t
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
@@ -598,15 +612,16 @@ Public Class FrmOpeningProfile
                 cboTown.Text = "" 'dt.Rows(0).Item("Town").ToString
                 txtRemark.Text = "" ' dt.Rows(0).Item("Remark").ToString
                 txtOrgName.Text = dt.Rows(0).Item("CName").ToString
-                Dim OAmt As Double = dt.Rows(0).Item("OAmt")
+                Dim OAmt As Double = dt.Rows(0).Item("OpnAmt")
+                'txtPayAmt.Text = Tp(OAmt)
                 If OAmt > 0 Then
                     txtYaAmt.Text = Tp(OAmt)
                 Else
                     txtPayAmt.Text = Tp(-1 * OAmt)
                 End If
-                'Else
-                '    MsgBox("Customer not registed!")
-
+                If t = "Bank" Then
+                    txtPayAmt.Text = Tp(OAmt)
+                End If
             End If
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -667,5 +682,9 @@ Public Class FrmOpeningProfile
                 End Try
         End Select
         Me.Cursor = Cursors.Arrow
+    End Sub
+
+    Private Sub FrmOpeningProfile_Load(sender As Object, e As EventArgs) Handles Me.Load
+        txtClrs()
     End Sub
 End Class

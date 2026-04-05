@@ -27,20 +27,22 @@ Public Class FrmBankHire
         OAID = 0
         OName = ""
         txtOName.Text = ""
-        Dim jsonObject As New JObject()
-        jsonObject("RegKey") = RegKey
-        jsonObject("LoginCashAccount") = LoginCashAccount
-        jsonObject("LoginStore") = LoginStore
-        Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
-        If api.Success Then
-            CashAccount_Table = api.Table
-        Else
-            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-            'Exit Sub
-        End If
+        'Dim jsonObject As New JObject()
+        'jsonObject("RegKey") = RegKey
+        'jsonObject("LoginCashAccount") = LoginCashAccount
+        'jsonObject("LoginStore") = LoginStore
+        'Dim jsonToSend As String = jsonObject.ToString()
+        'Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_getCashAccountCashBankAmount_2", jsonToSend)
+        'If api.Success Then
+        '    CashAccount_Table = api.Table
+        'Else
+        '    MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+        '    'Exit Sub
+        'End If
 
-        cboCashBank.DataSource = CashAccount_Table
+        'cboCashBank.DataSource = CashAccount_Table
+        'cboCashBank.DisplayMember = "Account"
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
         cboCashBank.DisplayMember = "Account"
 
         DgvDesign2(DgvRow)

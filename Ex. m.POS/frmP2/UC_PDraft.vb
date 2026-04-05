@@ -169,10 +169,10 @@ Public Class UC_PDraft
     End Sub
     Public Sub ImeiClick(ByVal i_ As String, ByVal pQty As String) ', ByVal S_ As String, ByVal pQty As String)
         Try
-            FrmPurchaseIMEI.isEditType = 3
-            FrmPurchaseIMEI.lblQty.Text = "Qty: " & pQty
-            FrmPurchaseIMEI.PurchasedIMEI = i_
-            FrmPurchaseIMEI.ShowDialog()
+            'FrmPurchaseIMEI.isEditType = 3
+            FrmPurchaseIMEI_Edit.lblQty.Text = "Qty: " & pQty
+            FrmPurchaseIMEI_Edit.PurchasedIMEI = i_
+            FrmPurchaseIMEI_Edit.ShowDialog()
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
@@ -310,7 +310,7 @@ Public Class UC_PDraft
                     Dgv_All.Rows(j).Cells(3).Value = dt.Rows(j).Item("Qty").ToString
 
                     Dgv_All.Rows(j).Cells(4).Value = dt.Rows(j).Item("Qty").ToString & " " &
-                            dt.Rows(j).Item("SName").ToString & " x " & dt.Rows(j).Item("BPrice").ToString & " " &
+                            dt.Rows(j).Item("UName").ToString & " x " & dt.Rows(j).Item("BPrice").ToString & " " &
                             dt.Rows(j).Item("Cry").ToString
                     Dgv_All.Rows(j).Cells(5).Value = dt.Rows(j).Item("BPrice").ToString
 

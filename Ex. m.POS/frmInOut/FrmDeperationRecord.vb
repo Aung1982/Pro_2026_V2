@@ -140,7 +140,6 @@ Public Class FrmDeperationRecord
                         DGV_AllList.Rows(j).Cells(3).Value = .Item("fixStDate").ToString
                         DGV_AllList.Rows(j).Cells(4).Value = .Item("GetMonth").ToString
                         If .Item("AccDep") < .Item("RemainingValue") Then
-
                         End If
                         DGV_AllList.Rows(j).Cells(5).Value = .Item("AccDep")
                         DGV_AllList.Rows(j).Cells(6).Value = .Item("RemainingValue")

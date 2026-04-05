@@ -205,12 +205,10 @@ Public Class FrmServicesSetting
     '        MsgBox("Invalid Edit!")
     '    End Try
     'End Sub
-
     Private Sub BtnDelivery_Click(sender As Object, e As EventArgs) Handles Button2.Click
         FrmServicesNewAdd.AID.Text = ""
         FrmServicesNewAdd.ShowDialog()
     End Sub
-
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles Button3.Click
         If Srv_AID > 0 Then
             With FrmSubServicesAdd
@@ -222,7 +220,6 @@ Public Class FrmServicesSetting
             MsgBox("Select Cash Account!")
         End If
     End Sub
-
     Private Sub DGV_SrvName_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DGV_SrvName.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If DGV_SrvName.Columns(e.ColumnIndex).Name = "Column7" Then
@@ -247,8 +244,6 @@ Public Class FrmServicesSetting
             End Try
         End If
     End Sub
-    'Sub
-
     Private Sub DGV_SubSrvName_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DGV_SubSrvName.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
         If DGV_SubSrvName.Columns(e.ColumnIndex).Name = "Column8" Then
@@ -277,7 +272,6 @@ Public Class FrmServicesSetting
             End Try
         End If
     End Sub
-
     Private Sub FrmServicesSetting_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         If isActionService = True Then
             Try

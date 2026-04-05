@@ -46,7 +46,9 @@ Partial Class FrmPurchaseEdit
         Me.Label5 = New System.Windows.Forms.Label()
         Me.txtOrgExpDate = New System.Windows.Forms.TextBox()
         Me.txtpOrgPrice = New System.Windows.Forms.TextBox()
+        Me.pnlExp = New System.Windows.Forms.Panel()
         Me.Panel1.SuspendLayout()
+        Me.pnlExp.SuspendLayout()
         Me.SuspendLayout()
         '
         'Label3
@@ -230,7 +232,7 @@ Partial Class FrmPurchaseEdit
         Me.txtExpYear.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtExpYear.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtExpYear.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpYear.Location = New System.Drawing.Point(327, 213)
+        Me.txtExpYear.Location = New System.Drawing.Point(228, 43)
         Me.txtExpYear.Name = "txtExpYear"
         Me.txtExpYear.Size = New System.Drawing.Size(60, 33)
         Me.txtExpYear.TabIndex = 3445
@@ -242,7 +244,7 @@ Partial Class FrmPurchaseEdit
         Me.txtExpMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtExpMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtExpMonth.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpMonth.Location = New System.Drawing.Point(291, 213)
+        Me.txtExpMonth.Location = New System.Drawing.Point(192, 43)
         Me.txtExpMonth.Name = "txtExpMonth"
         Me.txtExpMonth.Size = New System.Drawing.Size(33, 33)
         Me.txtExpMonth.TabIndex = 3444
@@ -254,7 +256,7 @@ Partial Class FrmPurchaseEdit
         Me.txtExpDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtExpDay.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtExpDay.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpDay.Location = New System.Drawing.Point(256, 213)
+        Me.txtExpDay.Location = New System.Drawing.Point(157, 43)
         Me.txtExpDay.Name = "txtExpDay"
         Me.txtExpDay.Size = New System.Drawing.Size(33, 33)
         Me.txtExpDay.TabIndex = 3443
@@ -266,7 +268,7 @@ Partial Class FrmPurchaseEdit
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(115, 177)
+        Me.Label4.Location = New System.Drawing.Point(16, 7)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(137, 26)
         Me.Label4.TabIndex = 3446
@@ -277,7 +279,7 @@ Partial Class FrmPurchaseEdit
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(111, 216)
+        Me.Label5.Location = New System.Drawing.Point(12, 46)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(141, 26)
         Me.Label5.TabIndex = 3442
@@ -288,7 +290,7 @@ Partial Class FrmPurchaseEdit
         Me.txtOrgExpDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtOrgExpDate.Enabled = False
         Me.txtOrgExpDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtOrgExpDate.Location = New System.Drawing.Point(256, 174)
+        Me.txtOrgExpDate.Location = New System.Drawing.Point(157, 4)
         Me.txtOrgExpDate.Name = "txtOrgExpDate"
         Me.txtOrgExpDate.Size = New System.Drawing.Size(131, 33)
         Me.txtOrgExpDate.TabIndex = 3447
@@ -304,19 +306,27 @@ Partial Class FrmPurchaseEdit
         Me.txtpOrgPrice.TabIndex = 3448
         Me.txtpOrgPrice.Visible = False
         '
+        'pnlExp
+        '
+        Me.pnlExp.Controls.Add(Me.txtOrgExpDate)
+        Me.pnlExp.Controls.Add(Me.Label5)
+        Me.pnlExp.Controls.Add(Me.txtExpYear)
+        Me.pnlExp.Controls.Add(Me.Label4)
+        Me.pnlExp.Controls.Add(Me.txtExpMonth)
+        Me.pnlExp.Controls.Add(Me.txtExpDay)
+        Me.pnlExp.Location = New System.Drawing.Point(98, 172)
+        Me.pnlExp.Name = "pnlExp"
+        Me.pnlExp.Size = New System.Drawing.Size(318, 82)
+        Me.pnlExp.TabIndex = 3449
+        '
         'FrmPurchaseEdit
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 340)
+        Me.Controls.Add(Me.pnlExp)
         Me.Controls.Add(Me.txtpOrgPrice)
-        Me.Controls.Add(Me.txtExpYear)
-        Me.Controls.Add(Me.txtExpMonth)
-        Me.Controls.Add(Me.txtExpDay)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Label5)
-        Me.Controls.Add(Me.txtOrgExpDate)
         Me.Controls.Add(Me.lblks)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.txtPPrice)
@@ -343,6 +353,8 @@ Partial Class FrmPurchaseEdit
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "အဝယ်ပြင်ရန်"
         Me.Panel1.ResumeLayout(False)
+        Me.pnlExp.ResumeLayout(False)
+        Me.pnlExp.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -370,4 +382,5 @@ Partial Class FrmPurchaseEdit
     Friend WithEvents Label5 As Label
     Friend WithEvents txtOrgExpDate As TextBox
     Friend WithEvents txtpOrgPrice As TextBox
+    Friend WithEvents pnlExp As Panel
 End Class

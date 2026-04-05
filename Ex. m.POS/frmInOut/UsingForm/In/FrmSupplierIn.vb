@@ -39,8 +39,10 @@ Public Class FrmSupplierIn
         CName = ""
         txtCName.Text = ""
 
-        cboCashBank.DataSource = CashAccount_Table
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
+
         DgvDesign2(DgvRow)
         loadToday()
         LoadAbt()

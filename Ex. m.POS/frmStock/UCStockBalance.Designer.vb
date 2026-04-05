@@ -454,7 +454,7 @@ Partial Class UCStockBalance
         Me.cboBlcType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.cboBlcType.ForeColor = System.Drawing.Color.Black
         Me.cboBlcType.FormattingEnabled = True
-        Me.cboBlcType.Items.AddRange(New Object() {"", "Barcode", "အမည်", "အမျိုးအစား"})
+        Me.cboBlcType.Items.AddRange(New Object() {"All", "Barcode", "အမည်", "အမျိုးအစား"})
         Me.cboBlcType.Location = New System.Drawing.Point(144, 3)
         Me.cboBlcType.Name = "cboBlcType"
         Me.cboBlcType.Size = New System.Drawing.Size(150, 34)

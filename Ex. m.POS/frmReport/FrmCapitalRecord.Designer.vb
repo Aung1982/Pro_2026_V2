@@ -104,7 +104,7 @@ Partial Class FrmCapitalRecord
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ရင်းနှီးမတည်ငွေ Capital"
+        Me.Text = "ရင်းနှီးမတည်ငွေ Capital  (Current condition)"
         CType(Me.DGV_AllList, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 

@@ -318,9 +318,9 @@ Partial Class UCCashAccount
         Me.pnlCashAccount.Controls.Add(Me.PnlOpening)
         Me.pnlCashAccount.Controls.Add(Me.DGV_CBName)
         Me.pnlCashAccount.Controls.Add(Me.DGV_CAName)
-        Me.pnlCashAccount.Location = New System.Drawing.Point(2, 98)
+        Me.pnlCashAccount.Location = New System.Drawing.Point(2, 99)
         Me.pnlCashAccount.Name = "pnlCashAccount"
-        Me.pnlCashAccount.Size = New System.Drawing.Size(1086, 511)
+        Me.pnlCashAccount.Size = New System.Drawing.Size(1086, 513)
         Me.pnlCashAccount.TabIndex = 3506
         '
         'PnlOpening
@@ -336,7 +336,7 @@ Partial Class UCCashAccount
         Me.PnlOpening.Controls.Add(Me.DgvDetails)
         Me.PnlOpening.Location = New System.Drawing.Point(750, 0)
         Me.PnlOpening.Name = "PnlOpening"
-        Me.PnlOpening.Size = New System.Drawing.Size(333, 508)
+        Me.PnlOpening.Size = New System.Drawing.Size(333, 510)
         Me.PnlOpening.TabIndex = 3551
         '
         'PictureBox5
@@ -345,7 +345,7 @@ Partial Class UCCashAccount
         Me.PictureBox5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
         Me.PictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox5.Location = New System.Drawing.Point(303, 478)
+        Me.PictureBox5.Location = New System.Drawing.Point(303, 480)
         Me.PictureBox5.Name = "PictureBox5"
         Me.PictureBox5.Size = New System.Drawing.Size(25, 25)
         Me.PictureBox5.TabIndex = 3553
@@ -357,7 +357,7 @@ Partial Class UCCashAccount
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(256, 477)
+        Me.Label3.Location = New System.Drawing.Point(256, 479)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(42, 26)
         Me.Label3.TabIndex = 3542
@@ -442,7 +442,7 @@ Partial Class UCCashAccount
         Me.DgvDetails.RowHeadersVisible = False
         Me.DgvDetails.RowHeadersWidth = 51
         Me.DgvDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvDetails.Size = New System.Drawing.Size(333, 424)
+        Me.DgvDetails.Size = New System.Drawing.Size(333, 426)
         Me.DgvDetails.TabIndex = 3535
         '
         'DataGridViewTextBoxColumn4
@@ -539,7 +539,7 @@ Partial Class UCCashAccount
         Me.DGV_CBName.RowHeadersDefaultCellStyle = DataGridViewCellStyle15
         Me.DGV_CBName.RowHeadersVisible = False
         Me.DGV_CBName.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGV_CBName.Size = New System.Drawing.Size(268, 508)
+        Me.DGV_CBName.Size = New System.Drawing.Size(268, 510)
         Me.DGV_CBName.TabIndex = 3365
         '
         'DataGridViewTextBoxColumn5
@@ -604,7 +604,7 @@ Partial Class UCCashAccount
         Me.DGV_CAName.RowHeadersDefaultCellStyle = DataGridViewCellStyle18
         Me.DGV_CAName.RowHeadersVisible = False
         Me.DGV_CAName.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGV_CAName.Size = New System.Drawing.Size(475, 508)
+        Me.DGV_CAName.Size = New System.Drawing.Size(475, 510)
         Me.DGV_CAName.TabIndex = 3362
         '
         'DataGridViewTextBoxColumn2

@@ -29,8 +29,9 @@ Public Class FrmStaffOut
         OName = ""
         txtOName.Text = ""
 
-        cboCashBank.DataSource = CashAccount_Table
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
 
         DgvDesign2(DgvRow)
         loadToday()

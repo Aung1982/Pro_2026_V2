@@ -164,19 +164,19 @@ Public Class UCCashBook
         DataSetFrom_(LoginStore)
 
         If x_VrInPoint = True Then
-            DgvCB.Columns(1).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(3).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(5).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
-            DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
+            DgvDetails.Columns(1).DefaultCellStyle.Format = "N2"
+            'DgvCB.Columns(2).DefaultCellStyle.Format = "N2"
+            'DgvCB.Columns(3).DefaultCellStyle.Format = "N2"
+            'DgvCB.Columns(5).DefaultCellStyle.Format = "N2"
+            'DgvCB.Columns(6).DefaultCellStyle.Format = "N2"
+            'DgvCB.Columns(7).DefaultCellStyle.Format = "N2"
         Else
-            DgvCB.Columns(1).DefaultCellStyle.Format = "N0"
-            DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
-            DgvCB.Columns(3).DefaultCellStyle.Format = "N0"
-            DgvCB.Columns(5).DefaultCellStyle.Format = "N0"
-            DgvCB.Columns(6).DefaultCellStyle.Format = "N0"
-            DgvCB.Columns(7).DefaultCellStyle.Format = "N0"
+            DgvDetails.Columns(1).DefaultCellStyle.Format = "N0"
+            'DgvCB.Columns(2).DefaultCellStyle.Format = "N0"
+            'DgvCB.Columns(3).DefaultCellStyle.Format = "N0"
+            'DgvCB.Columns(5).DefaultCellStyle.Format = "N0"
+            'DgvCB.Columns(6).DefaultCellStyle.Format = "N0"
+            'DgvCB.Columns(7).DefaultCellStyle.Format = "N0"
         End If
 
         Dim jsonObject As New JObject()
@@ -194,7 +194,6 @@ Public Class UCCashBook
         'DgvCB.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
         'DgvCB.Columns("colNo").Width = 50
     End Sub
-
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38
@@ -216,7 +215,6 @@ Public Class UCCashBook
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-
     Private Async Sub DataSetFrom_2(ByVal st As String)
         If st = "" Then
             lblStore.Text = "ဆိုင်/ဆိုင်ခွဲ၊ အားလုံး"
@@ -275,14 +273,10 @@ Public Class UCCashBook
                         DgvCB.Rows(rw).Cells(2).Style.ForeColor = Sl_Clr
                     End If
                     DgvCB.Rows(rw).Cells(8).Value = Dr(i).Item("Type").ToString
-                    'DgvCB.Rows(rw).Cells(9).Value = ""
+
                     InAmt += Dr(i).Item("Amt")
                     InAmt_b += Dr(i).Item("Amt_b")
 
-                    'DgvCB.Rows(rw).Cells(4).Value = ""
-                    'DgvCB.Rows(rw).Cells(5).Value = ""
-                    'DgvCB.Rows(rw).Cells(6).Value = ""
-                    'DgvCB.Rows(rw).Cells(7).Value = ""
                     rw += 1
                 End If
             Next
@@ -291,24 +285,12 @@ Public Class UCCashBook
             Dim Dr_r() As DataRow
             Dr_r = dt.Select("IOs = 1")
             For k As Integer = 0 To Dr_r.Length - 1
-                'If Dr_r(k).Item("Amt") > 0 Or Dr_r(k).Item("Amt_b") Then
-                'If DgvCB.Rows.Count <= rw_l Then
-                '    DgvCB.Rows.Add()
-                '    DgvCB.Rows(rw_l).Cells(0).Value = ""
-                '    DgvCB.Rows(rw_l).Cells(1).Value = ""
-                '    DgvCB.Rows(rw_l).Cells(2).Value = ""
-                '    DgvCB.Rows(rw_l).Cells(3).Value = ""
-                'End If
+
                 If (Val(Dr_r(k).Item("Amt")) > 0 OrElse Val(Dr_r(k).Item("Amt_b")) > 0) Then 'Or Dr_r(k).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
                     If DgvCB.Rows.Count <= rw_l Then
                         DgvCB.Rows.Add()
                     End If
-                    'DgvCB.Rows(rw_l).Cells(0).Value = ""
-                    'DgvCB.Rows(rw_l).Cells(1).Value = ""
-                    'DgvCB.Rows(rw_l).Cells(2).Value = ""
-                    'DgvCB.Rows(rw_l).Cells(3).Value = ""
-                    'rw_l += 1
-                    'End If
+
                     If Dr_r(k).Item("Description") = "ယနေ့စာရင်းပိတ်ငွေ" Then
                         Dim closing_ As Integer = DgvCB.Rows.Count - 1
                         DgvCB.Rows(closing_).Cells(4).Value = Dr_r(k).Item("Description")
@@ -325,7 +307,7 @@ Public Class UCCashBook
                         DgvCB.Rows(rw_l).Cells(6).Value = Tp(Dr_r(k).Item("Amt_b")).ToString
                         DgvCB.Rows(rw_l).Cells(7).Value = Tp(Dr_r(k).Item("Amt") + Dr(k).Item("Amt_b")).ToString
                     End If
-                    'DgvCB.Rows(rw_l).Cells(8).Value = ""
+
                     DgvCB.Rows(rw_l).Cells(9).Value = Dr_r(k).Item("Type").ToString
                     OutAmt += Dr_r(k).Item("Amt")
                     OutAmt_b += Dr_r(k).Item("Amt_b")
@@ -347,7 +329,6 @@ Public Class UCCashBook
             DgvCB.Rows(ls_rw).DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
         End If
     End Sub
-
     Private Async Sub Prv_rcd_Search()
         DgvCB.Rows.Clear()
         dt_right.Rows.Clear()
@@ -403,7 +384,6 @@ Public Class UCCashBook
         'MstMinus.Show()
         'DataSetFrom_(LoginStore)
     End Sub
-
     Private Sub Button15_Click(sender As Object, e As EventArgs) Handles btnFind.Click
         'isLoadType = 0
         If txtSDate.Value.Date = Today.Date Then
@@ -672,25 +652,36 @@ Public Class UCCashBook
         ClickType = ""
         Me.Cursor = Cursors.WaitCursor
         Try
-
+            If txtSDate.Value.Date <> Today.Date Then
+                MsgBox("ယနေ့စာရင်းများကိုသာ အသေးစိတ်ကြည့်နိုင်သည်။")
+                Exit Sub
+            End If
             Dim senderGrid = DirectCast(sender, DataGridView)
-            If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
+                If TypeOf senderGrid.Columns(e.ColumnIndex) Is DataGridViewTextBoxColumn AndAlso
             e.RowIndex >= 0 Then
-                If e.ColumnIndex = 0 Then
-                    Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
-                    ClickType = chk
-                    FrmEditInCashAccount.InOutType = "InAmt"
-                    DetailClick(chk)
-                    lblAction.Text = DgvCB.CurrentRow.Cells(0).Value.ToString
-                    Exit Sub
-                End If
+                    If e.ColumnIndex = 0 Then
+                        Dim chk As String = DgvCB.CurrentRow.Cells(8).Value.ToString
+                        ClickType = chk
+                        FrmEditInCashAccount.InOutType = "InAmt"
+                        DetailClick(chk)
+                        lblAction.Text = DgvCB.CurrentRow.Cells(0).Value.ToString
+                        Exit Sub
+                    End If
+                    If e.ColumnIndex = 4 Then
+                        Dim isClosing As String = DgvCB.CurrentRow.Cells(4).Value.ToString
+                        Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
+                        If isClosing = "ယနေ့စာရင်းပိတ်ငွေ >" Then
 
-                If e.ColumnIndex = 4 Then
-                    Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
-                    ClickType = chk2
+                            ClickType = isClosing
+                            DetailClick(isClosing)
+
+
+                        Else
+                        ClickType = chk2
+                        DetailClick(chk2)
+                    End If
                     FrmEditInCashAccount.InOutType = "OutAmt"
-                    DetailClick(chk2)
-                    lblAction.Text = DgvCB.CurrentRow.Cells(4).Value.ToString
+                    lblAction.Text = isClosing ' DgvCB.CurrentRow.Cells(4).Value.ToString
                 End If
             End If
         Catch ex As Exception
@@ -700,7 +691,7 @@ Public Class UCCashBook
 
     End Sub
     Private Async Sub DetailClick(ByVal cName As String)
-
+        'N'ယနေ့စာရင်းပိတ်ငွေ >'
         Dim st_d As String = ""
         Dim st As String = cboStore.Text
         Dim jsonObject As New JObject()
@@ -709,7 +700,6 @@ Public Class UCCashBook
         jsonObject("cName") = cName
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-
         Dim api As ApiResult = Await PostJsonToApi_DT("Cash/getCashBook_DetailClick_2", jsonToSend)
         If api.Success Then
             dt = api.Table
@@ -719,7 +709,6 @@ Public Class UCCashBook
         End If
         'New End
         Try
-            'DgvRow.Columns(2).Visible = True
             Me.Cursor = Cursors.WaitCursor
             With DgvDetails
                 .DataSource = Nothing
@@ -733,37 +722,24 @@ Public Class UCCashBook
                     .Columns(5).DataPropertyName = "isBank"
                     .Columns(6).DataPropertyName = "isEdit"
                     .Columns(7).DataPropertyName = "isDelete"
-                    'If cName = "CInByAmt" Then
-                    '    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
-                    '    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
-
-                    '    Dim Rw As DataRow = dt.NewRow
-                    '    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်အမ်းငွေများ (-)"
-                    '    Rw("Amt") = rR1
-                    '    Rw("Amt_b") = rR2
-                    '    dt.Rows.Add(Rw)
-                    'End If
-
-                    'If cName = "SOutByAmt" Then 'd.InAmt AS Ad1,d.InAmt_b AS Ad2
-                    '    Dim rR1 As Double = dt.Compute("SUM(Ad1)", "")
-                    '    Dim rR2 As Double = dt.Compute("SUM(Ad2)", "")
-
-                    '    Dim Rw As DataRow = dt.NewRow
-                    '    Rw("VNo") = "ပြင်ဆင်ခြင်းမှ ပြန်ဝင်ငွေများ (-)"
-                    '    Rw("Amt") = rR1
-                    '    Rw("Amt_b") = rR2
-                    '    dt.Rows.Add(Rw)
-                    'End If
-
+                    'AID,isBank,isEdit,isDelete
                     .DataSource = dt
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
+                    .Columns(2).Visible = True
+                    .Columns(3).Visible = True
+
+                    .Columns(6).Visible = False
+                    .Columns(7).Visible = False
+                    If cName = "ယနေ့စာရင်းပိတ်ငွေ >" Then
+                        .Columns(2).Visible = False
+                        .Columns(3).Visible = False
+                    End If
                 End If
             End With
         Catch Ex As Exception
             MsgBox("အသေးစိတ်ကြည့်ရန်ခွင့်ပြုမထားပါ။") 'Ex.Message)
-
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
@@ -1267,6 +1243,8 @@ Public Class UCCashBook
         Public Property IsOpening As Boolean = False
         Public Property IsClosing As Boolean = False
     End Class
+
+
     'END
 End Class
 

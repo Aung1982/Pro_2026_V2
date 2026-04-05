@@ -31,8 +31,11 @@ Public Class FrmBankLoneForPaid
         txtOName.Text = ""
         txtAmount.Text = ""
 
-        cboCashBank.DataSource = CashAccount_Table
+        'cboCashBank.DataSource = CashAccount_Table
+        'cboCashBank.DisplayMember = "Account"
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
 
         DgvDesign2(DgvRow)
         'loadToday()
@@ -160,8 +163,6 @@ Public Class FrmBankLoneForPaid
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
-
-
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         DoAction()

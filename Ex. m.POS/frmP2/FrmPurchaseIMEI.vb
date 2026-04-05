@@ -2,7 +2,7 @@
 
 Public Class FrmPurchaseIMEI
     Public PurchasedIMEI As String
-    Public isEditType As Integer
+    'Public isEditType As Integer
     Public PRtnIMEI As String
 
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
@@ -28,64 +28,66 @@ Public Class FrmPurchaseIMEI
     End Sub
     Private Sub FrmPurchaseIMEI_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(SaleDgv)
-
         txtIMEI.Focus()
         Load_DGV()
 
-        If isEditType = 1 Or isEditType = 2 Then
-            'MenuStrip1.Font = Ft11
-            'MenuStrip1.ForeColor = Color.White
-            'MenuStrip1.Items.Clear()
-            'If isEditType = 2 Then MenuStrip1.Items.Add("Edit IMEI, ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-            'MenuStrip1.Items.Add("IMEI ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_Profile))
-            'MenuStrip1.Hide()
-        End If
+        'If isEditType = 1 Or isEditType = 2 Then
+        'MenuStrip1.Font = Ft11
+        'MenuStrip1.ForeColor = Color.White
+        'MenuStrip1.Items.Clear()
+        'If isEditType = 2 Then MenuStrip1.Items.Add("Edit IMEI, ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
+        'MenuStrip1.Items.Add("IMEI ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_Profile))
+        'MenuStrip1.Hide()
+        'End If
 
-        If isEditType = 2 Or isEditType = 3 Then
-            txtIMEI.Enabled = False
-        Else
-            txtIMEI.Enabled = True
-        End If
+        'If isEditType = 2 Or isEditType = 3 Then
+        '    txtIMEI.Enabled = False
+        'Else
+        '    txtIMEI.Enabled = True
+        'End If
         PRtnIMEI = ""
     End Sub
     Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles SaleDgv.CellDoubleClick
         Try
-            If isEditType = 1 Or isEditType = 2 Then
-                With FrmImeiEditOrDelete
-                    If isEditType = 2 Then
-                        .btnEdit.Enabled = True
-                    Else
-                        .btnEdit.Enabled = False
-                    End If
-                    .ShowDialog()
-                    Select Case .Action
-                        Case 1 ' edit
-                            Edit_()
-                        Case 2
-                            Del_Profile()
-                    End Select
-                End With
+            Dim d2 As Integer = MessageBox.Show("You want to delete Draft?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            If d2 = 6 Then
+                Del_Profile()
             End If
         Catch ex As Exception
 
         End Try
     End Sub
-    Private Sub Edit_()
-        Try
-            If SaleDgv.CurrentRow.Cells(0).Value.ToString = "" Then
-                MsgBox("invalid imei")
-                Exit Sub
-            End If
-            With FrmIMEIEditPurchase
-                .txtImei.Text = SaleDgv.CurrentRow.Cells(0).Value.ToString
-                .ShowDialog()
-            End With
-            'SaleDgv.Rows.Remove(SaleDgv.CurrentRow)
-            'lblIMEI.Text = "IMEI: " & CStr(SaleDgv.Rows.Count) & " လုံး"
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-    End Sub
+    'If isEditType = 1 Or isEditType = 2 Then
+    '    With FrmImeiEditOrDelete
+    '        If isEditType = 2 Then
+    '            .btnEdit.Enabled = True
+    '        Else
+    '            .btnEdit.Enabled = False
+    '        End If
+    '        .ShowDialog()
+    '        Select Case .Action
+    '            Case 1
+    '                Edit_()
+    '            Case 2
+    '                Del_Profile()
+    '        End Select
+    '    End With
+    'End If
+
+    'Private Sub Edit_()
+    '    Try
+    '        If SaleDgv.CurrentRow.Cells(0).Value.ToString = "" Then
+    '            MsgBox("invalid imei")
+    '            Exit Sub
+    '        End If
+    '        With FrmIMEIEditPurchase
+    '            .txtImei.Text = SaleDgv.CurrentRow.Cells(0).Value.ToString
+    '            .ShowDialog()
+    '        End With
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
     Private Sub Del_Profile()
         Try
             PRtnIMEI = PRtnIMEI & SaleDgv.CurrentRow.Cells(0).Value.ToString & "£"
@@ -104,9 +106,7 @@ Public Class FrmPurchaseIMEI
                     MsgBox("Fill IMEI")
                     Exit Sub
                 End If
-                'txtIMEI.Text = Un
                 Try
-
                     Dim haveIMEI As String = ""
                     Dim jsonObject As New JObject()
                     jsonObject("RegKey") = RegKey

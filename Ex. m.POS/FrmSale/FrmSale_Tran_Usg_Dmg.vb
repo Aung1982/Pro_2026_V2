@@ -1,6 +1,13 @@
 ﻿Public Class FrmSale_Tran_Usg_Dmg
     Dim UC_Sale As UCSale = New UCSale
     Private Sub FrmSale_Tran_Usg_Dmg_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+
+        For i As Integer = Store_TableForTransfer.Rows.Count - 1 To 0 Step -1
+            If Store_TableForTransfer.Rows(i)("Store").ToString() = LoginStore Then
+                Store_TableForTransfer.Rows.RemoveAt(i)
+            End If
+        Next
         cboToStore.DataSource = Store_TableForTransfer
         cboToStore.DisplayMember = "Store"
 

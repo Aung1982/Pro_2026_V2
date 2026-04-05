@@ -290,7 +290,7 @@ Partial Class UCCashBook
         Me.MstMinus.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
         Me.MstMinus.Location = New System.Drawing.Point(410, 150)
         Me.MstMinus.Name = "MstMinus"
-        Me.MstMinus.Size = New System.Drawing.Size(374, 498)
+        Me.MstMinus.Size = New System.Drawing.Size(374, 517)
         Me.MstMinus.TabIndex = 3543
         '
         'ToolStripMenuItem1
@@ -465,7 +465,7 @@ Partial Class UCCashBook
         'ToolStripMenuItem25
         '
         Me.ToolStripMenuItem25.Name = "ToolStripMenuItem25"
-        Me.ToolStripMenuItem25.Size = New System.Drawing.Size(119, 30)
+        Me.ToolStripMenuItem25.Size = New System.Drawing.Size(180, 30)
         Me.ToolStripMenuItem25.Text = "Other"
         '
         'ToolStripMenuItem12
@@ -740,7 +740,7 @@ Partial Class UCCashBook
         'BankToolStripMenuItem
         '
         Me.BankToolStripMenuItem.Name = "BankToolStripMenuItem"
-        Me.BankToolStripMenuItem.Size = New System.Drawing.Size(116, 30)
+        Me.BankToolStripMenuItem.Size = New System.Drawing.Size(180, 30)
         Me.BankToolStripMenuItem.Text = "Bank"
         '
         'OthIncomeToolStripMenuItem
@@ -758,7 +758,7 @@ Partial Class UCCashBook
         Me.CapitalToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.CapitalToolStripMenuItem.Name = "CapitalToolStripMenuItem"
         Me.CapitalToolStripMenuItem.Size = New System.Drawing.Size(321, 30)
-        Me.CapitalToolStripMenuItem.Text = "ပိုင်ရှင်အရင်းထပ်ထည့်ငွေCapital                        "
+        Me.CapitalToolStripMenuItem.Text = "ပိုင်ရှင်အရင်းထပ်ထည့်ငွေCapital                      "
         '
         'PrepaidIncomeToolStripMenuItem
         '

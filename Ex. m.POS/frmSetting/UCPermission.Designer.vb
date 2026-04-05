@@ -91,6 +91,8 @@ Partial Class UCPermission
         Me.Column3 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.chkAc_BankIn = New System.Windows.Forms.CheckBox()
+        Me.chkAc_BankOut = New System.Windows.Forms.CheckBox()
         Me.Panel1.SuspendLayout()
         CType(Me.RadPosReport, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCBReport, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -107,6 +109,8 @@ Partial Class UCPermission
         '
         Me.Panel1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.chkAc_BankOut)
+        Me.Panel1.Controls.Add(Me.chkAc_BankIn)
         Me.Panel1.Controls.Add(Me.chkRpt_Pos_Deli)
         Me.Panel1.Controls.Add(Me.chkRpt_Pos_ExpSt)
         Me.Panel1.Controls.Add(Me.chkRpt_Pos_Used)
@@ -340,7 +344,7 @@ Partial Class UCPermission
         Me.chkSet_Ptr.AutoSize = True
         Me.chkSet_Ptr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkSet_Ptr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkSet_Ptr.Location = New System.Drawing.Point(241, 571)
+        Me.chkSet_Ptr.Location = New System.Drawing.Point(241, 574)
         Me.chkSet_Ptr.Name = "chkSet_Ptr"
         Me.chkSet_Ptr.Size = New System.Drawing.Size(157, 30)
         Me.chkSet_Ptr.TabIndex = 3565
@@ -388,7 +392,7 @@ Partial Class UCPermission
         Me.chkAc_CA.AutoSize = True
         Me.chkAc_CA.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkAc_CA.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkAc_CA.Location = New System.Drawing.Point(244, 365)
+        Me.chkAc_CA.Location = New System.Drawing.Point(244, 327)
         Me.chkAc_CA.Name = "chkAc_CA"
         Me.chkAc_CA.Size = New System.Drawing.Size(117, 30)
         Me.chkAc_CA.TabIndex = 3562
@@ -400,7 +404,7 @@ Partial Class UCPermission
         Me.chkAc_Credit.AutoSize = True
         Me.chkAc_Credit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkAc_Credit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkAc_Credit.Location = New System.Drawing.Point(244, 325)
+        Me.chkAc_Credit.Location = New System.Drawing.Point(244, 291)
         Me.chkAc_Credit.Name = "chkAc_Credit"
         Me.chkAc_Credit.Size = New System.Drawing.Size(77, 30)
         Me.chkAc_Credit.TabIndex = 3559
@@ -412,7 +416,7 @@ Partial Class UCPermission
         Me.chkAc_Lgr.AutoSize = True
         Me.chkAc_Lgr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkAc_Lgr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkAc_Lgr.Location = New System.Drawing.Point(244, 285)
+        Me.chkAc_Lgr.Location = New System.Drawing.Point(244, 255)
         Me.chkAc_Lgr.Name = "chkAc_Lgr"
         Me.chkAc_Lgr.Size = New System.Drawing.Size(73, 30)
         Me.chkAc_Lgr.TabIndex = 3560
@@ -424,7 +428,7 @@ Partial Class UCPermission
         Me.chkAc_CB.AutoSize = True
         Me.chkAc_CB.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkAc_CB.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkAc_CB.Location = New System.Drawing.Point(244, 245)
+        Me.chkAc_CB.Location = New System.Drawing.Point(244, 219)
         Me.chkAc_CB.Name = "chkAc_CB"
         Me.chkAc_CB.Size = New System.Drawing.Size(98, 30)
         Me.chkAc_CB.TabIndex = 3561
@@ -436,7 +440,7 @@ Partial Class UCPermission
         Me.chkStock_StHty.AutoSize = True
         Me.chkStock_StHty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkStock_StHty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkStock_StHty.Location = New System.Drawing.Point(244, 163)
+        Me.chkStock_StHty.Location = New System.Drawing.Point(244, 147)
         Me.chkStock_StHty.Name = "chkStock_StHty"
         Me.chkStock_StHty.Size = New System.Drawing.Size(115, 30)
         Me.chkStock_StHty.TabIndex = 3558
@@ -448,7 +452,7 @@ Partial Class UCPermission
         Me.chkStock_StLgr.AutoSize = True
         Me.chkStock_StLgr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkStock_StLgr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkStock_StLgr.Location = New System.Drawing.Point(244, 123)
+        Me.chkStock_StLgr.Location = New System.Drawing.Point(244, 111)
         Me.chkStock_StLgr.Name = "chkStock_StLgr"
         Me.chkStock_StLgr.Size = New System.Drawing.Size(112, 30)
         Me.chkStock_StLgr.TabIndex = 3555
@@ -460,7 +464,7 @@ Partial Class UCPermission
         Me.chkStock_SPrice.AutoSize = True
         Me.chkStock_SPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkStock_SPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkStock_SPrice.Location = New System.Drawing.Point(244, 83)
+        Me.chkStock_SPrice.Location = New System.Drawing.Point(244, 75)
         Me.chkStock_SPrice.Name = "chkStock_SPrice"
         Me.chkStock_SPrice.Size = New System.Drawing.Size(93, 30)
         Me.chkStock_SPrice.TabIndex = 3556
@@ -472,7 +476,7 @@ Partial Class UCPermission
         Me.chkStock_Stock.AutoSize = True
         Me.chkStock_Stock.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkStock_Stock.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkStock_Stock.Location = New System.Drawing.Point(244, 43)
+        Me.chkStock_Stock.Location = New System.Drawing.Point(244, 39)
         Me.chkStock_Stock.Name = "chkStock_Stock"
         Me.chkStock_Stock.Size = New System.Drawing.Size(93, 30)
         Me.chkStock_Stock.TabIndex = 3557
@@ -528,7 +532,7 @@ Partial Class UCPermission
         Me.RadSetting.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
         Me.RadSetting.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.RadSetting.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadSetting.Location = New System.Drawing.Point(226, 433)
+        Me.RadSetting.Location = New System.Drawing.Point(226, 438)
         Me.RadSetting.Name = "RadSetting"
         Me.RadSetting.Size = New System.Drawing.Size(30, 20)
         Me.RadSetting.TabIndex = 3550
@@ -539,7 +543,7 @@ Partial Class UCPermission
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.Black
-        Me.Label4.Location = New System.Drawing.Point(262, 430)
+        Me.Label4.Location = New System.Drawing.Point(262, 435)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(57, 26)
         Me.Label4.TabIndex = 3549
@@ -550,7 +554,7 @@ Partial Class UCPermission
         Me.RadCashBook.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
         Me.RadCashBook.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.RadCashBook.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadCashBook.Location = New System.Drawing.Point(226, 207)
+        Me.RadCashBook.Location = New System.Drawing.Point(226, 188)
         Me.RadCashBook.Name = "RadCashBook"
         Me.RadCashBook.Size = New System.Drawing.Size(30, 20)
         Me.RadCashBook.TabIndex = 3548
@@ -561,7 +565,7 @@ Partial Class UCPermission
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Black
-        Me.Label3.Location = New System.Drawing.Point(262, 204)
+        Me.Label3.Location = New System.Drawing.Point(262, 185)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(68, 26)
         Me.Label3.TabIndex = 3547
@@ -642,7 +646,7 @@ Partial Class UCPermission
         Me.RadPurchase.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
         Me.RadPurchase.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.RadPurchase.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.RadPurchase.Location = New System.Drawing.Point(25, 435)
+        Me.RadPurchase.Location = New System.Drawing.Point(25, 438)
         Me.RadPurchase.Name = "RadPurchase"
         Me.RadPurchase.Size = New System.Drawing.Size(30, 20)
         Me.RadPurchase.TabIndex = 3540
@@ -653,7 +657,7 @@ Partial Class UCPermission
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(61, 432)
+        Me.Label1.Location = New System.Drawing.Point(61, 435)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(51, 26)
         Me.Label1.TabIndex = 3539
@@ -921,6 +925,30 @@ Partial Class UCPermission
         Me.PictureBox1.TabIndex = 3537
         Me.PictureBox1.TabStop = False
         '
+        'chkAc_BankIn
+        '
+        Me.chkAc_BankIn.AutoSize = True
+        Me.chkAc_BankIn.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.chkAc_BankIn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.chkAc_BankIn.Location = New System.Drawing.Point(244, 363)
+        Me.chkAc_BankIn.Name = "chkAc_BankIn"
+        Me.chkAc_BankIn.Size = New System.Drawing.Size(148, 30)
+        Me.chkAc_BankIn.TabIndex = 3581
+        Me.chkAc_BankIn.Text = "CB Bank ငွေလက်ခံ"
+        Me.chkAc_BankIn.UseVisualStyleBackColor = True
+        '
+        'chkAc_BankOut
+        '
+        Me.chkAc_BankOut.AutoSize = True
+        Me.chkAc_BankOut.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.chkAc_BankOut.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.chkAc_BankOut.Location = New System.Drawing.Point(244, 399)
+        Me.chkAc_BankOut.Name = "chkAc_BankOut"
+        Me.chkAc_BankOut.Size = New System.Drawing.Size(123, 30)
+        Me.chkAc_BankOut.TabIndex = 3582
+        Me.chkAc_BankOut.Text = "CB Bank ငွေလွှဲ"
+        Me.chkAc_BankOut.UseVisualStyleBackColor = True
+        '
         'UCPermission
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -1015,4 +1043,6 @@ Partial Class UCPermission
     Friend WithEvents Column3 As DataGridViewImageColumn
     Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents chkAc_BankOut As CheckBox
+    Friend WithEvents chkAc_BankIn As CheckBox
 End Class

@@ -56,8 +56,8 @@ Public Class FrmOtherUserList
                 frmOtherIn.OName = txtSCName.Text
                 frmOtherIn.OAID = cAID
 
-                FrmSaYanForFixedAst.OName = txtSCName.Text
-                FrmSaYanForFixedAst.OAID = cAID
+                'FrmSaYanForFixedAst.OName = txtSCName.Text
+                'FrmSaYanForFixedAst.OAID = cAID
 
                 FrmFixedAssets.OName = txtSCName.Text
                 FrmFixedAssets.OAID = cAID
@@ -118,8 +118,8 @@ Public Class FrmOtherUserList
                         frmOtherIn.OName = txtSCName.Text
                         frmOtherIn.OAID = cAID
 
-                        FrmSaYanForFixedAst.OName = txtSCName.Text
-                        FrmSaYanForFixedAst.OAID = cAID
+                        'FrmSaYanForFixedAst.OName = txtSCName.Text
+                        'FrmSaYanForFixedAst.OAID = cAID
 
                         FrmFixedAssets.OName = txtSCName.Text
                         FrmFixedAssets.OAID = cAID
@@ -185,8 +185,8 @@ Public Class FrmOtherUserList
                     frmOtherIn.OName = txtSCName.Text
                     frmOtherIn.OAID = cAID
 
-                    FrmSaYanForFixedAst.OName = txtSCName.Text
-                    FrmSaYanForFixedAst.OAID = cAID
+                    'FrmSaYanForFixedAst.OName = txtSCName.Text
+                    'FrmSaYanForFixedAst.OAID = cAID
 
                     FrmFixedAssets.OName = txtSCName.Text
                     FrmFixedAssets.OAID = cAID

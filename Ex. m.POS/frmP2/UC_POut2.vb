@@ -47,14 +47,16 @@ Public Class UC_POut2
         lbl_Discount = Me.lblDiscount
         lbl_F11 = Me.lblF11
         '++++++++++++++
+        Chk_Consig.Visible = False
+        Chk_PurByCury.Visible = False
+        Chk_Consig.Checked = False
+        Chk_PurByCury.Checked = False
         If is_Consigment = True And Std_Currency <> "" Then
             Chk_Consig.Visible = True
             Chk_PurByCury.Visible = True
-
         ElseIf is_Consigment = True And Std_Currency = "" Then
             Chk_Consig.Visible = True
             Chk_PurByCury.Visible = False
-
         ElseIf is_Consigment = False And Std_Currency <> "" Then
             Chk_Consig.Visible = False
             Chk_PurByCury.Visible = True
@@ -63,14 +65,8 @@ Public Class UC_POut2
             Chk_PurByCury.Visible = False
         End If
         lbl_F11.Visible = True
-        lbl_F11.Visible = False
-        'If UC_P2.dt_Src.Rows.Count > 0 Then
-        '    Chk_Consig.Enabled = False
-        '    Chk_PurByCury.Enabled = False
-        'Else
-        '    Chk_Consig.Enabled = True
-        '    Chk_PurByCury.Enabled = True
-        'End If
+        lbl_Discount.Visible = True
+
         '++++++++++++++
         InClr()
         pnlPurchase.BackColor = Sl_Clr

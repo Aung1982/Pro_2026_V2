@@ -56,6 +56,8 @@ Partial Class FrmFixedAssets
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
+        Me.cboAboutTitle = New System.Windows.Forms.ComboBox()
+        Me.Label5 = New System.Windows.Forms.Label()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -66,17 +68,17 @@ Partial Class FrmFixedAssets
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(221, 188)
+        Me.txtRemark.Location = New System.Drawing.Point(221, 236)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(165, 33)
-        Me.txtRemark.TabIndex = 4
+        Me.txtRemark.TabIndex = 5
         '
         'Label4
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(148, 191)
+        Me.Label4.Location = New System.Drawing.Point(148, 239)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(64, 26)
         Me.Label4.TabIndex = 3552
@@ -87,6 +89,7 @@ Partial Class FrmFixedAssets
         Me.cboAbout.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
         Me.cboAbout.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cboAbout.BackColor = System.Drawing.Color.White
+        Me.cboAbout.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboAbout.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAbout.ForeColor = System.Drawing.Color.Black
         Me.cboAbout.FormattingEnabled = True
@@ -101,11 +104,11 @@ Partial Class FrmFixedAssets
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(108, 147)
+        Me.Label2.Location = New System.Drawing.Point(148, 147)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(104, 26)
+        Me.Label2.Size = New System.Drawing.Size(64, 26)
         Me.Label2.TabIndex = 3553
-        Me.Label2.Text = "အကြောင်းအရာ"
+        Me.Label2.Text = "ခေါင်းစဉ်"
         '
         'cboCashBank
         '
@@ -223,20 +226,20 @@ Partial Class FrmFixedAssets
         '
         Me.pikEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.pikEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.pikEDate.Location = New System.Drawing.Point(221, 280)
+        Me.pikEDate.Location = New System.Drawing.Point(221, 328)
         Me.pikEDate.Name = "pikEDate"
         Me.pikEDate.Size = New System.Drawing.Size(101, 33)
-        Me.pikEDate.TabIndex = 6
+        Me.pikEDate.TabIndex = 7
         '
         'txtFixedMonth
         '
         Me.txtFixedMonth.BackColor = System.Drawing.Color.White
         Me.txtFixedMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtFixedMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtFixedMonth.Location = New System.Drawing.Point(405, 280)
+        Me.txtFixedMonth.Location = New System.Drawing.Point(405, 328)
         Me.txtFixedMonth.Name = "txtFixedMonth"
         Me.txtFixedMonth.Size = New System.Drawing.Size(36, 33)
-        Me.txtFixedMonth.TabIndex = 7
+        Me.txtFixedMonth.TabIndex = 8
         Me.txtFixedMonth.Text = "1"
         '
         'Label6
@@ -244,7 +247,7 @@ Partial Class FrmFixedAssets
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(327, 283)
+        Me.Label6.Location = New System.Drawing.Point(327, 331)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(72, 26)
         Me.Label6.TabIndex = 3563
@@ -255,7 +258,7 @@ Partial Class FrmFixedAssets
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(111, 283)
+        Me.Label7.Location = New System.Drawing.Point(111, 331)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(101, 26)
         Me.Label7.TabIndex = 3564
@@ -266,7 +269,7 @@ Partial Class FrmFixedAssets
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(139, 237)
+        Me.Label8.Location = New System.Drawing.Point(139, 285)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(73, 26)
         Me.Label8.TabIndex = 3570
@@ -277,10 +280,10 @@ Partial Class FrmFixedAssets
         Me.txtNetAmt.BackColor = System.Drawing.Color.White
         Me.txtNetAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtNetAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtNetAmt.Location = New System.Drawing.Point(221, 234)
+        Me.txtNetAmt.Location = New System.Drawing.Point(221, 282)
         Me.txtNetAmt.Name = "txtNetAmt"
         Me.txtNetAmt.Size = New System.Drawing.Size(165, 33)
-        Me.txtNetAmt.TabIndex = 5
+        Me.txtNetAmt.TabIndex = 6
         Me.txtNetAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtOName
@@ -299,7 +302,7 @@ Partial Class FrmFixedAssets
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(116, 52)
+        Me.Label10.Location = New System.Drawing.Point(109, 52)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(103, 26)
         Me.Label10.TabIndex = 3501
@@ -310,10 +313,10 @@ Partial Class FrmFixedAssets
         Me.ChkIsConsign.AutoSize = True
         Me.ChkIsConsign.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkIsConsign.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.ChkIsConsign.Location = New System.Drawing.Point(221, 326)
+        Me.ChkIsConsign.Location = New System.Drawing.Point(221, 374)
         Me.ChkIsConsign.Name = "ChkIsConsign"
         Me.ChkIsConsign.Size = New System.Drawing.Size(168, 30)
-        Me.ChkIsConsign.TabIndex = 8
+        Me.ChkIsConsign.TabIndex = 9
         Me.ChkIsConsign.Text = "Hire Puchase အရစ်ကျ"
         Me.ChkIsConsign.UseVisualStyleBackColor = True
         '
@@ -344,7 +347,7 @@ Partial Class FrmFixedAssets
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(447, 283)
+        Me.Label1.Location = New System.Drawing.Point(447, 331)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(28, 26)
         Me.Label1.TabIndex = 3628
@@ -370,7 +373,7 @@ Partial Class FrmFixedAssets
         Me.Button2.Location = New System.Drawing.Point(46, 19)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(189, 40)
-        Me.Button2.TabIndex = 10
+        Me.Button2.TabIndex = 11
         Me.Button2.Text = "Cancel"
         Me.Button2.UseVisualStyleBackColor = False
         '
@@ -385,9 +388,34 @@ Partial Class FrmFixedAssets
         Me.Button1.Location = New System.Drawing.Point(325, 19)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(189, 40)
-        Me.Button1.TabIndex = 9
+        Me.Button1.TabIndex = 10
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
+        '
+        'cboAboutTitle
+        '
+        Me.cboAboutTitle.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboAboutTitle.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboAboutTitle.BackColor = System.Drawing.Color.White
+        Me.cboAboutTitle.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboAboutTitle.ForeColor = System.Drawing.Color.Black
+        Me.cboAboutTitle.FormattingEnabled = True
+        Me.cboAboutTitle.Items.AddRange(New Object() {"မြေ", "အဆောက်အအုံ", "လုပ်ငန်းသုံးယာဉ်များ", "စက်ပစ္စည်းများ", "ရုံးသုံးပစ္စည်းများ"})
+        Me.cboAboutTitle.Location = New System.Drawing.Point(221, 190)
+        Me.cboAboutTitle.Name = "cboAboutTitle"
+        Me.cboAboutTitle.Size = New System.Drawing.Size(165, 34)
+        Me.cboAboutTitle.TabIndex = 4
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label5.Location = New System.Drawing.Point(108, 194)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(104, 26)
+        Me.Label5.TabIndex = 3631
+        Me.Label5.Text = "အကြောင်းအရာ"
         '
         'FrmFixedAssets
         '
@@ -395,6 +423,8 @@ Partial Class FrmFixedAssets
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 484)
+        Me.Controls.Add(Me.cboAboutTitle)
+        Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.PictureBox1)
@@ -461,4 +491,6 @@ Partial Class FrmFixedAssets
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button
+    Friend WithEvents cboAboutTitle As ComboBox
+    Friend WithEvents Label5 As Label
 End Class

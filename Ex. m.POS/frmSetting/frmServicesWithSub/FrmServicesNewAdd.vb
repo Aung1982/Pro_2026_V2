@@ -39,7 +39,6 @@ Public Class FrmServicesNewAdd
                 End If
             End If
             MsgBox(responseDictnew("message").ToString)
-
         End If
     End Sub
 

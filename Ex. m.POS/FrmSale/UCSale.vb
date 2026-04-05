@@ -799,7 +799,7 @@ Public Class UCSale
                     lblu3 = .Item("u3Name").ToString
                     lblu4 = .Item("u4Name").ToString
                     Dim SuList As String = lblu1 & "¢" & lblu2 & "¢" & lblu3 & "¢" & lblu4
-                    '   'SUnit,Stype,CrStd,Discount,Amt,StockName,Barcode,Catg,UName
+
                     If lblu1 <> "" Then
                         If StockCur_Std = 1 And Std_Currency <> "" Then
                             dt_TSUPrice.Rows.Add(New Object() {lblu1, "လက်လီ", 1, ChangeNumber(.Item("D1").ToString), .Item("FSPrice1") * Currency_Rate, SuQty, .Item("StockName"), .Item("Barcode"), .Item("Catg"), .Item("UName"), 1, SuList, .Item("sUName")})
@@ -897,8 +897,17 @@ Public Class UCSale
                 txtBarCode.Focus()
                 Exit Sub
             End If
-
             cboExpDate.DataSource = Nothing
+            If (gExp > 0 Or gImei > 0) Then 'Download form cloud
+                If (gExp > 0) Then
+                    Exp_Select()
+                    'Exit Sub
+                Else
+                    Imei_Select()
+                    'Exit Sub
+                End If
+            End If
+
             lbl1Unit.Text = lblu1
             lbl_2Unit.Text = lblu2
             lbl3Unit.Text = lblu3
@@ -908,9 +917,6 @@ Public Class UCSale
             lblUnit3.Text = "0"
             lblUnit4.Text = "0"
 
-            'lbl_2Unit.Visible = False
-            'lbl3Unit.Visible = False
-            'lbl4Unit.Visible = False
             lbl_Unit2.Visible = False
             lblUnit3.Visible = False
             lblUnit4.Visible = False
@@ -963,16 +969,51 @@ Public Class UCSale
                 txtQty.Text = "1"
                 txtQty.Text = "1"
                 txtQty.Enabled = True
-                'lblUShow.Text = lblu1
-                If (gExp > 0 Or gImei > 0) Then
-                    If gExp > 0 Then
-                        Exp_Select()
-                        Exit Sub
-                    Else
-                        Imei_Select()
-                        Exit Sub
-                    End If
+
+                'Set imei
+                If cboExpDate.Items.Count > 0 Then
+                    Dim isDropDown_ As Boolean = False
+                    Try
+                        cboExpDate.Focus()
+                        cboExpDate.DroppedDown = True
+                        isDropDown_ = True
+                    Catch ex As Exception
+
+                    End Try
+                    '    If isDropDown_ = False Then
+                    '        'IMEI or  Expired Date မရှိရင်
+                    '        'If UCSaleOut.chk_SaleFoc.Checked = False Then
+                    '        If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
+                    '            Cbo_SType.Focus()
+                    '            Cbo_SType.DroppedDown = True
+                    '            'ElseIf tx_Price.Enabled = True Then
+                    '        ElseIf tx_Price.ReadOnly = False Then
+                    '            tx_Price.Focus()
+                    '            tx_Price.SelectAll()
+                    '        ElseIf txtItDiscount.Enabled = True Then
+                    '            txtItDiscount.Focus()
+                    '            txtItDiscount.SelectAll()
+                    '        Else
+                    '            If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
+                    '        End If
+                    '        '####
+                    '    End If
+
+                    'ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
+                    '    Cbo_SType.Focus()
+                    '    Cbo_SType.DroppedDown = True
+                    '    'ElseIf tx_Price.Enabled = True Then
+                    'ElseIf tx_Price.ReadOnly = False Then
+                    '    tx_Price.Focus()
+                    '    tx_Price.SelectAll()
+                    'ElseIf txtItDiscount.Enabled = True Then
+                    '    txtItDiscount.Focus()
+                    '    txtItDiscount.SelectAll()
+                    'Else
+                    '    If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
                 End If
+                'End imei
+
                 If txtQty.Enabled = True Then
                     txtQty.Focus()
                     txtQty.SelectAll()
@@ -1473,7 +1514,7 @@ Public Class UCSale
                     MsgBox("Select Store!")
                     Exit Sub
                 End If
-                cboExpDate.DataSource = Nothing
+                'cboExpDate.DataSource = Nothing
                 If lbl_Unit2.Visible = True And lbl_Unit2.Enabled Then
                     lbl_Unit2.Text = "0"
                     lbl_Unit2.Focus()
@@ -1481,15 +1522,17 @@ Public Class UCSale
                 Else
                     Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
                     If u2Qty = 0 Then
-                        If (gExp > 0 Or gImei > 0) Then
-                            If (gExp > 0) Then
-                                Exp_Select()
-                                Exit Sub
-                            Else
-                                Imei_Select()
-                                Exit Sub
-                            End If
-                        End If
+
+                        'If (gExp > 0 Or gImei > 0) Then
+                        '    If (gExp > 0) Then
+                        '        Exp_Select()
+                        '        Exit Sub
+                        '    Else
+                        '        Imei_Select()
+                        '        Exit Sub
+                        '    End If
+                        'End If
+
                         txtU2QtyChk.Text = ""
                     End If
                     If cboExpDate.Enabled = True Then
@@ -1550,7 +1593,6 @@ Public Class UCSale
                 'ဒီ unit ရဲ့ ဈေးကိုပြရန်
                 'ရှေ့ qty မှာ 0 ဖြစ်နေရင် tx_Price.ReadOnly = False
 
-
                 Try
                     Dim prv_q1 As Double = ChangeNumber(txtQty.Text)
                     Dim u2_qty As Double = ChangeNumber(lbl_Unit2.Text)
@@ -1571,7 +1613,6 @@ Public Class UCSale
                 Catch ex As Exception
 
                 End Try
-                'cboExpDate.DataSource = Nothing
                 If lblUnit3.Visible = True And lblUnit3.Enabled Then
                     lblUnit3.Text = "0"
                     lblUnit3.Focus()
@@ -1579,13 +1620,13 @@ Public Class UCSale
                 Else
                     Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
                     If u2Qty = 0 Then
-                        If (gExp > 0 Or gImei > 0) Then
-                            If (gExp > 0) Then
-                                Exp_Select()
-                            Else
-                                Imei_Select()
-                            End If
-                        End If
+                        'If (gExp > 0 Or gImei > 0) Then
+                        '    If (gExp > 0) Then
+                        '        Exp_Select()
+                        '    Else
+                        '        Imei_Select()
+                        '    End If
+                        'End If
                         txtU2QtyChk.Text = ""
                     End If
                     If cboExpDate.Enabled = True Then
@@ -1673,8 +1714,6 @@ Public Class UCSale
                 Catch ex As Exception
 
                 End Try
-
-                'cboExpDate.DataSource = Nothing
                 If lblUnit4.Visible = True And lblUnit4.Enabled Then
                     lblUnit4.Text = "0"
                     lblUnit4.Focus()
@@ -1682,13 +1721,13 @@ Public Class UCSale
                 Else
                     Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
                     If u2Qty = 0 Then
-                        If (gExp > 0 Or gImei > 0) Then
-                            If (gExp > 0) Then
-                                Exp_Select()
-                            Else
-                                Imei_Select()
-                            End If
-                        End If
+                        'If (gExp > 0 Or gImei > 0) Then
+                        '    If (gExp > 0) Then
+                        '        Exp_Select()
+                        '    Else
+                        '        Imei_Select()
+                        '    End If
+                        'End If
                         txtU2QtyChk.Text = ""
                     End If
                     If cboExpDate.Enabled = True Then
@@ -1762,13 +1801,13 @@ Public Class UCSale
 
                 Dim u2Qty As Double = ChangeNumber(txtU2QtyChk.Text)
                 If u2Qty = 0 Then
-                    If (gExp > 0 Or gImei > 0) Then
-                        If (gExp > 0) Then
-                            Exp_Select()
-                        Else
-                            Imei_Select()
-                        End If
-                    End If
+                    'If (gExp > 0 Or gImei > 0) Then
+                    '    If (gExp > 0) Then
+                    '        Exp_Select()
+                    '    Else
+                    '        Imei_Select()
+                    '    End If
+                    'End If
                     txtU2QtyChk.Text = ""
                 End If
                 If cboExpDate.Enabled = True Then
@@ -1982,10 +2021,8 @@ Public Class UCSale
                        New DataColumn("sUName", GetType(String))
 })
             End If
-            'Empty Dt Add
             Dim R1 As DataRow = tmpDt_ExpDt.NewRow
             tmpDt_ExpDt.Rows.InsertAt(R1, 0)
-            'End
             For k As Integer = 0 To dt.Rows.Count - 1
                 Dim R As DataRow = tmpDt_ExpDt.NewRow
                 R("ExpDate") = dt.Rows(k).Item("ExpDate")
@@ -1997,11 +2034,11 @@ Public Class UCSale
             Next
 
             If tmpDt_ExpDt.Rows.Count > 0 Then
-                cboExpDate.Focus()
                 cboExpDate.DataSource = tmpDt_ExpDt
                 cboExpDate.DisplayMember = "ExpDate"
-                cboExpDate.SelectedIndex = 0
-                cboExpDate.DroppedDown = True
+                'cboExpDate.Focus()
+                'cboExpDate.SelectedIndex = 0
+                'cboExpDate.DroppedDown = True
             End If
         Else
             cboExpDate.Enabled = False
@@ -2033,14 +2070,12 @@ Public Class UCSale
                 da.Fill(dsExp, "A")
                 dt = dsExp.Tables("A")
             Else
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Sale/Imei_Select/" & DbName & "/" & txtBcodeEnt.Text & "/" & LoginStore & "/" & RegKey)
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
                 jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
                 jsonObject("LoginStore") = LoginStore
                 Dim jsonToSend As String = jsonObject.ToString()
-
-                Dim api As ApiResult = Nothing ' Await PostJsonToApi_DT("Sale/Imei_Select_2", jsonToSend)
+                Dim api As ApiResult = Nothing
                 Try
                     Me.Cursor = Cursors.WaitCursor
                     api = PostJsonToApi_DT_No_Anyc("Sale/Imei_Select_2", jsonToSend)
@@ -2078,12 +2113,11 @@ Public Class UCSale
             Dim R As DataRow = dt.NewRow
             R("ExpDate") = ""
             dt.Rows.InsertAt(R, 0)
-            cboExpDate.DataSource = dt 'tmpDt_ExpDt
-
+            cboExpDate.DataSource = dt
             cboExpDate.DisplayMember = "ExpDate"
-            cboExpDate.SelectedIndex = 0
-            cboExpDate.Focus()
-            cboExpDate.DroppedDown = True
+            'cboExpDate.SelectedIndex = 0
+            'cboExpDate.Focus()
+            'cboExpDate.DroppedDown = True
         Catch ex As Exception
             MsgBox("message: " & ex.Message)
         End Try
@@ -3067,8 +3101,8 @@ Public Class UCSale
                         Sqlite_Qry = Sqlite_Qry & "Delete From TblStockIMEI Where  IMEI = '" & row("ExpDate").ToString & "' and Barcode = '" &
                           row("BCode").ToString() & "' and Store = '" + row("Store").ToString() & "';"
                     End If
-                    Sqlite_Qry = Sqlite_Qry & "UPDATE TblStock SET Qty= Qty - '" & row("pQty") & "' WHERE Barcode = '" & row("BCode").ToString & "' and Store = '" &
-                        row("Store").ToString & "' and CrStd = '" & row("CrStd") & "';"
+                    'Sqlite_Qry = Sqlite_Qry & "UPDATE TblStock SET Qty= Qty - '" & row("pQty") & "' WHERE Barcode = '" & row("BCode").ToString & "' and Store = '" &
+                    '    row("Store").ToString & "' and CrStd = '" & row("CrStd") & "';"
                 End If
                 orderListnew.Add(map)
             Next

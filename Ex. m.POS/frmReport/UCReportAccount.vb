@@ -1,5 +1,6 @@
 ﻿Imports System.Threading
 Imports Newtonsoft.Json.Linq
+Imports Spire.Pdf.Exporting.XPS.Schema
 
 Public Class UCReportAccount
     Dim U As UCReportAccount
@@ -577,6 +578,7 @@ Public Class UCReportAccount
             MsgBox("Not Allowed!")
             Exit Sub
         End If
+        Button5.Visible = True
         UIColor()
         btnBS.BackColor = Color.FromArgb(125, 125, 125)
         btnBS.ForeColor = Color.White
@@ -674,10 +676,13 @@ Public Class UCReportAccount
 
     Private Async Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         Try
+            If cboStore.Text = "" Then
+                MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ။")
+                Exit Sub
+            End If
             Dim jsonObject As New JObject()
             jsonObject("rKey") = RegKey
             jsonObject("Store") = cboStore.Text
-            ' EXEC sp_ProfitLossInsertMonthly @Store =@Store, @rKey = @RegKey,@isNow =0;		
             Dim rtn As String = ""
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
@@ -690,9 +695,9 @@ Public Class UCReportAccount
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-
             If rtn = "Success" Then
                 MsgBox("Profit and Loss for " & cboStore.Text & "  Complete!")
+                BSCalculate()
             Else
                 MsgBox(rtn)
             End If
@@ -701,6 +706,27 @@ Public Class UCReportAccount
         End Try
     End Sub
 
+    Private Sub BSCalculate()
+        Try
+            Dim jsonObject As New JObject()
+            jsonObject("rKey") = RegKey
+            Dim rtn As String = ""
+            Dim jsonToSend As String = jsonObject.ToString()
+            Dim dt As DataTable
+            Me.Cursor = Cursors.WaitCursor
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("RptPro/sp_BalanceSheetGet_4", jsonToSend)
+            Me.Cursor = Cursors.Arrow
+            If responseDictnew.ContainsKey("message") Then
+                'If responseDictnew("std") = 0 Then
+
+                'End If
+                MsgBox(responseDictnew("message").ToString())
+            End If
+
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
         FrmRptForCheckGP.ShowDialog()
     End Sub
@@ -766,7 +792,6 @@ Public Class UCReportAccount
 
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         BalanceSheet()
-        'BalanceSheet_2()
     End Sub
     Private Async Sub BalanceSheet()
 
@@ -798,7 +823,7 @@ Public Class UCReportAccount
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Me.Cursor = Cursors.WaitCursor
-        Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/BalanceSheetGet_dt_2", jsonToSend)
+        Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/BalanceSheetGet_dt_3", jsonToSend)
         Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
@@ -819,13 +844,11 @@ Public Class UCReportAccount
                 With dt.Rows(i)
                     If .Item("Type") = "CAClosingCash" Then CashBank += .Item("Amt_m")
                     If .Item("Type") = "CAClosingBank" Then CashBank += .Item("Amt_m")
-
                     If .Item("Type") = "StkInvAmt" Then StkValue += .Item("Amt_m")
                     If .Item("Type") = "AccReceive" Then YaYanShi += .Item("Amt_m")
                     If .Item("Type") = "AccountsPayable" Then PayYanShi += .Item("Amt_p")
                     If .Item("Type") = "TotalFixed" Then FixAmt += .Item("Amt_m")
                     If .Item("Type") = "AllProfitYearly" Then thisYrProfit += .Item("Amt_p")
-
                 End With
             Next
             lblBS_Cash.Text = Tp(CashBank)
@@ -982,17 +1005,18 @@ Public Class UCReportAccount
             ' optional: filler none rows skip
             If desc = "" AndAlso typ = "none" Then Continue For
             If isLeft = 1 Then
-                Dim amt As String = Tp(dr("Amt_m"))
-                If dr("Amt_m") = -0.123456 Then amt = ""
+                Dim a_m As Double = ChangeNumber(dr("Amt_m").ToString)
+                Dim amt As String = Tp(a_m)
+                If a_m = -0.123456 Then amt = ""
                 If ft = 4 Then
                     LTotal = MakeRow(If(desc = "", "Total", desc), amt, 4)
                 Else
                     L.Add(MakeRow(desc, amt, ft))
                 End If
             Else
-                'Dim amt As String = Tp(dr("Amt_p"))
-                Dim amt As String = Tp(dr("Amt_p"))
-                If dr("Amt_p") = -0.123456 Then amt = ""
+                Dim a_p As Double = ChangeNumber(dr("Amt_p").ToString)
+                Dim amt As String = Tp(a_p)
+                If a_p = -0.123456 Then amt = ""
                 If ft = 4 Then
                     RTotal = MakeRow(If(desc = "", "Total", desc), amt, 4)
                 Else
@@ -1124,6 +1148,32 @@ Public Class UCReportAccount
             Dim n_ As String = DgvBS.CurrentRow.Cells(2).Value.ToString
             If n_ = "ရင်းနှီးမတည်ငွေ Capital >" Then
                 FrmCapitalRecord.ShowDialog()
+            End If
+            If n_ = "ကြိုတင်ရဝင်ငွေ Prepaid Income >" Then
+                With FrmDepcrationRecord
+                    .LoadIni("ကြိုတင်ရဝင်ငွေ")
+                    .ShowDialog()
+                End With
+            End If
+            If n_ = "ပိုင်ရှင်ထုတ်ယူငွေ Personal Drawing >" Then
+                FrmPDRecord.ShowDialog()
+            End If
+            If n_ = "ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income >" Then
+                FrmProfitRecord.ShowDialog()
+            End If
+            ''ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income >'
+            Dim n2_ As String = DgvBS.CurrentRow.Cells(0).Value.ToString
+            If n_ = "ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then
+                With FrmDepcrationRecord
+                    .LoadIni("ကြိုတင်ပေးအသုံးစားရိတ်")
+                    .ShowDialog()
+                End With
+            End If
+            If n2_ = "ပုံသေပိုင် Fixed Assets >" Then
+                With FrmDepcrationRecord
+                    .LoadIni("ပုံသေပိုင်ပစ္စည်း")
+                    .ShowDialog()
+                End With
             End If
         Catch ex As Exception
 

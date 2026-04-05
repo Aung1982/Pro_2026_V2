@@ -28,8 +28,13 @@ Public Class FrmPayYanShiPaid
         OName = ""
         txtOName.Text = ""
 
-        cboCashBank.DataSource = CashAccount_Table
+        If GetDoType_Cust() = "YaYanShiIncome" Then
+            cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
+        Else
+            cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
+        End If
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
 
         DgvDesign2(DgvRow)
         loadToday()
@@ -116,7 +121,8 @@ Public Class FrmPayYanShiPaid
     End Sub
     Private Sub loadToday()
         Try
-            If Me.Text = "ရရန်ရှိဝင်ငွေ (ရ)" Then
+            If GetDoType_Cust() = "YaYanShiIncome" Then
+                'If Me.Text = "ရရန်ရှိဝင်ငွေ (ရ)" Then
                 Plus()
             Else
                 Minus()
