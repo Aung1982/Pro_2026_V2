@@ -23,9 +23,11 @@ Public Class FrmCB_CATransfer
     End Sub
 
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
-
-        cboOAccount.DataSource = CashAccount_Table
+        cboOAccount.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboOAccount.DisplayMember = "Account"
+        cboOAccount.Text = "CASH"
+        'cboOAccount.DataSource = CashAccount_Table
+        'cboOAccount.DisplayMember = "Account"
 
         Dim cTable As DataTable = Get_CashAccountDataTable("")
         Dim R2 As DataRow = cTable.NewRow
@@ -50,21 +52,29 @@ Public Class FrmCB_CATransfer
 
     Private Sub txtToCAccount_DropDownClosed(sender As Object, e As EventArgs) Handles txtToCAccount.DropDownClosed
         If txtToCAccount.Text <> "" Then
-            Dim bTable As DataTable = Get_BankCADataTable(1, txtToCAccount.Text, True)
-            Dim rows As DataRow() = bTable.Select(" Account = 'CASH'")
-            If rows.Count = 0 Then
-                Dim ca As DataRow = bTable.NewRow
-                ca("Account") = "CASH"
-                bTable.Rows.InsertAt(ca, 0)
-            End If
 
-            Dim R As DataRow = bTable.NewRow
-            R("Account") = ""
+            If txtToCAccount.Text = "Owner Account" Then
+                Dim bTable As DataTable = Get_BankCADataTable(1, txtToCAccount.Text, True)
+                Dim rows As DataRow() = bTable.Select(" Account = 'CASH'")
+                If rows.Count = 0 Then
+                    Dim ca As DataRow = bTable.NewRow
+                    ca("Account") = "CASH"
+                    bTable.Rows.InsertAt(ca, 0)
+                End If
+
+                Dim R As DataRow = bTable.NewRow
+                R("Account") = ""
                 bTable.Rows.InsertAt(R, 0)
 
                 txtToAccount.DataSource = bTable
                 txtToAccount.DisplayMember = "Account"
             Else
+                txtToAccount.DataSource = GetCashOnlyTable(True) ' If(LoginCashAccount = "Owner Account", CashAccount_Table, )
+                txtToAccount.DisplayMember = "Account"
+                txtToAccount.Text = "CASH"
+            End If
+
+        Else
                 txtToAccount.DataSource = Nothing
         End If
     End Sub

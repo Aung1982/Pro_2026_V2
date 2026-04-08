@@ -57,8 +57,9 @@ Public Class FrmSupplierOut
             txtAmountC.Visible = False
             lblC.Visible = False
         End If
-        cboCashBank.DataSource = CashAccount_Table
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
         DgvDesign2(DgvRow)
         loadToday()
 

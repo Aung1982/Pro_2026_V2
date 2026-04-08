@@ -526,7 +526,6 @@ Public Class FrmDeshboard
             If Intr_Condi = True Then
                 FrmCloseShopProgress.DoUpdStock = isStockAdjFinish
                 FrmCloseShopProgress.ShowDialog()
-
             Else
                 Dim d2 As Integer = MessageBox.Show("Excellent POS မှထွက်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
                 If d2 = 6 Then

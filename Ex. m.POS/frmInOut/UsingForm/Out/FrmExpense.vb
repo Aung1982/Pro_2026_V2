@@ -22,8 +22,9 @@ Public Class FrmExpense
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-        cboCashBank.DataSource = CashAccount_Table
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
 
         DgvDesign2(DgvRow)
         'loadToday()

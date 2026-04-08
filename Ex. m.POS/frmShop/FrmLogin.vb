@@ -178,6 +178,7 @@ Public Class FrmLogin
                     'Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
                     If responseDictnew.ContainsKey("std") Then
                         If responseDictnew("std") = 0 Then
+
                             loadPermission_Account(dt, txtUName.Text)
                             If Intr_Condi = True Then KillPrvExe()
                             SaveUserNameAndpwd()
@@ -216,7 +217,7 @@ Public Class FrmLogin
                     P_s_EdStaff = 1
                     P_s_pikDeli = 1
                     P_s_RemDeli = 1
-
+                    P_s_pPrice = 1
                     'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
                     P_p_Purchase = 1
                     P_p_Return = 1
@@ -234,6 +235,8 @@ Public Class FrmLogin
                     P_Acc_Lgr = 1
                     P_Acc_Credit = 1
                     P_Acc_CA = 1
+                    P_Acc_CB_BankIn = 1
+                    P_Acc_CB_BankOut = 1
 
                     'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
                     P_Sett_Info = 1
@@ -273,7 +276,7 @@ Public Class FrmLogin
                     P_s_EdStaff = dt.Rows(0).Item("s_EdStaff")
                     P_s_pikDeli = dt.Rows(0).Item("s_pikDeli")
                     P_s_RemDeli = dt.Rows(0).Item("s_RemDeli")
-
+                    P_s_pPrice = dt.Rows(0).Item("s_pPrice")
                     'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
                     P_p_Purchase = dt.Rows(0).Item("p_Purchase")
                     P_p_Return = dt.Rows(0).Item("p_Return")
@@ -286,11 +289,14 @@ Public Class FrmLogin
                     P_stk_Lgr = dt.Rows(0).Item("stk_Lgr")
                     P_stk_History = dt.Rows(0).Item("stk_History")
 
+
                     'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
                     P_Acc_CB = dt.Rows(0).Item("Acc_CB")
                     P_Acc_Lgr = dt.Rows(0).Item("Acc_Lgr")
                     P_Acc_Credit = dt.Rows(0).Item("Acc_Credit")
                     P_Acc_CA = dt.Rows(0).Item("Acc_CA")
+                    P_Acc_CB_BankIn = dt.Rows(0).Item("Acc_CB_BankIn")
+                    P_Acc_CB_BankOut = dt.Rows(0).Item("Acc_CB_BankOut")
 
                     'Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
                     P_Sett_Info = dt.Rows(0).Item("Sett_Info")

@@ -27,8 +27,9 @@ Public Class FrmFixedConsignPaid
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtClrs()
-        cboCashBank.DataSource = CashAccount_Table
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
 
         DgvDesign2(DgvRow)
         'If FixCgnAID > 0 Then loadToday()

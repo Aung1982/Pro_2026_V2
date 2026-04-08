@@ -156,8 +156,7 @@ Public Class FrmCPaidByVr
         'Next
     End Sub
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'Dim bTable As DataTable = Get_BankCADataTable(1, LoginCashAccount, True)
-        cboBankName.DataSource = CashAccount_Table
+        cboBankName.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
     End Sub

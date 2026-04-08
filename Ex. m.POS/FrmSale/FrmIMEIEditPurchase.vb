@@ -7,7 +7,7 @@ Public Class FrmIMEIEditPurchase
             Case Keys.Enter
                 If txtImei.Text <> "" Then
                     Dim im As String = UnUsedRemove(txtImei.Text)
-                    Dim haveIMEI As String = "" ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/PurchaseIMEIKeyDown/" & DbName & "/" & RegKey & "/" & txtIMEI.Text)
+                    Dim haveIMEI As String = ""
                     Dim jsonObject As New JObject()
                     jsonObject("RegKey") = RegKey
                     jsonObject("txtBarcode") = txtImei.Text

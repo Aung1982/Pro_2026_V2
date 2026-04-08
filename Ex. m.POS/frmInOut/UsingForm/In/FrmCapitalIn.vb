@@ -23,7 +23,8 @@ Public Class FrmCapitalIn
     End Sub
 
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
-
+        'cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
+        'cboCashBank.DisplayMember = "Account"
 
         Dim cTable As DataTable = Get_CashAccountDataTable("")
         Dim R2 As DataRow = cTable.NewRow

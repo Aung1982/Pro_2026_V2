@@ -69,6 +69,7 @@ Public Class UCPermission
         jsonObject("s_EdStaff") = chkToStr(ChkSale_EdStaff.Checked)
         jsonObject("s_pikDeli") = chkToStr(ChkSale_pDeli.Checked)
         jsonObject("s_RemDeli") = chkToStr(ChkSale_rmDeli.Checked)
+        jsonObject("s_pPrice") = chkToStr(ChkSale_pPrice.Checked)
 
         jsonObject("p_Purchase") = chkToStr(chkPur_Purchase.Checked)
         jsonObject("p_Return") = chkToStr(chkPur_Return.Checked)
@@ -84,6 +85,8 @@ Public Class UCPermission
         jsonObject("Acc_Lgr") = chkToStr(chkAc_Lgr.Checked)
         jsonObject("Acc_Credit") = chkToStr(chkAc_Credit.Checked)
         jsonObject("Acc_CA") = chkToStr(chkAc_CA.Checked)
+        jsonObject("Acc_CB_BankIn") = chkToStr(chkAc_BankIn.Checked)
+        jsonObject("Acc_CB_BankOut") = chkToStr(chkAc_BankOut.Checked)
 
         jsonObject("Sett_Info") = chkToStr(chkSet_Info.Checked)
         jsonObject("Sett_Permit") = chkToStr(chkSet_Per.Checked)
@@ -138,7 +141,7 @@ Public Class UCPermission
                     If isOwnerAccount(dt.Rows(j).Item("UserName").ToString) = False Then
                         Dgv_Acc.Rows.Add()
                         With dt.Rows(j)
-                            Dgv_Acc.Rows(k).Cells(0).Value = .Item("Row").ToString
+                            Dgv_Acc.Rows(k).Cells(0).Value = k + 1
                             Dgv_Acc.Rows(k).Cells(1).Value = .Item("UserName").ToString
                             Dgv_Acc.Rows(k).Cells(2).Value = .Item("Pwd").ToString
                             Dgv_Acc.Rows(k).Cells(3).Value = .Item("PrttStore").ToString
@@ -147,14 +150,6 @@ Public Class UCPermission
                         k += 1
                     End If
                 Next
-                '.AutoGenerateColumns = False
-                '.ColumnCount = 6
-                '.Columns(0).DataPropertyName = "Row"
-                '.Columns(1).DataPropertyName = "UserName"
-                '.Columns(2).DataPropertyName = "Pwd"
-                '.Columns(3).DataPropertyName = "PrttStore"
-                '.Columns(5).DataPropertyName = "AID"
-                '.DataSource = dt
                 Dgv_Acc.DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 Dgv_Acc.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
             End If
@@ -189,7 +184,7 @@ Public Class UCPermission
         ChkSale_EdStaff.Checked = std
         ChkSale_pDeli.Checked = std
         ChkSale_rmDeli.Checked = std
-
+        ChkSale_pPrice.Checked = std
     End Sub
     Private Sub GrPurchase(ByVal std As Boolean)
 
@@ -203,6 +198,8 @@ Public Class UCPermission
         chkAc_Lgr.Checked = std
         chkAc_Credit.Checked = std
         chkAc_CA.Checked = std
+        chkAc_BankIn.Checked = std
+        chkAc_BankOut.Checked = std
     End Sub
     Private Sub GrStock(ByVal std As Boolean)
         chkStock_Stock.Checked = std
@@ -318,6 +315,7 @@ Public Class UCPermission
                     ChkSale_EdStaff.Checked = dt.Rows(0).Item("s_EdStaff")
                     ChkSale_pDeli.Checked = dt.Rows(0).Item("s_pikDeli")
                     ChkSale_rmDeli.Checked = dt.Rows(0).Item("s_RemDeli")
+                    ChkSale_pPrice.Checked = dt.Rows(0).Item("s_pPrice")
 
                     chkPur_Purchase.Checked = dt.Rows(0).Item("p_Purchase")
                     chkPur_Return.Checked = dt.Rows(0).Item("p_Return")
@@ -333,6 +331,8 @@ Public Class UCPermission
                     chkAc_Lgr.Checked = dt.Rows(0).Item("Acc_Lgr")
                     chkAc_Credit.Checked = dt.Rows(0).Item("Acc_Credit")
                     chkAc_CA.Checked = dt.Rows(0).Item("Acc_CA")
+                    chkAc_BankIn.Checked = dt.Rows(0).Item("Acc_CB_BankIn") 'New
+                    chkAc_BankOut.Checked = dt.Rows(0).Item("Acc_CB_BankOut")
 
                     chkSet_Info.Checked = dt.Rows(0).Item("Sett_Info")
                     chkSet_Per.Checked = dt.Rows(0).Item("Sett_Permit")

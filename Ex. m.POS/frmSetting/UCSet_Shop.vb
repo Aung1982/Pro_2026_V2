@@ -437,6 +437,16 @@ Public Class UCSet_Shop
                 is_SaleRptInGp = sToB(RadSaleRptGp.Tag)
                 get_TaxPer = 0
                 If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
+                With FrmDeshboard
+                    If Std_Currency <> "" Then
+                        .lblCurrency.Visible = True
+                        .lblExRate.Visible = True
+                    Else
+                        .lblCurrency.Visible = False
+                        .lblExRate.Visible = False
+                    End If
+                End With
+
             End If
             MsgBox(responseDictnew("message").ToString)
 

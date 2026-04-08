@@ -66,6 +66,13 @@ Public Class FrmSerchStockItem
             DGVStock.Columns(38).Visible = False
         End If
         Panel3.Visible = False
+
+        If P_s_pPrice = 0 Then
+            chkPPrice.Checked = False
+            chkPPrice.Visible = False
+        Else
+            chkPPrice.Visible = True
+        End If
     End Sub
     Private Sub TxtName_TextChanged(sender As Object, e As EventArgs) Handles TxtName.TextChanged
         If TxtName.Text <> "" Then

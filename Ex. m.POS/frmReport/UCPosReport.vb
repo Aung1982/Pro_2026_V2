@@ -485,8 +485,8 @@ Public Class UCPosReport
                     End If
                 Next
             End If
-            With FrmPurchaseIMEI
-                .isEditType = 3
+            With FrmPurchaseIMEI_Edit
+                '.isEditType = 3
                 .lblQty.Text = "Qty: " & q_
                 .PurchasedIMEI = ""
                 .PurchasedIMEI = imei_
@@ -605,8 +605,8 @@ Public Class UCPosReport
                     End If
                 Next
             End If
-            With FrmPurchaseIMEI
-                .isEditType = 3
+            With FrmPurchaseIMEI_Edit
+                '.isEditType = 3
                 .lblQty.Text = "Qty: " & q_
                 .PurchasedIMEI = ""
                 .PurchasedIMEI = imei_

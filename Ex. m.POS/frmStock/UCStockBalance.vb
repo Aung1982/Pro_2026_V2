@@ -386,6 +386,19 @@ Public Class UCStockBalance
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 CboBlcSerch.DataSource = ds.Tables("A")
                 CboBlcSerch.DisplayMember = "StockName"
+            Case "cboBlcType"
+                CboBlcSerch.DataSource = Nothing
+            Case "အမျိုးအစားခွဲ"
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select SubCatg From TblCatg Group By SubCatg", con_off)
+                da.Fill(ds, "A")
+                Dim R As DataRow = ds.Tables("A").NewRow
+                R("SubCatg") = ""
+                ds.Tables("A").Rows.InsertAt(R, 0)
+                CboBlcSerch.DataSource = ds.Tables("A")
+                CboBlcSerch.DisplayMember = "SubCatg"
         End Select
 
     End Sub

@@ -45,6 +45,9 @@ Public Class UCSet_ULog
 
         lblTotal.Visible = False
         txtTotal.Visible = False
+
+        cboDate.SelectedIndex = 0
+        CboAction.SelectedIndex = 0
     End Sub
 
     Private Sub UCSet_ULog_Load(sender As Object, e As EventArgs) Handles Me.Load

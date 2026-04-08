@@ -120,23 +120,23 @@ Public Class FrmConversionItem
     End Sub
 
     Private Sub SaveItem()
-        Dim sUnit As String = GetID_to_String_off("Select sUName From TblSaleUnit Where pUName = '" & cboUnit.Text & "' LIMIT 1")
-        If sUnit = "" Then
-            MsgBox("Invalid sale unit!")
-            Exit Sub
-        End If
+        'Dim sUnit As String = GetID_to_String_off("Select sUName From TblSaleUnit Where pUName = '" & cboUnit.Text & "' LIMIT 1")
+        'If sUnit = "" Then
+        '    MsgBox("Invalid sale unit!")
+        '    Exit Sub
+        'End If
         Dim cStd As Integer = 0
         Dim jsonObject As New JObject()
         jsonObject("rkey") = RegKey
         jsonObject("RegAcNo") = RegAcNo
         jsonObject("isStockQtyNoSale") = is_StockQtyNoSale
         jsonObject("Barcode") = cboBarcode.Text
-        jsonObject("Store") = LoginStore ' cboStore.Text
+        jsonObject("Store") = LoginStore
         jsonObject("qty") = txtQty.Text
         jsonObject("Amt") = txtAmt.Text
         jsonObject("STName") = txtStName.Text
         jsonObject("Catg") = cboCatg.Text
-        jsonObject("Unit") = sUnit ' cboUnit.Text
+        jsonObject("Unit") = cboUnit.Text
         jsonObject("LoginDate") = LoginDate
         jsonObject("PurchasePrice") = txtPurchasePrice.Text
         jsonObject("cStd") = cStd
@@ -159,11 +159,11 @@ Public Class FrmConversionItem
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveItemConversation", jsonToSend)
         If responseDict.ContainsKey("message") Then
             If responseDict("std") = 0 Then
+
                 Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where Barcode = '" & cboBarcode.Text &
                                         "' and Store = '" & LoginStore & "' LIMIT 1")
                 Dim ExcuteSLite As String = ""
                 If OffChk = 0 Then
-                    'Dim Executelite = responseDict("executelite").ToString()
                     ExcuteSLite = responseDict("executelite").ToString() & responseDict("sliite").ToString()
                 Else
                     ExcuteSLite = ExcuteSLite & "Update TblStock set StockName = '" & txtStName.Text & "',Catg = '" & cboCatg.Text &
@@ -178,6 +178,18 @@ Public Class FrmConversionItem
                 If StdUnit = "" Then
                     ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboUnit.Text & "')«"
                 End If
+
+                'Dim SaleUnit_ As String = GetID_to_String_off("Select sUName From TblSaleUnit Where pUName = '" & cboUnit.Text & "' LIMIT 1")
+                'If StdUnit = "" Then
+                '    ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboUnit.Text & "')«"
+                'End If
+
+                'Dim sUnit As String = GetID_to_String_off("Select sUName From TblSaleUnit Where pUName = '" & cboUnit.Text & "' LIMIT 1")
+                'If sUnit = "" Then
+                '    MsgBox("Invalid sale unit!")
+                '    Exit Sub
+                'End If
+
                 If ExcuteSLite <> "" Then
                     CreateTBL_Off(ExcuteSLite.Replace("«", ";"))
                     SendNoti("", ExcuteSLite)

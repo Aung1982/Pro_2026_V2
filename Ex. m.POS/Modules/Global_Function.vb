@@ -130,21 +130,50 @@ Module Global_Function
     Public x_VrLabelFontsSize As String = ""
     Public isStockAdjFinish As Boolean
     Public CashAccount_Table As DataTable
+
     'Public isAppInRealWorkflow As Boolean
     Public ApiUrl As String = ""
 
-    Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli As Integer
+    Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli, P_s_pPrice As Integer
     Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
     Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
-    Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
+    Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA, P_Acc_CB_BankIn, P_Acc_CB_BankOut As Integer
     Public P_Sett_Info, P_Sett_Permit, P_Sett_Log, P_Sett_Ptr As Integer
     Public P_Rpt_Tri, P_Rpt_PL, P_Rpt_Balance, P_Rpt_CF, P_Rpt_Sale, P_Rpt_Purchase, P_Rpt_Remain, P_Rpt_Refund, P_Rpt_Return, P_Rpt_Tran, P_Rpt_Used, P_Rpt_Dmg, P_Rpt_ExpStk, P_Rpt_Deli As Integer
 
     Public Rpt_Print_Label As String = ""
     Public Rpt_Print_Dgv As DataGridView
 
-
     Public FontPathMap As New Dictionary(Of String, String)
+
+    Public Function GetCashOnlyTable(ByVal isIn As Boolean) As DataTable
+        Dim useBank As Boolean = If(isIn, P_Acc_CB_BankIn, P_Acc_CB_BankOut)
+        If useBank <> 0 Then
+            Return CashAccount_Table
+        End If
+        Dim dt As New DataTable()
+        dt.Columns.Add("Account", GetType(String))
+        dt.Rows.Add("CASH")
+        Return dt
+    End Function
+    'Public Function GetCashOnlyTable(ByVal isIn As Boolean) As DataTable
+    '    Dim dt As New DataTable()
+    '    dt.Columns.Add("Account", GetType(String))
+    '    If isIn Then
+    '        If P_Acc_CB_BankIn = 0 Then
+    '            dt.Rows.Add("CASH")
+    '        Else
+    '            dt = CashAccount_Table
+    '        End If
+    '    Else
+    '        If P_Acc_CB_BankOut = 0 Then
+    '            dt.Rows.Add("CASH")
+    '        Else
+    '            dt = CashAccount_Table
+    '        End If
+    '    End If
+    '    Return dt
+    'End Function
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
         rtn = str.Trim
@@ -672,6 +701,75 @@ Module Global_Function
             End With
         Else
             Return ""
+        End If
+    End Function
+
+    Public Function Cal_USaleUnit_Arry(ByVal pQty As Double, ByVal un1 As String, ByVal un2 As String, ByVal un3 As String, ByVal un4 As String, ByVal uq1 As Double,
+                              ByVal uq2 As Double, ByVal uq3 As Double, ByVal uq4 As Double) As String()
+        Dim rtn() As String
+        ReDim rtn(4)
+        If pQty > 0 Then
+            'Dim r1 As String = ""
+            Dim g1Q As Double = pQty * uq1
+            Dim p1Q As Integer = Decimal.Truncate(g1Q)
+            rtn(0) = p1Q
+            'If uq1 > 0 Then r1 = r1 & (p1Q) & " " & un1
+            Dim g2Q As Double = 0
+            Dim p2Q As Integer = 0
+            Dim g3Q As Double = 0
+            Dim p3Q As Integer = 0
+            Dim g4Q As Integer = 0
+            If un2 = "" Then
+                rtn(1) = 0
+                rtn(2) = 0
+                rtn(3) = 0
+                Return rtn
+            End If
+            If (g1Q - p1Q) > 0 Then
+                g2Q = (g1Q - p1Q) * uq2
+                If un3 <> "" Then
+                    p2Q = Decimal.Truncate(g2Q)
+                Else
+                    p2Q = (g2Q)
+                End If
+                rtn(1) = p2Q
+                'r1 = r1 & ", " & p2Q & " " & un2
+            End If
+
+            If un3 = "" Then
+                rtn(2) = 0
+                rtn(3) = 0
+                Return rtn
+                'Return r1
+            End If
+            If (g2Q - p2Q) > 0 Then
+                g3Q = (g2Q - p2Q) * uq3
+                If un4 <> "" Then
+                    p3Q = Decimal.Truncate(g3Q)
+                Else
+                    p3Q = (g3Q)
+                End If
+                rtn(2) = p3Q
+                'r1 = r1 & ", " & p3Q & " " & un3
+            End If
+
+            If un4 = "" Then
+                rtn(3) = 0
+                Return rtn
+                'Return r1
+            End If
+            If (g3Q - p3Q) > 0 Then
+                g4Q = (g3Q - p3Q) * uq4
+                'r1 = r1 & ", " & g4Q & " " & un4
+                rtn(3) = g4Q
+            End If
+            Return rtn
+        Else
+            rtn(0) = 0
+            rtn(1) = 0
+            rtn(2) = 0
+            rtn(3) = 0
+            Return rtn
         End If
     End Function
 

@@ -164,6 +164,10 @@ Public Class UCShop
         frm.Show()
     End Sub
 
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        If Banner_Link <> "" Then NavigateWebURL(Banner_Link, l_Browser)
+    End Sub
+
     Private Async Sub OnlineCLoginNotOpening()
         isStockAdjFinish = False
         Dim SrvDate As String = ""

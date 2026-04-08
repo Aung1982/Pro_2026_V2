@@ -103,6 +103,7 @@ Public Class UCDebitCredit
     Public Sub LoadIni()
         DgvDesignForAll()
         DgvDesignByOne()
+        DgvDesignByDueDate()
         ByOneCrdLossKey = ""
         pnlAllSC.Visible = False
         AddTitle()
@@ -259,14 +260,32 @@ Public Class UCDebitCredit
                     Case "လိပ်စာ"
                         Find_List_All("Select  AID,DName as CName,PhNo,Address From TblDProfile Where UPPER(Address) like UPPER('%" & txtFind.Text & "%')  order by Address")
                 End Select
-            Case "Other", "ဝန်ထမ်း", "Bank"
+            Case "ဝန်ထမ်း"
                 Select Case cboSearch.Text
                     Case "အမည်"
-                        Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFind.Text & "%')  order by CName")
+                        Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFind.Text & "%')  and Type = 'Staff' order by CName")
                     Case "ဖုန်းနံပါတ်"
-                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFind.Text & "%')  order by PhNo")
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFind.Text & "%')   and Type = 'Staff'  order by PhNo")
                     Case "လိပ်စာ"
-                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFind.Text & "%')  order by Address")
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFind.Text & "%')   and Type = 'Staff'  order by Address")
+                End Select
+            Case "Other"
+                Select Case cboSearch.Text
+                    Case "အမည်"
+                        Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFind.Text & "%') and Type NOT IN ('Staff','Bank')  order by CName")
+                    Case "ဖုန်းနံပါတ်"
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFind.Text & "%') and Type NOT IN ('Staff','Bank')   order by PhNo")
+                    Case "လိပ်စာ"
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFind.Text & "%') and Type NOT IN ('Staff','Bank')   order by Address")
+                End Select
+            Case "Bank"
+                Select Case cboSearch.Text
+                    Case "အမည်"
+                        Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFind.Text & "%')   and Type = 'Bank'  order by CName")
+                    Case "ဖုန်းနံပါတ်"
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFind.Text & "%')   and Type = 'Bank'  order by PhNo")
+                    Case "လိပ်စာ"
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFind.Text & "%')   and Type = 'Bank'  order by Address")
                 End Select
         End Select
 
@@ -494,10 +513,8 @@ Public Class UCDebitCredit
                     .DataSource = dv
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-
                     'Dim r01 As Double = dt.Compute("SUM(Credit)", " VNo = 'TPay'")
                     'Dim r31 As Double = dt.Compute("SUM(Paid)", " VNo = 'TYa'")
-
                     '                Dim r01 As Double = dt.AsEnumerable().
                     'Where(Function(r) r("Title").ToString() = "TPay").
                     'Sum(Function(r) If(IsDBNull(r("Paid")), 0, CDbl(r("Paid"))))
@@ -505,15 +522,27 @@ Public Class UCDebitCredit
                     '                Dim r31 As Double = dt.AsEnumerable().
                     'Where(Function(r) r("Title").ToString().Contains("TPay")).
                     'Sum(Function(r) If(IsDBNull(r("Credit")), 0, CDbl(r("Credit"))))
+                    If cboType.Text = "Bank" Then
+                        If TYa > 0 Then
+                            Label4.Text = "စုစုပေါင်းပေးရန်ကျန်ငွေ"
+                            lblAmount.Text = Tp(TYa)
+                        End If
+                        If TPay > 0 Then
+                            Label4.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
+                            lblAmount.Text = Tp(TPay)
+                        End If
 
-                    If TYa > 0 Then
-                        Label4.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
-                        lblAmount.Text = Tp(TYa)
+                    Else
+                        If TYa > 0 Then
+                            Label4.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
+                            lblAmount.Text = Tp(TYa)
+                        End If
+                        If TPay > 0 Then
+                            Label4.Text = "စုစုပေါင်းပေးရန်ကျန်ငွေ"
+                            lblAmount.Text = Tp(TPay)
+                        End If
                     End If
-                    If TPay > 0 Then
-                        Label4.Text = "စုစုပေါင်းပေးရန်ကျန်ငွေ"
-                        lblAmount.Text = Tp(TPay)
-                    End If
+
                 End If
             End With
             'pnlOutBar.Width = Dgv_ByOne.Width
@@ -785,6 +814,7 @@ Public Class UCDebitCredit
                     '.Columns(5).Visible = False
 
                     lblAmount.Text = Tp(r5)
+                    Label4.Text = "စုစုပေါင်း"
                     For i As Integer = 0 To DGV_DueDate.Rows.Count - 1 ' DGV_DueDate.Rows.Count - 1
                         If DGV_DueDate.Rows(i).Cells(7).Value.ToString = "1" And DGV_DueDate.Rows(i).Cells(5).Value.ToString <> "0 days" Then
                             DGV_DueDate.Rows(i).Cells(5).Style.BackColor = Color.Red
@@ -1109,8 +1139,6 @@ Public Class UCDebitCredit
         DGVAllProfile.DefaultCellStyle.WrapMode = DataGridViewTriState.True
         DGVAllProfile.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
     End Sub
-
-
     Private Sub DgvDesignByOne()
         DgvByOne.Columns.Clear()
         DgvByOne.AutoGenerateColumns = False
@@ -1161,5 +1189,56 @@ Public Class UCDebitCredit
 
         DgvByOne.DefaultCellStyle.WrapMode = DataGridViewTriState.True
         DgvByOne.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+    End Sub
+
+    Private Sub DgvDesignByDueDate()
+        DGVDueDate.Columns.Clear()
+        DGVDueDate.AutoGenerateColumns = False
+        DGVDueDate.Columns.Add("Row", "စဉ်")
+        DGVDueDate.Columns.Add("IDate", "ရက်စွဲ")
+        DGVDueDate.Columns.Add("VNo", "ဘောင်ချာ")
+        DGVDueDate.Columns.Add("CName", "Customer")
+        DGVDueDate.Columns.Add("dueDay", "Due Date")
+        DGVDueDate.Columns.Add("OverDueDays", "Overdue")
+        DGVDueDate.Columns.Add("CID", "CID")
+        DGVDueDate.Columns.Add("isDDay", "isDDay")
+        With DGVDueDate.Columns
+            .Item("Row").FillWeight = 5
+            .Item("IDate").FillWeight = 20
+            .Item("VNo").FillWeight = 20
+            .Item("CName").FillWeight = 25
+            .Item("dueDay").FillWeight = 15
+            .Item("OverDueDays").FillWeight = 15
+            '.Item("ColVNo").FillWeight = 1
+            '.Item("ColAID").FillWeight = 1
+
+        End With
+
+        DGVDueDate.Columns.Item("CID").Visible = False
+        DGVDueDate.Columns.Item("isDDay").Visible = False
+
+        DGVDueDate.Columns("Row").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DGVDueDate.Columns("Row").Width = 40
+
+        DGVDueDate.Columns("Row").DisplayIndex = 0
+        DGVDueDate.Columns("IDate").DisplayIndex = 1
+        DGVDueDate.Columns("VNo").DisplayIndex = 2
+        DGVDueDate.Columns("CName").DisplayIndex = 3
+        DGVDueDate.Columns("dueDay").DisplayIndex = 4
+        DGVDueDate.Columns("OverDueDays").DisplayIndex = 5
+        'DgvByOne.Columns("ColVNo").DisplayIndex = 6
+        'DgvByOne.Columns("ColAID").DisplayIndex = 7
+
+        DGVDueDate.DefaultCellStyle.Padding = New Padding(0)
+        DGVDueDate.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+
+        'DgvByOne.Columns("ColCredit").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        'DgvByOne.Columns("ColPaid").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+        'DgvByOne.Columns("ColCredit").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        'DgvByOne.Columns("ColPaid").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        DGVDueDate.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        DGVDueDate.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
     End Sub
 End Class

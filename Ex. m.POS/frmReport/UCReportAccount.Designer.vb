@@ -68,7 +68,6 @@ Partial Class UCReportAccount
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button6 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
         Me.PnlBS = New System.Windows.Forms.Panel()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.cboBSMonth = New System.Windows.Forms.ComboBox()
@@ -127,6 +126,7 @@ Partial Class UCReportAccount
         Me.lblBS_PaYanShi = New System.Windows.Forms.Label()
         Me.Label35 = New System.Windows.Forms.Label()
         Me.Label36 = New System.Windows.Forms.Label()
+        Me.Label11 = New System.Windows.Forms.Label()
         CType(Me.DgvTri, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTriPs.SuspendLayout()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -496,7 +496,7 @@ Partial Class UCReportAccount
         Me.DgvBS.RowHeadersVisible = False
         Me.DgvBS.RowHeadersWidth = 51
         Me.DgvBS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvBS.Size = New System.Drawing.Size(821, 499)
+        Me.DgvBS.Size = New System.Drawing.Size(882, 499)
         Me.DgvBS.TabIndex = 3539
         '
         'DataGridViewTextBoxColumn9
@@ -504,7 +504,7 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn9.HeaderText = "Assets"
         Me.DataGridViewTextBoxColumn9.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn9.Name = "DataGridViewTextBoxColumn9"
-        Me.DataGridViewTextBoxColumn9.Width = 245
+        Me.DataGridViewTextBoxColumn9.Width = 315
         '
         'DataGridViewTextBoxColumn11
         '
@@ -513,13 +513,13 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn11.HeaderText = ""
         Me.DataGridViewTextBoxColumn11.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn11.Name = "DataGridViewTextBoxColumn11"
-        Me.DataGridViewTextBoxColumn11.Width = 155
+        Me.DataGridViewTextBoxColumn11.Width = 125
         '
         'Column3
         '
         Me.Column3.HeaderText = "Owner Equity - Liabilities"
         Me.Column3.Name = "Column3"
-        Me.Column3.Width = 245
+        Me.Column3.Width = 315
         '
         'Column4
         '
@@ -527,7 +527,7 @@ Partial Class UCReportAccount
         Me.Column4.DefaultCellStyle = DataGridViewCellStyle12
         Me.Column4.HeaderText = ""
         Me.Column4.Name = "Column4"
-        Me.Column4.Width = 155
+        Me.Column4.Width = 125
         '
         'DataGridViewTextBoxColumn12
         '
@@ -545,11 +545,11 @@ Partial Class UCReportAccount
         '
         Me.Button5.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button5.Location = New System.Drawing.Point(616, 3)
+        Me.Button5.Location = New System.Drawing.Point(483, 3)
         Me.Button5.Name = "Button5"
-        Me.Button5.Size = New System.Drawing.Size(151, 32)
+        Me.Button5.Size = New System.Drawing.Size(284, 32)
         Me.Button5.TabIndex = 0
-        Me.Button5.Text = "Profit / Loss (Calculate)"
+        Me.Button5.Text = "Profit/Loss , Balance Sheet (Calculate)"
         Me.Button5.UseVisualStyleBackColor = True
         '
         'Button6
@@ -562,19 +562,6 @@ Partial Class UCReportAccount
         Me.Button6.TabIndex = 3555
         Me.Button6.Text = "Check GP for this month"
         Me.Button6.UseVisualStyleBackColor = True
-        Me.Button6.Visible = False
-        '
-        'Button7
-        '
-        Me.Button7.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.Button7.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button7.Location = New System.Drawing.Point(943, 3)
-        Me.Button7.Name = "Button7"
-        Me.Button7.Size = New System.Drawing.Size(144, 32)
-        Me.Button7.TabIndex = 3556
-        Me.Button7.Text = "Profit / Loss for test"
-        Me.Button7.UseVisualStyleBackColor = True
-        Me.Button7.Visible = False
         '
         'PnlBS
         '
@@ -582,7 +569,7 @@ Partial Class UCReportAccount
         Me.PnlBS.Controls.Add(Me.PictureBox1)
         Me.PnlBS.Controls.Add(Me.cboBSMonth)
         Me.PnlBS.Controls.Add(Me.cboBSYear)
-        Me.PnlBS.Location = New System.Drawing.Point(922, 60)
+        Me.PnlBS.Location = New System.Drawing.Point(920, 60)
         Me.PnlBS.Name = "PnlBS"
         Me.PnlBS.Size = New System.Drawing.Size(170, 40)
         Me.PnlBS.TabIndex = 3552
@@ -1109,9 +1096,9 @@ Partial Class UCReportAccount
         Me.pnlTotalBS.Controls.Add(Me.lblBS_PaYanShi)
         Me.pnlTotalBS.Controls.Add(Me.Label35)
         Me.pnlTotalBS.Controls.Add(Me.Label36)
-        Me.pnlTotalBS.Location = New System.Drawing.Point(838, 1)
+        Me.pnlTotalBS.Location = New System.Drawing.Point(890, 1)
         Me.pnlTotalBS.Name = "pnlTotalBS"
-        Me.pnlTotalBS.Size = New System.Drawing.Size(245, 498)
+        Me.pnlTotalBS.Size = New System.Drawing.Size(193, 498)
         Me.pnlTotalBS.TabIndex = 3605
         '
         'Label22
@@ -1121,7 +1108,7 @@ Partial Class UCReportAccount
         Me.Label22.BackColor = System.Drawing.Color.White
         Me.Label22.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label22.ForeColor = System.Drawing.Color.Black
-        Me.Label22.Location = New System.Drawing.Point(61, 14)
+        Me.Label22.Location = New System.Drawing.Point(24, 14)
         Me.Label22.Name = "Label22"
         Me.Label22.Size = New System.Drawing.Size(89, 26)
         Me.Label22.TabIndex = 3590
@@ -1134,7 +1121,7 @@ Partial Class UCReportAccount
         Me.Label19.BackColor = System.Drawing.Color.White
         Me.Label19.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label19.ForeColor = System.Drawing.Color.Black
-        Me.Label19.Location = New System.Drawing.Point(61, 418)
+        Me.Label19.Location = New System.Drawing.Point(24, 418)
         Me.Label19.Name = "Label19"
         Me.Label19.Size = New System.Drawing.Size(149, 26)
         Me.Label19.TabIndex = 3587
@@ -1146,7 +1133,7 @@ Partial Class UCReportAccount
         Me.lblBS_YaYanShi.BackColor = System.Drawing.Color.White
         Me.lblBS_YaYanShi.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBS_YaYanShi.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_YaYanShi.Location = New System.Drawing.Point(61, 204)
+        Me.lblBS_YaYanShi.Location = New System.Drawing.Point(24, 204)
         Me.lblBS_YaYanShi.Name = "lblBS_YaYanShi"
         Me.lblBS_YaYanShi.Size = New System.Drawing.Size(128, 35)
         Me.lblBS_YaYanShi.TabIndex = 3597
@@ -1159,7 +1146,7 @@ Partial Class UCReportAccount
         Me.lblBS_PrvProfit.BackColor = System.Drawing.Color.White
         Me.lblBS_PrvProfit.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBS_PrvProfit.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_PrvProfit.Location = New System.Drawing.Point(61, 445)
+        Me.lblBS_PrvProfit.Location = New System.Drawing.Point(24, 445)
         Me.lblBS_PrvProfit.Name = "lblBS_PrvProfit"
         Me.lblBS_PrvProfit.Size = New System.Drawing.Size(128, 35)
         Me.lblBS_PrvProfit.TabIndex = 3588
@@ -1173,7 +1160,7 @@ Partial Class UCReportAccount
         Me.Label28.BackColor = System.Drawing.Color.White
         Me.Label28.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label28.ForeColor = System.Drawing.Color.Black
-        Me.Label28.Location = New System.Drawing.Point(191, 367)
+        Me.Label28.Location = New System.Drawing.Point(154, 367)
         Me.Label28.Name = "Label28"
         Me.Label28.Size = New System.Drawing.Size(25, 26)
         Me.Label28.TabIndex = 3604
@@ -1186,7 +1173,7 @@ Partial Class UCReportAccount
         Me.Label1.BackColor = System.Drawing.Color.White
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(191, 449)
+        Me.Label1.Location = New System.Drawing.Point(154, 449)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(25, 26)
         Me.Label1.TabIndex = 3589
@@ -1199,7 +1186,7 @@ Partial Class UCReportAccount
         Me.Label30.BackColor = System.Drawing.Color.White
         Me.Label30.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label30.ForeColor = System.Drawing.Color.Black
-        Me.Label30.Location = New System.Drawing.Point(191, 208)
+        Me.Label30.Location = New System.Drawing.Point(154, 208)
         Me.Label30.Name = "Label30"
         Me.Label30.Size = New System.Drawing.Size(25, 26)
         Me.Label30.TabIndex = 3598
@@ -1212,7 +1199,7 @@ Partial Class UCReportAccount
         Me.Label41.BackColor = System.Drawing.Color.White
         Me.Label41.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label41.ForeColor = System.Drawing.Color.Black
-        Me.Label41.Location = New System.Drawing.Point(191, 285)
+        Me.Label41.Location = New System.Drawing.Point(154, 285)
         Me.Label41.Name = "Label41"
         Me.Label41.Size = New System.Drawing.Size(25, 26)
         Me.Label41.TabIndex = 3601
@@ -1225,7 +1212,7 @@ Partial Class UCReportAccount
         Me.Label31.BackColor = System.Drawing.Color.White
         Me.Label31.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label31.ForeColor = System.Drawing.Color.Black
-        Me.Label31.Location = New System.Drawing.Point(61, 177)
+        Me.Label31.Location = New System.Drawing.Point(24, 177)
         Me.Label31.Name = "Label31"
         Me.Label31.Size = New System.Drawing.Size(94, 26)
         Me.Label31.TabIndex = 3596
@@ -1238,7 +1225,7 @@ Partial Class UCReportAccount
         Me.Label40.BackColor = System.Drawing.Color.White
         Me.Label40.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label40.ForeColor = System.Drawing.Color.Black
-        Me.Label40.Location = New System.Drawing.Point(61, 95)
+        Me.Label40.Location = New System.Drawing.Point(24, 95)
         Me.Label40.Name = "Label40"
         Me.Label40.Size = New System.Drawing.Size(140, 26)
         Me.Label40.TabIndex = 3593
@@ -1250,7 +1237,7 @@ Partial Class UCReportAccount
         Me.lblBS_Fix.BackColor = System.Drawing.Color.White
         Me.lblBS_Fix.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBS_Fix.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_Fix.Location = New System.Drawing.Point(61, 363)
+        Me.lblBS_Fix.Location = New System.Drawing.Point(24, 363)
         Me.lblBS_Fix.Name = "lblBS_Fix"
         Me.lblBS_Fix.Size = New System.Drawing.Size(128, 35)
         Me.lblBS_Fix.TabIndex = 3603
@@ -1263,7 +1250,7 @@ Partial Class UCReportAccount
         Me.lblBS_Item.BackColor = System.Drawing.Color.White
         Me.lblBS_Item.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBS_Item.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_Item.Location = New System.Drawing.Point(61, 122)
+        Me.lblBS_Item.Location = New System.Drawing.Point(24, 122)
         Me.lblBS_Item.Name = "lblBS_Item"
         Me.lblBS_Item.Size = New System.Drawing.Size(128, 35)
         Me.lblBS_Item.TabIndex = 3594
@@ -1277,7 +1264,7 @@ Partial Class UCReportAccount
         Me.Label33.BackColor = System.Drawing.Color.White
         Me.Label33.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label33.ForeColor = System.Drawing.Color.Black
-        Me.Label33.Location = New System.Drawing.Point(61, 254)
+        Me.Label33.Location = New System.Drawing.Point(24, 254)
         Me.Label33.Name = "Label33"
         Me.Label33.Size = New System.Drawing.Size(107, 26)
         Me.Label33.TabIndex = 3599
@@ -1290,7 +1277,7 @@ Partial Class UCReportAccount
         Me.Label38.BackColor = System.Drawing.Color.White
         Me.Label38.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label38.ForeColor = System.Drawing.Color.Black
-        Me.Label38.Location = New System.Drawing.Point(191, 45)
+        Me.Label38.Location = New System.Drawing.Point(154, 45)
         Me.Label38.Name = "Label38"
         Me.Label38.Size = New System.Drawing.Size(25, 26)
         Me.Label38.TabIndex = 3592
@@ -1302,7 +1289,7 @@ Partial Class UCReportAccount
         Me.lblBS_Cash.BackColor = System.Drawing.Color.White
         Me.lblBS_Cash.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBS_Cash.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_Cash.Location = New System.Drawing.Point(61, 41)
+        Me.lblBS_Cash.Location = New System.Drawing.Point(24, 41)
         Me.lblBS_Cash.Name = "lblBS_Cash"
         Me.lblBS_Cash.Size = New System.Drawing.Size(128, 35)
         Me.lblBS_Cash.TabIndex = 3591
@@ -1315,7 +1302,7 @@ Partial Class UCReportAccount
         Me.lblBS_PaYanShi.BackColor = System.Drawing.Color.White
         Me.lblBS_PaYanShi.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBS_PaYanShi.ForeColor = System.Drawing.Color.Black
-        Me.lblBS_PaYanShi.Location = New System.Drawing.Point(61, 281)
+        Me.lblBS_PaYanShi.Location = New System.Drawing.Point(24, 281)
         Me.lblBS_PaYanShi.Name = "lblBS_PaYanShi"
         Me.lblBS_PaYanShi.Size = New System.Drawing.Size(128, 35)
         Me.lblBS_PaYanShi.TabIndex = 3600
@@ -1329,7 +1316,7 @@ Partial Class UCReportAccount
         Me.Label35.BackColor = System.Drawing.Color.White
         Me.Label35.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label35.ForeColor = System.Drawing.Color.Black
-        Me.Label35.Location = New System.Drawing.Point(191, 126)
+        Me.Label35.Location = New System.Drawing.Point(154, 126)
         Me.Label35.Name = "Label35"
         Me.Label35.Size = New System.Drawing.Size(25, 26)
         Me.Label35.TabIndex = 3595
@@ -1342,11 +1329,26 @@ Partial Class UCReportAccount
         Me.Label36.BackColor = System.Drawing.Color.White
         Me.Label36.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label36.ForeColor = System.Drawing.Color.Black
-        Me.Label36.Location = New System.Drawing.Point(61, 336)
+        Me.Label36.Location = New System.Drawing.Point(24, 336)
         Me.Label36.Name = "Label36"
         Me.Label36.Size = New System.Drawing.Size(101, 26)
         Me.Label36.TabIndex = 3602
         Me.Label36.Text = "ပုံသေပိုင်တန်ဖိုး"
+        '
+        'Label11
+        '
+        Me.Label11.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label11.AutoSize = True
+        Me.Label11.BackColor = System.Drawing.Color.White
+        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Label11.Location = New System.Drawing.Point(21, 9)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(481, 21)
+        Me.Label11.TabIndex = 3564
+        Me.Label11.Text = "Balance Sheet က ပြီးခဲ့တဲ့လရဲ့ data ကို နောက်ဆုံးကြည့်လို့ရရန် (current မရ) sf re" &
+    "lease လုပ်ရင် ပြင်"
+        Me.Label11.Visible = False
         '
         'UCReportAccount
         '
@@ -1354,19 +1356,19 @@ Partial Class UCReportAccount
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.Controls.Add(Me.PnlBS)
+        Me.Controls.Add(Me.Label11)
         Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.Label6)
-        Me.Controls.Add(Me.Button7)
         Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button5)
         Me.Controls.Add(Me.btnBS)
         Me.Controls.Add(Me.btnPL)
         Me.Controls.Add(Me.btnTrial)
         Me.Controls.Add(Me.pnlTriPs)
-        Me.Controls.Add(Me.pnlTri)
         Me.Controls.Add(Me.pnlBalanceSheet)
         Me.Controls.Add(Me.pnlPL)
+        Me.Controls.Add(Me.pnlTri)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCReportAccount"
@@ -1408,7 +1410,6 @@ Partial Class UCReportAccount
     Friend WithEvents Label2 As Label
     Friend WithEvents Button5 As Button
     Friend WithEvents Button6 As Button
-    Friend WithEvents Button7 As Button
     Friend WithEvents PnlBS As Panel
     Friend WithEvents cboBSMonth As ComboBox
     Friend WithEvents cboBSYear As ComboBox
@@ -1475,13 +1476,14 @@ Partial Class UCReportAccount
     Friend WithEvents Label40 As Label
     Friend WithEvents Label41 As Label
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents pnlTotalBS As Panel
+    Friend WithEvents pnlTotal_PL As Panel
+    Friend WithEvents pnlTotal_Tri As Panel
+    Friend WithEvents Label11 As Label
     Friend WithEvents DataGridViewTextBoxColumn9 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn11 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents Column4 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn12 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
-    Friend WithEvents pnlTotalBS As Panel
-    Friend WithEvents pnlTotal_PL As Panel
-    Friend WithEvents pnlTotal_Tri As Panel
 End Class

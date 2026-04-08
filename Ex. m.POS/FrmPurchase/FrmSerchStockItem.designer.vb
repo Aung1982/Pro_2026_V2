@@ -689,7 +689,7 @@ Partial Class FrmSerchStockItem
         Me.chkPrice1.AutoSize = True
         Me.chkPrice1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrice1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice1.Location = New System.Drawing.Point(467, 12)
+        Me.chkPrice1.Location = New System.Drawing.Point(470, 12)
         Me.chkPrice1.Name = "chkPrice1"
         Me.chkPrice1.Size = New System.Drawing.Size(47, 30)
         Me.chkPrice1.TabIndex = 3564
@@ -701,7 +701,7 @@ Partial Class FrmSerchStockItem
         Me.chkPrice2.AutoSize = True
         Me.chkPrice2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPrice2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPrice2.Location = New System.Drawing.Point(520, 12)
+        Me.chkPrice2.Location = New System.Drawing.Point(526, 12)
         Me.chkPrice2.Name = "chkPrice2"
         Me.chkPrice2.Size = New System.Drawing.Size(58, 30)
         Me.chkPrice2.TabIndex = 3565
@@ -713,7 +713,7 @@ Partial Class FrmSerchStockItem
         Me.chkPPrice.AutoSize = True
         Me.chkPPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkPPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkPPrice.Location = New System.Drawing.Point(584, 12)
+        Me.chkPPrice.Location = New System.Drawing.Point(691, 12)
         Me.chkPPrice.Name = "chkPPrice"
         Me.chkPPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkPPrice.Size = New System.Drawing.Size(80, 30)
@@ -726,7 +726,7 @@ Partial Class FrmSerchStockItem
         Me.chkStockQty.AutoSize = True
         Me.chkStockQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkStockQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkStockQty.Location = New System.Drawing.Point(670, 12)
+        Me.chkStockQty.Location = New System.Drawing.Point(592, 12)
         Me.chkStockQty.Name = "chkStockQty"
         Me.chkStockQty.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.chkStockQty.Size = New System.Drawing.Size(90, 30)

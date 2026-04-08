@@ -55,6 +55,9 @@ Public Class UCCashAccount
         Dgv_CA.Height = 511
     End Sub
     Public Sub LoadIni()
+        DgvDesignByDueDate()
+        DgvDesignByDgvCA()
+
         isProcessed = False
         'txtCA_Name.Text = ""
         'CboType.SelectedText = 1
@@ -118,9 +121,6 @@ Public Class UCCashAccount
             PnlOpening.Visible = False
         End If
     End Sub
-    'Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
-    '    isProcessed = False
-    'End Sub
     Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
         If isProcessed Then
             Try
@@ -191,7 +191,6 @@ Public Class UCCashAccount
 
     '    End Try
     'End Sub
-
     Private Sub Edit_()
         Try
             Dim c_ As String = DGV_CAName.CurrentRow.Cells(2).Value.ToString
@@ -233,13 +232,11 @@ Public Class UCCashAccount
 
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-
         With FrmAddAccount
             .AID.Text = ""
             .OldAccount = ""
             .ShowDialog()
         End With
-
     End Sub
     Public Async Sub LoadCashBank(ByVal ac As String)
         Dim dt As New DataTable
@@ -697,19 +694,89 @@ Public Class UCCashAccount
             cell.Value = 0
         End If
     End Sub
-    'Private Sub DgvPrice_KeyDown(sender As Object, e As KeyEventArgs) Handles DgvDetails.KeyDown
-    '    If e.KeyCode = Keys.F1 Then
-    '        e.Handled = True
-    '        e.SuppressKeyPress = True   ' system help မထွက်အောင်
-    '        'DoSU()
-    '    End If
-    'End Sub
-    'Private Sub Editing_KeyDown(sender As Object, e As KeyEventArgs)
-    '    If e.KeyCode = Keys.F1 Then
-    '        e.Handled = True
-    '        e.SuppressKeyPress = True
-    '        DgvPrice.EndEdit()   ' value commit
-    '        DoSU()
-    '    End If
-    'End Sub
+
+    Private Sub DgvDesignByDueDate()
+        DGV_CAName.Columns.Clear()
+        DGV_CAName.AutoGenerateColumns = False
+        DGV_CAName.Columns.Add("Row", "စဉ်")
+        DGV_CAName.Columns.Add("Store", "ဆိုင်/ဆိုင်ခွဲ")
+        DGV_CAName.Columns.Add("CashAccount", "Cash Account")
+        DGV_CAName.Columns.Add("AID", "AID")
+
+        With DGV_CAName.Columns
+            .Item("Row").FillWeight = 10
+            .Item("Store").FillWeight = 40
+            .Item("CashAccount").FillWeight = 40
+        End With
+
+        DGV_CAName.Columns.Item("AID").Visible = False
+
+        DGV_CAName.Columns("Row").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DGV_CAName.Columns("Row").Width = 40
+
+        DGV_CAName.Columns("Row").DisplayIndex = 0
+        DGV_CAName.Columns("Store").DisplayIndex = 1
+        DGV_CAName.Columns("CashAccount").DisplayIndex = 2
+        DGV_CAName.Columns("AID").DisplayIndex = 3
+
+        DGV_CAName.DefaultCellStyle.Padding = New Padding(0)
+        DGV_CAName.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+
+        DGV_CAName.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        DGV_CAName.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+    End Sub
+    Private Sub DgvDesignByDgvCA()
+        DgvCA.Columns.Clear()
+        DgvCA.AutoGenerateColumns = False
+        DgvCA.Columns.Add("Row", "စဉ်")
+        DgvCA.Columns.Add("IDate", "ရက်စွဲ")
+        DgvCA.Columns.Add("sTime", "အချိန်")
+        DgvCA.Columns.Add("VNo", "ခေါင်းစဉ်")
+        DgvCA.Columns.Add("inA", "ဝင်ငွေ")
+        DgvCA.Columns.Add("outA", "ထွက်ငွေ")
+        DgvCA.Columns.Add("InAmtC", "ဝင်ငွေ (c)")
+        DgvCA.Columns.Add("OutAmtC", "ထွက်ငွေ (c)")
+        DgvCA.Columns.Add("Abt", "အကြောင်းအရာ")
+        DgvCA.Columns.Add("Remark", "မှတ်ချက်")
+
+        With DgvCA.Columns
+            .Item("Row").FillWeight = 5
+            .Item("IDate").FillWeight = 10
+            .Item("sTime").FillWeight = 11
+            .Item("VNo").FillWeight = 16
+            .Item("inA").FillWeight = 10
+            .Item("outA").FillWeight = 10
+            '.Item("InAmtC").FillWeight = 40
+            '.Item("OutAmtC").FillWeight = 40
+            .Item("Abt").FillWeight = 19
+            .Item("Remark").FillWeight = 19
+        End With
+
+        DgvCA.Columns.Item("InAmtC").Visible = False
+        DgvCA.Columns.Item("OutAmtC").Visible = False
+
+        DgvCA.Columns("Row").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+        DgvCA.Columns("Row").Width = 40
+
+        DgvCA.Columns("Row").DisplayIndex = 0
+        DgvCA.Columns("IDate").DisplayIndex = 1
+        DgvCA.Columns("sTime").DisplayIndex = 2
+        DgvCA.Columns("VNo").DisplayIndex = 3
+        DgvCA.Columns("inA").DisplayIndex = 4
+        DgvCA.Columns("outA").DisplayIndex = 5
+        DgvCA.Columns("Abt").DisplayIndex = 6
+        DgvCA.Columns("Remark").DisplayIndex = 7
+
+        DgvCA.Columns("inA").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+        DgvCA.Columns("outA").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+        DgvCA.Columns("inA").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+        DgvCA.Columns("outA").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+
+        DgvCA.DefaultCellStyle.Padding = New Padding(0)
+        DgvCA.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+
+        DgvCA.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+        DgvCA.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+    End Sub
 End Class

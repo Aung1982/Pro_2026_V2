@@ -130,6 +130,7 @@ Public Class FrmPurchaseEdit
     Private Sub FrmPurchaseEdit_Load(sender As Object, e As EventArgs) Handles Me.Load
         isEdit = 0
 
+        pnlExp.Visible = is_ExpiredUsed
         'Label4.Visible = is_ExpiredUsed
         'txtOrgExpDate.Visible = is_ExpiredUsed
         'Label5.Visible = is_ExpiredUsed
@@ -205,8 +206,8 @@ Public Class FrmPurchaseEdit
         txtpAID.Text = ""
         txtpOrgPrice.Text = ""
         txtPOrgQty.Text = ""
-        txtPPrice.Text = ""
-        txtQty.Text = ""
+        'txtPPrice.Text = ""
+        'txtQty.Text = ""
         txtStockQty.Text = ""
         txtStore.Text = ""
         txt_StockQty = ""

@@ -6,6 +6,7 @@ Imports Spire.Pdf.HtmlConverter
 
 Public Class UC_P2
     Public Shared U As UC_P2
+
     Private GridPrinter As DataGridPrinter
     Public Shared dt_Src As DataTable = New DataTable()
     Public Shared SelectedCurrency As String
@@ -27,7 +28,7 @@ Public Class UC_P2
     Private isSaleUnitInsert As Boolean
     Dim DgvEdit As Boolean
     Dim isStockIsNew As Boolean
-
+    'Public UCPOut2 As UC_POut2 = New UC_POut2
     'Dim UCPOut2 As UC_POut2 = New UC_POut2
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
@@ -77,6 +78,10 @@ Public Class UC_P2
                 Panel3.Visible = False
                 dt_Src.AcceptChanges()
                 AddingToDgv()
+                'If Dgv.CurrentCell IsNot Nothing Then
+                '    Dgv.Focus()
+                '    Dgv.CurrentCell.Selected = True
+                'End If
                 txtBCode.Focus()
             Else
                 MsgBox("ပြင်မရပါ")
@@ -247,7 +252,7 @@ Public Class UC_P2
     End Sub
     Public Sub LoadIni()
         isStockIsNew = True
-        SelectedCurrency = ""
+        'SelectedCurrency = ""
         isImei_ = 0
         _PUnit = ""
         _SUnit = ""
@@ -309,12 +314,10 @@ Public Class UC_P2
                  New DataColumn("isFOC", GetType(Integer))
         })
         End If
-
         dt_Src.Rows.Clear()
         ItSelected = False
         ToolTpLoad()
         txtClrs_1()
-
         'AddHandler Dgv.CellContentClick, AddressOf DataGridView1_CellContentClick
         Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
         CustID = 0
@@ -340,7 +343,7 @@ Public Class UC_P2
         Else
             chkConsig.Visible = False
         End If
-
+        'ChkCurrencyAndConsignEnable()
     End Sub
     Private Sub Sf_Design()
         DgvHeader.Columns(5).Visible = False   ' Expire or Imei
@@ -493,7 +496,7 @@ Public Class UC_P2
             If SecondUnit > 0 Then
                 MsgBox("IMEI အသုံးပြုရာတွင် အရောင်း Unit ကို  ၁ ခု ဝင် ၁ ထွက် Unit ကို အသုံးပြုရမည်")
             Else
-                FrmPurchaseIMEI.isEditType = 1
+
                 FrmPurchaseIMEI.lblQty.Text = "Qty: " & rows(0).Item("Qty").ToString
                 FrmPurchaseIMEI.PurchasedIMEI = rows(0).Item("IMEI_List").ToString
                 FrmPurchaseIMEI.ShowDialog()
@@ -652,12 +655,12 @@ Public Class UC_P2
             St_Dt & "' and isFOC = '" & isFoc_ & "'"
         Dim rows As DataRow() = dt_Src.Select(qy)
         If rows.Count > 0 Then
-            If rows(0).Item("CrStd") > 0 And SelectedCurrency = "" Then
-                MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
-                txtBCode.Text = ""
-                txtBCode.Focus()
-                Return False
-            End If
+            'If rows(0).Item("CrStd") > 0 And SelectedCurrency = "" Then
+            '    MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
+            '    txtBCode.Text = ""
+            '    txtBCode.Focus()
+            '    Return False
+            'End If
             Dim updQty As Double = Qty + rows(0).Item("Qty")
             rows(0).Item("Qty") = updQty
             rows(0).Item("Reorder") = 0
@@ -683,12 +686,12 @@ Public Class UC_P2
             rows(0).Item("Total") = (BPrice - BDis) * updQty '(rows(0).Item("Qty"))
             rows(0).Item("ExpDate") = St_Dt
         Else
-            Dim result As String = Chk_MMKCur()
-            If result <> "" Then
-                MsgBox(result)
-                txtBCode.Focus()
-                Return False
-            End If
+            'Dim result As String = Chk_MMKCur()
+            'If result <> "" Then
+            '    MsgBox(result)
+            '    txtBCode.Focus()
+            '    Return False
+            'End If
             Dim PrvImei As String = ""
             If is_ImeiUsed = True Then
                 PrvImei = PurchasedIMEI
@@ -698,9 +701,22 @@ Public Class UC_P2
                 u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
                 CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
         End If
+        ChkCurrencyAndConsignEnable()
         AddingToDgv()
         Return True
     End Function
+    Private Sub ChkCurrencyAndConsignEnable()
+        If dt_Src.Rows.Count = 0 Then
+            UC_POut2.U.Chk_PurByCury.Enabled = True
+            UC_POut2.U.Chk_Consig.Enabled = True
+
+            UC_POut2.U.Chk_PurByCury.Checked = False
+            UC_POut2.U.Chk_Consig.Checked = False
+        Else
+            UC_POut2.U.Chk_PurByCury.Enabled = False
+            UC_POut2.U.Chk_Consig.Enabled = False
+        End If
+    End Sub
     Private Sub txtClrs()
         cboItemName.Text = ""
         txtPPrice.Text = ""
@@ -813,46 +829,46 @@ Public Class UC_P2
             MsgBox("Offline အရောင်းတွင် အကြွေးဖြင့် စာရင်းသွင်းမရပါ")
         End If
     End Sub
-    Private Function Chk_MMKCur() As String ' Task(Of String)
-        If Std_Currency = "" Then
-            Return ""
-        End If
-        Dim ChkAID As Integer = 0
-        Dim jsonObject As New JObject()
-        jsonObject("RegKey") = RegKey
-        jsonObject("txtBCode") = txtBCode.Text
-        jsonObject("LoginStore") = LoginStore
-        Dim jsonToSend As String = jsonObject.ToString()
-        Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/Chk_MMKCur_2", jsonToSend)
-        If api.Success Then
-            ChkAID = ChangeNumber(api.val_1) ' CrStd ရလာမှာ
-        Else
-            Return "Connection Error: " & api.Message & " (Code: " & api.ErrorCode & ")"
-        End If
-        ' "Select Top(1) CrStd  From TblStock Where  Barcode = N'" + txtBCode + "' and Store = N'" + LoginStore + "' and rKey = '" + RegKey + "'"
-        'CrStd 1 သည် - ရောင်းဈေး $ ဖြင့် ရောင်းမည်ကို ဆိုလိုသည်
-        ' အဒီကသည် ks ဖြင့် ရောင်းဈေးသတ်မှတ်ထားရင် $ ဖြင့် ရောင်းဈေး မသတ်မှတ်ရ
-        '<> ------- $ ဖြင့် ရောင်းဈေးသတ်မှတ်ထားရင် KS ဖြင့် ရောင်းဈေး မသတ်မှတ်ရ
-        If ChkAID > 0 Then
-            If SelectedCurrency <> "" Then
-                Return ""
-            Else
-                '        Dim msg = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " နှင့် အဝယ်စာရင်းရန်သတ်မှတ်ထားသော ပစ္စည်း ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ။"
-                Dim msg = "Stock Name " & cboItemName.Text & " သည် MMK နှင့် အဝယ်စာရင်းရန်သတ်မှတ်ထားသော ပစ္စည်း ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ။"
-                Return msg
-            End If
-        Else
-            If SelectedCurrency = "" Then
-                Return ""
-            Else
-                Dim msg = "Stock Name " & cboItemName.Text & " သည် MMK နှင့် အဝယ်စာရင်းရန်သတ်မှတ်ထားသော ပစ္စည်း ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ။"
-                Return msg
-            End If
+    'Private Function Chk_MMKCur() As String ' Task(Of String)
+    '    If Std_Currency = "" Then
+    '        Return ""
+    '    End If
+    '    Dim ChkAID As Integer = 0
+    '    Dim jsonObject As New JObject()
+    '    jsonObject("RegKey") = RegKey
+    '    jsonObject("txtBCode") = txtBCode.Text
+    '    jsonObject("LoginStore") = LoginStore
+    '    Dim jsonToSend As String = jsonObject.ToString()
+    '    Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/Chk_MMKCur_2", jsonToSend)
+    '    If api.Success Then
+    '        ChkAID = ChangeNumber(api.val_1) ' CrStd ရလာမှာ
+    '    Else
+    '        Return "Connection Error: " & api.Message & " (Code: " & api.ErrorCode & ")"
+    '    End If
+    '    ' "Select Top(1) CrStd  From TblStock Where  Barcode = N'" + txtBCode + "' and Store = N'" + LoginStore + "' and rKey = '" + RegKey + "'"
+    '    'CrStd 1 သည် - ရောင်းဈေး $ ဖြင့် ရောင်းမည်ကို ဆိုလိုသည်
+    '    ' အဒီကသည် ks ဖြင့် ရောင်းဈေးသတ်မှတ်ထားရင် $ ဖြင့် ရောင်းဈေး မသတ်မှတ်ရ
+    '    '<> ------- $ ဖြင့် ရောင်းဈေးသတ်မှတ်ထားရင် KS ဖြင့် ရောင်းဈေး မသတ်မှတ်ရ
+    '    If ChkAID > 0 Then
+    '        If SelectedCurrency <> "" Then
+    '            Return ""
+    '        Else
+    '            '        Dim msg = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " နှင့် အဝယ်စာရင်းရန်သတ်မှတ်ထားသော ပစ္စည်း ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ။"
+    '            Dim msg = "Stock Name " & cboItemName.Text & " သည် MMK နှင့် အဝယ်စာရင်းရန်သတ်မှတ်ထားသော ပစ္စည်း ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ။"
+    '            Return msg
+    '        End If
+    '    Else
+    '        If SelectedCurrency = "" Then
+    '            Return ""
+    '        Else
+    '            Dim msg = "Stock Name " & cboItemName.Text & " သည် MMK နှင့် အဝယ်စာရင်းရန်သတ်မှတ်ထားသော ပစ္စည်း ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ။"
+    '            Return msg
+    '        End If
 
-        End If
+    '    End If
 
 
-    End Function
+    'End Function
     Public Sub SaveDraft(ByVal pName As String)
         Panel3.Visible = False
         If dt_Src.Rows.Count = 0 Then
@@ -873,7 +889,7 @@ Public Class UC_P2
         Dim VrAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/VrAID/" & DbName & "/" & RegKey)
         Dim VID As String = "p." & CaNo & "." & VrAID + 1 & Now.Year & Now.Day & Now.Minute & Now.Second
 
-        Dim ss As String = SelectedCurrency
+        'Dim ss As String = SelectedCurrency
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
         For Each row As DataRow In dt_Src.Rows
             Dim map As New Dictionary(Of String, String)()
@@ -928,6 +944,7 @@ Public Class UC_P2
                 MsgBox("Save Complete!")
                 UC_POut2.Chk_Consig.Checked = False
                 dt_Src.Rows.Clear()
+                ChkCurrencyAndConsignEnable()
                 Dgv.Rows.Clear()
                 txtClrs()
                 txtBCode.Text = ""
@@ -943,16 +960,39 @@ Public Class UC_P2
         End Try
     End Sub
     Public Async Sub CallSaveDraft(ByVal val As String, ByVal Cury_Std As String)
+        UC_POut2.U.Chk_Consig.Checked = False
+
+        If Cury_Std <> "" Then SelectedCurrency = Std_Currency
         If SelectedCurrency <> "" Then
-            If Cury_Std <> SelectedCurrency Then
-                MsgBox("Save Draft သိမ်းစည်းမှုသည် Currency နှင့်ကိုက်ညီမှုမရှိပါ။ Change Currency Type!")
-                Exit Sub
+            'If Cury_Std <> SelectedCurrency Then
+            '    MsgBox("Save Draft သိမ်းစည်းမှုသည် Currency နှင့်ကိုက်ညီမှုမရှိပါ။ Change Currency Type!")
+            '    Exit Sub
+            'End If
+            If Cury_Std <> "" Then
+                UC_POut2.U.Chk_PurByCury.Checked = True
+            Else
+                UC_POut2.U.Chk_PurByCury.Checked = False
             End If
         End If
+        If is_Consigment = True And Std_Currency <> "" Then
+            UC_POut2.U.Chk_Consig.Visible = True
+            UC_POut2.U.Chk_PurByCury.Visible = True
+        ElseIf is_Consigment = True And Std_Currency = "" Then
+            UC_POut2.U.Chk_Consig.Visible = True
+            UC_POut2.U.Chk_PurByCury.Visible = False
+        ElseIf is_Consigment = False And Std_Currency <> "" Then
+            UC_POut2.U.Chk_Consig.Visible = False
+            UC_POut2.U.Chk_PurByCury.Visible = True
+        ElseIf is_Consigment = False And Std_Currency = "" Then
+            UC_POut2.U.Chk_Consig.Visible = False
+            UC_POut2.U.Chk_PurByCury.Visible = False
+        End If
+        UC_POut2.U.lbl_F11.Visible = True
+        UC_POut2.U.lbl_Discount.Visible = True
         Dim d_cid As Integer = 0
         Dim Purchase_Consign As Integer = 0
         dt_Src.Rows.Clear()
-
+        ChkCurrencyAndConsignEnable()
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("VrNo") = val
@@ -1000,6 +1040,7 @@ Public Class UC_P2
                 d_cid = 0
                 Purchase_Consign = 0
                 dt_Src.Rows.Clear()
+                ChkCurrencyAndConsignEnable()
                 Exit Sub
             End If
             If d_cid > 0 Then
@@ -1093,15 +1134,17 @@ Public Class UC_P2
                 Cv = " and isConsign = '1'"
             Else
                 Cv = " and isConsign = '0'"
+            End If
+            'If UC_POut2.Chk_PurByCury.Checked Then
+            '    Cv = Cv & " and CrStd = '1'"
+            'Else
+            '    Cv = Cv & " and CrStd = '0'"
+            'End If
+            Find_List_ForReg("(UPPER(Barcode) like UPPER('" & txtBarcode.Text & "%') or UPPER(SrtSName) like UPPER('" &
+                             txtBarcode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "') and isConversion <> '1'" & Cv & "  order by Barcode")
 
-            End If
-            If UC_POut2.Chk_PurByCury.Checked Then
-                Cv = Cv & " and CrStd = '1'"
-            Else
-                Cv = Cv & " and CrStd = '0'"
-            End If
-            Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
-                   "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion <> '1'" & Cv & " order by Barcode")
+            'Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
+            '       "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion <> '1'" & Cv & " order by Barcode")
         Else
             Panel3.Visible = False
         End If
@@ -1209,14 +1252,6 @@ Public Class UC_P2
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
                     Exit Sub
                 End If
-                'If FrmPurchaseOption.chkOpening.Checked = True Then
-                '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
-                '    Exit Sub
-                'End If
-                'If isAppInRealWorkflow = False And FrmPurchaseOption.chkOpening.Checked = True Then
-                '    MsgBox("စာရင်းဖွင့်သွင်းရာတွင် Suppliter ထည့်မရပါ။")
-                '    Exit Sub
-                'End If
                 toCash()
             Case Keys.F3
                 With frmFindStockNew
@@ -1273,25 +1308,24 @@ Public Class UC_P2
                 MsgBox(api.Message)
                 Exit Sub
             End If
-
             If dt.Rows().Count > 0 Then
                 With dt.Rows(0)
-                    If .Item("CrStd") > 0 And SelectedCurrency = "" Then
-                        MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
-                        txtBCode.Text = ""
-                        txtBCode.Focus()
-                        Exit Sub
-                    End If
+                    'If .Item("CrStd") > 0 And SelectedCurrency = "" Then
+                    '    MsgBox("Barcode: " & txtBCode.Text & " သည် Currency ဖြင့် ရောင်းဈေးသတ်မှတ်ထားသည်။ Currency ရွေးချယ်ထားခြင်းမရှိသဖြင့် စာရင်းသွင်းမရပါ။")
+                    '    txtBCode.Text = ""
+                    '    txtBCode.Focus()
+                    '    Exit Sub
+                    'End If
                     Dim gRtn As String = ConsignItemCheck(.Item("isConsign"))
                     If gRtn <> "" Then
                         MsgBox(gRtn)
                         Exit Sub
                     End If
-                    Dim result As String = Chk_MMKCur() ' ဒါက Currency
-                    If result <> "" Then
-                        MsgBox(result)
-                        Exit Sub
-                    End If
+                    'Dim result As String = Chk_MMKCur() ' ဒါက Currency
+                    'If result <> "" Then
+                    '    MsgBox(result)
+                    '    Exit Sub
+                    'End If
                     'Find_SaleUnit(.Item("sUName"))
                     cboItemName.Text = .Item("StockName").ToString
                     'If .Item("CrStd") = 0 Then
@@ -1357,14 +1391,13 @@ Public Class UC_P2
             MsgBox("Fill Data Complete!")
             Exit Sub
         Else
-            Dim result As String = Chk_MMKCur() ' ဒါက Currency
-            If result <> "" Then
-                'Dim msg As String = "Stock Name " & cboItemName.Text & " သည် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် MMK  ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
-                'msg = "Stock Name " & cboItemName.Text & " သည် MMK ဖြင့်စာရင်းသွင်းထားပြီး ဖြစ်သဖြင့် " & SelectedCurrency & " ဖြင့်စာရင်းသွင်းမရပါ၊ အမည်းပြောင်းပါ။"
-                MsgBox(result)
-                txtBCode.Focus()
-                Exit Sub
-            End If
+            'ဘောင်ချာတစ်ဆောင်ထဲမှာ MMK နဲ့ $ ရောပြီး အဝယ် သွင်းလို့ မရအောင်ကန့်သတ်
+            'Dim result As String = Chk_MMKCur() ' ဒါက Currency
+            'If result <> "" Then
+            '    MsgBox(result)
+            '    txtBCode.Focus()
+            '    Exit Sub
+            'End If
             Dim std As Boolean = SaveToDtAsync(Qty)
             If std Then
                 txtBCode.Enabled = True
@@ -1730,6 +1763,7 @@ Public Class UC_P2
                     Me.Cursor = Cursors.Arrow
                     Dgv.Rows.Clear()
                     dt_Src.Rows.Clear()
+                    ChkCurrencyAndConsignEnable()
                     lblCurSign.Text = "Ks"
                     txtClrs_1()
                     CustID = 0
@@ -2429,7 +2463,6 @@ Public Class UC_P2
         Dim jsonObject As New JObject()
         'jsonObject("cboPUnit") = cboPUnit.Text
         'jsonObject("txtSaleUName") = txtSaleUName.Text
-
         jsonObject("cbo1Unit") = cbo1Unit.Text
         jsonObject("cbo2Unit") = cbo2Unit.Text
         jsonObject("cbo3Unit") = cbo3Unit.Text
@@ -2438,10 +2471,8 @@ Public Class UC_P2
         jsonObject("u2q") = u2q.ToString
         jsonObject("u3q") = u3q.ToString
         jsonObject("u4q") = u4q.ToString
-
         jsonObject("cboPUnit") = cboPUnit.Text
         jsonObject("cboSUnit") = txtSaleUName.Text 'cboSUnit.Text
-
         jsonObject("rkey") = RegKey
         jsonObject("Store") = LoginStore ' cboStore.Text
         jsonObject("Barcode") = txtBarcode.Text
@@ -2547,7 +2578,6 @@ Public Class UC_P2
             End Select
         Next
         'End Sale Price
-
         Dim orderList As New List(Of Dictionary(Of String, String))()
         Dim jsonToSend As String = jsonObject.ToString()
         Dim responseDict As Dictionary(Of String, Object) = PostJsonToApi("Stock/SaveItem_WithSaleUnit", jsonToSend)
@@ -2711,7 +2741,10 @@ Public Class UC_P2
     Private Sub txtBarcode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarcode.TextChanged
         If txtBarcode.Text <> "" Then
             pnlStockHints.Visible = True
-            Find_List_ForReg("UPPER(Barcode) like UPPER('" & txtBarcode.Text.Trim & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+            'Find_List_ForReg("UPPER(Barcode) like UPPER('" & txtBarcode.Text.Trim & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+            Find_List_ForReg("(UPPER(Barcode) like UPPER('" & txtBarcode.Text & "%') or UPPER(SrtSName) like UPPER('" &
+                             txtBarcode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+
         Else
             pnlStockHints.Visible = False
         End If
@@ -2919,7 +2952,7 @@ Public Class UC_P2
                     cboPUnit.Text = .Item("UName")
                     txtSaleUName.Text = .Item("sUName")
                     cboCatg.Text = .Item("Catg").ToString
-                    'isImei_ = .Item("isIMEI")
+                    txtReorder.Text = .Item("Reorder").ToString
                     cboSubCatg.Text = .Item("SubCatg").ToString
                     cboBrdName.Text = .Item("BrdnName").ToString
                     DgvPrice.Refresh()

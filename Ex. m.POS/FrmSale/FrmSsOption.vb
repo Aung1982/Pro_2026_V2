@@ -267,12 +267,14 @@ Public Class FrmSsOption
         '    New DataColumn("ExpDate", GetType(String)),
         For i As Integer = 0 To UC_Sale.dt_Src.Rows.Count - 1
             With UC_Sale.dt_Src.Rows(i)
-                If .Item("ExpDate").ToString <> "" Then
+                Dim exp As String = If(IsDBNull(.Item("ExpDate")), "", .Item("ExpDate").ToString.Trim())
+                If exp <> "" And exp <> "0" Then
                     MsgBox("Expire ပစ္စည်းနှင့် IMEI ပစ္စည်းများကို လက်ဆောင်ခြင်းပြုလုပ်မရပါ။")
                     Exit Sub
                 End If
             End With
         Next
+        'UC_Sale.dt_Src.Rows(i) .Item("ExpDate").ToString
         FrmConversionItem.DGVStock.Rows.Clear()
         Dim SAmt As Double = 0
         Dim PAmt As Double = 0

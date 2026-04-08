@@ -630,6 +630,12 @@
     <Compile Include="frmP2\FrmImeiEditOrDelete.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmP2\FrmPurchaseIMEI_Edit.Designer.vb">
+      <DependentUpon>FrmPurchaseIMEI_Edit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmPurchaseIMEI_Edit.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmPurchase\frmFindStockNew.Designer.vb">
       <DependentUpon>frmFindStockNew.vb</DependentUpon>
     </Compile>
@@ -658,6 +664,24 @@
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
     </Compile>
     <Compile Include="frmReport\frmCF_Inflow.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\FrmDepcrationRecord.Designer.vb">
+      <DependentUpon>FrmDepcrationRecord.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmDepcrationRecord.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\FrmPDRecord.Designer.vb">
+      <DependentUpon>FrmPDRecord.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmPDRecord.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\FrmProfitRecord.Designer.vb">
+      <DependentUpon>FrmProfitRecord.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmProfitRecord.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmReport\FrmRptForCheckGP.Designer.vb">
@@ -1663,6 +1687,9 @@
     <EmbeddedResource Include="frmP2\FrmImeiEditOrDelete.resx">
       <DependentUpon>FrmImeiEditOrDelete.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmPurchaseIMEI_Edit.resx">
+      <DependentUpon>FrmPurchaseIMEI_Edit.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\frmFindStockNew.resx">
       <DependentUpon>frmFindStockNew.vb</DependentUpon>
     </EmbeddedResource>
@@ -1677,6 +1704,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\frmCF_Inflow.resx">
       <DependentUpon>frmCF_Inflow.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmDepcrationRecord.resx">
+      <DependentUpon>FrmDepcrationRecord.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmPDRecord.resx">
+      <DependentUpon>FrmPDRecord.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmProfitRecord.resx">
+      <DependentUpon>FrmProfitRecord.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\FrmRptForCheckGP.resx">
       <DependentUpon>FrmRptForCheckGP.vb</DependentUpon>
@@ -2266,6 +2302,7 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\manual_book.png" />
     <None Include="Resources\dgv_in_select.png" />
     <None Include="Resources\sale_add_data_white_small.png" />
     <None Include="Resources\sale_add_data_white.png" />

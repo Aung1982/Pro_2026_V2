@@ -30,8 +30,11 @@ Public Class FrmStaffIn
         OAID = 0
         OName = ""
         txtOName.Text = ""
-        cboCashBank.DataSource = CashAccount_Table
+        'cboCashBank.DataSource = CashAccount_Table
+        'cboCashBank.DisplayMember = "Account"
+        cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
         cboCashBank.DisplayMember = "Account"
+        cboCashBank.Text = "CASH"
 
         DgvDesign2(DgvRow)
         loadToday()

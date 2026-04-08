@@ -11,7 +11,7 @@ Public Class FrmCashAccountName
     End Sub
     Private Sub Save()
         Dim isLgAcc As Boolean = False
-        Dim O_CashAccount As String = txtCashAcName.Text
+        Dim O_CashAccount As String = txtOName.Text
         If O_CashAccount = LoginCashAccount Then isLgAcc = True
         txtCashAcName.Text = UnUsedRemove(txtCashAcName.Text)
         If txtCashAcName.Text = "" Then
