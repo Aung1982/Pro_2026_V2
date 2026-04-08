@@ -52,12 +52,26 @@ Public Class FrmSetServices
             cboSubServices.DataSource = Nothing
         End If
     End Sub
-
+    Private Sub LoadNewSrvName()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        'da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
+        da = New SQLiteDataAdapter("Select SName From TblServicesNew", con_off)
+        da.Fill(ds, "A")
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("SName") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        cboService.DataSource = ds.Tables("A")
+        cboService.DisplayMember = "SName"
+        'LoadSrvUnit()
+    End Sub
     Private Sub FrmSetServices_Load(sender As Object, e As EventArgs) Handles Me.Load
         SrvAID.Text = ""
         txtUnit.Text = ""
         load_()
         LoadUnit()
+        LoadNewSrvName()
         Me.ControlBox = False
         cboStaffName.SelectedIndex = 0
         DesignDGV(DGV_SubSrv)
@@ -212,12 +226,14 @@ Public Class FrmSetServices
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         FrmServicesSetting.ShowDialog()
         'FrmServicesNewAdd.ShowDialog()
-        LoadUnit()
+        load_()
+        LoadNewSrvName()
     End Sub
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmServicesSetting.ShowDialog()
-        LoadUnit()
+        load_()
+        LoadNewSrvName()
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click

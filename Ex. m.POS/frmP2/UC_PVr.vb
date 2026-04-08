@@ -570,8 +570,6 @@ Public Class UC_PVr
     Private Sub MenuStrip1_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles MenuStrip1.Paint
         Form_Gradient(Me.MenuStrip1, e, Color1, Color2, Drawing2D.LinearGradientMode.BackwardDiagonal)
     End Sub
-
-
     'Private Sub Dgv_MouseClick(ByVal sender As Object, ByVal e As System.Windows.Forms.MouseEventArgs) 'Handles DataGridView1.MouseClick
     '    Try
     '        If Dgv_Refund.Rows.Count > 0 And isRefund = True Then
@@ -693,6 +691,18 @@ Public Class UC_PVr
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnDeleteVou.Click
         Try
+            Dim isDel As Boolean = False
+            For j As Integer = 0 To dt_Refund.Rows().Count - 1
+                With dt_Refund.Rows(j)
+                    Dim OrgQty As Double = .Item("OrgQty")
+                    If OrgQty > 0 Then isDel = False
+                End With
+            Next
+            If isDel = False Then
+                MsgBox("အရောင်းပြန်ထားသော ဘောင်ချာဖြစ်ပါသည်။ ဖျက်မရပါ။")
+                Exit Sub
+            End If
+
             With FrmSetRntRmk
                 .ShowDialog()
                 For j As Integer = 0 To dt_Refund.Rows().Count - 1

@@ -1140,8 +1140,11 @@ Public Class UC_P2
             'Else
             '    Cv = Cv & " and CrStd = '0'"
             'End If
-            Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
-                   "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion <> '1'" & Cv & " order by Barcode")
+            Find_List_ForReg("(UPPER(Barcode) like UPPER('" & txtBarcode.Text & "%') or UPPER(SrtSName) like UPPER('" &
+                             txtBarcode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "') and isConversion <> '1'" & Cv & "  order by Barcode")
+
+            'Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
+            '       "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion <> '1'" & Cv & " order by Barcode")
         Else
             Panel3.Visible = False
         End If
@@ -2738,7 +2741,10 @@ Public Class UC_P2
     Private Sub txtBarcode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarcode.TextChanged
         If txtBarcode.Text <> "" Then
             pnlStockHints.Visible = True
-            Find_List_ForReg("UPPER(Barcode) like UPPER('" & txtBarcode.Text.Trim & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+            'Find_List_ForReg("UPPER(Barcode) like UPPER('" & txtBarcode.Text.Trim & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+            Find_List_ForReg("(UPPER(Barcode) like UPPER('" & txtBarcode.Text & "%') or UPPER(SrtSName) like UPPER('" &
+                             txtBarcode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+
         Else
             pnlStockHints.Visible = False
         End If

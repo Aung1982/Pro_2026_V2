@@ -217,7 +217,7 @@ Public Class FrmLogin
                     P_s_EdStaff = 1
                     P_s_pikDeli = 1
                     P_s_RemDeli = 1
-
+                    P_s_pPrice = 1
                     'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
                     P_p_Purchase = 1
                     P_p_Return = 1
@@ -276,7 +276,7 @@ Public Class FrmLogin
                     P_s_EdStaff = dt.Rows(0).Item("s_EdStaff")
                     P_s_pikDeli = dt.Rows(0).Item("s_pikDeli")
                     P_s_RemDeli = dt.Rows(0).Item("s_RemDeli")
-
+                    P_s_pPrice = dt.Rows(0).Item("s_pPrice")
                     'Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
                     P_p_Purchase = dt.Rows(0).Item("p_Purchase")
                     P_p_Return = dt.Rows(0).Item("p_Return")

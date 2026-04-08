@@ -35,6 +35,9 @@ Imports Newtonsoft.Json.Linq
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Save_SubServiceName", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
+                    If responseDictnew("sqlite").ToString() <> "" Then
+                        CreateTBL_Off(responseDictnew("sqlite").ToString())
+                    End If
                     txtAmount.Text = ""
                     AID.Text = ""
                     OldAccount = ""

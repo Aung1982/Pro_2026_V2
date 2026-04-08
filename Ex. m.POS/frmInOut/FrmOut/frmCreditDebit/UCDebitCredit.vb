@@ -272,11 +272,11 @@ Public Class UCDebitCredit
             Case "Other"
                 Select Case cboSearch.Text
                     Case "အမည်"
-                        Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFind.Text & "%') and Type = 'Other'  order by CName")
+                        Find_List_All("Select  AID, CName,PhNo,Address From TblOProfile Where UPPER(CName) like UPPER('%" & txtFind.Text & "%') and Type NOT IN ('Staff','Bank')  order by CName")
                     Case "ဖုန်းနံပါတ်"
-                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFind.Text & "%') and Type = 'Other'   order by PhNo")
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(PhNo) like UPPER('%" & txtFind.Text & "%') and Type NOT IN ('Staff','Bank')   order by PhNo")
                     Case "လိပ်စာ"
-                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFind.Text & "%') and Type = 'Other'   order by Address")
+                        Find_List_All("Select  AID,CName,PhNo,Address From TblOProfile Where UPPER(Address) like UPPER('%" & txtFind.Text & "%') and Type NOT IN ('Staff','Bank')   order by Address")
                 End Select
             Case "Bank"
                 Select Case cboSearch.Text

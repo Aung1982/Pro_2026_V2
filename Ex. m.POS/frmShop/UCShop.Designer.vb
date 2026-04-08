@@ -40,13 +40,16 @@ Partial Class UCShop
         Me.btnStarting = New System.Windows.Forms.Button()
         Me.lblShopDate = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.txtOpAmtB = New System.Windows.Forms.Label()
         Me.txtOpAmt = New System.Windows.Forms.Label()
         Me.lblOpening = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.btnOption = New System.Windows.Forms.PictureBox()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -275,18 +278,6 @@ Partial Class UCShop
         Me.Label1.TabIndex = 3428
         Me.Label1.Text = "Ai Chatbox"
         '
-        'btnOption
-        '
-        Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.des_aichat
-        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOption.Location = New System.Drawing.Point(1016, 524)
-        Me.btnOption.Name = "btnOption"
-        Me.btnOption.Size = New System.Drawing.Size(43, 43)
-        Me.btnOption.TabIndex = 3427
-        Me.btnOption.TabStop = False
-        '
         'txtOpAmtB
         '
         Me.txtOpAmtB.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -335,6 +326,41 @@ Partial Class UCShop
         Me.Label3.TabIndex = 3416
         Me.Label3.Text = "ဘဏ်လက်ကျန်"
         '
+        'Label4
+        '
+        Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.Label4.AutoSize = True
+        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Location = New System.Drawing.Point(8, 570)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(69, 22)
+        Me.Label4.TabIndex = 3430
+        Me.Label4.Text = "User Guide"
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.manual_book
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(22, 524)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(43, 43)
+        Me.PictureBox1.TabIndex = 3429
+        Me.PictureBox1.TabStop = False
+        '
+        'btnOption
+        '
+        Me.btnOption.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnOption.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.des_aichat
+        Me.btnOption.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOption.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOption.Location = New System.Drawing.Point(1016, 524)
+        Me.btnOption.Name = "btnOption"
+        Me.btnOption.Size = New System.Drawing.Size(43, 43)
+        Me.btnOption.TabIndex = 3427
+        Me.btnOption.TabStop = False
+        '
         'Button3
         '
         Me.Button3.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -366,6 +392,8 @@ Partial Class UCShop
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Label4)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.txtOpAmtB)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.txtOpAmt)
@@ -394,6 +422,7 @@ Partial Class UCShop
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCShop"
         Me.Size = New System.Drawing.Size(1092, 612)
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnOption, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -424,4 +453,6 @@ Partial Class UCShop
     Friend WithEvents Label1 As Label
     Friend WithEvents txtOpAmtB As Label
     Friend WithEvents txtOpAmt As Label
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents Label4 As Label
 End Class

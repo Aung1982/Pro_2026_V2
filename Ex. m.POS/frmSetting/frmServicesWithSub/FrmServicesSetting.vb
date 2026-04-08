@@ -63,6 +63,7 @@ Public Class FrmServicesSetting
     End Sub
     Public Async Sub LoadServicesName()
         Try
+            DGV_SrvName.Rows.Clear()
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
             dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNew/" & DbName & "/" & RegKey)

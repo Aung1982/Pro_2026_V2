@@ -69,6 +69,7 @@ Public Class UCPermission
         jsonObject("s_EdStaff") = chkToStr(ChkSale_EdStaff.Checked)
         jsonObject("s_pikDeli") = chkToStr(ChkSale_pDeli.Checked)
         jsonObject("s_RemDeli") = chkToStr(ChkSale_rmDeli.Checked)
+        jsonObject("s_pPrice") = chkToStr(ChkSale_pPrice.Checked)
 
         jsonObject("p_Purchase") = chkToStr(chkPur_Purchase.Checked)
         jsonObject("p_Return") = chkToStr(chkPur_Return.Checked)
@@ -183,7 +184,7 @@ Public Class UCPermission
         ChkSale_EdStaff.Checked = std
         ChkSale_pDeli.Checked = std
         ChkSale_rmDeli.Checked = std
-
+        ChkSale_pPrice.Checked = std
     End Sub
     Private Sub GrPurchase(ByVal std As Boolean)
 
@@ -314,6 +315,7 @@ Public Class UCPermission
                     ChkSale_EdStaff.Checked = dt.Rows(0).Item("s_EdStaff")
                     ChkSale_pDeli.Checked = dt.Rows(0).Item("s_pikDeli")
                     ChkSale_rmDeli.Checked = dt.Rows(0).Item("s_RemDeli")
+                    ChkSale_pPrice.Checked = dt.Rows(0).Item("s_pPrice")
 
                     chkPur_Purchase.Checked = dt.Rows(0).Item("p_Purchase")
                     chkPur_Return.Checked = dt.Rows(0).Item("p_Return")

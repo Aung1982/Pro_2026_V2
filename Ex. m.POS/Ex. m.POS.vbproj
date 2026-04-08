@@ -2302,6 +2302,7 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\manual_book.png" />
     <None Include="Resources\dgv_in_select.png" />
     <None Include="Resources\sale_add_data_white_small.png" />
     <None Include="Resources\sale_add_data_white.png" />

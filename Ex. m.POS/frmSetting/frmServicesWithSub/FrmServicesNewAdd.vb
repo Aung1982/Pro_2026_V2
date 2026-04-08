@@ -29,6 +29,9 @@ Public Class FrmServicesNewAdd
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/ServiceNew_Add", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
+                If responseDictnew("sqlite").ToString() <> "" Then
+                    CreateTBL_Off(responseDictnew("sqlite").ToString())
+                End If
                 FrmServicesSetting.isActionService = True
                 txtName.Text = ""
                 cboUnit.Text = ""

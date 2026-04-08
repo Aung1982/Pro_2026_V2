@@ -202,20 +202,20 @@ Public Class UCSale
         _toolTip.SetToolTip(txtBarCode, "F1 (Sale Not Print),F2 (Sale and Print),F7 (Sale with Customer),F8 (Save Draft).")
         _toolTip.SetToolTip(txtItDiscount, "Discount % or amount, rate.")
     End Sub
-    Private Sub LoadNewSrvName()
-        Dim ds As New DataSet
-        ds = New DataSet()
-        Dim da As SQLiteDataAdapter
-        'da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
-        da = New SQLiteDataAdapter("Select SName From TblServicesNew", con_off)
-        da.Fill(ds, "A")
-        Dim R As DataRow = ds.Tables("A").NewRow
-        R("SName") = ""
-        ds.Tables("A").Rows.InsertAt(R, 0)
-        FrmSetServices.cboService.DataSource = ds.Tables("A")
-        FrmSetServices.cboService.DisplayMember = "SName"
-        'LoadSrvUnit()
-    End Sub
+    'Private Sub LoadNewSrvName()
+    '    Dim ds As New DataSet
+    '    ds = New DataSet()
+    '    Dim da As SQLiteDataAdapter
+    '    'da = New SQLiteDataAdapter("Select SName From TblServices Group By SName", con_off)
+    '    da = New SQLiteDataAdapter("Select SName From TblServicesNew", con_off)
+    '    da.Fill(ds, "A")
+    '    Dim R As DataRow = ds.Tables("A").NewRow
+    '    R("SName") = ""
+    '    ds.Tables("A").Rows.InsertAt(R, 0)
+    '    FrmSetServices.cboService.DataSource = ds.Tables("A")
+    '    FrmSetServices.cboService.DisplayMember = "SName"
+    '    'LoadSrvUnit()
+    'End Sub
     Private Sub DgvMoney()
         If x_VrInPoint = True Then
             SDgv.Columns(6).DefaultCellStyle.Format = "N2"
@@ -242,7 +242,7 @@ Public Class UCSale
             End If
         End If
         LoadQtyChk()
-        LoadNewSrvName()
+
         SDgv.Columns(10).Visible = False
         txtItDiscount.Visible = is_SaleInDis
         lblItDiscount.Visible = is_SaleInDis
@@ -3349,11 +3349,31 @@ AA:         Dim qy As String = " AID > '0'"
     Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarCode.TextChanged
         If txtBarCode.Text <> "" Then
             Panel3.Visible = True
-            Find_List("UPPER(Barcode) like UPPER('" & txtBarCode.Text & "%') and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
+            Find_List("(UPPER(Barcode) like UPPER('" & txtBarCode.Text & "%') or UPPER(SrtSName) like UPPER('" & txtBarCode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "')  order by Barcode")
         Else
             Panel3.Visible = False
         End If
     End Sub
+    'Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarCode.TextChanged
+    '    Dim clm As String = ""
+    '    Dim sg As String = ""
+    '    If lblSearchSign.Text = "Barcode" Then
+    '        clm = "Barcode"
+    '    Else
+    '        clm = "SrtSName"
+    '        sg = "%"
+    '    End If
+    '    If txtBarCode.Text <> "" Then
+    '        Panel3.Visible = True
+    '        If SrvCloud = "f" Then
+    '            Find_List(clm & " like N'" & txtBarCode.Text & "%' and Store = N'" & LoginStore & "' order by  " & clm)
+    '        Else
+    '            Find_List("UPPER(" + clm + ") like UPPER('" & sg & txtBarCode.Text & "%') and UPPER(Store) = UPPER('" & LoginStore & "') order by " + clm)
+    '        End If
+    '    Else
+    '        Panel3.Visible = False
+    '    End If
+    'End Sub
     Private Sub Find_List(ByVal v1 As String)
         Try
             DataGridView2.Rows.Clear()

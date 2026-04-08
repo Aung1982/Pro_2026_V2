@@ -124,7 +124,11 @@ Public Class FrmDepcrationRecord
         Private Sub DGV_AllList_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellContentClick
         Try
             If isFixed Then
-                Dep_Stop()
+                If e.RowIndex < 0 Then Exit Sub
+                If DGV_AllList.Columns(e.ColumnIndex).Name = "Column4" Then
+                    Dep_Stop()
+                End If
+
             End If
         Catch ex As Exception
 

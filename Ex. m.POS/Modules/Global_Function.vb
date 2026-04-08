@@ -134,7 +134,7 @@ Module Global_Function
     'Public isAppInRealWorkflow As Boolean
     Public ApiUrl As String = ""
 
-    Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli As Integer
+    Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli, P_s_pPrice As Integer
     Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
     Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
     Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA, P_Acc_CB_BankIn, P_Acc_CB_BankOut As Integer

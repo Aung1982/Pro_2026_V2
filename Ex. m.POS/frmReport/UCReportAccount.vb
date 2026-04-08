@@ -38,8 +38,7 @@ Public Class UCReportAccount
 
         Button5.Visible = False
         Button6.Visible = False
-        Button7.Visible = False
-        'isMonthly = False
+
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
         cboStore.Text = LoginStore
@@ -374,7 +373,6 @@ Public Class UCReportAccount
         End If
         Button5.Visible = True
         Button6.Visible = True
-        Button7.Visible = True
         AddPL()
         UIColor()
         btnPL.BackColor = Color.FromArgb(125, 125, 125)
@@ -687,7 +685,7 @@ Public Class UCReportAccount
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/sp_ProfitLossInsertMonthly", jsonToSend)
+            Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/sp_ProfitLossInsertMonthly_2", jsonToSend)
             Me.Cursor = Cursors.Arrow
             If api.Success Then
                 rtn = api.val_1
@@ -731,7 +729,7 @@ Public Class UCReportAccount
         FrmRptForCheckGP.ShowDialog()
     End Sub
 
-    Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
+    Private Sub Button7_Click(sender As Object, e As EventArgs)
         ProfitLoss_Test()
     End Sub
     Private Async Sub ProfitLoss_Test()
@@ -1163,7 +1161,7 @@ Public Class UCReportAccount
             End If
             ''ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income >'
             Dim n2_ As String = DgvBS.CurrentRow.Cells(0).Value.ToString
-            If n_ = "ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then
+            If n2_ = "ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then '"ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then
                 With FrmDepcrationRecord
                     .LoadIni("ကြိုတင်ပေးအသုံးစားရိတ်")
                     .ShowDialog()
