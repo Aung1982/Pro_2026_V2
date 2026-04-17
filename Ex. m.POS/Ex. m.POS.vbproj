@@ -82,10 +82,16 @@
     <ManifestKeyFile>Ex. m.POS_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
-    <GenerateManifests>true</GenerateManifests>
+    <GenerateManifests>false</GenerateManifests>
   </PropertyGroup>
   <PropertyGroup>
     <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="BarcodeLib">
@@ -354,6 +360,12 @@
     <Compile Include="frmInOut\FrmEditPaidedByVou.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmSaleDepItem.Designer.vb">
+      <DependentUpon>FrmSaleDepItem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmSaleDepItem.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\UsingForm\ConsignKyan\FrmConsignPaid.Designer.vb">
       <DependentUpon>FrmConsignPaid.vb</DependentUpon>
     </Compile>
@@ -580,6 +592,12 @@
       <DependentUpon>FrmFixedCogsnItemSelect.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\UsingForm\Out\FrmFixedCogsnItemSelect.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInOut\UsingForm\Out\FrmFixedConsignItemSelectForSale.Designer.vb">
+      <DependentUpon>FrmFixedConsignItemSelectForSale.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\UsingForm\Out\FrmFixedConsignItemSelectForSale.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\UsingForm\Out\FrmFixedConsignPaid.Designer.vb">
@@ -1502,6 +1520,7 @@
     <Compile Include="Modules\Mod_Noti.vb" />
     <Compile Include="Modules\Mod_WebApi.vb" />
     <Compile Include="Modules\NetSpeed\NetworkBandwidth.vb" />
+    <Compile Include="Modules\PRINT_FUNCTION.vb" />
     <Compile Include="Modules\Sq_Lite\Mud_OfflineToOnline.vb" />
     <Compile Include="Modules\Sq_Lite\SqLite_Function.vb" />
     <Compile Include="Modules\Sq_Lite\SqLite_Mod_Public.vb" />
@@ -1548,6 +1567,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmEditPaidedByVou.resx">
       <DependentUpon>FrmEditPaidedByVou.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmSaleDepItem.resx">
+      <DependentUpon>FrmSaleDepItem.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\ConsignKyan\FrmConsignPaid.resx">
       <DependentUpon>FrmConsignPaid.vb</DependentUpon>
@@ -1662,6 +1684,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmFixedCogsnItemSelect.resx">
       <DependentUpon>FrmFixedCogsnItemSelect.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmFixedConsignItemSelectForSale.resx">
+      <DependentUpon>FrmFixedConsignItemSelectForSale.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UsingForm\Out\FrmFixedConsignPaid.resx">
       <DependentUpon>FrmFixedConsignPaid.vb</DependentUpon>
@@ -2137,6 +2162,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Ex. m.POS_TemporaryKey.pfx" />
+    <None Include="My Project\app.manifest" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>

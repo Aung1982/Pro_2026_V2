@@ -51,8 +51,6 @@ Public Class FrmCloseShopProgress
                     End If
                 End If
             End If
-
-
             e.Result = "true"
         Catch ex As Exception
             e.Result = "false"

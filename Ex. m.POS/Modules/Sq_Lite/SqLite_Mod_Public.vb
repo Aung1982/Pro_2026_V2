@@ -551,19 +551,19 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
               "Update TblConfig Set Valx = '" & x_ShpName & "' Where Title ='ShpName';" &
                  "Update TblConfig Set Valx = '" & ApiUrl & "' Where Title ='ApiLink';"
 
-        Dim g_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInUnitPrice' LIMIT 1")
-        If g_ <> "" Then
-            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrInUnitPrice & "' Where Title ='x_VrInUnitPrice';"
-        Else
-            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInUnitPrice','" & x_VrInUnitPrice & "');"
-        End If
-        'x_VrInUnitPrice,x_VrInDis,
-        Dim b_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInUnitPrice' LIMIT 1")
-        If b_ <> "" Then
-            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrInUnitPrice & "' Where Title ='x_VrInUnitPrice';"
-        Else
-            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInUnitPrice','" & x_VrInUnitPrice & "');"
-        End If
+        'Dim g_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInUnitPrice' LIMIT 1")
+        'If g_ <> "" Then
+        '    q_ = q_ & "Update TblConfig Set Valx = '" & x_VrInUnitPrice & "' Where Title ='x_VrInUnitPrice';"
+        'Else
+        '    q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInUnitPrice','" & x_VrInUnitPrice & "');"
+        'End If
+        ''x_VrInUnitPrice,x_VrInDis,
+        'Dim b_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInUnitPrice' LIMIT 1")
+        'If b_ <> "" Then
+        '    q_ = q_ & "Update TblConfig Set Valx = '" & x_VrInUnitPrice & "' Where Title ='x_VrInUnitPrice';"
+        'Else
+        '    q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrInUnitPrice','" & x_VrInUnitPrice & "');"
+        'End If
         'x_VrInDis
         Dim c_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrInDis' LIMIT 1")
         If c_ <> "" Then
@@ -682,12 +682,12 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     If .Item("Title") = "ShpName" Then x_ShpName = .Item("Valx")
                     If .Item("Title") = "x_A5LeftMergin" Then x_A5LeftMergin = .Item("Valx")
                     If .Item("Title") = "x_A4RightMergin" Then x_A4RightMergin = .Item("Valx")
-                    If .Item("Title") = "x_VrInUnitPrice" Then x_VrInUnitPrice = .Item("Valx")
+                    'If .Item("Title") = "x_VrInUnitPrice" Then x_VrInUnitPrice = .Item("Valx")
                     If .Item("Title") = "x_VrInDis" Then x_VrInDis = .Item("Valx")
-                    If .Item("Title") = "x_VrLabelFonts" Then x_VrLabelFonts = .Item("Valx")
+                    'If .Item("Title") = "x_VrLabelFonts" Then x_VrLabelFonts = .Item("Valx")
                     If .Item("Title") = "x_VrLabelFontsStyle" Then x_VrLabelFontsStyle = .Item("Valx")
                     If .Item("Title") = "x_VrLabelFontsSize" Then x_VrLabelFontsSize = .Item("Valx")
-
+                    x_VrLabelFonts = "Pyidaungsu"
                     If .Item("Title") = "ApiLink" Then
                         If DbName = "ExcellentOfflinePOS_PRO" Then
                             ApiUrl = .Item("Valx")

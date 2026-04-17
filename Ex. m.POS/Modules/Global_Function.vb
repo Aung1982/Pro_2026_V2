@@ -119,7 +119,7 @@ Module Global_Function
     Public x_VrIn3inRemark As Boolean = False
     Public x_VrInDis As Integer = 0
     Public x_A5LineHide As Integer = 0
-    Public x_VrInUnitPrice As Integer = 0
+    'Public x_VrInUnitPrice As Integer = 0
     Public x_A5SignHide As Integer = 0
     Public x_A5LeftMergin As Integer = 0
     Public x_A4RightMergin As Integer = 0

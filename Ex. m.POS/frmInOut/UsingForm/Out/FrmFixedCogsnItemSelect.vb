@@ -2,6 +2,7 @@
 Imports Seagull.BarTender.Print
 
 Public Class FrmFixedCogsnItemSelect
+
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -22,6 +23,7 @@ Public Class FrmFixedCogsnItemSelect
     End Sub
     Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
         Try
+
             With FrmFixedConsignPaid
                 .txtOName.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
                 .txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString))

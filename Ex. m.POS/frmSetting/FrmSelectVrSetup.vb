@@ -53,11 +53,11 @@ Public Class FrmSelectVrSetup
         Else
             chkDisInVr.Checked = False
         End If
-        If x_VrInUnitPrice = 1 Then
-            ChkVrInUnitPrice.Checked = True
-        Else
-            ChkVrInUnitPrice.Checked = False
-        End If
+        'If x_VrInUnitPrice = 1 Then
+        '    ChkVrInUnitPrice.Checked = True
+        'Else
+        '    ChkVrInUnitPrice.Checked = False
+        'End If
         txtLMergin.Text = x_A5LeftMergin
         txtRMergin.Text = x_A4RightMergin
         lblFonts.Font = VouFont
@@ -129,11 +129,11 @@ Public Class FrmSelectVrSetup
         Else
             x_A5Middle = False
         End If
-        If ChkVrInUnitPrice.Checked Then
-            x_VrInUnitPrice = 1
-        Else
-            x_VrInUnitPrice = 0
-        End If
+        'If ChkVrInUnitPrice.Checked Then
+        '    x_VrInUnitPrice = 1
+        'Else
+        '    x_VrInUnitPrice = 0
+        'End If
         x_A5LeftMergin = ChangeNumber(txtLMergin.Text)
         x_A4RightMergin = ChangeNumber(txtRMergin.Text)
         ConfigUpdate()
@@ -144,7 +144,7 @@ Public Class FrmSelectVrSetup
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         FrmCustomFontSelect.ShowDialog()
-        lblFonts.Font = VouFont
+        lblFonts.Font = New Font("Pyidaungsu", 25, FontStyle.Regular)
     End Sub
 
 

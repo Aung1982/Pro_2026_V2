@@ -7,7 +7,7 @@ Public Class UCReportAccount
     Dim AddCtrlStd As Boolean
     Dim Dgv_Tri As DataGridView
     Dim Dgv_PL As DataGridView
-    Dim Dgv_BS As DataGridView
+    Dim Dgv_BS, Dgv_Ratio As DataGridView
     Dim dt_ As DataTable = New DataTable()
 
     Dim dt_left As DataTable = New DataTable()
@@ -23,18 +23,20 @@ Public Class UCReportAccount
     End Sub
     Private Sub UIColor()
         btnBS.ForeColor = Color.FromArgb(125, 125, 125)
-        btnTrial.ForeColor = Color.FromArgb(125, 125, 125)
+        btnCF.ForeColor = Color.FromArgb(125, 125, 125)
         btnPL.ForeColor = Color.FromArgb(125, 125, 125)
+        btnRatio.ForeColor = Color.FromArgb(125, 125, 125)
 
         btnBS.BackColor = Color.White
-        btnTrial.BackColor = Color.White
+        btnCF.BackColor = Color.White
         btnPL.BackColor = Color.White
+        btnRatio.BackColor = Color.White
     End Sub
     Public Sub LoadIni()
         UIColor()
 
-        btnTrial.BackColor = Color.FromArgb(125, 125, 125)
-        btnTrial.ForeColor = Color.White
+        btnPL.BackColor = Color.FromArgb(125, 125, 125)
+        btnPL.ForeColor = Color.White
 
         Button5.Visible = False
         Button6.Visible = False
@@ -45,17 +47,23 @@ Public Class UCReportAccount
 
         AddTiral()
         pnlTriPs.Visible = True
-        pnlTri.Visible = True
-        pnlPL.Visible = False
+        pnlCF.Visible = False
+
+        pnlPL.Visible = True
         pnlBalanceSheet.Visible = False
 
         PnlBS.Visible = False
-        btnTrial.BackColor = Color.LightGray
 
         cboYear.Items.Clear()
         cboYearTo.Items.Clear()
         cboYearTo.Items.Add("")
         cboBSYear.Items.Clear()
+
+        cboYear.Items.Add("2020")
+        cboYearTo.Items.Add("2020")
+
+        cboYear.Items.Add("2021")
+        cboYearTo.Items.Add("2021")
 
         For i As Integer = 2025 To Today.Year
             cboYear.Items.Add(i.ToString)
@@ -104,9 +112,7 @@ Public Class UCReportAccount
         End If
 
         DgvMoney()
-        'pnlTotalBS.Visible = False
-        'pnlTotal_Tri.Visible = False
-        'pnlTotal_PL.Visible = False
+        PictureBox1.Focus()
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -149,9 +155,11 @@ Public Class UCReportAccount
         DesignDGV(DgvTri)
         DesignDGV(DgvPL)
         DesignDGV(DgvBS)
+        DesignDGV(DgvRatio)
         Dgv_Tri = Me.DgvTri
         Dgv_PL = Me.DgvPL
         Dgv_BS = Me.DgvBS
+        Dgv_Ratio = Me.DgvRatio
     End Sub
 
     Private Sub DgvMoney()
@@ -177,7 +185,7 @@ Public Class UCReportAccount
 
     Private Async Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox3.Click
         Try
-            If pnlTri.Visible = True Then
+            If pnlCF.Visible = True Then 'ဒီမှာ CF ရေးရန်
                 lblTriOpening.Text = "0"
                 lblTriClosing.Text = "0"
                 lblTriInTotal.Text = "0"
@@ -189,63 +197,35 @@ Public Class UCReportAccount
                 dt_.Rows.Clear()
                 Dim edDate As String = ""
                 Dim stDate As String = ""
-                If CboFromMonth.Text = "ယခုလအတွက်" Then
-                    Dim ed_Date As Date = DateSerial(Year(Today), Month(Today) + 1, 0)
-                    edDate = ed_Date.ToString("yyyy-MM-dd")
-                    stDate = New Date(Today.Year, Today.Month, 1).ToString("yyyy-MM-dd")
-                Else
-                    If CboFromMonth.Text = "" Then
-                        MsgBox("Select Month!")
-                        Exit Sub
-                    End If
-                    If cboYear.Text = "" Then
-                        MsgBox("Select Year!")
-                        Exit Sub
-                    End If
-                    If cboMonth.Text = "" Then
-                        MsgBox("Select Month!")
-                        Exit Sub
-                    End If
-                    If cboYearTo.Text = "" Then
-                        MsgBox("Select Year!")
-                        Exit Sub
-                    End If
-                    'pnlTotal_Tri.Visible = True
-                    Dim yr As Integer = ChangeNumber(cboYear.Text)
-                    Dim dt_ft As String = ""
-                    Dim stMonth As String = "0"
-                    Dim stMth_m As Date
-                    Dim edMth_m As Date
-                    If CboFromMonth.Text = "" Then 'Yearly Search
-                        stMth_m = New Date(yr, 1, 1)
-                        edMth_m = New Date(yr, 12, 31)
-                    ElseIf cboMonth.Text <> "" And cboYearTo.Text <> "" Then
-                        Dim yrTo As Integer = ChangeNumber(cboYearTo.Text)
-                        stMth_m = New Date(yr, CboFromMonth.SelectedIndex - 1, 1)
-                        Dim endM As Date = New Date(yr, cboMonth.SelectedIndex, 1)
-                        edMth_m = endM.AddMonths(1).AddDays(-1)
-                    ElseIf CboFromMonth.Text <> "" Then
-                        'isMonthly = True
-                        Dim stMth As Date = New Date(yr, CboFromMonth.SelectedIndex - 1, 1)
-                        stMonth = stMth.AddMonths(1).AddDays(-1)
-                    End If
-                    stDate = stMth_m.ToString("yyyy-MM-dd")
-                    edDate = edMth_m.ToString("yyyy-MM-dd")
+
+                If CboFromMonth.Text = "" Then
+                    MsgBox("Select Month!")
+                    Exit Sub
                 End If
-                'isMonthly = True
-                Dim st = ""
-                If (cboStore.Text <> "") Then st = cboStore.Text
+                If cboYear.Text = "" Then
+                    MsgBox("Select Year!")
+                    Exit Sub
+                End If
+                If cboMonth.Text = "" Then
+                    MsgBox("Select Month!")
+                    Exit Sub
+                End If
+                If cboYearTo.Text = "" Then
+                    MsgBox("Select Year!")
+                    Exit Sub
+                End If
+                'Dim st = ""
+                'If (cboStore.Text <> "") Then st = cboStore.Text
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey
-                jsonObject("cboDate") = CboFromMonth.Text
-                jsonObject("cboStore") = st
-                jsonObject("isLedger") = 0
-                jsonObject("txtSDate") = stDate
-                jsonObject("txtEDate") = edDate
+                jsonObject("st_Year") = CInt(ChangeNumber(cboYear.Text))
+                jsonObject("st_Month") = CboFromMonth.SelectedIndex
+                jsonObject("ed_Year") = CInt(ChangeNumber(cboYearTo.Text))
+                jsonObject("ed_Month") = cboMonth.SelectedIndex
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
                 Me.Cursor = Cursors.WaitCursor
-                Dim api As ApiResult = Await PostJsonToApi_DT("Cash/getLedger_SP_dt_2", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/get_Calculate_CF", jsonToSend) 'getLedger_SP_dt_2
                 Me.Cursor = Cursors.Arrow
                 If api.Success Then
                     dt = api.Table
@@ -253,43 +233,28 @@ Public Class UCReportAccount
                     MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                     Exit Sub
                 End If
-                Dim Total_Income As Double = 0
-                Dim Total_Outcome As Double = 0
-                Dim In_total As Double = 0
-                Dim Out_total As Double = 0
-                Dim Opening As Double = 0
-                Dim Closing As Double = 0
-                Dim g As Integer = 1
+                Dgv_Tri.Rows.Clear()
                 If dt.Rows().Count > 0 Then
                     For i As Integer = 0 To dt.Rows().Count - 1
                         With dt.Rows(i)
+                            Dgv_Tri.Rows.Add()
+                            'Dim rw As Integer = Dgv_Tri.Rows.Count - 1
+                            Dgv_Tri.Rows(i).Cells(0).Value = .Item("AID").ToString
+                            Dgv_Tri.Rows(i).Cells(1).Value = .Item("Description").ToString
+                            Dgv_Tri.Rows(i).Cells(2).Value = .Item("Amount")
                             If .Item("ft") = 0 Then
-                                If .Item("Type") = "CAClosing" Or .Item("Type") = "CAOpening" Then
-                                    AddRow(g.ToString, .Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11b)
-                                    If .Item("Type") = "CAOpening" Then Opening = .Item("Amt_p")
-                                    If .Item("Type") = "CAClosing" Then Closing = .Item("Amt_m")
-                                Else
-                                    AddRow(g.ToString, .Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
-                                    In_total += .Item("Amt_p")
-                                    Out_total += .Item("Amt_m")
-                                End If
-                                Total_Income += .Item("Amt_p")
-                                Total_Outcome += .Item("Amt_m")
-                            ElseIf .Item("ft") = 1 Then
-                                AddRow("", .Item("Description"), "", "", "", Ft11b)
+                                Dgv_Tri.Rows(i).Cells(1).Style.Font = Ft11
+                                Dgv_Tri.Rows(i).Cells(2).Style.Font = Ft11
+                            Else
+                                Dgv_Tri.Rows(i).Cells(1).Style.Font = Ft11b
+                                Dgv_Tri.Rows(i).Cells(2).Style.Font = Ft11b
                             End If
-                            g += 1
                         End With
                     Next
-                    LoadToDgv()
-                    AssignToRow("", "TOTAL", Tp(Total_Outcome), Tp(Total_Income), "", Ft12b)
-                    lblTriOpening.Text = Tp(Opening)
-                    lblTriClosing.Text = Tp(Closing)
-                    lblTriInTotal.Text = Tp(Total_Income)
-                    lblTriOutTotal.Text = Tp(Total_Outcome)
+                    pnlTotal_Tri.Visible = False
                     Rpt_Print_Label = "Tiral Balance (" & CboFromMonth.Text & ")"
                     Rpt_Print_Dgv = Dgv_Tri
-                    CboFromMonth.SelectedIndex = 1
+
                 End If
             ElseIf pnlPL.Visible = True Then
                 Dgv_BS.Rows.Clear()
@@ -303,6 +268,67 @@ Public Class UCReportAccount
             MsgBox(ex.Message)
         End Try
     End Sub
+    '            Dim jsonToSend As String = jsonObject.ToString()
+    '            Dim dt As DataTable
+    '            Me.Cursor = Cursors.WaitCursor
+    '            Dim api As ApiResult = Await PostJsonToApi_DT("Cash/get_Calculate_CF", jsonToSend) 'getLedger_SP_dt_2
+    '            Me.Cursor = Cursors.Arrow
+    '            If api.Success Then
+    '                dt = api.Table
+    '            Else
+    '                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+    '                Exit Sub
+    '            End If
+    '            Dim Total_Income As Double = 0
+    '            Dim Total_Outcome As Double = 0
+    '            Dim In_total As Double = 0
+    '            Dim Out_total As Double = 0
+    '            Dim Opening As Double = 0
+    '            Dim Closing As Double = 0
+    '            Dim g As Integer = 1
+    '            If dt.Rows().Count > 0 Then
+    '                For i As Integer = 0 To dt.Rows().Count - 1
+    '                    With dt.Rows(i)
+    '                        If .Item("ft") = 0 Then
+    '                            If .Item("Type") = "CAClosing" Or .Item("Type") = "CAOpening" Then
+    '                                AddRow(g.ToString, .Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11b)
+    '                                If .Item("Type") = "CAOpening" Then Opening = .Item("Amt_p")
+    '                                If .Item("Type") = "CAClosing" Then Closing = .Item("Amt_m")
+    '                            Else
+    '                                AddRow(g.ToString, .Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
+    '                                In_total += .Item("Amt_p")
+    '                                Out_total += .Item("Amt_m")
+    '                            End If
+    '                            Total_Income += .Item("Amt_p")
+    '                            Total_Outcome += .Item("Amt_m")
+    '                        ElseIf .Item("ft") = 1 Then
+    '                            AddRow("", .Item("Description"), "", "", "", Ft11b)
+    '                        End If
+    '                        g += 1
+    '                    End With
+    '                Next
+    '                LoadToDgv()
+    '                AssignToRow("", "TOTAL", Tp(Total_Outcome), Tp(Total_Income), "", Ft12b)
+    '                lblTriOpening.Text = Tp(Opening)
+    '                lblTriClosing.Text = Tp(Closing)
+    '                lblTriInTotal.Text = Tp(Total_Income)
+    '                lblTriOutTotal.Text = Tp(Total_Outcome)
+    '                Rpt_Print_Label = "Tiral Balance (" & CboFromMonth.Text & ")"
+    '                Rpt_Print_Dgv = Dgv_Tri
+    '                CboFromMonth.SelectedIndex = 1
+    '            End If
+    '        ElseIf pnlPL.Visible = True Then
+    '            Dgv_BS.Rows.Clear()
+    '                Dgv_Tri.Rows.Clear()
+    '                DgvTri.Rows.Clear()
+    '                dt_.Rows.Clear()
+    '                ProfitLoss()
+    '            End If
+    '    Catch ex As Exception
+    '        Me.Cursor = Cursors.Arrow
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
     Private Sub BkForPF_Click(sender As Object, e As EventArgs) ' Handles btnTri.Click
         Me.Cursor = Cursors.WaitCursor
         Try
@@ -340,30 +366,32 @@ Public Class UCReportAccount
         Dgv_Tri.Rows(rw).Cells(4).Value = act
         Dgv_Tri.Rows(rw).Cells(1).Style.Font = f1
     End Sub
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnTrial.Click
+    Private Sub btnCF_Click(sender As Object, e As EventArgs) Handles btnCF.Click
+
         lblTriOpening.Text = "0"
         lblTriClosing.Text = "0"
         lblTriInTotal.Text = "0"
         lblTriOutTotal.Text = "0"
-        If P_Rpt_Tri = 0 Then
+        If P_Rpt_CF = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
         End If
         AddTiral()
 
         UIColor()
-        btnTrial.BackColor = Color.FromArgb(125, 125, 125)
-        btnTrial.ForeColor = Color.White
+        btnCF.BackColor = Color.FromArgb(125, 125, 125)
+        btnCF.ForeColor = Color.White
 
         pnlPL.Visible = False
-        pnlTri.Visible = True
+        pnlCF.Visible = True
         pnlBalanceSheet.Visible = False
         pnlTriPs.Visible = True
         PnlBS.Visible = False
 
         pnlTotalBS.Visible = False
-        pnlTotal_Tri.Visible = True
+        pnlTotal_Tri.Visible = False
         pnlTotal_PL.Visible = False
+
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnPL.Click
@@ -385,7 +413,7 @@ Public Class UCReportAccount
         lblPLNetProfit.Text = "0"
 
         pnlPL.Visible = True
-        pnlTri.Visible = False
+        pnlCF.Visible = False
         pnlBalanceSheet.Visible = False
         pnlTriPs.Visible = True
         PnlBS.Visible = False
@@ -397,7 +425,7 @@ Public Class UCReportAccount
     Private Sub AddTiral()
         CboFromMonth.Items.Clear()
         CboFromMonth.Items.Add("")
-        CboFromMonth.Items.Add("ယခုလအတွက်")
+        'CboFromMonth.Items.Add("ယခုလအတွက်")
         CboFromMonth.Items.Add("January")
         CboFromMonth.Items.Add("February")
         CboFromMonth.Items.Add("March")
@@ -576,17 +604,21 @@ Public Class UCReportAccount
             MsgBox("Not Allowed!")
             Exit Sub
         End If
+        DgvBS.Visible = True
+        pnlTotalBS.Visible = True
+        DgvRatio.Visible = False
+
         Button5.Visible = True
         UIColor()
         btnBS.BackColor = Color.FromArgb(125, 125, 125)
         btnBS.ForeColor = Color.White
         pnlPL.Visible = False
-        pnlTri.Visible = False
+        pnlCF.Visible = False
         pnlBalanceSheet.Visible = True
         pnlTriPs.Visible = False
         PnlBS.Visible = True
 
-        pnlTotalBS.Visible = True
+        'pnlTotalBS.Visible = True
         pnlTotal_Tri.Visible = False
         pnlTotal_PL.Visible = False
     End Sub
@@ -788,8 +820,13 @@ Public Class UCReportAccount
         End If
     End Sub
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        BalanceSheet()
+    Private Async Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        If btnRatio.BackColor = Color.FromArgb(125, 125, 125) Then
+            Ratio()
+        Else
+            BalanceSheet()
+        End If
+
     End Sub
     Private Async Sub BalanceSheet()
 
@@ -803,7 +840,7 @@ Public Class UCReportAccount
             Exit Sub
         End If
 
-        'pnlTotalBS.Visible = True
+        Dgv_Ratio.Rows.Clear()
         dt_right.Rows.Clear()
         dt_left.Rows.Clear()
         Dgv_BS.Rows.Clear()
@@ -1176,6 +1213,85 @@ Public Class UCReportAccount
         Catch ex As Exception
 
         End Try
+    End Sub
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnRatio.Click
+        If P_Acc_Lgr = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
+        DgvBS.Visible = False
+        pnlTotalBS.Visible = False
+        DgvRatio.Visible = True
+
+        Button5.Visible = True
+        UIColor()
+        btnRatio.BackColor = Color.FromArgb(125, 125, 125)
+        btnRatio.ForeColor = Color.White
+        pnlPL.Visible = False
+        pnlCF.Visible = False
+        pnlBalanceSheet.Visible = True
+        pnlTriPs.Visible = False
+        PnlBS.Visible = True
+
+        'pnlTotalBS.Visible = True
+        pnlTotal_Tri.Visible = False
+        pnlTotal_PL.Visible = False
+
+    End Sub
+    Private Async Sub Ratio()
+        Dgv_Ratio.Rows.Clear()
+        Dgv_BS.Rows.Clear()
+        Dgv_Tri.Rows.Clear()
+        DgvTri.Rows.Clear()
+        dt_.Rows.Clear()
+
+        If cboBSMonth.Text = "" Then
+            MsgBox("Select Month!")
+            Exit Sub
+        End If
+        If cboBSYear.Text = "" Then
+            MsgBox("Select Year!")
+            Exit Sub
+        End If
+
+        Dim jsonObject As New JObject()
+        jsonObject("RegKey") = RegKey
+        jsonObject("st_Year") = CInt(ChangeNumber(cboBSYear.Text))
+        jsonObject("st_Month") = cboBSMonth.SelectedIndex + 1
+
+        Dim jsonToSend As String = jsonObject.ToString()
+        Dim dt As DataTable
+        Me.Cursor = Cursors.WaitCursor
+        Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/get_Calculate_Ratio", jsonToSend) 'getLedger_SP_dt_2
+        Me.Cursor = Cursors.Arrow
+        If api.Success Then
+            dt = api.Table
+        Else
+            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            Exit Sub
+        End If
+        Dgv_Ratio.Rows.Clear()
+        If dt.Rows().Count > 0 Then
+            For i As Integer = 0 To dt.Rows().Count - 1
+                With dt.Rows(i)
+                    Dgv_Ratio.Rows.Add()
+                    'Description, Operation,Result, ft
+                    Dgv_Ratio.Rows(i).Cells(0).Value = .Item("AID").ToString
+                    Dgv_Ratio.Rows(i).Cells(1).Value = .Item("Description").ToString
+                    Dgv_Ratio.Rows(i).Cells(2).Value = .Item("Operation").ToString
+                    Dgv_Ratio.Rows(i).Cells(3).Value = .Item("Result").ToString
+                    If .Item("ft") = 1 Then
+                        Dgv_Ratio.Rows(i).Cells(1).Style.Font = Ft11b
+                        Dgv_Ratio.Rows(i).Cells(2).Style.Font = Ft11b
+                    End If
+                End With
+            Next
+
+            Rpt_Print_Label = "Ratio Analysis		 (" & cboBSYear.Text & "/" & cboBSMonth.Text & ")"
+            Rpt_Print_Dgv = Dgv_Ratio
+        End If
+
     End Sub
 End Class
 

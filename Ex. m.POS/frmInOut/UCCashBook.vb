@@ -617,6 +617,10 @@ Public Class UCCashBook
         FrmPayYanShiPaid.ShowDialog()
     End Sub
 
+    Private Sub ToolStripMenuItem26_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem26.Click
+        FrmSaleDepItem.ShowDialog()
+    End Sub
+
     Private Sub CloseToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CloseToolStripMenuItem1.Click
         MstOpening.Hide()
     End Sub
@@ -670,13 +674,10 @@ Public Class UCCashBook
                     If e.ColumnIndex = 4 Then
                         Dim isClosing As String = DgvCB.CurrentRow.Cells(4).Value.ToString
                         Dim chk2 As String = DgvCB.CurrentRow.Cells(9).Value.ToString
-                        If isClosing = "ယနေ့စာရင်းပိတ်ငွေ >" Then
-
-                            ClickType = isClosing
-                            DetailClick(isClosing)
-
-
-                        Else
+                    If isClosing = "ယနေ့စာရင်းပိတ်ငွေ >" Then
+                        ClickType = isClosing
+                        DetailClick(isClosing)
+                    Else
                         ClickType = chk2
                         DetailClick(chk2)
                     End If
@@ -840,21 +841,25 @@ Public Class UCCashBook
         ElseIf DgvDetails.Columns(e.ColumnIndex).Name = "Column2" Then
             DelQty()
         End If
+        DataSetFrom_(cboStore.Text)
+        DgvDetails.DataSource = Nothing
     End Sub
     Private Sub EditQty()
+        '.Columns(5).DataPropertyName = "isBank"
+        '.Columns(6).DataPropertyName = "isEdit"
+        '.Columns(7).DataPropertyName = "isDelete"
         Try
             If DgvDetails.CurrentRow.Cells(6).Value.ToString = "1" Then
                 With FrmEditInCashAccount
                     .aid = ChangeNumber(DgvDetails.CurrentRow.Cells(4).Value.ToString)
                     .txtAmt.Text = Tp(ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString))
-                    If DgvDetails.CurrentRow.Cells(4).Value.ToString = "1" Then
+                    If DgvDetails.CurrentRow.Cells(5).Value.ToString = "1" Then
                         .isbank = True
                     Else
                         .isbank = False
                     End If
                     .ShowDialog()
                 End With
-
             Else
                 MsgBox("ပြင်ဆင်ခွင့်မရှိပါ။")
             End If
@@ -891,7 +896,7 @@ Public Class UCCashBook
                     .txtVouTotal.Text = dt.Rows(0).Item("Total")
                     .txtPaidedVou.Text = dt.Rows(0).Item("paidAmt")
                     .aid = aid_
-                    If DgvDetails.CurrentRow.Cells(4).Value.ToString = "1" Then
+                    If DgvDetails.CurrentRow.Cells(5).Value.ToString = "1" Then
                         .isbank = True
                     Else
                         .isbank = False
@@ -1243,6 +1248,7 @@ Public Class UCCashBook
         Public Property IsOpening As Boolean = False
         Public Property IsClosing As Boolean = False
     End Class
+
 
 
     'END

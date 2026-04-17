@@ -59,12 +59,12 @@ Partial Class UCAccountOut
         Me.lblFix.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblFix.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblFix.ForeColor = System.Drawing.Color.Black
-        Me.lblFix.Location = New System.Drawing.Point(26, 7)
+        Me.lblFix.Location = New System.Drawing.Point(4, 7)
         Me.lblFix.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblFix.Name = "lblFix"
-        Me.lblFix.Size = New System.Drawing.Size(54, 26)
+        Me.lblFix.Size = New System.Drawing.Size(96, 26)
         Me.lblFix.TabIndex = 3327
-        Me.lblFix.Text = "Ledger"
+        Me.lblFix.Text = "Trial Balance"
         '
         'PrintPreviewDialog1
         '

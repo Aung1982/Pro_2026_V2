@@ -216,23 +216,23 @@ Public Class UCSet_Printer
 
         Prt_Vr_DGV_2.Rows.Add()
         Prt_Vr_DGV_2.Rows(0).Cells(0).Value = 1 ' "1"
-        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "ယိုးတယား ပန်းပွင့်ရိုက် ယိုးတယား ပန်းပွင့်ရိုက် ယိုးတယား ပန်းပွင့်ရိုက်"
-        Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "၄ ကိုက် ၂ ပေ ၆ လက်မ"
+        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "Icons  and  Stickers for your projects.  Resources made by and for designers."
+        Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "1 set"
         Prt_Vr_DGV_2.Rows(0).Cells(3).Value = Tp2(12500)
         Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tp2(50000)
         Prt_Vr_DGV_2.Rows(0).Cells(5).Value = Tp2(1000)
-        Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "ကိုက် ဈေး"
+        Prt_Vr_DGV_2.Rows(0).Cells(6).Value = ""
         Prt_Vr_DGV_2.Rows(0).Cells(7).Value = ""
 
         For i As Integer = 1 To 10
             Prt_Vr_DGV_2.Rows.Add()
             Prt_Vr_DGV_2.Rows(i).Cells(0).Value = i + 1 ' "1"
             Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "ယိုးတယား ပန်းပွင့်ရိုက်"
-            Prt_Vr_DGV_2.Rows(i).Cells(2).Value = "၄ ကိုက် ၂ ပေ ၆ လက်မ"
+            Prt_Vr_DGV_2.Rows(i).Cells(2).Value = "၄ ကိုက်"
             Prt_Vr_DGV_2.Rows(i).Cells(3).Value = Tp2(12500)
             Prt_Vr_DGV_2.Rows(i).Cells(4).Value = Tp2(50000)
             Prt_Vr_DGV_2.Rows(i).Cells(5).Value = Tp2(1000)
-            Prt_Vr_DGV_2.Rows(i).Cells(6).Value = "ကိုက် ဈေး"
+            Prt_Vr_DGV_2.Rows(i).Cells(6).Value = ""
             Prt_Vr_DGV_2.Rows(i).Cells(7).Value = ""
         Next
         'x_CrPrintStyle = CboPVrStyle.Text
