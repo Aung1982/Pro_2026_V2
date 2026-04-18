@@ -1140,9 +1140,11 @@ Public Class UC_P2
             'Else
             '    Cv = Cv & " and CrStd = '0'"
             'End If
-            Find_List_ForReg("(UPPER(Barcode) like UPPER('" & txtBarcode.Text & "%') or UPPER(SrtSName) like UPPER('" &
-                             txtBarcode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "') and isConversion <> '1'" & Cv & "  order by Barcode")
+            'Find_List_ForReg("(UPPER(Barcode) like UPPER('" & txtBCode.Text & "%') or UPPER(SrtSName) like UPPER('" &
+            '                 txtBCode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "') and isConversion <> '1'" & Cv & "  order by Barcode")
 
+            Find_List("(UPPER(Barcode) like UPPER('" & txtBCode.Text & "%') or UPPER(SrtSName) like UPPER('" &
+                         txtBCode.Text & "%'))  and UPPER(Store) = UPPER('" & LoginStore & "') order by Barcode")
             'Find_List(" UPPER(Barcode) like UPPER('" & txtBCode.Text &
             '       "%') and UPPER(Store) = UPPER('" & LoginStore & "')  and isConversion <> '1'" & Cv & " order by Barcode")
         Else
@@ -2751,7 +2753,7 @@ Public Class UC_P2
     End Sub
     Private Sub Find_List_ForReg(ByVal v1 As String)
         Try
-            DataGridView1.Rows.Clear()
+            DataGridView2.Rows.Clear()
             Dim ds As New DataSet
             ds = New DataSet()
             Dim da As SQLiteDataAdapter

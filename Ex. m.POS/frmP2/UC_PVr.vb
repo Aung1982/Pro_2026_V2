@@ -691,15 +691,15 @@ Public Class UC_PVr
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnDeleteVou.Click
         Try
-            Dim isDel As Boolean = False
+            Dim isDel As Boolean = True
             For j As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(j)
                     Dim OrgQty As Double = .Item("OrgQty")
-                    If OrgQty > 0 Then isDel = False
+                    If OrgQty = 0 Then isDel = False
                 End With
             Next
             If isDel = False Then
-                MsgBox("အရောင်းပြန်ထားသော ဘောင်ချာဖြစ်ပါသည်။ ဖျက်မရပါ။")
+                MsgBox("ရောင်းပြီးသော ဘောင်ချာဖြစ်ပါသည်။ ဖျက်မရပါ။")
                 Exit Sub
             End If
 

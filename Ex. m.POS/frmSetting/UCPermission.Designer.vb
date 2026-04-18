@@ -27,6 +27,7 @@ Partial Class UCPermission
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.ChkSale_pPrice = New System.Windows.Forms.CheckBox()
         Me.chkAc_BankOut = New System.Windows.Forms.CheckBox()
         Me.chkAc_BankIn = New System.Windows.Forms.CheckBox()
         Me.chkRpt_Pos_Deli = New System.Windows.Forms.CheckBox()
@@ -65,7 +66,6 @@ Partial Class UCPermission
         Me.Label3 = New System.Windows.Forms.Label()
         Me.RadStock = New System.Windows.Forms.PictureBox()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.chkPur_EdStaff = New System.Windows.Forms.CheckBox()
         Me.chkPur_EdCashBank = New System.Windows.Forms.CheckBox()
         Me.chkPur_Return = New System.Windows.Forms.CheckBox()
         Me.chkPur_Purchase = New System.Windows.Forms.CheckBox()
@@ -84,6 +84,7 @@ Partial Class UCPermission
         Me.ChkSale_Sale = New System.Windows.Forms.CheckBox()
         Me.RadSale = New System.Windows.Forms.PictureBox()
         Me.Label11 = New System.Windows.Forms.Label()
+        Me.chkPur_EdStaff = New System.Windows.Forms.CheckBox()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.DgvDetails = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -93,7 +94,6 @@ Partial Class UCPermission
         Me.Column3 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.ChkSale_pPrice = New System.Windows.Forms.CheckBox()
         Me.Panel1.SuspendLayout()
         CType(Me.RadPosReport, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCBReport, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -172,6 +172,18 @@ Partial Class UCPermission
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(655, 611)
         Me.Panel1.TabIndex = 0
+        '
+        'ChkSale_pPrice
+        '
+        Me.ChkSale_pPrice.AutoSize = True
+        Me.ChkSale_pPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.ChkSale_pPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.ChkSale_pPrice.Location = New System.Drawing.Point(33, 431)
+        Me.ChkSale_pPrice.Name = "ChkSale_pPrice"
+        Me.ChkSale_pPrice.Size = New System.Drawing.Size(143, 30)
+        Me.ChkSale_pPrice.TabIndex = 3583
+        Me.ChkSale_pPrice.Text = "ဝယ်ဈေး ဖေါ်ပြမည်"
+        Me.ChkSale_pPrice.UseVisualStyleBackColor = True
         '
         'chkAc_BankOut
         '
@@ -322,7 +334,7 @@ Partial Class UCPermission
         Me.chkRpt_Ac_CF.AutoSize = True
         Me.chkRpt_Ac_CF.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkRpt_Ac_CF.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkRpt_Ac_CF.Location = New System.Drawing.Point(472, 161)
+        Me.chkRpt_Ac_CF.Location = New System.Drawing.Point(472, 118)
         Me.chkRpt_Ac_CF.Name = "chkRpt_Ac_CF"
         Me.chkRpt_Ac_CF.Size = New System.Drawing.Size(96, 30)
         Me.chkRpt_Ac_CF.TabIndex = 3570
@@ -334,7 +346,7 @@ Partial Class UCPermission
         Me.chkRpt_Ac_Balance.AutoSize = True
         Me.chkRpt_Ac_Balance.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkRpt_Ac_Balance.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkRpt_Ac_Balance.Location = New System.Drawing.Point(472, 120)
+        Me.chkRpt_Ac_Balance.Location = New System.Drawing.Point(472, 78)
         Me.chkRpt_Ac_Balance.Name = "chkRpt_Ac_Balance"
         Me.chkRpt_Ac_Balance.Size = New System.Drawing.Size(82, 30)
         Me.chkRpt_Ac_Balance.TabIndex = 3569
@@ -346,7 +358,7 @@ Partial Class UCPermission
         Me.chkRpt_Ac_PL.AutoSize = True
         Me.chkRpt_Ac_PL.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkRpt_Ac_PL.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkRpt_Ac_PL.Location = New System.Drawing.Point(472, 79)
+        Me.chkRpt_Ac_PL.Location = New System.Drawing.Point(472, 39)
         Me.chkRpt_Ac_PL.Name = "chkRpt_Ac_PL"
         Me.chkRpt_Ac_PL.Size = New System.Drawing.Size(106, 30)
         Me.chkRpt_Ac_PL.TabIndex = 3568
@@ -358,7 +370,7 @@ Partial Class UCPermission
         Me.chkRpt_Ac_Tri.AutoSize = True
         Me.chkRpt_Ac_Tri.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkRpt_Ac_Tri.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkRpt_Ac_Tri.Location = New System.Drawing.Point(472, 39)
+        Me.chkRpt_Ac_Tri.Location = New System.Drawing.Point(244, 255)
         Me.chkRpt_Ac_Tri.Name = "chkRpt_Ac_Tri"
         Me.chkRpt_Ac_Tri.Size = New System.Drawing.Size(115, 30)
         Me.chkRpt_Ac_Tri.TabIndex = 3567
@@ -442,11 +454,11 @@ Partial Class UCPermission
         Me.chkAc_Lgr.AutoSize = True
         Me.chkAc_Lgr.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.chkAc_Lgr.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkAc_Lgr.Location = New System.Drawing.Point(244, 255)
+        Me.chkAc_Lgr.Location = New System.Drawing.Point(472, 156)
         Me.chkAc_Lgr.Name = "chkAc_Lgr"
-        Me.chkAc_Lgr.Size = New System.Drawing.Size(73, 30)
+        Me.chkAc_Lgr.Size = New System.Drawing.Size(65, 30)
         Me.chkAc_Lgr.TabIndex = 3560
-        Me.chkAc_Lgr.Text = "Ledger"
+        Me.chkAc_Lgr.Text = "Ratio"
         Me.chkAc_Lgr.UseVisualStyleBackColor = True
         '
         'chkAc_CB
@@ -618,19 +630,6 @@ Partial Class UCPermission
         Me.Label2.Size = New System.Drawing.Size(74, 26)
         Me.Label2.TabIndex = 3545
         Me.Label2.Text = "ကုန်ပစ္စည်း"
-        '
-        'chkPur_EdStaff
-        '
-        Me.chkPur_EdStaff.AutoSize = True
-        Me.chkPur_EdStaff.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.chkPur_EdStaff.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.chkPur_EdStaff.Location = New System.Drawing.Point(33, 576)
-        Me.chkPur_EdStaff.Name = "chkPur_EdStaff"
-        Me.chkPur_EdStaff.Size = New System.Drawing.Size(157, 30)
-        Me.chkPur_EdStaff.TabIndex = 3544
-        Me.chkPur_EdStaff.Text = "ဝန်ထမ်းအမည်ပြောင်း"
-        Me.chkPur_EdStaff.UseVisualStyleBackColor = True
-        Me.chkPur_EdStaff.Visible = False
         '
         'chkPur_EdCashBank
         '
@@ -844,6 +843,19 @@ Partial Class UCPermission
         Me.Label11.TabIndex = 3526
         Me.Label11.Text = "အရောင်း"
         '
+        'chkPur_EdStaff
+        '
+        Me.chkPur_EdStaff.AutoSize = True
+        Me.chkPur_EdStaff.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.chkPur_EdStaff.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.chkPur_EdStaff.Location = New System.Drawing.Point(33, 576)
+        Me.chkPur_EdStaff.Name = "chkPur_EdStaff"
+        Me.chkPur_EdStaff.Size = New System.Drawing.Size(157, 30)
+        Me.chkPur_EdStaff.TabIndex = 3544
+        Me.chkPur_EdStaff.Text = "ဝန်ထမ်းအမည်ပြောင်း"
+        Me.chkPur_EdStaff.UseVisualStyleBackColor = True
+        Me.chkPur_EdStaff.Visible = False
+        '
         'Label7
         '
         Me.Label7.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -951,18 +963,6 @@ Partial Class UCPermission
         Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox1.TabIndex = 3537
         Me.PictureBox1.TabStop = False
-        '
-        'ChkSale_pPrice
-        '
-        Me.ChkSale_pPrice.AutoSize = True
-        Me.ChkSale_pPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.ChkSale_pPrice.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.ChkSale_pPrice.Location = New System.Drawing.Point(33, 431)
-        Me.ChkSale_pPrice.Name = "ChkSale_pPrice"
-        Me.ChkSale_pPrice.Size = New System.Drawing.Size(143, 30)
-        Me.ChkSale_pPrice.TabIndex = 3583
-        Me.ChkSale_pPrice.Text = "ဝယ်ဈေး ဖေါ်ပြမည်"
-        Me.ChkSale_pPrice.UseVisualStyleBackColor = True
         '
         'UCPermission
         '

@@ -195,11 +195,12 @@ Public Class UCPermission
     End Sub
     Private Sub GrAccount(ByVal std As Boolean)
         chkAc_CB.Checked = std
-        chkAc_Lgr.Checked = std
+        'chkAc_Lgr.Checked = std
         chkAc_Credit.Checked = std
         chkAc_CA.Checked = std
         chkAc_BankIn.Checked = std
         chkAc_BankOut.Checked = std
+        chkRpt_Ac_Tri.Checked = std
     End Sub
     Private Sub GrStock(ByVal std As Boolean)
         chkStock_Stock.Checked = std
@@ -208,10 +209,11 @@ Public Class UCPermission
         chkStock_StHty.Checked = std
     End Sub
     Private Sub GrReportAcc(ByVal std As Boolean)
-        chkRpt_Ac_Tri.Checked = std
+        'chkRpt_Ac_Tri.Checked = std
         chkRpt_Ac_PL.Checked = std
         chkRpt_Ac_Balance.Checked = std
         chkRpt_Ac_CF.Checked = std
+        chkAc_Lgr.Checked = std
     End Sub
     Private Sub GrReport(ByVal std As Boolean)
         chkRpt_Pos_Sale.Checked = std

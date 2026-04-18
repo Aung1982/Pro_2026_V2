@@ -38,10 +38,11 @@ Partial Class FrmCustomFontSelect
         Me.cboFonts.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboFonts.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboFonts.FormattingEnabled = True
-        Me.cboFonts.Location = New System.Drawing.Point(85, 33)
+        Me.cboFonts.Location = New System.Drawing.Point(303, 73)
         Me.cboFonts.Name = "cboFonts"
-        Me.cboFonts.Size = New System.Drawing.Size(198, 34)
+        Me.cboFonts.Size = New System.Drawing.Size(10, 34)
         Me.cboFonts.TabIndex = 3406
+        Me.cboFonts.Visible = False
         '
         'lblFonts_2
         '

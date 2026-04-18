@@ -78,7 +78,7 @@ Public Class UCAccountOut
     End Sub
 
     Private Sub lblFix_Click(sender As Object, e As EventArgs) Handles lblFix.Click
-        If P_Acc_Lgr = 0 Then
+        If P_Rpt_Tri = 0 Then
             MsgBox("Not Allowed!")
             Exit Sub
         End If

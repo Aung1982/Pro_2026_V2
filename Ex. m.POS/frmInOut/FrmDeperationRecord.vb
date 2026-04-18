@@ -175,41 +175,41 @@ Public Class FrmDeperationRecord
         End Try
     End Sub
 
-    Private Sub Dep_Stop()
-        Try
-            Dim aid As String = DGV_AllList.CurrentRow.Cells(7).Value.ToString
-            Dim b_ As Boolean = DGV_AllList.CurrentRow.Cells(8).Value
-            If aid <> "" And b_ Then
-                Dim d2 As Integer = MessageBox.Show("Depreciation တွက်ချက်မှုရပ်တန့်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                If d2 = 6 Then
-                    Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("aid") = aid
-                    jsonObjectnew("MeText") = Me.Text
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    jsonObjectnew("RegKey") = RegKey
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/StopDepreciation", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
-                            'loadToday()
-                        End If
-                        MsgBox(responseDictnew("message").ToString)
-                    End If
-                End If
-            End If
-        Catch ex As Exception
+    'Private Sub Dep_Stop()
+    '    Try
+    '        Dim aid As String = DGV_AllList.CurrentRow.Cells(7).Value.ToString
+    '        Dim b_ As Boolean = DGV_AllList.CurrentRow.Cells(8).Value
+    '        If aid <> "" And b_ Then
+    '            Dim d2 As Integer = MessageBox.Show("Depreciation တွက်ချက်မှုရပ်တန့်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '            If d2 = 6 Then
+    '                Dim jsonObjectnew As New JObject()
+    '                jsonObjectnew("aid") = aid
+    '                jsonObjectnew("MeText") = Me.Text
+    '                jsonObjectnew("RegAcNo") = RegAcNo
+    '                jsonObjectnew("RegKey") = RegKey
+    '                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/StopDepreciation", jsonToSendnew)
+    '                If responseDictnew.ContainsKey("message") Then
+    '                    If responseDictnew("std") = 0 Then
+    '                        'loadToday()
+    '                    End If
+    '                    MsgBox(responseDictnew("message").ToString)
+    '                End If
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
 
-    Private Sub DGV_AllList_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellContentClick
-        Try
-            If isFixed Then
-                Dep_Stop()
-            End If
-        Catch ex As Exception
+    'Private Sub DGV_AllList_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellContentClick
+    '    Try
+    '        If isFixed Then
+    '            Dep_Stop()
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
+    '    End Try
 
-    End Sub
+    'End Sub
 End Class

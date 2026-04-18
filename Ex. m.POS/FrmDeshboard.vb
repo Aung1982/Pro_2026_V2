@@ -305,23 +305,7 @@ Public Class FrmDeshboard
         AddHandler chkDownTimer_2.Tick, AddressOf Timer1_Tick
         chkDownTimer_2.Start()
 
-        'If Intr_Condi = True Then
-        '    If FrmLiveChatClient.u_chat_to = "" Then
-        '        FrmLiveChatClient.LoadRegXml()
-        '        FrmLiveChatClient.load_user()
-        '    End If
-        '    Dim isChat As Integer = is_chat_client(RegPhNo) 'Chat ဘူးတဲ့ record ရှိမှ timer run မယ်
-        '    If isChat > 0 Then
-        '        Timer2.Start()
-        '        Dim m_ct As Integer = load_msg_count(FrmLiveChatClient.u_chat_to, RegPhNo)
-        '        If m_ct > 0 Then
-        '            lblChatPlus.Text = m_ct
-        '        Else
-        '            lblChatPlus.Text = ""
-        '        End If
-        '    End If
-        'End If
-        Await InitSignalR()
+        'Await InitSignalR()
 
         If Std_Currency = "" Then
             lblExRate.Visible = False
@@ -338,7 +322,7 @@ Public Class FrmDeshboard
     Private Sub ApplyPreviewFont()
         VouFont = Ft14b
         Try
-
+            x_VrLabelFonts = "Pyidaungsu"
             If x_VrLabelFonts = "" Or x_VrLabelFontsStyle = "" Or x_VrLabelFontsSize = "" Then
                 Exit Sub
             End If

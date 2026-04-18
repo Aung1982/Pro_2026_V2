@@ -672,8 +672,10 @@ Public Class UC_SVr
                 MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Return False
             End If
-            Dim r1 As Double = dt_Refund.Compute("SUM(Total)", "")
-            lblAmount.Text = Tp(r1)
+            If dt_Refund.Rows.Count > 0 Then
+                Dim r1 As Double = dt_Refund.Compute("SUM(Total)", "")
+                lblAmount.Text = Tp(r1)
+            End If
             SelectedVouNo = v1
             UpdateDgv()
             Return True

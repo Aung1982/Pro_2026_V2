@@ -65,24 +65,6 @@ Public Class FrmCustomFontSelect
 
         Dim drawFont As Font = New Font(key, 9.0F, FontStyle.Regular)
         e.Graphics.DrawString(key, drawFont, Brushes.Black, e.Bounds)
-
-        'Dim drawFont As Font = Me.Font   ' fallback
-        ' 🔑 LOCAL font load (NO SHARE)
-        'If FontPathMap.ContainsKey(key) Then
-        '    Try
-        '        Using localPfc As New Drawing.Text.PrivateFontCollection
-        '            localPfc.AddFontFile(FontPathMap(key))
-        '            ' Create NEW font just for this draw
-        '            drawFont = New Font(localPfc.Families(0), 9.0F, FontStyle.Regular)
-        '            e.Graphics.DrawString(key, drawFont, Brushes.Black, e.Bounds)
-        '        End Using
-        '    Catch ex As Exception
-        '        ' fallback
-        '        e.Graphics.DrawString(key, Me.Font, Brushes.Black, e.Bounds)
-        '    End Try
-        'Else
-        '    e.Graphics.DrawString(key, Me.Font, Brushes.Black, e.Bounds)
-        'End If
         e.DrawFocusRectangle()
     End Sub
     Private Sub LoadInstalledFonts()
@@ -115,8 +97,9 @@ Public Class FrmCustomFontSelect
         'Next
         'cboFonts.Text = x_VrLabelFonts
 
-        LoadInstalledFonts()
+        'LoadInstalledFonts()
         LoadFontSizes()
+        x_VrLabelFonts = "Pyidaungsu"
         If x_VrLabelFonts = "" Or x_VrLabelFontsStyle = "" Or x_VrLabelFontsSize = "" Then
             Exit Sub
         Else
@@ -193,7 +176,7 @@ Public Class FrmCustomFontSelect
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        x_VrLabelFonts = cboFonts.Text
+        x_VrLabelFonts = "Pyidaungsu" ' cboFonts.Text
         x_VrLabelFontsStyle = cboFontStyle.Text
         x_VrLabelFontsSize = CSng(cboFontSize.Text)
         ConfigUpdate()

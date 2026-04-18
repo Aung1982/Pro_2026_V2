@@ -19,4 +19,19 @@
         MsgBox("Update Complete")
         Me.Close()
     End Sub
+
+    Private Sub FrmSalePrinterSetting_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+    End Sub
+    Private Sub Load_Xml()
+
+        cboPrinterName.Text = x_PrinterName
+        CboPVrSize.Text = x_CrPrintVrSize
+        ChkPrintPrv.Checked = x_CrPrintPreview
+
+        txtCopy.Text = x_VrPrtCopy
+        CboPVrStyle.Text = x_CrPrintStyle
+
+    End Sub
+
 End Class
