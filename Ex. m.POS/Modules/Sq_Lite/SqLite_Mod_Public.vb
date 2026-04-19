@@ -592,6 +592,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         Else
             q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrLabelFontsSize','" & x_VrLabelFontsSize & "');"
         End If
+
+        Dim z_ As String = GetID_to_String_off("Select Valx From TblConfig Where Title = 'x_VrOneUnit' LIMIT 1")
+        If z_ <> "" Then
+            q_ = q_ & "Update TblConfig Set Valx = '" & x_VrOneUnit & "' Where Title ='x_VrOneUnit';"
+        Else
+            q_ = q_ & "Insert Into TblConfig (Title,Valx) values ('x_VrOneUnit','" & x_VrOneUnit & "');"
+        End If
+
         Return CreateTBL_Off(q_)
 
     End Function
@@ -687,13 +695,13 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                     'If .Item("Title") = "x_VrLabelFonts" Then x_VrLabelFonts = .Item("Valx")
                     If .Item("Title") = "x_VrLabelFontsStyle" Then x_VrLabelFontsStyle = .Item("Valx")
                     If .Item("Title") = "x_VrLabelFontsSize" Then x_VrLabelFontsSize = .Item("Valx")
+                    If .Item("Title") = "x_VrOneUnit" Then x_VrOneUnit = .Item("Valx")
                     x_VrLabelFonts = "Pyidaungsu"
                     If .Item("Title") = "ApiLink" Then
                         If DbName = "ExcellentOfflinePOS_PRO" Then
                             ApiUrl = .Item("Valx")
                         End If
                     End If
-                    'x_VrIn3inRemark,x_A5LineHide,x_A5SignHide,x_3inSlipinNo,
                 End With
             Next
         End If

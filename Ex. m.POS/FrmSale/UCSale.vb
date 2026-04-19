@@ -2234,10 +2234,6 @@ Public Class UCSale
                     Prt_Vr_DGV_2.Rows(num).Cells(5).Value = Tp(DRate * dt_Src.Rows(j).Item("DpyPrice"))
                     Prt_Vr_DGV_2.Rows(num).Cells(6).Value = dt_Src.Rows(j).Item("duPriceName")
                     Prt_Vr_DGV_2.Rows(num).Cells(7).Value = foc
-                    'DT_.Rows.Add(New Object() {num + 1, dt_Src.Rows(j).Item("StockName").ToString & imei_ & foc,
-                    '      dt_Src.Rows(j).Item("dQty"), Tp(dt_Src.Rows(j).Item("DpyPrice")), Tp(dt_Src.Rows(j).Item("DpyPrice") * dt_Src.Rows(j).Item("sQty")), Tp(DRate * dt_Src.Rows(j).Item("DpyPrice")), dt_Src.Rows(j).Item("duPriceName"),
-                    '  foc})
-
                     num += 1
                 End If
 
@@ -2702,6 +2698,9 @@ Public Class UCSale
             End If
         End If
 
+        Prt_Vr_DGV_2.Rows.Clear()
+        Dim p As Integer = 0
+        Dim qty As Double = 0
         Dim M_ As String = ""
         Dim Noti_ As String = ""
         Dim orderListnew As New List(Of Dictionary(Of String, String))()
@@ -2720,6 +2719,21 @@ Public Class UCSale
             map("BrdnName") = row("BrdnName").ToString()
             map("dQty") = row("dQty").ToString()
             orderListnew.Add(map)
+
+            'Print
+            Prt_Vr_DGV_2.Rows.Add()
+            'Dim rmk As String = ""
+            'If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+            Prt_Vr_DGV_2.Rows(p).Cells(0).Value = p + 1
+            Prt_Vr_DGV_2.Rows(p).Cells(1).Value = row("BCode").ToString()
+            Prt_Vr_DGV_2.Rows(p).Cells(2).Value = row("StockName").ToString()
+            Prt_Vr_DGV_2.Rows(p).Cells(3).Value = row("dQty").ToString()
+            Prt_Vr_DGV_2.Rows(p).Cells(4).Value = ""
+            Prt_Vr_DGV_2.Rows(p).Cells(5).Value = "" 'Tpc(Dis)
+            Prt_Vr_DGV_2.Rows(p).Cells(6).Value = ""
+            Prt_Vr_DGV_2.Rows(p).Cells(7).Value = ""
+            p += 1
+            'End Prin
         Next
 
         Dim CaNo As String = ""
@@ -2736,37 +2750,89 @@ Public Class UCSale
         End If
 
         Dim VNo As String = "Trn." & LoginDate & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo
-        Dim jsonObjectnew As New JObject()
-        jsonObjectnew("rkey") = RegKey
-        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
-        jsonObjectnew("Rmk") = Rmk
-        jsonObjectnew("FrmStore") = FrmStore
-        jsonObjectnew("ToStore") = ToStore
-        jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
-        jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
-        jsonObjectnew("P_Std") = P_Std
-        jsonObjectnew("VNo") = VNo
-        jsonObjectnew("LoginUser") = RegAcNo
-        jsonObjectnew("address") = JArray.FromObject(orderListnew)
-        jsonObjectnew("RegAcNo") = RegAcNo
-        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/StoreTransfer", jsonToSendnew)
-        If responseDictnew.ContainsKey("message") Then
+        Try
 
-            If responseDictnew("std") = 0 Then
-                Dim SqLite_Sq As String = responseDictnew("sqlite").ToString
-                If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
-                If prt Then
-                    'AddToVrDGV()
-                    'Global_Print(P_lbl, P_Dta, P_Vr, x_VrPrtCopy, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0))
+
+            Dim jsonObjectnew As New JObject()
+            jsonObjectnew("rkey") = RegKey
+            jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+            jsonObjectnew("Rmk") = Rmk
+            jsonObjectnew("FrmStore") = FrmStore
+            jsonObjectnew("ToStore") = ToStore
+            jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
+            jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
+            jsonObjectnew("P_Std") = P_Std
+            jsonObjectnew("VNo") = VNo
+            jsonObjectnew("LoginUser") = RegAcNo
+            jsonObjectnew("address") = JArray.FromObject(orderListnew)
+            jsonObjectnew("RegAcNo") = RegAcNo
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Me.Cursor = Cursors.WaitCursor
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/StoreTransfer", jsonToSendnew)
+            Me.Cursor = Cursors.Arrow
+            If responseDictnew.ContainsKey("message") Then
+                If responseDictnew("std") = 0 Then
+                    Dim SqLite_Sq As String = responseDictnew("sqlite").ToString
+                    If SqLite_Sq <> "" Then CreateTBL_Off(SqLite_Sq)
+                    If prt Then
+                        'AddToVrDGV()
+                        Print_TransferVou(qty, FrmStore & " to " & ToStore, VNo, Rmk)
+                    End If
+                    SDgv.Rows.Clear()
+                    dt_Src.Rows.Clear()
+                    txtClrs_2()
+                    txtBarCode.Focus()
                 End If
-                SDgv.Rows.Clear()
-                dt_Src.Rows.Clear()
-                txtClrs_2()
-                txtBarCode.Focus()
+                MsgBox(responseDictnew("message").ToString)
             End If
-            MsgBox(responseDictnew("message").ToString)
-        End If
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
+    End Sub
+    Private Sub Print_TransferVou(ByVal amt As Double, ByVal RrmTo As String, ByVal vno As String, ByVal Remark As String)
+        Dim Lbl_P() As String
+        ReDim Lbl_P(9)
+        Lbl_P(0) = ""
+        Lbl_P(1) = ""
+        Lbl_P(2) = ""
+        Lbl_P(3) = ""
+        Lbl_P(4) = "စုစုပေါင်း Qty"
+        Lbl_P(5) = ""
+        Lbl_P(6) = ""
+        Lbl_P(7) = ""
+        Lbl_P(8) = ""
+        Lbl_P(9) = ""
+        '        P_lbl_5 = Ar_lbl(4)
+        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+        VouFooterList.Add(Tuple.Create("စုစုပေါင်း", Tpc(amt), False))
+
+        Dim Lbl_Dta() As String
+        ReDim Lbl_Dta(9)
+        Lbl_Dta(0) = ""
+        Lbl_Dta(1) = ""
+        Lbl_Dta(2) = ""
+        Lbl_Dta(3) = ""
+        Lbl_Dta(4) = Tp(amt)
+        Lbl_Dta(5) = ""
+        Lbl_Dta(6) = ""
+        Lbl_Dta(7) = ""
+        Lbl_Dta(8) = ""
+        Lbl_Dta(9) = ""
+
+        Dim V_lbl() As String
+        ReDim V_lbl(11)
+        V_lbl(0) = Selected_SalePerson 'lblName.Text
+        V_lbl(1) = RrmTo   ' "Sale Refund Voucher"
+        V_lbl(2) = ""
+        V_lbl(3) = vno
+        V_lbl(4) = LoginDate & ": " & TimeOfDay()
+        V_lbl(5) = RegAcNo
+        V_lbl(6) = Remark
+        V_lbl(7) = "0"
+        V_lbl(8) = ""
+        V_lbl(9) = ""
+        V_lbl(10) = ""
+        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, Selected_SalePerson, 0, "Simple", 0)
 
     End Sub
     Public Async Sub CallSaveDraft(ByVal val As String, ByVal OdType As String, ByVal CAID As String)
@@ -2817,7 +2883,6 @@ Public Class UCSale
             MsgBox("Draft Call Complete")
         End If
     End Sub
-
     Public Async Sub CallCancelSale(ByVal val As String)
         Try
             dt_Src.Rows.Clear()
@@ -2999,7 +3064,6 @@ Public Class UCSale
         End Try
         Return Pre_ & LoginDate.ToString("yyyy-MM-dd") & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
     End Function
-
     Public Async Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
                         ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String, ByVal _NetCrdSaleAmt As Double)
@@ -3181,7 +3245,7 @@ Public Class UCSale
                 If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
                 If Prt = True Then
                     AddToVrDGV() 'If dt.Rows(0).Item("L_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
-                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), True) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
+                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), 1, x_CrPrintStyle, x_VrInDis) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
                 End If
                 Me.Cursor = Cursors.Arrow
                 'FrmSaleComplete.ShowToast("Saved Successfully", "Save")
@@ -3224,7 +3288,6 @@ Public Class UCSale
         txtBarCode.Text = ""
         txtBarCode.Focus()
     End Sub
-
     Private Function GetPPrice_offExp(ByVal SName As String, ByVal Qty As Double, ByVal Sro As String, ByVal expDt As String) As String
         'Dim RtnLst() As String
         'ReDim RtnLst(1)
@@ -3354,26 +3417,7 @@ AA:         Dim qy As String = " AID > '0'"
             Panel3.Visible = False
         End If
     End Sub
-    'Private Sub txtBarCode_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtBarCode.TextChanged
-    '    Dim clm As String = ""
-    '    Dim sg As String = ""
-    '    If lblSearchSign.Text = "Barcode" Then
-    '        clm = "Barcode"
-    '    Else
-    '        clm = "SrtSName"
-    '        sg = "%"
-    '    End If
-    '    If txtBarCode.Text <> "" Then
-    '        Panel3.Visible = True
-    '        If SrvCloud = "f" Then
-    '            Find_List(clm & " like N'" & txtBarCode.Text & "%' and Store = N'" & LoginStore & "' order by  " & clm)
-    '        Else
-    '            Find_List("UPPER(" + clm + ") like UPPER('" & sg & txtBarCode.Text & "%') and UPPER(Store) = UPPER('" & LoginStore & "') order by " + clm)
-    '        End If
-    '    Else
-    '        Panel3.Visible = False
-    '    End If
-    'End Sub
+
     Private Sub Find_List(ByVal v1 As String)
         Try
             DataGridView2.Rows.Clear()
@@ -3503,10 +3547,6 @@ AA:         Dim qy As String = " AID > '0'"
             tx_Price.ReadOnly = True
         End If
     End Sub
-
-    'Private Sub txtStName_TextChanged(sender As Object, e As EventArgs) Handles txtStName.TextChanged
-
-    'End Sub
     Private Sub cboSlaeType_TabIndexChanged(sender As Object, e As EventArgs) 'Handles cboSlaeType.TabIndexChanged
         'If UCSaleOut.isFocSale Then
         If UCSaleOut.chk_SaleFoc.Checked Then

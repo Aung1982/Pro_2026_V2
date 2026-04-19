@@ -111,7 +111,7 @@ Public Class UC_SVr
                 V_lbl(8) = ""
                 lblName.Text = dt.Rows(0).Item("CName").ToString
                 lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
-                Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0), True)
+                Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0), 1, x_CrPrintStyle, x_VrInDis)
                 Prt_Vr_DGV_2.Rows.Clear()
                 lblName.Text = ""
                 lblVrNo.Text = ""
@@ -651,7 +651,7 @@ Public Class UC_SVr
 
     Public Async Function GetRefund() As Task(Of Boolean)
         Dim v1 As String = (DgvVr.CurrentRow.Cells(2).Value.ToString)
-
+        lblName.Text = DgvVr.CurrentRow.Cells(3).Value.ToString
         Try
             Dgv_Refund.Columns(5).Visible = False
             Dgv_Refund.Columns(6).Visible = False
@@ -889,42 +889,42 @@ Public Class UC_SVr
         'MenuStrip2.Hide()
 
         Try
-                Dim AID As Integer = ChangeNumber(DgvRefundedItem.CurrentRow.Cells(4).Value.ToString)
-                If AID > 0 Then
-                    Dim rows As DataRow() = dt_Refund.Select(" AID = '" & AID & "'") '& "' and Station = '" & LoginStore 
-                    If rows.Count > 0 Then
-                        'Dim oQty As Double = rows(0).Item("oQty")
-                        rows(0).Item("mQty") = 0
-                        rows(0).Item("isEdit") = 0
-                        UpdateDgv()
-                    End If
+            Dim AID As Integer = ChangeNumber(DgvRefundedItem.CurrentRow.Cells(4).Value.ToString)
+            If AID > 0 Then
+                Dim rows As DataRow() = dt_Refund.Select(" AID = '" & AID & "'") '& "' and Station = '" & LoginStore 
+                If rows.Count > 0 Then
+                    'Dim oQty As Double = rows(0).Item("oQty")
+                    rows(0).Item("mQty") = 0
+                    rows(0).Item("isEdit") = 0
+                    UpdateDgv()
                 End If
-            Catch ex As Exception
+            End If
+        Catch ex As Exception
 
-            End Try
-
-        '    Dim aid_ As String = DgvRefundedItem.CurrentRow.Cells(10).Value.ToString
-        '    If aid_ <> "" Then
-        '        'Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-        '        'If d2 = 6 Then
-        '        For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-        '            If aid_ = Dgv_Refund.CurrentRow.Cells(10).Value.ToString Then
-        '                Dgv_Refund.Rows(i).Cells(15).Value = "0"
-        '                Dgv_Refund.Rows(i).Cells(24).Value = ""
-        '                Dgv_Refund.Rows(i).Cells(25).Value = ""
-        '                Dgv_Refund.Rows(i).Cells(30).Value = ""
-        '                DgvRefundedItem.Rows.Remove(DgvRefundedItem.CurrentRow)
-        '                Cal_RtnAmt()
-        '            End If
-        '        Next
-        '        'End If
-        '    Else
-        '        MsgBox("Try Again!")
-        '    End If
-        'Catch ex As Exception
-        '    MsgBox(ex.Message)
-        'End Try
+        End Try
     End Sub
+    '    Dim aid_ As String = DgvRefundedItem.CurrentRow.Cells(10).Value.ToString
+    '    If aid_ <> "" Then
+    '        'Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+    '        'If d2 = 6 Then
+    '        For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
+    '            If aid_ = Dgv_Refund.CurrentRow.Cells(10).Value.ToString Then
+    '                Dgv_Refund.Rows(i).Cells(15).Value = "0"
+    '                Dgv_Refund.Rows(i).Cells(24).Value = ""
+    '                Dgv_Refund.Rows(i).Cells(25).Value = ""
+    '                Dgv_Refund.Rows(i).Cells(30).Value = ""
+    '                DgvRefundedItem.Rows.Remove(DgvRefundedItem.CurrentRow)
+    '                Cal_RtnAmt()
+    '            End If
+    '        Next
+    '        'End If
+    '    Else
+    '        MsgBox("Try Again!")
+    '    End If
+    'Catch ex As Exception
+    '    MsgBox(ex.Message)
+    'End Try
+
     'Private Sub ReDelQty()
     '    'MenuStrip2.Hide()
     '    Try
@@ -1033,6 +1033,9 @@ Public Class UC_SVr
                         isCreditSale = 0
                     End If
                 End If
+                Prt_Vr_DGV_2.Rows.Clear()
+                Dim p As Integer = 0
+                Dim PrintAmt As Double = 0 'ChangeNumber(txtAmount.Text)
                 'ဒီနေရာမှစ၍ API ရေးရန်
                 '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList
                 Dim orderListnew As New List(Of Dictionary(Of String, String))()
@@ -1058,7 +1061,23 @@ Public Class UC_SVr
                             map("sUName") = .Item("UName").ToString '  .Cells(33).Value.ToString() ' အသစ်ထည့်ထား
                             map("StockName") = .Item("StockName_o").ToString '  .Cells(1).Value.ToString() ' အသစ်ထည့်ထား
                             map("Price") = .Item("Price").ToString '  .Cells(3).Value.ToString() ' အသစ်ထည့်ထား 
+                            'Print
+                            Prt_Vr_DGV_2.Rows.Add()
+                            'Dim rmk As String = ""
+                            'If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+                            Prt_Vr_DGV_2.Rows(p).Cells(0).Value = p + 1
+                            Prt_Vr_DGV_2.Rows(p).Cells(1).Value = .Item("StockName_o").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(2).Value = .Item("mQty").ToString & " " & .Item("UName").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(3).Value = .Item("Price").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(4).Value = Tp(.Item("Price") * .Item("mQty")) ' Tpc(.Cells(8).Value)
+                            Prt_Vr_DGV_2.Rows(p).Cells(5).Value = "0" 'Tpc(Dis)
+                            Prt_Vr_DGV_2.Rows(p).Cells(6).Value = .Item("UName").ToString
+                            Prt_Vr_DGV_2.Rows(p).Cells(7).Value = ""
+                            PrintAmt += (.Item("Price") * .Item("mQty"))
+                            p += 1
+                            'End Prin
 
+                            '#########
                             'ဒီနေရာကျန်
                             orderListnew.Add(map)
                         End If
@@ -1090,9 +1109,12 @@ Public Class UC_SVr
 
                 jsonObjectnew("address") = JArray.FromObject(orderListnew)
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Me.Cursor = Cursors.WaitCursor
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Edit_Refund_Sale", jsonToSendnew)
+                Me.Cursor = Cursors.Arrow
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
+                        Print(PrintAmt)
                         Try
                             DgvVr.Rows.Remove(DgvVr.CurrentRow)
                         Catch ex As Exception
@@ -1101,6 +1123,8 @@ Public Class UC_SVr
                         dt_Refund.Rows.Clear()
                         Dgv_Refund.Rows.Clear()
                         DgvRefundedItem.Rows.Clear()
+                        btnDeleteVou.Visible = False
+                        btnSave.Visible = False
                         empty()
                     End If
                     'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
@@ -1110,9 +1134,59 @@ Public Class UC_SVr
                 MsgBox("Offline mode ဖြင့် သုံးမရပါ")
             End If
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
     End Sub
+    Private Sub Print(ByVal amt As Double)
+        If chkPrint.Checked = True Then
+            Dim Lbl_P() As String
+            ReDim Lbl_P(9)
+            Lbl_P(0) = ""
+            Lbl_P(1) = ""
+            Lbl_P(2) = ""
+            Lbl_P(3) = ""
+            Lbl_P(4) = "စုစုပေါင်း"
+            Lbl_P(5) = ""
+            Lbl_P(6) = ""
+            Lbl_P(7) = ""
+            Lbl_P(8) = ""
+            Lbl_P(9) = ""
+            '        P_lbl_5 = Ar_lbl(4)
+            VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
+            VouFooterList.Add(Tuple.Create("စုစုပေါင်း", Tpc(amt), False))
+
+            Dim Lbl_Dta() As String
+            ReDim Lbl_Dta(9)
+            Lbl_Dta(0) = ""
+            Lbl_Dta(1) = ""
+            Lbl_Dta(2) = ""
+            Lbl_Dta(3) = ""
+            Lbl_Dta(4) = Tp(amt)
+            Lbl_Dta(5) = ""
+            Lbl_Dta(6) = ""
+            Lbl_Dta(7) = ""
+            Lbl_Dta(8) = ""
+            Lbl_Dta(9) = ""
+
+            Dim V_lbl() As String
+            ReDim V_lbl(11)
+            V_lbl(0) = lblName.Text
+            V_lbl(1) = "Sale Refund Voucher"
+            V_lbl(2) = ""
+            V_lbl(3) = SelectedVouNo
+            V_lbl(4) = LoginDate & ": " & TimeOfDay()
+            V_lbl(5) = RegAcNo
+            V_lbl(6) = ""
+            V_lbl(7) = "0"
+            V_lbl(8) = ""
+            V_lbl(9) = ""
+            V_lbl(10) = ""
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, lblName.Text, 1, "Simple", 0)
+        End If
+    End Sub
+
+
     Public Async Sub GetDeliPick(ByVal v1 As String) 'As Boolean
         Try
             Dim r2 As Double = 0
@@ -1421,6 +1495,14 @@ Public Class UC_SVr
             MsgBox("No Data!")
         End If
 
+    End Sub
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        FrmSelectVrSetup.ShowDialog()
+    End Sub
+
+    Private Sub btnDeleteVou_VisibleChanged(sender As Object, e As EventArgs) Handles btnDeleteVou.VisibleChanged
+        pnlPrinter.Visible = btnDeleteVou.Visible
     End Sub
 End Class
 

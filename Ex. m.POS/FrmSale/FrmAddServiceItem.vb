@@ -197,8 +197,6 @@ Public Class FrmAddServiceItem
 
             VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
             VouFooterList.Add(Tuple.Create("", "", False))
-            VouFooterList.Add(Tuple.Create("", "", False))
-            VouFooterList.Add(Tuple.Create("", "", False))
 
             'VouFooterList.Add(Tuple.Create(Label6.Text, Tpc(tAmt), False))
             'VouFooterList.Add(Tuple.Create("ပေးငွေ", Tpc(pAmt), False))
@@ -229,16 +227,23 @@ Public Class FrmAddServiceItem
             V_lbl(8) = ""
             V_lbl(9) = ""
             V_lbl(10) = ""
-            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, False)
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, 0, x_CrPrintStyle, x_VrInDis)
         End If
     End Sub
 
+    Private Sub txtItem_TextChanged(sender As Object, e As EventArgs) Handles txtItem.TextChanged
+
+    End Sub
+
+    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+
+    End Sub
 
     Private Sub AddToVrDGV()
         'Dim Amt As Double = ChangeNumber(txtAmount.Text)
         'Dim Dis As Double = ChangeNumber(txtDiscount.Text)
         Prt_Vr_DGV_2.Rows.Clear()
-        Prt_Vr_DGV_2.Rows.Add()
+        'Prt_Vr_DGV_2.Rows.Add()
         'Dim rmk As String = ""
         'If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
 
@@ -248,8 +253,8 @@ Public Class FrmAddServiceItem
                 Prt_Vr_DGV_2.Rows(j).Cells(0).Value = j + 1
                 Prt_Vr_DGV_2.Rows(0).Cells(1).Value = .Cells(1).Value.ToString
                 Prt_Vr_DGV_2.Rows(0).Cells(2).Value = .Cells(3).Value.ToString
-                Prt_Vr_DGV_2.Rows(0).Cells(3).Value = ""
-                Prt_Vr_DGV_2.Rows(0).Cells(4).Value = .Cells(2).Value.ToString
+                Prt_Vr_DGV_2.Rows(0).Cells(3).Value = .Cells(2).Value.ToString
+                Prt_Vr_DGV_2.Rows(0).Cells(4).Value = ""
                 Prt_Vr_DGV_2.Rows(0).Cells(5).Value = ""
                 Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
 

@@ -95,12 +95,19 @@ Partial Class UC_SVr
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.btnDeleteVou = New System.Windows.Forms.Button()
+        Me.pnlPrinter = New System.Windows.Forms.Panel()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.PicrEDate = New System.Windows.Forms.PictureBox()
+        Me.chkPrint = New System.Windows.Forms.CheckBox()
         CType(Me.DgvVr, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvRefund, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvRefundedItem, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnSave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlPrinter.SuspendLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -709,11 +716,58 @@ Partial Class UC_SVr
         Me.btnDeleteVou.UseVisualStyleBackColor = False
         Me.btnDeleteVou.Visible = False
         '
+        'pnlPrinter
+        '
+        Me.pnlPrinter.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlPrinter.Controls.Add(Me.PictureBox2)
+        Me.pnlPrinter.Controls.Add(Me.PicrEDate)
+        Me.pnlPrinter.Controls.Add(Me.chkPrint)
+        Me.pnlPrinter.Location = New System.Drawing.Point(885, 565)
+        Me.pnlPrinter.Name = "pnlPrinter"
+        Me.pnlPrinter.Size = New System.Drawing.Size(104, 34)
+        Me.pnlPrinter.TabIndex = 3541
+        Me.pnlPrinter.Visible = False
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printsetting
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(70, 0)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox2.TabIndex = 3539
+        Me.PictureBox2.TabStop = False
+        '
+        'PicrEDate
+        '
+        Me.PicrEDate.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
+        Me.PicrEDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PicrEDate.Location = New System.Drawing.Point(33, 0)
+        Me.PicrEDate.Name = "PicrEDate"
+        Me.PicrEDate.Size = New System.Drawing.Size(32, 32)
+        Me.PicrEDate.TabIndex = 3538
+        Me.PicrEDate.TabStop = False
+        '
+        'chkPrint
+        '
+        Me.chkPrint.AutoSize = True
+        Me.chkPrint.BackColor = System.Drawing.Color.Transparent
+        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.chkPrint.Location = New System.Drawing.Point(6, 1)
+        Me.chkPrint.Name = "chkPrint"
+        Me.chkPrint.Size = New System.Drawing.Size(55, 30)
+        Me.chkPrint.TabIndex = 3537
+        Me.chkPrint.Text = "      "
+        Me.chkPrint.UseVisualStyleBackColor = False
+        '
         'UC_SVr
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.pnlPrinter)
         Me.Controls.Add(Me.btnDeleteVou)
         Me.Controls.Add(Me.btnSave)
         Me.Controls.Add(Me.lblRtn)
@@ -751,6 +805,10 @@ Partial Class UC_SVr
         CType(Me.btnSave, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlPrinter.ResumeLayout(False)
+        Me.pnlPrinter.PerformLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -807,4 +865,8 @@ Partial Class UC_SVr
     Friend WithEvents DataGridViewTextBoxColumn17 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn43 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewImageColumn2 As DataGridViewImageColumn
+    Friend WithEvents pnlPrinter As Panel
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents PicrEDate As PictureBox
+    Friend WithEvents chkPrint As CheckBox
 End Class

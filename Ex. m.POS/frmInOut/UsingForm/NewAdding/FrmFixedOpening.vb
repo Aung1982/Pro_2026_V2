@@ -335,6 +335,10 @@ Public Class FrmFixedOpening
         '    CalculateB()
         'End If
     End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
     'Private Sub CalculateB()
 
     '    Dim Amt As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)

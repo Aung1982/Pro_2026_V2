@@ -44,56 +44,6 @@ Public Class FrmSupplierPaidByVr
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SupplierPaidByVr_Clean", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
-                    If chkPrint.Checked = True Then
-                        AddToVrDGV()
-                        Dim Lbl_P() As String
-                        ReDim Lbl_P(9)
-                        Lbl_P(0) = lblTotal.Text
-                        Lbl_P(1) = lblPaidAmt.Text
-                        Lbl_P(2) = ""
-                        Lbl_P(3) = ""
-                        Lbl_P(4) = lblRAmt.Text
-                        Lbl_P(5) = lblCash.Text
-                        Lbl_P(6) = ""
-                        Lbl_P(7) = ""
-                        Lbl_P(8) = ""
-                        Lbl_P(9) = ""
-
-                        Dim RAmt As Double = ChangeNumber(txtRAmt.Text)
-                        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
-                        VouFooterList.Add(Tuple.Create(lblTotal.Text, Tpc(tAmt), False))
-                        VouFooterList.Add(Tuple.Create(lblPaidAmt.Text, Tpc(pAmt), False))
-                        VouFooterList.Add(Tuple.Create(lblRAmt.Text, Tpc(RAmt), False))
-                        VouFooterList.Add(Tuple.Create(lblCash.Text, Tpc(Amt), True))
-
-                        Dim Lbl_Dta() As String
-                        ReDim Lbl_Dta(9)
-                        Lbl_Dta(0) = Tpc(tAmt)
-                        Lbl_Dta(1) = Tpc(pAmt)
-                        Lbl_Dta(2) = ""
-                        Lbl_Dta(3) = ""
-                        Lbl_Dta(4) = Tpc(RAmt)
-                        Lbl_Dta(5) = Tpc(Amt)
-                        Lbl_Dta(6) = ""
-                        Lbl_Dta(7) = ""
-                        Lbl_Dta(8) = ""
-                        Lbl_Dta(9) = ""
-
-                        Dim V_lbl() As String
-                        ReDim V_lbl(11)
-                        V_lbl(0) = txtCName.Text
-                        V_lbl(1) = txtAddress.Text
-                        V_lbl(2) = txtPh.Text
-                        V_lbl(3) = txtVr.Text
-                        V_lbl(4) = LoginDate & ": " & TimeOfDay()
-                        V_lbl(5) = RegAcNo
-                        V_lbl(6) = ""
-                        V_lbl(7) = "0"
-                        V_lbl(8) = ""
-                        V_lbl(9) = ""
-                        V_lbl(10) = ""
-                        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, False)
-                    End If
                     Dim dte1 As String = FrmSupplierPaidByVouOnly.txtSDate.Text
                     Dim dte2 As String = FrmSupplierPaidByVouOnly.txtEDate.Text
                     FrmSupplierPaidByVouOnly.PaidByVoucher(dte1, dte2, caid_)
@@ -107,28 +57,7 @@ Public Class FrmSupplierPaidByVr
         End If
     End Sub
 
-    Private Sub AddToVrDGV()
-        Dim rmk As String = ""
-        If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
-
-        Dim Amt As Double = ChangeNumber(txtCash.Text)
-        Prt_Vr_DGV_2.Rows.Clear()
-        Prt_Vr_DGV_2.Rows.Add()
-        Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
-        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "အကြွေးဆပ်၊ " & rmk
-        Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
-        Prt_Vr_DGV_2.Rows(0).Cells(3).Value = "" ' Tpc(.Cells(6).Value)
-        Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt) ' Tpc(.Cells(8).Value)
-        'End If
-        Prt_Vr_DGV_2.Rows(0).Cells(5).Value = "" 'Tpc(.Cells(6).Value)
-        Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
-        '    End With
-        'Next
-    End Sub
     Private Sub FrmInEditAmt_Load(sender As Object, e As EventArgs) Handles Me.Load
-
-        'cboBankName.DataSource = CashAccount_Table
-        'cboBankName.DisplayMember = "Account"
         cboBankName.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
@@ -162,7 +91,7 @@ Public Class FrmSupplierPaidByVr
     End Sub
 
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs)
         FrmSelectVrSetup.ShowDialog()
     End Sub
 

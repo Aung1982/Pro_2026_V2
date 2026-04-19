@@ -1760,7 +1760,7 @@ Public Class UC_P2
                 If responseDictnew("std") = 0 Then
                     If Prt Then
                         AddToVrDGV()
-                        Global_Print(P_lbl, P_Dta, P_Vr, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0), True) ', "")
+                        Global_Print(P_lbl, P_Dta, P_Vr, x_CrPrintPreview, x_PrinterName, x_CrPrintVrSize, P_Vr(0), 1, x_CrPrintStyle, x_VrInDis)
                     End If
                     Me.Cursor = Cursors.Arrow
                     Dgv.Rows.Clear()

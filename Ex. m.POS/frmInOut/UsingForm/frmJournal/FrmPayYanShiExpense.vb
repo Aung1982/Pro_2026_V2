@@ -75,29 +75,33 @@ Public Class FrmPayYanShiExpense
             Dim aid As String = DgvRow.CurrentRow.Cells(4).Value.ToString
             Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
             If aid <> "" Then
-                With FrmEditInCashAccount
+                With FrmEditPreExpenses
                     .txtAmt.Text = Tp(bank)
                     .ShowDialog()
-                    Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
-                    Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("aid") = aid
-                    jsonObjectnew("eAmt") = eAmt.ToString
-                    jsonObjectnew("MeText") = Me.Text
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    jsonObjectnew("RegKey") = RegKey
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_NoCashBook", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
-                            loadNoCashBook()
-                            txtClrs()
+                    If .isEdited Then
+                        Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
+                        Dim jsonObjectnew As New JObject()
+                        jsonObjectnew("aid") = aid
+                        jsonObjectnew("eAmt") = eAmt.ToString
+                        jsonObjectnew("MeText") = Me.Text
+                        jsonObjectnew("RegAcNo") = RegAcNo
+                        jsonObjectnew("RegKey") = RegKey
+                        Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                        Me.Cursor = Cursors.WaitCursor
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_NoCashBook", jsonToSendnew)
+                        Me.Cursor = Cursors.Arrow
+                        If responseDictnew.ContainsKey("message") Then
+                            If responseDictnew("std") = 0 Then
+                                loadNoCashBook()
+                                txtClrs()
+                            End If
+                            MsgBox(responseDictnew("message").ToString)
                         End If
-                        MsgBox(responseDictnew("message").ToString)
                     End If
                 End With
             End If
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
     Private Async Sub loadNoCashBook()

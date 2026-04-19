@@ -28,31 +28,28 @@ Public Class FrmEditInCashAccount
                 Dim bank As Double = 0
                 If isbank Then bank = eAmt Else cash = eAmt
                 Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("aid") = aid.ToString
-                    jsonObjectnew("cash") = cash.ToString
-                    jsonObjectnew("bank") = bank.ToString
-                'jsonObjectnew("eAmt") = eAmt.ToString
+                jsonObjectnew("aid") = aid.ToString
+                jsonObjectnew("cash") = cash.ToString
+                jsonObjectnew("bank") = bank.ToString
                 jsonObjectnew("MeText") = Me.Text
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    jsonObjectnew("RegKey") = RegKey
-                    jsonObjectnew("InOut") = InOutType '"InAmt"
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_Balance_Table_InOut", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("InOut") = InOutType '"InAmt"
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Me.Cursor = Cursors.WaitCursor
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_Balance_Table_InOut", jsonToSendnew)
+                Me.Cursor = Cursors.Arrow
+                If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
                         txtAmt.Text = ""
                         Me.Close()
-                        'loadToday()
-                        'txtClrs()
-                        'cboCashBank.SelectedText = 0
-                        'Me.Close()
                     End If
                     MsgBox(responseDictnew("message").ToString)
                     End If
 
             End If
         Catch ex As Exception
-
+            Me.Cursor = Cursors.Arrow
         End Try
     End Sub
 End Class

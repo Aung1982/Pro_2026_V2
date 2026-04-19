@@ -615,7 +615,7 @@ Public Class UCDraft
             V_lbl(8) = ""
             'lblName.Text = dt.Rows(0).Item("CName").ToString
             'lblVrNo.Text = dt.Rows(0).Item("VrNo").ToString
-            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0), True)
+            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, V_lbl(0), 1, x_CrPrintStyle, x_VrInDis)
             Prt_Vr_DGV_2.Rows.Clear()
             lblName.Text = ""
             'lblVrNo.Text = ""

@@ -124,6 +124,8 @@ Module Global_Function
     Public x_A5LeftMergin As Integer = 0
     Public x_A4RightMergin As Integer = 0
     Public x_3inSlipinNo As Integer = 0
+    Public x_VrOneUnit As Integer = 0
+
     Public x_RptPrinter As String = ""
     Public x_VrLabelFonts As String = ""
     Public x_VrLabelFontsStyle As String = ""

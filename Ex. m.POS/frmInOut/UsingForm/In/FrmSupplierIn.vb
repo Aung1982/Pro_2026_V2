@@ -224,7 +224,7 @@ Public Class FrmSupplierIn
 
                 loadToday()
                 Me.Cursor = Cursors.Arrow
-                Me.Close()
+                'Me.Close()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If

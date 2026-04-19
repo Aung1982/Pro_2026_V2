@@ -53,6 +53,12 @@ Public Class FrmSelectVrSetup
         Else
             chkDisInVr.Checked = False
         End If
+
+        If x_VrOneUnit = 1 Then
+            chkOneUint.Checked = True
+        Else
+            chkOneUint.Checked = False
+        End If
         'If x_VrInUnitPrice = 1 Then
         '    ChkVrInUnitPrice.Checked = True
         'Else
@@ -99,9 +105,16 @@ Public Class FrmSelectVrSetup
         x_CrPrintPreview = ChkPrintPrv.Checked
         x_VrMyanmar = ChkVrMyanmar.Checked
         x_VrPrtCopy = ChangeNumber(txtCopy.Text)
+
+        If chkOneUint.Checked Then
+            x_VrOneUnit = 1
+        Else
+            x_VrOneUnit = 0
+        End If
         If x_VrPrtCopy < 1 Then
             x_VrPrtCopy = 1
         End If
+
         x_VrInChange = ChkVrInChange.Checked
         '### New
         If chkDisInVr.Checked Then
@@ -152,4 +165,6 @@ Public Class FrmSelectVrSetup
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
+
+
 End Class

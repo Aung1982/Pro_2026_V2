@@ -72,10 +72,6 @@ Partial Class FrmSupplierOutPaidConsign
         Me.Label7 = New System.Windows.Forms.Label()
         Me.lblgpName = New System.Windows.Forms.GroupBox()
         Me.txtAmtIn = New System.Windows.Forms.TextBox()
-        Me.pnlPrinter = New System.Windows.Forms.Panel()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.chkPrint = New System.Windows.Forms.CheckBox()
         CType(Me.DgvConsign, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PicrEDate, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.lblVr.SuspendLayout()
@@ -83,9 +79,6 @@ Partial Class FrmSupplierOutPaidConsign
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.lblgpName.SuspendLayout()
-        Me.pnlPrinter.SuspendLayout()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DgvConsign
@@ -511,49 +504,6 @@ Partial Class FrmSupplierOutPaidConsign
         Me.txtAmtIn.TabIndex = 3500
         Me.txtAmtIn.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
-        'pnlPrinter
-        '
-        Me.pnlPrinter.Controls.Add(Me.PictureBox2)
-        Me.pnlPrinter.Controls.Add(Me.PictureBox4)
-        Me.pnlPrinter.Controls.Add(Me.chkPrint)
-        Me.pnlPrinter.Location = New System.Drawing.Point(132, 356)
-        Me.pnlPrinter.Name = "pnlPrinter"
-        Me.pnlPrinter.Size = New System.Drawing.Size(104, 34)
-        Me.pnlPrinter.TabIndex = 3576
-        '
-        'PictureBox2
-        '
-        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printsetting
-        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox2.Location = New System.Drawing.Point(70, 0)
-        Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox2.TabIndex = 3539
-        Me.PictureBox2.TabStop = False
-        '
-        'PictureBox4
-        '
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.printer
-        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox4.Location = New System.Drawing.Point(33, 0)
-        Me.PictureBox4.Name = "PictureBox4"
-        Me.PictureBox4.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox4.TabIndex = 3538
-        Me.PictureBox4.TabStop = False
-        '
-        'chkPrint
-        '
-        Me.chkPrint.AutoSize = True
-        Me.chkPrint.BackColor = System.Drawing.Color.Transparent
-        Me.chkPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.chkPrint.Location = New System.Drawing.Point(6, 1)
-        Me.chkPrint.Name = "chkPrint"
-        Me.chkPrint.Size = New System.Drawing.Size(55, 30)
-        Me.chkPrint.TabIndex = 3537
-        Me.chkPrint.Text = "      "
-        Me.chkPrint.UseVisualStyleBackColor = False
-        '
         'FrmSupplierOutPaidConsign
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -562,7 +512,6 @@ Partial Class FrmSupplierOutPaidConsign
         Me.ClientSize = New System.Drawing.Size(844, 692)
         Me.Controls.Add(Me.cboCashBank)
         Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.pnlPrinter)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.btnSave)
         Me.Controls.Add(Me.Label4)
@@ -593,10 +542,6 @@ Partial Class FrmSupplierOutPaidConsign
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.lblgpName.ResumeLayout(False)
         Me.lblgpName.PerformLayout()
-        Me.pnlPrinter.ResumeLayout(False)
-        Me.pnlPrinter.PerformLayout()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -642,8 +587,4 @@ Partial Class FrmSupplierOutPaidConsign
     Friend WithEvents DataGridViewTextBoxColumn29 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn30 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewCheckBoxColumn
-    Friend WithEvents pnlPrinter As Panel
-    Friend WithEvents PictureBox2 As PictureBox
-    Friend WithEvents PictureBox4 As PictureBox
-    Friend WithEvents chkPrint As CheckBox
 End Class
