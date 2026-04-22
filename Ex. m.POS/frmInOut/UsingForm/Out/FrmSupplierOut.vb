@@ -40,12 +40,12 @@ Public Class FrmSupplierOut
         txtCName.Text = ""
         CPh = ""
         CAddress = ""
-        If Me.Text = "အကြွေးဆပ် (ငွေပမာဏဖြင့်)" Then
-            pnlPrinter.Visible = True
-        Else
-            pnlPrinter.Visible = False
-            chkPrint.Checked = False
-        End If
+        'If Me.Text = "အကြွေးဆပ် (ငွေပမာဏဖြင့်)" Then
+        '    pnlPrinter.Visible = True
+        'Else
+        '    pnlPrinter.Visible = False
+        '    chkPrint.Checked = False
+        'End If
 
         lblC.Text = Std_Currency
         If Std_Currency <> "" Then
@@ -76,71 +76,71 @@ Public Class FrmSupplierOut
 
     End Sub
 
-    Private Sub Dele()
-        Try
-            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-            If aid <> "" Then
-                Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-                Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-                Dim jsonObjectnew As New JObject()
-                jsonObjectnew("aid") = aid
-                jsonObjectnew("cash") = cash.ToString
-                jsonObjectnew("bank") = bank.ToString
-                jsonObjectnew("MeText") = Me.Text
-                jsonObjectnew("RegAcNo") = RegAcNo
-                jsonObjectnew("RegKey") = RegKey
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        DgvRow.Rows.Remove(DgvRow.CurrentRow)
-                        loadToday()
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
-                End If
-            End If
-        Catch ex As Exception
+    'Private Sub Dele()
+    '    Try
+    '        Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+    '        If aid <> "" Then
+    '            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+    '            Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+    '            Dim jsonObjectnew As New JObject()
+    '            jsonObjectnew("aid") = aid
+    '            jsonObjectnew("cash") = cash.ToString
+    '            jsonObjectnew("bank") = bank.ToString
+    '            jsonObjectnew("MeText") = Me.Text
+    '            jsonObjectnew("RegAcNo") = RegAcNo
+    '            jsonObjectnew("RegKey") = RegKey
+    '            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
+    '            If responseDictnew.ContainsKey("message") Then
+    '                If responseDictnew("std") = 0 Then
+    '                    DgvRow.Rows.Remove(DgvRow.CurrentRow)
+    '                    loadToday()
+    '                End If
+    '                MsgBox(responseDictnew("message").ToString)
+    '            End If
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
-    Private Sub Edit()
-        Try
-            Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
-            Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
-            Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
-            If aid <> "" Then
-                With FrmEditInCashAccount
-                    If bank > 0 Then
-                        .txtAmt.Text = Tp(bank)
-                    Else
-                        .txtAmt.Text = Tp(cash)
-                    End If
-                    .ShowDialog()
-                    Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
-                    Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("aid") = aid
-                    jsonObjectnew("cash") = cash.ToString
-                    jsonObjectnew("bank") = bank.ToString
-                    jsonObjectnew("eAmt") = eAmt.ToString
-                    jsonObjectnew("MeText") = Me.Text
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    jsonObjectnew("RegKey") = RegKey
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerOut", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
-                            loadToday()
-                            txtClrs()
-                            cboCashBank.SelectedText = 0
-                        End If
-                        MsgBox(responseDictnew("message").ToString)
-                    End If
-                End With
-            End If
-        Catch ex As Exception
+    '    End Try
+    'End Sub
+    'Private Sub Edit()
+    '    Try
+    '        Dim aid As String = DgvRow.CurrentRow.Cells(3).Value.ToString
+    '        Dim cash As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+    '        Dim bank As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+    '        If aid <> "" Then
+    '            With FrmEditInCashAccount
+    '                If bank > 0 Then
+    '                    .txtAmt.Text = Tp(bank)
+    '                Else
+    '                    .txtAmt.Text = Tp(cash)
+    '                End If
+    '                .ShowDialog()
+    '                Dim eAmt As Double = ChangeNumber(.txtAmt.Text)
+    '                Dim jsonObjectnew As New JObject()
+    '                jsonObjectnew("aid") = aid
+    '                jsonObjectnew("cash") = cash.ToString
+    '                jsonObjectnew("bank") = bank.ToString
+    '                jsonObjectnew("eAmt") = eAmt.ToString
+    '                jsonObjectnew("MeText") = Me.Text
+    '                jsonObjectnew("RegAcNo") = RegAcNo
+    '                jsonObjectnew("RegKey") = RegKey
+    '                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+    '                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Edit_CustomerOut", jsonToSendnew)
+    '                If responseDictnew.ContainsKey("message") Then
+    '                    If responseDictnew("std") = 0 Then
+    '                        loadToday()
+    '                        txtClrs()
+    '                        cboCashBank.SelectedText = 0
+    '                    End If
+    '                    MsgBox(responseDictnew("message").ToString)
+    '                End If
+    '            End With
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-    End Sub
+    '    End Try
+    'End Sub
     Private Async Sub loadToday()
         Try
             Dim LDate As String = LoginDate.ToString("yyyy-MM-dd")
@@ -243,7 +243,6 @@ Public Class FrmSupplierOut
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmSupplierOut_DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-                Print()
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -269,14 +268,14 @@ Public Class FrmSupplierOut
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "အကြွေးဆပ် (ငွေပမာဏဖြင့်)" 'mmmm
+            Case "အကြွေးဆပ် (ငွေပမာဏဖြင့်)"
                 rtn = "SOutByAmt"
-            Case "စရံငွေပြန်အမ်း" '"စရံပေး" ''
+            Case "စရံပေး (Advance Payment)"
                 rtn = "SOutSaYanPay"
-            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)" ' "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+            Case "ခေတ္တချေးငွေပေး (Other Receivable)"
                 rtn = "SOutSitePay"
-                'Case "ရရန်ရှိစာရင်းသွင်းရန်"
-                '    rtn = "SInYanYanShoNote"
+            Case "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+                rtn = "SOutPaidOtherPayable"
         End Select
         Return rtn
     End Function
@@ -304,102 +303,9 @@ Public Class FrmSupplierOut
         End Select
     End Sub
 
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        FrmSelectVrSetup.ShowDialog()
-    End Sub
-
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
 
-    Private Sub Print()
-        If chkPrint.Checked = True Then
-            AddToVrDGV()
-
-            Dim InKs As Double = 0 ' ChangeNumber(txtAmtIn.Text)
-            Dim InC As Double = 0 ' ChangeNumber(txtAmtInC.Text)
-
-            Dim pAmtKs As Double = ChangeNumber(txtAmount.Text)
-            Dim pAmtC As Double = ChangeNumber(txtAmountC.Text)
-
-            Dim Lbl_P() As String
-            ReDim Lbl_P(9)
-            Lbl_P(0) = Label6.Text
-            If InC > 0 Then
-                Lbl_P(1) = Label8.Text
-            Else
-                Lbl_P(1) = ""
-            End If
-            Lbl_P(2) = ""
-            Lbl_P(3) = ""
-            Lbl_P(4) = Label5.Text
-            If pAmtC > 0 Then
-                Lbl_P(5) = lblAmtC.Text
-            Else
-                Lbl_P(5) = ""
-            End If
-
-            Lbl_P(6) = ""
-            Lbl_P(7) = ""
-            Lbl_P(8) = ""
-            Lbl_P(9) = ""
-
-            VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
-            VouFooterList.Add(Tuple.Create(Label6.Text, Tpc(InKs), False))
-            If InC > 0 Then VouFooterList.Add(Tuple.Create(Label8.Text, Tpc(InC), False))
-            VouFooterList.Add(Tuple.Create(Label5.Text, Tpc(pAmtKs), False))
-            If pAmtC > 0 Then VouFooterList.Add(Tuple.Create(lblAmtC.Text, Tpc(pAmtC), False))
-
-            Dim Lbl_Dta() As String
-            ReDim Lbl_Dta(9)
-            Lbl_Dta(0) = Tpc(InKs)
-            If InC > 0 Then
-                Lbl_Dta(1) = Tpc(InC)
-            Else
-                Lbl_Dta(1) = ""
-            End If
-            Lbl_Dta(2) = ""
-            Lbl_Dta(3) = ""
-            Lbl_Dta(4) = Tpc(pAmtKs)
-            If pAmtC > 0 Then
-                Lbl_Dta(5) = Tpc(pAmtC)
-            Else
-                Lbl_Dta(5) = ""
-            End If
-            Lbl_Dta(6) = ""
-            Lbl_Dta(7) = ""
-            Lbl_Dta(8) = ""
-            Lbl_Dta(9) = ""
-
-            Dim V_lbl() As String
-            ReDim V_lbl(11)
-            V_lbl(0) = txtCName.Text
-            V_lbl(1) = CAddress ' txtAddress.Text
-            V_lbl(2) = CPh ' txtPh.Text
-            V_lbl(3) = "( - )" 'txtVr.Text
-            V_lbl(4) = LoginDate & ": " & TimeOfDay()
-            V_lbl(5) = RegAcNo
-            V_lbl(6) = ""
-            V_lbl(7) = "0"
-            V_lbl(8) = ""
-            V_lbl(9) = ""
-            V_lbl(10) = ""
-            Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, txtCName.Text, False)
-        End If
-    End Sub
-    Private Sub AddToVrDGV()
-        Dim Amt As Double = ChangeNumber(txtAmount.Text)
-        Prt_Vr_DGV_2.Rows.Clear()
-        Prt_Vr_DGV_2.Rows.Add()
-        Dim rmk As String = ""
-        If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
-        Prt_Vr_DGV_2.Rows(0).Cells(0).Value = "1" ' .Cells(0).Value
-        Prt_Vr_DGV_2.Rows(0).Cells(1).Value = "အကြွေးဆပ်ငွေ၊ " & rmk
-        Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value
-        Prt_Vr_DGV_2.Rows(0).Cells(3).Value = "" ' Tpc(.Cells(6).Value)
-        Prt_Vr_DGV_2.Rows(0).Cells(4).Value = Tpc(Amt) ' Tpc(.Cells(8).Value)
-        Prt_Vr_DGV_2.Rows(0).Cells(5).Value = ""
-        Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
-    End Sub
 End Class
 

@@ -360,6 +360,12 @@
     <Compile Include="frmInOut\FrmEditPaidedByVou.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmEditPreExpenses.Designer.vb">
+      <DependentUpon>FrmEditPreExpenses.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmEditPreExpenses.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmSaleDepItem.Designer.vb">
       <DependentUpon>FrmSaleDepItem.vb</DependentUpon>
     </Compile>
@@ -672,6 +678,12 @@
     <Compile Include="FrmPurchase\FrmStockRegister.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmReport\FrmBS_Cash_Bank_Details.Designer.vb">
+      <DependentUpon>FrmBS_Cash_Bank_Details.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmBS_Cash_Bank_Details.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\FrmCapitalRecord.Designer.vb">
       <DependentUpon>FrmCapitalRecord.vb</DependentUpon>
     </Compile>
@@ -790,6 +802,12 @@
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmCustPointSet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSale\FrmEmptyVoucherPrint.Designer.vb">
+      <DependentUpon>FrmEmptyVoucherPrint.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmEmptyVoucherPrint.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmSale\FrmIMEIEditPurchase.Designer.vb">
@@ -1568,6 +1586,9 @@
     <EmbeddedResource Include="frmInOut\FrmEditPaidedByVou.resx">
       <DependentUpon>FrmEditPaidedByVou.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmEditPreExpenses.resx">
+      <DependentUpon>FrmEditPreExpenses.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmSaleDepItem.resx">
       <DependentUpon>FrmSaleDepItem.vb</DependentUpon>
     </EmbeddedResource>
@@ -1724,6 +1745,9 @@
     <EmbeddedResource Include="FrmPurchase\FrmStockRegister.resx">
       <DependentUpon>FrmStockRegister.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmBS_Cash_Bank_Details.resx">
+      <DependentUpon>FrmBS_Cash_Bank_Details.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmReport\FrmCapitalRecord.resx">
       <DependentUpon>FrmCapitalRecord.vb</DependentUpon>
     </EmbeddedResource>
@@ -1783,6 +1807,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmCustPointSet.resx">
       <DependentUpon>FrmCustPointSet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmEmptyVoucherPrint.resx">
+      <DependentUpon>FrmEmptyVoucherPrint.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmIMEIEditPurchase.resx">
       <DependentUpon>FrmIMEIEditPurchase.vb</DependentUpon>

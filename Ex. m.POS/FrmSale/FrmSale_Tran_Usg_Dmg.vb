@@ -1,8 +1,6 @@
 ﻿Public Class FrmSale_Tran_Usg_Dmg
     Dim UC_Sale As UCSale = New UCSale
     Private Sub FrmSale_Tran_Usg_Dmg_Load(sender As Object, e As EventArgs) Handles Me.Load
-
-
         For i As Integer = Store_TableForTransfer.Rows.Count - 1 To 0 Step -1
             If Store_TableForTransfer.Rows(i)("Store").ToString() = LoginStore Then
                 Store_TableForTransfer.Rows.RemoveAt(i)
@@ -12,7 +10,6 @@
         cboToStore.DisplayMember = "Store"
 
         txtRemark.Text = ""
-
         'Dim str As String = LoginStore & " - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or" & vbCrLf
         'str = str & cboToStore.Text & " ရောင်းဈေး အတိုင်းထားမည် (Uncheck)။"
         'ChkTrnPrice.Text = str
@@ -39,8 +36,7 @@
             Exit Sub
         End If
         Me.Close()
-        UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, ChkTrnPrice.Checked, False)
-
+        UC_Sale.StoreTransfer(LoginStore, cboToStore.Text, txtRemark.Text, ChkTrnPrice.Checked, chkPrint.Checked)
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click

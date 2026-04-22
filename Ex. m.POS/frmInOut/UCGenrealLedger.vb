@@ -271,15 +271,19 @@ Public Class UCGenrealLedger
             e.RowIndex >= 0 Then
                 Dim chk As String = DgvRow.CurrentRow.Cells(3).Value.ToString
                 If e.ColumnIndex = 0 Then
-                    DetailClick(chk, DgvRow.CurrentRow.Cells(0).Value.ToString) ' DgvRow.CurrentRow.Cells(4).Value.ToString,
+                    Dim In_ As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
+                    Dim Out_ As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+                    Dim Amt As Double = In_
+                    If Out_ <> 0 Then Amt = Out_
+                    DetailClick(chk, DgvRow.CurrentRow.Cells(0).Value.ToString, Amt) ' DgvRow.CurrentRow.Cells(4).Value.ToString,
                 End If
-            End If
+                End If
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
     End Sub
 
-    Private Sub DetailClick(ByVal cName As String, ByVal title_ As String)
+    Private Sub DetailClick(ByVal cName As String, ByVal title_ As String, ByVal CurrentAmount As Double)
         Try
             If cName = "AccReceive" Or cName = "AccountsPayable" Then
                 MsgBox("အကြွေး Tab တွင် Ledger ကို ကြည့်ပါရန်။")
@@ -289,7 +293,7 @@ Public Class UCGenrealLedger
             jsonObject("RegKey") = RegKey
             'jsonObject("cboDate") = get_d
             jsonObject("Type") = cName
-            'jsonObject("Title") = DgvRow.CurrentRow.Cells(0).Value.ToString
+            jsonObject("CurrentAmount") = CurrentAmount
             jsonObject("year_") = CInt(ChangeNumber(cboBSYear.Text))
             jsonObject("month_") = cboBSMonth.SelectedIndex + 1
             jsonObject("Store") = cboStore.Text

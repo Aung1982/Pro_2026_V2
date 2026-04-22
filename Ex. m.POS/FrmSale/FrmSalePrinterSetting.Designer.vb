@@ -45,7 +45,7 @@ Partial Class FrmSalePrinterSetting
         Me.CboPVrStyle.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.CboPVrStyle.ForeColor = System.Drawing.Color.Black
         Me.CboPVrStyle.FormattingEnabled = True
-        Me.CboPVrStyle.Items.AddRange(New Object() {"Normal", "Simple", "OneUnit"})
+        Me.CboPVrStyle.Items.AddRange(New Object() {"Normal", "Simple"})
         Me.CboPVrStyle.Location = New System.Drawing.Point(244, 202)
         Me.CboPVrStyle.Name = "CboPVrStyle"
         Me.CboPVrStyle.Size = New System.Drawing.Size(165, 34)

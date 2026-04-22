@@ -26,8 +26,8 @@ Partial Class FrmEditInCashAccount
         Me.txtAmt = New System.Windows.Forms.TextBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
         Me.lblInfo = New System.Windows.Forms.Label()
+        Me.Button3 = New System.Windows.Forms.Button()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -40,6 +40,7 @@ Partial Class FrmEditInCashAccount
         Me.txtAmt.Name = "txtAmt"
         Me.txtAmt.Size = New System.Drawing.Size(165, 33)
         Me.txtAmt.TabIndex = 62
+        Me.txtAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Panel1
         '
@@ -65,6 +66,18 @@ Partial Class FrmEditInCashAccount
         Me.Button2.Text = "Cancel"
         Me.Button2.UseVisualStyleBackColor = False
         '
+        'lblInfo
+        '
+        Me.lblInfo.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.lblInfo.AutoSize = True
+        Me.lblInfo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblInfo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.lblInfo.Location = New System.Drawing.Point(149, 40)
+        Me.lblInfo.Name = "lblInfo"
+        Me.lblInfo.Size = New System.Drawing.Size(55, 26)
+        Me.lblInfo.TabIndex = 3560
+        Me.lblInfo.Text = "ပမာဏ"
+        '
         'Button3
         '
         Me.Button3.BackColor = System.Drawing.Color.Transparent
@@ -79,18 +92,6 @@ Partial Class FrmEditInCashAccount
         Me.Button3.TabIndex = 6
         Me.Button3.Text = "OK"
         Me.Button3.UseVisualStyleBackColor = False
-        '
-        'lblInfo
-        '
-        Me.lblInfo.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.lblInfo.AutoSize = True
-        Me.lblInfo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblInfo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblInfo.Location = New System.Drawing.Point(149, 40)
-        Me.lblInfo.Name = "lblInfo"
-        Me.lblInfo.Size = New System.Drawing.Size(55, 26)
-        Me.lblInfo.TabIndex = 3560
-        Me.lblInfo.Text = "ပမာဏ"
         '
         'FrmEditInCashAccount
         '

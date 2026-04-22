@@ -155,9 +155,6 @@ Public Class FrmSupplierOutPaidConsign
                     R("Type") = "SOutConsg"
                     ExpenseTitle_Table.Rows.InsertAt(R, 0)
                 End If
-                If chkPrint.Checked = True Then
-                    Print()
-                End If
                 LoadAbt()
                 SAID = 0
                 CName = ""
@@ -331,68 +328,7 @@ Public Class FrmSupplierOutPaidConsign
         '    End With
         'Next
     End Sub
-    Private Sub Print()
-        AddToVrDGV()
-        Dim Amt As Double = ChangeNumber(txtAmount.Text)
-        Dim AmtC As Double = 0 ' ChangeNumber(txtCashC.Text)
-        Dim rAmt As Double = ChangeNumber(txtAmtIn.Text)
 
-        Dim NowRem As Double = rAmt - Amt
-        Dim s_ As String = ""
-        If AmtC > 0 Then
-            Amt = AmtC
-            rAmt = 0 ' ChangeNumber(txtRemainC.Text)
-            NowRem = rAmt - AmtC
-            s_ = Std_Currency
-        End If
-
-        Dim Lbl_P() As String
-        ReDim Lbl_P(9)
-        Lbl_P(0) = "ယခင်ကျန်ငွေ" 'lblTotal.Text
-        Lbl_P(1) = "Type" 'lblPaidAmt.Text
-        Lbl_P(2) = ""
-        Lbl_P(3) = ""
-        Lbl_P(4) = "ပေးငွေ " & s_ 'lblRAmt.Text
-        Lbl_P(5) = "ယခုကျန်ငွေ" 'lblCash.Text
-        Lbl_P(6) = ""
-        Lbl_P(7) = ""
-        Lbl_P(8) = ""
-        Lbl_P(9) = ""
-
-        VouFooterList = New List(Of Tuple(Of String, String, Boolean))()
-        VouFooterList.Add(Tuple.Create("ယခင်ကျန်ငွေ", Tpc(rAmt), False))
-        VouFooterList.Add(Tuple.Create("Type", cboCashBank.Text, False))
-        VouFooterList.Add(Tuple.Create("ပေးငွေ " & s_, Tpc(Amt), True))
-        VouFooterList.Add(Tuple.Create("ယခုကျန်ငွေ", Tpc(NowRem), False))
-
-        Dim Lbl_Dta() As String
-        ReDim Lbl_Dta(9)
-        Lbl_Dta(0) = Tpc(rAmt)
-        Lbl_Dta(1) = cboCashBank.Text 'Tpc(pAmt)
-        Lbl_Dta(2) = ""
-        Lbl_Dta(3) = ""
-        Lbl_Dta(4) = Tpc(Amt)
-        Lbl_Dta(5) = Tpc(NowRem)
-        Lbl_Dta(6) = ""
-        Lbl_Dta(7) = ""
-        Lbl_Dta(8) = ""
-        Lbl_Dta(9) = ""
-        Dim b() As String = Find_SupData()
-        Dim V_lbl() As String
-        ReDim V_lbl(11)
-        V_lbl(0) = CName
-        V_lbl(1) = b(1)
-        V_lbl(2) = b(0)
-        V_lbl(3) = Me.Text ' "Supplier သို့ အကြွေးဆပ်"
-        V_lbl(4) = LoginDate & ": " & TimeOfDay()
-        V_lbl(5) = RegAcNo
-        V_lbl(6) = ""
-        V_lbl(7) = "0"
-        V_lbl(8) = ""
-        V_lbl(9) = ""
-        V_lbl(10) = ""
-        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, CName, False)
-    End Sub
 
     Private Function Find_SupData() As Array
         Dim g() As String
@@ -418,7 +354,7 @@ Public Class FrmSupplierOutPaidConsign
         Return g
     End Function
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs)
         FrmSelectVrSetup.ShowDialog()
     End Sub
 End Class

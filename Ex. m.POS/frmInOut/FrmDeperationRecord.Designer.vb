@@ -38,7 +38,6 @@ Partial Class FrmDeperationRecord
         Me.txtSDate = New System.Windows.Forms.DateTimePicker()
         Me.txtEDate = New System.Windows.Forms.DateTimePicker()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.chkPeroid = New System.Windows.Forms.CheckBox()
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn36 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn37 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -102,7 +101,7 @@ Partial Class FrmDeperationRecord
         Me.cboSearchType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"ပုံသေပိုင်ပစ္စည်း", "ကြိုတင်ပေးအသုံးစားရိတ်", "ကြိုတင်ရဝင်ငွေ"})
-        Me.cboSearchType.Location = New System.Drawing.Point(41, 19)
+        Me.cboSearchType.Location = New System.Drawing.Point(123, 23)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(158, 34)
         Me.cboSearchType.TabIndex = 3565
@@ -114,7 +113,7 @@ Partial Class FrmDeperationRecord
         Me.pnlDate.Controls.Add(Me.cboDate)
         Me.pnlDate.Controls.Add(Me.txtSDate)
         Me.pnlDate.Controls.Add(Me.txtEDate)
-        Me.pnlDate.Location = New System.Drawing.Point(329, 16)
+        Me.pnlDate.Location = New System.Drawing.Point(287, 18)
         Me.pnlDate.Name = "pnlDate"
         Me.pnlDate.Size = New System.Drawing.Size(218, 40)
         Me.pnlDate.TabIndex = 3568
@@ -166,21 +165,11 @@ Partial Class FrmDeperationRecord
         Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
         Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(549, 21)
+        Me.PictureBox4.Location = New System.Drawing.Point(507, 23)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox4.TabIndex = 3569
         Me.PictureBox4.TabStop = False
-        '
-        'chkPeroid
-        '
-        Me.chkPeroid.AutoSize = True
-        Me.chkPeroid.Location = New System.Drawing.Point(203, 21)
-        Me.chkPeroid.Name = "chkPeroid"
-        Me.chkPeroid.Size = New System.Drawing.Size(118, 30)
-        Me.chkPeroid.TabIndex = 3570
-        Me.chkPeroid.Text = "သက်တမ်းကျန်"
-        Me.chkPeroid.UseVisualStyleBackColor = True
         '
         'Column3
         '
@@ -255,6 +244,7 @@ Partial Class FrmDeperationRecord
         Me.Column4.Name = "Column4"
         Me.Column4.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Column4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
+        Me.Column4.Visible = False
         Me.Column4.Width = 35
         '
         'FrmDeperationRecord
@@ -263,7 +253,6 @@ Partial Class FrmDeperationRecord
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(634, 512)
-        Me.Controls.Add(Me.chkPeroid)
         Me.Controls.Add(Me.PictureBox4)
         Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.DGV_AllList)
@@ -283,7 +272,6 @@ Partial Class FrmDeperationRecord
         Me.pnlDate.ResumeLayout(False)
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
     Friend WithEvents DGV_AllList As DataGridView
@@ -294,7 +282,6 @@ Partial Class FrmDeperationRecord
     Friend WithEvents txtSDate As DateTimePicker
     Friend WithEvents txtEDate As DateTimePicker
     Friend WithEvents PictureBox4 As PictureBox
-    Friend WithEvents chkPeroid As CheckBox
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn36 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn37 As DataGridViewTextBoxColumn

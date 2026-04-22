@@ -407,54 +407,54 @@ Public Class UCCashBook
         FrmCustomerInPaidByVouOnly.ShowDialog()
     End Sub
     Private Sub CustomerAdvRcdMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerAdvRcdMenuItem.Click
-        FrmCustomerIn.Text = "စရံရ (Advance received)" ' AdvanceReceivedToolStripMenuItem.Text
+        FrmCustomerIn.Text = "စရံရ (Received Advance Payment)" ' AdvanceReceivedToolStripMenuItem.Text
         FrmCustomerIn.ShowDialog()
     End Sub
     Private Sub APCustomerMenuItem_Click(sender As Object, e As EventArgs) Handles APCustomerMenuItem.Click
-        FrmCustomerIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        FrmCustomerIn.Text = "အခြားပေးရန်ရှိ (Other Payable)"
         FrmCustomerIn.ShowDialog()
     End Sub
     Private Sub APSupplierMenuItem_Click(sender As Object, e As EventArgs) Handles APSupplierMenuItem.Click
-        FrmSupplierIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        FrmSupplierIn.Text = "အခြားပေးရန်ရှိ (Other Payable)"
         FrmSupplierIn.ShowDialog()
     End Sub
     Private Sub APOtherMenuItem_Click(sender As Object, e As EventArgs) Handles APOtherMenuItem.Click
-        frmOtherIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        frmOtherIn.Text = "အခြားပေးရန်ရှိ (Other Payable)"
         frmOtherIn.ShowDialog()
     End Sub
 
     Private Sub APStaffMenuItem_Click(sender As Object, e As EventArgs) Handles APStaffMenuItem.Click
-        FrmStaffIn.Text = "ပေးရန်ရှိစာရင်းသွင်းရန်"
+        FrmStaffIn.Text = "အခြားပေးရန်ရှိ (Other Payable)"
         FrmStaffIn.ShowDialog()
     End Sub
 
     Private Sub SaYanBackSupplierMenuItem_Click(sender As Object, e As EventArgs) Handles SaYanBackSupplierMenuItem.Click
-        FrmSupplierIn.Text = "စရံပြန်အမ်းငွေရ" ' SaYanBackMenuItem.Text
+        FrmSupplierIn.Text = "စရံပြန်အမ်းငွေရ (Received Advance Payment)" ' SaYanBackMenuItem.Text
         FrmSupplierIn.ShowDialog()
     End Sub
 
     Private Sub SaYanBackOtherMenuItem_Click(sender As Object, e As EventArgs) Handles SaYanBackOtherMenuItem.Click
-        frmOtherIn.Text = "စရံပြန်အမ်းငွေရ" 'SaYanBackMenuItem.Text
+        frmOtherIn.Text = "စရံပြန်အမ်းငွေရ (Received Advance Payment)" 'SaYanBackMenuItem.Text
         frmOtherIn.ShowDialog()
     End Sub
 
     Private Sub CustomerSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerSiteBackMenuItem.Click
-        FrmCustomerIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
+        FrmCustomerIn.Text = "ခေတ္တချေးငွေပြန်ရ (Received Other Receivable)"
         FrmCustomerIn.ShowDialog()
     End Sub
 
     Private Sub SupplierSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles SupplierSiteBackMenuItem.Click
-        FrmSupplierIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
+        FrmSupplierIn.Text = "ခေတ္တချေးငွေပြန်ရ (Received Other Receivable)"
         FrmSupplierIn.ShowDialog()
     End Sub
 
     Private Sub StaffSiteBackToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles StaffSiteBackToolStripMenuItem.Click
-        FrmStaffIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
+        FrmStaffIn.Text = "ခေတ္တချေးငွေပြန်ရ (Received Other Receivable)"
         FrmStaffIn.ShowDialog()
     End Sub
 
     Private Sub OtherSiteBackMenuItem_Click(sender As Object, e As EventArgs) Handles OtherSiteBackMenuItem.Click
-        frmOtherIn.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)"
+        frmOtherIn.Text = "ခေတ္တချေးငွေပြန်ရ (Received Other Receivable)"
         frmOtherIn.ShowDialog()
     End Sub
 
@@ -464,7 +464,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub OthIncomeToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles OthIncomeToolStripMenuItem.Click
-        FrmGeneralIncome.Text = "အထွေထွေရငွေ (Other Income)"
+        FrmGeneralIncome.Text = "အခြားဝင်ငွေ Other Income" ' "အထွေထွေရငွေ (Other Income)"
         FrmGeneralIncome.ShowDialog()
     End Sub
 
@@ -482,18 +482,15 @@ Public Class UCCashBook
         MstPlus.Hide()
     End Sub
 
-    Private Sub ToolStripMenuItem15_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem15.Click
-        FrmCustomerOut.Text = "ရရန်ရှိ (ပေး) Account Payable"
-        FrmCustomerOut.ShowDialog()
-    End Sub
+
 
     Private Sub ToolStripMenuItem16_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem16.Click
-        FrmCustomerOut.Text = "စရံငွေပြန်အမ်း"
+        FrmCustomerOut.Text = "စရံငွေပြန်အမ်း (Repaid  Advance Received)"
         FrmCustomerOut.ShowDialog()
     End Sub
 
     Private Sub ToolStripMenuItem19_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem19.Click
-        FrmCustomerOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
+        FrmCustomerOut.Text = "ခေတ္တချေးငွေပေး (Other Receivable)"
         FrmCustomerOut.ShowDialog()
     End Sub
 
@@ -509,27 +506,48 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem18_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem18.Click
-        FrmSupplierOut.Text = "စရံပေး"
+        FrmSupplierOut.Text = "စရံပေး (Advance Payment)"
         FrmSupplierOut.ShowDialog()
     End Sub
 
     Private Sub ToolStripMenuItem20_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem20.Click
-        FrmSupplierOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
+        FrmSupplierOut.Text = "ခေတ္တချေးငွေပေး (Other Receivable)"
         FrmSupplierOut.ShowDialog()
     End Sub
 
     Private Sub ToolStripMenuItem22_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem22.Click
-        FrmOtherOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
+        FrmOtherOut.Text = "ခေတ္တချေးငွေပေး (Other Receivable)"
         FrmOtherOut.ShowDialog()
     End Sub
 
     Private Sub ToolStripMenuItem21_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem21.Click
-        FrmStaffOut.Text = "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)"
+        FrmStaffOut.Text = "ခေတ္တချေးငွေပေး (Other Receivable)"
         FrmStaffOut.ShowDialog()
     End Sub
 
+    Private Sub ToolStripMenuItem15_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem15.Click
+        FrmCustomerOut.Text = "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+        FrmCustomerOut.ShowDialog()
+    End Sub
+    Private Sub SupplierToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SupplierToolStripMenuItem.Click
+        'Supplier
+        FrmSupplierOut.Text = "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+        FrmSupplierOut.ShowDialog()
+    End Sub
+
+    Private Sub ဝနထမToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ဝနထမToolStripMenuItem.Click
+        'Staff
+        FrmStaffOut.Text = "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+        FrmStaffOut.ShowDialog()
+    End Sub
+    Private Sub OtherToolStripMenuItem2_Click(sender As Object, e As EventArgs) Handles OtherToolStripMenuItem2.Click
+        'Other
+        FrmOtherOut.Text = "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+        FrmOtherOut.ShowDialog()
+    End Sub
+
     Private Sub ToolStripMenuItem23_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem23.Click
-        FrmBankLoneForPaid.Text = "Bank ချေးငွေဆပ်"
+        FrmBankLoneForPaid.Text = "ဘဏ်ချေးငွေဆပ် (Repaid Loan)"
         FrmBankLoneForPaid.ShowDialog()
     End Sub
 
@@ -544,7 +562,7 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem9_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem9.Click
-        FrmExpenseOut.Text = "ပိုင်ရှင်ယူငွေ (Drawing)"
+        FrmExpenseOut.Text = "ပိုင်ရှင်ယူငွေ (Cash Drawing)"
         FrmExpenseOut.ShowDialog()
     End Sub
 
@@ -608,12 +626,12 @@ Public Class UCCashBook
 
 
     Private Sub OtherToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles OtherToolStripMenuItem1.Click
-        FrmPayYanShiPaid.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး"
+        FrmPayYanShiPaid.Text = "ပေးရန်ရှိအသုံးစရိတ်ပေး (Paid Accrued Expenses)"
         FrmPayYanShiPaid.ShowDialog()
     End Sub
 
     Private Sub OtherToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles OtherToolStripMenuItem.Click
-        FrmPayYanShiPaid.Text = "ရရန်ရှိဝင်ငွေ (ရ)"
+        FrmPayYanShiPaid.Text = "ရရန်ရှိဝင်ငွေရ (Received Accrued Income)"
         FrmPayYanShiPaid.ShowDialog()
     End Sub
 
@@ -1248,6 +1266,18 @@ Public Class UCCashBook
         Public Property IsOpening As Boolean = False
         Public Property IsClosing As Boolean = False
     End Class
+    Private Sub ToolStripMenuItem32_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem32.Click
+        FrmPayYanShiExpense.Text = "ရရန်ရှိဝင်ငွေ (မှတ်တမ်း)"
+        FrmPayYanShiExpense.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem38_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem38.Click
+        FrmPayYanShiExpense.Text = "ပေးရန်ရှိအသုံးစားရိတ် (မှတ်တမ်း)" ' "ပေးရန်ရှိအသုံးစားရိတ်"
+        FrmPayYanShiExpense.ShowDialog()
+    End Sub
+
+
+
 
 
 

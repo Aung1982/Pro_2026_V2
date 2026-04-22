@@ -157,7 +157,7 @@ Public Class UCSet_Printer
         VrLanCheck()
     End Sub
 
-    Private Sub SaveToPurchase()
+    Public Sub SaveToPurchase()
         'x_VrMyanmar = ChkVrMyanmar.Checked
         'If CboPVrSize.Text = "" Or cboPrinterName.Text = "" Then
         '    MsgBox("Fill Vr. Size and Printer Name!")
@@ -224,7 +224,7 @@ Public Class UCSet_Printer
         Prt_Vr_DGV_2.Rows(0).Cells(6).Value = ""
         Prt_Vr_DGV_2.Rows(0).Cells(7).Value = ""
 
-        For i As Integer = 1 To 10
+        For i As Integer = 1 To 2
             Prt_Vr_DGV_2.Rows.Add()
             Prt_Vr_DGV_2.Rows(i).Cells(0).Value = i + 1 ' "1"
             Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "ယိုးတယား ပန်းပွင့်ရိုက်"
@@ -235,8 +235,22 @@ Public Class UCSet_Printer
             Prt_Vr_DGV_2.Rows(i).Cells(6).Value = ""
             Prt_Vr_DGV_2.Rows(i).Cells(7).Value = ""
         Next
+        'Prt_Vr_DGV_2.Rows.Clear()
+        'For i As Integer = 0 To 15
+        '    Prt_Vr_DGV_2.Rows.Add()
+        '    Prt_Vr_DGV_2.Rows(i).Cells(0).Value = i + 1 ' "1"
+        '    Prt_Vr_DGV_2.Rows(i).Cells(1).Value = "ABCD1021457"
+        '    Prt_Vr_DGV_2.Rows(i).Cells(2).Value = "Icons  and  Stickers for your projects.  Resources made by and for designers. by and for designers."
+        '    Prt_Vr_DGV_2.Rows(i).Cells(3).Value = "12 pcs"
+        '    Prt_Vr_DGV_2.Rows(i).Cells(4).Value = Tp2(50000)
+        '    Prt_Vr_DGV_2.Rows(i).Cells(5).Value = Tp2(1000)
+        '    Prt_Vr_DGV_2.Rows(i).Cells(6).Value = ""
+        '    Prt_Vr_DGV_2.Rows(i).Cells(7).Value = ""
+        'Next
+
         'x_CrPrintStyle = CboPVrStyle.Text
-        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung", True)
+        'Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung", False, x_CrPrintStyle, x_VrInDis)
+        Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, "U Aung Aung", 2, x_CrPrintStyle, x_VrInDis)
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click

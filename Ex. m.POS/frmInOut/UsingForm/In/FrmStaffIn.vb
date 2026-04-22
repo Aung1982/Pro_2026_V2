@@ -227,9 +227,9 @@ Public Class FrmStaffIn
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "ပေးရန်ရှိစာရင်းသွင်းရန်" ' ဒါက အသစ်ပါ
+            Case "အခြားပေးရန်ရှိ (Other Payable)"
                 rtn = "StaffInPayYanShiNote"
-            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+            Case "ခေတ္တချေးငွေပြန်ရ (Received Other Receivable)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
                 rtn = "StfInSiteBack"
         End Select
         Return rtn
