@@ -236,13 +236,13 @@ Public Class FrmCustomerOut
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "ရရန်ရှိ (ပေး) Account Payable" '"ရရန်ရှိ (ပေး) Account Payable"
+            Case "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
                 rtn = "CInYaYanShiNote"
 
-            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+            Case "ခေတ္တချေးငွေပေး (Other Receivable)"
                 rtn = "COutSitePay"
 
-            Case "စရံငွေပြန်အမ်း"
+            Case "စရံငွေပြန်အမ်း (Repaid  Advance Received)"
                 rtn = "COutSaYanBack"
         End Select
         Return rtn

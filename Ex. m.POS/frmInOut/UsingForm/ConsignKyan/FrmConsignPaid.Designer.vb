@@ -286,7 +286,7 @@ Partial Class FrmConsignPaid
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Consign အတွက်ပေးငွေ (ပေး)"
+        Me.Text = "Consignment (ပေး) (Paid to Consignment)"
         Me.Panel1.ResumeLayout(False)
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)

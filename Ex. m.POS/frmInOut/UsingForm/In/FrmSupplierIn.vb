@@ -221,10 +221,8 @@ Public Class FrmSupplierIn
                 SAID = 0
                 CName = ""
                 txtClrs()
-
                 loadToday()
                 Me.Cursor = Cursors.Arrow
-                'Me.Close()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
@@ -234,11 +232,11 @@ Public Class FrmSupplierIn
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "စရံပြန်အမ်းငွေရ" '"စရံပြန်အမ်း"
+            Case "စရံပြန်အမ်းငွေရ (Received Advance Payment)" '"စရံပြန်အမ်း"
                 rtn = "SInSaYanBack"
-            Case "ပေးရန်ရှိစာရင်းသွင်းရန်" '"ရရန်ရှိစာရင်းသွင်းရန်"
+            Case "အခြားပေးရန်ရှိ (Other Payable)"
                 rtn = "SOutPayYanShiNote" '"SInYanYanShoNote"
-            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+            Case "ခေတ္တချေးငွေပြန်ရ (Received Other Receivable)" '"ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
                 rtn = "SInSiteBack"
         End Select
         Return rtn

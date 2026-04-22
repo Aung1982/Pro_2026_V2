@@ -213,7 +213,7 @@ Public Class FrmGeneralIncome
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "အထွေထွေရငွေ (Other Income)"
+            Case "အခြားဝင်ငွေ Other Income"
                 rtn = "GenIncome"
         End Select
         Return rtn

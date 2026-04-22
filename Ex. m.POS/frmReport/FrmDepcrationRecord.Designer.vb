@@ -156,6 +156,7 @@ Partial Class FrmDepcrationRecord
         Me.Column4.Name = "Column4"
         Me.Column4.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Column4.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
+        Me.Column4.Visible = False
         Me.Column4.Width = 35
         '
         'FrmDepcrationRecord

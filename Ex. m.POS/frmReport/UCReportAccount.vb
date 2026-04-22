@@ -527,33 +527,37 @@ Public Class UCReportAccount
                 With dt.Rows(i)
                     Select Case St_GpCalculationType'cboGpType.SelectedIndex
                         Case 0
-                            AssignToPL(.Item("Description"), Tp(.Item("Lp")), .Item("Type"), .Item("ft"))
-                            If .Item("Type") = "TotalSale" Then TotalSale += .Item("Lp")
-                            If .Item("Type") = "COGS" Then COGS += .Item("Lp")
-                            If .Item("Type") = "GP" Then GP += .Item("Lp")
-                            If .Item("Type") = "Expenses_T" Then Expenses_T += .Item("Lp")
-                            If .Item("Type") = "NetProfit" Then NetProfit += .Item("Lp")
+                            Dim amt As Double = ChangeNumber(.Item("Lp").ToString)
+                            AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
+                            If .Item("Type") = "TotalSale" Then TotalSale += amt
+                            If .Item("Type") = "COGS" Then COGS += amt
+                            If .Item("Type") = "GP" Then GP += amt
+                            If .Item("Type") = "Expenses_T" Then Expenses_T += amt
+                            If .Item("Type") = "NetProfit" Then NetProfit += amt
                         Case 1
-                            AssignToPL(.Item("Description"), Tp(.Item("Avg")), .Item("Type"), .Item("ft"))
-                            If .Item("Type") = "TotalSale" Then TotalSale += .Item("Avg")
-                            If .Item("Type") = "COGS" Then COGS += .Item("Avg")
-                            If .Item("Type") = "GP" Then GP += .Item("Avg")
-                            If .Item("Type") = "Expenses_T" Then Expenses_T += .Item("Avg")
-                            If .Item("Type") = "NetProfit" Then NetProfit += .Item("Avg")
+                            Dim amt As Double = ChangeNumber(.Item("Avg").ToString)
+                            AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
+                            If .Item("Type") = "TotalSale" Then TotalSale += amt
+                            If .Item("Type") = "COGS" Then COGS += amt
+                            If .Item("Type") = "GP" Then GP += amt
+                            If .Item("Type") = "Expenses_T" Then Expenses_T += amt
+                            If .Item("Type") = "NetProfit" Then NetProfit += amt
                         Case 2
-                            AssignToPL(.Item("Description"), Tp(.Item("Amt")), .Item("Type"), .Item("ft"))
-                            If .Item("Type") = "TotalSale" Then TotalSale += .Item("Amt")
-                            If .Item("Type") = "COGS" Then COGS += .Item("Amt")
-                            If .Item("Type") = "GP" Then GP += .Item("Amt")
-                            If .Item("Type") = "Expenses_T" Then Expenses_T += .Item("Amt")
-                            If .Item("Type") = "NetProfit" Then NetProfit += .Item("Amt")
+                            Dim amt As Double = ChangeNumber(.Item("Amt").ToString)
+                            AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
+                            If .Item("Type") = "TotalSale" Then TotalSale += amt
+                            If .Item("Type") = "COGS" Then COGS += amt
+                            If .Item("Type") = "GP" Then GP += amt
+                            If .Item("Type") = "Expenses_T" Then Expenses_T += amt
+                            If .Item("Type") = "NetProfit" Then NetProfit += amt
                         Case 3
-                            AssignToPL(.Item("Description"), Tp(.Item("lifo")), .Item("Type"), .Item("ft"))
-                            If .Item("Type") = "TotalSale" Then TotalSale += .Item("lifo")
-                            If .Item("Type") = "COGS" Then COGS += .Item("lifo")
-                            If .Item("Type") = "GP" Then GP += .Item("lifo")
-                            If .Item("Type") = "Expenses_T" Then Expenses_T += .Item("lifo")
-                            If .Item("Type") = "NetProfit" Then NetProfit += .Item("lifo")
+                            Dim amt As Double = ChangeNumber(.Item("lifo").ToString)
+                            AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
+                            If .Item("Type") = "TotalSale" Then TotalSale += amt
+                            If .Item("Type") = "COGS" Then COGS += amt
+                            If .Item("Type") = "GP" Then GP += amt
+                            If .Item("Type") = "Expenses_T" Then Expenses_T += amt
+                            If .Item("Type") = "NetProfit" Then NetProfit += amt
                     End Select
                 End With
             Next
@@ -1181,32 +1185,47 @@ Public Class UCReportAccount
     Private Sub DgvBS_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvBS.CellContentClick
         Try
             Dim n_ As String = DgvBS.CurrentRow.Cells(2).Value.ToString
-            If n_ = "ရင်းနှီးမတည်ငွေ Capital >" Then
+            If n_ = "ရင်းနှီးမတည်ငွေ Capital ⚠" Then
                 FrmCapitalRecord.ShowDialog()
             End If
-            If n_ = "ကြိုတင်ရဝင်ငွေ Prepaid Income >" Then
+            'N'ကြိုတင်ရဝင်ငွေ Pre-received Income ⚠'
+            If n_ = "ကြိုတင်ရဝင်ငွေ Pre-received Income ⚠" Then
                 With FrmDepcrationRecord
                     .LoadIni("ကြိုတင်ရဝင်ငွေ")
                     .ShowDialog()
                 End With
             End If
-            If n_ = "ပိုင်ရှင်ထုတ်ယူငွေ Personal Drawing >" Then
+            If n_ = "ပိုင်ရှင်ထုတ်ယူငွေ Personal Drawing ⚠" Then
                 FrmPDRecord.ShowDialog()
             End If
-            If n_ = "ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income >" Then
+            If n_ = "ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income ⚠" Then
                 FrmProfitRecord.ShowDialog()
             End If
             ''ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income >'
             Dim n2_ As String = DgvBS.CurrentRow.Cells(0).Value.ToString
-            If n2_ = "ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then '"ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then
+            If n2_ = "ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses ⚠" Then '"ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then
                 With FrmDepcrationRecord
                     .LoadIni("ကြိုတင်ပေးအသုံးစားရိတ်")
                     .ShowDialog()
                 End With
             End If
-            If n2_ = "ပုံသေပိုင် Fixed Assets >" Then
+            If n2_ = "ပုံသေပိုင် Fixed Assets ⚠" Then
                 With FrmDepcrationRecord
                     .LoadIni("ပုံသေပိုင်ပစ္စည်း")
+                    .ShowDialog()
+                End With
+            End If
+
+            If n2_ = "လက်ကျန်ငွေ Cash ⚠" Then
+                With FrmBS_Cash_Bank_Details
+                    .LoadIni("Cash")
+                    .ShowDialog()
+                End With
+            End If
+
+            If n2_ = "ဘဏ်လက်ကျန်ငွေ Bank ⚠" Then
+                With FrmBS_Cash_Bank_Details
+                    .LoadIni("Bank")
                     .ShowDialog()
                 End With
             End If

@@ -397,7 +397,7 @@ Partial Class FrmPrePaidIncome
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ကြိုတင်ရဝင်ငွေ(prepaid income)"
+        Me.Text = "ကြိုတင်ရဝင်ငွေ (Prereceived Income)"
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)

@@ -297,7 +297,7 @@ Partial Class FrmCB_CATransfer
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "လုပ်ငန်းတွင်းလွှဲငွေ"
+        Me.Text = "လုပ်ငန်းတွင်းလွှဲငွေ (Internal Transfer Paid)"
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.ResumeLayout(False)

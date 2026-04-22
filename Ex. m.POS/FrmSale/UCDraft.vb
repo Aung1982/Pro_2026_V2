@@ -130,11 +130,12 @@ Public Class UCDraft
                 Dim cAID_ As String = Dgv_Draft.CurrentRow.Cells(7).Value.ToString
                 Dim i_ As String = Dgv_Draft.CurrentRow.Cells(10).Value.ToString
                 Dim q_ As String = Dgv_Draft.CurrentRow.Cells(11).Value.ToString
+                Dim rmk_ As String = Dgv_Draft.CurrentRow.Cells(12).Value.ToString
                 If e.ColumnIndex = 9 Then
                     If imei_ = "Sale" And i_ = "" Then
                         MsgBox("လက်ခံပစ္စည်းမရှိပါ။")
                     Else
-                        getServiceItem(v_, cName_, cAID_, i_, q_)
+                        getServiceItem(v_, cName_, cAID_, i_, q_, rmk_)
                     End If
                 End If
             Catch Ex As Exception
@@ -142,7 +143,7 @@ Public Class UCDraft
             End Try
         End If
     End Sub
-    Public Sub getServiceItem(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String)
+    Public Sub getServiceItem(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String, ByVal rmk As String)
         Me.Cursor = Cursors.WaitCursor
         Try
             Dim q_ As Integer = 0
@@ -156,6 +157,7 @@ Public Class UCDraft
                     .SaleDgv.Rows.Clear()
                     Dim Qty_() As String = qty.Split("§")
                     Dim IMEI() As String = itm.Split("§")
+                    Dim remark() As String = rmk.Split("§")
                     If IMEI.Count > 0 Then
                         For j As Integer = 0 To IMEI.Count - 2
                             If IMEI(j).ToString <> "" Then
@@ -163,6 +165,7 @@ Public Class UCDraft
                                 .SaleDgv.Rows(j).Cells(0).Value = j + 1
                                 .SaleDgv.Rows(j).Cells(1).Value = IMEI(j).ToString
                                 .SaleDgv.Rows(j).Cells(2).Value = Qty_(j).ToString
+                                .SaleDgv.Rows(j).Cells(3).Value = remark(j).ToString
                             End If
                         Next
                     End If

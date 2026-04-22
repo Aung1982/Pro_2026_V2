@@ -207,9 +207,9 @@ Public Class FrmPayYanShiExpense
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "ပေးရန်ရှိအသုံးစားရိတ်"
+            Case "ပေးရန်ရှိအသုံးစားရိတ် (မှတ်တမ်း)"
                 rtn = "PaYanShiExpense"
-            Case "ရရန်ရှိဝင်ငွေ"
+            Case "ရရန်ရှိဝင်ငွေ (မှတ်တမ်း)"
                 rtn = "YaYanShiIncome"
         End Select
         Return rtn

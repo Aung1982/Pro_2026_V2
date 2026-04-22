@@ -221,8 +221,10 @@ Public Class FrmStaffOut
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)" ' "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+            Case "ခေတ္တချေးငွေပေး (Other Receivable)"
                 rtn = "StfOutSitePay"
+            Case "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+                rtn = "StfOutPaidOtherPayable"
         End Select
         Return rtn
     End Function

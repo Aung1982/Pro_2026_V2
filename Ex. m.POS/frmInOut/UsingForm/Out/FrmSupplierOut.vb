@@ -243,7 +243,6 @@ Public Class FrmSupplierOut
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmSupplierOut_DoAction", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
             If responseDictnew("std") = 0 Then
-
                 Dim Dr() As DataRow = ExpenseTitle_Table.Select("Abt = '" & abt & "'  and Type = '" & t & "'")
                 If Dr.Length = 0 Then
                     Dim R As DataRow = ExpenseTitle_Table.NewRow
@@ -269,14 +268,14 @@ Public Class FrmSupplierOut
     Private Function GetDoType() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "အကြွေးဆပ် (ငွေပမာဏဖြင့်)" 'mmmm
+            Case "အကြွေးဆပ် (ငွေပမာဏဖြင့်)"
                 rtn = "SOutByAmt"
-            Case "စရံငွေပြန်အမ်း" '"စရံပေး" ''
+            Case "စရံပေး (Advance Payment)"
                 rtn = "SOutSaYanPay"
-            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ပေး)" ' "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ပေး)"
+            Case "ခေတ္တချေးငွေပေး (Other Receivable)"
                 rtn = "SOutSitePay"
-                'Case "ရရန်ရှိစာရင်းသွင်းရန်"
-                '    rtn = "SInYanYanShoNote"
+            Case "အခြားပေးရန်ရှိပေး (Paid Other Payable)"
+                rtn = "SOutPaidOtherPayable"
         End Select
         Return rtn
     End Function

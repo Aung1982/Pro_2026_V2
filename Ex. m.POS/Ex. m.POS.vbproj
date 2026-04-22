@@ -678,6 +678,12 @@
     <Compile Include="FrmPurchase\FrmStockRegister.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmReport\FrmBS_Cash_Bank_Details.Designer.vb">
+      <DependentUpon>FrmBS_Cash_Bank_Details.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmBS_Cash_Bank_Details.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\FrmCapitalRecord.Designer.vb">
       <DependentUpon>FrmCapitalRecord.vb</DependentUpon>
     </Compile>
@@ -1738,6 +1744,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPurchase\FrmStockRegister.resx">
       <DependentUpon>FrmStockRegister.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmBS_Cash_Bank_Details.resx">
+      <DependentUpon>FrmBS_Cash_Bank_Details.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\FrmCapitalRecord.resx">
       <DependentUpon>FrmCapitalRecord.vb</DependentUpon>

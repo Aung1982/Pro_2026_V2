@@ -455,7 +455,7 @@ Partial Class FrmFixedAssets
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ပုံသေပိုင်ဝယ် (fixed assets)"
+        Me.Text = "ပုံသေပိုင်ဝယ် (Purchase Fixed Assets)"
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)

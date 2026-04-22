@@ -101,7 +101,7 @@ Public Class FrmPayYanShiPaid
                     jsonObjectnew("RegKey") = RegKey
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim act As String = "Edit_CustomerOut"
-                    If Me.Text = "ရရန်ရှိဝင်ငွေ (ရ)" Then
+                    If Me.Text = "ရရန်ရှိဝင်ငွေရ (Received Accrued Income)" Then
                         act = "Edit_CustomerIn"
                     End If
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/" & act, jsonToSendnew)
@@ -122,7 +122,6 @@ Public Class FrmPayYanShiPaid
     Private Sub loadToday()
         Try
             If GetDoType_Cust() = "YaYanShiIncome" Then
-                'If Me.Text = "ရရန်ရှိဝင်ငွေ (ရ)" Then
                 Plus()
             Else
                 Minus()
@@ -281,16 +280,7 @@ Public Class FrmPayYanShiPaid
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
-    Private Function GetDoType() As String
-        Dim rtn As String = ""
-        Select Case Me.Text
-            Case "ရရန်ရှိဝင်ငွေ (ရ)"
-                rtn = "OthInYaYanShiIncome"
-            Case "ပေးရန်ရှိအသုံးစရိတ်ပေး"
-                rtn = "OthOutPayYanShiExpense"
-        End Select
-        Return rtn
-    End Function
+
     Private Sub LoadAbt()
         Dim rows() As DataRow = ExpenseTitle_Table.Select("Type = '" & GetDoType() & "'")
         Dim New_Dt As DataTable
@@ -321,12 +311,22 @@ Public Class FrmPayYanShiPaid
         FrmOtherUserList.ShowDialog()
         txtOName.Text = OName
     End Sub
+    Private Function GetDoType() As String
+        Dim rtn As String = ""
+        Select Case Me.Text
+            Case "ရရန်ရှိဝင်ငွေရ (Received Accrued Income)"
+                rtn = "OthInYaYanShiIncome"
+            Case "ပေးရန်ရှိအသုံးစရိတ်ပေး (Paid Accrued Expenses)"
+                rtn = "OthOutPayYanShiExpense"
+        End Select
+        Return rtn
+    End Function
     Private Function GetDoType_Cust() As String
         Dim rtn As String = ""
         Select Case Me.Text
-            Case "ရရန်ရှိဝင်ငွေ (ရ)"
+            Case "ရရန်ရှိဝင်ငွေရ (Received Accrued Income)"
                 rtn = "YaYanShiIncome"
-            Case "ပေးရန်ရှိအသုံးစရိတ်ပေး"
+            Case "ပေးရန်ရှိအသုံးစရိတ်ပေး (Paid Accrued Expenses)"
                 rtn = "PaYanShiExpense"
         End Select
         Return rtn

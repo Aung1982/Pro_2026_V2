@@ -264,11 +264,11 @@ Public Class FrmCustomerIn
         Select Case Me.Text
             Case "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
                 rtn = "CInByAmt"
-            Case "စရံရ (Advance received)" '"စရံရငွေ"
+            Case "စရံရ (Received Advance Payment)" '"စရံရငွေ"
                 rtn = "CInSaYan"
-            Case "ပေးရန်ရှိစာရင်းသွင်းရန်"
+            Case "အခြားပေးရန်ရှိ (Other Payable)"
                 rtn = "CInPayYanShiNote"
-            Case "ခေတ္တချေးငွေ-ကြိုတင်ငွေ-စိုက်ငွေ (ရ)" ' "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
+            Case "ခေတ္တချေးငွေပြန်ရ (Received Other Receivable)" ' "ခေတ္တချေးငွေ/ကြိုတင်ငွေ/စိုက်ငွေ (ရ)"
                 rtn = "CInSiteBack"
         End Select
         Return rtn
