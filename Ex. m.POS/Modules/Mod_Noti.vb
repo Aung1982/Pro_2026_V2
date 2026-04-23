@@ -1,5 +1,6 @@
 ﻿Imports System.Data.SQLite
 Imports System.Text.RegularExpressions
+Imports System.Threading
 Imports System.Windows.Input
 Imports Microsoft.AspNetCore.SignalR.Client
 Imports Newtonsoft.Json.Linq
@@ -18,94 +19,150 @@ Module Mod_Noti
             }).
             Build()
 
+        connNoti.ServerTimeout = TimeSpan.FromSeconds(30)
+        connNoti.KeepAliveInterval = TimeSpan.FromSeconds(15)
         ' 💡 Connection events
         AddHandler connNoti.Closed, AddressOf OnConnClosed
         AddHandler connNoti.Reconnecting, AddressOf OnReconnecting
         AddHandler connNoti.Reconnected, AddressOf OnReconnected
 
-        ' 💡 Receive messages from server
         connNoti.On(Of String, String, String, String)("ReceiveMessage",
-            Sub(RegKey_, LoginAc, message, title)
-                ' Thread-safe UI update or global function call
-                If title = "UserLogin" And RegKey = RegKey_ Then
-                    RcvMsgAction(title, message)
-                ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
-                    RcvMsgAction(title, message)
-                    'If message <> "" Then CreateTBL_OffNonRtn(message)
-                    'MsgBox("📩 Message from " & LoginAc & "-> " & message)
-                    'Show_Alert("📩 Message from " & LoginAc, message)
-                End If
-            End Sub)
-        Await StartConn()
-    End Function
-    Public Async Sub RcvMsgAction(ByVal Title As String, ByVal msg As String)
-        Select Case Title
-            Case ""
-                If msg <> "" Then CreateTBL_OffNonRtn(msg.Replace("«", ";"))
-                'Android တွင် သတိထားရန်  String[] queries = qry.split(";");
-            '    For (String query : queries) {
-            '    db.execSQL(query);
-            '} 
-            Case "Customer"
-                Get_Customer()
-            Case "Supplier"
-                Get_SupplierCloudToOff()
-            Case "Deli"
-                Get_Deli()
-            Case "DeliMen"
-                Get_DeliMen()
-            Case "Other"
-                Get_OtherName()
-            Case "StaffName"
-                Get_StaffName()
-            Case "Store"
-                If msg <> "" Then
-                    CreateTBL_OffNonRtn(msg.Replace("«", ";"))
-                    AllStoreLoad()
-                End If
-            Case "Currency"
-                Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
-                Currency_Rate = c(0)
-                Currency_AID = c(1)
-                FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
-            Case "UserLogin"
-                Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
-                Dim jsonObject As New JObject()
-                jsonObject("RegKey") = RegKey
-                jsonObject("RegAcNo") = RegAcNo
-                Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = Await PostJsonToApi_DT("Global/ChkLoginUserStd_2", jsonToSend)
-                If api.Success Then
-                    Std = api.val_1
-                End If
-                If GetLocalMachineId() <> Std Then
-                    If Std <> "error" Then
-                        MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
-                        End
-                    End If
-                End If
-            Case "SaleUnit"
-                Get_CloudTblSaleUnit()
-                'Dim d_ As Integer = GetString_to_ID_off("Select AID From TblStock Where sUName = '" & msg & "' LIMIT 1")
-                'If d_ > 0 Then CreateTBL_Off("Delete From TblSaleUnit where AID = '" & d_ & "'")
-            Case "PurchaseUnit"
-                Get_CloudPUnit()
-            Case "Services"
-                Get_CloudTblServices2()
-            Case "ServicesNew"
-                Get_CloudTblServicesNewAll()
-                Get_CloudTblServicesSub()
-            'Case "StaffBalance"
-            '    Get_StaffBalance()
-            'Case "BankBalance"
-            '    Get_BankBalance()
-            Case "ExpenseTitle"
-                getExpenseTitle()
-                getExpenseSubTitle()
-                'Case "Staff"
+    Sub(RegKey_, LoginAc, message, title)
 
-        End Select
-    End Sub
+        If RegKey <> RegKey_ Then Return
+        If title <> "UserLogin" AndAlso LoginAc = RegAcNo Then Return
+        Task.Run(Async Function()
+                     Try
+                         Await RcvMsgAction(title, message)
+                     Catch ex As Exception
+                         LogError("ReceiveMessage", ex)
+                     End Try
+                 End Function)
+
+    End Sub)
+
+        ' 💡 Receive messages from server
+        'connNoti.On(Of String, String, String, String)("ReceiveMessage",
+        '    Sub(RegKey_, LoginAc, message, title)
+        '        If title = "UserLogin" And RegKey = RegKey_ Then
+        '            RcvMsgAction(title, message)
+        '        ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
+        '            RcvMsgAction(title, message)
+        '        End If
+        '    End Sub)
+        'Await StartConn()
+    End Function
+    Private ReadOnly _notiLock As New SemaphoreSlim(1, 1)
+    Public Async Function RcvMsgAction(ByVal Title As String, ByVal msg As String) As Task
+        Await _notiLock.WaitAsync()
+        Try
+            ' process one notification at a time
+            Select Case Title
+                Case ""
+                    If msg <> "" Then
+                        'Await Task.Run(Sub() CreateTBL_OffNonRtn(msg.Replace("«", ";"))
+                        '    End Sub)
+                        Await Task.Run(Sub()
+                                           CreateTBL_OffNonRtn(msg.Replace("«", ";"))
+                                       End Sub)
+                    End If
+
+                Case "Customer"
+                    Await Task.Run(Sub()
+                                       Get_Customer()
+                                   End Sub)
+                Case "Supplier"
+                    Await Task.Run(Sub()
+                                       Get_SupplierCloudToOff()
+                                   End Sub)
+                Case "Deli"
+                    Await Task.Run(Sub()
+                                       Get_Deli()
+                                   End Sub)
+                Case "DeliMen"
+                    Await Task.Run(Sub()
+                                       Get_DeliMen()
+                                   End Sub)
+                Case "Other"
+                    Await Task.Run(Sub()
+                                       Get_OtherName()
+                                   End Sub)
+                Case "StaffName"
+                    Await Task.Run(Sub()
+                                       Get_StaffName()
+                                   End Sub)
+                Case "Store"
+                    If msg <> "" Then
+                        CreateTBL_OffNonRtn(msg.Replace("«", ";"))
+                        AllStoreLoad()
+                    End If
+                Case "Currency"
+                    'Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
+                    'Currency_Rate = c(0)
+                    'Currency_AID = c(1)
+                    'FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+                    Dim c() As String = Await Task.Run(Function()
+                                                           Return GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
+                                                       End Function)
+
+                    If FrmDeshboard.IsHandleCreated Then
+                        FrmDeshboard.BeginInvoke(Sub()
+                                                     Currency_Rate = c(0)
+                                                     Currency_AID = c(1)
+                                                     FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
+                                                 End Sub)
+                    End If
+
+                Case "UserLogin"
+                    Await Task.Run(Sub()
+                                       Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
+                                       Dim jsonObject As New JObject()
+                                       jsonObject("RegKey") = RegKey
+                                       jsonObject("RegAcNo") = RegAcNo
+                                       Dim jsonToSend As String = jsonObject.ToString()
+                                       Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Global/ChkLoginUserStd_2", jsonToSend)
+                                       If api.Success Then
+                                           Std = api.val_1
+                                       End If
+                                       If GetLocalMachineId() <> Std Then
+                                           If Std <> "error" Then
+                                               MsgBox(RegAcNo & " သည် အခြား computer တွင်အသုံးပြုနေသည်။")
+                                               End
+                                           End If
+                                       End If
+                                   End Sub)
+                Case "SaleUnit"
+                    Await Task.Run(Sub()
+                                       Get_CloudTblSaleUnit()
+                                   End Sub)
+
+                Case "PurchaseUnit"
+                    Await Task.Run(Sub()
+                                       Get_CloudPUnit()
+                                   End Sub)
+                Case "Services"
+                    Await Task.Run(Sub()
+                                       Get_CloudTblServices2()
+                                   End Sub)
+                Case "ServicesNew"
+                    Await Task.Run(Sub()
+                                       Get_CloudTblServicesNewAll()
+                                       Get_CloudTblServicesSub()
+                                   End Sub)
+                Case "ExpenseTitle"
+                    Await Task.Run(Sub()
+                                       getExpenseTitle()
+                                       getExpenseSubTitle()
+                                   End Sub)
+
+            End Select
+        Finally
+            _notiLock.Release()
+        End Try
+    End Function
+
+
+
     Public Async Sub SendNoti(ByVal title As String, ByVal msg As String)
         Try
             If connNoti.State = HubConnectionState.Connected Then
@@ -133,23 +190,7 @@ Module Mod_Noti
             Return False
         End Try
     End Function
-    'Try
-    '    If con_off.State = ConnectionState.Closed Then con_off.Open()
-    '    Dim queries() As String = v1.Split("«"c)
-    '    For Each query As String In queries
-    '        Dim sql As String = query.Trim()
-    '        If sql <> "" Then
-    '            Using cmd As New SQLiteCommand(sql, con_off)
-    '                cmd.ExecuteNonQuery()
-    '            End Using
-    '        End If
-    '    Next
-    '    Return True
-    'Catch ex As Exception
-    '    Return False
-    'Finally
-    '    If con_off.State = ConnectionState.Open Then con_off.Close()
-    'End Try
+
     Private Async Function StartConn() As Task
         Try
             Await connNoti.StartAsync()
@@ -181,13 +222,25 @@ Module Mod_Noti
         Await JoinChat()
     End Function
 
-    Private Async Function OnConnClosed(ex As Exception) As Task
-        Console.WriteLine("❌ Connection closed, retrying in 3s...")
+    'Private Async Function OnConnClosed(ex As Exception) As Task
+    '    Console.WriteLine("❌ Connection closed, retrying in 3s...")
+    '    SetStatus("🔴 Disconnected", Color.Red)
+    '    Await Task.Delay(3000)
+    '    Await StartConn()
+    'End Function
+    Private Function OnConnClosed(ex As Exception) As Task
         SetStatus("🔴 Disconnected", Color.Red)
-        Await Task.Delay(3000)
-        Await StartConn()
+        LogError("SignalR Closed", ex)
+        Return Task.CompletedTask
     End Function
-
+    Private Sub LogError(source As String, ex As Exception)
+        Try
+            Dim path = IO.Path.Combine(Application.StartupPath, "error.log")
+            IO.File.AppendAllText(path,
+            $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{source}] {ex.Message}{Environment.NewLine}")
+        Catch
+        End Try
+    End Sub
     Private Sub SetStatus(text As String, color As Color)
         If FrmDeshboard.lblStatus.InvokeRequired Then
             FrmDeshboard.lblStatus.Invoke(Sub()

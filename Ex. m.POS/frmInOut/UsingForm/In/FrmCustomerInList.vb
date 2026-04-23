@@ -160,9 +160,9 @@ Public Class FrmCustomerInList
         LoadCustomer("")
 
         If isDeli Then
-            Button1.Visible = False
+            PictureBox1.Visible = False
         Else
-            Button1.Visible = True
+            PictureBox1.Visible = True
         End If
 
         txtSCName.Text = ""
@@ -270,7 +270,7 @@ Public Class FrmCustomerInList
     '    End Try
 
     'End Sub
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmAddCustomer.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select CName From TblCProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID

@@ -39,8 +39,9 @@ Partial Class FrmCustomerInList
         Me.txtSCName = New System.Windows.Forms.TextBox()
         Me.cboSearchType = New System.Windows.Forms.ComboBox()
         Me.lblSubTotal = New System.Windows.Forms.Label()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         CType(Me.DGV_AllList, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DGV_AllList
@@ -172,20 +173,17 @@ Partial Class FrmCustomerInList
         Me.lblSubTotal.TabIndex = 3439
         Me.lblSubTotal.Text = "ရှာရန်"
         '
-        'Button1
+        'PictureBox1
         '
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatAppearance.BorderColor = System.Drawing.Color.White
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.Black
-        Me.Button1.Location = New System.Drawing.Point(466, 27)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(25, 25)
-        Me.Button1.TabIndex = 3440
-        Me.Button1.UseVisualStyleBackColor = False
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(461, 27)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(25, 25)
+        Me.PictureBox1.TabIndex = 3551
+        Me.PictureBox1.TabStop = False
         '
         'FrmCustomerInList
         '
@@ -194,8 +192,8 @@ Partial Class FrmCustomerInList
         Me.BackColor = System.Drawing.Color.White
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(622, 511)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.lblSubTotal)
-        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.DGV_AllList)
         Me.Controls.Add(Me.txtSCName)
         Me.Controls.Add(Me.cboSearchType)
@@ -212,6 +210,7 @@ Partial Class FrmCustomerInList
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ရွေးချယ်ရန်"
         CType(Me.DGV_AllList, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -221,7 +220,6 @@ Partial Class FrmCustomerInList
     Friend WithEvents txtSCName As TextBox
     Friend WithEvents cboSearchType As ComboBox
     Friend WithEvents lblSubTotal As Label
-    Friend WithEvents Button1 As Button
     Friend WithEvents DataGridViewTextBoxColumn36 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn37 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn38 As DataGridViewTextBoxColumn
@@ -229,4 +227,5 @@ Partial Class FrmCustomerInList
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewImageColumn
     Friend WithEvents Column3 As DataGridViewImageColumn
+    Friend WithEvents PictureBox1 As PictureBox
 End Class

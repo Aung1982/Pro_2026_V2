@@ -279,7 +279,7 @@ Public Class FrmOtherUserList
 
 
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmOtherUserAdd.txtClrs()
         FrmOtherUserAdd.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select CName From TblOProfile  Order by AID DESC LIMIT 1")

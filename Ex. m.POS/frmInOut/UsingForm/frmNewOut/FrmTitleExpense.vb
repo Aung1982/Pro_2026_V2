@@ -55,7 +55,7 @@ Public Class FrmTitleExpense
     '        End Try
     '    End If
     'End Sub
-    Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
+    Private Sub FrmTitleExpense_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         If isActionService = True Then
             Try
                 Me.Cursor = Cursors.WaitCursor
@@ -206,6 +206,8 @@ Public Class FrmTitleExpense
 
         End Try
     End Sub
+
+
 End Class
 
 

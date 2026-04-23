@@ -774,5 +774,8 @@ Module Global_Function
             Return rtn
         End If
     End Function
-
+    Function GetSafeDouble(obj As Object) As Double
+        If obj Is DBNull.Value Then Return 0
+        Return CDbl(obj)
+    End Function
 End Module

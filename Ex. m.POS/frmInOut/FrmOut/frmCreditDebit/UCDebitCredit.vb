@@ -493,8 +493,8 @@ Public Class UCDebitCredit
                     'Dim r3 As Double = dt.Compute("SUM(Paid)", " VNo = 'TYa'")
                     Try
                         Dim Rw As DataRow = dt.NewRow
-                        Dim r1 As Double = dt.Compute("SUM(Credit)", " VNo <> 'Hide'")
-                        Dim r2 As Double = dt.Compute("SUM(Paid)", " VNo <> 'Hide'")
+                        Dim r1 As Double = GetSafeDouble(dt.Compute("SUM(Credit)", "VNo <> 'Hide'"))
+                        Dim r2 As Double = GetSafeDouble(dt.Compute("SUM(Paid)", "VNo <> 'Hide'"))
 
                         Rw("Title") = "စုစုပေါင်း"
                         Rw("Credit") = Math.Round(r1, 2)
@@ -513,15 +513,7 @@ Public Class UCDebitCredit
                     .DataSource = dv
                     .DefaultCellStyle.WrapMode = DataGridViewTriState.True
                     .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                    'Dim r01 As Double = dt.Compute("SUM(Credit)", " VNo = 'TPay'")
-                    'Dim r31 As Double = dt.Compute("SUM(Paid)", " VNo = 'TYa'")
-                    '                Dim r01 As Double = dt.AsEnumerable().
-                    'Where(Function(r) r("Title").ToString() = "TPay").
-                    'Sum(Function(r) If(IsDBNull(r("Paid")), 0, CDbl(r("Paid"))))
-                    '                'VNo = 'Hide'
-                    '                Dim r31 As Double = dt.AsEnumerable().
-                    'Where(Function(r) r("Title").ToString().Contains("TPay")).
-                    'Sum(Function(r) If(IsDBNull(r("Credit")), 0, CDbl(r("Credit"))))
+
                     If cboType.Text = "Bank" Then
                         If TYa > 0 Then
                             Label4.Text = "စုစုပေါင်းပေးရန်ကျန်ငွေ"
@@ -589,8 +581,8 @@ Public Class UCDebitCredit
                     .Columns(12).DataPropertyName = "Opening"
                     .Columns(13).DataPropertyName = "Profile"
                     Dim R As DataRow = dt.NewRow
-                    Dim r0 As Double = dt.Compute("SUM(Amt_Ya)", "")
-                    Dim r3 As Double = dt.Compute("SUM(Amt_Pay)", "")
+                    Dim r0 As Double = GetSafeDouble(dt.Compute("SUM(Amt_Ya)", ""))
+                    Dim r3 As Double = GetSafeDouble(dt.Compute("SUM(Amt_Pay)", ""))
                     R("Address") = "Total"
                     R("Amt_Ya") = r0
                     R("Amt_Pay") = r3

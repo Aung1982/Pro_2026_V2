@@ -266,6 +266,7 @@ Partial Class FrmExpense
         Me.Button1.TabIndex = 3556
         Me.Button1.Text = "Default title"
         Me.Button1.UseVisualStyleBackColor = True
+        Me.Button1.Visible = False
         '
         'Label1
         '

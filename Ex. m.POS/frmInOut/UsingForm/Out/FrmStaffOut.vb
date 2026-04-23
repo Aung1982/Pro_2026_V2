@@ -259,4 +259,7 @@ Public Class FrmStaffOut
         txtOName.Text = OName
     End Sub
 
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
 End Class
