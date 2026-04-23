@@ -33,7 +33,7 @@ Public Class UCSale
 
     Dim gImei As Integer = 0
     Dim gExp As Integer = 0
-    Dim StkQty As Integer = 0
+    Dim StkQty As Double = 0
     Dim isCong As Integer = 0
     Dim isNoStock As Integer = 0
     Dim isNoTax As Integer = 0

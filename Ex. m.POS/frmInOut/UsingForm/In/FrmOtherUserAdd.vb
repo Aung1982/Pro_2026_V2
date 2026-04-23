@@ -114,6 +114,8 @@ Public Class FrmOtherUserAdd
                         CreateTBL_Off("Delete from TblOProfile Where AID = '" & AID.Text & "';")
                         SendNoti("", "Delete from TblOProfile Where AID = '" & AID.Text & "'«")
                         FrmOtherUserList.DGV_AllList.Rows.Remove(FrmOtherUserList.DGV_AllList.CurrentRow)
+                        txtClrs()
+                        Me.Close()
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If

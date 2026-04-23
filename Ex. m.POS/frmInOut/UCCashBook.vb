@@ -552,7 +552,11 @@ Public Class UCCashBook
     End Sub
 
     Private Sub ToolStripMenuItem24_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem24.Click
-        FrmConsignPaid.ShowDialog()
+        If is_Consigment Then
+            FrmConsignPaid.ShowDialog()
+        Else
+            MsgBox("Consigment Sale ပိတ်ထားပါသည်။")
+        End If
         'FrmSupplierOutPaidConsign.Text = "Consignment အတွက် ပေးငွေ"
         'FrmSupplierOutPaidConsign.ShowDialog()
     End Sub
@@ -859,13 +863,10 @@ Public Class UCCashBook
         ElseIf DgvDetails.Columns(e.ColumnIndex).Name = "Column2" Then
             DelQty()
         End If
-        DataSetFrom_(cboStore.Text)
-        DgvDetails.DataSource = Nothing
+        'DataSetFrom_(cboStore.Text)
+        'DgvDetails.DataSource = Nothing
     End Sub
     Private Sub EditQty()
-        '.Columns(5).DataPropertyName = "isBank"
-        '.Columns(6).DataPropertyName = "isEdit"
-        '.Columns(7).DataPropertyName = "isDelete"
         Try
             If DgvDetails.CurrentRow.Cells(6).Value.ToString = "1" Then
                 With FrmEditInCashAccount
@@ -877,6 +878,8 @@ Public Class UCCashBook
                         .isbank = False
                     End If
                     .ShowDialog()
+                    DataSetFrom_(cboStore.Text)
+                    DgvDetails.DataSource = Nothing
                 End With
             Else
                 MsgBox("ပြင်ဆင်ခွင့်မရှိပါ။")
@@ -922,6 +925,8 @@ Public Class UCCashBook
                     .ShowDialog()
                     If .isOK Then
                         DetailClick(ClickType)
+                        DataSetFrom_(cboStore.Text)
+                        DgvDetails.DataSource = Nothing
                     End If
                 End With
 
@@ -969,6 +974,8 @@ Public Class UCCashBook
                     .ShowDialog()
                     If .isOK Then
                         DetailClick(ClickType)
+                        DataSetFrom_(cboStore.Text)
+                        DgvDetails.DataSource = Nothing
                     End If
                 End With
 
@@ -978,7 +985,6 @@ Public Class UCCashBook
         Catch ex As Exception
 
         End Try
-
     End Sub
     Private Sub DelQty()
         Try
@@ -1018,8 +1024,10 @@ Public Class UCCashBook
                     Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
                     If responseDictnew.ContainsKey("message") Then
                         If responseDictnew("std") = 0 Then
-                            DgvDetails.Rows.Remove(DgvDetails.CurrentRow)
-                        End If
+                        DgvDetails.Rows.Remove(DgvDetails.CurrentRow)
+                        DataSetFrom_(cboStore.Text)
+                        DgvDetails.DataSource = Nothing
+                    End If
                         MsgBox(responseDictnew("message").ToString)
                     End If
                 End If

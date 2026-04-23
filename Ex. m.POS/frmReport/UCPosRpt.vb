@@ -1835,7 +1835,7 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("FOC")
         cboSaleType.Items.Add("Discount များ")
         cboSaleType.Items.Add("အဝယ်ပြန်ပို့")
-        cboSaleType.Items.Add("Consign ကုန်ပစ္စည်း")
+        If is_Consigment Then cboSaleType.Items.Add("Consign ကုန်ပစ္စည်း")
         cboSaleType.Items.Add("Gift Set Record")
         cboSaleType.Items.Add("စာရင်းဖွင့်ကုန်ပစ္စည်း")
         cboSaleType.Items.Add("ဝယ်ဈေး")

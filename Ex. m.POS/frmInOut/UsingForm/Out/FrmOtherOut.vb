@@ -120,7 +120,7 @@ Public Class FrmOtherOut
             jsonObject("RegKey") = RegKey
             jsonObject("LoginDate") = LDate
             jsonObject("LoginCashAccount") = LoginCashAccount
-            jsonObject("type") = "OthOutSitePay"
+            jsonObject("type") = GetDoType()
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor

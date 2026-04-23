@@ -87,7 +87,7 @@ Public Class FrmAddCustomer
         Me.Close()
     End Sub
 
-    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         Del_Profile()
     End Sub
     Private Sub Del_Profile()
@@ -100,8 +100,6 @@ Public Class FrmAddCustomer
             Exit Sub
         End If
         Try
-            'Dim d2 As Integer = MessageBox.Show("You want to customer profile?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            'If d2 = 6 Then
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("AID") = AID.Text ' DGV_AllList.CurrentRow.Cells(3).Value.ToString
             jsonObjectnew("RegKey") = RegKey

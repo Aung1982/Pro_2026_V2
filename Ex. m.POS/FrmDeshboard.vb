@@ -305,7 +305,7 @@ Public Class FrmDeshboard
         AddHandler chkDownTimer_2.Tick, AddressOf Timer1_Tick
         chkDownTimer_2.Start()
 
-        'Await InitSignalR()
+        Await InitSignalR()
 
         If Std_Currency = "" Then
             lblExRate.Visible = False

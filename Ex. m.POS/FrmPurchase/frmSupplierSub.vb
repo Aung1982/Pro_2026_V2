@@ -117,8 +117,8 @@ Public Class frmSupplierSub
                     If responseDictnew("std") = 0 Then
                         CreateTBL_Off("Delete from TblSProfile Where AID = '" & AID.Text & "';")
                         SendNoti("", "Delete from TblSProfile Where AID = '" & AID.Text & "'«")
-                        FrmCustomerInList.DGV_AllList.Rows.Remove(FrmCustomerInList.DGV_AllList.CurrentRow)
-                    End If
+                    FrmSupplierInList.DGV_AllList.Rows.Remove(FrmSupplierInList.DGV_AllList.CurrentRow)
+                End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
             'End If
@@ -127,7 +127,7 @@ Public Class frmSupplierSub
         End Try
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        Del_Profile()
     End Sub
 End Class

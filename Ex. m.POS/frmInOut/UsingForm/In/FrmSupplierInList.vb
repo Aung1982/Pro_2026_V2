@@ -187,7 +187,7 @@ Public Class FrmSupplierInList
     End Sub
 
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         frmSupplierSub.ShowDialog()
         Dim cAID As String = GetID_to_String_off("Select SName From TblSProfile Order by AID DESC LIMIT 1")
         txtSCName.Text = cAID
