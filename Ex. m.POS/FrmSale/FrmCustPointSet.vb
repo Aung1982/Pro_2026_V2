@@ -2,8 +2,10 @@
     Public PrvPoint As Double
     Public UsedPoint As Double
     Private Sub FrmCustPointSet_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
         txtTotal.Text = Tp(UCSale.Sale_NetTotal_ + PrvPoint)
         UsedPoint = 0
+        Me.ControlBox = False
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button3.Click
         Dim rm As Double = ChangeNumber(txtRemain.Text)

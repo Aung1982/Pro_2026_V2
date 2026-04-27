@@ -132,11 +132,7 @@ Public Class FrmPurchaseEdit
 
         pnlExp.Visible = is_ExpiredUsed
         'Label4.Visible = is_ExpiredUsed
-        'txtOrgExpDate.Visible = is_ExpiredUsed
-        'Label5.Visible = is_ExpiredUsed
-        'txtExpDay.Visible = is_ExpiredUsed
-        'txtExpMonth.Visible = is_ExpiredUsed
-        'txtExpYear.Visible = is_ExpiredUsed
+        Me.ControlBox = False
     End Sub
 
     Private Function GetPPrice_EditExp_Lite(ByVal SName As String, ByVal Qty As Double, ByVal BStore As String, ByVal ExpDt As String) As String

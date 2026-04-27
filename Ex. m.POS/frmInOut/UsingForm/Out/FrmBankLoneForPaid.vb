@@ -48,9 +48,8 @@ Public Class FrmBankLoneForPaid
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+        Me.ControlBox = False
 
-        'LoadAmount()
-        Me.Cursor = Cursors.Arrow
     End Sub
     'Private Sub Dele()
     '    Try

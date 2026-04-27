@@ -167,6 +167,7 @@
         txtDiscount.Text = UCSale.Sale_Dis_
         isDisKDownAmt = 0
         isDiscountKDownAmt = 0
+        Me.ControlBox = False
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click

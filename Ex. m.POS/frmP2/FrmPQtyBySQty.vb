@@ -79,6 +79,7 @@ Public Class FrmPQtyBySQty
         Else
             txtClrs()
         End If
+        Me.ControlBox = False
     End Sub
 
     Private Sub cboSaleUnit_DropDownClosed(sender As Object, e As EventArgs)

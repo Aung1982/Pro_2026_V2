@@ -9,5 +9,6 @@
 
     Private Sub FrmNewUsing_Load(sender As Object, e As EventArgs) Handles Me.Load
         Label6.Text = RegAcNo
+        Me.ControlBox = False
     End Sub
 End Class

@@ -46,6 +46,7 @@ Public Class FrmSupplierIn
         DgvDesign2(DgvRow)
         loadToday()
         LoadAbt()
+        Me.ControlBox = False
     End Sub
     Private Sub Dele()
         Try

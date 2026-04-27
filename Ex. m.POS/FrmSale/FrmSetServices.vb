@@ -76,8 +76,7 @@ Public Class FrmSetServices
         cboStaffName.SelectedIndex = 0
         DesignDGV(DGV_SubSrv)
         cboService.SelectedIndex = 0
-        'cboSubServices.SelectedIndex = 0
-        'cboStaffName.SelectedIndex = 0
+        Me.ControlBox = False
     End Sub
     Private Sub SaleDgv_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_SubSrv.CellClick
         Try

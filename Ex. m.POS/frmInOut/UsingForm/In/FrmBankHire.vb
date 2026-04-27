@@ -23,7 +23,7 @@ Public Class FrmBankHire
         End With
     End Sub
 
-    Private Async Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
+    Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
         OAID = 0
         OName = ""
         txtOName.Text = ""
@@ -54,6 +54,7 @@ Public Class FrmBankHire
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+        Me.ControlBox = False
     End Sub
     Private Sub Dele()
         Try

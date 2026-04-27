@@ -69,4 +69,8 @@
         End If
         Me.Close()
     End Sub
+
+    Private Sub FrmPurchaseDiscount_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
 End Class

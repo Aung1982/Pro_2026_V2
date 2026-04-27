@@ -164,4 +164,8 @@ Public Class FrmAddStore
 
         End Try
     End Sub
+
+    Private Sub FrmAddStore_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
 End Class

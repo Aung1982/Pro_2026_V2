@@ -21,6 +21,7 @@ Module Global_Function
     Public SrvAddress As String
     Public DbName As String
     Public RegPhNo As String
+    Public RegProSfType As Integer
     Public RegPhNo2 As String
     Public RegAcNo As String
     Public RegMail As String

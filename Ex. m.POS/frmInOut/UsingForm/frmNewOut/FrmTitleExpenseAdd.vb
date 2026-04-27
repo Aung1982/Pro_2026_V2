@@ -62,28 +62,34 @@ Public Class FrmTitleExpenseAdd
             'Dim d2 As Integer = MessageBox.Show("You want to Delete?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
             'If d2 = 6 Then
             Dim StSDrt As String = ""
-                Dim AID_ As Integer = AID.Text 'DGV_TitleName.CurrentRow.Cells(2).Value
-                Dim Name_ As String = txtOName.Text 'DGV_TitleName.CurrentRow.Cells(1).Value.ToString
-                If AID_ > 0 Then ' check all Store in table
-                    Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("AID") = AID_.ToString
-                    jsonObjectnew("Name_") = Name_
-                    jsonObjectnew("RegKey") = RegKey
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString() ' Sqlite ထဲက data ဖျက်ရန်ကျန်
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_ExpTitle", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
-                            FrmTitleExpense.isActionService = True
-                            FrmTitleExpense.DGV_TitleName.Rows.Remove(FrmTitleExpense.DGV_TitleName.CurrentRow)
-                        End If
-                        MsgBox(responseDictnew("message").ToString)
+            Dim AID_ As Integer = AID.Text 'DGV_TitleName.CurrentRow.Cells(2).Value
+            Dim Name_ As String = txtOName.Text 'DGV_TitleName.CurrentRow.Cells(1).Value.ToString
+            If AID_ > 0 Then ' check all Store in table
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("AID") = AID_.ToString
+                jsonObjectnew("Name_") = Name_
+                jsonObjectnew("RegKey") = RegKey
+                jsonObjectnew("RegAcNo") = RegAcNo
+                Dim jsonToSendnew As String = jsonObjectnew.ToString() ' Sqlite ထဲက data ဖျက်ရန်ကျန်
+                Me.Cursor = Cursors.WaitCursor
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_ExpTitle", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
+                        FrmTitleExpense.isActionService = True
+                        FrmTitleExpense.DGV_TitleName.Rows.Remove(FrmTitleExpense.DGV_TitleName.CurrentRow)
                     End If
+                    MsgBox(responseDictnew("message").ToString)
                 End If
+            End If
             'End If
         Catch ex As Exception
 
         End Try
+        Me.Cursor = Cursors.Arrow
+    End Sub
+
+    Private Sub FrmTitleExpenseAdd_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
     End Sub
 End Class
 

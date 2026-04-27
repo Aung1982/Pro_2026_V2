@@ -83,6 +83,8 @@ Public Class FrmServicesNewAdd
         End Try
     End Sub
 
-
+    Private Sub FrmServicesNewAdd_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
 End Class
 

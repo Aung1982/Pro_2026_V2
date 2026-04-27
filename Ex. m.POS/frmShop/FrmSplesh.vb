@@ -140,6 +140,7 @@ Public Class FrmSplesh
                             RegPhNo2 = .Rows(0).Item("gData").ToString()
                             RegisterShopName = .Rows(0).Item("d2").ToString()
                             RegMail = .Rows(0).Item("d3").ToString
+                            RegProSfType = .Rows(0).Item("d5")
                         End If
                         If i = 1 Then
                             Ho_Information = .Rows(1).Item("CName").ToString()

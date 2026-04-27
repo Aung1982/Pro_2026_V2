@@ -77,6 +77,7 @@ Public Class FrmAddSalePerson
                         CreateTBL_Off("Delete from TblStaff Where Staff = '" & txtOrgName.Text & "';")
                         SendNoti("", "Delete from TblStaff Where Staff = '" & txtOrgName.Text & "'«")
                         FrmSalePerson.DgvEdit.Rows.Remove(FrmSalePerson.DgvEdit.CurrentRow)
+                        Me.Close()
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
@@ -94,5 +95,9 @@ Public Class FrmAddSalePerson
         Else
             MsgBox("Invalid data!")
         End If
+    End Sub
+
+    Private Sub FrmAddSalePerson_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
     End Sub
 End Class

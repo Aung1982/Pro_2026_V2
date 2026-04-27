@@ -52,4 +52,8 @@ Public Class FrmEditInCashAccount
             Me.Cursor = Cursors.Arrow
         End Try
     End Sub
+
+    Private Sub FrmEditInCashAccount_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
 End Class

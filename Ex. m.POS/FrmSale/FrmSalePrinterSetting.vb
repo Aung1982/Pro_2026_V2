@@ -22,6 +22,7 @@
 
     Private Sub FrmSalePrinterSetting_Load(sender As Object, e As EventArgs) Handles Me.Load
         Load_Xml()
+        Me.ControlBox = False
     End Sub
     Private Sub Load_Xml()
         cboPrinterName.Text = x_PrinterName

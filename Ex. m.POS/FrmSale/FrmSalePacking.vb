@@ -88,7 +88,7 @@
         End If
         txt1Unit.SelectAll()
         txt1Unit.Focus()
-
+        Me.ControlBox = False
     End Sub
 
     Private Sub txt1Unit_KeyDown(sender As Object, e As KeyEventArgs) Handles txt1Unit.KeyDown

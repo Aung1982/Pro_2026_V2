@@ -25,6 +25,7 @@ Public Class FrmSalePerson
     Private Sub FrmStore_Load(sender As Object, e As EventArgs) Handles Me.Load
         loadDGV()
         DesignDGV(DgvEdit)
+        Me.ControlBox = False
     End Sub
 
     Private Sub Edit_()
@@ -52,7 +53,7 @@ Public Class FrmSalePerson
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 2
+                    .ColumnCount = 3
                     .Columns(0).DataPropertyName = "Staff"
                     .Columns(1).DataPropertyName = "AID"
                     .DataSource = dt
@@ -76,7 +77,6 @@ Public Class FrmSalePerson
     End Sub
     Private Sub DataGridView1_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvEdit.CellFormatting
         If e.RowIndex < 0 Then Exit Sub
-
         If DgvEdit.Columns(e.ColumnIndex).Name = "Column1" Then
             e.Value = My.Resources.Resources.book_in_dgv
             e.FormattingApplied = True

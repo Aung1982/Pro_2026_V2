@@ -61,28 +61,34 @@ Public Class FrmTitleExpenseAddSub
             'If d2 = 6 Then
             'Dim AID_ As Integer = DGVSubTitleName.CurrentRow.Cells(2).Value
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
-                Dim jsonObjectnew As New JObject()
-                'jsonObjectnew("AID_") = AID.Text ' AID_.ToString
-                jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("AID") = AID.Text 'AID_.ToString
-                jsonObjectnew("Name_") = OldAccount ' DGVSubTitleName.CurrentRow.Cells(1).Value.ToString
-                jsonObjectnew("RegAcNo") = RegAcNo
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_ExpSubTitle", jsonToSendnew)
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        FrmTitleExpense.isActionService = True
-                        FrmTitleExpense.DGVSubTitleName.Rows.Remove(FrmTitleExpense.DGVSubTitleName.CurrentRow)
-                    End If
-                    MsgBox(responseDictnew("message").ToString)
+            Dim jsonObjectnew As New JObject()
+            'jsonObjectnew("AID_") = AID.Text ' AID_.ToString
+            jsonObjectnew("RegKey") = RegKey
+            jsonObjectnew("AID") = AID.Text 'AID_.ToString
+            jsonObjectnew("Name_") = OldAccount ' DGVSubTitleName.CurrentRow.Cells(1).Value.ToString
+            jsonObjectnew("RegAcNo") = RegAcNo
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Me.Cursor = Cursors.WaitCursor
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Dele_ExpSubTitle", jsonToSendnew)
+            If responseDictnew.ContainsKey("message") Then
+                If responseDictnew("std") = 0 Then
+                    FrmTitleExpense.isActionService = True
+                    FrmTitleExpense.DGVSubTitleName.Rows.Remove(FrmTitleExpense.DGVSubTitleName.CurrentRow)
                 End If
+                MsgBox(responseDictnew("message").ToString)
+            End If
             'End If
         Catch ex As Exception
 
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
         Dele_Acc()
+    End Sub
+
+    Private Sub FrmTitleExpenseAddSub_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
     End Sub
 End Class

@@ -52,6 +52,7 @@ Public Class FrmFixedCogsnItemSelect
 
         DgvDesign2(DgvRow)
         loadToday()
+
     End Sub
 
     Private Async Sub loadToday()

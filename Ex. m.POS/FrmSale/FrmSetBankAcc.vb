@@ -21,18 +21,7 @@ Public Class FrmSetBankAcc
         BankName = ""
         txtCash.Text = "0"
         txtBankAmt.Text = txtTotal.Text
-        'Try
-        '    If CashAccount_Table.Rows.Count = 0 Then
-        '        'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey &
-        '        '                                "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
-        '        CB()
-        '    End If
-        'Catch ex As Exception
-        '    CB()
-        '    'CashAccount_Table = Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getCashAccountCashBankAmount/" & DbName & "/" & RegKey &
-        '    '                                "/" & LoginCashAccount.Replace("/", "^") & "/" & LoginStore.Replace("/", "^"))
-        'End Try
-
+        Me.ControlBox = False
 
         Dim rows = CashAccount_Table.Select("Account <> 'CASH'")
         Dim newDt As DataTable = CashAccount_Table.Clone()

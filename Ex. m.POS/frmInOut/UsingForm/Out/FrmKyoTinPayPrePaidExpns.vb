@@ -22,7 +22,7 @@ Public Class FrmKyoTinPayPrePaidExpns
         End With
     End Sub
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
+
         OAID = 0
         OName = ""
         txtOName.Text = ""
@@ -36,7 +36,7 @@ Public Class FrmKyoTinPayPrePaidExpns
 
         OName = ""
         OAID = 0
-
+        Me.ControlBox = False
     End Sub
     Private Sub Dele()
         Try

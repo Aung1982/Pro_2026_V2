@@ -27,6 +27,7 @@ Public Class FrmSelectBank
         cboBankName.DataSource = newDt
         cboBankName.DisplayMember = "Account"
         BankName = ""
+        Me.ControlBox = False
     End Sub
     Private Sub txtCash_TextChanged(sender As Object, e As EventArgs) Handles txtCash.TextChanged
         txtBankAmt.Text = ChangeNumber(txtTotal.Text) - ChangeNumber(txtCash.Text)

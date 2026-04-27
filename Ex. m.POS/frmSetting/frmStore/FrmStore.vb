@@ -26,6 +26,7 @@ Public Class FrmStore
     Private Sub FrmStore_Load(sender As Object, e As EventArgs) Handles Me.Load
         loadDGV()
         DesignDGV(DgvEdit)
+        Me.ControlBox = False
     End Sub
 
     Public Async Sub loadDGV()

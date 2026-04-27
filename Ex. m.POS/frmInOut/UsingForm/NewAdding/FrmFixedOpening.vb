@@ -39,6 +39,7 @@ Public Class FrmFixedOpening
         OName = ""
         OAID = 0
         LoadAbt()
+        Me.ControlBox = False
     End Sub
     Private Sub LoadAbt()
         Try

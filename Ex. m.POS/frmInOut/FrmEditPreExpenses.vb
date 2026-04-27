@@ -23,5 +23,6 @@ Public Class FrmEditPreExpenses
 
     Private Sub FrmEditPreExpenses_Load(sender As Object, e As EventArgs) Handles Me.Load
         isEdited = False
+        Me.ControlBox = False
     End Sub
 End Class

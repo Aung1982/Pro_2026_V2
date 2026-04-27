@@ -4,6 +4,7 @@
     Private Sub FrmIsSaleCancelYesNo_Load(sender As Object, e As EventArgs) Handles Me.Load
         lblInfo.Text = vNo & "  အား ဖျက်၍ အရောင်းစာရင်းပြန်သွင်မည်။"
         isYes = False
+        Me.ControlBox = False
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click

@@ -34,6 +34,7 @@ Public Class FrmPurchaseIMEI_Edit
         Load_DGV()
 
         PRtnIMEI = ""
+        Me.ControlBox = False
     End Sub
     Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles SaleDgv.CellDoubleClick
         Try

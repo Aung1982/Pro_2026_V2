@@ -11,7 +11,7 @@ Public Class FrmAddDeliMen
     End Sub
 
     Private Sub FrmAddDeli_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'Button4.BackgroundImage = img_
+        Me.ControlBox = False
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click

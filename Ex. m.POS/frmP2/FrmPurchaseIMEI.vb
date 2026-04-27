@@ -31,20 +31,7 @@ Public Class FrmPurchaseIMEI
         txtIMEI.Focus()
         Load_DGV()
 
-        'If isEditType = 1 Or isEditType = 2 Then
-        'MenuStrip1.Font = Ft11
-        'MenuStrip1.ForeColor = Color.White
-        'MenuStrip1.Items.Clear()
-        'If isEditType = 2 Then MenuStrip1.Items.Add("Edit IMEI, ပြင်ရန်", Nothing, New EventHandler(AddressOf Edit_))
-        'MenuStrip1.Items.Add("IMEI ဖျက်ရန်", Nothing, New EventHandler(AddressOf Del_Profile))
-        'MenuStrip1.Hide()
-        'End If
-
-        'If isEditType = 2 Or isEditType = 3 Then
-        '    txtIMEI.Enabled = False
-        'Else
-        '    txtIMEI.Enabled = True
-        'End If
+        Me.ControlBox = False
         PRtnIMEI = ""
     End Sub
     Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles SaleDgv.CellDoubleClick

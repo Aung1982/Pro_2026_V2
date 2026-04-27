@@ -540,7 +540,7 @@ Public Class UCSale
                 lblActSave.Visible = True
                 btnActSave.Visible = True
             End If
-
+            FirstLoadHide(True)
             txtBarCode.Text = CurrentSelectedRow.Cells(1).Value.ToString
             txtStName.Text = CurrentSelectedRow.Cells(2).Value.ToString
             txtBcodeEnt.Text = txtBarCode.Text
@@ -566,6 +566,7 @@ Public Class UCSale
                 chk_EditItem.Enabled = False
                 If ChangeNumber(Su_Qty(0)) > 0 Then
                     txtQty.Enabled = True
+                    txtQty.Visible = True
                 Else
                     txtQty.Enabled = False
                 End If
@@ -574,6 +575,7 @@ Public Class UCSale
                 Else
                     lbl_Unit2.Enabled = False
                 End If
+
                 If ChangeNumber(Su_Qty(2)) > 0 Then
                     lblUnit3.Enabled = True
                 Else
@@ -583,6 +585,12 @@ Public Class UCSale
                     lblUnit4.Enabled = True
                 Else
                     lblUnit4.Enabled = False
+                End If
+
+                If Su_List(0) <> "" Then
+                    lbl1Unit.Visible = True
+                Else
+                    lbl1Unit.Visible = False
                 End If
 
                 If Su_List(1) <> "" Then
@@ -601,6 +609,9 @@ Public Class UCSale
                 Else
                     lblUnit4.Visible = False
                 End If
+                lbl_Unit2.Visible = lbl_Unit2.Enabled
+                lblUnit3.Visible = lblUnit3.Enabled
+                lblUnit4.Visible = lblUnit4.Enabled
                 CalAmount()
             Else
                 MsgBox("ပြင်မရပါ")
@@ -706,7 +717,7 @@ Public Class UCSale
         txtClrs_sUnit()
         txtBarCode.Focus()
     End Sub
-    Private Async Sub BCodeKeyDown() 'ByVal pSizeStr As String)
+    Private Sub BCodeKeyDown() 'ByVal pSizeStr As String)
         Try
             Dim sU1Qty As Double = 0
             Dim sU2Qty As Double = 0
@@ -763,14 +774,20 @@ Public Class UCSale
                 jsonObject("is_ExpiredUsed") = is_ExpiredUsed
                 jsonObject("is_ImeiUsed") = is_ImeiUsed
                 Dim jsonToSend As String = jsonObject.ToString()
-                'Dim dt As DataTable
-                Dim api As ApiResult = Await PostJsonToApi_DT("Sale/BarCode_KeyDown_2", jsonToSend)
-                If api.Success Then
-                    dt = api.Table
-                Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Try
+                    Me.Cursor = Cursors.WaitCursor
+                    Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Sale/BarCode_KeyDown_2", jsonToSend)
+                    Me.Cursor = Cursors.Arrow
+                    If api.Success Then
+                        dt = api.Table
+                    Else
+                        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                        Exit Sub
+                    End If
+                Catch ex As Exception
+                    Me.Cursor = Cursors.Arrow
                     Exit Sub
-                End If
+                End Try
             End If
             FirstLoadHide(True)
             dt_TSUPrice.Rows.Clear()
@@ -1095,7 +1112,8 @@ Public Class UCSale
                     chk_EditItem.Checked = False
                 End If
             Case Keys.F4
-                FrmAddServices.ShowDialog()
+                FrmSetServices.DGV_SubSrv.Rows.Clear()
+                FrmSetServices.ShowDialog()
         End Select
 
     End Sub
@@ -1349,7 +1367,8 @@ Public Class UCSale
                 End If
 
             Case Keys.F4
-                FrmAddServices.ShowDialog()
+                FrmSetServices.DGV_SubSrv.Rows.Clear()
+                FrmSetServices.ShowDialog()
             Case Keys.F6
                 If dt_Src.Rows.Count = 0 Then
                     MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
@@ -1993,7 +2012,7 @@ Public Class UCSale
             jsonObject("txtBcodeEnt") = txtBcodeEnt.Text
             jsonObject("LoginStore") = LoginStore
             Dim jsonToSend As String = jsonObject.ToString()
-            Dim api As ApiResult = Nothing '= Await PostJsonToApi_DT("Sale/Exp_Select_2", jsonToSend)
+            Dim api As ApiResult = Nothing
             Try
                 Me.Cursor = Cursors.WaitCursor
                 api = PostJsonToApi_DT_No_Anyc("Sale/Exp_Select_2", jsonToSend)
@@ -2835,7 +2854,7 @@ Public Class UCSale
         Global_Print(Lbl_P, Lbl_Dta, V_lbl, True, x_PrinterName, x_CrPrintVrSize, Selected_SalePerson, 0, "Simple", 0)
 
     End Sub
-    Public Async Sub CallSaveDraft(ByVal val As String, ByVal OdType As String, ByVal CAID As String)
+    Public Sub CallSaveDraft(ByVal val As String, ByVal OdType As String, ByVal CAID As String)
         dt_Src.Rows.Clear()
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -2843,45 +2862,52 @@ Public Class UCSale
         jsonObject("OdType") = OdType
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = Await PostJsonToApi_DT("Sale/CallSaveDraft_2", jsonToSend)
-        If api.Success Then
-            dt = api.Table
-        Else
-            MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-            Exit Sub
-        End If
-        ',SrvAID,SrvisTitle
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            For j As Integer = 0 To dt.Rows().Count - 1
-                With dt.Rows(j)
-                    dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, .Item("StockName").ToString, .Item("dQty"), .Item("BCode").ToString,
-                                                .Item("Catg").ToString, .Item("Discount"), .Item("DpyPrice"), .Item("Total").ToString,
-                                             .Item("duPriceName").ToString, .Item("uFormula").ToString, .Item("Store").ToString, .Item("SaleType").ToString,
-                                             .Item("Services").ToString, .Item("CrStd"), .Item("UName").ToString, .Item("sUName").ToString,
-                                            .Item("pQty"), .Item("sQty"), .Item("oPrice"), .Item("SaveSuName").ToString, .Item("SaveSuQtyFList").ToString,
-                                            .Item("SaveSuQty").ToString, .Item("ExpDate").ToString, .Item("ChkCgPrice"), .Item("SubCatg"), .Item("BrdnName"),
-                                            .Item("isConsign"), .Item("TaxRate"), .Item("isFOC"), .Item("LinkItem"), .Item("LinkQty"),
-                                            .Item("SrvAID"), .Item("SrvisTitle"), .Item("SrvStaff"), .Item("LinkRemark"), .Item("LinkStaff"), .Item("isNoStock"), .Item("isNoTax")}) 'SrvStaff
-                End With
-            Next
-            'TaxRate,isFOC
-            Dim c_ As Integer = ChangeNumber(CAID)
-            If c_ > 0 Then
-                CustID = c_
-                lbl_CustomerName.Text = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
-                'Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
+        Try
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Sale/CallSaveDraft_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
+            If api.Success Then
+                dt = api.Table
             Else
-                CustID = 0
-                CustName = ""
-                lbl_CustomerName.Text = ""
-                'Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
             End If
+            ',SrvAID,SrvisTitle
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    With dt.Rows(j)
+                        dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, .Item("StockName").ToString, .Item("dQty"), .Item("BCode").ToString,
+                                                    .Item("Catg").ToString, .Item("Discount"), .Item("DpyPrice"), .Item("Total").ToString,
+                                                 .Item("duPriceName").ToString, .Item("uFormula").ToString, .Item("Store").ToString, .Item("SaleType").ToString,
+                                                 .Item("Services").ToString, .Item("CrStd"), .Item("UName").ToString, .Item("sUName").ToString,
+                                                .Item("pQty"), .Item("sQty"), .Item("oPrice"), .Item("SaveSuName").ToString, .Item("SaveSuQtyFList").ToString,
+                                                .Item("SaveSuQty").ToString, .Item("ExpDate").ToString, .Item("ChkCgPrice"), .Item("SubCatg"), .Item("BrdnName"),
+                                                .Item("isConsign"), .Item("TaxRate"), .Item("isFOC"), .Item("LinkItem"), .Item("LinkQty"),
+                                                .Item("SrvAID"), .Item("SrvisTitle"), .Item("SrvStaff"), .Item("LinkRemark"), .Item("LinkStaff"), .Item("isNoStock"), .Item("isNoTax")}) 'SrvStaff
+                    End With
+                Next
+                'TaxRate,isFOC
+                Dim c_ As Integer = ChangeNumber(CAID)
+                If c_ > 0 Then
+                    CustID = c_
+                    lbl_CustomerName.Text = GetID_to_String_off("Select CName From TblCProfile Where AID = '" & CustID & "' LIMIT 1")
+                    'Btn_New.BackgroundImage = My.Resources.sale_customer_select 'img_Sale_CAdd
+                Else
+                    CustID = 0
+                    CustName = ""
+                    lbl_CustomerName.Text = ""
+                    'Btn_New.BackgroundImage = My.Resources.sale_customer ' img_Sale_C
+                End If
 
-            AddingToDgv()
-            txtClrs_2()
-            GetTota()
-            MsgBox("Draft Call Complete")
-        End If
+                AddingToDgv()
+                txtClrs_2()
+                GetTota()
+                MsgBox("Draft Call Complete")
+            End If
+        Catch ex As Exception
+
+        End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     Public Async Sub CallCancelSale(ByVal val As String)
         Try
@@ -2890,8 +2916,10 @@ Public Class UCSale
             jsonObject("RegKey") = RegKey
             jsonObject("VNo") = val
             Dim jsonToSend As String = jsonObject.ToString()
+            Me.Cursor = Cursors.WaitCursor
             Dim dt As DataTable
             Dim api As ApiResult = Await PostJsonToApi_DT("Sale/FindOneVrNo_ForSaleCancel", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
@@ -2965,6 +2993,7 @@ Public Class UCSale
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     Public Function Edit_Purchaseing(ByVal b_VNo As String, ByVal dtSale As DataTable) As String
         Try
@@ -3021,7 +3050,7 @@ Public Class UCSale
             Return (ex.Message)
         End Try
     End Function
-    Public Async Function GetVrNo(ByVal i_Std As Integer) As Task(Of String)
+    Public Function GetVrNo(ByVal i_Std As Integer) As String
         Dim CaNo As String = ""
         If LoginStore.Count > 1 Then
             CaNo = LoginStore.Substring(0, 1)
@@ -3047,7 +3076,9 @@ Public Class UCSale
                 jsonObject("RegKey") = RegKey
                 jsonObject("LoginStore") = LoginStore
                 Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetVrNo_2", jsonToSend)
+                Me.Cursor = Cursors.WaitCursor
+                Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Sale/GetVrNo_2", jsonToSend)
+                Me.Cursor = Cursors.Arrow
                 If api.Success Then
                     g1 = ChangeNumber(api.val_1)
                     g2 = api.val_2
@@ -3060,11 +3091,12 @@ Public Class UCSale
                 Pre_ = "off."
             End If
         Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
             Pre_ = "off."
         End Try
         Return Pre_ & LoginDate.ToString("yyyy-MM-dd") & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo & "." & StVr
     End Function
-    Public Async Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
+    Public Sub SaveSale_Bak(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
                         ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String, ByVal _NetCrdSaleAmt As Double)
         Try
@@ -3099,7 +3131,7 @@ Public Class UCSale
             Prt_Vr_DGV.Rows.Clear()
             Dim SaleType As Integer = 1
             If Intr_Condi = False Then SaleType = 2
-            P_Vr(3) = Await GetVrNo(SaleType)
+            P_Vr(3) = GetVrNo(SaleType)
 
             Dim T_Per As Double = 0
             Dim Di As Double = ChangeNumber(P_Dta(1))
@@ -3240,6 +3272,10 @@ Public Class UCSale
             If SaleType = 1 And CompleteStd = False Then
                 CompleteStd = SaveOfflineSale(jsonToSendnew, "TblOffSale")
             End If
+            '// 0 = Complete
+            '  // 1 = Duplicate Voucher No
+            '  // Other Number = Query Error
+
             'end 
             If CompleteStd = True Then
                 If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
@@ -3288,6 +3324,236 @@ Public Class UCSale
         txtBarCode.Text = ""
         txtBarCode.Focus()
     End Sub
+    Public Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
+                        ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
+                        ByVal DMenAID As Integer, ByVal DliCashType As String, ByVal DeliPick As Integer, ByVal isCrdSale As Integer, ByVal dueDate As String, ByVal _NetCrdSaleAmt As Double)
+        Try
+            If IsConnectedToInternet() = False And Intr_Condi = True Then
+                Dim result As DialogResult = MessageBox.Show("internet connection မရှိပါ/ ပြန်လည်ချိတ်ဆက်ပါ။ Logout လုပ်ပြီး Oflline အရောင်းလုပ်မည် Press(Yes), Internet ရသည်အထိစောင့်နေမည် Press(No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                Select Case result
+                    Case DialogResult.Yes
+                        Intr_Condi = False
+                        End
+                    Case DialogResult.No
+                        Exit Sub
+                End Select
+            End If
+
+            Dim isFIFOUsed As Integer = 0
+            Dim isLifoUsed As Integer = 0
+            'If St_GpCalculationType = 2 Then isFIFOUsed = 1
+            If St_GpCalculationType = 3 Then
+                isLifoUsed = 1
+            Else
+                isFIFOUsed = 1
+            End If
+
+            Dim SaleTime As String = Now.TimeOfDay.ToString
+            Dim pickSql As String = ""
+            Dim pickData As String = ""
+            Dim dliRmk As String = P_Vr(6)
+            Dim dliCTRmk As String = P_Vr(8)
+            Dim dueD_Clm As String = ""
+            txtBarCode.Enabled = False
+            Prt_Vr_DGV_2.Rows.Clear()
+            Prt_Vr_DGV.Rows.Clear()
+            Dim SaleType As Integer = 1
+            If Intr_Condi = False Then SaleType = 2
+            P_Vr(3) = GetVrNo(SaleType)
+
+            Dim T_Per As Double = 0
+            Dim Di As Double = ChangeNumber(P_Dta(1))
+            Dim SrvStd As Boolean = False
+            Dim Online_Sale As String = ""
+            Dim Offline_Sale As String = ""
+            Dim Offline_Sale2 As String = ""
+            Dim Sqlite_Qry As String = ""
+            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+            Dim jsonObjectnew As New JObject()
+            For Each row As DataRow In dt_Src.Rows
+                Dim map As New Dictionary(Of String, String)()
+                map("isFOC") = row("isFOC").ToString()
+                map("DpyPrice") = row("DpyPrice").ToString()
+                map("Discount") = row("Discount").ToString()
+                map("Total") = row("Total").ToString()
+                map("sQty") = row("sQty").ToString()
+                map("StockName") = row("StockName").ToString()
+                map("dQty") = row("dQty").ToString()
+                map("pUName") = row("pUName").ToString()
+                map("uFormula") = row("uFormula").ToString()
+                map("duPriceName") = row("duPriceName").ToString()
+                map("sUName") = row("sUName").ToString()
+                map("BCode") = row("BCode").ToString()
+                map("isConsign") = row("isConsign").ToString()
+                map("pQty") = row("pQty").ToString()
+                map("oPrice") = row("oPrice").ToString()
+                map("TaxRate") = row("TaxRate").ToString()
+                map("ExpDate") = row("ExpDate").ToString()
+                map("Store") = row("Store").ToString()
+                map("Catg") = row("Catg").ToString()
+                map("StockName") = row("StockName").ToString()
+                map("SaleType") = row("SaleType").ToString()
+                map("SaveSuName") = row("SaveSuName").ToString()
+                map("SaveSuQtyFList") = row("SaveSuQtyFList").ToString()
+                map("SaveSuQty") = row("SaveSuQty").ToString()
+                map("SubCatg") = row("SubCatg").ToString()
+                map("BrdnName") = row("BrdnName").ToString()
+                map("CrStd") = row("CrStd").ToString()
+                map("Services") = row("Services").ToString()
+                map("LinkItem") = row("LinkItem").ToString()
+                map("LinkQty") = row("LinkQty").ToString()
+                map("SrvStaff") = row("SrvStaff").ToString()
+                map("SrvAID") = row("SrvAID").ToString()
+                map("LinkRemark") = row("LinkRemark").ToString()
+                map("LinkStaff") = row("LinkStaff").ToString()
+                map("isNoStock") = row("isNoStock").ToString()
+                map("isNoTax") = row("isNoTax").ToString()
+
+                If row("Services").ToString = "1" And row("SrvAID").ToString = "0" Then
+                    Dim Std As String = GetID_to_String_off("SELECT SName FROM TblServices  WHERE UPPER(SName )= UPPER('" &
+                                                      row("StockName").ToString & "') LIMIT 1")
+                    If Std = "" Then
+                        Sqlite_Qry = Sqlite_Qry & "INSERT INTO TblServices (SName,Price,UName) values ('" &
+                               row("StockName").ToString & "','" & row("oPrice").ToString & "','" & row("uFormula").ToString & "');"
+                        SrvStd = True
+                    End If
+                End If
+
+                If SaleType = 2 Then
+                    If is_ExpiredUsed Then Sqlite_Qry = Sqlite_Qry & GetPPrice_offExp(row("BCode").ToString, row("pQty"), row("Store").ToString, row("ExpDate").ToString)
+                    If is_ImeiUsed Then
+                        Sqlite_Qry = Sqlite_Qry & "Delete From TblStockIMEI Where  IMEI = '" & row("ExpDate").ToString & "' and Barcode = '" &
+                          row("BCode").ToString() & "' and Store = '" + row("Store").ToString() & "';"
+                    End If
+                    'Sqlite_Qry = Sqlite_Qry & "UPDATE TblStock SET Qty= Qty - '" & row("pQty") & "' WHERE Barcode = '" & row("BCode").ToString & "' and Store = '" &
+                    '    row("Store").ToString & "' and CrStd = '" & row("CrStd") & "';"
+                End If
+                orderListnew.Add(map)
+            Next
+
+            jsonObjectnew("rkey") = RegKey
+            jsonObjectnew("SaleTime") = SaleTime
+            jsonObjectnew("dueDate") = dueDate
+            jsonObjectnew("Std_Currency") = Std_Currency.ToString
+            jsonObjectnew("LoginStore") = LoginStore
+            jsonObjectnew("bankName") = bankName
+            jsonObjectnew("LoginCashAccount") = LoginCashAccount
+            jsonObjectnew("LoginUser") = RegAcNo
+            jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
+            jsonObjectnew("DliCashType") = DliCashType
+            jsonObjectnew("LoginDate") = LoginDate
+            jsonObjectnew("Machinetype") = "Pc"
+            jsonObjectnew("isFIFOUsed") = isFIFOUsed.ToString
+            jsonObjectnew("isLifoUsed") = isLifoUsed.ToString
+            jsonObjectnew("RegAcNo") = RegAcNo
+            jsonObjectnew("DoDisEnter") = DoDisEnter
+            jsonObjectnew("is_Consigment") = is_Consigment
+            jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed
+            jsonObjectnew("is_ImeiUsed") = is_ImeiUsed
+            jsonObjectnew("_CashAmt") = _CashAmt
+            jsonObjectnew("_BnkAmt") = _BnkAmt
+            jsonObjectnew("_NetCrdSaleAmt") = _NetCrdSaleAmt
+            jsonObjectnew("Currency_Rate") = Currency_Rate ' isAppInRealWorkflow
+            jsonObjectnew("DeliPick") = DeliPick
+            jsonObjectnew("isCrdSale") = isCrdSale
+            jsonObjectnew("DliAID") = DliAID
+            jsonObjectnew("DMenAID") = DMenAID
+            jsonObjectnew("CustID") = CustID
+            jsonObjectnew("UsedPoint") = FrmCustPointSet.UsedPoint
+            'jsonObjectnew("Sale_Tax_Amt") = Sale_Tax_ 'Tax ခ ကျသင့်ငွေ
+            Dim P_lbllist As New List(Of Dictionary(Of String, String))()
+            Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
+            Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
+            For Each lbl As String In P_lbl
+                Dim dict As New Dictionary(Of String, String)()
+                dict("Label") = lbl
+                P_lbllist.Add(dict)
+            Next
+            For Each lbl As String In P_Dta
+                Dim dict As New Dictionary(Of String, String)()
+                dict("Label") = lbl
+                P_Dtalist.Add(dict)
+            Next
+            For Each lbl As String In P_Vr
+                Dim dict As New Dictionary(Of String, String)()
+                dict("Label") = lbl
+                P_Vrlist.Add(dict)
+            Next
+            jsonObjectnew("P_lbllist") = JArray.FromObject(P_lbllist)
+            jsonObjectnew("P_Dtalist") = JArray.FromObject(P_Dtalist)
+            jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
+            jsonObjectnew("address") = JArray.FromObject(orderListnew)
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            If SaleType = 2 Then Sqlite_Qry = Sqlite_Qry & "Update TblStore Set StartNum = StartNum + '1' where  Store = '" & LoginStore & "';"
+            Dim CompleteStd As Integer = -1
+            Select Case SaleType
+                Case 1
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveSale2", jsonToSendnew)
+                    If responseDictnew.ContainsKey("message") Then
+                        CompleteStd = responseDictnew("std")
+                        '// 0 = Complete
+                        '  // 1 = Duplicate Voucher No
+                        '  // Other Number = Query Error
+                    End If
+                Case 2
+                    Dim s As Boolean = SaveOfflineSale(jsonToSendnew, "TblOffSale")
+                    If s Then CompleteStd = 0
+                Case 3
+                    Exit Sub
+            End Select
+            If SaleType = 1 And CompleteStd <> 0 Then
+                Dim s1 As Boolean = SaveOfflineSale(jsonToSendnew, "TblOffSale")
+                If s1 Then CompleteStd = 0
+            End If
+            'end 
+            If CompleteStd = 0 Then
+                If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
+                If Prt = True Then
+                    AddToVrDGV() 'If dt.Rows(0).Item("L_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
+                    Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), 1, x_CrPrintStyle, x_VrInDis) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
+                End If
+                Me.Cursor = Cursors.Arrow
+                'FrmSaleComplete.ShowToast("Saved Successfully", "Save")
+                MsgBox("Sale Complete!")
+                SDgv.Rows.Clear()
+                dt_Src.Rows.Clear()
+                dt_TSUPrice.Rows.Clear()
+                If is_ExpiredUsed = True Or is_ImeiUsed = True Then
+                    cboExpDate.DataSource = Nothing
+                    cboExpDate.Text = ""
+                End If
+                FrmCustPointSet.UsedPoint = 0
+                DoDisEnter = False
+                txtClrs_2()
+                tx_Price.Text = "0"
+                tx_Total.Text = "0"
+                lbl_Qty.Text = "0"
+                txtoPrice.Text = "0"
+                txtQty.Text = "0"
+                txtGTotal.Text = "0"
+                txtItDiscount.Text = "0"
+                txtQty.Enabled = True
+                'tx_Price.BackColor = Color.FromArgb(238, 238, 238)
+                'tx_Price.BorderStyle = BorderStyle.None
+                'FirstLoadHide(False)
+                txtClrs_sUnit()
+                CustID = 0
+                CustName = ""
+                lbl_CustomerName.Text = ""
+                If is_SaleFocUsed Then UCSaleOut.chk_SaleFoc.Checked = False
+            Else
+                MsgBox("Sale not complete! Error No.(" & CompleteStd & ")")
+            End If
+        Catch Ex As Exception
+            MsgBox("Internet connection error. " & Ex.Message)
+            Me.Cursor = Cursors.Arrow
+        End Try
+        Me.Cursor = Cursors.Arrow
+        txtBarCode.Enabled = True
+        txtBarCode.Text = ""
+        txtBarCode.Focus()
+    End Sub
+
     Private Function GetPPrice_offExp(ByVal SName As String, ByVal Qty As Double, ByVal Sro As String, ByVal expDt As String) As String
         'Dim RtnLst() As String
         'ReDim RtnLst(1)
@@ -4369,7 +4635,8 @@ AA:         Dim qy As String = " AID > '0'"
                     chk_EditItem.Checked = False
                 End If
             Case Keys.F4
-                FrmAddServices.ShowDialog()
+                FrmSetServices.DGV_SubSrv.Rows.Clear()
+                FrmSetServices.ShowDialog()
         End Select
 
     End Sub

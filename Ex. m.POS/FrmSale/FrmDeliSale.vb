@@ -289,6 +289,7 @@ Public Class FrmDeliSale
         Else
             CashLabelStd_off()
         End If
+        Me.ControlBox = False
     End Sub
     Private Sub CashLabelStd()
         Calculate()
