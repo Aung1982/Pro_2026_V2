@@ -38,6 +38,7 @@ Public Class FrmPrePaidIncomeOpening
         OName = ""
         OAID = 0
         LoadAbt()
+        Me.ControlBox = False
     End Sub
 
     Private Sub Dele()

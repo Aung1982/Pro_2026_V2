@@ -96,4 +96,8 @@ Public Class FrmAddPUnit
     Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
         Dele()
     End Sub
+
+    Private Sub FrmAddPUnit_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
 End Class

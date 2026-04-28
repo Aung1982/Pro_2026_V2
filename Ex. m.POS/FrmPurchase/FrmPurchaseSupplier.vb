@@ -96,7 +96,9 @@ Public Class FrmPurchaseSupplier
             txtCash.Enabled = True
         End If
         txtSCName.Visible = True
+        Me.ControlBox = False
     End Sub
+
     Private Sub FrmPurchaseCash_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         txtCurStd.Text = ""
     End Sub

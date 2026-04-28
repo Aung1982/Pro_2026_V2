@@ -90,4 +90,8 @@ Imports Newtonsoft.Json.Linq
         Me.Cursor = Cursors.Arrow
         Me.Close()
     End Sub
+
+    Private Sub FrmSubServicesAdd_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
 End Class

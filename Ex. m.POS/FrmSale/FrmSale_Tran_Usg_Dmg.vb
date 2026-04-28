@@ -10,9 +10,7 @@
         cboToStore.DisplayMember = "Store"
 
         txtRemark.Text = ""
-        'Dim str As String = LoginStore & " - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or" & vbCrLf
-        'str = str & cboToStore.Text & " ရောင်းဈေး အတိုင်းထားမည် (Uncheck)။"
-        'ChkTrnPrice.Text = str
+        Me.ControlBox = False
     End Sub
     'Private Sub cboToStore_DropDownClosed(sender As Object, e As EventArgs) Handles cboToStore.DropDownClosed
     '    Dim str As String = LoginStore & " - ရောင်းဈေးအတိုင်း Transfer လုပ်မည် (Check) Or" & vbCrLf

@@ -87,6 +87,7 @@ Public Class FrmCPaidByVr
         cboBankName.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
         cboBankName.DisplayMember = "Account"
         cboBankName.Text = "CASH"
+        Me.ControlBox = False
     End Sub
     Private Sub txtClrs()
         txtCash.Text = ""

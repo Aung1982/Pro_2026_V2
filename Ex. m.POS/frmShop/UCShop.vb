@@ -179,67 +179,74 @@ Public Class UCShop
         jsonObject("CashAccount") = cbo_CashAc.Text
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
-        Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_ShopData_2", jsonToSend)
-        If api.Success Then
-            dt = api.Table
-        Else
-            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-            Exit Sub
-        End If
-        If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-            '(gKey,Columns1,Columns2,Columns3,Columns4)
-            Dim OnlineCLoginNotOpening As String = ""
-            Dim rows() As DataRow = dt.Select("gKey = 'OnlineCLoginNotOpening'")
-            If rows.Length > 0 Then
-                OnlineCLoginNotOpening = rows(0)("gKey").ToString()
-                Dim Adjday_ As Integer = ChangeNumber(rows(0)("Columns4").ToString()) 'dt.Rows(0).Item("AdjDay")
-                Dim curDay As Integer = Today.Day
-                If (Adjday_ = curDay) Then isStockAdjFinish = True
-                LoginStVrNo = ChangeNumber(rows(0)("Columns2").ToString) + 1 ' ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
-                SrvDate = rows(0)("Columns3").ToString() 'dt.Rows(0).Item("FormattedDateTime").ToString
-                'အခြား data များ ယူရန်
-                '#Currency
-                Dim rowC() As DataRow = dt.Select("gKey = 'TblCurrency'")
-                If rowC.Length > 0 Then
-                    'If Std_Currency <> "" Then
-                    Currency_Rate = ChangeNumber(rowC(0)("Columns1").ToString)
-                    Currency_AID = ChangeNumber(rowC(0)("Columns2").ToString)
-                    'End If
-                End If
-                '#CASH_ACCOUNT
-                '--- မူလ DataTable (dt) ထဲကနေ filter လုပ်မယ် ---
-                Dim filteredRows() As DataRow = dt.Select("gKey = 'CASH_ACCOUNT'")
-                '--- အသစ်အနေနဲ့ DataTable ပြန်ယူမယ် ---
-                'AID,Account,Amt
-                CashAccount_Table = Nothing
-                If filteredRows.Length > 0 Then
-                    Dim tmpDt As New DataTable
-                    tmpDt.Columns.AddRange(New DataColumn() {
-                          New DataColumn("AID", GetType(Integer)),
-                          New DataColumn("Account", GetType(String)),
-                          New DataColumn("Amt", GetType(Double))
-                           })
+        Try
+            Me.Cursor = Cursors.WaitCursor
+            Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_ShopData_2", jsonToSend)
+            Me.Cursor = Cursors.Arrow
+            If api.Success Then
+                dt = api.Table
+            Else
+                MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+                Exit Sub
+            End If
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                '(gKey,Columns1,Columns2,Columns3,Columns4)
+                Dim OnlineCLoginNotOpening As String = ""
+                Dim rows() As DataRow = dt.Select("gKey = 'OnlineCLoginNotOpening'")
+                If rows.Length > 0 Then
+                    OnlineCLoginNotOpening = rows(0)("gKey").ToString()
+                    Dim Adjday_ As Integer = ChangeNumber(rows(0)("Columns4").ToString()) 'dt.Rows(0).Item("AdjDay")
+                    Dim curDay As Integer = Today.Day
+                    If (Adjday_ = curDay) Then isStockAdjFinish = True
+                    LoginStVrNo = ChangeNumber(rows(0)("Columns2").ToString) + 1 ' ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
+                    SrvDate = rows(0)("Columns3").ToString() 'dt.Rows(0).Item("FormattedDateTime").ToString
+                    'အခြား data များ ယူရန်
+                    '#Currency
+                    Dim rowC() As DataRow = dt.Select("gKey = 'TblCurrency'")
+                    If rowC.Length > 0 Then
+                        'If Std_Currency <> "" Then
+                        Currency_Rate = ChangeNumber(rowC(0)("Columns1").ToString)
+                        Currency_AID = ChangeNumber(rowC(0)("Columns2").ToString)
+                        'End If
+                    End If
+                    '#CASH_ACCOUNT
+                    '--- မူလ DataTable (dt) ထဲကနေ filter လုပ်မယ် ---
+                    Dim filteredRows() As DataRow = dt.Select("gKey = 'CASH_ACCOUNT'")
+                    '--- အသစ်အနေနဲ့ DataTable ပြန်ယူမယ် ---
+                    'AID,Account,Amt
+                    CashAccount_Table = Nothing
+                    If filteredRows.Length > 0 Then
+                        Dim tmpDt As New DataTable
+                        tmpDt.Columns.AddRange(New DataColumn() {
+                              New DataColumn("AID", GetType(Integer)),
+                              New DataColumn("Account", GetType(String)),
+                              New DataColumn("Amt", GetType(Double))
+                               })
 
-                    For Each k As DataRow In filteredRows
-                        Dim z As DataRow = tmpDt.NewRow
-                        z("AID") = k("AID")
-                        z("Account") = k("Columns1").ToString()
-                        z("Amt") = ChangeNumber(k("Columns2").ToString())
-                        tmpDt.Rows.InsertAt(z, 0)
-                    Next
-                    tmpDt.DefaultView.Sort = "AID ASC"
-                    CashAccount_Table = tmpDt.DefaultView.ToTable()
-                    'CashAccount_Table = tmpDt.Select("Order By AID")
+                        For Each k As DataRow In filteredRows
+                            Dim z As DataRow = tmpDt.NewRow
+                            z("AID") = k("AID")
+                            z("Account") = k("Columns1").ToString()
+                            z("Amt") = ChangeNumber(k("Columns2").ToString())
+                            tmpDt.Rows.InsertAt(z, 0)
+                        Next
+                        tmpDt.DefaultView.Sort = "AID ASC"
+                        CashAccount_Table = tmpDt.DefaultView.ToTable()
+                        'CashAccount_Table = tmpDt.Select("Order By AID")
+                    End If
+                    'End
+                Else
+                    MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
+                    Exit Sub
                 End If
-                'End
             Else
                 MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
                 Exit Sub
             End If
-        Else
-            MsgBox("Server နှင့် ချိတ်ဆက်မှုမရပါ, Check your internet connection!")
-            Exit Sub
-        End If
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
+
         FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
 
         'With FrmCPwd

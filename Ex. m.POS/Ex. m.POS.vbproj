@@ -1345,12 +1345,6 @@
     <Compile Include="FrmSale\FrmAddCustomer.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmSale\FrmAddServices.Designer.vb">
-      <DependentUpon>FrmAddServices.vb</DependentUpon>
-    </Compile>
-    <Compile Include="FrmSale\FrmAddServices.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="FrmSale\FrmSaleCustomer.Designer.vb">
       <DependentUpon>FrmSaleCustomer.vb</DependentUpon>
     </Compile>
@@ -2089,9 +2083,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmAddCustomer.resx">
       <DependentUpon>FrmAddCustomer.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmSale\FrmAddServices.resx">
-      <DependentUpon>FrmAddServices.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmSaleCustomer.resx">
       <DependentUpon>FrmSaleCustomer.vb</DependentUpon>

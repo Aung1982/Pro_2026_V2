@@ -34,6 +34,7 @@ Public Class FrmConsignPaid
 
         LoadAbt()
         txtClrs()
+        Me.ControlBox = False
     End Sub
 
 

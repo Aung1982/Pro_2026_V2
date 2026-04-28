@@ -47,4 +47,8 @@ Public Class FrmChangeAccountPwd
     Private Sub FrmChangeAccountPwd_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         UC_UsrAcc.loadUper()
     End Sub
+
+    Private Sub FrmChangeAccountPwd_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
 End Class

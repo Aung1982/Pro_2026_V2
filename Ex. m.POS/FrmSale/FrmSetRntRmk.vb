@@ -5,6 +5,7 @@
 
     Private Sub FrmSetRntRmk_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtRmk.Text = ""
+        Me.ControlBox = False
     End Sub
 
     Private Sub txtRmk_KeyDown(sender As Object, e As KeyEventArgs) Handles txtRmk.KeyDown

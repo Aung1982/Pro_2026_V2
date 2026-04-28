@@ -72,6 +72,7 @@ Public Class frmSupplierSub
     Private Sub FrmAddSupplier_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtName.Focus()
         ChkConsig.Visible = is_Consigment
+        Me.ControlBox = False
     End Sub
 
     Private Sub FrmAddSupplier_Closed(sender As Object, e As EventArgs) Handles Me.Closed

@@ -51,6 +51,7 @@ Public Class FrmSelectSalePerson
     End Sub
 
     Private Sub FrmSelectSalePerson_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
         load_()
     End Sub
     Private Sub load_()

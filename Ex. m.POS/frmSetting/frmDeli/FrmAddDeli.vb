@@ -11,6 +11,7 @@ Public Class FrmAddDeli
     End Sub
 
     Private Sub FrmAddDeli_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click

@@ -324,12 +324,10 @@ Partial Class UCSale
         '
         'Panel3
         '
-        Me.Panel3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel3.Controls.Add(Me.DataGridView2)
         Me.Panel3.Location = New System.Drawing.Point(56, 60)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(324, 65)
+        Me.Panel3.Size = New System.Drawing.Size(324, 213)
         Me.Panel3.TabIndex = 3234
         '
         'DataGridView2
@@ -368,7 +366,7 @@ Partial Class UCSale
         Me.DataGridView2.RowHeadersVisible = False
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(324, 65)
+        Me.DataGridView2.Size = New System.Drawing.Size(324, 213)
         Me.DataGridView2.TabIndex = 4
         '
         'DataGridViewTextBoxColumn7

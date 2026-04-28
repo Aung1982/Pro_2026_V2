@@ -40,12 +40,6 @@ Public Class FrmSupplierOut
         txtCName.Text = ""
         CPh = ""
         CAddress = ""
-        'If Me.Text = "အကြွေးဆပ် (ငွေပမာဏဖြင့်)" Then
-        '    pnlPrinter.Visible = True
-        'Else
-        '    pnlPrinter.Visible = False
-        '    chkPrint.Checked = False
-        'End If
 
         lblC.Text = Std_Currency
         If Std_Currency <> "" Then
@@ -73,7 +67,7 @@ Public Class FrmSupplierOut
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
-
+        Me.ControlBox = False
     End Sub
 
     'Private Sub Dele()

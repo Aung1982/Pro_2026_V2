@@ -93,6 +93,7 @@ Public Class FrmSelectVrSetup
     'End Sub
     Private Sub FrmSelectVrSetup_Load(sender As Object, e As EventArgs) Handles Me.Load
         Load_Xml()
+        Me.ControlBox = False
     End Sub
 
     Private Sub UiButton1_Click(sender As Object, e As EventArgs) Handles Button3.Click

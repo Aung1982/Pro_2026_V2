@@ -3,6 +3,7 @@
 
     Private Sub FrmImeiEditOrDelete_Load(sender As Object, e As EventArgs) Handles Me.Load
         Action = 0
+        Me.ControlBox = False
     End Sub
 
     Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click

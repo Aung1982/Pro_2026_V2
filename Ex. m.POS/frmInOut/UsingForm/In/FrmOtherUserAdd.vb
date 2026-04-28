@@ -82,6 +82,7 @@ Public Class FrmOtherUserAdd
         Else
             New_Old = 0
         End If
+        Me.ControlBox = False
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click

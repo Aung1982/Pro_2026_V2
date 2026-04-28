@@ -3,6 +3,8 @@
         txtYear.Text = Today.Year
         txtMonth.Text = Today.Month
         txtDay.Text = Today.Day
+
+        Me.ControlBox = False
     End Sub
 
     Private Sub txtDay_KeyDown(sender As Object, e As KeyEventArgs) Handles txtDay.KeyDown

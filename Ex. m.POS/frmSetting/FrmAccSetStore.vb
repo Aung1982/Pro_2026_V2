@@ -28,6 +28,8 @@ Public Class FrmAccSetStore
         DesignDGV(DgvCust)
         cboStore.DataSource = Store_Table
         cboStore.DisplayMember = "Store"
+
+        Me.ControlBox = False
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnStore.Click

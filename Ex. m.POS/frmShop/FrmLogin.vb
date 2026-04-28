@@ -122,6 +122,7 @@ Public Class FrmLogin
                 'Dim api As ApiResult = PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
                 Me.Cursor = Cursors.WaitCursor
                 Dim api As ApiResult = Await PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
+
                 If api.Success Then
                     dt = api.Table
                 Else
@@ -175,10 +176,8 @@ Public Class FrmLogin
                     Dim jsonToSendnew As String = jsonObjectnew.ToString()
                     Dim responseDictnew As Dictionary(Of String, Object) = Await PostJsonToApi_Async("Splesh/getAccount", jsonToSendnew)
                     Me.Cursor = Cursors.Arrow
-                    'Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Splesh/getAccount", jsonToSendnew)
                     If responseDictnew.ContainsKey("std") Then
                         If responseDictnew("std") = 0 Then
-
                             loadPermission_Account(dt, txtUName.Text)
                             If Intr_Condi = True Then KillPrvExe()
                             SaveUserNameAndpwd()

@@ -47,7 +47,7 @@ Public Class FrmAddServiceItem
     Private Sub FrmAddServiceItem_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgvDesign2(SaleDgv)
 
-        load_()
+        'load_()
     End Sub
 
     Private Sub txtItem_KeyDown(sender As Object, e As KeyEventArgs) Handles txtItem.KeyDown

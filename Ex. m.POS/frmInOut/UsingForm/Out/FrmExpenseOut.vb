@@ -23,7 +23,6 @@ Public Class FrmExpenseOut
     End Sub
 
     Private Sub FrmPersonalDrawing_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.Cursor = Cursors.WaitCursor
 
         cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
@@ -40,7 +39,7 @@ Public Class FrmExpenseOut
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
-
+        Me.ControlBox = False
     End Sub
     'Private Sub Dele()
 

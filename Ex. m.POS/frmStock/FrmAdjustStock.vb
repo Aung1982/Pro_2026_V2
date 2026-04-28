@@ -12,5 +12,6 @@
 
     Private Sub FrmAdjustStock_Load(sender As Object, e As EventArgs) Handles Me.Load
         isOk = False
+        Me.ControlBox = False
     End Sub
 End Class

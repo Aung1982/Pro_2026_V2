@@ -686,5 +686,6 @@ Public Class FrmOpeningProfile
 
     Private Sub FrmOpeningProfile_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtClrs()
+        Me.ControlBox = False
     End Sub
 End Class

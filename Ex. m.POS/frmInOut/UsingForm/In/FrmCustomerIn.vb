@@ -47,12 +47,6 @@ Public Class FrmCustomerIn
 
         CPh = ""
         CAddress = ""
-        'If Me.Text = "အကြွေးရငွေ (ငွေပမာဏဖြင့်)" Then
-        '    pnlPrinter.Visible = True
-        'Else
-        '    pnlPrinter.Visible = False
-        '    chkPrint.Checked = False
-        'End If
 
         cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(True))
         cboCashBank.DisplayMember = "Account"
@@ -70,6 +64,7 @@ Public Class FrmCustomerIn
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             'DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
+        Me.ControlBox = False
     End Sub
     'Private Sub Dele()
     '    Try

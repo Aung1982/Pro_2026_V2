@@ -131,11 +131,12 @@ Public Class UCDraft
                 Dim i_ As String = Dgv_Draft.CurrentRow.Cells(10).Value.ToString
                 Dim q_ As String = Dgv_Draft.CurrentRow.Cells(11).Value.ToString
                 Dim rmk_ As String = Dgv_Draft.CurrentRow.Cells(12).Value.ToString
+                Dim staff_ As String = Dgv_Draft.CurrentRow.Cells(13).Value.ToString
                 If e.ColumnIndex = 9 Then
                     If imei_ = "Sale" And i_ = "" Then
                         MsgBox("လက်ခံပစ္စည်းမရှိပါ။")
                     Else
-                        getServiceItem(v_, cName_, cAID_, i_, q_, rmk_)
+                        getServiceItem(v_, cName_, cAID_, i_, q_, rmk_, staff_)
                     End If
                 End If
             Catch Ex As Exception
@@ -143,7 +144,26 @@ Public Class UCDraft
             End Try
         End If
     End Sub
-    Public Sub getServiceItem(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String, ByVal rmk As String)
+    Private Sub load_StaffName()
+        Try
+            Dim qry As String = "Select Staff From TblStaff"
+            Dim dt As DataTable
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(qry, con_off)
+            da.Fill(ds, "E")
+            dt = ds.Tables("E")
+            Dim R As DataRow = dt.NewRow
+            R("Staff") = ""
+            dt.Rows.InsertAt(R, 0)
+            FrmAddServiceItem.cboStaffName.DataSource = dt
+            FrmAddServiceItem.cboStaffName.DisplayMember = "Staff"
+        Catch ex As Exception
+
+        End Try
+
+    End Sub
+    Public Sub getServiceItem(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String, ByVal rmk As String, ByVal sta_ As String)
         Me.Cursor = Cursors.WaitCursor
         Try
             Dim q_ As Integer = 0
@@ -153,6 +173,14 @@ Public Class UCDraft
                     .DraftNo = DrfNo
                     .txtCName.Text = N_
                     .CAID = ChangeNumber(id_)
+                    '.cboStaffName.SelectedText = sta_
+                    .cboStaffName.SelectedIndex = .cboStaffName.FindStringExact(sta_)
+                    'For i As Integer = 0 To .cboStaffName.Items.Count - 1
+                    '    If .cboStaffName.GetItemText(.cboStaffName.Items(i)) = sta_ Then
+                    '        .cboStaffName.SelectedIndex = i
+                    '        Exit For
+                    '    End If
+                    'Next
                     LoadCustomer(id_)
                     .SaleDgv.Rows.Clear()
                     Dim Qty_() As String = qty.Split("§")
@@ -248,6 +276,7 @@ Public Class UCDraft
 
         'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
         DgvMoney()
+        load_StaffName()
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True

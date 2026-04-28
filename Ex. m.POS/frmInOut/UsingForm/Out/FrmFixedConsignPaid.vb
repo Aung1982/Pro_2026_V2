@@ -32,7 +32,7 @@ Public Class FrmFixedConsignPaid
         cboCashBank.Text = "CASH"
 
         DgvDesign2(DgvRow)
-        'If FixCgnAID > 0 Then loadToday()
+        Me.ControlBox = False
     End Sub
 
     Private Sub Dele()

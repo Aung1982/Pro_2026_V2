@@ -29,6 +29,7 @@ Public Class frmPurchaseUnit
     Private Sub FrmStore_Load(sender As Object, e As EventArgs) Handles Me.Load
         loadDGV()
         DesignDGV(DgvEdit)
+        Me.ControlBox = False
     End Sub
     Private Sub Edit_()
         Try

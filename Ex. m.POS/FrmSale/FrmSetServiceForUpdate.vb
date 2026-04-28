@@ -39,6 +39,8 @@ Public Class FrmSetServiceForUpdate
         MenuStrip1.Items.Clear()
         MenuStrip1.Items.Add("ဖျက်ရန်", Nothing, New EventHandler(AddressOf Dele))
         MenuStrip1.Hide()
+
+        Me.ControlBox = False
     End Sub
     Private Sub LoadUnit()
         Dim ds As New DataSet

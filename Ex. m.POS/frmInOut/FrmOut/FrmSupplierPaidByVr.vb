@@ -75,6 +75,7 @@ Public Class FrmSupplierPaidByVr
             lblRAmt.Text = "ကျန်ငွေ"
             cboBankName.Enabled = True
         End If
+        Me.ControlBox = False
         'Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub txtClrs()

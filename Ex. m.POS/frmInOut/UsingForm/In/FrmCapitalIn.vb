@@ -44,7 +44,7 @@ Public Class FrmCapitalIn
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
 
-
+        Me.ControlBox = False
     End Sub
     Private Sub Dele()
         Try

@@ -10,7 +10,7 @@ Public Class FrmSaleDepItem
         cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
         cboCashBank.Text = "CASH"
-
+        Me.ControlBox = False
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -54,18 +54,21 @@ Public Class FrmSaleDepItem
         jsonObjectnew("RegAcNo") = RegAcNo
         'jsonObjectnew("SaleAmt") = txtSaleAmt.ToString
         jsonObjectnew("Type") = "InFxAsstSale"
-        Me.Cursor = Cursors.WaitCursor
-        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/FixedItemSale", jsonToSendnew)
-        If responseDictnew.ContainsKey("message") Then
-            If responseDictnew("std") = 0 Then
-                cboCashBank.SelectedIndex = 0
-                txtClrs()
-                'If FixCgnAID > 0 Then loadToday()
-
+        Try
+            Me.Cursor = Cursors.WaitCursor
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("UCFix/FixedItemSale", jsonToSendnew)
+            If responseDictnew.ContainsKey("message") Then
+                If responseDictnew("std") = 0 Then
+                    cboCashBank.SelectedIndex = 0
+                    txtClrs()
+                End If
+                MsgBox(responseDictnew("message").ToString)
             End If
-            MsgBox(responseDictnew("message").ToString)
-        End If
+        Catch ex As Exception
+
+        End Try
+
         Me.Cursor = Cursors.Arrow
     End Sub
 

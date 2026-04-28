@@ -46,7 +46,7 @@ Public Class FrmCB_CATransfer
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
         End If
-
+        Me.ControlBox = False
     End Sub
 
 

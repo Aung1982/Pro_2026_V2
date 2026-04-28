@@ -1,16 +1,8 @@
-﻿Imports System.Drawing.Text
-Imports System.IO
-Imports System.Windows.Forms.VisualStyles.VisualStyleElement
-
-
-
-
+﻿
 Public Class FrmSetShopData
 
-
-
     Private Sub FrmSetShopData_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'ChkVrInPoint.Checked = x_VrInPoint
+        Me.ControlBox = False
 
         txtVShop.Text = x_SName
         txtSType.Text = x_SType

@@ -73,6 +73,7 @@ Public Class FrmConversionItem
             DGVStock.Columns(7).DefaultCellStyle.Format = "N0"
             DGVStock.Columns(8).DefaultCellStyle.Format = "N0"
         End If
+        Me.ControlBox = False
     End Sub
 
     Private Sub lblSaveUpdate_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblSaveUpdate.LinkClicked

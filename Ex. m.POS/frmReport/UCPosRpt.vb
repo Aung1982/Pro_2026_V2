@@ -1130,7 +1130,7 @@ Public Class UCPosRpt
                     Exit Sub
                 End If
 
-                If cboSaleType.Text = "Cash Account အလိုက်" Then p_ = "@Counter"
+                If cboSaleType.Text = "Cash Account အလိုက်" Then p_ = "@CashAccount"
                 If RadByItem.Checked Then
                     SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
                     Dgv_Sale.Columns("colBarcode").Visible = False

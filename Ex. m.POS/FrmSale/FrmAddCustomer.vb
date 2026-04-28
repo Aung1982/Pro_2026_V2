@@ -73,6 +73,7 @@ Public Class FrmAddCustomer
         txtClrs()
     End Sub
     Private Sub FrmAddCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
     End Sub
     Private Sub cboDivision_TextChanged(sender As Object, e As EventArgs) Handles cboDivision.TextChanged
         Try
