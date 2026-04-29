@@ -277,7 +277,7 @@ Partial Class FrmOpeningProfile
         Me.cboProfile.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboProfile.ForeColor = System.Drawing.Color.Black
         Me.cboProfile.FormattingEnabled = True
-        Me.cboProfile.Items.AddRange(New Object() {"Customer", "Supplier", "Delivery", "Other", "ဝန်ထမ်း", "Bank"})
+        Me.cboProfile.Items.AddRange(New Object() {"Customer", "Supplier", "Other", "ဝန်ထမ်း", "Bank"})
         Me.cboProfile.Location = New System.Drawing.Point(244, 43)
         Me.cboProfile.Name = "cboProfile"
         Me.cboProfile.Size = New System.Drawing.Size(165, 34)

@@ -182,6 +182,8 @@ Public Class UCPosRpt
         ByStockByRemainingValue
         ByStockPurchasePrice
         ByStockByRemainingValueByItem
+        ByStockValue
+        BySaleRefund
     End Enum
     Public Sub SetupSaleReportGrid(dgv As DataGridView, rptType As SaleReportType)
         dgv.Columns.Clear()
@@ -190,7 +192,24 @@ Public Class UCPosRpt
         '==============================
             ' BY ITEM REPORT
             '==============================
-               'ByStockPurchasePrice [sp_RptPurchasePrice] colNo,colDate,colBarcode,colStockName,colPrice,colFPrice
+            'ByStockPurchasePrice [sp_RptPurchasePrice] colNo,colDate,colBarcode,colStockName,colPrice,colFPrice
+
+            Case SaleReportType.ByStockValue
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colStore", "ဆိုင် / ဆိုင်ခွဲ")
+                dgv.Columns.Add("colTotal", "စုစုပေါင်း")
+
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 10
+                    .Item("colStore").FillWeight = 50
+                    .Item("colTotal").FillWeight = 40
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
             Case SaleReportType.ByStockPurchasePrice
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colDate", "ရက်စွဲ")
@@ -295,6 +314,34 @@ Public Class UCPosRpt
                 dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
 
                 dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+            Case SaleReportType.BySaleRefund
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colName", "အမည်")
+                dgv.Columns.Add("colQty", "အရေအတွက်")
+                dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colTotalF", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colRemark", "မှတ်ချက်")
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 6
+                    .Item("colDate").FillWeight = 10
+                    .Item("colName").FillWeight = 18
+                    .Item("colQty").FillWeight = 21
+                    .Item("colTotal").FillWeight = 10
+                    .Item("colTotalF").FillWeight = 10
+                    .Item("colRemark").FillWeight = 25
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 50
+
+                dgv.Columns("colQty").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+                dgv.Columns("colTotalF").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotalF").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+                'BySaleRefund  colNo,colDate,colName,colQty,colTotal,colRemark
             Case SaleReportType.ByItemPurchase
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colDate", "ရက်စွဲ")
@@ -1000,6 +1047,7 @@ Public Class UCPosRpt
                 lblSaleGpName.Visible = True
                 lblSaleGp.Visible = True
                 lblSaleGpKs.Visible = True
+
             Case "အရောင်းငွေပြန်အမ်း"
                 If P_Rpt_Refund = 0 Then
                     MsgBox("Not Allowed!")
@@ -1009,10 +1057,11 @@ Public Class UCPosRpt
                 lblSaleGpName.Visible = False
                 lblSaleGp.Visible = False
                 lblSaleGpKs.Visible = False
-                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
-                Dgv_Sale.Columns("colBarcode").Visible = False
-                GetByItemByTotal("", "", Sdt, Edt, "sp_RptSaleByRefund", Dgv_Sale)
 
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleRefund)
+                Dgv_Sale.Columns("colTotalF").Visible = False
+                GetByItemByTotal("", "", Sdt, Edt, "sp_RptSaleByRefund", Dgv_Sale)
+                'BySaleRefund  colNo,colDate,colName,colQty,colTotal,colRemark
                 'cboDoType.Items.Add("Delivery")
         End Select
     End Sub
@@ -1207,9 +1256,13 @@ Public Class UCPosRpt
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
-                SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
+
+                'SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleRefund)
+                'Dgv_Sale.Columns("colTotalF").Visible = False
+
+                SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleRefund)
                 'Dgv_Sale.Columns("colTotal").Visible = False
-                Dgv_Sale.Columns("colBarcode").Visible = False
+                'Dgv_Sale.Columns("colBarcode").Visible = False
                 GetByPurchaseItem("", "", Sdt, Edt, "sp_RptPurchaseByReturn", Dgv_Sale, 1)
 
             Case "Gift Set Record"
@@ -1885,6 +1938,16 @@ Public Class UCPosRpt
                 SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockItem)
                 GetByStockItem(p_, v_, "sp_RptStockByItem", Dgv_Stock)
 
+            Case "ကုန်လက်ကျန်တန်ဘိုး"
+                'If cboSaleSearch.Text <> "" Then v_ = cboSaleSearch.Text
+                SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockValue)
+                GetByStockItem("", "", "sp_RptStockByRemaingValueByStore", Dgv_Stock)
+
+                'Case SaleReportType.ByStockValue
+                'dgv.Columns.Add("colNo", "စဉ်")
+            '    dgv.Columns.Add("colStore", "ဆိုင် / ဆိုင်ခွဲ")
+            '    dgv.Columns.Add("colTotal", "စုစုပေါင်း")
+
             Case "Barcode", "ကုန်ပစ္စည်းအမည်"
                 If v_ = "" Then
                     MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
@@ -2017,6 +2080,7 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("ပျက်စီးစာရင်း")
         cboSaleType.Items.Add("ဆိုင်သုံးစာရင်း")
         cboSaleType.Items.Add("အရေအတွက်ညှိမှတ်တမ်း")
+        cboSaleType.Items.Add("ကုန်လက်ကျန်တန်ဘိုး")
         If is_ImeiUsed Then cboSaleType.Items.Add("IMEI အဝင်အထွက်မှတ်တမ်း")
         'cboSaleType.Items.Add("ကုန်လက်ကျန်တန်ဘိုး")
     End Sub

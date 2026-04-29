@@ -149,7 +149,7 @@ Partial Class FrmEmptyVoucherPrint
         Me.cboType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboType.ForeColor = System.Drawing.Color.Black
         Me.cboType.FormattingEnabled = True
-        Me.cboType.Items.AddRange(New Object() {"Customer", "Supplier", "Delivery", "Other", "ဝန်ထမ်း", "Bank"})
+        Me.cboType.Items.AddRange(New Object() {"Customer", "Supplier", "Delivery", "Other", "ဝန်ထမ်း"})
         Me.cboType.Location = New System.Drawing.Point(185, 12)
         Me.cboType.Name = "cboType"
         Me.cboType.Size = New System.Drawing.Size(206, 34)

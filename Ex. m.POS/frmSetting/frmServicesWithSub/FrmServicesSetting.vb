@@ -110,6 +110,7 @@ Public Class FrmServicesSetting
     End Sub
     Public Async Sub LoadSubServices(ByVal id As Integer)
         Try
+            DGV_SubSrvName.Rows.Clear()
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
             dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubService/" & DbName & "/" & RegKey & "/" & id)
@@ -260,10 +261,11 @@ Public Class FrmServicesSetting
                 If AID_ > 0 Then
                     With FrmSubServicesAdd
                         .txtSrvName.Text = txtSrv_Name.Text
-                        .txtAmount.Text = DGV_SubSrvName.CurrentRow.Cells(1).Value.ToString
+                        .txtAmount.Text = DGV_SubSrvName.CurrentRow.Cells(2).Value.ToString
                         .OldAccount = DGV_SubSrvName.CurrentRow.Cells(1).Value.ToString
                         Srv_AID = DGV_SubSrvName.CurrentRow.Cells(4).Value
                         .AID.Text = DGV_SubSrvName.CurrentRow.Cells(3).Value
+                        .txtSubSrvName.Text = DGV_SubSrvName.CurrentRow.Cells(1).Value.ToString
                         .ShowDialog()
                     End With
                 End If

@@ -73,7 +73,7 @@ Public Class FrmEmptyVoucherPrint
                 da = New SQLiteDataAdapter("Select DName From TblDProfile", con_off)
                 da.Fill(ds, "E")
                 Dim R As DataRow = ds.Tables("E").NewRow
-                R("SName") = ""
+                R("DName") = ""
                 ds.Tables("E").Rows.InsertAt(R, 0)
                 cboName.DataSource = ds.Tables("E")
                 cboName.DisplayMember = "DName"
@@ -102,7 +102,7 @@ Public Class FrmEmptyVoucherPrint
                 ds.Tables("E").Rows.InsertAt(R, 0)
                 cboName.DataSource = ds.Tables("E")
                 cboName.DisplayMember = "Staff"
-            Case "Bank"
+                'Case "Bank"
         End Select
     End Sub
 
@@ -235,12 +235,12 @@ Public Class FrmEmptyVoucherPrint
             With SaleDgv.Rows(j)
                 Prt_Vr_DGV_2.Rows.Add()
                 Prt_Vr_DGV_2.Rows(j).Cells(0).Value = j + 1
-                Prt_Vr_DGV_2.Rows(0).Cells(1).Value = .Cells(1).Value.ToString
-                Prt_Vr_DGV_2.Rows(0).Cells(2).Value = "" '.Cells(3).Value.ToString
-                Prt_Vr_DGV_2.Rows(0).Cells(3).Value = ""
-                Prt_Vr_DGV_2.Rows(0).Cells(4).Value = "" ' .Cells(2).Value.ToString
-                Prt_Vr_DGV_2.Rows(0).Cells(5).Value = ""
-                Prt_Vr_DGV_2.Rows(0).Cells(6).Value = "" '.Cells(5).Value.ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(1).Value = .Cells(1).Value.ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(2).Value = "" '.Cells(3).Value.ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(3).Value = ""
+                Prt_Vr_DGV_2.Rows(j).Cells(4).Value = "" ' .Cells(2).Value.ToString
+                Prt_Vr_DGV_2.Rows(j).Cells(5).Value = ""
+                Prt_Vr_DGV_2.Rows(j).Cells(6).Value = "" '.Cells(5).Value.ToString
             End With
         Next
     End Sub

@@ -382,7 +382,7 @@ Public Class UCSale
         Else
             Edit_()
         End If
-
+        GetTota()
     End Sub
     Private Sub SaleDgv_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) ' Handles SaleDgv.CellDoubleClick
         Try
@@ -540,7 +540,11 @@ Public Class UCSale
                 lblActSave.Visible = True
                 btnActSave.Visible = True
             End If
+
             FirstLoadHide(True)
+            lbl4Unit.Visible = False
+            lblUnit4.Visible = False
+
             txtBarCode.Text = CurrentSelectedRow.Cells(1).Value.ToString
             txtStName.Text = CurrentSelectedRow.Cells(2).Value.ToString
             txtBcodeEnt.Text = txtBarCode.Text
@@ -581,37 +585,20 @@ Public Class UCSale
                 Else
                     lblUnit3.Enabled = False
                 End If
-                If ChangeNumber(Su_Qty(3)) > 0 Then
-                    lblUnit4.Enabled = True
-                Else
-                    lblUnit4.Enabled = False
-                End If
+                'If ChangeNumber(Su_Qty(3)) > 0 Then
+                '    lblUnit4.Enabled = True
+                'Else
+                '    lblUnit4.Enabled = False
+                'End If
+                lbl1Unit.Visible = txtQty.Enabled
+                lbl2Unit.Visible = lbl_Unit2.Enabled
+                lbl3Unit.Visible = lblUnit3.Enabled
 
-                If Su_List(0) <> "" Then
-                    lbl1Unit.Visible = True
-                Else
-                    lbl1Unit.Visible = False
-                End If
 
-                If Su_List(1) <> "" Then
-                    lbl_Unit2.Visible = True
-                Else
-                    lbl_Unit2.Visible = False
-                End If
-
-                If Su_List(2) <> "" Then
-                    lblUnit3.Visible = True
-                Else
-                    lblUnit3.Visible = False
-                End If
-                If Su_List(3) <> "" Then
-                    lblUnit4.Visible = True
-                Else
-                    lblUnit4.Visible = False
-                End If
+                txtQty.Visible = txtQty.Enabled
                 lbl_Unit2.Visible = lbl_Unit2.Enabled
                 lblUnit3.Visible = lblUnit3.Enabled
-                lblUnit4.Visible = lblUnit4.Enabled
+                'lblUnit4.Visible = lblUnit4.Enabled
                 CalAmount()
             Else
                 MsgBox("ပြင်မရပါ")
@@ -916,11 +903,31 @@ Public Class UCSale
             End If
             cboExpDate.DataSource = Nothing
             If (gExp > 0 Or gImei > 0) Then 'Download form cloud
+
                 If (gExp > 0) Then
                     Exp_Select()
                     'Exit Sub
                 Else
-                    Imei_Select()
+                    Dim d As Boolean = Imei_Select()
+                    If d Then
+                        'is Only Qty 1
+                        lbl1Unit.Text = lblu1
+
+                        lbl4Unit.Visible = False
+                        lblUnit4.Visible = False
+
+                        lbl3Unit.Visible = False
+                        lblUnit3.Visible = False
+
+                        lbl2Unit.Visible = False
+                        lbl_Unit2.Visible = False
+
+                        txtGTotal.Text = "0"
+                        txtItDiscount.Text = Dis_
+                        tx_Price.Text = Q_Sp ' ပထမ unit လက်လီဈေး
+                        txtoPrice.Text = Q_Sp
+                        Exit Sub
+                    End If
                     'Exit Sub
                 End If
             End If
@@ -2064,7 +2071,7 @@ Public Class UCSale
         End If
         '    End If
     End Sub
-    Private Sub Imei_Select()
+    Private Function Imei_Select() As Boolean
         Try
             tx_ExpDate.Text = ""
             tx_ExpQty.Text = ""
@@ -2106,7 +2113,7 @@ Public Class UCSale
                     dt = api.Table
                 Else
                     MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                    Exit Sub
+                    Return False
                 End If
             End If
 
@@ -2134,13 +2141,15 @@ Public Class UCSale
             dt.Rows.InsertAt(R, 0)
             cboExpDate.DataSource = dt
             cboExpDate.DisplayMember = "ExpDate"
-            'cboExpDate.SelectedIndex = 0
-            'cboExpDate.Focus()
-            'cboExpDate.DroppedDown = True
+            cboExpDate.SelectedIndex = 0
+            cboExpDate.Focus()
+            cboExpDate.DroppedDown = True
+            Return True
         Catch ex As Exception
             MsgBox("message: " & ex.Message)
+            Return False
         End Try
-    End Sub
+    End Function
     Private Sub txtItDiscount_KeyDown(sender As Object, e As KeyEventArgs) Handles txtItDiscount.KeyDown
         Select Case e.KeyData
             Case Keys.Enter

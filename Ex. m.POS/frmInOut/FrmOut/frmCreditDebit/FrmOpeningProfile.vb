@@ -108,8 +108,8 @@ Public Class FrmOpeningProfile
                 Customer()
             Case "Supplier"
                 Supplier()
-            Case "Delivery"
-                Delivery()
+            'Case "Delivery"
+            '    Delivery()
             Case "Other"
                 Other("Other")
             Case "ဝန်ထမ်း"
@@ -394,8 +394,8 @@ Public Class FrmOpeningProfile
                 LoadCustomer()
             Case "Supplier"
                 LoadSupplier()
-            Case "Delivery"
-                LoadDeli()
+            'Case "Delivery"
+            '    LoadDeli()
             Case "Other"
                 LoadOther("Other")
             Case "ဝန်ထမ်း"
@@ -663,8 +663,8 @@ Public Class FrmOpeningProfile
                                 GetCustomer()
                             Case "Supplier"
                                 GetSupplier()
-                            Case "Delivery"
-                                GetDelivery()
+                            'Case "Delivery"
+                            '    GetDelivery()
                             Case "Other"
                                 GetOther("Other")
                             Case "ဝန်ထမ်း"

@@ -170,7 +170,6 @@ Module Mod_WebApi
                     ' DataTable JSON received
                     Dim clean As String = JsonConvert.DeserializeObject(Of String)(responseString)
                     result.Table = JsonConvert.DeserializeObject(Of DataTable)(clean)
-
                     'Dim val = result.Table.Rows(0)(0)
                     result.Message = "Success"
                     result.Success = True

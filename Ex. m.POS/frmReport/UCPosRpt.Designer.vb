@@ -756,7 +756,7 @@ Partial Class UCPosRpt
         Me.DGVStock.RowHeadersVisible = False
         Me.DGVStock.RowHeadersWidth = 51
         Me.DGVStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DGVStock.Size = New System.Drawing.Size(857, 243)
+        Me.DGVStock.Size = New System.Drawing.Size(204, 243)
         Me.DGVStock.TabIndex = 3609
         '
         'BtnRemVal

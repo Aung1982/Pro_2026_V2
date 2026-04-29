@@ -645,9 +645,9 @@ Partial Class UC_SVr
         Me.lblRtn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
         Me.lblRtn.Location = New System.Drawing.Point(850, 334)
         Me.lblRtn.Name = "lblRtn"
-        Me.lblRtn.Size = New System.Drawing.Size(126, 26)
+        Me.lblRtn.Size = New System.Drawing.Size(130, 26)
         Me.lblRtn.TabIndex = 3533
-        Me.lblRtn.Text = "အရောင်းပြန်အမ်ငွေ"
+        Me.lblRtn.Text = "အရောင်းပြန်အမ်းငွေ"
         '
         'lblRtnAmt
         '
