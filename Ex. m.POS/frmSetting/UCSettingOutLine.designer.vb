@@ -30,10 +30,13 @@ Partial Class UCSettingOutLine
         Me.pnlPermission = New System.Windows.Forms.Panel()
         Me.pnlLog = New System.Windows.Forms.Panel()
         Me.pnlPrtVr = New System.Windows.Forms.Panel()
+        Me.pnlCashAccount = New System.Windows.Forms.Panel()
+        Me.lblCashAccount = New System.Windows.Forms.Label()
         Me.pnlShopDetails.SuspendLayout()
         Me.pnlPermission.SuspendLayout()
         Me.pnlLog.SuspendLayout()
         Me.pnlPrtVr.SuspendLayout()
+        Me.pnlCashAccount.SuspendLayout()
         Me.SuspendLayout()
         '
         'lblShopDetails
@@ -92,7 +95,7 @@ Partial Class UCSettingOutLine
         '
         Me.pnlShopDetails.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlShopDetails.Controls.Add(Me.lblShopDetails)
-        Me.pnlShopDetails.Location = New System.Drawing.Point(843, 14)
+        Me.pnlShopDetails.Location = New System.Drawing.Point(735, 14)
         Me.pnlShopDetails.Name = "pnlShopDetails"
         Me.pnlShopDetails.Size = New System.Drawing.Size(104, 39)
         Me.pnlShopDetails.TabIndex = 3433
@@ -101,7 +104,7 @@ Partial Class UCSettingOutLine
         '
         Me.pnlPermission.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlPermission.Controls.Add(Me.lblPermission)
-        Me.pnlPermission.Location = New System.Drawing.Point(950, 14)
+        Me.pnlPermission.Location = New System.Drawing.Point(843, 14)
         Me.pnlPermission.Name = "pnlPermission"
         Me.pnlPermission.Size = New System.Drawing.Size(104, 39)
         Me.pnlPermission.TabIndex = 3434
@@ -124,11 +127,34 @@ Partial Class UCSettingOutLine
         Me.pnlPrtVr.Size = New System.Drawing.Size(104, 39)
         Me.pnlPrtVr.TabIndex = 3435
         '
+        'pnlCashAccount
+        '
+        Me.pnlCashAccount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlCashAccount.Controls.Add(Me.lblCashAccount)
+        Me.pnlCashAccount.Location = New System.Drawing.Point(950, 14)
+        Me.pnlCashAccount.Name = "pnlCashAccount"
+        Me.pnlCashAccount.Size = New System.Drawing.Size(104, 39)
+        Me.pnlCashAccount.TabIndex = 3434
+        '
+        'lblCashAccount
+        '
+        Me.lblCashAccount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblCashAccount.AutoSize = True
+        Me.lblCashAccount.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblCashAccount.ForeColor = System.Drawing.Color.Black
+        Me.lblCashAccount.Location = New System.Drawing.Point(2, 6)
+        Me.lblCashAccount.Name = "lblCashAccount"
+        Me.lblCashAccount.Size = New System.Drawing.Size(98, 26)
+        Me.lblCashAccount.TabIndex = 3221
+        Me.lblCashAccount.Text = "Cash Account"
+        '
         'UCSettingOutLine
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.pnlCashAccount)
         Me.Controls.Add(Me.pnlPrtVr)
         Me.Controls.Add(Me.pnlLog)
         Me.Controls.Add(Me.pnlPermission)
@@ -145,6 +171,8 @@ Partial Class UCSettingOutLine
         Me.pnlLog.PerformLayout()
         Me.pnlPrtVr.ResumeLayout(False)
         Me.pnlPrtVr.PerformLayout()
+        Me.pnlCashAccount.ResumeLayout(False)
+        Me.pnlCashAccount.PerformLayout()
         Me.ResumeLayout(False)
 
     End Sub
@@ -156,4 +184,6 @@ Partial Class UCSettingOutLine
     Friend WithEvents pnlPermission As Panel
     Friend WithEvents pnlLog As Panel
     Friend WithEvents pnlPrtVr As Panel
+    Friend WithEvents pnlCashAccount As Panel
+    Friend WithEvents lblCashAccount As Label
 End Class

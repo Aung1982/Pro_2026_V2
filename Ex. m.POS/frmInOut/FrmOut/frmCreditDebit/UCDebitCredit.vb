@@ -76,6 +76,7 @@ Public Class UCDebitCredit
         cboType.Items.Clear()
         cboType.Items.Add("Customer")
         cboType.Items.Add("Supplier")
+        If is_Consigment Then cboType.Items.Add("Consignment")
         If is_Delivery Then cboType.Items.Add("Delivery")
         cboType.Items.Add("Other")
         cboType.Items.Add("ဝန်ထမ်း")
@@ -238,11 +239,16 @@ Public Class UCDebitCredit
                     Case "မြို့အမည်"
                         Find_List_All("Select  AID,CName,PhNo,Address From TblCProfile Where UPPER(Town) like UPPER('%" & txtFind.Text & "%')  order by Town")
                 End Select
-            Case "Supplier"
+            Case "Supplier", "Consignment"
                 Select Case cboSearch.Text
                     Case "အမည်"
                         ' Dim sq As String = "Select  AID,SName,PhNo,Address From TblSProfile Where " & clm & " Like '" & v1 & "%' LIMIT 100"
-                        Find_List_All("Select  AID,SName as CName,PhNo,Address From TblSProfile Where  SName Like '" & txtFind.Text & "%' LIMIT 100")
+                        If cboType.Text = "Supplier" Then
+                            Find_List_All("Select  AID,SName as CName,PhNo,Address From TblSProfile Where  SName Like '" & txtFind.Text & "%' AND isConsign = 0 LIMIT 100")
+                        Else
+                            Find_List_All("Select  AID,SName as CName,PhNo,Address From TblSProfile Where  SName Like '" & txtFind.Text & "%' AND isConsign = 1 LIMIT 100")
+                        End If
+
                         'Case "ဖုန်းနံပါတ်"
                         '    Find_List_Sup_All(txtFindBySelect.Text, "PhNo")
                         'Case "လိပ်စာ"
@@ -492,19 +498,21 @@ Public Class UCDebitCredit
 
                     'Dim r3 As Double = dt.Compute("SUM(Paid)", " VNo = 'TYa'")
                     Try
-                        Dim Rw As DataRow = dt.NewRow
-                        Dim r1 As Double = GetSafeDouble(dt.Compute("SUM(Credit)", "VNo <> 'Hide'"))
-                        Dim r2 As Double = GetSafeDouble(dt.Compute("SUM(Paid)", "VNo <> 'Hide'"))
+                        If cboType.Text <> "Consignment" Then
+                            Dim Rw As DataRow = dt.NewRow
+                            Dim r1 As Double = GetSafeDouble(dt.Compute("SUM(Credit)", "VNo <> 'Hide'"))
+                            Dim r2 As Double = GetSafeDouble(dt.Compute("SUM(Paid)", "VNo <> 'Hide'"))
 
-                        Rw("Title") = "စုစုပေါင်း"
-                        Rw("Credit") = Math.Round(r1, 2)
-                        Rw("Paid") = Math.Round(r2, 2)
-                        Rw("AID") = dt.Rows.Count
-                        Rw("VNo") = ""
-                        Rw("IDate") = Today.Date.ToString("yyyy-MM-dd")
-                        Rw("About") = ""
-                        Rw("p_AID") = 0
-                        dt.Rows.Add(Rw)
+                            Rw("Title") = "စုစုပေါင်း"
+                            Rw("Credit") = Math.Round(r1, 2)
+                            Rw("Paid") = Math.Round(r2, 2)
+                            Rw("AID") = dt.Rows.Count
+                            Rw("VNo") = ""
+                            Rw("IDate") = Today.Date.ToString("yyyy-MM-dd")
+                            Rw("About") = ""
+                            Rw("p_AID") = 0
+                            dt.Rows.Add(Rw)
+                        End If
                     Catch ex As Exception
 
                     End Try
@@ -599,6 +607,7 @@ Public Class UCDebitCredit
                     .Columns(9).Visible = False
                     .Columns(10).Visible = False
 
+                    .Columns(11).Visible = False
                     If (r0 - r3) > 0 Then
                         Label4.Text = "စုစုပေါင်းရရန်ကျန်ငွေ"
                         lblAmount.Text = Tp((r0 - r3))
@@ -609,12 +618,15 @@ Public Class UCDebitCredit
                     End If
 
                     Select Case cboType.Text
+                        Case "Other"
+                            .Columns(11).Visible = True
+                            .Columns(11).Width = 120
                         Case "Customer"
                             '.Columns(3).Visible = True
                             .Columns(4).Visible = True
                             .Columns(5).Visible = True
                             .Columns(9).Visible = True
-                        Case "Supplier"
+                        Case "Supplier", "Consignment"
                             '.Columns(3).Visible = True
                             .Columns(4).Visible = True
                             '.Columns(5).Visible = True
@@ -638,14 +650,14 @@ Public Class UCDebitCredit
                 End If
             End With
 
-
-
             Rpt_Print_Label = cboType.Text & " အားလုံး"
             Rpt_Print_Dgv = DGV_AllProfile
         Catch ex As Exception
-            Me.Cursor = Cursors.Arrow
+
             MsgBox("Error: " & ex.Message)
         End Try
+        DGV_AllProfile.Cursor = Cursors.Arrow
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub UCDebitCredit_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGVAllProfile)
@@ -999,7 +1011,7 @@ Public Class UCDebitCredit
             DGV_AllProfile.Visible = False
             'DGV_AllProfile.Width = 705 + orgWdt
 
-            If cboType.Text = "Customer" Or cboType.Text = "Delivery" Or cboType.Text = "Supplier" Then
+            If cboType.Text = "Customer" Or cboType.Text = "Delivery" Or cboType.Text = "Supplier" Or cboType.Text = "Consignment" Then
                 If cboSearch.Text <> "Point History" Then
                     pnlVr.Visible = True
                     Dgv_ByOne.Width = 705 + orgWdt
@@ -1009,7 +1021,7 @@ Public Class UCDebitCredit
                 End If
 
             Else
-                    pnlVr.Visible = False
+                pnlVr.Visible = False
                 Dgv_ByOne.Width = 705 + orgWdt + pnlVr.Width
             End If
 
@@ -1232,5 +1244,17 @@ Public Class UCDebitCredit
 
         DGVDueDate.DefaultCellStyle.WrapMode = DataGridViewTriState.True
         DGVDueDate.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+    End Sub
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        FrmDeperationRecord.ShowDialog()
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        FrmCashAccountRecord.ShowDialog()
+    End Sub
+
+    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
+        FrmCashBookRecord.ShowDialog()
     End Sub
 End Class

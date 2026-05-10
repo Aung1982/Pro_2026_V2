@@ -27,14 +27,11 @@ Partial Class UCAccountOut
         Me.lblFix = New System.Windows.Forms.Label()
         Me.PrintPreviewDialog1 = New System.Windows.Forms.PrintPreviewDialog()
         Me.lblCredit = New System.Windows.Forms.Label()
-        Me.lblCA = New System.Windows.Forms.Label()
         Me.pnlCashBook = New System.Windows.Forms.Panel()
         Me.pnlLedger = New System.Windows.Forms.Panel()
-        Me.pnlCashAccount = New System.Windows.Forms.Panel()
         Me.pnlCredit = New System.Windows.Forms.Panel()
         Me.pnlCashBook.SuspendLayout()
         Me.pnlLedger.SuspendLayout()
-        Me.pnlCashAccount.SuspendLayout()
         Me.pnlCredit.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -86,29 +83,15 @@ Partial Class UCAccountOut
         Me.lblCredit.Location = New System.Drawing.Point(22, 7)
         Me.lblCredit.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblCredit.Name = "lblCredit"
-        Me.lblCredit.Size = New System.Drawing.Size(58, 26)
+        Me.lblCredit.Size = New System.Drawing.Size(62, 26)
         Me.lblCredit.TabIndex = 3334
-        Me.lblCredit.Text = "အကြွေး"
-        '
-        'lblCA
-        '
-        Me.lblCA.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblCA.AutoSize = True
-        Me.lblCA.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.lblCA.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblCA.ForeColor = System.Drawing.Color.Black
-        Me.lblCA.Location = New System.Drawing.Point(3, 7)
-        Me.lblCA.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
-        Me.lblCA.Name = "lblCA"
-        Me.lblCA.Size = New System.Drawing.Size(98, 26)
-        Me.lblCA.TabIndex = 3336
-        Me.lblCA.Text = "Cash Account"
+        Me.lblCredit.Text = "လယ်ဂျာ"
         '
         'pnlCashBook
         '
         Me.pnlCashBook.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlCashBook.Controls.Add(Me.lblCashBook)
-        Me.pnlCashBook.Location = New System.Drawing.Point(844, 14)
+        Me.pnlCashBook.Location = New System.Drawing.Point(951, 14)
         Me.pnlCashBook.Name = "pnlCashBook"
         Me.pnlCashBook.Size = New System.Drawing.Size(104, 39)
         Me.pnlCashBook.TabIndex = 3432
@@ -117,25 +100,16 @@ Partial Class UCAccountOut
         '
         Me.pnlLedger.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlLedger.Controls.Add(Me.lblFix)
-        Me.pnlLedger.Location = New System.Drawing.Point(951, 14)
+        Me.pnlLedger.Location = New System.Drawing.Point(1058, 14)
         Me.pnlLedger.Name = "pnlLedger"
         Me.pnlLedger.Size = New System.Drawing.Size(104, 39)
         Me.pnlLedger.TabIndex = 3433
-        '
-        'pnlCashAccount
-        '
-        Me.pnlCashAccount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlCashAccount.Controls.Add(Me.lblCA)
-        Me.pnlCashAccount.Location = New System.Drawing.Point(1165, 14)
-        Me.pnlCashAccount.Name = "pnlCashAccount"
-        Me.pnlCashAccount.Size = New System.Drawing.Size(104, 39)
-        Me.pnlCashAccount.TabIndex = 3435
         '
         'pnlCredit
         '
         Me.pnlCredit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.pnlCredit.Controls.Add(Me.lblCredit)
-        Me.pnlCredit.Location = New System.Drawing.Point(1058, 14)
+        Me.pnlCredit.Location = New System.Drawing.Point(1165, 14)
         Me.pnlCredit.Name = "pnlCredit"
         Me.pnlCredit.Size = New System.Drawing.Size(104, 39)
         Me.pnlCredit.TabIndex = 3434
@@ -146,7 +120,6 @@ Partial Class UCAccountOut
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.Controls.Add(Me.pnlCashAccount)
         Me.Controls.Add(Me.pnlLedger)
         Me.Controls.Add(Me.pnlCredit)
         Me.Controls.Add(Me.pnlCashBook)
@@ -158,8 +131,6 @@ Partial Class UCAccountOut
         Me.pnlCashBook.PerformLayout()
         Me.pnlLedger.ResumeLayout(False)
         Me.pnlLedger.PerformLayout()
-        Me.pnlCashAccount.ResumeLayout(False)
-        Me.pnlCashAccount.PerformLayout()
         Me.pnlCredit.ResumeLayout(False)
         Me.pnlCredit.PerformLayout()
         Me.ResumeLayout(False)
@@ -169,9 +140,7 @@ Partial Class UCAccountOut
     Friend WithEvents lblFix As Label
     Friend WithEvents PrintPreviewDialog1 As PrintPreviewDialog
     Friend WithEvents lblCredit As Label
-    Friend WithEvents lblCA As Label
     Friend WithEvents pnlCashBook As Panel
     Friend WithEvents pnlLedger As Panel
-    Friend WithEvents pnlCashAccount As Panel
     Friend WithEvents pnlCredit As Panel
 End Class

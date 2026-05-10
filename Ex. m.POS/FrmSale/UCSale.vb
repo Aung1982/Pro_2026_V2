@@ -2780,7 +2780,6 @@ Public Class UCSale
         Dim VNo As String = "Trn." & LoginDate & "." & AcNo & "." & Now.TimeOfDay.Hours & Now.TimeOfDay.Minutes & Now.TimeOfDay.Seconds & "." & CaNo
         Try
 
-
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("rkey") = RegKey
             jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")

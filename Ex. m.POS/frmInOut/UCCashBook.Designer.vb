@@ -44,6 +44,7 @@ Partial Class UCCashBook
         Me.ToolStripMenuItem3 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem17 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem29 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator7 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripMenuItem30 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem4 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem18 = New System.Windows.Forms.ToolStripMenuItem()
@@ -73,7 +74,9 @@ Partial Class UCCashBook
         Me.OtherToolStripMenuItem2 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem12 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem27 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator8 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripMenuItem28 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator9 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripMenuItem26 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem34 = New System.Windows.Forms.ToolStripMenuItem()
         Me.OtherToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
@@ -89,17 +92,23 @@ Partial Class UCCashBook
         Me.CreditGetToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CustomerMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.PaidCreditByAmount = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator11 = New System.Windows.Forms.ToolStripSeparator()
         Me.PaidCreditByVou = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator10 = New System.Windows.Forms.ToolStripSeparator()
         Me.CODMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.AdvanceReceivedToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CustomerAdvRcdMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SaYanBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SaYanBackSupplierMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator12 = New System.Windows.Forms.ToolStripSeparator()
         Me.SaYanBackOtherMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SiteBackInMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CustomerSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator15 = New System.Windows.Forms.ToolStripSeparator()
         Me.SupplierSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator13 = New System.Windows.Forms.ToolStripSeparator()
         Me.StaffSiteBackToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator14 = New System.Windows.Forms.ToolStripSeparator()
         Me.OtherSiteBackMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.BankLoanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.BankToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -109,8 +118,11 @@ Partial Class UCCashBook
         Me.OtherPrePaidMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.AccountPayableToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.APCustomerMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator18 = New System.Windows.Forms.ToolStripSeparator()
         Me.APSupplierMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator16 = New System.Windows.Forms.ToolStripSeparator()
         Me.APStaffMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator17 = New System.Windows.Forms.ToolStripSeparator()
         Me.APOtherMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem33 = New System.Windows.Forms.ToolStripMenuItem()
         Me.OtherToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -144,18 +156,6 @@ Partial Class UCCashBook
         Me.btnFind = New System.Windows.Forms.PictureBox()
         Me.btnOpening = New System.Windows.Forms.PictureBox()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.ToolStripSeparator7 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator8 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator9 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator10 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator11 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator12 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator13 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator14 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator15 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator16 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator17 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ToolStripSeparator18 = New System.Windows.Forms.ToolStripSeparator()
         Me.pnlCashBook.SuspendLayout()
         CType(Me.DgvCB, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MstOpening.SuspendLayout()
@@ -325,7 +325,7 @@ Partial Class UCCashBook
         'ToolStripMenuItem16
         '
         Me.ToolStripMenuItem16.Name = "ToolStripMenuItem16"
-        Me.ToolStripMenuItem16.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem16.Size = New System.Drawing.Size(144, 30)
         Me.ToolStripMenuItem16.Text = "Customer"
         '
         'ToolStripMenuItem3
@@ -340,7 +340,7 @@ Partial Class UCCashBook
         '
         Me.ToolStripMenuItem17.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem29, Me.ToolStripSeparator7, Me.ToolStripMenuItem30})
         Me.ToolStripMenuItem17.Name = "ToolStripMenuItem17"
-        Me.ToolStripMenuItem17.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem17.Size = New System.Drawing.Size(136, 30)
         Me.ToolStripMenuItem17.Text = "Supplier"
         Me.ToolStripMenuItem17.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
@@ -349,6 +349,11 @@ Partial Class UCCashBook
         Me.ToolStripMenuItem29.Name = "ToolStripMenuItem29"
         Me.ToolStripMenuItem29.Size = New System.Drawing.Size(252, 30)
         Me.ToolStripMenuItem29.Text = "အကြွေးဆပ် (ငွေပမာဏဖြင့်)"
+        '
+        'ToolStripSeparator7
+        '
+        Me.ToolStripSeparator7.Name = "ToolStripSeparator7"
+        Me.ToolStripSeparator7.Size = New System.Drawing.Size(249, 6)
         '
         'ToolStripMenuItem30
         '
@@ -482,40 +487,40 @@ Partial Class UCCashBook
         'ToolStripMenuItem15
         '
         Me.ToolStripMenuItem15.Name = "ToolStripMenuItem15"
-        Me.ToolStripMenuItem15.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem15.Size = New System.Drawing.Size(144, 30)
         Me.ToolStripMenuItem15.Text = "Customer"
         '
         'ToolStripSeparator1
         '
         Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
-        Me.ToolStripSeparator1.Size = New System.Drawing.Size(177, 6)
+        Me.ToolStripSeparator1.Size = New System.Drawing.Size(141, 6)
         '
         'SupplierToolStripMenuItem
         '
         Me.SupplierToolStripMenuItem.Name = "SupplierToolStripMenuItem"
-        Me.SupplierToolStripMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.SupplierToolStripMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.SupplierToolStripMenuItem.Text = "Supplier"
         '
         'ToolStripSeparator5
         '
         Me.ToolStripSeparator5.Name = "ToolStripSeparator5"
-        Me.ToolStripSeparator5.Size = New System.Drawing.Size(177, 6)
+        Me.ToolStripSeparator5.Size = New System.Drawing.Size(141, 6)
         '
         'ဝနထမToolStripMenuItem
         '
         Me.ဝနထမToolStripMenuItem.Name = "ဝနထမToolStripMenuItem"
-        Me.ဝနထမToolStripMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.ဝနထမToolStripMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.ဝနထမToolStripMenuItem.Text = "ဝန်ထမ်း"
         '
         'ToolStripSeparator6
         '
         Me.ToolStripSeparator6.Name = "ToolStripSeparator6"
-        Me.ToolStripSeparator6.Size = New System.Drawing.Size(177, 6)
+        Me.ToolStripSeparator6.Size = New System.Drawing.Size(141, 6)
         '
         'OtherToolStripMenuItem2
         '
         Me.OtherToolStripMenuItem2.Name = "OtherToolStripMenuItem2"
-        Me.OtherToolStripMenuItem2.Size = New System.Drawing.Size(180, 30)
+        Me.OtherToolStripMenuItem2.Size = New System.Drawing.Size(144, 30)
         Me.OtherToolStripMenuItem2.Text = "Other"
         '
         'ToolStripMenuItem12
@@ -528,19 +533,29 @@ Partial Class UCCashBook
         'ToolStripMenuItem27
         '
         Me.ToolStripMenuItem27.Name = "ToolStripMenuItem27"
-        Me.ToolStripMenuItem27.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem27.Size = New System.Drawing.Size(159, 30)
         Me.ToolStripMenuItem27.Text = "ဝယ်"
+        '
+        'ToolStripSeparator8
+        '
+        Me.ToolStripSeparator8.Name = "ToolStripSeparator8"
+        Me.ToolStripSeparator8.Size = New System.Drawing.Size(156, 6)
         '
         'ToolStripMenuItem28
         '
         Me.ToolStripMenuItem28.Name = "ToolStripMenuItem28"
-        Me.ToolStripMenuItem28.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem28.Size = New System.Drawing.Size(159, 30)
         Me.ToolStripMenuItem28.Text = "အရစ်ကျဆပ်"
+        '
+        'ToolStripSeparator9
+        '
+        Me.ToolStripSeparator9.Name = "ToolStripSeparator9"
+        Me.ToolStripSeparator9.Size = New System.Drawing.Size(156, 6)
         '
         'ToolStripMenuItem26
         '
         Me.ToolStripMenuItem26.Name = "ToolStripMenuItem26"
-        Me.ToolStripMenuItem26.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem26.Size = New System.Drawing.Size(159, 30)
         Me.ToolStripMenuItem26.Text = "ရောင်း"
         '
         'ToolStripMenuItem34
@@ -653,7 +668,7 @@ Partial Class UCCashBook
         Me.CustomerMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PaidCreditByAmount, Me.ToolStripSeparator11, Me.PaidCreditByVou})
         Me.CustomerMenuItem.ForeColor = System.Drawing.Color.Black
         Me.CustomerMenuItem.Name = "CustomerMenuItem"
-        Me.CustomerMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.CustomerMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.CustomerMenuItem.Text = "Customer"
         Me.CustomerMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
@@ -665,6 +680,11 @@ Partial Class UCCashBook
         Me.PaidCreditByAmount.Size = New System.Drawing.Size(254, 30)
         Me.PaidCreditByAmount.Text = "အကြွေးရငွေ (ငွေပမာဏဖြင့်)"
         '
+        'ToolStripSeparator11
+        '
+        Me.ToolStripSeparator11.Name = "ToolStripSeparator11"
+        Me.ToolStripSeparator11.Size = New System.Drawing.Size(251, 6)
+        '
         'PaidCreditByVou
         '
         Me.PaidCreditByVou.AutoSize = False
@@ -674,12 +694,17 @@ Partial Class UCCashBook
         Me.PaidCreditByVou.Size = New System.Drawing.Size(258, 35)
         Me.PaidCreditByVou.Text = "အကြွေးရငွေ (ဘောင်ချာဖြင့်)"
         '
+        'ToolStripSeparator10
+        '
+        Me.ToolStripSeparator10.Name = "ToolStripSeparator10"
+        Me.ToolStripSeparator10.Size = New System.Drawing.Size(141, 6)
+        '
         'CODMenuItem1
         '
         Me.CODMenuItem1.BackColor = System.Drawing.SystemColors.Control
         Me.CODMenuItem1.ForeColor = System.Drawing.Color.Black
         Me.CODMenuItem1.Name = "CODMenuItem1"
-        Me.CODMenuItem1.Size = New System.Drawing.Size(180, 30)
+        Me.CODMenuItem1.Size = New System.Drawing.Size(144, 30)
         Me.CODMenuItem1.Text = "COD"
         '
         'AdvanceReceivedToolStripMenuItem
@@ -695,7 +720,7 @@ Partial Class UCCashBook
         'CustomerAdvRcdMenuItem
         '
         Me.CustomerAdvRcdMenuItem.Name = "CustomerAdvRcdMenuItem"
-        Me.CustomerAdvRcdMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.CustomerAdvRcdMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.CustomerAdvRcdMenuItem.Text = "Customer"
         '
         'SaYanBackMenuItem
@@ -710,13 +735,18 @@ Partial Class UCCashBook
         'SaYanBackSupplierMenuItem
         '
         Me.SaYanBackSupplierMenuItem.Name = "SaYanBackSupplierMenuItem"
-        Me.SaYanBackSupplierMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.SaYanBackSupplierMenuItem.Size = New System.Drawing.Size(136, 30)
         Me.SaYanBackSupplierMenuItem.Text = "Supplier"
+        '
+        'ToolStripSeparator12
+        '
+        Me.ToolStripSeparator12.Name = "ToolStripSeparator12"
+        Me.ToolStripSeparator12.Size = New System.Drawing.Size(133, 6)
         '
         'SaYanBackOtherMenuItem
         '
         Me.SaYanBackOtherMenuItem.Name = "SaYanBackOtherMenuItem"
-        Me.SaYanBackOtherMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.SaYanBackOtherMenuItem.Size = New System.Drawing.Size(136, 30)
         Me.SaYanBackOtherMenuItem.Text = "Other"
         '
         'SiteBackInMenuItem
@@ -731,25 +761,40 @@ Partial Class UCCashBook
         'CustomerSiteBackMenuItem
         '
         Me.CustomerSiteBackMenuItem.Name = "CustomerSiteBackMenuItem"
-        Me.CustomerSiteBackMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.CustomerSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.CustomerSiteBackMenuItem.Text = "Customer"
+        '
+        'ToolStripSeparator15
+        '
+        Me.ToolStripSeparator15.Name = "ToolStripSeparator15"
+        Me.ToolStripSeparator15.Size = New System.Drawing.Size(141, 6)
         '
         'SupplierSiteBackMenuItem
         '
         Me.SupplierSiteBackMenuItem.Name = "SupplierSiteBackMenuItem"
-        Me.SupplierSiteBackMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.SupplierSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.SupplierSiteBackMenuItem.Text = "Supplier"
+        '
+        'ToolStripSeparator13
+        '
+        Me.ToolStripSeparator13.Name = "ToolStripSeparator13"
+        Me.ToolStripSeparator13.Size = New System.Drawing.Size(141, 6)
         '
         'StaffSiteBackToolStripMenuItem
         '
         Me.StaffSiteBackToolStripMenuItem.Name = "StaffSiteBackToolStripMenuItem"
-        Me.StaffSiteBackToolStripMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.StaffSiteBackToolStripMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.StaffSiteBackToolStripMenuItem.Text = "ဝန်ထမ်း"
+        '
+        'ToolStripSeparator14
+        '
+        Me.ToolStripSeparator14.Name = "ToolStripSeparator14"
+        Me.ToolStripSeparator14.Size = New System.Drawing.Size(141, 6)
         '
         'OtherSiteBackMenuItem
         '
         Me.OtherSiteBackMenuItem.Name = "OtherSiteBackMenuItem"
-        Me.OtherSiteBackMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.OtherSiteBackMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.OtherSiteBackMenuItem.Text = "Other"
         '
         'BankLoanToolStripMenuItem
@@ -765,7 +810,7 @@ Partial Class UCCashBook
         'BankToolStripMenuItem
         '
         Me.BankToolStripMenuItem.Name = "BankToolStripMenuItem"
-        Me.BankToolStripMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.BankToolStripMenuItem.Size = New System.Drawing.Size(116, 30)
         Me.BankToolStripMenuItem.Text = "Bank"
         '
         'OthIncomeToolStripMenuItem
@@ -798,7 +843,7 @@ Partial Class UCCashBook
         'OtherPrePaidMenuItem
         '
         Me.OtherPrePaidMenuItem.Name = "OtherPrePaidMenuItem"
-        Me.OtherPrePaidMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.OtherPrePaidMenuItem.Size = New System.Drawing.Size(119, 30)
         Me.OtherPrePaidMenuItem.Text = "Other"
         '
         'AccountPayableToolStripMenuItem
@@ -813,25 +858,40 @@ Partial Class UCCashBook
         'APCustomerMenuItem
         '
         Me.APCustomerMenuItem.Name = "APCustomerMenuItem"
-        Me.APCustomerMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.APCustomerMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.APCustomerMenuItem.Text = "Customer"
+        '
+        'ToolStripSeparator18
+        '
+        Me.ToolStripSeparator18.Name = "ToolStripSeparator18"
+        Me.ToolStripSeparator18.Size = New System.Drawing.Size(141, 6)
         '
         'APSupplierMenuItem
         '
         Me.APSupplierMenuItem.Name = "APSupplierMenuItem"
-        Me.APSupplierMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.APSupplierMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.APSupplierMenuItem.Text = "Supplier"
+        '
+        'ToolStripSeparator16
+        '
+        Me.ToolStripSeparator16.Name = "ToolStripSeparator16"
+        Me.ToolStripSeparator16.Size = New System.Drawing.Size(141, 6)
         '
         'APStaffMenuItem
         '
         Me.APStaffMenuItem.Name = "APStaffMenuItem"
-        Me.APStaffMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.APStaffMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.APStaffMenuItem.Text = "ဝန်ထမ်း"
+        '
+        'ToolStripSeparator17
+        '
+        Me.ToolStripSeparator17.Name = "ToolStripSeparator17"
+        Me.ToolStripSeparator17.Size = New System.Drawing.Size(141, 6)
         '
         'APOtherMenuItem
         '
         Me.APOtherMenuItem.Name = "APOtherMenuItem"
-        Me.APOtherMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.APOtherMenuItem.Size = New System.Drawing.Size(144, 30)
         Me.APOtherMenuItem.Text = "Other"
         '
         'ToolStripMenuItem33
@@ -1166,66 +1226,6 @@ Partial Class UCCashBook
         Me.PictureBox4.TabIndex = 3558
         Me.PictureBox4.TabStop = False
         Me.PictureBox4.Visible = False
-        '
-        'ToolStripSeparator7
-        '
-        Me.ToolStripSeparator7.Name = "ToolStripSeparator7"
-        Me.ToolStripSeparator7.Size = New System.Drawing.Size(249, 6)
-        '
-        'ToolStripSeparator8
-        '
-        Me.ToolStripSeparator8.Name = "ToolStripSeparator8"
-        Me.ToolStripSeparator8.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator9
-        '
-        Me.ToolStripSeparator9.Name = "ToolStripSeparator9"
-        Me.ToolStripSeparator9.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator10
-        '
-        Me.ToolStripSeparator10.Name = "ToolStripSeparator10"
-        Me.ToolStripSeparator10.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator11
-        '
-        Me.ToolStripSeparator11.Name = "ToolStripSeparator11"
-        Me.ToolStripSeparator11.Size = New System.Drawing.Size(251, 6)
-        '
-        'ToolStripSeparator12
-        '
-        Me.ToolStripSeparator12.Name = "ToolStripSeparator12"
-        Me.ToolStripSeparator12.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator13
-        '
-        Me.ToolStripSeparator13.Name = "ToolStripSeparator13"
-        Me.ToolStripSeparator13.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator14
-        '
-        Me.ToolStripSeparator14.Name = "ToolStripSeparator14"
-        Me.ToolStripSeparator14.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator15
-        '
-        Me.ToolStripSeparator15.Name = "ToolStripSeparator15"
-        Me.ToolStripSeparator15.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator16
-        '
-        Me.ToolStripSeparator16.Name = "ToolStripSeparator16"
-        Me.ToolStripSeparator16.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator17
-        '
-        Me.ToolStripSeparator17.Name = "ToolStripSeparator17"
-        Me.ToolStripSeparator17.Size = New System.Drawing.Size(177, 6)
-        '
-        'ToolStripSeparator18
-        '
-        Me.ToolStripSeparator18.Name = "ToolStripSeparator18"
-        Me.ToolStripSeparator18.Size = New System.Drawing.Size(177, 6)
         '
         'UCCashBook
         '

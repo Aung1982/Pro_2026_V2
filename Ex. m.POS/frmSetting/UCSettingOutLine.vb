@@ -3,6 +3,7 @@
     Dim uc_uSRpER As UCPermission = New UCPermission
     Dim uc_ULog As UCSet_ULog = New UCSet_ULog
     Dim UC_SPrinter As UCSet_Printer = New UCSet_Printer
+    Dim UC_CashAccount As UCCashAccount = New UCCashAccount
     Public Sub loadIni()
 
         pnlShopDetails.BackColor = Sl_Clr
@@ -16,12 +17,13 @@
         'imgPermission.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
         'imgRcd.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
         'imgPtr.BackgroundImage = Ex.m.POS_PRO.My.Resources.sale_select_empty
-
+        pnlCashAccount.BackColor = Color.White
         pnlShopDetails.BackColor = Color.White
         pnlPermission.BackColor = Color.White
         pnlLog.BackColor = Color.White
         pnlPrtVr.BackColor = Color.White
 
+        lblCashAccount.ForeColor = Color.Black
         lblShopDetails.ForeColor = Color.Black
         lblPermission.ForeColor = Color.Black
         lblLog.ForeColor = Color.Black
@@ -93,5 +95,19 @@
         lblLog.ForeColor = Color.White
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
+    End Sub
+
+    Private Sub lblCashAccount_Click(sender As Object, e As EventArgs) Handles lblCashAccount.Click
+        If P_Acc_CA = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+
+        InClr()
+        FrmDeshboard.UCFormPanel(UC_CashAccount, FrmDeshboard.Panel_Main)
+        UC_CashAccount.LoadIni()
+
+        pnlCashAccount.BackColor = Sl_Clr
+        lblCashAccount.ForeColor = Color.White
     End Sub
 End Class

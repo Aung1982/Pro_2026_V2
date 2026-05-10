@@ -44,7 +44,6 @@ Partial Class FrmOpeningProfile
         Me.txtAddress = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.cboProfile = New System.Windows.Forms.ComboBox()
-        Me.ChkConsig = New System.Windows.Forms.CheckBox()
         Me.txtYaAmt = New System.Windows.Forms.TextBox()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
@@ -283,18 +282,6 @@ Partial Class FrmOpeningProfile
         Me.cboProfile.Size = New System.Drawing.Size(165, 34)
         Me.cboProfile.TabIndex = 1
         '
-        'ChkConsig
-        '
-        Me.ChkConsig.AutoSize = True
-        Me.ChkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ChkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.ChkConsig.Location = New System.Drawing.Point(244, 337)
-        Me.ChkConsig.Name = "ChkConsig"
-        Me.ChkConsig.Size = New System.Drawing.Size(184, 30)
-        Me.ChkConsig.TabIndex = 11
-        Me.ChkConsig.Text = "is Consignment Supplier"
-        Me.ChkConsig.UseVisualStyleBackColor = True
-        '
         'txtYaAmt
         '
         Me.txtYaAmt.BackColor = System.Drawing.Color.White
@@ -364,7 +351,6 @@ Partial Class FrmOpeningProfile
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(561, 560)
         Me.Controls.Add(Me.cboName)
-        Me.Controls.Add(Me.ChkConsig)
         Me.Controls.Add(Me.txtYaAmt)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.Label7)
@@ -423,7 +409,6 @@ Partial Class FrmOpeningProfile
     Friend WithEvents txtAddress As TextBox
     Friend WithEvents Label4 As Label
     Friend WithEvents cboProfile As ComboBox
-    Friend WithEvents ChkConsig As CheckBox
     Friend WithEvents txtYaAmt As TextBox
     Friend WithEvents Label5 As Label
     Friend WithEvents Label7 As Label

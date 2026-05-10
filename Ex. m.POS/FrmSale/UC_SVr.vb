@@ -701,8 +701,8 @@ Public Class UC_SVr
                 End With
             Next
             'dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,isEdit
+            Dim x As Integer = 0
             For k As Integer = 0 To dt_Refund.Rows().Count - 1
-                Dim x As Integer = 0
                 With dt_Refund.Rows(k)
                     If .Item("mQty") > 0 Then
                         DgvRefundedItem.Rows.Add()

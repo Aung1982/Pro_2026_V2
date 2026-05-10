@@ -73,11 +73,11 @@ Public Class FrmTitleExpense
         FrmTitleExpenseAdd.ShowDialog()
     End Sub
 
-    Public Async Sub LoadTitleName()
+    Public Sub LoadTitleName()
         Try
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ExpTitle/" & DbName & "/" & RegKey)
+            dt = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Setting/loadDGV_ExpTitle/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             With DGVTitleName
                 .DataSource = Nothing
@@ -103,6 +103,7 @@ Public Class FrmTitleExpense
         'Dim x_ As Integer = Srv_AID ' ChangeNumber(txtCA_AID.Text)
         If Srv_AID > 0 Then
             With FrmTitleExpenseAddSub
+                .Text = "ခေါင်းစဉ်ခွဲ"
                 .txtSrvName.Text = txtSrv_Name.Text
                 .OldAccount = ""
                 .ShowDialog()
@@ -111,12 +112,12 @@ Public Class FrmTitleExpense
             MsgBox("Select Cash Account!")
         End If
     End Sub
-    Public Async Sub LoadSubServices(ByVal id As Integer)
+    Public Sub LoadSubServices(ByVal id As Integer)
         'TblExpTitle AID,tName,rKey
         'TblExpSubTitle AID,tAID,SubName,rKey
         Dim dt As New DataTable
         Me.Cursor = Cursors.WaitCursor
-        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ExpSubTitle/" & DbName & "/" & RegKey & "/" & id)
+        dt = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Setting/loadDGV_ExpSubTitle/" & DbName & "/" & RegKey & "/" & id)
         Me.Cursor = Cursors.Arrow
         With DGVSubTitleName
             .DataSource = Nothing
@@ -144,6 +145,7 @@ Public Class FrmTitleExpense
             Dim AID_ As Integer = DGVSubTitleName.CurrentRow.Cells(3).Value
             If AID_ > 0 Then
                 With FrmTitleExpenseAddSub
+                    .Text = "ခေါင်းစဉ်ခွဲ"
                     .txtSrvName.Text = txtSrv_Name.Text
                     .OldAccount = DGVSubTitleName.CurrentRow.Cells(1).Value.ToString
                     .txtSubSrvName.Text = DGVSubTitleName.CurrentRow.Cells(1).Value.ToString

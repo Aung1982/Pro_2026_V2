@@ -1151,28 +1151,31 @@ Public Class UC_PVr
                 If OutAmt_b > 0 Then isPaidedBank = 1
                 Dim Blc_Upd As Double = 0
                 Dim StrMsg As String = ""
-                If DefAmt < OutAmt Then
-                    Blc_Upd = DefAmt
-                Else
-                    Blc_Upd = OutAmt
-                End If
-                If isPaidedBank = 0 Then
-                    StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
-                Else
-                    StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
-                End If
-                If Blc_Upd > 0 Then
-                    Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                    If d2 = 6 Then
-                        ReFundAmt = Blc_Upd
-                        isCrdPurchase = 1
+
+                If isConsign_ = 0 Then
+                    If DefAmt < OutAmt Then
+                        Blc_Upd = DefAmt
+                    Else
+                        Blc_Upd = OutAmt
+                    End If
+                    If isPaidedBank = 0 Then
+                        StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+                    Else
+                        StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+                    End If
+                    If Blc_Upd > 0 Then
+                        Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                        If d2 = 6 Then
+                            ReFundAmt = Blc_Upd
+                            isCrdPurchase = 1
+                        Else
+                            ReFundAmt = 0
+                            isCrdPurchase = 0
+                        End If
                     Else
                         ReFundAmt = 0
                         isCrdPurchase = 0
                     End If
-                Else
-                    ReFundAmt = 0
-                    isCrdPurchase = 0
                 End If
             End If
 

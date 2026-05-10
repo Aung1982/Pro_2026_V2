@@ -471,62 +471,7 @@ Public Class UCSet_Printer
             End If
         End With
     End Sub
-    'Private Function DbReSet(ByVal rKey As String) As Boolean
-    '    'Dim SrvConn As String = "DATA SOURCE=" & sv & ",1433;Initial Catalog = " & db & ";User Id =sa; Password = " & SrvPwd & ";"
-    '    'Dim SConn As New SqlConnection(conn)
-    '    Dim Sq_ As String = "Delete From TblBalance Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblCatg Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblCProfile Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblCurrency Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblPSaveDraft Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblPurchase Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblPurchasePrice Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblSale Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblServices Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblSProfile Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblSSaveDraft Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblStock Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblStockTranfer Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblUnit Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblUsgDmg Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblLog Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblRePrint Where rKey = '" & rKey & "';"
-    '    Sq_ = Sq_ & "Delete From TblSaleUnit Where rKey = '" & rKey & "';"
-    '    '    UpdSql = UpdSql & "INSERT INTO TblLog (Action,Date,DTime,Usr,rKey) values (N'Login Account','" & LoginDate & "','" & Now.TimeOfDay().ToString() & "',N'" & txtUName.Text & "','" & RegKey & "');"
-    '    Sq_ = Sq_ & "INSERT INTO TblLog (Action,Usr,rKey) values (N'Database RESET',N'" & LoginUser & "," & LoginCashAccount & "','" & rKey & "');"
-    '    Return CreateTBL(Sq_)
-    'End Function
 
-    'Private Sub chkOffUpd_Click(sender As Object, e As EventArgs) Handles chkOffUpd.Click
-    '    Dim SConnString As String = ReadConn("ExConn.dll")
-    '    LoginConn.ConnectionString = SConnString
-    '    Dim da As SqlDataAdapter
-    '    Dim ds As New DataSet
-    '    Dim url As String = ""
-    '    Dim vDetails As String = ""
-    '    Dim Sq_ As String = "Select Top(1) IDate,url,vDetails,Version,Server From TblVersion where Server = 'Offline' order by aid desc"
-    '    'CName,CPh,CTown,OTP
-    '    da = New SqlDataAdapter(Sq_, LoginConn)
-    '    da.Fill(ds, "E")
-    '    If ds.Tables("E").Rows().Count > 0 Then
-    '        sf_versionNew = ds.Tables("E").Rows(0).Item("Version").ToString
-    '        url = ds.Tables("E").Rows(0).Item("url").ToString
-    '        vDetails = ds.Tables("E").Rows(0).Item("vDetails").ToString
-    '    End If
-
-    '    If sf_version <> sf_versionNew Then
-    '        Dim result As DialogResult = MessageBox.Show("Excellent mPOS version. " & sf_versionNew & " Update လုပ်မည်။", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Stop)
-    '        Select Case result
-    '            Case DialogResult.OK
-    '                Dim Dtl() As String = vDetails.Split("£")
-    '                '"ftp://150.95.88.225:21/Ex.m.POS(1-2-2022).zip£Ex.m.POS(1-2-2022).zip£Administrator£uGefx&dk;qmAm2021£1.0.0.3"
-    '                '   "ftp://150.95.88.201:21/Ex.m.POS(31-1-2022).zip£Ex.m.POS(31-1-2022).zip£1.0.0.3£ExcellentUpd£tdwfZJvefhjrefrm@2021"
-    '                Dim l_app As String = url & "£" & Dtl(0) & "£" & sf_versionNew & "£" & Dtl(1) & "£" & Dtl(2)
-    '                If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
-    '                End
-    '        End Select
-    '    End If
-    'End Sub
     Private Sub PicSlip_Click(sender As Object, e As EventArgs) Handles PicSlip.Click
         Slipimg_vrStd = False
         Try

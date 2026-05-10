@@ -546,10 +546,22 @@
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\UCCashAccount.Designer.vb">
+    <Compile Include="frmReport\FrmCashAccountRecord.Designer.vb">
+      <DependentUpon>FrmCashAccountRecord.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmCashAccountRecord.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReport\FrmCashBookRecord.Designer.vb">
+      <DependentUpon>FrmCashBookRecord.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmReport\FrmCashBookRecord.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\UCCashAccount.Designer.vb">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\UCCashAccount.vb">
+    <Compile Include="frmSetting\UCCashAccount.vb">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="frmInOut\UCGenrealLedger.Designer.vb">
@@ -750,10 +762,10 @@
     <Compile Include="frmReport\UCReportOut.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmAddCAccount.Designer.vb">
+    <Compile Include="frmSetting\frmCashAccount\FrmAddCAccount.Designer.vb">
       <DependentUpon>FrmAddCAccount.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmAddCAccount.vb">
+    <Compile Include="frmSetting\frmCashAccount\FrmAddCAccount.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCPaidByVr.designer.vb">
@@ -1104,16 +1116,16 @@
     <Compile Include="frmSetting\FrmAccSetStore.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmAddAccount.Designer.vb">
+    <Compile Include="frmSetting\frmCashAccount\FrmAddAccount.Designer.vb">
       <DependentUpon>FrmAddAccount.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmAddAccount.vb">
+    <Compile Include="frmSetting\frmCashAccount\FrmAddAccount.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmCashAccountName.Designer.vb">
+    <Compile Include="frmSetting\frmCashAccount\FrmCashAccountName.Designer.vb">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
     </Compile>
-    <Compile Include="frmInOut\frmCashAccount\FrmCashAccountName.vb">
+    <Compile Include="frmSetting\frmCashAccount\FrmCashAccountName.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\FrmChangeAccountPwd.Designer.vb">
@@ -1265,12 +1277,6 @@
       <DependentUpon>FrmChangeAccPwd.vb</DependentUpon>
     </Compile>
     <Compile Include="frmShop\FrmChangeAccPwd.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frmShop\FrmChangeChrPwd.Designer.vb">
-      <DependentUpon>FrmChangeChrPwd.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmShop\FrmChangeChrPwd.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmShop\FrmCloseShopProgress.Designer.vb">
@@ -1673,7 +1679,13 @@
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.resx">
       <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\UCCashAccount.resx">
+    <EmbeddedResource Include="frmReport\FrmCashAccountRecord.resx">
+      <DependentUpon>FrmCashAccountRecord.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport\FrmCashBookRecord.resx">
+      <DependentUpon>FrmCashBookRecord.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\UCCashAccount.resx">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\UCGenrealLedger.resx">
@@ -1775,7 +1787,7 @@
     <EmbeddedResource Include="frmReport\UCReportOut.resx">
       <DependentUpon>UCReportOut.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmAddCAccount.resx">
+    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmAddCAccount.resx">
       <DependentUpon>FrmAddCAccount.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCPaidByVr.resx">
@@ -1961,10 +1973,10 @@
     <EmbeddedResource Include="frmSetting\FrmAccSetStore.resx">
       <DependentUpon>FrmAccSetStore.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmAddAccount.resx">
+    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmAddAccount.resx">
       <DependentUpon>FrmAddAccount.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInOut\frmCashAccount\FrmCashAccountName.resx">
+    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCashAccountName.resx">
       <DependentUpon>FrmCashAccountName.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\FrmChangeAccountPwd.resx">
@@ -2041,9 +2053,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmChangeAccPwd.resx">
       <DependentUpon>FrmChangeAccPwd.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmShop\FrmChangeChrPwd.resx">
-      <DependentUpon>FrmChangeChrPwd.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmShop\FrmCloseShopProgress.resx">
       <DependentUpon>FrmCloseShopProgress.vb</DependentUpon>

@@ -16,7 +16,7 @@ Public Class FrmOpeningProfile
     Private Sub cboProfile_TextChanged(sender As Object, e As EventArgs) Handles cboProfile.TextChanged
         lblLimit.Visible = False
         txtLAmt.Visible = False
-        ChkConsig.Visible = False
+        'ChkConsig.Visible = False
 
         txtAddress.Visible = False
         cboDivision.Visible = False
@@ -55,7 +55,7 @@ Public Class FrmOpeningProfile
                 Label2.Visible = True
                 Label6.Visible = True
             Case "Supplier"
-                ChkConsig.Visible = True
+                'ChkConsig.Visible = True
 
                 txtAddress.Visible = True
                 cboDivision.Visible = True
@@ -78,7 +78,7 @@ Public Class FrmOpeningProfile
         txtLAmt.Text = ""
         cboTown.Text = ""
         cboDivision.Text = ""
-        ChkConsig.Checked = False
+        'ChkConsig.Checked = False
         txtPayAmt.Text = ""
         txtYaAmt.Text = ""
     End Sub
@@ -92,7 +92,7 @@ Public Class FrmOpeningProfile
         txtLAmt.Text = ""
         cboTown.Text = ""
         cboDivision.Text = ""
-        ChkConsig.Checked = False
+        'ChkConsig.Checked = False
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
@@ -192,9 +192,9 @@ Public Class FrmOpeningProfile
         cboDivision.Text = UnUsedRemove(cboDivision.Text)
         Dim aid_ As Integer = ChangeNumber(AID.Text)
         Dim isConsig As Integer = 0
-        If is_Consigment = True And ChkConsig.Checked = True Then
-            isConsig = 1
-        End If
+        'If is_Consigment = True And ChkConsig.Checked = True Then
+        '    isConsig = 1
+        'End If
         If cboName.Text <> "" Then
             Dim OpPayAmt As Double = ChangeNumber(txtPayAmt.Text)
             'Dim OpPayAmt_f As Double = ChangeNumber(txtOAmtF.Text)
@@ -370,7 +370,7 @@ Public Class FrmOpeningProfile
                         'SendNoti("Customer", "")
                     Else
                         If sqLiteUpdate <> "" Then
-                            CreateTBL_Off(sqLiteUpdate)
+                            CreateTBL_Off(sqLiteUpdate.Replace("«", ";"))
                             SendNoti("", sqLiteUpdate)
                         End If
                     End If
@@ -528,11 +528,11 @@ Public Class FrmOpeningProfile
                 cboTown.Text = dt.Rows(0).Item("Town").ToString
                 txtRemark.Text = dt.Rows(0).Item("Remark").ToString
                 txtOrgName.Text = dt.Rows(0).Item("SName").ToString
-                If dt.Rows(0).Item("isConsign") = 1 Then
-                    ChkConsig.Checked = True
-                Else
-                    ChkConsig.Checked = False
-                End If
+                'If dt.Rows(0).Item("isConsign") = 1 Then
+                '    ChkConsig.Checked = True
+                'Else
+                '    ChkConsig.Checked = False
+                'End If
 
                 Dim OAmt As Double = dt.Rows(0).Item("OAmt")
                 If OAmt > 0 Then

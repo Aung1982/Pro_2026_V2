@@ -324,6 +324,7 @@ Partial Class FrmExpense
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 351)
+        Me.Controls.Add(Me.cboTitle)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.cboCashBank)
@@ -335,7 +336,6 @@ Partial Class FrmExpense
         Me.Controls.Add(Me.txtRemark)
         Me.Controls.Add(Me.DgvRow)
         Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.cboTitle)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.txtAmount)

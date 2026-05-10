@@ -435,6 +435,7 @@ Public Class UCSet_Shop
                 is_PurchaseFocUsed = sToB(RadFOCPurchase.Tag) ' ChkFOCPurchase.Checked
                 is_Opening = sToB(RadOpening.Tag)
                 is_SaleRptInGp = sToB(RadSaleRptGp.Tag)
+                St_AppRegDate = NewDate
                 get_TaxPer = 0
                 If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
                 With FrmDeshboard

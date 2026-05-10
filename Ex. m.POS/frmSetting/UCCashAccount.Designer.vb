@@ -60,7 +60,6 @@ Partial Class UCCashAccount
         Me.DataGridViewTextBoxColumn21 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlCashAccount = New System.Windows.Forms.Panel()
         Me.PnlOpening = New System.Windows.Forms.Panel()
-        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
@@ -90,23 +89,24 @@ Partial Class UCCashAccount
         Me.btnCA = New System.Windows.Forms.Button()
         Me.BtnRcd = New System.Windows.Forms.Button()
         Me.pnlUpCA = New System.Windows.Forms.Panel()
+        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
+        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.pnlDate.SuspendLayout()
         CType(Me.DgvCA, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlCashAccount.SuspendLayout()
         Me.PnlOpening.SuspendLayout()
-        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGV_CBName, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DGV_CAName, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlUpCA.SuspendLayout()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'cboCashAccount
@@ -117,10 +117,11 @@ Partial Class UCCashAccount
         Me.cboCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashAccount.ForeColor = System.Drawing.Color.Black
         Me.cboCashAccount.FormattingEnabled = True
-        Me.cboCashAccount.Location = New System.Drawing.Point(538, 59)
+        Me.cboCashAccount.Location = New System.Drawing.Point(538, 6)
         Me.cboCashAccount.Name = "cboCashAccount"
         Me.cboCashAccount.Size = New System.Drawing.Size(146, 34)
         Me.cboCashAccount.TabIndex = 3493
+        Me.cboCashAccount.Visible = False
         '
         'pnlDate
         '
@@ -129,10 +130,11 @@ Partial Class UCCashAccount
         Me.pnlDate.Controls.Add(Me.cboDate)
         Me.pnlDate.Controls.Add(Me.txtSDate)
         Me.pnlDate.Controls.Add(Me.txtEDate)
-        Me.pnlDate.Location = New System.Drawing.Point(836, 56)
+        Me.pnlDate.Location = New System.Drawing.Point(836, 3)
         Me.pnlDate.Name = "pnlDate"
         Me.pnlDate.Size = New System.Drawing.Size(218, 40)
         Me.pnlDate.TabIndex = 3498
+        Me.pnlDate.Visible = False
         '
         'Button5
         '
@@ -182,10 +184,11 @@ Partial Class UCCashAccount
         Me.cboCashBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashBank.ForeColor = System.Drawing.Color.Black
         Me.cboCashBank.FormattingEnabled = True
-        Me.cboCashBank.Location = New System.Drawing.Point(688, 59)
+        Me.cboCashBank.Location = New System.Drawing.Point(688, 6)
         Me.cboCashBank.Name = "cboCashBank"
         Me.cboCashBank.Size = New System.Drawing.Size(146, 34)
         Me.cboCashBank.TabIndex = 3503
+        Me.cboCashBank.Visible = False
         '
         'DgvCA
         '
@@ -221,7 +224,7 @@ Partial Class UCCashAccount
         Me.DgvCA.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvCA.EnableHeadersVisualStyles = False
         Me.DgvCA.GridColor = System.Drawing.Color.White
-        Me.DgvCA.Location = New System.Drawing.Point(3, 98)
+        Me.DgvCA.Location = New System.Drawing.Point(3, 9)
         Me.DgvCA.Name = "DgvCA"
         DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -234,8 +237,9 @@ Partial Class UCCashAccount
         Me.DgvCA.RowHeadersVisible = False
         Me.DgvCA.RowHeadersWidth = 51
         Me.DgvCA.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DgvCA.Size = New System.Drawing.Size(1086, 503)
+        Me.DgvCA.Size = New System.Drawing.Size(254, 39)
         Me.DgvCA.TabIndex = 3504
+        Me.DgvCA.Visible = False
         '
         'DataGridViewTextBoxColumn15
         '
@@ -338,18 +342,6 @@ Partial Class UCCashAccount
         Me.PnlOpening.Name = "PnlOpening"
         Me.PnlOpening.Size = New System.Drawing.Size(333, 510)
         Me.PnlOpening.TabIndex = 3551
-        '
-        'PictureBox5
-        '
-        Me.PictureBox5.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.PictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox5.Location = New System.Drawing.Point(303, 480)
-        Me.PictureBox5.Name = "PictureBox5"
-        Me.PictureBox5.Size = New System.Drawing.Size(25, 25)
-        Me.PictureBox5.TabIndex = 3553
-        Me.PictureBox5.TabStop = False
         '
         'Label3
         '
@@ -678,6 +670,7 @@ Partial Class UCCashAccount
         Me.btnCA.TabIndex = 3507
         Me.btnCA.Text = "Cash Account"
         Me.btnCA.UseVisualStyleBackColor = True
+        Me.btnCA.Visible = False
         '
         'BtnRcd
         '
@@ -692,6 +685,7 @@ Partial Class UCCashAccount
         Me.BtnRcd.TabIndex = 3508
         Me.BtnRcd.Text = "ငွေသွင်း/ငွေထုတ် မှတ်တမ်း"
         Me.BtnRcd.UseVisualStyleBackColor = False
+        Me.BtnRcd.Visible = False
         '
         'pnlUpCA
         '
@@ -707,6 +701,32 @@ Partial Class UCCashAccount
         Me.pnlUpCA.Name = "pnlUpCA"
         Me.pnlUpCA.Size = New System.Drawing.Size(765, 33)
         Me.pnlUpCA.TabIndex = 3551
+        '
+        'PictureBox4
+        '
+        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox4.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox4.Location = New System.Drawing.Point(1058, 8)
+        Me.PictureBox4.Name = "PictureBox4"
+        Me.PictureBox4.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox4.TabIndex = 3553
+        Me.PictureBox4.TabStop = False
+        Me.PictureBox4.Visible = False
+        '
+        'PictureBox5
+        '
+        Me.PictureBox5.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.PictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox5.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox5.Location = New System.Drawing.Point(303, 480)
+        Me.PictureBox5.Name = "PictureBox5"
+        Me.PictureBox5.Size = New System.Drawing.Size(25, 25)
+        Me.PictureBox5.TabIndex = 3553
+        Me.PictureBox5.TabStop = False
         '
         'PictureBox3
         '
@@ -742,19 +762,6 @@ Partial Class UCCashAccount
         Me.PictureBox1.TabIndex = 3552
         Me.PictureBox1.TabStop = False
         '
-        'PictureBox4
-        '
-        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox4.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(1058, 62)
-        Me.PictureBox4.Name = "PictureBox4"
-        Me.PictureBox4.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox4.TabIndex = 3553
-        Me.PictureBox4.TabStop = False
-        '
         'UCCashAccount
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -778,16 +785,16 @@ Partial Class UCCashAccount
         Me.pnlCashAccount.ResumeLayout(False)
         Me.PnlOpening.ResumeLayout(False)
         Me.PnlOpening.PerformLayout()
-        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGV_CBName, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DGV_CAName, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlUpCA.ResumeLayout(False)
         Me.pnlUpCA.PerformLayout()
+        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub

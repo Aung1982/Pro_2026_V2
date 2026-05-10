@@ -31,13 +31,6 @@ Partial Class FrmDeperationRecord
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmDeperationRecord))
         Me.DGV_AllList = New System.Windows.Forms.DataGridView()
-        Me.cboSearchType = New System.Windows.Forms.ComboBox()
-        Me.pnlDate = New System.Windows.Forms.Panel()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.cboDate = New System.Windows.Forms.ComboBox()
-        Me.txtSDate = New System.Windows.Forms.DateTimePicker()
-        Me.txtEDate = New System.Windows.Forms.DateTimePicker()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         Me.Column3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn36 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn37 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -45,8 +38,16 @@ Partial Class FrmDeperationRecord
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn39 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column4 = New System.Windows.Forms.DataGridViewCheckBoxColumn()
+        Me.cboSearchType = New System.Windows.Forms.ComboBox()
+        Me.pnlDate = New System.Windows.Forms.Panel()
+        Me.Button5 = New System.Windows.Forms.Button()
+        Me.cboDate = New System.Windows.Forms.ComboBox()
+        Me.txtSDate = New System.Windows.Forms.DateTimePicker()
+        Me.txtEDate = New System.Windows.Forms.DateTimePicker()
+        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
         CType(Me.DGV_AllList, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlDate.SuspendLayout()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -72,7 +73,7 @@ Partial Class FrmDeperationRecord
         Me.DGV_AllList.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DGV_AllList.ColumnHeadersHeight = 45
         Me.DGV_AllList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DGV_AllList.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column3, Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.Column1, Me.Column2, Me.Column5, Me.DataGridViewTextBoxColumn39, Me.Column4})
+        Me.DGV_AllList.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column3, Me.DataGridViewTextBoxColumn36, Me.DataGridViewTextBoxColumn37, Me.DataGridViewTextBoxColumn38, Me.Column1, Me.Column2, Me.Column5, Me.Column6, Me.DataGridViewTextBoxColumn39, Me.Column4})
         DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle7.BackColor = System.Drawing.Color.White
         DataGridViewCellStyle7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -84,92 +85,13 @@ Partial Class FrmDeperationRecord
         Me.DGV_AllList.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DGV_AllList.EnableHeadersVisualStyles = False
         Me.DGV_AllList.GridColor = System.Drawing.Color.FromArgb(CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer), CType(CType(153, Byte), Integer))
-        Me.DGV_AllList.Location = New System.Drawing.Point(2, 75)
+        Me.DGV_AllList.Location = New System.Drawing.Point(2, 51)
         Me.DGV_AllList.Name = "DGV_AllList"
         Me.DGV_AllList.RowHeadersVisible = False
         Me.DGV_AllList.RowHeadersWidth = 51
         Me.DGV_AllList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DGV_AllList.Size = New System.Drawing.Size(630, 435)
+        Me.DGV_AllList.Size = New System.Drawing.Size(1081, 606)
         Me.DGV_AllList.TabIndex = 3564
-        '
-        'cboSearchType
-        '
-        Me.cboSearchType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.cboSearchType.BackColor = System.Drawing.Color.White
-        Me.cboSearchType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.cboSearchType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
-        Me.cboSearchType.FormattingEnabled = True
-        Me.cboSearchType.Items.AddRange(New Object() {"ပုံသေပိုင်ပစ္စည်း", "ကြိုတင်ပေးအသုံးစားရိတ်", "ကြိုတင်ရဝင်ငွေ"})
-        Me.cboSearchType.Location = New System.Drawing.Point(123, 23)
-        Me.cboSearchType.Name = "cboSearchType"
-        Me.cboSearchType.Size = New System.Drawing.Size(158, 34)
-        Me.cboSearchType.TabIndex = 3565
-        '
-        'pnlDate
-        '
-        Me.pnlDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.pnlDate.Controls.Add(Me.Button5)
-        Me.pnlDate.Controls.Add(Me.cboDate)
-        Me.pnlDate.Controls.Add(Me.txtSDate)
-        Me.pnlDate.Controls.Add(Me.txtEDate)
-        Me.pnlDate.Location = New System.Drawing.Point(287, 18)
-        Me.pnlDate.Name = "pnlDate"
-        Me.pnlDate.Size = New System.Drawing.Size(218, 40)
-        Me.pnlDate.TabIndex = 3568
-        '
-        'Button5
-        '
-        Me.Button5.Location = New System.Drawing.Point(188, 4)
-        Me.Button5.Name = "Button5"
-        Me.Button5.Size = New System.Drawing.Size(27, 33)
-        Me.Button5.TabIndex = 3541
-        Me.Button5.Text = "^"
-        Me.Button5.UseVisualStyleBackColor = True
-        '
-        'cboDate
-        '
-        Me.cboDate.BackColor = System.Drawing.Color.White
-        Me.cboDate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.cboDate.ForeColor = System.Drawing.Color.Black
-        Me.cboDate.FormattingEnabled = True
-        Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "All Record", "Custom"})
-        Me.cboDate.Location = New System.Drawing.Point(4, 3)
-        Me.cboDate.Name = "cboDate"
-        Me.cboDate.Size = New System.Drawing.Size(183, 34)
-        Me.cboDate.TabIndex = 3493
-        '
-        'txtSDate
-        '
-        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtSDate.Location = New System.Drawing.Point(4, 3)
-        Me.txtSDate.Name = "txtSDate"
-        Me.txtSDate.Size = New System.Drawing.Size(90, 33)
-        Me.txtSDate.TabIndex = 3331
-        '
-        'txtEDate
-        '
-        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.txtEDate.Location = New System.Drawing.Point(96, 3)
-        Me.txtEDate.Name = "txtEDate"
-        Me.txtEDate.Size = New System.Drawing.Size(90, 33)
-        Me.txtEDate.TabIndex = 3332
-        '
-        'PictureBox4
-        '
-        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.PictureBox4.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox4.Location = New System.Drawing.Point(507, 23)
-        Me.PictureBox4.Name = "PictureBox4"
-        Me.PictureBox4.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox4.TabIndex = 3569
-        Me.PictureBox4.TabStop = False
         '
         'Column3
         '
@@ -228,6 +150,11 @@ Partial Class FrmDeperationRecord
         Me.Column5.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable
         Me.Column5.Width = 80
         '
+        'Column6
+        '
+        Me.Column6.HeaderText = "ဆိုင် / ဆိုင်ခွဲ"
+        Me.Column6.Name = "Column6"
+        '
         'DataGridViewTextBoxColumn39
         '
         DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
@@ -247,12 +174,91 @@ Partial Class FrmDeperationRecord
         Me.Column4.Visible = False
         Me.Column4.Width = 35
         '
+        'cboSearchType
+        '
+        Me.cboSearchType.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cboSearchType.BackColor = System.Drawing.Color.White
+        Me.cboSearchType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboSearchType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboSearchType.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer), CType(CType(51, Byte), Integer))
+        Me.cboSearchType.FormattingEnabled = True
+        Me.cboSearchType.Items.AddRange(New Object() {"ပုံသေပိုင်ပစ္စည်း", "ကြိုတင်ပေးအသုံးစားရိတ်", "ကြိုတင်ရဝင်ငွေ"})
+        Me.cboSearchType.Location = New System.Drawing.Point(2, 11)
+        Me.cboSearchType.Name = "cboSearchType"
+        Me.cboSearchType.Size = New System.Drawing.Size(158, 34)
+        Me.cboSearchType.TabIndex = 3565
+        '
+        'pnlDate
+        '
+        Me.pnlDate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlDate.Controls.Add(Me.Button5)
+        Me.pnlDate.Controls.Add(Me.cboDate)
+        Me.pnlDate.Controls.Add(Me.txtSDate)
+        Me.pnlDate.Controls.Add(Me.txtEDate)
+        Me.pnlDate.Location = New System.Drawing.Point(166, 6)
+        Me.pnlDate.Name = "pnlDate"
+        Me.pnlDate.Size = New System.Drawing.Size(218, 40)
+        Me.pnlDate.TabIndex = 3568
+        '
+        'Button5
+        '
+        Me.Button5.Location = New System.Drawing.Point(188, 4)
+        Me.Button5.Name = "Button5"
+        Me.Button5.Size = New System.Drawing.Size(27, 33)
+        Me.Button5.TabIndex = 3541
+        Me.Button5.Text = "^"
+        Me.Button5.UseVisualStyleBackColor = True
+        '
+        'cboDate
+        '
+        Me.cboDate.BackColor = System.Drawing.Color.White
+        Me.cboDate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.cboDate.ForeColor = System.Drawing.Color.Black
+        Me.cboDate.FormattingEnabled = True
+        Me.cboDate.Items.AddRange(New Object() {"Today", "This Week", "This Month", "All Record", "Custom"})
+        Me.cboDate.Location = New System.Drawing.Point(4, 3)
+        Me.cboDate.Name = "cboDate"
+        Me.cboDate.Size = New System.Drawing.Size(183, 34)
+        Me.cboDate.TabIndex = 3493
+        '
+        'txtSDate
+        '
+        Me.txtSDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.txtSDate.Location = New System.Drawing.Point(4, 3)
+        Me.txtSDate.Name = "txtSDate"
+        Me.txtSDate.Size = New System.Drawing.Size(90, 33)
+        Me.txtSDate.TabIndex = 3331
+        '
+        'txtEDate
+        '
+        Me.txtEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.txtEDate.Location = New System.Drawing.Point(96, 3)
+        Me.txtEDate.Name = "txtEDate"
+        Me.txtEDate.Size = New System.Drawing.Size(90, 33)
+        Me.txtEDate.TabIndex = 3332
+        '
+        'PictureBox4
+        '
+        Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox4.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.PictureBox4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.PictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox4.Location = New System.Drawing.Point(386, 11)
+        Me.PictureBox4.Name = "PictureBox4"
+        Me.PictureBox4.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox4.TabIndex = 3569
+        Me.PictureBox4.TabStop = False
+        '
         'FrmDeperationRecord
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(634, 512)
+        Me.ClientSize = New System.Drawing.Size(1084, 661)
         Me.Controls.Add(Me.PictureBox4)
         Me.Controls.Add(Me.pnlDate)
         Me.Controls.Add(Me.DGV_AllList)
@@ -289,6 +295,7 @@ Partial Class FrmDeperationRecord
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column5 As DataGridViewTextBoxColumn
+    Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn39 As DataGridViewTextBoxColumn
     Friend WithEvents Column4 As DataGridViewCheckBoxColumn
 End Class

@@ -16,7 +16,7 @@ Public Class FrmTitleExpenseAddSub
             Exit Sub
         End If
         If AID.Text <> "" And OldAccount = "" Then
-            MsgBox("Invalid Account!")
+            MsgBox("Title ID is empty!")
             Exit Sub
         End If
         Dim Srv_AID As Integer = ChangeNumber(FrmTitleExpense.Srv_AID)

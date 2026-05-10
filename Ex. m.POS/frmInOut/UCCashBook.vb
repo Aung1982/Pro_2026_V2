@@ -1284,11 +1284,5 @@ Public Class UCCashBook
         FrmPayYanShiExpense.ShowDialog()
     End Sub
 
-
-
-
-
-
-    'END
 End Class
 

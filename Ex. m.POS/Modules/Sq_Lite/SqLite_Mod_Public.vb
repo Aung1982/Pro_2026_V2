@@ -131,8 +131,13 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
-
-
+        'TblCashBookTitle
+        If Chk_Db_Off("SELECT tName FROM TblCashBookTitle Limit 1") = False Then
+            If CreateTBL_Off("CREATE TABLE TblCashBookTitle " + "(tName TEXT DEFAULT '')") = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
 
         If Chk_Db_Off("SELECT AID FROM TblBrdnName Limit 1") = False Then
             If CreateTBL_Off("CREATE TABLE TblBrdnName (AID INTEGER,BrdnName TEXT,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
@@ -277,8 +282,6 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
-
-
 
         If Chk_Db_Off("SELECT SubCatg FROM TblCatg Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblCatg ADD SubCatg TEXT DEFAULT '';"

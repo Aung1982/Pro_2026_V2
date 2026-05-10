@@ -48,7 +48,7 @@ Public Class FrmDeperationRecord
             .GridColor = Color.FromArgb(190, 190, 190)
             .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(230, 230, 230) ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.FromArgb(247, 247, 247) 'Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
@@ -143,27 +143,16 @@ Public Class FrmDeperationRecord
                         End If
                         DGV_AllList.Rows(j).Cells(5).Value = .Item("AccDep")
                         DGV_AllList.Rows(j).Cells(6).Value = .Item("RemainingValue")
-                        DGV_AllList.Rows(j).Cells(7).Value = .Item("AID")
+                        DGV_AllList.Rows(j).Cells(7).Value = .Item("Store")
+                        DGV_AllList.Rows(j).Cells(8).Value = .Item("AID")
                         If .Item("isFixed") = 1 Then
-                            DGV_AllList.Rows(j).Cells(8).Value = True
+                            DGV_AllList.Rows(j).Cells(9).Value = True
                         Else
-                            DGV_AllList.Rows(j).Cells(8).Value = False
+                            DGV_AllList.Rows(j).Cells(9).Value = False
                         End If
                     End With
                 Next
 
-                '.AutoGenerateColumns = False
-                '.ColumnCount = 9
-                '.Columns(0).DataPropertyName = "Row"
-                '.Columns(1).DataPropertyName = "Abt"
-                '.Columns(2).DataPropertyName = "FixNetAmount"
-                '.Columns(3).DataPropertyName = "fixStDate"
-                '.Columns(4).DataPropertyName = "GetMonth"
-                '.Columns(5).DataPropertyName = "AccDep"
-                '.Columns(6).DataPropertyName = "RemainingValue"
-                '.Columns(7).DataPropertyName = "AID"
-                '.Columns(8).DataPropertyName = "isFixed"
-                '.DataSource = dt
                 DGV_AllList.DefaultCellStyle.WrapMode = DataGridViewTriState.True
                 DGV_AllList.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                 If cboSearchType.Text = "ပုံသေပိုင်ပစ္စည်း" Then isFixed = True

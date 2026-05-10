@@ -738,6 +738,7 @@ Public Class UCReportAccount
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub BSCalculate()
@@ -1033,7 +1034,6 @@ Public Class UCReportAccount
 
         Dim LTotal As BSRow = Nothing
         Dim RTotal As BSRow = Nothing
-
         ' --- 1) Split dt to L/R (keep ft=2/1/3, hold ft=4 separately) ---
         For Each dr As DataRow In dt.Rows
             Dim isLeft As Integer = CInt(dr("isLeft"))
@@ -1184,49 +1184,59 @@ Public Class UCReportAccount
 
     Private Sub DgvBS_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvBS.CellContentClick
         Try
-            Dim n_ As String = DgvBS.CurrentRow.Cells(2).Value.ToString
-            If n_ = "ရင်းနှီးမတည်ငွေ Capital ⚠" Then
+            'Dim n_ As String = DgvBS.CurrentRow.Cells(2).Value.ToString
+            Dim n3_ As String = DgvBS.CurrentCell.Value.ToString
+            If n3_ = "ရင်းနှီးမတည်ငွေ Capital ⚠" Then
                 FrmCapitalRecord.ShowDialog()
+                Exit Sub
             End If
             'N'ကြိုတင်ရဝင်ငွေ Pre-received Income ⚠'
-            If n_ = "ကြိုတင်ရဝင်ငွေ Pre-received Income ⚠" Then
+            If n3_ = "ကြိုတင်ရဝင်ငွေ Pre-received Income ⚠" Then
                 With FrmDepcrationRecord
                     .LoadIni("ကြိုတင်ရဝင်ငွေ")
                     .ShowDialog()
+
                 End With
+                Exit Sub
             End If
-            If n_ = "ပိုင်ရှင်ထုတ်ယူငွေ Personal Drawing ⚠" Then
+            If n3_ = "ပိုင်ရှင်ထုတ်ယူငွေ Personal Drawing ⚠" Then
                 FrmPDRecord.ShowDialog()
+                Exit Sub
             End If
-            If n_ = "ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income ⚠" Then
+            If n3_ = "ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income ⚠" Then
                 FrmProfitRecord.ShowDialog()
+                Exit Sub
             End If
             ''ယခုနှစ်ဘဏ္ဏာရေးနှစ်အမြတ်ငွေ Net Income >'
-            Dim n2_ As String = DgvBS.CurrentRow.Cells(0).Value.ToString
-            If n2_ = "ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses ⚠" Then '"ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then
+            'Dim n2_ As String = DgvBS.CurrentRow.Cells(0).Value.ToString
+            If n3_ = "ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses ⚠" Then '"ကြိုတင်ပေးအသုံးစားရိတ် Prepaid Expenses >" Then
                 With FrmDepcrationRecord
                     .LoadIni("ကြိုတင်ပေးအသုံးစားရိတ်")
                     .ShowDialog()
                 End With
+                Exit Sub
             End If
-            If n2_ = "ပုံသေပိုင် Fixed Assets ⚠" Then
+            If n3_ = "ပုံသေပိုင် Fixed Assets ⚠" Then
                 With FrmDepcrationRecord
                     .LoadIni("ပုံသေပိုင်ပစ္စည်း")
                     .ShowDialog()
+                    Exit Sub
                 End With
             End If
 
-            If n2_ = "လက်ကျန်ငွေ Cash ⚠" Then
+            If n3_ = "လက်ကျန်ငွေ Cash ⚠" Then
                 With FrmBS_Cash_Bank_Details
                     .LoadIni("Cash")
                     .ShowDialog()
+                    Exit Sub
                 End With
             End If
 
-            If n2_ = "ဘဏ်လက်ကျန်ငွေ Bank ⚠" Then
+            If n3_ = "ဘဏ်လက်ကျန်ငွေ Bank ⚠" Then
                 With FrmBS_Cash_Bank_Details
                     .LoadIni("Bank")
                     .ShowDialog()
+                    Exit Sub
                 End With
             End If
         Catch ex As Exception

@@ -23,12 +23,10 @@ Public Class UCAccountOut
         pnlCashBook.BackColor = Color.White
         pnlLedger.BackColor = Color.White
         pnlCredit.BackColor = Color.White
-        pnlCashAccount.BackColor = Color.White
 
         lblCashBook.ForeColor = Color.Black
         lblFix.ForeColor = Color.Black
         lblCredit.ForeColor = Color.Black
-        lblCA.ForeColor = Color.Black
 
         FrmDeshboard.Option_Select = "Report"
         FrmDeshboard.btnOption.Visible = True
@@ -105,17 +103,4 @@ Public Class UCAccountOut
         lblCredit.ForeColor = Color.White
     End Sub
 
-    Private Sub lblCA_Click(sender As Object, e As EventArgs) Handles lblCA.Click
-        If P_Acc_CA = 0 Then
-            MsgBox("Not Allowed!")
-            Exit Sub
-        End If
-
-        InClr()
-        FrmDeshboard.UCFormPanel(UC_CashAccount, FrmDeshboard.Panel_Main)
-        UC_CashAccount.LoadIni()
-
-        pnlCashAccount.BackColor = Sl_Clr
-        lblCA.ForeColor = Color.White
-    End Sub
 End Class

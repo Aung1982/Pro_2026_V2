@@ -168,7 +168,7 @@ Public Class UCShop
         If Banner_Link <> "" Then NavigateWebURL(Banner_Link, l_Browser)
     End Sub
 
-    Private Async Sub OnlineCLoginNotOpening()
+    Private Sub OnlineCLoginNotOpening()
         isStockAdjFinish = False
         Dim SrvDate As String = ""
         Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
@@ -181,7 +181,7 @@ Public Class UCShop
         Dim dt As DataTable
         Try
             Me.Cursor = Cursors.WaitCursor
-            Dim api As ApiResult = Await PostJsonToApi_DT("Shop/sp_ShopData_2", jsonToSend)
+            Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Shop/sp_ShopData_2", jsonToSend)
             Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table

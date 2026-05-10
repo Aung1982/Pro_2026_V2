@@ -1,5 +1,6 @@
 ﻿Imports System.Net.Sockets
 Imports System.Runtime.Remoting.Metadata.W3cXsd2001
+Imports System.Security.Cryptography
 Imports System.Threading
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement.ListView
 Imports Newtonsoft.Json.Linq
@@ -34,7 +35,8 @@ Public Class UCGenrealLedger
           New DataColumn("Plus", GetType(String)),
            New DataColumn("Minus", GetType(String)),
             New DataColumn("Action", GetType(String)),
-               New DataColumn("Color", GetType(Font))
+               New DataColumn("Color", GetType(Font)),
+               New DataColumn("AID", GetType(Integer))
           })
         End If
         loadData()
@@ -44,11 +46,13 @@ Public Class UCGenrealLedger
             DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N2"
 
+            DgvDetails.Columns(1).DefaultCellStyle.Format = "N2"
             DgvDetails.Columns(2).DefaultCellStyle.Format = "N2"
         Else
             DgvRow.Columns(1).DefaultCellStyle.Format = "N0"
             DgvRow.Columns(2).DefaultCellStyle.Format = "N0"
 
+            DgvDetails.Columns(1).DefaultCellStyle.Format = "N0"
             DgvDetails.Columns(2).DefaultCellStyle.Format = "N0"
         End If
     End Sub
@@ -98,10 +102,10 @@ Public Class UCGenrealLedger
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Public Sub AddRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font)
-        dt_.Rows.Add(New Object() {Acc, plus, minus, act, f1})
+    Public Sub AddRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font, ByVal aid As Integer)
+        dt_.Rows.Add(New Object() {Acc, plus, minus, act, f1, aid})
     End Sub
-    Public Sub AssignToRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font, ByVal dte As String)
+    Public Sub AssignToRow(ByVal Acc As String, ByVal plus As String, ByVal minus As String, ByVal act As String, ByVal f1 As Font, ByVal dte As String, ByVal aid_ As Integer)
         DgvRow.Rows.Add()
         Dim rw As Integer = DgvRow.Rows.Count - 1
         DgvRow.Rows(rw).Cells(0).Value = Acc
@@ -109,12 +113,12 @@ Public Class UCGenrealLedger
         DgvRow.Rows(rw).Cells(2).Value = minus
         DgvRow.Rows(rw).Cells(3).Value = act
         DgvRow.Rows(rw).Cells(4).Value = dte
+        DgvRow.Rows(rw).Cells(5).Value = aid_
         DgvRow.Rows(rw).Cells(0).Style.Font = f1
     End Sub
     Private Async Sub DataSetFrom_()
         '  Dim q As String = "Select IDate,Store,rKey,Description,Amt,Amt_b From dbo.fn_CashBookSummaryToday(NULL, N'mPosReg7764');" -- NULL ထည့်ရင် Store အားလုံး
         Try
-
             DgvRow.Rows.Clear()
             dt_.Rows.Clear()
             Dim st = ""
@@ -144,13 +148,13 @@ Public Class UCGenrealLedger
                 For i As Integer = 0 To dt.Rows().Count - 1
                     With dt.Rows(i)
                         If .Item("ft") = 0 Then
-                            AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11)
+                            AddRow(.Item("Description"), Tp(.Item("Amt_m")), Tp(.Item("Amt_p")), .Item("Type"), Ft11, .Item("IOs"))
                         ElseIf .Item("ft") = 1 Then
-                            AddRow(.Item("Description"), "", "", "", Ft11b)
+                            AddRow(.Item("Description"), "", "", "", Ft11b, 0)
                         End If
                     End With
                 Next
-                AddRow("TOTAL", Tp(AmtOut), Tp(AmtIn), "", Ft11b)
+                AddRow("TOTAL", Tp(AmtOut), Tp(AmtIn), "", Ft11b, 0)
             End If
 
             LoadToDgv(cboBSYear.Text & "/" & cboBSMonth.Text)
@@ -254,7 +258,7 @@ Public Class UCGenrealLedger
         If dt_.Rows().Count > 0 Then
             For i As Integer = 0 To dt_.Rows().Count - 1
                 Dim clr As Font = dt_.Rows(i).Item("Color")
-                AssignToRow(dt_.Rows(i).Item("Title"), dt_.Rows(i).Item("Plus"), dt_.Rows(i).Item("Minus"), dt_.Rows(i).Item("Action"), clr, d)
+                AssignToRow(dt_.Rows(i).Item("Title"), dt_.Rows(i).Item("Plus"), dt_.Rows(i).Item("Minus"), dt_.Rows(i).Item("Action"), clr, d, dt_.Rows(i).Item("AID"))
             Next
         End If
 
@@ -273,9 +277,10 @@ Public Class UCGenrealLedger
                 If e.ColumnIndex = 0 Then
                     Dim In_ As Double = ChangeNumber(DgvRow.CurrentRow.Cells(1).Value.ToString)
                     Dim Out_ As Double = ChangeNumber(DgvRow.CurrentRow.Cells(2).Value.ToString)
+                    Dim aid_ As Integer = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
                     Dim Amt As Double = In_
                     If Out_ <> 0 Then Amt = Out_
-                    DetailClick(chk, DgvRow.CurrentRow.Cells(0).Value.ToString, Amt) ' DgvRow.CurrentRow.Cells(4).Value.ToString,
+                    DetailClick(chk, DgvRow.CurrentRow.Cells(0).Value.ToString, Amt, aid_) ' DgvRow.CurrentRow.Cells(4).Value.ToString,
                 End If
                 End If
         Catch ex As Exception
@@ -283,12 +288,12 @@ Public Class UCGenrealLedger
         End Try
     End Sub
 
-    Private Sub DetailClick(ByVal cName As String, ByVal title_ As String, ByVal CurrentAmount As Double)
+    Private Sub DetailClick(ByVal cName As String, ByVal title_ As String, ByVal CurrentAmount As Double, ByVal aid_ As Integer)
         Try
-            If cName = "AccReceive" Or cName = "AccountsPayable" Then
-                MsgBox("အကြွေး Tab တွင် Ledger ကို ကြည့်ပါရန်။")
-                Exit Sub
-            End If
+            'If cName = "AccReceive" Or cName = "AccountsPayable" Then
+            '    MsgBox("အကြွေး Tab တွင် Ledger ကို ကြည့်ပါရန်။")
+            '    Exit Sub
+            'End If
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             'jsonObject("cboDate") = get_d
@@ -296,7 +301,9 @@ Public Class UCGenrealLedger
             jsonObject("CurrentAmount") = CurrentAmount
             jsonObject("year_") = CInt(ChangeNumber(cboBSYear.Text))
             jsonObject("month_") = cboBSMonth.SelectedIndex + 1
-            jsonObject("Store") = cboStore.Text
+            'jsonObject("Store") = cboStore.Text
+            jsonObject("Title") = title_
+            jsonObject("AID") = aid_
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
@@ -318,13 +325,13 @@ Public Class UCGenrealLedger
                     .Columns(1).DataPropertyName = "Amt_m"
                     .Columns(2).DataPropertyName = "Amt_p"
 
-                    Dim rR1 As Double = dt.Compute("SUM(Amt_m)", "")
-                    Dim rR2 As Double = dt.Compute("SUM(Amt_p)", "")
-                    Dim Rw As DataRow = dt.NewRow
-                    Rw("Description") = "TOTAL"
-                    Rw("Amt_m") = rR1
-                    Rw("Amt_p") = rR2
-                    dt.Rows.Add(Rw)
+                    'Dim rR1 As Double = dt.Compute("SUM(Amt_m)", "")
+                    'Dim rR2 As Double = dt.Compute("SUM(Amt_p)", "")
+                    'Dim Rw As DataRow = dt.NewRow
+                    'Rw("Description") = "TOTAL"
+                    'Rw("Amt_m") = rR1
+                    'Rw("Amt_p") = rR2
+                    'dt.Rows.Add(Rw)
                     'If cName = "CInByAmt" Then
                     '    Dim rR1 As Double = dt.Compute("SUM(Amt2)", "")
                     '    Dim Rw As DataRow = dt.NewRow
@@ -359,7 +366,7 @@ Public Class UCGenrealLedger
         cboStore.Text = LoginStore
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button2_Click(sender As Object, e As EventArgs)
         'DGTOEXEL(DgvRow, "abc", "", " Date: ")
         FrmDeperationRecord.ShowDialog()
     End Sub

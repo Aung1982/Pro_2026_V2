@@ -28,6 +28,10 @@ Partial Class UCDebitCredit
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
@@ -49,10 +53,6 @@ Partial Class UCDebitCredit
         Dim DataGridViewCellStyle31 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle28 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle29 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.txtFind = New System.Windows.Forms.TextBox()
         Me.cboSearch = New System.Windows.Forms.ComboBox()
         Me.cboType = New System.Windows.Forms.ComboBox()
@@ -69,6 +69,20 @@ Partial Class UCDebitCredit
         Me.DataGridViewTextBoxColumn34 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn35 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DGVAllProfile = New System.Windows.Forms.DataGridView()
+        Me.ColNo = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColPhNo = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColAddress = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColDivi = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColLimit = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColYaAmt = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColPayAmt = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColAID = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColPoint = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColRemark = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColType = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColOpening = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ColProfile = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DgvDetails = New System.Windows.Forms.DataGridView()
         Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -105,28 +119,17 @@ Partial Class UCDebitCredit
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlVr = New System.Windows.Forms.Panel()
-        Me.btnCrdLoss = New System.Windows.Forms.PictureBox()
         Me.lblCrdLoss = New System.Windows.Forms.Label()
-        Me.btnAll = New System.Windows.Forms.PictureBox()
-        Me.Button15 = New System.Windows.Forms.PictureBox()
-        Me.Button2 = New System.Windows.Forms.PictureBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.lblAmount = New System.Windows.Forms.Label()
         Me.pnlOutBar = New System.Windows.Forms.Panel()
-        Me.ColNo = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColPhNo = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColAddress = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColDivi = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColLimit = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColYaAmt = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColPayAmt = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColAID = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColPoint = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColRemark = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColType = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColOpening = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColProfile = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Button5 = New System.Windows.Forms.Button()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.Button3 = New System.Windows.Forms.Button()
+        Me.btnAll = New System.Windows.Forms.PictureBox()
+        Me.Button15 = New System.Windows.Forms.PictureBox()
+        Me.Button2 = New System.Windows.Forms.PictureBox()
+        Me.btnCrdLoss = New System.Windows.Forms.PictureBox()
         Me.pnlDate.SuspendLayout()
         Me.pnlAllSC.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -136,11 +139,11 @@ Partial Class UCDebitCredit
         CType(Me.DGVPoint, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvByOne, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlVr.SuspendLayout()
-        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlOutBar.SuspendLayout()
         CType(Me.btnAll, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Button15, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Button2, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.pnlOutBar.SuspendLayout()
+        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'txtFind
@@ -369,6 +372,95 @@ Partial Class UCDebitCredit
         Me.DGVAllProfile.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.DGVAllProfile.Size = New System.Drawing.Size(705, 506)
         Me.DGVAllProfile.TabIndex = 3548
+        '
+        'ColNo
+        '
+        Me.ColNo.HeaderText = "စဉ်"
+        Me.ColNo.Name = "ColNo"
+        Me.ColNo.Width = 60
+        '
+        'ColName
+        '
+        Me.ColName.HeaderText = "အမည်"
+        Me.ColName.Name = "ColName"
+        Me.ColName.Width = 120
+        '
+        'ColPhNo
+        '
+        Me.ColPhNo.HeaderText = "ဖုန်းနံပါတ်"
+        Me.ColPhNo.Name = "ColPhNo"
+        '
+        'ColAddress
+        '
+        Me.ColAddress.HeaderText = "လိပ်စာ"
+        Me.ColAddress.Name = "ColAddress"
+        '
+        'ColDivi
+        '
+        Me.ColDivi.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.ColDivi.HeaderText = "မြို့ ၊ တိုင်း/ပြည်နယ်"
+        Me.ColDivi.Name = "ColDivi"
+        '
+        'ColLimit
+        '
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.ColLimit.DefaultCellStyle = DataGridViewCellStyle5
+        Me.ColLimit.HeaderText = "Limit"
+        Me.ColLimit.Name = "ColLimit"
+        '
+        'ColYaAmt
+        '
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.ColYaAmt.DefaultCellStyle = DataGridViewCellStyle6
+        Me.ColYaAmt.HeaderText = "ရရန်ရှိ"
+        Me.ColYaAmt.Name = "ColYaAmt"
+        Me.ColYaAmt.Width = 110
+        '
+        'ColPayAmt
+        '
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.ColPayAmt.DefaultCellStyle = DataGridViewCellStyle7
+        Me.ColPayAmt.HeaderText = "ပေးရန်ရှိ"
+        Me.ColPayAmt.Name = "ColPayAmt"
+        Me.ColPayAmt.Width = 110
+        '
+        'ColAID
+        '
+        Me.ColAID.HeaderText = "AID"
+        Me.ColAID.Name = "ColAID"
+        Me.ColAID.Visible = False
+        '
+        'ColPoint
+        '
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle8.Format = "N2"
+        Me.ColPoint.DefaultCellStyle = DataGridViewCellStyle8
+        Me.ColPoint.HeaderText = "Point"
+        Me.ColPoint.Name = "ColPoint"
+        Me.ColPoint.Width = 60
+        '
+        'ColRemark
+        '
+        Me.ColRemark.HeaderText = "မှတ်ချက်"
+        Me.ColRemark.Name = "ColRemark"
+        '
+        'ColType
+        '
+        Me.ColType.HeaderText = "Type"
+        Me.ColType.Name = "ColType"
+        Me.ColType.Visible = False
+        '
+        'ColOpening
+        '
+        Me.ColOpening.HeaderText = "Opening"
+        Me.ColOpening.Name = "ColOpening"
+        Me.ColOpening.Visible = False
+        '
+        'ColProfile
+        '
+        Me.ColProfile.HeaderText = "Profile"
+        Me.ColProfile.Name = "ColProfile"
+        Me.ColProfile.Visible = False
         '
         'DgvDetails
         '
@@ -799,18 +891,6 @@ Partial Class UCDebitCredit
         Me.pnlVr.Size = New System.Drawing.Size(402, 567)
         Me.pnlVr.TabIndex = 3566
         '
-        'btnCrdLoss
-        '
-        Me.btnCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnCrdLoss.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.CreditLoss
-        Me.btnCrdLoss.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnCrdLoss.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnCrdLoss.Location = New System.Drawing.Point(268, 521)
-        Me.btnCrdLoss.Name = "btnCrdLoss"
-        Me.btnCrdLoss.Size = New System.Drawing.Size(30, 30)
-        Me.btnCrdLoss.TabIndex = 3587
-        Me.btnCrdLoss.TabStop = False
-        '
         'lblCrdLoss
         '
         Me.lblCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -822,42 +902,6 @@ Partial Class UCDebitCredit
         Me.lblCrdLoss.Size = New System.Drawing.Size(168, 26)
         Me.lblCrdLoss.TabIndex = 3554
         Me.lblCrdLoss.Text = "အကြွေးဆုံးစာရင်းသွင်းမည်"
-        '
-        'btnAll
-        '
-        Me.btnAll.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.btnAll.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.btnAll.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnAll.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnAll.Location = New System.Drawing.Point(252, 61)
-        Me.btnAll.Name = "btnAll"
-        Me.btnAll.Size = New System.Drawing.Size(30, 30)
-        Me.btnAll.TabIndex = 3589
-        Me.btnAll.TabStop = False
-        '
-        'Button15
-        '
-        Me.Button15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.Button15.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.Button15.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button15.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button15.Location = New System.Drawing.Point(598, 60)
-        Me.Button15.Name = "Button15"
-        Me.Button15.Size = New System.Drawing.Size(30, 30)
-        Me.Button15.TabIndex = 3588
-        Me.Button15.TabStop = False
-        '
-        'Button2
-        '
-        Me.Button2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
-        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button2.Location = New System.Drawing.Point(1077, 58)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(30, 30)
-        Me.Button2.TabIndex = 3586
-        Me.Button2.TabStop = False
         '
         'Label4
         '
@@ -895,100 +939,110 @@ Partial Class UCDebitCredit
         Me.pnlOutBar.Size = New System.Drawing.Size(1114, 40)
         Me.pnlOutBar.TabIndex = 3592
         '
-        'ColNo
+        'Button5
         '
-        Me.ColNo.HeaderText = "စဉ်"
-        Me.ColNo.Name = "ColNo"
-        Me.ColNo.Width = 60
+        Me.Button5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button5.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button5.ForeColor = System.Drawing.Color.White
+        Me.Button5.Location = New System.Drawing.Point(517, 3)
+        Me.Button5.Name = "Button5"
+        Me.Button5.Size = New System.Drawing.Size(192, 34)
+        Me.Button5.TabIndex = 3595
+        Me.Button5.Text = "Cash Book Journal"
+        Me.Button5.UseVisualStyleBackColor = True
         '
-        'ColName
+        'Button4
         '
-        Me.ColName.HeaderText = "အမည်"
-        Me.ColName.Name = "ColName"
-        Me.ColName.Width = 120
+        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.White
+        Me.Button4.Location = New System.Drawing.Point(715, 3)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(192, 34)
+        Me.Button4.TabIndex = 3594
+        Me.Button4.Text = "Cash Account Journal"
+        Me.Button4.UseVisualStyleBackColor = True
         '
-        'ColPhNo
+        'Button3
         '
-        Me.ColPhNo.HeaderText = "ဖုန်းနံပါတ်"
-        Me.ColPhNo.Name = "ColPhNo"
+        Me.Button3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button3.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.White
+        Me.Button3.Location = New System.Drawing.Point(915, 3)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(192, 34)
+        Me.Button3.TabIndex = 3593
+        Me.Button3.Text = "လစဉ်တန်ဘိုးလျှော့မှတ်တမ်း"
+        Me.Button3.UseVisualStyleBackColor = True
         '
-        'ColAddress
+        'btnAll
         '
-        Me.ColAddress.HeaderText = "လိပ်စာ"
-        Me.ColAddress.Name = "ColAddress"
+        Me.btnAll.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.btnAll.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.btnAll.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnAll.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnAll.Location = New System.Drawing.Point(252, 61)
+        Me.btnAll.Name = "btnAll"
+        Me.btnAll.Size = New System.Drawing.Size(30, 30)
+        Me.btnAll.TabIndex = 3589
+        Me.btnAll.TabStop = False
         '
-        'ColDivi
+        'Button15
         '
-        Me.ColDivi.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.ColDivi.HeaderText = "မြို့ ၊ တိုင်း/ပြည်နယ်"
-        Me.ColDivi.Name = "ColDivi"
+        Me.Button15.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.Button15.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.Button15.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button15.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button15.Location = New System.Drawing.Point(598, 60)
+        Me.Button15.Name = "Button15"
+        Me.Button15.Size = New System.Drawing.Size(30, 30)
+        Me.Button15.TabIndex = 3588
+        Me.Button15.TabStop = False
         '
-        'ColLimit
+        'Button2
         '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.ColLimit.DefaultCellStyle = DataGridViewCellStyle5
-        Me.ColLimit.HeaderText = "Limit"
-        Me.ColLimit.Name = "ColLimit"
+        Me.Button2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button2.Location = New System.Drawing.Point(1077, 58)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(30, 30)
+        Me.Button2.TabIndex = 3586
+        Me.Button2.TabStop = False
         '
-        'ColYaAmt
+        'btnCrdLoss
         '
-        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.ColYaAmt.DefaultCellStyle = DataGridViewCellStyle6
-        Me.ColYaAmt.HeaderText = "ရရန်ရှိ"
-        Me.ColYaAmt.Name = "ColYaAmt"
-        Me.ColYaAmt.Width = 110
-        '
-        'ColPayAmt
-        '
-        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.ColPayAmt.DefaultCellStyle = DataGridViewCellStyle7
-        Me.ColPayAmt.HeaderText = "ပေးရန်ရှိ"
-        Me.ColPayAmt.Name = "ColPayAmt"
-        Me.ColPayAmt.Width = 110
-        '
-        'ColAID
-        '
-        Me.ColAID.HeaderText = "AID"
-        Me.ColAID.Name = "ColAID"
-        Me.ColAID.Visible = False
-        '
-        'ColPoint
-        '
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle8.Format = "N2"
-        Me.ColPoint.DefaultCellStyle = DataGridViewCellStyle8
-        Me.ColPoint.HeaderText = "Point"
-        Me.ColPoint.Name = "ColPoint"
-        Me.ColPoint.Width = 60
-        '
-        'ColRemark
-        '
-        Me.ColRemark.HeaderText = "မှတ်ချက်"
-        Me.ColRemark.Name = "ColRemark"
-        '
-        'ColType
-        '
-        Me.ColType.HeaderText = "Type"
-        Me.ColType.Name = "ColType"
-        Me.ColType.Visible = False
-        '
-        'ColOpening
-        '
-        Me.ColOpening.HeaderText = "Opening"
-        Me.ColOpening.Name = "ColOpening"
-        Me.ColOpening.Visible = False
-        '
-        'ColProfile
-        '
-        Me.ColProfile.HeaderText = "Profile"
-        Me.ColProfile.Name = "ColProfile"
-        Me.ColProfile.Visible = False
+        Me.btnCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnCrdLoss.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.CreditLoss
+        Me.btnCrdLoss.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnCrdLoss.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCrdLoss.Location = New System.Drawing.Point(268, 521)
+        Me.btnCrdLoss.Name = "btnCrdLoss"
+        Me.btnCrdLoss.Size = New System.Drawing.Size(30, 30)
+        Me.btnCrdLoss.TabIndex = 3587
+        Me.btnCrdLoss.TabStop = False
         '
         'UCDebitCredit
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Button5)
+        Me.Controls.Add(Me.Button4)
+        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.pnlAllSC)
         Me.Controls.Add(Me.btnAll)
         Me.Controls.Add(Me.Button15)
@@ -1018,12 +1072,12 @@ Partial Class UCDebitCredit
         CType(Me.DgvByOne, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlVr.ResumeLayout(False)
         Me.pnlVr.PerformLayout()
-        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlOutBar.ResumeLayout(False)
+        Me.pnlOutBar.PerformLayout()
         CType(Me.btnAll, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Button15, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Button2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.pnlOutBar.ResumeLayout(False)
-        Me.pnlOutBar.PerformLayout()
+        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1103,4 +1157,7 @@ Partial Class UCDebitCredit
     Friend WithEvents ColType As DataGridViewTextBoxColumn
     Friend WithEvents ColOpening As DataGridViewTextBoxColumn
     Friend WithEvents ColProfile As DataGridViewTextBoxColumn
+    Friend WithEvents Button3 As Button
+    Friend WithEvents Button4 As Button
+    Friend WithEvents Button5 As Button
 End Class

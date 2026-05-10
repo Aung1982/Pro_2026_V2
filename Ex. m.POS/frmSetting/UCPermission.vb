@@ -197,7 +197,7 @@ Public Class UCPermission
         chkAc_CB.Checked = std
         'chkAc_Lgr.Checked = std
         chkAc_Credit.Checked = std
-        chkAc_CA.Checked = std
+
         chkAc_BankIn.Checked = std
         chkAc_BankOut.Checked = std
         chkRpt_Ac_Tri.Checked = std
@@ -234,6 +234,7 @@ Public Class UCPermission
         chkSet_Ptr.Checked = std
         chkSet_Log.Checked = std
         chkSet_Per.Checked = std
+        chkAc_CA.Checked = std
     End Sub
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv

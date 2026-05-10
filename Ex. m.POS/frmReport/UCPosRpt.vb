@@ -871,7 +871,6 @@ Public Class UCPosRpt
         Dim p_ As String = "" ' "@VNo"
         Dim v_ As String = ""
         If cboSaleSearch.Text <> "" Then v_ = cboSaleSearch.Text
-
         lblSaleGpName.Text = "Gross Profit"
         'lblSaleGpName.Visible = True
         'lblSaleGp.Visible = True
@@ -1000,20 +999,30 @@ Public Class UCPosRpt
                     End If
                 End If
 
-            Case "ဘောင်ချာများ", "Customer အမည်ဖြင့်"
+            Case "ဘောင်ချာများ", "Customer အမည်ဖြင့်", "Delivery"
                 Dgv_ByVou.DataSource = Nothing
                 DgvDetails.DataSource = Nothing
                 lblVrNo.Text = ""
+                SetupSaleReportGrid(Dgv_ByVou, SaleReportType.ByVou) 'colDate
                 If cboSaleType.Text = "Customer အမည်ဖြင့်" And v_ = "" Then
-                    MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
+                    MsgBox("ရှာဖွေမည့် Customer ထည့်ပါ။")
                     Exit Sub
                 End If
+                If cboSaleType.Text = "Delivery" And v_ = "" Then
+                    MsgBox("ရှာဖွေမည့် Delivery ထည့်ပါ။")
+                    Exit Sub
+                End If
+
                 If cboSaleType.Text = "ဘောင်ချာများ" Then
                     p_ = "@VNo"
-                Else
+                ElseIf cboSaleType.Text = "Customer အမည်ဖြင့်" Then
                     p_ = "@CName"
+                ElseIf cboSaleType.Text = "Delivery" Then
+                    p_ = "@Delivery"
+                    Dgv_ByVou.Columns("colCust").HeaderText = "Delivery"
+                    'dgv.Columns.Add("colCust", "ဝယ်သူအမည်")
                 End If
-                SetupSaleReportGrid(Dgv_ByVou, SaleReportType.ByVou) 'colDate
+
                 GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByVou", Dgv_ByVou)
             Case "ဝန်ထမ်းရောင်းအားနှိုင်းယှဉ်ချက်"
                 SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByStaffCompair) 'colDate
@@ -1498,7 +1507,7 @@ Public Class UCPosRpt
             jsonObject("VNo") = vNo
             jsonObject("CSign") = Std_Currency
             jsonObject("Tp") = If(x_VrInPoint, "N2", "N0")
-            If cust = "ဝယ်သူအမည်" Then
+            If cust = "ဝယ်သူအမည်" Or cust = "Delivery" Then
                 jsonObject("cboRptType") = "Customer"
             Else
                 jsonObject("cboRptType") = "Supplier"
@@ -1722,6 +1731,16 @@ Public Class UCPosRpt
                 ds.Tables("A").Rows.InsertAt(R, 0)
                 cboSaleSearch.DataSource = ds.Tables("A")
                 cboSaleSearch.DisplayMember = "Catg"
+
+            Case "Delivery"
+                Dim bTable As DataTable = Get_DeliOff()
+                Dim Rd As DataRow = bTable.NewRow
+                Rd("DName") = ""
+                bTable.Rows.InsertAt(Rd, 0)
+                cboSaleSearch.DataSource = bTable
+                cboSaleSearch.DisplayMember = "DName"
+                Dgv_Sale.Visible = False
+                pnlByVou.Visible = True
 
             Case "အမျိုးအစားခွဲ"
                 Dim ds As New DataSet
@@ -1961,6 +1980,13 @@ Public Class UCPosRpt
                 Dgv_Stock.Columns("colCatg").Visible = False
                 GetByStockItem(p_, v_, "sp_RptStockByItem", Dgv_Stock)
 
+            Case "Consignment ကုန်ပစ္စည်း"
+                p_ = "@Consign"
+                v_ = "1"
+                SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockItem)
+                Dgv_Stock.Columns("colCatg").Visible = False
+                GetByStockItem(p_, v_, "sp_RptStockByItem", Dgv_Stock)
+
             Case "အမျိုးအစား", "အမျိုးအစားခွဲ", "Brand"
                 If v_ = "" Then
                     MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
@@ -2082,6 +2108,7 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("အရေအတွက်ညှိမှတ်တမ်း")
         cboSaleType.Items.Add("ကုန်လက်ကျန်တန်ဘိုး")
         If is_ImeiUsed Then cboSaleType.Items.Add("IMEI အဝင်အထွက်မှတ်တမ်း")
+        If is_Consigment Then cboSaleType.Items.Add("Consignment ကုန်ပစ္စည်း")
         'cboSaleType.Items.Add("ကုန်လက်ကျန်တန်ဘိုး")
     End Sub
     Public Async Sub ReportExpired(ByVal dgv As DataGridView)
