@@ -119,6 +119,7 @@ Partial Class UCDebitCredit
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlVr = New System.Windows.Forms.Panel()
+        Me.btnCrdLoss = New System.Windows.Forms.PictureBox()
         Me.lblCrdLoss = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.lblAmount = New System.Windows.Forms.Label()
@@ -129,7 +130,6 @@ Partial Class UCDebitCredit
         Me.btnAll = New System.Windows.Forms.PictureBox()
         Me.Button15 = New System.Windows.Forms.PictureBox()
         Me.Button2 = New System.Windows.Forms.PictureBox()
-        Me.btnCrdLoss = New System.Windows.Forms.PictureBox()
         Me.pnlDate.SuspendLayout()
         Me.pnlAllSC.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -139,11 +139,11 @@ Partial Class UCDebitCredit
         CType(Me.DGVPoint, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvByOne, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlVr.SuspendLayout()
+        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlOutBar.SuspendLayout()
         CType(Me.btnAll, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Button15, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Button2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'txtFind
@@ -891,6 +891,18 @@ Partial Class UCDebitCredit
         Me.pnlVr.Size = New System.Drawing.Size(402, 567)
         Me.pnlVr.TabIndex = 3566
         '
+        'btnCrdLoss
+        '
+        Me.btnCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnCrdLoss.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.CreditLoss
+        Me.btnCrdLoss.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnCrdLoss.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCrdLoss.Location = New System.Drawing.Point(268, 521)
+        Me.btnCrdLoss.Name = "btnCrdLoss"
+        Me.btnCrdLoss.Size = New System.Drawing.Size(30, 30)
+        Me.btnCrdLoss.TabIndex = 3587
+        Me.btnCrdLoss.TabStop = False
+        '
         'lblCrdLoss
         '
         Me.lblCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -941,30 +953,28 @@ Partial Class UCDebitCredit
         '
         'Button5
         '
-        Me.Button5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Button5.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
         Me.Button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button5.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button5.ForeColor = System.Drawing.Color.White
-        Me.Button5.Location = New System.Drawing.Point(517, 3)
+        Me.Button5.Location = New System.Drawing.Point(3, 3)
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(192, 34)
         Me.Button5.TabIndex = 3595
-        Me.Button5.Text = "Cash Book Journal"
+        Me.Button5.Text = "ငွေစာရင်း"
         Me.Button5.UseVisualStyleBackColor = True
         '
         'Button4
         '
-        Me.Button4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
         Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button4.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button4.ForeColor = System.Drawing.Color.White
-        Me.Button4.Location = New System.Drawing.Point(715, 3)
+        Me.Button4.Location = New System.Drawing.Point(201, 3)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(192, 34)
         Me.Button4.TabIndex = 3594
@@ -973,14 +983,13 @@ Partial Class UCDebitCredit
         '
         'Button3
         '
-        Me.Button3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
         Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.Button3.Cursor = System.Windows.Forms.Cursors.Hand
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(915, 3)
+        Me.Button3.Location = New System.Drawing.Point(401, 3)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(192, 34)
         Me.Button3.TabIndex = 3593
@@ -1023,18 +1032,6 @@ Partial Class UCDebitCredit
         Me.Button2.TabIndex = 3586
         Me.Button2.TabStop = False
         '
-        'btnCrdLoss
-        '
-        Me.btnCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnCrdLoss.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.CreditLoss
-        Me.btnCrdLoss.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnCrdLoss.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnCrdLoss.Location = New System.Drawing.Point(268, 521)
-        Me.btnCrdLoss.Name = "btnCrdLoss"
-        Me.btnCrdLoss.Size = New System.Drawing.Size(30, 30)
-        Me.btnCrdLoss.TabIndex = 3587
-        Me.btnCrdLoss.TabStop = False
-        '
         'UCDebitCredit
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -1072,12 +1069,12 @@ Partial Class UCDebitCredit
         CType(Me.DgvByOne, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlVr.ResumeLayout(False)
         Me.pnlVr.PerformLayout()
+        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlOutBar.ResumeLayout(False)
         Me.pnlOutBar.PerformLayout()
         CType(Me.btnAll, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Button15, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Button2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

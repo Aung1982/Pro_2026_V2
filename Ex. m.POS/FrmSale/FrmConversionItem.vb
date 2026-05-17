@@ -74,6 +74,11 @@ Public Class FrmConversionItem
             DGVStock.Columns(8).DefaultCellStyle.Format = "N0"
         End If
         Me.ControlBox = False
+
+        cboBarcode.Text = ""
+        txtStName.Text = ""
+        cboCatg.Text = ""
+        cboUnit.Text = ""
     End Sub
 
     Private Sub lblSaveUpdate_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lblSaveUpdate.LinkClicked

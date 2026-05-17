@@ -89,8 +89,9 @@ Public Class UCPosRpt
 
         'AddComboStock()
         AddComboSale()
-        cboSaleStore.DataSource = Store_Table
+        cboSaleStore.DataSource = Store_Table_with_All
         cboSaleStore.DisplayMember = "Store"
+
         cboSaleDate.SelectedIndex = 0
         pnlByVou.Visible = False
         lblSaleQtyName.Visible = False
@@ -108,6 +109,10 @@ Public Class UCPosRpt
     End Sub
 
     Private Sub btnSale_Click(sender As Object, e As EventArgs) Handles btnSale.Click
+        RadByTotal.Visible = True
+        RadByItem.Visible = True
+        Label4.Visible = True
+
         BtnRemVal.Visible = False
         UIColor()
         pnlSaleDgv.Visible = True
@@ -865,7 +870,7 @@ Public Class UCPosRpt
         End Select
 
         Dim Sq As String = " and S.rKey = '" & RegKey & "'"
-        If cboSaleStore.Text <> "" Then
+        If cboSaleStore.Text <> "All" Then
             Sq = Sq & " and S.Store = N'" & cboSaleStore.Text & "'"
         End If
         Dim p_ As String = "" ' "@VNo"
@@ -1108,7 +1113,7 @@ Public Class UCPosRpt
         End Select
 
         Dim Sq As String = " and S.rKey = '" & RegKey & "'"
-        If cboSaleStore.Text <> "" Then
+        If cboSaleStore.Text <> "All" Then
             Sq = Sq & " and S.Store = N'" & cboSaleStore.Text & "'"
         End If
         Dim p_ As String = ""
@@ -1290,7 +1295,7 @@ Public Class UCPosRpt
         Try
 
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("StartDate") = d1
@@ -1388,7 +1393,7 @@ Public Class UCPosRpt
     Public Async Sub GetByPurchaseFocDis(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As String, ByVal ByDate As Integer) 'As DataTable
         Try
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1437,7 +1442,7 @@ Public Class UCPosRpt
     Public Async Sub GetByPurchaseItem(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal dgv As DataGridView, ByVal ByDate As Integer) 'As DataTable
         Try
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1549,7 +1554,7 @@ Public Class UCPosRpt
     Public Async Sub GetByItemByTotal(ByVal para As String, ByVal vlue As String, ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal dgv As DataGridView) 'As DataTable
         Try
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1594,7 +1599,7 @@ Public Class UCPosRpt
     Public Async Sub GetBySaleQtyAndPrice(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As Integer) 'As DataTable
         Try
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1638,7 +1643,7 @@ Public Class UCPosRpt
     Public Async Sub GetBySaleFocTaxDis(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As String, ByVal ByDate As Integer) 'As DataTable
         Try
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("d1") = d1
@@ -1685,7 +1690,7 @@ Public Class UCPosRpt
             cboSaleDate.Enabled = False
         End If
         Dim qyLite As String = ""
-        If cboSaleStore.Text <> "" Then
+        If cboSaleStore.Text <> "All" Then
             qyLite = " Where Store = '" & cboSaleStore.Text & "'"
         End If
         cboSaleSearch.DataSource = Nothing
@@ -1945,7 +1950,7 @@ Public Class UCPosRpt
                 Edt = txtSaleEDate.Value.ToString("yyyy-MM-dd")
         End Select
         Dim Sq As String = " and S.rKey = '" & RegKey & "'"
-        If cboSaleStore.Text <> "" Then
+        If cboSaleStore.Text <> "All" Then
             Sq = Sq & " and S.Store = N'" & cboSaleStore.Text & "'"
         End If
         Dgv_Sale.DataSource = Nothing
@@ -2057,7 +2062,7 @@ Public Class UCPosRpt
                     Exit Sub
                 End If
                 Dim Store As String = ""
-                If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+                If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
 
                 If Store = "" Then
                     MsgBox("ရှာဖွေမည့် ဆိုင် ထည့်ပါ။")
@@ -2115,7 +2120,7 @@ Public Class UCPosRpt
         Try
 
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim val As String = ""
             Dim bDay As String = (cboSaleSearch.Text)
             If bDay = "" Then
@@ -2170,7 +2175,7 @@ Public Class UCPosRpt
     End Sub
     Private Async Sub getTranser(ByVal d1 As String, ByVal d2 As String, ByVal dgv As DataGridView)
         Me.Cursor = Cursors.WaitCursor
-        If cboSaleStore.Text = "" Then
+        If cboSaleStore.Text = "All" Then
             MsgBox("ရွေးချယ်ပါ ဆိုင်မှ")
             Exit Sub
         End If
@@ -2286,7 +2291,7 @@ Public Class UCPosRpt
     Public Async Sub GetByStockItem(ByVal para As String, ByVal vlue As String, ByVal sp As String, ByVal dgv As DataGridView) 'As DataTable
         Try
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("para") = para
@@ -2320,6 +2325,10 @@ Public Class UCPosRpt
         End Try
     End Sub
     Private Sub btnPurchase_Click(sender As Object, e As EventArgs) Handles btnPurchase.Click
+        RadByTotal.Visible = True
+        RadByItem.Visible = True
+        Label4.Visible = True
+
         BtnRemVal.Visible = False
         UIColor()
         pnlSaleDgv.Visible = True
@@ -2336,6 +2345,10 @@ Public Class UCPosRpt
         cboSaleDate.Enabled = True
     End Sub
     Private Sub btnStock_Click(sender As Object, e As EventArgs) Handles btnStock.Click
+        RadByTotal.Visible = False
+        RadByItem.Visible = False
+        Label4.Visible = False
+
         BtnRemVal.Visible = True
         UIColor()
         pnlSaleDgv.Visible = False
@@ -2439,7 +2452,7 @@ Public Class UCPosRpt
         Try
             Me.Cursor = Cursors.WaitCursor
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("SDate") = d1
             jsonObject("EDate") = d2
@@ -2478,7 +2491,7 @@ Public Class UCPosRpt
     Private Async Sub GetDmgOrUsaged(ByVal d1 As String, ByVal d2 As String, ByVal t As Integer, ByVal dgv As DataGridView)
         Try
             Dim Store As String = ""
-            If cboSaleStore.Text <> "" Then Store = cboSaleStore.Text
+            If cboSaleStore.Text <> "All" Then Store = cboSaleStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("cboSearch") = cboSaleSearch.Text

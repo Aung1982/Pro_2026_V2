@@ -43,7 +43,6 @@ Partial Class UCGenrealLedger
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.cboStore = New System.Windows.Forms.ComboBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.lblDetailsTotal = New System.Windows.Forms.Label()
@@ -217,19 +216,6 @@ Partial Class UCGenrealLedger
         Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
         Me.DataGridViewTextBoxColumn3.Width = 120
         '
-        'cboStore
-        '
-        Me.cboStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.cboStore.BackColor = System.Drawing.Color.White
-        Me.cboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboStore.ForeColor = System.Drawing.Color.Black
-        Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(10, 60)
-        Me.cboStore.Name = "cboStore"
-        Me.cboStore.Size = New System.Drawing.Size(112, 34)
-        Me.cboStore.TabIndex = 3538
-        '
         'Panel2
         '
         Me.Panel2.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
@@ -275,7 +261,7 @@ Partial Class UCGenrealLedger
         Me.PnlBS.Controls.Add(Me.PictureBox1)
         Me.PnlBS.Controls.Add(Me.cboBSMonth)
         Me.PnlBS.Controls.Add(Me.cboBSYear)
-        Me.PnlBS.Location = New System.Drawing.Point(128, 57)
+        Me.PnlBS.Location = New System.Drawing.Point(3, 52)
         Me.PnlBS.Name = "PnlBS"
         Me.PnlBS.Size = New System.Drawing.Size(170, 40)
         Me.PnlBS.TabIndex = 3558
@@ -299,7 +285,7 @@ Partial Class UCGenrealLedger
         Me.cboBSMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboBSMonth.ForeColor = System.Drawing.Color.Black
         Me.cboBSMonth.FormattingEnabled = True
-        Me.cboBSMonth.Items.AddRange(New Object() {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"})
+        Me.cboBSMonth.Items.AddRange(New Object() {"", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"})
         Me.cboBSMonth.Location = New System.Drawing.Point(76, 4)
         Me.cboBSMonth.Name = "cboBSMonth"
         Me.cboBSMonth.Size = New System.Drawing.Size(55, 34)
@@ -327,7 +313,6 @@ Partial Class UCGenrealLedger
         Me.Controls.Add(Me.lblDetailsTotal)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Panel2)
-        Me.Controls.Add(Me.cboStore)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.Name = "UCGenrealLedger"
@@ -344,7 +329,6 @@ Partial Class UCGenrealLedger
 
     Friend WithEvents DgvRow As DataGridView
     Friend WithEvents DgvDetails As DataGridView
-    Friend WithEvents cboStore As ComboBox
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Label2 As Label
     Friend WithEvents lblDetailsTotal As Label

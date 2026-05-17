@@ -593,7 +593,7 @@ Partial Class UC_P2
         Me.pnlStockHints.Controls.Add(Me.DataGridView1)
         Me.pnlStockHints.Location = New System.Drawing.Point(83, 76)
         Me.pnlStockHints.Name = "pnlStockHints"
-        Me.pnlStockHints.Size = New System.Drawing.Size(286, 173)
+        Me.pnlStockHints.Size = New System.Drawing.Size(286, 105)
         Me.pnlStockHints.TabIndex = 3555
         '
         'DataGridView1
@@ -634,7 +634,7 @@ Partial Class UC_P2
         Me.DataGridView1.RowHeadersVisible = False
         Me.DataGridView1.RowHeadersWidth = 51
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(286, 173)
+        Me.DataGridView1.Size = New System.Drawing.Size(286, 105)
         Me.DataGridView1.TabIndex = 4
         '
         'DataGridViewTextBoxColumn13

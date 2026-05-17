@@ -41,7 +41,7 @@ Public Class UCReportAccount
         Button5.Visible = False
         Button6.Visible = False
 
-        cboStore.DataSource = Store_Table
+        cboStore.DataSource = Store_Table_with_All
         cboStore.DisplayMember = "Store"
         cboStore.Text = LoginStore
 
@@ -74,7 +74,7 @@ Public Class UCReportAccount
         cboYearTo.SelectedIndex = 0
         Try
             cboBSYear.SelectedIndex = cboBSYear.Items.Count - 1
-            cboBSMonth.SelectedIndex = Today.Month - 1
+            cboBSMonth.SelectedIndex = Today.Month '- 1
             CboFromMonth.SelectedIndex = 1
             cboYear.SelectedIndex = cboBSYear.Items.Count - 1
         Catch ex As Exception
@@ -392,6 +392,7 @@ Public Class UCReportAccount
         pnlTotal_Tri.Visible = False
         pnlTotal_PL.Visible = False
 
+        cboStore.Visible = False
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnPL.Click
@@ -498,14 +499,13 @@ Public Class UCReportAccount
         Dim St_Mth As String = stMth_m.ToString("yyyy-MM-dd")
         Dim Ed_Mth As String = edMth_m.ToString("yyyy-MM-dd")
         Dim st As String = ""
-        If cboStore.Text <> "" Then st = cboStore.Text
+        If cboStore.Text <> "All" Then st = cboStore.Text
 
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("cboStore") = st
         jsonObject("stMth_m") = St_Mth
         jsonObject("edMth_m") = Ed_Mth
-        'jsonObject("stMonth") = stMonth
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Me.Cursor = Cursors.WaitCursor
@@ -569,6 +569,7 @@ Public Class UCReportAccount
 
             Rpt_Print_Label = "Profit / Loss (" & St_Mth & " to " & Ed_Mth & ")"
             Rpt_Print_Dgv = Dgv_PL
+            Dgv_PL.Cursor = Cursors.Arrow
         End If
     End Sub
     Public Sub AssignToPL(ByVal Acc As String, ByVal amt As String, ByVal act As String, ByVal f1 As Integer)
@@ -710,10 +711,10 @@ Public Class UCReportAccount
 
     Private Async Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         Try
-            If cboStore.Text = "" Then
-                MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ။")
-                Exit Sub
-            End If
+            'If cboStore.Text = "All" Then
+            '    MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ။")
+            '    Exit Sub
+            'End If
             Dim jsonObject As New JObject()
             jsonObject("rKey") = RegKey
             jsonObject("Store") = cboStore.Text
@@ -784,8 +785,8 @@ Public Class UCReportAccount
 
         Dim St_Mth As String = stMth_m.ToString("yyyy-MM-dd")
         Dim Ed_Mth As String = edMth_m.ToString("yyyy-MM-dd")
-        Dim st As String = "Nothing"
-        If cboStore.Text <> "" Then st = cboStore.Text
+        Dim st As String = ""
+        If cboStore.Text <> "All" Then st = cboStore.Text
 
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
@@ -835,10 +836,10 @@ Public Class UCReportAccount
     End Sub
     Private Async Sub BalanceSheet()
 
-        If cboBSMonth.SelectedIndex < 0 Then
-            MsgBox("Select Month!")
-            Exit Sub
-        End If
+        'If cboBSMonth.SelectedIndex < 0 Then
+        '    MsgBox("Select Month!")
+        '    Exit Sub
+        'End If
 
         If cboBSYear.Text = "" Then
             MsgBox("Select Year!")
@@ -858,8 +859,8 @@ Public Class UCReportAccount
         lblBS_PrvProfit.Text = "0"
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
-        jsonObject("BsYear") = cboBSYear.Text
-        jsonObject("BsMonth") = CStr(cboBSMonth.SelectedIndex + 1)
+        jsonObject("BsYear") = CInt(ChangeNumber(cboBSYear.Text))
+        jsonObject("BsMonth") = cboBSMonth.SelectedIndex ' CStr(cboBSMonth.SelectedIndex) 'CStr(cboBSMonth.SelectedIndex + 1)
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Me.Cursor = Cursors.WaitCursor
@@ -986,6 +987,7 @@ Public Class UCReportAccount
     End Sub
     Private Sub AddBSMonth()
         cboBSMonth.Items.Clear()
+        cboBSMonth.Items.Add("")
         cboBSMonth.Items.Add("Jan")
         cboBSMonth.Items.Add("Feb")
         cboBSMonth.Items.Add("Mar")
@@ -1287,7 +1289,7 @@ Public Class UCReportAccount
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("st_Year") = CInt(ChangeNumber(cboBSYear.Text))
-        jsonObject("st_Month") = cboBSMonth.SelectedIndex + 1
+        jsonObject("st_Month") = cboBSMonth.SelectedIndex ' + 1
 
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable

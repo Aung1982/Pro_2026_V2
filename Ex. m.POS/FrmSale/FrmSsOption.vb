@@ -299,7 +299,7 @@ Public Class FrmSsOption
                     jsonObject("Store") = .Item("Store").ToString
                     Dim jsonToSend As String = jsonObject.ToString()
                     'Dim dt As DataTable
-                    Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetP_Price_For_Conversion_2", jsonToSend)
+                    Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetP_Price_For_Conversion_2", jsonToSend) ' လက်ကျန်တန်ဘိုးမကိုက်ရင် ဒီနေရာဖြစ်နိုင် avg နဲ့ ယူထား
                     If api.Success Then
                         gPPrice = ChangeNumber(api.val_1)
                     End If
@@ -364,5 +364,14 @@ Public Class FrmSsOption
 
     Private Sub Button4_Click_1(sender As Object, e As EventArgs) Handles Button4.Click
         FrmEmptyVoucherPrint.ShowDialog()
+    End Sub
+
+    Private Sub Button5_Click_1(sender As Object, e As EventArgs) Handles Button5.Click
+        Me.Close()
+        If UC_Sale.CustID <> 0 Then
+            FrmCustPointSet_Cash.ShowDialog()
+        Else
+            MsgBox("Customer ရွေးချယ်ပါ။")
+        End If
     End Sub
 End Class

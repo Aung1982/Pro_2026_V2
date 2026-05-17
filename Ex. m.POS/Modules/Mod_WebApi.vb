@@ -244,8 +244,8 @@ Module Mod_WebApi
         Dim result As New Dictionary(Of String, Object)()
         Try
             Using client As New HttpClient()
-                'client.BaseAddress = New Uri("http://localhost:5244/api/")
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri("http://localhost:5244/api/")
+                'client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")

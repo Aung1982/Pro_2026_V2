@@ -8,21 +8,22 @@ Public Class FrmPrePaidIncomeOpening
 
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
+            .RowTemplate.Height = 38
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
 
-            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
-            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(125, 125, 125)
+            .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(125, 125, 125)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
-            .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.White 'Color.FromArgb(247, 247, 247) '  Color.WhiteSmoke
 
-            .GridColor = Color.FromArgb(218, 218, 218)
-            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
+            .GridColor = Color.FromArgb(190, 190, 190)
+            .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(247, 247, 247) 'Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
-            .DefaultCellStyle.SelectionBackColor = Color.WhiteSmoke ' Color.White ' Color.FromArgb(212, 228, 243)
+            .DefaultCellStyle.SelectionBackColor = Color.White ' Color.FromArgb(212, 228, 243)
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
@@ -33,12 +34,34 @@ Public Class FrmPrePaidIncomeOpening
         txtOName.Text = ""
         txtNetAmt.Enabled = False
         DgvDesign2(DgvRow)
-        'loadToday()
+        loadToday()
 
         OName = ""
         OAID = 0
         LoadAbt()
         Me.ControlBox = False
+    End Sub
+
+    Private Sub DgvRow_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvRow.CellFormatting
+        If e.RowIndex < 0 Then Exit Sub
+        If DgvRow.Columns(e.ColumnIndex).Name = "Column3" Then
+            Dim isDel As Integer = 0
+            If e.Value IsNot Nothing Then
+                Integer.TryParse(e.Value.ToString(), isDel)
+            End If
+            e.Value = My.Resources.Resources.del_in_dgv
+            e.FormattingApplied = True
+            Exit Sub
+        End If
+
+    End Sub
+    Private Sub DgvRow_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRow.CellClick
+        If e.RowIndex < 0 Then Exit Sub
+        If DgvRow.Columns(e.ColumnIndex).Name = "Column3" Then
+            Dele()
+        End If
+        'DataSetFrom_(cboStore.Text)
+        'DgvDetails.DataSource = Nothing
     End Sub
 
     Private Sub Dele()
@@ -55,7 +78,7 @@ Public Class FrmPrePaidIncomeOpening
                 Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_PrepaidOpening", jsonToSendnew)
                 If responseDictnew.ContainsKey("message") Then
                     If responseDictnew("std") = 0 Then
-                        'loadToday()
+                        loadToday()
                     End If
                     MsgBox(responseDictnew("message").ToString)
                 End If
@@ -74,42 +97,60 @@ Public Class FrmPrePaidIncomeOpening
             jsonObject("VNo") = "စာရင်းဖွင့်ကြိုတင်ရဝင်ငွေ"
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
+            Me.Cursor = Cursors.WaitCursor
             Dim api As ApiResult = Await PostJsonToApi_DT("Cash/loadToday_PrepaidOpening", jsonToSend)
+            Me.Cursor = Cursors.Arrow
             If api.Success Then
                 dt = api.Table
             Else
                 MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
                 Exit Sub
             End If
-            With DgvRow
-                .DataSource = Nothing
-                If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-                    .AutoGenerateColumns = False ' "N'စားရင်းဖွင့် ပုံသေပိုင်'
-                    .ColumnCount = 4
-                    ' Abt,FixAmount,FixNetAmount,AID
-                    .Columns(0).DataPropertyName = "Abt"
-                    .Columns(1).DataPropertyName = "FixAmount"
-                    .Columns(2).DataPropertyName = "FixNetAmount"
-                    .Columns(3).DataPropertyName = "AID"
+            DgvRow.Rows.Clear()
+            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+                For j As Integer = 0 To dt.Rows().Count - 1
+                    DgvRow.Rows.Add()
+                    With dt.Rows(j)
+                        DgvRow.Rows(j).Cells(0).Value = .Item("Abt").ToString
+                        DgvRow.Rows(j).Cells(1).Value = .Item("FixAmount").ToString
+                        DgvRow.Rows(j).Cells(2).Value = .Item("FixNetAmount").ToString
+                        DgvRow.Rows(j).Cells(3).Value = .Item("AID").ToString
+                    End With
+                Next
+                DgvRow.DefaultCellStyle.WrapMode = DataGridViewTriState.True
+                DgvRow.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            End If
 
-                    Dim R As DataRow = dt.NewRow
-                    Dim r1 As Double = dt.Compute("SUM(FixAmount)", "")
-                    Dim r2 As Double = dt.Compute("SUM(FixNetAmount)", "")
-                    R("Abt") = "Total"
-                    R("FixAmount") = r1
-                    R("FixNetAmount") = r2
-                    dt.Rows.Add(R)
-                    .DataSource = dt
-                    If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-                    .DefaultCellStyle.WrapMode = DataGridViewTriState.True
-                    .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                End If
-            End With
+            'With DgvRow
+            '    .DataSource = Nothing
+            '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
+            '        .AutoGenerateColumns = False ' "N'စားရင်းဖွင့် ပုံသေပိုင်'
+            '        .ColumnCount = 4
+            '        ' Abt,FixAmount,FixNetAmount,AID
+            '        .Columns(0).DataPropertyName = "Abt"
+            '        .Columns(1).DataPropertyName = "FixAmount"
+            '        .Columns(2).DataPropertyName = "FixNetAmount"
+            '        .Columns(3).DataPropertyName = "AID"
+
+            '        Dim R As DataRow = dt.NewRow
+            '        Dim r1 As Double = dt.Compute("SUM(FixAmount)", "")
+            '        Dim r2 As Double = dt.Compute("SUM(FixNetAmount)", "")
+            '        R("Abt") = "Total"
+            '        R("FixAmount") = r1
+            '        R("FixNetAmount") = r2
+            '        dt.Rows.Add(R)
+            '        .DataSource = dt
+            '        If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
+            '        .DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            '        .AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            '    End If
+            'End With
 
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
             MsgBox("message: " & ex.Message)
         End Try
+        Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button1.Click
         DoAction()

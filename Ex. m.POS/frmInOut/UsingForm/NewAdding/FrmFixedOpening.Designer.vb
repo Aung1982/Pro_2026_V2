@@ -32,10 +32,6 @@ Partial Class FrmFixedOpening
         Me.Label10 = New System.Windows.Forms.Label()
         Me.txtNetAmt = New System.Windows.Forms.TextBox()
         Me.DgvRow = New System.Windows.Forms.DataGridView()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.pikEDate = New System.Windows.Forms.DateTimePicker()
@@ -56,6 +52,12 @@ Partial Class FrmFixedOpening
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.cboAboutTitle = New System.Windows.Forms.ComboBox()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column3 = New System.Windows.Forms.DataGridViewImageColumn()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -67,7 +69,7 @@ Partial Class FrmFixedOpening
         Me.txtOName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtOName.Enabled = False
         Me.txtOName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtOName.Location = New System.Drawing.Point(222, 27)
+        Me.txtOName.Location = New System.Drawing.Point(214, 8)
         Me.txtOName.Name = "txtOName"
         Me.txtOName.Size = New System.Drawing.Size(165, 33)
         Me.txtOName.TabIndex = 1
@@ -77,7 +79,7 @@ Partial Class FrmFixedOpening
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(166, 30)
+        Me.Label10.Location = New System.Drawing.Point(158, 11)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(50, 26)
         Me.Label10.TabIndex = 3501
@@ -88,7 +90,7 @@ Partial Class FrmFixedOpening
         Me.txtNetAmt.BackColor = System.Drawing.Color.White
         Me.txtNetAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtNetAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtNetAmt.Location = New System.Drawing.Point(222, 282)
+        Me.txtNetAmt.Location = New System.Drawing.Point(214, 191)
         Me.txtNetAmt.Name = "txtNetAmt"
         Me.txtNetAmt.Size = New System.Drawing.Size(165, 33)
         Me.txtNetAmt.TabIndex = 6
@@ -111,7 +113,8 @@ Partial Class FrmFixedOpening
         Me.DgvRow.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DgvRow.ColumnHeadersHeight = 30
         Me.DgvRow.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvRow.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn15, Me.Column2, Me.Column1})
+        Me.DgvRow.ColumnHeadersVisible = False
+        Me.DgvRow.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn15, Me.Column2, Me.Column1, Me.Column3})
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle4.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -123,7 +126,7 @@ Partial Class FrmFixedOpening
         Me.DgvRow.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.DgvRow.EnableHeadersVisualStyles = False
         Me.DgvRow.GridColor = System.Drawing.Color.White
-        Me.DgvRow.Location = New System.Drawing.Point(708, 306)
+        Me.DgvRow.Location = New System.Drawing.Point(25, 301)
         Me.DgvRow.Name = "DgvRow"
         DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -136,46 +139,15 @@ Partial Class FrmFixedOpening
         Me.DgvRow.RowHeadersVisible = False
         Me.DgvRow.RowHeadersWidth = 51
         Me.DgvRow.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
-        Me.DgvRow.Size = New System.Drawing.Size(80, 36)
+        Me.DgvRow.Size = New System.Drawing.Size(508, 108)
         Me.DgvRow.TabIndex = 3556
-        Me.DgvRow.Visible = False
-        '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.DataGridViewTextBoxColumn6.HeaderText = "အကြောင်းအရာ"
-        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        '
-        'DataGridViewTextBoxColumn15
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
-        Me.DataGridViewTextBoxColumn15.HeaderText = "တန်ဘိုး"
-        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
-        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
-        Me.DataGridViewTextBoxColumn15.Width = 90
-        '
-        'Column2
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Column2.HeaderText = "ကျသင့်ငွေ"
-        Me.Column2.Name = "Column2"
-        Me.Column2.Width = 90
-        '
-        'Column1
-        '
-        Me.Column1.HeaderText = "AID"
-        Me.Column1.Name = "Column1"
-        Me.Column1.Visible = False
         '
         'Label7
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(115, 337)
+        Me.Label7.Location = New System.Drawing.Point(107, 230)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(101, 26)
         Me.Label7.TabIndex = 3584
@@ -186,7 +158,7 @@ Partial Class FrmFixedOpening
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(349, 337)
+        Me.Label6.Location = New System.Drawing.Point(341, 230)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(72, 26)
         Me.Label6.TabIndex = 3583
@@ -196,7 +168,7 @@ Partial Class FrmFixedOpening
         '
         Me.pikEDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.pikEDate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.pikEDate.Location = New System.Drawing.Point(222, 334)
+        Me.pikEDate.Location = New System.Drawing.Point(214, 227)
         Me.pikEDate.Name = "pikEDate"
         Me.pikEDate.Size = New System.Drawing.Size(123, 33)
         Me.pikEDate.TabIndex = 7
@@ -206,7 +178,7 @@ Partial Class FrmFixedOpening
         Me.txtFixedMonth.BackColor = System.Drawing.Color.White
         Me.txtFixedMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtFixedMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtFixedMonth.Location = New System.Drawing.Point(426, 334)
+        Me.txtFixedMonth.Location = New System.Drawing.Point(418, 227)
         Me.txtFixedMonth.Name = "txtFixedMonth"
         Me.txtFixedMonth.Size = New System.Drawing.Size(34, 33)
         Me.txtFixedMonth.TabIndex = 8
@@ -217,7 +189,7 @@ Partial Class FrmFixedOpening
         Me.txtAmount.BackColor = System.Drawing.Color.White
         Me.txtAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmount.Location = New System.Drawing.Point(222, 231)
+        Me.txtAmount.Location = New System.Drawing.Point(214, 155)
         Me.txtAmount.Name = "txtAmount"
         Me.txtAmount.Size = New System.Drawing.Size(165, 33)
         Me.txtAmount.TabIndex = 5
@@ -228,7 +200,7 @@ Partial Class FrmFixedOpening
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(144, 285)
+        Me.Label8.Location = New System.Drawing.Point(136, 194)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(72, 26)
         Me.Label8.TabIndex = 3589
@@ -239,7 +211,7 @@ Partial Class FrmFixedOpening
         Me.txtRemark.BackColor = System.Drawing.Color.White
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtRemark.Location = New System.Drawing.Point(222, 180)
+        Me.txtRemark.Location = New System.Drawing.Point(214, 119)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(165, 33)
         Me.txtRemark.TabIndex = 4
@@ -249,7 +221,7 @@ Partial Class FrmFixedOpening
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(152, 183)
+        Me.Label4.Location = New System.Drawing.Point(144, 122)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(64, 26)
         Me.Label4.TabIndex = 3575
@@ -264,7 +236,7 @@ Partial Class FrmFixedOpening
         Me.cboAbout.ForeColor = System.Drawing.Color.Black
         Me.cboAbout.FormattingEnabled = True
         Me.cboAbout.Items.AddRange(New Object() {"မြေ", "အဆောက်အအုံ", "လုပ်ငန်းသုံးယာဉ်များ", "စက်ပစ္စည်းများ", "ရုံးသုံးပစ္စည်းများ"})
-        Me.cboAbout.Location = New System.Drawing.Point(222, 77)
+        Me.cboAbout.Location = New System.Drawing.Point(214, 45)
         Me.cboAbout.Name = "cboAbout"
         Me.cboAbout.Size = New System.Drawing.Size(165, 34)
         Me.cboAbout.TabIndex = 2
@@ -274,7 +246,7 @@ Partial Class FrmFixedOpening
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(112, 133)
+        Me.Label2.Location = New System.Drawing.Point(104, 85)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(104, 26)
         Me.Label2.TabIndex = 3576
@@ -285,7 +257,7 @@ Partial Class FrmFixedOpening
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(143, 234)
+        Me.Label5.Location = New System.Drawing.Point(135, 158)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(73, 26)
         Me.Label5.TabIndex = 3578
@@ -296,7 +268,7 @@ Partial Class FrmFixedOpening
         Me.ChkIsConsign.AutoSize = True
         Me.ChkIsConsign.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ChkIsConsign.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.ChkIsConsign.Location = New System.Drawing.Point(222, 376)
+        Me.ChkIsConsign.Location = New System.Drawing.Point(214, 262)
         Me.ChkIsConsign.Name = "ChkIsConsign"
         Me.ChkIsConsign.Size = New System.Drawing.Size(168, 30)
         Me.ChkIsConsign.TabIndex = 9
@@ -322,7 +294,7 @@ Partial Class FrmFixedOpening
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(464, 337)
+        Me.Label3.Location = New System.Drawing.Point(456, 230)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(28, 26)
         Me.Label3.TabIndex = 3593
@@ -333,7 +305,7 @@ Partial Class FrmFixedOpening
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_customer
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(388, 28)
+        Me.PictureBox1.Location = New System.Drawing.Point(380, 9)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox1.TabIndex = 3628
@@ -383,7 +355,7 @@ Partial Class FrmFixedOpening
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(144, 80)
+        Me.Label9.Location = New System.Drawing.Point(136, 48)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(64, 26)
         Me.Label9.TabIndex = 3632
@@ -398,10 +370,56 @@ Partial Class FrmFixedOpening
         Me.cboAboutTitle.ForeColor = System.Drawing.Color.Black
         Me.cboAboutTitle.FormattingEnabled = True
         Me.cboAboutTitle.Items.AddRange(New Object() {"မြေ", "အဆောက်အအုံ", "လုပ်ငန်းသုံးယာဉ်များ", "စက်ပစ္စည်းများ", "ရုံးသုံးပစ္စည်းများ"})
-        Me.cboAboutTitle.Location = New System.Drawing.Point(222, 130)
+        Me.cboAboutTitle.Location = New System.Drawing.Point(214, 82)
         Me.cboAboutTitle.Name = "cboAboutTitle"
         Me.cboAboutTitle.Size = New System.Drawing.Size(165, 34)
         Me.cboAboutTitle.TabIndex = 3
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel2.Location = New System.Drawing.Point(25, 297)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(508, 2)
+        Me.Panel2.TabIndex = 3633
+        '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
+        Me.DataGridViewTextBoxColumn6.HeaderText = "အကြောင်းအရာ"
+        Me.DataGridViewTextBoxColumn6.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        '
+        'DataGridViewTextBoxColumn15
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
+        Me.DataGridViewTextBoxColumn15.DefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridViewTextBoxColumn15.HeaderText = "တန်ဘိုး"
+        Me.DataGridViewTextBoxColumn15.MinimumWidth = 6
+        Me.DataGridViewTextBoxColumn15.Name = "DataGridViewTextBoxColumn15"
+        Me.DataGridViewTextBoxColumn15.Width = 90
+        '
+        'Column2
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Column2.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Column2.HeaderText = "ကျသင့်ငွေ"
+        Me.Column2.Name = "Column2"
+        Me.Column2.Width = 90
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "AID"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Visible = False
+        '
+        'Column3
+        '
+        Me.Column3.HeaderText = "Del"
+        Me.Column3.Name = "Column3"
+        Me.Column3.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Column3.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
+        Me.Column3.Width = 35
         '
         'FrmFixedOpening
         '
@@ -409,6 +427,7 @@ Partial Class FrmFixedOpening
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 484)
+        Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.cboAboutTitle)
         Me.Controls.Add(Me.Label9)
         Me.Controls.Add(Me.Panel1)
@@ -466,10 +485,6 @@ Partial Class FrmFixedOpening
     Friend WithEvents Label2 As Label
     Friend WithEvents Label5 As Label
     Friend WithEvents ChkIsConsign As CheckBox
-    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
-    Friend WithEvents Column2 As DataGridViewTextBoxColumn
-    Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Label1 As Label
     Friend WithEvents Label3 As Label
     Friend WithEvents PictureBox1 As PictureBox
@@ -478,4 +493,10 @@ Partial Class FrmFixedOpening
     Friend WithEvents Button1 As Button
     Friend WithEvents Label9 As Label
     Friend WithEvents cboAboutTitle As ComboBox
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
+    Friend WithEvents Column2 As DataGridViewTextBoxColumn
+    Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewImageColumn
 End Class

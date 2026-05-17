@@ -636,36 +636,43 @@ Public Class UCCashAccount
         SaveUpdate()
     End Sub
     Private Sub SaveUpdate()
-        Dim orderListnew As New List(Of Dictionary(Of String, String))()
-        If DgvDetails.Rows.Count > 0 Then
-            For i As Integer = 0 To DgvDetails.Rows.Count - 1
-                'CashName,Opening,BalanceAID,AID,CA_AID,Account,isBank,rKey
-                Dim bAmt As Double = ChangeNumber(DgvDetails.Rows(i).Cells(2).Value.ToString)
-                If bAmt > 0 Then
-                    Dim map As New Dictionary(Of String, String)()
-                    map("CashName") = DgvDetails.Rows(i).Cells(1).Value.ToString
-                    map("Opening") = bAmt.ToString
-                    'map("AID") = DgvDetails.Rows(i).Cells(3).Value.ToString
-                    map("BalanceAID") = DgvDetails.Rows(i).Cells(4).Value.ToString
-                    map("CA_AID") = DgvDetails.Rows(i).Cells(5).Value.ToString
-                    map("isBank") = DgvDetails.Rows(i).Cells(6).Value.ToString
-                    map("CashAccount") = DgvDetails.Rows(i).Cells(7).Value.ToString
-                    orderListnew.Add(map)
-                End If
-            Next
-        End If
-        Dim jsonObjectnew As New JObject()
-        jsonObjectnew("LoginStore") = LoginStore
-        jsonObjectnew("RegKey") = RegKey
-        jsonObjectnew("address") = JArray.FromObject(orderListnew)
-        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SaveandUpdateCashBankOpening", jsonToSendnew)
-        If responseDictnew.ContainsKey("message") Then
-            If responseDictnew("std") = 0 Then
-                DgvDetails.Rows.Clear()
+        Try
+            Dim orderListnew As New List(Of Dictionary(Of String, String))()
+            If DgvDetails.Rows.Count > 0 Then
+                For i As Integer = 0 To DgvDetails.Rows.Count - 1
+                    'CashName,Opening,BalanceAID,AID,CA_AID,Account,isBank,rKey
+                    Dim bAmt As Double = ChangeNumber(DgvDetails.Rows(i).Cells(2).Value.ToString)
+                    If bAmt > 0 Then
+                        Dim map As New Dictionary(Of String, String)()
+                        map("CashName") = DgvDetails.Rows(i).Cells(1).Value.ToString
+                        map("Opening") = bAmt.ToString
+                        'map("AID") = DgvDetails.Rows(i).Cells(3).Value.ToString
+                        map("BalanceAID") = DgvDetails.Rows(i).Cells(4).Value.ToString
+                        map("CA_AID") = DgvDetails.Rows(i).Cells(5).Value.ToString
+                        map("isBank") = DgvDetails.Rows(i).Cells(6).Value.ToString
+                        map("CashAccount") = DgvDetails.Rows(i).Cells(7).Value.ToString
+                        orderListnew.Add(map)
+                    End If
+                Next
             End If
-            MsgBox(responseDictnew("message").ToString)
-        End If
+            Dim jsonObjectnew As New JObject()
+            jsonObjectnew("LoginStore") = LoginStore
+            jsonObjectnew("RegKey") = RegKey
+            jsonObjectnew("address") = JArray.FromObject(orderListnew)
+            Dim jsonToSendnew As String = jsonObjectnew.ToString()
+            Me.Cursor = Cursors.WaitCursor
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/SaveandUpdateCashBankOpening", jsonToSendnew)
+            Me.Cursor = Cursors.Arrow
+            If responseDictnew.ContainsKey("message") Then
+                If responseDictnew("std") = 0 Then
+                    DgvDetails.Rows.Clear()
+                End If
+                MsgBox(responseDictnew("message").ToString)
+            End If
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+            MsgBox("Error : " & ex.Message)
+        End Try
     End Sub
 
     Private Sub DgvPrice_EditingControlShowing(sender As Object, e As DataGridViewEditingControlShowingEventArgs) Handles DgvDetails.EditingControlShowing

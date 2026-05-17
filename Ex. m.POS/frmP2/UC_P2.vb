@@ -615,7 +615,7 @@ Public Class UC_P2
                 St_Dt = New Date(eYear, eMonth, eDay)
             End If
         End If
-        Dim ChkSUnitExits As Integer = GetString_to_ID_off("Select AID From TblSaleUnit Where sUName = '" & _SUnit & "' LIMIT 1")
+        Dim ChkSUnitExits As Integer = GetString_to_ID_off("Select AID From TblSaleUnit Where UPPER(sUName) = UPPER('" & _SUnit & "') LIMIT 1")
         If ChkSUnitExits = 0 Then
             MsgBox("Sale Unit မှားနေပါသည် ပြန်ရွေးပါ။")
             Return False
@@ -623,9 +623,9 @@ Public Class UC_P2
 
         txtBCode.Text = UnUsedRemove(txtBCode.Text)
         cboItemName.Text = UnUsedRemove(cboItemName.Text)
-        Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UName = '" & _PUnit & "' LIMIT 1")
-        Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblStock Where Barcode = '" & txtBCode.Text.Trim &
-        "' and Store = '" & LoginStore & "' LIMIT 1")
+        Dim ChkPUnitExits As Integer = GetString_to_ID_off("Select AID From TblUnit Where UPPER(UName) = UPPER('" & _PUnit & "') LIMIT 1")
+        Dim CrySaleItem As Integer = GetString_to_ID_off("Select CrStd From TblStock Where UPPER(Barcode) = UPPER('" & txtBCode.Text.Trim &
+        "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
 
         If ChkPUnitExits = 0 Then
             MsgBox("Purchase Unit မှားနေပါသည် ပြန်ရွေးပါ။")
@@ -2059,7 +2059,7 @@ Public Class UC_P2
             Dim ds As New DataSet
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select SubCatg From TblCatg Where Catg = '" & cboCatg.Text & "' Group By SubCatg", con_off) 'Group By Catg
+            da = New SQLiteDataAdapter("Select SubCatg From TblCatg Where UPPER(Catg) = UPPER('" & cboCatg.Text & "') Group By SubCatg", con_off) 'Group By Catg
             da.Fill(ds, "A")
 
             Dim R As DataRow = ds.Tables("A").NewRow
@@ -2449,7 +2449,31 @@ Public Class UC_P2
 
         txtBarcode.Enabled = True
     End Sub
+    Private Function ChkUnitName() As String
+        Dim rtn As String = ""
 
+
+        Dim units As New List(Of String) From {
+    cboPUnit.Text,
+    cbo2Unit.Text,
+    cbo3Unit.Text,
+    cbo4Unit.Text}
+        ' Blank မစစ်ချင်ရင် Remove
+        units = units.Where(Function(x) x <> "").ToList()
+
+        ' တူနေတဲ့ Unit ရှာ
+        Dim duplicateUnit As String =
+    units.GroupBy(Function(x) x).
+          Where(Function(g) g.Count() > 1).
+          Select(Function(g) g.Key).
+          FirstOrDefault()
+        If duplicateUnit IsNot Nothing Then
+            rtn = "Unit တူနေပါတယ် : " & duplicateUnit
+            'Exit Sub
+        End If
+
+        Return rtn
+    End Function
     Private Sub SaveItem()
         ClrsUnNeed()
         If cboPUnit.Text = "" Then
@@ -2464,6 +2488,12 @@ Public Class UC_P2
             MsgBox("1st Unit အမည်ထည့်ရမည်။")
             Exit Sub
         End If
+        Dim fg As String = ChkUnitName()
+        If fg <> "" Then
+            MsgBox(fg)
+            Exit Sub
+        End If
+
         Dim u1q As Double = ChangeNumber(txt1Unit.Text)
         Dim u2q As Double = ChangeNumber(txt2Unit.Text)
         Dim u3q As Double = ChangeNumber(txt3Unit.Text)
@@ -2606,8 +2636,8 @@ Public Class UC_P2
             Me.Cursor = Cursors.Arrow
             If responseDict.ContainsKey("message") Then
                 If responseDict("std") = 0 Then
-                    Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where Barcode = '" & txtBarcode.Text &
-                                                    "' and Store = '" & LoginStore & "' LIMIT 1")
+                    Dim OffChk As Integer = GetString_to_ID_off("Select  AID From TblStock Where UPPER(Barcode) = UPPER('" & txtBarcode.Text &
+                                                    "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
                     Dim ExcuteSLite As String = ""
                     Dim SLite As String = responseDict("sliite").ToString
                     If OffChk = 0 Then
@@ -2617,18 +2647,18 @@ Public Class UC_P2
                         "',UName = '" & cboPUnit.Text & "',sUName = '" & txtSaleUName.Text & "',SubCatg = '" & cboSubCatg.Text & "',BrdnName = '" &
                         cboBrdName.Text & "',SrtSName = '" & MMWords(txtStName.Text) & "',Reorder = '" & txtReorder.Text &
                         "',CrStd = '" & cStd & "',isConsign = '" & isConsig & "',isNoStock = '" & isNoQty & "',isNoTax = '" & isNoTax &
-                        "' Where Barcode = '" & txtBarcode.Text & "' and Store = '" & LoginStore & "'«"
+                        "' Where UPPER(Barcode) = UPPER('" & txtBarcode.Text & "') and UPPER(Store) = UPPER('" & LoginStore & "')«"
                     End If
-                    Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE  Catg = '" & cboCatg.Text & "' and SubCatg = '" & cboSubCatg.Text & "' LIMIT 1")
+                    Dim StdCatg As String = GetID_to_String_off("SELECT Catg FROM TblCatg  WHERE  UPPER(Catg) = UPPER('" & cboCatg.Text & "') and UPPER(SubCatg) = UPPER('" & cboSubCatg.Text & "') LIMIT 1")
                     If StdCatg = "" Then
                         ExcuteSLite = ExcuteSLite & "INSERT INTO TblCatg (Catg,SubCatg) values ('" & cboCatg.Text & "','" & cboSubCatg.Text & "')«"
                     End If
-                    Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UName = '" & cboPUnit.Text & "' LIMIT 1")
+                    Dim StdUnit As String = GetID_to_String_off("SELECT UName FROM TblUnit  WHERE UPPER(UName) = UPPER('" & cboPUnit.Text & "') LIMIT 1")
                     If StdUnit = "" Then
                         ExcuteSLite = ExcuteSLite & "INSERT INTO TblUnit (UName) values ('" & cboPUnit.Text & "')«"
                     End If
 
-                    Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE BrdnName = '" & cboBrdName.Text & "' LIMIT 1")
+                    Dim StdBrdName As String = GetID_to_String_off("SELECT BrdnName FROM TblBrdnName  WHERE UPPER(BrdnName) = UPPER('" & cboBrdName.Text & "') LIMIT 1")
                     If StdBrdName = "" Then
                         ExcuteSLite = ExcuteSLite & "INSERT INTO TblBrdnName (BrdnName) values ('" & cboBrdName.Text & "')«"
                     End If
@@ -3035,7 +3065,7 @@ Public Class UC_P2
             Dim ds As New DataSet
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where sUName = '" & v1 & "' LIMIT 1", con_off)
+            da = New SQLiteDataAdapter("Select pUName,sUName,u1Name,u2Name,u3Name,u4Name,u1Qty,u2Qty,u3Qty,u4Qty From TblSaleUnit Where UPPER(sUName) = UPPER('" & v1 & "') LIMIT 1", con_off)
             da.Fill(ds, "A")
             If ds.Tables("A").Rows().Count > 0 Then
                 With ds.Tables("A").Rows(0)

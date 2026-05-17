@@ -46,6 +46,7 @@ Partial Class FrmSsOption
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
+        Me.Button5 = New System.Windows.Forms.Button()
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -80,7 +81,7 @@ Partial Class FrmSsOption
         Me.Button10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button10.ForeColor = System.Drawing.Color.Black
         Me.Button10.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button10.Location = New System.Drawing.Point(29, 124)
+        Me.Button10.Location = New System.Drawing.Point(19, 106)
         Me.Button10.Name = "Button10"
         Me.Button10.Size = New System.Drawing.Size(255, 40)
         Me.Button10.TabIndex = 3335
@@ -98,7 +99,7 @@ Partial Class FrmSsOption
         Me.btnDraft.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnDraft.ForeColor = System.Drawing.Color.Black
         Me.btnDraft.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnDraft.Location = New System.Drawing.Point(29, 312)
+        Me.btnDraft.Location = New System.Drawing.Point(19, 286)
         Me.btnDraft.Name = "btnDraft"
         Me.btnDraft.Size = New System.Drawing.Size(255, 40)
         Me.btnDraft.TabIndex = 3334
@@ -116,7 +117,7 @@ Partial Class FrmSsOption
         Me.Button8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button8.ForeColor = System.Drawing.Color.Black
         Me.Button8.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button8.Location = New System.Drawing.Point(29, 77)
+        Me.Button8.Location = New System.Drawing.Point(19, 61)
         Me.Button8.Name = "Button8"
         Me.Button8.Size = New System.Drawing.Size(255, 40)
         Me.Button8.TabIndex = 3333
@@ -134,7 +135,7 @@ Partial Class FrmSsOption
         Me.btnPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnPrint.ForeColor = System.Drawing.Color.Black
         Me.btnPrint.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnPrint.Location = New System.Drawing.Point(292, 406)
+        Me.btnPrint.Location = New System.Drawing.Point(282, 376)
         Me.btnPrint.Name = "btnPrint"
         Me.btnPrint.Size = New System.Drawing.Size(255, 40)
         Me.btnPrint.TabIndex = 3332
@@ -152,7 +153,7 @@ Partial Class FrmSsOption
         Me.btnCrdSale.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnCrdSale.ForeColor = System.Drawing.Color.Black
         Me.btnCrdSale.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnCrdSale.Location = New System.Drawing.Point(29, 265)
+        Me.btnCrdSale.Location = New System.Drawing.Point(19, 241)
         Me.btnCrdSale.Name = "btnCrdSale"
         Me.btnCrdSale.Size = New System.Drawing.Size(255, 40)
         Me.btnCrdSale.TabIndex = 3328
@@ -170,7 +171,7 @@ Partial Class FrmSsOption
         Me.btnBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnBank.ForeColor = System.Drawing.Color.Black
         Me.btnBank.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnBank.Location = New System.Drawing.Point(292, 30)
+        Me.btnBank.Location = New System.Drawing.Point(282, 16)
         Me.btnBank.Name = "btnBank"
         Me.btnBank.Size = New System.Drawing.Size(255, 40)
         Me.btnBank.TabIndex = 3327
@@ -207,7 +208,7 @@ Partial Class FrmSsOption
         Me.btnHome.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnHome.ForeColor = System.Drawing.Color.Black
         Me.btnHome.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnHome.Location = New System.Drawing.Point(29, 30)
+        Me.btnHome.Location = New System.Drawing.Point(19, 16)
         Me.btnHome.Name = "btnHome"
         Me.btnHome.Size = New System.Drawing.Size(255, 40)
         Me.btnHome.TabIndex = 3325
@@ -235,7 +236,7 @@ Partial Class FrmSsOption
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button1.ForeColor = System.Drawing.Color.Black
         Me.Button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button1.Location = New System.Drawing.Point(29, 171)
+        Me.Button1.Location = New System.Drawing.Point(19, 151)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(255, 40)
         Me.Button1.TabIndex = 3339
@@ -253,7 +254,7 @@ Partial Class FrmSsOption
         Me.btnDmg.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnDmg.ForeColor = System.Drawing.Color.Black
         Me.btnDmg.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnDmg.Location = New System.Drawing.Point(292, 265)
+        Me.btnDmg.Location = New System.Drawing.Point(282, 241)
         Me.btnDmg.Name = "btnDmg"
         Me.btnDmg.Size = New System.Drawing.Size(255, 40)
         Me.btnDmg.TabIndex = 3342
@@ -271,7 +272,7 @@ Partial Class FrmSsOption
         Me.btnUsed.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnUsed.ForeColor = System.Drawing.Color.Black
         Me.btnUsed.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnUsed.Location = New System.Drawing.Point(292, 218)
+        Me.btnUsed.Location = New System.Drawing.Point(282, 196)
         Me.btnUsed.Name = "btnUsed"
         Me.btnUsed.Size = New System.Drawing.Size(255, 40)
         Me.btnUsed.TabIndex = 3341
@@ -289,7 +290,7 @@ Partial Class FrmSsOption
         Me.btnTras.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnTras.ForeColor = System.Drawing.Color.Black
         Me.btnTras.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnTras.Location = New System.Drawing.Point(292, 171)
+        Me.btnTras.Location = New System.Drawing.Point(282, 151)
         Me.btnTras.Name = "btnTras"
         Me.btnTras.Size = New System.Drawing.Size(255, 40)
         Me.btnTras.TabIndex = 3340
@@ -307,7 +308,7 @@ Partial Class FrmSsOption
         Me.btnOrder.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnOrder.ForeColor = System.Drawing.Color.Black
         Me.btnOrder.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnOrder.Location = New System.Drawing.Point(29, 359)
+        Me.btnOrder.Location = New System.Drawing.Point(19, 331)
         Me.btnOrder.Name = "btnOrder"
         Me.btnOrder.Size = New System.Drawing.Size(255, 40)
         Me.btnOrder.TabIndex = 3343
@@ -325,7 +326,7 @@ Partial Class FrmSsOption
         Me.btnConv.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnConv.ForeColor = System.Drawing.Color.Black
         Me.btnConv.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnConv.Location = New System.Drawing.Point(292, 312)
+        Me.btnConv.Location = New System.Drawing.Point(282, 286)
         Me.btnConv.Name = "btnConv"
         Me.btnConv.Size = New System.Drawing.Size(255, 40)
         Me.btnConv.TabIndex = 3344
@@ -343,7 +344,7 @@ Partial Class FrmSsOption
         Me.btnDeli.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnDeli.ForeColor = System.Drawing.Color.Black
         Me.btnDeli.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnDeli.Location = New System.Drawing.Point(29, 218)
+        Me.btnDeli.Location = New System.Drawing.Point(19, 196)
         Me.btnDeli.Name = "btnDeli"
         Me.btnDeli.Size = New System.Drawing.Size(255, 40)
         Me.btnDeli.TabIndex = 3345
@@ -361,7 +362,7 @@ Partial Class FrmSsOption
         Me.btnFind.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnFind.ForeColor = System.Drawing.Color.Black
         Me.btnFind.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnFind.Location = New System.Drawing.Point(292, 77)
+        Me.btnFind.Location = New System.Drawing.Point(282, 61)
         Me.btnFind.Name = "btnFind"
         Me.btnFind.Size = New System.Drawing.Size(255, 40)
         Me.btnFind.TabIndex = 3346
@@ -379,7 +380,7 @@ Partial Class FrmSsOption
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button2.ForeColor = System.Drawing.Color.Black
         Me.Button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button2.Location = New System.Drawing.Point(292, 123)
+        Me.Button2.Location = New System.Drawing.Point(282, 105)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(255, 40)
         Me.Button2.TabIndex = 3347
@@ -397,7 +398,7 @@ Partial Class FrmSsOption
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button3.ForeColor = System.Drawing.Color.Black
         Me.Button3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button3.Location = New System.Drawing.Point(29, 406)
+        Me.Button3.Location = New System.Drawing.Point(19, 376)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(255, 40)
         Me.Button3.TabIndex = 3348
@@ -415,7 +416,7 @@ Partial Class FrmSsOption
         Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button4.ForeColor = System.Drawing.Color.Black
         Me.Button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button4.Location = New System.Drawing.Point(292, 360)
+        Me.Button4.Location = New System.Drawing.Point(282, 332)
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(255, 40)
         Me.Button4.TabIndex = 3349
@@ -423,12 +424,31 @@ Partial Class FrmSsOption
         Me.Button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button4.UseVisualStyleBackColor = False
         '
+        'Button5
+        '
+        Me.Button5.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
+        Me.Button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button5.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button5.FlatAppearance.BorderSize = 0
+        Me.Button5.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.Button5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Button5.ForeColor = System.Drawing.Color.Black
+        Me.Button5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Button5.Location = New System.Drawing.Point(19, 420)
+        Me.Button5.Name = "Button5"
+        Me.Button5.Size = New System.Drawing.Size(255, 40)
+        Me.Button5.TabIndex = 3350
+        Me.Button5.Text = "   Point သုံးရန်"
+        Me.Button5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Button5.UseVisualStyleBackColor = False
+        '
         'FrmSsOption
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 472)
+        Me.Controls.Add(Me.Button5)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Button2)
@@ -486,4 +506,5 @@ Partial Class FrmSsOption
     Friend WithEvents Button2 As Button
     Friend WithEvents Button3 As Button
     Friend WithEvents Button4 As Button
+    Friend WithEvents Button5 As Button
 End Class

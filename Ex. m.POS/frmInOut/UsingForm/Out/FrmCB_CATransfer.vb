@@ -23,21 +23,18 @@ Public Class FrmCB_CATransfer
     End Sub
 
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
+
+        cboToStore.DataSource = Store_Table
+        cboToStore.DisplayMember = "Store"
+        cboToStore.Text = LoginStore
+
         cboOAccount.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboOAccount.DisplayMember = "Account"
         cboOAccount.Text = "CASH"
         'cboOAccount.DataSource = CashAccount_Table
         'cboOAccount.DisplayMember = "Account"
-
-        Dim cTable As DataTable = Get_CashAccountDataTable("")
-        Dim R2 As DataRow = cTable.NewRow
-        R2("CashAccount") = ""
-        cTable.Rows.InsertAt(R2, 0)
-        txtToCAccount.DataSource = cTable
-        txtToCAccount.DisplayMember = "CashAccount"
-
         DgvDesign2(DgvRow)
-        loadToday()
+        'loadToday()
 
         If x_VrInPoint = True Then
             DgvRow.Columns(1).DefaultCellStyle.Format = "N2"
@@ -49,10 +46,21 @@ Public Class FrmCB_CATransfer
         Me.ControlBox = False
     End Sub
 
+    Private Sub cboToStore_TextChanged(sender As Object, e As EventArgs) Handles cboToStore.TextChanged
+        If cboToStore.Text <> "" Then
+            Dim cTable As DataTable = Get_CashAccountDataTable(cboToStore.Text)
+            Dim R2 As DataRow = cTable.NewRow
+            R2("CashAccount") = ""
+            cTable.Rows.InsertAt(R2, 0)
+            txtToCAccount.DataSource = cTable
+            txtToCAccount.DisplayMember = "CashAccount"
+        Else
+            txtToCAccount.DataSource = Nothing
+        End If
+    End Sub
 
     Private Sub txtToCAccount_DropDownClosed(sender As Object, e As EventArgs) Handles txtToCAccount.DropDownClosed
         If txtToCAccount.Text <> "" Then
-
             If txtToCAccount.Text = "Owner Account" Then
                 Dim bTable As DataTable = Get_BankCADataTable(1, txtToCAccount.Text, True)
                 Dim rows As DataRow() = bTable.Select(" Account = 'CASH'")
@@ -75,7 +83,7 @@ Public Class FrmCB_CATransfer
             End If
 
         Else
-                txtToAccount.DataSource = Nothing
+            txtToAccount.DataSource = Nothing
         End If
     End Sub
 
@@ -84,7 +92,10 @@ Public Class FrmCB_CATransfer
             MsgBox("invalid account!")
             Exit Sub
         End If
-
+        If cboToStore.Text = "" Then
+            MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ!")
+            Exit Sub
+        End If
         If txtToCAccount.Text = "" Then
             MsgBox("invalid လက်ခံ Cash Account!")
             Exit Sub
@@ -102,10 +113,9 @@ Public Class FrmCB_CATransfer
         jsonObjectnew("txtOCAccount") = LoginCashAccount
         jsonObjectnew("cboOAccount") = cboOAccount.Text
         jsonObjectnew("txtToAccount") = txtToCAccount.Text
-        'jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("txtToCAccount") = txtToAccount.Text
         jsonObjectnew("TranAmt") = TranAmt.ToString
-
+        jsonObjectnew("ToStore") = cboToStore.Text
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
@@ -118,7 +128,7 @@ Public Class FrmCB_CATransfer
                 txtToCAccount.SelectedIndex = 0
                 txtToAccount.SelectedIndex = 0
                 txtTranAmount.Text = ""
-                loadToday()
+                'loadToday()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
@@ -174,4 +184,6 @@ Public Class FrmCB_CATransfer
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
+
+
 End Class

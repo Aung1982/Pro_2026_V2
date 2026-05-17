@@ -48,6 +48,7 @@ Public Class UCSale
 
     Public Shared lbl_Unit2 As TextBox
     Public Shadows lbl_2Unit As Label
+    Public Shared UsedPoint As Double = 0
 
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
@@ -333,7 +334,7 @@ Public Class UCSale
               New DataColumn("SaveSunit", GetType(String))
            })
         End If
-        FrmCustPointSet.UsedPoint = 0
+        UsedPoint = 0
         dt_TSUPrice.Rows.Clear()
         LoadSP()
         Panel3.Visible = False
@@ -634,14 +635,18 @@ Public Class UCSale
                             Exit For
                         End If
                     Next
-
+                    'New Adding
+                    'Dim Dis_Rate As Double = ChangeNumber(txtItDiscount.Text)
+                    'Dim Dis_ As Double = 0
+                    'If is_Foc = 0 Then Dis_ = Dis_Rate
+                    'End Adding
                     Dim dpy_Sprice As Double = ChangeNumber(tx_Price.Text)
                     Dim t_sQty As Double = Cal_SaleTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3), SuQtyOne_)
                     Dim pQty As Double = Cal_PurchaseTotal(Su_Flist(0), Su_Flist(1), Su_Flist(2), Su_Flist(3))
-                    Dim Dis_ As Double = 0
-                    Dim Dis_Rate As Double = 0
-                    Dis_Rate = ChangeNumber(txtItDiscount.Text)
-                    Dis_ = (dpy_Sprice * Dis_Rate) / 100
+                    Dim Dis_ As Double = ChangeNumber(txtItDiscount.Text)
+                    'Dim Dis_Rate As Double = ChangeNumber(txtItDiscount.Text)
+                    'Dis_Rate = ChangeNumber(txtItDiscount.Text)
+                    'Dis_ = (dpy_Sprice * Dis_Rate) / 100
                     Dim is_Foc As Integer = 0
 
                     If UCSaleOut.chk_SaleFoc.Checked Then is_Foc = 1
@@ -2006,8 +2011,8 @@ Public Class UCSale
         If Intr_Condi = False Then
             Dim MyNew As String = "SELECT  COALESCE(strftime('%Y/%m/%d', S.ExpDate), '') AS expDate," &
             "SUM(S.Qty) AS Qty,MAX(D.sUName) AS sUName,'' AS uSaleUnit FROM TblPurchasePrice AS S " &
-            "Left JOIN TblStock AS D ON S.SName = D.Barcode  AND S.Store = D.Store WHERE  S.SName = '" &
-            txtBcodeEnt.Text & "' AND S.Store = '" & LoginStore & "'  AND S.ExpDate IS NOT NULL GROUP BY S.ExpDate, S.SName;"
+            "Left JOIN TblStock AS D ON S.SName = D.Barcode  AND S.Store = D.Store WHERE  UPPER(S.SName) = UPPER('" &
+            txtBcodeEnt.Text & "') AND UPPER(S.Store) = UPPER('" & LoginStore & "')  AND S.ExpDate IS NOT NULL GROUP BY S.ExpDate, S.SName;"
             Dim dsExp As DataSet = New DataSet()
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(MyNew, con_off)
@@ -2088,8 +2093,8 @@ Public Class UCSale
             Dim CloudList As New List(Of String)
             Dim dt As DataTable
             If Intr_Condi = False Then
-                Dim MyNew As String = "SELECT IMEI AS expDate From TblStockIMEI  Where Barcode = '" & txtBcodeEnt.Text &
-                             "' and Store = '" & LoginStore & "'  and IMEI IS NOT NULL"
+                Dim MyNew As String = "SELECT IMEI AS expDate From TblStockIMEI  Where UPPER(Barcode) = UPPER('" & txtBcodeEnt.Text &
+                             "') and UPPER(Store) = UPPER('" & LoginStore & "')  and IMEI IS NOT NULL"
                 Dim dsExp As DataSet = New DataSet()
                 Dim da As SQLiteDataAdapter
                 da = New SQLiteDataAdapter(MyNew, con_off)
@@ -2196,6 +2201,7 @@ Public Class UCSale
         Sale_Dis_ = 0
         Sale_Tax_ = 0
         Sale_Foc_ = 0
+        UsedPoint = 0
     End Sub
     Private Sub SendDisplay(ByVal Amt As String, ByVal qt As String)
         Try
@@ -3095,7 +3101,7 @@ Public Class UCSale
                 StVr = g1 + 1 ' ChangeNumber(get2(0)) + 1
                 LoginDate = g2 ' get2(1)
             Else
-                StVr = GetString_to_ID_off("Select StartNum From  TblStore  Where  Store = '" & LoginStore & "' LIMIT 1") + 1
+                StVr = GetString_to_ID_off("Select StartNum From  TblStore  Where  UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1") + 1
                 Pre_ = "off."
             End If
         Catch ex As Exception
@@ -3202,8 +3208,8 @@ Public Class UCSale
                 If SaleType = 2 Then
                     If is_ExpiredUsed Then Sqlite_Qry = Sqlite_Qry & GetPPrice_offExp(row("BCode").ToString, row("pQty"), row("Store").ToString, row("ExpDate").ToString)
                     If is_ImeiUsed Then
-                        Sqlite_Qry = Sqlite_Qry & "Delete From TblStockIMEI Where  IMEI = '" & row("ExpDate").ToString & "' and Barcode = '" &
-                          row("BCode").ToString() & "' and Store = '" + row("Store").ToString() & "';"
+                        Sqlite_Qry = Sqlite_Qry & "Delete From TblStockIMEI Where  UPPER(IMEI) = UPPER('" & row("ExpDate").ToString & "') and UPPER(Barcode) = UPPER('" &
+                          row("BCode").ToString() & "') and UPPER(Store) = UPPER('" + row("Store").ToString() & "');"
                     End If
                     'Sqlite_Qry = Sqlite_Qry & "UPDATE TblStock SET Qty= Qty - '" & row("pQty") & "' WHERE Barcode = '" & row("BCode").ToString & "' and Store = '" &
                     '    row("Store").ToString & "' and CrStd = '" & row("CrStd") & "';"
@@ -3239,7 +3245,7 @@ Public Class UCSale
             jsonObjectnew("DliAID") = DliAID
             jsonObjectnew("DMenAID") = DMenAID
             jsonObjectnew("CustID") = CustID
-            jsonObjectnew("UsedPoint") = FrmCustPointSet.UsedPoint
+            jsonObjectnew("UsedPoint") = UsedPoint
             'jsonObjectnew("Sale_Tax_Amt") = Sale_Tax_ 'Tax ခ ကျသင့်ငွေ
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
@@ -3264,7 +3270,7 @@ Public Class UCSale
             jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            If SaleType = 2 Then Sqlite_Qry = Sqlite_Qry & "Update TblStore Set StartNum = StartNum + '1' where  Store = '" & LoginStore & "';"
+            If SaleType = 2 Then Sqlite_Qry = Sqlite_Qry & "Update TblStore Set StartNum = StartNum + '1' where  UPPER(Store) = UPPER('" & LoginStore & "');"
             Dim CompleteStd As Boolean = False
             Select Case SaleType
                 Case 1
@@ -3301,7 +3307,7 @@ Public Class UCSale
                     cboExpDate.DataSource = Nothing
                     cboExpDate.Text = ""
                 End If
-                FrmCustPointSet.UsedPoint = 0
+                UsedPoint = 0
                 DoDisEnter = False
                 txtClrs_2()
                 tx_Price.Text = "0"
@@ -3430,8 +3436,8 @@ Public Class UCSale
                 If SaleType = 2 Then
                     If is_ExpiredUsed Then Sqlite_Qry = Sqlite_Qry & GetPPrice_offExp(row("BCode").ToString, row("pQty"), row("Store").ToString, row("ExpDate").ToString)
                     If is_ImeiUsed Then
-                        Sqlite_Qry = Sqlite_Qry & "Delete From TblStockIMEI Where  IMEI = '" & row("ExpDate").ToString & "' and Barcode = '" &
-                          row("BCode").ToString() & "' and Store = '" + row("Store").ToString() & "';"
+                        Sqlite_Qry = Sqlite_Qry & "Delete From TblStockIMEI Where  UPPER(IMEI) = UPPER('" & row("ExpDate").ToString & "') and UPPER(Barcode) = UPPER('" &
+                          row("BCode").ToString() & "') and UPPER(Store) = UPPER('" + row("Store").ToString() & "');"
                     End If
                     'Sqlite_Qry = Sqlite_Qry & "UPDATE TblStock SET Qty= Qty - '" & row("pQty") & "' WHERE Barcode = '" & row("BCode").ToString & "' and Store = '" &
                     '    row("Store").ToString & "' and CrStd = '" & row("CrStd") & "';"
@@ -3467,7 +3473,7 @@ Public Class UCSale
             jsonObjectnew("DliAID") = DliAID
             jsonObjectnew("DMenAID") = DMenAID
             jsonObjectnew("CustID") = CustID
-            jsonObjectnew("UsedPoint") = FrmCustPointSet.UsedPoint
+            jsonObjectnew("UsedPoint") = UsedPoint
             'jsonObjectnew("Sale_Tax_Amt") = Sale_Tax_ 'Tax ခ ကျသင့်ငွေ
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
@@ -3492,7 +3498,7 @@ Public Class UCSale
             jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            If SaleType = 2 Then Sqlite_Qry = Sqlite_Qry & "Update TblStore Set StartNum = StartNum + '1' where  Store = '" & LoginStore & "';"
+            If SaleType = 2 Then Sqlite_Qry = Sqlite_Qry & "Update TblStore Set StartNum = StartNum + '1' where  UPPER(Store) = UPPER('" & LoginStore & "');"
             Dim CompleteStd As Integer = -1
             Select Case SaleType
                 Case 1
@@ -3530,7 +3536,7 @@ Public Class UCSale
                     cboExpDate.DataSource = Nothing
                     cboExpDate.Text = ""
                 End If
-                FrmCustPointSet.UsedPoint = 0
+                UsedPoint = 0
                 DoDisEnter = False
                 txtClrs_2()
                 tx_Price.Text = "0"
@@ -3574,7 +3580,7 @@ Public Class UCSale
         Dim OQty As Double = Qty
         Dim da1 As SQLiteDataAdapter
         Dim ds1 As New DataSet
-        Dim Sq_ As String = "Select IFNULL(Qty,0) as Qty,AID,IFNULL(Price,0) as Price,ExpDate from TblPurchasePrice Where SName = '" & SName & "' and Store = '" & Sro & "' Order By AID ASC"
+        Dim Sq_ As String = "Select IFNULL(Qty,0) as Qty,AID,IFNULL(Price,0) as Price,ExpDate from TblPurchasePrice Where UPPER(SName) = UPPER('" & SName & "') and UPPER(Store) = UPPER('" & Sro & "') Order By AID ASC"
         da1 = New SQLiteDataAdapter(Sq_, con_off)
         da1.Fill(ds1, "F")
         dt = ds1.Tables("F")

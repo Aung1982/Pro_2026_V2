@@ -269,7 +269,7 @@ Partial Class UCCashBook
         Me.MstOpening.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
         Me.MstOpening.Location = New System.Drawing.Point(34, 108)
         Me.MstOpening.Name = "MstOpening"
-        Me.MstOpening.Size = New System.Drawing.Size(178, 126)
+        Me.MstOpening.Size = New System.Drawing.Size(176, 126)
         Me.MstOpening.TabIndex = 3549
         '
         'ToolStripMenuItem35
@@ -278,25 +278,25 @@ Partial Class UCCashBook
         Me.ToolStripMenuItem35.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ToolStripMenuItem35.ForeColor = System.Drawing.Color.Black
         Me.ToolStripMenuItem35.Name = "ToolStripMenuItem35"
-        Me.ToolStripMenuItem35.Size = New System.Drawing.Size(171, 30)
-        Me.ToolStripMenuItem35.Text = "ကြိုတင်ရဝင်ငွေ              "
+        Me.ToolStripMenuItem35.Size = New System.Drawing.Size(169, 30)
+        Me.ToolStripMenuItem35.Text = "ကြိုတင်ရဝင်ငွေ            "
         '
         'ToolStripMenuItem36
         '
         Me.ToolStripMenuItem36.Name = "ToolStripMenuItem36"
-        Me.ToolStripMenuItem36.Size = New System.Drawing.Size(171, 30)
+        Me.ToolStripMenuItem36.Size = New System.Drawing.Size(169, 30)
         Me.ToolStripMenuItem36.Text = "ကြိုတင်ပေးအသုံးစာရိတ်"
         '
         'ToolStripMenuItem37
         '
         Me.ToolStripMenuItem37.Name = "ToolStripMenuItem37"
-        Me.ToolStripMenuItem37.Size = New System.Drawing.Size(171, 30)
+        Me.ToolStripMenuItem37.Size = New System.Drawing.Size(169, 30)
         Me.ToolStripMenuItem37.Text = "ပုံသေပိုင်                       "
         '
         'CloseToolStripMenuItem1
         '
         Me.CloseToolStripMenuItem1.Name = "CloseToolStripMenuItem1"
-        Me.CloseToolStripMenuItem1.Size = New System.Drawing.Size(171, 30)
+        Me.CloseToolStripMenuItem1.Size = New System.Drawing.Size(169, 30)
         Me.CloseToolStripMenuItem1.Text = "Close                            "
         '
         'MstMinus
@@ -444,7 +444,7 @@ Partial Class UCCashBook
         'ToolStripMenuItem24
         '
         Me.ToolStripMenuItem24.Name = "ToolStripMenuItem24"
-        Me.ToolStripMenuItem24.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem24.Size = New System.Drawing.Size(136, 30)
         Me.ToolStripMenuItem24.Text = "Supplier"
         '
         'ToolStripMenuItem8
@@ -471,7 +471,7 @@ Partial Class UCCashBook
         'ToolStripMenuItem25
         '
         Me.ToolStripMenuItem25.Name = "ToolStripMenuItem25"
-        Me.ToolStripMenuItem25.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem25.Size = New System.Drawing.Size(119, 30)
         Me.ToolStripMenuItem25.Text = "Other"
         '
         'ToolStripMenuItem1
@@ -569,7 +569,7 @@ Partial Class UCCashBook
         'OtherToolStripMenuItem1
         '
         Me.OtherToolStripMenuItem1.Name = "OtherToolStripMenuItem1"
-        Me.OtherToolStripMenuItem1.Size = New System.Drawing.Size(180, 30)
+        Me.OtherToolStripMenuItem1.Size = New System.Drawing.Size(119, 30)
         Me.OtherToolStripMenuItem1.Text = "Other"
         '
         'ToolStripMenuItem13
@@ -648,7 +648,7 @@ Partial Class UCCashBook
         Me.MstPlus.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
         Me.MstPlus.Location = New System.Drawing.Point(21, 242)
         Me.MstPlus.Name = "MstPlus"
-        Me.MstPlus.Size = New System.Drawing.Size(331, 403)
+        Me.MstPlus.Size = New System.Drawing.Size(331, 384)
         Me.MstPlus.TabIndex = 3542
         '
         'CreditGetToolStripMenuItem
@@ -905,7 +905,7 @@ Partial Class UCCashBook
         'OtherToolStripMenuItem
         '
         Me.OtherToolStripMenuItem.Name = "OtherToolStripMenuItem"
-        Me.OtherToolStripMenuItem.Size = New System.Drawing.Size(180, 30)
+        Me.OtherToolStripMenuItem.Size = New System.Drawing.Size(119, 30)
         Me.OtherToolStripMenuItem.Text = "Other"
         '
         'ToolStripMenuItem32

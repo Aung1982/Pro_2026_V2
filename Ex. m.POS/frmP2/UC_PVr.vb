@@ -684,10 +684,17 @@ Public Class UC_PVr
         End With
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) ' Handles Button2.Click
-        With FrmSetRntRmk
-            .ShowDialog()
-            Edit_Purchaseing(.txtRmk.Text)
-        End With
+        Dim rows As DataRow() = dt_Refund.Select(" Edit = '1'") '& "' and Station = '" & LoginStore 
+        If rows.Count > 0 Then
+            With FrmSetRntRmk
+                .ShowDialog()
+                Edit_Purchaseing(.txtRmk.Text)
+            End With
+        Else
+            MsgBox("Refund လုပ်ရန် Data မရှိပါ။")
+            Exit Sub
+        End If
+
     End Sub
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnDeleteVou.Click
         Try
@@ -972,12 +979,6 @@ Public Class UC_PVr
                     For j As Integer = 0 To dt_Refund.Rows().Count - 1
                         With dt_Refund.Rows(j)
                             If .Item("Edit") = 1 Then
-                                '        End If
-                                '    End With
-                                'Next
-                                'For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-                                '                With Dgv_Refund.Rows(i)
-                                '                    If .Cells(15).Value = "1" Then ' အရေအတွက်ဆိုရင် 1, ရောင်းဈေး 2, Qty + Price 3
                                 Dim K_BCode As String = .Item("Barcode").ToString '  .Cells(8).Value ' "Barcode"
                                 Dim K_Store As String = .Item("Store").ToString '  .Cells(9).Value ' "Store" 
                                 Dim DefQty As Double = .Item("MinusQty") '  .Cells(16).Value - .Cells(2).Value '"OrgQty"  "Qty"
@@ -1064,9 +1065,6 @@ Public Class UC_PVr
                 For j As Integer = 0 To dt_Refund.Rows().Count - 1
                     With dt_Refund.Rows(j)
                         If .Item("Edit") = 1 And .Item("IMEI").ToString = "IMEI" Then
-                            'For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-                            '    With Dgv_Refund.Rows(i)
-                            '        If .Cells(15).Value = "1" And .Cells(21).Value = "IMEI" Then '"IMEI"
                             Dim imei() As String = .Item("Org_IMEI").ToString.Split("£") ' .Cells(24).Value.ToString.Split("£") ' "Org_IMEI"
                             Dim Qty As Double = (.Item("OrgQty") - .Item("MinusQty")) '.Cells(2).Value '"Qty"
                             If (imei.Count - 1) <> Qty Then
@@ -1084,10 +1082,7 @@ Public Class UC_PVr
             End With
 
             Dim b_SAID As Integer = dt_Refund.Rows(0).Item("SID") ' Dgv_Refund.Rows(0).Cells(10).Value '"SID"
-            'Cust pay back - TblPurchase ထဲမှာ Expire Date တစ်ခုပဲထားတယ် price တွေ သက်ရောက်မှု မရှိတော့
-            'For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-            '    With Dgv_Refund.Rows(i)
-            '        If .Cells(15).Value = "1" Then
+
             For i As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(i)
                     If .Item("Edit") = 1 Then
@@ -1185,9 +1180,6 @@ Public Class UC_PVr
             For i As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(i)
                     If .Item("Edit") = 1 Then
-                        ' For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-                        'With Dgv_Refund.Rows(i)
-                        ' If .Cells(15).Value = "1" Then
                         Dim map As New Dictionary(Of String, String)()
                         map("DefQty") = .Item("MinusQty") ' (.Cells(16).Value - .Cells(2).Value).ToString '"OrgQty" "Qty"
                         map("K_Bcode") = .Item("Barcode").ToString ' .Cells(8).Value.ToString() '"Barcode"
@@ -1259,7 +1251,6 @@ Public Class UC_PVr
             Dim ExSq As String = ""
             Dim VrNo As String = dt_Refund.Rows(0).Item("VNo").ToString ' Dgv_Refund.Rows(0).Cells(7).Value.ToString ' "VNo"
             Dim Store As String = dt_Refund.Rows(0).Item("Store").ToString '  Dgv_Refund.Rows(0).Cells(9).Value.ToString '"Store"
-            'Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value ' "isCreditPurchase"
             Dim IDate As String = dt_Refund.Rows(0).Item("IDate").ToString ' Dgv_Refund.Rows(0).Cells(19).Value.ToString() '  "IDate"
             Dim isConsign_ As Integer = dt_Refund.Rows(0).Item("isConsig") ' Dgv_Refund.Rows(0).Cells(22).Value '"isConsig"
             '---Pre Calculating
@@ -1278,9 +1269,6 @@ Public Class UC_PVr
                 Next
             End If
 
-            'For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-            '    With Dgv_Refund.Rows(i)
-            '        If .Cells(15).Value = "1" Then
             For i As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(i)
                     If .Item("Edit") = 1 Then
@@ -1291,7 +1279,6 @@ Public Class UC_PVr
                         Dim isFOc As Integer = .Item("isFOC") ' .Cells(25).Value ' "isFOC"
                         If DefQty <> 0 Then
                             If is_ExpiredUsed = False And is_ImeiUsed And .Item("del_IMEI").ToString <> "" Then
-                                'If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then ' "del_IMEI"
                                 Dim g As String = ""
                                 Dim jsonObject As New JObject()
                                 jsonObject("RegKey") = RegKey
@@ -1321,11 +1308,7 @@ Public Class UC_PVr
             Next
 
             Dim ReFundAmt As Double = DefAmtF
-
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
-            'For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-            '    With Dgv_Refund.Rows(i)
-            '        If .Cells(15).Value = "1" Then
             For i As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(i)
                     If .Item("Edit") = 1 Then
@@ -1382,184 +1365,6 @@ Public Class UC_PVr
             MsgBox(ex.Message)
         End Try
     End Sub
-    'Public Sub Edit_Currency_Purchaseing(ByVal rmk As String)
-    '    Try
-    '        Dim dt_Exp As New DataTable()
-    '        dt_Exp.Columns.Add("Barcode", GetType(String))
-    '        dt_Exp.Columns.Add("Qty", GetType(Double))
-    '        dt_Exp.Columns.Add("Store", GetType(String))
-    '        dt_Exp.Columns.Add("rKey", GetType(String))
-    '        dt_Exp.Columns.Add("ExpDate", GetType(String))
-    '        '====================
-    '        Dim dt_IMEI As New DataTable()
-    '        dt_IMEI.Columns.Add("BCode", GetType(String))
-    '        dt_IMEI.Columns.Add("VNo", GetType(Double))
-    '        dt_IMEI.Columns.Add("imeiList", GetType(String))
-    '        dt_IMEI.Columns.Add("rKey", GetType(String))
-    '        Dim DefAmtF As Double = 0
-    '        Dim ExSq As String = ""
-    '        Dim VrNo As String = Dgv_Refund.Rows(0).Cells(7).Value.ToString ' "VNo"
-    '        Dim Store As String = Dgv_Refund.Rows(0).Cells(9).Value.ToString '"Store"
-    '        Dim isCrdPurchase As Integer = Dgv_Refund.Rows(0).Cells(13).Value ' "isCreditPurchase"
-    '        Dim IDate As String = Dgv_Refund.Rows(0).Cells(19).Value.ToString() '  "IDate"
-    '        Dim isConsign_ As Integer = Dgv_Refund.Rows(0).Cells(22).Value '"isConsig"
-    '        '---Pre Calculating
-    '        If is_ImeiUsed Then
-    '            For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-    '                With Dgv_Refund.Rows(i)
-    '                    If .Cells(15).Value = "1" And .Cells(21).Value = "IMEI" Then 'Edit  "IMEI"
-    '                        Dim imei() As String = .Cells(24).Value.ToString.Split("£") '"Org_IMEI"
-    '                        Dim Qty As Double = .Cells(2).Value 'Qty
-    '                        If (imei.Count - 1) <> Qty Then
-    '                            MsgBox("ဖုန်းအရေအတွက်နှင့် IMEI အရေအတွက် မတူပါ။ အမည်၊ " & .Cells(1).Value.ToString)
-    '                            Exit Sub
-    '                        End If
-    '                    End If
-    '                End With
-    '            Next
-    '        End If
-
-    '        For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-    '            With Dgv_Refund.Rows(i)
-    '                If .Cells(15).Value = "1" Then
-    '                    Dim DefQty As Double = .Cells(16).Value - .Cells(2).Value ' "OrgQty" "Qty"
-    '                    Dim K_Bcode As String = .Cells(8).Value ' "Barcode"
-    '                    Dim K_BPrice As Double = .Cells(4).Value ' "bPrice"
-    '                    Dim K_OrgPrice As Double = .Cells(17).Value ' "OrgPrice"
-    '                    Dim isFOc As Integer = .Cells(25).Value ' "isFOC"
-
-    '                    If DefQty <> 0 Then
-    '                        If is_ExpiredUsed = False And is_ImeiUsed And .Cells(23).Value.ToString <> "" Then ' "del_IMEI"
-    '                            Dim g As String = ""
-    '                            Dim jsonObject As New JObject()
-    '                            jsonObject("RegKey") = RegKey
-    '                            jsonObject("K_Bcode") = K_Bcode
-    '                            jsonObject("VrNo") = VrNo
-    '                            jsonObject("cell23") = .Cells(23).Value.ToString ' "del_IMEI"
-    '                            Dim jsonToSend As String = jsonObject.ToString()
-    '                            Dim api As ApiResult = PostJsonToApi_DT("Purchase/sp_Purchase_Return_IMEI_PreCheck_2", jsonToSend)
-    '                            If api.Success Then
-    '                                g = api.val_1
-    '                            Else
-    '                                MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-    '                                Exit Sub
-    '                            End If
-
-    '                            If g <> "" Then
-    '                                MsgBox("နုတ်မည့် IMEI သည် ဆိုင်လက်ကျန်တွင်မရှိပါ။ အမည်၊  " & .Cells(1).Value.ToString)
-    '                                Exit Sub
-    '                            End If
-    '                        End If
-    '                        If isFOc = 0 Then DefAmtF += DefQty * K_BPrice
-    '                    Else
-    '                        If isFOc = 0 Then DefAmtF += .Cells(2).Value * (K_OrgPrice - K_BPrice)
-    '                    End If
-    '                End If
-    '            End With
-    '        Next
-
-    '        Dim ReFundAmt As Double = DefAmtF
-    '        Dim b_SAID As Integer = Dgv_Refund.Rows(0).Cells(10).Value ' "SID"
-    '        If isCrdPurchase = 1 And b_SAID <> 0 Then
-    '            If ExSq <> "" Then
-    '                Dim OutAmt As Double = 0 'CashAmt(0)
-    '                Dim Blc_AID As Integer = 0 ' CInt(CashAmt(2))
-
-    '                Dim jsonObject As New JObject()
-    '                jsonObject("RegKey") = RegKey
-    '                jsonObject("IDate") = IDate
-    '                jsonObject("VrNo") = VrNo
-    '                jsonObject("b_SAID") = b_SAID.ToString
-    '                Dim jsonToSend As String = jsonObject.ToString()
-    '                Dim api As ApiResult = PostJsonToApi_DT("Purchase/PurchaseCurrencyEditing3val_2", jsonToSend)
-    '                If api.Success Then
-    '                    OutAmt = ChangeNumber(api.val_1)
-    '                    'OutAmt_b = ChangeNumber(api.val_2)
-    '                    Blc_AID = CInt(ChangeNumber(api.val_3))
-    '                Else
-    '                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-    '                    Exit Sub
-    '                End If
-    '                'အဝယ် currency bank ဖြင့် ဝယ်မရ
-    '                Dim Blc_Upd As Double = 0
-    '                Dim StrMsg As String = ""
-    '                If DefAmtF < OutAmt Then
-    '                    Blc_Upd = DefAmtF
-    '                Else
-    '                    Blc_Upd = OutAmt
-    '                End If
-    '                If Blc_Upd > 0 Then
-    '                    Dim d2 As Integer = MessageBox.Show("ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " (" & Std_Currency & ") ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " (" & Std_Currency & ") ကိုနုတ်မည် (Yes)", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-    '                    If d2 = 6 Then
-    '                        ReFundAmt = Blc_Upd
-    '                        isCrdPurchase = 1
-    '                    Else
-    '                        isCrdPurchase = 0
-    '                        ReFundAmt = 0
-    '                    End If
-    '                Else
-    '                    isCrdPurchase = 0
-    '                    ReFundAmt = 0
-    '                End If
-    '            End If
-    '        End If
-    '        'API စ ရေးရန်း
-    '        '---End calculating
-    '        Dim orderListnew As New List(Of Dictionary(Of String, String))()
-    '        For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-    '            With Dgv_Refund.Rows(i)
-    '                If .Cells(15).Value = "1" Then
-    '                    Dim map As New Dictionary(Of String, String)()
-    '                    map("DefQty") = (.Cells(16).Value - .Cells(2).Value).ToString '  "OrgQty" Qty
-    '                    map("K_Bcode") = .Cells(8).Value.ToString() 'Barcode
-    '                    map("AID") = .Cells(12).Value.ToString() 'AID
-    '                    map("K_BPrice") = .Cells(4).Value.ToString() '"bPrice"
-    '                    map("expDate") = .Cells(18).Value.ToString() ' "ExpDate"
-    '                    map("Cells23") = .Cells(23).Value.ToString() ' "del_IMEI"
-    '                    orderListnew.Add(map)
-    '                End If
-    '            End With
-    '        Next
-
-    '        Dim jsonObjectnew As New JObject()
-    '        jsonObjectnew("Currency_Rate") = Currency_Rate.ToString
-    '        jsonObjectnew("Rmk") = rmk
-    '        jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
-    '        jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
-    '        jsonObjectnew("RegKey") = RegKey
-    '        jsonObjectnew("Store") = Store
-    '        jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
-    '        jsonObjectnew("isConsign_") = isConsign_.ToString
-    '        jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
-    '        jsonObjectnew("VrNo") = VrNo
-    '        jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
-    '        jsonObjectnew("b_SAID") = b_SAID.ToString
-    '        jsonObjectnew("LoginStore") = LoginStore
-    '        jsonObjectnew("LoginCashAccount") = LoginCashAccount
-    '        jsonObjectnew("isCrdPurchase") = isCrdPurchase.ToString
-    '        jsonObjectnew("RegAcNo") = RegAcNo
-    '        jsonObjectnew("LogType") = rtnType
-    '        jsonObjectnew("address") = JArray.FromObject(orderListnew)
-    '        Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Edit_Currency_Purchaseing", jsonToSendnew)
-    '        If responseDictnew.ContainsKey("message") Then
-    '            If responseDictnew("std") = 0 Then
-    '                Try
-    '                    DgvVr.Rows.Remove(DgvVr.CurrentRow)
-    '                Catch ex As Exception
-    '                    DgvVr.Rows.Clear()
-    '                End Try
-    '                Dgv_Refund.DataSource = Nothing
-    '                btnOk.Visible = False
-    '                btnDeleteVou.Visible = False
-    '            End If
-    '            MsgBox(responseDictnew("message").ToString())
-    '        End If
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '    End Try
-    'End Sub
-
     Private Function isDateExp(ByVal str As String) As Boolean
         Try
             Dim result As Date

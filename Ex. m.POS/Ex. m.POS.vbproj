@@ -558,6 +558,12 @@
     <Compile Include="frmReport\FrmCashBookRecord.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmCustPointSet_Cash.Designer.vb">
+      <DependentUpon>FrmCustPointSet_Cash.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmCustPointSet_Cash.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\UCCashAccount.Designer.vb">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </Compile>
@@ -761,12 +767,6 @@
     </Compile>
     <Compile Include="frmReport\UCReportOut.vb">
       <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmAddCAccount.Designer.vb">
-      <DependentUpon>FrmAddCAccount.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frmSetting\frmCashAccount\FrmAddCAccount.vb">
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmInOut\FrmIN\FrmCPaidByVr.designer.vb">
       <DependentUpon>FrmCPaidByVr.vb</DependentUpon>
@@ -1685,6 +1685,9 @@
     <EmbeddedResource Include="frmReport\FrmCashBookRecord.resx">
       <DependentUpon>FrmCashBookRecord.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmCustPointSet_Cash.resx">
+      <DependentUpon>FrmCustPointSet_Cash.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCCashAccount.resx">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </EmbeddedResource>
@@ -1786,9 +1789,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\UCReportOut.resx">
       <DependentUpon>UCReportOut.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmAddCAccount.resx">
-      <DependentUpon>FrmAddCAccount.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmIN\FrmCPaidByVr.resx">
       <DependentUpon>FrmCPaidByVr.vb</DependentUpon>

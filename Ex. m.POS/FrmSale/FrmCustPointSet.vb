@@ -1,10 +1,11 @@
 ﻿Public Class FrmCustPointSet
     Public PrvPoint As Double
-    Public UsedPoint As Double
+    Dim UC_Sale As UCSale = New UCSale
+    'Public UsedPoint As Double
     Private Sub FrmCustPointSet_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.ControlBox = False
         txtTotal.Text = Tp(UCSale.Sale_NetTotal_ + PrvPoint)
-        UsedPoint = 0
+        UC_Sale.UsedPoint = 0
         Me.ControlBox = False
     End Sub
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button3.Click
@@ -13,7 +14,7 @@
             MsgBox("Point အရေအတွက် မှားနေပါသည်။")
             Exit Sub
         End If
-        UsedPoint = ChangeNumber(txtUsedPoint.Text)
+        UC_Sale.UsedPoint = ChangeNumber(txtUsedPoint.Text)
         Me.Close()
     End Sub
 

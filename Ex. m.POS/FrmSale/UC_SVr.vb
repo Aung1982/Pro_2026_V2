@@ -411,9 +411,11 @@ Public Class UC_SVr
                          New DataColumn("PPrice", GetType(Double)),
                              New DataColumn("isConsign", GetType(Integer)),
                                  New DataColumn("SaveSuName", GetType(String)),
-                                     New DataColumn("SaveSuQtyFList", GetType(String))
+                                     New DataColumn("SaveSuQtyFList", GetType(String)),
+                                      New DataColumn("SaveSuQty", GetType(String))
            })
-            '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList
+            ' 
+            '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList,SaveSuQty
         End If
         dt_Refund.Rows.Clear()
         'dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty
@@ -640,6 +642,7 @@ Public Class UC_SVr
             End If
         End With
         empty()
+        DgvVr.Cursor = Cursors.Arrow
     End Sub
     Private Sub empty()
         Dgv_Refund.Rows.Clear()
@@ -667,7 +670,7 @@ Public Class UC_SVr
             Dim api As ApiResult = Await PostJsonToApi_DT("Sale/GetRefund_3", jsonToSend)
             Me.Cursor = Cursors.Arrow
             If api.Success Then
-                dt_Refund = api.Table
+                dt_Refund = api.Table 'New Row SaveSuQty
             Else
                 MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
                 Return False
@@ -950,7 +953,7 @@ Public Class UC_SVr
     '        MsgBox(ex.Message)
     '    End Try
     'End Sub
-    Public Async Sub Edit_Purchaseing(ByVal DelStd As Boolean, ByVal rmk As String)
+    Public Sub Edit_Purchaseing(ByVal DelStd As Boolean, ByVal rmk As String)
         Try
             If SelectedVouNo = "" Then
                 MsgBox("Select vou no.!")
@@ -960,7 +963,6 @@ Public Class UC_SVr
                 Dim DefAmt As Double = 0
                 Dim Store As String = ""
                 Dim CashBank As String = ""
-                'Dim b_VNo As String = lblVrNo.Text
                 With FrmRefundCashBank
                     .ShowDialog()
                     CashBank = .cboBankName.Text
@@ -968,8 +970,6 @@ Public Class UC_SVr
                 For j As Integer = 0 To dt_Refund.Rows().Count - 1
                     With dt_Refund.Rows(j)
                         If .Item("isEdit") = 1 And .Item("isFOC") = 0 Then
-                            '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,isCrdSale
-                            '  ဒီကစရန်
                             DefAmt += .Item("mQty") * .Item("Price")
                         End If
                     End With
@@ -982,14 +982,13 @@ Public Class UC_SVr
                     Dim InAmt As Double = 0 ' CashAmt(0)
                     Dim InAmt_b As Double = 0 ' CashAmt(1)
                     Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
-
                     Dim jsonObject As New JObject()
                     jsonObject("RegKey") = RegKey
                     jsonObject("IDate") = b_Date
                     jsonObject("VrNo") = SelectedVouNo
                     jsonObject("b_SAID") = CID_.ToString()
                     Dim jsonToSend As String = jsonObject.ToString()
-                    Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/PurchaseRefund3val_2", jsonToSend)
+                    Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/PurchaseRefund3val_2", jsonToSend)
                     If api.Success Then
                         InAmt = ChangeNumber(api.val_1)
                         InAmt_b = ChangeNumber(api.val_2)
@@ -1048,6 +1047,7 @@ Public Class UC_SVr
                             'pQty, ReduceRpQty api ဘက်မှာ convert လုပ်ပါမယ်
                             map("SaveSuName") = .Item("SaveSuName").ToString
                             map("SaveSuQtyFList") = .Item("SaveSuQtyFList").ToString
+                            map("SaveSuQty") = .Item("SaveSuQty").ToString
                             '    'SaveSuName (qtyList)  --Formul Qty Label
                             '    'SaveSuQtyFList (QtyVal) --Formul Qty value
 
@@ -1101,11 +1101,10 @@ Public Class UC_SVr
                 jsonObjectnew("is_Consigment") = is_Consigment.ToString
                 jsonObjectnew("CID_") = CID_.ToString
                 jsonObjectnew("LogType") = rtnType
-
-                Dim isFIFO_Lifi As Integer = 0
-                If St_GpCalculationType = 2 Then isFIFO_Lifi = 1
-                If St_GpCalculationType = 3 Then isFIFO_Lifi = 2
-                jsonObjectnew("FifoLifo") = isFIFO_Lifi.ToString
+                'Dim isFIFO_Lifi As Integer = 0
+                'If St_GpCalculationType = 2 Then isFIFO_Lifi = 1
+                'If St_GpCalculationType = 3 Then isFIFO_Lifi = 2
+                'jsonObjectnew("FifoLifo") = isFIFO_Lifi.ToString
 
                 jsonObjectnew("address") = JArray.FromObject(orderListnew)
                 Dim jsonToSendnew As String = jsonObjectnew.ToString()

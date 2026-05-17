@@ -59,10 +59,10 @@ Public Class FrmCashBookRecord
         'DgvCA.Columns.Item("InAmtC").Visible = False
         'DgvCA.Columns.Item("OutAmtC").Visible = False
         If Std_Currency <> "" Then
-            Dgv_CA.Columns(6).Visible = True
+            Dgv_CA.Columns(8).Visible = True
             Dgv_CA.Columns(7).Visible = True
         Else
-            Dgv_CA.Columns(6).Visible = False
+            Dgv_CA.Columns(8).Visible = False
             Dgv_CA.Columns(7).Visible = False
         End If
 

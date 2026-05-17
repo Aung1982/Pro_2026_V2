@@ -29,15 +29,6 @@ Public Class UCSet_Shop
         InitializeComponent()
         U = Me
     End Sub
-    'Private Sub chkTax_CheckedChanged(sender As Object, e As EventArgs)
-    '    txtTaxPer.Text = ""
-    '    txtTaxPer.Enabled = chkTax.Checked
-    'End Sub
-
-    'Private Sub Label3_Click(sender As Object, e As EventArgs)
-    '    FrmDeli.ShowDialog()
-    'End Sub
-
 
 
     Public Sub LoadIni()

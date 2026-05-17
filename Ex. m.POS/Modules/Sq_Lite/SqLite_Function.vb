@@ -7,6 +7,7 @@ Module SqLite_Function
     Dim UC_Shop As UCShop = New UCShop
     Dim UC_SaleOut As UCSaleOut = New UCSaleOut
     Public Store_Table As DataTable = Nothing
+    Public Store_Table_with_All As DataTable = Nothing
     Public Store_AccLogin As String = ""
     Public Store_TableForTransfer As DataTable = Nothing
     Dim UC_Pur As UC_P2 = New UC_P2
@@ -85,7 +86,7 @@ Module SqLite_Function
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
-                da.Fill(ds, "A")
+            da.Fill(ds, "A")
             Dim R As DataRow = ds.Tables("A").NewRow
             R("Store") = ""
             ds.Tables("A").Rows.InsertAt(R, 0)
@@ -104,10 +105,38 @@ Module SqLite_Function
             Store_Table = dt_Src
         End If
         StoreTransferLoad()
-
+        StoreLoadWithAll()
         FrmCashAccountName.cboStore.DataSource = Store_Table 'ds.Tables("A")
         FrmCashAccountName.cboStore.DisplayMember = "Store"
     End Sub
+    Public Sub StoreLoadWithAll()
+        If Store_AccLogin = "" Then
+            Dim ds As New DataSet
+            ds = New DataSet()
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter("Select Store From TblStore", con_off)
+            da.Fill(ds, "A")
+            Dim R As DataRow = ds.Tables("A").NewRow
+            R("Store") = "All"
+            ds.Tables("A").Rows.InsertAt(R, 0)
+            Store_Table_with_All = ds.Tables("A")
+        Else
+            Dim dt_Src As New DataTable()
+            dt_Src.Columns.AddRange(New DataColumn() {
+              New DataColumn("Store", GetType(String))})
+            Dim StDta() As String = Store_AccLogin.Split("£")
+            For i As Integer = 0 To StDta.Length - 1
+                dt_Src.Rows.Add(StDta(i))
+            Next
+            Dim R As DataRow = dt_Src.NewRow
+            R("Store") = "All"
+            dt_Src.Rows.InsertAt(R, 0)
+            Store_Table_with_All = dt_Src
+        End If
+        'StoreTransferLoad()
+
+    End Sub
+
     Public Sub create_sqlite_database()
         Dim PosDb As String = Application.StartupPath & "\ExPosOffile.db3"
         If Not My.Computer.FileSystem.FileExists(PosDb) Then
@@ -817,6 +846,7 @@ Module SqLite_Function
                 "Delete From   TblStockIMEI;" +
                  "Delete From   TblExpTitle;" +
                   "Delete From   TblExpSubTitle;" +
+                    "Delete From   TblCashBookTitle;" +
                "Delete From    TblPurchasePrice;"
                 '"Delete From    TblStfProfile;" +
                 '"Delete From    TblBnkProfile;" +

@@ -11,6 +11,7 @@ Public Class FrmCashAccountRecord
         cboCashAccount.DisplayMember = "CashAccount"
 
         cboDate.SelectedIndex = 0
+        Dgv_CA.DataSource = Nothing
     End Sub
 
     Private Sub DgvDesignByDgvCA()

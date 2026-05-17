@@ -24,7 +24,7 @@ Public Class UCGenrealLedger
         Next
         Try
             cboBSYear.SelectedIndex = cboBSYear.Items.Count - 1
-            cboBSMonth.SelectedIndex = Today.Month - 1
+            cboBSMonth.SelectedIndex = Today.Month '- 1
         Catch ex As Exception
 
         End Try
@@ -122,13 +122,12 @@ Public Class UCGenrealLedger
             DgvRow.Rows.Clear()
             dt_.Rows.Clear()
             Dim st = ""
-            If (cboStore.Text <> "") Then st = cboStore.Text
+            'If (cboStore.Text <> "") Then st = cboStore.Text
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("Store") = st
             jsonObject("year_") = CInt(ChangeNumber(cboBSYear.Text))
-            jsonObject("month_") = cboBSMonth.SelectedIndex + 1
-
+            jsonObject("month_") = cboBSMonth.SelectedIndex '+ 1
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
@@ -163,6 +162,8 @@ Public Class UCGenrealLedger
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
         End Try
+        DgvRow.Cursor = Cursors.Arrow
+        DgvDetails.Cursor = Cursors.Arrow
     End Sub
     'Private Async Sub DataSetFrom_()
     '    Dim stDate As String = "" ' New Date(Today.Year, Today.Month, 1)   ' လ current ရဲ့ 1ရက်
@@ -300,7 +301,7 @@ Public Class UCGenrealLedger
             jsonObject("Type") = cName
             jsonObject("CurrentAmount") = CurrentAmount
             jsonObject("year_") = CInt(ChangeNumber(cboBSYear.Text))
-            jsonObject("month_") = cboBSMonth.SelectedIndex + 1
+            jsonObject("month_") = cboBSMonth.SelectedIndex
             'jsonObject("Store") = cboStore.Text
             jsonObject("Title") = title_
             jsonObject("AID") = aid_
@@ -360,11 +361,11 @@ Public Class UCGenrealLedger
             MsgBox("Error: " & ex.Message)
         End Try
     End Sub
-    Private Sub UCGenrealLedger_Load(sender As Object, e As EventArgs) Handles Me.Load
-        cboStore.DataSource = Store_Table
-        cboStore.DisplayMember = "Store"
-        cboStore.Text = LoginStore
-    End Sub
+    'Private Sub UCGenrealLedger_Load(sender As Object, e As EventArgs) Handles Me.Load
+    '    cboStore.DataSource = Store_Table
+    '    cboStore.DisplayMember = "Store"
+    '    cboStore.Text = LoginStore
+    'End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs)
         'DGTOEXEL(DgvRow, "abc", "", " Date: ")
