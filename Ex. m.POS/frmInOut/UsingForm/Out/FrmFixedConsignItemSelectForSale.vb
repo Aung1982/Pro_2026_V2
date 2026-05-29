@@ -2,7 +2,7 @@
 Imports Seagull.BarTender.Print
 
 Public Class FrmFixedConsignItemSelectForSale
-
+    Public isSelectForSale As Integer
     Private Sub DgvDesign2(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -23,18 +23,28 @@ Public Class FrmFixedConsignItemSelectForSale
     End Sub
     Private Sub DataGridView2_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DgvRow.CellDoubleClick
         Try
-
-            With FrmSaleDepItem
-                'IDate,FixNetAmount,FixAmount,VNo,Abt,OAID,AID
-                .txtRemark.Text = ""
-                .txtPrvAmount.Text = ""
-                .txtCgnItm.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
-                .txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(4).Value.ToString))
-                .TblBlcAID = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
-                .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString)
-                Me.Close()
-            End With
-
+            If isSelectForSale = 1 Then
+                With FrmSaleDepItem
+                    'IDate,FixNetAmount,FixAmount,VNo,Abt,OAID,AID
+                    .txtRemark.Text = ""
+                    .txtPrvAmount.Text = ""
+                    .txtCgnItm.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
+                    .txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(4).Value.ToString))
+                    .TblBlcAID = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
+                    .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString)
+                    Me.Close()
+                End With
+            Else
+                With FrmStopDepItem
+                    .txtRemark.Text = ""
+                    .txtPrvAmount.Text = ""
+                    .txtCgnItm.Text = DgvRow.CurrentRow.Cells(3).Value.ToString
+                    '.txtAmount.Text = Tp(ChangeNumber(DgvRow.CurrentRow.Cells(4).Value.ToString))
+                    .TblBlcAID = ChangeNumber(DgvRow.CurrentRow.Cells(5).Value.ToString)
+                    .OthAID = ChangeNumber(DgvRow.CurrentRow.Cells(6).Value.ToString)
+                    Me.Close()
+                End With
+            End If
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
@@ -97,4 +107,6 @@ Public Class FrmFixedConsignItemSelectForSale
             MsgBox("message: " & ex.Message)
         End Try
     End Sub
+
+
 End Class

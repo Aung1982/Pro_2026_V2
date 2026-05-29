@@ -75,7 +75,7 @@ Public Class UCReportAccount
         Try
             cboBSYear.SelectedIndex = cboBSYear.Items.Count - 1
             cboBSMonth.SelectedIndex = Today.Month '- 1
-            CboFromMonth.SelectedIndex = 1
+            CboFromMonth.SelectedIndex = Today.Month '1
             cboYear.SelectedIndex = cboBSYear.Items.Count - 1
         Catch ex As Exception
 
@@ -113,6 +113,8 @@ Public Class UCReportAccount
 
         DgvMoney()
         PictureBox1.Focus()
+        cboGpType.SelectedIndex = 0
+
     End Sub
     Public Sub CtrlAdd()
         AddCtrlStd = True
@@ -376,6 +378,7 @@ Public Class UCReportAccount
             MsgBox("Not Allowed!")
             Exit Sub
         End If
+        cboGpType.Visible = False
         AddTiral()
 
         UIColor()
@@ -400,6 +403,7 @@ Public Class UCReportAccount
             MsgBox("Not Allowed!")
             Exit Sub
         End If
+        cboGpType.Visible = True
         Button5.Visible = True
         Button6.Visible = True
         AddPL()
@@ -464,6 +468,7 @@ Public Class UCReportAccount
             MsgBox("Select Year again!")
             Exit Sub
         End If
+        Dim type_ As Integer
         'pnlTotal_PL.Visible = True
         'If St_GpCalculationType = 3 And cboGpType.SelectedIndex = 2 Then
         '    MsgBox("FIFO ဖြင့်ရှာမရပါ။")
@@ -525,8 +530,8 @@ Public Class UCReportAccount
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)
-                    Select Case St_GpCalculationType'cboGpType.SelectedIndex
-                        Case 0
+                    Select Case cboGpType.SelectedIndex
+                        Case 3 '0
                             Dim amt As Double = ChangeNumber(.Item("Lp").ToString)
                             AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
                             If .Item("Type") = "TotalSale" Then TotalSale += amt
@@ -534,7 +539,7 @@ Public Class UCReportAccount
                             If .Item("Type") = "GP" Then GP += amt
                             If .Item("Type") = "Expenses_T" Then Expenses_T += amt
                             If .Item("Type") = "NetProfit" Then NetProfit += amt
-                        Case 1
+                        Case 2 '1
                             Dim amt As Double = ChangeNumber(.Item("Avg").ToString)
                             AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
                             If .Item("Type") = "TotalSale" Then TotalSale += amt
@@ -542,7 +547,7 @@ Public Class UCReportAccount
                             If .Item("Type") = "GP" Then GP += amt
                             If .Item("Type") = "Expenses_T" Then Expenses_T += amt
                             If .Item("Type") = "NetProfit" Then NetProfit += amt
-                        Case 2
+                        Case 0 '2
                             Dim amt As Double = ChangeNumber(.Item("Amt").ToString)
                             AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
                             If .Item("Type") = "TotalSale" Then TotalSale += amt
@@ -550,7 +555,7 @@ Public Class UCReportAccount
                             If .Item("Type") = "GP" Then GP += amt
                             If .Item("Type") = "Expenses_T" Then Expenses_T += amt
                             If .Item("Type") = "NetProfit" Then NetProfit += amt
-                        Case 3
+                        Case 2 '3
                             Dim amt As Double = ChangeNumber(.Item("lifo").ToString)
                             AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
                             If .Item("Type") = "TotalSale" Then TotalSale += amt
@@ -609,6 +614,7 @@ Public Class UCReportAccount
             MsgBox("Not Allowed!")
             Exit Sub
         End If
+        cboGpType.Visible = False
         DgvBS.Visible = True
         pnlTotalBS.Visible = True
         DgvRatio.Visible = False
@@ -1250,7 +1256,7 @@ Public Class UCReportAccount
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-
+        cboGpType.Visible = False
         DgvBS.Visible = False
         pnlTotalBS.Visible = False
         DgvRatio.Visible = True

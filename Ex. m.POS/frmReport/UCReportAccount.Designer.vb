@@ -49,13 +49,14 @@ Partial Class UCReportAccount
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cboStore = New System.Windows.Forms.ComboBox()
         Me.pnlTriPs = New System.Windows.Forms.Panel()
+        Me.cboGpType = New System.Windows.Forms.ComboBox()
         Me.cboMonth = New System.Windows.Forms.ComboBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.cboYearTo = New System.Windows.Forms.ComboBox()
-        Me.Label2 = New System.Windows.Forms.Label()
         Me.cboYear = New System.Windows.Forms.ComboBox()
         Me.CboFromMonth = New System.Windows.Forms.ComboBox()
+        Me.Label2 = New System.Windows.Forms.Label()
         Me.DgvPL = New System.Windows.Forms.DataGridView()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -158,9 +159,9 @@ Partial Class UCReportAccount
         Me.btnCF.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnCF.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCF.ForeColor = System.Drawing.Color.White
-        Me.btnCF.Location = New System.Drawing.Point(256, 65)
+        Me.btnCF.Location = New System.Drawing.Point(247, 65)
         Me.btnCF.Name = "btnCF"
-        Me.btnCF.Size = New System.Drawing.Size(123, 33)
+        Me.btnCF.Size = New System.Drawing.Size(119, 33)
         Me.btnCF.TabIndex = 12
         Me.btnCF.Text = "Cash Flow"
         Me.btnCF.UseVisualStyleBackColor = False
@@ -172,9 +173,9 @@ Partial Class UCReportAccount
         Me.btnPL.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnPL.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnPL.ForeColor = System.Drawing.Color.White
-        Me.btnPL.Location = New System.Drawing.Point(6, 65)
+        Me.btnPL.Location = New System.Drawing.Point(3, 65)
         Me.btnPL.Name = "btnPL"
-        Me.btnPL.Size = New System.Drawing.Size(123, 33)
+        Me.btnPL.Size = New System.Drawing.Size(119, 33)
         Me.btnPL.TabIndex = 10
         Me.btnPL.Text = "Profit / Loss"
         Me.btnPL.UseVisualStyleBackColor = False
@@ -186,9 +187,9 @@ Partial Class UCReportAccount
         Me.btnBS.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnBS.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnBS.ForeColor = System.Drawing.Color.White
-        Me.btnBS.Location = New System.Drawing.Point(131, 65)
+        Me.btnBS.Location = New System.Drawing.Point(125, 65)
         Me.btnBS.Name = "btnBS"
-        Me.btnBS.Size = New System.Drawing.Size(123, 33)
+        Me.btnBS.Size = New System.Drawing.Size(119, 33)
         Me.btnBS.TabIndex = 11
         Me.btnBS.Text = "Balance Sheet" & Global.Microsoft.VisualBasic.ChrW(9)
         Me.btnBS.UseVisualStyleBackColor = False
@@ -268,26 +269,40 @@ Partial Class UCReportAccount
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Location = New System.Drawing.Point(2, 3)
+        Me.cboStore.Location = New System.Drawing.Point(96, 3)
         Me.cboStore.Name = "cboStore"
-        Me.cboStore.Size = New System.Drawing.Size(143, 34)
+        Me.cboStore.Size = New System.Drawing.Size(115, 34)
         Me.cboStore.TabIndex = 3533
         '
         'pnlTriPs
         '
         Me.pnlTriPs.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.pnlTriPs.Controls.Add(Me.cboGpType)
         Me.pnlTriPs.Controls.Add(Me.cboMonth)
         Me.pnlTriPs.Controls.Add(Me.PictureBox3)
         Me.pnlTriPs.Controls.Add(Me.Label3)
         Me.pnlTriPs.Controls.Add(Me.cboYearTo)
-        Me.pnlTriPs.Controls.Add(Me.Label2)
         Me.pnlTriPs.Controls.Add(Me.cboYear)
         Me.pnlTriPs.Controls.Add(Me.CboFromMonth)
         Me.pnlTriPs.Controls.Add(Me.cboStore)
-        Me.pnlTriPs.Location = New System.Drawing.Point(508, 60)
+        Me.pnlTriPs.Controls.Add(Me.Label2)
+        Me.pnlTriPs.Location = New System.Drawing.Point(491, 60)
         Me.pnlTriPs.Name = "pnlTriPs"
-        Me.pnlTriPs.Size = New System.Drawing.Size(582, 40)
+        Me.pnlTriPs.Size = New System.Drawing.Size(595, 40)
         Me.pnlTriPs.TabIndex = 3534
+        '
+        'cboGpType
+        '
+        Me.cboGpType.BackColor = System.Drawing.Color.White
+        Me.cboGpType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboGpType.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboGpType.ForeColor = System.Drawing.Color.Black
+        Me.cboGpType.FormattingEnabled = True
+        Me.cboGpType.Items.AddRange(New Object() {"FIFO", "LIFO", "Average"})
+        Me.cboGpType.Location = New System.Drawing.Point(2, 3)
+        Me.cboGpType.Name = "cboGpType"
+        Me.cboGpType.Size = New System.Drawing.Size(90, 34)
+        Me.cboGpType.TabIndex = 3558
         '
         'cboMonth
         '
@@ -297,9 +312,9 @@ Partial Class UCReportAccount
         Me.cboMonth.ForeColor = System.Drawing.Color.Black
         Me.cboMonth.FormattingEnabled = True
         Me.cboMonth.Items.AddRange(New Object() {"", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
-        Me.cboMonth.Location = New System.Drawing.Point(346, 3)
+        Me.cboMonth.Location = New System.Drawing.Point(384, 3)
         Me.cboMonth.Name = "cboMonth"
-        Me.cboMonth.Size = New System.Drawing.Size(111, 34)
+        Me.cboMonth.Size = New System.Drawing.Size(90, 34)
         Me.cboMonth.TabIndex = 3539
         '
         'PictureBox3
@@ -308,7 +323,7 @@ Partial Class UCReportAccount
         Me.PictureBox3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
         Me.PictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox3.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox3.Location = New System.Drawing.Point(549, 5)
+        Me.PictureBox3.Location = New System.Drawing.Point(561, 5)
         Me.PictureBox3.Name = "PictureBox3"
         Me.PictureBox3.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox3.TabIndex = 3556
@@ -319,7 +334,7 @@ Partial Class UCReportAccount
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(522, 7)
+        Me.Label3.Location = New System.Drawing.Point(534, 7)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(28, 26)
         Me.Label3.TabIndex = 3546
@@ -333,21 +348,10 @@ Partial Class UCReportAccount
         Me.cboYearTo.ForeColor = System.Drawing.Color.Black
         Me.cboYearTo.FormattingEnabled = True
         Me.cboYearTo.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
-        Me.cboYearTo.Location = New System.Drawing.Point(461, 3)
+        Me.cboYearTo.Location = New System.Drawing.Point(477, 3)
         Me.cboYearTo.Name = "cboYearTo"
         Me.cboYearTo.Size = New System.Drawing.Size(57, 34)
         Me.cboYearTo.TabIndex = 3541
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(322, 7)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(21, 26)
-        Me.Label2.TabIndex = 3540
-        Me.Label2.Text = "မှ"
         '
         'cboYear
         '
@@ -357,7 +361,7 @@ Partial Class UCReportAccount
         Me.cboYear.ForeColor = System.Drawing.Color.Black
         Me.cboYear.FormattingEnabled = True
         Me.cboYear.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
-        Me.cboYear.Location = New System.Drawing.Point(262, 3)
+        Me.cboYear.Location = New System.Drawing.Point(307, 3)
         Me.cboYear.Name = "cboYear"
         Me.cboYear.Size = New System.Drawing.Size(57, 34)
         Me.cboYear.TabIndex = 3536
@@ -370,10 +374,21 @@ Partial Class UCReportAccount
         Me.CboFromMonth.ForeColor = System.Drawing.Color.Black
         Me.CboFromMonth.FormattingEnabled = True
         Me.CboFromMonth.Items.AddRange(New Object() {"ယခုလအတွက်", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"})
-        Me.CboFromMonth.Location = New System.Drawing.Point(148, 3)
+        Me.CboFromMonth.Location = New System.Drawing.Point(214, 3)
         Me.CboFromMonth.Name = "CboFromMonth"
-        Me.CboFromMonth.Size = New System.Drawing.Size(111, 34)
+        Me.CboFromMonth.Size = New System.Drawing.Size(90, 34)
         Me.CboFromMonth.TabIndex = 3535
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(365, 7)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(21, 26)
+        Me.Label2.TabIndex = 3540
+        Me.Label2.Text = "မှ"
         '
         'DgvPL
         '
@@ -546,7 +561,7 @@ Partial Class UCReportAccount
         '
         Me.Button6.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button6.Location = New System.Drawing.Point(774, 3)
+        Me.Button6.Location = New System.Drawing.Point(773, 0)
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(169, 32)
         Me.Button6.TabIndex = 3555
@@ -1376,9 +1391,9 @@ Partial Class UCReportAccount
         Me.btnRatio.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnRatio.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnRatio.ForeColor = System.Drawing.Color.White
-        Me.btnRatio.Location = New System.Drawing.Point(382, 65)
+        Me.btnRatio.Location = New System.Drawing.Point(368, 65)
         Me.btnRatio.Name = "btnRatio"
-        Me.btnRatio.Size = New System.Drawing.Size(123, 33)
+        Me.btnRatio.Size = New System.Drawing.Size(119, 33)
         Me.btnRatio.TabIndex = 3565
         Me.btnRatio.Text = "Ratio Analysis"
         Me.btnRatio.UseVisualStyleBackColor = False
@@ -1440,7 +1455,7 @@ Partial Class UCReportAccount
         Me.PnlBS.Controls.Add(Me.PictureBox1)
         Me.PnlBS.Controls.Add(Me.cboBSMonth)
         Me.PnlBS.Controls.Add(Me.cboBSYear)
-        Me.PnlBS.Location = New System.Drawing.Point(920, 59)
+        Me.PnlBS.Location = New System.Drawing.Point(916, 59)
         Me.PnlBS.Name = "PnlBS"
         Me.PnlBS.Size = New System.Drawing.Size(170, 40)
         Me.PnlBS.TabIndex = 3552
@@ -1588,4 +1603,5 @@ Partial Class UCReportAccount
     Friend WithEvents cboBSMonth As ComboBox
     Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents PnlBS As Panel
+    Friend WithEvents cboGpType As ComboBox
 End Class

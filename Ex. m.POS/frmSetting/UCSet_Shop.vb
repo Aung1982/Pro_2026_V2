@@ -230,7 +230,11 @@ Public Class UCSet_Shop
             MsgBox("Not Allowed, can't update data!")
             Exit Sub
         End If
-
+        If cboGPCalculate.SelectedIndex = 0 Then
+            MsgBox("ကုန်အရင်းတန်ဖိုးပုံစံ ရွေးချယ်ပါ။")
+            cboGPCalculate.Enabled = True
+            Exit Sub
+        End If
         Dim StrCry As String = ""
         If cboCurrency.Text <> "" Then StrCry = "Select Currency(" & cboCurrency.Text & "),"
         Dim lg As String = ""

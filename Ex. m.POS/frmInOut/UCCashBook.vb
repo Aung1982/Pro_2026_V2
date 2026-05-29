@@ -1073,6 +1073,7 @@ Public Class UCCashBook
         Finally
             Me.Cursor = Cursors.Arrow
         End Try
+        DgvCB.Cursor = Cursors.Arrow
     End Sub
     Private Sub BuildCashBookGrid(ByVal dt As DataTable)
         DgvCB.Rows.Clear()
@@ -1284,5 +1285,8 @@ Public Class UCCashBook
         FrmPayYanShiExpense.ShowDialog()
     End Sub
 
+    Private Sub ToolStripMenuItem39_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem39.Click
+        FrmStopDepItem.ShowDialog()
+    End Sub
 End Class
 

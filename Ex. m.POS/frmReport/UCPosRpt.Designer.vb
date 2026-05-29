@@ -82,6 +82,9 @@ Partial Class UCPosRpt
         Me.cboSaleSearch = New System.Windows.Forms.ComboBox()
         Me.DGVStock = New System.Windows.Forms.DataGridView()
         Me.BtnRemVal = New System.Windows.Forms.Button()
+        Me.lblSaleRfName = New System.Windows.Forms.Label()
+        Me.lblSaleRf = New System.Windows.Forms.Label()
+        Me.lblSaleRfKs = New System.Windows.Forms.Label()
         Me.pnlSaleDgv.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.pnlByVou.SuspendLayout()
@@ -152,6 +155,10 @@ Partial Class UCPosRpt
         '
         Me.Panel2.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Panel2.Controls.Add(Me.lblSaleTotal)
+        Me.Panel2.Controls.Add(Me.lblSaleRfName)
+        Me.Panel2.Controls.Add(Me.lblSaleRf)
+        Me.Panel2.Controls.Add(Me.lblSaleRfKs)
         Me.Panel2.Controls.Add(Me.lblSaleGpName)
         Me.Panel2.Controls.Add(Me.lblSaleGp)
         Me.Panel2.Controls.Add(Me.lblSaleGpKs)
@@ -159,7 +166,6 @@ Partial Class UCPosRpt
         Me.Panel2.Controls.Add(Me.lblSaleQty)
         Me.Panel2.Controls.Add(Me.lblSaleQtyPcs)
         Me.Panel2.Controls.Add(Me.Label1)
-        Me.Panel2.Controls.Add(Me.lblSaleTotal)
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Location = New System.Drawing.Point(865, 1)
         Me.Panel2.Name = "Panel2"
@@ -173,7 +179,7 @@ Partial Class UCPosRpt
         Me.lblSaleGpName.BackColor = System.Drawing.Color.White
         Me.lblSaleGpName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleGpName.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleGpName.Location = New System.Drawing.Point(51, 256)
+        Me.lblSaleGpName.Location = New System.Drawing.Point(52, 326)
         Me.lblSaleGpName.Name = "lblSaleGpName"
         Me.lblSaleGpName.Size = New System.Drawing.Size(85, 26)
         Me.lblSaleGpName.TabIndex = 3566
@@ -185,7 +191,7 @@ Partial Class UCPosRpt
         Me.lblSaleGp.BackColor = System.Drawing.Color.White
         Me.lblSaleGp.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleGp.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleGp.Location = New System.Drawing.Point(51, 283)
+        Me.lblSaleGp.Location = New System.Drawing.Point(52, 353)
         Me.lblSaleGp.Name = "lblSaleGp"
         Me.lblSaleGp.Size = New System.Drawing.Size(128, 35)
         Me.lblSaleGp.TabIndex = 3567
@@ -199,7 +205,7 @@ Partial Class UCPosRpt
         Me.lblSaleGpKs.BackColor = System.Drawing.Color.White
         Me.lblSaleGpKs.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleGpKs.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleGpKs.Location = New System.Drawing.Point(181, 287)
+        Me.lblSaleGpKs.Location = New System.Drawing.Point(182, 357)
         Me.lblSaleGpKs.Name = "lblSaleGpKs"
         Me.lblSaleGpKs.Size = New System.Drawing.Size(25, 26)
         Me.lblSaleGpKs.TabIndex = 3568
@@ -212,7 +218,7 @@ Partial Class UCPosRpt
         Me.lblSaleQtyName.BackColor = System.Drawing.Color.White
         Me.lblSaleQtyName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleQtyName.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleQtyName.Location = New System.Drawing.Point(56, 401)
+        Me.lblSaleQtyName.Location = New System.Drawing.Point(56, 441)
         Me.lblSaleQtyName.Name = "lblSaleQtyName"
         Me.lblSaleQtyName.Size = New System.Drawing.Size(34, 26)
         Me.lblSaleQtyName.TabIndex = 3563
@@ -225,7 +231,7 @@ Partial Class UCPosRpt
         Me.lblSaleQty.BackColor = System.Drawing.Color.White
         Me.lblSaleQty.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleQty.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleQty.Location = New System.Drawing.Point(56, 428)
+        Me.lblSaleQty.Location = New System.Drawing.Point(56, 468)
         Me.lblSaleQty.Name = "lblSaleQty"
         Me.lblSaleQty.Size = New System.Drawing.Size(128, 35)
         Me.lblSaleQty.TabIndex = 3564
@@ -240,7 +246,7 @@ Partial Class UCPosRpt
         Me.lblSaleQtyPcs.BackColor = System.Drawing.Color.White
         Me.lblSaleQtyPcs.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleQtyPcs.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleQtyPcs.Location = New System.Drawing.Point(186, 432)
+        Me.lblSaleQtyPcs.Location = New System.Drawing.Point(186, 472)
         Me.lblSaleQtyPcs.Name = "lblSaleQtyPcs"
         Me.lblSaleQtyPcs.Size = New System.Drawing.Size(33, 26)
         Me.lblSaleQtyPcs.TabIndex = 3565
@@ -254,7 +260,7 @@ Partial Class UCPosRpt
         Me.Label1.BackColor = System.Drawing.Color.White
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(51, 130)
+        Me.Label1.Location = New System.Drawing.Point(52, 79)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(45, 26)
         Me.Label1.TabIndex = 3560
@@ -266,7 +272,7 @@ Partial Class UCPosRpt
         Me.lblSaleTotal.BackColor = System.Drawing.Color.White
         Me.lblSaleTotal.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleTotal.ForeColor = System.Drawing.Color.Black
-        Me.lblSaleTotal.Location = New System.Drawing.Point(51, 157)
+        Me.lblSaleTotal.Location = New System.Drawing.Point(52, 106)
         Me.lblSaleTotal.Name = "lblSaleTotal"
         Me.lblSaleTotal.Size = New System.Drawing.Size(128, 35)
         Me.lblSaleTotal.TabIndex = 3561
@@ -280,7 +286,7 @@ Partial Class UCPosRpt
         Me.Label3.BackColor = System.Drawing.Color.White
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Black
-        Me.Label3.Location = New System.Drawing.Point(181, 161)
+        Me.Label3.Location = New System.Drawing.Point(182, 110)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(25, 26)
         Me.Label3.TabIndex = 3562
@@ -770,6 +776,45 @@ Partial Class UCPosRpt
         Me.BtnRemVal.UseVisualStyleBackColor = True
         Me.BtnRemVal.Visible = False
         '
+        'lblSaleRfName
+        '
+        Me.lblSaleRfName.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblSaleRfName.AutoSize = True
+        Me.lblSaleRfName.BackColor = System.Drawing.Color.White
+        Me.lblSaleRfName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSaleRfName.ForeColor = System.Drawing.Color.Black
+        Me.lblSaleRfName.Location = New System.Drawing.Point(50, 203)
+        Me.lblSaleRfName.Name = "lblSaleRfName"
+        Me.lblSaleRfName.Size = New System.Drawing.Size(93, 26)
+        Me.lblSaleRfName.TabIndex = 3569
+        Me.lblSaleRfName.Text = "Refund Total"
+        '
+        'lblSaleRf
+        '
+        Me.lblSaleRf.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblSaleRf.BackColor = System.Drawing.Color.White
+        Me.lblSaleRf.Font = New System.Drawing.Font("Pyidaungsu", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSaleRf.ForeColor = System.Drawing.Color.Black
+        Me.lblSaleRf.Location = New System.Drawing.Point(50, 230)
+        Me.lblSaleRf.Name = "lblSaleRf"
+        Me.lblSaleRf.Size = New System.Drawing.Size(128, 35)
+        Me.lblSaleRf.TabIndex = 3570
+        Me.lblSaleRf.Text = "0"
+        Me.lblSaleRf.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lblSaleRfKs
+        '
+        Me.lblSaleRfKs.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblSaleRfKs.AutoSize = True
+        Me.lblSaleRfKs.BackColor = System.Drawing.Color.White
+        Me.lblSaleRfKs.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSaleRfKs.ForeColor = System.Drawing.Color.Black
+        Me.lblSaleRfKs.Location = New System.Drawing.Point(180, 234)
+        Me.lblSaleRfKs.Name = "lblSaleRfKs"
+        Me.lblSaleRfKs.Size = New System.Drawing.Size(25, 26)
+        Me.lblSaleRfKs.TabIndex = 3571
+        Me.lblSaleRfKs.Text = "ks"
+        '
         'UCPosRpt
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
@@ -851,4 +896,7 @@ Partial Class UCPosRpt
     Friend WithEvents lblDelItem As Label
     Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents BtnRemVal As Button
+    Friend WithEvents lblSaleRfName As Label
+    Friend WithEvents lblSaleRf As Label
+    Friend WithEvents lblSaleRfKs As Label
 End Class

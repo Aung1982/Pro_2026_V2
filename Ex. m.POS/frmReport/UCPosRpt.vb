@@ -127,6 +127,8 @@ Public Class UCPosRpt
 
         cboSaleDate.SelectedIndex = 0
         cboSaleDate.Enabled = True
+
+        lblSaleRfName.Text = "Refund Total"
     End Sub
 
     Private Sub UCPosRpt_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -795,7 +797,7 @@ Public Class UCPosRpt
                 dgv.Columns.Add("Barcode", "Barcode")
                 dgv.Columns.Add("StockName", "အမည်")
                 dgv.Columns.Add("Qty", "အရေအတွက်")
-                dgv.Columns.Add("Remark", "မှတ်ချက်")
+                dgv.Columns.Add("TrnRemark", "မှတ်ချက်")
                 With dgv.Columns
                     .Item("Row").FillWeight = 6
                     .Item("IDate").FillWeight = 12
@@ -803,7 +805,7 @@ Public Class UCPosRpt
                     .Item("Barcode").FillWeight = 12
                     .Item("StockName").FillWeight = 20
                     .Item("Qty").FillWeight = 20
-                    .Item("Remark").FillWeight = 16
+                    .Item("TrnRemark").FillWeight = 16
                 End With
                 dgv.Columns("Row").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 dgv.Columns("Row").Width = 50
@@ -885,6 +887,10 @@ Public Class UCPosRpt
         lblSaleGp.Visible = is_SaleRptInGp
         lblSaleGpKs.Visible = is_SaleRptInGp
 
+        lblSaleRf.Visible = True
+        lblSaleRfKs.Visible = True
+        lblSaleRfName.Visible = True
+
         Select Case cboSaleType.Text
             Case "All"
                 If RadByItem.Checked Then
@@ -911,14 +917,19 @@ Public Class UCPosRpt
                     SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByTotal)
                     GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByItem_Total", Dgv_Sale)
                 End If
-            Case "အမျိုးအစား", "အမျိုးအစားခွဲ", "Brand"
-                If v_ = "" Then
+            Case "အမျိုးအစား", "အမျိုးအစားခွဲ", "Brand", "ဝန်ဆောင်ခများ"
+                If v_ = "" And cboSaleType.Text <> "ဝန်ဆောင်ခများ" Then
                     MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
                     Exit Sub
                 End If
                 If cboSaleType.Text = "အမျိုးအစား" Then p_ = "@Catg"
                 If cboSaleType.Text = "အမျိုးအစားခွဲ" Then p_ = "@SubCatg"
                 If cboSaleType.Text = "Brand" Then p_ = "@BrdnName"
+
+                If cboSaleType.Text = "ဝန်ဆောင်ခများ" Then
+                    p_ = "@Catg"
+                    v_ = "Services"
+                End If
                 If RadByItem.Checked Then
                     SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByCatgItem)
                     GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByItemCatg", Dgv_Sale)
@@ -926,6 +937,7 @@ Public Class UCPosRpt
                     SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByCatgItemTotal)
                     GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByItemCatg_Total", Dgv_Sale)
                 End If
+
             Case "Cash Account အလိုက်", "ဝန်ထမ်းတစ်ဦးချင်း", "မြို့နယ်အလိုက်", "တိုင်း/ပြည်နယ်အလိုက်"
                 If v_ = "" Then
                     MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
@@ -1062,6 +1074,9 @@ Public Class UCPosRpt
                 lblSaleGp.Visible = True
                 lblSaleGpKs.Visible = True
 
+                lblSaleRf.Visible = False
+                lblSaleRfKs.Visible = False
+                lblSaleRfName.Visible = False
             Case "အရောင်းငွေပြန်အမ်း"
                 If P_Rpt_Refund = 0 Then
                     MsgBox("Not Allowed!")
@@ -1072,6 +1087,9 @@ Public Class UCPosRpt
                 lblSaleGp.Visible = False
                 lblSaleGpKs.Visible = False
 
+                lblSaleRf.Visible = False
+                lblSaleRfKs.Visible = False
+                lblSaleRfName.Visible = False
                 SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleRefund)
                 Dgv_Sale.Columns("colTotalF").Visible = False
                 GetByItemByTotal("", "", Sdt, Edt, "sp_RptSaleByRefund", Dgv_Sale)
@@ -1132,7 +1150,7 @@ Public Class UCPosRpt
             lblSaleQtyPcs.Visible = True
             lblSaleQtyPcs.Text = Std_Currency
         End If
-        lblSaleQtyName.Visible = True
+        'lblSaleQtyName.Visible = True
         Select Case cboSaleType.Text
             Case "All"
                 SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItemPurchase)
@@ -1430,6 +1448,8 @@ Public Class UCPosRpt
                 lblSaleGp.Text = Tp(Gp)
                 lblSaleTotal.Text = Tp(total)
                 lblSaleQty.Text = Tp(totalf)
+
+                'lblRefundTotal.Text = Tp()
             End If
 
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
@@ -1578,15 +1598,20 @@ Public Class UCPosRpt
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Columns.Count - 1
-                    If dt.Columns(j).ColumnName <> "GP" Then dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
+                    If dt.Columns(j).ColumnName <> "GP" And dt.Columns(j).ColumnName <> "colRefund" Then
+                        dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
+                    End If
                 Next
 
                 dgv.DataSource = dt
                 Dim gp As Double = dt.Compute("SUM(Gp)", "")
                 Dim total As Double = dt.Compute("SUM(colTotal)", "")
+                Dim RefundTotal As Double = dt.Compute("SUM(colRefund)", "")
+                lblSaleRf.Text = Tp(RefundTotal)
 
                 lblSaleGp.Text = Tp(gp)
                 lblSaleTotal.Text = Tp(total)
+
             End If
 
             Rpt_Print_Label = "အရောင်းစာရင်း (" & cboSaleType.Text & ")"
@@ -1622,12 +1647,14 @@ Public Class UCPosRpt
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Columns.Count - 1
-                    If dt.Columns(j).ColumnName <> "Gp" Then Dgv_Sale.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
+                    If dt.Columns(j).ColumnName <> "Gp" And dt.Columns(j).ColumnName <> "colRefund" Then Dgv_Sale.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
                 Next
 
                 Dgv_Sale.DataSource = dt
                 Dim gp As Double = dt.Compute("SUM(Gp)", "")
                 Dim total As Double = dt.Compute("SUM(colTotal)", "")
+                Dim RefundTotal As Double = dt.Compute("SUM(colRefund)", "")
+                lblSaleRf.Text = Tp(RefundTotal)
 
                 lblSaleGp.Text = Tp(gp)
                 lblSaleTotal.Text = Tp(total)
@@ -1876,6 +1903,7 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("အမျိုးအစား")
         cboSaleType.Items.Add("အမျိုးအစားခွဲ")
         cboSaleType.Items.Add("Brand")
+        cboSaleType.Items.Add("ဝန်ဆောင်ခများ")
         cboSaleType.Items.Add("ဘောင်ချာများ")
         cboSaleType.Items.Add("Cash Account အလိုက်")
         cboSaleType.Items.Add("Customer အမည်ဖြင့်")
@@ -2343,6 +2371,11 @@ Public Class UCPosRpt
 
         cboSaleDate.SelectedIndex = 0
         cboSaleDate.Enabled = True
+
+        lblSaleRfName.Text = "Return Total"
+        lblSaleRf.Visible = False
+        lblSaleRfKs.Visible = False
+        lblSaleRfName.Visible = False
     End Sub
     Private Sub btnStock_Click(sender As Object, e As EventArgs) Handles btnStock.Click
         RadByTotal.Visible = False

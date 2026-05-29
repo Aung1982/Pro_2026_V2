@@ -64,7 +64,7 @@ Public Class UCItemSetPrice
         isByOne = False
         Dgv_Row = Me.DgvRow
         cboDoType.SelectedIndex = 0
-        DgvPrice.Visible = True
+        pnlByOneAction.Visible = True
         pnlAllAction.Visible = False
         chkDoAction.Checked = True
         CatgSet_byStore()
@@ -186,7 +186,7 @@ Public Class UCItemSetPrice
                                 sAID = dt.Rows(0).Item("AID")
                                 isByOne = True
                                 pnlAllAction.Visible = False
-                                DgvPrice.Visible = True
+                                pnlByOneAction.Visible = True
                                 Find_SaleUnit(dt.Rows(0).Item("sUName").ToString) 'sUName
                                 'lblPPrice.Text = "ဝယ်ဈေး၊ ( ၁ " & dt.Rows(0).Item("UName").ToString & ") " & Tp(dt.Rows(0).Item("PPrice")).ToString & " ks"
                                 Dim CrStd As Integer = dt.Rows(0).Item("CrStd")
@@ -281,9 +281,7 @@ Public Class UCItemSetPrice
                                     .Rows(3).Cells(3).Value = "0"
                                     .Rows(3).Cells(4).Value = "%"
                                 End With
-                                DgvPrice.Visible = False
-                                'sAID = 0
-                                'EditInDgv = True
+                                pnlByOneAction.Visible = False
                                 pnlAllAction.Visible = True
                         End Select
                     End With
@@ -626,6 +624,20 @@ Public Class UCItemSetPrice
             Exit Sub
         End If
 
+        'New Adding
+        Dim isOverPPrice As Integer = 0
+        Dim isPercent As Integer = 0
+        Dim AmountUpDown As Double = 0
+        If chkDoActionByPPriceBO.Checked Then
+            AmountUpDown = ChangeNumber(txtBOAmount.Text)
+            If AmountUpDown = 0 Then
+                MsgBox("ပမာဏထည့်ပါ။")
+            End If
+            isOverPPrice = 1
+            If ChkBOPercent.Checked Then isPercent = 1
+        End If
+        'End Adding
+
         Dim upd As String = ""
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
@@ -635,6 +647,10 @@ Public Class UCItemSetPrice
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("AID") = sAID.ToString
 
+        jsonObjectnew("isOverPPrice") = isOverPPrice.ToString
+        jsonObjectnew("isPercent") = isPercent.ToString
+        jsonObjectnew("AmountUpDown") = AmountUpDown.ToString
+        jsonObjectnew("StockName") = Dgv_Row.Rows(0).Cells(3).Value.ToString
         'jsonObjectnew("Reorder") = .Cells(20 + 1).Value.ToString
         With DgvPrice
             jsonObjectnew("D1") = ChangeNumber(.Rows(0).Cells(2).Value.ToString).ToString
@@ -670,7 +686,7 @@ Public Class UCItemSetPrice
 
         Dgv_Row.Rows.Clear()
         DgvPrice.Rows.Clear()
-        DgvPrice.Visible = True
+        pnlByOneAction.Visible = True
         sAID = 0
         isByOne = False
     End Sub
@@ -722,7 +738,7 @@ Public Class UCItemSetPrice
         Dgv_Row.Rows.Clear()
         DgvPrice.Rows.Clear()
         DgvPriceByPer.Rows.Clear()
-        'DgvPrice.Visible = True
+
         sAID = 0
         isByOne = False
     End Sub
@@ -760,12 +776,12 @@ Public Class UCItemSetPrice
             End If
             MsgBox(responseDictnew("message").ToString)
         End If
-        'txtPercent.Text = "0"
+
         ChkPercent.Checked = False
         txtAmount.Text = "0"
         Dgv_Row.Rows.Clear()
         DgvPrice.Rows.Clear()
-        DgvPrice.Visible = True
+        pnlByOneAction.Visible = True
         sAID = 0
         isByOne = False
     End Sub

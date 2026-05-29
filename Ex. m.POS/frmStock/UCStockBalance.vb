@@ -12,6 +12,8 @@ Public Class UCStockBalance
 
     Private AID_, bCode_, StName_, Store_, Catg_, Unit_, Qty_ As String
     Private isConvertion As Integer
+    Private isCosign As Integer
+    Private isImei As Integer
     Public Sub New()
         If (System.Threading.Thread.CurrentThread.GetApartmentState() <> ApartmentState.STA) Then
             'Throw New Exception("UCRegisterItem must be created on STA thread")
@@ -39,7 +41,7 @@ Public Class UCStockBalance
 
         DgvDetails.Columns(1).DefaultCellStyle.Format = "N2"
         DgvDetails.Columns(2).DefaultCellStyle.Format = "N2"
-
+        DgvDetails.Rows.Clear()
     End Sub
 
     Private Sub UCRtnEdit_Load(sender As Object, e As EventArgs) Handles Me.Load
@@ -168,7 +170,7 @@ Public Class UCStockBalance
             With Dgv_1
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                     .AutoGenerateColumns = False
-                    .ColumnCount = 26
+                    .ColumnCount = 28
                     .Columns(0).DataPropertyName = "Row"
                     .Columns(1).DataPropertyName = "Barcode"
                     .Columns(2).DataPropertyName = "StockName"
@@ -195,7 +197,11 @@ Public Class UCStockBalance
                     .Columns(23).DataPropertyName = "Qty"
                     .Columns(24).DataPropertyName = "Catg"
                     .Columns(25).DataPropertyName = "isConversion"
+                    .Columns(26).DataPropertyName = "isConsign"
+                    .Columns(27).DataPropertyName = "isImei"
                     .Columns(25).Visible = False
+                    .Columns(26).Visible = False
+                    .Columns(27).Visible = False
                     .DataSource = dt
                 End If
             End With
@@ -236,6 +242,8 @@ Public Class UCStockBalance
             lblTotalOut.Text = DataGridView1.CurrentRow.Cells(6).Value.ToString
 
             isConvertion = ChangeNumber(DataGridView1.CurrentRow.Cells(25).Value.ToString)
+            isCosign = ChangeNumber(DataGridView1.CurrentRow.Cells(26).Value.ToString)
+            isImei = ChangeNumber(DataGridView1.CurrentRow.Cells(27).Value.ToString)
             lblStockName.Text = StName_
             DgvDetails.Rows.Clear()
 
@@ -293,14 +301,14 @@ Public Class UCStockBalance
                     '-------------------- 
                     k += 1
                     .Rows.Add()
-                    .Rows(k).Cells(0).Value = "ပျက်စီး"
+                    .Rows(k).Cells(0).Value = "ဆိုင်သုံး"
                     .Rows(k).Cells(1).Value = "0"
                     .Rows(k).Cells(2).Value = DataGridView1.CurrentRow.Cells(16).Value
                     .Rows(k).Height = 38
                     '-------------------- 
                     k += 1
                     .Rows.Add()
-                    .Rows(k).Cells(0).Value = "ဆိုင်သုံး"
+                    .Rows(k).Cells(0).Value = "ပျက်စီး"
                     .Rows(k).Cells(1).Value = "0"
                     .Rows(k).Cells(2).Value = DataGridView1.CurrentRow.Cells(17).Value
                     .Rows(k).Height = 38
@@ -414,9 +422,9 @@ Public Class UCStockBalance
         End If
         Try
             'Dim isConvert As Integer = ChangeNumber(Dgv_Row.CurrentRow.Cells(12).Value.ToString)
-            Dim Qty_ As Double = ChangeNumber(Qty_)
+            Dim Qty_2 As Double = ChangeNumber(Qty_)
             'If isConvertion = 0 Then
-            If Qty_ > 0.0001 Or Qty_ < 0 Then
+            If Qty_2 > 0.0001 Or Qty_2 < 0 Then
                 MsgBox("ဖျက်မရပါ၊ လက်ကျန်အရေအတွက်ရှိနေပါသည်။")
                 Exit Sub
             End If
@@ -474,11 +482,16 @@ Public Class UCStockBalance
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        If isConvertion = 1 Or isCosign = 1 Or isImei = 1 Then
+            MsgBox("လက်ဆောင်ပစ္စည်း, Git Set နှင့် IMEI ပါဝင်သော ပစ္စည်းများကို အရေအတွက်ညှိမရပါ။")
+            Exit Sub
+        End If
 
         If AID_ = "" Or bCode_ = "" Or Store_ = "" Or Catg_ = "" Or StName_ = "" Then
             MsgBox("Select data first")
             Exit Sub
         End If
+
         Dim Qty As Double = ChangeNumber(lblTotalQty.Text)
         With FrmAdjustStock
             .txtQty.Text = Qty
@@ -496,17 +509,17 @@ Public Class UCStockBalance
         Me.Cursor = Cursors.Hand
         Dim ins_ajd As String = ""
         Dim exq_c As String = ""
-        Dim orderList As New List(Of Dictionary(Of String, String))()
-        Dim map As New Dictionary(Of String, String)()
-        map("oQty") = ChangeNumber(Qty_)
-        map("eQty") = eQty
-        map("b_") = bCode_ 'Barcode
-        map("st_") = StName_ 'StockName
-        map("ctg_") = Catg_ 'Catg
-        map("u_") = Unit_ 'Unit
-        map("s_") = Store_ 'Store
-        map("AID") = AID_ 'Store
-        orderList.Add(map)
+        'Dim orderList As New List(Of Dictionary(Of String, String))()
+        'Dim map As New Dictionary(Of String, String)()
+        'map("oQty") = ChangeNumber(Qty_)
+        'map("eQty") = eQty
+        'map("b_") = bCode_ 'Barcode
+        'map("st_") = StName_ 'StockName
+        'map("ctg_") = Catg_ 'Catg
+        'map("u_") = Unit_ 'Unit
+        'map("s_") = Store_ 'Store
+        'map("AID") = AID_ 'Store
+        'orderList.Add(map)
 
         Dim imei As Integer = 0
         If is_ImeiUsed Then imei = 1
@@ -518,7 +531,16 @@ Public Class UCStockBalance
         jsonObjectnew("is_ExpireUsed") = exp
         jsonObjectnew("isIMEIUsed") = imei
         jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
-        jsonObjectnew("address") = JArray.FromObject(orderList)
+        'jsonObjectnew("address") = JArray.FromObject(orderList)
+        jsonObjectnew("oQty") = ChangeNumber(Qty_).ToString
+        jsonObjectnew("eQty") = eQty.ToString
+        jsonObjectnew("b_") = bCode_ 'Barcode
+        jsonObjectnew("st_") = StName_ 'StockName
+        jsonObjectnew("ctg_") = Catg_ 'Catg
+        jsonObjectnew("u_") = Unit_ 'Unit
+        jsonObjectnew("s_") = Store_ 'Store
+        jsonObjectnew("AID") = AID_ 'Store
+
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/DoStkAdj", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -526,6 +548,7 @@ Public Class UCStockBalance
                 Dgv_1.Rows.Remove(Dgv_1.CurrentRow)
                 Me.Cursor = Cursors.Arrow
                 DataClrs()
+                DgvDetails.Rows.Clear()
             End If
             MsgBox(responseDictnew("message").ToString)
         End If

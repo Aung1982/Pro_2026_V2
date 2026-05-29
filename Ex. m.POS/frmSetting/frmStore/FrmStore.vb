@@ -30,6 +30,7 @@ Public Class FrmStore
     End Sub
 
     Public Async Sub loadDGV()
+        DgvEdit.Rows.Clear()
         Try
             Dim dt As DataTable
             dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Store/" & DbName & "/" & RegKey)

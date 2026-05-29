@@ -43,8 +43,8 @@ Partial Class UCSet_Shop
         Me.RadIMEI = New System.Windows.Forms.PictureBox()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.btnStore = New System.Windows.Forms.PictureBox()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.btnServices = New System.Windows.Forms.PictureBox()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Label14 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Label9 = New System.Windows.Forms.Label()
@@ -73,8 +73,8 @@ Partial Class UCSet_Shop
         CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadIMEI, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
         CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadOpening, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -197,7 +197,7 @@ Partial Class UCSet_Shop
         Me.cboGPCalculate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboGPCalculate.ForeColor = System.Drawing.Color.Black
         Me.cboGPCalculate.FormattingEnabled = True
-        Me.cboGPCalculate.Items.AddRange(New Object() {"Last Price", "Average", "FIFO", "LIFO"})
+        Me.cboGPCalculate.Items.AddRange(New Object() {" ", "Average", "FIFO", "LIFO"})
         Me.cboGPCalculate.Location = New System.Drawing.Point(318, 445)
         Me.cboGPCalculate.Name = "cboGPCalculate"
         Me.cboGPCalculate.Size = New System.Drawing.Size(101, 34)
@@ -365,6 +365,18 @@ Partial Class UCSet_Shop
         Me.btnStore.TabIndex = 3348
         Me.btnStore.TabStop = False
         '
+        'btnServices
+        '
+        Me.btnServices.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnServices.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnServices.Location = New System.Drawing.Point(113, 73)
+        Me.btnServices.Name = "btnServices"
+        Me.btnServices.Size = New System.Drawing.Size(30, 30)
+        Me.btnServices.TabIndex = 3356
+        Me.btnServices.TabStop = False
+        '
         'PictureBox1
         '
         Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
@@ -377,18 +389,6 @@ Partial Class UCSet_Shop
         Me.PictureBox1.TabIndex = 3517
         Me.PictureBox1.TabStop = False
         Me.PictureBox1.Visible = False
-        '
-        'btnServices
-        '
-        Me.btnServices.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnServices.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.btnServices.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnServices.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnServices.Location = New System.Drawing.Point(113, 73)
-        Me.btnServices.Name = "btnServices"
-        Me.btnServices.Size = New System.Drawing.Size(30, 30)
-        Me.btnServices.TabIndex = 3356
-        Me.btnServices.TabStop = False
         '
         'Label14
         '
@@ -706,8 +706,8 @@ Partial Class UCSet_Shop
         CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadIMEI, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnServices, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel3.ResumeLayout(False)
         Me.Panel3.PerformLayout()
         CType(Me.RadSaleRptGp, System.ComponentModel.ISupportInitialize).EndInit()

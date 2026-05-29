@@ -976,9 +976,9 @@ Partial Class UCDebitCredit
         Me.Button4.ForeColor = System.Drawing.Color.White
         Me.Button4.Location = New System.Drawing.Point(201, 3)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(192, 34)
+        Me.Button4.Size = New System.Drawing.Size(271, 34)
         Me.Button4.TabIndex = 3594
-        Me.Button4.Text = "Cash Account Journal"
+        Me.Button4.Text = "Cash Account ငွေးသွင်း/ငွေထုတ်မှတ်တမ်း"
         Me.Button4.UseVisualStyleBackColor = True
         '
         'Button3
@@ -989,7 +989,7 @@ Partial Class UCDebitCredit
         Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(401, 3)
+        Me.Button3.Location = New System.Drawing.Point(477, 3)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(192, 34)
         Me.Button3.TabIndex = 3593

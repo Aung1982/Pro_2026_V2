@@ -28,12 +28,9 @@ Public Class FrmAddStore
         jsonObjectnew("txtOName") = txtOName.Text
         jsonObjectnew("RegAcNo") = RegAcNo
         If txtOName.Text = "" Then
-            'M_Lite = "INSERT INTO TblServices (SName,Price,UName) values ('"
-            'M_Lite = M_Lite & txtName.Text & "','" & ChangeNumber(txtPrice.Text) & "','" & cboUnit.Text & "');"
             jsonObjectnew("Std") = ""
         Else
             Dim Std As String = GetID_to_String_off("SELECT AID FROM TblStore  WHERE Store = '" & txtOName.Text & "' LIMIT 1")
-            'M_Lite = "Update TblServices Set SName = '" & txtName.Text & "',Price = '" & ChangeNumber(txtPrice.Text) & "',UName = '" & cboUnit.Text & "' Where SName = '" & Std & "';"
             jsonObjectnew("Std") = Std
         End If
         Dim jsonToSendnew As String = jsonObjectnew.ToString()

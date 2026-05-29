@@ -151,11 +151,13 @@ Partial Class UCCashBook
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.BtnOut = New System.Windows.Forms.PictureBox()
-        Me.btnIn = New System.Windows.Forms.PictureBox()
-        Me.btnFind = New System.Windows.Forms.PictureBox()
-        Me.btnOpening = New System.Windows.Forms.PictureBox()
+        Me.ToolStripSeparator19 = New System.Windows.Forms.ToolStripSeparator()
+        Me.ToolStripMenuItem39 = New System.Windows.Forms.ToolStripMenuItem()
         Me.PictureBox4 = New System.Windows.Forms.PictureBox()
+        Me.btnOpening = New System.Windows.Forms.PictureBox()
+        Me.btnFind = New System.Windows.Forms.PictureBox()
+        Me.btnIn = New System.Windows.Forms.PictureBox()
+        Me.BtnOut = New System.Windows.Forms.PictureBox()
         Me.pnlCashBook.SuspendLayout()
         CType(Me.DgvCB, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MstOpening.SuspendLayout()
@@ -164,11 +166,11 @@ Partial Class UCCashBook
         Me.MstPlus.SuspendLayout()
         Me.PnlOpening.SuspendLayout()
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'pnlCashBook
@@ -311,7 +313,7 @@ Partial Class UCCashBook
         Me.MstMinus.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow
         Me.MstMinus.Location = New System.Drawing.Point(410, 115)
         Me.MstMinus.Name = "MstMinus"
-        Me.MstMinus.Size = New System.Drawing.Size(379, 513)
+        Me.MstMinus.Size = New System.Drawing.Size(379, 532)
         Me.MstMinus.TabIndex = 3543
         '
         'ToolStripMenuItem2
@@ -525,7 +527,7 @@ Partial Class UCCashBook
         '
         'ToolStripMenuItem12
         '
-        Me.ToolStripMenuItem12.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem27, Me.ToolStripSeparator8, Me.ToolStripMenuItem28, Me.ToolStripSeparator9, Me.ToolStripMenuItem26})
+        Me.ToolStripMenuItem12.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem27, Me.ToolStripSeparator8, Me.ToolStripMenuItem28, Me.ToolStripSeparator9, Me.ToolStripMenuItem26, Me.ToolStripSeparator19, Me.ToolStripMenuItem39})
         Me.ToolStripMenuItem12.Name = "ToolStripMenuItem12"
         Me.ToolStripMenuItem12.Size = New System.Drawing.Size(372, 30)
         Me.ToolStripMenuItem12.Text = "ပုံသေပိုင်                                                     Fixed Assets >"
@@ -533,29 +535,29 @@ Partial Class UCCashBook
         'ToolStripMenuItem27
         '
         Me.ToolStripMenuItem27.Name = "ToolStripMenuItem27"
-        Me.ToolStripMenuItem27.Size = New System.Drawing.Size(159, 30)
+        Me.ToolStripMenuItem27.Size = New System.Drawing.Size(180, 30)
         Me.ToolStripMenuItem27.Text = "ဝယ်"
         '
         'ToolStripSeparator8
         '
         Me.ToolStripSeparator8.Name = "ToolStripSeparator8"
-        Me.ToolStripSeparator8.Size = New System.Drawing.Size(156, 6)
+        Me.ToolStripSeparator8.Size = New System.Drawing.Size(177, 6)
         '
         'ToolStripMenuItem28
         '
         Me.ToolStripMenuItem28.Name = "ToolStripMenuItem28"
-        Me.ToolStripMenuItem28.Size = New System.Drawing.Size(159, 30)
+        Me.ToolStripMenuItem28.Size = New System.Drawing.Size(180, 30)
         Me.ToolStripMenuItem28.Text = "အရစ်ကျဆပ်"
         '
         'ToolStripSeparator9
         '
         Me.ToolStripSeparator9.Name = "ToolStripSeparator9"
-        Me.ToolStripSeparator9.Size = New System.Drawing.Size(156, 6)
+        Me.ToolStripSeparator9.Size = New System.Drawing.Size(177, 6)
         '
         'ToolStripMenuItem26
         '
         Me.ToolStripMenuItem26.Name = "ToolStripMenuItem26"
-        Me.ToolStripMenuItem26.Size = New System.Drawing.Size(159, 30)
+        Me.ToolStripMenuItem26.Size = New System.Drawing.Size(180, 30)
         Me.ToolStripMenuItem26.Text = "ရောင်း"
         '
         'ToolStripMenuItem34
@@ -1164,54 +1166,16 @@ Partial Class UCCashBook
         Me.Panel4.Size = New System.Drawing.Size(333, 2)
         Me.Panel4.TabIndex = 3536
         '
-        'BtnOut
+        'ToolStripSeparator19
         '
-        Me.BtnOut.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.BtnOut.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_minus
-        Me.BtnOut.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.BtnOut.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.BtnOut.Location = New System.Drawing.Point(679, 61)
-        Me.BtnOut.Name = "BtnOut"
-        Me.BtnOut.Size = New System.Drawing.Size(30, 30)
-        Me.BtnOut.TabIndex = 3553
-        Me.BtnOut.TabStop = False
+        Me.ToolStripSeparator19.Name = "ToolStripSeparator19"
+        Me.ToolStripSeparator19.Size = New System.Drawing.Size(177, 6)
         '
-        'btnIn
+        'ToolStripMenuItem39
         '
-        Me.btnIn.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnIn.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
-        Me.btnIn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnIn.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnIn.Location = New System.Drawing.Point(533, 60)
-        Me.btnIn.Name = "btnIn"
-        Me.btnIn.Size = New System.Drawing.Size(30, 30)
-        Me.btnIn.TabIndex = 3554
-        Me.btnIn.TabStop = False
-        '
-        'btnFind
-        '
-        Me.btnFind.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
-        Me.btnFind.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
-        Me.btnFind.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnFind.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnFind.Location = New System.Drawing.Point(274, 61)
-        Me.btnFind.Name = "btnFind"
-        Me.btnFind.Size = New System.Drawing.Size(30, 30)
-        Me.btnFind.TabIndex = 3555
-        Me.btnFind.TabStop = False
-        '
-        'btnOpening
-        '
-        Me.btnOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnOpening.BackColor = System.Drawing.Color.White
-        Me.btnOpening.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
-        Me.btnOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnOpening.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnOpening.Location = New System.Drawing.Point(1069, 58)
-        Me.btnOpening.Name = "btnOpening"
-        Me.btnOpening.Size = New System.Drawing.Size(30, 30)
-        Me.btnOpening.TabIndex = 3557
-        Me.btnOpening.TabStop = False
+        Me.ToolStripMenuItem39.Name = "ToolStripMenuItem39"
+        Me.ToolStripMenuItem39.Size = New System.Drawing.Size(180, 30)
+        Me.ToolStripMenuItem39.Text = "ရပ်တန့်ရန်"
         '
         'PictureBox4
         '
@@ -1226,6 +1190,55 @@ Partial Class UCCashBook
         Me.PictureBox4.TabIndex = 3558
         Me.PictureBox4.TabStop = False
         Me.PictureBox4.Visible = False
+        '
+        'btnOpening
+        '
+        Me.btnOpening.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnOpening.BackColor = System.Drawing.Color.White
+        Me.btnOpening.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Opening
+        Me.btnOpening.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnOpening.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnOpening.Location = New System.Drawing.Point(1069, 58)
+        Me.btnOpening.Name = "btnOpening"
+        Me.btnOpening.Size = New System.Drawing.Size(30, 30)
+        Me.btnOpening.TabIndex = 3557
+        Me.btnOpening.TabStop = False
+        '
+        'btnFind
+        '
+        Me.btnFind.BackColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer), CType(CType(125, Byte), Integer))
+        Me.btnFind.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_search_white
+        Me.btnFind.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnFind.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnFind.Location = New System.Drawing.Point(274, 61)
+        Me.btnFind.Name = "btnFind"
+        Me.btnFind.Size = New System.Drawing.Size(30, 30)
+        Me.btnFind.TabIndex = 3555
+        Me.btnFind.TabStop = False
+        '
+        'btnIn
+        '
+        Me.btnIn.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnIn.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
+        Me.btnIn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnIn.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnIn.Location = New System.Drawing.Point(533, 60)
+        Me.btnIn.Name = "btnIn"
+        Me.btnIn.Size = New System.Drawing.Size(30, 30)
+        Me.btnIn.TabIndex = 3554
+        Me.btnIn.TabStop = False
+        '
+        'BtnOut
+        '
+        Me.BtnOut.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.BtnOut.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_minus
+        Me.BtnOut.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.BtnOut.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.BtnOut.Location = New System.Drawing.Point(679, 61)
+        Me.BtnOut.Name = "BtnOut"
+        Me.BtnOut.Size = New System.Drawing.Size(30, 30)
+        Me.BtnOut.TabIndex = 3553
+        Me.BtnOut.TabStop = False
         '
         'UCCashBook
         '
@@ -1268,11 +1281,11 @@ Partial Class UCCashBook
         Me.MstPlus.PerformLayout()
         Me.PnlOpening.ResumeLayout(False)
         CType(Me.DgvDetails, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnOpening, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnFind, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnIn, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.BtnOut, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1404,4 +1417,6 @@ Partial Class UCCashBook
     Friend WithEvents ToolStripSeparator18 As ToolStripSeparator
     Friend WithEvents ToolStripSeparator16 As ToolStripSeparator
     Friend WithEvents ToolStripSeparator17 As ToolStripSeparator
+    Friend WithEvents ToolStripSeparator19 As ToolStripSeparator
+    Friend WithEvents ToolStripMenuItem39 As ToolStripMenuItem
 End Class

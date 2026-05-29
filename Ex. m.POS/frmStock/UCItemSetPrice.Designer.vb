@@ -80,6 +80,13 @@ Partial Class UCItemSetPrice
         Me.cboStoreByCatg = New System.Windows.Forms.ComboBox()
         Me.btnFind = New System.Windows.Forms.PictureBox()
         Me.btnSerch = New System.Windows.Forms.PictureBox()
+        Me.pnlByOneAction = New System.Windows.Forms.Panel()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.ChkBOPercent = New System.Windows.Forms.CheckBox()
+        Me.txtBOAmount = New System.Windows.Forms.TextBox()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.chkDoActionByPPriceBO = New System.Windows.Forms.CheckBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvPrice, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -89,6 +96,7 @@ Partial Class UCItemSetPrice
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnFind, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnSerch, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlByOneAction.SuspendLayout()
         Me.SuspendLayout()
         '
         'DgvRow
@@ -268,7 +276,7 @@ Partial Class UCItemSetPrice
         Me.DgvPrice.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter
         Me.DgvPrice.EnableHeadersVisualStyles = False
         Me.DgvPrice.GridColor = System.Drawing.Color.FromArgb(CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer), CType(CType(190, Byte), Integer))
-        Me.DgvPrice.Location = New System.Drawing.Point(627, 1)
+        Me.DgvPrice.Location = New System.Drawing.Point(2, 3)
         Me.DgvPrice.Name = "DgvPrice"
         DataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle26.BackColor = System.Drawing.Color.FromArgb(CType(CType(79, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(190, Byte), Integer))
@@ -336,7 +344,7 @@ Partial Class UCItemSetPrice
         Me.lblSaleUnit.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
         Me.lblSaleUnit.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSaleUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblSaleUnit.Location = New System.Drawing.Point(626, 232)
+        Me.lblSaleUnit.Location = New System.Drawing.Point(1, 234)
         Me.lblSaleUnit.Name = "lblSaleUnit"
         Me.lblSaleUnit.Size = New System.Drawing.Size(314, 34)
         Me.lblSaleUnit.TabIndex = 3549
@@ -349,12 +357,9 @@ Partial Class UCItemSetPrice
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
-        Me.Panel1.Controls.Add(Me.lblDelStock)
-        Me.Panel1.Controls.Add(Me.btnDelete)
+        Me.Panel1.Controls.Add(Me.pnlByOneAction)
         Me.Panel1.Controls.Add(Me.pnlAllAction)
         Me.Panel1.Controls.Add(Me.DgvRow)
-        Me.Panel1.Controls.Add(Me.DgvPrice)
-        Me.Panel1.Controls.Add(Me.lblSaleUnit)
         Me.Panel1.Location = New System.Drawing.Point(0, 98)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(1092, 514)
@@ -366,7 +371,7 @@ Partial Class UCItemSetPrice
         Me.lblDelStock.AutoSize = True
         Me.lblDelStock.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDelStock.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblDelStock.Location = New System.Drawing.Point(660, 237)
+        Me.lblDelStock.Location = New System.Drawing.Point(35, 239)
         Me.lblDelStock.Name = "lblDelStock"
         Me.lblDelStock.Size = New System.Drawing.Size(352, 26)
         Me.lblDelStock.TabIndex = 3555
@@ -378,7 +383,7 @@ Partial Class UCItemSetPrice
         Me.btnDelete.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.draft_delete
         Me.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.btnDelete.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnDelete.Location = New System.Drawing.Point(1018, 235)
+        Me.btnDelete.Location = New System.Drawing.Point(393, 237)
         Me.btnDelete.Name = "btnDelete"
         Me.btnDelete.Size = New System.Drawing.Size(30, 30)
         Me.btnDelete.TabIndex = 3552
@@ -619,6 +624,92 @@ Partial Class UCItemSetPrice
         Me.btnSerch.TabIndex = 3557
         Me.btnSerch.TabStop = False
         '
+        'pnlByOneAction
+        '
+        Me.pnlByOneAction.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.pnlByOneAction.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.pnlByOneAction.Controls.Add(Me.chkDoActionByPPriceBO)
+        Me.pnlByOneAction.Controls.Add(Me.lblDelStock)
+        Me.pnlByOneAction.Controls.Add(Me.btnDelete)
+        Me.pnlByOneAction.Controls.Add(Me.Label5)
+        Me.pnlByOneAction.Controls.Add(Me.ChkBOPercent)
+        Me.pnlByOneAction.Controls.Add(Me.DgvPrice)
+        Me.pnlByOneAction.Controls.Add(Me.lblSaleUnit)
+        Me.pnlByOneAction.Controls.Add(Me.txtBOAmount)
+        Me.pnlByOneAction.Controls.Add(Me.Label6)
+        Me.pnlByOneAction.Controls.Add(Me.Label7)
+        Me.pnlByOneAction.Location = New System.Drawing.Point(627, 0)
+        Me.pnlByOneAction.Name = "pnlByOneAction"
+        Me.pnlByOneAction.Size = New System.Drawing.Size(465, 514)
+        Me.pnlByOneAction.TabIndex = 3555
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label5.Location = New System.Drawing.Point(54, 362)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(73, 26)
+        Me.Label5.TabIndex = 3552
+        Me.Label5.Text = "ငွေပမာဏ"
+        '
+        'ChkBOPercent
+        '
+        Me.ChkBOPercent.AutoSize = True
+        Me.ChkBOPercent.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkBOPercent.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.ChkBOPercent.Location = New System.Drawing.Point(261, 360)
+        Me.ChkBOPercent.Name = "ChkBOPercent"
+        Me.ChkBOPercent.Size = New System.Drawing.Size(43, 30)
+        Me.ChkBOPercent.TabIndex = 3551
+        Me.ChkBOPercent.Text = "%"
+        Me.ChkBOPercent.UseVisualStyleBackColor = True
+        '
+        'txtBOAmount
+        '
+        Me.txtBOAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtBOAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtBOAmount.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.txtBOAmount.Location = New System.Drawing.Point(133, 359)
+        Me.txtBOAmount.Name = "txtBOAmount"
+        Me.txtBOAmount.Size = New System.Drawing.Size(122, 33)
+        Me.txtBOAmount.TabIndex = 7
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label6.Location = New System.Drawing.Point(128, 404)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(174, 26)
+        Me.Label6.TabIndex = 3
+        Me.Label6.Text = "(+) သည် ရောင်းဈေးတိုးမည်"
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(128, 445)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(170, 26)
+        Me.Label7.TabIndex = 4
+        Me.Label7.Text = "(-) သည် ဈေးနှုန်းလျှော့မည်"
+        '
+        'chkDoActionByPPriceBO
+        '
+        Me.chkDoActionByPPriceBO.AutoSize = True
+        Me.chkDoActionByPPriceBO.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.chkDoActionByPPriceBO.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.chkDoActionByPPriceBO.Location = New System.Drawing.Point(5, 290)
+        Me.chkDoActionByPPriceBO.Name = "chkDoActionByPPriceBO"
+        Me.chkDoActionByPPriceBO.Size = New System.Drawing.Size(327, 56)
+        Me.chkDoActionByPPriceBO.TabIndex = 3556
+        Me.chkDoActionByPPriceBO.Text = "     ဤကုန်ပစ္စည်း၏ရောင်းဈေးအား ဝယ်ဈေးအပေါ် " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "     ရာခိုင်နှုန်းဖြင့် သတ်မှတ်မည်"
+        Me.chkDoActionByPPriceBO.UseVisualStyleBackColor = True
+        '
         'UCItemSetPrice
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -639,7 +730,6 @@ Partial Class UCItemSetPrice
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DgvPrice, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
-        Me.Panel1.PerformLayout()
         CType(Me.btnDelete, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlAllAction.ResumeLayout(False)
         Me.pnlAllAction.PerformLayout()
@@ -647,6 +737,8 @@ Partial Class UCItemSetPrice
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnFind, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.btnSerch, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlByOneAction.ResumeLayout(False)
+        Me.pnlByOneAction.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -694,4 +786,11 @@ Partial Class UCItemSetPrice
     Friend WithEvents cboStoreByCatg As ComboBox
     Friend WithEvents btnFind As PictureBox
     Friend WithEvents btnSerch As PictureBox
+    Friend WithEvents pnlByOneAction As Panel
+    Friend WithEvents Label5 As Label
+    Friend WithEvents ChkBOPercent As CheckBox
+    Friend WithEvents txtBOAmount As TextBox
+    Friend WithEvents Label6 As Label
+    Friend WithEvents Label7 As Label
+    Friend WithEvents chkDoActionByPPriceBO As CheckBox
 End Class

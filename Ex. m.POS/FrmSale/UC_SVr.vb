@@ -967,6 +967,8 @@ Public Class UC_SVr
                     .ShowDialog()
                     CashBank = .cboBankName.Text
                 End With
+
+                'Qty * ((Price + Tax) - Discount)
                 For j As Integer = 0 To dt_Refund.Rows().Count - 1
                     With dt_Refund.Rows(j)
                         If .Item("isEdit") = 1 And .Item("isFOC") = 0 Then

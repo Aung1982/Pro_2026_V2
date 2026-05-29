@@ -41,18 +41,16 @@ Public Class FrmSaleDepItem
 
         jsonObjectnew("FixedSaleAmt") = SaleAmt.ToString
         jsonObjectnew("FixedUsedAmt") = PrvAmt.ToString
-
         jsonObjectnew("txtCashAccount") = LoginCashAccount
         jsonObjectnew("cboCashBank") = cboCashBank.Text
         jsonObjectnew("TblBlcAID") = TblBlcAID.ToString
-        'jsonObjectnew("OthAID") = OthAID.ToString
         jsonObjectnew("abt") = txtCgnItm.Text
         jsonObjectnew("rmk") = rmk
         jsonObjectnew("MeText") = Me.Text
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
-        'jsonObjectnew("SaleAmt") = txtSaleAmt.ToString
+        jsonObjectnew("isStop") = 0
         jsonObjectnew("Type") = "InFxAsstSale"
         Try
             Me.Cursor = Cursors.WaitCursor
@@ -89,9 +87,8 @@ Public Class FrmSaleDepItem
     End Sub
 
     Private Sub btnStore_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
+        FrmFixedConsignItemSelectForSale.isSelectForSale = 1
         FrmFixedConsignItemSelectForSale.ShowDialog()
-
-        'If FixCgnAID > 0 Then loadToday()
     End Sub
     Private Function GetPaidedAmount() As Boolean
         Try

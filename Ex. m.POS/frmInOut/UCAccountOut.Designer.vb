@@ -80,12 +80,12 @@ Partial Class UCAccountOut
         Me.lblCredit.Cursor = System.Windows.Forms.Cursors.Hand
         Me.lblCredit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblCredit.ForeColor = System.Drawing.Color.Black
-        Me.lblCredit.Location = New System.Drawing.Point(22, 7)
+        Me.lblCredit.Location = New System.Drawing.Point(25, 7)
         Me.lblCredit.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblCredit.Name = "lblCredit"
-        Me.lblCredit.Size = New System.Drawing.Size(62, 26)
+        Me.lblCredit.Size = New System.Drawing.Size(54, 26)
         Me.lblCredit.TabIndex = 3334
-        Me.lblCredit.Text = "လယ်ဂျာ"
+        Me.lblCredit.Text = "Ledger"
         '
         'pnlCashBook
         '

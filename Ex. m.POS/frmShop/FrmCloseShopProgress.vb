@@ -5,7 +5,7 @@ Public Class FrmCloseShopProgress
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         Dim rtn As String = "true"
         If DoUpdStock = False Then
-            Dim bcode As String = "All"
+            Dim bcode As String = "" ' "All"
             Dim imei As Integer = 0
             If is_ImeiUsed Then imei = 1
             Dim exp As Integer = 0
