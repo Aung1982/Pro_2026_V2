@@ -10,12 +10,12 @@ Module Mod_WebApi
         Dim imgCon As New ImageConverter()
         Return DirectCast(imgCon.ConvertTo(inImg, GetType(Byte())), Byte())
     End Function
-    Public Function Api_TrueFalse(ByVal apiUrl As String) As Boolean
+    Public Function Api_TrueFalse(ByVal apiUrl_ As String) As Boolean
         Try
             Using client As New HttpClient()
                 client.Timeout = TimeSpan.FromSeconds(10)
                 ' 🔹 Send GET request
-                Dim response As HttpResponseMessage = client.GetAsync(apiUrl).Result
+                Dim response As HttpResponseMessage = client.GetAsync(apiUrl_).Result
                 ' 🔹 Success check
                 If response.IsSuccessStatusCode Then
                     Dim result As String = response.Content.ReadAsStringAsync().Result.Trim()
@@ -159,7 +159,7 @@ Module Mod_WebApi
         result.val_3 = ""
         Try
             Using client As New HttpClient()
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
@@ -203,7 +203,7 @@ Module Mod_WebApi
         result.Table = New DataTable()
         Try
             Using client As New HttpClient()
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
@@ -245,7 +245,7 @@ Module Mod_WebApi
         Try
             Using client As New HttpClient()
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
@@ -267,7 +267,7 @@ Module Mod_WebApi
         Dim result As New Dictionary(Of String, Object)
         Try
             Using client As New HttpClient()
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
@@ -302,7 +302,7 @@ Module Mod_WebApi
         Try
             Using client As New HttpClient()
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
@@ -325,7 +325,7 @@ Module Mod_WebApi
         Try
             Using client As New HttpClient()
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
                 '---- Body မပါဘဲ Post လုပ်ချင်ရင် null သုံးရင်ရတယ် ----
@@ -351,7 +351,7 @@ Module Mod_WebApi
         Try
             Using client As New HttpClient()
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
-                client.BaseAddress = New Uri("http://" & ApiUrl & "/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
 

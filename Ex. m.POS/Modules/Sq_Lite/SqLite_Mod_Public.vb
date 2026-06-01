@@ -70,6 +70,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
             End If
         End If
 
+        '  If Chk_Db_Off("SELECT  KeyName FROM ApiSetting Limit 1") = False Then
+        '    Dim CrSql_ As String = "CREATE TABLE ApiSetting ( KeyName TEXT PRIMARY KEY, KeyValue TEXT)"
+        '    If CreateTBL_Off(CrSql_) = False Then
+        '        MsgBox("Erorr")
+        '        End
+        '    End If
+        'End If
+
         If Chk_Db_Off("SELECT  AID FROM TblServices Limit 1") = False Then
             Dim CrSql_ As String = "CREATE TABLE TblServices (AID INTEGER,SName TEXT,UName TEXT,Price Float  DEFAULT 0,PRIMARY KEY(AID AUTOINCREMENT))"
             If CreateTBL_Off(CrSql_) = False Then

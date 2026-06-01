@@ -68,7 +68,7 @@ Public Class FrmEditCatgBrdN
     Public Async Sub Load_data(ByVal v1 As String)
         Try
             'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1 & "/" & RegKey)
+            'dt = Api_DtTable(HttpPrefix &  "/api/Stock/Load_data_EditCatgBrdN/" & DbName & "/" & v1 & "/" & RegKey)
 
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey

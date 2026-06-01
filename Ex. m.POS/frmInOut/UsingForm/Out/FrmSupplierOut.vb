@@ -41,16 +41,16 @@ Public Class FrmSupplierOut
         CPh = ""
         CAddress = ""
 
-        lblC.Text = Std_Currency
-        If Std_Currency <> "" Then
-            lblAmtC.Visible = True
-            txtAmountC.Visible = True
-            lblC.Visible = True
-        Else
-            lblAmtC.Visible = False
-            txtAmountC.Visible = False
-            lblC.Visible = False
-        End If
+        'lblC.Text = Std_Currency
+        'If Std_Currency <> "" Then
+        '    lblAmtC.Visible = True
+        '    txtAmountC.Visible = True
+        '    lblC.Visible = True
+        'Else
+        '    lblAmtC.Visible = False
+        '    txtAmountC.Visible = False
+        '    lblC.Visible = False
+        'End If
         cboCashBank.DataSource = If(LoginCashAccount = "Owner Account", CashAccount_Table, GetCashOnlyTable(False))
         cboCashBank.DisplayMember = "Account"
         cboCashBank.Text = "CASH"
@@ -193,10 +193,10 @@ Public Class FrmSupplierOut
             Exit Sub
         End If
 
-        'Dim Amt As Double = ChangeNumber(txtOBalance.Text)
         Dim OutAmt As Double = ChangeNumber(txtAmount.Text)
-        Dim OutAmtC As Double = ChangeNumber(txtAmountC.Text)
-        If OutAmt <= 0 And OutAmtC <= 0 Then
+        'Dim OutAmtC As Double = ChangeNumber(txtAmountC.Text)
+        'If OutAmt <= 0 And OutAmtC <= 0 Then
+        If OutAmt <= 0 Then
             MsgBox("Invalid amount")
             Exit Sub
         End If
@@ -208,6 +208,7 @@ Public Class FrmSupplierOut
 
         Dim abt As String = UnUsedRemove(cboAboutTitle.Text)
         Dim rmk As String = UnUsedRemove(txtRemark.Text)
+        Dim Disc As Double = ChangeNumber(txtDiscount.Text)
 
         Dim q_clm As String = ""
         Dim q_data As String = ""
@@ -221,7 +222,8 @@ Public Class FrmSupplierOut
         jsonObjectnew("cboCashBank") = cboCashBank.Text
         'jsonObjectnew("Amt") = Amt.ToString
         jsonObjectnew("OutAmt") = OutAmt.ToString
-        jsonObjectnew("OutAmtC") = OutAmtC.ToString
+        jsonObjectnew("OutAmtC") = "0" ' OutAmtC.ToString
+        jsonObjectnew("Disc") = Disc.ToString
         jsonObjectnew("SAID") = SAID.ToString
         jsonObjectnew("abt") = abt
         jsonObjectnew("rmk") = rmk
@@ -284,7 +286,7 @@ Public Class FrmSupplierOut
     End Sub
     Private Sub txtClrs()
         txtCName.Text = ""
-        txtAmountC.Text = ""
+        txtDiscount.Text = ""
         txtRemark.Text = ""
         txtAmount.Text = ""
         cboAboutTitle.Text = ""

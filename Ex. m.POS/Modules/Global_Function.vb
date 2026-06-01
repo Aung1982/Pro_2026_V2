@@ -137,7 +137,8 @@ Module Global_Function
     'Public isAppInRealWorkflow As Boolean
     Public ApiUrl As String = ""
 
-    Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund, P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli, P_s_pPrice As Integer
+    Public P_s_Sale, P_s_EdPrice, P_s_Tran, P_s_Used, P_s_Dmg, P_s_RePrint, P_s_Refund,
+        P_s_EdCB, P_s_EdStaff, P_s_pikDeli, P_s_RemDeli, P_s_pPrice, P_s_SaleCancel, P_s_PlaneVou As Integer
     Public P_p_Purchase, P_p_Return, P_p_EdCB, P_p_EdStaff As Integer
     Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
     Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA, P_Acc_CB_BankIn, P_Acc_CB_BankOut As Integer
@@ -148,7 +149,10 @@ Module Global_Function
     Public Rpt_Print_Dgv As DataGridView
 
     Public FontPathMap As New Dictionary(Of String, String)
-
+    Public HttpPrefix As String = ""  'SSL ရ / မရ နောက်မှာ Control က နေထိမ်းမယ်
+    Public ApiBaseUrlForControl As String = ""
+    Public FtpHost As String = ""
+    Public FtpEnableSsl As Boolean = False
     Public Function GetCashOnlyTable(ByVal isIn As Boolean) As DataTable
         Dim useBank As Boolean = If(isIn, P_Acc_CB_BankIn, P_Acc_CB_BankOut)
         If useBank <> 0 Then

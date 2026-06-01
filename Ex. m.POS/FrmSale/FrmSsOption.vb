@@ -358,11 +358,19 @@ Public Class FrmSsOption
     End Sub
 
     Private Sub Button3_Click_1(sender As Object, e As EventArgs) Handles Button3.Click
+        If P_s_SaleCancel = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         Me.Close()
         FrmSaleCancel.ShowDialog()
     End Sub
 
     Private Sub Button4_Click_1(sender As Object, e As EventArgs) Handles Button4.Click
+        If P_s_PlaneVou = 0 Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         FrmEmptyVoucherPrint.ShowDialog()
     End Sub
 

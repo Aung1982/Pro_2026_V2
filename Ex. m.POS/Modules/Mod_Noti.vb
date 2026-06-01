@@ -10,7 +10,7 @@ Module Mod_Noti
     'Await InitSignalR()  
     Public Async Function InitSignalR() As Task
         connNoti = New HubConnectionBuilder().
-            WithUrl("http://" & ApiUrl & "/chatHub?token=" & RegKey).
+            WithUrl(HttpPrefix & "/chatHub?token=" & RegKey).
             WithAutomaticReconnect(New TimeSpan() {
                 TimeSpan.FromSeconds(5),
                 TimeSpan.FromSeconds(10),
@@ -97,12 +97,12 @@ Module Mod_Noti
                         AllStoreLoad()
                     End If
                 Case "Currency"
-                    'Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
+                    'Dim c() As String = GetData2valFromApi(HttpPrefix &  "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
                     'Currency_Rate = c(0)
                     'Currency_AID = c(1)
                     'FrmDeshboard.lblExRate.Text = CStr(Currency_Rate) & " Ks"
                     Dim c() As String = Await Task.Run(Function()
-                                                           Return GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
+                                                           Return GetData2valFromApi(HttpPrefix & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
                                                        End Function)
 
                     If FrmDeshboard.IsHandleCreated Then
@@ -115,7 +115,7 @@ Module Mod_Noti
 
                 Case "UserLogin"
                     Await Task.Run(Sub()
-                                       Dim Std As String = "" 'GetDataFromApi("http://" & ApiUrl & "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
+                                       Dim Std As String = "" 'GetDataFromApi(HttpPrefix &  "/api/Global/ChkLoginUserStd/" & DbName & "/" & RegAcNo & "/" & RegKey)
                                        Dim jsonObject As New JObject()
                                        jsonObject("RegKey") = RegKey
                                        jsonObject("RegAcNo") = RegAcNo

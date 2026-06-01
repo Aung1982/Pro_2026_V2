@@ -209,7 +209,7 @@ Public Class UCSet_ULog
                     R("OutAmt") = r2
                     dt.Rows.Add(R)
 
-                    'Dim Topup As Double = GetDataFromApi("http://" & ApiUrl & "/api/Setting/Topup_Amount/" & DbName & "/" & RegKey)
+                    'Dim Topup As Double = GetDataFromApi(HttpPrefix &  "/api/Setting/Topup_Amount/" & DbName & "/" & RegKey)
                     'Dim R1 As DataRow = dt.NewRow
                     'R1("AccNo") = "Total"
                     'R1("InAmt") = Topup

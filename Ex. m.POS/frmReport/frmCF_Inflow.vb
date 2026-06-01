@@ -148,7 +148,7 @@ Public Class frmCF_Inflow
             'da = New SqlDataAdapter(Sq_, conn)
             'da.Fill(ds, "E")
             'Dim dt As DataTable
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/loadToday_InFlow/" & DbName & "/" & RegKey & "/" & Me.Text.Replace("/", "^") & "/" & InsMonth & "/" & InsYear)
+            'dt = Api_DtTable(HttpPrefix &  "/api/RptPro/loadToday_InFlow/" & DbName & "/" & RegKey & "/" & Me.Text.Replace("/", "^") & "/" & InsMonth & "/" & InsYear)
 
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey

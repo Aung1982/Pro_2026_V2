@@ -244,8 +244,8 @@ Public Class FrmCustomerList
                     DGV_AllList.Rows(j).Cells(4).Value = .Item("AID")
                     DGV_AllList.Rows(j).Cells(5).Value = .Item("Town").ToString
                     DGV_AllList.Rows(j).Cells(6).Value = .Item("Division").ToString
-                    DGV_AllList.Rows(j).Cells(7).Value = "Click"
-                    DGV_AllList.Rows(j).Cells(8).Value = "Click"
+                    DGV_AllList.Rows(j).Cells(7).Value = "Point"
+                    DGV_AllList.Rows(j).Cells(8).Value = "အကြွေး"
                     DGV_AllList.Rows(j).Height = 30
                     DGV_AllList.Rows(j).DefaultCellStyle.Font = Ft11
 

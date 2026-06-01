@@ -285,6 +285,7 @@ Public Class FrmCustomerIn
         txtCName.Text = ""
         txtRemark.Text = ""
         txtAmount.Text = ""
+        txtDiscount.Text = ""
         cboAboutTitle.Text = ""
         cboCashBank.SelectedIndex = 0
     End Sub

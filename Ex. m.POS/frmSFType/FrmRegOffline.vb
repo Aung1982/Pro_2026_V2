@@ -9,7 +9,7 @@ Public Class FrmRegOffline
     Private Sub frmDataTransferMultiPOS_Load(sender As Object, e As EventArgs) Handles Me.Load
         GetDrLetter()
         'string srvAddr, string dbName, string dbPassword
-        'Dim isOK As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/GetOffDbName")
+        'Dim isOK As Boolean = Api_TrueFalse(HttpPrefix &  "/api/OffReg/GetOffDbName")
         'If isOK = False Then
         '    Button4.Text = "Create Database"
         'Else
@@ -66,7 +66,7 @@ Public Class FrmRegOffline
         '            Case DialogResult.Yes
         'http://192.168.0.3:7070/api/Splesh/CheckPwd
         ApiUrl = txtApiUrl.Text
-        Dim isOK As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/GetOffDbName")
+        Dim isOK As Boolean = Api_TrueFalse(HttpPrefix & "/api/OffReg/GetOffDbName")
         If isOK = False Then
             DoDatabase()
         Else
@@ -139,7 +139,7 @@ Public Class FrmRegOffline
     'End Function
     Private Function CreateTable(ByVal Srv As String, ByVal db As String, ByVal SrvPwd As String) As Boolean
 
-        Dim isOK As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/CreateTable")
+        Dim isOK As Boolean = Api_TrueFalse(HttpPrefix & "/api/OffReg/CreateTable")
         Return isOK
         'Dim SrvConn As String = "DATA SOURCE=" & Srv & ",1433;Initial Catalog = " & db & ";User Id =sa; Password = " & SrvPwd & ";"
         'Dim SConn As New SqlConnection(SrvConn)
@@ -204,7 +204,7 @@ Public Class FrmRegOffline
         'End If
         'Dim orderListnew As New List(Of Dictionary(Of String, String))()
 
-        Dim isOK As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/GetOffDbName")
+        Dim isOK As Boolean = Api_TrueFalse(HttpPrefix & "/api/OffReg/GetOffDbName")
         If isOK = False Then
             '//New
             'Dim orderListnew As New List(Of Dictionary(Of String, String))()
@@ -219,7 +219,7 @@ Public Class FrmRegOffline
                     gIp = responseDictnew("ipAdd")
                     gPwd = responseDictnew("pwd")
                     'New Ins
-                    Dim isTblCreate As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/CreateTable")
+                    Dim isTblCreate As Boolean = Api_TrueFalse(HttpPrefix & "/api/OffReg/CreateTable")
                     If isTblCreate Then
                         MsgBox("Create database complete!")
                         OfflineNewRegister(gIp, gPwd)
@@ -246,7 +246,7 @@ Public Class FrmRegOffline
             MsgBox("Fill api address!")
             Exit Sub
         End If
-        Dim apiResult As String = GetCheckPwd("http://" & txtApiUrl.Text & "/api/Splesh/CheckPwd")
+        Dim apiResult As String = GetCheckPwd(HttpPrefix & txtApiUrl.Text & "/api/Splesh/CheckPwd")
         MsgBox(apiResult)
         '"http://150.95.89.109:7070/api/Splesh/CheckPwd"
         Me.Cursor = Cursors.Arrow

@@ -71,6 +71,9 @@ Public Class UCPermission
         jsonObject("s_RemDeli") = chkToStr(ChkSale_rmDeli.Checked)
         jsonObject("s_pPrice") = chkToStr(ChkSale_pPrice.Checked)
 
+        jsonObject("s_SaleCancel") = chkToStr(ChkSale_SaleCancel.Checked)
+        jsonObject("s_PlaneVouPrint") = chkToStr(ChkSale_PlaneVouPrint.Checked)
+
         jsonObject("p_Purchase") = chkToStr(chkPur_Purchase.Checked)
         jsonObject("p_Return") = chkToStr(chkPur_Return.Checked)
         jsonObject("p_EdCB") = chkToStr(chkPur_EdCashBank.Checked)
@@ -133,7 +136,7 @@ Public Class UCPermission
             Dgv_Acc.Rows.Clear()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/load_Permission/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix & "/api/Setting/load_Permission/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             Dim k As Integer = 0
             If dt.Rows().Count > 0 Then
@@ -185,6 +188,9 @@ Public Class UCPermission
         ChkSale_pDeli.Checked = std
         ChkSale_rmDeli.Checked = std
         ChkSale_pPrice.Checked = std
+
+        ChkSale_SaleCancel.Checked = std
+        ChkSale_PlaneVouPrint.Checked = std
     End Sub
     Private Sub GrPurchase(ByVal std As Boolean)
 
@@ -302,7 +308,7 @@ Public Class UCPermission
             If a_ > 0 Then
                 Dim dt As DataTable
                 Me.Cursor = Cursors.WaitCursor
-                dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Permission/" & DbName & "/" & RegKey & "/" & a_)
+                dt = Await Api_DtTable(HttpPrefix & "/api/Setting/Edit_Permission/" & DbName & "/" & RegKey & "/" & a_)
                 Me.Cursor = Cursors.Arrow
                 If dt.Rows().Count > 0 Then
                     uName = dt.Rows(0).Item("UserName")
@@ -319,6 +325,9 @@ Public Class UCPermission
                     ChkSale_pDeli.Checked = dt.Rows(0).Item("s_pikDeli")
                     ChkSale_rmDeli.Checked = dt.Rows(0).Item("s_RemDeli")
                     ChkSale_pPrice.Checked = dt.Rows(0).Item("s_pPrice")
+
+                    ChkSale_SaleCancel.Checked = dt.Rows(0).Item("s_SaleCancel")
+                    ChkSale_PlaneVouPrint.Checked = dt.Rows(0).Item("s_PlaneVouPrint")
 
                     chkPur_Purchase.Checked = dt.Rows(0).Item("p_Purchase")
                     chkPur_Return.Checked = dt.Rows(0).Item("p_Return")

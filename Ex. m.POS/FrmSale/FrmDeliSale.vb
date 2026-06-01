@@ -19,7 +19,7 @@ Public Class FrmDeliSale
     Private Async Sub LoadCustomer()
         Try
             Dim dt As DataTable
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Sale/LoadCustomer_Deli_Sale/" & DbName & "/" & UCSale.CustID & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Sale/LoadCustomer_Deli_Sale/" & DbName & "/" & UCSale.CustID & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 txtSCName.Text = dt.Rows(0).Item("CName").ToString
                 txtAddress.Text = dt.Rows(0).Item("Address").ToString

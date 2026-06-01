@@ -205,6 +205,9 @@ Public Class FrmLogin
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 If isOwnerAccount(ac_) Then
+                    P_s_SaleCancel = 1
+                    P_s_PlaneVou = 1
+
                     P_s_Sale = 1
                     P_s_EdPrice = 1
                     P_s_Tran = 1
@@ -282,12 +285,14 @@ Public Class FrmLogin
                     P_p_EdCB = dt.Rows(0).Item("p_EdCB")
                     P_p_EdStaff = dt.Rows(0).Item("p_EdStaff")
 
+                    P_s_SaleCancel = dt.Rows(0).Item("s_SaleCancel")
+                    P_s_PlaneVou = dt.Rows(0).Item("s_PlaneVouPrint")
+
                     'Public P_stk_Stock, P_stk_Price, P_stk_Lgr, P_stk_History As Integer
                     P_stk_Stock = dt.Rows(0).Item("stk_Stock")
                     P_stk_Price = dt.Rows(0).Item("stk_Price")
                     P_stk_Lgr = dt.Rows(0).Item("stk_Lgr")
                     P_stk_History = dt.Rows(0).Item("stk_History")
-
 
                     'Public P_Acc_CB, P_Acc_Lgr, P_Acc_Credit, P_Acc_CA As Integer
                     P_Acc_CB = dt.Rows(0).Item("Acc_CB")

@@ -32,7 +32,7 @@ Public Class FrmJobAgient
     Private Async Sub LoadLogs()
         Try
             Dim dt As New DataTable()
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/OffReg/GetLogsJob/" & cmbJobType.Text)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/OffReg/GetLogsJob/" & cmbJobType.Text)
             DgvLog.DataSource = dt
             For Each row As DataGridViewRow In DgvLog.Rows
                 Dim status As String = row.Cells("Status").Value.ToString()

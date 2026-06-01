@@ -3082,7 +3082,7 @@ Public Class UCSale
         Try
             If i_Std = 1 Then
                 'Dim a As String = "Select Top(1) StartNum,FORMAT(GETDATE(), 'yyyy-MM-dd') AS FormattedDateTime  From  TblStore  Where rKey = '" & RegKey & "' and Store = N'" & LoginStore & "'"
-                'Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Sale/GetVrNo/" & DbName & "/" & RegKey & "/" & LoginStore)
+                'Dim get2() As String = GetData2valFromApi(HttpPrefix &  "/api/Sale/GetVrNo/" & DbName & "/" & RegKey & "/" & LoginStore)
 
                 Dim g1 As Integer = 0
                 Dim g2 As String = Today.ToString("yyyy-MM-dd")

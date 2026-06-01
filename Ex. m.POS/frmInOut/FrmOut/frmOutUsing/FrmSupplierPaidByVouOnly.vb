@@ -85,7 +85,7 @@ Public Class FrmSupplierPaidByVouOnly
         'End If
     End Sub
     'Private Sub cboName_TextChanged()
-    '    Dim dt As DataTable = Api_DtTable("http://" & ApiUrl & "/api/Cash/FrmSupplierOut_cboName_TextChanged/" & DbName & "/" & RegKey & "/" & SAID)
+    '    Dim dt As DataTable = Api_DtTable(HttpPrefix &  "/api/Cash/FrmSupplierOut_cboName_TextChanged/" & DbName & "/" & RegKey & "/" & SAID)
     '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
 
     '        Dim Amt As Double = dt.Rows(0).Item("Amt")

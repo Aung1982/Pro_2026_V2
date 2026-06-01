@@ -1525,6 +1525,9 @@
     <Compile Include="frmStock\UCStockBalance.vb">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="Modules\ApiHelperForFtp.vb" />
+    <Compile Include="Modules\ApiHelperForHttps.vb" />
+    <Compile Include="Modules\ApiHelperForHttpsClient.vb" />
     <Compile Include="Modules\Cls_Global.vb" />
     <Compile Include="Modules\ComPort.vb" />
     <Compile Include="Modules\ConnModules.vb" />

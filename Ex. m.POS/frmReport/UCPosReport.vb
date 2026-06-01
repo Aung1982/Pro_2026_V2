@@ -538,7 +538,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ExpClick/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey)
+            'dt = Api_DtTable(HttpPrefix &  "/api/RptPro/ExpClick/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey)
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("bar_") = bar_
@@ -581,7 +581,7 @@ Public Class UCPosReport
             'da = New SqlDataAdapter(qy, conn)
             'da.Fill(ds, "E")
             'dt = ds.Tables("E")
-            'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ImeiClick/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey)
+            'dt = Api_DtTable(HttpPrefix &  "/api/RptPro/ImeiClick/" & DbName & "/" & bar_.Replace("/", "^") & "/" & S_.Replace("/", "^") & "/" & RegKey)
 
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -1621,7 +1621,7 @@ Public Class UCPosReport
             Else
                 Dgv_Sale2.Columns(5).HeaderText = "ကျသင့်ငွေ"
                 'dt = sp_ReportSaleByVoucher_dt(d1, d2, para, vlue, Sq, "sp_ReportSaleByDate")
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/RptPro/ReportSaleByDate_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
+                'dt = Api_DtTable(HttpPrefix &  "/api/RptPro/ReportSaleByDate_dt/" & DbName & "/" & d1 & "/" & d2 & "/" & para.Replace("/", "^") & "/" & vlue.Replace("/", "^") & "/" & Store & "/" & RegKey)
 
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey

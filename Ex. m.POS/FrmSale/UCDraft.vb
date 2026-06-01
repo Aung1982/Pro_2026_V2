@@ -66,12 +66,13 @@ Public Class UCDraft
             .DefaultCellStyle.SelectionForeColor = Color.Black
         End With
     End Sub
-    Public Async Sub CallDraft(ByVal val As String)
+    Public Async Sub CallDraft(ByVal val As String, ByVal isService As String)
         Try
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("type") = val
             jsonObject("LoginStore") = LoginStore
+            jsonObject("isService") = isService
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
@@ -209,6 +210,57 @@ Public Class UCDraft
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
+    Public Sub LoadAllService(ByVal DrfNo As String, ByVal N_ As String, ByVal id_ As String, ByVal itm As String, ByVal qty As String, ByVal rmk As String, ByVal sta_ As String)
+        Try
+            Label2.Text = "အမည်"
+            Label3.Visible = True
+            Dgv_All.Rows.Clear()
+
+            Dim Qty_() As String = qty.Split("§")
+            Dim IMEI() As String = itm.Split("§")
+            Dim remark() As String = rmk.Split("§")
+            If IMEI.Count > 0 Then
+                For j As Integer = 0 To IMEI.Count - 2
+                    If IMEI(j).ToString <> "" Then
+                        Dgv_All.Rows.Add()
+                        Dgv_All.Rows(j).DefaultCellStyle.Font = Ft11
+                        Dgv_All.Rows(j).Cells(0).Value = j + 1
+                        Dgv_All.Rows(j).Cells(1).Value = "Services"
+                        If remark(j).ToString <> "" Then
+                            Dgv_All.Rows(j).Cells(2).Value = IMEI(j).ToString & ", " & remark(j).ToString
+                        Else
+                            Dgv_All.Rows(j).Cells(2).Value = IMEI(j).ToString
+                        End If
+                        Dgv_All.Rows(j).Cells(3).Value = ""
+                        Dgv_All.Rows(j).Cells(4).Value = Qty_(j).ToString & " x pcs"
+                        Dgv_All.Rows(j).Cells(5).Value = 0
+                        Dgv_All.Rows(j).Cells(6).Value = 0
+                        Dgv_All.Rows(j).Cells(7).Value = 0
+                        Dgv_All.Rows(j).Cells(8).Value = ""
+                        Dgv_All.Rows(j).Cells(9).Value = ""
+                        Dgv_All.Rows(j).Height = 40
+
+                    End If
+                Next
+            End If
+
+
+            'BCode,StockName,Qty,
+
+            Dgv_All.Columns(1).Visible = False
+            Dgv_All.Columns(2).Width = 280
+            lblAmount.Text = Tp(0)
+            lblName.Text = N_
+
+            Rpt_Print_Label = "Services" 'cboSearchType.Text
+            Rpt_Print_Dgv = Dgv_All
+
+
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+        End Try
+
+    End Sub
     Private Sub LoadCustomer(ByVal id_ As String)
         Dim dt As DataTable
         Dim ds As New DataSet
@@ -246,7 +298,7 @@ Public Class UCDraft
         Dgv_Item.Visible = False
 
         cboSearchType.SelectedIndex = 0
-        CallDraft("0")
+        CallDraft("0", "")
 
         Dgv_All.Rows.Clear()
         lblAmount.Text = ""
@@ -269,9 +321,10 @@ Public Class UCDraft
 
         cboSearchType.Items.Clear()
         cboSearchType.Items.Add("အရောင်းဆိုင်ငံ့ / Preorder")
-        cboSearchType.Items.Add("အော်ဒါကောက် / Service")
+        cboSearchType.Items.Add("အော်ဒါကောက်")
         cboSearchType.Items.Add("အရောင်းဆိုင်ငံ့ စာရင်းများ")
         cboSearchType.Items.Add("အော်ဒါကောက် စာရင်းများ")
+        cboSearchType.Items.Add("Service လက်ခံပစ္စည်းများ")
         cboSearchType.SelectedIndex = 0
 
         'AddHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
@@ -288,29 +341,7 @@ Public Class UCDraft
         RemoveHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
         AddHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
     End Sub
-    'Private Sub UC_P2_Enter(sender As Object, e As EventArgs) Handles Me.Enter
-    '    If AddCtrlStd = False Then
-    '        CtrlAdd()
-    '    End If
-    'End Sub
-    'Private Sub UC_P2_VisibleChanged(sender As Object, e As EventArgs) Handles Me.VisibleChanged
-    '    If Me.Visible = False AndAlso AddCtrlStd = True Then
-    '        CtrlRemove()
-    '    End If
-    'End Sub
-    'Private Sub UC_P2_Leave(sender As Object, e As EventArgs) Handles Me.Leave
-    '    If AddCtrlStd = True Then
-    '        CtrlRemove()
-    '    End If
-    'End Sub
-    'Public Sub CtrlRemove()
-    '    AddCtrlStd = False
-    '    'RemoveHandler Dgv_Draft.MouseClick, AddressOf Dgv_Draft_MouseClick
-    '    RemoveHandler Dgv_Draft.CellContentClick, AddressOf Dgv_Purchase_CellContentClick
-    '    Dgv_Draft.Controls.Clear()
-    '    Dgv_All.Controls.Clear()
-    '    Dgv_Item.Controls.Clear()
-    'End Sub
+
     Private Sub SetToSale()
         If Dgv_Draft.CurrentRow.Cells(1).Value.ToString <> "" Then
             Dim rDix As Integer = Dgv_Draft.CurrentRow.Index
@@ -392,12 +423,13 @@ Public Class UCDraft
                 DGV_AllList.Visible = True
                 Dgv_Item.Visible = False
 
-                CallDraft("0")
-            Case "အော်ဒါကောက် / Service" '"အော်ဒါကောက်"
+                CallDraft("0", "")
+            'Case "အော်ဒါကောက် / Service" '"အော်ဒါကောက်"
+            Case "အော်ဒါကောက်" '"အော်ဒါကောက်"
                 Dgv_Draft.Visible = True
                 DGV_AllList.Visible = True
                 Dgv_Item.Visible = False
-                CallDraft("1")
+                CallDraft("1", "")
             'Case "Distribution Order"
             '    Dgv_Draft.Visible = True
             '    DGV_AllList.Visible = True
@@ -413,6 +445,11 @@ Public Class UCDraft
                 DGV_AllList.Visible = False
                 Dgv_Item.Visible = True
                 CallDraftByItem("0")
+            Case "Service လက်ခံပစ္စည်းများ"
+                Dgv_Draft.Visible = True
+                DGV_AllList.Visible = True
+                Dgv_Item.Visible = False
+                CallDraft("0", "1")
         End Select
     End Sub
 
@@ -460,7 +497,22 @@ Public Class UCDraft
     Private Sub DGV_AllList_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellDoubleClick
         Try
             d_vrNo = DGV_AllList.CurrentRow.Cells(1).Value.ToString
-            LoadAllDraft(d_vrNo)
+            Dim isSale As String = Dgv_Draft.CurrentRow.Cells(9).Value.ToString
+            If isSale = "Services" Then
+                'd_vrNo = "Services"
+                Dim imei_ As String = Dgv_Draft.CurrentRow.Cells(9).Value.ToString
+                Dim v_ As String = Dgv_Draft.CurrentRow.Cells(1).Value.ToString
+                Dim cName_ As String = Dgv_Draft.CurrentRow.Cells(6).Value.ToString
+                Dim cAID_ As String = Dgv_Draft.CurrentRow.Cells(7).Value.ToString
+                Dim i_ As String = Dgv_Draft.CurrentRow.Cells(10).Value.ToString
+                Dim q_ As String = Dgv_Draft.CurrentRow.Cells(11).Value.ToString
+                Dim rmk_ As String = Dgv_Draft.CurrentRow.Cells(12).Value.ToString
+                Dim staff_ As String = Dgv_Draft.CurrentRow.Cells(13).Value.ToString
+                LoadAllService(v_, cName_, cAID_, i_, q_, rmk_, staff_)
+            Else
+                LoadAllDraft(d_vrNo)
+            End If
+
         Catch ex As Exception
 
         End Try
@@ -574,6 +626,11 @@ Public Class UCDraft
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
         If d_vrNo = "" Then
             MsgBox("Select voucher first!")
+            Exit Sub
+        End If
+        Dim srv As String = Dgv_All.Rows(0).Cells(1).Value '= "Services"
+        If srv = "Services" Then
+            MsgBox("Service များကို ဘောက်ချာ ထုတ်မရပါ!")
             Exit Sub
         End If
         If Dgv_All.Rows().Count > 0 Then

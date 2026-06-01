@@ -77,7 +77,7 @@ Public Class FrmTitleExpense
         Try
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Setting/loadDGV_ExpTitle/" & DbName & "/" & RegKey)
+            dt = Api_DtTable_no_Anyc(HttpPrefix &  "/api/Setting/loadDGV_ExpTitle/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             With DGVTitleName
                 .DataSource = Nothing
@@ -117,7 +117,7 @@ Public Class FrmTitleExpense
         'TblExpSubTitle AID,tAID,SubName,rKey
         Dim dt As New DataTable
         Me.Cursor = Cursors.WaitCursor
-        dt = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/Setting/loadDGV_ExpSubTitle/" & DbName & "/" & RegKey & "/" & id)
+        dt = Api_DtTable_no_Anyc(HttpPrefix &  "/api/Setting/loadDGV_ExpSubTitle/" & DbName & "/" & RegKey & "/" & id)
         Me.Cursor = Cursors.Arrow
         With DGVSubTitleName
             .DataSource = Nothing

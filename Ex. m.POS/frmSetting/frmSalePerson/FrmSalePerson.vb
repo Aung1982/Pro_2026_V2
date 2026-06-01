@@ -47,7 +47,7 @@ Public Class FrmSalePerson
         Try
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Splesh/Get_StaffName/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Splesh/Get_StaffName/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             With DgvEdit
                 .DataSource = Nothing

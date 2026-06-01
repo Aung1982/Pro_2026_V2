@@ -10,7 +10,7 @@ Public Class FrmSaleUnitFormula
     Public Async Sub LoadDgv()
         Try
             Dim dt As DataTable
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Stock/LoadDgv_Sale_UnitFormula/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Stock/LoadDgv_Sale_UnitFormula/" & DbName & "/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

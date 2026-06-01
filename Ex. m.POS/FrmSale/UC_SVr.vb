@@ -1350,7 +1350,7 @@ Public Class UC_SVr
         End If
         Try
             Dim Vno As String = DgvVr.CurrentRow.Cells(2).Value.ToString()
-            Dim RtnQty As Double = 0 'GetDataFromApi("http://" & ApiUrl & "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
+            Dim RtnQty As Double = 0 'GetDataFromApi(HttpPrefix &  "/api/Sale/SRtn_RtnQty/" & DbName & "/" & Vno & "/" & RegKey)
             Dgv_Refund.Rows.Clear()
             DgvRefundedItem.Rows.Clear()
             Dim jsonObject As New JObject()

@@ -29,6 +29,7 @@ Public Class FrmSplesh
             MsgBox("need to register!")
             End
         End If
+        'offline လုပ်တဲ့ အခါ ဒီနေရာစစ်ရန်
         ApiUrl = SrvAddress.Trim & ":7070"
         BandwidthUpdateTimer.Stop()
         FrmLogin.Show()
@@ -38,6 +39,7 @@ Public Class FrmSplesh
         LoadNetConn()
         BackgroundWorker1.ReportProgress(10)
         If isOfflineUser = False Then
+            InitApiBaseUrl("www.excellentsoftmm.com:8030")
             If IsConnectedToInternet() = False Then
                 Dim result As DialogResult = MessageBox.Show("Internet မရပါ Offline database ဖြင့်အသုံးပြုမည် (Yes), ထွက်မည် (No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Error)
                 Select Case result
@@ -52,6 +54,7 @@ Public Class FrmSplesh
         End If
         FrmDeshboard.isConnected = False
         Intr_Condi = True
+
         BackgroundWorker1.ReportProgress(35)
         If isOfflineUser = False Then
             If RegKey = "" Or DbName = "" Or SrvAddress = "" Or RegPhNo = "" Or RegPhNo2 = "" Then 'Or SrvPassword = "" 
@@ -86,7 +89,12 @@ Public Class FrmSplesh
                         Case DialogResult.OK
                             Dim q_ As String = "Update TblConfig Set Valx = '" & sf_versionNew & "' Where Title = 'sf_version';"
                             CreateTBL_Off(q_)
-                            Dim l_app As String = "ftp://" & SrvAddress.Trim & ":21" & sf_url & "£" & sf_details & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd
+                            InitFtpSetting()
+                            Dim hostUrl As String = FtpHost.TrimEnd("/"c) '& "/" & Banner_Img.TrimStart("/"c)
+                            Dim ForDlr As String = "0"
+                            If FtpEnableSsl Then ForDlr = "1"
+
+                            Dim l_app As String = hostUrl & sf_url & "£" & sf_details & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd & "£" & FtpEnableSsl
                             If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
                             End
                     End Select
@@ -96,13 +104,20 @@ Public Class FrmSplesh
                         Select Case result
                             Case DialogResult.OK
                                 CreateTBL_Off("Update TblConfig Set Valx = '" & sf_additionalfileNew & "' Where Valx ='sf_additionalfile';")
-                                Dim l_app As String = "ftp://" & SrvAddress.Trim & ":21" & sf_additionalfileNew & "£" & sf_additionalfileNew & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd
+                                InitFtpSetting()
+                                Dim hostUrl As String = FtpHost.TrimEnd("/"c) '& "/" & Banner_Img.TrimStart("/"c)
+
+                                Dim ForDlr As String = "0"
+                                If FtpEnableSsl Then ForDlr = "1"
+
+                                Dim l_app As String = hostUrl & sf_additionalfileNew & "£" & sf_additionalfileNew & "£" & sf_versionNew & "£" & sf_SrvUName & "£" & sf_SrvPwd & "£" & FtpEnableSsl
                                 If System.IO.File.Exists(Application.StartupPath & "\Ex.m.POS.Updater.exe") Then Process.Start(Application.StartupPath & "\Ex.m.POS.Updater.exe", l_app)
                                 End
                         End Select
                     End If
                 End If
-                ApiUrl = SrvAddress.Trim & ":7070"
+                CreateTBL_Off("Update TblConfig Set Valx = '" & ApiUrl & "' Where Title = 'ApiLink';")
+                'ApiUrl = SrvAddress.Trim & ":7070"
             End If
         Else
             ApiUrl = GetID_to_String_off("Select  Valx From TblConfig Where Title = 'ApiLink' LIMIT 1")
@@ -110,6 +125,7 @@ Public Class FrmSplesh
         RegStd = True
         BackgroundWorker1.ReportProgress(50)
         Dload_Sqlite()
+
         BackgroundWorker1.ReportProgress(100)
     End Sub
 
@@ -130,8 +146,9 @@ Public Class FrmSplesh
         'Select Case Top(1) ti.RegPhNo,ti.RegPhNo2,ti.HostApi,ti.ShName,ti.eMail,ti.AnncByShop,ti.ProSfType
         RegisterShopName = ""
         Try
-            Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getLoginCtrlData_Pro2026/" & RegKey 'Android မှာ ပြင်ရန်
-            Dim dt As DataTable = Api_DtTable_no_Anyc(Qry_Login)
+            '"/api/ControlRpt/getLoginCtrlData_Pro2026/mPosReg7766"
+
+            Dim dt As DataTable = Api_DtTable_no_Anyc_Control("/api/ControlRpt/getLoginCtrlData_Pro2026/" & RegKey) ' Api_DtTable_no_Anyc(Qry_Login)
             If dt.Rows.Count > 0 Then
                 With dt
                     For i As Integer = 0 To .Rows.Count - 1
@@ -141,6 +158,7 @@ Public Class FrmSplesh
                             RegisterShopName = .Rows(0).Item("d2").ToString()
                             RegMail = .Rows(0).Item("d3").ToString
                             RegProSfType = .Rows(0).Item("d5")
+                            ApiUrl = .Rows(0).Item("dMain")
                         End If
                         If i = 1 Then
                             Ho_Information = .Rows(1).Item("CName").ToString()
@@ -189,15 +207,23 @@ Public Class FrmSplesh
                 lblStatus.Text = "Data transferring cloud to local pc (" & e.ProgressPercentage & " %)"
         End Select
     End Sub
-
+    'Private Sub GetHppOrHttps()
+    '    '"www.excellentsoftmmpos.com:8030"
+    '    '"/api/ControlRpt/getLoginCtrlData_Pro2026/mPosReg7766"
+    '    'dt_s = Api_DtTable_no_Anyc(HttpPrefix &  "/api/Splesh/Get_SpleshData/" & DbName & "/" & RegKey)
+    '    InitApiBaseUrlClient(ApiUrl, "/api/SpleshData/TestApi/" & DbName)
+    'End Sub
     Public Sub Dload_Sqlite()
-        BackgroundWorker1.ReportProgress(58)
+        BackgroundWorker1.ReportProgress(55)
+        InitApiBaseUrlClient(ApiUrl, "/api/Splesh/TestApi/" & DbName)
+
+        BackgroundWorker1.ReportProgress(60)
         Get_SpleshData()
         BackgroundWorker1.ReportProgress(75)
         GetInfoBanner()
         BackgroundWorker1.ReportProgress(78)
         'isAppInRealWorkflow = False
-        'Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
+        'Dim ARW As Integer = GetDataFromApi(HttpPrefix &  "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         'If ARW = 0 Then isAppInRealWorkflow = True
         BackgroundWorker1.ReportProgress(85)
         Get_BS_SaveDate_Table()
@@ -210,7 +236,7 @@ Public Class FrmSplesh
         If DbName = "ExcellentOfflinePOS_PRO" Then ' and  Today.Day = 1
             'http://localhost:5244/
             '"http://localhost:5244/api/OffReg/MonthlyJob"
-            Dim offClose As String = GetDataFromApi("http://" & ApiUrl & "/api/OffReg/MonthlyJob")
+            Dim offClose As String = GetDataFromApi(HttpPrefix & "/api/OffReg/MonthlyJob")
             If offClose <> "ok" Then
                 MsgBox("error: Monthly insert!")
             End If
@@ -226,33 +252,71 @@ Public Class FrmSplesh
         Catch ex As Exception
             MsgBox("Openfilelocation ကို full permission ပေးဖို့လိုပါသည်။ Excellent ကို ဆက်သွယ်ပါ။")
         End Try
-        Try
-            Dim host As String = "ftp://" & SrvAddress.Trim & ":21/" & Banner_Img
-            If Not File.Exists(Path_ & "\" & Banner_Img) Then
-                'Download
-                Dim ftpwebrequest As FtpWebRequest = DirectCast(WebRequest.Create(host), FtpWebRequest)
-                ftpwebrequest.Credentials = New NetworkCredential("Administrator", sf_SrvPwd)
-                ftpwebrequest.Method = WebRequestMethods.Ftp.DownloadFile
-                ftpwebrequest.Timeout = "100000"
-                Dim ftpwebres As FtpWebResponse = CType(ftpwebrequest.GetResponse(), FtpWebResponse)
-                Dim ftpstream As Stream = ftpwebres.GetResponseStream()
-                'BackgroundWorker1.ReportProgress(50)
 
-                Dim ftpfilestream As FileStream = File.Create(Path_ & "\" & Banner_Img)
-                Dim buff(1024) As Byte
-                Dim bytesread As Integer = 0
-                While True
-                    bytesread = ftpstream.Read(buff, 0, buff.Length)
-                    If (bytesread = 0) Then Exit While
-                    ftpfilestream.Write(buff, 0, bytesread)
-                End While
-                ftpfilestream.Close()
-                'End
-            End If
-        Catch ex As Exception
-            MsgBox("Banner image download error. " & ex.Message)
-        End Try
+        InitFtpSetting()
+        Dim host As String = FtpHost.TrimEnd("/"c) & "/" & Banner_Img.TrimStart("/"c)
+        If Not File.Exists(Path_ & "\" & Banner_Img) Then
+
+            Dim ftpwebrequest As FtpWebRequest = DirectCast(WebRequest.Create(host), FtpWebRequest)
+            ftpwebrequest.Credentials = New NetworkCredential("Administrator", sf_SrvPwd)
+
+            ftpwebrequest.Method = WebRequestMethods.Ftp.DownloadFile
+            ftpwebrequest.Timeout = 100000
+            ftpwebrequest.ReadWriteTimeout = 100000
+            ftpwebrequest.EnableSsl = FtpEnableSsl
+            ftpwebrequest.UsePassive = True
+            ftpwebrequest.UseBinary = True
+            ftpwebrequest.KeepAlive = False
+            Dim ftpwebres As FtpWebResponse =
+                CType(ftpwebrequest.GetResponse(), FtpWebResponse)
+            Dim ftpstream As Stream =
+                ftpwebres.GetResponseStream()
+            Dim ftpfilestream As FileStream =
+                File.Create(Path_ & "\" & Banner_Img)
+
+            Dim buff(1024) As Byte
+            Dim bytesread As Integer = 0
+            While True
+                bytesread = ftpstream.Read(buff, 0, buff.Length)
+                If bytesread = 0 Then Exit While
+                ftpfilestream.Write(buff, 0, bytesread)
+            End While
+            ftpfilestream.Close()
+            ftpstream.Close()
+            ftpwebres.Close()
+
+        End If
     End Sub
+    'Try
+    '    InitFtpSetting()
+    '    'Dim host As String = "ftp://" & SrvAddress.Trim & ":21/" & Banner_Img
+    '    Dim host As String = FtpHost & Banner_Img
+    '    If Not File.Exists(Path_ & "\" & Banner_Img) Then
+    '        'Download
+    '        Dim ftpwebrequest As FtpWebRequest = DirectCast(WebRequest.Create(host), FtpWebRequest)
+    '        ftpwebrequest.Credentials = New NetworkCredential("Administrator", sf_SrvPwd)
+    '        ftpwebrequest.Method = WebRequestMethods.Ftp.DownloadFile
+    '        ftpwebrequest.Timeout = "100000"
+    '        ftpwebrequest.EnableSsl = FtpEnableSsl
+    '        Dim ftpwebres As FtpWebResponse = CType(ftpwebrequest.GetResponse(), FtpWebResponse)
+    '        Dim ftpstream As Stream = ftpwebres.GetResponseStream()
+    '        'BackgroundWorker1.ReportProgress(50)
+
+    '        Dim ftpfilestream As FileStream = File.Create(Path_ & "\" & Banner_Img)
+    '        Dim buff(1024) As Byte
+    '        Dim bytesread As Integer = 0
+    '        While True
+    '            bytesread = ftpstream.Read(buff, 0, buff.Length)
+    '            If (bytesread = 0) Then Exit While
+    '            ftpfilestream.Write(buff, 0, bytesread)
+    '        End While
+    '        ftpfilestream.Close()
+    '        'End
+    '    End If
+    'Catch ex As Exception
+    '    MsgBox("Banner image download error. " & ex.Message)
+    'End Try
+
 
     Private Sub FrmSplesh_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'Dim g As Double = SaleQtyToPurchaseQty("card¢lone¢¢", "12¢8¢0¢0", 2, "lone")
@@ -283,7 +347,7 @@ Public Class FrmSplesh
                     If OffSerialNo = "" Then
                         MsgBox("local serial no. is not valid!")
                     End If
-                    Dim isTblCreate As Boolean = Api_TrueFalse("http://" & ApiUrl & "/api/OffReg/isServerAndDbOk")
+                    Dim isTblCreate As Boolean = Api_TrueFalse(HttpPrefix & "/api/OffReg/isServerAndDbOk")
                     If isTblCreate Then
                         Dim std As Boolean = RegisterCheck()
                         If std = False Then

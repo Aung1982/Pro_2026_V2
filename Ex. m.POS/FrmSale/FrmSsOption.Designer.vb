@@ -22,8 +22,8 @@ Partial Class FrmSsOption
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmSsOption))
         Me.DataGridView7 = New System.Windows.Forms.DataGridView()
         Me.Button10 = New System.Windows.Forms.Button()
@@ -53,19 +53,19 @@ Partial Class FrmSsOption
         'DataGridView7
         '
         Me.DataGridView7.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle3
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView7.DefaultCellStyle = DataGridViewCellStyle1
         Me.DataGridView7.Location = New System.Drawing.Point(17, 325)
         Me.DataGridView7.Name = "DataGridView7"
         Me.DataGridView7.RowHeadersWidth = 51
-        DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.DataGridView7.RowsDefaultCellStyle = DataGridViewCellStyle4
+        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView7.RowsDefaultCellStyle = DataGridViewCellStyle2
         Me.DataGridView7.RowTemplate.DefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView7.Size = New System.Drawing.Size(23, 35)
         Me.DataGridView7.TabIndex = 3338
@@ -171,7 +171,7 @@ Partial Class FrmSsOption
         Me.btnBank.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnBank.ForeColor = System.Drawing.Color.Black
         Me.btnBank.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnBank.Location = New System.Drawing.Point(282, 16)
+        Me.btnBank.Location = New System.Drawing.Point(19, 150)
         Me.btnBank.Name = "btnBank"
         Me.btnBank.Size = New System.Drawing.Size(255, 40)
         Me.btnBank.TabIndex = 3327
@@ -236,7 +236,7 @@ Partial Class FrmSsOption
         Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button1.ForeColor = System.Drawing.Color.Black
         Me.Button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button1.Location = New System.Drawing.Point(19, 151)
+        Me.Button1.Location = New System.Drawing.Point(282, 106)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(255, 40)
         Me.Button1.TabIndex = 3339
@@ -362,7 +362,7 @@ Partial Class FrmSsOption
         Me.btnFind.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.btnFind.ForeColor = System.Drawing.Color.Black
         Me.btnFind.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btnFind.Location = New System.Drawing.Point(282, 61)
+        Me.btnFind.Location = New System.Drawing.Point(282, 16)
         Me.btnFind.Name = "btnFind"
         Me.btnFind.Size = New System.Drawing.Size(255, 40)
         Me.btnFind.TabIndex = 3346
@@ -380,7 +380,7 @@ Partial Class FrmSsOption
         Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button2.ForeColor = System.Drawing.Color.Black
         Me.Button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button2.Location = New System.Drawing.Point(282, 105)
+        Me.Button2.Location = New System.Drawing.Point(282, 61)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(255, 40)
         Me.Button2.TabIndex = 3347

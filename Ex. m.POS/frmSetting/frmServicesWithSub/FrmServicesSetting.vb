@@ -66,7 +66,7 @@ Public Class FrmServicesSetting
             DGV_SrvName.Rows.Clear()
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_ServiceNew/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/loadDGV_ServiceNew/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -113,7 +113,7 @@ Public Class FrmServicesSetting
             DGV_SubSrvName.Rows.Clear()
             Dim dt As New DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_SubService/" & DbName & "/" & RegKey & "/" & id)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/loadDGV_SubService/" & DbName & "/" & RegKey & "/" & id)
             Me.Cursor = Cursors.Arrow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1

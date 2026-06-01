@@ -29,7 +29,7 @@ Module Mod_OfflineReg
     End Function
     Public Function RegisterCheck() As Boolean ' Task(Of Boolean)
         Dim dt As DataTable
-        dt = Api_DtTable_no_Anyc("http://" & ApiUrl & "/api/OffReg/RegCheckOff")
+        dt = Api_DtTable_no_Anyc(HttpPrefix &  "/api/OffReg/RegCheckOff")
         If dt.Rows().Count > 0 Then
             Dim MK As String = GenerateKey()
             For i As Integer = 0 To dt.Rows().Count - 1

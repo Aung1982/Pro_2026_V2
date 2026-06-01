@@ -141,7 +141,7 @@ Public Class UCCashAccount
     End Sub
     Public Async Sub LoadCashAcName()
         Dim dt As New DataTable
-        dt = Await Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashAcName/" & DbName & "/" & RegKey)
+        dt = Await Api_DtTable(HttpPrefix &  "/api/Cash/LoadCashAcName/" & DbName & "/" & RegKey)
         With DGVCAName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -254,7 +254,7 @@ Public Class UCCashAccount
             MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
             Exit Sub
         End If
-        'dt = Api_DtTable("http://" & ApiUrl & "/api/Cash/LoadCashBank_ByMainAccount/" & DbName & "/" & RegKey & "/" & ac)
+        'dt = Api_DtTable(HttpPrefix &  "/api/Cash/LoadCashBank_ByMainAccount/" & DbName & "/" & RegKey & "/" & ac)
         With DGVCBName
             .DataSource = Nothing
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -345,7 +345,7 @@ Public Class UCCashAccount
         '    MsgBox("လုပ်ငန်းလည်ပါနေပြီဖြစ်သဖြင့် စာရင်းဖွင့်ထည့်မရပါ")
         '    Exit Sub
         'Else
-        '    Dim ARW As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
+        '    Dim ARW As Integer = GetDataFromApi(HttpPrefix &  "/api/Splesh/ARW_Return/" & DbName & "/" & RegKey)
         '    If ARW = 0 Then isAppInRealWorkflow = True
         '    If isAppInRealWorkflow = False Then
         Find_BankAmount()

@@ -17,7 +17,7 @@ Public Class FrmSupplierOutPaidConsign
 
     Private Async Sub cboName_TextChanged()
         Dim dt As DataTable
-        dt = Await Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
+        dt = Await Api_DtTable(HttpPrefix &  "/api/UCOthOut/cboName_SupplierIn/" & DbName & "/" & RegKey & "/" & SAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             Dim Amt As Double = dt.Rows(0).Item("Amt")
             If Amt > 0 Then

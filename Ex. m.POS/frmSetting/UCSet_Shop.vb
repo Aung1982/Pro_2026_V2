@@ -30,8 +30,8 @@ Public Class UCSet_Shop
         U = Me
     End Sub
 
-
     Public Sub LoadIni()
+        'cboGPCalculate.Index = 0 က အရင်က Last Price လို့ပေးခဲ့
         St_NumSP = St_NumSalePrice
         cury_ = Std_Currency
         St_SaleD = is_SaleInDis
@@ -214,10 +214,11 @@ Public Class UCSet_Shop
 
     Public Sub AddComboRptType()
         cboGPCalculate.Items.Clear()
-        cboGPCalculate.Items.Add("Last Price")
-        cboGPCalculate.Items.Add("Average")
-        cboGPCalculate.Items.Add("FIFO")
-        cboGPCalculate.Items.Add("LIFO")
+        'cboGPCalculate.Items.Add("Last Price")
+        cboGPCalculate.Items.Add("") ' 0
+        cboGPCalculate.Items.Add("Average") '1
+        cboGPCalculate.Items.Add("FIFO") '2
+        cboGPCalculate.Items.Add("LIFO") '3
         '    If St_GpCalculationType > 1 Then
     End Sub
 

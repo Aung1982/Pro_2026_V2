@@ -464,7 +464,7 @@ Public Class FrmBarcodePrint
             Case Keys.Enter
 
                 'Dim dt As DataTable
-                'dt = Api_DtTable("http://" & ApiUrl & "/api/Purchase/BarcodePrint_KeyDown/" & DbName & "/" & txtBarcode.Text.Replace("/", "^") & "/" & RegKey & "/" & LoginStore.Replace("/", "^"))
+                'dt = Api_DtTable(HttpPrefix &  "/api/Purchase/BarcodePrint_KeyDown/" & DbName & "/" & txtBarcode.Text.Replace("/", "^") & "/" & RegKey & "/" & LoginStore.Replace("/", "^"))
 
                 Dim jsonObject As New JObject()
                 jsonObject("RegKey") = RegKey

@@ -137,7 +137,7 @@ Public Class FrmConsignPaid
     End Sub
     Private Async Sub cboName_TextChanged()
         Dim dt As DataTable
-        dt = Await Api_DtTable("http://" & ApiUrl & "/api/UCOthOut/SupplierConsignBalance/" & DbName & "/" & RegKey & "/" & SAID)
+        dt = Await Api_DtTable(HttpPrefix &  "/api/UCOthOut/SupplierConsignBalance/" & DbName & "/" & RegKey & "/" & SAID)
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             txtBalance.Text = Tp(dt.Rows(0).Item("Amt"))
         Else

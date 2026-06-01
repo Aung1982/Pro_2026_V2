@@ -55,10 +55,10 @@ Public Class UCBonus
     End Sub
     Private Async Sub LoadPreData()
         Try
-
             Dim dt As DataTable
-            Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getBonusLink"
-            dt = Await Api_DtTable(Qry_Login)
+            'Dim Qry_Login As String = "http://150.95.88.225:8030/api/ControlRpt/getBonusLink"
+            Dim Qry_Login As String = "/api/ControlRpt/getBonusLink"
+            dt = Await Api_DtTable_Anyc_Control(Qry_Login)
             If dt.Rows().Count > 0 Then
                 ReDim gUrl(dt.Rows().Count - 1)
                 ReDim gTitle(dt.Rows().Count - 1)

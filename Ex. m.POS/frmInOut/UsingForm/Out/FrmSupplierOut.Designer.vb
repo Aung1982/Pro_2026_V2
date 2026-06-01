@@ -43,8 +43,6 @@ Partial Class FrmSupplierOut
         Me.cboCashBank = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
-        Me.txtAmountC = New System.Windows.Forms.TextBox()
-        Me.lblAmtC = New System.Windows.Forms.Label()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
@@ -52,7 +50,9 @@ Partial Class FrmSupplierOut
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label6 = New System.Windows.Forms.Label()
-        Me.lblC = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.txtDiscount = New System.Windows.Forms.TextBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
@@ -248,29 +248,6 @@ Partial Class FrmSupplierOut
         Me.Label5.TabIndex = 3554
         Me.Label5.Text = "ငွေပမာဏ"
         '
-        'txtAmountC
-        '
-        Me.txtAmountC.BackColor = System.Drawing.Color.White
-        Me.txtAmountC.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtAmountC.Enabled = False
-        Me.txtAmountC.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtAmountC.Location = New System.Drawing.Point(206, 203)
-        Me.txtAmountC.Name = "txtAmountC"
-        Me.txtAmountC.Size = New System.Drawing.Size(165, 33)
-        Me.txtAmountC.TabIndex = 6
-        Me.txtAmountC.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'lblAmtC
-        '
-        Me.lblAmtC.AutoSize = True
-        Me.lblAmtC.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblAmtC.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblAmtC.Location = New System.Drawing.Point(126, 205)
-        Me.lblAmtC.Name = "lblAmtC"
-        Me.lblAmtC.Size = New System.Drawing.Size(73, 26)
-        Me.lblAmtC.TabIndex = 3563
-        Me.lblAmtC.Text = "ငွေပမာဏ"
-        '
         'PictureBox2
         '
         Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_customer
@@ -351,16 +328,38 @@ Partial Class FrmSupplierOut
         Me.Label6.TabIndex = 3566
         Me.Label6.Text = "ks"
         '
-        'lblC
+        'Label1
         '
-        Me.lblC.AutoSize = True
-        Me.lblC.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.lblC.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblC.Location = New System.Drawing.Point(377, 205)
-        Me.lblC.Name = "lblC"
-        Me.lblC.Size = New System.Drawing.Size(25, 26)
-        Me.lblC.TabIndex = 3570
-        Me.lblC.Text = "ks"
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(373, 206)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(25, 26)
+        Me.Label1.TabIndex = 3572
+        Me.Label1.Text = "ks"
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label10.Location = New System.Drawing.Point(138, 206)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(64, 26)
+        Me.Label10.TabIndex = 3571
+        Me.Label10.Text = "လျော့ငွေ"
+        '
+        'txtDiscount
+        '
+        Me.txtDiscount.BackColor = System.Drawing.Color.White
+        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtDiscount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtDiscount.Location = New System.Drawing.Point(206, 203)
+        Me.txtDiscount.Name = "txtDiscount"
+        Me.txtDiscount.Size = New System.Drawing.Size(165, 33)
+        Me.txtDiscount.TabIndex = 6
+        Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'FrmSupplierOut
         '
@@ -368,7 +367,9 @@ Partial Class FrmSupplierOut
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 467)
-        Me.Controls.Add(Me.lblC)
+        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.Label10)
+        Me.Controls.Add(Me.txtDiscount)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Label8)
         Me.Controls.Add(Me.Panel2)
@@ -376,9 +377,7 @@ Partial Class FrmSupplierOut
         Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.cboCashBank)
         Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.lblAmtC)
         Me.Controls.Add(Me.txtCName)
-        Me.Controls.Add(Me.txtAmountC)
         Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.cboAboutTitle)
         Me.Controls.Add(Me.Label7)
@@ -416,8 +415,6 @@ Partial Class FrmSupplierOut
     Friend WithEvents cboCashBank As ComboBox
     Friend WithEvents Label3 As Label
     Friend WithEvents Label5 As Label
-    Friend WithEvents txtAmountC As TextBox
-    Friend WithEvents lblAmtC As Label
     Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
@@ -425,9 +422,11 @@ Partial Class FrmSupplierOut
     Friend WithEvents Label8 As Label
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Label6 As Label
-    Friend WithEvents lblC As Label
     Friend WithEvents DataGridViewTextBoxColumn6 As DataGridViewTextBoxColumn
     Friend WithEvents DataGridViewTextBoxColumn15 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents Label1 As Label
+    Friend WithEvents Label10 As Label
+    Friend WithEvents txtDiscount As TextBox
 End Class

@@ -355,7 +355,7 @@ Public Class FrmSaYanForFixedAst
     End Sub
     Private Async Sub CalculateB()
 
-        Dim Amt As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
+        Dim Amt As Double = 0 ' GetDataFromApi(HttpPrefix &  "/api/Cash/CalculateB/" & DbName & "/" & RegKey & "/" & OAID)
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("OAID") = OAID.ToString

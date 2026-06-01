@@ -32,7 +32,7 @@ Public Class FrmPurchaseSupplier
         Try
 
             Dim dt As DataTable
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Purchase/LoadCustomer/" & DbName & "/" & RegKey & "/" & UC_Purchase.U.CustID)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Purchase/LoadCustomer/" & DbName & "/" & RegKey & "/" & UC_Purchase.U.CustID)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 txtSCName.Text = dt.Rows(0).Item("SName").ToString
                 txtRemKs.Text = dt.Rows(0).Item("Amt").ToString

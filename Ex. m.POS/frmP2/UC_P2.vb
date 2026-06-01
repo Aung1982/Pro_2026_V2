@@ -480,7 +480,7 @@ Public Class UC_P2
             'u2Qty
             'Dim SecondUnit As Double = GetString_to_Double("Select Top(1) u2Qty From TblSaleUnit Where rKey = '" & RegKey & "' and sUName = N'" & suName & "'")
             'Unit သည် တစ်ခုဝင် တစ်ခုထွက် ဖြစ်ရမည်
-            Dim SecondUnit As Double = 0 ' GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ImeiClick/" & DbName & "/" & RegKey & "/" & suName)
+            Dim SecondUnit As Double = 0 ' GetDataFromApi(HttpPrefix &  "/api/Purchase/ImeiClick/" & DbName & "/" & RegKey & "/" & suName)
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("suName") = suName
@@ -890,7 +890,7 @@ Public Class UC_P2
             isConsign = 1
         End If
         Dim SID_ As Integer = ChangeNumber(CustID)
-        Dim VrAID As Integer = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/VrAID/" & DbName & "/" & RegKey)
+        Dim VrAID As Integer = GetDataFromApi(HttpPrefix &  "/api/Purchase/VrAID/" & DbName & "/" & RegKey)
         Dim VID As String = "p." & CaNo & "." & VrAID + 1 & Now.Year & Now.Day & Now.Minute & Now.Second
 
         'Dim ss As String = SelectedCurrency
@@ -1053,7 +1053,7 @@ Public Class UC_P2
                     CustID = d_cid
                     'ConsigID = GetString_to_ID("SELECT isConsign FROM TblPSaveDraft As S Where S.rKey = '" & RegKey & "' and VrNo = '" & val & "' and SID = '" & d_cid & "'")
                     'Dim Vrno As String = (val)
-                    'ConsigID = GetDataFromApi("http://" & ApiUrl & "/api/Purchase/ReturnCallSaveDraftInt/" & DbName & "/" & RegKey & "/" & Vrno & "/" & d_cid)
+                    'ConsigID = GetDataFromApi(HttpPrefix &  "/api/Purchase/ReturnCallSaveDraftInt/" & DbName & "/" & RegKey & "/" & Vrno & "/" & d_cid)
                     Dim jsonO As New JObject()
                     jsonO("RegKey") = RegKey
                     jsonO("vrNo") = val
@@ -1638,7 +1638,7 @@ Public Class UC_P2
         End If
         Dim StVr As Integer = 1
         Try
-            Dim get2() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Purchase/GetVrNo/" & DbName & "/" & RegKey)
+            Dim get2() As String = GetData2valFromApi(HttpPrefix &  "/api/Purchase/GetVrNo/" & DbName & "/" & RegKey)
             StVr = ChangeNumber(get2(0)) + 1
             LoginDate = get2(1)
         Catch ex As Exception

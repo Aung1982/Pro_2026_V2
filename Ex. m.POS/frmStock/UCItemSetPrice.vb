@@ -632,6 +632,7 @@ Public Class UCItemSetPrice
             AmountUpDown = ChangeNumber(txtBOAmount.Text)
             If AmountUpDown = 0 Then
                 MsgBox("ပမာဏထည့်ပါ။")
+                Exit Sub
             End If
             isOverPPrice = 1
             If ChkBOPercent.Checked Then isPercent = 1

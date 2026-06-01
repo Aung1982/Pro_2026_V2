@@ -33,7 +33,7 @@ Public Class FrmStore
         DgvEdit.Rows.Clear()
         Try
             Dim dt As DataTable
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Store/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/loadDGV_Store/" & DbName & "/" & RegKey)
 
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1

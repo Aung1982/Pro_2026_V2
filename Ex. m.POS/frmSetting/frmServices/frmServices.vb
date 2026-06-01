@@ -124,7 +124,7 @@ Public Class frmServices
     Public Async Sub loadDGV()
         Try
             Dim dt As DataTable
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/loadDGV_Service/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/loadDGV_Service/" & DbName & "/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

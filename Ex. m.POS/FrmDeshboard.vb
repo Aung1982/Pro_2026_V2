@@ -246,7 +246,7 @@ Public Class FrmDeshboard
         Currency_Rate = 0
         Currency_AID = 0
         'If Std_Currency <> "" Then
-        '    Dim c() As String = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
+        '    Dim c() As String = GetData2valFromApi(HttpPrefix &  "/api/Shop/FrmDeshboardCurrency/" & DbName & "/" & RegKey)
         '    Currency_Rate = c(0) ' GetString_to_ID_off("Select  Amt From TblCurrency Order by AID DESC LIMIT 1")
         '    Currency_AID = c(1) 'GetString_to_ID_off("Select AID From TblCurrency Order by AID DESC LIMIT 1")
         'End If

@@ -53,7 +53,7 @@ Public Class frmPurchaseUnit
         Try
 
             Dim dt As DataTable
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Stock/loadDGVPurchaseUnit/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Stock/loadDGVPurchaseUnit/" & DbName & "/" & RegKey)
             With DgvEdit
                 .DataSource = Nothing
                 If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then

@@ -41,7 +41,7 @@ Public Class FrmDeli
     '    Try
     '        With FrmAddDeli
     '            Dim dt As DataTable
-    '            dt = Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
+    '            dt = Api_DtTable(HttpPrefix &  "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
     '            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
     '                .txtName.Text = dt.Rows(0).Item("DName").ToString
     '                .txtPhNo.Text = dt.Rows(0).Item("PhNo").ToString
@@ -131,7 +131,7 @@ Public Class FrmDeli
             DgvDeli.Rows.Clear()
             Me.Cursor = Cursors.WaitCursor
             Dim dt As DataTable
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeli/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/LoadDeli/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 For j As Integer = 0 To dt.Rows().Count - 1
@@ -158,7 +158,7 @@ Public Class FrmDeli
         Try
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/LoadDeliMen/" & DbName & "/" & RegKey & "/" & DAID)
+            dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/LoadDeliMen/" & DbName & "/" & RegKey & "/" & DAID)
             Me.Cursor = Cursors.Arrow
             DgvMen.Rows.Clear()
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
@@ -259,7 +259,7 @@ Public Class FrmDeli
                 With FrmAddDeli
                     Dim dt As DataTable
                     Me.Cursor = Cursors.WaitCursor
-                    dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
+                    dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/Edit_Profile_Deli/" & DbName & "/" & DgvDeli.CurrentRow.Cells(6).Value & "/" & RegKey)
                     Me.Cursor = Cursors.Arrow
                     If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                         .txtName.Text = dt.Rows(0).Item("DName").ToString
@@ -300,7 +300,7 @@ Public Class FrmDeli
                 With FrmAddDeliMen
                     Dim dt As DataTable
                     Me.Cursor = Cursors.WaitCursor
-                    dt = Await Api_DtTable("http://" & ApiUrl & "/api/Setting/Edit_DMen/" & DbName & "/" & DgvMen.CurrentRow.Cells(5).Value & "/" & RegKey)
+                    dt = Await Api_DtTable(HttpPrefix &  "/api/Setting/Edit_DMen/" & DbName & "/" & DgvMen.CurrentRow.Cells(5).Value & "/" & RegKey)
                     Me.Cursor = Cursors.Arrow
                     If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                         .txtName.Text = dt.Rows(0).Item("MName").ToString

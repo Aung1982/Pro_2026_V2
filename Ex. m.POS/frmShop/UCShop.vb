@@ -112,7 +112,7 @@ Public Class UCShop
     End Sub
     Private Async Function Prv_ClosingAmt() As Task(Of DataTable)
         If Intr_Condi = True Then
-            Dim dt As DataTable = Await Api_DtTable("http://" & ApiUrl & "/api/Shop/sp_getLoginAllCashAccountAmount/" & DbName & "/" & RegKey)
+            Dim dt As DataTable = Await Api_DtTable(HttpPrefix &  "/api/Shop/sp_getLoginAllCashAccountAmount/" & DbName & "/" & RegKey)
             If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
                 FillCopy_SqLite_Dt("Delete From TblCashAccount", "TblCashAccount", dt)
                 Return dt
@@ -290,7 +290,7 @@ Public Class UCShop
     '    Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
     '    Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
     '    Dim dt As DataTable
-    '    dt = Api_DtTable("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening/" & DbName & "/" & RegKey & "/" & cboStore.Text)
+    '    dt = Api_DtTable(HttpPrefix &  "/api/Shop/OnlineCLoginNotOpening/" & DbName & "/" & RegKey & "/" & cboStore.Text)
 
     '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
     '        Dim Adjday_ As Integer = dt.Rows(0).Item("AdjDay")
@@ -300,7 +300,7 @@ Public Class UCShop
     '        SrvDate = dt.Rows(0).Item("FormattedDateTime").ToString
     '    Else
     '        Dim Get_() As String
-    '        Get_ = GetData2valFromApi("http://" & ApiUrl & "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
+    '        Get_ = GetData2valFromApi(HttpPrefix &  "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
 
     '        Dim Adjday_ As Integer = CInt(Get_(1))
     '        Dim curDay As Integer = Today.Day
@@ -308,7 +308,7 @@ Public Class UCShop
     '        SrvDate = Get_(0)
     '        If SrvDate <> "" Then
     '            SrvDate = ConvertandSplit(SrvDate)
-    '            Dim std As Boolean = PostMethodToAPISimple("http://" & ApiUrl & "/api/Shop/Update_OnlineCLogin/" & DbName & "/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
+    '            Dim std As Boolean = PostMethodToAPISimple(HttpPrefix &  "/api/Shop/Update_OnlineCLogin/" & DbName & "/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
 
     '            If std = False Then
     '                MsgBox("Error Login")

@@ -530,8 +530,12 @@ Public Class UCReportAccount
         If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
             For i As Integer = 0 To dt.Rows().Count - 1
                 With dt.Rows(i)
+                    'FIFO
+                    'LIFO
+                    'Average
+
                     Select Case cboGpType.SelectedIndex
-                        Case 3 '0
+                        Case 3
                             Dim amt As Double = ChangeNumber(.Item("Lp").ToString)
                             AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
                             If .Item("Type") = "TotalSale" Then TotalSale += amt
@@ -555,7 +559,7 @@ Public Class UCReportAccount
                             If .Item("Type") = "GP" Then GP += amt
                             If .Item("Type") = "Expenses_T" Then Expenses_T += amt
                             If .Item("Type") = "NetProfit" Then NetProfit += amt
-                        Case 2 '3
+                        Case 1
                             Dim amt As Double = ChangeNumber(.Item("lifo").ToString)
                             AssignToPL(.Item("Description"), Tp(amt), .Item("Type"), .Item("ft"))
                             If .Item("Type") = "TotalSale" Then TotalSale += amt
@@ -717,10 +721,10 @@ Public Class UCReportAccount
 
     Private Async Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         Try
-            'If cboStore.Text = "All" Then
-            '    MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ။")
-            '    Exit Sub
-            'End If
+            If cboStore.Text = "All" Then
+                MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ။")
+                Exit Sub
+            End If
             Dim jsonObject As New JObject()
             jsonObject("rKey") = RegKey
             jsonObject("Store") = cboStore.Text

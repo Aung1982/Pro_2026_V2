@@ -45,7 +45,7 @@ Public Class FrmCloseShopProgress
                 End If
 
                 If DbName = "ExcellentOfflinePOS_PRO" Then
-                    Dim offClose As String = GetDataFromApi("http://" & ApiUrl & "/api/OffReg/DailyJob")
+                    Dim offClose As String = GetDataFromApi(HttpPrefix &  "/api/OffReg/DailyJob")
                     If offClose <> "ok" Then
                         MsgBox("error: Daily insert!")
                     End If
