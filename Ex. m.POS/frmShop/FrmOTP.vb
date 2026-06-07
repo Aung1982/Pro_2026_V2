@@ -124,8 +124,7 @@ Public Class FrmOTP
             Dim mail As String = "none"
             If mal <> "" Then mail = mal
             Dim dt As DataTable
-            Dim Qry_Login As String = "/api/ControlRpt/ConfirmOtpReport_Pro2026/" &
-                otp & "/" & mail & "/" & regPNo_
+            Dim Qry_Login As String = "/api/ControlRpt/ConfirmOtpReport_Pro2026/" & otp & "/" & mail & "/" & regPNo_
             dt = Api_DtTable_no_Anyc_Control(Qry_Login)
             If dt.Rows().Count > 0 Then
                 Dim Amt As Integer = dt.Rows(0).Item("AID")
@@ -155,6 +154,7 @@ Public Class FrmOTP
                                 End
                             Else
                                 ApiUrl = dt.Rows(0).Item("ApiSrvAddress").ToString() 'SrvAddress.Trim & ":7070"
+                                InitApiBaseUrlClient(ApiUrl, "/api/Splesh/TestApi/" & DbName)
                                 FrmSplesh.NewUsr()
                                 If dt.Rows(0).Item("Registed") = 1 Then
                                     MsgBox("New pc registed!")

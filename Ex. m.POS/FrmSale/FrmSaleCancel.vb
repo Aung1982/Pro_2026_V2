@@ -35,49 +35,7 @@ Public Class FrmSaleCancel
         End Try
         Me.Cursor = Cursors.Arrow
     End Sub
-    'Private Sub FindVrNo()
-    '    Me.Cursor = Cursors.WaitCursor
-    '    Try
-    '        Dim jsonObject As New JObject()
-    '        jsonObject("RegKey") = RegKey
-    '        jsonObject("Store") = LoginStore
-    '        Dim jsonToSend As String = jsonObject.ToString()
-    '        Dim dt As DataTable
-    '        Dim api As ApiResult = PostJsonToApi_DT("Sale/FindAllVrNo_ForSaleCancel", jsonToSend)
-    '        If api.Success Then
-    '            dt = api.Table
-    '        Else
-    '            MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-    '            Exit Sub
-    '        End If
-    '        ' //IDate,VNo,CustomerName,VouTotal
-    '        With DgvVr
-    '            .DataSource = Nothing
-    '            If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-    '                .AutoGenerateColumns = False
-    '                .ColumnCount = 3
-    '                .Columns(0).DataPropertyName = "VNo"
-    '                .Columns(1).DataPropertyName = "CustomerName"
-    '                .Columns(2).DataPropertyName = "VouTotal"
-    '                '.Columns(3).DataPropertyName = "AID"
-    '                'Dim R As DataRow = dt.NewRow
-    '                'Dim r1 As Double = dt.Compute("SUM(InTotal)", "")
-    '                'Dim r2 As Double = dt.Compute("SUM(InAmt_b)", "")
-    '                'R("Name_") = "Total"
-    '                'R("InTotal") = r1
-    '                'R("InAmt_b") = r2
-    '                'dt.Rows.Add(R)
-    '                .DataSource = dt
-    '                'If .RowCount > 0 Then .Rows(.RowCount - 1).DefaultCellStyle.Font = Ft11b
-    '                '.DefaultCellStyle.WrapMode = DataGridViewTriState.True
-    '                '.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '            End If
-    '        End With
-    '    Catch ex As Exception
 
-    '    End Try
-    '    Me.Cursor = Cursors.Arrow
-    'End Sub
 
     Private Sub FrmSaleCancel_Load(sender As Object, e As EventArgs) Handles Me.Load
         DgV_(DgvVr)

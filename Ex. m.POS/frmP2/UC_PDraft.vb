@@ -62,6 +62,7 @@ Public Class UC_PDraft
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
         End Try
+        Dgv_Draft.Cursor = Cursors.Arrow
     End Sub
 
     Private Sub DgvMoneyColumn()
@@ -316,8 +317,8 @@ Public Class UC_PDraft
 
                     Dim DRate As Double = ((dt.Rows(j).Item("BPrice") * ChangeNumber(dt.Rows(j).Item("BDis").ToString)) / 100) 'Item("Discount")
                     Dgv_All.Rows(j).Cells(6).Value = DRate * dt.Rows(j).Item("Qty")
-                    Dgv_All.Rows(j).Cells(7).Value = CStr((dt.Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice")) - (DRate * dt.Rows(j).Item("Qty"))) & " " & dt.Rows(j).Item("Cry").ToString
-
+                    Dgv_All.Rows(j).Cells(7).Value = CStr(dt.Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice")) & " " & dt.Rows(j).Item("Cry").ToString
+                    'CStr((dt.Rows(j).Item("Qty") * dt.Rows(j).Item("BPrice")) - (DRate * dt.Rows(j).Item("Qty"))) & " " & dt.Rows(j).Item("Cry").ToString
                     Dgv_All.Rows(j).Cells(8).Value = dt.Rows(j).Item("SName").ToString
 
                     Dgv_All.Rows(j).Cells(9).Value = dt.Rows(j).Item("im_").ToString
@@ -338,6 +339,7 @@ Public Class UC_PDraft
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow
         End Try
+        Dgv_All.Cursor = Cursors.Arrow
     End Sub
     Private Sub cboSearchType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSearchType.DropDownClosed
         Select Case cboSearchType.Text

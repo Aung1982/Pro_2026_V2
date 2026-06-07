@@ -119,17 +119,18 @@ Partial Class UCDebitCredit
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pnlVr = New System.Windows.Forms.Panel()
-        Me.btnCrdLoss = New System.Windows.Forms.PictureBox()
         Me.lblCrdLoss = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.lblAmount = New System.Windows.Forms.Label()
         Me.pnlOutBar = New System.Windows.Forms.Panel()
+        Me.Button6 = New System.Windows.Forms.Button()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
         Me.btnAll = New System.Windows.Forms.PictureBox()
         Me.Button15 = New System.Windows.Forms.PictureBox()
         Me.Button2 = New System.Windows.Forms.PictureBox()
+        Me.btnCrdLoss = New System.Windows.Forms.PictureBox()
         Me.pnlDate.SuspendLayout()
         Me.pnlAllSC.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -139,11 +140,11 @@ Partial Class UCDebitCredit
         CType(Me.DGVPoint, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DgvByOne, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlVr.SuspendLayout()
-        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlOutBar.SuspendLayout()
         CType(Me.btnAll, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Button15, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Button2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'txtFind
@@ -891,18 +892,6 @@ Partial Class UCDebitCredit
         Me.pnlVr.Size = New System.Drawing.Size(402, 567)
         Me.pnlVr.TabIndex = 3566
         '
-        'btnCrdLoss
-        '
-        Me.btnCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnCrdLoss.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.CreditLoss
-        Me.btnCrdLoss.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnCrdLoss.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnCrdLoss.Location = New System.Drawing.Point(268, 521)
-        Me.btnCrdLoss.Name = "btnCrdLoss"
-        Me.btnCrdLoss.Size = New System.Drawing.Size(30, 30)
-        Me.btnCrdLoss.TabIndex = 3587
-        Me.btnCrdLoss.TabStop = False
-        '
         'lblCrdLoss
         '
         Me.lblCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -950,6 +939,21 @@ Partial Class UCDebitCredit
         Me.pnlOutBar.Name = "pnlOutBar"
         Me.pnlOutBar.Size = New System.Drawing.Size(1114, 40)
         Me.pnlOutBar.TabIndex = 3592
+        '
+        'Button6
+        '
+        Me.Button6.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button6.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button6.ForeColor = System.Drawing.Color.White
+        Me.Button6.Location = New System.Drawing.Point(675, 3)
+        Me.Button6.Name = "Button6"
+        Me.Button6.Size = New System.Drawing.Size(192, 34)
+        Me.Button6.TabIndex = 3596
+        Me.Button6.Text = "CASH / BANK Amount"
+        Me.Button6.UseVisualStyleBackColor = True
         '
         'Button5
         '
@@ -1032,11 +1036,24 @@ Partial Class UCDebitCredit
         Me.Button2.TabIndex = 3586
         Me.Button2.TabStop = False
         '
+        'btnCrdLoss
+        '
+        Me.btnCrdLoss.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnCrdLoss.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.CreditLoss
+        Me.btnCrdLoss.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnCrdLoss.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCrdLoss.Location = New System.Drawing.Point(268, 521)
+        Me.btnCrdLoss.Name = "btnCrdLoss"
+        Me.btnCrdLoss.Size = New System.Drawing.Size(30, 30)
+        Me.btnCrdLoss.TabIndex = 3587
+        Me.btnCrdLoss.TabStop = False
+        '
         'UCDebitCredit
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
+        Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button5)
         Me.Controls.Add(Me.Button4)
         Me.Controls.Add(Me.Button3)
@@ -1069,12 +1086,12 @@ Partial Class UCDebitCredit
         CType(Me.DgvByOne, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlVr.ResumeLayout(False)
         Me.pnlVr.PerformLayout()
-        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlOutBar.ResumeLayout(False)
         Me.pnlOutBar.PerformLayout()
         CType(Me.btnAll, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Button15, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Button2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.btnCrdLoss, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1157,4 +1174,5 @@ Partial Class UCDebitCredit
     Friend WithEvents Button3 As Button
     Friend WithEvents Button4 As Button
     Friend WithEvents Button5 As Button
+    Friend WithEvents Button6 As Button
 End Class

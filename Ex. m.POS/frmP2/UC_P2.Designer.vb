@@ -77,6 +77,10 @@ Partial Class UC_P2
         Me.lblCurSign = New System.Windows.Forms.Label()
         Me.chkFoc = New System.Windows.Forms.CheckBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.ChkBOPercent = New System.Windows.Forms.CheckBox()
+        Me.txtPurchasePrice = New System.Windows.Forms.TextBox()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.txtPPercent = New System.Windows.Forms.TextBox()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.pnlStockHints = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
@@ -549,6 +553,10 @@ Partial Class UC_P2
         '
         Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Panel1.Controls.Add(Me.ChkBOPercent)
+        Me.Panel1.Controls.Add(Me.txtPurchasePrice)
+        Me.Panel1.Controls.Add(Me.Label11)
+        Me.Panel1.Controls.Add(Me.txtPPercent)
         Me.Panel1.Controls.Add(Me.PictureBox1)
         Me.Panel1.Controls.Add(Me.pnlStockHints)
         Me.Panel1.Controls.Add(Me.chkSaleCury)
@@ -576,6 +584,55 @@ Partial Class UC_P2
         Me.Panel1.Size = New System.Drawing.Size(432, 592)
         Me.Panel1.TabIndex = 3493
         '
+        'ChkBOPercent
+        '
+        Me.ChkBOPercent.AutoSize = True
+        Me.ChkBOPercent.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ChkBOPercent.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.ChkBOPercent.Location = New System.Drawing.Point(375, 376)
+        Me.ChkBOPercent.Name = "ChkBOPercent"
+        Me.ChkBOPercent.Size = New System.Drawing.Size(43, 30)
+        Me.ChkBOPercent.TabIndex = 3567
+        Me.ChkBOPercent.Text = "%"
+        Me.ChkBOPercent.UseVisualStyleBackColor = True
+        '
+        'txtPurchasePrice
+        '
+        Me.txtPurchasePrice.BackColor = System.Drawing.Color.White
+        Me.txtPurchasePrice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtPurchasePrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPurchasePrice.Location = New System.Drawing.Point(413, 372)
+        Me.txtPurchasePrice.Name = "txtPurchasePrice"
+        Me.txtPurchasePrice.Size = New System.Drawing.Size(18, 33)
+        Me.txtPurchasePrice.TabIndex = 3566
+        Me.txtPurchasePrice.Visible = False
+        '
+        'Label11
+        '
+        Me.Label11.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label11.AutoSize = True
+        Me.Label11.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label11.Location = New System.Drawing.Point(14, 379)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(257, 26)
+        Me.Label11.TabIndex = 3566
+        Me.Label11.Text = "ဝယ်ဈေးအပေါ် ရာခိုင်နှုန်းဖြင့် သတ်မှတ်ရန်"
+        '
+        'txtPPercent
+        '
+        Me.txtPPercent.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.txtPPercent.BackColor = System.Drawing.Color.White
+        Me.txtPPercent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtPPercent.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPPercent.Location = New System.Drawing.Point(277, 376)
+        Me.txtPPercent.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
+        Me.txtPPercent.Name = "txtPPercent"
+        Me.txtPPercent.Size = New System.Drawing.Size(92, 33)
+        Me.txtPPercent.TabIndex = 19
+        Me.txtPPercent.Text = " "
+        Me.txtPPercent.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
         'PictureBox1
         '
         Me.PictureBox1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -593,7 +650,7 @@ Partial Class UC_P2
         Me.pnlStockHints.Controls.Add(Me.DataGridView1)
         Me.pnlStockHints.Location = New System.Drawing.Point(83, 76)
         Me.pnlStockHints.Name = "pnlStockHints"
-        Me.pnlStockHints.Size = New System.Drawing.Size(286, 105)
+        Me.pnlStockHints.Size = New System.Drawing.Size(286, 116)
         Me.pnlStockHints.TabIndex = 3555
         '
         'DataGridView1
@@ -634,7 +691,7 @@ Partial Class UC_P2
         Me.DataGridView1.RowHeadersVisible = False
         Me.DataGridView1.RowHeadersWidth = 51
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(286, 105)
+        Me.DataGridView1.Size = New System.Drawing.Size(286, 116)
         Me.DataGridView1.TabIndex = 4
         '
         'DataGridViewTextBoxColumn13
@@ -659,7 +716,7 @@ Partial Class UC_P2
         Me.chkSaleCury.AutoSize = True
         Me.chkSaleCury.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkSaleCury.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkSaleCury.Location = New System.Drawing.Point(14, 368)
+        Me.chkSaleCury.Location = New System.Drawing.Point(14, 342)
         Me.chkSaleCury.Name = "chkSaleCury"
         Me.chkSaleCury.Size = New System.Drawing.Size(89, 30)
         Me.chkSaleCury.TabIndex = 15
@@ -774,7 +831,7 @@ Partial Class UC_P2
         Me.DgvPrice.RowHeadersWidth = 51
         Me.DgvPrice.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DgvPrice.Size = New System.Drawing.Size(402, 175)
-        Me.DgvPrice.TabIndex = 19
+        Me.DgvPrice.TabIndex = 20
         '
         'DataGridViewTextBoxColumn5
         '
@@ -815,7 +872,7 @@ Partial Class UC_P2
         Me.chkNoTax.AutoSize = True
         Me.chkNoTax.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkNoTax.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkNoTax.Location = New System.Drawing.Point(314, 368)
+        Me.chkNoTax.Location = New System.Drawing.Point(314, 342)
         Me.chkNoTax.Name = "chkNoTax"
         Me.chkNoTax.Size = New System.Drawing.Size(104, 30)
         Me.chkNoTax.TabIndex = 18
@@ -840,7 +897,7 @@ Partial Class UC_P2
         Me.chkNoQty.AutoSize = True
         Me.chkNoQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkNoQty.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkNoQty.Location = New System.Drawing.Point(195, 368)
+        Me.chkNoQty.Location = New System.Drawing.Point(195, 342)
         Me.chkNoQty.Name = "chkNoQty"
         Me.chkNoQty.Size = New System.Drawing.Size(115, 30)
         Me.chkNoQty.TabIndex = 17
@@ -853,7 +910,7 @@ Partial Class UC_P2
         Me.chkConsig.AutoSize = True
         Me.chkConsig.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.chkConsig.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.chkConsig.Location = New System.Drawing.Point(108, 368)
+        Me.chkConsig.Location = New System.Drawing.Point(108, 342)
         Me.chkConsig.Name = "chkConsig"
         Me.chkConsig.Size = New System.Drawing.Size(82, 30)
         Me.chkConsig.TabIndex = 16
@@ -882,7 +939,7 @@ Partial Class UC_P2
         Me.Panel2.Controls.Add(Me.cboPUnit)
         Me.Panel2.Controls.Add(Me.Label8)
         Me.Panel2.Controls.Add(Me.Label7)
-        Me.Panel2.Location = New System.Drawing.Point(26, 187)
+        Me.Panel2.Location = New System.Drawing.Point(26, 176)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(380, 159)
         Me.Panel2.TabIndex = 7
@@ -1603,4 +1660,8 @@ Partial Class UC_P2
     Friend WithEvents btnIn As PictureBox
     Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents txtPPercent As TextBox
+    Friend WithEvents Label11 As Label
+    Friend WithEvents txtPurchasePrice As TextBox
+    Friend WithEvents ChkBOPercent As CheckBox
 End Class

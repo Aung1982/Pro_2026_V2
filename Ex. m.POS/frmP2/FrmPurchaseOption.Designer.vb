@@ -37,6 +37,7 @@ Partial Class FrmPurchaseOption
         Me.Button6 = New System.Windows.Forms.Button()
         Me.Button7 = New System.Windows.Forms.Button()
         Me.Button8 = New System.Windows.Forms.Button()
+        Me.Button9 = New System.Windows.Forms.Button()
         CType(Me.DataGridView7, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -76,7 +77,7 @@ Partial Class FrmPurchaseOption
         '
         Me.DataGridView2.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView2.Location = New System.Drawing.Point(67, 143)
+        Me.DataGridView2.Location = New System.Drawing.Point(67, 148)
         Me.DataGridView2.Name = "DataGridView2"
         Me.DataGridView2.RowHeadersWidth = 51
         Me.DataGridView2.Size = New System.Drawing.Size(10, 24)
@@ -223,7 +224,7 @@ Partial Class FrmPurchaseOption
         Me.Button7.Name = "Button7"
         Me.Button7.Size = New System.Drawing.Size(255, 40)
         Me.Button7.TabIndex = 3357
-        Me.Button7.Text = "   Import from excel"
+        Me.Button7.Text = "   Purchase from excel"
         Me.Button7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Button7.UseVisualStyleBackColor = False
         '
@@ -237,19 +238,39 @@ Partial Class FrmPurchaseOption
         Me.Button8.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Button8.ForeColor = System.Drawing.Color.Black
         Me.Button8.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button8.Location = New System.Drawing.Point(153, 288)
+        Me.Button8.Location = New System.Drawing.Point(153, 289)
         Me.Button8.Name = "Button8"
         Me.Button8.Size = New System.Drawing.Size(255, 40)
         Me.Button8.TabIndex = 3359
         Me.Button8.Text = "စာရင်းဖွင့်စာရင်းသွင်းရန်"
         Me.Button8.UseVisualStyleBackColor = False
         '
+        'Button9
+        '
+        Me.Button9.BackColor = System.Drawing.Color.FromArgb(CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer), CType(CType(204, Byte), Integer))
+        Me.Button9.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button9.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.Button9.FlatAppearance.BorderSize = 0
+        Me.Button9.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.Button9.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Button9.ForeColor = System.Drawing.Color.Black
+        Me.Button9.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Button9.Location = New System.Drawing.Point(18, 289)
+        Me.Button9.Name = "Button9"
+        Me.Button9.Size = New System.Drawing.Size(71, 40)
+        Me.Button9.TabIndex = 3360
+        Me.Button9.Text = "   Register from excel"
+        Me.Button9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Button9.UseVisualStyleBackColor = False
+        Me.Button9.Visible = False
+        '
         'FrmPurchaseOption
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(559, 335)
+        Me.ClientSize = New System.Drawing.Size(559, 344)
+        Me.Controls.Add(Me.Button9)
         Me.Controls.Add(Me.Button8)
         Me.Controls.Add(Me.Button6)
         Me.Controls.Add(Me.Button7)
@@ -289,4 +310,5 @@ Partial Class FrmPurchaseOption
     Friend WithEvents Button6 As Button
     Friend WithEvents Button7 As Button
     Friend WithEvents Button8 As Button
+    Friend WithEvents Button9 As Button
 End Class

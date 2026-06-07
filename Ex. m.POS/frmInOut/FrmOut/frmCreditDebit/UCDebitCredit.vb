@@ -1257,4 +1257,8 @@ Public Class UCDebitCredit
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         FrmCashBookRecord.ShowDialog()
     End Sub
+
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
+        FrmCashBankAmountByDuration.ShowDialog()
+    End Sub
 End Class

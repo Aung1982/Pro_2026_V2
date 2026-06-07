@@ -39,7 +39,7 @@ Public Class FrmRegisterBCode
         LoadBrdnName()
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs)
         Dim OpenFileDialog1 As New OpenFileDialog
         If OpenFileDialog1.ShowDialog = Windows.Forms.DialogResult.OK Then
             Dim FileName As String = OpenFileDialog1.FileName.ToUpper
@@ -94,25 +94,7 @@ Public Class FrmRegisterBCode
                 ScbColumn.Items.Add(SUDtSet.Rows(g).Item(0).ToString)
             Next
             DGVSell.Columns.Add(ScbColumn)
-            'Sub Catg
-            'Dim subCatgColumn As New DataGridViewComboBoxColumn
-            'subCatgColumn.Name = "အမျိုးအစားခွဲ"
-            'subCatgColumn.Width = 120
-            'For g As Integer = 0 To SubCDtSet.Rows.Count - 1
-            '    subCatgColumn.Items.Add(SubCDtSet.Rows(g).Item(0).ToString)
-            'Next
-            'DGVSell.Columns.Add(subCatgColumn)
-            ''End
 
-            ''BrdnName
-            'Dim BrndColumn As New DataGridViewComboBoxColumn
-            'BrndColumn.Name = "Brand Name"
-            'BrndColumn.Width = 120
-            'For g As Integer = 0 To BrdNDtSet.Rows.Count - 1
-            '    BrndColumn.Items.Add(BrdNDtSet.Rows(g).Item(0).ToString)
-            'Next
-            'DGVSell.Columns.Add(BrndColumn)
-            'End
             DGVSell.EditMode = DataGridViewEditMode.EditOnEnter
         Catch ex As Exception
             MsgBox(ex.Message)
@@ -163,7 +145,7 @@ Public Class FrmRegisterBCode
         ds.Tables("A").Rows.InsertAt(R, 0)
         SubCDtSet = ds.Tables("A")
     End Sub
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         For i As Integer = 0 To DGVSell.RowCount - 1
             Dim U1 As String = ""
             Dim U2 As String = ""
@@ -182,8 +164,20 @@ Public Class FrmRegisterBCode
     Private Sub Save()
         Try
             Me.Cursor = Cursors.WaitCursor
-            Dim Cur As Integer = 0
-            If ChkPurByCury.Checked = True Then Cur = 1
+            'Dim Cur As Integer = 0
+            'If ChkPurByCury.Checked = True Then Cur = 1
+
+            Dim cStd As Integer = 0
+            If chkSaleCury.Checked Then cStd = 1
+
+            Dim isConsig As Integer = 0
+            If chkConsig.Checked And is_Consigment Then isConsig = 1
+
+            Dim isNoQty As Integer = 0
+            If chkNoQty.Checked Then isNoQty = 1
+            Dim isNoTax As Integer = 0
+            If chkNoTax.Checked Then isNoTax = 1
+
             Dim M_ As String = ""
             Dim SqLite_Sq As String = ""
             Dim orderListnew As New List(Of Dictionary(Of String, String))()
@@ -214,13 +208,25 @@ Public Class FrmRegisterBCode
                 map("sUName") = sUName
                 map("SubCatg") = SubCatg
                 map("BrdnName") = BrdnName
+
+                'map("cbo1Unit") = cbo1Unit.Text
+                'map("cbo2Unit") = cbo2Unit.Text
+                'map("cbo3Unit") = cbo3Unit.Text
+                'map("cbo4Unit") = "" '"cbo4Unit.Text
+                'map("u1q") = u1q.ToString
+                'map("u2q") = u2q.ToString
+                'map("u3q") = u3q.ToString
+                'map("u4q") = "0" ' u4q.ToString
+                map("cboPUnit") = UName
+                map("cboSUnit") = sUName
+
                 orderListnew.Add(map)
 
                 Dim StQry_Syn As String = "INSERT INTO TblStock (Barcode,StockName,Catg,Qty,Reorder,Store,UName,CrStd,sUName,D1,D2,D3," &
                 "SPrice1,SPrice2,SPrice3,Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3,Su4Price1,Su4Price2,Su4Price3," &
                "FSPrice1,FSPrice2,FSPrice3,FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3,FSu4Price1," &
                "FSu4Price2,FSu4Price3,SubCatg,BrdnName,SrtSName,isConsign) values ('" & bCode & "','" & SName &
-                "','" & SCatg & "','0','0','" & LoginStore & "','" & UName & "','" & Cur & "','" &
+                "','" & SCatg & "','0','0','" & LoginStore & "','" & UName & "','" & cStd & "','" &
                  sUName & "','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0'," &
                "'0','0','0','0','0','0','" & SubCatg & "','" & BrdnName & "','" & MMWords(SName) & "','0')«"
 
@@ -235,7 +241,12 @@ Public Class FrmRegisterBCode
             Next
 
             Dim jsonObjectnew As New JObject()
-            jsonObjectnew("Cur") = Cur
+            'jsonObjectnew("Cur") = Cur
+            jsonObjectnew("isNoQty") = isNoQty
+            jsonObjectnew("isNoTax") = isNoTax
+            jsonObjectnew("cStd") = cStd
+            jsonObjectnew("isConsig") = isConsig
+
             jsonObjectnew("LoginStore") = LoginStore
             jsonObjectnew("RegKey") = RegKey
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
@@ -286,5 +297,17 @@ Public Class FrmRegisterBCode
         End Try
     End Sub
 
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        Dim OpenFileDialog1 As New OpenFileDialog
+        If OpenFileDialog1.ShowDialog = Windows.Forms.DialogResult.OK Then
+            Dim FileName As String = OpenFileDialog1.FileName.ToUpper
+            Dim workbook As Workbook = New Workbook
+            workbook.LoadFromFile(FileName)
+            Dim sheet As Worksheet = workbook.Worksheets(0)
+            Dim dt As DataTable = sheet.ExportDataTable
+            DataGridView2.DataSource = sheet.ExportDataTable
 
+            AddDGV()
+        End If
+    End Sub
 End Class

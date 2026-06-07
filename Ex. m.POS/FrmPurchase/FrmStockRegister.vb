@@ -439,6 +439,7 @@ Public Class FrmStockRegister
                 cboBrdName.Text = ""
                 cboCatg.Text = ""
                 cboSubCatg.Text = ""
+
                 chkConsig.Enabled = True
                 chkConsig.Checked = False
 

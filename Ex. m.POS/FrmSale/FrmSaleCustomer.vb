@@ -287,6 +287,7 @@ Public Class FrmSaleCustomer
     Private Sub FrmSaleCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.ControlBox = False
         isDueDate = False
+        chkPrvAmt.Checked = False
         If is_TaxInclude And get_TaxPer > 0 Then
             lblTax.Text = "Tax (" & Tp(get_TaxPer) & ") %"
             lblTax.Visible = True

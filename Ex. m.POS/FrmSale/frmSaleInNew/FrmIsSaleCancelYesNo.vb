@@ -2,7 +2,7 @@
     Public vNo As String
     Public isYes As Boolean
     Private Sub FrmIsSaleCancelYesNo_Load(sender As Object, e As EventArgs) Handles Me.Load
-        lblInfo.Text = vNo & "  အား ဖျက်၍ အရောင်းစာရင်းပြန်သွင်မည်။"
+        lblInfo.Text = vNo & "  အား ဖျက်၍ အရောင်းစာရင်းပြန်သွင်းမည်။"
         isYes = False
         Me.ControlBox = False
     End Sub

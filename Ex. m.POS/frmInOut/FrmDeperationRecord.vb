@@ -126,6 +126,11 @@ Public Class FrmDeperationRecord
                 Exit Sub
             End If
             isFixed = False
+            If cboSearchType.Text = "ပုံသေပိုင်ပစ္စည်း" Then
+                DGV_AllList.Columns(9).Visible = True
+            Else
+                DGV_AllList.Columns(9).Visible = False
+            End If
             'With DGV_AllList
             '    .DataSource = Nothing
             DGV_AllList.Rows.Clear()
@@ -139,17 +144,18 @@ Public Class FrmDeperationRecord
                         DGV_AllList.Rows(j).Cells(2).Value = .Item("FixNetAmount")
                         DGV_AllList.Rows(j).Cells(3).Value = .Item("fixStDate").ToString
                         DGV_AllList.Rows(j).Cells(4).Value = .Item("GetMonth").ToString
-                        If .Item("AccDep") < .Item("RemainingValue") Then
-                        End If
+                        'If .Item("AccDep") < .Item("RemainingValue") Then
+                        'End If
                         DGV_AllList.Rows(j).Cells(5).Value = .Item("AccDep")
                         DGV_AllList.Rows(j).Cells(6).Value = .Item("RemainingValue")
                         DGV_AllList.Rows(j).Cells(7).Value = .Item("Store")
                         DGV_AllList.Rows(j).Cells(8).Value = .Item("AID")
-                        If .Item("isFixed") = 1 Then
-                            DGV_AllList.Rows(j).Cells(9).Value = True
-                        Else
-                            DGV_AllList.Rows(j).Cells(9).Value = False
-                        End If
+                        DGV_AllList.Rows(j).Cells(9).Value = .Item("isFixed").ToString
+                        'If .Item("isFixed") = 1 Then
+                        'DGV_AllList.Rows(j).Cells(9).Value = True
+                        'Else
+                        '    DGV_AllList.Rows(j).Cells(9).Value = False
+                        'End If
                     End With
                 Next
 

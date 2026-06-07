@@ -210,6 +210,21 @@ Public Class FrmConversionItem
                 UC_Sale.CustName = ""
                 UC_Sale.lbl_CustomerName.Text = ""
                 'MsgBox("Save Complete!")
+
+                'txtClrs
+                UC_Sale.UsedPoint = 0
+                UC_Sale.DoDisEnter = False
+                'UC_Sale.txtClrs_2()
+                UC_Sale.tx_Price.Text = "0"
+                UC_Sale.tx_Total.Text = "0"
+                UC_Sale.lbl_Qty.Text = "0"
+                'txtoPrice.Text = "0"
+                'txtQty.Text = "0"
+                UC_Sale.txtGTotal.Text = "0"
+                UC_Sale.txtItDiscount.Text = "0"
+                'txtQty.Enabled = True
+                'End Clrs
+
                 Me.Close()
             End If
             MsgBox(responseDict("message").ToString())

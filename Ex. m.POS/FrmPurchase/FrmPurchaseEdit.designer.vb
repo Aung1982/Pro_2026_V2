@@ -56,11 +56,11 @@ Partial Class FrmPurchaseEdit
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(80, 57)
+        Me.Label3.Location = New System.Drawing.Point(94, 57)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(172, 26)
+        Me.Label3.Size = New System.Drawing.Size(158, 26)
         Me.Label3.TabIndex = 21
-        Me.Label3.Text = "အဝယ်ခဲ့သည့် အရေအတွက်"
+        Me.Label3.Text = "ဝယ်ခဲ့သည့်အရေအတွက် "
         '
         'txtQty
         '

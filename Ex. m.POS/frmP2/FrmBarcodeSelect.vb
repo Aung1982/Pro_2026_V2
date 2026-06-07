@@ -5,7 +5,7 @@
             With FrmBarcodePrint
                 .dgvHeader.Rows.Clear()
                 Dim i As Integer = 0
-                For j = 0 To DGPurchase.RowCount - 2
+                For j = 0 To DGPurchase.RowCount - 1
                     If DGPurchase.Rows(j).Cells(0).Value = True Then
                         .dgvHeader.Rows.Add()
                         .dgvHeader.Rows(i).Cells(0).Value = DGPurchase.Rows(j).Cells(1).Value
@@ -42,5 +42,14 @@
     End Sub
     Private Sub FrmBarcodeSelect_Load(sender As Object, e As EventArgs) Handles Me.Load
         DesignDGV(DGPurchase)
+        DGPurchase.Rows.Clear()
+        For j As Integer = 0 To UC_P2.Dgv.Rows.Count - 1
+            DGPurchase.Rows.Add()
+            DGPurchase.Rows(j).Cells(0).Value = True
+            DGPurchase.Rows(j).Cells(1).Value = UC_P2.Dgv.Rows(j).Cells(1).Value
+            DGPurchase.Rows(j).Cells(2).Value = UC_P2.Dgv.Rows(j).Cells(2).Value
+            DGPurchase.Rows(j).Cells(3).Value = UC_P2.Dgv.Rows(j).Cells(3).Value
+            DGPurchase.Rows(j).Cells(4).Value = UC_P2.Dgv.Rows(j).Cells(8).Value
+        Next
     End Sub
 End Class

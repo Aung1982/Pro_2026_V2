@@ -100,6 +100,7 @@ Public Class UC_PVr
             If toChange <> "CASH" Then
                 With FrmRefundCashBank
                     .ShowDialog()
+                    If .isReturn = False Then Exit Function
                     BName = .cboBankName.Text
                 End With
             End If
@@ -255,7 +256,8 @@ Public Class UC_PVr
                 New DataColumn("del_IMEI", GetType(String)),
                   New DataColumn("Org_IMEI", GetType(String)),
                     New DataColumn("isFOC", GetType(Integer)),
-                        New DataColumn("MinusQty", GetType(Double))
+                        New DataColumn("MinusQty", GetType(Double)),
+                        New DataColumn("isOpening", GetType(Integer))
        })
             '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList
         End If
@@ -688,7 +690,7 @@ Public Class UC_PVr
         If rows.Count > 0 Then
             With FrmSetRntRmk
                 .ShowDialog()
-                Edit_Purchaseing(.txtRmk.Text)
+                If .isReturn Then Edit_Purchaseing(.txtRmk.Text)
             End With
         Else
             MsgBox("Refund လုပ်ရန် Data မရှိပါ။")
@@ -712,17 +714,18 @@ Public Class UC_PVr
 
             With FrmSetRntRmk
                 .ShowDialog()
-                For j As Integer = 0 To dt_Refund.Rows().Count - 1
-                    With dt_Refund.Rows(j)
-                        Dim OrgQty As Double = .Item("OrgQty")
-                        .Item("MinusQty") = OrgQty
-                        '.Item("mQty") = .Item("oQty")
-                        .Item("Edit") = 1
-                        .Item("del_IMEI") = "All"
-                    End With
-                Next
-                rtnType = "အရောင်းဘောင်ချာ တစ်စောင်လုံးဖျက်ခြင်း"
-                Edit_Purchaseing(.txtRmk.Text)
+                If .isReturn Then
+                    For j As Integer = 0 To dt_Refund.Rows().Count - 1
+                        With dt_Refund.Rows(j)
+                            Dim OrgQty As Double = .Item("OrgQty")
+                            .Item("MinusQty") = OrgQty
+                            .Item("Edit") = 1
+                            .Item("del_IMEI") = "All"
+                        End With
+                    Next
+                    rtnType = "အရောင်းဘောင်ချာ တစ်စောင်လုံးဖျက်ခြင်း"
+                    Edit_Purchaseing(.txtRmk.Text)
+                End If
             End With
             'SelectedVouNo = ""
         Catch ex As Exception
@@ -730,19 +733,6 @@ Public Class UC_PVr
         End Try
 
     End Sub
-    'With FrmSetRntRmk
-    '    .ShowDialog()
-    '    For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-    '        With Dgv_Refund.Rows(i)
-    '            .Cells(2).Value = 0
-    '            .Cells(15).Value = "1"
-    '            .Cells(23).Value = "All" '"del_IMEI"
-    '        End With
-    '    Next
-    '    rtnType = " အဝယ်ဘောင်ချာတစ်စောင် လုံးဖျက်ခြင်း"
-    '    Edit_Purchaseing(.txtRmk.Text)
-    'End With
-
 
     Public Function ChkDelVr() As Boolean
         For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
@@ -757,62 +747,7 @@ Public Class UC_PVr
         Next
         Return True
     End Function
-    'With Dgv_Refund
-    '.EditMode = DataGridViewEditMode.EditProgrammatically
-    '.DataSource = Nothing
-    '.Visible = True
-    'If dt_Refund IsNot Nothing AndAlso dt_Refund.Rows.Count > 0 Then
-    '.AutoGenerateColumns = False
-    '.ColumnCount = 26
-    '.Columns(0).DataPropertyName = "Row"
-    '.Columns(1).DataPropertyName = "StockName"
-    '.Columns(2).DataPropertyName = "Qty"
-    '.Columns(3).DataPropertyName = "UName"
-    '.Columns(4).DataPropertyName = "bPrice"
-    '.Columns(5).DataPropertyName = "Total"
-    '.Columns(6).DataPropertyName = "CSign"
-    '.Columns(7).DataPropertyName = "VNo"
-    '.Columns(8).DataPropertyName = "Barcode"
-    '.Columns(9).DataPropertyName = "Store"
-    '.Columns(10).DataPropertyName = "SID"
-    '.Columns(11).DataPropertyName = "SName"
-    '.Columns(12).DataPropertyName = "AID"
-    '.Columns(13).DataPropertyName = "isCreditPurchase"
-    '.Columns(14).DataPropertyName = "isCurrencyPurchase"
-    '.Columns(15).DataPropertyName = "Edit"
-    '.Columns(16).DataPropertyName = "OrgQty"
-    '.Columns(17).DataPropertyName = "OrgPrice"
-    '.Columns(18).DataPropertyName = "ExpDate"
-    '.Columns(19).DataPropertyName = "IDate"
-    '.Columns(20).DataPropertyName = "StockQty"
-    '.Columns(21).DataPropertyName = "IMEI"
-    '.Columns(22).DataPropertyName = "isConsig"
-    '.Columns(23).DataPropertyName = "del_IMEI"
-    '.Columns(24).DataPropertyName = "Org_IMEI"
-    '.Columns(25).DataPropertyName = "isFOC"
 
-    '.DataSource = dt_Refund
-    '.DefaultCellStyle.WrapMode = DataGridViewTriState.True
-    '.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-    '                lblAmount.Text = Tp(r2 - r1)
-    '                lblName.Text = Dgv_Refund.Rows(0).Cells(11).Value.ToString ' "SName"
-    '                lblVrNo.Text = Dgv_Refund.Rows(0).Cells(7).Value.ToString '"VNo"
-    '                .Columns(21).Visible = is_ImeiUsed
-    '.Columns(25).Visible = False
-
-    '                Rpt_Print_Label = "အဝယ်ဘောင်ချာ (" & v1 & ")"
-    '                Rpt_Print_Dgv = Dgv_Refund
-
-    '                Label8.Text = "Vou."
-    '                Label5.Text = "အမည်"
-    '                Label3.Text = "ကျသင့်ငွေ"
-    '                Label6.Text = "ks"
-
-    '                Return True
-    'Else
-    'Return False
-    'End If
-    'End With
     Public Async Function GetRefund(ByVal v1 As String) As Task(Of Boolean)
         Try
             Dgv_Refund.Columns(7).Visible = False
@@ -1060,6 +995,7 @@ Public Class UC_PVr
             Dim isCrdPurchase As Integer = dt_Refund.Rows(0).Item("isCreditPurchase") ' Dgv_Refund.Rows(0).Cells(13).Value '"isCreditPurchase"
             Dim IDate As String = dt_Refund.Rows(0).Item("IDate").ToString '  Dgv_Refund.Rows(0).Cells(19).Value.ToString() ' "IDate"'
             Dim isConsign_ As Integer = dt_Refund.Rows(0).Item("isConsig") ' Dgv_Refund.Rows(0).Cells(22).Value '"isConsig"
+            Dim isOpening_ As Integer = dt_Refund.Rows(0).Item("isOpening")
 
             If is_ImeiUsed Then
                 For j As Integer = 0 To dt_Refund.Rows().Count - 1
@@ -1078,6 +1014,7 @@ Public Class UC_PVr
             Dim CashBank As String = ""
             With FrmRefundCashBank
                 .ShowDialog()
+                If .isReturn = False Then Exit Sub
                 CashBank = .cboBankName.Text
             End With
 
@@ -1210,6 +1147,7 @@ Public Class UC_PVr
             jsonObjectnew("isCrdPurchase") = isCrdPurchase.ToString
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("LogType") = rtnType
+            jsonObjectnew("isOpening") = isOpening_
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Edit_MMK_Purchaseing", jsonToSendnew)

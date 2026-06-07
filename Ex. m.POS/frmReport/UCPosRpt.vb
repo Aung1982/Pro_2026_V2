@@ -606,7 +606,10 @@ Public Class UCPosRpt
                 dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
                 dgv.Columns.Add("colTotalF", "ကျသင့်ငွေ")
                 dgv.Columns.Add("colCust", "Supplier အမည်")
-
+                '                    If dt.Columns(j).ColumnName <> "SumTotal" And dt.Columns(j).ColumnName <> "SumFTotal" And dt.Columns(j).ColumnName <> "Qty" Then
+                'dgv.Columns.Add("SumTotal", " ")
+                'dgv.Columns.Add("SumFTotal", " ")
+                'dgv.Columns.Add("Qty", " ")
                 With dgv.Columns
                     .Item("colNo").FillWeight = 6
                     .Item("colDate").FillWeight = 12
@@ -615,6 +618,9 @@ Public Class UCPosRpt
                     .Item("colTotal").FillWeight = 15
                     .Item("colTotalF").FillWeight = 15
                     .Item("colCust").FillWeight = 13
+                    '.Item("SumTotal").FillWeight = 1
+                    '.Item("SumFTotal").FillWeight = 1
+                    '.Item("Qty").FillWeight = 1
                 End With
                 dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 dgv.Columns("colNo").Width = 50
@@ -1492,8 +1498,12 @@ Public Class UCPosRpt
                         dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
                     End If
                 Next
-                dgv.DataSource = dt
-
+            dgv.DataSource = dt
+                dgv.ResumeLayout()
+                dgv.Refresh()
+                'Dgv_ByVou.Visible = True
+                Debug.Print("DT Rows = " & dt.Rows.Count)
+                Debug.Print("DGV Rows = " & dgv.Rows.Count)
                 If sp <> "sp_RptPurchasePrice" Then
                     Dim total As Double = dt.Compute("SUM(SumTotal)", "")
                     Dim totalf As Double = dt.Compute("SUM(SumFTotal)", "")
@@ -1876,8 +1886,8 @@ Public Class UCPosRpt
                 ds.Tables("E").Rows.InsertAt(R, 0)
                 cboSaleSearch.DataSource = ds.Tables("E")
                 cboSaleSearch.DisplayMember = "SName"
-                'Case "ပျက်စီးစာရင်း", "ဆိုင်သုံးစာရင်း", "အရေအတွက်ညှိမှတ်တမ်း"
-                '    cboSaleDate.Enabled = True
+                Dgv_Sale.Visible = False
+                pnlByVou.Visible = True
             Case "Expired"
                 Dim dt_Exp As DataTable = New DataTable()
                 dt_Exp.Rows.Clear()

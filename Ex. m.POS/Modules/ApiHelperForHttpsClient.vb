@@ -25,6 +25,12 @@ Module ApiHelperForHttpsClient
             SaveBaseUrlSQLite(httpsBase)
             Exit Sub
         End If
+        '1. စစစစ
+        If TestApi(httpBase & testPath) Then
+            HttpPrefix = httpBase
+            SaveBaseUrlSQLite(httpBase)
+            Exit Sub
+        End If
         '2. SQLite Saved URL စမ်း
         Dim savedBase As String = GetBaseUrlSQLite()
         If savedBase <> "" Then

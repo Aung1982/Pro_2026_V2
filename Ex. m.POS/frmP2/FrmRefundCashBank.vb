@@ -1,8 +1,10 @@
 ﻿Imports Newtonsoft.Json.Linq
 
 Public Class FrmRefundCashBank
+    Public isReturn As Boolean
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button1.Click
         If cboBankName.Text <> "" Then
+            isReturn = True
             Me.Close()
         Else
             MsgBox("Select Bank Name!")
@@ -50,6 +52,7 @@ Public Class FrmRefundCashBank
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        isReturn = False
         Me.Close()
     End Sub
 End Class

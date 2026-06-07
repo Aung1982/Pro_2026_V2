@@ -162,195 +162,101 @@ Public Class FrmPurchaseOption
         Return Rtn
     End Function
     Private Sub AddDGV()
-        Dim Qury As String = ""
-        Dim PCur As Boolean = UC_POut2.Chk_PurByCury.Checked
-        For i As Integer = 1 To DataGridView2.RowCount - 2
-            If DataGridView2.Rows(i).Cells(0).Value.ToString <> "" Then 'And DataGridView2.Rows(i).Cells(1).Value.ToString <> "" And DataGridView2.Rows(i).Cells(2).Value.ToString <> "" Then
-                With DataGridView2.Rows(i)
-                    Dim ckStk As String = GetID_to_String_off("Select Barcode From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                    If ckStk = "" Then
-                        MsgBox("Barcode: " & DataGridView2.Rows(i).Cells(0).Value.ToString & "  ကို register လုပ်မရပါ။")
-                    Else
-                        Dim pUnit As String = GetID_to_String_off("Select UName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                        Dim SUnit As String = GetID_to_String_off("Select sUName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                        Dim SCatg As String = GetID_to_String_off("Select Catg From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                        Dim CrStd As Integer = 0
-                        Dim Rdr As Double = ChangeNumber(.Cells(2).Value.ToString)
-                        Dim Q1U As Double = ChangeNumber(.Cells(3).Value.ToString)
-                        Dim Q2U As Double = ChangeNumber(.Cells(4).Value.ToString)
-                        Dim Q3U As Double = ChangeNumber(.Cells(5).Value.ToString)
-                        Dim Q4U As Double = ChangeNumber(.Cells(6).Value.ToString)
-                        Dim Qty As Double = 0
-                        If Q1U > 0 Or Q2U > 0 Or Q3U > 0 Or Q4U > 0 Then
-                            'Do Here
-                            Qty = GetPUnit(SUnit, Q1U, Q2U, Q3U, Q4U)
-                        Else
-                            Qty = ChangeNumber(.Cells(3 + 4).Value.ToString)
-                        End If
-                        ' Dim Qty As Double = ChangeNumber(.Cells(3 + 4).Value.ToString)
-                        Dim BPrice As Double = ChangeNumber(.Cells(4 + 4).Value.ToString)
-
-                        Dim U1_1 As Double = ChangeNumber(.Cells(5 + 4).Value.ToString)
-                        Dim U1_2 As Double = ChangeNumber(.Cells(6 + 4).Value.ToString)
-                        Dim U1_3 As Double = ChangeNumber(.Cells(7 + 4).Value.ToString)
-
-                        Dim U2_1 As Double = ChangeNumber(.Cells(8 + 4).Value.ToString)
-                        Dim U2_2 As Double = ChangeNumber(.Cells(9 + 4).Value.ToString)
-                        Dim U2_3 As Double = ChangeNumber(.Cells(10 + 4).Value.ToString)
-
-                        Dim U3_1 As Double = ChangeNumber(.Cells(11 + 4).Value.ToString)
-                        Dim U3_2 As Double = ChangeNumber(.Cells(12 + 4).Value.ToString)
-                        Dim U3_3 As Double = ChangeNumber(.Cells(13 + 4).Value.ToString)
-
-                        Dim U4_1 As Double = ChangeNumber(.Cells(14 + 4).Value.ToString)
-                        Dim U4_2 As Double = ChangeNumber(.Cells(15 + 4).Value.ToString)
-                        Dim U4_3 As Double = ChangeNumber(.Cells(16 + 4).Value.ToString)
-                        'Currency 
-                        Dim U1_1_f As Double = ChangeNumber(.Cells(17 + 4).Value.ToString)
-                        Dim U1_2_f As Double = ChangeNumber(.Cells(18 + 4).Value.ToString)
-                        Dim U1_3_f As Double = ChangeNumber(.Cells(19 + 4).Value.ToString)
-
-                        Dim U2_1_f As Double = ChangeNumber(.Cells(20 + 4).Value.ToString)
-                        Dim U2_2_f As Double = ChangeNumber(.Cells(21 + 4).Value.ToString)
-                        Dim U2_3_f As Double = ChangeNumber(.Cells(22 + 4).Value.ToString)
-
-                        Dim U3_1_f As Double = ChangeNumber(.Cells(23 + 4).Value.ToString)
-                        Dim U3_2_f As Double = ChangeNumber(.Cells(24).Value.ToString)
-                        Dim U3_3_f As Double = ChangeNumber(.Cells(25 + 4).Value.ToString)
-
-                        Dim U4_1_f As Double = ChangeNumber(.Cells(26 + 4).Value.ToString)
-                        Dim U4_2_f As Double = ChangeNumber(.Cells(27 + 4).Value.ToString)
-                        Dim U4_3_f As Double = ChangeNumber(.Cells(28 + 4).Value.ToString)
-                        'End
-                        Dim s1 As Double = U1_1_f
-                        Dim s2 As Double = U1_2_f
-                        Dim s3 As Double = U1_3_f
-
-                        Dim s4 As Double = U2_1_f
-                        Dim s5 As Double = U2_2_f
-                        Dim s6 As Double = U2_3_f
-
-                        Dim s7 As Double = U3_1_f
-                        Dim s8 As Double = U3_2_f
-                        Dim s9 As Double = U3_3_f
-
-                        Dim s10 As Double = U4_1_f
-                        Dim s11 As Double = U4_2_f
-                        Dim s12 As Double = U4_3_f
-
-                        If U1_1 > 0 Then s1 = U1_1
-                        If U1_2 > 0 Then s2 = U1_2
-                        If U1_3 > 0 Then s3 = U1_3
-
-                        If U2_1 > 0 Then s4 = U2_1
-                        If U2_2 > 0 Then s5 = U2_2
-                        If U2_3 > 0 Then s6 = U2_3
-
-                        If U3_1 > 0 Then s7 = U3_1
-                        If U3_2 > 0 Then s8 = U3_2
-                        If U3_3 > 0 Then s9 = U3_3
-
-                        If U4_1 > 0 Then s10 = U4_1
-                        If U4_2 > 0 Then s11 = U4_2
-                        If U4_3 > 0 Then s12 = U4_3
-                        'New
-
-                        If U1_1 = 0 And U1_2 = 0 And U1_3 = 0 And U2_1 = 0 And U2_2 = 0 And U2_2 = 0 And U3_1 = 0 And U3_2 = 0 And U3_3 = 0 And U4_1 = 0 And U4_2 = 0 And U4_3 = 0 And
-                            U1_1_f = 0 And U1_2_f = 0 And U1_3_f = 0 And U2_1_f = 0 And U2_2_f = 0 And U2_3_f = 0 And U3_1_f = 0 And U3_2_f = 0 And U3_3_f = 0 And U4_1_f = 0 And U4_2_f = 0 And U4_3_f = 0 Then
-                            If PCur = False Then
-                                CrStd = 0
-                            Else
-                                CrStd = 1
-                            End If
-                        Else
-                            If (U1_1_f > 0 Or U1_2_f > 0 Or U1_3_f > 0 Or U2_1_f > 0 Or U2_2_f > 0 Or U2_3_f > 0 Or U3_1_f > 0 Or U3_2_f > 0 Or U3_3_f > 0 Or U4_1_f > 0 Or U4_2_f > 0 Or U4_3_f > 0) And PCur = True Then
-                                CrStd = 1
-                                If PCur = False Then
-                                    MsgBox("အဝယ်စာရင်းအား Currency နှင့် သတ်မှတ်ထားပါမှ အရောင်းကို Currency တန်ဘိုးနှင့်သတ်မှတ်နိုင်သည်။ Line No. " & i + 1)
-                                    Exit Sub
-                                End If
-                            Else
-                                CrStd = 0
-                            End If
-                        End If
-
-                        Dim BDisPer As Double = 0
-                        Dim BDis As Double = 0
-                        Dim SName As String = .Cells(1).Value.ToString
-                        SName = SName.Replace(vbCrLf, " ")
-                        SName = SName.Replace("'", "")
-                        SName = SName.Replace("""", "")
-
-                        'Dim SCatg As String = .Cells(2).Value.ToString
-                        'SCatg = SCatg.Replace(vbCrLf, " ")
-                        'SCatg = SCatg.Replace("'", "")
-                        'SCatg = SCatg.Replace("""", "")
-
+        'Dim Qury As String = ""
+        'Dim PCur As Boolean = UC_POut2.Chk_PurByCury.Checked
+        Me.Cursor = Cursors.WaitCursor
+        Try
+            For i As Integer = 1 To DataGridView2.RowCount - 2
+                If DataGridView2.Rows(i).Cells(0).Value.ToString <> "" Then
+                    With DataGridView2.Rows(i)
                         Dim bCode As String = .Cells(0).Value.ToString
                         bCode = bCode.Replace(vbCrLf, " ")
                         bCode = bCode.Replace("'", "")
                         bCode = bCode.Replace("""", "")
-                        'Check 
+
+                        Dim ckStk As String = ""
+                        Dim SCatg As String = ""
+                        Dim pUnit As String = ""
+                        Dim SUnit As String = ""
+                        Dim CrySaleItem As Integer = 0
+                        Dim _SubCatg As String = ""
+                        Dim _BrdName As String = ""
+                        Dim SName As String = ""
                         Dim ds As New DataSet
-                        ds = New DataSet()
                         Dim da As SQLiteDataAdapter
-                        Dim strQuery As String = " UPPER(Barcode) = UPPER('" & bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "')"
-                        da = New SQLiteDataAdapter("Select CrStd From TblStock Where " & strQuery & " LIMIT 1", con_off)
-                        da.Fill(ds, "A")
-                        If ds.Tables("A").Rows().Count > 0 Then
-                            With ds.Tables("A").Rows(0)
-                                If .Item("CrStd") <> CrStd Then
-                                    MsgBox("Barcode: " & bCode & " ရောင်းဈေးသတ်မှတ်ထားသည့် Currency မတူသဖြင့် စာရင်းသွင်းမရပါ။ Line No. " & i + 1)
-                                    Exit Sub
-                                End If
-                            End With
+                        da = New SQLiteDataAdapter("Select Barcode,UName,sUName,Catg,IFNULL(CrStd,0) As CrStd,SubCatg,BrdnName,StockName From TblStock Where UPPER(Barcode) = UPPER('" &
+                                                                  bCode & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1", con_off)
+                        da.Fill(ds, "E")
+                        If ds.Tables("E").Rows.Count > 0 Then
+                            ckStk = ds.Tables("E").Rows(0).Item("Barcode").ToString
+                            SCatg = ds.Tables("E").Rows(0).Item("Catg").ToString
+                            pUnit = ds.Tables("E").Rows(0).Item("UName").ToString
+                            SUnit = ds.Tables("E").Rows(0).Item("sUName").ToString
+                            CrySaleItem = ds.Tables("E").Rows(0).Item("CrStd")
+                            _SubCatg = ds.Tables("E").Rows(0).Item("SubCatg").ToString
+                            _BrdName = ds.Tables("E").Rows(0).Item("BrdnName").ToString
+                            SName = ds.Tables("E").Rows(0).Item("StockName").ToString
                         End If
-                        'end
-                        Dim St_Dt As String = ""
-                        If is_ExpiredUsed = True Then
-                            Try
-                                Dim eDay As Integer = ChangeNumber(.Cells(29 + 4).Value.ToString)
-                                Dim eMonth As Integer = ChangeNumber(.Cells(30 + 4).Value.ToString)
-                                Dim eYear As Integer = ChangeNumber(.Cells(31 + 4).Value.ToString)
-                                If DateCheck(eDay, eMonth, eYear) = True Then
-                                    St_Dt = New Date(eYear, eMonth, eDay)
+                        If ckStk = "" Then
+                            MsgBox("Barcode: " & DataGridView2.Rows(i).Cells(0).Value.ToString & "  ကို register လုပ်မရပါ။")
+                        Else
+
+                            'Dim CrStd As Integer = 0
+                            'Dim Rdr As Double = ChangeNumber(.Cells(2).Value.ToString)
+                            'Dim Q1U As Double = ChangeNumber(.Cells(3).Value.ToString)
+                            'Dim Q2U As Double = ChangeNumber(.Cells(4).Value.ToString)
+                            'Dim Q3U As Double = ChangeNumber(.Cells(5).Value.ToString)
+                            'Dim Q4U As Double = ChangeNumber(.Cells(6).Value.ToString)
+                            Dim Qty As Double = ChangeNumber(.Cells(2).Value.ToString)
+                            'If Q1U > 0 Or Q2U > 0 Or Q3U > 0 Or Q4U > 0 Then
+                            '    Qty = GetPUnit(SUnit, Q1U, Q2U, Q3U, Q4U)
+                            'Else
+                            '    Qty = ChangeNumber(.Cells(3 + 4).Value.ToString)
+                            'End If
+
+                            Dim BPrice As Double = ChangeNumber(.Cells(3).Value.ToString)
+                            Dim BDisPer As Double = 0
+                            Dim BDis As Double = ChangeNumber(.Cells(4).Value.ToString)
+
+                            'end
+                            Dim St_Dt As String = ""
+                            If is_ExpiredUsed Then
+                                If .Cells(5).Value.ToString <> "" And .Cells(6).Value.ToString <> "" And .Cells(7).Value.ToString <> "" Then
+                                    Try
+                                        Dim eDay As Integer = ChangeNumber(.Cells(5).Value.ToString)
+                                        Dim eMonth As Integer = ChangeNumber(.Cells(6).Value.ToString)
+                                        Dim eYear As Integer = ChangeNumber(.Cells(7).Value.ToString)
+                                        If DateCheck(eDay, eMonth, eYear) = True Then
+                                            St_Dt = New Date(eYear, eMonth, eDay)
+                                        End If
+                                    Catch ex As Exception
+                                        St_Dt = ""
+                                    End Try
                                 End If
-                            Catch ex As Exception
-                                St_Dt = ""
-                            End Try
+                            End If
+
+                            Dim PrvImei As String = ""
+                            UC_P2.dt_Src.Rows.Add(New Object() {UC_P2.dt_Src.Rows.Count + 1, bCode, SName, SCatg, 0, pUnit, BPrice, 0, BDis, 0, 0, 0, 0, 0, 0,
+                        0, 0, 0, 0, 0, 0, Qty, "", LoginStore, CrySaleItem, (BPrice - BDis) * Qty, SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, 0, 0})
                         End If
-                        Dim _SubCatg As String = GetID_to_String_off("Select SubCatg From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
-                        Dim _BrdName As String = GetID_to_String_off("Select BrdnName From TblStock Where UPPER(Barcode) = UPPER('" & DataGridView2.Rows(i).Cells(0).Value.ToString & "') and UPPER(Store) = UPPER('" & LoginStore & "') LIMIT 1")
+                    End With
+                End If
 
-                        Dim PrvImei As String = ""
-                        'If is_ImeiUsed = True Then
-                        '    PrvImei = PurchasedIMEI
-                        'End If
-                        UC_P2.dt_Src.Rows.Add(New Object() {UC_P2.dt_Src.Rows.Count + 1, bCode, SName,
-                    SCatg, Rdr, pUnit, BPrice, 0, 0, s1, s2, s3, s4, s5, s6,
-                    s7, s8, s9, s10, s11, s12, Qty, "", LoginStore,
-                    CrStd, (BPrice - BDis) * Qty, SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, 0, 0})
-
-                        '      dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
-                        '_Catg, 0, _PUnit, BPrice, 0, 0, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
-                        'u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
-                        'CrySaleItem, (BPrice - BDis) * Qty, _SUnit, St_Dt, _SubCatg, _BrdName, PrvImei, isImei_, isFoc_})
-                    End If
-                End With
-                'Else
-                '    MsgBox("Wrong Format at Row No. " & i)
-                '    Exit Sub
+            Next
+            For j As Integer = 0 To DataGridView2.RowCount - 2
+                DataGridView2.Rows.RemoveAt(0)
+            Next
+            DataGridView2.DataSource = Nothing
+            If UC_P2.dt_Src.Rows.Count > 0 Then
+                UC_P2.U.AddingToDgv()
+                UC_P2.U.Cal_Total()
             End If
-
-        Next
-        For j As Integer = 0 To DataGridView2.RowCount - 2
-            DataGridView2.Rows.RemoveAt(0)
-        Next
-        DataGridView2.DataSource = Nothing
-        If UC_P2.dt_Src.Rows.Count > 0 Then
-            UC_P2.U.AddingToDgv()
-            UC_P2.U.Cal_Total()
-        End If
+            Me.Cursor = Cursors.Arrow
+        Catch ex As Exception
+            Me.Cursor = Cursors.Arrow
+            MsgBox(ex.Message)
+        End Try
+        DataGridView2.Cursor = Cursors.Arrow
         Me.Close()
     End Sub
 
@@ -457,15 +363,15 @@ Public Class FrmPurchaseOption
 
         If UC_P2.dt_Src.Rows.Count > 0 Then
             With FrmBarcodeSelect
-                .DGPurchase.Rows.Clear()
-                For j As Integer = 0 To UC_P2.Dgv.Rows.Count - 2
-                    .DGPurchase.Rows.Add()
-                    .DGPurchase.Rows(j).Cells(0).Value = True
-                    .DGPurchase.Rows(j).Cells(1).Value = UC_P2.Dgv.Rows(j).Cells(1).Value
-                    .DGPurchase.Rows(j).Cells(2).Value = UC_P2.Dgv.Rows(j).Cells(2).Value
-                    .DGPurchase.Rows(j).Cells(3).Value = UC_P2.Dgv.Rows(j).Cells(3).Value
-                    .DGPurchase.Rows(j).Cells(4).Value = UC_P2.Dgv.Rows(j).Cells(8).Value
-                Next
+                '.DGPurchase.Rows.Clear()
+                'For j As Integer = 0 To UC_P2.Dgv.Rows.Count - 2
+                '    .DGPurchase.Rows.Add()
+                '    .DGPurchase.Rows(j).Cells(0).Value = True
+                '    .DGPurchase.Rows(j).Cells(1).Value = UC_P2.Dgv.Rows(j).Cells(1).Value
+                '    .DGPurchase.Rows(j).Cells(2).Value = UC_P2.Dgv.Rows(j).Cells(2).Value
+                '    .DGPurchase.Rows(j).Cells(3).Value = UC_P2.Dgv.Rows(j).Cells(3).Value
+                '    .DGPurchase.Rows(j).Cells(4).Value = UC_P2.Dgv.Rows(j).Cells(8).Value
+                'Next
                 .ShowDialog()
             End With
         Else
@@ -485,5 +391,9 @@ Public Class FrmPurchaseOption
 
         Dim PayAmt As Double = ChangeNumber(UCP2.lbl_Total.Text)
         UCP2.CashSave(False, "CASH", PayAmt, 0, True)
+    End Sub
+
+    Private Sub Button9_Click(sender As Object, e As EventArgs) Handles Button9.Click
+        FrmRegisterBCode.ShowDialog()
     End Sub
 End Class

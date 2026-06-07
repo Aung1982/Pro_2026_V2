@@ -182,6 +182,7 @@ Public Class UC_SVr
             If toChange <> "CASH" Then
                 With FrmRefundCashBank
                     .ShowDialog()
+                    If .isReturn = False Then Exit Function
                     BName = .cboBankName.Text
                 End With
                 If BName = "" Then
@@ -425,13 +426,9 @@ Public Class UC_SVr
         Try
             Dim rows As DataRow() = dt_Refund.Select(" isEdit = '1'") '& "' and Station = '" & LoginStore 
             If rows.Count > 0 Then
-                'Dim oQty As Double = rows(0).Item("oQty")
-                'rows(0).Item("mQty") = oQty
-                'rows(0).Item("isEdit") = 1
-                'UpdateDgv()
                 With FrmSetRntRmk
                     .ShowDialog()
-                    Edit_Purchaseing(False, .txtRmk.Text)
+                    If .isReturn Then Edit_Purchaseing(False, .txtRmk.Text)
                 End With
             Else
                 MsgBox("Refund လုပ်ရန် Data မရှိပါ။")
@@ -777,14 +774,16 @@ Public Class UC_SVr
             MenuStrip1.Hide()
             With FrmSetRntRmk
                 .ShowDialog()
-                For j As Integer = 0 To dt_Refund.Rows().Count - 1
-                    With dt_Refund.Rows(j)
-                        .Item("mQty") = .Item("oQty")
-                        .Item("isEdit") = 1
-                    End With
-                Next
-                rtnType = "အရောင်းဘောင်ချာ တစ်စောင်လုံးဖျက်ခြင်း"
-                Edit_Purchaseing(True, .txtRmk.Text)
+                If .isReturn Then
+                    For j As Integer = 0 To dt_Refund.Rows().Count - 1
+                        With dt_Refund.Rows(j)
+                            .Item("mQty") = .Item("oQty")
+                            .Item("isEdit") = 1
+                        End With
+                    Next
+                    rtnType = "အရောင်းဘောင်ချာ တစ်စောင်လုံးဖျက်ခြင်း"
+                    Edit_Purchaseing(True, .txtRmk.Text)
+                End If
             End With
             SelectedVouNo = ""
         Catch ex As Exception
@@ -906,53 +905,7 @@ Public Class UC_SVr
 
         End Try
     End Sub
-    '    Dim aid_ As String = DgvRefundedItem.CurrentRow.Cells(10).Value.ToString
-    '    If aid_ <> "" Then
-    '        'Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-    '        'If d2 = 6 Then
-    '        For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-    '            If aid_ = Dgv_Refund.CurrentRow.Cells(10).Value.ToString Then
-    '                Dgv_Refund.Rows(i).Cells(15).Value = "0"
-    '                Dgv_Refund.Rows(i).Cells(24).Value = ""
-    '                Dgv_Refund.Rows(i).Cells(25).Value = ""
-    '                Dgv_Refund.Rows(i).Cells(30).Value = ""
-    '                DgvRefundedItem.Rows.Remove(DgvRefundedItem.CurrentRow)
-    '                Cal_RtnAmt()
-    '            End If
-    '        Next
-    '        'End If
-    '    Else
-    '        MsgBox("Try Again!")
-    '    End If
-    'Catch ex As Exception
-    '    MsgBox(ex.Message)
-    'End Try
 
-    'Private Sub ReDelQty()
-    '    'MenuStrip2.Hide()
-    '    Try
-    '        Dim aid_ As String = DgvRefundedItem.CurrentRow.Cells(10).Value.ToString
-    '        If aid_ <> "" Then
-    '            'Dim d2 As Integer = MessageBox.Show("အရောင်းစာရင်းဖျက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-    '            'If d2 = 6 Then
-    '            For i As Integer = 0 To Dgv_Refund.Rows.Count - 1
-    '                If aid_ = Dgv_Refund.CurrentRow.Cells(10).Value.ToString Then
-    '                    Dgv_Refund.Rows(i).Cells(15).Value = "0"
-    '                    Dgv_Refund.Rows(i).Cells(24).Value = ""
-    '                    Dgv_Refund.Rows(i).Cells(25).Value = ""
-    '                    Dgv_Refund.Rows(i).Cells(30).Value = ""
-    '                    DgvRefundedItem.Rows.Remove(DgvRefundedItem.CurrentRow)
-    '                    Cal_RtnAmt()
-    '                End If
-    '            Next
-    '            'End If
-    '        Else
-    '            MsgBox("Try Again!")
-    '        End If
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message)
-    '    End Try
-    'End Sub
     Public Sub Edit_Purchaseing(ByVal DelStd As Boolean, ByVal rmk As String)
         Try
             If SelectedVouNo = "" Then
@@ -965,6 +918,7 @@ Public Class UC_SVr
                 Dim CashBank As String = ""
                 With FrmRefundCashBank
                     .ShowDialog()
+                    If .isReturn = False Then Exit Sub
                     CashBank = .cboBankName.Text
                 End With
 

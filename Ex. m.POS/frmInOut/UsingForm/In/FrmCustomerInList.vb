@@ -65,22 +65,22 @@ Public Class FrmCustomerInList
     'Private Sub DGV_AllList_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellClick
     Private Sub SelectData()
         Try
-            txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
-            txtSCName.Focus()
+            'txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
+            'txtSCName.Focus()
             Dim cAID As String = DGV_AllList.CurrentRow.Cells(3).Value.ToString
             If cAID <> "" Then
-                FrmCustomerIn.CName = txtSCName.Text
+                FrmCustomerIn.CName = DGV_AllList.CurrentRow.Cells(0).Value
                 FrmCustomerIn.CAID = cAID
                 FrmCustomerIn.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
                 FrmCustomerIn.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString
 
-                FrmCustomerInPaidByVouOnly.CName = txtSCName.Text
+                FrmCustomerInPaidByVouOnly.CName = DGV_AllList.CurrentRow.Cells(0).Value
                 FrmCustomerInPaidByVouOnly.CAID = cAID
 
-                FrmCustomerOut.CName = txtSCName.Text
+                FrmCustomerOut.CName = DGV_AllList.CurrentRow.Cells(0).Value
                 FrmCustomerOut.CAID = cAID
 
-                FrmAddServiceItem.CName = txtSCName.Text
+                FrmAddServiceItem.CName = DGV_AllList.CurrentRow.Cells(0).Value
                 FrmAddServiceItem.CAID = cAID
                 FrmAddServiceItem.CPh = DGV_AllList.CurrentRow.Cells(1).Value.ToString
                 FrmAddServiceItem.CAddress = DGV_AllList.CurrentRow.Cells(2).Value.ToString

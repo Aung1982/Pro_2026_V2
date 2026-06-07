@@ -306,7 +306,7 @@ Partial Class FrmAddCustomer
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "ဝယ်သူသသစ်သတ်မှတ်ရန်"
+        Me.Text = "ဝယ်သူအသစ်သတ်မှတ်ရန်"
         Me.Panel1.ResumeLayout(False)
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)

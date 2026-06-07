@@ -277,6 +277,7 @@ Public Class UC_P2
         Else
             chkSaleCury.Visible = False
         End If
+
         If dt_Src.Columns.Count = 0 Then
             dt_Src.Columns.AddRange(New DataColumn() {
           New DataColumn("No.", GetType(Integer)),
@@ -600,6 +601,7 @@ Public Class UC_P2
         _toolTip.ToolTipIcon = ToolTipIcon.Info
         _toolTip.SetToolTip(txtBCode, "F1 (Purchase Not Print),F2 (Purchase and Print),F3 (FIND STOCK),F6 (Purchase By C. Rate),F7 (CASH By Supplier),F8 (SAVE DRAFT),F10 (SET DISCOUNT).")
     End Sub
+
     Private Function SaveToDtAsync(ByVal Qty As Double) As Boolean 'Task(Of Boolean)
         Dim St_Dt As String = ""
         If is_ExpiredUsed = True Then
@@ -700,6 +702,7 @@ Public Class UC_P2
             If is_ImeiUsed = True Then
                 PrvImei = PurchasedIMEI
             End If
+
             dt_Src.Rows.Add(New Object() {dt_Src.Rows.Count + 1, txtBCode.Text.Trim, cboItemName.Text,
                 _Catg, 0, _PUnit, BPrice, 0, BDis, SPrice1, SPrice2, SPrice3, Spk1, Spk2, Spk3,
                 u3Spk1, u3Spk2, u3Spk3, u4Spk1, u4Spk2, u4Spk3, Qty, "", LoginStore,
@@ -2197,6 +2200,8 @@ Public Class UC_P2
         cboSubCatg.Text = ""
         cboBrdName.Text = ""
         txtStName.Text = ""
+        txtPurchasePrice.Text = ""
+        txtPPercent.Text = ""
 
         chkConsig.Checked = False
         chkSaleCury.Checked = False
@@ -2627,6 +2632,16 @@ Public Class UC_P2
                     End If
             End Select
         Next
+
+        Dim PPrice As Double = ChangeNumber(txtPurchasePrice.Text)
+        Dim PPercent As Double = ChangeNumber(txtPPercent.Text)
+        jsonObject("PPrice") = PPrice
+        jsonObject("PPercent") = PPercent
+        If ChkBOPercent.Checked And PPrice > 0 And PPercent > 0 Then
+            jsonObject("isPerchasePrice") = 1
+        Else
+            jsonObject("isPerchasePrice") = 0
+        End If
         'End Sale Price
         Try
             Dim orderList As New List(Of Dictionary(Of String, String))()
@@ -2678,6 +2693,9 @@ Public Class UC_P2
                     End If
                     txtClrs_SUnit()
                     'txtAID.Text = ""
+                    txtPPercent.Text = ""
+                    txtPPercent.Enabled = False
+
                     isStockIsNew = False
                     txtBarcode.Text = ""
                     txtStName.Text = ""
@@ -2720,7 +2738,7 @@ Public Class UC_P2
         End If
         'RecalcRow(e.RowIndex)
     End Sub
-    Private Sub DgvPrice_KeyDown(sender As Object, e As KeyEventArgs) Handles DgvPrice.KeyDown
+    Private Sub DgvPrice_KeyDown(sender As Object, e As KeyEventArgs) Handles DgvPrice.KeyDown, txtPPercent.KeyDown
         If e.KeyCode = Keys.F1 Then
             e.Handled = True
             e.SuppressKeyPress = True   ' system help မထွက်အောင်
@@ -2854,6 +2872,8 @@ Public Class UC_P2
     End Sub
     Private Sub StockSerachForRegUpdate()
         If txtBarcode.Text <> "" Then
+            txtPPercent.Text = "0"
+            ChkBOPercent.Checked = False
             Dim dt As DataTable
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
@@ -2877,6 +2897,7 @@ Public Class UC_P2
                 With dt.Rows(0)
                     Find_SaleUnit_ForReg(.Item("sUName"))
                     txtStName.Text = .Item("StockName").ToString
+                    txtPurchasePrice.Text = .Item("PPrice").ToString
                     If .Item("CrStd") = 0 Then
                         With DgvPrice
                             .Columns(1).HeaderText = "လက်လီ Ks"
@@ -2891,6 +2912,7 @@ Public Class UC_P2
                                     .Rows(0).Cells(2).ReadOnly = False
                                     .Rows(0).Cells(3).ReadOnly = False
                                 End If
+
                                 .Rows(0).Cells(0).Value = cbo1Unit.Text
                                 .Rows(0).Cells(1).Value = dt.Rows(0).Item("SPrice1")
                                 .Rows(0).Cells(2).Value = dt.Rows(0).Item("SPrice2")
@@ -2940,6 +2962,7 @@ Public Class UC_P2
                                     .Rows(3).Cells(3).Value = dt.Rows(0).Item("Su4Price3")
                                 End If
                             End If
+
                         End With
                     Else
                         With DgvPrice
@@ -3007,7 +3030,11 @@ Public Class UC_P2
                                     .Rows(3).Cells(3).Value = dt.Rows(0).Item("FSu4Price3")
                                 End If
                             End If
-
+                            'sUName,StockName,SPrice1,SPrice2,SPrice3
+                            'Su2Price1,Su2Price2,Su2Price3,Su3Price1,Su3Price2,Su3Price3
+                            'Su4Price1,Su4Price2,Su4Price3,FSPrice1,FSPrice2,FSPrice3,
+                            'FSu2Price1,FSu2Price2,FSu2Price3,FSu3Price1,FSu3Price2,FSu3Price3
+                            'FSu4Price1,FSu4Price2,FSu4Price3
                         End With
                     End If
                     cboPUnit.Text = .Item("UName")
@@ -3049,10 +3076,11 @@ Public Class UC_P2
                     End If
                 End With
                 isStockIsNew = False
+                txtPPercent.Enabled = True
             Else
+                txtPPercent.Enabled = False
                 txtClrs_SUnit()
                 txtStName.Focus()
-
             End If
         Else
             txtClrs_SUnit()
@@ -3119,6 +3147,10 @@ Public Class UC_P2
             DgvPrice.Columns(2).HeaderText = "လက်ကား " & SelectedCurrency
             DgvPrice.Columns(3).HeaderText = "လက်ကား ၂ " & SelectedCurrency
         End If
+    End Sub
+
+    Private Sub txtPPercent_EnabledChanged(sender As Object, e As EventArgs) Handles txtPPercent.EnabledChanged
+        ChkBOPercent.Enabled = txtPPercent.Enabled
     End Sub
 #End Region
 End Class

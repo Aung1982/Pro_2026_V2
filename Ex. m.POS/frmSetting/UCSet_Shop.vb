@@ -434,6 +434,7 @@ Public Class UCSet_Shop
                 St_AppRegDate = NewDate
                 get_TaxPer = 0
                 If is_TaxInclude Then get_TaxPer = ChangeNumber(txtTaxPer.Text)
+                VrLanCheck()
                 With FrmDeshboard
                     If Std_Currency <> "" Then
                         .lblCurrency.Visible = True

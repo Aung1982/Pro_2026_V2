@@ -161,19 +161,30 @@ Public Class FrmSsOption
 
     Private Sub btnCrdSale_Click(sender As Object, e As EventArgs) Handles btnCrdSale.Click
         Me.Close()
-        ' UC_Sale.CustSale()
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
 
         UC_Sale.Action_Sale(Keys.F7)
     End Sub
 
     Private Sub btnDraft_Click(sender As Object, e As EventArgs) Handles btnDraft.Click
         Me.Close()
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
         UC_Sale.Action_Sale(Keys.F8)
     End Sub
 
     Private Sub btnTras_Click_1(sender As Object, e As EventArgs) Handles btnTras.Click
         If P_s_Tran = 0 Then
             MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
         With FrmSale_Tran_Usg_Dmg
@@ -190,6 +201,10 @@ Public Class FrmSsOption
     Private Sub btnUsed_Click(sender As Object, e As EventArgs) Handles btnUsed.Click
         If P_s_Used = 0 Then
             MsgBox("Not Allowed!")
+            Exit Sub
+        End If
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
             Exit Sub
         End If
         With Frm_Sale_In_Used_Dmg
@@ -220,7 +235,10 @@ Public Class FrmSsOption
             MsgBox("Not Allowed!")
             Exit Sub
         End If
-
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
         With Frm_Sale_In_Used_Dmg
             .Text = "အပျက်အစီးစာရင်းသွင်းရန်"
             Me.Close()
@@ -250,11 +268,19 @@ Public Class FrmSsOption
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles btnOrder.Click
         Me.Close()
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
         UC_Sale.Action_Sale(Keys.F9)
     End Sub
 
     Private Sub btnBank_Click(sender As Object, e As EventArgs) Handles btnBank.Click
         Me.Close()
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
         UC_Sale.Action_Sale(Keys.F10)
     End Sub
 
@@ -330,6 +356,10 @@ Public Class FrmSsOption
         '    Me.Close()
         '    Exit Sub
         'End If
+        If UC_Sale.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
         Me.Close()
         If is_Delivery Then UC_Sale.Action_Sale(Keys.F6)
     End Sub
@@ -362,6 +392,10 @@ Public Class FrmSsOption
             MsgBox("Not Allowed!")
             Exit Sub
         End If
+        'If UC_Sale.dt_Src.Rows.Count = 0 Then
+        '    MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+        '    Exit Sub
+        'End If
         Me.Close()
         FrmSaleCancel.ShowDialog()
     End Sub

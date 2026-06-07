@@ -60,6 +60,13 @@ Public Class UCItemSetPrice
         End With
     End Sub
     Public Sub LoadIni()
+        If isOwnerAccount(RegAcNo) = False Then
+            lblAll.Visible = False
+            btnAll.Visible = False
+        Else
+            lblAll.Visible = True
+            btnAll.Visible = True
+        End If
         sAID = 0
         isByOne = False
         Dgv_Row = Me.DgvRow
@@ -607,18 +614,7 @@ Public Class UCItemSetPrice
         End Try
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-        If isByOne And sAID > 0 Then
-            EditByOne()
-        Else
-            If chkDoAction.Checked Then
-                EditByAll()
-            Else
-                EditByAllPercent()
-            End If
-        End If
-    End Sub
-    Private Sub EditByOne()
+    Private Sub EditByOne(ByVal isAll As Integer)
         If sAID = 0 Then
             MsgBox("Select Data First!")
             Exit Sub
@@ -643,7 +639,13 @@ Public Class UCItemSetPrice
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("rkey") = RegKey
         jsonObjectnew("CrStd") = Dgv_Row.Rows(0).Cells(7).Value.ToString
-        jsonObjectnew("Store") = Dgv_Row.Rows(0).Cells(1).Value.ToString
+
+        If isAll = 0 Then
+            jsonObjectnew("Store") = Dgv_Row.Rows(0).Cells(1).Value.ToString
+        Else
+            jsonObjectnew("Store") = "" 'Dgv_Row.Rows(0).Cells(1).Value.ToString
+        End If
+
         jsonObjectnew("Barcode") = Dgv_Row.Rows(0).Cells(2).Value.ToString
         jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("AID") = sAID.ToString
@@ -691,7 +693,7 @@ Public Class UCItemSetPrice
         sAID = 0
         isByOne = False
     End Sub
-    Private Sub EditByAllPercent()
+    Private Sub EditByAllPercent(ByVal isAll As Integer)
 
         If chkDoActionByPPrice.Checked = False Then
             MsgBox("Check      ရာခိုင်နှုန်းဖြင့် သတ်မှတ်မည်!")
@@ -708,6 +710,7 @@ Public Class UCItemSetPrice
         jsonObjectnew("DoType") = cboDoType.Text
         jsonObjectnew("CboSerch") = CboSerch.Text
         jsonObjectnew("RegAcNo") = RegAcNo
+        jsonObjectnew("isAll") = isAll
         With DgvPriceByPer
             jsonObjectnew("SPrice1") = ChangeNumber(.Rows(0).Cells(1).Value.ToString).ToString
             jsonObjectnew("SPrice2") = ChangeNumber(.Rows(0).Cells(2).Value.ToString).ToString
@@ -743,7 +746,7 @@ Public Class UCItemSetPrice
         sAID = 0
         isByOne = False
     End Sub
-    Private Sub EditByAll()
+    Private Sub EditByAll(ByVal isAll As Integer)
         If chkDoAction.Checked = False Then
             MsgBox("Check confirm!")
             Exit Sub
@@ -763,11 +766,10 @@ Public Class UCItemSetPrice
         Dim Act As String = "Amt"
         If ChkPercent.Checked Then Act = "%"
         jsonObjectnew("Action") = Act
-        'jsonObjectnew("Percent") = ChangeNumber(txtPercent.Text).ToString
         jsonObjectnew("Amount") = ChangeNumber(txtAmount.Text).ToString
-        'jsonObjectnew("RegAcNo") = RegAcNo
         jsonObjectnew("DoType") = cboDoType.Text
         jsonObjectnew("CboSerch") = CboSerch.Text
+        jsonObjectnew("isAll") = isAll
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Stock/UpdatePricePurchase_ByList", jsonToSendnew)
         If responseDictnew.ContainsKey("message") Then
@@ -935,4 +937,27 @@ Public Class UCItemSetPrice
         'RecalcRow(e.RowIndex)
     End Sub
 
+    Private Sub btnAll_Click(sender As Object, e As EventArgs) Handles btnAll.Click
+        If isByOne And sAID > 0 Then
+            EditByOne(1)
+        Else
+            If chkDoAction.Checked Then
+                EditByAll(1)
+            Else
+                EditByAllPercent(1)
+            End If
+        End If
+    End Sub
+
+    Private Sub btnByOne_Click(sender As Object, e As EventArgs) Handles btnByOne.Click
+        If isByOne And sAID > 0 Then
+            EditByOne(0)
+        Else
+            If chkDoAction.Checked Then
+                EditByAll(0)
+            Else
+                EditByAllPercent(0)
+            End If
+        End If
+    End Sub
 End Class

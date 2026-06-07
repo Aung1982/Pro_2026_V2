@@ -55,7 +55,7 @@ Public Class FrmAccSetStore
             Dim sq As String = ""
             For i As Integer = 0 To DgvCust.Rows.Count - 1
                 sq = sq & DgvCust.Rows(i).Cells(1).Value.ToString()
-                If i <> DgvCust.Rows.Count - 2 Then sq = sq & "£"
+                If i <> DgvCust.Rows.Count - 1 Then sq = sq & "£"
             Next
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("sq") = sq

@@ -1581,8 +1581,8 @@ Public Class UCSale
                             'IMEI or  Expired Date မရှိရင်
                             'If UCSaleOut.chk_SaleFoc.Checked = False Then
                             If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                                Cbo_SType.Focus()
-                                Cbo_SType.DroppedDown = True
+                                SPriceAuto()
+
                                 'ElseIf tx_Price.Enabled = True Then
                             ElseIf tx_Price.ReadOnly = False Then
                                 tx_Price.Focus()
@@ -1597,9 +1597,9 @@ Public Class UCSale
                         End If
 
                     ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                        Cbo_SType.Focus()
-                        Cbo_SType.DroppedDown = True
-                        'ElseIf tx_Price.Enabled = True Then
+                        'Cbo_SType.Focus()
+                        'Cbo_SType.DroppedDown = True
+                        SPriceAuto()
                     ElseIf tx_Price.ReadOnly = False Then
                         tx_Price.Focus()
                         tx_Price.SelectAll()
@@ -1612,6 +1612,19 @@ Public Class UCSale
                 End If
                 CalAmount()
         End Select
+    End Sub
+    Private Sub SPriceAuto()
+        If Cbo_SType.SelectedIndex = 0 Then
+            Cbo_SType.Focus()
+            Cbo_SType.DroppedDown = True
+        Else
+            If UCSaleOut.chk_SaleFoc.Checked Then
+                tx_Price.Text = 0
+            Else
+                getSPrice(Cbo_SType.Text)
+            End If
+            cboSlaeType_DropDownClosed()
+        End If
     End Sub
     Private Sub lblUnit2_KeyDown(sender As Object, e As KeyEventArgs) 'Handles lblUnit2.KeyDown
         Select Case e.KeyData
@@ -1674,9 +1687,10 @@ Public Class UCSale
                         If isDropDown_ = False Then
                             'IMEI or  Expired Date မရှိရင်
                             If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                                Cbo_SType.Focus()
-                                Cbo_SType.DroppedDown = True
-                                'ElseIf tx_Price.Enabled = True Then
+                                'Cbo_SType.Focus()
+                                'Cbo_SType.DroppedDown = True
+                                SPriceAuto()
+
                             ElseIf tx_Price.ReadOnly = False Then
                                 tx_Price.Focus()
                                 tx_Price.SelectAll()
@@ -1689,8 +1703,9 @@ Public Class UCSale
                         End If
 
                     ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                        Cbo_SType.Focus()
-                        Cbo_SType.DroppedDown = True
+                        'Cbo_SType.Focus()
+                        'Cbo_SType.DroppedDown = True
+                        SPriceAuto()
                     ElseIf tx_Price.ReadOnly = False Then
                         tx_Price.Focus()
                         tx_Price.SelectAll()
@@ -1775,8 +1790,9 @@ Public Class UCSale
                         If isDropDown_ = False Then
                             'IMEI or  Expired Date မရှိရင်
                             If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                                Cbo_SType.Focus()
-                                Cbo_SType.DroppedDown = True
+                                'Cbo_SType.Focus()
+                                'Cbo_SType.DroppedDown = True
+                                SPriceAuto()
                             ElseIf tx_Price.ReadOnly = False Then
                                 tx_Price.Focus()
                                 tx_Price.SelectAll()
@@ -1790,8 +1806,9 @@ Public Class UCSale
                         End If
 
                     ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                        Cbo_SType.Focus()
-                        Cbo_SType.DroppedDown = True
+                        'Cbo_SType.Focus()
+                        'Cbo_SType.DroppedDown = True
+                        SPriceAuto()
                     ElseIf tx_Price.ReadOnly = False Then
                         tx_Price.Focus()
                         tx_Price.SelectAll()
@@ -1855,9 +1872,10 @@ Public Class UCSale
                     If isDropDown_ = False Then
                         'IMEI or  Expired Date မရှိရင်
                         If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                            Cbo_SType.Focus()
-                            Cbo_SType.DroppedDown = True
-                            'ElseIf tx_Price.Enabled = True Then
+                            'Cbo_SType.Focus()
+                            'Cbo_SType.DroppedDown = True
+                            SPriceAuto()
+
                         ElseIf tx_Price.ReadOnly = False Then
                             tx_Price.Focus()
                             tx_Price.SelectAll()
@@ -1871,8 +1889,9 @@ Public Class UCSale
                     End If
 
                 ElseIf Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-                    Cbo_SType.Focus()
-                    Cbo_SType.DroppedDown = True
+                    'Cbo_SType.Focus()
+                    'Cbo_SType.DroppedDown = True
+                    SPriceAuto()
                 ElseIf tx_Price.ReadOnly = False Then
                     tx_Price.Focus()
                     tx_Price.SelectAll()
@@ -1905,9 +1924,10 @@ Public Class UCSale
         End If
 
         If Cbo_SType.Enabled = True And UCSaleOut.chk_SaleFoc.Checked = False Then
-            Cbo_SType.Focus()
-            Cbo_SType.DroppedDown = True
-            'ElseIf tx_Price.Enabled = True Then
+            'Cbo_SType.Focus()
+            'Cbo_SType.DroppedDown = True
+            SPriceAuto()
+
         ElseIf tx_Price.ReadOnly = False Then
             tx_Price.Focus()
             tx_Price.SelectAll()
@@ -1918,7 +1938,7 @@ Public Class UCSale
             If txtBcodeEnt.Text <> "" And txtBcodeEnt.Text <> "" Then AddToSell()
         End If
     End Sub
-    Private Sub cboSlaeType_DropDownClosed(sender As Object, e As EventArgs) ' Handles cboSlaeType.DropDownClosed
+    Private Sub cboSlaeType_DropDownClosed() 'sender As Object, e As EventArgs) ' Handles cboSlaeType.DropDownClosed
         '        If tx_Price.Enabled = True Then
         If tx_Price.ReadOnly = False Then
             tx_Price.Focus()
@@ -2552,7 +2572,20 @@ Public Class UCSale
                 CustID = 0
                 CustName = ""
                 lbl_CustomerName.Text = ""
+                'txtClrs
+                UsedPoint = 0
+                DoDisEnter = False
                 txtClrs_2()
+                tx_Price.Text = "0"
+                tx_Total.Text = "0"
+                lbl_Qty.Text = "0"
+                txtoPrice.Text = "0"
+                txtQty.Text = "0"
+                txtGTotal.Text = "0"
+                txtItDiscount.Text = "0"
+                txtQty.Enabled = True
+                'End Clrs
+
             End If
             MsgBox(responseDictnew1("message").ToString)
         End If
@@ -2680,6 +2713,19 @@ Public Class UCSale
             CustID = 0
             CustName = ""
             lbl_CustomerName.Text = ""
+            'txtClrs
+            UsedPoint = 0
+            DoDisEnter = False
+            txtClrs_2()
+            tx_Price.Text = "0"
+            tx_Total.Text = "0"
+            lbl_Qty.Text = "0"
+            txtoPrice.Text = "0"
+            txtQty.Text = "0"
+            txtGTotal.Text = "0"
+            txtItDiscount.Text = "0"
+            txtQty.Enabled = True
+            'End Clrs
             txtBarCode.Focus()
         Else
             MsgBox("Error!")

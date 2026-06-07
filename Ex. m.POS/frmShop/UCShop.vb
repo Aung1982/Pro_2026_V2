@@ -168,6 +168,10 @@ Public Class UCShop
         If Banner_Link <> "" Then NavigateWebURL(Banner_Link, l_Browser)
     End Sub
 
+    Private Sub Label5_Click(sender As Object, e As EventArgs) Handles Label5.Click
+        FrmFeedback.ShowDialog()
+    End Sub
+
     Private Sub OnlineCLoginNotOpening()
         isStockAdjFinish = False
         Dim SrvDate As String = ""
@@ -280,6 +284,7 @@ Public Class UCShop
         If Chk > 0 Then
             If BackgroundWorker1.IsBusy = False Then BackgroundWorker1.RunWorkerAsync()
         End If
+
         'End If
         '@@@@@@@@@@@@@@@@@
         'End With
