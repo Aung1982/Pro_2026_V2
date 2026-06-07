@@ -1084,17 +1084,26 @@ Public Class UCCashBook
         Dim leftOpening As CashBookItem = leftItems.FirstOrDefault(Function(x) x.IsOpening)
         Dim rightClosing As CashBookItem = rightItems.FirstOrDefault(Function(x) x.IsClosing)
 
+        Dim leftNoCalculate As CashBookItem = leftItems.FirstOrDefault(Function(x) x.IsNoCalculate)
+        Dim rightNoCalculate As CashBookItem = rightItems.FirstOrDefault(Function(x) x.IsNoCalculate)
+
+        Dim NoC_inAmt As Double = leftNoCalculate.Cash ' leftNoCalculate.Sum(Function(x) x.Cash)
+        Dim NoC_inAmt_b As Double = leftNoCalculate.Bank '  leftNoCalculate.Sum(Function(x) x.Bank)
+
+        Dim NoC_outAmt As Double = rightNoCalculate.Cash ' rightItems.Sum(Function(x) x.Cash)
+        Dim NoC_outAmt_b As Double = rightNoCalculate.Bank ' rightItems.Sum(Function(x) x.Bank)
+
         Dim leftNormal As List(Of CashBookItem) =
         leftItems.Where(Function(x) Not x.IsOpening).ToList()
-
+        '            If typ = "NoCalculate" Then Continue For
         Dim rightNormal As List(Of CashBookItem) =
         rightItems.Where(Function(x) Not x.IsClosing).ToList()
 
-        Dim inAmt As Double = leftItems.Sum(Function(x) x.Cash)
-        Dim inAmt_b As Double = leftItems.Sum(Function(x) x.Bank)
+        Dim inAmt As Double = leftItems.Sum(Function(x) x.Cash) - NoC_inAmt
+        Dim inAmt_b As Double = leftItems.Sum(Function(x) x.Bank) - NoC_inAmt_b
 
-        Dim outAmt As Double = rightItems.Sum(Function(x) x.Cash)
-        Dim outAmt_b As Double = rightItems.Sum(Function(x) x.Bank)
+        Dim outAmt As Double = rightItems.Sum(Function(x) x.Cash) - NoC_outAmt
+        Dim outAmt_b As Double = rightItems.Sum(Function(x) x.Bank) - NoC_outAmt_b
 
         ' (1) Opening row => left only
         If leftOpening IsNot Nothing Then
@@ -1148,16 +1157,6 @@ Public Class UCCashBook
 
     Private Sub AddCashBookColumns()
 
-        'DgvCB.Columns("LDesc").Width = 360
-        'DgvCB.Columns("LCash").Width = 110
-        'DgvCB.Columns("LBank").Width = 90
-        'DgvCB.Columns("LTotal").Width = 110
-
-        'DgvCB.Columns("RDesc").Width = 360
-        'DgvCB.Columns("RCash").Width = 110
-        'DgvCB.Columns("RBank").Width = 90
-        'DgvCB.Columns("RTotal").Width = 110
-
 
         DgvCB.Columns("LDesc").SortMode = DataGridViewColumnSortMode.NotSortable
         DgvCB.Columns("LCash").SortMode = DataGridViewColumnSortMode.NotSortable
@@ -1201,6 +1200,8 @@ Public Class UCCashBook
             Dim isOpening As Boolean = (desc = "ယနေ့စာရင်းဖွင့်ငွေ" OrElse typ = "CAOpening")
             Dim isClosing As Boolean = (desc = "ယနေ့စာရင်းပိတ်ငွေ" OrElse typ = "CAClosing")
 
+            Dim isNoCalculate As Boolean = (typ = "NoCalculate")
+
             If amt = 0 AndAlso amt_b = 0 AndAlso Not isOpening AndAlso Not isClosing Then
                 Continue For
             End If
@@ -1212,7 +1213,8 @@ Public Class UCCashBook
             .Total = amt + amt_b,
             .Type = typ,
             .IsOpening = isOpening,
-            .IsClosing = isClosing
+            .IsClosing = isClosing,
+            .IsNoCalculate = isNoCalculate
         }
 
             lst.Add(x)
@@ -1274,6 +1276,7 @@ Public Class UCCashBook
         Public Property Type As String = ""
         Public Property IsOpening As Boolean = False
         Public Property IsClosing As Boolean = False
+        Public Property IsNoCalculate As Boolean = False
     End Class
     Private Sub ToolStripMenuItem32_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem32.Click
         FrmPayYanShiExpense.Text = "ရရန်ရှိဝင်ငွေ (မှတ်တမ်း)"

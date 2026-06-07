@@ -913,14 +913,28 @@ Public Class UC_SVr
                 Exit Sub
             End If
             If Intr_Condi = True Then
+                Dim isCreditSale As Integer = dt_Refund.Rows(0).Item("isCrdSale") ' Dgv_Refund.Rows(0).Cells(16).Value
+                Dim CID_ As Integer = dt_Refund.Rows(0).Item("CID") '  Dgv_Refund.Rows(0).Cells(11).Value
+                Dim isCrdeit_ As Boolean = False
+                'Start 
+                If isCreditSale = 1 And CID_ <> 0 Then
+                    With FrmReturnCashOrCreditvb
+                        .ShowDialog()
+                        isCrdeit_ = .isCredit
+                    End With
+                End If
+                'End
+
                 Dim DefAmt As Double = 0
                 Dim Store As String = ""
                 Dim CashBank As String = ""
-                With FrmRefundCashBank
-                    .ShowDialog()
-                    If .isReturn = False Then Exit Sub
-                    CashBank = .cboBankName.Text
-                End With
+                If isCrdeit_ = False Then ' false လက်ငင် - ငွေပြန်အမ်း
+                    With FrmRefundCashBank
+                        .ShowDialog()
+                        If .isReturn = False Then Exit Sub
+                        CashBank = .cboBankName.Text
+                    End With
+                End If
 
                 'Qty * ((Price + Tax) - Discount)
                 For j As Integer = 0 To dt_Refund.Rows().Count - 1
@@ -930,163 +944,167 @@ Public Class UC_SVr
                         End If
                     End With
                 Next
+
                 Dim ReFundAmt As Double = DefAmt
-                Dim isCreditSale As Integer = dt_Refund.Rows(0).Item("isCrdSale") ' Dgv_Refund.Rows(0).Cells(16).Value
-                Dim CID_ As Integer = dt_Refund.Rows(0).Item("CID") '  Dgv_Refund.Rows(0).Cells(11).Value
-                If isCreditSale = 1 And CID_ <> 0 Then
-                    Dim b_Date As String = dt_Refund.Rows(0).Item("IDate").ToString ' Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
-                    Dim InAmt As Double = 0 ' CashAmt(0)
-                    Dim InAmt_b As Double = 0 ' CashAmt(1)
-                    Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
-                    Dim jsonObject As New JObject()
-                    jsonObject("RegKey") = RegKey
-                    jsonObject("IDate") = b_Date
-                    jsonObject("VrNo") = SelectedVouNo
-                    jsonObject("b_SAID") = CID_.ToString()
-                    Dim jsonToSend As String = jsonObject.ToString()
-                    Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/PurchaseRefund3val_2", jsonToSend)
-                    If api.Success Then
-                        InAmt = ChangeNumber(api.val_1)
-                        InAmt_b = ChangeNumber(api.val_2)
-                        Blc_AID = CInt(ChangeNumber(api.val_3))
-                    Else
-                        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
-                        Exit Sub
-                    End If
-                    Dim Blc_Upd As Double = 0
-                    Dim B_Upd As String = ""
 
-                    Dim CashTypeAmt As Double = 0
-                    Dim CashType As String
-                    If InAmt > 0 Then
-                        CashTypeAmt = InAmt
-                        CashType = "InAmt"
-                    Else
-                        CashTypeAmt = InAmt_b
-                        CashType = "InAmt_b"
-                    End If
-                    B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                    If DefAmt < CashTypeAmt Then
-                        B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                        Blc_Upd = DefAmt
-                    Else
-                        B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
-                        Blc_Upd = CashTypeAmt
-                    End If
-                    If Blc_Upd > 0 Then
-                        Dim d2 As Integer = MessageBox.Show("အရောင်းဘောင်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
-                                                                " ရှိသည်၊ ယခု Cancel အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)", "Warning",
-                                                                                                                                      MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                        If d2 = 6 Then
-                            isCreditSale = 1
-                        Else
-                            ReFundAmt = 0
-                            isCreditSale = 0
-                        End If
-                    Else
-                        ReFundAmt = 0
-                        isCreditSale = 0
-                    End If
-                End If
+                'If isCreditSale = 1 And CID_ <> 0 Then
+                '    Dim b_Date As String = dt_Refund.Rows(0).Item("IDate").ToString ' Dgv_Refund.Rows(0).Cells(5).Value.ToString() ' dt.ToString("yyyy-MM-dd")
+                '    Dim InAmt As Double = 0 ' CashAmt(0)
+                '    Dim InAmt_b As Double = 0 ' CashAmt(1)
+                '    Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
+                '    Dim jsonObject As New JObject()
+                '    jsonObject("RegKey") = RegKey
+                '    jsonObject("IDate") = b_Date
+                '    jsonObject("VrNo") = SelectedVouNo
+                '    jsonObject("b_SAID") = CID_.ToString()
+                '    Dim jsonToSend As String = jsonObject.ToString()
+                '    Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/PurchaseRefund3val_2", jsonToSend)
+                '    If api.Success Then
+                '        InAmt = ChangeNumber(api.val_1)
+                '        InAmt_b = ChangeNumber(api.val_2)
+                '        Blc_AID = CInt(ChangeNumber(api.val_3))
+                '    Else
+                '        MsgBox(api.Message & " (Code: " & api.ErrorCode & ")")
+                '        Exit Sub
+                '    End If
+                '    Dim Blc_Upd As Double = 0
+                '    Dim B_Upd As String = ""
+
+                '    Dim CashTypeAmt As Double = 0
+                '    Dim CashType As String
+                '    If InAmt > 0 Then
+                '        CashTypeAmt = InAmt
+                '        CashType = "InAmt"
+                '    Else
+                '        CashTypeAmt = InAmt_b
+                '        CashType = "InAmt_b"
+                '    End If
+                '    B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
+                '    If DefAmt < CashTypeAmt Then
+                '        B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
+                '        Blc_Upd = DefAmt
+                '    Else
+                '        B_Upd = CashType & " =  " & CashType & " - '" & CashTypeAmt & "'"
+                '        Blc_Upd = CashTypeAmt
+                '    End If
+                '    If Blc_Upd > 0 Then
+                '        Dim d2 As Integer = MessageBox.Show("အရောင်းဘောင်ချာအတွက် သွင်းထားသောငွေ၊ " & CashTypeAmt &
+                '                                                " ရှိသည်၊ ယခု Cancel အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)", "Warning",
+                '                                                                                                                      MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+                '        If d2 = 6 Then
+                '            isCreditSale = 1
+                '        Else
+                '            ReFundAmt = 0
+                '            isCreditSale = 0
+                '        End If
+                '    Else
+                '        ReFundAmt = 0
+                '        isCreditSale = 0
+                '    End If
+                'End If
+
                 Prt_Vr_DGV_2.Rows.Clear()
-                Dim p As Integer = 0
-                Dim PrintAmt As Double = 0 'ChangeNumber(txtAmount.Text)
-                'ဒီနေရာမှစ၍ API ရေးရန်
-                '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList
-                Dim orderListnew As New List(Of Dictionary(Of String, String))()
-                For j As Integer = 0 To dt_Refund.Rows().Count - 1
-                    With dt_Refund.Rows(j)
-                        If .Item("isEdit") = 1 Then
-                            Dim map As New Dictionary(Of String, String)()
-                            'map("pQty") = .Cells(13).Value.ToString() 'Return လုပ်လိုက်တဲ့ pURCHASE Qty - Consign အတွက် 
-                            'map("ReduceRpQty") = .Item("Barcode").ToString '  .Cells(25).Value.ToString()
-                            'pQty, ReduceRpQty api ဘက်မှာ convert လုပ်ပါမယ်
-                            map("SaveSuName") = .Item("SaveSuName").ToString
-                            map("SaveSuQtyFList") = .Item("SaveSuQtyFList").ToString
-                            map("SaveSuQty") = .Item("SaveSuQty").ToString
-                            '    'SaveSuName (qtyList)  --Formul Qty Label
-                            '    'SaveSuQtyFList (QtyVal) --Formul Qty value
+                    Dim p As Integer = 0
+                    Dim PrintAmt As Double = 0 'ChangeNumber(txtAmount.Text)
+                    'ဒီနေရာမှစ၍ API ရေးရန်
+                    '   //dt_Refund AID,StockName,dQty,UName,Price,oQty,mQty,CID,IDate,Barcode,Store,isFOC,IMEI,StockName_o,PPrice,isConsign,SaveSuName,SaveSuQtyFList
+                    Dim orderListnew As New List(Of Dictionary(Of String, String))()
+                    For j As Integer = 0 To dt_Refund.Rows().Count - 1
+                        With dt_Refund.Rows(j)
+                            If .Item("isEdit") = 1 Then
+                                Dim map As New Dictionary(Of String, String)()
+                                'map("pQty") = .Cells(13).Value.ToString() 'Return လုပ်လိုက်တဲ့ pURCHASE Qty - Consign အတွက် 
+                                'map("ReduceRpQty") = .Item("Barcode").ToString '  .Cells(25).Value.ToString()
+                                'pQty, ReduceRpQty api ဘက်မှာ convert လုပ်ပါမယ်
+                                map("SaveSuName") = .Item("SaveSuName").ToString
+                                map("SaveSuQtyFList") = .Item("SaveSuQtyFList").ToString
+                                map("SaveSuQty") = .Item("SaveSuQty").ToString
+                                '    'SaveSuName (qtyList)  --Formul Qty Label
+                                '    'SaveSuQtyFList (QtyVal) --Formul Qty value
 
-                            map("K_BPrice") = .Item("PPrice").ToString ' .Cells(9).Value.ToString()
-                            map("K_Bcode") = .Item("Barcode").ToString ' .Cells(7).Value.ToString()
-                            map("K_Store") = .Item("Store").ToString '  .Cells(8).Value.ToString()
-                            map("AID") = .Item("AID").ToString '  .Cells(10).Value.ToString()
-                            map("isConsign") = .Item("isConsign").ToString '  .Cells(18).Value.ToString()
-                            map("IMEI") = .Item("IMEI").ToString '  .Cells(17).Value.ToString()
-                            map("ReduceRQty") = .Item("mQty").ToString '  .Cells(24).Value.ToString()
-                            map("sUName") = .Item("UName").ToString '  .Cells(33).Value.ToString() ' အသစ်ထည့်ထား
-                            map("StockName") = .Item("StockName_o").ToString '  .Cells(1).Value.ToString() ' အသစ်ထည့်ထား
-                            map("Price") = .Item("Price").ToString '  .Cells(3).Value.ToString() ' အသစ်ထည့်ထား 
-                            'Print
-                            Prt_Vr_DGV_2.Rows.Add()
-                            'Dim rmk As String = ""
-                            'If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
-                            Prt_Vr_DGV_2.Rows(p).Cells(0).Value = p + 1
-                            Prt_Vr_DGV_2.Rows(p).Cells(1).Value = .Item("StockName_o").ToString
-                            Prt_Vr_DGV_2.Rows(p).Cells(2).Value = .Item("mQty").ToString & " " & .Item("UName").ToString
-                            Prt_Vr_DGV_2.Rows(p).Cells(3).Value = .Item("Price").ToString
-                            Prt_Vr_DGV_2.Rows(p).Cells(4).Value = Tp(.Item("Price") * .Item("mQty")) ' Tpc(.Cells(8).Value)
-                            Prt_Vr_DGV_2.Rows(p).Cells(5).Value = "0" 'Tpc(Dis)
-                            Prt_Vr_DGV_2.Rows(p).Cells(6).Value = .Item("UName").ToString
-                            Prt_Vr_DGV_2.Rows(p).Cells(7).Value = ""
-                            PrintAmt += (.Item("Price") * .Item("mQty"))
-                            p += 1
+                                map("K_BPrice") = .Item("PPrice").ToString ' .Cells(9).Value.ToString()
+                                map("K_Bcode") = .Item("Barcode").ToString ' .Cells(7).Value.ToString()
+                                map("K_Store") = .Item("Store").ToString '  .Cells(8).Value.ToString()
+                                map("AID") = .Item("AID").ToString '  .Cells(10).Value.ToString()
+                                map("isConsign") = .Item("isConsign").ToString '  .Cells(18).Value.ToString()
+                                map("IMEI") = .Item("IMEI").ToString '  .Cells(17).Value.ToString()
+                                map("ReduceRQty") = .Item("mQty").ToString '  .Cells(24).Value.ToString()
+                                map("sUName") = .Item("UName").ToString '  .Cells(33).Value.ToString() ' အသစ်ထည့်ထား
+                                map("StockName") = .Item("StockName_o").ToString '  .Cells(1).Value.ToString() ' အသစ်ထည့်ထား
+                                map("Price") = .Item("Price").ToString '  .Cells(3).Value.ToString() ' အသစ်ထည့်ထား 
+                                'Print
+                                Prt_Vr_DGV_2.Rows.Add()
+                                'Dim rmk As String = ""
+                                'If txtRemark.Text <> "" Then rmk = "မှတ်ချက်။    " & txtRemark.Text
+                                Prt_Vr_DGV_2.Rows(p).Cells(0).Value = p + 1
+                                Prt_Vr_DGV_2.Rows(p).Cells(1).Value = .Item("StockName_o").ToString
+                                Prt_Vr_DGV_2.Rows(p).Cells(2).Value = .Item("mQty").ToString & " " & .Item("UName").ToString
+                                Prt_Vr_DGV_2.Rows(p).Cells(3).Value = .Item("Price").ToString
+                                Prt_Vr_DGV_2.Rows(p).Cells(4).Value = Tp(.Item("Price") * .Item("mQty")) ' Tpc(.Cells(8).Value)
+                                Prt_Vr_DGV_2.Rows(p).Cells(5).Value = "0" 'Tpc(Dis)
+                                Prt_Vr_DGV_2.Rows(p).Cells(6).Value = .Item("UName").ToString
+                                Prt_Vr_DGV_2.Rows(p).Cells(7).Value = ""
+                                PrintAmt += (.Item("Price") * .Item("mQty"))
+                                p += 1
                             'End Prin
-
                             '#########
                             'ဒီနေရာကျန်
                             orderListnew.Add(map)
-                        End If
-                    End With
-                Next
+                            End If
+                        End With
+                    Next
+
+                If isCrdeit_ = True Then 'true ဆိုရင် ငွေ ပြန်မအမ်းတော့ဘူး /  false လက်ငင် - ငွေပြန်အမ်း
+                    ReFundAmt = 0
+                End If
 
                 Dim jsonObjectnew As New JObject()
-                jsonObjectnew("Rmk") = rmk
-                jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
-                jsonObjectnew("CashBank") = CashBank
-                jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
-                jsonObjectnew("RegKey") = RegKey
-                jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
-                jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
-                jsonObjectnew("VrNo") = SelectedVouNo
-                jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
-                jsonObjectnew("LoginStore") = LoginStore
-                jsonObjectnew("LoginCashAccount") = LoginCashAccount
-                jsonObjectnew("isCreditSale") = isCreditSale.ToString
-                jsonObjectnew("RegAcNo") = RegAcNo
-                jsonObjectnew("is_Consigment") = is_Consigment.ToString
-                jsonObjectnew("CID_") = CID_.ToString
-                jsonObjectnew("LogType") = rtnType
-                'Dim isFIFO_Lifi As Integer = 0
-                'If St_GpCalculationType = 2 Then isFIFO_Lifi = 1
-                'If St_GpCalculationType = 3 Then isFIFO_Lifi = 2
-                'jsonObjectnew("FifoLifo") = isFIFO_Lifi.ToString
+                    jsonObjectnew("Rmk") = rmk
+                    jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
+                    jsonObjectnew("CashBank") = CashBank
+                    jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd")
+                    jsonObjectnew("RegKey") = RegKey
+                    jsonObjectnew("is_ImeiUsed") = is_ImeiUsed.ToString
+                    jsonObjectnew("is_ExpiredUsed") = is_ExpiredUsed.ToString
+                    jsonObjectnew("VrNo") = SelectedVouNo
+                    jsonObjectnew("ReFundAmt") = ReFundAmt.ToString
+                    jsonObjectnew("LoginStore") = LoginStore
+                    jsonObjectnew("LoginCashAccount") = LoginCashAccount
+                    jsonObjectnew("isCreditSale") = isCreditSale.ToString
+                    jsonObjectnew("RegAcNo") = RegAcNo
+                    jsonObjectnew("is_Consigment") = is_Consigment.ToString
+                    jsonObjectnew("CID_") = CID_.ToString
+                    jsonObjectnew("LogType") = rtnType
+                    'Dim isFIFO_Lifi As Integer = 0
+                    'If St_GpCalculationType = 2 Then isFIFO_Lifi = 1
+                    'If St_GpCalculationType = 3 Then isFIFO_Lifi = 2
+                    'jsonObjectnew("FifoLifo") = isFIFO_Lifi.ToString
 
-                jsonObjectnew("address") = JArray.FromObject(orderListnew)
-                Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                Me.Cursor = Cursors.WaitCursor
-                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Edit_Refund_Sale", jsonToSendnew)
-                Me.Cursor = Cursors.Arrow
-                If responseDictnew.ContainsKey("message") Then
-                    If responseDictnew("std") = 0 Then
-                        Print(PrintAmt)
-                        Try
-                            DgvVr.Rows.Remove(DgvVr.CurrentRow)
-                        Catch ex As Exception
-                            DgvVr.Rows.Clear()
-                        End Try
-                        dt_Refund.Rows.Clear()
-                        Dgv_Refund.Rows.Clear()
-                        DgvRefundedItem.Rows.Clear()
-                        btnDeleteVou.Visible = False
-                        btnSave.Visible = False
-                        empty()
+                    jsonObjectnew("address") = JArray.FromObject(orderListnew)
+                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                    Me.Cursor = Cursors.WaitCursor
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Edit_Refund_Sale", jsonToSendnew)
+                    Me.Cursor = Cursors.Arrow
+                    If responseDictnew.ContainsKey("message") Then
+                        If responseDictnew("std") = 0 Then
+                            Print(PrintAmt)
+                            Try
+                                DgvVr.Rows.Remove(DgvVr.CurrentRow)
+                            Catch ex As Exception
+                                DgvVr.Rows.Clear()
+                            End Try
+                            dt_Refund.Rows.Clear()
+                            Dgv_Refund.Rows.Clear()
+                            DgvRefundedItem.Rows.Clear()
+                            btnDeleteVou.Visible = False
+                            btnSave.Visible = False
+                            empty()
+                        End If
+                        'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
+                        MsgBox(responseDictnew("message").ToString())
                     End If
-                    'FrmSaleComplete.ShowToast(responseDictnew("message").ToString(), "Message")
-                    MsgBox(responseDictnew("message").ToString())
-                End If
-            Else
-                MsgBox("Offline mode ဖြင့် သုံးမရပါ")
+                Else
+                    MsgBox("Offline mode ဖြင့် သုံးမရပါ")
             End If
         Catch ex As Exception
             Me.Cursor = Cursors.Arrow

@@ -2010,14 +2010,19 @@ Public Class UCPosRpt
             '    dgv.Columns.Add("colStore", "ဆိုင် / ဆိုင်ခွဲ")
             '    dgv.Columns.Add("colTotal", "စုစုပေါင်း")
 
-            Case "Barcode", "ကုန်ပစ္စည်းအမည်"
-                If v_ = "" Then
+            Case "Barcode", "ကုန်ပစ္စည်းအမည်", "လက်ကျန်မလို"
+                If v_ = "" And cboSaleType.Text <> "လက်ကျန်မလို" Then
                     MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
                     Exit Sub
                 End If
 
                 If cboSaleType.Text = "ကုန်ပစ္စည်းအမည်" Then p_ = "@StockName"
                 If cboSaleType.Text = "Barcode" Then p_ = "@Barcode"
+
+                If cboSaleType.Text = "လက်ကျန်မလို" Then
+                    p_ = "@isNoStock"
+                    v_ = "1"
+                End If
 
                 SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockItem)
                 Dgv_Stock.Columns("colCatg").Visible = False
@@ -2139,6 +2144,7 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("အမျိုးအစား")
         cboSaleType.Items.Add("အမျိုးအစားခွဲ")
         cboSaleType.Items.Add("Brand")
+        cboSaleType.Items.Add("လက်ကျန်မလို")
         cboSaleType.Items.Add("Discount %")
         If is_ExpiredUsed Then cboSaleType.Items.Add("Expired")
         cboSaleType.Items.Add("လက်ကျန်အများဆုံး")

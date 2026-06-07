@@ -227,7 +227,7 @@ Public Class UCReportAccount
                 Dim jsonToSend As String = jsonObject.ToString()
                 Dim dt As DataTable
                 Me.Cursor = Cursors.WaitCursor
-                Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/get_Calculate_CF", jsonToSend) 'getLedger_SP_dt_2
+                Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/get_Calculate_CF", jsonToSend)
                 Me.Cursor = Cursors.Arrow
                 If api.Success Then
                     dt = api.Table
@@ -1304,7 +1304,7 @@ Public Class UCReportAccount
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Me.Cursor = Cursors.WaitCursor
-        Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/get_Calculate_Ratio", jsonToSend) 'getLedger_SP_dt_2
+        Dim api As ApiResult = Await PostJsonToApi_DT("RptPro/get_Calculate_Ratio", jsonToSend)
         Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table

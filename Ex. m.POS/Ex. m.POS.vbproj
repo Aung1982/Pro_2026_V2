@@ -576,6 +576,12 @@
     <Compile Include="FrmSale\FrmCustPointSet_Cash.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmSale\FrmReturnCashOrCreditvb.Designer.vb">
+      <DependentUpon>FrmReturnCashOrCreditvb.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSale\FrmReturnCashOrCreditvb.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmSetting\UCCashAccount.Designer.vb">
       <DependentUpon>UCCashAccount.vb</DependentUpon>
     </Compile>
@@ -1714,6 +1720,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmCustPointSet_Cash.resx">
       <DependentUpon>FrmCustPointSet_Cash.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSale\FrmReturnCashOrCreditvb.resx">
+      <DependentUpon>FrmReturnCashOrCreditvb.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCCashAccount.resx">
       <DependentUpon>UCCashAccount.vb</DependentUpon>

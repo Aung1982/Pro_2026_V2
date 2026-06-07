@@ -642,8 +642,8 @@ Public Class UCCashAccount
                 For i As Integer = 0 To DgvDetails.Rows.Count - 1
                     'CashName,Opening,BalanceAID,AID,CA_AID,Account,isBank,rKey
                     Dim bAmt As Double = ChangeNumber(DgvDetails.Rows(i).Cells(2).Value.ToString)
-                    If bAmt > 0 Then
-                        Dim map As New Dictionary(Of String, String)()
+                    'If bAmt > 0 Then
+                    Dim map As New Dictionary(Of String, String)()
                         map("CashName") = DgvDetails.Rows(i).Cells(1).Value.ToString
                         map("Opening") = bAmt.ToString
                         'map("AID") = DgvDetails.Rows(i).Cells(3).Value.ToString
@@ -652,7 +652,7 @@ Public Class UCCashAccount
                         map("isBank") = DgvDetails.Rows(i).Cells(6).Value.ToString
                         map("CashAccount") = DgvDetails.Rows(i).Cells(7).Value.ToString
                         orderListnew.Add(map)
-                    End If
+                    'End If
                 Next
             End If
             Dim jsonObjectnew As New JObject()

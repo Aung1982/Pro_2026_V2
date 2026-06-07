@@ -996,6 +996,7 @@ Public Class UC_PVr
             Dim IDate As String = dt_Refund.Rows(0).Item("IDate").ToString '  Dgv_Refund.Rows(0).Cells(19).Value.ToString() ' "IDate"'
             Dim isConsign_ As Integer = dt_Refund.Rows(0).Item("isConsig") ' Dgv_Refund.Rows(0).Cells(22).Value '"isConsig"
             Dim isOpening_ As Integer = dt_Refund.Rows(0).Item("isOpening")
+            Dim b_SAID As Integer = dt_Refund.Rows(0).Item("SID") ' Dgv_Refund.Rows(0).Cells(10).Value '"SID"
 
             If is_ImeiUsed Then
                 For j As Integer = 0 To dt_Refund.Rows().Count - 1
@@ -1012,13 +1013,22 @@ Public Class UC_PVr
                 Next
             End If
             Dim CashBank As String = ""
-            With FrmRefundCashBank
-                .ShowDialog()
-                If .isReturn = False Then Exit Sub
-                CashBank = .cboBankName.Text
-            End With
-
-            Dim b_SAID As Integer = dt_Refund.Rows(0).Item("SID") ' Dgv_Refund.Rows(0).Cells(10).Value '"SID"
+            Dim isCrdeit_ As Boolean = False
+            'Start 
+            If isCrdPurchase = 1 And b_SAID <> 0 Then
+                With FrmReturnCashOrCreditvb
+                    .ShowDialog()
+                    isCrdeit_ = .isCredit
+                End With
+            End If
+            'End
+            If isCrdeit_ = False Then ' false လက်ငင် - ငွေပြန်အမ်း
+                With FrmRefundCashBank
+                    .ShowDialog()
+                    If .isReturn = False Then Exit Sub
+                    CashBank = .cboBankName.Text
+                End With
+            End If
 
             For i As Integer = 0 To dt_Refund.Rows().Count - 1
                 With dt_Refund.Rows(i)
@@ -1058,58 +1068,58 @@ Public Class UC_PVr
             Next
 
             Dim ReFundAmt As Double = DefAmt
-            If isCrdPurchase = 1 And b_SAID <> 0 Then ' API ရေးရန်
-                Dim OutAmt As Double = 0 'CashAmt(0)
-                Dim OutAmt_b As Double = 0 ' CashAmt(1)
-                Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
+            'If isCrdPurchase = 1 And b_SAID <> 0 Then ' API ရေးရန်
+            '    Dim OutAmt As Double = 0 'CashAmt(0)
+            '    Dim OutAmt_b As Double = 0 ' CashAmt(1)
+            '    Dim Blc_AID As Integer = 0 'CInt(CashAmt(2))
 
-                Dim jsonObject As New JObject()
-                jsonObject("RegKey") = RegKey
-                jsonObject("IDate") = IDate
-                jsonObject("VrNo") = VrNo
-                jsonObject("b_SAID") = b_SAID.ToString
-                Dim jsonToSend As String = jsonObject.ToString()
-                Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/PurchaseMMkEditing3val_2", jsonToSend)
-                If api.Success Then
-                    OutAmt = ChangeNumber(api.val_1)
-                    OutAmt_b = ChangeNumber(api.val_2)
-                    Blc_AID = CInt(ChangeNumber(api.val_3))
-                Else
-                    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                    Exit Sub
-                End If
+            '    Dim jsonObject As New JObject()
+            '    jsonObject("RegKey") = RegKey
+            '    jsonObject("IDate") = IDate
+            '    jsonObject("VrNo") = VrNo
+            '    jsonObject("b_SAID") = b_SAID.ToString
+            '    Dim jsonToSend As String = jsonObject.ToString()
+            '    Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/PurchaseMMkEditing3val_2", jsonToSend)
+            '    If api.Success Then
+            '        OutAmt = ChangeNumber(api.val_1)
+            '        OutAmt_b = ChangeNumber(api.val_2)
+            '        Blc_AID = CInt(ChangeNumber(api.val_3))
+            '    Else
+            '        MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
+            '        Exit Sub
+            '    End If
 
-                Dim isPaidedBank As Integer = 0
-                If OutAmt_b > 0 Then isPaidedBank = 1
-                Dim Blc_Upd As Double = 0
-                Dim StrMsg As String = ""
+            '    Dim isPaidedBank As Integer = 0
+            '    If OutAmt_b > 0 Then isPaidedBank = 1
+            '    Dim Blc_Upd As Double = 0
+            '    Dim StrMsg As String = ""
 
-                If isConsign_ = 0 Then
-                    If DefAmt < OutAmt Then
-                        Blc_Upd = DefAmt
-                    Else
-                        Blc_Upd = OutAmt
-                    End If
-                    If isPaidedBank = 0 Then
-                        StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
-                    Else
-                        StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
-                    End If
-                    If Blc_Upd > 0 Then
-                        Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-                        If d2 = 6 Then
-                            ReFundAmt = Blc_Upd
-                            isCrdPurchase = 1
-                        Else
-                            ReFundAmt = 0
-                            isCrdPurchase = 0
-                        End If
-                    Else
-                        ReFundAmt = 0
-                        isCrdPurchase = 0
-                    End If
-                End If
-            End If
+            '    If isConsign_ = 0 Then
+            '        If DefAmt < OutAmt Then
+            '            Blc_Upd = DefAmt
+            '        Else
+            '            Blc_Upd = OutAmt
+            '        End If
+            '        If isPaidedBank = 0 Then
+            '            StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash: " & OutAmt & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+            '        Else
+            '            StrMsg = "ဒီဘောင်ချာအတွက် သွင်းထားသောငွေ၊ Cash by Bank: " & OutAmt_b & " ရှိသည်၊  အဝယ်ပြန်ပို့အတွက် Amount: " & Blc_Upd & " ကိုနုတ်မည် (Yes)"
+            '        End If
+            '        If Blc_Upd > 0 Then
+            '            Dim d2 As Integer = MessageBox.Show(StrMsg, "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            '            If d2 = 6 Then
+            '                ReFundAmt = Blc_Upd
+            '                isCrdPurchase = 1
+            '            Else
+            '                ReFundAmt = 0
+            '                isCrdPurchase = 0
+            '            End If
+            '        Else
+            '            ReFundAmt = 0
+            '            isCrdPurchase = 0
+            '        End If
+            '    End If
+            'End If
 
             'End Back
             'ဒီ နေရာက စပြီး api ရေးရမယ်
@@ -1128,6 +1138,11 @@ Public Class UC_PVr
                     End If
                 End With
             Next
+
+            If isCrdeit_ = True Then 'true ဆိုရင် ငွေ ပြန်မအမ်းတော့ဘူး /  false လက်ငင် - ငွေပြန်အမ်း
+                ReFundAmt = 0
+            End If
+
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("Currency_Rate") = Currency_Rate.ToString
             jsonObjectnew("Rmk") = rmk
