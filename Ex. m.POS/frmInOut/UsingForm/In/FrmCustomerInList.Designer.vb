@@ -40,6 +40,7 @@ Partial Class FrmCustomerInList
         Me.cboSearchType = New System.Windows.Forms.ComboBox()
         Me.lblSubTotal = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.cboCategory = New System.Windows.Forms.ComboBox()
         CType(Me.DGV_AllList, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -144,7 +145,7 @@ Partial Class FrmCustomerInList
         Me.txtSCName.BackColor = System.Drawing.Color.White
         Me.txtSCName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtSCName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSCName.Location = New System.Drawing.Point(266, 23)
+        Me.txtSCName.Location = New System.Drawing.Point(347, 24)
         Me.txtSCName.Name = "txtSCName"
         Me.txtSCName.Size = New System.Drawing.Size(194, 33)
         Me.txtSCName.TabIndex = 2
@@ -156,7 +157,7 @@ Partial Class FrmCustomerInList
         Me.cboSearchType.ForeColor = System.Drawing.Color.Black
         Me.cboSearchType.FormattingEnabled = True
         Me.cboSearchType.Items.AddRange(New Object() {"အမည်", "ဖုန်းနံပါတ်", "မြို့"})
-        Me.cboSearchType.Location = New System.Drawing.Point(148, 22)
+        Me.cboSearchType.Location = New System.Drawing.Point(94, 23)
         Me.cboSearchType.Name = "cboSearchType"
         Me.cboSearchType.Size = New System.Drawing.Size(112, 34)
         Me.cboSearchType.TabIndex = 1
@@ -167,7 +168,7 @@ Partial Class FrmCustomerInList
         Me.lblSubTotal.BackColor = System.Drawing.Color.White
         Me.lblSubTotal.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblSubTotal.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblSubTotal.Location = New System.Drawing.Point(96, 26)
+        Me.lblSubTotal.Location = New System.Drawing.Point(42, 27)
         Me.lblSubTotal.Name = "lblSubTotal"
         Me.lblSubTotal.Size = New System.Drawing.Size(46, 26)
         Me.lblSubTotal.TabIndex = 3439
@@ -179,11 +180,25 @@ Partial Class FrmCustomerInList
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_staff_add
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(461, 27)
+        Me.PictureBox1.Location = New System.Drawing.Point(542, 28)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(25, 25)
         Me.PictureBox1.TabIndex = 3551
         Me.PictureBox1.TabStop = False
+        '
+        'cboCategory
+        '
+        Me.cboCategory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboCategory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboCategory.BackColor = System.Drawing.Color.White
+        Me.cboCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboCategory.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboCategory.ForeColor = System.Drawing.Color.Black
+        Me.cboCategory.FormattingEnabled = True
+        Me.cboCategory.Location = New System.Drawing.Point(210, 23)
+        Me.cboCategory.Name = "cboCategory"
+        Me.cboCategory.Size = New System.Drawing.Size(133, 34)
+        Me.cboCategory.TabIndex = 3552
         '
         'FrmCustomerInList
         '
@@ -192,6 +207,7 @@ Partial Class FrmCustomerInList
         Me.BackColor = System.Drawing.Color.White
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(622, 511)
+        Me.Controls.Add(Me.cboCategory)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.lblSubTotal)
         Me.Controls.Add(Me.DGV_AllList)
@@ -228,4 +244,5 @@ Partial Class FrmCustomerInList
     Friend WithEvents Column2 As DataGridViewImageColumn
     Friend WithEvents Column3 As DataGridViewImageColumn
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents cboCategory As ComboBox
 End Class

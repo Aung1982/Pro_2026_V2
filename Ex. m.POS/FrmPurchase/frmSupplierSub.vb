@@ -1,4 +1,5 @@
-﻿Imports Newtonsoft.Json.Linq
+﻿Imports System.Data.SQLite
+Imports Newtonsoft.Json.Linq
 
 Public Class frmSupplierSub
     Public Sub txtClrs()
@@ -11,6 +12,7 @@ Public Class frmSupplierSub
         txtRemark.Text = ""
         txtOrgName.Text = ""
         ChkConsig.Checked = False
+        cboCategory.Text = ""
     End Sub
 
     Private Sub uiBtnAdd_Click(sender As Object, e As EventArgs) Handles Button3.Click
@@ -20,6 +22,7 @@ Public Class frmSupplierSub
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         cboTown.Text = UnUsedRemove(cboTown.Text)
         cboDivision.Text = UnUsedRemove(cboDivision.Text)
+        cboCategory.Text = UnUsedRemove(cboCategory.Text)
         Dim aid_ As Integer = ChangeNumber(AID.Text)
         Dim isConsig As Integer = 0
         If is_Consigment = True And ChkConsig.Checked = True Then
@@ -43,11 +46,20 @@ Public Class frmSupplierSub
             jsonObjectnew("YAmt") = "0" 'SvAmtF.ToString
             jsonObjectnew("cboDivision") = cboDivision.Text
             jsonObjectnew("isOpening") = "0"
+            jsonObjectnew("Category") = cboCategory.Text
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Add_SupplierSub", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
+                    '************
+                    Dim StdCatg As String = GetID_to_String_off("SELECT Category FROM TblCusSupCatg  WHERE  UPPER(Category) = UPPER('" & cboCategory.Text &
+                                                                "') and UPPER(Type) = UPPER('Sup') LIMIT 1")
+                    If StdCatg = "" Then
+                        CreateTBL_Off("INSERT INTO TblCusSupCatg (Category,Type) values ('" & cboCategory.Text & "','Sup');")
+                        LoadSupCatg()
+                    End If
+                    '************
                     If aid_ = 0 Then
                         'Get_SupplierCloudToOff()
                         'SendNoti("Supplier", "")
@@ -68,10 +80,23 @@ Public Class frmSupplierSub
         End If
     End Sub
 
+    Private Sub LoadSupCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Category From TblCusSupCatg Where Type = 'Sup'", con_off)
+        da.Fill(ds, "A")
 
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("Category") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        cboCategory.DataSource = ds.Tables("A")
+        cboCategory.DisplayMember = "Category"
+    End Sub
     Private Sub FrmAddSupplier_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtName.Focus()
         ChkConsig.Visible = is_Consigment
+        LoadSupCatg()
         Me.ControlBox = False
     End Sub
 

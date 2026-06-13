@@ -54,15 +54,21 @@ Public Class FrmCustomerInList
                 End Select
                 Dim odr As String = " order by CName"
                 If isDeli Then odr = " order by DName"
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & odr)
+                Dim Catg_ As String = ""
+                If cboCategory.Text <> "" Then
+                    Catg_ = " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
+                End If
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & Catg_ & odr)
             Else
-                LoadCustomer("")
+                Dim Catg_ As String = ""
+                If cboCategory.Text <> "" Then
+                    Catg_ = " WHERE UPPER(Category) = UPPER('" & cboCategory.Text & "')"
+                End If
+                LoadCustomer(Catg_)
             End If
         End If
     End Sub
-    'TblCProfile (CName,PhNo,Address,OAmt,rKey,Remark,limitAmt)
 
-    'Private Sub DGV_AllList_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DGV_AllList.CellClick
     Private Sub SelectData()
         Try
             'txtSCName.Text = DGV_AllList.CurrentRow.Cells(0).Value
@@ -164,11 +170,26 @@ Public Class FrmCustomerInList
         Else
             PictureBox1.Visible = True
         End If
-
+        LoadCustCatg()
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
         DesignDGV(DGV_AllList)
     End Sub
+
+    Private Sub LoadCustCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Category From TblCusSupCatg Where Type = 'Cust'", con_off)
+        da.Fill(ds, "A")
+
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("Category") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        cboCategory.DataSource = ds.Tables("A")
+        cboCategory.DisplayMember = "Category"
+    End Sub
+
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .RowTemplate.Height = 38

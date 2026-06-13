@@ -5,7 +5,19 @@ Imports System.Reflection.Emit
 Imports Newtonsoft.Json.Linq
 
 Public Class FrmCustomerList
+    Private Sub LoadCustCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Category From TblCusSupCatg Where Type = 'Cust'", con_off)
+        da.Fill(ds, "A")
 
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("Category") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        cboCategory.DataSource = ds.Tables("A")
+        cboCategory.DisplayMember = "Category"
+    End Sub
     Private Sub LoadTextFiles()
         Dim fl As String = Application.StartupPath & "\Division.txt"
         If System.IO.File.Exists(fl) Then
@@ -26,9 +38,17 @@ Public Class FrmCustomerList
                     Case "မြို့"
                         fit = "Town"
                 End Select
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%')  order by CName")
+                Dim Catg_ As String = ""
+                If cboCategory.Text <> "" Then
+                    Catg_ = " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
+                End If
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & Catg_ & " order by CName")
             Else
-                LoadCustomer("")
+                Dim Catg_ As String = ""
+                If cboCategory.Text <> "" Then
+                    Catg_ = " WHERE UPPER(Category) = UPPER('" & cboCategory.Text & "')"
+                End If
+                LoadCustomer(Catg_)
             End If
         End If
     End Sub
@@ -110,6 +130,7 @@ Public Class FrmCustomerList
         DesignDGV(DGV_AllList)
         txtSCName.Text = ""
         cboSearchType.SelectedIndex = 0
+        LoadCustCatg()
     End Sub
 
     Private Async Sub Edit_Profile()

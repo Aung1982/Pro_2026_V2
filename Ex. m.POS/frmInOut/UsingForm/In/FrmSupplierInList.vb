@@ -53,10 +53,26 @@ Public Class FrmSupplierInList
                 End Select
                 Dim x As String = ""
                 If filter <> "" Then x = " and isConsign = '" & filter & "'"
-                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & x & " order by SName")
+
+                Dim Catg_ As String = ""
+                If cboCategory.Text <> "" Then
+                    Catg_ = " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
+                End If
+
+                LoadCustomer(" Where UPPER(" & fit & ") like UPPER('%" & txtSCName.Text & "%') " & Catg_ & x & " order by SName")
             Else
                 Dim x As String = ""
                 If filter <> "" Then x = " Where isConsign = '" & filter & "'"
+
+                'Dim Catg_ As String = ""
+                If cboCategory.Text <> "" Then
+                    If x = "" Then
+                        x = x & " WHERE UPPER(Category) = UPPER('" & cboCategory.Text & "') "
+                    Else
+                        x = x & " AND UPPER(Category) = UPPER('" & cboCategory.Text & "') "
+                    End If
+                End If
+
                 LoadCustomer(x)
             End If
         End If
@@ -175,8 +191,21 @@ Public Class FrmSupplierInList
             DGV_AllList.Columns(5).Visible = False
         End If
         DesignDGV(DGV_AllList)
+        LoadCustCatg()
     End Sub
+    Private Sub LoadCustCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Category From TblCusSupCatg Where Type = 'Sup'", con_off)
+        da.Fill(ds, "A")
 
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("Category") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        cboCategory.DataSource = ds.Tables("A")
+        cboCategory.DisplayMember = "Category"
+    End Sub
     Private Sub LoadTextFiles()
         Dim fl As String = Application.StartupPath & "\Division.txt"
         If System.IO.File.Exists(fl) Then

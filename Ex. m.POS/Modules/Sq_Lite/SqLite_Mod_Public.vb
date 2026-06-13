@@ -95,7 +95,8 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         End If
         'AID, CName, PhNo, Address, OAmt, rKey, Remark, limitAmt, Town, Division
         If Chk_Db_Off("SELECT  AID FROM TblCProfile Limit 1") = False Then
-            Dim CrSql_ As String = "CREATE TABLE TblCProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '',limitAmt float DEFAULT 0,Town TEXT,Division TEXT)"
+            Dim CrSql_ As String = "CREATE TABLE TblCProfile (AID INTEGER,CName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT ''," &
+                "limitAmt float DEFAULT 0,Town TEXT,Division TEXT,Category TEXT)"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End
@@ -110,8 +111,17 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
         End If
 
         If Chk_Db_Off("SELECT  AID FROM TblSProfile Limit 1") = False Then
-            Dim CrSql_ As String = "CREATE TABLE TblSProfile (AID INTEGER,SName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT '',Town TEXT  DEFAULT '',Division TEXT  DEFAULT '',isConsign INTEGER DEFAULT 0)"
+            Dim CrSql_ As String = "CREATE TABLE TblSProfile (AID INTEGER,SName TEXT  DEFAULT '',PhNo TEXT  DEFAULT '',Address TEXT  DEFAULT ''," &
+                "Town TEXT  DEFAULT '',Division TEXT  DEFAULT '',isConsign INTEGER DEFAULT 0,Category TEXT)"
             'AID,SName, PhNo, Address, Town, isConsign, Division
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+        'TblCusSupCatg (Category,Type)
+        If Chk_Db_Off("SELECT  AID FROM TblCusSupCatg Limit 1") = False Then
+            Dim CrSql_ As String = "CREATE TABLE TblCusSupCatg (AID INTEGER,Category TEXT  DEFAULT '',Type TEXT  DEFAULT '')"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End
@@ -385,6 +395,22 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
 
         If Chk_Db_Off("SELECT  is_SaleRptInGp FROM TblAppSett Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD is_SaleRptInGp  INTEGER DEFAULT 1"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT  Category FROM TblCProfile Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblCProfile ADD Category  TEXT DEFAULT ''"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
+
+        If Chk_Db_Off("SELECT  Category FROM TblSProfile Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblSProfile ADD Category  TEXT DEFAULT ''"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End
