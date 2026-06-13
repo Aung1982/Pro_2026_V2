@@ -298,14 +298,14 @@ Public Class FrmDeshboard
         End If
 
         Selected_SalePerson = ""
-
-        dwn_DefineStore = 0
-        chk_Down = False
-        chkDownTimer_2 = Me.Timer1
-        AddHandler chkDownTimer_2.Tick, AddressOf Timer1_Tick
-        chkDownTimer_2.Start()
-
-        Await InitSignalR()
+        If Intr_Condi Then
+            dwn_DefineStore = 0
+            chk_Down = False
+            chkDownTimer_2 = Me.Timer1
+            AddHandler chkDownTimer_2.Tick, AddressOf Timer1_Tick
+            chkDownTimer_2.Start()
+            Await InitSignalR()
+        End If
 
         If Std_Currency = "" Then
             lblExRate.Visible = False
@@ -458,7 +458,6 @@ Public Class FrmDeshboard
         UC_Shop.loadIni()
         UC_ShopOut.Ini()
     End Sub
-
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) 'Handles Timer1.Tick
         If IsConnectedToInternet() = True Then
@@ -652,6 +651,8 @@ Public Class FrmDeshboard
         FrmSetExRate.ShowDialog()
         lblExRate.Text = CStr(Currency_Rate) & " Ks"
     End Sub
+
+
     'Private Sub FrmDeshboard_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
     '    Dim d2 As Integer = MessageBox.Show("Software မှ ထွက်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
     '    If d2 = 6 Then

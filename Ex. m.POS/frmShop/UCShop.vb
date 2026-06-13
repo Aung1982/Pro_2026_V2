@@ -289,77 +289,19 @@ Public Class UCShop
         '@@@@@@@@@@@@@@@@@
         'End With
     End Sub
-    'Private Sub OnlineCLoginNotOpening() 'မဖျက်ရ လိုအပ်နိုင်
-    '    isStockAdjFinish = False
-    '    Dim SrvDate As String = ""
-    '    Dim CAmt As Double = ChangeNumber(txtOpAmt.Text)
-    '    Dim BAmt As Double = ChangeNumber(txtOpAmtB.Text)
-    '    Dim dt As DataTable
-    '    dt = Api_DtTable(HttpPrefix &  "/api/Shop/OnlineCLoginNotOpening/" & DbName & "/" & RegKey & "/" & cboStore.Text)
 
-    '    If dt IsNot Nothing AndAlso dt.Rows.Count > 0 Then
-    '        Dim Adjday_ As Integer = dt.Rows(0).Item("AdjDay")
-    '        Dim curDay As Integer = Today.Day
-    '        If (Adjday_ = curDay) Then isStockAdjFinish = True
-    '        LoginStVrNo = ChangeNumber(dt.Rows(0).Item("StartVrNo").ToString) + 1
-    '        SrvDate = dt.Rows(0).Item("FormattedDateTime").ToString
-    '    Else
-    '        Dim Get_() As String
-    '        Get_ = GetData2valFromApi(HttpPrefix &  "/api/Shop/OnlineCLoginNotOpening2val/" & DbName & "/" & RegKey & "/" & cboStore.Text)
-
-    '        Dim Adjday_ As Integer = CInt(Get_(1))
-    '        Dim curDay As Integer = Today.Day
-    '        If (Adjday_ = curDay) Then isStockAdjFinish = True
-    '        SrvDate = Get_(0)
-    '        If SrvDate <> "" Then
-    '            SrvDate = ConvertandSplit(SrvDate)
-    '            Dim std As Boolean = PostMethodToAPISimple(HttpPrefix &  "/api/Shop/Update_OnlineCLogin/" & DbName & "/" & SrvDate & "/" & RegKey & "/" & cboStore.Text)
-
-    '            If std = False Then
-    '                MsgBox("Error Login")
-    '                Exit Sub
-    '            Else
-    '                LoginStVrNo = 1
-    '            End If
-    '        Else
-    '            MsgBox("Invalid server date!")
-    '            Exit Sub
-    '        End If
-    '    End If
-    '    With FrmCPwd
-    '        txtSDate.Text = SrvDate
-    '        LoginDate = SrvDate
-    '        .St_ = cboStore.Text
-    '        .CashAc_ = cbo_CashAc.Text
-    '        .Usr_ = CboUName.Text
-    '        .CashAmt = CAmt
-    '        .BankAmt = BAmt
-    '        .ShowDialog()
-    '        txtSDate.Text = SrvDate
-    '        If .loginStd = True Then
-    '            Button3.Visible = False
-    '            pnlLogInSuccess.BackgroundImage = My.Resources.succcess ' img_LoginFinish
-    '            pnlLogInSuccess.Visible = True
-
-    '            Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
-    '            If Chk > 0 Then
-    '                If BackgroundWorker1.IsBusy = False Then BackgroundWorker1.RunWorkerAsync()
-    '            End If
-    '        End If
-    '        '@@@@@@@@@@@@@@@@@
-    '    End With
-    'End Sub
     Private Sub OfflineCLogin()
         'Dim OAmt As Double = ChangeNumber(txtOpAmt.Text)
-        Dim St_Sql As String = "Select StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
-        Dim ds As New DataSet
-        Dim da As SQLiteDataAdapter
-        da = New SQLiteDataAdapter(St_Sql, con_off)
-        da.Fill(ds, "E")
-        If ds.Tables("E").Rows.Count > 0 Then
+        'Dim St_Sql As String = "Select StoreDate,IFNULL(StartVrNo,'') As StartVrNo From TblStore where  Store = '" & cboStore.Text & "' LIMIT 1"
+        'Dim ds As New DataSet
+        'Dim da As SQLiteDataAdapter
+        'da = New SQLiteDataAdapter(St_Sql, con_off)
+        'da.Fill(ds, "E")
+        Dim dt As DataTable = GetShopDataSQLite(cboStore.Text, cbo_CashAc.Text)
+        If dt.Rows.Count > 0 Then
             'With FrmCPwd
             LoginDate = Today.ToString("yyyy-MM-dd")
-            LoginStVrNo = ds.Tables("E").Rows(0).Item("StartVrNo").ToString
+            LoginStVrNo = dt.Rows(0).Item("Columns2").ToString
             LoginStore = cboStore.Text
             LoginCashAccount = cbo_CashAc.Text
             pnlLogInSuccess.BackgroundImage = My.Resources.succcess
@@ -368,11 +310,87 @@ Public Class UCShop
             btnStarting.Visible = False
             cboCashAccount.Enabled = False
             cboStore.Enabled = False
+            'Cash Account
+
+            Dim filteredRows() As DataRow = dt.Select("gKey = 'CASH_ACCOUNT'")
+            ''--- အသစ်အနေနဲ့ DataTable ပြန်ယူမယ် ---
+            CashAccount_Table = Nothing
+            If filteredRows.Length > 0 Then
+                Dim tmpDt As New DataTable
+                tmpDt.Columns.AddRange(New DataColumn() {
+                      New DataColumn("AID", GetType(Integer)),
+                      New DataColumn("Account", GetType(String)),
+                      New DataColumn("Amt", GetType(Double))
+                       })
+
+                For Each k As DataRow In filteredRows
+                    Dim z As DataRow = tmpDt.NewRow
+                    z("AID") = k("AID")
+                    z("Account") = k("Columns1").ToString()
+                    z("Amt") = ChangeNumber(k("Columns2").ToString())
+                    tmpDt.Rows.InsertAt(z, 0)
+                Next
+                tmpDt.DefaultView.Sort = "AID ASC"
+                CashAccount_Table = tmpDt.DefaultView.ToTable()
+                'CashAccount_Table = tmpDt.Select("Order By AID")
+            End If
+            ''End Cash Account
+
         Else
             MsgBox("Empty store!")
         End If
     End Sub
+    Public Function GetShopDataSQLite(store As String, cashAccount As String) As DataTable
+        Dim dt As New DataTable()
+        Dim sql As String = "DROP TABLE IF EXISTS temp.CashBookSummary;
+CREATE TEMP TABLE CashBookSummary(
+    AID INTEGER PRIMARY KEY AUTOINCREMENT,
+    gKey TEXT,
+    Columns1 TEXT,
+    Columns2 TEXT,
+    Columns3 TEXT,
+    Columns4 TEXT);
 
+INSERT INTO CashBookSummary (gKey, Columns1, Columns2, Columns3, Columns4)
+SELECT 'OnlineCLoginNotOpening',
+       IFNULL(StoreDate, ''),
+       IFNULL(StartNum, 0),
+       date('now', 'localtime'),  0
+FROM TblStore
+WHERE  Store = @Store LIMIT 1;
+
+INSERT INTO CashBookSummary (gKey, Columns1, Columns2, Columns3, Columns4)
+SELECT 'OnlineCLoginNotOpening','Nothing','0',    date('now', 'localtime'),0       
+FROM TblStore WHERE  Store = @Store
+  AND NOT EXISTS(
+      SELECT 1 FROM TblStore
+      WHERE  Store = @Store ) LIMIT 1;
+
+INSERT INTO CashBookSummary (gKey, Columns1, Columns2, Columns3, Columns4)
+SELECT 'TblCurrency',  IFNULL(Amt, 0) , IFNULL(AID, 0) , '', ''
+FROM TblCurrency ORDER BY AID DESC LIMIT 1;
+
+INSERT INTO CashBookSummary (gKey, Columns1, Columns2, Columns3, Columns4)
+VALUES ('CASH_ACCOUNT', 'CASH',0,'', '');
+
+INSERT INTO CashBookSummary (gKey, Columns1, Columns2, Columns3, Columns4)
+SELECT 'CASH_ACCOUNT', Account, 0,'',''        FROM TblCA_Account ;
+
+SELECT * FROM CashBookSummary ORDER BY AID;"
+
+        Using con As New SQLiteConnection(SqLiteconnString)
+            con.Open()
+            Using cmd As New SQLiteCommand(sql, con)
+                cmd.Parameters.AddWithValue("@Store", store)
+                cmd.Parameters.AddWithValue("@CashAccount", cashAccount)
+                Using da As New SQLiteDataAdapter(cmd)
+                    da.Fill(dt)
+                End Using
+            End Using
+        End Using
+
+        Return dt
+    End Function
     Private Sub btnChat_Click(sender As Object, e As EventArgs)
         If Intr_Condi = False Then
             MsgBox(lan_InvOffUsed)

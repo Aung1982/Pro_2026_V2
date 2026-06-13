@@ -5,33 +5,33 @@ Imports Newtonsoft.Json.Linq
 Public Class FrmPurchaseEditExpire
 #Region "Text Over lay"
     'Expire Date
-    Private Sub txtExpDay_TextChanged(sender As Object, e As EventArgs) Handles txtExpDay.TextChanged
-        If (txtExpDay.Text = "ရက်") Then
-            txtExpDay.ForeColor = Color.Silver
-            txtExpDay.Font = Ft12_I
-        Else
-            txtExpDay.ForeColor = Color.Black
-            txtExpDay.Font = Ft14b
-        End If
-    End Sub
-    Private Sub txtExpMonth_TextChanged(sender As Object, e As EventArgs) Handles txtExpMonth.TextChanged
-        If (txtExpMonth.Text = "လ") Then
-            txtExpMonth.ForeColor = Color.Silver
-            txtExpMonth.Font = Ft12_I
-        Else
-            txtExpMonth.ForeColor = Color.Black
-            txtExpMonth.Font = Ft14b
-        End If
-    End Sub
-    Private Sub txtExpYear_TextChanged(sender As Object, e As EventArgs) Handles txtExpYear.TextChanged
-        If (txtExpYear.Text = "နှစ်") Then
-            txtExpYear.ForeColor = Color.Silver
-            txtExpYear.Font = Ft12_I
-        Else
-            txtExpYear.ForeColor = Color.Black
-            txtExpYear.Font = Ft14b
-        End If
-    End Sub
+    'Private Sub txtExpDay_TextChanged(sender As Object, e As EventArgs) Handles txtExpDay.TextChanged
+    '    If (txtExpDay.Text = "ရက်") Then
+    '        txtExpDay.ForeColor = Color.Silver
+    '        txtExpDay.Font = Ft12_I
+    '    Else
+    '        txtExpDay.ForeColor = Color.Black
+    '        txtExpDay.Font = Ft14b
+    '    End If
+    'End Sub
+    'Private Sub txtExpMonth_TextChanged(sender As Object, e As EventArgs) Handles txtExpMonth.TextChanged
+    '    If (txtExpMonth.Text = "လ") Then
+    '        txtExpMonth.ForeColor = Color.Silver
+    '        txtExpMonth.Font = Ft12_I
+    '    Else
+    '        txtExpMonth.ForeColor = Color.Black
+    '        txtExpMonth.Font = Ft14b
+    '    End If
+    'End Sub
+    'Private Sub txtExpYear_TextChanged(sender As Object, e As EventArgs) Handles txtExpYear.TextChanged
+    '    If (txtExpYear.Text = "နှစ်") Then
+    '        txtExpYear.ForeColor = Color.Silver
+    '        txtExpYear.Font = Ft12_I
+    '    Else
+    '        txtExpYear.ForeColor = Color.Black
+    '        txtExpYear.Font = Ft14b
+    '    End If
+    'End Sub
 
     Private Sub txtExpDay_MouseDown(sender As Object, e As MouseEventArgs) Handles txtExpDay.MouseDown
         If txtExpDay.Text = "ရက်" Then
@@ -65,7 +65,7 @@ Public Class FrmPurchaseEditExpire
         End If
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button3.Click
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         Dim St_Dt As String = ""
         If AID.Text <> "" And txtSID.Text <> "" And txtStore.Text <> "" Then
             If DateCheck(txtExpDay.Text, txtExpMonth.Text, txtExpYear.Text) = False Then
@@ -117,6 +117,8 @@ Public Class FrmPurchaseEditExpire
         txtExpMonth.Text = "လ"
         txtExpYear.Text = "နှစ်"
 
+        Me.ControlBox = False
+
         txtExpDay.ForeColor = Color.Silver
         txtExpDay.Font = Ft12_I
 
@@ -130,15 +132,15 @@ Public Class FrmPurchaseEditExpire
         Dim eDt As String = " and ExpDate =''"
         Dim ed_Dt As String = ExpDt
         If txtOrgExpDate.Text <> "" Then
-            Dim expClm As String = ""
+            Dim expClm As String = txtOrgExpDate.Text
 
-            Try
-                Dim dtd() As String = txtOrgExpDate.Text.Split("/")
-                Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-                expClm = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
-            Catch ex As Exception
-                expClm = txtOrgExpDate.Text
-            End Try
+            'Try
+            '    Dim dtd() As String = txtOrgExpDate.Text.Split("/")
+            '    Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
+            '    expClm = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
+            'Catch ex As Exception
+            '    expClm = txtOrgExpDate.Text
+            'End Try
             eDt = " and ExpDate ='" & expClm & "'"
         Else
             eDt = ""
@@ -185,8 +187,9 @@ Public Class FrmPurchaseEditExpire
     End Function
 
 
-    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button_Click_1(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
+
 #End Region
 End Class

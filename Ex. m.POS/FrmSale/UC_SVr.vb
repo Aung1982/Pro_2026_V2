@@ -578,7 +578,7 @@ Public Class UC_SVr
         FindVrNo()
     End Sub
 
-    Private Async Sub FindVrNo()
+    Private Sub FindVrNo()
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
         If Store = "" Then
@@ -600,7 +600,7 @@ Public Class UC_SVr
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Me.Cursor = Cursors.WaitCursor
-        Dim api As ApiResult = Await PostJsonToApi_DT("Sale/FindVrNo_2", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Sale/FindVrNo_2", jsonToSend)
         Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
@@ -636,6 +636,8 @@ Public Class UC_SVr
 
                 Rpt_Print_Label = "အရောင်းဘောင်ချာ Find Data"
                 Rpt_Print_Dgv = DgvVr
+            Else
+                MsgBox("No Data")
             End If
         End With
         empty()

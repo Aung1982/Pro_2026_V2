@@ -141,9 +141,7 @@ Module SqLite_Function
         Dim PosDb As String = Application.StartupPath & "\ExPosOffile.db3"
         If Not My.Computer.FileSystem.FileExists(PosDb) Then
             Try
-                ' Create the SQLite database
                 SQLiteConnection.CreateFile(PosDb)
-                '  MessageBox.Show("Database Created...")
             Catch ex As Exception
                 MessageBox.Show("Database Created Failed...")
             End Try
@@ -165,9 +163,8 @@ Module SqLite_Function
     End Function
     Public Function SaveOfflineSale(json As String, ByVal tbl As String) As Boolean
         Try
-            '"INSERT INTO TblOffSale (IDate,SvData,SvData2,VrNo) va
             Dim jobj As JObject = JObject.Parse(json)
-            Dim vno As String = jobj("P_Vrlist")(3)("Label").ToString() ' => Voucher No: "10/20/2025.0.174956.M.1"
+            Dim vno As String = jobj("P_Vrlist")(3)("Label").ToString()
             If con_off.State = ConnectionState.Closed Then con_off.Open()
             Dim cmd As New SQLiteCommand("INSERT INTO " & tbl & " (IDate,VrNo,SvData) VALUES (@IDate,@VrNo,@SvData)", con_off)
             cmd.Parameters.AddWithValue("@IDate", Today.Date)

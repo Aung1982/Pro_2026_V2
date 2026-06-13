@@ -721,13 +721,15 @@ Public Class UCReportAccount
 
     Private Async Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
         Try
+            Dim st As String = cboStore.Text
             If cboStore.Text = "All" Then
-                MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ။")
-                Exit Sub
+                st = ""
+                'MsgBox("ဆိုင်/ဆိုင်ခွဲ ရွေးချယ်ပါ။")
+                'Exit Sub
             End If
             Dim jsonObject As New JObject()
             jsonObject("rKey") = RegKey
-            jsonObject("Store") = cboStore.Text
+            jsonObject("Store") = st
             Dim rtn As String = ""
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable

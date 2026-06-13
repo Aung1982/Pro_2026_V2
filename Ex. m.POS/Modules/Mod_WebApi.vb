@@ -263,6 +263,29 @@ Module Mod_WebApi
         End Try
         Return result
     End Function
+    Public Function PostJsonToApi_ForSale(subUrl As String, jsonString As String, isOffSale As String) As Dictionary(Of String, Object)
+        Dim result As New Dictionary(Of String, Object)()
+        Try
+            Using client As New HttpClient()
+                'client.BaseAddress = New Uri("http://localhost:5244/api/")
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
+                client.DefaultRequestHeaders.Accept.Clear()
+                client.DefaultRequestHeaders.Add("Accept", "application/json")
+                Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
+                Dim response As HttpResponseMessage = client.PostAsync(subUrl & "/" & DbName & "/" & isOffSale, content).Result
+                Dim responseString As String = response.Content.ReadAsStringAsync().Result
+                If response.IsSuccessStatusCode Then
+                    Dim jsonObject As JObject = JObject.Parse(responseString)
+                    result = JsonToDictionary(jsonObject)
+                Else
+                    MsgBox("Internet connection problem, Message " & CInt(response.StatusCode) & " - " & response.ReasonPhrase & vbCrLf & responseString)
+                End If
+            End Using
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+        Return result
+    End Function
     Public Async Function PostJsonToApi_Async(subUrl As String, jsonString As String) As Task(Of Dictionary(Of String, Object))
         Dim result As New Dictionary(Of String, Object)
         Try
@@ -271,10 +294,8 @@ Module Mod_WebApi
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
-                ' ⏱ Timeout (important)
                 client.Timeout = TimeSpan.FromSeconds(30)
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
-                ' ✅ Async call
                 Dim response As HttpResponseMessage =
                 Await client.PostAsync(subUrl & "/" & DbName, content)
                 Dim responseString As String =

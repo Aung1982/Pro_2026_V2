@@ -263,9 +263,9 @@ Public Class UC_PVr
         End If
         dt_Refund.Rows.Clear()
     End Sub
-    Private Sub DgvVr_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvVr.CellDoubleClick
+    Private Async Sub DgvVr_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvVr.CellDoubleClick
         Try
-            GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
+            Await GetRefund(DgvVr.CurrentRow.Cells(2).Value.ToString)
         Catch ex As Exception
 
         End Try
@@ -301,39 +301,7 @@ Public Class UC_PVr
         AddHandler btnOk.Click, AddressOf Button2_Click
     End Sub
 
-    Private Sub EditExpDate()
-        MenuStrip1.Hide()
-        Try
-            Dim d2 As Integer = MessageBox.Show("Expired Date ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
-            If d2 = 6 Then
-                Dim expDate As String = Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
-                Dim isD As Boolean = isDateExp(expDate)
-                If isD = False Then
-                    MsgBox("Invalid expire date!")
-                    Exit Sub
-                End If
 
-                Dim pQty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(16).Value.ToString) 'Purchase Qty '"OrgQty"
-                If pQty > 0 Then
-                    With FrmPurchaseEditExpire
-                        rtnType = "Expired Date ပြင်ခြင်း"
-                        .txtStockQty.Text = Dgv_Refund.CurrentRow.Cells(20).Value '"StockQty"
-                        .txtOrgExpDate.Text = Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
-                        .txtPrice.Text = Dgv_Refund.CurrentRow.Cells(4).Value ' "bPrice"
-                        .AID.Text = Dgv_Refund.CurrentRow.Cells(12).Value ' "AID"
-                        .txtSID.Text = Dgv_Refund.CurrentRow.Cells(8).Value ' "Barcode"
-                        .txtStore.Text = Dgv_Refund.CurrentRow.Cells(9).Value '"Store"
-                        .txtPQty.Text = pQty 'Dgv_Refund.CurrentRow.Cells(14).Value
-                        .ShowDialog()
-                    End With
-                Else
-                    MsgBox("stock လက်ကျန်မရှိသဖြင့်ပြင်မရပါ။")
-                End If
-            End If
-        Catch ex As Exception
-
-        End Try
-    End Sub
     Private Sub EditQty()
         Try
             Dim AID As Integer = ChangeNumber(Dgv_Refund.CurrentRow.Cells(5).Value.ToString)
@@ -354,47 +322,47 @@ Public Class UC_PVr
                         .txtpOrgPrice.Text = rows(0).Item("bPrice")
 
                         'For Expired Date
-                        If is_ExpiredUsed Then
-                            Dim expDate As String = rows(0).Item("ExpDate").ToString 'Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
-                            Try
-                                expDate = Convert.ToDateTime(rows(0).Item("ExpDate")).ToString("yyyy-MM-dd")
-                            Catch ex As Exception
+                        'If is_ExpiredUsed Then
+                        '    Dim expDate As String = rows(0).Item("ExpDate").ToString 'Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
+                        '    Try
+                        '        expDate = Convert.ToDateTime(rows(0).Item("ExpDate")).ToString("yyyy-MM-dd")
+                        '    Catch ex As Exception
 
-                            End Try
-                            Dim isD As Boolean = isDateExp(expDate)
-                            Dim pQty As Double = rows(0).Item("OrgQty") 'ChangeNumber(Dgv_Refund.CurrentRow.Cells(16).Value.ToString) 'Purchase Qty '"OrgQty"
-                            'If pQty > 0 Then
-                            If isD And pQty > 0 Then
-                                rtnType = "Expired Date ပြင်ခြင်း"
-                                .txt_StockQty = rows(0).Item("StockQty") 'Dgv_Refund.CurrentRow.Cells(20).Value '"StockQty"
-                                .txtOrgExpDate.Text = expDate 'rows(0).Item("ExpDate").ToString 'Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
-                                .txt_Price = rows(0).Item("bPrice") 'Dgv_Refund.CurrentRow.Cells(4).Value ' "bPrice"
-                                .AID_ = rows(0).Item("AID") 'Dgv_Refund.CurrentRow.Cells(12).Value ' "AID"
-                                .txt_Barcode = rows(0).Item("Barcode").ToString 'Dgv_Refund.CurrentRow.Cells(8).Value ' "Barcode"
-                                .txt_Store = rows(0).Item("Store").ToString 'Dgv_Refund.CurrentRow.Cells(9).Value '"Store"
-                                .txt_PQty = pQty
+                        '    End Try
+                        '    Dim isD As Boolean = isDateExp(expDate)
+                        '    Dim pQty As Double = rows(0).Item("OrgQty") 'ChangeNumber(Dgv_Refund.CurrentRow.Cells(16).Value.ToString) 'Purchase Qty '"OrgQty"
+                        '    'If pQty > 0 Then
+                        '    If isD And pQty > 0 Then
+                        '        rtnType = "Expired Date ပြင်ခြင်း"
+                        '        .txt_StockQty = rows(0).Item("StockQty") 'Dgv_Refund.CurrentRow.Cells(20).Value '"StockQty"
+                        '        .txtOrgExpDate.Text = expDate 'rows(0).Item("ExpDate").ToString 'Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
+                        '        .txt_Price = rows(0).Item("bPrice") 'Dgv_Refund.CurrentRow.Cells(4).Value ' "bPrice"
+                        '        .AID_ = rows(0).Item("AID") 'Dgv_Refund.CurrentRow.Cells(12).Value ' "AID"
+                        '        .txt_Barcode = rows(0).Item("Barcode").ToString 'Dgv_Refund.CurrentRow.Cells(8).Value ' "Barcode"
+                        '        .txt_Store = rows(0).Item("Store").ToString 'Dgv_Refund.CurrentRow.Cells(9).Value '"Store"
+                        '        .txt_PQty = pQty
 
-                                .isExpire = True
-                                .Label4.Visible = True
-                                .txtOrgExpDate.Visible = True
-                                .Label5.Visible = True
-                                .txtExpDay.Visible = True
-                                .txtExpMonth.Visible = True
-                                .txtExpYear.Visible = True
-                            Else
-                                .isExpire = False
-                                .Label4.Visible = False
-                                .txtOrgExpDate.Visible = False
-                                .Label5.Visible = False
-                                .txtExpDay.Visible = False
-                                .txtExpMonth.Visible = False
-                                .txtExpYear.Visible = False
-                            End If
-                        End If
+                        '        '.isExpire = True
+                        '        .Label4.Visible = True
+                        '        .txtOrgExpDate.Visible = True
+                        '        .Label5.Visible = True
+                        '        .txtExpDay.Visible = True
+                        '        .txtExpMonth.Visible = True
+                        '        .txtExpYear.Visible = True
+                        '    Else
+                        '        '.isExpire = False
+                        '        .Label4.Visible = False
+                        '        .txtOrgExpDate.Visible = False
+                        '        .Label5.Visible = False
+                        '        .txtExpDay.Visible = False
+                        '        .txtExpMonth.Visible = False
+                        '        .txtExpYear.Visible = False
+                        '    End If
+                        'End If
                         'End
                         .ShowDialog()
-                        If .isEdit = 1 Then
-                            rtnType = "အဝယ်အရေအတွက်ပြင်ခြင်း"
+                        'If .isEdit = 1 Then
+                        rtnType = "အဝယ်အရေအတွက်ပြင်ခြင်း"
                             Dim eQty As Double = ChangeNumber(.txtQty.Text)
                             If eQty > OrgQty Then
                                 MsgBox("ရှိရင်အရေအတွက်ထက်ကျော်လွန်နေပါသည်။")
@@ -404,15 +372,15 @@ Public Class UC_PVr
                                 rows(0).Item("Edit") = 1
                             End If
                             .txtQty.Text = ""
-                        End If
+                        'End If
 
-                        If .isEdit = 2 Then
-                            Dim ed_SRate As Double = ChangeNumber(.txtPPrice.Text)
-                            rows(0).Item("bPrice") = ed_SRate
-                            rtnType = rtnType & "ဝယ်ဈေးပြင်ခြင်း"
-                            rows(0).Item("Edit") = 1
-                            .txtPPrice.Text = ""
-                        End If
+                        'If .isEdit = 2 Then
+                        '    Dim ed_SRate As Double = ChangeNumber(.txtPPrice.Text)
+                        '    rows(0).Item("bPrice") = ed_SRate
+                        '    rtnType = rtnType & "ဝယ်ဈေးပြင်ခြင်း"
+                        '    rows(0).Item("Edit") = 1
+                        '    .txtPPrice.Text = ""
+                        'End If
                         UpdateDgv()
                     End With
                 End If
@@ -421,6 +389,75 @@ Public Class UC_PVr
             MsgBox("Ex: " & ex.Message)
         End Try
     End Sub
+
+    Private Sub EditExpDate()
+        'MenuStrip1.Hide()
+        Try
+            'Dim d2 As Integer = MessageBox.Show("Expired Date ပြင်မည်?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)
+            'If d2 = 6 Then
+            Dim AID As Integer = ChangeNumber(Dgv_Refund.CurrentRow.Cells(5).Value.ToString)
+            If AID > 0 Then
+                Dim rows As DataRow() = dt_Refund.Select(" AID = '" & AID & "'") '& "' and Station = '" & LoginStore 
+                If rows.Count > 0 Then
+                    'New Adding
+                    Dim expDate As String = rows(0).Item("ExpDate").ToString
+                    Try
+                        expDate = Convert.ToDateTime(rows(0).Item("ExpDate")).ToString("yyyy-MM-dd")
+                    Catch ex As Exception
+                        MsgBox("Invalid expire date, message " & ex.Message)
+                    End Try
+                    Dim isD As Boolean = isDateExp(expDate)
+                    Dim pQty As Double = rows(0).Item("OrgQty")
+                    'If pQty > 0 Then
+                    If isD And pQty > 0 Then
+                        With FrmPurchaseEditExpire
+                            rtnType = "Expired Date ပြင်ခြင်း"
+                            .txtStockQty.Text = rows(0).Item("StockQty")
+                            .txtOrgExpDate.Text = expDate
+                            .txtPrice.Text = rows(0).Item("bPrice") ' "bPrice"
+                            .AID.Text = AID
+                            .txtSID.Text = rows(0).Item("Barcode").ToString ' Dgv_Refund.CurrentRow.Cells(8).Value ' "Barcode"
+                            .txtStore.Text = rows(0).Item("Store").ToString   '"Store"
+                            .txtPQty.Text = pQty 'Dgv_Refund.CurrentRow.Cells(14).Value
+                            .ShowDialog()
+
+                            DgvRefundedItem.Rows.Clear()
+                            DgvRefund.Rows.Clear()
+                            dt_Refund.Clear()
+                        End With
+                    Else
+                        MsgBox("Invalid expire date or qty.")
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+    'Dim expDate As String = Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
+    'Dim isD As Boolean = isDateExp(expDate)
+    'If isD = False Then
+    '    MsgBox("Invalid expire date!")
+    '    Exit Sub
+    'End If
+
+    'Dim pQty As Double = ChangeNumber(Dgv_Refund.CurrentRow.Cells(16).Value.ToString) 'Purchase Qty '"OrgQty"
+    'If pQty > 0 Then
+    '    With FrmPurchaseEditExpire
+    '        rtnType = "Expired Date ပြင်ခြင်း"
+    '        .txtStockQty.Text = Dgv_Refund.CurrentRow.Cells(20).Value '"StockQty"
+    '        .txtOrgExpDate.Text = Dgv_Refund.CurrentRow.Cells(18).Value.ToString ' "ExpDate"
+    '        .txtPrice.Text = Dgv_Refund.CurrentRow.Cells(4).Value ' "bPrice"
+    '        .AID.Text = Dgv_Refund.CurrentRow.Cells(12).Value ' "AID"
+    '        .txtSID.Text = Dgv_Refund.CurrentRow.Cells(8).Value ' "Barcode"
+    '        .txtStore.Text = Dgv_Refund.CurrentRow.Cells(9).Value '"Store"
+    '        .txtPQty.Text = pQty 'Dgv_Refund.CurrentRow.Cells(14).Value
+    '        .ShowDialog()
+    '    End With
+    'Else
+    '    MsgBox("stock လက်ကျန်မရှိသဖြင့်ပြင်မရပါ။")
+    'End If
+
     Private Sub ChangeSalePrice()
         MenuStrip1.Hide()
         Try
@@ -630,7 +667,7 @@ Public Class UC_PVr
     Private Sub PictureBox4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FindVrNo()
     End Sub
-    Private Async Sub FindVrNo()
+    Private Sub FindVrNo()
         Dim VrNo As String = txtVrNo.Text
         Dim Store As String = cboStation.Text
         'Dim dt As DataTable
@@ -651,7 +688,7 @@ Public Class UC_PVr
         Dim jsonToSend As String = jsonObject.ToString()
         Dim dt As DataTable
         Me.Cursor = Cursors.WaitCursor
-        Dim api As ApiResult = Await PostJsonToApi_DT("Purchase/FindVrNo_2", jsonToSend)
+        Dim api As ApiResult = PostJsonToApi_DT_No_Anyc("Purchase/FindVrNo_2", jsonToSend)
         Me.Cursor = Cursors.Arrow
         If api.Success Then
             dt = api.Table
@@ -682,6 +719,9 @@ Public Class UC_PVr
 
                 Rpt_Print_Label = "အဝယ်ဘောင်ချာ Find Data"
                 Rpt_Print_Dgv = DgvVr
+                txtVrNo.Text = ""
+            Else
+                MsgBox("No Data!")
             End If
         End With
     End Sub
@@ -851,10 +891,23 @@ Public Class UC_PVr
         End If
 
     End Sub
+
     Private Sub DataGridView1_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvRefund.CellClick
         If e.RowIndex < 0 Then Exit Sub
         If DgvRefund.Columns(e.ColumnIndex).Name = "Column1" Then
-            EditQty()
+            If is_ExpiredUsed = False Then
+                EditQty()
+            Else
+                With FrmExpireUpdateYesNo
+                    .ShowDialog()
+                    If .isExpiredEdit = False Then
+                        EditQty()
+                    Else
+                        EditExpDate()
+                    End If
+                End With
+            End If
+
         ElseIf DgvRefund.Columns(e.ColumnIndex).Name = "Column4" Then
             DelQty()
         ElseIf DgvRefund.Columns(e.ColumnIndex).Name = "Column5" Then
@@ -890,14 +943,7 @@ Public Class UC_PVr
         End Try
 
     End Sub
-    'Public Sub EditQtyPurchase(ByVal Qt As Double) ', ByVal peStd As Integer)
-    '    With Dgv_Refund.CurrentRow
-    '        .Cells(2).Value = Qt ' "Qty"
-    '        .Cells(15).Value = "1" ' "Edit"
-    '        btnDeleteVou.Visible = True
-    '        btnOk.Visible = True
-    '    End With
-    'End Sub
+
     Public Sub Edit_Purchaseing(ByVal rmk As String) ', ByVal DelStd As Boolean)
         Try
             If is_StockQtyNoSale = False Then

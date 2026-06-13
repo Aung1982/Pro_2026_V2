@@ -1087,12 +1087,29 @@ Public Class UCCashBook
         Dim leftNoCalculate As CashBookItem = leftItems.FirstOrDefault(Function(x) x.IsNoCalculate)
         Dim rightNoCalculate As CashBookItem = rightItems.FirstOrDefault(Function(x) x.IsNoCalculate)
 
-        Dim NoC_inAmt As Double = leftNoCalculate.Cash ' leftNoCalculate.Sum(Function(x) x.Cash)
-        Dim NoC_inAmt_b As Double = leftNoCalculate.Bank '  leftNoCalculate.Sum(Function(x) x.Bank)
+        Dim NoC_inAmt As Double = 0 ' leftNoCalculate.Cash
+        Dim NoC_inAmt_b As Double = 0 'leftNoCalculate.Bank
 
-        Dim NoC_outAmt As Double = rightNoCalculate.Cash ' rightItems.Sum(Function(x) x.Cash)
-        Dim NoC_outAmt_b As Double = rightNoCalculate.Bank ' rightItems.Sum(Function(x) x.Bank)
+        Dim NoC_outAmt As Double = 0 'rightNoCalculate.Cash
+        Dim NoC_outAmt_b As Double = 0 'rightNoCalculate.Bank
 
+        Try
+            NoC_inAmt = leftNoCalculate.Cash
+            NoC_inAmt_b = leftNoCalculate.Bank
+        Catch ex As Exception
+
+        End Try
+        Try
+            NoC_outAmt = rightNoCalculate.Cash
+            NoC_outAmt_b = rightNoCalculate.Bank
+        Catch ex As Exception
+
+        End Try
+        'Try
+        '    NoC_inAmt
+        'Catch ex As Exception
+
+        'End Try
         Dim leftNormal As List(Of CashBookItem) =
         leftItems.Where(Function(x) Not x.IsOpening).ToList()
         '            If typ = "NoCalculate" Then Continue For
@@ -1116,15 +1133,16 @@ Public Class UCCashBook
         Dim maxRows As Integer = Math.Max(leftNormal.Count, rightNormal.Count)
 
         For i As Integer = 0 To maxRows - 1
+
             Dim r As Integer = DgvCB.Rows.Add()
             ResetCashBookRow(DgvCB.Rows(r))
 
             If i < leftNormal.Count Then
-                FillCashBookLeft(DgvCB.Rows(r), leftNormal(i))
+                If leftNormal(i).IsNoCalculate = False Then FillCashBookLeft(DgvCB.Rows(r), leftNormal(i))
             End If
 
             If i < rightNormal.Count Then
-                FillCashBookRight(DgvCB.Rows(r), rightNormal(i))
+                If rightNormal(i).IsNoCalculate = False Then FillCashBookRight(DgvCB.Rows(r), rightNormal(i))
             End If
         Next
 
@@ -1139,7 +1157,24 @@ Public Class UCCashBook
         Dim totalRow As Integer = DgvCB.Rows.Add()
         ResetCashBookRow(DgvCB.Rows(totalRow))
 
-        With DgvCB.Rows(totalRow)
+        If (NoC_inAmt > 0 Or NoC_inAmt_b > 0 Or NoC_outAmt > 0 Or NoC_outAmt_b > 0) Then
+            With DgvCB.Rows(totalRow)
+                .Cells("LDesc").Value = "Today Cash/Bank Total"
+                .Cells("LCash").Value = NoC_inAmt
+                .Cells("LBank").Value = NoC_inAmt_b
+                .Cells("LTotal").Value = 0 ' inAmt + inAmt_b
+
+                .Cells("RDesc").Value = "Today Cash/Bank Total"
+                .Cells("RCash").Value = NoC_outAmt
+                .Cells("RBank").Value = NoC_outAmt_b
+                .Cells("RTotal").Value = 0 ' outAmt + outAmt_b
+
+                .DefaultCellStyle.BackColor = Color.FromArgb(247, 247, 247)
+                .DefaultCellStyle.Font = Ft13b
+            End With
+        End If
+        DgvCB.Rows.Add()
+        With DgvCB.Rows(totalRow + 1)
             .Cells("LDesc").Value = "စုစုပေါင်း"
             .Cells("LCash").Value = inAmt
             .Cells("LBank").Value = inAmt_b
@@ -1201,11 +1236,11 @@ Public Class UCCashBook
             Dim isClosing As Boolean = (desc = "ယနေ့စာရင်းပိတ်ငွေ" OrElse typ = "CAClosing")
 
             Dim isNoCalculate As Boolean = (typ = "NoCalculate")
-
-            If amt = 0 AndAlso amt_b = 0 AndAlso Not isOpening AndAlso Not isClosing Then
-                Continue For
+            If isNoCalculate = False Then
+                If amt = 0 AndAlso amt_b = 0 AndAlso Not isOpening AndAlso Not isClosing Then
+                    Continue For
+                End If
             End If
-
             Dim x As New CashBookItem With {
             .Description = desc,
             .Cash = amt,

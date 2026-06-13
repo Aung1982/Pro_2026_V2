@@ -16,7 +16,7 @@ Module Mud_OfflineToOnline
                         Dim jsonStr As String = ds.Tables("E").Rows(k).Item("SvData").ToString
                         Dim CompleteStd As Boolean = False
                         'Dim jobj As JObject = JObject.Parse(jsonStr)
-                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveSale", jsonStr)
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi_ForSale("Sale/SaveSale", jsonStr, "1")
                         If responseDictnew.ContainsKey("message") Then
                             CompleteStd = responseDictnew("std")
                         End If

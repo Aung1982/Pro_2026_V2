@@ -212,18 +212,18 @@ Public Class UCItemSetPrice
                                         .Rows(1).Cells(2).Value = dt.Rows(0).Item("SPrice1")
                                         .Rows(1).Cells(3).Value = dt.Rows(0).Item("SPrice2")
                                         .Rows(1).Cells(4).Value = dt.Rows(0).Item("SPrice3")
-
-                                        .Rows(2).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(2).Cells(5).Value
+                                        'DgvPrice .Rows(3).Cells(5).Value
+                                        .Rows(2).Cells(1).Value = .Rows(1).Cells(1).Value / .Rows(2).Cells(5).Value
                                         .Rows(2).Cells(2).Value = dt.Rows(0).Item("Su2Price1")
                                         .Rows(2).Cells(3).Value = dt.Rows(0).Item("Su2Price2")
                                         .Rows(2).Cells(4).Value = dt.Rows(0).Item("Su2Price3")
 
-                                        .Rows(3).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(3).Cells(5).Value
+                                        .Rows(3).Cells(1).Value = .Rows(2).Cells(1).Value / .Rows(3).Cells(5).Value
                                         .Rows(3).Cells(2).Value = dt.Rows(0).Item("Su3Price1")
                                         .Rows(3).Cells(3).Value = dt.Rows(0).Item("Su3Price2")
                                         .Rows(3).Cells(4).Value = dt.Rows(0).Item("Su3Price3")
 
-                                        .Rows(4).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(4).Cells(5).Value
+                                        .Rows(4).Cells(1).Value = .Rows(3).Cells(1).Value / .Rows(4).Cells(5).Value
                                         .Rows(4).Cells(2).Value = dt.Rows(0).Item("Su4Price1")
                                         .Rows(4).Cells(3).Value = dt.Rows(0).Item("Su4Price2")
                                         .Rows(4).Cells(4).Value = dt.Rows(0).Item("Su4Price3")
@@ -244,17 +244,17 @@ Public Class UCItemSetPrice
                                         .Rows(1).Cells(3).Value = dt.Rows(0).Item("FSPrice2")
                                         .Rows(1).Cells(4).Value = dt.Rows(0).Item("FSPrice3")
 
-                                        .Rows(2).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(2).Cells(5).Value
+                                        .Rows(2).Cells(1).Value = .Rows(1).Cells(1).Value / .Rows(2).Cells(5).Value
                                         .Rows(2).Cells(2).Value = dt.Rows(0).Item("FSu2Price1")
                                         .Rows(2).Cells(3).Value = dt.Rows(0).Item("FSu2Price2")
                                         .Rows(2).Cells(4).Value = dt.Rows(0).Item("FSu2Price3")
 
-                                        .Rows(3).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(3).Cells(5).Value
+                                        .Rows(3).Cells(1).Value = .Rows(2).Cells(1).Value / .Rows(3).Cells(5).Value
                                         .Rows(3).Cells(2).Value = dt.Rows(0).Item("FSu3Price1")
                                         .Rows(3).Cells(3).Value = dt.Rows(0).Item("FSu3Price2")
                                         .Rows(3).Cells(4).Value = dt.Rows(0).Item("FSu3Price3")
 
-                                        .Rows(4).Cells(1).Value = dt.Rows(0).Item("PPrice") / .Rows(4).Cells(5).Value
+                                        .Rows(4).Cells(1).Value = .Rows(3).Cells(1).Value / .Rows(4).Cells(5).Value
                                         .Rows(4).Cells(2).Value = dt.Rows(0).Item("FSu4Price1")
                                         .Rows(4).Cells(3).Value = dt.Rows(0).Item("FSu4Price2")
                                         .Rows(4).Cells(4).Value = dt.Rows(0).Item("FSu4Price3")

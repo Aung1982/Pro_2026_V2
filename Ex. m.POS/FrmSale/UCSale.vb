@@ -3179,7 +3179,6 @@ Public Class UCSale
             Else
                 isFIFOUsed = 1
             End If
-
             Dim SaleTime As String = Now.TimeOfDay.ToString
             Dim pickSql As String = ""
             Dim pickData As String = ""
@@ -3335,7 +3334,6 @@ Public Class UCSale
             '// 0 = Complete
             '  // 1 = Duplicate Voucher No
             '  // Other Number = Query Error
-
             'end 
             If CompleteStd = True Then
                 If Sqlite_Qry <> "" Then CreateTBL_Off(Sqlite_Qry)
@@ -3343,8 +3341,11 @@ Public Class UCSale
                     AddToVrDGV() 'If dt.Rows(0).Item("L_Tax").ToString <> "" Then VouFooterList.Add(Tuple.Create(dt.Rows(0).Item("L_Tax").ToString, dt.Rows(0).Item("D_Tax").ToString, False))
                     Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), 1, x_CrPrintStyle, x_VrInDis) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
                 End If
+                Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
+                If Chk > 0 Then
+                    RunOfflineSaleOnlineAsync()
+                End If
                 Me.Cursor = Cursors.Arrow
-                'FrmSaleComplete.ShowToast("Saved Successfully", "Save")
                 MsgBox("Sale Complete!")
                 SDgv.Rows.Clear()
                 dt_Src.Rows.Clear()
@@ -3383,6 +3384,57 @@ Public Class UCSale
         txtBarCode.Enabled = True
         txtBarCode.Text = ""
         txtBarCode.Focus()
+    End Sub
+    Private ReadOnly _offlineSyncLock As New SemaphoreSlim(1, 1)
+
+    Private Async Sub RunOfflineSaleOnlineAsync()
+        Dim chk As Integer = GetString_to_ID_off("SELECT AID FROM TblOffSale WHERE VrNo IS NOT NULL LIMIT 1")
+        If chk > 0 Then
+            Await Task.Run(Sub()
+                               OfflineSaleOnline_Thread()
+                           End Sub)
+        End If
+    End Sub
+    Public Sub OfflineSaleOnline_Thread()
+        If Not _offlineSyncLock.Wait(0) Then Exit Sub  ' already running
+        Try
+            Using con As New SQLiteConnection(SqLiteconnString)
+                con.Open()
+                Dim dt As New DataTable()
+                Using da As New SQLiteDataAdapter("SELECT AID, SvData, VrNo FROM TblOffSale 
+                 WHERE VrNo IS NOT NULL AND IFNULL(SvData,'') <> ''
+                 ORDER BY AID ASC", con)
+                    da.Fill(dt)
+                End Using
+
+                For Each r As DataRow In dt.Rows
+                    Dim aid As Integer = CInt(r("AID"))
+                    Dim jsonStr As String = r("SvData").ToString()
+                    Dim completeStd As Boolean = False
+                    Try
+                        Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi_ForSale("Sale/SaveSale", jsonStr, "1")
+                        If responseDictnew IsNot Nothing AndAlso
+                       responseDictnew.ContainsKey("std") Then
+                            completeStd = Convert.ToBoolean(responseDictnew("std"))
+                        End If
+                        If completeStd = False Then
+                            SaveOfflineSale(jsonStr, "TblErrLog")
+                        End If
+                        Using cmd As New SQLiteCommand("DELETE FROM TblOffSale WHERE AID = @AID", con)
+                            cmd.Parameters.AddWithValue("@AID", aid)
+                            cmd.ExecuteNonQuery()
+                        End Using
+                    Catch ex As Exception
+                        SaveOfflineSale(jsonStr, "TblErrLog")
+                        ' ဒီ row မ delete လုပ်ချင်ရင် ဒီနေရာမှာ delete မလုပ်ပါ
+                    End Try
+                Next
+            End Using
+        Catch ex As Exception
+            ' log ထည့်သင့်ပါတယ်
+        Finally
+            _offlineSyncLock.Release()
+        End Try
     End Sub
     Public Sub SaveSale(ByVal P_lbl() As String, ByVal P_Dta() As String, ByVal P_Vr() As String, ByVal Prt As Boolean, ByVal PrtPrv As Boolean,
                         ByVal bankName As String, ByVal _CashAmt As Double, ByVal _BnkAmt As Double, ByVal _CrdAmt As Double, ByVal DliAID As Integer,
@@ -3486,7 +3538,7 @@ Public Class UCSale
                           row("BCode").ToString() & "') and UPPER(Store) = UPPER('" + row("Store").ToString() & "');"
                     End If
                     'Sqlite_Qry = Sqlite_Qry & "UPDATE TblStock SET Qty= Qty - '" & row("pQty") & "' WHERE Barcode = '" & row("BCode").ToString & "' and Store = '" &
-                    '    row("Store").ToString & "' and CrStd = '" & row("CrStd") & "';"
+                    '    row("Store").ToString & "' and CrStd = '" & row("CrStd") & "';" 
                 End If
                 orderListnew.Add(map)
             Next
@@ -3501,7 +3553,7 @@ Public Class UCSale
             jsonObjectnew("LoginUser") = RegAcNo
             jsonObjectnew("Selected_SalePerson") = Selected_SalePerson
             jsonObjectnew("DliCashType") = DliCashType
-            jsonObjectnew("LoginDate") = LoginDate
+            jsonObjectnew("LoginDate") = LoginDate.ToString("yyyy-MM-dd") 'ဒီနေရာပြင်ရန်
             jsonObjectnew("Machinetype") = "Pc"
             jsonObjectnew("isFIFOUsed") = isFIFOUsed.ToString
             jsonObjectnew("isLifoUsed") = isLifoUsed.ToString
@@ -3520,7 +3572,6 @@ Public Class UCSale
             jsonObjectnew("DMenAID") = DMenAID
             jsonObjectnew("CustID") = CustID
             jsonObjectnew("UsedPoint") = UsedPoint
-            'jsonObjectnew("Sale_Tax_Amt") = Sale_Tax_ 'Tax ခ ကျသင့်ငွေ
             Dim P_lbllist As New List(Of Dictionary(Of String, String))()
             Dim P_Dtalist As New List(Of Dictionary(Of String, String))()
             Dim P_Vrlist As New List(Of Dictionary(Of String, String))()
@@ -3544,11 +3595,12 @@ Public Class UCSale
             jsonObjectnew("P_Vrlist") = JArray.FromObject(P_Vrlist)
             jsonObjectnew("address") = JArray.FromObject(orderListnew)
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
+
             If SaleType = 2 Then Sqlite_Qry = Sqlite_Qry & "Update TblStore Set StartNum = StartNum + '1' where  UPPER(Store) = UPPER('" & LoginStore & "');"
             Dim CompleteStd As Integer = -1
             Select Case SaleType
                 Case 1
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/SaveSale2", jsonToSendnew)
+                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi_ForSale("Sale/SaveSale3", jsonToSendnew, "0")
                     If responseDictnew.ContainsKey("message") Then
                         CompleteStd = responseDictnew("std")
                         '// 0 = Complete
@@ -3573,7 +3625,6 @@ Public Class UCSale
                     Global_Print(P_lbl, P_Dta, P_Vr, PrtPrv, x_PrinterName, x_CrPrintVrSize, P_Vr(0), 1, x_CrPrintStyle, x_VrInDis) ' Android ကိုပြောရန် empty ဆိုရင် Print မှာ မပါ
                 End If
                 Me.Cursor = Cursors.Arrow
-                'FrmSaleComplete.ShowToast("Saved Successfully", "Save")
                 MsgBox("Sale Complete!")
                 SDgv.Rows.Clear()
                 dt_Src.Rows.Clear()
@@ -3593,12 +3644,15 @@ Public Class UCSale
                 txtGTotal.Text = "0"
                 txtItDiscount.Text = "0"
                 txtQty.Enabled = True
-                'tx_Price.BackColor = Color.FromArgb(238, 238, 238)
-                'tx_Price.BorderStyle = BorderStyle.None
-                'FirstLoadHide(False)
                 txtClrs_sUnit()
                 CustID = 0
                 CustName = ""
+                Dim Chk As Integer = GetString_to_ID_off("Select  AID From TblOffSale Where VrNo IS NOT NULL  LIMIT 1")
+                If Chk > 0 Then
+                    If IsConnectedToInternet() And Intr_Condi = True Then
+                        RunOfflineSaleOnlineAsync()
+                    End If
+                End If
                 lbl_CustomerName.Text = ""
                 If is_SaleFocUsed Then UCSaleOut.chk_SaleFoc.Checked = False
             Else
@@ -3634,13 +3688,14 @@ Public Class UCSale
 AA:         Dim qy As String = " AID > '0'"
             Dim expClm As String = ""
             If IsDate(expDt) = True Then
-                Try
-                    Dim dtd() As String = expDt.Split("/")
-                    Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
-                    expClm = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
-                Catch ex As Exception
-                    expClm = expDt
-                End Try
+                expClm = expDt
+                'Try
+                '    Dim dtd() As String = expDt.Split("/")
+                '    Dim xmlDate_0 = New DateTime(dtd(2), dtd(1), dtd(0))
+                '    expClm = xmlDate_0.ToString("yyyy-MM-dd") '"dd/MM/yyyy")
+                'Catch ex As Exception
+                '    expClm = expDt
+                'End Try
             End If
             If expDt <> "" Then
                 If ExpDo = 0 Then

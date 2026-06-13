@@ -552,6 +552,12 @@
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmP2\FrmExpireUpdateYesNo.Designer.vb">
+      <DependentUpon>FrmExpireUpdateYesNo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmP2\FrmExpireUpdateYesNo.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmReport\FrmCashAccountRecord.Designer.vb">
       <DependentUpon>FrmCashAccountRecord.vb</DependentUpon>
     </Compile>
@@ -1708,6 +1714,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.resx">
       <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmP2\FrmExpireUpdateYesNo.resx">
+      <DependentUpon>FrmExpireUpdateYesNo.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReport\FrmCashAccountRecord.resx">
       <DependentUpon>FrmCashAccountRecord.vb</DependentUpon>

@@ -85,7 +85,6 @@ Public Class FrmOTP
             Dim mail As String = "none"
             If mal <> "" Then mail = mal
             Dim dt As DataTable
-
             Dim Qry_Login As String = "/api/ControlRpt/RegStdReport_V3/" & otp &
                 "/" & regPhNo & "/" & mail & "/" & t
             dt = Api_DtTable_no_Anyc_Control(Qry_Login)

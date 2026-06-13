@@ -163,24 +163,7 @@ Module Global_Function
         dt.Rows.Add("CASH")
         Return dt
     End Function
-    'Public Function GetCashOnlyTable(ByVal isIn As Boolean) As DataTable
-    '    Dim dt As New DataTable()
-    '    dt.Columns.Add("Account", GetType(String))
-    '    If isIn Then
-    '        If P_Acc_CB_BankIn = 0 Then
-    '            dt.Rows.Add("CASH")
-    '        Else
-    '            dt = CashAccount_Table
-    '        End If
-    '    Else
-    '        If P_Acc_CB_BankOut = 0 Then
-    '            dt.Rows.Add("CASH")
-    '        Else
-    '            dt = CashAccount_Table
-    '        End If
-    '    End If
-    '    Return dt
-    'End Function
+
     Public Function UnUsedRemove(ByVal str As String)
         Dim rtn As String = ""
         rtn = str.Trim

@@ -586,9 +586,9 @@ Public Class UCPosRpt
 
                 With dgv.Columns
                     .Item("colNo").FillWeight = 6
-                    .Item("colDate").FillWeight = 12
-                    .Item("colVou").FillWeight = 30
-                    .Item("colTotal").FillWeight = 30
+                    .Item("colDate").FillWeight = 24
+                    .Item("colVou").FillWeight = 26
+                    .Item("colTotal").FillWeight = 22
                     .Item("colCust").FillWeight = 22
                 End With
                 dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None

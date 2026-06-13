@@ -48,7 +48,7 @@ Public Class FrmCB_CATransfer
 
     Private Sub cboToStore_TextChanged(sender As Object, e As EventArgs) Handles cboToStore.TextChanged
         If cboToStore.Text <> "" Then
-            Dim cTable As DataTable = Get_CashAccountDataTable(cboToStore.Text)
+            Dim cTable As DataTable = Get_CashAccountDataTable(cboToStore.Text).Copy
             Dim R2 As DataRow = cTable.NewRow
             R2("CashAccount") = ""
             cTable.Rows.InsertAt(R2, 0)
@@ -62,7 +62,8 @@ Public Class FrmCB_CATransfer
     Private Sub txtToCAccount_DropDownClosed(sender As Object, e As EventArgs) Handles txtToCAccount.DropDownClosed
         If txtToCAccount.Text <> "" Then
             If txtToCAccount.Text = "Owner Account" Then
-                Dim bTable As DataTable = Get_BankCADataTable(1, txtToCAccount.Text, True)
+
+                Dim bTable As DataTable = Get_BankCADataTable(1, txtToCAccount.Text, True).Clone
                 Dim rows As DataRow() = bTable.Select(" Account = 'CASH'")
                 If rows.Count = 0 Then
                     Dim ca As DataRow = bTable.NewRow
@@ -77,7 +78,7 @@ Public Class FrmCB_CATransfer
                 txtToAccount.DataSource = bTable
                 txtToAccount.DisplayMember = "Account"
             Else
-                txtToAccount.DataSource = GetCashOnlyTable(True) ' If(LoginCashAccount = "Owner Account", CashAccount_Table, )
+                txtToAccount.DataSource = GetCashOnlyTable(True).Copy ' If(LoginCashAccount = "Owner Account", CashAccount_Table, )
                 txtToAccount.DisplayMember = "Account"
                 txtToAccount.Text = "CASH"
             End If

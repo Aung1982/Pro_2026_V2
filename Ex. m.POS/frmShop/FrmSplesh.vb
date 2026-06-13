@@ -39,7 +39,7 @@ Public Class FrmSplesh
         LoadNetConn()
         BackgroundWorker1.ReportProgress(10)
         If isOfflineUser = False Then
-            InitApiBaseUrl("excellentsoftmm.com:8030")
+
             If IsConnectedToInternet() = False Then
                 Dim result As DialogResult = MessageBox.Show("Internet မရပါ Offline database ဖြင့်အသုံးပြုမည် (Yes), ထွက်မည် (No)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Error)
                 Select Case result
@@ -50,6 +50,8 @@ Public Class FrmSplesh
                     Case DialogResult.No
                         End
                 End Select
+            Else
+                InitApiBaseUrl("excellentsoftmm.com:8030")
             End If
         End If
         FrmDeshboard.isConnected = False
@@ -146,8 +148,6 @@ Public Class FrmSplesh
         'Select Case Top(1) ti.RegPhNo,ti.RegPhNo2,ti.HostApi,ti.ShName,ti.eMail,ti.AnncByShop,ti.ProSfType
         RegisterShopName = ""
         Try
-            '"/api/ControlRpt/getLoginCtrlData_Pro2026/mPosReg7766"
-
             Dim dt As DataTable = Api_DtTable_no_Anyc_Control("/api/ControlRpt/getLoginCtrlData_Pro2026/" & RegKey) ' Api_DtTable_no_Anyc(Qry_Login)
             If dt.Rows.Count > 0 Then
                 With dt
@@ -216,7 +216,6 @@ Public Class FrmSplesh
     Public Sub Dload_Sqlite()
         BackgroundWorker1.ReportProgress(55)
         InitApiBaseUrlClient(ApiUrl, "/api/Splesh/TestApi/" & DbName)
-
         BackgroundWorker1.ReportProgress(60)
         Get_SpleshData()
         BackgroundWorker1.ReportProgress(75)

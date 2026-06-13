@@ -39,16 +39,8 @@ Partial Class FrmPurchaseEdit
         Me.lblks = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.txtPPrice = New System.Windows.Forms.TextBox()
-        Me.txtExpYear = New System.Windows.Forms.TextBox()
-        Me.txtExpMonth = New System.Windows.Forms.TextBox()
-        Me.txtExpDay = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.txtOrgExpDate = New System.Windows.Forms.TextBox()
         Me.txtpOrgPrice = New System.Windows.Forms.TextBox()
-        Me.pnlExp = New System.Windows.Forms.Panel()
         Me.Panel1.SuspendLayout()
-        Me.pnlExp.SuspendLayout()
         Me.SuspendLayout()
         '
         'Label3
@@ -56,17 +48,18 @@ Partial Class FrmPurchaseEdit
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(94, 57)
+        Me.Label3.Location = New System.Drawing.Point(95, 91)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(158, 26)
         Me.Label3.TabIndex = 21
         Me.Label3.Text = "ဝယ်ခဲ့သည့်အရေအတွက် "
+        Me.Label3.Visible = False
         '
         'txtQty
         '
         Me.txtQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtQty.Location = New System.Drawing.Point(256, 95)
+        Me.txtQty.Location = New System.Drawing.Point(257, 129)
         Me.txtQty.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtQty.Name = "txtQty"
         Me.txtQty.Size = New System.Drawing.Size(100, 33)
@@ -77,21 +70,23 @@ Partial Class FrmPurchaseEdit
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(162, 98)
+        Me.Label10.Location = New System.Drawing.Point(163, 132)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(90, 26)
         Me.Label10.TabIndex = 0
         Me.Label10.Text = "အရေအတွက်"
+        Me.Label10.Visible = False
         '
         'txtPOrgQty
         '
         Me.txtPOrgQty.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPOrgQty.Enabled = False
         Me.txtPOrgQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPOrgQty.Location = New System.Drawing.Point(256, 54)
+        Me.txtPOrgQty.Location = New System.Drawing.Point(257, 88)
         Me.txtPOrgQty.Name = "txtPOrgQty"
         Me.txtPOrgQty.Size = New System.Drawing.Size(100, 33)
         Me.txtPOrgQty.TabIndex = 3166
+        Me.txtPOrgQty.Visible = False
         '
         'txtBarcode
         '
@@ -177,18 +172,19 @@ Partial Class FrmPurchaseEdit
         Me.lblUnit.AutoSize = True
         Me.lblUnit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblUnit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblUnit.Location = New System.Drawing.Point(362, 56)
+        Me.lblUnit.Location = New System.Drawing.Point(363, 90)
         Me.lblUnit.Name = "lblUnit"
         Me.lblUnit.Size = New System.Drawing.Size(33, 26)
         Me.lblUnit.TabIndex = 3437
         Me.lblUnit.Text = "pcs"
+        Me.lblUnit.Visible = False
         '
         'lblUnit2
         '
         Me.lblUnit2.AutoSize = True
         Me.lblUnit2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblUnit2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblUnit2.Location = New System.Drawing.Point(362, 98)
+        Me.lblUnit2.Location = New System.Drawing.Point(363, 132)
         Me.lblUnit2.Name = "lblUnit2"
         Me.lblUnit2.Size = New System.Drawing.Size(33, 26)
         Me.lblUnit2.TabIndex = 3438
@@ -199,101 +195,36 @@ Partial Class FrmPurchaseEdit
         Me.lblks.AutoSize = True
         Me.lblks.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblks.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.lblks.Location = New System.Drawing.Point(362, 137)
+        Me.lblks.Location = New System.Drawing.Point(363, 171)
         Me.lblks.Name = "lblks"
         Me.lblks.Size = New System.Drawing.Size(33, 26)
         Me.lblks.TabIndex = 3441
         Me.lblks.Text = "pcs"
+        Me.lblks.Visible = False
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(191, 137)
+        Me.Label2.Location = New System.Drawing.Point(192, 171)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(61, 26)
         Me.Label2.TabIndex = 3439
         Me.Label2.Text = "ဝယ်ဈေး"
+        Me.Label2.Visible = False
         '
         'txtPPrice
         '
         Me.txtPPrice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPPrice.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPPrice.Location = New System.Drawing.Point(256, 134)
+        Me.txtPPrice.Location = New System.Drawing.Point(257, 168)
         Me.txtPPrice.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtPPrice.Name = "txtPPrice"
         Me.txtPPrice.Size = New System.Drawing.Size(100, 33)
         Me.txtPPrice.TabIndex = 3440
         Me.txtPPrice.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'txtExpYear
-        '
-        Me.txtExpYear.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtExpYear.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtExpYear.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpYear.Location = New System.Drawing.Point(228, 43)
-        Me.txtExpYear.Name = "txtExpYear"
-        Me.txtExpYear.Size = New System.Drawing.Size(60, 33)
-        Me.txtExpYear.TabIndex = 3445
-        Me.txtExpYear.Text = "နှစ်"
-        Me.txtExpYear.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'txtExpMonth
-        '
-        Me.txtExpMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtExpMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtExpMonth.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpMonth.Location = New System.Drawing.Point(192, 43)
-        Me.txtExpMonth.Name = "txtExpMonth"
-        Me.txtExpMonth.Size = New System.Drawing.Size(33, 33)
-        Me.txtExpMonth.TabIndex = 3444
-        Me.txtExpMonth.Text = "လ"
-        Me.txtExpMonth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'txtExpDay
-        '
-        Me.txtExpDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtExpDay.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtExpDay.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpDay.Location = New System.Drawing.Point(157, 43)
-        Me.txtExpDay.Name = "txtExpDay"
-        Me.txtExpDay.Size = New System.Drawing.Size(33, 33)
-        Me.txtExpDay.TabIndex = 3443
-        Me.txtExpDay.Text = "ရက်"
-        Me.txtExpDay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(16, 7)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(137, 26)
-        Me.Label4.TabIndex = 3446
-        Me.Label4.Text = "လက်ရှိ Expired Date"
-        '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(12, 46)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(141, 26)
-        Me.Label5.TabIndex = 3442
-        Me.Label5.Text = "ပြင်မည့် Expired Date"
-        '
-        'txtOrgExpDate
-        '
-        Me.txtOrgExpDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtOrgExpDate.Enabled = False
-        Me.txtOrgExpDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtOrgExpDate.Location = New System.Drawing.Point(157, 4)
-        Me.txtOrgExpDate.Name = "txtOrgExpDate"
-        Me.txtOrgExpDate.Size = New System.Drawing.Size(131, 33)
-        Me.txtOrgExpDate.TabIndex = 3447
+        Me.txtPPrice.Visible = False
         '
         'txtpOrgPrice
         '
@@ -306,26 +237,12 @@ Partial Class FrmPurchaseEdit
         Me.txtpOrgPrice.TabIndex = 3448
         Me.txtpOrgPrice.Visible = False
         '
-        'pnlExp
-        '
-        Me.pnlExp.Controls.Add(Me.txtOrgExpDate)
-        Me.pnlExp.Controls.Add(Me.Label5)
-        Me.pnlExp.Controls.Add(Me.txtExpYear)
-        Me.pnlExp.Controls.Add(Me.Label4)
-        Me.pnlExp.Controls.Add(Me.txtExpMonth)
-        Me.pnlExp.Controls.Add(Me.txtExpDay)
-        Me.pnlExp.Location = New System.Drawing.Point(98, 172)
-        Me.pnlExp.Name = "pnlExp"
-        Me.pnlExp.Size = New System.Drawing.Size(318, 82)
-        Me.pnlExp.TabIndex = 3449
-        '
         'FrmPurchaseEdit
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 340)
-        Me.Controls.Add(Me.pnlExp)
         Me.Controls.Add(Me.txtpOrgPrice)
         Me.Controls.Add(Me.lblks)
         Me.Controls.Add(Me.Label2)
@@ -351,10 +268,8 @@ Partial Class FrmPurchaseEdit
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "အဝယ်ပြင်ရန်"
+        Me.Text = "ဝယ်သည့်အရေအတွက် "
         Me.Panel1.ResumeLayout(False)
-        Me.pnlExp.ResumeLayout(False)
-        Me.pnlExp.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -375,12 +290,5 @@ Partial Class FrmPurchaseEdit
     Friend WithEvents lblks As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents txtPPrice As TextBox
-    Friend WithEvents txtExpYear As TextBox
-    Friend WithEvents txtExpMonth As TextBox
-    Friend WithEvents txtExpDay As TextBox
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Label5 As Label
-    Friend WithEvents txtOrgExpDate As TextBox
     Friend WithEvents txtpOrgPrice As TextBox
-    Friend WithEvents pnlExp As Panel
 End Class

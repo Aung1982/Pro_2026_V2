@@ -36,15 +36,18 @@ Partial Class FrmPurchaseEditExpire
         Me.txtStore = New System.Windows.Forms.TextBox()
         Me.txtPrice = New System.Windows.Forms.TextBox()
         Me.txtPQty = New System.Windows.Forms.TextBox()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'txtExpYear
         '
+        Me.txtExpYear.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtExpYear.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtExpYear.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpYear.Location = New System.Drawing.Point(230, 81)
+        Me.txtExpYear.Location = New System.Drawing.Point(340, 155)
         Me.txtExpYear.Name = "txtExpYear"
         Me.txtExpYear.Size = New System.Drawing.Size(60, 33)
         Me.txtExpYear.TabIndex = 3
@@ -53,9 +56,10 @@ Partial Class FrmPurchaseEditExpire
         '
         'txtExpMonth
         '
+        Me.txtExpMonth.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtExpMonth.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtExpMonth.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpMonth.Location = New System.Drawing.Point(194, 81)
+        Me.txtExpMonth.Location = New System.Drawing.Point(304, 155)
         Me.txtExpMonth.Name = "txtExpMonth"
         Me.txtExpMonth.Size = New System.Drawing.Size(33, 33)
         Me.txtExpMonth.TabIndex = 2
@@ -64,9 +68,10 @@ Partial Class FrmPurchaseEditExpire
         '
         'txtExpDay
         '
+        Me.txtExpDay.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtExpDay.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtExpDay.ForeColor = System.Drawing.Color.Silver
-        Me.txtExpDay.Location = New System.Drawing.Point(159, 81)
+        Me.txtExpDay.Location = New System.Drawing.Point(269, 155)
         Me.txtExpDay.Name = "txtExpDay"
         Me.txtExpDay.Size = New System.Drawing.Size(33, 33)
         Me.txtExpDay.TabIndex = 1
@@ -77,29 +82,31 @@ Partial Class FrmPurchaseEditExpire
         '
         Me.txtStockQty.Enabled = False
         Me.txtStockQty.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtStockQty.Location = New System.Drawing.Point(159, 4)
+        Me.txtStockQty.Location = New System.Drawing.Point(537, 66)
         Me.txtStockQty.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtStockQty.Name = "txtStockQty"
-        Me.txtStockQty.Size = New System.Drawing.Size(131, 33)
+        Me.txtStockQty.Size = New System.Drawing.Size(10, 33)
         Me.txtStockQty.TabIndex = 23
+        Me.txtStockQty.Visible = False
         '
         'Label5
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(5, 8)
+        Me.Label5.Location = New System.Drawing.Point(460, 103)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(153, 26)
         Me.Label5.TabIndex = 24
         Me.Label5.Text = "လက်ကျန် အရေအတွက်"
+        Me.Label5.Visible = False
         '
         'Label3
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(5, 45)
+        Me.Label3.Location = New System.Drawing.Point(115, 119)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(137, 26)
         Me.Label3.TabIndex = 21
@@ -110,7 +117,7 @@ Partial Class FrmPurchaseEditExpire
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(5, 84)
+        Me.Label10.Location = New System.Drawing.Point(115, 158)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(141, 26)
         Me.Label10.TabIndex = 0
@@ -118,9 +125,10 @@ Partial Class FrmPurchaseEditExpire
         '
         'txtOrgExpDate
         '
+        Me.txtOrgExpDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtOrgExpDate.Enabled = False
         Me.txtOrgExpDate.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtOrgExpDate.Location = New System.Drawing.Point(159, 42)
+        Me.txtOrgExpDate.Location = New System.Drawing.Point(269, 116)
         Me.txtOrgExpDate.Name = "txtOrgExpDate"
         Me.txtOrgExpDate.Size = New System.Drawing.Size(131, 33)
         Me.txtOrgExpDate.TabIndex = 3166
@@ -129,7 +137,7 @@ Partial Class FrmPurchaseEditExpire
         '
         Me.AID.Enabled = False
         Me.AID.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.AID.Location = New System.Drawing.Point(71, 270)
+        Me.AID.Location = New System.Drawing.Point(416, 13)
         Me.AID.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.AID.Name = "AID"
         Me.AID.Size = New System.Drawing.Size(25, 30)
@@ -140,7 +148,7 @@ Partial Class FrmPurchaseEditExpire
         '
         Me.txtSID.Enabled = False
         Me.txtSID.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSID.Location = New System.Drawing.Point(114, 270)
+        Me.txtSID.Location = New System.Drawing.Point(447, 13)
         Me.txtSID.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtSID.Name = "txtSID"
         Me.txtSID.Size = New System.Drawing.Size(25, 30)
@@ -151,7 +159,7 @@ Partial Class FrmPurchaseEditExpire
         '
         Me.txtStore.Enabled = False
         Me.txtStore.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtStore.Location = New System.Drawing.Point(145, 270)
+        Me.txtStore.Location = New System.Drawing.Point(478, 13)
         Me.txtStore.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtStore.Name = "txtStore"
         Me.txtStore.Size = New System.Drawing.Size(25, 30)
@@ -162,7 +170,7 @@ Partial Class FrmPurchaseEditExpire
         '
         Me.txtPrice.Enabled = False
         Me.txtPrice.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPrice.Location = New System.Drawing.Point(176, 270)
+        Me.txtPrice.Location = New System.Drawing.Point(509, 13)
         Me.txtPrice.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtPrice.Name = "txtPrice"
         Me.txtPrice.Size = New System.Drawing.Size(25, 30)
@@ -173,53 +181,61 @@ Partial Class FrmPurchaseEditExpire
         '
         Me.txtPQty.Enabled = False
         Me.txtPQty.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPQty.Location = New System.Drawing.Point(220, 270)
+        Me.txtPQty.Location = New System.Drawing.Point(540, 13)
         Me.txtPQty.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtPQty.Name = "txtPQty"
         Me.txtPQty.Size = New System.Drawing.Size(25, 30)
         Me.txtPQty.TabIndex = 3295
         Me.txtPQty.Visible = False
         '
-        'Button3
+        'Panel1
         '
-        Me.Button3.BackColor = System.Drawing.Color.White
-        Me.Button3.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button3.ForeColor = System.Drawing.Color.White
-        Me.Button3.Location = New System.Drawing.Point(159, 120)
-        Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(131, 35)
-        Me.Button3.TabIndex = 3296
-        Me.Button3.Text = "OK"
-        Me.Button3.UseVisualStyleBackColor = False
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.Button2)
+        Me.Panel1.Controls.Add(Me.Button4)
+        Me.Panel1.Location = New System.Drawing.Point(-2, 269)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(562, 72)
+        Me.Panel1.TabIndex = 3437
         '
-        'Button1
+        'Button2
         '
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_credit_sale
-        Me.Button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.White
-        Me.Button1.Location = New System.Drawing.Point(3, 120)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(131, 35)
-        Me.Button1.TabIndex = 3297
-        Me.Button1.Text = "CLOSE"
-        Me.Button1.UseVisualStyleBackColor = False
+        Me.Button2.BackColor = System.Drawing.Color.Transparent
+        Me.Button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button2.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.Button2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.ForeColor = System.Drawing.Color.Black
+        Me.Button2.Location = New System.Drawing.Point(46, 19)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(189, 40)
+        Me.Button2.TabIndex = 6
+        Me.Button2.Text = "Cancel"
+        Me.Button2.UseVisualStyleBackColor = False
+        '
+        'Button4
+        '
+        Me.Button4.BackColor = System.Drawing.Color.Transparent
+        Me.Button4.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.bg_btn_ok
+        Me.Button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.Button4.Location = New System.Drawing.Point(325, 19)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(189, 40)
+        Me.Button4.TabIndex = 5
+        Me.Button4.Text = "OK"
+        Me.Button4.UseVisualStyleBackColor = False
         '
         'FrmPurchaseEditExpire
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(295, 157)
-        Me.Controls.Add(Me.Button1)
+        Me.ClientSize = New System.Drawing.Size(559, 340)
+        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.txtExpYear)
         Me.Controls.Add(Me.txtExpMonth)
-        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.txtExpDay)
         Me.Controls.Add(Me.txtPQty)
         Me.Controls.Add(Me.txtStockQty)
@@ -232,15 +248,17 @@ Partial Class FrmPurchaseEditExpire
         Me.Controls.Add(Me.AID)
         Me.Controls.Add(Me.txtOrgExpDate)
         Me.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Margin = New System.Windows.Forms.Padding(3, 5, 3, 5)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "FrmPurchaseEditExpire"
+        Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Expired Date ပြင်ရန်"
+        Me.Panel1.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -258,6 +276,7 @@ Partial Class FrmPurchaseEditExpire
     Friend WithEvents txtStore As TextBox
     Friend WithEvents txtPrice As TextBox
     Friend WithEvents txtPQty As TextBox
-    Friend WithEvents Button3 As Button
-    Friend WithEvents Button1 As Button
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button4 As Button
 End Class
