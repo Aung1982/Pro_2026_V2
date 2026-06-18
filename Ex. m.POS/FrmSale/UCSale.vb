@@ -4488,7 +4488,7 @@ AA:         Dim qy As String = " AID > '0'"
             Exit Sub
         End If
 
-        If is_StockQtyNoSale = False And StCatg <> "Services" And isNoStock = 0 Then
+        If is_StockQtyNoSale = False And StCatg <> "Services" And isNoStock = 0 And Intr_Condi Then
             If StkQty < pQty Then
                 MsgBox("အရေအတွက် မလုံလောက်ပါ - လက်ကျန် (" & StkQty & " " & pUnit & ")")
                 Exit Sub

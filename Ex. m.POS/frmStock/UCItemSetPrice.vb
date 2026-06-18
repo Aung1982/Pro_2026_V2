@@ -203,7 +203,7 @@ Public Class UCItemSetPrice
                                         .Columns(3).HeaderText = "လက်ကား Ks"
                                         .Columns(4).HeaderText = "လက်ကား Ks"
 
-                                        .Rows(0).Cells(1).Value = ""
+                                        .Rows(0).Cells(1).Value = "" 'dt.Rows(0).Item("PPrice")
                                         .Rows(0).Cells(2).Value = dt.Rows(0).Item("D1")
                                         .Rows(0).Cells(3).Value = dt.Rows(0).Item("D2")
                                         .Rows(0).Cells(4).Value = dt.Rows(0).Item("D3")

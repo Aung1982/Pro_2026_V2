@@ -612,9 +612,9 @@ Public Class UCPosRpt
                 'dgv.Columns.Add("Qty", " ")
                 With dgv.Columns
                     .Item("colNo").FillWeight = 6
-                    .Item("colDate").FillWeight = 12
-                    .Item("colVou").FillWeight = 24
-                    .Item("ColQty").FillWeight = 15
+                    .Item("colDate").FillWeight = 19
+                    .Item("colVou").FillWeight = 20
+                    .Item("ColQty").FillWeight = 13
                     .Item("colTotal").FillWeight = 15
                     .Item("colTotalF").FillWeight = 15
                     .Item("colCust").FillWeight = 13
@@ -2040,11 +2040,13 @@ Public Class UCPosRpt
                     MsgBox("ရှာဖွေမည့်အချက်အလက်ထည့်ပါ။")
                     Exit Sub
                 End If
-                Dgv_Stock.Columns("colCatg").HeaderText = cboSaleType.Text
+
                 If cboSaleType.Text = "အမျိုးအစား" Then p_ = "@Catg"
                 If cboSaleType.Text = "အမျိုးအစားခွဲ" Then p_ = "@SubCatg"
                 If cboSaleType.Text = "Brand" Then p_ = "@BrdnName"
                 SetupSaleReportGrid(Dgv_Stock, SaleReportType.ByStockItem)
+                Dgv_Stock.Columns("colCatg").HeaderText = cboSaleType.Text
+                '     dgv.Columns.Add("colCatg", "အမျိုးအစား")
                 GetByStockItem(p_, v_, "sp_RptStockByItem", Dgv_Stock)
 
             Case "Discount %"

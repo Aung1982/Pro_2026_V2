@@ -164,19 +164,37 @@ Module SqLite_Function
     Public Function SaveOfflineSale(json As String, ByVal tbl As String) As Boolean
         Try
             Dim jobj As JObject = JObject.Parse(json)
-            Dim vno As String = jobj("P_Vrlist")(3)("Label").ToString()
+
+            Dim vno As String = ""
+            If jobj("P_Vrlist") IsNot Nothing AndAlso jobj("P_Vrlist").Count() > 3 Then
+                vno = jobj("P_Vrlist")(3)("Label").ToString()
+            End If
+
+            If String.IsNullOrWhiteSpace(vno) Then
+                MsgBox("VrNo မရှိပါ")
+                Return False
+            End If
+
             If con_off.State = ConnectionState.Closed Then con_off.Open()
-            Dim cmd As New SQLiteCommand("INSERT INTO " & tbl & " (IDate,VrNo,SvData) VALUES (@IDate,@VrNo,@SvData)", con_off)
-            cmd.Parameters.AddWithValue("@IDate", Today.Date)
-            cmd.Parameters.AddWithValue("@VrNo", vno)
-            cmd.Parameters.AddWithValue("@SvData", jobj.ToString())  ' JObject -> string
-            cmd.ExecuteNonQuery()
-            If con_off.State = ConnectionState.Open Then con_off.Close()
-            Return True
+
+            Using cmd As New SQLiteCommand(
+            "INSERT INTO " & tbl & " (IDate,VrNo,SvData) VALUES (@IDate,@VrNo,@SvData)", con_off)
+
+                cmd.Parameters.AddWithValue("@IDate", DateTime.Now.ToString("yyyy-MM-dd"))
+                cmd.Parameters.AddWithValue("@VrNo", vno)
+                cmd.Parameters.AddWithValue("@SvData", jobj.ToString(Newtonsoft.Json.Formatting.None))
+
+                Dim rows As Integer = cmd.ExecuteNonQuery()
+
+                Return rows > 0
+            End Using
+
         Catch ex As Exception
             MsgBox("SqLite Er. " & ex.Message)
-            If con_off.State = ConnectionState.Open Then con_off.Close()
             Return False
+
+        Finally
+            If con_off.State = ConnectionState.Open Then con_off.Close()
         End Try
     End Function
     Public Function Chk_Db_Off(ByVal v1 As String) As Boolean
