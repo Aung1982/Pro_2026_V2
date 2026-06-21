@@ -8,9 +8,6 @@ Public Class FrmCashBookRecord
             Dgv_CA = Me.DgvCA
             DgvDesignByDgvCA()
         LoadTitle()
-
-        'cboTitle.DataSource = Get_CashAccountDataTable("") 'cboStore.Text)
-        'cboTitle.DisplayMember = "CashAccount"
         Dgv_CA.DataSource = Nothing
         cboDate.SelectedIndex = 0
         CboStore.DataSource = Store_Table
@@ -180,6 +177,7 @@ Public Class FrmCashBookRecord
             jsonObject("Store") = CboStore.Text
             jsonObject("Title") = cboTitle.Text
             jsonObject("SubTitle") = cboSubTitle.Text
+            'အဝယ် (Purchase)
             Dim jsonToSend As String = jsonObject.ToString()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
@@ -260,7 +258,9 @@ Public Class FrmCashBookRecord
             Dim ds As New DataSet
             ds = New DataSet()
             Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter("Select SubName From TblExpSubTitle where tAID = (Select AID From TblExpTitle Where tName = '" & cboTitle.Text & "' LIMIT 1)", con_off)
+            'TblCashBookSubTitle " + "(tName TEXT DEFAULT '',SubName
+            da = New SQLiteDataAdapter("Select SubName From TblCashBookSubTitle where tName =   '" & cboTitle.Text & "'", con_off)
+            'da = New SQLiteDataAdapter("Select SubName From TblExpSubTitle where tAID = (Select AID From TblExpTitle Where tName = '" & cboTitle.Text & "' LIMIT 1)", con_off)
             da.Fill(ds, "A")
             Dim R As DataRow = ds.Tables("A").NewRow
             R("SubName") = ""

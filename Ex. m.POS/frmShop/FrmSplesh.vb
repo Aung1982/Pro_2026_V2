@@ -118,10 +118,15 @@ Public Class FrmSplesh
                         End Select
                     End If
                 End If
-                CreateTBL_Off("Update TblConfig Set Valx = '" & ApiUrl & "' Where Title = 'ApiLink';")
+                Dim chk_api As String = GetID_to_String_off("Select  Title From TblConfig Where Title = 'ApiLink' LIMIT 1")
+                If chk_api = "" Then
+                    CreateTBL_Off("Insert Into TblConfig (Title,Valx) values ('ApiLink','" & ApiUrl & "');")
+                Else
+                    CreateTBL_Off("Update TblConfig Set Valx = '" & ApiUrl & "' Where Title = 'ApiLink';")
+                End If
                 'ApiUrl = SrvAddress.Trim & ":7070"
             End If
-        Else
+                Else
             ApiUrl = GetID_to_String_off("Select  Valx From TblConfig Where Title = 'ApiLink' LIMIT 1")
         End If
         RegStd = True

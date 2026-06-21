@@ -372,6 +372,12 @@
     <Compile Include="frmInOut\FrmSaleDepItem.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmSampleDesign.Designer.vb">
+      <DependentUpon>FrmSampleDesign.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmSampleDesign.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmStopDepItem.Designer.vb">
       <DependentUpon>FrmStopDepItem.vb</DependentUpon>
     </Compile>
@@ -1624,6 +1630,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmSaleDepItem.resx">
       <DependentUpon>FrmSaleDepItem.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmSampleDesign.resx">
+      <DependentUpon>FrmSampleDesign.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmStopDepItem.resx">
       <DependentUpon>FrmStopDepItem.vb</DependentUpon>

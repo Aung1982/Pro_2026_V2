@@ -17,7 +17,7 @@ Public Class FrmOpeningProfile
         lblLimit.Visible = False
         txtLAmt.Visible = False
         'ChkConsig.Visible = False
-
+        cboCategory.Visible = False
         txtAddress.Visible = False
         cboDivision.Visible = False
         cboTown.Visible = False
@@ -44,7 +44,7 @@ Public Class FrmOpeningProfile
             Case "Customer"
                 lblLimit.Visible = True
                 txtLAmt.Visible = True
-
+                cboCategory.Visible = True
                 txtAddress.Visible = True
                 cboDivision.Visible = True
                 cboTown.Visible = True
@@ -56,7 +56,7 @@ Public Class FrmOpeningProfile
                 Label6.Visible = True
             Case "Supplier"
                 'ChkConsig.Visible = True
-
+                cboCategory.Visible = True
                 txtAddress.Visible = True
                 cboDivision.Visible = True
                 cboTown.Visible = True
@@ -78,6 +78,7 @@ Public Class FrmOpeningProfile
         txtLAmt.Text = ""
         cboTown.Text = ""
         cboDivision.Text = ""
+        cboCategory.Text = ""
         'ChkConsig.Checked = False
         txtPayAmt.Text = ""
         txtYaAmt.Text = ""
@@ -130,6 +131,7 @@ Public Class FrmOpeningProfile
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         cboTown.Text = UnUsedRemove(cboTown.Text)
         cboDivision.Text = UnUsedRemove(cboDivision.Text)
+        cboCategory.Text = UnUsedRemove(cboCategory.Text)
         If cboName.Text <> "" Then
             Dim PAmt As Double = ChangeNumber(txtPayAmt.Text)
             Dim YAmt As Double = ChangeNumber(txtYaAmt.Text)
@@ -155,12 +157,20 @@ Public Class FrmOpeningProfile
             jsonObjectnew("txtOrgName") = txtOrgName.Text
             jsonObjectnew("RegAcNo") = RegAcNo
             jsonObjectnew("isOpening") = "1"
+            jsonObjectnew("Category") = cboCategory.Text
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Sale/Save_Customer", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
+                    Dim StdCatg As String = GetID_to_String_off("SELECT Category FROM TblCusSupCatg  WHERE  UPPER(Category) = UPPER('" & cboCategory.Text &
+                                                                "') and UPPER(Type) = UPPER('Cust') LIMIT 1")
+                    If StdCatg = "" Then
+                        CreateTBL_Off("INSERT INTO TblCusSupCatg (Category,Type) values ('" & cboCategory.Text & "','Cust');")
+                        LoadCustCatg()
+                    End If
+
                     If AID.Text = "" Then
                         Get_Customer()
                         'SendNoti("Customer", "")
@@ -183,6 +193,19 @@ Public Class FrmOpeningProfile
         End If
         Me.Cursor = Cursors.Arrow
     End Sub
+    Private Sub LoadCustCatg()
+        Dim ds As New DataSet
+        ds = New DataSet()
+        Dim da As SQLiteDataAdapter
+        da = New SQLiteDataAdapter("Select Category From TblCusSupCatg Where Type = 'Cust'", con_off)
+        da.Fill(ds, "A")
+
+        Dim R As DataRow = ds.Tables("A").NewRow
+        R("Category") = ""
+        ds.Tables("A").Rows.InsertAt(R, 0)
+        cboCategory.DataSource = ds.Tables("A")
+        cboCategory.DisplayMember = "Category"
+    End Sub
     Private Sub Supplier()
         cboName.Text = UnUsedRemove(cboName.Text)
         txtPhNo.Text = UnUsedRemove(txtPhNo.Text)
@@ -190,6 +213,7 @@ Public Class FrmOpeningProfile
         txtRemark.Text = UnUsedRemove(txtRemark.Text)
         cboTown.Text = UnUsedRemove(cboTown.Text)
         cboDivision.Text = UnUsedRemove(cboDivision.Text)
+        cboCategory.Text = UnUsedRemove(cboCategory.Text)
         Dim aid_ As Integer = ChangeNumber(AID.Text)
         Dim isConsig As Integer = 0
         'If is_Consigment = True And ChkConsig.Checked = True Then
@@ -232,12 +256,19 @@ Public Class FrmOpeningProfile
             jsonObjectnew("YAmt") = SvAmtF.ToString
             jsonObjectnew("cboDivision") = cboDivision.Text
             jsonObjectnew("isOpening") = "1"
+            jsonObjectnew("Category") = cboCategory.Text
             Me.Cursor = Cursors.WaitCursor
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
             Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Purchase/Add_SupplierSub", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     sqLiteUpdate = responseDictnew("sqlite").ToString
+                    Dim StdCatg As String = GetID_to_String_off("SELECT Category FROM TblCusSupCatg  WHERE  UPPER(Category) = UPPER('" & cboCategory.Text &
+                                                                "') and UPPER(Type) = UPPER('Cust') LIMIT 1")
+                    If StdCatg = "" Then
+                        CreateTBL_Off("INSERT INTO TblCusSupCatg (Category,Type) values ('" & cboCategory.Text & "','Cust');")
+                        LoadCustCatg()
+                    End If
                     If aid_ = 0 Then
                         Get_SupplierCloudToOff()
                         'Get_SupplierCloudToOff()
@@ -686,6 +717,7 @@ Public Class FrmOpeningProfile
 
     Private Sub FrmOpeningProfile_Load(sender As Object, e As EventArgs) Handles Me.Load
         txtClrs()
+        LoadCustCatg()
         Me.ControlBox = False
     End Sub
 End Class

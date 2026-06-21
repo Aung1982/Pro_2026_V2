@@ -40,7 +40,6 @@ Partial Class FrmCashBookRecord
         Me.pnlDate = New System.Windows.Forms.Panel()
         Me.txtEDate = New System.Windows.Forms.DateTimePicker()
         Me.DgvCA = New System.Windows.Forms.DataGridView()
-        Me.CboStore = New System.Windows.Forms.ComboBox()
         Me.DataGridViewTextBoxColumn15 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn16 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -51,6 +50,7 @@ Partial Class FrmCashBookRecord
         Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn21 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.CboStore = New System.Windows.Forms.ComboBox()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlDate.SuspendLayout()
         CType(Me.DgvCA, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -197,19 +197,6 @@ Partial Class FrmCashBookRecord
         Me.DgvCA.Size = New System.Drawing.Size(1073, 607)
         Me.DgvCA.TabIndex = 3558
         '
-        'CboStore
-        '
-        Me.CboStore.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.CboStore.BackColor = System.Drawing.Color.White
-        Me.CboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.CboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.CboStore.ForeColor = System.Drawing.Color.Black
-        Me.CboStore.FormattingEnabled = True
-        Me.CboStore.Location = New System.Drawing.Point(6, 10)
-        Me.CboStore.Name = "CboStore"
-        Me.CboStore.Size = New System.Drawing.Size(146, 34)
-        Me.CboStore.TabIndex = 3563
-        '
         'DataGridViewTextBoxColumn15
         '
         Me.DataGridViewTextBoxColumn15.HeaderText = "စဉ်"
@@ -275,6 +262,19 @@ Partial Class FrmCashBookRecord
         Me.DataGridViewTextBoxColumn21.MinimumWidth = 6
         Me.DataGridViewTextBoxColumn21.Name = "DataGridViewTextBoxColumn21"
         '
+        'CboStore
+        '
+        Me.CboStore.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.CboStore.BackColor = System.Drawing.Color.White
+        Me.CboStore.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.CboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CboStore.ForeColor = System.Drawing.Color.Black
+        Me.CboStore.FormattingEnabled = True
+        Me.CboStore.Location = New System.Drawing.Point(6, 10)
+        Me.CboStore.Name = "CboStore"
+        Me.CboStore.Size = New System.Drawing.Size(146, 34)
+        Me.CboStore.TabIndex = 3563
+        '
         'FrmCashBookRecord
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 26.0!)
@@ -297,7 +297,7 @@ Partial Class FrmCashBookRecord
         Me.ShowIcon = False
         Me.ShowInTaskbar = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Cash Book Journal"
+        Me.Text = "Cash Book Ledger"
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlDate.ResumeLayout(False)
         CType(Me.DgvCA, System.ComponentModel.ISupportInitialize).EndInit()

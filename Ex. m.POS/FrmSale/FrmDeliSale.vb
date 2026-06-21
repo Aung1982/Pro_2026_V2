@@ -70,7 +70,7 @@ Public Class FrmDeliSale
         If cboDeli.Text <> "" Then
             DeliRmk = txtDeliRemark.Text
             'If cboDeliCashType.Text <> "" Then
-            CrdSaleStd = 0
+            'CrdSaleStd = 0
             DCashTyp = "COD"
             DCashTypVr = "COD (Cash On Delivery)"
             'End If

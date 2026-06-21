@@ -862,8 +862,8 @@ Module SqLite_Function
                  "Delete From   TblExpTitle;" +
                   "Delete From   TblExpSubTitle;" +
                     "Delete From   TblCashBookTitle;" +
-               "Delete From    TblPurchasePrice;"
-                '"Delete From    TblStfProfile;" +
+               "Delete From    TblPurchasePrice;" +
+                "Delete From    TblCashBookSubTitle;"
                 '"Delete From    TblBnkProfile;" +
                 If CreateTBL_Off(dl) Then
                     Dim exSlite As String = ""

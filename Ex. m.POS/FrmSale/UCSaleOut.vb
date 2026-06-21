@@ -70,7 +70,7 @@ Public Class UCSaleOut
         If ChkData_Sale() = False Then Exit Sub
         InClr()
         FrmDeshboard.Option_Select = "Sale"
-        FrmDeshboard.btnOption.Visible = True
+        FrmDeshboard.btnOption.Visible = False
         FrmDeshboard.UCFormPanel(UC_Sale, FrmDeshboard.Panel_Main)
         UC_Sale.LoadSaleSetting()
         pnlSale.BackColor = Sl_Clr

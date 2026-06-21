@@ -22,6 +22,7 @@ Module Module1
     Public PosDb As String = Application.StartupPath & "\ExPosOffile.db3"
     Public SqLiteconnString As String = "Data Source={0};Version=3;"
     Public con_off As New SQLiteConnection(SqLiteconnString)
+    Public HttpPrefix As String = ""
     Public Function DeCer(ByVal v1 As String) As String
         Dim passPhrase As String
         Dim saltValue As String
@@ -59,6 +60,21 @@ Module Module1
         Else
             Return RijndaelSimple.Encrypt(v1, passPhrase, saltValue, hashAlgorithm, passwordIterations, initVector, keySize)
         End If
+    End Function
+    Public Function GetID_to_String_off(ByVal v1 As String) As String
+        Try
+            Dim ds As New DataSet
+            Dim da As SQLiteDataAdapter
+            da = New SQLiteDataAdapter(v1, con_off)
+            da.Fill(ds, "E")
+            If ds.Tables("E").Rows.Count > 0 Then
+                Return ds.Tables("E").Rows(0).Item(0).ToString
+            Else
+                Return ""
+            End If
+        Catch ex As Exception
+            Return ""
+        End Try
     End Function
     Public Sub GetConfig()
         Dim ds As New DataSet
@@ -104,8 +120,9 @@ Module Module1
         result.val_3 = ""
         Try
             Using client As New HttpClient()
-                client.BaseAddress = New Uri("http://" & ApiUrl_ & "/api/")
+                'client.BaseAddress = New Uri("http://" & ApiUrl_ & "/api/")
                 client.DefaultRequestHeaders.Accept.Clear()
+                client.BaseAddress = New Uri(HttpPrefix & "/api/")
                 'client.BaseAddress = New Uri("http://localhost:5244/api/")
                 client.DefaultRequestHeaders.Add("Accept", "application/json")
                 Dim content As New StringContent(jsonString, Encoding.UTF8, "application/json")
@@ -416,8 +433,98 @@ Module Module1
             ChangeNumber = "0"
         End Try
     End Function
+    Public Function Chk_Db_Off(ByVal v1 As String) As Boolean
+        Try
+            Dim sqladp As SQLiteDataAdapter = New SQLiteDataAdapter(v1, con_off)
+            Dim ds As New DataSet
+            sqladp.Fill(ds, "Table")
+            If ds.Tables("Table").Rows.Count > 0 Then
+                Return True
+            Else
+                Return True
+            End If
+        Catch ex As Exception
+            Return False
+        End Try
+    End Function
+    Private Sub SaveBaseUrlSQLite(ByVal baseUrl As String)
+        Try
+            If Chk_Db_Off("SELECT  KeyName FROM ApiSetting Limit 1") = False Then
+                Dim CrSql_ As String = "CREATE TABLE IF NOT EXISTS ApiSetting(KeyName TEXT PRIMARY KEY,KeyValue TEXT);"
+                If CreateTBL_Off(CrSql_) = False Then
+                    MsgBox("Erorr")
+                    End
+                End If
+            End If
+            CreateTBL_Off("INSERT OR REPLACE INTO ApiSetting(KeyName, KeyValue) VALUES('BaseUrlClient', '" & baseUrl & "')")
+        Catch ex As Exception
+        End Try
 
+    End Sub
+    Private Function GetBaseUrlSQLite() As String
+        Try
+            If Chk_Db_Off("SELECT  KeyName FROM ApiSetting Limit 1") = False Then
+                Dim CrSql_ As String = "CREATE TABLE IF NOT EXISTS ApiSetting(KeyName TEXT PRIMARY KEY,KeyValue TEXT);"
+                If CreateTBL_Off(CrSql_) = False Then
+                    MsgBox("Erorr")
+                    End
+                End If
+            End If
+            Return GetID_to_String_off("SELECT KeyValue  FROM ApiSetting   WHERE KeyName = 'BaseUrlClient' Limit 1")
+        Catch ex As Exception
+        End Try
 
+        Return ""
+
+    End Function
+    Public Sub InitApiBaseUrlClient(ByVal domain As String, ByVal testPath As String)
+
+        ServicePointManager.Expect100Continue = True
+        ServicePointManager.SecurityProtocol = CType(3072, SecurityProtocolType)
+
+        Dim httpsBase As String = "https://" & domain
+        Dim httpBase As String = "http://" & domain
+        '1. HTTPS အရင်စမ်း
+        If TestApi(httpsBase & testPath) Then
+            HttpPrefix = httpsBase
+            SaveBaseUrlSQLite(httpsBase)
+            Exit Sub
+        End If
+        '1. စစစစ
+        If TestApi(httpBase & testPath) Then
+            HttpPrefix = httpBase
+            SaveBaseUrlSQLite(httpBase)
+            Exit Sub
+        End If
+        '2. SQLite Saved URL စမ်း
+        Dim savedBase As String = GetBaseUrlSQLite()
+        If savedBase <> "" Then
+            If TestApi(savedBase & testPath) Then
+                HttpPrefix = savedBase
+                Exit Sub
+            End If
+        End If
+        '3. HTTP fallback
+        If TestApi(httpBase & testPath) Then
+            HttpPrefix = httpBase
+            SaveBaseUrlSQLite(httpBase)
+            Exit Sub
+        End If
+        HttpPrefix = ""
+        MsgBox("API Server Connection Failed")
+        End
+        'Throw New Exception("API Server Connection Failed")
+    End Sub
+    Private Function TestApi(ByVal url As String) As Boolean
+        Try
+            Using wc As New WebClient()
+                wc.DownloadData(url)
+                Return True
+            End Using
+        Catch
+            Return False
+        End Try
+    End Function
 
 End Module
 Public Class ApiResult

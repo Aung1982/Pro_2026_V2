@@ -903,6 +903,7 @@ Public Class UCSale
             Else
                 txtBcodeEnt.Text = ""
                 'CkDownToSqLite()
+                MsgBox("စာရင်းသွင်းထားခြင်းမရှိပါ။")
                 txtBarCode.Focus()
                 Exit Sub
             End If

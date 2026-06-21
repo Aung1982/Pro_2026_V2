@@ -50,6 +50,8 @@ Partial Class FrmOpeningProfile
         Me.txtPayAmt = New System.Windows.Forms.TextBox()
         Me.cboName = New System.Windows.Forms.ComboBox()
         Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.cboCategory = New System.Windows.Forms.ComboBox()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -88,7 +90,7 @@ Partial Class FrmOpeningProfile
         Me.Button1.Location = New System.Drawing.Point(325, 19)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(189, 40)
-        Me.Button1.TabIndex = 15
+        Me.Button1.TabIndex = 12
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
         '
@@ -97,7 +99,7 @@ Partial Class FrmOpeningProfile
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(141, 215)
+        Me.Label3.Location = New System.Drawing.Point(141, 244)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(98, 26)
         Me.Label3.TabIndex = 3435
@@ -116,7 +118,7 @@ Partial Class FrmOpeningProfile
         Me.lblLimit.AutoSize = True
         Me.lblLimit.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblLimit.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.lblLimit.Location = New System.Drawing.Point(98, 338)
+        Me.lblLimit.Location = New System.Drawing.Point(98, 367)
         Me.lblLimit.Name = "lblLimit"
         Me.lblLimit.Size = New System.Drawing.Size(141, 26)
         Me.lblLimit.TabIndex = 3433
@@ -130,17 +132,17 @@ Partial Class FrmOpeningProfile
         Me.cboDivision.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboDivision.ForeColor = System.Drawing.Color.Black
         Me.cboDivision.FormattingEnabled = True
-        Me.cboDivision.Location = New System.Drawing.Point(244, 211)
+        Me.cboDivision.Location = New System.Drawing.Point(244, 240)
         Me.cboDivision.Name = "cboDivision"
         Me.cboDivision.Size = New System.Drawing.Size(165, 34)
-        Me.cboDivision.TabIndex = 5
+        Me.cboDivision.TabIndex = 6
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(161, 257)
+        Me.Label2.Location = New System.Drawing.Point(161, 286)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(78, 26)
         Me.Label2.TabIndex = 3434
@@ -160,10 +162,10 @@ Partial Class FrmOpeningProfile
         Me.txtLAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtLAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtLAmt.ForeColor = System.Drawing.Color.Black
-        Me.txtLAmt.Location = New System.Drawing.Point(244, 335)
+        Me.txtLAmt.Location = New System.Drawing.Point(244, 364)
         Me.txtLAmt.Name = "txtLAmt"
         Me.txtLAmt.Size = New System.Drawing.Size(165, 33)
-        Me.txtLAmt.TabIndex = 8
+        Me.txtLAmt.TabIndex = 9
         Me.txtLAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'txtRemark
@@ -172,10 +174,10 @@ Partial Class FrmOpeningProfile
         Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.ForeColor = System.Drawing.Color.Black
-        Me.txtRemark.Location = New System.Drawing.Point(244, 295)
+        Me.txtRemark.Location = New System.Drawing.Point(244, 324)
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(165, 33)
-        Me.txtRemark.TabIndex = 7
+        Me.txtRemark.TabIndex = 8
         '
         'cboTown
         '
@@ -185,17 +187,17 @@ Partial Class FrmOpeningProfile
         Me.cboTown.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboTown.ForeColor = System.Drawing.Color.Black
         Me.cboTown.FormattingEnabled = True
-        Me.cboTown.Location = New System.Drawing.Point(244, 253)
+        Me.cboTown.Location = New System.Drawing.Point(244, 282)
         Me.cboTown.Name = "cboTown"
         Me.cboTown.Size = New System.Drawing.Size(165, 34)
-        Me.cboTown.TabIndex = 6
+        Me.cboTown.TabIndex = 7
         '
         'Label15
         '
         Me.Label15.AutoSize = True
         Me.Label15.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label15.Location = New System.Drawing.Point(185, 173)
+        Me.Label15.Location = New System.Drawing.Point(185, 202)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(53, 26)
         Me.Label15.TabIndex = 3429
@@ -206,7 +208,7 @@ Partial Class FrmOpeningProfile
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(175, 298)
+        Me.Label6.Location = New System.Drawing.Point(175, 327)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(64, 26)
         Me.Label6.TabIndex = 3432
@@ -217,7 +219,7 @@ Partial Class FrmOpeningProfile
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label14.Location = New System.Drawing.Point(168, 130)
+        Me.Label14.Location = New System.Drawing.Point(168, 161)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(71, 26)
         Me.Label14.TabIndex = 3428
@@ -229,17 +231,17 @@ Partial Class FrmOpeningProfile
         Me.txtPhNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPhNo.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPhNo.ForeColor = System.Drawing.Color.Black
-        Me.txtPhNo.Location = New System.Drawing.Point(244, 127)
+        Me.txtPhNo.Location = New System.Drawing.Point(244, 158)
         Me.txtPhNo.Name = "txtPhNo"
         Me.txtPhNo.Size = New System.Drawing.Size(165, 33)
-        Me.txtPhNo.TabIndex = 3
+        Me.txtPhNo.TabIndex = 4
         '
         'Label10
         '
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(189, 88)
+        Me.Label10.Location = New System.Drawing.Point(189, 80)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(50, 26)
         Me.Label10.TabIndex = 3427
@@ -251,17 +253,17 @@ Partial Class FrmOpeningProfile
         Me.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAddress.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtAddress.ForeColor = System.Drawing.Color.Black
-        Me.txtAddress.Location = New System.Drawing.Point(244, 170)
+        Me.txtAddress.Location = New System.Drawing.Point(244, 199)
         Me.txtAddress.Name = "txtAddress"
         Me.txtAddress.Size = New System.Drawing.Size(165, 33)
-        Me.txtAddress.TabIndex = 4
+        Me.txtAddress.TabIndex = 5
         '
         'Label4
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(166, 48)
+        Me.Label4.Location = New System.Drawing.Point(166, 39)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(73, 26)
         Me.Label4.TabIndex = 3437
@@ -277,7 +279,7 @@ Partial Class FrmOpeningProfile
         Me.cboProfile.ForeColor = System.Drawing.Color.Black
         Me.cboProfile.FormattingEnabled = True
         Me.cboProfile.Items.AddRange(New Object() {"Customer", "Supplier", "Other", "ဝန်ထမ်း", "Bank"})
-        Me.cboProfile.Location = New System.Drawing.Point(244, 43)
+        Me.cboProfile.Location = New System.Drawing.Point(244, 34)
         Me.cboProfile.Name = "cboProfile"
         Me.cboProfile.Size = New System.Drawing.Size(165, 34)
         Me.cboProfile.TabIndex = 1
@@ -287,10 +289,10 @@ Partial Class FrmOpeningProfile
         Me.txtYaAmt.BackColor = System.Drawing.Color.White
         Me.txtYaAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtYaAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtYaAmt.Location = New System.Drawing.Point(244, 416)
+        Me.txtYaAmt.Location = New System.Drawing.Point(244, 445)
         Me.txtYaAmt.Name = "txtYaAmt"
         Me.txtYaAmt.Size = New System.Drawing.Size(165, 33)
-        Me.txtYaAmt.TabIndex = 10
+        Me.txtYaAmt.TabIndex = 11
         Me.txtYaAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label5
@@ -298,7 +300,7 @@ Partial Class FrmOpeningProfile
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(117, 418)
+        Me.Label5.Location = New System.Drawing.Point(117, 447)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(122, 26)
         Me.Label5.TabIndex = 3444
@@ -309,7 +311,7 @@ Partial Class FrmOpeningProfile
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(104, 377)
+        Me.Label7.Location = New System.Drawing.Point(104, 406)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(135, 26)
         Me.Label7.TabIndex = 3443
@@ -320,10 +322,10 @@ Partial Class FrmOpeningProfile
         Me.txtPayAmt.BackColor = System.Drawing.Color.White
         Me.txtPayAmt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPayAmt.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPayAmt.Location = New System.Drawing.Point(244, 374)
+        Me.txtPayAmt.Location = New System.Drawing.Point(244, 403)
         Me.txtPayAmt.Name = "txtPayAmt"
         Me.txtPayAmt.Size = New System.Drawing.Size(165, 33)
-        Me.txtPayAmt.TabIndex = 9
+        Me.txtPayAmt.TabIndex = 10
         Me.txtPayAmt.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'cboName
@@ -334,15 +336,39 @@ Partial Class FrmOpeningProfile
         Me.cboName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboName.ForeColor = System.Drawing.Color.Black
         Me.cboName.FormattingEnabled = True
-        Me.cboName.Location = New System.Drawing.Point(244, 85)
+        Me.cboName.Location = New System.Drawing.Point(244, 76)
         Me.cboName.Name = "cboName"
         Me.cboName.Size = New System.Drawing.Size(165, 34)
-        Me.cboName.TabIndex = 3445
+        Me.cboName.TabIndex = 2
         Me.ToolTip1.SetToolTip(Me.cboName, "Press Enter")
         '
         'ToolTip1
         '
         Me.ToolTip1.ToolTipTitle = "Press Enter"
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(171, 122)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(69, 26)
+        Me.Label1.TabIndex = 3592
+        Me.Label1.Text = "Category"
+        '
+        'cboCategory
+        '
+        Me.cboCategory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboCategory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboCategory.BackColor = System.Drawing.Color.White
+        Me.cboCategory.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboCategory.ForeColor = System.Drawing.Color.Black
+        Me.cboCategory.FormattingEnabled = True
+        Me.cboCategory.Location = New System.Drawing.Point(244, 118)
+        Me.cboCategory.Name = "cboCategory"
+        Me.cboCategory.Size = New System.Drawing.Size(165, 34)
+        Me.cboCategory.TabIndex = 3
         '
         'FrmOpeningProfile
         '
@@ -350,6 +376,8 @@ Partial Class FrmOpeningProfile
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(561, 560)
+        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.cboCategory)
         Me.Controls.Add(Me.cboName)
         Me.Controls.Add(Me.txtYaAmt)
         Me.Controls.Add(Me.Label5)
@@ -415,4 +443,6 @@ Partial Class FrmOpeningProfile
     Friend WithEvents txtPayAmt As TextBox
     Friend WithEvents cboName As ComboBox
     Friend WithEvents ToolTip1 As ToolTip
+    Friend WithEvents Label1 As Label
+    Friend WithEvents cboCategory As ComboBox
 End Class

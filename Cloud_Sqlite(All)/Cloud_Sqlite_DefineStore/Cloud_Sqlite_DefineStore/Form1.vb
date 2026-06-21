@@ -30,9 +30,6 @@ Public Class Form1
             Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend, ApiUrl)
             If api.Success Then
                 rCount = ChangeNumber(api.val_1)
-                'Else
-                '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                '    Exit Sub
             End If
 
             iniLoad = True
@@ -51,12 +48,7 @@ Public Class Form1
                 Dim api As ApiResult = PostJsonToApi_DT("Global/RCount_2", jsonToSend, ApiUrl)
                 If api.Success Then
                     rCount = ChangeNumber(api.val_1)
-                    'Else
-                    '    MsgBox("Error: " & api.Message & " (Code: " & api.ErrorCode & ")")
-                    '    Exit Sub
                 End If
-
-                'rCount = GetDataFromApi("http://" & ApiUrl & "/api/Global/RCount/" & DbName & "/" & RegKey & "/" & tp)
             Catch ex As Exception
             End Try
         End If
@@ -77,8 +69,6 @@ Public Class Form1
                 End If
             End If
         End If
-        'Dim Qry_Store As String = "http://" & SrvIPAddress & ":8090/api/SpleshData/getStore/" & wSrvAddress & "/" & wSrvPassword & "/" & wDbName & "/" & RegKey
-        'StoreList = RtnStoreList(Qry_Store, tp)
     End Sub
     Private Sub BackgroundWorker2_DoWork(sender As Object, e As DoWorkEventArgs) Handles BackgroundWorker2.DoWork
         SqLite_IniCopy(e.Argument)
@@ -166,14 +156,27 @@ Public Class Form1
             MsgBox("Invalid register for Stock Download!")
             End
         End If
+        Dim chk_api As String = GetID_to_String_off("Select  Valx From TblConfig Where Title = 'ApiLink' LIMIT 1")
+        'If chk_api = "" Then
+        '    CreateTBL_Off("Insert Into TblConfig (Title,Valx) values ('ApiLink','" & ApiUrl & "');")
+        'Else
+        '    CreateTBL_Off("Update TblConfig Set Valx = '" & ApiUrl & "' Where Title = 'ApiLink';")
+        'End If
         SrvIPAddress = SrvAddress.Replace("-", ".")
-        ApiUrl = SrvAddress.Trim & ":7070"
+        If chk_api <> "" Then
+            ApiUrl = chk_api
+        Else
+            ApiUrl = SrvAddress.Trim & ":7070"
+        End If
+
         Dim g_ = ChkOwner()
         Dim App_D() As String = g_.Split("£")
         Dim Store As String = App_D(0)
         sf_SrvPcPwd = App_D(1)
-
         Item_row_limit = ChangeNumber(App_D(2))
+        InitApiBaseUrlClient(ApiUrl, "/api/Splesh/TestApi/" & DbName)
+        'Dim a As String = HttpPrefix
+        InitFtpSetting()
         BackgroundWorker2.RunWorkerAsync(Store)
     End Sub
     Private Function ChkOwner() As String
@@ -184,11 +187,6 @@ Public Class Form1
     Private Function DownCsvToPc(ByVal srv As String, ByVal db As String, ByVal rKey As String, ByVal store As String) As String
         Try
             Dim pth As String = "D:^Share" ' Cloud ထဲ က share folder တွေကို D:/ ထဲ တစ်ပုံစံတည်း ထားရန်
-            'Dim Qry_ As String = "http://" & ApiUrl & "/api/Global/DownCsvToPc_API/" & DbName & "/" & srv & "/" &
-            '    db & "/" & store & "/" & RegKey & "/" & pth
-            'Dim dt As DataTable
-            'dt = Api_DtTable(Qry_)
-
             Dim jsonObject As New JObject()
             jsonObject("RegKey") = RegKey
             jsonObject("SrvName") = srv
@@ -210,7 +208,8 @@ Public Class Form1
                         If File.Exists(file_name) Then
                             IO.File.Delete(file_name)
                         End If
-                        Dim host As String = "ftp://" & SrvIPAddress & ":21/" & "StockFromMyStore_" + rKey + ".zip"
+                        'Dim host As String = "ftp://" & SrvIPAddress & ":21/" & "StockFromMyStore_" + rKey + ".zip"
+                        Dim host As String = FtpHost.TrimEnd("/"c) & "/" & "StockFromMyStore_" + rKey + ".zip"
 
                         Dim ftpwebrequest As FtpWebRequest = DirectCast(WebRequest.Create(host), FtpWebRequest)
                         ftpwebrequest.Credentials = New NetworkCredential("Administrator", sf_SrvPcPwd)
@@ -307,6 +306,19 @@ Public Class Form1
 
         End Try
     End Sub
+    Private Function IsDashValue(ByVal v As String) As Boolean
+        v = If(v, "").Trim()
+        Return v <> "" AndAlso v.Replace("-", "") = ""
+    End Function
+
+    Private Function IsValidNumber(ByVal v As String) As Boolean
+        Dim d As Decimal
+        Return Decimal.TryParse(v, d)
+    End Function
+
+    Private Function SqlSafe(ByVal v As Object) As String
+        Return If(v, "").ToString().Replace("'", "''")
+    End Function
     Public Function CsvToDataTable(ByVal csvPath As String) As Boolean
         Try
             '   Dim pth As String = "StockFromMyStore_mPosReg4917.txt"
@@ -329,9 +341,30 @@ Public Class Form1
                         End If
                     End If
 
+                    '' Read rows
+                    'While Not parser.EndOfData
+                    '    Dim fields As String() = parser.ReadFields()
+                    '    dt.Rows.Add(fields)
+                    'End While
                     ' Read rows
                     While Not parser.EndOfData
                         Dim fields As String() = parser.ReadFields()
+
+                        If fields Is Nothing OrElse fields.Length <> dt.Columns.Count Then
+                            Continue While
+                        End If
+
+                        ' AID / Barcode / StockName / Qty စစ်မယ်
+                        Dim aid As String = fields(0).Trim()
+                        Dim barcode As String = fields(1).Trim()
+                        Dim stockName As String = fields(2).Trim()
+                        Dim qty As String = fields(4).Trim()
+
+                        If IsDashValue(aid) OrElse Not IsValidNumber(aid) Then Continue While
+                        If IsDashValue(barcode) OrElse barcode = "" Then Continue While
+                        If IsDashValue(stockName) OrElse stockName = "" Then Continue While
+                        If IsDashValue(qty) OrElse Not IsValidNumber(qty) Then Continue While
+
                         dt.Rows.Add(fields)
                     End While
                 End Using
@@ -355,11 +388,17 @@ Public Class Form1
                     For k As Integer = 0 To dt.Rows.Count - 1
                         For j As Integer = 0 To Clm_Count
                             With dt
+
                                 If j = 0 Then Add_Dta = Add_Dta & "("
+                                'If j = Clm_Count Then
+                                '    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "','" & MMWords(.Rows(k).Item("StockName")) & "'"
+                                'Else
+                                '    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
+                                'End If
                                 If j = Clm_Count Then
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "','" & MMWords(.Rows(k).Item("StockName")) & "'"
+                                    Add_Dta = Add_Dta & "'" & SqlSafe(.Rows(k).Item(j)) & "','" & SqlSafe(MMWords(.Rows(k).Item("StockName"))) & "'"
                                 Else
-                                    Add_Dta = Add_Dta & "'" & .Rows(k).Item(j) & "',"
+                                    Add_Dta = Add_Dta & "'" & SqlSafe(.Rows(k).Item(j)) & "',"
                                 End If
                             End With
                         Next

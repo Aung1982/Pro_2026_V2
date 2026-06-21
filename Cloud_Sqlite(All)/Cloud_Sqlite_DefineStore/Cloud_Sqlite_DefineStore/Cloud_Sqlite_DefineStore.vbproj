@@ -83,6 +83,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApiHelperForFtp.vb" />
     <Compile Include="Encryption.vb" />
     <Compile Include="Form1.vb">
       <SubType>Form</SubType>

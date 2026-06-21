@@ -553,7 +553,7 @@ Public Class UCDraft
             UCSaleOut.U.lbl_F11.Visible = True
 
             FrmDeshboard.Option_Select = "Sale"
-            FrmDeshboard.btnOption.Visible = True
+            FrmDeshboard.btnOption.Visible = False
             d_vrNo = ""
         Else
             MsgBox("No voucher in DGV!")

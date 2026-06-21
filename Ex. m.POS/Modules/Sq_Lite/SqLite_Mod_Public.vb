@@ -156,6 +156,13 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'tName,SubName
+        If Chk_Db_Off("SELECT tName FROM TblCashBookSubTitle Limit 1") = False Then
+            If CreateTBL_Off("CREATE TABLE TblCashBookSubTitle " + "(tName TEXT DEFAULT '',SubName TEXT DEFAULT '')") = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
 
         If Chk_Db_Off("SELECT AID FROM TblBrdnName Limit 1") = False Then
             If CreateTBL_Off("CREATE TABLE TblBrdnName (AID INTEGER,BrdnName TEXT,PRIMARY KEY(AID AUTOINCREMENT))") = False Then
@@ -357,6 +364,15 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        '  isNoStock, isNoTax
+        'If Chk_Db_Off("SELECT isNoStock FROM TblStock Limit 1") = False Then
+        '    Dim CrSql_ As String = "ALTER TABLE TblStock ADD isNoStock INTEGER DEFAULT 0;" +
+        '      "ALTER TABLE TblStock ADD isNoTax INTEGER DEFAULT 0;"
+        '    If CreateTBL_Off(CrSql_) = False Then
+        '        MsgBox("Erorr")
+        '        End
+        '    End If
+        'End If
 
         If Chk_Db_Off("SELECT Town FROM TblOProfile Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblOProfile ADD Town TEXT DEFAULT '';" +
