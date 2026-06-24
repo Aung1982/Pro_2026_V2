@@ -378,6 +378,12 @@
     <Compile Include="frmInOut\FrmSampleDesign.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmInOut\FrmSampleDesign2.Designer.vb">
+      <DependentUpon>FrmSampleDesign2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmInOut\FrmSampleDesign2.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmStopDepItem.Designer.vb">
       <DependentUpon>FrmStopDepItem.vb</DependentUpon>
     </Compile>
@@ -592,6 +598,12 @@
       <DependentUpon>FrmReturnCashOrCreditvb.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmSale\FrmReturnCashOrCreditvb.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.Designer.vb">
+      <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmSetting\UCCashAccount.Designer.vb">
@@ -1634,6 +1646,9 @@
     <EmbeddedResource Include="frmInOut\FrmSampleDesign.resx">
       <DependentUpon>FrmSampleDesign.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmInOut\FrmSampleDesign2.resx">
+      <DependentUpon>FrmSampleDesign2.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmStopDepItem.resx">
       <DependentUpon>FrmStopDepItem.vb</DependentUpon>
     </EmbeddedResource>
@@ -1741,6 +1756,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSale\FrmReturnCashOrCreditvb.resx">
       <DependentUpon>FrmReturnCashOrCreditvb.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSetting\frmCashAccount\FrmCAtoStorePermission.resx">
+      <DependentUpon>FrmCAtoStorePermission.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSetting\UCCashAccount.resx">
       <DependentUpon>UCCashAccount.vb</DependentUpon>

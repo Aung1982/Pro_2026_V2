@@ -180,9 +180,11 @@ Public Class UCDebitCredit
     End Sub
     Private Sub DataGridView1_CellDoubleClick(ByVal sender As Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
         Try
+            pAID = 0
+            pAID = DataGridView1.CurrentRow.Cells(3).Value
             txtFind.Text = DataGridView1.CurrentRow.Cells(0).Value
             txtFind.Focus()
-            pAID = DataGridView1.CurrentRow.Cells(3).Value
+
         Catch ex As Exception
         End Try
         pnlAllSC.Visible = False
@@ -191,10 +193,10 @@ Public Class UCDebitCredit
         Select Case e.KeyData
             Case Keys.Enter
                 Try
+                    pAID = 0
+                    pAID = DataGridView1.CurrentRow.Cells(3).Value
                     txtFind.Text = DataGridView1.CurrentRow.Cells(0).Value
                     txtFind.Focus()
-                    pAID = DataGridView1.CurrentRow.Cells(3).Value
-
                 Catch ex As Exception
                 End Try
                 pnlAllSC.Visible = False
@@ -217,7 +219,7 @@ Public Class UCDebitCredit
         End Select
     End Sub
     Private Sub txtSCAll_TextChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtFind.TextChanged
-        pAID = 0
+
         If txtFind.Text = "" Then
             pnlAllSC.Visible = False
             Exit Sub
@@ -413,10 +415,10 @@ Public Class UCDebitCredit
                     MsgBox("Customer ကိုသာလျင် due date ဖြင့် ရှာနိုင်သည်။")
                     Exit Sub
                 End If
-                If pAID = 0 Then
-                    MsgBox("Select customer!")
-                    Exit Sub
-                End If
+                'If pAID = 0 Then
+                '    MsgBox("Select customer!")
+                '    Exit Sub
+                'End If
                 DGV_AllProfile.Visible = False
                 DGV_DueDate.Visible = True
                 DGV_Point.Visible = False
@@ -625,7 +627,7 @@ Public Class UCDebitCredit
                             '.Columns(3).Visible = True
                             .Columns(4).Visible = True
                             .Columns(5).Visible = True
-                            .Columns(9).Visible = True
+                            .Columns(9).Visible = is_PointUsed
                         Case "Supplier", "Consignment"
                             '.Columns(3).Visible = True
                             .Columns(4).Visible = True

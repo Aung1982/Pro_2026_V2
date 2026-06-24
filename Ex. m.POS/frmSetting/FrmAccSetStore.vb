@@ -1,7 +1,9 @@
-﻿Imports Newtonsoft.Json.Linq
+﻿Imports System.Data.SQLite
 Imports System.Security.Cryptography
+Imports Newtonsoft.Json.Linq
 
 Public Class FrmAccSetStore
+    'Public CashAccount_ As String
     Private Sub DesignDGV(ByVal dgv As DataGridView)
         With dgv
             .BorderStyle = BorderStyle.None
@@ -33,21 +35,25 @@ Public Class FrmAccSetStore
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles btnStore.Click
-        If cboStore.Text <> "" Then
-            If DgvCust.Rows.Count > 0 Then
-                For i As Integer = 0 To DgvCust.Rows.Count - 1
-                    If cboStore.Text = DgvCust.Rows(i).Cells(1).Value.ToString Then
-                        MsgBox("ရှိပြီးသားဖြစ်သည်")
-                        Exit Sub
-                    End If
-                Next
-            End If
+        If cboStore.Text = "" Then
+            MsgBox("Select Store!")
+            Exit Sub
+        End If
 
-            Dim dCount As Integer = DgvCust.Rows.Count
-            DgvCust.Rows.Add()
-                DgvCust.Rows(dCount).Cells(0).Value = dCount + 1
-                DgvCust.Rows(dCount).Cells(1).Value = cboStore.Text
-            End If
+        If DgvCust.Rows.Count > 0 Then
+            For i As Integer = 0 To DgvCust.Rows.Count - 1
+                If cboStore.Text = DgvCust.Rows(i).Cells(1).Value.ToString Then
+                    MsgBox("ဆိုင်/ဆိုင်ခွဲ ရှိပြီးသားဖြစ်သည်")
+                    Exit Sub
+                End If
+            Next
+        End If
+
+        Dim dCount As Integer = DgvCust.Rows.Count
+        DgvCust.Rows.Add()
+        DgvCust.Rows(dCount).Cells(0).Value = dCount + 1
+        DgvCust.Rows(dCount).Cells(1).Value = cboStore.Text
+
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -55,14 +61,17 @@ Public Class FrmAccSetStore
             Dim sq As String = ""
             For i As Integer = 0 To DgvCust.Rows.Count - 1
                 sq = sq & DgvCust.Rows(i).Cells(1).Value.ToString()
-                If i <> DgvCust.Rows.Count - 1 Then sq = sq & "£"
+                If i <> DgvCust.Rows.Count - 1 Then
+                    sq = sq & "£"
+                End If
             Next
+
             Dim jsonObjectnew As New JObject()
             jsonObjectnew("sq") = sq
             jsonObjectnew("txtAcc") = txtAcc.Text
             jsonObjectnew("rKey") = RegKey
             Dim jsonToSendnew As String = jsonObjectnew.ToString()
-            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Update_AccSetStore", jsonToSendnew)
+            Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/Update_AccSet_Store", jsonToSendnew)
             If responseDictnew.ContainsKey("message") Then
                 If responseDictnew("std") = 0 Then
                     Me.Close()
@@ -89,15 +98,33 @@ Public Class FrmAccSetStore
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
     End Sub
-    'Dim m_ As String = "Update TblAccount Set PrttStore = N'" & sq & "'  Where  AID = '" & txtAcc.Text & "';" 'rKey = '" & RegKey & "' and
-    'If CreateTBL(m_) = True Then
-    '    MsgBox("Save complete!")
-    '    Me.Close()
-    'Else
-    '    MsgBox("Fails!")
-    'End If
 
-
-
-
+    'Private Sub DgvCustCellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvCust.CellFormatting
+    '    If e.RowIndex < 0 Then Exit Sub
+    '    If DgvCust.Columns(e.ColumnIndex).Name = "Column2" Then
+    '        e.Value = My.Resources.Resources.Edit_Dgv
+    '        e.FormattingApplied = True
+    '    End If
+    'End Sub
+    'Private Sub DgvCust_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvCust.CellClick
+    '    Try
+    '        If e.RowIndex < 0 Then Exit Sub
+    '        If DgvCust.Columns(e.ColumnIndex).Name = "Column2" Then
+    '            CashAccount_ = ""
+    '            Dim a_ As String = DgvCust.CurrentRow.Cells(1).Value.ToString
+    '            If a_ <> "" Then
+    '                With FrmCAtoStorePermission
+    '                    .txtStore.Text = a_
+    '                    .ShowDialog()
+    '                    DgvCust.CurrentRow.Cells(2).Value = CashAccount_
+    '                    DgvCust.CurrentRow.Cells(4).Value = CashAccount_
+    '                End With
+    '            Else
+    '                MsgBox("Invalid!")
+    '            End If
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox(ex.Message)
+    '    End Try
+    'End Sub
 End Class

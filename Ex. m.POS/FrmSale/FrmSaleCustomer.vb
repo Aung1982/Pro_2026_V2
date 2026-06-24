@@ -286,6 +286,7 @@ Public Class FrmSaleCustomer
 
     Private Sub FrmSaleCustomer_Load(sender As Object, e As EventArgs) Handles Me.Load
         Me.ControlBox = False
+        Button1.Visible = is_PointUsed
         isDueDate = False
         chkPrvAmt.Checked = False
         If is_TaxInclude And get_TaxPer > 0 Then

@@ -30,11 +30,20 @@ Public Class FrmChangeAccountPwd
         Me.Close()
     End Sub
 
+
+
+    Private Sub FrmChangeAccountPwd_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
+        UC_UsrAcc.loadUper()
+    End Sub
+
+    Private Sub FrmChangeAccountPwd_Load(sender As Object, e As EventArgs) Handles Me.Load
+        Me.ControlBox = False
+    End Sub
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         FrmAccSetStore.txtAcc.Text = AID.Text
         FrmAccSetStore.DgvCust.Rows.Clear()
         If txtStoreList.Text <> "" Then
-            Dim st() As String = txtStoreList.Text.Split(New String() {" , "}, StringSplitOptions.None) ' txtStoreList.Text.Split(" , ")
+            Dim st() As String = txtStoreList.Text.Split(New String() {" , "}, StringSplitOptions.None)
             For i As Integer = 0 To st.Count - 1
                 FrmAccSetStore.DgvCust.Rows.Add()
                 FrmAccSetStore.DgvCust.Rows(i).Cells(0).Value = i + 1
@@ -43,12 +52,18 @@ Public Class FrmChangeAccountPwd
         End If
         FrmAccSetStore.ShowDialog()
     End Sub
-
-    Private Sub FrmChangeAccountPwd_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
-        UC_UsrAcc.loadUper()
-    End Sub
-
-    Private Sub FrmChangeAccountPwd_Load(sender As Object, e As EventArgs) Handles Me.Load
-        Me.ControlBox = False
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+        FrmCAtoStorePermission.txtAcc.Text = AID.Text
+        FrmCAtoStorePermission.StoreList_ = txtStoreList.Text
+        FrmCAtoStorePermission.DgvCust.Rows.Clear()
+        'If txtAccList.Text <> "" Then
+        '    Dim st() As String = txtAccList.Text.Split(New String() {" , "}, StringSplitOptions.None)
+        '    For i As Integer = 0 To st.Count - 1
+        '        FrmCAtoStorePermission.DgvCust.Rows.Add()
+        '        FrmCAtoStorePermission.DgvCust.Rows(i).Cells(0).Value = i + 1
+        '        FrmCAtoStorePermission.DgvCust.Rows(i).Cells(1).Value = st(i)
+        '    Next
+        'End If
+        FrmCAtoStorePermission.ShowDialog()
     End Sub
 End Class

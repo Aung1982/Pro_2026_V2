@@ -410,6 +410,10 @@ Public Class FrmSsOption
 
     Private Sub Button5_Click_1(sender As Object, e As EventArgs) Handles Button5.Click
         Me.Close()
+        If is_PointUsed = False Then
+            MsgBox("Not Allowed!")
+            Exit Sub
+        End If
         If UC_Sale.CustID <> 0 Then
             FrmCustPointSet_Cash.ShowDialog()
         Else

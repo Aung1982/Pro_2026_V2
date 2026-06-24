@@ -15,8 +15,6 @@ Public Class FrmLogin
                 End If
                 Threading.Thread.Sleep(1)
             End If
-
-
         Catch ex As Exception
 
         End Try
@@ -121,7 +119,7 @@ Public Class FrmLogin
                 Dim dt As DataTable
                 'Dim api As ApiResult = PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
                 Me.Cursor = Cursors.WaitCursor
-                Dim api As ApiResult = Await PostJsonToApi_DT("Splesh/getLogin_79_22", jsonToSend)
+                Dim api As ApiResult = Await PostJsonToApi_DT("Splesh/getLogin_79_6", jsonToSend)
 
                 If api.Success Then
                     dt = api.Table
@@ -132,6 +130,7 @@ Public Class FrmLogin
                 If dt.Rows.Count > 0 Then
                     Dim LoginAA As String = txtUName.Text.Substring(0, 2)
                     Store_AccLogin = dt.Rows(0).Item("PrttStore").ToString
+                    CAccount_AccLogin = dt.Rows(0).Item("PrttCashAcc").ToString
                     If dt.Rows(0).Item("LogInStd_79") = 1 Then
                         If GuidString <> dt.Rows(0).Item("Mac").ToString Then
                             Dim d2 As Integer = MessageBox.Show(txtUName.Text & " သည် အခြား computer တွင်အသုံးပြုနေသည်၊ လက်ရှိ Computer တွင်သုံးမည် Press(Yes)!", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation)

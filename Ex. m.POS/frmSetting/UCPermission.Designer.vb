@@ -27,6 +27,8 @@ Partial Class UCPermission
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.ChkSale_PlaneVouPrint = New System.Windows.Forms.CheckBox()
+        Me.ChkSale_SaleCancel = New System.Windows.Forms.CheckBox()
         Me.ChkSale_pPrice = New System.Windows.Forms.CheckBox()
         Me.chkAc_BankOut = New System.Windows.Forms.CheckBox()
         Me.chkAc_BankIn = New System.Windows.Forms.CheckBox()
@@ -87,15 +89,14 @@ Partial Class UCPermission
         Me.chkPur_EdStaff = New System.Windows.Forms.CheckBox()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.DgvDetails = New System.Windows.Forms.DataGridView()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column9 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column3 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.ChkSale_SaleCancel = New System.Windows.Forms.CheckBox()
-        Me.ChkSale_PlaneVouPrint = New System.Windows.Forms.CheckBox()
         Me.Panel1.SuspendLayout()
         CType(Me.RadPosReport, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadCBReport, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -176,6 +177,30 @@ Partial Class UCPermission
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(655, 611)
         Me.Panel1.TabIndex = 0
+        '
+        'ChkSale_PlaneVouPrint
+        '
+        Me.ChkSale_PlaneVouPrint.AutoSize = True
+        Me.ChkSale_PlaneVouPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.ChkSale_PlaneVouPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.ChkSale_PlaneVouPrint.Location = New System.Drawing.Point(159, 70)
+        Me.ChkSale_PlaneVouPrint.Name = "ChkSale_PlaneVouPrint"
+        Me.ChkSale_PlaneVouPrint.Size = New System.Drawing.Size(122, 30)
+        Me.ChkSale_PlaneVouPrint.TabIndex = 3585
+        Me.ChkSale_PlaneVouPrint.Text = "စိတ်ကြိုက် Vou"
+        Me.ChkSale_PlaneVouPrint.UseVisualStyleBackColor = True
+        '
+        'ChkSale_SaleCancel
+        '
+        Me.ChkSale_SaleCancel.AutoSize = True
+        Me.ChkSale_SaleCancel.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.ChkSale_SaleCancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
+        Me.ChkSale_SaleCancel.Location = New System.Drawing.Point(159, 34)
+        Me.ChkSale_SaleCancel.Name = "ChkSale_SaleCancel"
+        Me.ChkSale_SaleCancel.Size = New System.Drawing.Size(105, 30)
+        Me.ChkSale_SaleCancel.TabIndex = 3584
+        Me.ChkSale_SaleCancel.Text = "Sale Cancel"
+        Me.ChkSale_SaleCancel.UseVisualStyleBackColor = True
         '
         'ChkSale_pPrice
         '
@@ -890,7 +915,7 @@ Partial Class UCPermission
         Me.DgvDetails.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DgvDetails.ColumnHeadersHeight = 50
         Me.DgvDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing
-        Me.DgvDetails.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn8, Me.Column9, Me.Column3, Me.DataGridViewTextBoxColumn7})
+        Me.DgvDetails.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn8, Me.Column9, Me.Column1, Me.Column3, Me.DataGridViewTextBoxColumn7})
         DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
         DataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(218, Byte), Integer))
         DataGridViewCellStyle3.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -918,6 +943,18 @@ Partial Class UCPermission
         Me.DgvDetails.Size = New System.Drawing.Size(444, 572)
         Me.DgvDetails.TabIndex = 3536
         '
+        'PictureBox1
+        '
+        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
+        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox1.Location = New System.Drawing.Point(1082, 630)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox1.TabIndex = 3537
+        Me.PictureBox1.TabStop = False
+        '
         'DataGridViewTextBoxColumn2
         '
         Me.DataGridViewTextBoxColumn2.HeaderText = "စဉ်"
@@ -940,9 +977,15 @@ Partial Class UCPermission
         '
         'Column9
         '
-        Me.Column9.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
         Me.Column9.HeaderText = "ခွင့်ပြု ဆိုင် / ဆိုင်ခွဲ"
         Me.Column9.Name = "Column9"
+        Me.Column9.Width = 180
+        '
+        'Column1
+        '
+        Me.Column1.HeaderText = "Cash Account"
+        Me.Column1.Name = "Column1"
+        Me.Column1.Width = 180
         '
         'Column3
         '
@@ -955,42 +998,6 @@ Partial Class UCPermission
         Me.DataGridViewTextBoxColumn7.HeaderText = "AID"
         Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
         Me.DataGridViewTextBoxColumn7.Visible = False
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.Anchor = System.Windows.Forms.AnchorStyles.None
-        Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Sale_Save
-        Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(1082, 630)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
-        Me.PictureBox1.TabIndex = 3537
-        Me.PictureBox1.TabStop = False
-        '
-        'ChkSale_SaleCancel
-        '
-        Me.ChkSale_SaleCancel.AutoSize = True
-        Me.ChkSale_SaleCancel.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.ChkSale_SaleCancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.ChkSale_SaleCancel.Location = New System.Drawing.Point(159, 34)
-        Me.ChkSale_SaleCancel.Name = "ChkSale_SaleCancel"
-        Me.ChkSale_SaleCancel.Size = New System.Drawing.Size(105, 30)
-        Me.ChkSale_SaleCancel.TabIndex = 3584
-        Me.ChkSale_SaleCancel.Text = "Sale Cancel"
-        Me.ChkSale_SaleCancel.UseVisualStyleBackColor = True
-        '
-        'ChkSale_PlaneVouPrint
-        '
-        Me.ChkSale_PlaneVouPrint.AutoSize = True
-        Me.ChkSale_PlaneVouPrint.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.ChkSale_PlaneVouPrint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer), CType(CType(145, Byte), Integer))
-        Me.ChkSale_PlaneVouPrint.Location = New System.Drawing.Point(159, 70)
-        Me.ChkSale_PlaneVouPrint.Name = "ChkSale_PlaneVouPrint"
-        Me.ChkSale_PlaneVouPrint.Size = New System.Drawing.Size(122, 30)
-        Me.ChkSale_PlaneVouPrint.TabIndex = 3585
-        Me.ChkSale_PlaneVouPrint.Text = "စိတ်ကြိုက် Vou"
-        Me.ChkSale_PlaneVouPrint.UseVisualStyleBackColor = True
         '
         'UCPermission
         '
@@ -1079,16 +1086,17 @@ Partial Class UCPermission
     Friend WithEvents chkRpt_Pos_ExpSt As CheckBox
     Friend WithEvents Label7 As Label
     Friend WithEvents DgvDetails As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
-    Friend WithEvents Column9 As DataGridViewTextBoxColumn
-    Friend WithEvents Column3 As DataGridViewImageColumn
-    Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
     Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents chkAc_BankOut As CheckBox
     Friend WithEvents chkAc_BankIn As CheckBox
     Friend WithEvents ChkSale_pPrice As CheckBox
     Friend WithEvents ChkSale_PlaneVouPrint As CheckBox
     Friend WithEvents ChkSale_SaleCancel As CheckBox
+    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn3 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
+    Friend WithEvents Column9 As DataGridViewTextBoxColumn
+    Friend WithEvents Column1 As DataGridViewTextBoxColumn
+    Friend WithEvents Column3 As DataGridViewImageColumn
+    Friend WithEvents DataGridViewTextBoxColumn7 As DataGridViewTextBoxColumn
 End Class

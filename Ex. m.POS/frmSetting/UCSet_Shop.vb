@@ -5,7 +5,7 @@ Imports Spire.Xls.Core.Spreadsheet.ConditionalFormatting
 Public Class UCSet_Shop
     Dim U As UCSet_Shop
 
-    Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc, is_Open, is_SaleGp As Boolean
+    Dim St_SaleD, SalePPrice, StockPM, is_Expired, is_Imei, is_Consig, is_Deli, is_Tax, is_SaleDuDt, is_SaleFoc, is_PurchaseFoc, is_Open, is_SaleGp, is_Point As Boolean
     Dim St_NumSP, St_Gp As Integer
     Dim cury_ As String
 
@@ -48,6 +48,7 @@ Public Class UCSet_Shop
         is_PurchaseFoc = is_PurchaseFocUsed
         is_Open = is_Opening
         is_SaleGp = is_SaleRptInGp
+        is_Point = is_PointUsed
         If is_SaleRptInGp Then
             RadSaleRptGp.BackgroundImage = My.Resources.radio_yes
             RadSaleRptGp.Tag = "1"
@@ -62,6 +63,14 @@ Public Class UCSet_Shop
         Else
             RadOpening.BackgroundImage = My.Resources.radio_no
             RadOpening.Tag = "0"
+        End If
+
+        If is_PointUsed Then
+            RadPoint.BackgroundImage = My.Resources.radio_yes
+            RadPoint.Tag = "1"
+        Else
+            RadPoint.BackgroundImage = My.Resources.radio_no
+            RadPoint.Tag = "0"
         End If
 
         If is_ImeiUsed Then
@@ -155,21 +164,8 @@ Public Class UCSet_Shop
             RadFOCPurchase.BackgroundImage = My.Resources.radio_no
             RadFOCPurchase.Tag = "0"
         End If
-        'chkDis.Checked = is_SaleInDis
-        'chkSalePPrice.Checked = is_SalePPrice
-        'chkStockPM.Checked = is_StockQtyNoSale
-        'chkExpDate.Checked = is_ExpiredUsed
-        'chkIMEI.Checked = is_ImeiUsed
-        'ChkConsign.Checked = is_Consigment
-        'chkDeliUsed.Checked = is_Delivery
-        'chkTax.Checked = is_TaxInclude
-        'If chkTax.Checked Then
-        '    txtTaxPer.Text = get_TaxPer
-        'End If
-        'chkDueDate.Checked = is_SaleDueDate
-        'ChkFOC.Checked = is_SaleFocUsed
-        'ChkFOCPurchase.Checked = is_PurchaseFocUsed
-        'New ############
+
+
         Dim Path_ As String = Application.StartupPath & "\xData\xCurrency"
         cboCurrency.Items.Clear()
         cboCurrency.Items.Add("")
@@ -193,18 +189,8 @@ Public Class UCSet_Shop
         AddComboRptType()
         St_Gp = St_GpCalculationType
         cboGPCalculate.SelectedIndex = St_GpCalculationType
-
         cboSalePrice.SelectedIndex = St_NumSalePrice - 1
-
         cboBgMonth.SelectedIndex = St_AppRegDate.Month - 1
-        'txtBgDay.Text = St_AppRegDate.Day.ToString()
-        'txtBgMonth.Text = St_AppRegDate.Month.ToString()
-
-        'If St_GpCalculationType = 0 Then
-        '    cboGPCalculate.Enabled = True
-        'Else
-        '    cboGPCalculate.Enabled = False
-        'End If
         If St_GpCalculationType = 3 Or St_GpCalculationType = 2 Then
             cboGPCalculate.Enabled = False
         Else
@@ -266,7 +252,16 @@ Public Class UCSet_Shop
                 lg = lg & Label23.Text & " (Off),"
             End If
         End If
-
+        'New
+        is_Point = sToB(RadPoint.Tag)
+        If is_PointUsed <> is_Point Then
+            If sToB(RadPoint.Tag) = True Then
+                lg = lg & Label10.Text & "  (On),"
+            Else
+                lg = lg & Label10.Text & " (Off),"
+            End If
+        End If
+        'End
         St_SaleD = sToB(RadDis.Tag) ' chkDis.Checked
         If is_SaleInDis <> St_SaleD Then
             If sToB(RadDis.Tag) = True Then
@@ -400,6 +395,7 @@ Public Class UCSet_Shop
         jsonObjectnew("lg") = lg
         jsonObjectnew("is_Opening") = rv(is_Open)
         jsonObjectnew("is_SaleRptInGp") = rv(is_SaleGp)
+        jsonObjectnew("is_PointUsed") = rv(is_Point)
         Dim NewDate As String = "" ' St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
         Try
             Dim endOfMonth As Date = DateSerial(Today.Year, cboBgMonth.SelectedIndex + 2, 0) '#1/31/2026 12:00:00 AM#
@@ -430,6 +426,7 @@ Public Class UCSet_Shop
                 is_SaleFocUsed = sToB(RadSaleFOC.Tag) ' ChkFOC.Checked
                 is_PurchaseFocUsed = sToB(RadFOCPurchase.Tag) ' ChkFOCPurchase.Checked
                 is_Opening = sToB(RadOpening.Tag)
+                is_PointUsed = sToB(RadPoint.Tag)
                 is_SaleRptInGp = sToB(RadSaleRptGp.Tag)
                 St_AppRegDate = NewDate
                 get_TaxPer = 0
@@ -450,27 +447,6 @@ Public Class UCSet_Shop
 
         End If
     End Sub
-    'Private Sub PictureBox2_Click(sender As Object, e As EventArgs)
-    '    Dim jsonObjectnew As New JObject()
-    '    Dim NewDate As String = St_AppRegDate.Year.ToString & "-" & txtBgMonth.Text & "-" & txtBgDay.Text
-    '    Try
-    '        St_AppRegDate = Date.ParseExact(NewDate, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture)
-    '    Catch ex As Exception
-    '        MsgBox(ex.Message & " ရက်/လ ဂဏန်း ၂ လုံးဖြစ်ရမည်။")
-    '        Exit Sub
-    '    End Try
-    '    jsonObjectnew("NewDate") = NewDate
-    '    jsonObjectnew("RegKey") = RegKey
-    '    jsonObjectnew("RegAcNo") = RegAcNo
-    '    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-    '    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Setting/UpdAddingData_Bgd", jsonToSendnew)
-    '    If responseDictnew.ContainsKey("message") Then
-    '        'If responseDictnew("std") = 0 Then
-
-    '        'End If
-    '        MsgBox(responseDictnew("message").ToString)
-    '    End If
-    'End Sub
 
     Private Function sToB(ByVal ck As String) As Integer
         If ck = "1" Then
@@ -505,18 +481,6 @@ Public Class UCSet_Shop
     Private Sub btnDeli_Click(sender As Object, e As EventArgs) Handles BtnDelivery.Click
         FrmDeli.ShowDialog()
     End Sub
-
-    'Private Sub chkExpDate_CheckedChanged(sender As Object, e As EventArgs)
-    '    If chkExpDate.Checked Then
-    '        If chkIMEI.Checked Then chkIMEI.Checked = False
-    '    End If
-    'End Sub
-
-    'Private Sub chkIMEI_CheckedChanged(sender As Object, e As EventArgs)
-    '    If chkIMEI.Checked Then
-    '        If chkExpDate.Checked Then chkExpDate.Checked = False
-    '    End If
-    'End Sub
 
     Private Sub RadIMEI_Click(sender As Object, e As EventArgs) Handles RadIMEI.Click
         RadIMEI.Focus()
@@ -635,6 +599,16 @@ Public Class UCSet_Shop
         Else
             RadOpening.Tag = "0"
             RadOpening.BackgroundImage = My.Resources.radio_no
+        End If
+    End Sub
+    Private Sub RadPoint_Click(sender As Object, e As EventArgs) Handles RadPoint.Click
+        RadPoint.Focus()
+        If RadPoint.Tag Is Nothing OrElse RadPoint.Tag.ToString() = "0" Then
+            RadPoint.Tag = "1"
+            RadPoint.BackgroundImage = My.Resources.radio_yes
+        Else
+            RadPoint.Tag = "0"
+            RadPoint.BackgroundImage = My.Resources.radio_no
         End If
     End Sub
     Private Sub RadSaleRptGp_Click(sender As Object, e As EventArgs) Handles RadSaleRptGp.Click

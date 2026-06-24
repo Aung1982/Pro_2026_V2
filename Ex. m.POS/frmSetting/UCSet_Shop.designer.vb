@@ -68,6 +68,8 @@ Partial Class UCSet_Shop
         Me.RadDis = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.RadTax = New System.Windows.Forms.PictureBox()
+        Me.RadPoint = New System.Windows.Forms.PictureBox()
+        Me.Label10 = New System.Windows.Forms.Label()
         Me.Panel2.SuspendLayout()
         CType(Me.BtnDelivery, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadExpDate, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -87,6 +89,7 @@ Partial Class UCSet_Shop
         CType(Me.RadSaleFOC, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadDis, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadTax, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadPoint, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label4
@@ -406,6 +409,8 @@ Partial Class UCSet_Shop
         '
         Me.Panel3.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer))
+        Me.Panel3.Controls.Add(Me.RadPoint)
+        Me.Panel3.Controls.Add(Me.Label10)
         Me.Panel3.Controls.Add(Me.Label9)
         Me.Panel3.Controls.Add(Me.RadSaleRptGp)
         Me.Panel3.Controls.Add(Me.Label23)
@@ -687,6 +692,30 @@ Partial Class UCSet_Shop
         Me.RadTax.TabIndex = 3522
         Me.RadTax.TabStop = False
         '
+        'RadPoint
+        '
+        Me.RadPoint.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.RadPoint.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.radio_no
+        Me.RadPoint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.RadPoint.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.RadPoint.Location = New System.Drawing.Point(274, 500)
+        Me.RadPoint.Name = "RadPoint"
+        Me.RadPoint.Size = New System.Drawing.Size(30, 20)
+        Me.RadPoint.TabIndex = 3553
+        Me.RadPoint.TabStop = False
+        '
+        'Label10
+        '
+        Me.Label10.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.Black
+        Me.Label10.Location = New System.Drawing.Point(308, 499)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(186, 26)
+        Me.Label10.TabIndex = 3552
+        Me.Label10.Text = "Customer Point အသုံးပြုမည်"
+        '
         'UCSet_Shop
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -721,6 +750,7 @@ Partial Class UCSet_Shop
         CType(Me.RadSaleFOC, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadDis, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RadTax, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadPoint, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -771,4 +801,6 @@ Partial Class UCSet_Shop
     Friend WithEvents RadFOCPurchase As PictureBox
     Friend WithEvents Label9 As Label
     Friend WithEvents RadSaleRptGp As PictureBox
+    Friend WithEvents RadPoint As PictureBox
+    Friend WithEvents Label10 As Label
 End Class

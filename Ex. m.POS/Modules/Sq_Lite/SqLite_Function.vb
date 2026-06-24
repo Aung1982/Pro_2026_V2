@@ -9,6 +9,7 @@ Module SqLite_Function
     Public Store_Table As DataTable = Nothing
     Public Store_Table_with_All As DataTable = Nothing
     Public Store_AccLogin As String = ""
+    Public CAccount_AccLogin As String = ""
     Public Store_TableForTransfer As DataTable = Nothing
     Dim UC_Pur As UC_P2 = New UC_P2
     Public Function Get_DeliOff() As DataTable
@@ -592,16 +593,38 @@ Module SqLite_Function
     End Sub
     Public Function Get_BankCADataTable(ByVal isBank As Integer, ByVal CashAccount As String, ByVal isIncludeCash As Boolean) As DataTable
         Try
-            Dim k_ As String = " and isBank = '" & isBank & "'"
-            Dim k_lite As String = " Where isBank = '" & isBank & "' and"
-            If isIncludeCash Then
-                k_ = ""
-                k_lite = " Where "
+            Dim dt As DataTable
+            If CashAccount = "Owner Account" Then
+                Dim k_ As String = " and isBank = '" & isBank & "'"
+                Dim k_lite As String = " Where isBank = '" & isBank & "' and"
+                If isIncludeCash Then
+                    k_ = ""
+                    k_lite = " Where "
+                End If
+
+                Dim ds As New DataSet
+                Dim str As String = " CA_AID = (Select AID From TblCashAccount Where CashAccount = '" & CashAccount & "' LIMIT 1)"
+                Dim qry As String = "SELECT Account From TblCA_Account " & k_lite & str
+                'Dim qry As String = "SELECT Account From TblCA_Account" ' Where Account <> 'CASH'"
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            Else
+                dt = New DataTable
+                dt.Columns.Add("Account", GetType(String))
+                dt.Rows.Add("CASH")
             End If
+            Return dt
+        Catch ex As Exception
+            Return Nothing
+        End Try
+    End Function
+    Public Function Get_CashAccountDataTable_M_Transfer(ByVal Store As String) As DataTable
+        Try
             Dim dt As DataTable
             Dim ds As New DataSet
-            Dim str As String = " CA_AID = (Select AID From TblCashAccount Where CashAccount = '" & CashAccount & "' LIMIT 1)"
-            Dim qry As String = "SELECT Account From TblCA_Account " & k_lite & str
+            Dim qry As String = "SELECT CashAccount From TblCashAccount where Store = '" & Store & "'"
             Dim da As SQLiteDataAdapter
             da = New SQLiteDataAdapter(qry, con_off)
             da.Fill(ds, "E")
@@ -611,19 +634,30 @@ Module SqLite_Function
             Return Nothing
         End Try
     End Function
+
     Public Function Get_CashAccountDataTable(ByVal Store As String) As DataTable
         Try
-            Dim st_off As String = ""
-            If Store <> "" Then
-                st_off = " where Store = '" & Store & "'"
-            End If
             Dim dt As DataTable
-            Dim ds As New DataSet
-            Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter(qry, con_off)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            If CAccount_AccLogin = "" Then
+                Dim st_off As String = ""
+                If Store <> "" Then
+                    st_off = " where Store = '" & Store & "'"
+                End If
+                Dim ds As New DataSet
+                Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            Else
+                dt = New DataTable
+                dt.Columns.Add("CashAccount", GetType(String))
+                For Each acc_g As String In CAccount_AccLogin.Split("£"c)
+                    If acc_g.Trim <> "" Then
+                        dt.Rows.Add(acc_g.Trim)
+                    End If
+                Next
+            End If
             Return dt
         Catch ex As Exception
             Return Nothing
@@ -631,24 +665,35 @@ Module SqLite_Function
     End Function
     Public Function Get_CashAccountDataTable_Filter(ByVal Store As String, ByVal Acc As String) As DataTable
         Try
-            Dim st_off As String = ""
-            If Store <> "" Then
-                st_off = " where Store = '" & Store & "'"
-            End If
-            If isOwnerAccount(Acc) = False Then
-                If st_off = "" Then
-                    st_off = " where CashAccount <> 'Owner Account'"
-                Else
-                    st_off = st_off & " and CashAccount <> 'Owner Account'"
-                End If
-            End If
             Dim dt As DataTable
-            Dim ds As New DataSet
-            Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
-            Dim da As SQLiteDataAdapter
-            da = New SQLiteDataAdapter(qry, con_off)
-            da.Fill(ds, "E")
-            dt = ds.Tables("E")
+            If CAccount_AccLogin = "" Then
+                Dim st_off As String = ""
+                If Store <> "" Then
+                    st_off = " where Store = '" & Store & "'"
+                End If
+                If isOwnerAccount(Acc) = False Then
+                    If st_off = "" Then
+                        st_off = " where CashAccount <> 'Owner Account'"
+                    Else
+                        st_off = st_off & " and CashAccount <> 'Owner Account'"
+                    End If
+                End If
+
+                Dim ds As New DataSet
+                Dim qry As String = "SELECT CashAccount From TblCashAccount " & st_off
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter(qry, con_off)
+                da.Fill(ds, "E")
+                dt = ds.Tables("E")
+            Else
+                dt = New DataTable
+                dt.Columns.Add("CashAccount", GetType(String))
+                For Each acc_g As String In CAccount_AccLogin.Split("£"c)
+                    If acc_g.Trim <> "" Then
+                        dt.Rows.Add(acc_g.Trim)
+                    End If
+                Next
+            End If
             Return dt
         Catch ex As Exception
             Return Nothing
@@ -754,7 +799,6 @@ Module SqLite_Function
         End If
         'End If
     End Sub
-
 
     Public Async Sub Get_CloudPUnit()
         Dim dt As DataTable

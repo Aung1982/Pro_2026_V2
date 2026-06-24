@@ -191,6 +191,7 @@ Public Class UCPosRpt
         ByStockByRemainingValueByItem
         ByStockValue
         BySaleRefund
+        BySaleItemByItemDate
     End Enum
     Public Sub SetupSaleReportGrid(dgv As DataGridView, rptType As SaleReportType)
         dgv.Columns.Clear()
@@ -198,8 +199,46 @@ Public Class UCPosRpt
         Select Case rptType
         '==============================
             ' BY ITEM REPORT
+            Case SaleReportType.BySaleItemByItemDate
+                dgv.Columns.Add("colNo", "စဉ်")
+                dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colBarcode", "Barcode")
+                dgv.Columns.Add("colName", "အမည်")
+                dgv.Columns.Add("colCatg", "အမျိုးအစား")
+                dgv.Columns.Add("colQty", "အရေအတွက်")
+                dgv.Columns.Add("colSalePrice", "ရောင်းဈေး")
+                dgv.Columns.Add("colDiscount", "Discount")
+                dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colStore", "ဆိုင် / ဆိုင်ခွဲ")
+                dgv.Columns.Add("colCust", "ဝယ်သူအမည်")
+                dgv.Columns.Add("colStaff", "ဝန်ထမ်းအမည်")
+                'Date / Barcode / ပစ္စည်းအမည် / အမျိုးအစား / အရေအတွက် / ရောင်းဈေး / Discount / ကျသင့်ငွေ / ဂိုထောင်အမည် / ဝယ်သူအမည် / ဝန်ထမ်းအမည်
+                With dgv.Columns
+                    .Item("colNo").FillWeight = 4
+                    .Item("colDate").FillWeight = 8
+                    .Item("colBarcode").FillWeight = 8
+                    .Item("colName").FillWeight = 10
+                    .Item("colCatg").FillWeight = 10
+                    .Item("colQty").FillWeight = 8 '50
+                    .Item("colSalePrice").FillWeight = 8 '54
+                    .Item("colDiscount").FillWeight = 6
+                    .Item("colTotal").FillWeight = 8
+                    .Item("colStore").FillWeight = 8
+                    .Item("colCust").FillWeight = 8
+                    .Item("colStaff").FillWeight = 8
+                End With
+                dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+                dgv.Columns("colNo").Width = 40
+
+                dgv.Columns("colSalePrice").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colSalePrice").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+                dgv.Columns("colDiscount").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colDiscount").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
+
+                dgv.Columns("colTotal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+                dgv.Columns("colTotal").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
             '==============================
-            'ByStockPurchasePrice [sp_RptPurchasePrice] colNo,colDate,colBarcode,colStockName,colPrice,colFPrice
 
             Case SaleReportType.ByStockValue
                 dgv.Columns.Add("colNo", "စဉ်")
@@ -325,19 +364,23 @@ Public Class UCPosRpt
             Case SaleReportType.BySaleRefund
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colDate", "ရက်စွဲ")
+                dgv.Columns.Add("colVou", "ဘောင်ချာ")
                 dgv.Columns.Add("colName", "အမည်")
                 dgv.Columns.Add("colQty", "အရေအတွက်")
                 dgv.Columns.Add("colTotal", "ကျသင့်ငွေ")
                 dgv.Columns.Add("colTotalF", "ကျသင့်ငွေ")
+                dgv.Columns.Add("colCust", "Name")
                 dgv.Columns.Add("colRemark", "မှတ်ချက်")
                 With dgv.Columns
                     .Item("colNo").FillWeight = 6
                     .Item("colDate").FillWeight = 10
-                    .Item("colName").FillWeight = 18
-                    .Item("colQty").FillWeight = 21
+                    .Item("colVou").FillWeight = 13 'ppp
+                    .Item("colName").FillWeight = 14
+                    .Item("colQty").FillWeight = 15
                     .Item("colTotal").FillWeight = 10
                     .Item("colTotalF").FillWeight = 10
-                    .Item("colRemark").FillWeight = 25
+                    .Item("colCust").FillWeight = 12 ''nn
+                    .Item("colRemark").FillWeight = 10
                 End With
                 dgv.Columns("colNo").AutoSizeMode = DataGridViewAutoSizeColumnMode.None
                 dgv.Columns("colNo").Width = 50
@@ -348,7 +391,7 @@ Public Class UCPosRpt
 
                 dgv.Columns("colTotalF").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
                 dgv.Columns("colTotalF").DefaultCellStyle.Format = If(x_VrInPoint, "N2", "N0")
-                'BySaleRefund  colNo,colDate,colName,colQty,colTotal,colRemark
+                'BySaleRefund  colNo,colDate,colName,colQty,colTotal,colRemark ,colVou ,colCust
             Case SaleReportType.ByItemPurchase
                 dgv.Columns.Add("colNo", "စဉ်")
                 dgv.Columns.Add("colDate", "ရက်စွဲ")
@@ -897,7 +940,53 @@ Public Class UCPosRpt
         lblSaleRfKs.Visible = True
         lblSaleRfName.Visible = True
 
+        If ChkAllItembydate.Checked Then
+            Select Case cboSaleType.Text
+                Case "Barcode"
+                    p_ = "@Barcode"
+                Case "ကုန်ပစ္စည်းအမည်"
+                    p_ = "@StockName"
+                Case "အမျိုးအစား", "အမျိုးအစားခွဲ", "Brand", "ဝန်ဆောင်ခများ"
+                    If cboSaleType.Text = "အမျိုးအစား" Then p_ = "@Catg"
+                    If cboSaleType.Text = "အမျိုးအစားခွဲ" Then p_ = "@SubCatg"
+                    If cboSaleType.Text = "Brand" Then p_ = "@BrdnName"
+                    If cboSaleType.Text = "ဝန်ဆောင်ခများ" Then
+                        p_ = "@Catg"
+                        v_ = "Services"
+                    End If
+                Case "Cash Account အလိုက်", "ဝန်ထမ်းတစ်ဦးချင်း", "မြို့နယ်အလိုက်", "တိုင်း/ပြည်နယ်အလိုက်"
+                    If cboSaleType.Text = "Cash Account အလိုက်" Then p_ = "@Counter"
+                    If cboSaleType.Text = "ဝန်ထမ်းတစ်ဦးချင်း" Then p_ = "@Staff"
+                    If cboSaleType.Text = "မြို့နယ်အလိုက်" Then p_ = "@Town"
+                    If cboSaleType.Text = "တိုင်း/ပြည်နယ်အလိုက်" Then p_ = "@Division"
+                Case "လက်ငင်းရောင်း", "အကြွေးရောင်း", "လက်လီရောင်း", "လက်ကားများ"
+                    If cboSaleType.Text = "လက်ငင်းရောင်း" Then
+                        p_ = "@isCrdSale"
+                        v_ = "0"
+                    End If
+                    If cboSaleType.Text = "အကြွေးရောင်း" Then
+                        p_ = "@isCrdSale"
+                        v_ = "1"
+                    End If
+                    If cboSaleType.Text = "လက်လီရောင်း" Then
+                        p_ = "@SaleType"
+                        v_ = "လက်လီ"
+                    End If
+                    If cboSaleType.Text = "လက်ကားများ" Then
+                        p_ = "@SaleType"
+                        v_ = "လက်ကား ၁"
+                    End If
+            End Select
+            SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleItemByItemDate)
+            GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByItem_by_Date", Dgv_Sale)
+            ChkAllItembydate.Checked = False
+            Exit Sub
+        End If
         Select Case cboSaleType.Text
+            'Case "All Item by date"
+            '    SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleItemByItemDate)
+            '    GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByItem_by_Date", Dgv_Sale)
+            'SaleReportType.BySaleItemByItemDate
             Case "All"
                 If RadByItem.Checked Then
                     SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByItem)
@@ -1031,11 +1120,11 @@ Public Class UCPosRpt
                     MsgBox("ရှာဖွေမည့် Customer ထည့်ပါ။")
                     Exit Sub
                 End If
+
                 If cboSaleType.Text = "Delivery" And v_ = "" Then
                     MsgBox("ရှာဖွေမည့် Delivery ထည့်ပါ။")
                     Exit Sub
                 End If
-
                 If cboSaleType.Text = "ဘောင်ချာများ" Then
                     p_ = "@VNo"
                 ElseIf cboSaleType.Text = "Customer အမည်ဖြင့်" Then
@@ -1043,10 +1132,21 @@ Public Class UCPosRpt
                 ElseIf cboSaleType.Text = "Delivery" Then
                     p_ = "@Delivery"
                     Dgv_ByVou.Columns("colCust").HeaderText = "Delivery"
-                    'dgv.Columns.Add("colCust", "ဝယ်သူအမည်")
                 End If
-
                 GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByVou", Dgv_ByVou)
+                'sp_RptSaleByVou_ByCategory
+            Case "Customer Level"
+                Dgv_ByVou.DataSource = Nothing
+                DgvDetails.DataSource = Nothing
+                lblVrNo.Text = ""
+                SetupSaleReportGrid(Dgv_ByVou, SaleReportType.ByVou) 'colDate
+                If v_ = "" Then
+                    MsgBox("ရှာဖွေမည့် Customer Level ထည့်ပါ။")
+                    Exit Sub
+                End If
+                p_ = "@Category"
+                GetByItemByTotal(p_, v_, Sdt, Edt, "sp_RptSaleByVou_ByCategory", Dgv_ByVou)
+
             Case "ဝန်ထမ်းရောင်းအားနှိုင်းယှဉ်ချက်"
                 SetupSaleReportGrid(Dgv_Sale, SaleReportType.ByStaffCompair) 'colDate
                 GetByItemByTotal("", "", Sdt, Edt, "sp_RptSaleByStaffCompair", Dgv_Sale)
@@ -1099,7 +1199,7 @@ Public Class UCPosRpt
                 SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleRefund)
                 Dgv_Sale.Columns("colTotalF").Visible = False
                 GetByItemByTotal("", "", Sdt, Edt, "sp_RptSaleByRefund", Dgv_Sale)
-                'BySaleRefund  colNo,colDate,colName,colQty,colTotal,colRemark
+                '                'BySaleRefund  colNo,colDate,colName,colQty,colTotal,colRemark ,colVou ,colCust
                 'cboDoType.Items.Add("Delivery")
         End Select
     End Sub
@@ -1294,13 +1394,7 @@ Public Class UCPosRpt
                     MsgBox("Not Allowed!")
                     Exit Sub
                 End If
-
-                'SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleRefund)
-                'Dgv_Sale.Columns("colTotalF").Visible = False
-
                 SetupSaleReportGrid(Dgv_Sale, SaleReportType.BySaleRefund)
-                'Dgv_Sale.Columns("colTotal").Visible = False
-                'Dgv_Sale.Columns("colBarcode").Visible = False
                 GetByPurchaseItem("", "", Sdt, Edt, "sp_RptPurchaseByReturn", Dgv_Sale, 1)
 
             Case "Gift Set Record"
@@ -1612,7 +1706,7 @@ Public Class UCPosRpt
                         dgv.Columns(dt.Columns(j).ColumnName).DataPropertyName = dt.Columns(j).ColumnName
                     End If
                 Next
-
+                'BySaleRefund  colNo,colDate,colName,colQty,colTotal,colRemark ,colVou ,colCust
                 dgv.DataSource = dt
                 Dim gp As Double = dt.Compute("SUM(Gp)", "")
                 Dim total As Double = dt.Compute("SUM(colTotal)", "")
@@ -1630,6 +1724,7 @@ Public Class UCPosRpt
             Me.Cursor = Cursors.Arrow
             MsgBox(ex.Message)
         End Try
+        dgv.Cursor = Cursors.Arrow
     End Sub
     Public Async Sub GetBySaleQtyAndPrice(ByVal d1 As String, ByVal d2 As String, ByVal sp As String, ByVal type As Integer) 'As DataTable
         Try
@@ -1723,6 +1818,7 @@ Public Class UCPosRpt
             MsgBox(ex.Message)
         End Try
     End Sub
+
     Private Sub cboSaleType_DropDownClosed(sender As Object, e As EventArgs) Handles cboSaleType.DropDownClosed
         If btnStock.BackColor = Color.FromArgb(125, 125, 125) Then
             cboSaleDate.SelectedIndex = 0
@@ -1824,6 +1920,20 @@ Public Class UCPosRpt
                 Dgv_Sale.Visible = False
                 pnlByVou.Visible = True
 
+            Case "Customer Level"
+
+                Dim ds As New DataSet
+                ds = New DataSet()
+                Dim da As SQLiteDataAdapter
+                da = New SQLiteDataAdapter("Select Category From TblCusSupCatg Where Type = 'Cust'", con_off)
+                da.Fill(ds, "E")
+                Dim R As DataRow = ds.Tables("E").NewRow
+                R("Category") = ""
+                ds.Tables("E").Rows.InsertAt(R, 0)
+                cboSaleSearch.DataSource = ds.Tables("E")
+                cboSaleSearch.DisplayMember = "Category"
+                Dgv_Sale.Visible = False
+                pnlByVou.Visible = True
             Case "Cash Account အလိုက်"
                 Dim ds As New DataSet
                 ds = New DataSet()
@@ -1910,6 +2020,7 @@ Public Class UCPosRpt
     Public Sub AddComboSale()
         cboSaleType.Items.Clear()
         cboSaleType.Items.Add("All")
+        'cboSaleType.Items.Add("All Item by date")
         cboSaleType.Items.Add("Barcode")
         cboSaleType.Items.Add("ကုန်ပစ္စည်းအမည်")
         cboSaleType.Items.Add("အမျိုးအစား")
@@ -1919,6 +2030,7 @@ Public Class UCPosRpt
         cboSaleType.Items.Add("ဘောင်ချာများ")
         cboSaleType.Items.Add("Cash Account အလိုက်")
         cboSaleType.Items.Add("Customer အမည်ဖြင့်")
+        cboSaleType.Items.Add("Customer Level")
         cboSaleType.Items.Add("ဝန်ထမ်းတစ်ဦးချင်း")
         cboSaleType.Items.Add("ဝန်ထမ်းရောင်းအားနှိုင်းယှဉ်ချက်")
         cboSaleType.Items.Add("လက်ငင်းရောင်း")

@@ -18,6 +18,7 @@ Public Class FrmOpeningProfile
         txtLAmt.Visible = False
         'ChkConsig.Visible = False
         cboCategory.Visible = False
+        Label1.Visible = False
         txtAddress.Visible = False
         cboDivision.Visible = False
         cboTown.Visible = False
@@ -45,6 +46,7 @@ Public Class FrmOpeningProfile
                 lblLimit.Visible = True
                 txtLAmt.Visible = True
                 cboCategory.Visible = True
+                Label1.Visible = True
                 txtAddress.Visible = True
                 cboDivision.Visible = True
                 cboTown.Visible = True
@@ -57,6 +59,7 @@ Public Class FrmOpeningProfile
             Case "Supplier"
                 'ChkConsig.Visible = True
                 cboCategory.Visible = True
+                Label1.Visible = True
                 txtAddress.Visible = True
                 cboDivision.Visible = True
                 cboTown.Visible = True

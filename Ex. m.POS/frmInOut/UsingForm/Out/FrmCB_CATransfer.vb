@@ -24,7 +24,7 @@ Public Class FrmCB_CATransfer
 
     Private Sub FrmCB_CATransfer_Load(sender As Object, e As EventArgs) Handles Me.Load
 
-        cboToStore.DataSource = Store_Table
+        cboToStore.DataSource = Store_TableForTransfer ' Store_Table
         cboToStore.DisplayMember = "Store"
         cboToStore.Text = LoginStore
 
@@ -48,7 +48,7 @@ Public Class FrmCB_CATransfer
 
     Private Sub cboToStore_TextChanged(sender As Object, e As EventArgs) Handles cboToStore.TextChanged
         If cboToStore.Text <> "" Then
-            Dim cTable As DataTable = Get_CashAccountDataTable(cboToStore.Text).Copy
+            Dim cTable As DataTable = Get_CashAccountDataTable_M_Transfer(cboToStore.Text).Copy
             Dim R2 As DataRow = cTable.NewRow
             R2("CashAccount") = ""
             cTable.Rows.InsertAt(R2, 0)
@@ -110,6 +110,7 @@ Public Class FrmCB_CATransfer
             MsgBox("Invalid amount")
             Exit Sub
         End If
+        txtRemark.Text = UnUsedRemove(txtRemark.Text)
         Dim jsonObjectnew As New JObject()
         jsonObjectnew("txtOCAccount") = LoginCashAccount
         jsonObjectnew("cboOAccount") = cboOAccount.Text
@@ -120,6 +121,7 @@ Public Class FrmCB_CATransfer
         jsonObjectnew("RegKey") = RegKey
         jsonObjectnew("LoginStore") = LoginStore
         jsonObjectnew("RegAcNo") = RegAcNo
+        jsonObjectnew("txtRemark") = txtRemark.Text
         Me.Cursor = Cursors.WaitCursor
         Dim jsonToSendnew As String = jsonObjectnew.ToString()
         Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/FrmCB_CATransfer_DoAction", jsonToSendnew)

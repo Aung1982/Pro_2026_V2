@@ -256,6 +256,14 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
                 End
             End If
         End If
+        'St_PurchaseFocUsed
+        If Chk_Db_Off("SELECT  st_PointUsed FROM TblAppSett Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAppSett ADD st_PointUsed INTEGER DEFAULT 0"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
         'TblCashAccount CashAccount,Store,Cash,Bank
         If Chk_Db_Off("SELECT CashAccount FROM TblCashAccount Limit 1") = False Then 'နောက်ပိုင်း ပြန်စစ်ရန်
             If CreateTBL_Off("CREATE TABLE TblCashAccount (AID INTEGER,Store TEXT,CashAccount TEXT)") = False Then
@@ -293,13 +301,18 @@ SrtSName TEXT,SubCatg TEXT,BrdnName TEXT,isConversion INTEGER DEFAULT 0,isConsig
 
         If Chk_Db_Off("SELECT  PrttStore FROM TblAccount Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblAccount ADD PrttStore TEXT;"
-            'Dim CrSql_ As String = "CREATE TABLE TblCashAccount (AID INTEGER,CashAccount TEXT,Store TEXT,Cash FLOAT  DEFAULT 0,Bank FLOAT DEFAULT 0)"
             If CreateTBL_Off(CrSql_) = False Then
                 MsgBox("Erorr")
                 End
             End If
         End If
-
+        If Chk_Db_Off("SELECT  PrttCashAcc FROM TblAccount Limit 1") = False Then
+            Dim CrSql_ As String = "ALTER TABLE TblAccount ADD PrttCashAcc TEXT;"
+            If CreateTBL_Off(CrSql_) = False Then
+                MsgBox("Erorr")
+                End
+            End If
+        End If
         If Chk_Db_Off("SELECT  VrNo FROM TblErrLog Limit 1") = False Then
             Dim CrSql_ As String = "ALTER TABLE TblErrLog ADD VrNo TEXT;"
             If CreateTBL_Off(CrSql_) = False Then

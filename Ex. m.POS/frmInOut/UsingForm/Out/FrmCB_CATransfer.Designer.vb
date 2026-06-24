@@ -47,6 +47,8 @@ Partial Class FrmCB_CATransfer
         Me.cboOAccount = New System.Windows.Forms.ComboBox()
         Me.cboToStore = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.txtRemark = New System.Windows.Forms.TextBox()
         CType(Me.DgvRow, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
@@ -59,7 +61,7 @@ Partial Class FrmCB_CATransfer
         Me.txtToCAccount.ForeColor = System.Drawing.Color.Black
         Me.txtToCAccount.FormattingEnabled = True
         Me.txtToCAccount.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.txtToCAccount.Location = New System.Drawing.Point(222, 102)
+        Me.txtToCAccount.Location = New System.Drawing.Point(222, 105)
         Me.txtToCAccount.Name = "txtToCAccount"
         Me.txtToCAccount.Size = New System.Drawing.Size(165, 34)
         Me.txtToCAccount.TabIndex = 3
@@ -72,7 +74,7 @@ Partial Class FrmCB_CATransfer
         Me.txtToAccount.ForeColor = System.Drawing.Color.Black
         Me.txtToAccount.FormattingEnabled = True
         Me.txtToAccount.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.txtToAccount.Location = New System.Drawing.Point(222, 143)
+        Me.txtToAccount.Location = New System.Drawing.Point(222, 146)
         Me.txtToAccount.Name = "txtToAccount"
         Me.txtToAccount.Size = New System.Drawing.Size(165, 34)
         Me.txtToAccount.TabIndex = 4
@@ -82,7 +84,7 @@ Partial Class FrmCB_CATransfer
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(101, 147)
+        Me.Label2.Location = New System.Drawing.Point(101, 150)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(115, 26)
         Me.Label2.TabIndex = 3504
@@ -93,7 +95,7 @@ Partial Class FrmCB_CATransfer
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(73, 106)
+        Me.Label4.Location = New System.Drawing.Point(73, 109)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(143, 26)
         Me.Label4.TabIndex = 3501
@@ -104,7 +106,7 @@ Partial Class FrmCB_CATransfer
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(143, 185)
+        Me.Label5.Location = New System.Drawing.Point(143, 188)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(73, 26)
         Me.Label5.TabIndex = 3503
@@ -115,7 +117,7 @@ Partial Class FrmCB_CATransfer
         Me.txtTranAmount.BackColor = System.Drawing.Color.White
         Me.txtTranAmount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTranAmount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
-        Me.txtTranAmount.Location = New System.Drawing.Point(222, 182)
+        Me.txtTranAmount.Location = New System.Drawing.Point(222, 185)
         Me.txtTranAmount.Name = "txtTranAmount"
         Me.txtTranAmount.Size = New System.Drawing.Size(165, 33)
         Me.txtTranAmount.TabIndex = 5
@@ -203,7 +205,7 @@ Partial Class FrmCB_CATransfer
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Panel1.Controls.Add(Me.Button2)
         Me.Panel1.Controls.Add(Me.Button1)
-        Me.Panel1.Location = New System.Drawing.Point(-1, 221)
+        Me.Panel1.Location = New System.Drawing.Point(-1, 278)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(562, 72)
         Me.Panel1.TabIndex = 3554
@@ -218,7 +220,7 @@ Partial Class FrmCB_CATransfer
         Me.Button2.Location = New System.Drawing.Point(46, 19)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(189, 40)
-        Me.Button2.TabIndex = 7
+        Me.Button2.TabIndex = 8
         Me.Button2.Text = "Cancel"
         Me.Button2.UseVisualStyleBackColor = False
         '
@@ -233,7 +235,7 @@ Partial Class FrmCB_CATransfer
         Me.Button1.Location = New System.Drawing.Point(325, 19)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(189, 40)
-        Me.Button1.TabIndex = 6
+        Me.Button1.TabIndex = 7
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
         '
@@ -242,7 +244,7 @@ Partial Class FrmCB_CATransfer
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(391, 185)
+        Me.Label6.Location = New System.Drawing.Point(391, 188)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(25, 26)
         Me.Label6.TabIndex = 3555
@@ -253,7 +255,7 @@ Partial Class FrmCB_CATransfer
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(146, 21)
+        Me.Label3.Location = New System.Drawing.Point(146, 24)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(70, 26)
         Me.Label3.TabIndex = 3504
@@ -267,7 +269,7 @@ Partial Class FrmCB_CATransfer
         Me.cboOAccount.ForeColor = System.Drawing.Color.Black
         Me.cboOAccount.FormattingEnabled = True
         Me.cboOAccount.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.cboOAccount.Location = New System.Drawing.Point(222, 18)
+        Me.cboOAccount.Location = New System.Drawing.Point(222, 21)
         Me.cboOAccount.Name = "cboOAccount"
         Me.cboOAccount.Size = New System.Drawing.Size(165, 34)
         Me.cboOAccount.TabIndex = 1
@@ -280,7 +282,7 @@ Partial Class FrmCB_CATransfer
         Me.cboToStore.ForeColor = System.Drawing.Color.Black
         Me.cboToStore.FormattingEnabled = True
         Me.cboToStore.Items.AddRange(New Object() {"ငွေလွဲရန်", "ငွေသွင်းရန်"})
-        Me.cboToStore.Location = New System.Drawing.Point(222, 60)
+        Me.cboToStore.Location = New System.Drawing.Point(222, 63)
         Me.cboToStore.Name = "cboToStore"
         Me.cboToStore.Size = New System.Drawing.Size(165, 34)
         Me.cboToStore.TabIndex = 2
@@ -290,18 +292,42 @@ Partial Class FrmCB_CATransfer
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(138, 64)
+        Me.Label1.Location = New System.Drawing.Point(138, 67)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(84, 26)
         Me.Label1.TabIndex = 3557
         Me.Label1.Text = "ဆိုင် / ဆိုင်ခွဲ"
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label7.Location = New System.Drawing.Point(143, 227)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(64, 26)
+        Me.Label7.TabIndex = 3559
+        Me.Label7.Text = "မှတ်ချက်"
+        '
+        'txtRemark
+        '
+        Me.txtRemark.BackColor = System.Drawing.Color.White
+        Me.txtRemark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtRemark.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
+        Me.txtRemark.Location = New System.Drawing.Point(222, 224)
+        Me.txtRemark.Name = "txtRemark"
+        Me.txtRemark.Size = New System.Drawing.Size(165, 33)
+        Me.txtRemark.TabIndex = 6
+        Me.txtRemark.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'FrmCB_CATransfer
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(559, 292)
+        Me.ClientSize = New System.Drawing.Size(559, 348)
+        Me.Controls.Add(Me.Label7)
+        Me.Controls.Add(Me.txtRemark)
         Me.Controls.Add(Me.cboToStore)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.Label6)
@@ -351,4 +377,6 @@ Partial Class FrmCB_CATransfer
     Friend WithEvents cboOAccount As ComboBox
     Friend WithEvents cboToStore As ComboBox
     Friend WithEvents Label1 As Label
+    Friend WithEvents Label7 As Label
+    Friend WithEvents txtRemark As TextBox
 End Class

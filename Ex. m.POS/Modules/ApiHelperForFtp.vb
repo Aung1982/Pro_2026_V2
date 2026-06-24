@@ -31,6 +31,7 @@ Module ApiHelperForFtp
         Return "ftp://" & apiDomain & ":21/"
 
     End Function
+
     Public Sub InitFtpSetting()
 
         Dim ftpHost_ As String = GetFtpHostFromDomain(HttpPrefix)
@@ -67,9 +68,7 @@ Module ApiHelperForFtp
         End If
         FtpHost = ""
         FtpEnableSsl = False
-
         Throw New Exception("FTP Server Connection Failed")
-
     End Sub
     Private Function TestFtp(ByVal ftpHost As String, ByVal enableSsl As Boolean) As Boolean
         Try
@@ -189,6 +188,5 @@ Module ApiHelperForFtp
         End Try
 
     End Function
-
 
 End Module

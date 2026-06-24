@@ -380,11 +380,14 @@ Public Class FrmPurchaseOption
     End Sub
 
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
-        If UC_POut2.Chk_Consig.Enabled = True Then
+        If UC_POut2.Chk_Consig.Checked = True Then
             MsgBox("Consign ဖြင့်စာရင်းသွင်းရန်ပြုလုပ်ထားသဖြင့် စာရင်းဖွင့်စာရင်းသွင်းမရပါ။")
             Exit Sub
         End If
-
+        If UC_P2.dt_Src.Rows.Count = 0 Then
+            MsgBox("စာရင်းသွင်းရန် Data မရှိပါ")
+            Exit Sub
+        End If
         'UC_POut2.Chk_PurByCury.Enabled = True
 
         Me.Close()

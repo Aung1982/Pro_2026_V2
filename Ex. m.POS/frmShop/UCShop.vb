@@ -480,7 +480,6 @@ SELECT * FROM CashBookSummary ORDER BY AID;"
         If cboStore.Text <> "" Then
             cbo_CashAc.DataSource = Get_CashAccountDataTable_Filter(cboStore.Text, lblAcNo.Text)
             cbo_CashAc.DisplayMember = "CashAccount"
-
         Else
             cbo_CashAc.DataSource = Nothing
         End If

@@ -509,18 +509,6 @@ Public Class UCStockBalance
         Me.Cursor = Cursors.Hand
         Dim ins_ajd As String = ""
         Dim exq_c As String = ""
-        'Dim orderList As New List(Of Dictionary(Of String, String))()
-        'Dim map As New Dictionary(Of String, String)()
-        'map("oQty") = ChangeNumber(Qty_)
-        'map("eQty") = eQty
-        'map("b_") = bCode_ 'Barcode
-        'map("st_") = StName_ 'StockName
-        'map("ctg_") = Catg_ 'Catg
-        'map("u_") = Unit_ 'Unit
-        'map("s_") = Store_ 'Store
-        'map("AID") = AID_ 'Store
-        'orderList.Add(map)
-
         Dim imei As Integer = 0
         If is_ImeiUsed Then imei = 1
         Dim exp As Integer = 0

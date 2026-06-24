@@ -136,7 +136,7 @@ Public Class UCPermission
             Dgv_Acc.Rows.Clear()
             Dim dt As DataTable
             Me.Cursor = Cursors.WaitCursor
-            dt = Await Api_DtTable(HttpPrefix & "/api/Setting/load_Permission/" & DbName & "/" & RegKey)
+            dt = Await Api_DtTable(HttpPrefix & "/api/Setting/load_Permission_2/" & DbName & "/" & RegKey)
             Me.Cursor = Cursors.Arrow
             Dim k As Integer = 0
             If dt.Rows().Count > 0 Then
@@ -148,7 +148,8 @@ Public Class UCPermission
                             Dgv_Acc.Rows(k).Cells(1).Value = .Item("UserName").ToString
                             Dgv_Acc.Rows(k).Cells(2).Value = .Item("Pwd").ToString
                             Dgv_Acc.Rows(k).Cells(3).Value = .Item("PrttStore").ToString
-                            Dgv_Acc.Rows(k).Cells(5).Value = .Item("AID").ToString
+                            Dgv_Acc.Rows(k).Cells(4).Value = .Item("PrttCashAcc").ToString
+                            Dgv_Acc.Rows(k).Cells(6).Value = .Item("AID").ToString
                         End With
                         k += 1
                     End If
@@ -188,12 +189,10 @@ Public Class UCPermission
         ChkSale_pDeli.Checked = std
         ChkSale_rmDeli.Checked = std
         ChkSale_pPrice.Checked = std
-
         ChkSale_SaleCancel.Checked = std
         ChkSale_PlaneVouPrint.Checked = std
     End Sub
     Private Sub GrPurchase(ByVal std As Boolean)
-
         chkPur_Purchase.Checked = std
         chkPur_Return.Checked = std
         chkPur_EdCashBank.Checked = std
@@ -203,7 +202,6 @@ Public Class UCPermission
         chkAc_CB.Checked = std
         'chkAc_Lgr.Checked = std
         chkAc_Credit.Checked = std
-
         chkAc_BankIn.Checked = std
         chkAc_BankOut.Checked = std
         chkRpt_Ac_Tri.Checked = std
@@ -247,14 +245,11 @@ Public Class UCPermission
             .BorderStyle = BorderStyle.None
             .DefaultCellStyle.Font = Ft11
             .ColumnHeadersDefaultCellStyle.Font = Ft11
-
             .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(102, 102, 102)
             .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
-
             .AlternatingRowsDefaultCellStyle.BackColor = Color.White ' Color.WhiteSmoke
-
             .GridColor = Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.BackColor = Color.White ' Color.FromArgb(218, 218, 218)
             .DefaultCellStyle.ForeColor = Color.Black
@@ -279,13 +274,14 @@ Public Class UCPermission
                     MsgBox("Owner account ကို ပြင်မရပါ။")
                     Exit Sub
                 End If
-                Dim a_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
+                Dim a_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(6).Value.ToString)
                 If a_ > 0 Then
                     With FrmChangeAccountPwd
                         .AID.Text = a_
                         .txtName.Text = DgvDetails.CurrentRow.Cells(1).Value.ToString
                         .txtPwd.Text = DgvDetails.CurrentRow.Cells(2).Value.ToString
                         .txtStoreList.Text = DgvDetails.CurrentRow.Cells(3).Value.ToString
+                        .txtAccList.Text = DgvDetails.CurrentRow.Cells(4).Value.ToString
                         .ShowDialog()
                     End With
                 Else
@@ -304,7 +300,7 @@ Public Class UCPermission
             End If
 
             txtClrs()
-            Dim a_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
+            Dim a_ As Integer = ChangeNumber(DgvDetails.CurrentRow.Cells(6).Value.ToString)
             If a_ > 0 Then
                 Dim dt As DataTable
                 Me.Cursor = Cursors.WaitCursor
@@ -378,7 +374,6 @@ Public Class UCPermission
             MsgBox(ex.Message)
         End Try
     End Sub
-
     Private Sub DgvDetails_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvDetails.CellDoubleClick
         If e.RowIndex < 0 Then Exit Sub
         Try
@@ -400,7 +395,6 @@ Public Class UCPermission
             GrSale(False)
         End If
     End Sub
-
     Private Sub RadPurchase_Click(sender As Object, e As EventArgs) Handles RadPurchase.Click
         RadPurchase.Focus()
         If RadPurchase.Tag Is Nothing OrElse RadPurchase.Tag.ToString() = "0" Then
@@ -413,7 +407,6 @@ Public Class UCPermission
             GrPurchase(False)
         End If
     End Sub
-
     Private Sub RadStock_Click(sender As Object, e As EventArgs) Handles RadStock.Click
         RadStock.Focus()
         If RadStock.Tag Is Nothing OrElse RadStock.Tag.ToString() = "0" Then
@@ -426,7 +419,6 @@ Public Class UCPermission
             GrStock(False)
         End If
     End Sub
-
     Private Sub RadCashBook_Click(sender As Object, e As EventArgs) Handles RadCashBook.Click
         RadCashBook.Focus()
         If RadCashBook.Tag Is Nothing OrElse RadCashBook.Tag.ToString() = "0" Then
@@ -439,7 +431,6 @@ Public Class UCPermission
             GrAccount(False)
         End If
     End Sub
-
     Private Sub RadSetting_Click(sender As Object, e As EventArgs) Handles RadSetting.Click
         RadSetting.Focus()
         If RadSetting.Tag Is Nothing OrElse RadSetting.Tag.ToString() = "0" Then
@@ -452,7 +443,6 @@ Public Class UCPermission
             GrSetting(False)
         End If
     End Sub
-
     Private Sub RadCBReport_Click(sender As Object, e As EventArgs) Handles RadCBReport.Click
         RadCBReport.Focus()
         If RadCBReport.Tag Is Nothing OrElse RadCBReport.Tag.ToString() = "0" Then
@@ -465,7 +455,6 @@ Public Class UCPermission
             GrReportAcc(False)
         End If
     End Sub
-
     Private Sub RadPosReport_Click(sender As Object, e As EventArgs) Handles RadPosReport.Click
         RadPosReport.Focus()
         If RadPosReport.Tag Is Nothing OrElse RadPosReport.Tag.ToString() = "0" Then

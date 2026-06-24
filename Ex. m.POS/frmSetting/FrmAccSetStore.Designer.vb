@@ -31,15 +31,14 @@ Partial Class FrmAccSetStore
         Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.cboStore = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.txtAcc = New System.Windows.Forms.TextBox()
-        Me.btnStore = New System.Windows.Forms.PictureBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
+        Me.btnStore = New System.Windows.Forms.PictureBox()
         CType(Me.DgvCust, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'DgvCust
@@ -103,7 +102,7 @@ Partial Class FrmAccSetStore
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(95, 8)
+        Me.Label5.Location = New System.Drawing.Point(128, 10)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(92, 26)
         Me.Label5.TabIndex = 3332
@@ -119,22 +118,10 @@ Partial Class FrmAccSetStore
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
         Me.cboStore.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
-        Me.cboStore.Location = New System.Drawing.Point(198, 4)
+        Me.cboStore.Location = New System.Drawing.Point(221, 6)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(161, 34)
         Me.cboStore.TabIndex = 3326
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 9.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(97, 19)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(332, 21)
-        Me.Label1.TabIndex = 3334
-        Me.Label1.Text = "ဆိုင်/ဂိုထောင် သတ်မှတ်ထားခြင်းမရှိလျင် အားလုံးကိုအသုံးပြုခွင့်ရှိသည်"
-        Me.Label1.Visible = False
         '
         'txtAcc
         '
@@ -144,25 +131,12 @@ Partial Class FrmAccSetStore
         Me.txtAcc.TabIndex = 3355
         Me.txtAcc.Visible = False
         '
-        'btnStore
-        '
-        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
-        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_add_data
-        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnStore.Location = New System.Drawing.Point(363, 6)
-        Me.btnStore.Name = "btnStore"
-        Me.btnStore.Size = New System.Drawing.Size(30, 30)
-        Me.btnStore.TabIndex = 3357
-        Me.btnStore.TabStop = False
-        '
         'Panel1
         '
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer), CType(CType(238, Byte), Integer))
         Me.Panel1.Controls.Add(Me.Button2)
         Me.Panel1.Controls.Add(Me.Button1)
         Me.Panel1.Controls.Add(Me.txtAcc)
-        Me.Panel1.Controls.Add(Me.Label1)
         Me.Panel1.Location = New System.Drawing.Point(-1, 309)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(562, 72)
@@ -197,6 +171,18 @@ Partial Class FrmAccSetStore
         Me.Button1.Text = "OK"
         Me.Button1.UseVisualStyleBackColor = False
         '
+        'btnStore
+        '
+        Me.btnStore.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.btnStore.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.sale_add_data
+        Me.btnStore.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.btnStore.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStore.Location = New System.Drawing.Point(388, 8)
+        Me.btnStore.Name = "btnStore"
+        Me.btnStore.Size = New System.Drawing.Size(30, 30)
+        Me.btnStore.TabIndex = 3357
+        Me.btnStore.TabStop = False
+        '
         'FrmAccSetStore
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
@@ -220,23 +206,22 @@ Partial Class FrmAccSetStore
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "ခွင့်ပြု ဆိုင်/ဂိုထောင် သတ်မှတ်ရန်"
         CType(Me.DgvCust, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        CType(Me.btnStore, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
 
     Friend WithEvents DgvCust As DataGridView
-    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
-    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
     Friend WithEvents cboStore As ComboBox
     Friend WithEvents Label5 As Label
-    Friend WithEvents Label1 As Label
     Friend WithEvents txtAcc As TextBox
     Friend WithEvents btnStore As PictureBox
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Button2 As Button
     Friend WithEvents Button1 As Button
+    Friend WithEvents DataGridViewTextBoxColumn1 As DataGridViewTextBoxColumn
+    Friend WithEvents DataGridViewTextBoxColumn2 As DataGridViewTextBoxColumn
 End Class

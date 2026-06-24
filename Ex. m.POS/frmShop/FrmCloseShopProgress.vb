@@ -26,9 +26,9 @@ Public Class FrmCloseShopProgress
                 'Exit Sub
             End If
         End If
-        If rtn <> "True" Then
-            MsgBox(rtn)
-        End If
+        'If rtn <> "True" Then
+        '    MsgBox(rtn)
+        'End If
         Try
             If LoginStore <> "Nothing" Then
                 Dim jsonObjectnew As New JObject()
@@ -89,11 +89,11 @@ Public Class FrmCloseShopProgress
 
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         Dim result As String = e.Result 'Convert.ToInt32()
-        If result = "true" Then
-            MessageBox.Show("✅ Success!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
-        Else
-            MessageBox.Show("❌ Failed!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End If
+        'If result = "true" Then
+        '    MessageBox.Show("✅ Success!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        'Else
+        '    MessageBox.Show("❌ Failed!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        'End If
         End
     End Sub
 

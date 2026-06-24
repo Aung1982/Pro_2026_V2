@@ -246,6 +246,7 @@ Public Class FrmCustomerList
         Me.Cursor = Cursors.Arrow
     End Sub
     Private Sub LoadCustomer(ByVal v1 As String)
+        DGV_AllList.Columns(8).Visible = is_PointUsed
         DGV_AllList.Rows.Clear()
         Dim dt As DataTable
         Dim ds As New DataSet

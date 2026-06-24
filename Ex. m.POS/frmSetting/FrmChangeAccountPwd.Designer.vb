@@ -34,8 +34,12 @@ Partial Class FrmChangeAccountPwd
         Me.Label7 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.txtStoreList = New System.Windows.Forms.TextBox()
+        Me.txtAccList = New System.Windows.Forms.TextBox()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -83,7 +87,7 @@ Partial Class FrmChangeAccountPwd
         Me.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtName.Enabled = False
         Me.txtName.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtName.Location = New System.Drawing.Point(242, 49)
+        Me.txtName.Location = New System.Drawing.Point(242, 31)
         Me.txtName.Name = "txtName"
         Me.txtName.Size = New System.Drawing.Size(128, 33)
         Me.txtName.TabIndex = 1
@@ -93,7 +97,7 @@ Partial Class FrmChangeAccountPwd
         Me.txtPwd.BackColor = System.Drawing.Color.White
         Me.txtPwd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPwd.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPwd.Location = New System.Drawing.Point(242, 102)
+        Me.txtPwd.Location = New System.Drawing.Point(242, 72)
         Me.txtPwd.Name = "txtPwd"
         Me.txtPwd.Size = New System.Drawing.Size(128, 33)
         Me.txtPwd.TabIndex = 2
@@ -103,7 +107,7 @@ Partial Class FrmChangeAccountPwd
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(154, 52)
+        Me.Label10.Location = New System.Drawing.Point(154, 34)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(63, 26)
         Me.Label10.TabIndex = 43
@@ -114,7 +118,7 @@ Partial Class FrmChangeAccountPwd
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Pyidaungsu", 11.25!)
         Me.Label14.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label14.Location = New System.Drawing.Point(154, 106)
+        Me.Label14.Location = New System.Drawing.Point(154, 76)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(73, 26)
         Me.Label14.TabIndex = 44
@@ -137,7 +141,7 @@ Partial Class FrmChangeAccountPwd
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(130, 163)
+        Me.Label7.Location = New System.Drawing.Point(129, 120)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(195, 26)
         Me.Label7.TabIndex = 3462
@@ -149,7 +153,7 @@ Partial Class FrmChangeAccountPwd
         Me.PictureBox1.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Edit_Dgv
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.PictureBox1.Location = New System.Drawing.Point(340, 159)
+        Me.PictureBox1.Location = New System.Drawing.Point(340, 116)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(30, 30)
         Me.PictureBox1.TabIndex = 3538
@@ -166,12 +170,50 @@ Partial Class FrmChangeAccountPwd
         Me.txtStoreList.TabIndex = 3539
         Me.txtStoreList.Visible = False
         '
+        'txtAccList
+        '
+        Me.txtAccList.BackColor = System.Drawing.Color.White
+        Me.txtAccList.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtAccList.Font = New System.Drawing.Font("Pyidaungsu", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAccList.Location = New System.Drawing.Point(60, 126)
+        Me.txtAccList.Name = "txtAccList"
+        Me.txtAccList.Size = New System.Drawing.Size(26, 30)
+        Me.txtAccList.TabIndex = 3540
+        Me.txtAccList.Visible = False
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.PictureBox2.BackgroundImage = Global.Ex.m.POS_PRO.My.Resources.Resources.Edit_Dgv
+        Me.PictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.PictureBox2.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.PictureBox2.Location = New System.Drawing.Point(340, 161)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(30, 30)
+        Me.PictureBox2.TabIndex = 3542
+        Me.PictureBox2.TabStop = False
+        '
+        'Label1
+        '
+        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer), CType(CType(91, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(129, 165)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(210, 26)
+        Me.Label1.TabIndex = 3541
+        Me.Label1.Text = "ခွင့်ပြု User Account သတ်မှတ်ရန်"
+        '
         'FrmChangeAccountPwd
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 21.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(559, 286)
+        Me.Controls.Add(Me.PictureBox2)
+        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.txtAccList)
         Me.Controls.Add(Me.txtStoreList)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Label7)
@@ -194,6 +236,7 @@ Partial Class FrmChangeAccountPwd
         Me.Text = "Edit Account"
         Me.Panel1.ResumeLayout(False)
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -210,4 +253,7 @@ Partial Class FrmChangeAccountPwd
     Friend WithEvents Label7 As Label
     Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents txtStoreList As TextBox
+    Friend WithEvents txtAccList As TextBox
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents Label1 As Label
 End Class
