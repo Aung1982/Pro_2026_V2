@@ -452,7 +452,6 @@ Public Class UCDebitCredit
             lblCrdLoss.Visible = False
             btnCrdLoss.Visible = False
         End If
-
         Dim jsonObject As New JObject()
         jsonObject("RegKey") = RegKey
         jsonObject("pAID") = pAID

@@ -2430,6 +2430,8 @@
   <ItemGroup>
     <Content Include="adminicon.ico" />
     <Content Include="pro_icon.ico" />
+    <None Include="Resources\new Main logo Transparent.png" />
+    <None Include="Resources\new Main logo.png" />
     <None Include="Resources\manual_book.png" />
     <None Include="Resources\dgv_in_select.png" />
     <None Include="Resources\sale_add_data_white_small.png" />

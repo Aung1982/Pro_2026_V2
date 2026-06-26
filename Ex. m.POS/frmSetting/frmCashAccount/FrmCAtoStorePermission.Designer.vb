@@ -118,7 +118,6 @@ Partial Class FrmCAtoStorePermission
         Me.cboCashAccount.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboCashAccount.ForeColor = System.Drawing.Color.Black
         Me.cboCashAccount.FormattingEnabled = True
-        Me.cboCashAccount.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
         Me.cboCashAccount.Location = New System.Drawing.Point(220, 5)
         Me.cboCashAccount.Name = "cboCashAccount"
         Me.cboCashAccount.Size = New System.Drawing.Size(161, 34)

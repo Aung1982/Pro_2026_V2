@@ -117,7 +117,6 @@ Partial Class FrmAccSetStore
         Me.cboStore.Font = New System.Drawing.Font("Pyidaungsu", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboStore.ForeColor = System.Drawing.Color.Black
         Me.cboStore.FormattingEnabled = True
-        Me.cboStore.Items.AddRange(New Object() {"ဘောင်ချာနံပါတ်"})
         Me.cboStore.Location = New System.Drawing.Point(221, 6)
         Me.cboStore.Name = "cboStore"
         Me.cboStore.Size = New System.Drawing.Size(161, 34)

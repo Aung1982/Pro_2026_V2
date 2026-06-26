@@ -1006,37 +1006,35 @@ Public Class UCCashBook
                     Exit Sub
                 End If
                 Dim isBank As Int16 = ChangeNumber(DgvDetails.CurrentRow.Cells(5).Value.ToString)
-                    Dim bank As Double = 0
-                    Dim cash As Double = 0
-                    If isBank = 1 Then
-                        bank = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
-                    Else
-                        cash = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
-                    End If
-                    Dim jsonObjectnew As New JObject()
-                    jsonObjectnew("aid") = aid
-                    jsonObjectnew("cash") = cash.ToString
-                    jsonObjectnew("bank") = bank.ToString
-                    jsonObjectnew("MeText") = Me.Text
-                    jsonObjectnew("RegAcNo") = RegAcNo
-                    jsonObjectnew("RegKey") = RegKey
-                    Dim jsonToSendnew As String = jsonObjectnew.ToString()
-                    Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
-                    If responseDictnew.ContainsKey("message") Then
-                        If responseDictnew("std") = 0 Then
+                Dim bank As Double = 0
+                Dim cash As Double = 0
+                If isBank = 1 Then
+                    bank = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
+                Else
+                    cash = ChangeNumber(DgvDetails.CurrentRow.Cells(1).Value.ToString)
+                End If
+                Dim jsonObjectnew As New JObject()
+                jsonObjectnew("aid") = aid
+                jsonObjectnew("cash") = cash.ToString
+                jsonObjectnew("bank") = bank.ToString
+                jsonObjectnew("MeText") = Me.Text
+                jsonObjectnew("RegAcNo") = RegAcNo
+                jsonObjectnew("RegKey") = RegKey
+                Dim jsonToSendnew As String = jsonObjectnew.ToString()
+                Dim responseDictnew As Dictionary(Of String, Object) = PostJsonToApi("Cash/Dele_CustomerIn", jsonToSendnew)
+                If responseDictnew.ContainsKey("message") Then
+                    If responseDictnew("std") = 0 Then
                         DgvDetails.Rows.Remove(DgvDetails.CurrentRow)
                         DataSetFrom_(cboStore.Text)
                         DgvDetails.DataSource = Nothing
                     End If
-                        MsgBox(responseDictnew("message").ToString)
-                    End If
+                    MsgBox(responseDictnew("message").ToString)
                 End If
+            End If
         Catch ex As Exception
 
         End Try
     End Sub
-
-
     'ဒီကနေပြန်စရန်
     'ဘောင်ချာလိုက်ပြင်ရန်
     Private Async Sub DataSetFrom_(ByVal st As String)
@@ -1191,8 +1189,6 @@ Public Class UCCashBook
     End Sub
 
     Private Sub AddCashBookColumns()
-
-
         DgvCB.Columns("LDesc").SortMode = DataGridViewColumnSortMode.NotSortable
         DgvCB.Columns("LCash").SortMode = DataGridViewColumnSortMode.NotSortable
         DgvCB.Columns("LBank").SortMode = DataGridViewColumnSortMode.NotSortable
