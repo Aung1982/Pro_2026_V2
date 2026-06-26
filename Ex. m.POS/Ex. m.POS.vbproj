@@ -348,6 +348,18 @@
     <Compile Include="frmChat\FrmShopName.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frmDialogBox\FrmComplete.Designer.vb">
+      <DependentUpon>FrmComplete.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmComplete.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmSaledComplete.Designer.vb">
+      <DependentUpon>FrmSaledComplete.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmSaledComplete.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frmInOut\FrmDeperationRecord.Designer.vb">
       <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
     </Compile>
@@ -562,6 +574,12 @@
       <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
     </Compile>
     <Compile Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmNoData.Designer.vb">
+      <DependentUpon>FrmNoData.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmDialogBox\FrmNoData.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmP2\FrmExpireUpdateYesNo.Designer.vb">
@@ -1631,6 +1649,12 @@
     <EmbeddedResource Include="frmChat\FrmShopName.resx">
       <DependentUpon>FrmShopName.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmDialogBox\FrmComplete.resx">
+      <DependentUpon>FrmComplete.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDialogBox\FrmSaledComplete.resx">
+      <DependentUpon>FrmSaledComplete.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmDeperationRecord.resx">
       <DependentUpon>FrmDeperationRecord.vb</DependentUpon>
     </EmbeddedResource>
@@ -1738,6 +1762,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmInOut\FrmOut\frmOutUsing\FrmSupplierPaidByVouOnly.resx">
       <DependentUpon>FrmSupplierPaidByVouOnly.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDialogBox\FrmNoData.resx">
+      <DependentUpon>FrmNoData.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmP2\FrmExpireUpdateYesNo.resx">
       <DependentUpon>FrmExpireUpdateYesNo.vb</DependentUpon>

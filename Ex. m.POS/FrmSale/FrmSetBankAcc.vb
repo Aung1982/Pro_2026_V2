@@ -36,7 +36,6 @@ Public Class FrmSetBankAcc
         txtBankAmt.Text = ChangeNumber(txtTotal.Text) - ChangeNumber(txtCash.Text)
     End Sub
 
-
     Private Sub Paid()
         Dim CashAmt As Double = ChangeNumber(txtCash.Text)
         Dim BankAmt As Double = ChangeNumber(txtBankAmt.Text)

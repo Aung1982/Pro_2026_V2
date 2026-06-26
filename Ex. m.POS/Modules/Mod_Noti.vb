@@ -8,16 +8,65 @@ Imports Newtonsoft.Json.Linq
 Module Mod_Noti
     Public connNoti As HubConnection
     'Await InitSignalR()  
+    'Public Async Function InitSignalR() As Task
+    '    connNoti = New HubConnectionBuilder().
+    '        WithUrl(HttpPrefix & "/chatHub?token=" & RegKey).
+    '        WithAutomaticReconnect(New TimeSpan() {
+    '            TimeSpan.FromSeconds(5),
+    '            TimeSpan.FromSeconds(10),
+    '            TimeSpan.FromSeconds(30),
+    '            TimeSpan.FromSeconds(60)
+    '        }).
+    '        Build()
+
+    '    connNoti.ServerTimeout = TimeSpan.FromSeconds(30)
+    '    connNoti.KeepAliveInterval = TimeSpan.FromSeconds(15)
+    '    ' 💡 Connection events
+    '    AddHandler connNoti.Closed, AddressOf OnConnClosed
+    '    AddHandler connNoti.Reconnecting, AddressOf OnReconnecting
+    '    AddHandler connNoti.Reconnected, AddressOf OnReconnected
+
+    '    connNoti.On(Of String, String, String, String)("ReceiveMessage",
+    'Sub(RegKey_, LoginAc, message, title)
+
+    '    If RegKey <> RegKey_ Then Return
+    '    If title <> "UserLogin" AndAlso LoginAc = RegAcNo Then Return
+    '    Task.Run(Async Function()
+    '                 Try
+    '                     Await RcvMsgAction(title, message)
+    '                 Catch ex As Exception
+    '                     LogError("ReceiveMessage", ex)
+    '                 End Try
+    '             End Function)
+
+    'End Sub)
+
+    '    ' 💡 Receive messages from server
+    '    'connNoti.On(Of String, String, String, String)("ReceiveMessage",
+    '    '    Sub(RegKey_, LoginAc, message, title)
+    '    '        If title = "UserLogin" And RegKey = RegKey_ Then
+    '    '            RcvMsgAction(title, message)
+    '    '        ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
+    '    '            RcvMsgAction(title, message)
+    '    '        End If
+    '    '    End Sub)
+    '    'Await StartConn()
+    'End Function
+
     Public Async Function InitSignalR() As Task
         connNoti = New HubConnectionBuilder().
-            WithUrl(HttpPrefix & "/chatHub?token=" & RegKey).
-            WithAutomaticReconnect(New TimeSpan() {
-                TimeSpan.FromSeconds(5),
-                TimeSpan.FromSeconds(10),
-                TimeSpan.FromSeconds(30),
-                TimeSpan.FromSeconds(60)
-            }).
-            Build()
+        WithUrl(HttpPrefix & "/chatHub?token=" & RegKey, Sub(opt)
+                                                             opt.Transports =
+            Microsoft.AspNetCore.Http.Connections.HttpTransportType.WebSockets Or
+            Microsoft.AspNetCore.Http.Connections.HttpTransportType.LongPolling
+                                                         End Sub).
+        WithAutomaticReconnect(New TimeSpan() {
+            TimeSpan.FromSeconds(5),
+            TimeSpan.FromSeconds(10),
+            TimeSpan.FromSeconds(30),
+            TimeSpan.FromSeconds(60)
+        }).
+        Build()
 
         connNoti.ServerTimeout = TimeSpan.FromSeconds(30)
         connNoti.KeepAliveInterval = TimeSpan.FromSeconds(15)
@@ -25,33 +74,30 @@ Module Mod_Noti
         AddHandler connNoti.Closed, AddressOf OnConnClosed
         AddHandler connNoti.Reconnecting, AddressOf OnReconnecting
         AddHandler connNoti.Reconnected, AddressOf OnReconnected
-
-        connNoti.On(Of String, String, String, String)("ReceiveMessage",
-    Sub(RegKey_, LoginAc, message, title)
-
-        If RegKey <> RegKey_ Then Return
-        If title <> "UserLogin" AndAlso LoginAc = RegAcNo Then Return
-        Task.Run(Async Function()
-                     Try
-                         Await RcvMsgAction(title, message)
-                     Catch ex As Exception
-                         LogError("ReceiveMessage", ex)
-                     End Try
-                 End Function)
-
-    End Sub)
-
-        ' 💡 Receive messages from server
-        'connNoti.On(Of String, String, String, String)("ReceiveMessage",
-        '    Sub(RegKey_, LoginAc, message, title)
-        '        If title = "UserLogin" And RegKey = RegKey_ Then
-        '            RcvMsgAction(title, message)
-        '        ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
-        '            RcvMsgAction(title, message)
-        '        End If
-        '    End Sub)
-        'Await StartConn()
+        connNoti.On(Of String, String, String, String)("ReceiveMessage", Sub(RegKey_, LoginAc, message, title)
+                                                                             If RegKey <> RegKey_ Then Return
+                                                                             If title <> "UserLogin" AndAlso LoginAc = RegAcNo Then Return
+                                                                             Task.Run(Async Function()
+                                                                                          Try
+                                                                                              Await RcvMsgAction(title, message)
+                                                                                          Catch ex As Exception
+                                                                                              LogError("ReceiveMessage", ex)
+                                                                                          End Try
+                                                                                      End Function)
+                                                                         End Sub)
+        Await StartConn()
     End Function
+    ' 💡 Receive messages from server
+    'connNoti.On(Of String, String, String, String)("ReceiveMessage",
+    '    Sub(RegKey_, LoginAc, message, title)
+    '        If title = "UserLogin" And RegKey = RegKey_ Then
+    '            RcvMsgAction(title, message)
+    '        ElseIf (RegKey = RegKey_ AndAlso LoginAc <> RegAcNo) Then
+    '            RcvMsgAction(title, message)
+    '        End If
+    '    End Sub)
+
+
     Private ReadOnly _notiLock As New SemaphoreSlim(1, 1)
     Public Async Function RcvMsgAction(ByVal Title As String, ByVal msg As String) As Task
         Await _notiLock.WaitAsync()
